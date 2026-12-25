@@ -389,15 +389,15 @@ export default {
           "why": "Van elke trilling moet je minstens de top en het dal zien, dus meer dan twee metingen per keer. Meet je even snel als de trilling, dan pak je steeds hetzelfde punt en lijkt de kast stil te staan. In de praktijk neemt men iets extra: zo’n 2.560 keer per seconde."
         },
         {
-          "q": "Een stuksteller springt in de data van 65.535 naar 0. Wat is de waarschijnlijkste oorzaak?",
+          "q": "Een machine telt haar producten. In de data staat eerst 65.535 en een seconde later 0, terwijl de machine gewoon doordraait. Wat is de waarschijnlijkste oorzaak?",
           "options": [
-            "Een crash van de besturing van de machine, die het geheugen wist",
-            "Een fout in het netwerk die de tellerwaarde leeg doorstuurt",
-            "Een telleroverloop die de opschoonstap moet afvangen",
-            "Een dienstwissel die de teller op nul zet"
+            "De machine is uitgevallen en haar geheugen kwijt",
+            "Het netwerk heeft een lege waarde doorgestuurd",
+            "De teller zat vol en begon weer vooraan",
+            "Bij de dienstwissel is de teller op nul gezet"
           ],
-          "answer": "Een telleroverloop die de opschoonstap moet afvangen",
-          "why": "65.535 is het maximum van een 16-bits teller; die springt naar 0 en de data moeten dat aan elkaar knopen."
+          "answer": "De teller zat vol en begon weer vooraan",
+          "why": "Denk aan een kilometerteller die na 99.999 weer op 00.000 springt. Deze teller kan niet verder dan 65.535, het grootste getal dat in 16 bits past. Telt je rapport blind het verschil, dan lijkt het of er 65.535 stuks verdwenen. Laat het de sprong herkennen en doortellen."
         },
         {
           "q": "Een klant wil stopdata van een oude pers zonder datapoort. Welke beweringen over het uitrusten (retrofit) kloppen? Kies alle juiste.",
@@ -477,7 +477,7 @@ export default {
       "title": "Stamdata, MES en de OEE-valkuil",
       "pre": [
         {
-          "q": "Operators registreren stops met de hand op een MES-terminal. Welke stops ontbreken het vaakst?",
+          "q": "Als een machine stopt, tikt de operator zelf in hoelang en waarom, op een scherm van het productiesysteem (MES). Welke stops ontbreken daar het vaakst?",
           "options": [
             "Lange stops waar de technische dienst bij moet komen",
             "Geplande stops voor omstellingen tussen producten",
@@ -592,18 +592,18 @@ export default {
           "answer": "De echte output met wat de ideale cyclustijd toelaat"
         },
         {
-          "q": "Een leverancier meldt dat één partij grondstof fout was. Waarom helpt goede traceerbaarheid bij de recall?",
+          "q": "Een leverancier meldt dat één partij grondstof fout was. Jouw fabriek heeft per product vastgelegd welke partij erin zit. Je moet producten terughalen. Wat levert die vastlegging op?",
           "options": [
-            "Je ontdekt sneller wat er bij de leverancier is misgegaan",
-            "Je beperkt de recall tot partijen met fout materiaal",
-            "Je hoeft klanten en autoriteiten dan niet te informeren",
-            "De aansprakelijkheid voor de recall gaat naar de leverancier"
+            "Je weet sneller wat er bij de leverancier misging",
+            "Je haalt gericht terug waar het foute materiaal in zit",
+            "Je hoeft de klanten en autoriteiten niet te waarschuwen",
+            "De leverancier wordt aansprakelijk voor de hele terugroepactie"
           ],
-          "answer": "Je beperkt de recall tot partijen met fout materiaal",
-          "why": "Als je precies weet welke partijen welk materiaal kregen, blijft de recall klein en gericht."
+          "answer": "Je haalt gericht terug waar het foute materiaal in zit",
+          "why": "Zonder die gegevens moet je alles terughalen wat het foute materiaal misschien bevat, soms weken productie. Nu haal je alleen de dozen terug waar het echt in zit. De klanten die ze kregen moet je nog steeds waarschuwen. Dit heet traceerbaarheid."
         },
         {
-          "q": "In het MES staat 35% van de stilstand op “overig”. Wat is het waarschijnlijkste probleem?",
+          "q": "Bij elke stop kiest een operator een reden uit een lijst in het productiesysteem (MES). Bij 35% van de stilstand staat “overig”. Wat is het waarschijnlijkste probleem?",
           "options": [
             "Operators verstoppen bewust hun stops",
             "De machines sturen een verkeerde status naar het MES",
@@ -611,7 +611,7 @@ export default {
             "De MES-leverancier beperkt het aantal stilstandredenen in de lijst"
           ],
           "answer": "De redenlijst past niet bij wat er echt gebeurt",
-          "why": "Als mensen hun reden niet snel vinden, kiezen ze “overig”; pas de lijst samen met de operators aan."
+          "why": "Staat “wachten op pallets” er niet bij, dan kies je “overig” en ga je weer aan het werk. Ook een heel lange lijst werkt zo. Loop een dienst mee, schrijf op wat er echt gebeurt en pas de lijst samen met de operators aan. Daarna zie je pas waar de tijd blijft."
         },
         {
           hint: 'De norm moet laten zien wat de machine echt kan. Waar haal je dat vandaan: uit wensen, gemiddelden of iets anders?',
@@ -626,7 +626,7 @@ export default {
           "why": "Je wilt zien hoeveel snelheid je verliest vergeleken met wat de machine kan. In een gemiddelde of een afgesproken tijd zit het langzame draaien al verwerkt. Dan haalt de lijn netjes 100% en blijft het verlies onzichtbaar."
         },
         {
-          "q": "Welke van deze taken horen bij een MES? Kies alle juiste.",
+          "q": "Een productiesysteem (MES) zit tussen de planning op kantoor en de machines op de vloer. Welke taken horen daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Orders in een vaste volgorde op lijnen uitzetten",
@@ -643,15 +643,15 @@ export default {
           "why": "Het MES zit tussen plan en machine: orders, materiaal, kwaliteit, stilstand. Kiezen welke klantorders je aanneemt en tegen welke prijs hoort bij het ERP, en de besturingslogica draait in de PLC."
         },
         {
-          "q": "Een planner vindt één foute cyclustijd in de stamdata van een product. Waarom kan die ene waarde de fabriek zo veel kosten?",
+          "q": "In het productiesysteem staat per product hoelang het maken van één stuk hoort te duren. Een planner ontdekt dat die tijd bij één product fout is. Waarom kan zo’n ene waarde veel geld kosten?",
           "options": [
-            "Het MES kan de orders dan niet meer aan de lijnen vrijgeven",
-            "De volgende dienst start zijn orders daardoor in de verkeerde volgorde",
-            "Elk rapport dat hem gebruikt herhaalt de fout, jarenlang",
-            "Het MES moet de stamdata daardoor helemaal opnieuw laden"
+            "De orders kunnen daardoor niet meer naar de lijnen",
+            "De volgende dienst begint daardoor met de verkeerde order",
+            "Berekeningen blijven hem gebruiken, soms jarenlang",
+            "Het systeem moet daardoor de vaste gegevens opnieuw laden"
           ],
-          "answer": "Elk rapport dat hem gebruikt herhaalt de fout, jarenlang",
-          "why": "Stamdata worden door elk rapport en elke order hergebruikt, dus één foute cyclustijd duikt overal op tot de bron is gecorrigeerd."
+          "answer": "Berekeningen blijven hem gebruiken, soms jarenlang",
+          "why": "De planning rekent ermee, de kostprijs ook, en de snelheid van de lijn wordt ermee vergeleken. Allemaal zitten ze ernaast, en niemand ziet waardoor. Zulke vaste gegevens heten stamdata. Verbeter ze op die ene plek, dan klopt alles wat daarna wordt berekend."
         }
       ],
       "practice": [
@@ -719,7 +719,7 @@ export default {
       "title": "Datakwaliteit managen: regels, oorzaken en ISO 8000",
       "pre": [
         {
-          "q": "De analisten van een fabriek zijn elke maand twee dagen bezig MES-data in Excel te corrigeren voor het maandrapport. Wat is de grootste zwakte van deze aanpak?",
+          "q": "Het productiesysteem (MES) van een fabriek levert elke maand foute gegevens. Analisten verbeteren die in Excel, twee dagen lang, voor het maandrapport. Wat is de grootste zwakte van deze aanpak?",
           "options": [
             "Excel kan de hoeveelheid data uit een MES niet aan",
             "De analisten mogen data uit het MES niet aanpassen",
@@ -727,7 +727,7 @@ export default {
             "Dezelfde fouten komen terug, want bij de bron verandert niets"
           ],
           "answer": "Dezelfde fouten komen terug, want bij de bron verandert niets",
-          "why": "Achteraf corrigeren verstopt de oorzaak. De fouten worden volgende maand weer gemaakt, en elk nieuw rapport heeft dezelfde correcties nodig."
+          "why": "De correctie zit alleen in dat ene Excel-bestand. In het productiesysteem blijft het misgaan, bijvoorbeeld omdat een keuze in de lijst onduidelijk is. Volgende maand staan dezelfde fouten er weer, en elk ander rapport heeft ze ook. Zoek dus uit waar de fout ontstaat."
         }
       ],
       "parts": [
@@ -823,15 +823,15 @@ export default {
       "said": "Wat de data-engineer zegt: “Ik kan het elke nacht in het rapport opschonen. Of iemand repareert één keer de redenlijst.”",
       "recall": [
         {
-          "q": "Een rapport heeft drie velden per stop nodig, en drie onafhankelijke controles laten elk de meeste records door. Wat verwacht je van de records die door alle drie komen?",
-          "why": "De percentages vermenigvuldigen. Laten drie controles 96%, 94% en 90% door, dan blijft 0,96 × 0,94 × 0,90, zo’n 81%, over: minder dan de 90% van de zwakste. Onafhankelijke controles versterken elkaar niet.",
+          "q": "Voor een rapport moet elke stop drie controles doorstaan: op tijd, reden en machine. Elke controle keurt een paar stops af, en meestal andere dan de vorige. Hoeveel stops komen er door alle drie?",
           "options": [
-            "Ongeveer het gemiddelde van de drie percentages",
-            "Meer dan een losse controle, omdat de controles elkaar steunen",
-            "Hetzelfde aandeel als de zwakste losse controle",
-            "Minder dan de zwakste losse controle doorlaat"
+            "Ongeveer het gemiddelde van de drie",
+            "Meer dan één controle doorlaat",
+            "Evenveel als de strengste controle doorlaat",
+            "Minder dan de strengste controle doorlaat"
           ],
-          "answer": "Minder dan de zwakste losse controle doorlaat"
+          "answer": "Minder dan de strengste controle doorlaat",
+          "why": "Elke controle haalt er weer een paar weg. Laten ze 96%, 94% en 90% door, dan blijft 0,96 × 0,94 × 0,90 over: zo’n 81%. Dat is minder dan de 90% van de zwakste. Drie percentages die los goed lijken, geven dus samen toch een rapport met gaten."
         },
         {
           hint: 'Hij kijkt naar een cijfer in het rapport en twijfelt. Wat zou hij over de data erachter willen weten?',
@@ -1052,8 +1052,8 @@ export default {
       "said": "Wat de plantmanager zegt: “Ik heb geen veertig getallen nodig. Ik wil weten welke lijn mij vandaag nodig heeft.”",
       "recall": [
         {
-          "q": "Een fabrieksdashboard toont de tegel “OEE 71%”. De manager vraagt of dat goed is. Wat heb je naast het getal nodig om hem te antwoorden?",
-          "why": "Een getal is pas goed of slecht naast een doel, en de trend laat zien of het beter wordt. Grootte en kleur voegen niets toe aan de betekenis.",
+          "q": "OEE is het deel van de tijd dat een machine goede producten maakt. Op een dashboard staat groot: “OEE 71%”. De manager vraagt of dat goed is. Wat heb je naast het getal nodig om te antwoorden?",
+          "why": "71% is prima als het vorige maand 60% was en het doel 70% is. Het is slecht als het 85% was. Zonder doel en verloop kun je dus niets zeggen. Andere fabrieken maken vaak andere producten, dus hun cijfer zegt weinig over deze machine.",
           "options": [
             "Een doel en de trend van de afgelopen weken",
             "Een grotere tegel in een felle kleur",
@@ -1063,26 +1063,26 @@ export default {
           "answer": "Een doel en de trend van de afgelopen weken"
         },
         {
-          "q": "Welke is een voorlopende indicator voor afkeur?",
+          "q": "Afkeur zie je pas als de producten al fout zijn. Je zoekt een getal dat je eerder waarschuwt: een voorlopende indicator. Welk getal is dat?",
           "options": [
-            "De afkeurkosten van vorige maand in euro’s, voor de fabriek",
-            "Het aantal klachten van klanten dit kwartaal, per klant",
-            "Het aandeel omstellingen volgens de standaard",
-            "Het afkeurpercentage van vorige week, per lijn"
+            "De kosten van de afkeur van vorige maand",
+            "Het aantal klachten van klanten in dit kwartaal",
+            "Het deel van de omstellingen dat volgens afspraak ging",
+            "Het percentage slechte producten van vorige week"
           ],
-          "answer": "Het aandeel omstellingen volgens de standaard",
-          "why": "Slechte omstellingen veroorzaken later afkeur, dus dit getal beweegt vóór de afkeur. De andere melden resultaten achteraf."
+          "answer": "Het deel van de omstellingen dat volgens afspraak ging",
+          "why": "Stel je een machine slordig om, dan maakt ze daarna meer slechte producten. Gaat dit aandeel omlaag, dan weet je dus dat er afkeur aankomt en kun je nog ingrijpen. De andere drie meten wat al gebeurd is: handig om te evalueren, te laat om te voorkomen."
         },
         {
           hint: 'Tel in gedachten alle inkt op de grafiek en kijk welk aandeel iets vertelt. Hoe krijg je dat aandeel omhoog?',
-          "q": "Wat betekent de data-inktratio van een grafiek verhogen?",
+          "q": "Een collega wil de “data-inktratio” van een drukke grafiek verhogen: meer van de inkt moet echt iets vertellen. Wat doet hij?",
           "options": [
-            "Meer reeksen toevoegen zodat er meer data in passen",
-            "De grafiek in donkerder kleuren printen voor contrast",
-            "De grafiek groter maken zodat de getallen beter leesbaar zijn",
-            "Inkt weghalen die geen data toont, zoals 3D-effecten"
+            "Meer reeksen toevoegen, zodat er meer cijfers in staan",
+            "Donkerder kleuren kiezen, zodat het contrast groter wordt",
+            "De grafiek groter maken, zodat je de getallen beter leest",
+            "Versiering weghalen, zoals schaduwen en 3D-randen"
           ],
-          "answer": "Inkt weghalen die geen data toont, zoals 3D-effecten",
+          "answer": "Versiering weghalen, zoals schaduwen en 3D-randen",
           "why": "Het idee komt van Edward Tufte: elk streepje inkt dat geen data laat zien, leidt af. Een 3D-rand of schaduw maakt een staaf zelfs moeilijker af te lezen. Haal weg wat je kunt missen, dan springt het verschil vanzelf eruit. Meer reeksen of grotere letters lossen dat niet op."
         },
         {
@@ -1117,7 +1117,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan zijn betekenis.",
+          "q": "Je maakt een dashboard en hoort daarbij deze vier termen. Wat betekent elke term?",
           "kind": "match",
           "pairs": [
             [
@@ -1311,13 +1311,13 @@ export default {
         {
           "q": "Een Power BI-rapport wordt elke dag om 06:00 vernieuwd. Om 15:00 noemt de productiemanager het “live”. Wat zeg je tegen hem?",
           "options": [
-            "Het is live, want Power BI streamt de data",
-            "Het toont gisteren, want een vernieuwing loopt een dag achter",
-            "Het is live voor de lijnen die via een gateway (doorgeefprogramma) verbonden zijn",
-            "De stand van 06:00, de laatste vernieuwing"
+            "Het is live, want Power BI blijft meekijken",
+            "Het toont de stand van gisteren",
+            "Het is live voor lijnen met een eigen koppeling",
+            "Het toont de stand van 06:00"
           ],
-          "answer": "De stand van 06:00, de laatste vernieuwing",
-          "why": "Een geplande vernieuwing kopieert de data op vaste tijden; daartussen verandert het rapport niet."
+          "answer": "Het toont de stand van 06:00",
+          "why": "Om 06:00 is een kopie van de cijfers gemaakt. Wat er daarna op de vloer gebeurde, zit er niet in, ook niet als je het rapport opnieuw opent. Voor een overleg over gisteren is dat prima. Voor bijsturen in de middag heb je een scherm nodig dat vaker ververst."
         },
         {
           "q": "Je haalt een Excel-lijst op in Power BI. Er staan lege rijen in en de datums hebben de verkeerde vorm. Dat wil je herstellen voordat je ermee gaat rekenen. In welk onderdeel doe je dat?",
@@ -1331,20 +1331,20 @@ export default {
           "why": "Power Query onthoudt elke stap die je doet, zoals lege rijen weghalen. Bij de volgende vernieuwing gebeurt dat vanzelf weer. DAX komt daarna: dat rekent met data die al binnen en netjes zijn. De gateway brengt data alleen van het bedrijfsnetwerk naar de cloud."
         },
         {
-          "q": "Onder een Power BI-rapport zit een semantisch model: de tabellen, relaties en berekeningen. Welke beweringen beschrijven een goed model voor een prestatierapport? Kies alle juiste antwoorden.",
+          "q": "Een Power BI-rapport over prestaties haalt zijn cijfers uit tabellen. Je kunt die goed of slecht opzetten. Welke beweringen beschrijven een goede opzet? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een feitentabel met gebeurtenissen zoals stops of geproduceerde stuks",
-            "Een rommelig model is onschuldig zolang de visuals er netjes uitzien",
-            "Dimensietabellen voor machine, product, datum en dienst",
-            "Eén enorme platte tabel met de machine- en productgegevens op de rijen",
-            "De visuals zijn belangrijker dan het model eronder"
+            "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
+            "Rommelige tabellen zijn onschuldig zolang de grafieken er netjes uitzien",
+            "Aparte tabellen beschrijven de machines, producten, datums en diensten",
+            "Eén grote tabel herhaalt op de rijen de gegevens van machine en product",
+            "De grafieken zijn belangrijker dan de tabellen eronder"
           ],
           "answers": [
-            "Een feitentabel met gebeurtenissen zoals stops of geproduceerde stuks",
-            "Dimensietabellen voor machine, product, datum en dienst"
+            "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
+            "Aparte tabellen beschrijven de machines, producten, datums en diensten"
           ],
-          "why": "Een sterschema heeft een feitentabel met gebeurtenissen en dimensietabellen eromheen. Een rommelig model maakt visuals traag en getallen verdacht, hoe de visuals er ook uitzien."
+          "why": "Dit heet een sterschema: in het midden de gebeurtenissen (feitentabel), eromheen de omschrijvingen (dimensietabellen). De naam van machine 3 staat dan op één plek. In één grote tabel staat hij duizenden keren, en dan sluipen er schrijffouten in. Een rommelig model geeft ook in een mooie grafiek foute cijfers."
         },
         {
           "q": "Vijf analisten rekenden de OEE (hoe goed een machine wordt benut) elk op hun eigen manier uit. Nu ziet de fabrieksmanager in vijf rapporten vijf verschillende cijfers. Wat lost dit het best op?",
@@ -1360,7 +1360,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel van Power BI aan zijn taak.",
+          "q": "Je bouwt een rapport in Power BI. Dat bestaat uit vier onderdelen die elk iets anders doen. Wat doet elk?",
           "kind": "match",
           "pairs": [
             [
@@ -1373,7 +1373,7 @@ export default {
             ],
             [
               "Rapport",
-              "De pagina’s met visuals erbovenop"
+              "Laat de grafieken en tabellen aan de lezer zien"
             ],
             [
               "Geplande vernieuwing",
@@ -1605,7 +1605,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk overleg aan het beeld dat het nodig heeft.",
+          "q": "Een fabriek overlegt elke dag op drie niveaus: aan de lijn, per afdeling en voor de hele fabriek. Over welke periode moeten de cijfers bij elk overleg gaan?",
           "kind": "match",
           "pairs": [
             [
@@ -1800,15 +1800,15 @@ export default {
           "why": "Normale variatie laat zien wanneer er echt iets veranderd is; een doel zegt alleen waar je wilt zijn."
         },
         {
-          "q": "Een team handelde vorige maand op 12 van de 240 alerts die het kreeg. Wat zegt dat?",
+          "q": "Een systeem stuurde een team vorige maand 240 waarschuwingen. Bij 12 daarvan deed het team iets; bij de rest was er niets aan de hand. Wat zegt dat?",
           "options": [
-            "De meeste alerts zijn ruis en moeten weg",
-            "Het team is lui en heeft meer training nodig",
-            "De drempels kloppen; het team heeft het druk",
-            "Er waren 228 problemen die niemand oploste"
+            "De meeste waarschuwingen zijn overbodig",
+            "Het team moet beter getraind worden",
+            "De waarschuwingen zijn goed ingesteld",
+            "Het team liet 228 problemen liggen"
           ],
-          "answer": "De meeste alerts zijn ruis en moeten weg",
-          "why": "Een alertprecisie van 5% betekent dat 95% van de alerts tot niets leidde: snoeien en opnieuw afstellen. Dat is geen alarm meer maar achtergrondmuziek."
+          "answer": "De meeste waarschuwingen zijn overbodig",
+          "why": "Maar 5% van de waarschuwingen was nuttig. De andere 228 kostten aandacht en leverden niets op. Zo leert een team om niet meer te kijken, ook niet bij die ene die ertoe doet. Haal nutteloze regels dus weg en stel de rest strenger af."
         },
         {
           "q": "Welke van deze dingen houden een alertsysteem bruikbaar? Kies alle juiste.",
@@ -1881,15 +1881,15 @@ export default {
       "title": "Waar de data vandaan komen",
       "pre": [
         {
-          "q": "Welk systeem zet in een gemiddelde fabriek een productieorder uit ERP om in jobs per lijn en houdt per dienst bij hoeveel er echt gemaakt is?",
+          "q": "De planning zegt: maak 5.000 stuks voor vrijdag. Eén systeem verdeelt dat over de lijnen en houdt per dienst bij hoeveel er af is. Welk systeem is dat?",
           "options": [
-            "MES",
-            "De PLC",
-            "SCADA",
-            "ERP"
+            "Het MES, dat het werk op de vloer regelt",
+            "De PLC, die één machine laat bewegen",
+            "SCADA, waarop je machines ziet draaien",
+            "Het ERP, dat orders en voorraad bijhoudt"
           ],
-          "answer": "MES",
-          "why": "Het ERP zegt alleen: maak 5.000 stuks voor vrijdag. Het MES bepaalt welke lijn dat doet en houdt per dienst bij hoeveel er af is. SCADA laat zien hoe de machines draaien, en de PLC beweegt ze; die twee weten niets van de planning."
+          "answer": "Het MES, dat het werk op de vloer regelt",
+          "why": "De opdracht zelf komt uit het ERP, dat over orders, voorraad en geld gaat. Het MES regelt het werk op de vloer: welke lijn, welke volgorde, hoeveel af. SCADA laat zien hoe de machines draaien, en de PLC beweegt ze; die twee weten niets van de planning."
         }
       ],
       "parts": [
@@ -1983,25 +1983,25 @@ export default {
       "said": "Wat engineers zeggen: “De PLC weet de telling. SAP weet wat we geboekt hebben. Dat is niet hetzelfde getal.”",
       "recall": [
         {
-          "q": "De PLC telde vorige week 10.400 cycli; in ERP staan 10.000 stuks geboekt. Een manager vraagt welk getal fout is. Wat zeg je?",
+          "q": "De besturing van een machine (PLC) telde vorige week 10.400 bewegingen. In het bedrijfssysteem (ERP) staan 10.000 stuks geboekt. Een manager vraagt welk getal fout is. Wat zeg je?",
           "options": [
-            "De PLC: een teller van cycli is niet te vertrouwen naast geboekte stuks",
-            "Het ERP, want de PLC zit het dichtst bij de machine en heeft dus het juiste getal",
-            "Geen van beide: ze tellen iets anders, dus spreek af welke telt voor welke KPI",
-            "Beide: twee systemen die dezelfde week meten horen gelijk te zijn"
+            "De PLC: een teller op een machine is niet te vertrouwen naast een boeking",
+            "Het ERP: de PLC zit het dichtst bij de machine en heeft dus gelijk",
+            "Geen van beide: ze tellen iets anders, dus spreek af wat je waarvoor gebruikt",
+            "Allebei: twee systemen die dezelfde week meten, horen gelijk te zijn"
           ],
-          "answer": "Geen van beide: ze tellen iets anders, dus spreek af welke telt voor welke KPI",
-          "why": "De PLC telt cycli, het MES goede en foute stuks, het ERP wat er geboekt is. Elk klopt voor zijn eigen doel; de vraag is welke telt voor welke KPI."
+          "answer": "Geen van beide: ze tellen iets anders, dus spreek af wat je waarvoor gebruikt",
+          "why": "De machine telt elke beweging, ook als er een slecht stuk uitkomt of helemaal niets. In het bedrijfssysteem staan de stuks die geboekt zijn, meestal de goede. Allebei kunnen dus kloppen. Voor snelheid gebruik je het eerste getal, voor voorraad het tweede."
         },
         {
-          "q": "Waar worden procesmetingen met tijdstempel, zoals elke seconde een temperatuur, meestal opgeslagen?",
+          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar worden zulke metingen meestal bewaard?",
           "options": [
-            "In een historian die door SCADA gevoed wordt",
-            "In het ERP-systeem",
-            "In de PLC zelf, waar de waarden opgeslagen blijven",
-            "In het orderrecord van MES"
+            "In een historian, een archief van metingen",
+            "In het ERP, bij de voorraad en de kosten",
+            "In de PLC, de besturing van de oven zelf",
+            "In het MES, bij de gegevens van de order"
           ],
-          "answer": "In een historian die door SCADA gevoed wordt",
+          "answer": "In een historian, een archief van metingen",
           "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian is gemaakt om zulke reeksen klein op te slaan en snel terug te zoeken. De PLC heeft er te weinig geheugen voor, en het MES en ERP bewaren gegevens per order, niet per seconde."
         },
         {
@@ -2029,18 +2029,18 @@ export default {
         {
           "q": "Een manager wil een scherm dat de output van lijn 2 van dit uur toont. Welke bron kan dat op tijd leveren?",
           "options": [
-            "Het ERP, want dat bevat de officiële productiecijfers",
-            "Het MES of de PLC, die tijdens de dienst bijwerken",
-            "Het ERP, dat de aantallen boekt als de order sluit",
-            "Het maandrapport, want controlling heeft het nagekeken"
+            "Het bedrijfssysteem (ERP), dat de officiële cijfers bevat",
+            "Het productiesysteem (MES), dat tijdens de dienst meetelt",
+            "Het bedrijfssysteem (ERP), dat aantallen boekt als de order sluit",
+            "Het maandrapport over de output, nagekeken door financiën"
           ],
-          "answer": "Het MES of de PLC, die tijdens de dienst bijwerken",
+          "answer": "Het productiesysteem (MES), dat tijdens de dienst meetelt",
           "why": "Tijdschalen groeien naar boven: de PLC en het MES werken in seconden tot diensten, het ERP in dagen. Een live scherm kan niet uit een systeem komen dat achteraf bijwerkt."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elk systeem aan zijn hoofdtaak.",
+          "q": "In een fabriek werken vier soorten systemen boven elkaar, van de machine tot het kantoor. Wat doet elk?",
           "kind": "match",
           "pairs": [
             [
@@ -2063,12 +2063,12 @@ export default {
           "why": "Hoe hoger in het rijtje, hoe verder van de machine en hoe trager de beslissing. De PLC reageert in milliseconden. Op SCADA kijkt iemand mee. Het MES regelt de dienst. Het ERP kijkt naar klanten, voorraad en geld. Zo weet je ook in welk systeem je een cijfer moet zoeken."
         },
         {
-          "q": "Zet deze getallen op volgorde, van het getal dat het eerst beschikbaar is tot dat het laatst komt.",
+          "q": "Een lijn maakt producten voor een klantorder. Drie systemen laten zien hoeveel er gemaakt is, maar niet even snel. Zet ze op volgorde: welk getal is er het eerst, welk het laatst?",
           "kind": "order",
           "items": [
-            "De PLC telt een cyclus",
-            "Het MES toont de output van de dienst",
-            "Het ERP toont het aantal dat op de gesloten order is geboekt"
+            "De besturing van de machine (PLC) telt één beweging",
+            "Het productiesysteem (MES) toont wat de dienst tot nu toe maakte",
+            "Het bedrijfssysteem (ERP) toont de order die gesloten en geboekt is"
           ],
           "why": "Het tellen begint bij de machine: elke beweging telt meteen. Het MES verzamelt die tellingen en laat tijdens of na de dienst zien wat er gemaakt is. Het ERP krijgt pas een aantal als de order wordt geboekt. Wil je dit uur iets weten, kijk dan dus niet in het ERP."
         }
@@ -2117,14 +2117,14 @@ export default {
       "title": "Van bron tot rapport: het dataplatform",
       "pre": [
         {
-          "q": "Een plantmanager noemt het Power BI-rapport “live”. Het MES exporteert één keer per nacht en Power BI vernieuwt om 06:00. Wat laat het rapport om 14:00 echt zien?",
+          "q": "Het productiesysteem stuurt één keer per nacht zijn gegevens door. Het rapport haalt ze om 06:00 op. Een plantmanager noemt het rapport “live”. Tot wanneer lopen de cijfers die hij om 14:00 ziet?",
           "options": [
-            "De data in het rapport tot een paar minuten geleden",
-            "De data tot de export van vannacht",
-            "De data die sinds de vernieuwing van 06:00 zijn binnengekomen",
-            "De data van de hele vorige week"
+            "Tot een paar minuten geleden",
+            "Tot het doorsturen van vannacht",
+            "Tot 06:00, toen het rapport ze ophaalde",
+            "Tot het eind van vorige week"
           ],
-          "answer": "De data tot de export van vannacht",
+          "answer": "Tot het doorsturen van vannacht",
           "why": "Data zijn maar zo vers als de export aan het begin van de keten: een nachtelijke export betekent de stand van vannacht, hoe laat het rapport ook vernieuwt."
         }
       ],
@@ -2218,15 +2218,15 @@ export default {
       "said": "Wat de data-engineer zegt: “Eerst ruw, dan transformeren. Verandert de definitie van afkeur, dan bouw ik de historie opnieuw op uit de ruwe laag.”",
       "recall": [
         {
-          "q": "Het MES exporteert om 23:00, het platform laadt om 01:00 en Power BI vernieuwt om 05:00. Welke bewering over het rapport klopt tijdens een overleg om 10:00?",
-          "why": "De data stoppen bij de export. Latere stappen kopiëren en vernieuwen ze maar voegen geen nieuwere data toe, dus het rapport is zo oud als de export van 23:00.",
+          "q": "Om 23:00 stuurt het productiesysteem zijn gegevens naar een database. Om 01:00 worden ze verwerkt, om 05:00 haalt het rapport ze op. Hoe oud zijn de nieuwste gegevens tijdens een overleg om 10:00?",
           "options": [
-            "De nieuwste data komen van de vernieuwing van 05:00, 5 uur oud",
-            "De nieuwste data komen van de export van 23:00, 11 uur oud",
-            "De nieuwste data komen van de lading van 01:00, 9 uur oud",
-            "De data zijn live, want de vernieuwing liep vanochtend"
+            "5 uur, want om 05:00 is het rapport vernieuwd",
+            "11 uur, want om 23:00 zijn ze verstuurd",
+            "9 uur, want om 01:00 zijn ze verwerkt",
+            "Bijna live, want het rapport is vanochtend vernieuwd"
           ],
-          "answer": "De nieuwste data komen van de export van 23:00, 11 uur oud"
+          "answer": "11 uur, want om 23:00 zijn ze verstuurd",
+          "why": "Wat er na 23:00 gebeurde, is nooit verstuurd. De stappen daarna kopiëren alleen wat er al was. Dat het rapport vanochtend is vernieuwd, maakt de cijfers dus niet verser. Wil je de nachtdienst zien, dan moet het versturen later of vaker."
         },
         {
           hint: 'Let op de volgorde van de letters. Wat is er bij elk van de twee al met de data gebeurd op het moment van opslaan?',
@@ -2252,14 +2252,14 @@ export default {
           "why": "In een data lake zet je elk soort bestand neer zonder het eerst om te vormen; dat doe je pas als je het gebruikt. Voor een datawarehouse moet je vooraf weten welke tabellen je wilt, en een beeld past niet in een tabel. Nadeel: zonder afspraken wordt een data lake een rommelzolder."
         },
         {
-          "q": "Wat vertelt data lineage je?",
+          "q": "In een rapport staat een getal dat je niet vertrouwt. Je dataplatform houdt “data lineage” bij. Wat kun je daarin opzoeken?",
           "options": [
-            "Waar een getal vandaan komt en wat ermee gedaan is",
-            "Wie welk rapport in Power BI mag zien",
-            "Hoe lang het dataplatform over een vernieuwing doet",
-            "Hoeveel rijen de tabellen in het datawarehouse bevatten"
+            "Waar het vandaan komt en hoe het berekend is",
+            "Wie welk rapport mag bekijken",
+            "Hoelang een vernieuwing van het platform duurt",
+            "Hoeveel rijen er in de tabellen staan"
           ],
-          "answer": "Waar een getal vandaan komt en wat ermee gedaan is",
+          "answer": "Waar het vandaan komt en hoe het berekend is",
           "why": "Staat er een vreemd getal in een rapport, dan wil je terug naar het begin. Lineage laat elke stap zien: uit welke machine het kwam, welk systeem het opschoonde en welke formule eroverheen ging. Zo vind je de stap waar het misging, zonder overal te moeten zoeken."
         },
         {
@@ -2340,15 +2340,15 @@ export default {
       "title": "Data-eigenaarschap en datacontracten",
       "pre": [
         {
-          "q": "Na een MES-update was een veld hernoemd en toonde het OEE-rapport drie dagen lang nul. Niemand voelde zich verantwoordelijk. Wat ontbrak er?",
+          "q": "Bij een update van het productiesysteem kreeg een veld een andere naam. Het rapport dat dat veld las, stond daardoor drie dagen op nul. Niemand voelde zich verantwoordelijk. Wat ontbrak er?",
           "options": [
-            "Een afspraak over de koppeling en de eigenaar",
-            "Een snellere vernieuwing van het OEE-rapport",
-            "Een tweede MES dat voor het OEE-rapport als back-up meedraait",
-            "Meer filters en doorklikmogelijkheden in het OEE-rapport"
+            "Iemand die over de koppeling gaat en wijzigingen meldt",
+            "Een snellere vernieuwing van het rapport",
+            "Een tweede productiesysteem dat als reserve meedraait",
+            "Meer filters en doorklikmogelijkheden in het rapport"
           ],
-          "answer": "Een afspraak over de koppeling en de eigenaar",
-          "why": "Zonder eigenaar en afgesproken regels voor wijzigingen kan elke update de rapporten die ervan afhangen ongemerkt breken."
+          "answer": "Iemand die over de koppeling gaat en wijzigingen meldt",
+          "why": "Het rapport zocht een veld dat niet meer bestond. Degene die de update deed, wist niet dat iemand het gebruikte. Spreek daarom af wie de koppeling beheert en dat een wijziging vooraf wordt gemeld. Sneller vernieuwen had alleen vaker een nul laten zien."
         }
       ],
       "parts": [
@@ -2506,15 +2506,15 @@ export default {
           "why": "De afdeling die data maakt, kent ze het best en kan fouten het snelst herstellen. Dat idee kun je overal gebruiken. Het volledige model vraagt per afdeling mensen, afspraken en techniek: dat loont eerder bij een groot concern dan bij één fabriek."
         },
         {
-          "q": "Na een MES-update is er een stopcategorie bijgekomen, en het financiële rapport boekt die stops nu als geplande tijd. Productie en financiën wijzen naar elkaar. Wie beslist wat de categorie betekent?",
+          "q": "In het productiesysteem is een nieuwe soort stop toegevoegd. Financiën telt die als geplande tijd, productie als verlies. Wie hoort te beslissen wat de nieuwe soort betekent?",
           "options": [
-            "IT, want die draait de servers en de database achter het MES",
-            "De MES-leverancier, want die voegde de nieuwe categorie toe in zijn update",
-            "De data-eigenaar voor stilstand, in productie, met de steward",
-            "De afdeling financiën, want die ziet het geld"
+            "IT, die de servers en de database beheert",
+            "De leverancier, die de nieuwe soort heeft toegevoegd",
+            "De manager in productie die over de stopgegevens gaat",
+            "De afdeling financiën, die ziet wat het kost"
           ],
-          "answer": "De data-eigenaar voor stilstand, in productie, met de steward",
-          "why": "Het bedrijf beslist wat een data-item betekent en IT draait de systemen. Een genoemde eigenaar, met wijzigingen vooraf aangekondigd, houdt de twee rapporten bij elkaar."
+          "answer": "De manager in productie die over de stopgegevens gaat",
+          "why": "Productie gebruikt het gegeven elke dag en weet wat er op de lijn gebeurt. Daarom is iemand daar eigenaar van de stopgegevens. Die beslist, na overleg met financiën, en daarna rekent iedereen hetzelfde. IT houdt het systeem in de lucht, maar gaat niet over de betekenis."
         }
       ],
       "practice": [
@@ -2955,7 +2955,7 @@ export default {
           "why": "Het model leerde bijvoorbeeld dat foute producten altijd op een donkere foto stonden. Op nieuwe foto’s klopt zo’n toeval niet. Dit heet overfitting. Een te eenvoudig model zou ook op de oude foto’s slecht scoren. Kijk daarom vooral naar de score op data die het model nooit zag."
         },
         {
-          "q": "Welke toepassing in de fabriek is onder de AI-verordening het waarschijnlijkst hoog risico?",
+          "q": "De Europese AI-verordening stelt strenge eisen aan AI die grote gevolgen kan hebben voor mensen (“hoog risico”). Welke toepassing in een fabriek valt daar het waarschijnlijkst onder?",
           "options": [
             "Afkeur voorspellen uit machine-instellingen",
             "AI die operators rangschikt op hun prestaties",
@@ -2963,7 +2963,7 @@ export default {
             "Het energieverbruik van de fabriek voor volgende week voorspellen"
           ],
           "answer": "AI die operators rangschikt op hun prestaties",
-          "why": "AI die werknemers beoordeelt of volgt, staat op de lijst van hoog risico; proces- en machinetoepassingen meestal niet."
+          "why": "Een lage plaats op zo’n ranglijst kan iemand zijn bonus of baan kosten. Daarom staat AI die werknemers beoordeelt of volgt op de lijst van hoog risico. De andere drie gaan over machines en energie: een fout kost daar geld, maar raakt niet iemands loopbaan."
         },
         {
           "q": "Welke van deze dingen zijn machine learning in plaats van een vaste regel? Kies alle juiste.",
@@ -2985,7 +2985,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan zijn betekenis.",
+          "q": "Een computer moet op foto’s kapotte producten leren herkennen. Een datawetenschapper gebruikt daarbij deze vier termen. Wat betekent elke term?",
           "kind": "match",
           "pairs": [
             [
@@ -3167,15 +3167,15 @@ export default {
         },
         {
           hint: 'Denk aan een nachtwaker die nog nooit een inbraak heeft gezien. Hoe merkt hij toch dat er iets niet klopt?',
-          "q": "Waarom past anomaliedetectie bij fabrieken waar storingen zeldzaam zijn?",
+          "q": "Een model kan leren wanneer een machine zich anders gedraagt dan gewoonlijk. Dat heet anomaliedetectie. Waarom past dat goed bij een fabriek waar bijna nooit iets kapotgaat?",
           "options": [
-            "Het heeft een grote set oude storingen nodig om van te kunnen leren",
-            "Het leert hoe normaal eruitziet, in plaats van storingen",
-            "Het geeft de oorzaak van de storing erbij, zodat de monteur weet wat er moet gebeuren",
-            "Het werkt pas als de machine een digitale tweeling heeft"
+            "Het leert van een grote verzameling oude storingen",
+            "Het leert van de vele uren waarin alles goed ging",
+            "Het geeft de oorzaak van de storing erbij",
+            "Het werkt pas met een digitale kopie van de machine"
           ],
-          "answer": "Het leert hoe normaal eruitziet, in plaats van storingen",
-          "why": "Normale data zijn er volop; storingsdata niet. Anomaliedetectie heeft alleen de eerste nodig."
+          "answer": "Het leert van de vele uren waarin alles goed ging",
+          "why": "Een model dat storingen moet herkennen, heeft veel storingen nodig om van te leren. Die zijn er hier niet. Gewone draaiuren zijn er wel volop. Het model leert daarvan en waarschuwt als iets afwijkt. Nadeel: het zegt niet wat er kapotgaat, dus een monteur moet nog gaan kijken."
         },
         {
           "q": "Een model markeert een lagerschade drie dagen vooraf. Het reservelager is twee weken onderweg. Wat zegt dat?",
@@ -3217,20 +3217,20 @@ export default {
           "why": "De tijd tot uitval voorspellen is een gesuperviseerde taak die storingen met hun aanloop nodig heeft. Vroeg repareren haalt precies die voorbeelden weg, daarom helpen series van gelijke installaties."
         },
         {
-          "q": "Een fabriek zet trillingssensoren en een anomalie-alert op twaalf reductoren, maar niemand bepaalt wie een alert checkt of hoe snel. Wat is het waarschijnlijke resultaat?",
+          "q": "Een fabriek hangt trillingssensoren aan twaalf tandwielkasten. Trilt er een anders dan gewoonlijk, dan gaat er een bericht uit. Niemand heeft afgesproken wie dat bericht bekijkt. Wat gebeurt er het waarschijnlijkst?",
           "options": [
-            "De reductoren hebben minder reparaties nodig omdat ze worden gemeten",
-            "Alerts komen binnen en niemand handelt er op tijd op",
-            "Het model leert zelf wie een alert moet checken",
-            "De sensoren vervangen de rondes van de monteurs"
+            "De kasten gaan langer mee, omdat ze worden gemeten",
+            "De berichten komen binnen, maar er wordt te laat iets gedaan",
+            "Het systeem leert vanzelf wie het bericht moet krijgen",
+            "De sensoren nemen de rondes van de monteurs over"
           ],
-          "answer": "Alerts komen binnen en niemand handelt er op tijd op",
-          "why": "Een waarschuwing loont alleen als iemand checkt en genoeg tijd heeft om de reparatie te plannen. Sensoren alleen veranderen niets, daarom komt het plan om te handelen eerst."
+          "answer": "De berichten komen binnen, maar er wordt te laat iets gedaan",
+          "why": "Iedereen denkt dat een ander kijkt. De kast gaat dan alsnog kapot, met het bericht ongelezen in een mailbox. Een sensor repareert niets: iemand moet gaan kijken, een onderdeel bestellen en de reparatie plannen. Spreek dat af voordat je sensoren ophangt."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elke onderhoudsstrategie aan het moment waarop hij ingrijpt.",
+          "q": "Je kunt een machine op vier manieren onderhouden. Het verschil zit in het moment waarop je ingrijpt. Wanneer is dat bij elke manier?",
           "kind": "match",
           "pairs": [
             [
@@ -3691,15 +3691,15 @@ export default {
         },
         {
           hint: 'Virtueel betekent: nog zonder het echte ding. Wat moet er bij inbedrijfstelling getest worden?',
-          "q": "Een lijnbouwer past virtuele inbedrijfstelling toe voor de nieuwe lijn. Wat doet het team dan voordat de machines er staan?",
+          "q": "Een nieuwe lijn wordt nog gebouwd, maar het besturingsprogramma is al klaar. De bouwer gebruikt virtuele inbedrijfstelling. Wat doet hij dan?",
           "options": [
-            "De oplevering aan de klant op afstand laten aftekenen, via video",
-            "Het energieverbruik van de nieuwe lijn simuleren",
-            "Operators trainen met een VR-bril op de nieuwe machines",
-            "De PLC-code testen op een gesimuleerde machine"
+            "De klant via video laten tekenen voor de oplevering",
+            "Vooraf uitrekenen hoeveel stroom de lijn gaat gebruiken",
+            "Operators met een VR-bril laten oefenen op hun nieuwe werkplek",
+            "Het programma uitproberen op een nagebootste lijn"
           ],
-          "answer": "De PLC-code testen op een gesimuleerde machine",
-          "why": "Je vindt logicafouten voordat de echte machine klaar is, en de opstart op locatie gaat sneller."
+          "answer": "Het programma uitproberen op een nagebootste lijn",
+          "why": "Het programma stuurt eerst een lijn aan die alleen in de computer bestaat. Vergeet het bijvoorbeeld een klep te sluiten, dan merk je dat op het scherm en niet met een botsing in de hal. De opstart in de fabriek gaat daardoor sneller, maar testen op de echte lijn blijft nodig."
         },
         {
           "q": "Je laat een simulatie van een lijn draaien; elke herhaling heet een replicatie. Welke beweringen over herhalen en het melden van het resultaat kloppen? Kies alle juiste antwoorden.",
@@ -3719,37 +3719,37 @@ export default {
           "why": "Elke run is één mogelijke uitkomst, dus je hebt veel replicaties nodig en meld je het bereik. Een directie die één getal hoort ziet het als een belofte, niet als een schatting."
         },
         {
-          "q": "Een klant wil een 3D-model van de hele fabriek, live bijgewerkt, maar niemand kan een beslissing noemen die het zou veranderen. Wat zeg je?",
+          "q": "Een klant wil een 3D-model van zijn fabriek dat live meebeweegt. Je vraagt wat hij ermee gaat beslissen. Dat weet niemand. Wat raad je aan?",
           "options": [
-            "Bouw het meteen, want een live model verdient zich vanzelf terug",
-            "Noem de beslissing die het verandert; zonder is het speelgoed",
-            "Bouw eerst de 3D-animatie en zoek later beslissingen",
-            "Wacht tot de sensoren voor een live feed beschikbaar zijn"
+            "Meteen bouwen, want een live model verdient zich terug",
+            "Eerst bepalen welke keuze ermee beter wordt",
+            "Eerst het 3D-beeld maken en dan verder kijken",
+            "Wachten tot er in de fabriek genoeg sensoren hangen"
           ],
-          "answer": "Noem de beslissing die het verandert; zonder is het speelgoed",
-          "why": "Een model dat geen beslissing verandert kost tijd en geeft niets terug. Een live twin kost bovendien maanden en onderhoud, dus de beslissing komt eerst."
+          "answer": "Eerst bepalen welke keuze ermee beter wordt",
+          "why": "Zo’n model kost maanden werk en daarna onderhoud. Weet je dat het bijvoorbeeld moet helpen kiezen waar een extra machine komt, dan bouw je alleen dat stuk, en vaak is iets eenvoudigers genoeg. Zonder beslissing kijkt iedereen er één keer naar en dan niet meer."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elke soort digital twin aan wat het is.",
+          "q": "Een digital twin is een kopie van een machine of fabriek in de computer. Leveranciers gebruiken die naam voor vier heel verschillende dingen. Wat krijg je bij elk?",
           "kind": "match",
           "pairs": [
             [
               "3D CAD-model",
-              "Het technische ontwerp op het scherm"
+              "Een tekening die laat zien hoe iets eruitziet"
             ],
             [
               "Virtuele inbedrijfstelling",
-              "PLC-code testen op een gesimuleerde machine voor de echte bestaat"
+              "Een nagebootste machine om de besturing vooraf op te testen"
             ],
             [
               "Discrete-event-simulatie",
-              "Een model van materiaalstroom met storingen en buffers"
+              "Een nagespeelde productie met storingen en voorraden"
             ],
             [
               "Live twin",
-              "Een model gevoed met realtime data uit de fabriek"
+              "Een model dat steeds nieuwe meetwaarden uit de fabriek krijgt"
             ]
           ],
           "why": "Leveranciers noemen al deze dingen “digital twin”. Vraag daarom wat het doet. Een CAD-model laat alleen zien hoe iets eruitziet. Met een gesimuleerde machine vind je fouten in de besturing. Een simulatie van de stroom voorspelt de output. Alleen een live twin weet hoe het er op dit moment voor staat."
