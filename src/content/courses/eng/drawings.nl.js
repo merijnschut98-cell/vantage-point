@@ -1348,7 +1348,7 @@ export default {
           id: 'measure',
           title: 'Het kader meten',
           teach: [
-            'Het kader meten. Een CMM moet uitlijnen in de volgorde van de referenties. Een functioneel kaliber (functional gauge), een vast blok met pennen, checkt positie op MMC in één keer: zijn pen is de virtuele maat (virtual condition), de kleinste gatmaat min de positietolerantie.\n\nEn een beslisregel (decision rule): volgens ISO 14253-1 bewijst een leverancier conformiteit alleen met een meting binnen de spec, versmald met de meetonzekerheid, de veiligheidsband (guard band).',
+            'Het kader meten. Een CMM moet uitlijnen in de volgorde van de referenties. Een functioneel kaliber (functional gauge), een vast blok met pennen, checkt positie op MMC in één keer: zijn pen is de virtuele maat (virtual condition), de kleinste gatmaat min de positietolerantie.\n\nEn een beslisregel (decision rule): volgens ISO 14253-1 bewijst een leverancier conformiteit alleen met een meting binnen de spec, versmald met de meetonzekerheid, de veiligheidsband (guard band). Sinds 2017 is ruim 80% van die onzekerheid meestal genoeg.',
           ],
           why: [
             'Een kaliber bootst het slechtst toegestane geval na: zijn pen heeft de virtuele maat. Past het deel erop, dan is het goed. Elke meting heeft onzekerheid, en een beslisregel zegt wat je doet met een uitkomst vlak bij de grens.',
@@ -1401,7 +1401,7 @@ export default {
             'Als het meetmiddel op tijd gekalibreerd is',
           ],
           answer: 'Als hij tussen 49,96 en 50,04 mm uitkomt',
-          why: 'Meet je 50,05, dan kan de as in werkelijkheid 50,06 zijn: te dik. Meet je 50,04, dan is hij ook met de grootste meetfout nog goed. Wie iets wil bewijzen, blijft dus aan beide kanten 0,01 binnen de grens. Dat staat in ISO 14253-1.',
+          why: 'Meet je 50,05, dan kan de as in werkelijkheid 50,06 zijn: te dik. Meet je 50,04, dan is hij ook met de grootste meetfout nog goed. Wie iets wil bewijzen, blijft dus aan beide kanten 0,01 binnen de grens. De norm ISO 14253-1 geeft er regels voor.',
         },
         {
           q: 'Op een tekening staat “ISO 2768-mK” voor alles zonder eigen tolerantie. De m gaat over maten, de K over vorm, zoals hoe vlak iets is. Waarom is die K tegenwoordig een probleem?',
@@ -1477,7 +1477,7 @@ export default {
         { term: 'Enveloppe-eis', def: 'Ⓔ in ISO, standaard Rule #1 in ASME: op de maximum-materiaalmaat moet de vorm perfect zijn.' },
         { term: 'Functioneel kaliber', def: 'Een meetmal met pennen op de exacte plekken: past het deel erop, dan is de positie goed.' },
         { term: 'Virtuele maat', def: 'De worst-case grens van een kenmerk op MMC: bij een gat de kleinste maat min de positietolerantie.' },
-        { term: 'Beslisregel', def: 'De afgesproken regel wanneer een meting conformiteit bewijst, zoals bij ISO 14253-1 de spec versmald met de meetonzekerheid.' },
+        { term: 'Beslisregel', def: 'De afgesproken regel wanneer een meting conformiteit bewijst, zoals bij ISO 14253-1 de spec, versmald met een strook voor de meetonzekerheid.' },
       ],
     },
     // Onderwerp: P&ID’s, schema’s en het besturingssysteem

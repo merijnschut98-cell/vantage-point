@@ -1347,7 +1347,7 @@ export default {
           id: 'measure',
           title: 'Measuring the frame',
           teach: [
-            'Measuring the frame. A CMM must align in datum order. A functional gauge, a fixed block with pins, checks position at MMC in one go: its pin is the virtual condition, the smallest hole size minus the position tolerance.\n\nAnd a decision rule: under ISO 14253-1, a supplier proves conformity only with a reading inside the spec narrowed by the measurement uncertainty, the guard band.',
+            'Measuring the frame. A CMM must align in datum order. A functional gauge, a fixed block with pins, checks position at MMC in one go: its pin is the virtual condition, the smallest hole size minus the position tolerance.\n\nAnd a decision rule: under ISO 14253-1, a supplier proves conformity only with a reading inside the spec narrowed by the measurement uncertainty, the guard band. Since 2017, just over 80% of that uncertainty is usually enough.',
           ],
           why: [
             'A gauge imitates the worst allowed case: its pin has the virtual size. If the part fits, it is good. Every measurement has uncertainty, and a decision rule says what you do with a result close to the limit.',
@@ -1400,7 +1400,7 @@ export default {
             'If the measuring tool was calibrated on time',
           ],
           answer: 'If it comes out between 49.96 and 50.04 mm',
-          why: 'If you measure 50.05, the shaft may really be 50.06: too thick. If you measure 50.04, it is still good even with the largest measuring error. So whoever wants to prove something stays 0.01 inside the limit on both sides. That is in ISO 14253-1.',
+          why: 'If you measure 50.05, the shaft may really be 50.06: too thick. If you measure 50.04, it is still good even with the largest measuring error. So whoever wants to prove something stays 0.01 inside the limit on both sides. The standard ISO 14253-1 gives rules for it.',
         },
         {
           q: 'A drawing says “ISO 2768-mK” for everything without its own tolerance. The m is about sizes, the K about form, such as how flat something is. Why is that K a problem nowadays?',
@@ -1476,7 +1476,7 @@ export default {
         { term: 'Envelope requirement', def: 'Ⓔ in ISO, the default Rule #1 in ASME: at maximum material size the form must be perfect.' },
         { term: 'Functional gauge', def: 'A gauge with pins at the exact places: if the part fits on it, the position is good.' },
         { term: 'Virtual condition', def: 'The worst-case boundary of a feature at MMC: for a hole, smallest size minus position tolerance.' },
-        { term: 'Decision rule', def: 'The agreed rule for when a reading proves conformity, such as ISO 14253-1’s spec narrowed by the uncertainty.' },
+        { term: 'Decision rule', def: 'The agreed rule for when a reading proves conformity, such as ISO 14253-1’s spec, narrowed by a strip for the uncertainty.' },
       ],
     },
     // Topic: P&IDs, schematics and the control system
