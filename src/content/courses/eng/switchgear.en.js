@@ -2269,7 +2269,7 @@ export default {
             'Close the earthing switch',
             'In the trench, drive a pin through the cable from a distance (spiking), then fit the earthing set',
           ],
-          why: 'First isolate and lock, then measure with an indicator that is checked before and after, and only then earth. In the trench the crew first finds the right cable. Spiking proves that it is dead; if it goes wrong, nobody is standing next to it. Then comes the earthing set: portable clamps and leads to earth.',
+          why: 'First isolate and lock, then measure with an indicator that is checked before and after, and only then earth. In the trench the crew first finds the right cable. If the spike hits all the cores, it proves that the cable is dead; if it goes wrong, nobody is standing next to it. Then comes the earthing set: portable clamps and leads to earth.',
         },
       ],
       situation: {

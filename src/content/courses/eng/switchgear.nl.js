@@ -2275,7 +2275,7 @@ export default {
             'De aardingsschakelaar sluiten',
             'In de sleuf van afstand een pen door de kabel schieten (aanschieten) en dan het aardgarnituur plaatsen',
           ],
-          why: 'Eerst scheiden en vergrendelen, dan meten met een aanwijzer die vooraf en achteraf is gecontroleerd, pas dan aarden. In de sleuf zoekt de ploeg eerst de juiste kabel op. Het aanschieten bewijst dat die dood is; gaat het mis, dan staat er niemand bij. Daarna komt het aardgarnituur: draagbare klemmen en kabels naar aarde.',
+          why: 'Eerst scheiden en vergrendelen, dan meten met een aanwijzer die vooraf en achteraf is gecontroleerd, pas dan aarden. In de sleuf zoekt de ploeg eerst de juiste kabel op. Raakt de pen alle aders, dan is bewezen dat die dood is; gaat het mis, dan staat er niemand bij. Daarna komt het aardgarnituur: draagbare klemmen en kabels naar aarde.',
         },
       ],
       situation: {

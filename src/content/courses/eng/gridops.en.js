@@ -22,7 +22,7 @@ export default {
             'A connection starts with a request to the regional grid operator, such as Liander, Stedin or Enexis. The first split is size. Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street (low voltage, 400/230 V).\n\nAnyone asking for more is a large consumer: an own cable from the secondary substation or an MV connection (medium voltage, 10 or 20 kV).',
           ],
           why: [
-            'LV cables in the street share their limited capacity between many connections. A large customer would swallow the room of the neighbours, so it gets its own cable from the substation or a connection on MV.',
+            'LV cables in the street share their limited capacity between many connections. A large customer would swallow the room of the neighbours, so it gets its own cable from the secondary substation or a connection on MV.',
           ],
           simpler: [
             'Think of a block of flats with a shared lift. Ordinary residents with their shopping fit in easily. A company that wants to move heavy machines gets its own goods lift, otherwise it keeps the lift busy for everyone. The street cable and a large customer work the same way.',
