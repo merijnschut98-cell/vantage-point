@@ -631,15 +631,15 @@ export default {
           why: 'Je ruilt: hij geeft tijd en jij geeft iets terug, zoals hulp, informatie of minder werk later. Dat heet je valuta. Zo levert het hem ook iets op. De steun van je sponsor is beter als jullie er samen niet uitkomen, want die voelt al snel als dwang.',
         },
         {
-          q: 'Je wilt een verandering doorvoeren en hebt niet genoeg tijd voor iedereen. Wie probeer je meestal als eerste te winnen?',
+          q: 'Een ziekenhuis gaat operaties anders inplannen. Jij moet mensen meekrijgen, en hebt vandaag tijd voor één gesprek. Met wie praat je?',
           options: [
-            'De hoogste in rang in de kamer, omdat de rest van het team zijn voorbeeld volgt',
-            'De luidste criticus, omdat de rest meegaat als hij draait',
-            'Degene met veel invloed die nog neutraal is en naar wie anderen luisteren',
-            'De mensen die al voor zijn, omdat dat de snelste winst is',
+            'De directeur, die de meeste invloed heeft en het plan bedacht',
+            'De chirurg, die in het overleg fel tegen het plan was',
+            'De verpleegkundige die twijfelt, en naar wie collega’s luisteren',
+            'De nieuwe planner, die het plan meteen goed vond',
           ],
-          answer: 'Degene met veel invloed die nog neutraal is en naar wie anderen luisteren',
-          why: 'Hij heeft nog geen kant gekozen, dus een goed gesprek kan hem winnen. Daarna volgen de mensen die naar hem luisteren. Wie al voor is, heb je al, en de luidste criticus draait meestal niet als eerste.',
+          answer: 'De verpleegkundige die twijfelt, en naar wie collega’s luisteren',
+          why: 'Zij heeft nog geen kant gekozen, dus een goed gesprek kan haar winnen. Daarna gaan haar collega’s makkelijker mee. De directeur en de planner heb je al. De chirurg heeft ook invloed, maar wie zo fel tegen is, draait meestal niet als eerste.',
         },
         {
           q: 'Waarom praat je vóór een groepsoverleg één-op-één met de belangrijkste mensen?',
@@ -1430,26 +1430,26 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Kim Scott deelt feedback in vier vakken in, naar of je om iemand geeft en of je hem durft uit te dagen. Koppel elk vak aan wat erin ontbreekt.',
+          q: 'De presentatie van een collega duurde veel te lang. Vier mensen reageren. Kim Scott let op twee dingen: geef je om de ander, en durf je eerlijk te zijn? Welke reactie hoort bij elke naam?',
           pairs: [
             [
               'Botte agressie',
-              'Persoonlijke betrokkenheid',
+              'Zegt waar iedereen bij is dat het saai was en loopt weg',
             ],
             [
               'Ruïneuze empathie',
-              'Direct uitdagen',
+              'Vindt hem zielig en zegt daarom alleen dat het goed ging',
             ],
             [
               'Manipulatieve onoprechtheid',
-              'Betrokkenheid én uitdagen',
+              'Prijst hem om zelf aardig te lijken en lacht er later om met anderen',
             ],
             [
               'Radical Candor',
-              'Niets: allebei zijn er',
+              'Zegt hem apart dat het te lang was en helpt met inkorten',
             ],
           ],
-          why: 'Botte agressie daagt uit zonder betrokkenheid, ruïneuze empathie is betrokken zonder uit te dagen, en manipulatieve onoprechtheid heeft geen van beide.',
+          why: 'Wie het bot zegt en wegloopt, is eerlijk maar geeft niet om hem. Wie hem spaart, geeft om hem maar is niet eerlijk: zo houdt hij de volgende keer weer een te lang verhaal. Wie prijst en later lacht, doet geen van beide. Alleen wie het hem apart zegt en helpt, doet het allebei.',
         },
         {
           q: 'Radical Candor van Kim Scott betekent: eerlijk zeggen wat er fout ging, terwijl de ander merkt dat je om hem geeft. Je hebt een collega zo feedback gegeven. Hoe weet je of het gelukt is?',
@@ -2930,15 +2930,15 @@ export default {
           why: 'Onderzoekers keken of mensen beter werken als de stijl past zoals het model zegt. Dat zagen ze nauwelijks. Alleen nieuwe mensen hadden duidelijk iets aan meer uitleg. Gebruik het model dus om over na te denken, niet als vaste regel.',
         },
         {
-          q: 'Een coachgesprek kun je opbouwen in vier stappen: GROW. Een collega weet nu wat hij wil bereiken en hoe het ervoor staat. Wat bespreken jullie voordat hij kiest wat hij gaat doen?',
+          q: 'Je coacht een collega met de vier stappen van GROW. Hij wil over een maand zijn eigen overleg leiden. Nu neemt zijn baas het elke week over, altijd bij de planning. Welke vraag stel je als volgende?',
           options: [
-            'Options: wat hij allemaal zou kunnen doen',
-            'Goal: wat hij uiteindelijk wil bereiken',
-            'Reality: hoe de situatie er nu voor staat',
-            'Will: wat hij gaat doen en wanneer',
+            '“Wat zou je allemaal kunnen doen om dat te veranderen?”',
+            '“Wat wil je over een maand bereikt hebben?”',
+            '“Op welk moment neemt je baas het van je over?”',
+            '“Wat ga je in je overleg doen, en wanneer begin je?”',
           ],
-          answer: 'Options: wat hij allemaal zou kunnen doen',
-          why: 'Kies je meteen, dan neem je vaak het eerste wat je te binnen schiet. Zet eerst drie of vier mogelijkheden naast elkaar, ook gekke. Daarna kiest hij er één en spreekt hij af wanneer hij begint.',
+          answer: '“Wat zou je allemaal kunnen doen om dat te veranderen?”',
+          why: 'Zijn doel (Goal) en hoe het nu gaat (Reality) weet je al. Dan komen de mogelijkheden (Options): laat hem er drie of vier noemen. Vraag je meteen wat hij gaat doen (Will), dan kiest hij vaak het eerste wat hem te binnen schiet.',
         },
         {
           q: 'Een operator staat op het punt een machine te herstarten met de beschermkap open. Welke stijl gebruik je?',
@@ -3678,15 +3678,15 @@ export default {
       said: 'Wat je hoort in projecten: “Dinsdag knikte iedereen. Donderdag wist niemand meer dat we het hadden afgesproken.”',
       recall: [
         {
-          q: 'Patrick Lencioni tekent als een piramide wat een team nodig heeft om goed samen te werken. Wat ligt onderaan, waar de rest op bouwt?',
+          q: 'In een team mist iedereen afspraken, maar niemand zegt er iets van. Vraag je hoe het gaat, dan hoor je alleen “prima”. Lencioni tekent wat een team nodig heeft als een piramide. Waar begin je volgens hem?',
           options: [
-            'Aanspreken',
-            'Vertrouwen',
-            'Commitment',
-            'Resultaat',
+            'Teamleden laten zeggen wie zijn afspraak niet nakwam',
+            'Ieder laten vertellen waar hij hulp bij nodig heeft',
+            'Het team hardop ja laten zeggen tegen het plan',
+            'De resultaten van het team aan de muur hangen',
           ],
-          answer: 'Vertrouwen',
-          why: 'Vertrouw je elkaar niet, dan zeg je niet waar je het mee oneens bent. Dan stem je in met iets waar je niet achter staat, en spreek je elkaar er ook niet op aan. Het resultaat lijdt daar als laatste onder.',
+          answer: 'Ieder laten vertellen waar hij hulp bij nodig heeft',
+          why: 'Onderaan de piramide ligt vertrouwen, en “alles prima” laat zien dat het ontbreekt. Durf je te zeggen dat iets je niet lukt, dan durf je daarna ook te botsen, ja of nee te zeggen en elkaar aan te spreken. Begin je hogerop, dan knikt iedereen en verandert er niets.',
         },
         {
           q: 'Je team lijkt akkoord, maar er gebeurt weinig. Wat is een teken van ontbrekend commitment?',
@@ -4000,22 +4000,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Edmondson kijkt in een team naar twee dingen: durven mensen te zeggen wat ze denken, en wordt er veel van hen gevraagd? Koppel elk team aan de naam die erbij past.',
+          q: 'Edmondson kijkt in een team naar twee dingen: durven mensen te zeggen wat ze denken, en wordt er veel van hen gevraagd? In welke zone zit elk team?',
           pairs: [
             [
-              'Niemand durft iets te zeggen, en er wordt weinig gevraagd',
+              'Een magazijn zonder doelen: wie een idee heeft, houdt het voor zich',
               'Apathiezone',
             ],
             [
-              'Niemand durft iets te zeggen, en er wordt veel gevraagd',
+              'Een verkoopteam met een zwaar doel: wie achterloopt, zegt dat pas als het te laat is',
               'Angstzone',
             ],
             [
-              'Iedereen durft iets te zeggen, en er wordt veel gevraagd',
+              'Een keuken met strenge eisen: de jongste kok zegt dat een gerecht niet goed is',
               'Leerzone',
             ],
           ],
-          why: 'Vraag je veel van mensen die niet durven te praten, dan verbergen ze hun fouten uit angst. Vraag je ook weinig, dan doen ze het minimale. Pas als ze durven te praten en de lat hoog ligt, leren ze van wat misgaat.',
+          why: 'In het magazijn durft niemand iets te zeggen en wordt er weinig gevraagd. In het verkoopteam ligt de lat hoog, maar verbergen mensen hun problemen uit angst. In de keuken ligt de lat ook hoog, en zelfs de jongste durft te praten. Daar leert het team van wat misgaat.',
         },
         {
           kind: 'order',

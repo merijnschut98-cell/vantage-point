@@ -631,16 +631,15 @@ export default {
           why: 'You trade: they give time and you give something back, such as help, information or less work later. That is called your currency. That way they gain something too. Your sponsor’s backing is better when the two of you cannot work it out, because it soon feels like force.',
         },
         {
-          lintOk: 'Starting with the people already in favour is the usual mistake this question tests; the card calls them \'for\', not \'in favour\'.',
-          q: 'You want to push through a change and do not have time for everyone. Whom do you usually try to win first?',
+          q: 'A hospital is going to schedule operations differently. You have to win people over, and today you have time for one conversation. Whom do you talk to?',
           options: [
-            'The most senior person in the room, because the rest of the team follows their lead',
-            'The loudest critic, because the rest will follow once they turn',
-            'The person with high influence who is still neutral and whom others listen to',
-            'The people who are already in favour, because that is the quickest win',
+            'The director, who has the most influence and made the plan',
+            'The surgeon, who was fiercely against the plan in the meeting',
+            'The nurse who has doubts, and whom colleagues listen to',
+            'The new planner, who liked the plan straight away',
           ],
-          answer: 'The person with high influence who is still neutral and whom others listen to',
-          why: 'He has not picked a side yet, so a good conversation can win him over. Then the people who listen to him follow. Those already in favour you have, and the loudest critic is usually not the first to turn.',
+          answer: 'The nurse who has doubts, and whom colleagues listen to',
+          why: 'She has not picked a side yet, so a good conversation can win her over. Then her colleagues come along more easily. The director and the planner you already have. The surgeon has influence too, but someone that fiercely against is usually not the first to turn.',
         },
         {
           q: 'Why do you talk to key people one-on-one before a group meeting?',
@@ -1430,26 +1429,26 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Kim Scott sorts feedback into four boxes, by whether you care about someone and whether you dare to challenge them. Match each box to what it lacks.',
+          q: 'A colleague’s presentation went on far too long. Four people react. Kim Scott looks at two things: do you care about the other person, and do you dare to be honest? Which reaction goes with each name?',
           pairs: [
             [
               'Obnoxious aggression',
-              'Caring personally',
+              'Says in front of everyone that it was boring and walks off',
             ],
             [
               'Ruinous empathy',
-              'Challenging directly',
+              'Feels sorry for him and so only says that it went well',
             ],
             [
               'Manipulative insincerity',
-              'Both caring and challenging',
+              'Praises him to seem nice and laughs about it later with others',
             ],
             [
               'Radical Candor',
-              'Nothing: both are there',
+              'Tells him in private that it was too long and helps to shorten it',
             ],
           ],
-          why: 'Obnoxious aggression challenges without caring, ruinous empathy cares without challenging, and manipulative insincerity has neither.',
+          why: 'Whoever says it bluntly and walks off is honest but does not care about him. Whoever spares him cares but is not honest: next time he will go on too long again. Whoever praises and laughs later does neither. Only the person who tells him in private and helps does both.',
         },
         {
           q: 'Kim Scott’s Radical Candor means: saying honestly what went wrong, while the other person notices that you care about them. You gave feedback in this way. How do you know whether it worked?',
@@ -2930,15 +2929,15 @@ export default {
           why: 'Researchers checked whether people work better when the style fits the way the model says. They hardly saw that. New people did clearly benefit from more explanation. So use the model to think with, not as a fixed rule.',
         },
         {
-          q: 'You can build a coaching conversation in four steps: GROW. A colleague now knows what they want to achieve and how things stand. What do you discuss before they choose what to do?',
+          q: 'You coach a colleague with the four steps of GROW. In a month he wants to lead his own meeting. Now his boss takes it over every week, always at the planning. Which question do you ask next?',
           options: [
-            'Options: the different things they could do',
-            'Goal: what they want to achieve in the end',
-            'Reality: what the situation is right now',
-            'Will: what they are going to do and when',
+            '“What are all the things you could do to change that?”',
+            '“What do you want to have achieved in a month?”',
+            '“At what moment does your boss take over from you?”',
+            '“What are you going to do in your meeting, and when do you start?”',
           ],
-          answer: 'Options: the different things they could do',
-          why: 'If you choose at once, you often take the first thing that comes to mind. First put three or four possibilities side by side, crazy ones too. Then they choose one and agree when to start.',
+          answer: '“What are all the things you could do to change that?”',
+          why: 'You already know his goal (Goal) and how things stand (Reality). Then come the possibilities (Options): let him name three or four. If you ask at once what he is going to do (Will), he often picks the first thing that comes to mind.',
         },
         {
           q: 'An operator is about to restart a machine with the guard open. Which style do you use?',
@@ -3679,15 +3678,15 @@ export default {
       said: 'What you hear in projects: “Everyone nodded on Tuesday. By Thursday, nobody remembered agreeing.”',
       recall: [
         {
-          q: 'Patrick Lencioni draws what a team needs to work well together as a pyramid. What lies at the bottom, for the rest to build on?',
+          q: 'In a team everyone misses agreements, but nobody says anything about it. Ask how things are and you only hear “fine”. Lencioni draws what a team needs as a pyramid. Where do you start, according to him?',
           options: [
-            'Accountability',
-            'Trust',
-            'Commitment',
-            'Results',
+            'Have team members say who did not keep an agreement',
+            'Have everyone tell what they need help with',
+            'Have the team say yes to the plan out loud',
+            'Put the team’s results up on the wall',
           ],
-          answer: 'Trust',
-          why: 'If you do not trust each other, you do not say what you disagree with. Then you agree to something you do not stand behind, and do not hold each other to it either. In the end the results suffer.',
+          answer: 'Have everyone tell what they need help with',
+          why: 'At the bottom of the pyramid lies trust, and “all fine” shows that it is missing. Once you dare to say that something is not working out for you, you also dare to clash, to say yes or no, and to hold each other to account. Start higher up and everyone nods, but nothing changes.',
         },
         {
           lintOk: 'A believable warning sign that says nothing about commitment; the card names actions without owners and reopened decisions.',
@@ -4003,22 +4002,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Edmondson looks at two things in a team: do people dare to say what they think, and is a lot asked of them? Match each team to the name that fits.',
+          q: 'Edmondson looks at two things in a team: do people dare to say what they think, and is a lot asked of them? Which zone is each team in?',
           pairs: [
             [
-              'Nobody dares to say anything, and little is asked',
+              'A warehouse without targets: anyone with an idea keeps it to themselves',
               'Apathy zone',
             ],
             [
-              'Nobody dares to say anything, and a lot is asked',
+              'A sales team with a tough target: whoever is behind says so only when it is too late',
               'Anxiety zone',
             ],
             [
-              'Everyone dares to say something, and a lot is asked',
+              'A kitchen with strict standards: the youngest cook says a dish is not right',
               'Learning zone',
             ],
           ],
-          why: 'If you ask a lot of people who do not dare to talk, they hide their mistakes out of fear. If you also ask little, they do the minimum. Once they dare to talk and the bar is high, they learn from what goes wrong.',
+          why: 'In the warehouse nobody dares to say anything and little is asked. In the sales team the bar is high, but people hide their problems out of fear. In the kitchen the bar is high too, and even the youngest dares to talk. There the team learns from what goes wrong.',
         },
         {
           kind: 'order',
