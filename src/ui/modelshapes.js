@@ -69,7 +69,7 @@ function loop(m, L) {
   return [out, 300];
 }
 
-// Two by two. cells: [top left, top right, bottom left, bottom right]; on: the cell that stands out.
+// Two by two. mark: a plate on the middle of the top edge. cells: [top left, top right, bottom left, bottom right]; on: the cell that stands out.
 function quad(m, L) {
   const [x0, y0, w, h] = [2, 30, 146, 150];
   const out = [...text(x0, 16, `${L(m.y)} ↑`, { width: 280, anchor: 'start', cls: 'mc-m', from: 'top' })];
@@ -77,7 +77,7 @@ function quad(m, L) {
     const x = x0 + (i % 2) * (w + 4);
     const y = y0 + Math.floor(i / 2) * (h + 4);
     const on = i === m.on;
-    out.push(rect(x, y, w, h, on ? 'mc-cell-on' : 'mc-cell'), ...text(x + w / 2, y + h / 2, L(c), { width: w - 20, cls: on ? 'mc-b mc-on' : 'mc-b' }));
+    out.push(rect(x, y, w, h, on ? 'mc-cell-on' : 'mc-cell'), ...text(x + w / 2, y + h / 2 + (m.mark && i < 2 ? 26 : 0), L(c), { width: w - 20, cls: on ? 'mc-b mc-on' : 'mc-b' }));
   });
   if (m.mark) out.push(rect(96, y0 + 8, 108, 52, 'mc-node-on', 26), ...text(150, y0 + 34, L(m.mark), { width: 96, cls: 'mc-b mc-s mc-on', font: 13 }));
   out.push(...text(298, y0 + 2 * h + 26, `${L(m.x)} →`, { width: 280, anchor: 'end', cls: 'mc-m', from: 'top' }));
@@ -350,32 +350,56 @@ function rings(m, L) {
   return [out, 300];
 }
 
-// Boxes under each other in groups. A group may have a heading and be narrow; a box may have a second line.
-// water: a wave under the first group, so that it stands above the surface and the rest below it.
+// Boxes in groups, each group with a heading. split: the first two groups stand side by side, under a sign (a chair for the
+// role, a person); letters: the first letter of each box stands out, for a memory aid.
 function stack(m, L) {
   const out = [];
-  let y = 2;
-  m.groups.forEach((g, gi) => {
-    if (m.water && gi === 1) {
-      out.push(path(`M2 ${y + 8}q18 -8 37 0${'t37 0'.repeat(7)}`, 'mc-wave'));
-      y += 20;
-    }
-    if (g.head) { out.push(...text(2, y + 10, L(g.head), { width: 290, anchor: 'start', cls: 'mc-m' })); y += 24; }
-    const [x, w] = g.narrow ? [46, 208] : [2, 296];
+  const group = (g, x, w, top) => {
+    let y = top;
+    const c = x + w / 2;
+    if (g.icon === 'chair') out.push(path(`M${c - 13} ${y + 2}V${y + 50}M${c - 13} ${y + 28}H${c + 13}V${y + 50}`, 'mc-arc'));
+    if (g.icon === 'person') out.push(el('circle', { class: 'mc-stone', cx: c, cy: y + 13, r: 11 }), path(`M${c - 20} ${y + 50}a20 22 0 0 1 40 0z`, 'mc-stone'));
+    if (g.icon) y += 60;
+    if (g.head) { out.push(...text(g.icon ? c : x, y + 10, L(g.head), { width: w, anchor: g.icon ? 'middle' : 'start', cls: g.icon ? 'mc-b' : 'mc-m' })); y += 26; }
     for (const it of g.items) {
-      const h = it.note ? 52 : 32;
-      out.push(rect(x, y, w, h, g.on ? 'mc-cell-on' : 'mc-cell'));
-      const on = g.on ? ' mc-on' : '';
-      out.push(...text(150, y + (it.note ? 16 : h / 2), L(it.label), { width: w - 8, cls: `mc-b${on}` }));
-      if (it.note) out.push(...text(150, y + 36, L(it.note), { width: w - 8, cls: `mc-s${on}`, font: 13 }));
+      const h = m.letters ? 56 : 34;
+      out.push(rect(x, y, w, h, 'mc-cell'));
+      if (m.letters) out.push(rect(x, y, 36, h, 'mc-cell-on'), ...text(x + 18, y + h / 2, L(it)[0], { cls: 'mc-big mc-on' }), ...text(x + 43, y + h / 2, L(it), { width: w - 44, anchor: 'start', cls: 'mc-b' }));
+      else out.push(...text(c, y + h / 2, L(it), { width: w, cls: 'mc-b mc-s', font: 13 }));
       y += h + 4;
     }
-    y += 6;
-  });
-  return [out, y - 4];
+    return y + 6;
+  };
+  let y = 2;
+  if (m.split) y = Math.max(...m.groups.slice(0, 2).map((g, i) => group(g, 2 + i * 151, 145, 2)));
+  for (const g of m.groups.slice(m.split ? 2 : 0)) y = group(g, 2, 296, y);
+  return [out, y - 8];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, melon, rings, stack };
+// An iceberg: one name above the water, the others below it, each with a second line.
+function iceberg(m, L) {
+  const out = [poly([[138, 2], [194, 22], [244, 122], [56, 122], [92, 36]], 'mc-cell'), poly([[30, 144], [272, 144], [297, 214], [232, 326], [132, 350], [44, 284], [4, 204]], 'mc-cell-on')];
+  out.push(path(`M2 133q18 -8 37 0${'t37 0'.repeat(7)}`, 'mc-wave'));
+  const put = (t, y, w, on) => out.push(...text(150, y, L(t.label), { width: w, cls: `mc-b${on}` }), ...text(150, y + 25, L(t.note), { width: w, cls: `mc-s${on}`, font: 13 }));
+  put(m.above, 66, 140, '');
+  m.below.forEach((t, i) => put(t, 188 + i * 74, 210, ' mc-on'));
+  out.push(...text(2, 14, L(m.over), { width: 110, anchor: 'start', cls: 'mc-m' }), ...text(2, 342, L(m.under), { width: 110, anchor: 'start', cls: 'mc-m' }));
+  return [out, 354];
+}
+
+// Stairs of which only the first and the last tread are known. The numbers give the order of the four steps.
+function stairs(m, L) {
+  const no = (n, x, y) => [el('circle', { class: 'mc-node-on', cx: x, cy: y, r: 11 }), ...text(x, y, String(n), { cls: 'mc-b mc-on' })];
+  const out = [path('M2 326V268H92V230H134V192H176V154H208V116H298V326Z', 'mc-cell'), path('M2 268H92M208 116H298', 'mc-arc'), path('M92 268V230H134V192H176V154H208V116', 'mc-dash')];
+  for (const [x, y] of [[113, 212], [155, 174], [192, 136]]) out.push(...text(x, y, '?', { cls: 'mc-big' }));
+  out.push(line(252, 48, 252, 16, 'mc-arc'), arrow(252, 5, 0, -1, 'mc-head', 13), ...text(236, 22, L(m.goal), { width: 170, anchor: 'end', cls: 'mc-b' }), ...no(1, 274, 22));
+  out.push(...no(2, 14, 210), ...text(2, 238, L(m.now), { width: 84, anchor: 'start', cls: 'mc-b' }));
+  out.push(...no(3, 252, 65), ...text(252, 98, L(m.target), { width: 96, cls: 'mc-b' }));
+  out.push(...no(4, 184, 240), ...text(202, 240, L(m.way), { width: 96, anchor: 'start', cls: 'mc-b' }));
+  return [out, 330];
+}
+
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, melon, rings, stack, iceberg, stairs };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

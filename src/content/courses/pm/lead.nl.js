@@ -2326,7 +2326,6 @@ export default {
         {
           id: 'five',
           title: 'De vijf coachingsvragen',
-          model: { id: 'pm.lead.kata.five', after: 0 },
           teach: [
             'De vijf coachingsvragen, in elke coachingscyclus, vaak dagelijks, in zo’n 15 tot 20 minuten bij het bord van de leerling:\n\n1. Wat is de doeltoestand?\n2. Wat is de huidige toestand?\n3. Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken? Aan welke werk je nu?\n4. Wat is je volgende stap? Wat verwacht je?\n5. Wanneer kunnen we gaan kijken wat we van die stap hebben geleerd?',
           ],
@@ -2344,6 +2343,7 @@ export default {
         {
           id: 'roles',
           title: 'Terugblik en rollen',
+          model: { id: 'pm.lead.kata.roles', after: 0 },
           teach: [
             'Tussen vraag 2 en 3 laat de coach de leerling terugkijken op de vorige stap: wat was je plan, wat verwachtte je, wat gebeurde er echt, wat heb je geleerd?\n\nRollen. De leerling is eigenaar van het proces en het denken. De coach is eigenaar van de voortgang van de leerling, vraagt, en deelt geen antwoorden uit. Zit de leerling vast, dan stelt de coach een kleinere vraag of stelt voor te gaan kijken. De formulering van de vragen verschilt per bron een beetje; de opbouw is hetzelfde.',
           ],

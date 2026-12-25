@@ -2327,7 +2327,6 @@ export default {
         {
           id: 'five',
           title: 'The five coaching questions',
-          model: { id: 'pm.lead.kata.five', after: 0 },
           teach: [
             'The five coaching questions, asked in every coaching cycle, often daily, in about 15 to 20 minutes at the learner’s board:\n\n1. What is the target condition?\n2. What is the actual condition now?\n3. What obstacles do you think are preventing you from reaching the target condition? Which one are you addressing now?\n4. What is your next step? What do you expect?\n5. When can we go and see what we have learned from taking that step?',
           ],
@@ -2345,6 +2344,7 @@ export default {
         {
           id: 'roles',
           title: 'Looking back and roles',
+          model: { id: 'pm.lead.kata.roles', after: 0 },
           teach: [
             'Between questions 2 and 3, the coach has the learner reflect on the last step: what did you plan, what did you expect, what actually happened, what did you learn?\n\nRoles. The learner owns the process and the thinking. The coach owns the learner’s progress, asks, and doesn’t hand out answers. If the learner is stuck, the coach asks a smaller question or suggests going to look. The wording of the questions varies slightly between sources; the structure is the same.',
           ],

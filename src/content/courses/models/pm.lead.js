@@ -6,42 +6,44 @@ export default {
   'pm.lead.power.sources': {
     shape: 'stack',
     name: L('Machtsbronnen', 'Sources of power'),
-    by: L('John French en Bertram Raven, 1959; Raven voegde in 1965 informatiemacht toe', 'John French and Bertram Raven, 1959; Raven added information power in 1965'),
+    // position and personal: Bass, 1960, in https://www.hermanaguinis.com/pdf/JASP1993b.pdf
+    by: L('John French en Bertram Raven, 1959 (informatiemacht 1965); twee groepen: Bernard Bass, 1960', 'John French and Bertram Raven, 1959 (information power 1965); two groups: Bernard Bass, 1960'),
     source: 'https://en.wikipedia.org/wiki/French_and_Raven%27s_bases_of_power',
-    alt: L('Drie groepen onder elkaar: positiemacht met drie bronnen, persoonlijke macht met twee, en informatiemacht als zesde.', 'Three groups under each other: position power with three sources, personal power with two, and information power as the sixth.'),
+    alt: L('Links een stoel met positiemacht en drie bronnen, rechts een persoon met persoonlijke macht en twee bronnen, onderaan informatiemacht.', 'On the left a chair with position power and three sources, on the right a person with personal power and two, information power below.'),
     draw: {
+      split: true,
       groups: [
-        { head: L('Positiemacht', 'Position power'), items: [{ label: L('Legitieme macht', 'Legitimate power') }, { label: L('Beloningsmacht', 'Reward power') }, { label: L('Dwangmacht', 'Coercive power') }] },
-        { head: L('Persoonlijke macht', 'Personal power'), items: [{ label: L('Deskundigheidsmacht', 'Expert power') }, { label: L('Referentiemacht', 'Referent power') }] },
-        { items: [{ label: L('Informatiemacht', 'Information power') }] },
+        { icon: 'chair', head: L('Positiemacht', 'Position power'), items: [L('Legitieme macht', 'Legitimate power'), L('Beloningsmacht', 'Reward power'), L('Dwangmacht', 'Coercive power')] },
+        { icon: 'person', head: L('Persoonlijke macht', 'Personal power'), items: [L('Deskundigheidsmacht', 'Expert power'), L('Referentiemacht', 'Referent power')] },
+        { items: [L('Informatiemacht', 'Information power')] },
       ],
     },
     parts: [
-      [L('Positiemacht', 'Position power'), L('Komt met een rol: besluiten, belonen of straffen. De organisatie geeft die.', 'Comes with a role: deciding, rewarding or punishing. The organisation gives it.')],
-      [L('Deskundigheidsmacht', 'Expert power'), L('Wat jij weet en kunt. Die bouw je zelf op.', 'What you know and can do. You build it yourself.')],
-      [L('Referentiemacht', 'Referent power'), L('Komt van het respect dat je als persoon hebt verdiend.', 'Comes from the respect you have earned as a person.')],
-      [L('Informatiemacht', 'Information power'), L('Jij hebt feiten die de ander nodig heeft.', 'You have facts the other person needs.')],
+      [L('Positiemacht', 'Position power'), L('Hoort bij de stoel: besluiten, belonen, straffen.', 'Comes with the chair: deciding, rewarding, punishing.')],
+      [L('Persoonlijke macht', 'Personal power'), L('Hoort bij jou: wat je kunt (deskundigheid) en het respect dat je krijgt (referentie).', 'Belongs to you: what you can do (expert) and the respect you get (referent).')],
+      [L('Informatiemacht', 'Information power'), L('Jij hebt feiten die een ander mist.', 'You have facts the other person needs.')],
     ],
-    work: L('Als junior consultant tel je een dag lang de stops bij een spuitgietpers. De ploegleider had die cijfers niet en vraagt je daarna om raad.', 'As a junior consultant you spend a day counting stops at a moulding press. The shift lead did not have those figures and then asks your advice.'),
+    work: L('Je telt een dag lang de stops van een spuitgietpers. De ploegleider had die cijfers niet en vraagt jou daarna om raad.', 'You spend a day counting the stops of a moulding press. The shift lead did not have those figures and now asks your advice.'),
   },
 
   'pm.lead.persuade.seven': {
     shape: 'stack',
     name: L('Zeven principes van Cialdini', 'Cialdini’s seven principles'),
-    by: L('Robert Cialdini, Influence (1984); eenheid kwam erbij in Pre-Suasion (2016)', 'Robert Cialdini, Influence (1984); unity was added in Pre-Suasion (2016)'),
+    by: L('Robert Cialdini, Influence (1984), met eenheid uit Pre-Suasion (2016); drie groepen: Gregory Neidert', 'Robert Cialdini, Influence (1984), with unity from Pre-Suasion (2016); three groups: Gregory Neidert'),
+    // the three groups: https://margin-notes-600.pages.dev/frameworks/core-motives-model-of-social-influence
     source: 'https://en.wikipedia.org/wiki/Robert_Cialdini',
-    alt: L('Zeven vakjes onder elkaar: wederkerigheid, commitment, sociaal bewijs, gezag, sympathie, schaarste en eenheid.', 'Seven boxes under each other: reciprocity, commitment, social proof, authority, liking, scarcity and unity.'),
+    alt: L('Drie groepen: voor de band wederkerigheid, sympathie en eenheid; tegen twijfel sociaal bewijs en gezag; om te doen commitment en schaarste.', 'Three groups: for the bond reciprocity, liking and unity; against doubt social proof and authority; to act commitment and scarcity.'),
     draw: {
-      groups: [{ head: L('Principes die mensen ja laten zeggen', 'Principles that make people say yes'), items: [
-        { label: L('Wederkerigheid', 'Reciprocity') }, { label: L('Commitment en consistentie', 'Commitment and consistency') }, { label: L('Sociaal bewijs', 'Social proof') },
-        { label: L('Gezag', 'Authority') }, { label: L('Sympathie', 'Liking') }, { label: L('Schaarste', 'Scarcity') }, { label: L('Eenheid', 'Unity') },
-      ] }],
+      groups: [
+        { head: L('Een band opbouwen', 'Build a bond'), items: [L('Wederkerigheid', 'Reciprocity'), L('Sympathie', 'Liking'), L('Eenheid', 'Unity')] },
+        { head: L('Twijfel wegnemen', 'Take away doubt'), items: [L('Sociaal bewijs', 'Social proof'), L('Gezag', 'Authority')] },
+        { head: L('In beweging komen', 'Get moving'), items: [L('Commitment en consistentie', 'Commitment and consistency'), L('Schaarste', 'Scarcity')] },
+      ],
     },
     parts: [
-      [L('Wederkerigheid en commitment', 'Reciprocity and commitment'), L('Help eerst echt. Vraag een haalbare toezegging, hardop.', 'Help for real first. Ask for a doable promise, out loud.')],
-      [L('Sociaal bewijs en gezag', 'Social proof and authority'), L('Laat zien wat collega’s doen en wie het weet.', 'Show what colleagues do and who knows.')],
-      [L('Sympathie en eenheid', 'Liking and unity'), L('Zoek wat jullie echt delen.', 'Find what you really share.')],
-      [L('Schaarste', 'Scarcity'), L('Noem alleen een grens die echt bestaat.', 'Only name a limit that is real.')],
+      [L('Een band opbouwen', 'Build a bond'), L('Help eerst echt, en zoek wat jullie echt delen.', 'Help for real first, and find what you really share.')],
+      [L('Twijfel wegnemen', 'Take away doubt'), L('Laat zien wat collega’s doen en wie er verstand van heeft.', 'Show what colleagues do and who knows about it.')],
+      [L('In beweging komen', 'Get moving'), L('Vraag een toezegging, hardop. Noem alleen een grens die echt bestaat.', 'Ask for a promise, out loud. Only name a limit that is real.')],
     ],
     work: L('Als aanvoerder wil je dat iedereen komt trainen. In de kleedkamer vraag je elke speler hardop welke avond lukt. Wie iets toezegt, komt eerder.', 'As captain you want everyone at training. In the changing room you ask each player out loud which evening works. Whoever promises is more likely to come.'),
   },
@@ -51,19 +53,19 @@ export default {
     name: L('Invloed en houding', 'Influence and stance'),
     own: true,
     by: L('Eigen tekening van een stakeholderkaart', 'Our own drawing of a stakeholder map'),
-    alt: L('Vier vakken: invloed omhoog, houding van tegen naar voor. Boven in het midden: neutraal met veel invloed, die win je eerst.', 'Four boxes: influence upwards, stance from against to for. Top middle: neutral with high influence, the one to win first.'),
+    alt: L('Invloed omhoog, houding van tegen naar voor. Boven in het midden: neutraal met veel invloed, die win je eerst.', 'Influence upwards, stance from against to for. Top middle: neutral with high influence, the one to win first.'),
     draw: {
-      y: L('Invloed', 'Influence'), x: L('Houding: tegen naar voor', 'Stance: against to for'), on: -1,
+      y: L('Invloed', 'Influence'), x: L('Houding', 'Stance'), on: -1,
       mark: L('neutraal: win eerst', 'neutral: win first'),
-      cells: [L('sterk en tegen', 'strong, against'), L('sterk en voor', 'strong, for'), L('weinig invloed, tegen', 'little influence, against'), L('weinig invloed, voor', 'little influence, for')],
+      cells: [L('tegen: draait zelden als eerste', 'against: rarely turns first'), L('voor: die heb je al', 'for: already with you'), L('tegen: later', 'against: later'), L('voor: later', 'for: later')],
     },
     parts: [
-      [L('Invloed', 'Influence'), L('Hoeveel iemand uitmaakt. Weinig invloed, tegen of weinig invloed, voor: later.', 'How much someone matters. Little influence, against, or little influence, for: later.')],
-      [L('Houding: tegen naar voor', 'Stance: against to for'), L('Waar iemand nu staat.', 'Where someone stands now.')],
-      [L('Neutraal: win eerst', 'Neutral: win first'), L('Met veel invloed, en anderen luisteren.', 'With high influence, and others listen.')],
-      [L('Sterk en voor, sterk en tegen', 'Strong, for and strong, against'), L('Voorstanders heb je al. Felle critici draaien zelden als eerste.', 'You already have supporters. Fierce critics rarely turn first.')],
+      [L('Neutraal: win eerst', 'Neutral: win first'), L('Nog te bewegen, en anderen luisteren naar hen.', 'Can still be moved, and others listen to them.')],
+      [L('Tegen: draait zelden als eerste', 'Against: rarely turns first'), L('Luister wel: soms heeft een criticus een punt.', 'Do listen: sometimes a critic has a point.')],
+      [L('Voor: die heb je al', 'For: already with you'), L('Vraag hun mee te denken.', 'Ask them to think along.')],
+      [L('Tegen: later, voor: later', 'Against: later, for: later'), L('Zij hebben weinig invloed.', 'They have little influence.')],
     ],
-    work: L('Je wilt een nieuwe omstelmethode in een fabriek. De productiemanager is voor, de oudste operator fel tegen. Een gerespecteerde ploegleider twijfelt nog: met haar praat je eerst.', 'You want a new changeover method in a factory. The production manager is for it, the oldest operator strongly against. A respected shift lead still doubts: you talk to her first.'),
+    work: L('Je wilt sneller omstellen in een fabriek. De productiemanager is voor, de oudste operator fel tegen. Een gerespecteerde ploegleider twijfelt nog: met haar praat je eerst.', 'You want faster changeovers in a factory. The production manager is for it, the oldest operator strongly against. A respected shift lead still doubts: you talk to her first.'),
   },
 
   'pm.lead.coalition.rings': {
@@ -95,11 +97,11 @@ export default {
       ],
     },
     parts: [
-      [L('Situatie', 'Situation'), L('Wanneer en waar? Eén moment, zodat de ander weet wat je bedoelt.', 'When and where? One moment, so the other knows what you mean.')],
+      [L('Situatie', 'Situation'), L('Wanneer en waar? Noem één moment.', 'When and where? Name one moment.')],
       [L('Gedrag', 'Behaviour'), L('Wat had een camera opgenomen? Niet raden waarom.', 'What would a camera have recorded? Do not guess why.')],
       [L('Impact', 'Impact'), L('Wat was het effect? Op jou, het team of het resultaat.', 'What was the effect? On you, the team or the result.')],
     ],
-    work: L('Als aanvoerder zeg je: “Dinsdag na de oefenwedstrijd liep je meteen weg. Twee nieuwe spelers dachten dat ze iets fout hadden gedaan.”', 'As captain you say: “On Tuesday you walked off straight after the practice match. Two new players thought they had done something wrong.”'),
+    work: L('Als aanvoerder zeg je: “Dinsdag na de oefenwedstrijd (S) liep je meteen weg (G). Twee nieuwe spelers dachten dat ze iets fout hadden gedaan (I).”', 'As captain you say: “On Tuesday, after the practice match (S), you walked off at once (B). Two new players thought they had done something wrong (I).”'),
   },
 
   'pm.lead.candor.quadrants': {
@@ -112,59 +114,56 @@ export default {
       y: L('Zorg voor de ander', 'Care for the other'), x: L('Zeggen wat niet werkt', 'Saying what is not working'), on: 1,
       cells: [L('zorg, maar je zwijgt', 'care, but silent'), L('eerlijk en met zorg', 'honest and caring'), L('geen van beide', 'neither'), L('hard, zonder zorg', 'harsh, no care')],
     },
+    // our own words in the boxes; Scott's names, which the lesson and its questions use, once each on the back (design, section 5)
     parts: [
-      [L('Eerlijk en met zorg', 'Honest and caring'), L('Zorg voor de ander en zeggen wat niet werkt.', 'Care for the other and saying what is not working.')],
-      [L('Zorg, maar je zwijgt', 'Care, but silent'), L('Aardig, maar de ander hoort niets.', 'Kind, but the other hears nothing.')],
-      [L('Hard, zonder zorg', 'Harsh, no care'), L('Dit komt aan als een aanval.', 'This lands as an attack.')],
-      [L('Geen van beide', 'Neither'), L('Vooral bezig met hoe je overkomt.', 'Busy with how you come across.')],
-      [L('Let op', 'Note'), L('Praktijkmodel met weinig onderzoek. Geen vrijbrief om bot te zijn.', 'A practice model with little research. No licence to be rude.')],
+      [L('Eerlijk en met zorg', 'Honest and caring'), L('Radical Candor: zorg voor de ander en zeggen wat niet werkt.', 'Radical Candor: care for the other and saying what is not working.')],
+      [L('Zorg, maar je zwijgt', 'Care, but silent'), L('Scott noemt dit ruïneuze empathie: aardig, maar niemand leert ervan.', 'Scott calls this Ruinous Empathy®: kind, but nobody learns from it.')],
+      [L('Hard, zonder zorg', 'Harsh, no care'), L('Botte agressie: voelt als een aanval.', 'Obnoxious Aggression®: feels like an attack.')],
+      [L('Geen van beide', 'Neither'), L('Manipulatieve onoprechtheid: vleien, en klagen achter iemands rug.', 'Manipulative Insincerity®: flattering, and complaining behind someone’s back.')],
+      [L('Let op', 'Note'), L('Weinig onderzoek. Geen vrijbrief om bot te zijn.', 'Little research. No licence to be rude.')],
     ],
-    work: L('Een teamleider zegt tegen een nieuwe planner: “Ik wil dat je hier slaagt. Je weekplan vergeet twee keer de omsteltijd. Zullen we het samen nalopen?”', 'A team leader tells a new planner: “I want you to succeed here. Your week plan leaves out the changeover time twice. Shall we go through it together?”'),
+    work: L('Een teamleider zegt tegen een nieuwe planner: “Ik wil dat je slaagt. In je plan mist twee keer de omsteltijd. Lopen we het samen na?”', 'A team leader tells a new planner: “I want you to succeed. Your plan leaves out the changeover time twice. Shall we check it together?”'),
   },
 
   'pm.lead.difficult.three': {
-    shape: 'stack',
+    shape: 'iceberg',
     name: L('Drie gesprekken in één', 'Three conversations in one'),
     by: L('Stone, Patton en Heen, Difficult Conversations (1999); de ijsberg is onze tekening', 'Stone, Patton and Heen, Difficult Conversations (1999); the iceberg is our drawing'),
     source: 'https://www.beyondintractability.org/bksum/stone-difficult',
     alt: L('IJsberg: boven water het gesprek over wat er gebeurde, onder water het gevoelsgesprek en het identiteitsgesprek.', 'Iceberg: above water the what-happened conversation, below water the feelings and the identity conversation.'),
     draw: {
-      water: true,
-      groups: [
-        { head: L('boven water', 'above water'), narrow: true, items: [{ label: L('Wat er gebeurde', 'What happened'), note: L('feiten, wie gelijk heeft', 'facts, who is right') }] },
-        { head: L('onder water', 'below water'), items: [
-          { label: L('Gevoel', 'Feelings'), note: L('boosheid, schaamte', 'anger, embarrassment') },
-          { label: L('Identiteit', 'Identity'), note: L('ben ik competent?', 'am I competent?') },
-        ] },
+      over: L('boven water', 'above water'), under: L('onder water', 'below water'),
+      above: { label: L('Wat er gebeurde', 'What happened'), note: L('wie heeft gelijk?', 'who is right?') },
+      below: [
+        { label: L('Gevoel', 'Feelings'), note: L('boosheid, schaamte', 'anger, embarrassment') },
+        { label: L('Identiteit', 'Identity'), note: L('ben ik competent?', 'am I competent?') },
       ],
     },
     parts: [
-      [L('Wat er gebeurde', 'What happened'), L('De feiten, wie gelijk heeft en wie wat deed.', 'The facts, who is right and who did what.')],
-      [L('Gevoel', 'Feelings'), L('Speelt mee, ook als niemand het zegt.', 'Plays a part, even if nobody says so.')],
-      [L('Identiteit', 'Identity'), L('Wat het gesprek over jou lijkt te zeggen.', 'What the conversation seems to say about you.')],
-      [L('Boven water, onder water', 'Above water, below water'), L('Het bovenste hoor je. De andere twee spelen meestal zonder woorden.', 'You hear the top one. The other two mostly run without words.')],
+      [L('Wat er gebeurde', 'What happened'), L('Boven water: hierover praten jullie. Wie heeft gelijk?', 'Above water: this is what you talk about. Who is right?')],
+      [L('Gevoel', 'Feelings'), L('Onder water: het speelt mee, ook als niemand het zegt.', 'Below water: it plays a part, even if nobody says so.')],
+      [L('Identiteit', 'Identity'), L('Ook onder water: wat het gesprek over jou lijkt te zeggen.', 'Also below water: what the conversation seems to say about you.')],
     ],
     work: L('Een ervaren operator volgt je werkinstructie niet. Hij praat over de stappen en klinkt geërgerd. Jij denkt vooral: neemt hij mij wel serieus?', 'An experienced operator does not follow your work instruction. He talks about the steps and sounds annoyed. You mainly think: does he take me seriously?'),
   },
 
   'pm.lead.triggers.three': {
-    shape: 'stack',
+    shape: 'steps',
     name: L('Drie triggers', 'Three triggers'),
     by: L('Douglas Stone en Sheila Heen, Thanks for the Feedback (2014)', 'Douglas Stone and Sheila Heen, Thanks for the Feedback (2014)'),
     source: 'https://www.pon.harvard.edu/daily/conflict-resolution/learning-from-feedback-without-losing-your-mind/',
-    alt: L('Drie vakken met wat je dan denkt: waarheid, relatie en identiteit.', 'Three boxes with what you then think: truth, relationship and identity.'),
+    alt: L('Drie blokken met pijlen: van de gever via de boodschap naar jou. Bij elk staat de trigger die daar afgaat.', 'Three blocks with arrows: from the giver through the message to you. Each has the trigger that goes off there.'),
     draw: {
-      groups: [{ head: L('Wat feedback tegenhoudt', 'What blocks feedback'), items: [
-        { label: L('Waarheid', 'Truth'), note: L('“dat klopt niet”', '“that’s wrong”') },
-        { label: L('Relatie', 'Relationship'), note: L('“wie ben jij?”', '“who are you?”') },
-        { label: L('Identiteit', 'Identity'), note: L('“ik ben slecht in mijn werk”', '“I’m bad at my job”') },
-      ] }],
+      steps: [
+        { label: L('De gever', 'The giver'), ask: L('Relatietrigger: “wie ben jij?”', 'Relationship trigger: “who are you?”') },
+        { label: L('De boodschap', 'The message'), ask: L('Waarheidstrigger: “dat klopt niet”', 'Truth trigger: “that’s wrong”') },
+        { label: L('Jij', 'You'), ask: L('Identiteitstrigger: “ik ben slecht in mijn werk”', 'Identity trigger: “I’m bad at my job”') },
+      ],
     },
     parts: [
-      [L('Waarheid', 'Truth'), L('“Dat klopt niet”: je reageert op de inhoud.', '“That’s wrong”: you react to the content.')],
-      [L('Relatie', 'Relationship'), L('“Wie ben jij?”: je reageert op de persoon die het zegt.', '“Who are you?”: you react to the person saying it.')],
-      [L('Identiteit', 'Identity'), L('“Ik ben slecht in mijn werk”: je voelt je als persoon geraakt.', '“I’m bad at my job”: you feel hit as a person.')],
-      [L('Wat feedback tegenhoudt', 'What blocks feedback'), L('Bij alle drie ga je discussiëren in plaats van leren.', 'With all three you argue instead of learn.')],
+      [L('De gever', 'The giver'), L('Relatietrigger: “wie ben jij?” Je reageert op wie het zegt.', 'Relationship trigger: “who are you?” You react to who says it.')],
+      [L('De boodschap', 'The message'), L('Waarheidstrigger: “dat klopt niet”. Je reageert op de inhoud.', 'Truth trigger: “that’s wrong”. You react to the content.')],
+      [L('Jij', 'You'), L('Identiteitstrigger: “ik ben slecht in mijn werk”. Je voelt je zelf geraakt.', 'Identity trigger: “I’m bad at my job”. You feel hit yourself.')],
     ],
     work: L('Een monteur zegt dat jouw actielijst niet klopt. Jij denkt: die zit nooit in het overleg. Vraag eerst wat hij precies zag, en oordeel daarna.', 'A fitter says your action list is wrong. You think: he is never in the meeting. First ask what exactly he saw, and judge after that.'),
   },
@@ -172,13 +171,14 @@ export default {
   'pm.lead.listen.pies': {
     shape: 'stack',
     name: L('MORE PIES', 'MORE PIES'),
-    by: L('Ezelsbrug van de FBI voor crisisonderhandeling; hier met andere woorden, voor adviesgesprekken', 'FBI memory aid for crisis negotiation; here with other words, for client talks'),
+    by: L('Naar een ezelsbrug van de FBI voor crisisonderhandeling; hier deels met andere woorden, voor adviesgesprekken', 'After an FBI memory aid for crisis negotiation; here partly with other words, for client conversations'),
     source: 'https://www.blackswanltd.com/the-edge/just-talk-to-him',
-    alt: L('Twee rijtjes van vier. MORE: mood, open vragen, reflecteren, empathie. PIES: parafraseren, inquiry, experience, silence.', 'Two rows of four. MORE: mood, open questions, reflecting, empathy. PIES: paraphrasing, inquiry, experience, silence.'),
+    alt: L('Beginletters onder elkaar. MORE: mood, open vragen, reflecteren, empathie. PIES: parafraseren, inquiry, experience, silence.', 'First letters under each other. MORE: mood, open questions, reflecting, empathy. PIES: paraphrasing, inquiry, experience, silence.'),
     draw: {
+      split: true, letters: true,
       groups: [
-        { head: L('MORE', 'MORE'), items: [{ label: L('Mood', 'Mood') }, { label: L('Open vragen', 'Open questions') }, { label: L('Reflecteren', 'Reflecting') }, { label: L('Empathie', 'Empathy') }] },
-        { head: L('PIES', 'PIES'), items: [{ label: L('Parafraseren', 'Paraphrasing') }, { label: L('Inquiry', 'Inquiry') }, { label: L('Experience', 'Experience') }, { label: L('Silence', 'Silence') }] },
+        { items: [L('Mood', 'Mood'), L('Open vragen', 'Open questions'), L('Reflecteren', 'Reflecting'), L('Empathie', 'Empathy')] },
+        { items: [L('Parafraseren', 'Paraphrasing'), L('Inquiry', 'Inquiry'), L('Experience', 'Experience'), L('Silence', 'Silence')] },
       ],
     },
     parts: [
@@ -191,49 +191,40 @@ export default {
   },
 
   'pm.lead.kata.shape': {
-    shape: 'steps',
+    shape: 'stairs',
     name: L('Verbeterkata', 'Improvement kata'),
     by: L('Mike Rother, Toyota Kata (2009)', 'Mike Rother, Toyota Kata (2009)'),
-    source: 'https://en.wikipedia.org/wiki/Toyota_Kata',
-    alt: L('Vier stappen op een rij: de richting, de huidige toestand, de doeltoestand en dan experimenteren.', 'Four steps in a row: the direction, the current condition, the target condition and then experimenting.'),
-    draw: {
-      steps: [
-        { label: L('Richting', 'Direction'), ask: L('Waar moet het heen?', 'Where should it go?') },
-        { label: L('Nu', 'Now'), ask: L('Hoe werkt het echt?', 'How does it really work?') },
-        { label: L('Doel', 'Target'), ask: L('Hoe moet het straks werken?', 'How should it work soon?') },
-        { label: L('Experiment', 'Experiment'), ask: L('Stap voor stap ernaartoe.', 'Step by step towards it.') },
-      ],
-    },
+    source: 'https://public.websites.umich.edu/~jmondisa/TK/KATA_Files/IK_Reference_Guide.pdf',
+    alt: L('Trap van de huidige toestand naar de doeltoestand. De treden ertussen zijn onbekend; een pijl wijst verder, in de richting.', 'Stairs from the current condition to the target condition. The treads between are unknown; an arrow points on, in the direction.'),
+    draw: { goal: L('Richting', 'Direction'), now: L('Huidige toestand', 'Current condition'), target: L('Doeltoestand', 'Target condition'), way: L('Experiment', 'Experiment') },
     parts: [
-      [L('Richting', 'Direction'), L('Waar moet het heen? De uitdaging van het bedrijf of de afdeling.', 'Where should it go? The challenge of the company or department.')],
-      [L('Huidige toestand', 'Current condition'), L('Hoe werkt het echt? Gemeten, niet aangenomen.', 'How does it really work? Measured, not assumed.')],
-      [L('Doeltoestand', 'Target condition'), L('Hoe moet het straks werken? Op een datum dichtbij.', 'How should it work soon? By a date close by.')],
-      [L('Experiment', 'Experiment'), L('Stap voor stap ernaartoe. De weg ken je vooraf niet.', 'Step by step towards it. You do not know the way in advance.')],
+      [L('1. Richting', '1. Direction'), L('De uitdaging op lange termijn.', 'The long-term challenge.')],
+      [L('2. Huidige toestand', '2. Current condition'), L('Hoe het nu echt werkt: gemeten, niet aangenomen.', 'How it really works now: measured, not assumed.')],
+      [L('3. Doeltoestand', '3. Target condition'), L('Hoe het straks moet werken, op een datum dichtbij.', 'How it should work soon, by a date close by.')],
+      [L('4. Experiment', '4. Experiment'), L('De treden met een vraagteken ken je nog niet. Je vindt ze één voor één.', 'You do not know the treads with a question mark yet. You find them one by one.')],
     ],
-    work: L('Op een inpaklijn wil je minder stilstand. Je meet een week lang de stops, kiest een doel voor over drie weken en probeert elke dag één aanpassing.', 'On a packing line you want less downtime. You measure the stops for a week, pick a target three weeks ahead and try one change each day.'),
+    work: L('Op een inpaklijn wil je minder stilstand. Je meet een week de stops, kiest een doel voor over drie weken en probeert elke dag één aanpassing.', 'On a packing line you want less downtime. You measure the stops for a week, pick a target three weeks ahead and try one change each day.'),
   },
 
-  'pm.lead.kata.five': {
+  'pm.lead.kata.roles': {
     shape: 'steps',
     name: L('Vijf coachingsvragen', 'Five coaching questions'),
-    by: L('Mike Rother, Toyota Kata (2009); hier in eigen woorden', 'Mike Rother, Toyota Kata (2009); here in our own words'),
+    by: L('Mike Rother, Toyota Kata (2009); de vragen zijn ingekort', 'Mike Rother, Toyota Kata (2009); the questions are shortened'),
     source: 'https://en.wikipedia.org/wiki/Toyota_Kata',
     alt: L('Vijf vragen onder elkaar in vaste volgorde: doeltoestand, nu, obstakel, volgende stap en leren.', 'Five questions under each other in a fixed order: target, now, obstacle, next step and learning.'),
     draw: {
       steps: [
-        { label: L('Doel', 'Target'), ask: L('Waar wil je heen?', 'Where do you want to be?') },
-        { label: L('Nu', 'Now'), ask: L('Waar sta je?', 'Where are you?') },
-        { label: L('Obstakel', 'Obstacle'), ask: L('Wat zit in de weg? Welk pak je?', 'What is in the way? Which one now?') },
-        { label: L('Volgende stap', 'Next step'), ask: L('Wat doe je, en wat verwacht je?', 'What will you do and expect?') },
-        { label: L('Leren', 'Learning'), ask: L('Wanneer gaan we kijken?', 'When do we go and look?') },
+        { label: L('Doel', 'Target'), ask: L('Wat is de doeltoestand?', 'What is the target condition?') },
+        { label: L('Nu', 'Now'), ask: L('Wat is de huidige toestand?', 'What is the actual condition now?') },
+        { label: L('Obstakel', 'Obstacle'), ask: L('Aan welke werk je nu?', 'Which one are you addressing now?') },
+        { label: L('Volgende stap', 'Next step'), ask: L('Wat is je volgende stap? Wat verwacht je?', 'What is your next step? What do you expect?') },
+        { label: L('Leren', 'Learning'), ask: L('Wanneer kunnen we gaan kijken?', 'When can we go and see?') },
       ],
     },
     parts: [
-      [L('Doel', 'Target'), L('Waar wil je heen?', 'Where do you want to be?')],
-      [L('Nu', 'Now'), L('Waar sta je? Feiten van nu.', 'Where are you? Today’s facts.')],
-      [L('Obstakel', 'Obstacle'), L('Wat zit in de weg? Welk pak je?', 'What is in the way? Which one now?')],
-      [L('Volgende stap', 'Next step'), L('Wat doe je, en wat verwacht je?', 'What will you do and expect?')],
-      [L('Leren', 'Learning'), L('Wanneer gaan we kijken?', 'When do we go and look?')],
+      [L('Tussen 2 en 3', 'Between 2 and 3'), L('Kijk terug op de vorige stap: wat verwachtte je, en wat gebeurde er?', 'Look back at the last step: what did you expect, and what happened?')],
+      [L('Obstakel', 'Obstacle'), L('Kies er één tegelijk.', 'Pick one at a time.')],
+      [L('Volgende stap en leren', 'Next step and learning'), L('Zeg vooraf wat je verwacht. Wanneer kunnen we gaan kijken? Van het verschil leer je.', 'Say beforehand what you expect. When can we go and see? You learn from the difference.')],
     ],
     work: L('Bij het bord op een laslijn stel je een teamleider de vijf vragen. Bij de vierde zegt hij: “Morgen leg ik de mallen klaar. Ik verwacht vijf minuten winst.”', 'At the board on a welding line you ask a team leader the five questions. At the fourth he says: “Tomorrow I will lay out the jigs. I expect five minutes gained.”'),
   },
@@ -249,13 +240,13 @@ export default {
       cells: [L('Steunen', 'Supporting'), L('Coachen', 'Coaching'), L('Delegeren', 'Delegating'), L('Instrueren', 'Directing')],
     },
     parts: [
-      [L('Instrueren', 'Directing'), L('Veel sturing: zeg wat en hoe, en kijk vaak mee.', 'Much direction: say what and how, and check often.')],
-      [L('Coachen', 'Coaching'), L('Nog steeds sturen, maar ook uitleggen en vragen.', 'Still steering, but also explaining and asking.')],
+      [L('Instrueren', 'Directing'), L('Zeg wat en hoe, en kijk vaak mee.', 'Say what and how, and check often.')],
+      [L('Coachen', 'Coaching'), L('Blijf sturen, maar leg uit en vraag.', 'Keep steering, but explain and ask.')],
       [L('Steunen', 'Supporting'), L('Help besluiten, stuur weinig.', 'Help decide, steer little.')],
       [L('Delegeren', 'Delegating'), L('De taak is van de ander.', 'The task is theirs.')],
-      [L('Let op', 'Note'), L('Populair in trainingen, maar onderzoek steunt het maar weinig.', 'Popular in training, but research support is thin.')],
+      [L('Let op', 'Note'), L('Populair, maar met weinig steun uit onderzoek.', 'Popular, but with little support from research.')],
     ],
-    work: L('Een ervaren monteur stelt voor het eerst een lasrobot in. Daarvoor geef je duidelijke stappen. Bij de gewone storingen laat je hem zijn gang gaan.', 'An experienced fitter sets up a welding robot for the first time. For that you give clear steps. With the usual breakdowns you leave him to it.'),
+    work: L('Een ervaren monteur stelt voor het eerst een lasrobot in: je geeft hem duidelijke stappen. Bij gewone storingen laat je hem zijn gang gaan.', 'An experienced fitter sets up a welding robot for the first time: you give him clear steps. With usual breakdowns you leave him to it.'),
   },
 
   'pm.lead.situational.grow': {
@@ -296,7 +287,7 @@ export default {
       [L('Forming en storming', 'Forming and storming'), L('Eerst beleefd en onzeker, daarna onenigheid.', 'First polite and unsure, then disagreement.')],
       [L('Norming en performing', 'Norming and performing'), L('Afspraken over samenwerken, dan loopt de prestatie op.', 'Agreements on working together, then performance rises.')],
       [L('Adjourning', 'Adjourning'), L('Het team stopt. Sluit het goed af.', 'The team ends. Close it properly.')],
-      [L('Let op', 'Note'), L('Teams volgen niet altijd deze volgorde. De lijn is een schets, geen meting.', 'Teams do not always follow this order. The line is a sketch, not a measurement.')],
+      [L('Let op', 'Note'), L('De volgorde klopt niet altijd. De lijn is onze schets, geen meting.', 'The order does not always hold. The line is our sketch, not a measurement.')],
     ],
     work: L('Je voegt twee ploegen samen op een nieuwe lijn. Na een rustige week ontstaat ruzie over wie omstelt. Je plant een uur om afspraken te maken.', 'You merge two crews on a new line. After a quiet week a row starts about who does the changeover. You book an hour to make agreements.'),
   },
@@ -304,7 +295,7 @@ export default {
   'pm.lead.teams.pyramid': {
     shape: 'funnel',
     name: L('Piramide van Lencioni', 'Lencioni’s pyramid'),
-    by: L('Patrick Lencioni, The Five Dysfunctions of a Team (2002)', 'Patrick Lencioni, The Five Dysfunctions of a Team (2002)'),
+    by: L('Patrick Lencioni, The Five Dysfunctions of a Team (2002). Hij noemt per laag wat er misgaat', 'Patrick Lencioni, The Five Dysfunctions of a Team (2002). He names what goes wrong in each layer'),
     source: 'https://www.tablegroup.com/topics-and-resources/teamwork-5-dysfunctions/',
     alt: L('Piramide van vijf lagen, van onder: vertrouwen, conflict, commitment, aanspreken en resultaat.', 'Pyramid of five layers, from the bottom: trust, conflict, commitment, accountability and results.'),
     draw: {
@@ -315,28 +306,29 @@ export default {
     parts: [
       [L('Vertrouwen en conflict', 'Trust and conflict'), L('Bouw van onder af: wie fouten toegeeft, durft ook tegen te spreken.', 'Build from the bottom: admit mistakes, then dare to disagree.')],
       [L('Commitment', 'Commitment'), L('Na de discussie doet iedereen mee met het besluit.', 'After the discussion everyone goes along with the decision.')],
-      [L('Aanspreken en resultaat', 'Accountability and results'), L('Teamleden houden elkaar aan afspraken, en daaruit komt het resultaat.', 'Team members hold each other to agreements, and results follow.')],
-      [L('Let op', 'Note'), L('Een adviseursmodel met weinig hard onderzoek.', 'A consultant’s model, little hard research.')],
+      [L('Aanspreken en resultaat', 'Accountability and results'), L('Teamleden houden elkaar aan afspraken. Dat geeft resultaat.', 'Team members hold each other to agreements, and results follow.')],
+      [L('Let op', 'Note'), L('Uit een bedrijfsverhaal, met weinig hard onderzoek.', 'From a business story, with little hard research.')],
     ],
-    work: L('In je hockeyteam zegt niemand dat de warming-up te kort is. Jij geeft als aanvoerder eerst een eigen fout toe. Daarna durven anderen te spreken.', 'In your hockey team nobody says the warm-up is too short. As captain you first admit a mistake of your own. Then others dare to speak.'),
+    work: L('In je hockeyteam zegt niemand dat de warming-up te kort is. Jij geeft als aanvoerder eerst zelf een fout toe. Dan durven anderen ook.', 'In your hockey team nobody says the warm-up is too short. As captain you first admit a mistake yourself. Then others dare to.'),
   },
 
   'pm.lead.safety.zones': {
     shape: 'quad',
     name: L('Veiligheid en normen', 'Safety and standards'),
     by: L('Amy Edmondson, The Fearless Organization (2018)', 'Amy Edmondson, The Fearless Organization (2018)'),
+    // the book itself, in an excerpt: https://www.strategy-business.com/article/How-Fearless-Organizations-Succeed
     source: 'https://whichframework.org/frameworks/psychological-safety.html',
-    alt: L('Vier vakken: normen omhoog, veiligheid naar rechts. Angstzone, leerzone, apathiezone en comfortzone.', 'Four boxes: standards upwards, safety to the right. Anxiety, learning, apathy and comfort zone.'),
+    alt: L('Vier vakken: veiligheid omhoog, normen naar rechts. Boven comfortzone en leerzone, onder apathiezone en angstzone.', 'Four boxes: safety upwards, standards to the right. Comfort and learning zone on top, apathy and anxiety zone below.'),
     draw: {
-      y: L('Normen', 'Standards'), x: L('Veiligheid', 'Safety'), on: 1,
-      cells: [L('Angstzone', 'Anxiety zone'), L('Leerzone', 'Learning zone'), L('Apathiezone', 'Apathy zone'), L('Comfortzone', 'Comfort zone')],
+      y: L('Veiligheid', 'Safety'), x: L('Normen', 'Standards'), on: 1,
+      cells: [L('Comfortzone', 'Comfort zone'), L('Leerzone', 'Learning zone'), L('Apathiezone', 'Apathy zone'), L('Angstzone', 'Anxiety zone')],
     },
     parts: [
-      [L('Veiligheid', 'Safety'), L('Kun je een vraag, fout of zorg uitspreken zonder straf?', 'Can you raise a question, mistake or worry without punishment?')],
+      [L('Veiligheid', 'Safety'), L('Durf je een fout of zorg te noemen?', 'Do you dare to name a mistake or worry?')],
       [L('Normen', 'Standards'), L('Hoe veeleisend de doelen zijn.', 'How demanding the goals are.')],
-      [L('Angst en apathie', 'Anxiety and apathy'), L('Zonder veiligheid houden mensen hun mond, met of zonder hoge eisen.', 'Without safety people stay silent, whether the demands are high or not.')],
-      [L('Comfort en leren', 'Comfort and learning'), L('Met veiligheid praten ze wel. Met hoge eisen erbij zoeken ze ook hun grenzen op.', 'With safety they speak. With high demands too, they also stretch.')],
+      [L('Angst en apathie', 'Anxiety and apathy'), L('Mensen houden hun mond, of er nu veel of weinig van hen wordt gevraagd.', 'People keep quiet, whether much or little is asked of them.')],
+      [L('Comfort en leren', 'Comfort and learning'), L('Ze praten wel. Liggen de normen ook hoog, dan leren ze ervan.', 'They do speak up. If the standards are high too, they learn from it.')],
     ],
-    work: L('Op een assemblagelijn zwijgen operators over fouten, terwijl het doel streng is. Je vraagt de teamleider om in de dagstart eerst een eigen fout te noemen.', 'On an assembly line operators keep quiet about mistakes while the target is strict. You ask the team leader to name a mistake of his own first at the stand-up.'),
+    work: L('Op een assemblagelijn zwijgen operators over fouten, terwijl het doel streng is. Je vraagt de teamleider om eerst een eigen fout te noemen.', 'On an assembly line operators keep quiet about mistakes while the target is strict. You ask the team leader to name a mistake of his own first.'),
   },
 };
