@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.what', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.chain', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });

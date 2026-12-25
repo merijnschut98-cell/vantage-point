@@ -215,6 +215,7 @@ export default {
       parts: [
         {
           id: 'what',
+          model: { id: 'pm.land.standardwork.what', after: 1 },
           title: 'Wat standaardwerk is',
           teach: [
             'Op een inpaklijn voor soep pakt de ene ploeg eerst het bakje en dan de folie, de andere ploeg andersom, en een derde loopt halverwege weg om folie te halen. Standaardwerk (standardized work) legt de huidige beste manier vast om een taak te doen: wie doet wat, in welke volgorde, in hoeveel tijd. Het is geen dikke procedure, maar één blad bij de werkplek.',
@@ -227,12 +228,6 @@ export default {
           simpler: [
             'Denk aan een orkest. Elke muzikant speelt hetzelfde stuk in hetzelfde tempo en dezelfde volgorde. Alleen dan hoor je meteen wanneer iemand uit de maat raakt.',
             'Denk aan het bouwplan van een huis. Zonder het tempo van de aannemer, de volgorde van de klussen en de materialen die klaarstaan, is het een mooi plaatje en geen plan.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.standardwork.elements',
-              alt: 'Boomoverzicht van standaardwerk met de drie elementen: takttijd, werkvolgorde en standaard onderhanden werk.',
-            },
           ],
           ask: ['r1'],
         },
@@ -442,6 +437,7 @@ export default {
         },
         {
           id: 'iluo',
+          model: { id: 'pm.land.skills.iluo', after: 0 },
           title: 'Vier niveaus: ILUO',
           teach: [
             'Veel fabrieken gebruiken ILUO, een schaal uit de Japanse industrie met vier letters. I: in opleiding, alleen onder begeleiding. L: doet het zelfstandig volgens de standaard. U: haalt ook de standaardtijd en lost gewone problemen op. O: kan het anderen leren.',
@@ -454,12 +450,6 @@ export default {
           simpler: [
             'Denk aan de rijopleiding. Eerst rijd je met een instructeur naast je. Dan rij je zelf, daarna ook in de drukte en bij pech. Pas helemaal aan het eind kun je zelf een ander leren rijden.',
             'Denk aan een zwemdiploma. Het zegt niet hoeveel uur je in het bad lag, maar wat je kunt. Een instructeur kijkt of je het echt doet.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.skills.iluo',
-              alt: 'De vier ILUO-niveaus in volgorde: in opleiding, zelfstandig, ook de standaardtijd en problemen, en anderen kunnen leren.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -849,6 +839,7 @@ export default {
         },
         {
           id: 'adkar',
+          model: { id: 'pm.land.change.adkar', after: 0 },
           title: 'ADKAR: waar zit iemand vast?',
           teach: [
             'ADKAR beschrijft wat één persoon doorloopt: Awareness (ik weet dat het verandert), Desire (ik wil het), Knowledge (ik weet hoe), Ability (ik kan het in de praktijk) en Reinforcement (het blijft beloond worden). Een operator die het nieuwe proces kent en wil, maar op een drukke dienst nog niet snel genoeg kan, zit vast bij Ability.',
@@ -861,12 +852,6 @@ export default {
           simpler: [
             'Denk aan iemand die gaat sporten. Eerst moet hij weten dat hij moet bewegen, dan er zin in krijgen, dan weten hoe, dan het echt kunnen, en daarna volhouden. Op elke stap kan hij blijven hangen.',
             'Denk aan een dokter die eerst vraagt waar het pijn doet voordat er medicijnen komen. Dezelfde klacht, “ik gebruik het niet”, heeft verschillende oorzaken en dus verschillende behandelingen.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.change.adkar',
-              alt: 'De vijf ADKAR-stappen van één persoon, elk met wat die persoon zegt: Awareness, Desire, Knowledge, Ability, Reinforcement.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -1973,11 +1958,11 @@ export default {
             'Denk aan een postbezorger die een kapotte brievenbus ziet. Hij meldt het aan zijn teamleider, die het bij de gemeente neerlegt. Zo komt het probleem snel bij wie een nieuwe brievenbus kan plaatsen.',
             'Denk aan het dashboard van je auto. Er brandt niets zolang alles goed is. Pas als er een lampje aan gaat, kijk je. Een dashboard dat alles steeds laat knipperen, is onbruikbaar.',
           ],
-          pictures: [{ id: 'pm.land.tiered.tiers', alt: 'De drie tiers van het getrapt overleg van onder naar boven, met wie erbij zit.' }],
           ask: ['r0', 'r1', 'c0'],
         },
         {
           id: 'escalate',
+          model: { id: 'pm.land.tiered.escalate', after: 0 },
           title: 'Omhoog en weer terug',
           teach: [
             'Het hart van het systeem is de escalatieregel (escalation rule): een afspraak wanneer een probleem een laag omhoog gaat. Bijvoorbeeld: alles wat het team niet binnen 24 uur zelf kan oplossen, of wat een andere afdeling nodig heeft, gaat naar tier 2 dezelfde ochtend.\n\nEven belangrijk is de weg terug: het antwoord moet de volgende dag op het teambord staan. Anders leert het team dat melden geen zin heeft.',
@@ -2137,6 +2122,7 @@ export default {
       parts: [
         {
           id: 'design',
+          model: { id: 'pm.land.audits.design', after: 0 },
           title: 'Een goede auditvraag',
           teach: [
             'De gelaagde procesaudit is een vaste ronde van korte checks door meerdere lagen management, om te zien of het proces nog loopt zoals afgesproken. De auto-industrie legde het vast in CQI-8, een richtlijn van de AIAG, de Amerikaanse autobranche. CQI-8 laat de frequentie en de vragen aan het bedrijf zelf over, op basis van risico. Lagere lagen auditen vaak en in detail, hogere lagen minder vaak en breder: bijvoorbeeld teamleiders dagelijks, afdelingsleiders wekelijks en de plantmanager maandelijks.',
@@ -2317,6 +2303,7 @@ export default {
       parts: [
         {
           id: 'chain',
+          model: { id: 'pm.land.benefits.chain', after: 1 },
           title: 'Output, uitkomst en baat',
           teach: [
             'Een project levert een nieuw omstelproces op: standaardwerk, een omstelkar en getrainde operators. Is de verbetering daarmee binnen? Nog niet. Batenrealisatie (benefits realisation) is het werk om ervoor te zorgen dat de verbetering die een project belooft er na de oplevering ook echt komt. Het begrip komt uit het programmamanagement, onder meer van Gerald Bradley, die er in 2006 een boek over schreef.',
@@ -2330,7 +2317,6 @@ export default {
             'Denk aan nieuwe hardloopschoenen die je cadeau krijgt. Het cadeau zelf maakt je nog niet fitter. Pas als je er elke week mee gaat lopen, merk je verschil. De schoenen zijn wat je kreeg, het lopen is wat je anders doet.',
             'Denk aan een kantine die een nieuw, gezonder aanbod in de koelkast zet. Het staat er, maar zolang niemand het pakt, verandert er niets. Pas als mensen het kopen, verandert er iets, en de omzet die de kantine telt is het meetbare resultaat.',
           ],
-          pictures: [{ id: 'pm.land.benefits.chain', alt: 'Keten van output via uitkomst naar baat, met een voorbeeld bij elke stap.' }],
           ask: ['r1', 'c0'],
         },
         {
@@ -2693,6 +2679,7 @@ export default {
       parts: [
         {
           id: 'aar',
+          model: { id: 'pm.land.hansei.aar', after: 1 },
           title: 'Vier vragen na afloop',
           teach: [
             'Een project haalt bijna zijn doel en de klant is tevreden. Toch kijken naar wat beter kon: dat is hansei, Japans voor reflectie. Het is eerlijk kijken naar wat je zelf beter had kunnen doen, ook als het goed ging. In The Toyota Way (2004) beschrijft Jeffrey Liker het als een kern van een lerende organisatie, naast kaizen. Bij Toyota wordt vaak gezegd dat “geen problemen” zelf een probleem is.',
@@ -2706,7 +2693,6 @@ export default {
             'Denk aan een roeiploeg die een race wint, maar na afloop toch de tijden terugkijkt. Ook in een gewonnen race gingen er dingen mis die de tegenstander nog kan gebruiken. Wie niet kijkt, merkt het niet.',
             'Denk aan een kapitein die na een overtocht het logboek doorloopt. Wat was de route, wat is er echt gevaren, waarom klopt dat niet, en wat doen we de volgende reis anders? Het meeste tijd gaat naar dat laatste.',
           ],
-          pictures: [{ id: 'pm.land.hansei.review', alt: 'De vier vragen van een after-action review in volgorde.' }],
           ask: ['r0', 'c0'],
         },
         {
@@ -2876,6 +2862,7 @@ export default {
       parts: [
         {
           id: 'copy',
+          model: { id: 'pm.land.yokoten.copy', after: 1 },
           title: 'Kopiëren en verbeteren',
           teach: [
             'Lijn 1 heeft een omstelmethode die werkt. Hoe krijg je die bij lijn 2, 3 en 4? Yokoten is een Japans woord dat het Lean Enterprise Institute omschrijft als het horizontaal verspreiden van ideeën en verbeteringen binnen een bedrijf. Horizontaal betekent: van lijn naar lijn en van vestiging naar vestiging, tussen collega’s, niet alleen van boven naar beneden. Bij Toyota betekent het vooral dat teams bij elkaar gaan kijken.',
