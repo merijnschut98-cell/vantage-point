@@ -1022,6 +1022,7 @@ export default {
           teach: ['A heat-pump request comes in on a Monday and the customer gets the connection date four weeks later. In DMAIC, Measure also counts how work flows, because most project goals are flow measures: how long, how many, how often right. Lead time is the elapsed time from the moment an item enters until it leaves. Here: 20 working days. Process time, or touch time, is the time someone really works on it. Here: 8 hours.', 'In an office the lead time is often ten times the process time or more: 8 hours in 160 hours is a factor of 20. The difference is waiting time: the work does not take long, it lies still. That is why a faster employee rarely shortens the lead time, while removing a wait does.'],
           why: ['Lead time counts everything that passes, process time only the work. The difference is therefore the time nobody works on the item, and that is mostly waiting.', 'Working faster shortens only the hours someone spends on the item. The waiting stays just as long, and that is most of the time.'],
           simpler: ['Think of a wedding dress at the tailor. The sewing takes a few hours, but the dress is only ready after weeks, because it lies in a queue between appointments. The waiting is the biggest part.', 'Think of a taxi stuck in a jam. A faster driver does not get you home sooner, because the problem is not the driving but the standing still.'],
+          model: { id: 'pm.measure.flowbasics.times', after: 1 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1159,6 +1160,7 @@ export default {
           teach: ['A team has 120 open requests and finishes 30 a week. How long does a request take on average? Little’s law, after John Little (1961), says: on average lead time = work in progress ÷ throughput. With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks. It holds for any stable process: a workshop, a queue, an office, a Kanban board. To shorten the lead time at the same throughput, you must lower the work in progress.', 'The conditions: the process is stable, you use averages over the same period, and work in progress and throughput count the same items. It is a relation between averages, not a promise for one request: one may take 2 weeks and another 8. If you know two of the three numbers, you can work out the third and use it as a check on your data.'],
           why: ['If as much leaves as arrives, the pile empties at the speed of the throughput. A pile of 120 clearing at 30 a week takes four weeks, so the wait is the pile divided by the rate.', 'The formula only holds if on average as much comes in as leaves. If the pile grows or shrinks, an average says nothing more about one request.'],
           simpler: ['Think of a bath with a tap and a drain. The more water is in it and the slower it drains, the longer a drop stays in the bath.', 'Think of an average waiting time at the doctor of a quarter of an hour. One person waits five minutes, another three quarters. The average is right, but it does not say how long you wait.'],
+          model: { id: 'pm.measure.little.law', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1292,12 +1294,7 @@ export default {
           teach: ['Add balancing measures. There are three kinds of measure: the outcome measure is what the customer feels, such as the share of quotes sent within 10 working days. A process measure shows whether the steps run as planned, for example % complete and accurate at the check. A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending. Choose one or two and give them a baseline in the same plan.'],
           why: ['An improvement in one place can cost something elsewhere: making a quote faster may mean checking less. A balancing measure captures that possible loss, so gain and loss are visible together.'],
           simpler: ['Think of a car made more economical with lighter parts. Fuel use is your goal, but you also watch safety, because it may suffer. The safety check is the balancing measure.'],
-          pictures: [
-            {
-              id: 'pm.measure.metrics.set',
-              alt: 'Table with three kinds of measure and an example of each: outcome, process and balancing, for the quote project.',
-            },
-          ],
+          model: { id: 'pm.measure.metrics.set', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -1312,6 +1309,7 @@ export default {
             ask: 'What do you report as the baseline, and which balancing measure do you add?',
             reveal: 'The average hides the tail. Within the promise: 15 of 20 quotes are at 10 days or less, so 75%. The 85th percentile is the 17th value, 14 days. Report the share within 10 days as the primary metric (75%), with the average of 9 and the 85th percentile of 14 beside it.\n\nAdd a balancing measure: the share of quotes revised after sending, and the planners’ overtime hours. Agree both with the sponsor before the tollgate, so a faster quote cannot be bought with more revisions.',
           },
+          model: { id: 'pm.measure.metrics.percentile', after: 0 },
           ask: ['r1', 'c1'],
         },
         {

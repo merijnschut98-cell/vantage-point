@@ -1022,6 +1022,7 @@ export default {
           teach: ['Een warmtepompaanvraag komt op maandag binnen en de klant krijgt de aansluitdatum vier weken later. In DMAIC telt Measure ook hoe werk stroomt, want de meeste projectdoelen zijn flowmaten: hoe lang, hoeveel, hoe vaak goed. Doorlooptijd is de verstreken tijd vanaf het moment dat een item binnenkomt tot het vertrekt. Hier: 20 werkdagen. Bewerkingstijd, of aanraaktijd, is de tijd dat iemand er echt aan werkt. Hier: 8 uur.', 'Op kantoor is de doorlooptijd vaak tien keer de bewerkingstijd of meer: 8 uur in 160 uur is een factor 20. Het verschil is wachttijd: werk duurt niet lang, het ligt stil. Daarom verkort een snellere medewerker de doorlooptijd zelden, terwijl het wegnemen van een wachttijd dat wel doet.'],
           why: ['Doorlooptijd telt alles wat verstrijkt, bewerkingstijd alleen het werk. Het verschil is dus de tijd dat niemand aan het item werkt, en dat is meestal wachten.', 'Sneller werken verkort alleen de uren dat iemand aan het item zit. Het wachten blijft even lang, en dat is het grootste deel van de tijd.'],
           simpler: ['Denk aan een bruiloftsjurk bij de kleermaker. Het naaien kost een paar uur, maar de jurk is pas na weken klaar, omdat hij tussen de afspraken in een rij ligt. Het wachten is het grootste stuk.', 'Denk aan een taxi die in de file staat. Een snellere chauffeur brengt je niet eerder thuis, want het probleem is niet zijn rijden maar het stilstaan.'],
+          model: { id: 'pm.measure.flowbasics.times', after: 1 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1159,6 +1160,7 @@ export default {
           teach: ['Een team heeft 120 openstaande aanvragen en rondt er 30 per week af. Hoe lang duurt een aanvraag gemiddeld? Dat zegt de wet van Little, naar John Little (1961): gemiddeld is doorlooptijd = onderhanden werk ÷ throughput. Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken. Het geldt voor elk stabiel proces: een werkplaats, een wachtrij, een kantoor, een Kanbanbord. Wil je de doorlooptijd verkorten bij dezelfde throughput, dan moet je het onderhanden werk verlagen.', 'De voorwaarden: het proces is stabiel, je gebruikt gemiddelden over dezelfde periode, en onderhanden werk en throughput tellen dezelfde items. Het is een verband tussen gemiddelden, geen belofte voor één aanvraag: de ene kan 2 weken duren en de andere 8. Ken je twee van de drie getallen, dan kun je het derde uitrekenen en als controle op je data gebruiken.'],
           why: ['Komt er evenveel binnen als eruit gaat, dan loopt de stapel leeg in het tempo van de doorvoer. Een stapel van 120 die met 30 per week afneemt, duurt vier weken: de wachttijd is stapel gedeeld door tempo.', 'De formule klopt alleen als er gemiddeld evenveel binnenkomt als vertrekt. Groeit of krimpt de stapel, dan zegt een gemiddelde niets meer over één aanvraag.'],
           simpler: ['Denk aan een bad met een kraan en een afvoer. Hoe meer water erin staat en hoe langzamer het wegloopt, hoe langer een druppel in het bad blijft.', 'Denk aan de gemiddelde wachttijd bij de huisarts van een kwartier. De een wacht vijf minuten, de ander drie kwartier. Het gemiddelde klopt, maar zegt niet hoe lang jij wacht.'],
+          model: { id: 'pm.measure.little.law', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1292,12 +1294,7 @@ export default {
           teach: ['Voeg tegenmaten toe. Er zijn drie soorten maten: de uitkomstmaat is wat de klant voelt, zoals het aandeel offertes dat binnen 10 werkdagen is verstuurd. Een procesmaat laat zien of de stappen lopen zoals gepland, bijvoorbeeld % compleet en juist bij de controle. Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien. Kies er een of twee en geef ze een nulmeting in hetzelfde plan.'],
           why: ['Een verbetering op de ene plek kan elders iets kosten: sneller een offerte maken kan betekenen dat je minder controleert. Een tegenmaat meet dat mogelijke verlies, zodat winst en verlies samen zichtbaar zijn.'],
           simpler: ['Denk aan een auto die zuiniger wordt gemaakt met lichtere onderdelen. Het verbruik is je doel, maar je let ook op de veiligheid, want die kan eronder lijden. De veiligheidsmeting is de tegenmaat.'],
-          pictures: [
-            {
-              id: 'pm.measure.metrics.set',
-              alt: 'Tabel met drie soorten maat en een voorbeeld van elk: uitkomst, proces en tegenmaat, voor het offerteproject.',
-            },
-          ],
+          model: { id: 'pm.measure.metrics.set', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -1312,6 +1309,7 @@ export default {
             ask: 'Wat rapporteer je als nulmeting, en welke tegenmaat voeg je toe?',
             reveal: 'Het gemiddelde verbergt de staart. Binnen de belofte: 15 van de 20 offertes zitten op 10 dagen of minder, dus 75%. Het 85e percentiel is de 17e waarde, 14 dagen. Rapporteer het aandeel binnen 10 dagen als hoofdmaat (75%), met het gemiddelde van 9 en het 85e percentiel van 14 ernaast.\n\nVoeg een tegenmaat toe: het aandeel offertes dat na verzending is herzien, en de overuren van de planners. Spreek beide af met de sponsor vóór de fasepoort, zodat een snellere offerte niet met meer herzieningen kan worden gekocht.',
           },
+          model: { id: 'pm.measure.metrics.percentile', after: 0 },
           ask: ['r1', 'c1'],
         },
         {
