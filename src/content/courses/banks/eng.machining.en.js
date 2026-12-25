@@ -466,7 +466,7 @@ export default {
       level: 2,
       source: { lesson: "eng.machining.quality", quote: "Measuring tools are calibrated, compared with a known reference, on a schedule." },
       q: "A micrometer is dropped on the workshop floor. It is not due for calibration for another four months, and it still reads zero when closed. What should the setter do before using it for a ±0.01 mm feature?",
-      options: ["Check it against a known reference, such as a gauge block, since a drop can shift it before the calibration date","Use it as it is: the calibration sticker says it is good for four more months","Use it for a few parts and compare with a caliper, which is accurate enough to judge it","Wipe it clean and set it to zero again, because a zero reading proves the anvils are still right over the whole range"],
+      options: ["Check it against a known reference, such as a gauge block, since a drop can shift it before the calibration date","Use it as it is: the calibration sticker says it is good for four more months","Use it for a few parts and compare with a caliper, which is accurate enough to judge it","Wipe it clean and set it to zero again, because a zero reading proves the readings are still right"],
       answer: "Check it against a known reference, such as a gauge block, since a drop can shift it before the calibration date",
       why: "Measuring tools are calibrated against a known reference on a schedule, but a knock or a drop can disturb one between two dates. A zero reading with closed anvils says nothing about the rest of the range or about the flatness of the faces. A gauge block, or a master of known size, shows within seconds whether the tool can still be trusted at ±0.01. A caliper reads too coarsely to judge it.",
     },

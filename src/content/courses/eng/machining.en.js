@@ -1340,7 +1340,7 @@ export default {
             ['Walking', 'The drill slides sideways before it bites'],
             ['Centre drill', 'A short, stiff drill for a starting dimple'],
           ],
-          why: 'A twist drill has no sharp edge in the middle of its point, so on a smooth face it slides sideways first. That is wandering. A short, stiff centre drill makes a dimple beforehand, and there the cone point finds its grip.',
+          why: 'A twist drill has no sharp edge in the middle of its point, so on a smooth face it slides sideways first. That is walking. A short, stiff centre drill makes a dimple beforehand, and there the cone point finds its grip.',
         },
         {
           q: 'Put the steps for making an ordinary bolt hole in order.',
@@ -2093,7 +2093,7 @@ export default {
         },
         {
           q: 'A program already has G90 (sizes from the zero point) and G01 (straight cut). A code holds until one of the same kind comes along. Now follows G00 X50, a fast move. What still holds after that?',
-          options: ['G01, because G00 counts from the zero point', 'G90, because G00 is about moving', 'Neither of them, because G00 starts afresh', 'Both of them, because G00 counts for one line'],
+          options: ['G01, because G00 is about position', 'G90, because G00 is about moving', 'Neither of them, because G00 starts afresh', 'Both of them, because G00 counts for one line'],
           answer: 'G90, because G00 is about moving',
           why: 'G00 and G01 both say how the tool moves, so the new one replaces the old. G90 says where you measure from, and that is another kind. So X50 is still 50 mm from the zero point.',
         },
