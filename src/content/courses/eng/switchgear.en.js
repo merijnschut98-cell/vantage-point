@@ -100,24 +100,24 @@ export default {
           why: 'A circuit breaker must be heavier than the fault level at its location: it has to interrupt the fault that can occur there. The load current is a lower, separate value.',
         },
         {
-          q: 'What may a disconnector do?',
+          q: 'A medium-voltage installation has a disconnector beside the ordinary switches. What do you use a disconnector for?',
           hint: 'Its contacts are not made to put out an arc. What follows for the moment you operate it?',
-          options: ['Only switch without current, to create a safe gap', 'Interrupt a short circuit when the relay gives the signal', 'Switch the full load current of the ring on and off', 'Melt once to clear a fault, then be replaced'],
-          answer: 'Only switch without current, to create a safe gap',
-          why: 'A disconnector is for isolation, not for switching current.',
+          options: ['To make a safe gap between two parts, without current flowing', 'To interrupt a short circuit when the relay asks for it', 'To switch the full load current of the ring on and off', 'To melt once in a fault and then be replaced'],
+          answer: 'To make a safe gap between two parts, without current flowing',
+          why: 'A disconnector cannot put out an arc. Pull it open while current flows and the arc stays, and that is deadly. So another switch interrupts the current first; the disconnector then provides the safe distance.',
         },
         {
           q: 'What happens to a fuse after it interrupts a fault?',
           hint: 'Think about what physically happens inside it when too much current flows.',
           options: ['It resets itself after a few seconds', 'A relay closes it again from the control room', 'It switches over to the other side of the ring', 'It must be replaced'],
           answer: 'It must be replaced',
-          why: 'The fuse element melts to interrupt the fault, so it works only once.',
+          why: 'Inside the fuse is a thin wire or strip that melts when the current is too large. That interrupts the fault, but then it is gone. A circuit breaker can do it again and again.',
         },
         {
           q: 'Which device is typically used for the ring cables in a secondary substation?',
           options: ['A breaker and relay', 'A load-break switch', 'A fuse', 'A plain disconnector'],
           answer: 'A load-break switch',
-          why: 'Load-break switches let operators switch ring sections under normal load.',
+          why: 'For work on the ring you want to switch sections on and off while normal current flows. A load-break switch can do that, a plain disconnector cannot. It need not interrupt short circuits: the circuit breaker in the primary substation does that.',
         },
         {
           q: 'Match each device to what it can do.',
@@ -756,11 +756,11 @@ export default {
           why: 'SF6 insulates far better than air and quenches arcs well, so an installation can be small. The drawback is the huge greenhouse effect per kilo.',
         },
         {
-          q: 'What does a typical ring main unit contain?',
+          q: 'In a secondary substation in the neighbourhood stands a compact medium-voltage switching block, the RMU. The station hangs on a ring of cables. What is usually in such an RMU?',
           hint: 'Start from the name, ring main unit. What must such a unit do for the ring, and what for the street?',
           options: ['A row of panels with a circuit breaker and relay per panel, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
-          why: 'The RMU connects the secondary substation into the ring and feeds the transformer.',
+          why: 'The ring comes in with one cable and leaves with another, so two panels. The third feeds the transformer, which makes 400 V for the street. That way you can switch off each of the three separately.',
         },
         {
           q: 'What is the main advantage of gas-insulated switchgear over air-insulated?',
@@ -771,10 +771,10 @@ export default {
         },
         {
           lintOk: 'Oil really was used for both jobs in older switchgear; the SF6-free types of today do it differently.',
-          q: 'What do SF6-free MV alternatives typically use?',
+          q: 'New medium-voltage switchgear may hardly contain the gas SF6 any more. What do manufacturers usually use instead?',
           options: ['Oil for both insulation and arc quenching', 'A higher operating voltage, so less current flows through the contacts', 'Another F-gas with a lower GWP, under pressure in a sealed tank', 'Vacuum to interrupt the arc and dry air or solid insulation'],
           answer: 'Vacuum to interrupt the arc and dry air or solid insulation',
-          why: 'Vacuum interrupters handle the arc; air or solid materials provide insulation.',
+          why: 'SF6 often did two things: insulate and sometimes also put out the arc. Now a vacuum tube puts out the arc, and dry air or solid material keeps the live parts apart. Neither is a greenhouse gas like SF6.',
         },
         {
           q: 'A technician shows you the switchgear in a distribution substation. Which explanation goes with which term?',
@@ -791,7 +791,7 @@ export default {
           q: 'What is the biggest risk inside the cabinet of an MV installation, and what do manufacturers test good installations for?',
           options: ['Overload of the busbar; tested with a long load test', 'Gas leakage; tested with a pressure test on the tank', 'An internal arc; tested so the blast is vented away from the operator', 'Moisture in the cable termination; tested with a rain test'],
           answer: 'An internal arc; tested so the blast is vented away from the operator',
-          why: 'The biggest risk is an internal arc, a fault inside the cabinet. Good installations are tested for it (internal arc classification), so the blast is vented away from the operator.',
+          why: 'In an internal arc a spark jumps inside the cabinet and heats the air in one blast. With no way out, the door flies off. A tested cabinet leads the pressure and hot gas away from where you stand.',
         },
       ],
       practice: [
@@ -925,7 +925,7 @@ export default {
           q: 'How do fault indicators help find a fault?',
           options: ['They measure the temperature of the cable sections and report the hottest one to the control room', 'They switch the faulty section off automatically before the breaker trips', 'The fault lies between the last unit that saw fault current and the first one that did not', 'They show the voltage at the homes on the ring'],
           answer: 'The fault lies between the last unit that saw fault current and the first one that did not',
-          why: 'Fault current flows from the source up to the fault, not beyond it.',
+          why: 'Fault current flows from the primary substation up to the fault and no further. If station 5 saw something and station 6 did not, the fault is in the cable between them. The crew then need not visit every station.',
         },
         {
           q: 'Why do operators not automate every secondary substation?',
@@ -937,9 +937,9 @@ export default {
           lintOk: 'Relays and ring logic are easily confused: the logic acts after the protection and does not replace it.',
           q: 'A grid operator introduces a self-healing ring for its MV network. What does that ring do after a cable fault?',
           hint: 'Think of what a crew has to do before the lights are back on, long before the damaged cable is repaired.',
-          options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
-          answer: 'Locates, isolates and restores automatically, often within a minute',
-          why: 'The system runs the switching steps itself instead of an operator.',
+          options: ['It cuts off the fault and gives the rest power, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
+          answer: 'It cuts off the fault and gives the rest power, often within a minute',
+          why: 'The system does the switching steps that an operator would otherwise do: find the fault, isolate that section, feed the rest from the other side. A technician still has to repair the broken cable itself.',
         },
         {
           q: 'A grid operator wants to get customers back on supply faster after a cable fault. Which explanation goes with which term?',
@@ -962,7 +962,7 @@ export default {
             'The system opens the switches around the fault',
             'The system closes the open point, so the rest gets power again',
           ],
-          why: 'First the fault must be found, then the switches around it are opened, and finally the open point closes, so the rest of the ring gets power again.',
+          why: 'If the system closes the open point before the fault is isolated, it feeds the short circuit again and the healthy half fails too. That is why the section with the fault is cut out first.',
         },
       ],
       situation: {
@@ -1118,7 +1118,7 @@ export default {
           q: 'A large substation has its MV busbar divided into sections instead of one continuous busbar. What does that give?',
           options: ['The busbar can be fed from the high-voltage side without a transformer', 'The fault current becomes larger, so relays respond faster', 'One fault or one job does not take down the whole busbar', 'The sections need a station battery of their own'],
           answer: 'One fault or one job does not take down the whole busbar',
-          why: 'A large station has its busbar in sections, so one fault or one job does not take everything down.',
+          why: 'Between the sections is a switch. If something goes wrong on one section, or someone has to work on it, you open that switch and the other section keeps supplying. With one continuous busbar the whole station would lose power.',
         },
       ],
       practice: [
@@ -1451,7 +1451,7 @@ export default {
           q: 'A new solar park is connected to a feeder. What should happen to the protection?',
           options: ['The settings should be checked against the new fault currents', 'Nothing: protection works independently of what is on the network', 'The relay should be removed, because the park protects itself', 'The feeder breaker should be replaced by a heavier one'],
           answer: 'The settings should be checked against the new fault currents',
-          why: 'New sources change fault currents and can make existing settings wrong.',
+          why: 'The relays are set for fault current that comes only from the primary substation. In a fault the park delivers current too. As a result a relay can see a fault too late, or trip while its own feeder is healthy.',
         },
         {
           q: 'You are learning how the protection in a substation works. Which explanation goes with which term?',
@@ -1597,13 +1597,13 @@ export default {
           q: 'Why is fitting a larger fuse “because it kept blowing” risky?',
           options: ['A larger fuse trips faster, so far too much of the network goes out', 'It can break selectivity so an upstream fuse blows first', 'A larger fuse raises the fault level on the feeder, so relays upstream step in', 'A larger fuse makes the voltage drop for the customers on that cable'],
           answer: 'It can break selectivity so an upstream fuse blows first',
-          why: 'Then a fault takes out many more customers, and the cause stays hidden.',
+          why: 'A fuse that keeps blowing points to a cause: overload or a fault. With a larger one you stop looking for it. And in a real fault the fuse above it may now go first, so many more customers lose power.',
         },
         {
-          q: 'What is the backup function of time grading?',
-          options: ['If the nearest device trips, the supply comes in from the other side of the ring', 'If the nearest device fails, it gets a second trip signal after the grading step', 'If the nearest device fails, the next one upstream still clears the fault', 'It trips the whole feeder immediately, so that the fault cannot run on'],
-          answer: 'If the nearest device fails, the next one upstream still clears the fault',
-          why: 'The upstream relay is set slightly slower, so it acts as backup. It is a backup for clearing the fault, not for supplying customers.',
+          q: 'In a network, protection devices stand one behind the other, and the closer to the source, the longer they wait (time grading). What use is that if the protection nearest the fault fails to act?',
+          options: ['The customers then get power from the other side of the ring', 'The protection that failed gets a second signal a little later', 'The protection above it still clears the fault a little later', 'The fault dies out by itself before anything can be damaged'],
+          answer: 'The protection above it still clears the fault a little later',
+          why: 'The next protection sees the same fault current and waits just a little longer. If the fault is still there, it steps in. More customers lose power, but the fault does not keep running.',
         },
         {
           q: 'A grid operator wants as few customers as possible to lose power when there is a fault. Which explanation goes with which term?',
@@ -1750,22 +1750,22 @@ export default {
           why: 'The transformer limits the fault level to about its rating divided by uk. At half the uk that is roughly twice as much; a higher uk limits more, but drops more voltage.',
         },
         {
-          q: 'A designer determines the maximum fault current for a new network. What is the maximum fault current mainly used for?',
-          options: ['Checking that the relay sees a fault at the far end', 'Setting the grading margin between relays', 'Calculating the customer minutes of an outage', 'Sizing switchgear and cables'],
-          answer: 'Sizing switchgear and cables',
-          why: 'Equipment must survive the worst case; the minimum is for protection sensitivity.',
+          q: 'For a new network a designer calculates the largest current that can flow in a short circuit. What does he mainly need that number for?',
+          options: ['To see whether the relay notices a fault at the far end', 'To set the waiting time between two relays', 'To calculate how many customers will lose power', 'To choose switchgear and cables that can take it'],
+          answer: 'To choose switchgear and cables that can take it',
+          why: 'At the largest fault current the forces and the heat are highest, and even then nothing may give way. Whether a relay still sees a fault at the far end is checked with the smallest fault current instead.',
         },
         {
           q: 'Which voltage factor c does IEC 60909 use for the maximum fault current in MV networks?',
           options: ['0.9', '1.1', '1.0', '2.5'],
           answer: '1.1',
-          why: 'c = 1.1 for the maximum, c = 1.0 for the minimum in MV networks.',
+          why: 'The voltage before a fault can be somewhat higher than the network’s nominal value, and then the fault current is larger too. So for the worst case the standard adds 10%. For the minimum fault current c is 1.0 in MV networks.',
         },
         {
           q: 'The fault current at the end of a long MV feeder is far lower than at the start. Why does the fault current fall along a feeder?',
           options: ['The relays along the way absorb part of the current', 'The voltage factor c drops with every kilometre', 'The cable adds impedance with every kilometre', 'Customers on the feeder take part of the fault current'],
           answer: 'The cable adds impedance with every kilometre',
-          why: 'More impedance between source and fault means less current: Ohm’s law.',
+          why: 'The source voltage stays the same, but the current has to pass through more and more cable. More impedance at the same voltage gives less current. That also makes a fault at the far end harder for a relay to see.',
         },
         {
           q: 'An engineer calculates how large the current in a short circuit gets. Which explanation goes with which term?',
@@ -1787,11 +1787,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Which changes in the grid noticeably raise the fault level on a busbar? Pick all that apply.',
+          q: 'In a short circuit, current flows to the fault from all sides. Which changes make that current on the busbar of a primary substation clearly larger? Select all that apply.',
           kind: 'all',
-          options: ['An extra transformer in parallel with the existing one', 'Making a cable feeder a kilometre longer', 'Connecting a large motor nearby', 'Connecting an extra customer load', 'A closed coupler between two busbar sections'],
-          answers: ['An extra transformer in parallel with the existing one', 'Connecting a large motor nearby', 'A closed coupler between two busbar sections'],
-          why: 'Every extra source or closed coupler feeds a fault. A longer cable adds impedance and lowers the fault current, and an extra load does not feed a fault.',
+          options: ['A transformer starts running beside the existing one', 'A cable feeder is made a kilometre longer', 'A large motor is connected nearby', 'Extra homes start drawing current', 'The switch between two busbar sections is closed'],
+          answers: ['A transformer starts running beside the existing one', 'A large motor is connected nearby', 'The switch between two busbar sections is closed'],
+          why: 'Every extra source feeds the fault: a second transformer, or the transformer of the other busbar section. In a fault a large motor keeps turning for a moment and then acts as a generator. Homes do not, and a longer cable holds the current back.',
         },
       ],
       situation: {
@@ -1973,7 +1973,7 @@ export default {
           q: 'A technician has switched off an MV cable and locked the switch. What must they do before touching it?',
           options: ['Nothing: it is switched off and locked, so it is safe', 'Wait five minutes, so that any leftover charge can drain away', 'Measure that it is dead, then earth and short-circuit it', 'Ask the control room to confirm by phone that it is off'],
           answer: 'Measure that it is dead, then earth and short-circuit it',
-          why: 'Switched off is not proven dead. Measuring and earthing protect against mistakes and back-feeds.',
+          why: 'Switched off is not proven dead: it can be the wrong cable, or voltage can come in from another side. Check the tester right before and after measuring. Earthing and short-circuiting protects you if voltage comes back later after all.',
         },
       ],
       parts: [
@@ -2061,10 +2061,10 @@ export default {
           why: 'NEN 3140 applies the five rules to low voltage, up to 1,000 V AC; NEN 3840 applies to higher voltages, so MV and HV. Both build on NEN-EN 50110.',
         },
         {
-          q: 'What is the correct order of the first three safety rules?',
-          options: ['Disconnect, secure against reconnection, verify dead', 'Earth and short-circuit, disconnect, verify dead', 'Verify dead, disconnect, protect against live parts nearby', 'Protect against live parts nearby, earth, disconnect'],
-          answer: 'Disconnect, secure against reconnection, verify dead',
-          why: 'First isolate, then make sure it stays isolated, then prove it is dead. Only then earth and short-circuit.',
+          q: 'A technician has to work on a cable. Before he may earth it, he must do three things: measure that there is no voltage, lock, and isolate it on all sides. In which order?',
+          options: ['Isolate, lock, measure', 'Lock, measure, isolate', 'Measure, isolate, lock', 'Isolate, measure, lock'],
+          answer: 'Isolate, lock, measure',
+          why: 'Without a lock someone can switch the cable back on, even right after you measure. So isolate first, then lock, then measure, with a tester you check before and after. Only then earth and short-circuit.',
         },
         {
           q: 'In the Netherlands, what allows a skilled technician to work on an installation as a VP?',
@@ -2092,7 +2092,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the five safety rules in the right order.',
+          q: 'Before anyone works on an installation, they make it safe with five rules. Put them in the right order.',
           kind: 'order',
           items: [
             'Isolate, on all sides',
@@ -2101,7 +2101,7 @@ export default {
             'Earth and short-circuit',
             'Shield nearby live parts',
           ],
-          why: 'The five rules always apply in this order: first isolate, then lock, then prove it is dead, then earth and short-circuit, and finally shield the parts nearby.',
+          why: 'Each step makes the next one safe. Without a lock, your measurement is worth nothing a minute later. Earth without measuring and you may short-circuit a live cable. Last, you shield whatever nearby is still live.',
         },
       ],
       situation: {
@@ -2225,14 +2225,14 @@ export default {
           q: 'Why is a dark voltage indicator lamp on an RMU not enough proof that a cable is dead?',
           options: ['The lamp is meant for low-voltage cables', 'The lamp shows the earth connection, not the three phases', 'The lamp needs a full minute to warm up after switching', 'The lamp or its sensor may simply have failed'],
           answer: 'The lamp or its sensor may simply have failed',
-          why: 'That is why the indicator is checked first, and all three phases are read.',
+          why: 'A broken lamp is dark too. So check the indicator right before and right after reading it, and read all three phases. If it works both times, dark really means something. Only then do you earth.',
         },
         {
-          q: 'What does an earthing set do at the work location?',
+          q: 'A technician has measured that a cable is dead and fits clamps with thick cables on it at the work location, an earthing set. What does that set do?',
           hint: 'It is fitted after the voltage is proven gone. What must happen if voltage comes back anyway while people are working?',
-          options: ['Connects all phases to each other and to earth', 'Measures whether the cable is still live before the crew starts', 'Locks the station switch', 'Limits the fault current if someone switches on by mistake'],
-          answer: 'Connects all phases to each other and to earth',
-          why: 'If voltage returns, the set carries the current to earth until the protection trips, and the crew can see it is on.',
+          options: ['It connects all phases to each other and to earth', 'It measures during the work whether voltage returns', 'It locks the switch in the station', 'It keeps the fault current small if someone switches on'],
+          answer: 'It connects all phases to each other and to earth',
+          why: 'If someone switches on by mistake, the current runs through the set and not through the technician. The short circuit is large on purpose, so the protection trips fast. The crew can also see that it is on.',
         },
         {
           q: 'Why are both ends of a dead cable earthed, even when only one end could be switched on?',
@@ -2391,11 +2391,11 @@ export default {
         },
         {
           lintOk: 'SF6 sounds dangerous, so even reading the gauge seems a job for an appointed person; nothing is operated.',
-          q: 'Which of these is an operating action that needs a trained, appointed person under NEN 3840?',
+          q: 'Under NEN 3840, some actions in a medium-voltage station may only be done by someone trained and appointed for them. For which one does that hold?',
           hint: 'Picture each action as it is carried out. Where is the person, and what happens to them if it goes wrong?',
-          options: ['Racking out an MV circuit breaker', 'Pressing a push button on a control desk', 'Reading the SF6 pressure gauge', 'Checking a switch position on the mimic diagram'],
+          options: ['Racking out an MV circuit breaker', 'Pressing a button on a control desk', 'Reading the SF6 pressure gauge', 'Reading a switch position on the diagram'],
           answer: 'Racking out an MV circuit breaker',
-          why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action. Reading a position or a pressure operates nothing.',
+          why: 'When racking out you pull the breaker from its bay, close to live parts. If that goes wrong, you are standing next to an arc. Reading changes nothing in the installation, and at the desk you are at a distance.',
         },
         {
           q: 'Before work starts, the person responsible for the installation (IV) hands the work site over in writing to the person who leads the job (WV). What does that handover contain?',
@@ -2570,7 +2570,7 @@ export default {
           q: 'How often does NEN 3840 ask at least for a visual check of an MV installation?',
           options: ['After a fault has occurred', 'Once a year', 'Once in five years', 'When the installation is extended'],
           answer: 'Once a year',
-          why: 'At least a yearly visual check; the IV decides whether measurements such as thermography or partial discharge are needed too.',
+          why: 'You spot moisture, dust and loose connections on a round of the installation, before they cause a fault. Every five years is too little for that. The person responsible for the installation (IV) decides whether measurements such as thermal images are needed too.',
         },
         {
           q: 'A factory with its own medium-voltage installation talks with the grid operator. Which explanation goes with which term?',
