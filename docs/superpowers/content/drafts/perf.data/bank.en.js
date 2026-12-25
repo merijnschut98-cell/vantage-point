@@ -65,7 +65,7 @@ export default {
       lintOk: "select-all: the wrong options are deliberately everyday reasons outside the lesson words",
     }),
     q('b6', 'collect', 2, 'routine', "If you can do nothing about it, say so too.", {
-      q: "A stop sheet mostly shows “material late” from one supplier. The crew cannot do anything about it, so the team leader wants to leave it out of the day start. What do you advise?",
+      q: "A stop sheet mostly shows “material late” from one supplier. The crew cannot do anything about it, so the team leader does not want to discuss it. What do you advise?",
       options: [
         "Discuss the reasons the crew can change by itself and skip the other ones",
         "Take the reason off the sheet, to make more room for the others",
@@ -119,12 +119,12 @@ export default {
       q: "Six managers used to get an overview every month. To test whether anyone misses it, you stop sending it, with the owner’s agreement. After two weeks nobody has asked for it. What is best now?",
       options: [
         "Stop for good, and no longer keep the figures underneath",
-        "Wait longer: they may be using it just once a month, at a meeting",
-        "Ask the six managers when they last used it, and what for",
+        "Wait longer: they may be using it just once a month",
+        "Ask the six managers when they last used it",
         "Send it again, since silence does not prove that nobody reads it",
       ],
-      answer: "Wait longer: they may be using it just once a month, at a meeting",
-      close: "Ask the six managers when they last used it, and what for",
+      answer: "Wait longer: they may be using it just once a month",
+      close: "Ask the six managers when they last used it",
       why: "A manager who uses the overview just in the monthly meeting cannot miss it yet after two weeks. So wait until there has been such a meeting. Asking is defensible if you must decide fast, but then you hear what people remember, not whether they really miss it.",
     }),
     q('b11', 'collect', 4, 'burden', "Stopping is a decision for the process owner, not for whoever is fed up with it.", {
@@ -372,12 +372,12 @@ export default {
     q('b31', 'source', 4, 'corrections', "Add that this protects him: if someone has doubts, he can show what happened.", {
       q: "A team leader is judged on a figure that he can change himself. From now on a second person checks his changes. “So you do not trust me”, he says. What do you answer?",
       options: [
-        "“If someone asks later whether you made it look better, she can say it was right.”",
+        "“If someone asks later whether you made it look better, that colleague can say it was right.”",
         "“It is just for a while: once the trust is back, we will drop that second check again.”",
         "“It is a formality: whatever you change, the other simply approves.”",
         "“I do trust you, so in your case we can simply skip that second check.”",
       ],
-      answer: "“If someone asks later whether you made it look better, she can say it was right.”",
+      answer: "“If someone asks later whether you made it look better, that colleague can say it was right.”",
       why: "Whoever can change their own figure is suspected sooner or later, even if they are honest. A second person who has seen it then protects him. Skipping the check or making it a formality is meant kindly, but then he no longer has that protection.",
     }),
     // ---- shape ----

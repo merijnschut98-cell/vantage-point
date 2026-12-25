@@ -372,12 +372,12 @@ export default {
     q('b31', 'source', 4, 'corrections', "Zeg erbij dat het hem beschermt: als iemand twijfelt, kan hij laten zien wat er is gebeurd.", {
       q: "Een teamleider wordt beoordeeld op een cijfer dat hij zelf kan aanpassen. Voortaan kijkt een tweede persoon zijn aanpassingen na. “Jullie vertrouwen me dus niet”, zegt hij. Wat antwoord je?",
       options: [
-        "“Vraagt iemand later of je het mooier maakte, dan kan zij zeggen dat het klopte.”",
+        "“Vraagt iemand later of je het mooier maakte, dan kan die collega zeggen dat het klopte.”",
         "“Het geldt maar even: als het vertrouwen terug is, halen we die controle er weer af.”",
         "“Het is een formaliteit: wat jij wijzigt, keurt de ander gewoon goed.”",
         "“Jou vertrouw ik wel, dus bij jou slaan we die controle gewoon over.”",
       ],
-      answer: "“Vraagt iemand later of je het mooier maakte, dan kan zij zeggen dat het klopte.”",
+      answer: "“Vraagt iemand later of je het mooier maakte, dan kan die collega zeggen dat het klopte.”",
       why: "Wie zijn eigen cijfer kan veranderen, wordt vroeg of laat verdacht, ook als hij eerlijk is. Een tweede persoon die het heeft gezien, beschermt hem dan. De controle overslaan of er een formaliteit van maken is aardig bedoeld, maar dan heeft hij die bescherming niet meer.",
     }),
     // ---- shape ----
