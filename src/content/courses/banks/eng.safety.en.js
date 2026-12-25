@@ -412,7 +412,7 @@ export default {
       level: 4,
       source: { lesson: "eng.safety.culture", quote: "Hudson’s five rungs: pathological, reactive, calculative, proactive, generative; a conversation tool, not a precise measurement." },
       q: "On the safety culture ladder “generative” is the top rung and “proactive” the one below. A department calls itself proactive: it fixes every hazard from its audits within 30 days. What would show that it is moving towards generative?",
-      options: ["More audits per year and a larger set of safety indicators, reviewed in a monthly meeting by the management team","A certificate from an external audit of its safety management system, valid for three years","A lower number of lost-time injuries than the sector average over the last three years","Crews raise and fix problems themselves in daily work, and production plans are checked with them for safety"],
+      options: ["More audits per year and a larger set of safety indicators, reviewed in a monthly meeting by the management team","A certificate from an external audit of its safety management system","A lower number of lost-time injuries than the sector average over the last three years","Crews raise and fix problems themselves in daily work, and production plans are checked with them for safety"],
       answer: "Crews raise and fix problems themselves in daily work, and production plans are checked with them for safety",
       why: "On the top rung safety is part of ordinary work: crews solve hazards themselves without waiting for an audit, and safety already counts in the planning. More audits and figures are more of what the department does now. A certificate or a low accident figure says little about how people work every day.",
     },
