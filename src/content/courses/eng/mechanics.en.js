@@ -959,7 +959,7 @@ export default {
           id: 'cert',
           title: 'The material certificate',
           teach: [
-            'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
+            'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and, if required, impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
           ],
           why: [
             'Steel from one melt has the same composition and properties, but another melt can differ. The certificate is therefore valid for that one heat. To know what your part can do, you must know the properties of that heat.',

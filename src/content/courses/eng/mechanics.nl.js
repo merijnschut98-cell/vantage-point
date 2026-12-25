@@ -964,7 +964,7 @@ export default {
           id: 'cert',
           title: 'Het materiaalcertificaat',
           teach: [
-            'Bij elke partij staal hoort een materiaalcertificaat, vaak een 3.1-certificaat (EN 10204): de gemeten vloeigrens, treksterkte, rek bij breuk (hoeveel het uitrekt voor het breekt) en kerfslagwaarde van die partij. Vraag erom bij veiligheidskritische onderdelen.\n\nEen veelgemaakte fout: iemand noemt een veiligheidsfactor van 2, maar tegen breuk in plaats van vloeien, of op het statische gewicht terwijl de belasting dynamisch is. Experts discussiëren minder over het getal dan over waar het tegen afgezet is. De scherpe vraag: “Veiligheidsfactor tegen wat, en op welke belasting?”',
+            'Bij elke partij staal hoort een materiaalcertificaat, vaak een 3.1-certificaat (EN 10204): de gemeten vloeigrens, treksterkte, rek bij breuk (hoeveel het uitrekt voor het breekt) en, als die test gevraagd is, de kerfslagwaarde van die partij. Vraag erom bij veiligheidskritische onderdelen.\n\nEen veelgemaakte fout: iemand noemt een veiligheidsfactor van 2, maar tegen breuk in plaats van vloeien, of op het statische gewicht terwijl de belasting dynamisch is. Experts discussiëren minder over het getal dan over waar het tegen afgezet is. De scherpe vraag: “Veiligheidsfactor tegen wat, en op welke belasting?”',
           ],
           why: [
             'Staal uit één smelt heeft dezelfde samenstelling en eigenschappen, maar een andere smelt kan afwijken. Het certificaat geldt dus voor die ene charge. Wie weet wat zijn onderdeel kan, moet de eigenschappen van díe charge kennen.',
