@@ -388,7 +388,7 @@ export default {
       q: 'In een contract voor cloudsoftware van een waterschap staat: “Na afloop wist de leverancier alle gegevens van de klant binnen 30 dagen.” Het waterschap moet de gegevens over zijn pompen en leidingen tientallen jaren bewaren. Welke wijziging is de beste?',
       options: [
         'Pas wissen nadat het waterschap heeft bevestigd dat de teruggeleverde export compleet en leesbaar is, en het formaat en de bewaartermijn noemen',
-        'Het recht toevoegen om het datacenter van de leverancier eens per jaar te auditen, uit te voeren door het eigen securityteam van het waterschap',
+        'Het recht toevoegen om het datacenter van de leverancier eens per jaar te auditen, uit te voeren door het eigen securityteam van het waterschap, met verslag aan het bestuur',
         'De wistermijn inkorten van 30 naar 7 dagen, zodat de data niet langer dan strikt nodig bij de leverancier blijft',
         'Een maandelijkse export van de data naar de eigen opslag van het waterschap eisen, vanaf de eerste maand van het contract',
       ],

@@ -133,7 +133,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.agile.scrumbasics', quote: 'Een nieuwe sprint begint direct na de vorige.' },
       q: 'Een zuivelteam sluit sprint 7 vrijdag af met de Sprint Retrospective. De Product Owner stelt een rustige week voor vóór sprint 8, “om alles goed voor te bereiden”. Wat zegt Scrum daarover?',
-      options: ['Een rustige week is prima als de belanghebbenden het goedvinden', 'Een week tussen sprints is gebruikelijk, om het team rust te geven', 'Een nieuwe sprint begint als de Product Owner het Increment heeft goedgekeurd', 'Sprint 8 begint meteen; voorbereiden gebeurt doorlopend tijdens de sprints (refinement)'],
+      options: ['Een rustige week is prima als de belanghebbenden het goedvinden', 'Een week tussen sprints is gebruikelijk, om het team rust en tijd voor de volgende planning te geven', 'Een nieuwe sprint begint als de Product Owner het Increment heeft goedgekeurd en het plan klaarligt', 'Sprint 8 begint meteen; voorbereiden gebeurt doorlopend tijdens de sprints (refinement)'],
       answer: 'Sprint 8 begint meteen; voorbereiden gebeurt doorlopend tijdens de sprints (refinement)',
       why: 'Een nieuwe sprint begint direct na de vorige, en dat geeft het team zijn ritme. De Product Backlog voorbereiden is refinement en gebeurt doorlopend, dus daar is geen pauze tussen sprints voor nodig.',
     },

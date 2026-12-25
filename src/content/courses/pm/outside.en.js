@@ -2023,7 +2023,7 @@ export default {
         {
           "q": "A programmer makes the controls of a machine and says the emergency stops work. You cannot read his code. What is a sensible check?",
           "options": [
-            "Ask him to confirm in writing that every single stop has been checked",
+            "Ask him to confirm in writing that every stop is checked and works",
             "Watch the test where each stop is triggered, and get it signed",
             "Read the safety part of the code yourself, with his help",
             "Trust him, since asking for proof would undermine him"
@@ -2907,7 +2907,7 @@ export default {
           "options": [
             "He has not shown anything that works",
             "He has said “almost done” for weeks",
-            "He suddenly plans more software meetings",
+            "He suddenly plans more meetings",
             "He gives vague answers to questions"
           ],
           "answer": "He has not shown anything that works",

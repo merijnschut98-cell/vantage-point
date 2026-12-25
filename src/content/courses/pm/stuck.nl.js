@@ -3121,11 +3121,11 @@ export default {
           "q": "Welke vraag aan de sponsor is het meest concreet?",
           "options": [
             "“Kun je het project de komende weken wat meer steunen?”",
-            "“Zeg je maandag in het overleg dat de planners een dag vrij zijn?”",
+            "“Zeg je maandag in het overleg dat planners één dag per week vrij zijn?”",
             "“Heb je deze maand een keer tijd om bij te praten?”",
             "“Wil je de voortgang van het team de komende tijd goed in de gaten houden?”"
           ],
-          "answer": "“Zeg je maandag in het overleg dat de planners een dag vrij zijn?”",
+          "answer": "“Zeg je maandag in het overleg dat planners één dag per week vrij zijn?”",
           "why": "Wie, wat en wanneer zijn duidelijk; hij kan ja of nee zeggen."
         },
         {

@@ -2395,7 +2395,7 @@ export default {
             "Admit it plainly and say what you will do",
             "First list the reasons it was not your fault",
             "Wait until the client brings it up themselves",
-            "Share the blame with the supplier on the call"
+            "Put the blame for the delay on the client"
           ],
           "answer": "Admit it plainly and say what you will do",
           "why": "A quick admission removes the fight the client is braced for, and a concrete fix gives them something to trust."

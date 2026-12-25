@@ -3418,7 +3418,7 @@ export default {
         {
           "q": "The project is closed and you want to stay in touch with the client in a natural way. What do you do?",
           "options": [
-            "Send a short sales e-mail about your firm’s services now and then, to stay visible",
+            "Send a short sales e-mail about your firm’s services a few times a month, to stay visible",
             "Phone monthly to ask whether there is new work coming up that you can help with",
             "Wait until the client calls you themselves, so you do not seem pushy or needy",
             "Do the agreed follow-ups, plus now and then something useful for their problem"

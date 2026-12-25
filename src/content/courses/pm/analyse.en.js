@@ -2637,9 +2637,9 @@ export default {
             "“More requests make work wait longer.”",
             "“I know with 80% certainty that more requests are the cause.”",
             "“There are signs that requests play a part, but more research is needed.”",
-            "“It was right in eight of ten weeks. In two it was not, and I do not know why.”"
+            "“It was right in eight of ten weeks. In two it was not, and I do not know why yet.”"
           ],
-          "answer": "“It was right in eight of ten weeks. In two it was not, and I do not know why.”",
+          "answer": "“It was right in eight of ten weeks. In two it was not, and I do not know why yet.”",
           "why": "This way the sponsor knows how strong your evidence is and what you do not know yet. “Eight of ten” is a count, not 80% certainty. If you only say that it is so, you hide two weeks. And “more research is needed” does not help them choose."
         }
       ],
