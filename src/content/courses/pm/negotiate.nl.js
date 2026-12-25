@@ -1311,13 +1311,13 @@ export default {
           "options": [
             "Ik haal 3% van het totaal af, dan komen we verder",
             "Als jullie vandaag tekenen, kan ik de start naar voren halen",
-            "Als jullie de data op dag één leveren, werk ik een dag korter",
+            "Als jullie de data op dag één leveren, reken ik een dag minder",
             "Ik kijk wat ik kan doen en laat het je weten",
             "Als jullie vooraf betalen, laat ik het tarief staan"
           ],
           "answers": [
             "Als jullie vandaag tekenen, kan ik de start naar voren halen",
-            "Als jullie de data op dag één leveren, werk ik een dag korter",
+            "Als jullie de data op dag één leveren, reken ik een dag minder",
             "Als jullie vooraf betalen, laat ik het tarief staan"
           ],
           "why": "Zo’n zin heet een voorwaardelijke concessie: “als jij…, dan ik…”. De korting in één keer en het vage “ik kijk wat ik kan doen” vragen niets terug. Dan leert de klant dat vragen genoeg is."

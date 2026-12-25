@@ -124,7 +124,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.close.acceptance', quote: 'List what remains: item, owner, date.' },
       kind: 'match',
-      q: 'Your project stops, and the ordinary department carries on with it. What does each word you use at the close mean?',
+      q: 'Your project is finished, and the ordinary department carries on with it. What does each word you use at the close mean?',
       pairs: [['Project charter', 'The short written agreement on goal, scope, roles and timing'], ['Open points list', 'What still has to happen, per item with an owner and a date'], ['Line organisation', 'The normal hierarchy that runs the daily work']],
       why: 'The project charter says what done means. What is not finished by then goes on the open points list. The owners of those come from the line organisation, because your project team will soon no longer exist.',
     },

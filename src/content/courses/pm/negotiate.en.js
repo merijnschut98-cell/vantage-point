@@ -1311,13 +1311,13 @@ export default {
           "options": [
             "I’ll take 3% off the total so we can move on",
             "If you sign today, I can bring the start forward",
-            "If you deliver the data on day one, I’ll work a day less",
+            "If you deliver the data on day one, I’ll charge a day less",
             "I’ll see what I can do and let you know",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
           "answers": [
             "If you sign today, I can bring the start forward",
-            "If you deliver the data on day one, I’ll work a day less",
+            "If you deliver the data on day one, I’ll charge a day less",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
           "why": "Such a sentence is called a conditional concession: “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back. Then the client learns that asking is enough."

@@ -2509,7 +2509,7 @@ export default {
               'Gives each step its own place on the board',
             ],
           ],
-          why: 'A digital board replaces what you do in a room with your voice and hands. Hidden mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
+          why: 'A digital board replaces what you do in a room with your voice and hands. Private mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
         },
         {
           q: 'You lead a session to collect ideas and pick the best three. Everyone has been welcomed. Put the steps that follow in the right order.',

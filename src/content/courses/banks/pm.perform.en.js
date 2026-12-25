@@ -379,7 +379,7 @@ export default {
         'data',
         'system',
         'goal',
-        'method',
+        'schedule',
       ],
       why: 'Nothing got faster; only the counting changed. Sorting faster would improve the system. Sending the hardest samples to another lab would distort the system, because then what comes in changes. These three ways to reach a target come from Brian Joiner.',
     },

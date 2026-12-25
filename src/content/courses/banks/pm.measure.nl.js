@@ -770,10 +770,10 @@ export default {
       "kind": "order",
       "q": 'Planners geven elke te late aanvraag een code voor de oorzaak. Je wilt weten of ze de codes op dezelfde manier gebruiken. Zet de stappen op volgorde.',
       "items": [
-        "Laat twee of drie mensen dezelfde 20 items indelen zonder te overleggen",
+        "Laat twee of drie mensen dezelfde 20 aanvragen indelen zonder te overleggen",
         "Tel hoe vaak ze dezelfde code geven",
-        "Kijk naar de items waar ze verschillen en scherp de definities aan",
-        "Test opnieuw met nieuwe items"
+        "Kijk naar de aanvragen waar ze verschillen en scherp de omschrijvingen aan",
+        "Test opnieuw met nieuwe aanvragen"
       ],
       "why": 'Je kunt pas tellen als ieder los van elkaar codes heeft gegeven. De telling wijst de aanvragen aan waar ze verschillen, en daaraan zie je welke omschrijving vaag is. Of de scherpere omschrijving helpt, test je met nieuwe aanvragen, want de oude kennen ze al.'
     },

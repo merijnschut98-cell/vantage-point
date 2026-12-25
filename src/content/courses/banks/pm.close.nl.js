@@ -124,7 +124,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.close.acceptance', quote: 'Zet op een rij wat er nog ligt: punt, eigenaar, datum.' },
       kind: 'match',
-      q: 'Je project stopt, en de gewone afdeling gaat ermee verder. Wat betekent elk woord dat je bij de afsluiting gebruikt?',
+      q: 'Je project is klaar, en de gewone afdeling gaat ermee verder. Wat betekent elk woord dat je bij de afsluiting gebruikt?',
       pairs: [['Projectopdracht', 'De korte schriftelijke afspraak over doel, scope, rollen en planning'], ['Openpuntenlijst', 'Wat nog moet gebeuren, per punt met een eigenaar en een datum'], ['Lijnorganisatie', 'De gewone hiërarchie die het dagelijkse werk draait']],
       why: 'In de projectopdracht staat wat klaar betekent. Wat dan nog niet af is, gaat op de openpuntenlijst. De eigenaren daarvan komen uit de lijnorganisatie, want jouw projectteam bestaat straks niet meer.',
     },

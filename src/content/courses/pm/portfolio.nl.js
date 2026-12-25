@@ -1120,7 +1120,7 @@ export default {
       recall: [
         {
           q: 'Je hebt te weinig mensen voor al je projecten. Eén project moet van de wet. Dat zet je apart voordat je de rest op waarde rangschikt. Waarom?',
-          options: ['Het heeft de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt het toch al in een apart budget, buiten de capex', 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit', 'De directie ziet het liever niet in de rangorde naast de rest'],
+          options: ['Het heeft de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt het toch al apart, buiten het budget voor investeringen', 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit', 'De directie ziet het liever niet in de rangorde naast de rest'],
           answer: 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit',
           why: 'Een wettelijk verplicht project doe je, ook als het weinig oplevert. Vergelijken met andere projecten heeft dan geen zin. Haal eerst de dagen en het geld ervoor weg, dan zie je wat er echt over is om te verdelen. Houd het wel zo klein als mag.',
         },

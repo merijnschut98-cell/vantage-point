@@ -770,10 +770,10 @@ export default {
       "kind": "order",
       "q": 'Planners give every late request a code for the cause. You want to know whether they use the codes in the same way. Put the steps in order.',
       "items": [
-        "Let two or three people classify the same 20 items without talking",
+        "Let two or three people classify the same 20 requests without talking",
         "Count how often they give the same code",
-        "Look at the items where they differ and sharpen the definitions",
-        "Test again with new items"
+        "Look at the requests where they differ and sharpen the descriptions",
+        "Test again with new requests"
       ],
       "why": 'You can only count once each has given codes separately. The count points out the requests where they differ, and those show which description is vague. Whether the sharper description helps, you test with new requests, because they already know the old ones.'
     },

@@ -1118,7 +1118,7 @@ export default {
       recall: [
         {
           q: 'You have too few people for your projects. One project is required by law. You set it apart before you rank the rest by value. Why?',
-          options: ['It has the highest value per scarce day on the whole list', 'Finance books it in a separate budget anyway, outside the capex', 'It must happen whatever its score, so it uses capacity first', 'The board prefers not to see it in the ranking next to the rest'],
+          options: ['It has the highest value per scarce day on the whole list', 'Finance books it separately anyway, outside the investment budget', 'It must happen whatever its score, so it uses capacity first', 'The board prefers not to see it in the ranking next to the rest'],
           answer: 'It must happen whatever its score, so it uses capacity first',
           why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep it as small as allowed.',
         },

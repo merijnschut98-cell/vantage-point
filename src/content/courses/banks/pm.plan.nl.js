@@ -215,7 +215,7 @@ export default {
       topic: 'schedule',
       level: 3,
       source: { lesson: 'pm.plan.network', quote: 'zoveel mag een activiteit uitlopen zonder dat de volgende activiteit later kan beginnen' },
-      q: 'In je planning staat bij een taak: totale speling 3 weken, vrije speling 0. De eerste beschermt de einddatum, de tweede de taak erna. Nu loopt de taak een week uit. Wat gebeurt er?',
+      q: 'Een taak heeft 3 weken totale speling en 0 weken vrije speling. Totale speling meet je tot de einddatum, vrije speling tot de volgende taak. Nu loopt de taak een week uit. Wat gebeurt er?',
       options: ['De einddatum schuift een week op, de taak erna blijft staan', 'De taak ligt op het kritieke pad, dus de einddatum schuift', 'Er schuift niets, want er is nog 2 weken speling over', 'De taak erna start een week later, de einddatum blijft staan'],
       answer: 'De taak erna start een week later, de einddatum blijft staan',
       why: 'De vrije speling is 0, dus de taak erna krijgt er meteen last van. De einddatum schuift pas als de 3 weken totale speling op zijn, en daar is er nu één van gebruikt. Op het kritieke pad zou ook de totale speling 0 zijn.',

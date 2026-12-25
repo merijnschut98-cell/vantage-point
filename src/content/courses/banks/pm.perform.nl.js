@@ -380,7 +380,7 @@ export default {
         'data',
         'systeem',
         'doelen',
-        'methode',
+        'planning',
       ],
       why: 'Er werd niets sneller; alleen het tellen veranderde. Sneller sorteren zou het systeem verbeteren. De moeilijkste monsters naar een ander lab sturen zou het systeem vervormen, want dan verandert wat er binnenkomt. Deze drie manieren om een doel te halen komen van Brian Joiner.',
     },

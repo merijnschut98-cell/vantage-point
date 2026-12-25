@@ -215,7 +215,7 @@ export default {
       topic: 'schedule',
       level: 3,
       source: { lesson: 'pm.plan.network', quote: 'how much an activity may slip without delaying the start of the next activity' },
-      q: 'In your plan a task has a total float of 3 weeks and a free float of 0. The first protects the end date, the second the task after it. Now the task slips a week. What happens?',
+      q: 'A task has 3 weeks of total float and 0 weeks of free float. Total float is measured to the end date, free float to the next task. Now the task slips a week. What happens?',
       options: ['The end date moves a week, the task after it stays put', 'The task is on the critical path, so the end date moves', 'Nothing moves, because there are still 2 weeks of float left', 'The task after it starts a week later, the end date stays put'],
       answer: 'The task after it starts a week later, the end date stays put',
       why: 'The free float is 0, so the task after it is affected at once. The end date moves only when the 3 weeks of total float are used up, and one of those is gone now. On the critical path the total float would be 0 too.',
