@@ -97,7 +97,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke uitspraken over het gemiddelde en de mediaan kloppen? Kies alle juiste antwoorden.',
+          q: 'Van een rij klussen ken je de duur. Je rekent het gemiddelde en de mediaan uit en vergelijkt die twee. Welke uitspraken over die cijfers kloppen? Kies alle juiste antwoorden.',
           options: [
             'Liggen ze ver uit elkaar, dan zijn er vaak uitschieters',
             'Zijn ze gelijk, dan liggen de gevallen dicht bij elkaar',
@@ -106,18 +106,18 @@ export default {
             'De mediaan ligt midden tussen de kortste en de langste',
           ],
           answers: ['Liggen ze ver uit elkaar, dan zijn er vaak uitschieters', 'Zijn ze gelijk, dan kunnen er toch twee groepen zijn'],
-          why: 'Uitschieters trekken het gemiddelde weg van de mediaan. Gelijke getallen bewijzen niets: vier keer 10 en vier keer 30 geeft voor allebei 20. De mediaan is de middelste op volgorde, niet de meest voorkomende en niet het midden tussen de uitersten.',
+          why: 'Een paar heel lange klussen trekken het gemiddelde omhoog. De mediaan niet: dat is de middelste als je alles op volgorde zet. Zijn ze gelijk, dan weet je nog weinig: vier klussen van 10 dagen en vier van 30 geven voor allebei 20.',
         },
         {
-          q: 'Van zeven offertes is bij zes de doorlooptijd kort en bij één heel lang. Wat doet die ene met gemiddelde en mediaan?',
+          q: 'Zes van je zeven offertes waren snel klaar, één duurde heel lang. Je rekent het gemiddelde uit, en de mediaan: de middelste als je ze op volgorde zet. Wat doet die ene lange offerte met die twee?',
           options: [
             'Ze schuiven even ver op, want de offerte telt in beide mee',
             'De mediaan schuift flink op, het gemiddelde veel minder',
             'Het gemiddelde schuift flink op, de mediaan veel minder',
-            'Geen van beide verandert, want één geval is te weinig',
+            'Geen van beide verandert, want één offerte is te weinig',
           ],
           answer: 'Het gemiddelde schuift flink op, de mediaan veel minder',
-          why: 'In het gemiddelde telt de waarde zelf mee, dus een lange offerte trekt. De mediaan kijkt alleen naar wie in het midden staat.',
+          why: 'Voor het gemiddelde tel je alle dagen op, dus één heel lange offerte maakt de som veel groter. Voor de mediaan telt alleen de volgorde. Of de langste nu 30 of 300 dagen duurt, de middelste blijft dezelfde.',
         },
       ],
       practice: [
@@ -129,18 +129,18 @@ export default {
             ['De meeste zijn kort, een paar zijn heel lang', 'Lange staart'],
             ['Er zijn twee soorten werk, elk met een eigen duur', 'Twee groepen'],
           ],
-          why: 'Dicht bijeen is voorspelbaar. Een lange staart vraagt om de uitschieters. Twee groepen vragen om de vraag wat hen onderscheidt.',
+          why: 'De vorm zegt of één getal genoeg vertelt. Liggen de tijden dicht bijeen, dan past het gemiddelde bij bijna elke klus. Bij een lange staart trekken een paar heel lange klussen het omhoog. Bij twee groepen valt het ertussen, waar bijna geen klus zit.',
         },
         {
-          q: 'Een manager vraagt je om “gemiddeld 20 dagen” in het verslag voor de directie te zetten. Wat is het beste eerste antwoord?',
+          q: 'Een manager zegt: “Zet in het verslag voor de directie dat een reparatie gemiddeld 20 dagen duurt.” Meer dan dat ene getal heb je niet gezien. Wat is het beste eerste antwoord?',
           options: [
             '“Zeker, ik zet er 20 dagen in, want dat is het gemiddelde.”',
-            '“Mag ik de losse gevallen zien, dan weet ik wat ik vertel.”',
-            '“Ik neem liever de mediaan, die is eerlijker.”',
+            '“Mag ik eerst zien hoe lang de losse reparaties duurden?”',
+            '“Ik neem liever de middelste waarde, die is eerlijker.”',
             '“Liever niet, een gemiddelde geeft een vals beeld.”',
           ],
-          answer: '“Mag ik de losse gevallen zien, dan weet ik wat ik vertel.”',
-          why: 'De losse gevallen laten zien of het getal een eerlijk beeld geeft. Ongezien overnemen kan misleiden, en geen van beide samenvattingen is op zichzelf eerlijk of vals.',
+          answer: '“Mag ik eerst zien hoe lang de losse reparaties duurden?”',
+          why: 'Achter gemiddeld 20 dagen kunnen reparaties van rond de 20 dagen zitten, maar ook van 10 en 30. Pas als je ze los ziet, weet je of het getal een eerlijk beeld geeft. Het gemiddelde is niet altijd misleidend, en de middelste waarde niet altijd eerlijk.',
         },
       ],
       situation: {
@@ -234,13 +234,13 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'Koppel elke vraag van een manager aan de samenvatting die erbij past.',
+          q: 'Een manager stelt drie vragen over hoe lang klanten op hun order wachten. Koppel elke vraag aan het cijfer dat er antwoord op geeft.',
           pairs: [
-            ['Hoe lang duurt een normale order?', 'De mediaan'],
-            ['Houden we onze belofte aan de klant?', 'Het aandeel op tijd'],
-            ['Hoe lang wachten de pechvogels?', 'Een percentiel of de traagste gevallen'],
+            ['Hoe lang duurt een normale order?', 'De mediaan: de middelste van alle wachttijden'],
+            ['Houden we onze belofte aan de klant?', 'Het deel van de orders dat op tijd was'],
+            ['Hoe lang wachten de klanten die het slechtst af zijn?', 'De wachttijd van de traagste orders'],
           ],
-          why: 'Midden, belofte en uiteinde vragen elk een andere samenvatting.',
+          why: 'De middelste wachttijd laat zien wat normaal is, ook als een paar orders heel lang duren. Een belofte haal je of niet, dus daar tel je welk deel op tijd was. Voor wie het slechtst af is, kijk je naar de traagste orders. Een grens waar 90 procent binnen blijft (een percentiel) kan ook.',
         },
         {
           q: 'Een rapport meldt dat 95 procent van de geleverde orders op tijd was. Wat vraag je als eerste na?',
@@ -286,14 +286,14 @@ export default {
             '“Het aandeel op tijd, want dat begrijpt iedereen.”',
             '“Het gemiddelde, want daarin telt de hele reeks mee.”',
             '“De traagste order, zodat niemand later teleurgesteld is.”',
-            '“De mediaan; en ik zet de traagste gevallen ernaast.”',
+            '“De middelste wachttijd, en ik zet de traagste orders ernaast.”',
           ],
-          answer: '“De mediaan; en ik zet de traagste gevallen ernaast.”',
+          answer: '“De middelste wachttijd, en ik zet de traagste orders ernaast.”',
           close: '“Het gemiddelde, want daarin telt de hele reeks mee.”',
-          why: 'Een paar klanten wachtten extreem lang, en die trekken het gemiddelde mee. De mediaan zegt dan beter wat normaal is, en de traagste gevallen laten zien wat er ook gebeurt. Het gemiddelde is een goed antwoord als er geen uitschieters zijn.',
+          why: 'Een paar klanten wachtten extreem lang, en die trekken het gemiddelde omhoog. De middelste wachttijd, de mediaan, zegt dan beter wat normaal is. De traagste orders ernaast laten zien dat het soms misgaat. Het gemiddelde is een goed antwoord als er geen uitschieters zijn.',
         },
         {
-          q: 'Een teamleider zegt: “Laat de open orders weg, die zijn nog niet klaar.” Wat antwoord je?',
+          q: 'Je rekent uit welk deel van de orders op tijd is. Een teamleider zegt: “Laat de open orders weg, die zijn nog niet klaar.” Wat antwoord je?',
           options: [
             '“Goed, tel ze pas mee zodra ze bij de klant zijn.”',
             '“Dan zet ik ze apart, met hoeveel al te laat zijn.”',
@@ -301,7 +301,7 @@ export default {
             '“Goed, dan noem ik het aantal geleverde orders, geen percentage.”',
           ],
           answer: '“Dan zet ik ze apart, met hoeveel al te laat zijn.”',
-          why: 'Open te late orders horen in beeld, apart of erbij. Wie ze weglaat of een leverdatum verzint, geeft een te mooi beeld.',
+          why: 'Staat een order nog open terwijl de beloofde datum voorbij is, dan is hij nu al te laat. Laat je hem weg, dan lijkt het percentage beter dan het is. Een leverdatum verzinnen of alleen een aantal noemen verbergt die late orders ook.',
         },
       ],
       situation: {
@@ -461,11 +461,11 @@ export default {
           kind: 'match',
           q: 'Je wilt cijfers over twee soorten werk of twee ploegen eerlijk op het bord zetten. Koppel elk geval aan wat je dan doet.',
           pairs: [
-            ['Het totaal daalt terwijl beide soorten stijgen', 'De mix per soort laten zien'],
+            ['Het totaal daalt terwijl beide soorten stijgen', 'Laten zien hoeveel werk er van elke soort was'],
             ['Eén percentage voor twee ongelijk grote groepen', 'De aantallen optellen en dan delen'],
-            ['Eén percentiel voor twee ploegen samen', 'Opnieuw rekenen op de losse gevallen'],
+            ['Eén grens voor twee ploegen, waar 90 procent van de klussen binnen blijft', 'De losse klussen van beide ploegen samenvoegen en opnieuw rekenen'],
           ],
-          why: 'Bij een verschoven mix toon je de aantallen, percentages tel je niet zomaar op en een percentiel haal je uit alle gevallen samen.',
+          why: 'Stijgen beide soorten en daalt het totaal, dan kwam er meer moeilijk werk bij: laat dat zien. Is de ene groep groter, dan moet die zwaarder tellen, dus reken je met aantallen. Een grens voor 90 procent (een percentiel) vind je door alle klussen samen op volgorde te zetten.',
         },
       ],
       practice: [
@@ -483,7 +483,7 @@ export default {
           why: 'Het totaal beantwoordt de vraag, de groepen en aantallen laten zien waarom het beweegt. Het totaal alleen is genoeg als de mix gelijk blijft, maar die verschuift hier elke maand. Een gemiddelde van percentages is een verkeerd totaal.',
         },
         {
-          q: 'De teamleider zegt: “Mijn twee soorten klussen gaan allebei beter.” Toch zakte het totaal. Wat zeg je?',
+          q: 'Een teamleider doet twee typen klussen. Hij zegt: “Van beide kwam een groter deel op tijd klaar.” Toch zakte het percentage op tijd van al het werk samen. Wat zeg je?',
           options: [
             '“Dat kan allebei kloppen. Heb je de aantallen per soort?”',
             '“Dan moet de telling fout zijn, we tellen opnieuw.”',
@@ -491,7 +491,7 @@ export default {
             '“Dan laten we het totaal weg, want dat geeft een verkeerd beeld.”',
           ],
           answer: '“Dat kan allebei kloppen. Heb je de aantallen per soort?”',
-          why: 'Allebei kan waar zijn, als er meer moeilijk werk bij kwam. De aantallen per soort laten zien of dat zo is. Het totaal weglaten verbergt de vraag.',
+          why: 'Het kan kloppen als er meer klussen bij kwamen van de soort die vaker te laat is. Die trekken het percentage van alles samen omlaag. De aantallen per soort laten zien of dat zo is. Laat je het totaal weg, dan weet niemand waarom het zakte.',
         },
       ],
       situation: {
@@ -609,10 +609,10 @@ export default {
             'Omdat de directie de percentages wil zien en niet de dagen',
           ],
           answer: 'Omdat één zwaar geval weinig doet met een samenvatting van velen',
-          why: 'Het zware geval telt wel mee, maar gaat onder in de massa. Daarom zoek je het apart op.',
+          why: 'Een gemiddelde of percentage gaat over alle gevallen samen. Eén storing van een hele dag tussen duizend korte verandert dat getal bijna niet. Het rapport klopt dus, en toch lees je er niets over. Daarom zoek je de ergste gevallen apart op.',
         },
         {
-          q: 'Een monteur noemt je een klant die vier keer in een maand zonder stroom zat. Het percentage op tijd is goed. Wat doe je?',
+          q: 'Je maakt voor de directie een rapport over stroomstoringen. Het deel dat op tijd is verholpen, is goed. Een monteur noemt je een klant die in één maand vier keer zonder stroom zat. Wat doe je?',
           options: [
             'Je neemt de klant op bij de ergste gevallen in het rapport',
             'Je wacht tot het percentage zakt en het vanzelf opvalt',
@@ -620,10 +620,10 @@ export default {
             'Je zegt dat een goed percentage deze klant ruimschoots dekt',
           ],
           answer: 'Je neemt de klant op bij de ergste gevallen in het rapport',
-          why: 'Het geval hoort naast de samenvatting. Een percentage aanpassen verandert niet wat deze klant meemaakte, en wachten laat hem zitten.',
+          why: 'Het percentage telt elke storing apart, dus je ziet er niet aan dat één klant er vier had. Daarom zet je dit geval ernaast. Reken je het percentage anders uit, dan verdwijnt de klant weer tussen alle andere. En wachten helpt hem niet.',
         },
         {
-          q: 'In juli gaat het bord van gemiddelde naar mediaan. Het getal zakt van 14 naar 9 dagen. Wat zeg je?',
+          q: 'Op het bord stond steeds de gemiddelde doorlooptijd. Vanaf juli staat er de mediaan: de middelste als je alle klussen op volgorde zet. Het getal zakt van 14 naar 9 dagen. Wat zeg je?',
           options: [
             '“De mediaan is fout, ga direct terug naar het gemiddelde.”',
             '“Mooi, de ploeg is in juli een heel stuk sneller gaan werken.”',
@@ -631,7 +631,7 @@ export default {
             '“Dit is duidelijk bedrog, dus ik meld het meteen aan de hele directie.”',
           ],
           answer: '“Dat kan door de rekenwijze komen. Wat was het gemiddelde in juli?”',
-          why: 'Zeker is alleen dat er anders wordt gerekend, dus eerst vragen. Een oordeel over de ploeg of over opzet is nu nog niet te onderbouwen.',
+          why: 'In juli is er anders gerekend. Een paar heel lange klussen trekken een gemiddelde omhoog, een mediaan bijna niet. Met het gemiddelde van juli ernaast zie je of er ook echt sneller is gewerkt. Voor een compliment of een beschuldiging is het nog te vroeg.',
         },
         {
           kind: 'all',
@@ -656,18 +656,18 @@ export default {
             'Met niemand; je laat het bord zoals het nu is',
             'Met de ploeg van de manager, om steun te verzamelen',
             'Met de directie, in de eerstvolgende vergadering',
-            'Met je eigen projectleider, en daar laat je het bij',
+            'Met je eigen projectleider, die bepaalt wat er gebeurt',
           ],
-          answer: 'Met je eigen projectleider, en daar laat je het bij',
-          why: 'Een vermoeden van opzet bespreek je alleen met je projectleider. Hij volgt de regels van de klant. Rondvertellen of direct naar boven stappen schaadt iemand zonder bewijs.',
+          answer: 'Met je eigen projectleider, die bepaalt wat er gebeurt',
+          why: 'Je hebt een vermoeden, geen bewijs. Vertel je het rond of stap je naar de directie, dan beschadig je misschien iemand die niets fout deed. Zwijg je, dan zoekt niemand het uit. Je projectleider kent de afspraken met de klant en kan het netjes laten nagaan.',
         },
       ],
       practice: [
         {
           kind: 'order',
-          q: 'Je bereidt een rapport voor de directie voor. Zet de stappen in de goede volgorde.',
-          items: ['Haal de losse gevallen van de periode op', 'Zoek daarin de ergste gevallen op', 'Ga per ergste geval na wat de oorzaak was', 'Zet ze met oorzaak en actie naast de samenvatting'],
-          why: 'Zonder de losse gevallen vind je de ergste niet, en zonder de oorzaak kun je er niets over melden.',
+          q: 'In het maandrapport voor de directie staat alleen welk deel van de orders op tijd was. Jij wilt ook laten zien waar het echt misging. Zet de stappen in de goede volgorde.',
+          items: ['Haal alle losse orders van die maand op', 'Zoek daarin de ergste gevallen op', 'Ga per ergste geval na wat de oorzaak was', 'Zet ze met oorzaak en actie naast het percentage'],
+          why: 'In een percentage zie je geen losse orders, dus haal je die eerst op. Daaruit kies je de ergste, en pas dan weet je van welke je de oorzaak moet uitzoeken. Zonder oorzaak kan de directie er niets mee. Daarom komt het rapport als laatste.',
         },
         {
           kind: 'best',

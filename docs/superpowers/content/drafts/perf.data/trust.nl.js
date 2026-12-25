@@ -72,7 +72,7 @@ export default {
           q: 'Een monteur schrijft zijn rijtijd na de dienst op. De ene dag schat hij te ruim, de andere dag te krap. Wat voor fout is dat?',
           options: ['Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag', 'Een vaste afwijking, want hij meet de rijtijd niet met een klok', 'Geen fout, want over een hele week komt het op nul uit', 'Een keuzefout, omdat hij zelf bepaalt wat hij opschrijft'],
           answer: 'Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag',
-          why: 'Het gaat naar twee kanten. Een klok ontbreekt wel, maar daarmee wordt de fout nog niet scheef.',
+          why: 'Soms te ruim, soms te krap: zo’n fout naar twee kanten heet ruis. Een vaste afwijking zou het zijn als hij steeds te weinig opschreef. Dat er geen klok is, zegt nog niet welke van de twee het is. En over een week hoeft het niet precies op nul uit te komen.',
         },
         {
           q: 'Een planner zet de einddatum van een klus vaak een dag te laat in het systeem. Een collega wil een jaar meten in plaats van een maand, om de doorlooptijd scherp te krijgen. Wat is het beste advies?',
@@ -109,7 +109,7 @@ export default {
             ['Om twee uur vult iemand de ochtend uit zijn hoofd in', 'Schatten'],
             ['Uit gewoonte wordt “overig” aangeklikt', 'Kiezen'],
           ],
-          why: 'De plek bepaalt wat je verandert: makkelijker invoeren, eerder invoeren of een betere redenenlijst.',
+          why: 'Wat er misgaat, zegt ook wat je verandert. Wordt een stop vergeten, maak opschrijven dan makkelijker. Wordt er geschat, laat dan eerder invullen. Klikt iemand uit gewoonte iets aan, dan helpt een kortere en duidelijkere lijst met redenen.',
         },
         {
           q: 'Een collega zegt: “De operators vullen de tijden verkeerd in.” Wat is het beste antwoord?',
@@ -234,17 +234,17 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een netbeheerder wil weten of spoedklussen in het systeem terechtkomen. Welke controle vindt het beste de klussen die ontbreken?',
-          options: ['Een paar spoedklussen uit het systeem nabellen bij de monteur', 'Het aantal spoedklussen vergelijken met dat van vorig jaar', 'De monteurs vragen of hun spoedklussen goed in het systeem staan', 'De belregistratie van de storingsdienst naast het systeem leggen'],
-          answer: 'De belregistratie van de storingsdienst naast het systeem leggen',
+          q: 'Bij een netbeheerder worden spoedklussen telefonisch gemeld. Daarna moet iemand ze in het systeem zetten. Welke controle vindt het beste de spoedklussen die in het systeem ontbreken?',
+          options: ['Een paar spoedklussen uit het systeem nabellen bij de monteur', 'Het aantal spoedklussen vergelijken met dat van vorig jaar', 'De monteurs vragen of hun spoedklussen goed in het systeem staan', 'De lijst met binnengekomen telefoontjes naast het systeem leggen'],
+          answer: 'De lijst met binnengekomen telefoontjes naast het systeem leggen',
           close: 'De monteurs vragen of hun spoedklussen goed in het systeem staan',
-          why: 'De belregistratie ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
+          why: 'De telefoonlijst ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
         },
         {
           q: 'Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?',
           options: ['De stilstand op het bord is vooral te laag, door gemiste korte stops', 'Het cijfer op het bord klopt niet, dus daar sturen we niet op', 'Vier stops te weinig en één dubbel, dus per saldo valt het wel mee', 'Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken'],
           answer: 'De stilstand op het bord is vooral te laag, door gemiste korte stops',
-          why: 'Richting en aard van de fout zijn wat hij nodig heeft. Fouten tegen elkaar wegstrepen verbergt dat korte stops ontbreken.',
+          why: 'De teamleider moet weten welke kant het cijfer op wijkt, en waardoor. Dan kan hij er iets mee: korte stops makkelijker laten invoeren. Streep je de dubbele tegen een gemiste weg, dan lijkt het mee te vallen en blijft het probleem bestaan.',
         },
         {
           q: 'In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?',
@@ -258,7 +258,7 @@ export default {
           q: 'Je wilt weten of alles wat op de werkplek gebeurt ook in het systeem komt. Zet de stappen van die controle in de goede volgorde.',
           kind: 'order',
           items: ['Vertel de ploeg wat je gaat doen en waarom', 'Kijk een halve dienst mee en noteer wat er gebeurt', 'Zoek wat je noteerde op in het systeem', 'Schrijf op wat daar ontbreekt en welke kant het cijfer op wijkt'],
-          why: 'Eerst uitleg, dan kijken, dan opzoeken. De richting weet je pas als je hebt opgezocht.',
+          why: 'Vertel het eerst, anders denkt de ploeg dat je hén controleert en werkt ze misschien anders dan normaal. Daarna heb je je eigen aantekeningen nodig om iets op te zoeken. Pas na dat opzoeken weet je wat er ontbreekt, en of het cijfer te hoog of te laag is.',
         },
         {
           q: 'Je maakt cijfers over klussen en stilstand en vindt drie soorten fouten in de gegevens. Koppel elke fout aan wat die met het cijfer doet.',
@@ -403,10 +403,10 @@ export default {
       said: 'Wat je hoort in projecten: “De cijfers kloppen niet helemaal, maar het is wat we hebben.”',
       recall: [
         {
-          q: 'De actiegrens voor leveren op tijd is 95. Het bord zegt 96 en het cijfer kan een paar punten afwijken. Wat kun je het beste zeggen?',
-          options: ['Het cijfer is boven de grens, dus er hoeft niets te gebeuren', 'Het cijfer heeft een fout, dus het is onbruikbaar voor een besluit', 'Een paar punten is weinig, dus behandel 96 als een vaste uitkomst', 'De fout kan het besluit omdraaien, dus zoek uit naar welke kant'],
-          answer: 'De fout kan het besluit omdraaien, dus zoek uit naar welke kant',
-          why: 'Vlak bij de grens kan een kleine fout het antwoord veranderen. Ver ervandaan had dat niet uitgemaakt.',
+          q: 'Komt levering op tijd onder de 95 procent, dan grijpt het team in. Het bord zegt nu 96, maar dat cijfer kan er een paar punten naast zitten. Wat zeg je tegen het team?',
+          options: ['96 is boven de grens, dus er hoeft nu niets te gebeuren', 'Er zit een fout in het cijfer, dus je kunt er niets mee besluiten', 'Een paar punten is weinig, dus behandel 96 als een vaste uitkomst', 'Het echte cijfer kan onder de 95 liggen, zoek uit of 96 te hoog is'],
+          answer: 'Het echte cijfer kan onder de 95 liggen, zoek uit of 96 te hoog is',
+          why: 'Is het cijfer twee punten te hoog, dan is het echt 94 en moet het team ingrijpen. De fout kan het besluit dus omdraaien. Had er 80 gestaan, dan maakten een paar punten niets uit: dan grijp je toch in.',
         },
         {
           q: 'In een cijfer over wachttijd ontbreekt een hele ploeg, en dat is niet te herstellen. Het team bepaalt er de volgorde van het werk mee. Welke keuze past het beste?',
@@ -421,10 +421,10 @@ export default {
           why: 'Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen.',
         },
         {
-          q: 'Een engineer neemt de maten van een onderdeel op. Jullie beslissen op een krappe marge: één maat ligt vlak bij de grens van afkeuren. Welke vraag stel je hem?',
-          options: ['Kun je de maten nog eens nemen tot ze binnen de marge vallen?', 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?', 'Kunnen we de marge wat ruimer zetten, zodat de maten die je nu hebt erin passen?', 'Weet je zeker dat de operator de maten van dit onderdeel wel goed heeft genomen?'],
-          answer: 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?',
-          why: 'Dat legt de fout naast het besluit. Opnieuw meten tot het past, de marge oprekken of iemand verdenken helpt niet.',
+          q: 'Een engineer meet een onderdeel op. Eén maat valt 0,1 millimeter binnen de grens. Is hij in werkelijkheid groter dan die grens, dan moet het onderdeel worden afgekeurd. Welke vraag stel je de engineer?',
+          options: ['Kun je de maat nog eens nemen, tot hij ruim binnen de grens valt?', 'Hoeveel kan je meting ernaast zitten: meer of minder dan 0,1 millimeter?', 'Kunnen we de grens iets ruimer zetten, zodat het onderdeel erin past?', 'Weet je zeker dat de operator dit onderdeel wel goed heeft gemaakt?'],
+          answer: 'Hoeveel kan je meting ernaast zitten: meer of minder dan 0,1 millimeter?',
+          why: 'Kan de meting er meer dan 0,1 millimeter naast zitten, dan weet je niet of het onderdeel goed is. Hoeveel een meting ernaast kan zitten, heet de meetfout. Opnieuw meten tot het past of de grens verschuiven maakt het onderdeel niet beter.',
         },
         {
           q: 'Een leverancier toont 99 procent op tijd en jij moet beslissen of je erop kunt bouwen. Welke vraag levert het meest op?',
@@ -450,13 +450,13 @@ export default {
             ['De fout kan het besluit omdraaien en is te herstellen', 'Eerst repareren'],
             ['Niet te herstellen en stuurt de verkeerde kant op', 'Niet meer tonen'],
           ],
-          why: 'De keuze hangt af van twee dingen: verandert de fout het besluit, en kun je hem herstellen.',
+          why: 'Blijft het besluit hetzelfde, dan kun je het cijfer gebruiken. Kan een lezer het verkeerd begrijpen, dan helpt een kanttekening. Draait het besluit misschien om, dan repareer je eerst. Lukt dat niet en stuurt het cijfer het team verkeerd, dan is geen cijfer beter.',
         },
         {
           q: 'Je hebt 20 willekeurig gekozen werkbonnen nagekeken en geen fout gevonden. Wat zeg je het beste tegen de manager?',
           options: ['We vonden niets, maar een deel van de bonnen kan nog fout zijn', 'De registratie is hiermee bewezen goed, nakijken kan stoppen', 'Twintig bonnen zeggen niets, we moeten de hele stapel nakijken', 'Het percentage fouten is nul, dat kunnen we zo op het bord zetten'],
           answer: 'We vonden niets, maar een deel van de bonnen kan nog fout zijn',
-          why: 'Twintig schone bonnen is goed nieuws, geen bewijs. Of dat genoeg is, hangt af van het besluit.',
+          why: 'Twintig goede bonnen is goed nieuws, maar geen bewijs. Stel dat één op de twintig bonnen fout is. Dan trek je nog ruim één op de drie keer twintig goede. Of twintig genoeg is, hangt af van wat je met het cijfer gaat besluiten.',
         },
         {
           q: 'Een collega meldt: “90 procent van de klachten is binnen een week opgelost.” Welke vragen helpen je beslissen of je erop kunt sturen? Kies alle juiste antwoorden.',
@@ -584,10 +584,10 @@ export default {
           why: 'Een risicoscore is een oordeel. Is er aan het werk niets veranderd, dan is alleen het oordeel verschoven.',
         },
         {
-          q: 'Auditor Sam geeft een lijn een 4, auditor Noor geeft dezelfde lijn diezelfde ochtend een 2. Wat is het beste voorstel?',
-          options: ['Het gemiddelde van de twee nemen en dat als score melden', 'Voortaan Sam laten scoren, want die is het meest op de vloer', 'Die scores voortaan schrappen', 'Samen een plek scoren en de omschrijving aanscherpen'],
-          answer: 'Samen een plek scoren en de omschrijving aanscherpen',
-          why: 'Het verschil vertelt dat de omschrijving ruimte laat. Een gemiddelde verstopt dat, en het volgende verschil komt terug.',
+          q: 'Twee auditors geven een score van 1 tot 5 voor hoe netjes een werkplek is. Sam geeft een lijn een 4, Noor geeft dezelfde lijn diezelfde ochtend een 2. Wat is het beste voorstel?',
+          options: ['Het gemiddelde van de twee nemen en dat als score melden', 'Voortaan Sam laten scoren, want die is het meest op de vloer', 'De scores schrappen, want iedereen kijkt toch anders naar netheid', 'Samen een plek beoordelen en beter omschrijven wat een 2 of een 4 is'],
+          answer: 'Samen een plek beoordelen en beter omschrijven wat een 2 of een 4 is',
+          why: 'De lijn was die ochtend voor allebei hetzelfde. Dus verstaan ze iets anders onder een 2 en een 4. Spreken ze dat samen af, dan komen de scores dichter bij elkaar. Een gemiddelde verbergt het verschil, en de volgende keer is het er weer.',
         },
         {
           q: 'Sinds kort geeft een andere auditor de netheidsscores van de werkplekken. Meteen liggen de scores van alle afdelingen een punt hoger. Welke uitleg is het voorzichtigst?',
@@ -605,9 +605,9 @@ export default {
         },
         {
           q: 'Een manager wil teamleiders een doel geven op de netheidsscore van hun eigen afdeling. Wat is het beste voorstel?',
-          options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn', 'De scores schrappen, want een oordeel is geen cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
-          answer: 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn',
-          why: 'Zonder overeenstemming meet het doel ook wie scoorde. Elkaar scoren lost dat niet op en voegt een belang toe.',
+          options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst zorgen dat beoordelaars hetzelfde scoren, dan pas een doel', 'De scores schrappen, want een oordeel is geen cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
+          answer: 'Eerst zorgen dat beoordelaars hetzelfde scoren, dan pas een doel',
+          why: 'Geeft de ene beoordelaar een 2 en de andere een 4, dan hangt het van de beoordelaar af of je het doel haalt. Laat je teamleiders elkaar scoren, dan kunnen ze elkaar matsen of juist dwarszitten. Een hogere norm maakt het oordeel niet eerlijker.',
         },
       ],
       practice: [
@@ -616,23 +616,23 @@ export default {
           kind: 'all',
           options: ['Het tevredenheidscijfer van een klant', 'Het aantal gemelde storingen', 'De ernst die iemand aan een melding geeft', 'De risicoscore van een klus', 'De auditscore van een werkplek'],
           answers: ['Het tevredenheidscijfer van een klant', 'De ernst die iemand aan een melding geeft', 'De risicoscore van een klus', 'De auditscore van een werkplek'],
-          why: 'Die vier geeft iemand. Het aantal storingen tel je, al kan bij het tellen ook iets misgaan.',
+          why: 'Tevredenheid, ernst, risico en een auditscore zijn cijfers die iemand kiest. Een ander kan in hetzelfde geval een ander cijfer geven. Storingen tel je. Ook daarbij kan iets misgaan, maar het aantal hangt niet af van wat iemand ervan vindt.',
         },
         {
-          q: 'Koppel elke situatie aan wat je doet.',
+          q: 'Een score voor netheid en een enquête over tevredenheid zijn meningen van mensen, in een getal. Koppel elke situatie aan wat je dan doet.',
           kind: 'match',
           pairs: [
-            ['Twee mensen scoren dezelfde plek verschillend', 'De omschrijving aanscherpen en samen oefenen'],
-            ['Een nieuwe beoordelaar en een sprong in de score', 'De sprong nog niet als verbetering melden'],
+            ['Twee mensen geven dezelfde plek een andere score', 'De omschrijving van de scores verbeteren en samen oefenen'],
+            ['Er komt een nieuwe beoordelaar en de score schiet omhoog', 'De stijging nog niet als verbetering melden'],
             ['De nachtploeg vulde de enquête nauwelijks in', 'Nagaan of die ploeg anders zou antwoorden'],
           ],
-          why: 'Elke situatie vraagt eerst naar de mens achter het cijfer: wie oordeelde, en wie zweeg.',
+          why: 'Is de plek hetzelfde en de score niet, dan bedoelen de beoordelaars iets anders met hetzelfde getal. Bij een nieuwe beoordelaar weet je niet of het werk beter is of het oordeel milder. En zwijgt de nachtploeg, dan ontbreekt misschien juist haar mening.',
         },
         {
-          q: 'Een team vindt de auditscore oneerlijk en wil ermee stoppen. Wat is het beste voorstel?',
-          options: ['Stoppen met de score, want een oordeel overtuigt het team niet', 'De score houden en uitleggen dat de auditor er verstand van heeft', 'De score voortaan aan de leiding laten zien en niet aan het team', 'Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan'],
-          answer: 'Samen bepalen wat een 2 en een 4 zijn en erover in gesprek gaan',
-          why: 'Zo wordt het oordeel navolgbaar en blijft het gesprek bestaan. Stoppen of verstoppen haalt dat weg.',
+          q: 'Een auditor geeft elke werkplek een score van 1 tot 5 voor netheid. Een team vindt die score oneerlijk en wil ermee stoppen. Wat is het beste voorstel?',
+          options: ['Stoppen met de score, want een oordeel overtuigt het team niet', 'De score houden en uitleggen dat de auditor er verstand van heeft', 'De score voortaan aan de leiding laten zien en niet aan het team', 'Samen vastleggen wat een 2 en een 4 zijn, en de score zo bespreken'],
+          answer: 'Samen vastleggen wat een 2 en een 4 zijn, en de score zo bespreken',
+          why: 'Staat vast wat een 2 en een 4 zijn, dan ziet het team waarom het een score krijgt en kan het ertegen ingaan. Stop je, of ziet het team de score niet meer, dan is het gesprek over netheid ook weg.',
         },
       ],
       situation: {

@@ -74,7 +74,7 @@ export default {
           q: 'A board shows only “average lead time 12 days”, measured from order to delivery. Which of these things can you not get from that one number?',
           options: [
             'That lead time is counted in days and not in hours',
-            'How long the orders took altogether, on average',
+            'How long the orders took on average, taken together',
             'That the number covers more than a single order at once',
             'Whether some orders took far longer than the others',
           ],
@@ -94,7 +94,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which statements about the average and the median are true? Choose all the right answers.',
+          q: 'You know how long each job in a row of jobs took. You work out the average and the median and compare the two. Which statements about those numbers are true? Choose all the right answers.',
           options: [
             'If they lie far apart, there are often outliers',
             'If they are equal, the cases lie close together',
@@ -103,18 +103,18 @@ export default {
             'The median lies halfway between the shortest and the longest',
           ],
           answers: ['If they lie far apart, there are often outliers', 'If they are equal, there can still be two groups'],
-          why: 'Outliers pull the average away from the median. Equal numbers prove nothing: four times 10 and four times 30 gives 20 for both. The median is the middle one in order, not the most common one and not halfway between the extremes.',
+          why: 'A few very long jobs pull the average up. They hardly move the median, which is the middle one when you put everything in order. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both.',
         },
         {
-          q: 'Of seven quotes, six have a short lead time and one a very long one. What does that one do to average and median?',
+          q: 'Six of your seven quotes were done quickly, one took very long. You work out the average, and the median: the middle one when you put them in order. What does that one long quote do to the two?',
           options: [
             'Both shift equally, since the quote counts in both',
             'The median shifts a lot, the average much less',
             'The average shifts a lot, the median much less',
-            'Neither changes, since one case is too few',
+            'Neither changes, since one quote is too few',
           ],
           answer: 'The average shifts a lot, the median much less',
-          why: 'The average takes in the value itself, so a long quote pulls it. The median only looks at who is in the middle.',
+          why: 'For the average you add up all the days, so one very long quote makes the sum much bigger. For the median only the order counts. Whether the longest took 30 or 300 days, the middle one stays the same.',
         },
       ],
       practice: [
@@ -126,18 +126,18 @@ export default {
             ['Most are short, a few are very long', 'Long tail'],
             ['There are two kinds of work, each with its own length', 'Two groups'],
           ],
-          why: 'Bunched is predictable. A long tail asks about the outliers. Two groups ask what sets them apart.',
+          why: 'The shape tells you whether one number says enough. If the times are bunched, the average fits nearly every job. With a long tail, a few very long jobs pull it up. With two groups it falls in between, where there is hardly any job.',
         },
         {
-          q: 'A manager asks you to put “20 days on average” in the report for senior management. What is the best first answer?',
+          q: 'A manager says: “Put in the report for senior management that a repair takes 20 days on average.” You have seen nothing but that one number. What is the best first answer?',
           options: [
             '“Sure, I will simply put 20 days, because that is the average.”',
-            '“May I see the single cases, so I know what I am saying?”',
-            '“I would rather take the median, which is fairer.”',
+            '“May I first see how long the separate repairs took?”',
+            '“I would rather take the middle value, which is fairer.”',
             '“Better not, an average gives a false picture.”',
           ],
-          answer: '“May I see the single cases, so I know what I am saying?”',
-          why: 'The single cases show whether the number gives a fair picture. Copying it unseen can mislead, and neither summary is fair or false by itself.',
+          answer: '“May I first see how long the separate repairs took?”',
+          why: 'Behind an average of 20 days there may be repairs of around 20 days, but also of 10 and 30. Only when you see them one by one do you know whether the number gives a fair picture. The average is not always misleading, and the middle value is not always fair.',
         },
       ],
       situation: {
@@ -234,13 +234,13 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'Match each manager’s question to the summary that fits it.',
+          q: 'A manager asks three questions about how long customers wait for their order. Match each question to the number that answers it.',
           pairs: [
-            ['How long does a normal order take?', 'The median'],
-            ['Do we keep our promise to the customer?', 'The share on time'],
-            ['How long do the unlucky ones wait?', 'A percentile or the slowest cases'],
+            ['How long does a normal order take?', 'The median: the middle one of all waiting times'],
+            ['Do we keep our promise to the customer?', 'The share of orders that was on time'],
+            ['How long do the customers who are worst off wait?', 'The waiting time of the slowest orders'],
           ],
-          why: 'The middle, the promise and the far end each ask for a different summary.',
+          why: 'The middle waiting time shows what is normal, even if a few orders take very long. A promise is kept or not, so there you count the share on time. For those who are worst off, you look at the slowest orders. A limit that 90 percent stay within (a percentile) works too.',
         },
         {
           q: 'A report says that 95 percent of delivered orders were on time. What do you check first?',
@@ -286,14 +286,14 @@ export default {
             '“The share on time, because people grasp that at once.”',
             '“The average, because the whole set counts in it.”',
             '“The slowest order, so that no customer is let down later.”',
-            '“The median; and I will put the slowest cases next to it.”',
+            '“The middle waiting time, with the slowest orders next to it.”',
           ],
-          answer: '“The median; and I will put the slowest cases next to it.”',
+          answer: '“The middle waiting time, with the slowest orders next to it.”',
           close: '“The average, because the whole set counts in it.”',
-          why: 'A few customers waited extremely long, and they pull the average along. The median then says better what is normal, and the slowest cases show what else happens. The average is a good answer when there are no outliers.',
+          why: 'A few customers waited extremely long, and they pull the average up. The middle waiting time, the median, then says better what is normal. The slowest orders next to it show that it sometimes goes wrong. The average is a good answer when there are no outliers.',
         },
         {
-          q: 'A team leader says: “Leave the open orders out, they are not finished yet.” What do you answer?',
+          q: 'You are working out what share of the orders is on time. A team leader says: “Leave the open orders out, they are not finished yet.” What do you answer?',
           options: [
             '“Fine, we count those orders once the customer has them.”',
             '“Then I will show them apart, with how many are already late.”',
@@ -301,7 +301,7 @@ export default {
             '“Fine, then I will give the number delivered, not a percentage.”',
           ],
           answer: '“Then I will show them apart, with how many are already late.”',
-          why: 'Late open orders belong in view, apart or included. Leaving them out or inventing a delivery date paints too good a picture.',
+          why: 'If an order is still open while its promised date has passed, it is already late. Leave it out and the percentage looks better than it is. Inventing a delivery date or giving only a count hides those late orders too.',
         },
       ],
       situation: {
@@ -452,11 +452,11 @@ export default {
           kind: 'match',
           q: 'You want to put figures about two kinds of work or two crews on the board fairly. Match each case to what you do.',
           pairs: [
-            ['The total falls while both kinds rise', 'Show the mix per kind'],
+            ['The total falls while both kinds rise', 'Show how much work there was of each kind'],
             ['One percentage for two groups of unequal size', 'Add up the counts, then divide'],
-            ['One percentile for two crews together', 'Work it out again on the single cases'],
+            ['One limit for two crews, which 90 percent of the jobs stay within', 'Put the single jobs of both crews together and calculate again'],
           ],
-          why: 'With a shifted mix you show the counts, percentages you do not simply add, and a percentile comes from all cases together.',
+          why: 'If both kinds rise and the total falls, more hard work came in: show that. If one group is bigger, it must weigh more, so you work with counts. You find a limit for 90 percent (a percentile) by putting all the jobs together in order.',
         },
       ],
       practice: [
@@ -474,7 +474,7 @@ export default {
           why: 'The total answers the question, the groups and counts show why it moves. The total by itself is enough when the mix stays the same, but here it shifts every month. An average of percentages is a wrong total.',
         },
         {
-          q: 'The team leader says: “My two kinds of jobs are both doing better.” Yet the total fell. What do you say?',
+          q: 'A team leader has two types of jobs. He says: “Of both, a bigger share was finished on time.” Yet the on-time percentage of all the work together fell. What do you say?',
           options: [
             '“Both can be true. Do you have the counts per kind?”',
             '“Then the count must be wrong, let us count again.”',
@@ -482,7 +482,7 @@ export default {
             '“Then we leave out the total, because it gives a false picture.”',
           ],
           answer: '“Both can be true. Do you have the counts per kind?”',
-          why: 'Both can be true if more of the work was hard. The counts per kind show whether that is so. Leaving out the total hides the question.',
+          why: 'It can be true if there were more jobs of the kind that is late more often. They pull the percentage of everything together down. The counts per kind show whether that is so. If you leave out the total, nobody knows why it fell.',
         },
       ],
       situation: {
@@ -603,10 +603,10 @@ export default {
             'Because management wants percentages rather than days',
           ],
           answer: 'Because one heavy case barely moves a summary of many',
-          why: 'The heavy case does count, but drowns in the mass. So you look it up separately.',
+          why: 'An average or percentage covers all cases together. One fault of a whole day among a thousand short ones hardly changes that number. So the report is correct, and still you read nothing about it. That is why you look up the worst cases separately.',
         },
         {
-          q: 'A fitter mentions a customer who lost power four times in a month. The on-time percentage is fine. What do you do?',
+          q: 'You are writing a report on power cuts for senior management. The share fixed on time is good. A technician tells you about a customer who lost power four times in one month. What do you do?',
           options: [
             'You list the customer among the worst cases in the report',
             'You wait until the percentage falls and it shows by itself',
@@ -614,10 +614,10 @@ export default {
             'You say a good percentage covers this customer easily',
           ],
           answer: 'You list the customer among the worst cases in the report',
-          why: 'The case belongs next to the summary. Adjusting a percentage does not change what this customer went through, and waiting leaves them stuck.',
+          why: 'The percentage counts each power cut separately, so it does not show that one customer had four. That is why you put this case next to it. If you work out the percentage differently, the customer disappears among all the others again. And waiting does not help them.',
         },
         {
-          q: 'In July the wall board goes from average to median. The number drops from 14 to 9 days. What do you say?',
+          q: 'The board always showed the average lead time. From July it shows the median: the middle one when you put all jobs in order. The number drops from 14 to 9 days. What do you say?',
           options: [
             '“The median is wrong, go straight back to the average.”',
             '“Great, the crew started working much faster in July.”',
@@ -625,7 +625,7 @@ export default {
             '“This is plain cheating, so I will report it to senior management.”',
           ],
           answer: '“That may come from the calculation. What was the average in July?”',
-          why: 'All that is certain is that it is worked out differently, so ask first. A verdict on the crew or on intent cannot be backed up yet.',
+          why: 'In July it was worked out differently. A few very long jobs pull an average up, but hardly a median. With July’s average next to it you see whether the work really got faster. It is too early for a compliment or an accusation.',
         },
         {
           kind: 'all',
@@ -650,18 +650,18 @@ export default {
             'Nobody; you leave the wall board as it is',
             'The manager’s crew, to gather support',
             'Senior management, at the very next meeting they have',
-            'Your own project lead, and you leave it at that',
+            'Your own project lead, who decides what happens next',
           ],
-          answer: 'Your own project lead, and you leave it at that',
-          why: 'A suspicion of intent goes only to your project lead. He follows the client’s rules. Telling others or going straight up harms someone without proof.',
+          answer: 'Your own project lead, who decides what happens next',
+          why: 'You have a suspicion, not proof. If you tell others or go to senior management, you may harm someone who did nothing wrong. If you keep silent, nobody looks into it. Your project lead knows the agreements with the client and can have it checked properly.',
         },
       ],
       practice: [
         {
           kind: 'order',
-          q: 'You prepare a report for senior management. Put the steps in the right order.',
-          items: ['Collect the single cases of the period', 'Look up the worst cases among them', 'Find out the cause of each worst case', 'Put them next to the summary with cause and action'],
-          why: 'Without the single cases you cannot find the worst, and without the cause you have nothing to report about them.',
+          q: 'The monthly report for senior management only says what share of the orders was on time. You also want to show where things really went wrong. Put the steps in the right order.',
+          items: ['Collect all the single orders of that month', 'Look up the worst cases among them', 'Find out the cause of each worst case', 'Put them next to the percentage with cause and action'],
+          why: 'A percentage does not show single orders, so you collect those first. From them you pick the worst, and only then do you know whose cause to look into. Without a cause senior management can do nothing with it. That is why the report comes last.',
         },
         {
           kind: 'best',

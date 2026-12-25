@@ -9,9 +9,9 @@ export default {
       pre: [
         {
           q: 'Een engineer zegt: “Die 42 minuten stilstand op het bord kloppen niet.” Wat wil je als eerste weten?',
-          options: ['Wie het bord vanochtend heeft bijgewerkt, en hoe vaak hij dat doet', 'Welke weg het getal heeft afgelegd, van de stop tot aan het bord', 'Wat het gemiddelde van die lijn was over de hele vorige maand', 'Of de engineer zelf tijdens die dienst gisteren op de vloer stond'],
-          answer: 'Welke weg het getal heeft afgelegd, van de stop tot aan het bord',
-          why: 'Zolang je niet weet hoe het getal is ontstaan, kun je niet zeggen waar het mis kan zijn gegaan.',
+          options: ['Wie het bord vanochtend heeft bijgewerkt, en hoe vaak hij dat doet', 'Hoe het getal tot stand kwam, van de stop zelf tot aan het bord', 'Wat het gemiddelde van die lijn was over de hele vorige maand', 'Of de engineer zelf tijdens die dienst gisteren op de vloer stond'],
+          answer: 'Hoe het getal tot stand kwam, van de stop zelf tot aan het bord',
+          why: 'Tussen de stop en het bord schrijft iemand iets op, bewaart een systeem het en telt iets de minuten op. Bij elke stap kan een fout ontstaan. Ken je die stappen, dan kun je ze nalopen. Een gemiddelde of een naam zegt niet waar het misging.',
         },
       ],
       parts: [
@@ -95,7 +95,7 @@ export default {
           q: 'Op het bord staat dat een lijn in één dienst 42 minuten stillag. Je wilt weten of dat klopt en waar het getal vandaan komt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: ['Zoek uit met welke optelling het bord aan 42 komt', 'Open de regels die in die optelling zitten', 'Vraag de operator hoe en wanneer hij die regels invulde', 'Toets wat hij vertelt aan wat er op die tijden op de lijn gebeurde'],
-          why: 'Teruglopen begint bij de uitkomst en eindigt bij wat er op de vloer is gebeurd.',
+          why: 'Weet je hoe het bord telt, dan weet je welke regels erin zitten. Met die regels voor je kun je de operator gericht vragen hoe hij ze invulde. En pas als je zijn verhaal kent, kun je het vergelijken met wat er echt gebeurde, bijvoorbeeld met de teller van de machine.',
         },
       ],
       practice: [
@@ -108,13 +108,13 @@ export default {
             ['Selecteren en rekenen', 'Eén regio valt buiten het filter'],
             ['Bord', '96,5% komt er als 97% op te staan'],
           ],
-          why: 'Elke stap heeft zijn eigen soort verlies, en daarmee zijn eigen persoon aan wie je iets vraagt.',
+          why: 'Uit het hoofd invullen gaat mis bij de monteur, nog vóór het systeem. Een gewiste status gaat mis bij het bewaren. Een vergeten regio gaat mis bij het kiezen van de regels. En afronden gebeurt pas op het bord. Zo weet je bij elke fout wie je erover moet spreken.',
         },
         {
           q: 'Een dashboard zegt welk deel van de nieuwe stroomaansluitingen dit kwartaal op tijd klaar was. Het lijkt te mooi. Je hebt één uur om na te gaan of er iets mis is. Wat doe je?',
-          options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Eén dag uit dat kwartaal terugvolgen tot het werk zelf', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
-          answer: 'Eén dag uit dat kwartaal terugvolgen tot het werk zelf',
-          why: 'Een kleine, volledige route laat zien waar het misgaat. Opnieuw rekenen met dezelfde regels geeft dezelfde uitkomst.',
+          options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Voor één dag elke aansluiting navragen bij wie hem uitvoerde', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
+          answer: 'Voor één dag elke aansluiting navragen bij wie hem uitvoerde',
+          why: 'Voor één dag lukt het in een uur om na te vragen of het werk echt klaar was op de datum in het systeem. Klopt dat niet, dan weet je waar je verder zoekt. Opnieuw rekenen of de formule nalopen vindt zo’n foute datum niet: de regels zelf blijven dan fout.',
         },
       ],
       situation: {
@@ -240,7 +240,7 @@ export default {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
           options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De 90 uit de uitdraai aanhouden, want een schatting is minder hard', 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen', 'Beide aantallen op de slide zetten, met een voetnoot over het verschil'],
           answer: 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen',
-          why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel. Die 90 zijn geen willekeurige greep.',
+          why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel, bijvoorbeeld alle klachten per telefoon. Dan zijn die 90 geen steekproef, want één soort ontbreekt helemaal. Een percentage daarover zegt dus niets over de 300.',
         },
         {
           q: 'In je uitdraai staat een werkorder die volgens het systeem een dag vóór de melding al klaar was. Wat doe je ermee?',
@@ -249,10 +249,10 @@ export default {
           why: 'De waarde kan niet kloppen, maar je weet nog niet wat er wel gebeurd is. Wissen of omdraaien is gokken.',
         },
         {
-          q: 'Een week later vraagt een engineer waarom jouw telling 12 storingen lager is dan de zijne. Wat helpt je het meest?',
-          options: ['Je werkbestand, waaruit je de dubbele regels al netjes hebt weggehaald', 'Een verse uitdraai van vandaag, zodat de cijfers actueel zijn', 'De grafiek uit die uitdraai, want die hebben jullie al besproken', 'Het onaangeraakte bestand en je notitie van wat je hebt weggehaald'],
+          q: 'Je haalde storingen uit het systeem en telde ze. Een week later vraagt een engineer waarom jij er 12 minder hebt dan hij. Wat helpt je het meest?',
+          options: ['Je werkbestand, waaruit je de dubbele regels al netjes hebt weggehaald', 'Een verse uitdraai van vandaag, zodat de cijfers actueel zijn', 'De grafiek die je ervan maakte, want die hebben jullie al besproken', 'Het onaangeraakte bestand en je notitie van wat je hebt weggehaald'],
           answer: 'Het onaangeraakte bestand en je notitie van wat je hebt weggehaald',
-          why: 'Daarmee laat je regel voor regel zien waar het verschil zit. Een nieuwe uitdraai kan intussen zelf veranderd zijn.',
+          why: 'Daarmee laat je regel voor regel zien welke storingen je weghaalde en waarom. In je werkbestand zijn die al verdwenen. En het systeem kan in een week veranderd zijn, dus een verse uitdraai is niet meer wat jij telde.',
         },
       ],
       practice: [
@@ -260,7 +260,7 @@ export default {
           q: 'Je krijgt een bestand met regels uit het systeem en wilt er een cijfer mee berekenen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: ['Bewaar het bestand zoals je het kreeg', 'Controleer in een kopie het totaal en de lege en vreemde waarden', 'Reken met die gecontroleerde kopie je cijfer uit', 'Schrijf bij het cijfer wat je uit die kopie hebt weggelaten'],
-          why: 'Eerst het origineel veiligstellen, dan in een kopie grove en kleine fouten zoeken, dan rekenen. Wie later vraagt wat je wegliet, kan het dan terugzien.',
+          why: 'Bewaar eerst het origineel, anders kun je niet meer terug. Controleer vóór je rekent, want een dubbele of lege regel zit anders al in je cijfer. Pas daarna weet je wat je wegliet. Staat dat erbij, dan kan een ander je cijfer narekenen.',
         },
         {
           q: 'Je hebt een uitdraai van storingen in juni gesorteerd. Wat vraag je na voordat je rekent? Kies alle juiste antwoorden.',
@@ -307,7 +307,7 @@ export default {
           q: 'Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Wat levert het meeste op?',
           options: ['Het gemiddelde van de twee nemen en dat getal op het bord zetten', 'Afspreken dat het planningssysteem gelijk heeft, want dat is officieel', 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere', 'Beide getallen tonen, zodat de lezer zelf kan kiezen welke klopt'],
           answer: 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere',
-          why: 'Vijf is alleen het netto verschil. Pas per klus zie je wat er aan de hand is.',
+          why: 'Het verschil is vijf, maar er kunnen meer klussen niet kloppen. Misschien mist de lijst er acht en het systeem drie. Leg je de klussen één voor één naast elkaar, dan zie je welke het zijn en waarom. Een gemiddelde of een officieel systeem vertelt je dat niet.',
         },
       ],
       parts: [
@@ -431,28 +431,28 @@ export default {
       ],
       practice: [
         {
-          q: 'A is het werkordersysteem, B de lijst van de teamleider. Koppel elke order aan zijn stapel.',
+          q: 'Je vergelijkt twee lijsten met orders. Lijst A komt uit het werkordersysteem, lijst B houdt de teamleider zelf bij. Je verdeelt de orders in stapels om te zien waar het verschil zit. In welke stapel hoort elke order?',
           kind: 'match',
           pairs: [
             ['Order 12: in A klaar op 3 mei, in B op 4 mei', 'In beide, verschillend'],
             ['Order 15: in A en in B klaar op 6 mei', 'In beide en gelijk'],
-            ['Order 17: wel geboekt, niet op de lijst', 'Alleen in A'],
-            ['Order 18: wel op de lijst, niet geboekt', 'Alleen in B'],
+            ['Order 17: staat in A, maar niet in B', 'Alleen in A'],
+            ['Order 18: staat in B, maar niet in A', 'Alleen in B'],
           ],
-          why: 'Eerst op nummer koppelen, dan de velden vergelijken. Zo komt elke order in precies één stapel.',
+          why: 'Kijk eerst of het nummer in beide lijsten staat, en vergelijk dan pas de datum. Elke stapel heeft een eigen soort oorzaak. Alleen in B: iemand vergat de order te boeken. In beide maar verschillend: een van de twee datums klopt niet.',
         },
         {
           q: 'Twee systemen geven een ander cijfer over hetzelfde. Je moet kiezen op welke van de twee het team een besluit neemt. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Wie voert het in, en op welk moment?', 'Welk systeem geldt als het officiële?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welke bron geeft het gunstigste cijfer?'],
           answers: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?'],
-          why: 'Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op status of uitkomst.',
+          why: 'Wie pas na een week invult, of zelf op het cijfer wordt beoordeeld, zit er sneller naast. En een bron die iets anders meet dan je moet besluiten, helpt niet. Dat een systeem officieel is of een mooi cijfer geeft, zegt niet dat het cijfer klopt.',
         },
         {
           q: 'Het planningssysteem en de lijst van de teamleider tellen niet evenveel klussen. Je wilt weten waar het verschil vandaan komt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: ['Kijk of beide lijsten dezelfde periode en hetzelfde filter hebben', 'Zoek in beide lijsten de regels met hetzelfde klusnummer bij elkaar', 'Verdeel de regels daarna in vier stapels: gelijk, verschillend, alleen in de ene lijst, alleen in de andere', 'Zoek per stapel de oorzaken en tel ze'],
-          why: 'Eerst het grove verschil uitsluiten, dan koppelen, dan sorteren en pas dan verklaren.',
+          why: 'Gaan de lijsten over een andere periode, dan verschillen ze vanzelf en is verder zoeken zinloos. Pas als regels per klusnummer naast elkaar liggen, zie je in welke stapel ze horen. En per stapel zoek je naar één soort oorzaak, in plaats van naar alles tegelijk.',
         },
       ],
       situation: {
@@ -492,7 +492,7 @@ export default {
           q: 'Een week na het overleg ontdekt een teamleider dat drie storingen dubbel zijn geteld. Wat hoort er te gebeuren?',
           options: ['Het oude cijfer laten staan, want het is al besproken en ook gebruikt', 'De telling verbeteren en zichtbaar maken wat er veranderde en waarom', 'De dubbele regels stil verwijderen, zodat het systeem weer klopt', 'Het verschil verrekenen met het cijfer van de week die nu loopt'],
           answer: 'De telling verbeteren en zichtbaar maken wat er veranderde en waarom',
-          why: 'Een fout verbeteren is goed. Het moet alleen te volgen zijn.',
+          why: 'Verbeter je het stil, dan ziet iemand een ander getal dan in zijn verslag en vertrouwt hij het cijfer niet meer. Staat erbij wat er veranderde en waarom, dan kan iedereen het volgen. Verreken je het met deze week, dan kloppen er twee weken niet.',
         },
       ],
       parts: [
@@ -598,13 +598,13 @@ export default {
           q: 'Je manager vraagt over een klus die als deze week klaar in het systeem staat: “Zet die even op vorige week.” Zet in de goede volgorde wat je doet.',
           kind: 'order',
           items: ['Vraag wanneer de klus volgens de betrokkenen echt klaar was', 'Kijk bij de bron of dat antwoord klopt', 'Verander de datum alleen als die daaruit fout blijkt', 'Schrijf voor het overleg op wat je deed en waarom'],
-          why: 'Eerst de feiten, dan pas de beslissing over het cijfer, en daarna het verhaal erbij.',
+          why: 'Je manager kan gelijk hebben, dus vraag eerst wat er gebeurde. De bron laat zien of dat antwoord klopt, en pas dan weet je of de datum fout is. Opschrijven kan als je weet wat je deed. Schuif je meteen, dan verandert een cijfer omdat iemand erom vraagt.',
         },
         {
-          q: 'De week is dinsdag gesloten. Donderdag blijkt een storing in de verkeerde week te staan. Wat doe je?',
-          options: ['Laten staan, want na het sluitmoment ligt het getal nu eenmaal vast', 'Meteen verplaatsen, want voor één storing hoef je niemand te berichten', 'Alsnog verbeteren, met de reden erbij en een bericht aan de gebruikers', 'Alsnog verbeteren, en de reden in je eigen aantekeningen zetten'],
-          answer: 'Alsnog verbeteren, met de reden erbij en een bericht aan de gebruikers',
-          why: 'Na het sluitmoment mag het nog, maar dan moet wie het getal gebruikt het weten.',
+          q: 'Elke dinsdag worden de cijfers van de vorige week definitief gemaakt. Op donderdag blijkt een storing in de verkeerde week te staan. Wat doe je?',
+          options: ['Laten staan, want na dinsdag ligt het getal nu eenmaal vast', 'Meteen verplaatsen, want voor één storing hoef je niemand te berichten', 'Alsnog verbeteren, met de reden en een bericht aan wie het cijfer leest', 'Alsnog verbeteren, en de reden in je eigen aantekeningen zetten'],
+          answer: 'Alsnog verbeteren, met de reden en een bericht aan wie het cijfer leest',
+          why: 'Ook een definitief cijfer verbeter je als er een fout in zit. Maar anderen hebben het oude getal misschien al in een verslag gezet. Horen zij niets, dan lopen er twee getallen rond. Een notitie voor jezelf lost dat niet op.',
         },
       ],
       situation: {

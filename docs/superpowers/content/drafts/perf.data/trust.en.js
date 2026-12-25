@@ -72,7 +72,7 @@ export default {
           q: 'A technician writes down his driving time after the shift. One day he guesses too high, the next too low. What kind of error is that?',
           options: ['Noise, because the gap goes up one time and down the next', 'Bias, because he does not measure the drive with a clock', 'No error, because over a whole week it comes out at zero', 'A choosing error, because it is he who decides what to write down'],
           answer: 'Noise, because the gap goes up one time and down the next',
-          why: 'It goes both ways. There is no clock, but that alone does not make the error lean.',
+          why: 'Sometimes too high, sometimes too low: an error that goes both ways is called noise. It would be bias if he wrote down too little time after time. That there is no clock does not tell you which of the two it is. And over a week it need not come out at exactly zero.',
         },
         {
           q: 'A planner often enters the end date of a job a day late. A colleague wants to measure a year instead of a month to get the lead time sharp. What is the best advice?',
@@ -109,7 +109,7 @@ export default {
             ['At two o’clock someone fills in the morning from memory', 'Guessing'],
             ['“Other” is clicked out of habit', 'Choosing'],
           ],
-          why: 'The spot decides what you change: easier entry, earlier entry or a better list of reasons.',
+          why: 'What goes wrong also tells you what to change. If a stop is forgotten, make writing it down easier. If people guess, have it filled in sooner. If someone clicks out of habit, a shorter and clearer list of reasons helps.',
         },
         {
           q: 'A colleague says: “The operators fill in the times wrong.” What is the best answer?',
@@ -234,17 +234,17 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A grid operator wants to know whether urgent jobs end up in the system. Which check is best at finding the jobs that are missing?',
-          options: ['Phoning the technician about a few urgent jobs from the system', 'Comparing the count with last year', 'Asking the technicians whether their urgent jobs are in the system', 'Laying the fault line’s call records next to the system'],
-          answer: 'Laying the fault line’s call records next to the system',
+          q: 'At a grid operator urgent jobs are reported by phone. After that someone has to put them in the system. Which check is best at finding the urgent jobs that are missing there?',
+          options: ['Phoning the technician about a few urgent jobs from the system', 'Comparing the number of urgent jobs with last year’s', 'Asking the technicians whether their urgent jobs are in the system', 'Laying the list of incoming calls next to the system'],
+          answer: 'Laying the list of incoming calls next to the system',
           close: 'Asking the technicians whether their urgent jobs are in the system',
-          why: 'The call records arise outside the system, so they also show the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry.',
+          why: 'The call list arises outside the system, so it also shows the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry.',
         },
         {
           q: 'After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?',
           options: ['The downtime on the board is mainly too low, from missed short stops', 'The number on the board is wrong, so we do not steer by it', 'Four stops short and one double, so on balance it is not so bad', 'The entering is sloppy, so we will have to take it up with the operators'],
           answer: 'The downtime on the board is mainly too low, from missed short stops',
-          why: 'He needs the direction and the kind of error. Netting them off hides that short stops are missing.',
+          why: 'The team leader needs to know which way the number leans, and why. Then he can act: make short stops easier to enter. If you cancel the double one against a missed one, it seems not so bad and the problem stays.',
         },
         {
           q: 'In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?',
@@ -258,7 +258,7 @@ export default {
           q: 'You want to know whether everything that happens on the floor also gets into the system. Put the steps of this check in the right order.',
           kind: 'order',
           items: ['Tell the crew what you are going to do and why', 'Watch for half a shift and note what happens', 'Look up in the system what you noted', 'Write down what is missing there and which way the number leans'],
-          why: 'First explain, then watch, then look up. You know the direction only after looking up.',
+          why: 'Tell them first, or the crew thinks you are checking them and may work differently from normal. After that you need your own notes to have something to look up. Only after looking it up do you know what is missing, and whether the number is too high or too low.',
         },
         {
           q: 'You are producing figures on jobs and downtime and find three kinds of error in the data. Match each error to what it does to the figure.',
@@ -273,8 +273,8 @@ export default {
         {
           q: 'You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.',
           kind: 'all',
-          options: ['Watching at the workplace', 'The logbook of the fault line', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
-          answers: ['Watching at the workplace', 'The logbook of the fault line', 'The paper job sheets of a day'],
+          options: ['Watching at the workplace', 'The logbook of the breakdown service', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
+          answers: ['Watching at the workplace', 'The logbook of the breakdown service', 'The paper job sheets of a day'],
           why: 'Those three arise outside the system. An extract and a chart show what is in it, not what is missing.',
         },
       ],
@@ -403,10 +403,10 @@ export default {
       said: 'What you hear on projects: “The figures aren’t quite right, but they’re what we have.”',
       recall: [
         {
-          q: 'The action line for delivering on time is 95. The board says 96 and the number may be a few points off. What is best to say?',
-          options: ['The number is above the line, so nothing needs to happen now', 'The number has an error in it, so it is no use for any kind of decision', 'A few points is not much, so treat 96 as a firm result', 'The error can turn the decision, so first find out which way it goes'],
-          answer: 'The error can turn the decision, so first find out which way it goes',
-          why: 'Close to the line a small error can change the answer. Far from it, it would not have mattered.',
+          q: 'If on-time delivery falls below 95 percent, the team steps in. The board now says 96, but that number may be a few points off. What do you tell the team?',
+          options: ['96 is above the line, so nothing needs to happen now', 'There is an error in the number, so you cannot decide with it', 'A few points is not much, so treat 96 as a firm result', 'The real number may be below 95, so find out if 96 is too high'],
+          answer: 'The real number may be below 95, so find out if 96 is too high',
+          why: 'If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway.',
         },
         {
           q: 'A figure on waiting time lacks a whole crew, and that cannot be repaired. The team uses it to set the order of the work. Which choice fits best?',
@@ -421,10 +421,10 @@ export default {
           why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
         },
         {
-          q: 'An engineer takes the dimensions of a part. You are deciding on a tight margin: one dimension is very close to the reject line. Which question do you ask him?',
-          options: ['Can you take the dimensions again until they fall within the margin?', 'Is the measurement error small enough to tell good from bad here?', 'Could we widen the margin a little, so that the dimensions fit inside?', 'Are you sure the operator has taken these dimensions correctly?'],
-          answer: 'Is the measurement error small enough to tell good from bad here?',
-          why: 'It puts the error next to the decision. Measuring again until it fits, widening the margin or suspecting someone does not help.',
+          q: 'An engineer measures a part. One dimension is 0.1 millimetres inside the limit. If it is really bigger than that limit, the part has to be rejected. Which question do you ask the engineer?',
+          options: ['Can you measure it again, until it falls well inside the limit?', 'How far off can your measurement be: more or less than 0.1 millimetres?', 'Could we widen the limit a little, so that the part fits inside it?', 'Are you sure that the operator has made this part correctly?'],
+          answer: 'How far off can your measurement be: more or less than 0.1 millimetres?',
+          why: 'If the measurement can be off by more than 0.1 millimetres, you do not know whether the part is good. How far off a measurement can be is called the measurement error. Measuring again until it fits, or moving the limit, does not make the part any better.',
         },
         {
           q: 'A supplier shows 99 percent on time and you have to decide whether you can build on it. Which question gets you furthest?',
@@ -450,13 +450,13 @@ export default {
             ['The error can turn the decision round and can be fixed', 'Repair it first'],
             ['Cannot be repaired and sends people the wrong way', 'Stop showing it'],
           ],
-          why: 'The choice depends on two things: does the error change the decision, and can you repair it.',
+          why: 'If the decision stays the same, you can use the number. If a reader may misunderstand it, a caveat helps. If the decision might turn round, you repair the number first. If that cannot be done and the number sends the team the wrong way, no number is better.',
         },
         {
           q: 'You have checked 20 job sheets picked at random and found no error. What is best to tell the manager?',
           options: ['We found nothing, but a share of the sheets may still be wrong', 'This proves that the recording is good, so the checking can now stop', 'Twenty sheets say nothing, we must go through the whole pile', 'The share of errors is zero, so we can put that on the board'],
           answer: 'We found nothing, but a share of the sheets may still be wrong',
-          why: 'Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision.',
+          why: 'Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number.',
         },
         {
           q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.',
@@ -584,10 +584,10 @@ export default {
           why: 'A risk score is a judgement. If nothing changed in the work, only the judgement has moved.',
         },
         {
-          q: 'Auditor Sam gives a line a 4, auditor Noor gives the same line a 2 that same morning. What is the best proposal?',
-          options: ['Take the average of the two and report that as the score', 'Let Sam give the score from now on, as he is on the floor most', 'Scrap the scores, since people see this differently anyway', 'Score the same spot together and sharpen the description'],
-          answer: 'Score the same spot together and sharpen the description',
-          why: 'The gap tells you the description leaves room. An average hides that, and the next gap will come back.',
+          q: 'Two auditors give a score from 1 to 5 for how tidy a workplace is. Sam gives a line a 4, Noor gives the same line a 2 that same morning. What is the best proposal?',
+          options: ['Take the average of the two and report that as the score', 'Let Sam give the score from now on, as he is on the floor most', 'Scrap the scores, since everyone sees tidiness differently anyway', 'Score a spot together and describe better what a 2 or a 4 is'],
+          answer: 'Score a spot together and describe better what a 2 or a 4 is',
+          why: 'The line was the same for both of them that morning. So they mean different things by a 2 and a 4. If they agree on that together, their scores move closer. An average hides the difference, and next time it is back.',
         },
         {
           q: 'A different auditor has just started scoring how tidy the workplaces are. At once the scores of all departments are a point higher. Which explanation is the most careful?',
@@ -605,9 +605,9 @@ export default {
         },
         {
           q: 'A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?',
-          options: ['Bring in the target and let team leaders score each other', 'Talk about it first, and set a target only once scorers agree', 'Drop the scores, since a judgement is not a number you can steer by', 'Bring in the target with a higher norm, so that tidying up pays more'],
-          answer: 'Talk about it first, and set a target only once scorers agree',
-          why: 'Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest.',
+          options: ['Bring in the target and let team leaders score one another’s department', 'First make sure scorers give the same score, then set a target', 'Drop the scores, since a judgement is not a number you can steer by', 'Bring in the target with a higher norm, so that tidying up pays more'],
+          answer: 'First make sure scorers give the same score, then set a target',
+          why: 'If one scorer gives a 2 and another a 4, reaching the target depends on who came to look. If team leaders score each other, they may do each other favours or get in each other’s way. A higher norm does not make the judgement any fairer.',
         },
       ],
       practice: [
@@ -616,23 +616,23 @@ export default {
           kind: 'all',
           options: ['The satisfaction mark of a customer', 'The number of faults reported', 'The seriousness someone gives a report', 'The risk score of a job', 'The audit score of a workplace'],
           answers: ['The satisfaction mark of a customer', 'The seriousness someone gives a report', 'The risk score of a job', 'The audit score of a workplace'],
-          why: 'Those four are given by someone. The number of faults you count, though counting can go wrong too.',
+          why: 'Satisfaction, seriousness, risk and an audit score are numbers that someone picks. Another person may give a different number in the same case. Faults you count. That can go wrong too, but the count does not depend on what someone thinks of them.',
         },
         {
-          q: 'Match each situation to what you do.',
+          q: 'A tidiness score and a satisfaction survey are people’s opinions, put in a number. Match each situation to what you do.',
           kind: 'match',
           pairs: [
-            ['Two people score the same spot differently', 'Sharpen the description and practise together'],
-            ['A new scorer and a jump in the score', 'Do not report the jump as an improvement yet'],
+            ['Two people give the same spot a different score', 'Improve the description of the scores and practise together'],
+            ['A new scorer arrives and the score shoots up', 'Do not report the rise as an improvement yet'],
             ['The night crew hardly filled in the survey', 'Find out whether that crew would answer differently'],
           ],
-          why: 'Each situation first asks about the people behind the number: who judged, and who stayed silent.',
+          why: 'If the spot is the same and the score is not, the scorers mean different things by the same number. With a new scorer you do not know whether the work got better or the judgement milder. And if the night crew stays silent, theirs may be the very opinion that is missing.',
         },
         {
-          q: 'A team finds the audit score unfair and wants to stop using it. What is the best proposal?',
-          options: ['Stop the score, since a judgement does not convince the team', 'Keep the score and explain that the auditor knows the trade', 'Show the score to management from now on and not to the team', 'Agree together what a 2 and a 4 look like, and talk it over'],
-          answer: 'Agree together what a 2 and a 4 look like, and talk it over',
-          why: 'That makes the judgement possible to follow and keeps the talk alive. Stopping or hiding it takes that away.',
+          q: 'An auditor gives every workplace a score from 1 to 5 for tidiness. A team finds that score unfair and wants to stop using it. What is the best proposal?',
+          options: ['Stop the score, since a judgement does not convince the team', 'Keep the score and explain that the auditor knows the trade', 'Show the score to management from now on and not to the team', 'Agree together what a 2 and a 4 are, and discuss the score'],
+          answer: 'Agree together what a 2 and a 4 are, and discuss the score',
+          why: 'Once it is clear what a 2 and a 4 are, the team sees why it gets a score and can challenge it. If you stop, or the team no longer sees the score, the talk about tidiness is gone too.',
         },
       ],
       situation: {
