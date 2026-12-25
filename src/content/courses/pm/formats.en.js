@@ -3227,12 +3227,12 @@ export default {
         {
           q: 'A new planning board for the operators is ready for testing. You want to know whether it fits their work. Where do you show it to them first?',
           options: [
-            'At the place where the users use the result',
+            'On the shop floor, where they will be using the board',
             'In the meeting room at the office, with a projector and slides',
             'In the canteen at lunch, with a presentation of the planning board',
             'With the sponsor in the department, before the operators see it',
           ],
-          answer: 'At the place where the users use the result',
+          answer: 'On the shop floor, where they will be using the board',
           why: 'On the spot you see at once whether it works for the people who use it. At the office or in the canteen people react to a picture, not to the board.',
         },
         {
@@ -3800,10 +3800,10 @@ export default {
           options: [
             'Fine, a signature shows that the result has been accepted',
             'That is possible if the users sign the reactions too',
-            'The demo asks for feedback; approval is a decision that falls elsewhere',
+            'The demo asks for feedback; approval is decided somewhere else',
             'A signature is not needed because a demo produces no result',
           ],
-          answer: 'The demo asks for feedback; approval is a decision that falls elsewhere',
+          answer: 'The demo asks for feedback; approval is decided somewhere else',
           why: 'If someone has to sign, he no longer mentions small problems, while those are what you want to hear. The users say what can be better. Whether it is introduced like this is then up to the sponsor.',
         },
       ],

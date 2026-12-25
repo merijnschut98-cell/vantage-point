@@ -1435,7 +1435,7 @@ export default {
             'A signed-off phase with fixed requirements',
           ],
           answer: 'Something working that users react to',
-          why: 'A team leader who uses the dashboard himself sees at once that a figure is missing. You hear that after two weeks and not after half a year. He can’t try out a report or a schedule.',
+          why: 'A shift leader who uses the dashboard himself sees at once that a figure is missing. You hear that after two weeks and not after half a year. He can’t try out a report or a schedule.',
         },
         {
           q: 'The management of a factory wants a full plan with dates for a four-month improvement project. You want to work in rounds because the solution is still open. What is the best response?',

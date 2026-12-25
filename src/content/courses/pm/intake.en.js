@@ -1510,7 +1510,7 @@ export default {
             'Recontract: discuss what zero operators means for goal and date',
           ],
           answer: 'Recontract: discuss what zero operators means for goal and date',
-          why: 'Without operators you can’t make the diagnosis in four weeks, so the old agreement no longer holds. Let the sponsor choose: free up people again, look into less or finish later. If you only point out his mistake, you still have nobody.',
+          why: 'Without operators the diagnosis won’t be done in time, so the old agreement no longer holds. Let the sponsor choose: free up people again, look into less or finish later. If you only point out his mistake, you still have nobody.',
         },
         {
           q: 'A fellow consultant says: “I’ll just take it all on myself, then the client doesn’t need to do anything.” Which risk do you name?',
@@ -2281,12 +2281,12 @@ export default {
         {
           q: 'A team has been arguing for an hour about where “the order process” starts. What helps most?',
           options: [
-            'Agree the start and end, with who supplies into it and who receives the result',
+            'Agree the start and end, who supplies it and who gets the result',
             'First map the processes of the whole company in detail',
             'Let the sponsor decide where it starts without consultation',
             'Park the topic until the pilot shows where it really sits',
           ],
-          answer: 'Agree the start and end, with who supplies into it and who receives the result',
+          answer: 'Agree the start and end, who supplies it and who gets the result',
           why: 'One starts at the client who calls, the other at the planning. Then they are talking about two different things. If you agree on start and end, you also know who supplies something and who waits for the result. A SIPOC is a handy sheet for that.',
         },
       ],
@@ -3135,12 +3135,12 @@ export default {
         {
           q: 'A client hesitates over a large proposal of 20 consulting days. What do you add?',
           options: [
-            'A small variant with just the diagnosis, next to the large one',
+            'A small version: just the diagnosis, next to the large one',
             'A 10% discount if he signs within a week',
             'A second proposal from a fellow firm for comparison',
             'An extra page with references from earlier clients',
           ],
-          answer: 'A small variant with just the diagnosis, next to the large one',
+          answer: 'A small version: just the diagnosis, next to the large one',
           why: 'He says yes more easily to something small, and after the diagnosis he knows whether he trusts you. He now chooses between small and large, instead of between yes and no. With a discount it is still a large proposal.',
         },
         {

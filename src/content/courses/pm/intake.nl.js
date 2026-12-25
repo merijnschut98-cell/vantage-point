@@ -1505,7 +1505,7 @@ export default {
             'Hercontracteren: bespreken wat nul operators voor doel en datum betekent',
           ],
           answer: 'Hercontracteren: bespreken wat nul operators voor doel en datum betekent',
-          why: 'Zonder operators kun je de diagnose niet in vier weken maken, dus de oude afspraak klopt niet meer. Laat de sponsor kiezen: weer mensen vrijmaken, minder uitzoeken of later klaar zijn. Wijs je hem alleen op zijn fout, dan heb je nog steeds niemand.',
+          why: 'Zonder operators komt de diagnose niet op tijd af, dus de oude afspraak klopt niet meer. Laat de sponsor kiezen: weer mensen vrijmaken, minder uitzoeken of later klaar zijn. Wijs je hem alleen op zijn fout, dan heb je nog steeds niemand.',
         },
         {
           q: 'Een collega-consultant zegt: “Ik neem het gewoon helemaal op me, dan hoeft de klant niets te doen.” Welk risico noem je?',
@@ -2927,12 +2927,12 @@ export default {
         {
           q: 'Je sponsor vraagt: “Wat levert het project op?” Wat is het beste eerste antwoord?',
           options: [
-            'Een som in euro’s: wat het kost, wat het oplevert en hoe zeker dat is',
+            'Een som in euro’s: de kosten, de opbrengst en hoe zeker die is',
             'Dat weet ik na de pilot, dus ik noem nu nog geen getal',
             'Veel, want de ploegen draaien straks een stuk soepeler',
             'Een rapport van twintig pagina’s met de mogelijke effecten',
           ],
-          answer: 'Een som in euro’s: wat het kost, wat het oplevert en hoe zeker dat is',
+          answer: 'Een som in euro’s: de kosten, de opbrengst en hoe zeker die is',
           why: 'Zeg bijvoorbeeld: “Het kost € 30.000, levert ongeveer € 30.000 per jaar op, en van dat laatste ben ik redelijk zeker.” Dan kan hij kiezen. Wacht je tot na de pilot, dan moet hij beslissen zonder te weten waarover.',
         },
         {

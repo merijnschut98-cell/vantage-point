@@ -1266,10 +1266,10 @@ export default {
           options: [
             'Begin bij de zaal; de rest past daar wel in',
             'Begin bij de deelnemers; het doel stellen ze zelf',
-            'Begin bij het doel en de uitkomst; de agenda volgt daaruit',
+            'Begin bij het doel en de uitkomst; daaruit volgt de rest',
             'Begin bij de agenda, dat is het meest praktisch',
           ],
-          answer: 'Begin bij het doel en de uitkomst; de agenda volgt daaruit',
+          answer: 'Begin bij het doel en de uitkomst; daaruit volgt de rest',
           why: 'Een leuke werkvorm levert niets op als je niet weet wat er aan het eind moet liggen. Weet je dat wel, dan volgt de rest vanzelf: wie erbij moet zijn, en in welke stappen je er komt.',
         },
       ],
@@ -3227,12 +3227,12 @@ export default {
         {
           q: 'Een nieuw planbord voor de operators is klaar om te testen. Je wilt weten of het in hun werk past. Waar laat je het hun het eerst zien?',
           options: [
-            'Op de plek waar de gebruikers het resultaat gebruiken',
+            'Op de werkvloer, waar ze het bord straks gebruiken',
             'In de vergaderzaal op kantoor, met beamer en dia’s',
             'In de kantine tijdens de lunch, met een presentatie van het planbord',
             'Bij de sponsor op de afdeling, voordat de operators het zien',
           ],
-          answer: 'Op de plek waar de gebruikers het resultaat gebruiken',
+          answer: 'Op de werkvloer, waar ze het bord straks gebruiken',
           why: 'Op de plek zie je meteen of het werkt voor de mensen die het gebruiken. Op kantoor of in de kantine reageren mensen op een plaatje, niet op het bord.',
         },
         {
