@@ -1267,14 +1267,14 @@ export default {
           why: "Making the part costs you the contribution the displaced work would have earned.",
         },
         {
-          q: "Which cost typically does NOT disappear when you start buying a part instead of making it?",
+          q: "A plant will soon buy a part instead of making it. Which costs will probably simply go on?",
           options: [
-            "The material bought in for that part",
-            "Allocated overhead for buildings and management",
-            "The energy the machines use to make that part",
-            "The wear on the cutting tools used for that part",
+            "The steel that goes into the part",
+            "The share in the rent and the management",
+            "The power of the machines that make it",
+            "The cutters for this part, which wear out",
           ],
-          answer: "Allocated overhead for buildings and management",
+          answer: "The share in the rent and the management",
           why: "The building and the director do not get cheaper when one part leaves. Their cost is just spread over fewer products, which then look more expensive. So do not count it as a saving. Material, energy and tools you really stop using.",
         },
         {
@@ -1768,22 +1768,22 @@ export default {
           why: "That way the customer pays for the work he causes, or starts ordering differently. Both are fine. With one large order that he calls off in parts, you set up only once. A general price increase would hit the easy customers too.",
         },
         {
-          q: "Which costs really disappear if you stop a product? Select all that apply.",
+          q: "A plant stops a product that seems to make a loss. Which costs then really disappear? Select all that apply.",
           kind: "all",
           options: [
-            "Material and process energy of the product",
-            "The plant manager’s salary, allocated to the products",
-            "A machine leased for this product alone",
-            "Overhead allocated to the product in the ranking",
-            "Overhead of shared departments, spread by a key",
-            "A planner dedicated to this product",
+            "The material and the energy for this product",
+            "The part of the director’s salary charged to this product",
+            "The lease of a machine that is there just for this product",
+            "The overhead shown with this product in the ranking",
+            "The cost of departments that work for several products",
+            "The planner who was appointed for this product",
           ],
           answers: [
-            "Material and process energy of the product",
-            "A machine leased for this product alone",
-            "A planner dedicated to this product",
+            "The material and the energy for this product",
+            "The lease of a machine that is there just for this product",
+            "The planner who was appointed for this product",
           ],
-          why: "Variable costs and direct fixed costs disappear with the product. Allocated overhead stays with the plant and moves to the other products.",
+          why: "Ask of each item: will someone get one bill less? With material, the lease and the planner, yes. The director and the shared departments cost just as much. Their cost moves to the other products, which then suddenly seem to make a loss too.",
         },
       ],
       situation: {
@@ -2233,20 +2233,20 @@ export default {
           why: "A new machine rarely runs well in the first months, and a top year does not come back each year. Freed hours are money only when less wage is paid. Including maintenance and showing what happens with setbacks makes a proposal more honest.",
         },
         {
-          q: "An investment proposal for a machine names these three measures. What does each do or measure?",
+          q: "The proposal for a new machine contains three figures. What does each figure say?",
           kind: "match",
           pairs: [
             [
               "Payback time",
-              "Investment divided by the yearly saving; ignores what comes after",
+              "After how many years the money is back; what comes after does not count",
             ],
             [
-              "NPV",
-              "Future cash brought back to today, minus the investment",
+              "NPV (net present value)",
+              "What the machine brings in, in today’s money, minus the purchase",
             ],
             [
-              "IRR",
-              "The rate at which the NPV is zero",
+              "IRR (internal rate of return)",
+              "The return per year at which the NPV comes out at zero",
             ],
           ],
           why: "Payback says how fast, NPV how much, IRR at what percentage. So a fast project can earn little, and a high percentage can be on a small amount. That is why you never look at just one of the three.",
@@ -3377,20 +3377,20 @@ export default {
           why: "The people and machines work for this family, so you simply add up their costs. Everyone on the floor understands that. Planned cost prices and fixed costs in the stock belong to the classic method, and that one rewards making stock.",
         },
         {
-          q: "A Lean accountant goes through the monthly figures of a plant with you. What does each term mean?",
+          q: "A plant made less than planned last month. A Lean accountant explains the figures. What does each word he uses mean?",
           kind: "match",
           pairs: [
             [
               "Overhead absorption",
-              "Fixed overhead goes into the stock value",
+              "A bit of rent and other fixed costs sits in the value of each product in stock",
             ],
             [
               "Volume variance",
-              "The gap between actual and normal production volume, priced",
+              "The fixed costs left over because you made less than normal",
             ],
             [
               "Box score",
-              "One weekly page with operational, capacity and financial measures",
+              "One page a week with figures on the shop floor, the capacity and the money",
             ],
           ],
           why: "The first two belong together: if rent goes into each unit and you make fewer units than planned, some rent is left that is not in any unit. That gap is the volume variance. The box score shows what happens on the shop floor, next to the money.",

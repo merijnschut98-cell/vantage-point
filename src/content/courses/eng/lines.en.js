@@ -10,9 +10,9 @@ export default {
       pre: [
         {
           hint: 'Follow one product along the line in your head. What happens at the spot where it pauses?',
-          q: 'On an assembly line, what is a station?',
-          options: ['The conveyor that carries products to the next station', 'The lamp column on a machine', 'A workplace where one fixed part of the work is done', 'The time one product needs'],
-          answer: 'A workplace where one fixed part of the work is done',
+          q: 'On an assembly line a product pauses six times, each time at a different station. What happens at such a station?',
+          options: ['The conveyor takes the product to the next stop', 'A lamp shows whether the line is still running', 'One fixed part of the work on it is done', 'The product waits until the customer needs it'],
+          answer: 'One fixed part of the work on it is done',
           why: 'At each station the product gets something added: a screw, a lid, a test. Then it moves on to the next one. The conveyor only carries the product from one station to another.',
         },
       ],
@@ -264,21 +264,21 @@ export default {
           why: 'A buffer absorbs a short stop: the rest keeps working. But that also means nobody notices that something stands still, and each product waits longer before it is finished. All those products cost money and space too.',
         },
         {
-          q: 'Where on a line is an inspection step most valuable?',
+          q: 'Halfway along a line a lid is glued on that can never come off again. Where does a check of the inside bring you the most?',
           options: [
-            'At the end of the line, when the work is done',
-            'At the start of the line, before the first station',
-            'Before an expensive or irreversible step',
-            'Wherever there is free floor space',
+            'At the end of the line, when the product is finished',
+            'At the start, before the first station',
+            'Just before the station that glues the lid on',
+            'Just after the station that glues the lid on',
           ],
-          answer: 'Before an expensive or irreversible step',
-          why: 'You stop bad products before you add more value or close them up for good.',
+          answer: 'Just before the station that glues the lid on',
+          why: 'Before the gluing you can still see and repair a fault. After that you have to throw the whole product away, with all the work in it. At the start of the line there is no inside to check yet.',
         },
         {
           hint: 'Picture yourself working on such a line. What makes you finish in time, even if you would like a bit longer?',
-          q: 'In a paced line (a line that moves at one fixed rhythm), what sets the rhythm?',
-          options: ['The conveyor, moving at takt', 'The pace of the operators at the stations', 'The slowest supplier', 'The end-of-line test'],
-          answer: 'The conveyor, moving at takt',
+          q: 'On a paced line the products move one station on at fixed moments. What sets that rhythm?',
+          options: ['The conveyor, which moves at takt', 'The operators, with their own pace', 'The supplier that is the slowest', 'The final test, which releases products'],
+          answer: 'The conveyor, which moves at takt',
           why: 'The conveyor moves on after the same time each round: the takt, the time available per product. Each station must be done by then, whether you work fast or slowly. Anyone who cannot make it needs help or has to stop the line.',
         },
         {
@@ -519,10 +519,10 @@ export default {
       pre: [
         {
           hint: 'Imagine the line stops right now and you have to count the WIP. Where would you walk, and where not?',
-          q: 'What does WIP (work in progress) mean on a line?',
-          options: ['The products shipped last week', 'The products in the warehouse waiting for the customer', 'The products rejected at the end of the line', 'The products inside the line, in stations and buffers'],
-          answer: 'The products inside the line, in stations and buffers',
-          why: 'Work in progress is work that has been started but is not finished yet. The more of it lies on the line, the longer each product takes. What is in the warehouse or has been shipped is finished, so it does not count.',
+          q: 'A line stands still for a moment and you count the WIP (work in progress). Which products do you count?',
+          options: ['The products that were shipped today', 'The products that stand ready in the warehouse', 'The products that were rejected today', 'The products in the stations and the buffers'],
+          answer: 'The products in the stations and the buffers',
+          why: 'WIP is work that has been started but is not finished. What lies in the warehouse or has been shipped is done. The more WIP on the line, the longer each product takes, because it has to wait for what is ahead of it.',
         },
       ],
       parts: [
@@ -629,10 +629,10 @@ export default {
           why: 'Simulation pays off where stops and stations influence each other, which averages cannot show. For a machine or cell that stands by itself, however expensive, a spreadsheet is enough.',
         },
         {
-          q: 'Before you rely on a simulation model of a new line, what is the first test it has to pass?',
-          options: ['It runs the whole line quickly on an ordinary laptop', 'It shows the line as an animation in three dimensions on screen', 'It reaches the target output in its first run', 'It reproduces the real output of a similar line'],
-          answer: 'It reproduces the real output of a similar line',
-          why: 'A model that cannot reproduce what happened cannot be trusted to predict what will.',
+          q: 'A supplier has rebuilt your new line in a computer model. What must that model show first before you trust it?',
+          options: ['That it calculates the whole line quickly on an ordinary laptop', 'That it makes the line move in 3D on the screen', 'That it reaches the wanted output in the first run', 'That it matches the real output of an existing line'],
+          answer: 'That it matches the real output of an existing line',
+          why: 'If the model is right for a line you know, you may believe it about a line that is not there yet. That it reaches your target proves nothing: perhaps the breakdowns were forgotten. Nice pictures and speed say nothing about the outcome.',
         },
         {
           q: 'A spreadsheet with average cycle times and availabilities says a coupled line makes 100 an hour. Why does the real line often make less?',
@@ -998,13 +998,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each robot type to its feature.',
+          q: 'A plant looks at four kinds of robots. What is each kind good at?',
           kind: 'match',
           pairs: [
-            ['Six-axis robot', 'Reaches almost any point from any angle'],
-            ['SCARA robot', 'Very fast in a horizontal plane'],
-            ['Delta robot', 'Hangs above a belt and picks light products'],
-            ['Cobot', 'Built to work next to people, with limits on force and speed'],
+            ['Six-axis robot', 'Reaches almost anywhere, at almost any angle'],
+            ['SCARA robot', 'Very fast in a flat plane, such as placing something on a board'],
+            ['Delta robot', 'Hangs above a belt and quickly picks light products'],
+            ['Cobot', 'Works next to people, with limits on force and speed'],
           ],
           why: 'The six-axis arm is versatile, the SCARA is quick in the plane, the delta is light and fast above a belt, and the cobot limits itself for the safety of people.',
         },
@@ -1173,11 +1173,11 @@ export default {
           why: 'With two grippers the robot only has to go to the machine once. The bowl feeder makes sure each part lies the same way. The stopping time decides how far the light curtain must be from the robot: longer braking means more distance.',
         },
         {
-          q: 'Which statements about the safety distance of a light curtain at a robot are right? Select all that apply.',
+          q: 'A light curtain stops a robot when someone steps through it. It stands at a safe distance. Which statements about that distance are right? Select all that apply.',
           kind: 'all',
-          options: ['The real gripper must be on the robot during the measurement', 'A finer curtain needs more distance for fingers', 'The datasheet stopping time is good enough without measuring', 'A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload'],
-          answers: ['A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload', 'The real gripper must be on the robot during the measurement'],
-          why: 'The distance follows from the measured stopping time of the real set-up: speed, payload and gripper count. A finer curtain shrinks the finger allowance instead.',
+          options: ['You measure the stopping time with the real gripper on the robot', 'A finer curtain, which also sees fingers, must stand further away', 'The stopping time from the datasheet is good enough, measuring is not needed', 'If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop'],
+          answers: ['If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop', 'You measure the stopping time with the real gripper on the robot'],
+          why: 'The robot must stand still before you can reach it. So what counts is how long your robot really needs, with its own gripper, load and speed. A finer curtain notices you at a finger instead of an arm, and may therefore stand closer.',
         },
       ],
       situation: {
@@ -1483,10 +1483,10 @@ export default {
         },
         {
           hint: 'Think of someone picking the wrong screw, and of the pump that then comes off the line. Which word fits which?',
-          q: 'What is the difference between a mistake and a defect?',
-          options: ['A mistake is the human action, a defect the faulty product', 'They mean the same thing in a factory', 'A defect is caused by a machine, a mistake by a person on the line', 'A mistake is found by the customer, a defect by the operator'],
-          answer: 'A mistake is the human action, a defect the faulty product',
-          why: 'Shingo’s point: catch the mistake before it becomes a defect. Shingo first said baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
+          q: 'Someone on the line picks the wrong screw. Later a leaking pump comes off the line. What is the mistake here and what the defect?',
+          options: ['Picking the screw is the mistake, the leaking pump the defect', 'They are both defects, because something went wrong twice', 'The pump is the mistake, because the machine let it through', 'It is not a defect yet, because the customer does not have it'],
+          answer: 'Picking the screw is the mistake, the leaking pump the defect',
+          why: 'If you catch the mistake in time, there is no defect. That was Shingo’s point. He first called his devices baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
         },
         {
           q: 'At a station a part is sometimes laid crooked in the press. You want such a mistake to give no more bad products. Which measure is the strongest?',
@@ -2276,11 +2276,11 @@ export default {
           why: 'The more products of one variant you make in a row, the less often you change over, but the more lies in stock. On a mixed-model line a batch is sometimes just one piece. That is possible only if a changeover takes almost no time.',
         },
         {
-          q: 'Which of these belong to a changeover on a line? Select all that apply.',
+          q: 'A line goes from blue to red bottles. The last good blue bottle is done and the changeover begins. What belongs to it? Select all that apply.',
           kind: 'all',
-          options: ['Running trial products until the first good product', 'Drawing up the plan for the variants next week', 'Shipping the order to the customer', 'Swapping tools and parts', 'Adjusting settings after the swap'],
-          answers: ['Swapping tools and parts', 'Adjusting settings after the swap', 'Running trial products until the first good product'],
-          why: 'A changeover runs from the last good product of one variant to the first good one of the next: swapping, adjusting and trial products all belong to it.',
+          options: ['Running trial bottles until the first good red one', 'Making the schedule for next week', 'Sending the blue bottles to the customer', 'Swapping tools and parts', 'Adjusting settings after the swap'],
+          answers: ['Swapping tools and parts', 'Adjusting settings after the swap', 'Running trial bottles until the first good red one'],
+          why: 'A changeover runs from the last good product of one kind to the first good one of the next. So the trying and adjusting count too, because in that time you make nothing you can sell. Planning and shipping can simply happen while the line runs.',
         },
       ],
       situation: {
@@ -2875,8 +2875,8 @@ export default {
       pre: [
         {
           hint: 'The word has to do with action. Which of the four is at the receiving end of a command, not the sending end?',
-          lintOk: 'A push button is a part of the machine a person operates, so it is easily taken for something that acts.', q: 'On a machine, which of these is an actuator?',
-          options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button', 'A camera'],
+          lintOk: 'A push button is a part of the machine a person operates, so it is easily taken for something that acts.', q: 'A machine has parts that report something and parts that carry something out. The latter are called actuators. Which of these is an actuator?',
+          options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button on the machine', 'An inspection camera'],
           answer: 'A pneumatic cylinder',
           why: 'The cylinder pushes something with compressed air: it does what the controller says. A push button, a camera and a sensor do the reverse: they tell the controller what is happening.',
         },
@@ -3159,10 +3159,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the measures against a machine hazard from strong to weak.',
+          q: 'A machine has a spot where your hand can get trapped. Put these three measures in order, from strong to weak.',
           kind: 'order',
-          items: ['Design the hazard away', 'Guard the hazard', 'Warn and instruct'],
-          why: 'Designing it away works for good, a guard works while it stays in place, and warnings depend on people.',
+          items: ['Designing the machine so that the spot is no longer there', 'Putting a fixed guard around that spot', 'Sticking on a warning and instructing people'],
+          why: 'If the spot is gone, nobody can ever get trapped there. A guard works as long as it stays on. A warning works only when everyone reads it and thinks of it, also when tired and rushed.',
         },
         {
           q: 'The safety report of a machine contains four codes. The stop category says how it stops, the PL (performance level) how reliable the protection must be. What does each code mean?',
@@ -3356,11 +3356,11 @@ export default {
           why: 'Only with faulted do you need to go to this station itself. With starved you look before it on the line, with blocked after it. If you send a mechanic to the station that stands still each time, he is often in the wrong place.',
         },
         {
-          q: 'Which statements about micro-stops on an automated line are right? Select all that apply.',
+          q: 'An automatic line often stands still for a few seconds. These are called micro-stops. Which statements about them are right? Select all that apply.',
           kind: 'all',
-          options: ['They cost little output because they are short', 'Counting stops per hour shows them, hours of downtime do not', 'Machine data from the PLC shows them', 'They stand out clearly in the long breakdown report', 'A part stuck in the feeder can cause them'],
-          answers: ['Counting stops per hour shows them, hours of downtime do not', 'Machine data from the PLC shows them', 'A part stuck in the feeder can cause them'],
-          why: 'Micro-stops are short and escape hours-of-downtime records; PLC data and stops per hour reveal them.',
+          options: ['They cost little output, because they are short', 'You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'They stand out in the report on long breakdowns', 'A part that jams in the feeder can be the cause'],
+          answers: ['You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'A part that jams in the feeder can be the cause'],
+          why: 'A hundred times ten seconds is more than a quarter of an hour. Yet nobody writes such a stop down, so you do not see them in a report on breakdowns. The controller does keep track. So count how often the line stops, and then look where.',
         },
       ],
       situation: {
@@ -3738,10 +3738,10 @@ export default {
       pre: [
         {
           hint: 'Picture the day the cell is bought: the bank balance drops at once. What does the signer want to know from then on?',
-          q: 'What does the payback time of a cell tell you?',
-          options: ['How long the cell lasts before it is worn out, in years', 'How much the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the cell has earned back its cost'],
-          answer: 'After how many years the cell has earned back its cost',
-          why: 'If a cell costs €200,000 and leaves you €100,000 a year, you have the money back after two years. The number says nothing about what happens after that. So also ask how long the product will still be made.',
+          q: 'A robot cell costs €200,000 and brings in €100,000 every year. The director asks about the payback time. What does he want to know?',
+          options: ['How many years the cell lasts', 'What the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the money is back'],
+          answer: 'After how many years the money is back',
+          why: 'Here that is after two years. The number says nothing about what happens after that. So also ask how long the product will still be made: if that stops after a year and a half, you never get the money back.',
         },
       ],
       parts: [

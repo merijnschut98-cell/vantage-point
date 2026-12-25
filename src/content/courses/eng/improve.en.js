@@ -745,13 +745,13 @@ export default {
           why: "Machines of the same type can get the same defect, so you check those. What is in the plans and instructions also holds for new colleagues and new machines; what you tell people is forgotten in a year. In plants, such a risk list is often called a PFMEA.",
         },
         {
-          q: "You check whether a defect has really been solved. Which term fits each situation?",
+          q: "You have tackled a defect and check whether it is really gone. Which term fits each situation?",
           kind: "match",
           pairs: [
-            ["Putting the old condition back makes the defect return", "On/off verification"],
-            ["No defects after only a very small batch", "Too little volume to judge"],
-            ["The check nearest the cause did not catch it", "Escape point"],
-            ["The same cause may sit on sister machines", "Read-across"],
+            ["You put the old setting back and the defect returns", "On/off verification"],
+            ["After the change ten parts were made, all good", "Too few parts to judge"],
+            ["The check right after the machine should have seen the defect, but let it through", "Escape point"],
+            ["The machine next to it may have the same cause, so you look there too", "Read-across"],
           ],
           why: "If you can make the defect come back, you almost certainly have the cause. A small run without defects can be chance. The escape point is the check that should have seen the defect. And read-across means: finding out whether other machines carry the same risk.",
         },

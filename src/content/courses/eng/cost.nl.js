@@ -1267,14 +1267,14 @@ export default {
           why: "Zelf maken kost je de dekkingsbijdrage die het weggeduwde werk had opgeleverd.",
         },
         {
-          q: "Welke kosten verdwijnen meestal NIET als je een onderdeel gaat kopen in plaats van zelf maken?",
+          q: "Een fabriek maakt een onderdeel straks niet meer zelf, maar koopt het in. Welke kosten lopen waarschijnlijk gewoon door?",
           options: [
-            "Het ingekochte materiaal voor dat onderdeel",
-            "Toegerekende overhead voor gebouwen en management",
-            "De energie die de machines voor dat onderdeel gebruiken",
-            "De slijtage van het snijgereedschap voor dat onderdeel",
+            "Het staal dat in het onderdeel gaat",
+            "Het aandeel in de huur en de directie",
+            "De stroom van de machines die het maken",
+            "De frezen voor dit onderdeel, die verslijten",
           ],
-          answer: "Toegerekende overhead voor gebouwen en management",
+          answer: "Het aandeel in de huur en de directie",
           why: "Het gebouw en de directeur worden niet goedkoper als er één onderdeel weggaat. Hun kosten worden alleen over minder producten verdeeld, die daardoor duurder lijken. Tel ze dus niet als besparing. Materiaal, energie en gereedschap gebruik je echt niet meer.",
         },
         {
@@ -1768,22 +1768,22 @@ export default {
           why: "Zo betaalt de klant voor het werk dat hij veroorzaakt, of hij gaat anders bestellen. Allebei is goed. Met één grote order die hij in delen afroept, stel je maar één keer om. Een algemene prijsverhoging zou ook de makkelijke klanten treffen.",
         },
         {
-          q: "Welke kosten verdwijnen echt als je met een product stopt? Selecteer alles wat past.",
+          q: "Een fabriek stopt met een product dat verlies lijkt te maken. Welke kosten verdwijnen dan echt? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
-            "Materiaal en procesenergie van het product",
-            "Het salaris van de fabrieksdirecteur, toegerekend aan de producten",
-            "Een voor dit product geleasde machine",
-            "Overhead die in de ranglijst aan het product is toegerekend",
-            "Overhead van gedeelde afdelingen, verdeeld met een sleutel",
-            "Een planner die voor dit product is aangesteld",
+            "Het materiaal en de energie voor dit product",
+            "Het deel van het directeurssalaris dat bij dit product is geteld",
+            "De lease van een machine die speciaal voor dit product is",
+            "De overhead die in de ranglijst bij dit product staat",
+            "De kosten van afdelingen die voor meer producten werken",
+            "De planner die voor dit product is aangesteld",
           ],
           answers: [
-            "Materiaal en procesenergie van het product",
-            "Een voor dit product geleasde machine",
-            "Een planner die voor dit product is aangesteld",
+            "Het materiaal en de energie voor dit product",
+            "De lease van een machine die speciaal voor dit product is",
+            "De planner die voor dit product is aangesteld",
           ],
-          why: "Variabele kosten en directe vaste kosten verdwijnen met het product. Toegerekende overhead blijft bij de fabriek en schuift door naar de andere producten.",
+          why: "Vraag bij elke post: krijgt iemand straks een rekening minder? Bij materiaal, de lease en de planner wel. De directeur en de gedeelde afdelingen kosten nog evenveel. Hun kosten schuiven door naar de andere producten, die dan ook ineens verlies lijken te maken.",
         },
       ],
       situation: {
@@ -2233,20 +2233,20 @@ export default {
           why: "Een nieuwe machine draait de eerste maanden zelden goed, en een topjaar komt niet elk jaar terug. Vrije uren zijn pas geld als er minder loon betaald wordt. Onderhoud opnemen en laten zien wat er bij tegenvallers gebeurt, maakt een voorstel juist eerlijker.",
         },
         {
-          q: "Een investeringsvoorstel voor een machine noemt deze drie maten. Wat doet of meet elk?",
+          q: "In het voorstel voor een nieuwe machine staan drie cijfers. Wat zegt elk cijfer?",
           kind: "match",
           pairs: [
             [
               "Terugverdientijd",
-              "Investering gedeeld door de jaarlijkse besparing; negeert wat daarna komt",
+              "Na hoeveel jaar het geld terug is; wat daarna komt telt niet mee",
             ],
             [
-              "NCW",
-              "Toekomstig kasgeld teruggebracht naar vandaag, min de investering",
+              "NCW (netto contante waarde)",
+              "Wat de machine oplevert in geld van vandaag, min de aankoop",
             ],
             [
-              "IRR",
-              "Het percentage waarbij de NCW nul is",
+              "IRR (intern rendement)",
+              "Het rendement per jaar waarbij de NCW op nul uitkomt",
             ],
           ],
           why: "De terugverdientijd zegt hoe snel, de NCW hoeveel, de IRR welk percentage. Een snel project kan dus weinig opleveren, en een hoog percentage kan over een klein bedrag gaan. Kijk daarom nooit naar maar één van de drie.",
@@ -3377,20 +3377,20 @@ export default {
           why: "De mensen en machines werken voor deze familie, dus hun kosten tel je gewoon op. Dat begrijpt iedereen op de vloer. Geplande kostprijzen en vaste kosten in de voorraad horen bij de klassieke methode, en die beloont voorraad maken.",
         },
         {
-          q: "Een Lean-accountant bespreekt met je de maandcijfers van een fabriek. Wat betekent elke term?",
+          q: "Een fabriek maakte vorige maand minder dan gepland. Een Lean-accountant legt de cijfers uit. Wat betekent elk woord dat hij gebruikt?",
           kind: "match",
           pairs: [
             [
               "Overheadabsorptie",
-              "Vaste overhead gaat in de voorraadwaarde",
+              "Een stukje huur en andere vaste kosten zit in de waarde van elk product op voorraad",
             ],
             [
               "Bezettingsresultaat",
-              "Het verschil tussen werkelijk en normaal productievolume, gewaardeerd",
+              "De vaste kosten die overblijven omdat je minder maakte dan normaal",
             ],
             [
               "Box score",
-              "Wekelijkse pagina met operationele, capaciteits- en financiële maten",
+              "Eén blad per week met cijfers over de vloer, de capaciteit en het geld",
             ],
           ],
           why: "De eerste twee horen bij elkaar: gaat er huur in elk stuk en maak je minder stuks dan gepland, dan blijft er huur over die nergens in zit. Dat gat is het bezettingsresultaat. De box score laat zien wat er op de vloer gebeurt, naast het geld.",
