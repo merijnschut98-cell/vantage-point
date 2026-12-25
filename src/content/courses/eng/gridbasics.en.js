@@ -929,8 +929,8 @@ export default {
       pre: [
         {
           q: 'A large wind farm connects to the 150 kV grid. Who runs that grid in the Netherlands?',
-          options: ['Enexis, Liander and Stedin', 'The energy suppliers', 'TenneT', 'The municipalities'],
-          answer: 'TenneT',
+          options: ['Enexis, Liander or Stedin, by region', 'The energy supplier of the wind farm', 'TenneT, the national grid operator', 'The municipality of the wind farm'],
+          answer: 'TenneT, the national grid operator',
           why: 'The line lies at 110 kV. Everything at or above it belongs to TenneT, the national grid operator. Enexis, Liander and Stedin run the lower voltages in their own areas, and a supplier only sells the energy.',
         },
       ],
@@ -1232,8 +1232,8 @@ export default {
         },
         {
           q: 'A resident asks up to where the grid operator is responsible for his house connection. What do you say?',
-          options: ['The street cable', 'The distribution substation', 'The first socket in the house', 'Up to and including the meter'],
-          answer: 'Up to and including the meter',
+          options: ['Up to and including the street cable', 'Up to and including the substation', 'Up to and including the first socket', 'Up to and including the electricity meter'],
+          answer: 'Up to and including the electricity meter',
           why: 'The cable into the house, the connection and the meter belong to the grid operator. Everything after that, such as the consumer unit and the sockets, belongs to the owner. So for a fault behind the meter you call an electrician.',
         },
         {
@@ -2483,7 +2483,7 @@ export default {
       pre: [
         {
           q: 'A substation is officially “congested”. For how many hours a year is it typically actually overloaded?',
-          options: ['About the whole year, day and night', 'Often tens to a few hundred hours', 'About half of the year, in the summer', 'Hardly any hours: it is a legal status on paper'],
+          options: ['About the whole year, day and night', 'Often tens to a few hundred hours', 'About half of the year, in the summer', 'Hardly any hours: it is overloaded on paper'],
           answer: 'Often tens to a few hundred hours',
           why: 'The grid is full at the busiest moments, such as a cold evening or a sunny afternoon. The rest of the year there is room. That is why it already helps a lot if customers ask for less in just those hours.',
         },
@@ -2664,7 +2664,7 @@ export default {
             ['GOPACS', 'The joint platform of the grid operators where companies offer to shift'],
             ['Flexible contract', 'Capacity except at peak hours, usually at a lower tariff'],
           ],
-          why: 'Congestion management is the idea, GOPACS is where the operators buy it, and a flexible contract is the connection agreement that builds it in.',
+          why: 'With congestion management the grid operator buys room in the busy hours, and GOPACS is the place where that happens. With a flexible contract it need not buy anything: the customer agreed beforehand to get less or nothing in those hours.',
         },
       ],
       situation: {

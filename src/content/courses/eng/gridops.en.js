@@ -322,8 +322,8 @@ export default {
       pre: [
         {
           q: 'Which part of a grid operator’s network is least measured?',
-          options: ['The HV/MV substations of the network', 'The MV cables leaving the substation', 'The large-consumer connections on the MV network', 'The LV network in the street'],
-          answer: 'The LV network in the street',
+          options: ['The substations from high to medium voltage', 'The MV cables (medium voltage) from the substation', 'The connections of large companies', 'The low-voltage cables in the street'],
+          answer: 'The low-voltage cables in the street',
           why: 'A substation has meters everywhere, because a fault there hits a whole town. In the street, measuring was not needed for a long time: the grid had room enough. With heat pumps and solar panels that has changed, and that is where you know least.',
         },
       ],
@@ -577,9 +577,9 @@ export default {
         },
         {
           q: 'For months a grid operator has been getting 55 orders a week, while 50 a week are finished. What happens to the lead time of an order?',
-          options: ['It stays the same, the crews keep pace', 'It slowly falls as crews learn', 'It grows as long as that lasts', 'It depends on the capacity queue, not on the stock'],
-          answer: 'It grows as long as that lasts',
-          why: 'Every week five more orders are waiting. A new order joins at the back, so it waits longer and longer. That only stops when as many go out as come in.',
+          options: ['It stays the same, the crews keep pace', 'It slowly falls as crews learn', 'It gets longer as long as that lasts', 'It goes up once and then stays the same'],
+          answer: 'It gets longer as long as that lasts',
+          why: 'Every week five more orders are waiting. A new order joins at the back, so it waits longer than the one before. That only stops when as many go out as come in.',
         },
         {
           q: 'An account manager wants to give a customer a date for the connection order. What do you base an honest date on?',
@@ -736,7 +736,7 @@ export default {
           q: 'A grid operator has more work than its crews can handle. Why does it lay down rules in advance for which work goes first?',
           options: ['So the customer who pushes hardest does not go first', 'Because it reduces the total amount of work in the region', 'So technicians choose their own jobs per week', 'Because customers then stop complaining to the operator'],
           answer: 'So the customer who pushes hardest does not go first',
-          why: 'Something waits anyway; explicit rules decide what, in a way you can explain.',
+          why: 'Some work has to wait anyway. Without rules the customer who calls most often goes first, even if other work matters more. With rules you can explain why someone waits. They do not reduce the work, and there will still be complaints.',
         },
         {
           q: 'Which developments call for more reinforcement and new connections on the grid? Select all that apply.',
@@ -753,7 +753,7 @@ export default {
           pairs: [
             ['Bundling', 'Digging, switching and permits once'],
             ['Standard design', 'Less design work per job and faster checking'],
-            ['More hands-on time', 'More work with the same people'],
+            ['More hands-on time (less driving and waiting)', 'More work with the same people'],
             ['Priority rules', 'A choice you can explain of which work has to wait'],
           ],
           why: 'You can shrink the shortfall from two sides. Bundling, a standard design and less waiting make the same work cost fewer hours. What is still left has to wait, and with fixed rules you can explain to a customer why.',
@@ -1859,7 +1859,7 @@ export default {
           why: 'Digging damage usually hits one LV cable and so few customers, while a joint that fails in an MV ring costs far more customer minutes. The count of outages alone does not say where the gain is.',
         },
         {
-          q: 'In a region customers are without power only briefly on average. Yet in one village the power fails four times a year. What does a grid operator call such a group?',
+          q: 'In a region customers are without power only briefly on average. Yet in one village the power fails four times a year, each time from a different cause. What does a grid operator call such a group?',
           options: ['Customers with a repeat failure', 'Customers hit by digging damage', 'Customers on a type issue', 'Worst-served customers'],
           answer: 'Worst-served customers',
           why: 'In an average over the whole region one village disappears. So you look separately at the customers who are without power most often or longest, often on one long feeder. A repeat fault is about the same failure on one component.',
@@ -2188,7 +2188,7 @@ export default {
         },
         {
           q: 'A grid operator studies whether customers on a full station can use less at busy hours, so that new ones fit in. The study shows that this is not possible. What happens to new customers then?',
-          options: ['They get a fixed fee for the time they wait', 'They wait; the report says why and until when', 'New customers are refused without explanation', 'They move to TenneT with their request'],
+          options: ['They get a fixed fee for the time they wait', 'They wait; the report says why and until when', 'Their request is refused and they are not told why', 'They move to TenneT with their request'],
           answer: 'They wait; the report says why and until when',
           why: 'If shifting use does not yield enough, only a heavier grid helps, and that takes years. The grid operator must back that up in the report, so customers know where they stand.',
         },
@@ -2539,7 +2539,7 @@ export default {
             ['Bridging period', 'The time until the reinforcement is ready'],
             ['Released capacity', 'Capacity that can go to the queue thanks to congestion management'],
             ['Non-firm', 'Capacity the grid operator may curtail'],
-            ['CSC', 'Contract that can also ask for more use, against the congestion'],
+            ['CSC (capacity steering contract)', 'Contract that can also ask for more use, against the congestion'],
           ],
           why: 'Until the reinforcement is there, a grid operator can still help customers. If others use less at busy hours, power is freed for the queue. With non-firm a customer connects sooner, in return for sometimes less. A CSC can also ask for more use.',
         },

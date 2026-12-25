@@ -929,8 +929,8 @@ export default {
       pre: [
         {
           q: 'Een groot windpark sluit aan op het 150 kV-net. Wie beheert dat net in Nederland?',
-          options: ['Enexis, Liander en Stedin', 'De energieleveranciers', 'TenneT', 'De gemeenten'],
-          answer: 'TenneT',
+          options: ['Enexis, Liander of Stedin, per regio', 'De energieleverancier van het park', 'TenneT, de landelijke netbeheerder', 'De gemeente waar het park staat'],
+          answer: 'TenneT, de landelijke netbeheerder',
           why: 'De grens ligt bij 110 kV. Alles daarop en daarboven is van TenneT, de landelijke netbeheerder. Enexis, Liander en Stedin beheren de lagere spanningen in hun eigen gebied, en een leverancier verkoopt alleen de energie.',
         },
       ],
@@ -1232,8 +1232,8 @@ export default {
         },
         {
           q: 'Een bewoner vraagt tot waar de netbeheerder verantwoordelijk is voor zijn huisaansluiting. Wat zeg je?',
-          options: ['De straatkabel', 'Het netstation', 'Het eerste stopcontact in huis', 'Tot en met de meter'],
-          answer: 'Tot en met de meter',
+          options: ['Tot en met de straatkabel', 'Tot en met het netstation', 'Tot en met het eerste stopcontact', 'Tot en met de elektriciteitsmeter'],
+          answer: 'Tot en met de elektriciteitsmeter',
           why: 'De kabel naar binnen, de aansluiting en de meter zijn van de netbeheerder. Alles daarna, zoals de groepenkast en de stopcontacten, is van de eigenaar. Bij een storing achter de meter bel je dus een installateur.',
         },
         {
@@ -2669,7 +2669,7 @@ export default {
             ['GOPACS', 'Het gezamenlijke platform van de netbeheerders waar bedrijven aanbieden om te schuiven'],
             ['Flexibel contract', 'Capaciteit behalve op piekuren, meestal tegen een lager tarief'],
           ],
-          why: 'Congestiemanagement is het idee, GOPACS is waar de netbeheerders het inkopen, en een flexibel contract is de aansluitafspraak waarin het is ingebouwd.',
+          why: 'Met congestiemanagement koopt de netbeheerder ruimte op de drukke uren, en GOPACS is de plek waar dat gebeurt. Bij een flexibel contract hoeft hij niets te kopen: de klant heeft vooraf afgesproken dat hij op die uren minder of niets krijgt.',
         },
       ],
       situation: {

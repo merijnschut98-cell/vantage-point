@@ -322,8 +322,8 @@ export default {
       pre: [
         {
           q: 'Welk deel van het net van een netbeheerder wordt het minst gemeten?',
-          options: ['De HS/MS-onderstations van het net', 'De MS-kabels die uit het onderstation vertrekken', 'De grootverbruikersaansluitingen op het MS-net', 'Het LS-net in de straat'],
-          answer: 'Het LS-net in de straat',
+          options: ['De onderstations van hoog- naar middenspanning', 'De MS-kabels (middenspanning) uit het onderstation', 'De aansluitingen van grote bedrijven', 'De laagspanningskabels in de straat'],
+          answer: 'De laagspanningskabels in de straat',
           why: 'In een onderstation zitten overal meters, want een storing daar raakt een hele stad. In de straat was meten lang niet nodig: het net had ruimte genoeg. Met warmtepompen en zonnepanelen is dat anders, en daar weet je dus het minst.',
         },
       ],
@@ -577,9 +577,9 @@ export default {
         },
         {
           q: 'Bij een netbeheerder komen al maanden 55 orders per week binnen, en er gaan er 50 per week klaar de deur uit. Wat gebeurt er met de doorlooptijd van een order?',
-          options: ['Die blijft gelijk, de ploegen houden het bij', 'Die daalt langzaam doordat ploegen leren', 'Die groeit zolang dat zo blijft', 'Die hangt af van de capaciteitswachtrij, niet van de voorraad'],
-          answer: 'Die groeit zolang dat zo blijft',
-          why: 'Elke week liggen er vijf orders meer te wachten. Een nieuwe order sluit achteraan, dus hij wacht steeds langer. Dat stopt pas als er evenveel uitgaat als er binnenkomt.',
+          options: ['Die blijft gelijk, de ploegen houden het bij', 'Die daalt langzaam doordat ploegen leren', 'Die wordt steeds langer zolang dat zo blijft', 'Die stijgt één keer en blijft daarna gelijk'],
+          answer: 'Die wordt steeds langer zolang dat zo blijft',
+          why: 'Elke week liggen er vijf orders meer te wachten. Een nieuwe order sluit achteraan, dus hij wacht steeds langer dan de vorige. Dat stopt pas als er evenveel uitgaat als er binnenkomt.',
         },
         {
           q: 'Een accountmanager wil een klant een datum geven voor zijn aansluitorder. Waar baseer je een eerlijke datum op?',
@@ -736,7 +736,7 @@ export default {
           q: 'Een netbeheerder heeft meer werk dan zijn ploegen aankunnen. Waarom legt hij vooraf in regels vast welk werk voorgaat?',
           options: ['Zodat niet de klant voorgaat die het hardst duwt', 'Omdat het de totale hoeveelheid werk in de regio verkleint', 'Zodat monteurs zelf hun klussen per week kiezen', 'Omdat klanten dan niet meer klagen bij de netbeheerder'],
           answer: 'Zodat niet de klant voorgaat die het hardst duwt',
-          why: 'Er wacht hoe dan ook iets; expliciete regels beslissen wat, op een manier die je kunt uitleggen.',
+          why: 'Er blijft hoe dan ook werk liggen. Zonder regels gaat de klant voor die het vaakst belt, ook als ander werk meer oplevert. Met regels kun je uitleggen waarom iemand wacht. Het werk wordt er niet minder van, en klachten blijven er ook.',
         },
         {
           q: 'Welke ontwikkelingen vragen om meer verzwaring en nieuwe aansluitingen op het net? Kies alles wat past.',
@@ -753,7 +753,7 @@ export default {
           pairs: [
             ['Bundelen', 'Eén keer graven, schakelen en vergunnen'],
             ['Standaardontwerp', 'Minder ontwerpwerk per klus en snellere controle'],
-            ['Meer handwerktijd', 'Meer werk met dezelfde mensen'],
+            ['Meer handwerktijd (minder rijden en wachten)', 'Meer werk met dezelfde mensen'],
             ['Prioriteitsregels', 'Een uitlegbare keuze welk werk moet wachten'],
           ],
           why: 'Je kunt het tekort van twee kanten kleiner maken. Bundelen, een standaardontwerp en minder wachten zorgen dat hetzelfde werk minder uren kost. Wat dan nog overblijft, moet wachten, en met vaste regels kun je aan een klant uitleggen waarom.',
@@ -1859,7 +1859,7 @@ export default {
           why: 'Graafschade raakt meestal één LS-kabel en dus weinig klanten, terwijl een mof die faalt in een MS-ring veel meer klantminuten kost. Het aantal storingen alleen zegt niet waar de winst zit.',
         },
         {
-          q: 'In een regio zitten klanten gemiddeld maar kort zonder stroom. Toch valt in één dorp vier keer per jaar de stroom uit. Hoe noemt een netbeheerder zo’n groep?',
+          q: 'In een regio zitten klanten gemiddeld maar kort zonder stroom. Toch valt in één dorp vier keer per jaar de stroom uit, steeds door een andere oorzaak. Hoe noemt een netbeheerder zo’n groep?',
           options: ['Klanten met een herhaalstoring', 'Klanten met graafschade', 'Klanten op een typeprobleem', 'Slechtst bediende klanten'],
           answer: 'Slechtst bediende klanten',
           why: 'In een gemiddelde over de hele regio verdwijnt één dorp. Daarom kijk je apart naar de klanten die het vaakst of langst zonder stroom zitten, vaak aan één lange kabelstreng. Een herhaalstoring gaat over dezelfde fout aan één onderdeel.',
@@ -2020,8 +2020,8 @@ export default {
         {
           q: 'Een koelhuis wil op drukke uren minder stroom gebruiken als de netbeheerder daarvoor betaalt. Het werkt daarvoor met een CSP, een dienstverlener voor congestie. Wat doet die CSP?',
           hint: 'CSP staat voor congestion service provider. Bedenk voor wie zo’n dienstverlener werkt, en wat hij op de markt doet.',
-          options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
-          answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
+          options: ['Hij bundelt het flexibele vermogen van klanten en biedt het aan', 'Hij koppelt een order in het gebied aan een order erbuiten', 'Hij keurt de biedingen goed namens de toezichthouder ACM', 'Hij voorspelt voor de netbeheerder de belasting per station'],
+          answer: 'Hij bundelt het flexibele vermogen van klanten en biedt het aan',
           why: 'Eén koelhuis is vaak te klein of te druk om zelf op de markt te handelen. De CSP voegt klanten samen en zet hun aanbod op het platform GOPACS. Voor redispatch is zo’n tussenpartij verplicht.',
         },
         {
@@ -2188,7 +2188,7 @@ export default {
         },
         {
           q: 'Een netbeheerder onderzoekt of klanten op een vol station op drukke uren minder kunnen gebruiken, zodat er nieuwe bij passen. Uit het onderzoek blijkt dat dat niet kan. Wat gebeurt er dan met nieuwe klanten?',
-          options: ['Ze krijgen een vaste vergoeding voor het wachten', 'Ze wachten; het rapport zegt waarom en tot wanneer', 'Nieuwe klanten worden afgewezen zonder uitleg', 'Ze gaan met hun aanvraag over naar TenneT'],
+          options: ['Ze krijgen een vaste vergoeding voor het wachten', 'Ze wachten; het rapport zegt waarom en tot wanneer', 'Ze worden afgewezen en krijgen geen uitleg', 'Ze gaan met hun aanvraag over naar TenneT'],
           answer: 'Ze wachten; het rapport zegt waarom en tot wanneer',
           why: 'Als schuiven met verbruik niet genoeg oplevert, helpt alleen een zwaarder net, en dat duurt jaren. De netbeheerder moet dat in het rapport onderbouwen, zodat klanten weten waar ze aan toe zijn.',
         },
@@ -2539,7 +2539,7 @@ export default {
             ['Overbruggingsperiode', 'De tijd tot de verzwaring klaar is'],
             ['Vrijgespeelde capaciteit', 'Vermogen dat dankzij congestiemanagement naar de wachtrij kan'],
             ['Non-firm', 'Capaciteit die de netbeheerder mag terugregelen'],
-            ['CSC', 'Contract dat ook kan vragen om méér gebruik, tegen de congestie in'],
+            ['CSC (capaciteitssturingscontract)', 'Contract dat ook kan vragen om méér gebruik, tegen de congestie in'],
           ],
           why: 'Tot de verzwaring er is, kan een netbeheerder toch klanten helpen. Gebruiken anderen op drukke uren minder, dan komt er vermogen vrij voor de wachtrij. Met non-firm sluit een klant eerder aan, in ruil voor soms minder. Een CSC kan juist ook om meer gebruik vragen.',
         },
