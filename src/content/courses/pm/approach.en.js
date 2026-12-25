@@ -462,6 +462,7 @@ export default {
       parts: [
         {
           id: 'size',
+          model: { id: 'pm.approach.tailor.size', after: 1 },
           title: 'How much route fits this',
           teach: [
             'Two projects at one client, a manufacturer. The first is a two-week job: setting up the label printer on line 2 differently, with three people and little risk. The second is a six-month programme: moving a production line, with three suppliers. The same route with twelve documents would smother the first and give the second too little steering.\n\nTailoring means deciding how much of the route a project needs.',
@@ -965,6 +966,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'pm.approach.families.example', after: 'example' },
           title: 'One problem, every approach',
           example: {
             kind: 'worked',

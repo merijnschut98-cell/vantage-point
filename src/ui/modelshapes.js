@@ -222,16 +222,17 @@ function steps(m, L) {
   return [out, 4 + m.steps.length * pitch + tip];
 }
 
-// A pyramid on its tip: the widest and strongest layer on top.
+// A pyramid on its tip: the widest and strongest layer on top. up: it stands on its base, the last layer carries the rest.
 function funnel(m, L) {
   const k = m.layers.length;
-  const [y0, h, top, bottom] = [30, 62, 296, 52];
+  const [y0, h, top, bottom] = [30, 62, ...(m.up ? [96, 296] : [296, 52])];
   const half = (y) => (top + ((bottom - top) * (y - y0)) / (k * h)) / 2;
-  const out = [...text(2, 13, `${L(m.note)} ↓`, { width: 280, anchor: 'start', cls: 'mc-m' })];
+  const out = [...text(2, 13, `${L(m.note)} ${m.up ? '↑' : '↓'}`, { width: 280, anchor: 'start', cls: 'mc-m' })];
+  const on = m.up ? k - 1 : 0;
   m.layers.forEach((l, i) => {
     const [a, b] = [y0 + i * h, y0 + (i + 1) * h - 4];
-    out.push(poly([[150 - half(a), a], [150 + half(a), a], [150 + half(b), b], [150 - half(b), b]], i ? 'mc-node' : 'mc-node-on'));
-    out.push(...text(150, (a + b) / 2, L(l), { width: 2 * half(b), cls: i ? 'mc-b' : 'mc-b mc-on' }));
+    out.push(poly([[150 - half(a), a], [150 + half(a), a], [150 + half(b), b], [150 - half(b), b]], i === on ? 'mc-node-on' : 'mc-node'));
+    out.push(...text(150, (a + b) / 2, L(l), { width: 2 * half(m.up ? a : b), cls: i === on ? 'mc-b mc-on' : 'mc-b' }));
   });
   return [out, y0 + k * h];
 }
@@ -271,7 +272,28 @@ function streammap(m, L) {
   return [out, lo + 34];
 }
 
-// Blocks in a pyramid: one, three, nine.
+// Stairs, climbed from the bottom left: the first step is the lowest. mark: a number or letter before the name; on: the
+// steps that stand out. note: a remark at the top left with an arrow down to the first step.
+function stairs(m, L) {
+  const k = m.steps.length;
+  const [h, dx] = [Math.min(66, 352 / k), Math.min(34, 126 / (k - 1))];
+  const out = [];
+  m.steps.forEach((s, i) => {
+    const [x, y] = [2 + i * dx, 2 + (k - 1 - i) * h];
+    const tx = x + (s.mark ? 38 : 12);
+    out.push(rect(x, y, 298 - x, h - 3, s.on ? 'mc-cell-on' : 'mc-cell', 3));
+    if (s.mark) out.push(...text(x + 20, y + h / 2 - 1.5, s.mark, { width: 30, cls: s.on ? 'mc-big mc-on' : 'mc-big' }));
+    out.push(...text(tx, y + h / 2 - 1.5, L(s.label), { width: 294 - tx, anchor: 'start', cls: s.on ? 'mc-b mc-on' : 'mc-b' }));
+  });
+  if (m.note) {
+    const end = 2 + (k - 1) * h;
+    const lines = text(2, 14, L(m.note), { width: (k - 1) * dx - 4, anchor: 'start', cls: 'mc-m', from: 'top' });
+    out.push(...lines, line(16, 14 + lines.length * 17, 16, end - 12, 'mc-axis'), arrow(16, end - 4, 0, 1, 'mc-head-m'));
+  }
+  return [out, 2 + k * h];
+}
+
+// Blocks in a pyramid: one, three, nine. under: a line of text below each of the three, instead of the nine.
 function blocks(m, L) {
   const out = [...text(2, 13, `${L(m.note)} ↓`, { width: 280, anchor: 'start', cls: 'mc-m' })];
   const [a, b, c] = [32, 128, 224];
@@ -281,6 +303,7 @@ function blocks(m, L) {
     const cx = x + 47;
     out.unshift(path(`M150 ${a + 66}V${b - 15}H${cx}V${b}`, 'mc-link'));
     out.push(rect(x, b, 94, 66, 'mc-cell'), ...text(cx, b + 33, L(p), { width: 90, cls: 'mc-b' }));
+    if (m.under) { out.push(...text(cx, b + 84, L(m.under[i]), { width: 96, cls: 'mc-s', font: 13, from: 'top' })); return; }
     for (let j = 0; j < 3; j++) {
       const fx = x + j * 32.5;
       out.unshift(path(`M${cx} ${b + 66}V${c - 15}H${r1(fx + 14.5)}V${c}`, 'mc-link'));
@@ -288,6 +311,7 @@ function blocks(m, L) {
       for (const y of [16, 28, 40]) out.push(line(fx + 7, c + y, fx + (y === 40 ? 16 : 22), c + y, 'mc-rule'));
     }
   });
+  if (m.under) return [out, c + 70];
   out.push(...text(150, c + 76, L(m.facts), { width: 280, cls: 'mc-b' }));
   return [out, c + 90];
 }
@@ -336,7 +360,7 @@ function melon(m, L) {
   return [out, 352];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, melon };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

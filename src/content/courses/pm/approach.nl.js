@@ -466,6 +466,7 @@ export default {
       parts: [
         {
           id: 'size',
+          model: { id: 'pm.approach.tailor.size', after: 1 },
           title: 'Hoeveel route past hierbij',
           teach: [
             'Twee projecten bij één klant, een maakbedrijf. Het eerste is een klus van twee weken: de etiketprinter van lijn 2 anders inrichten, met drie mensen en weinig risico. Het tweede is een zesmaands programma: een productielijn verhuizen, met drie leveranciers. Dezelfde route met twaalf documenten zou het eerste verstikken en het tweede te weinig sturing geven.\n\nOp maat maken (tailoring) is bepalen hoeveel van de route een project nodig heeft.',
@@ -969,6 +970,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'pm.approach.families.example', after: 'example' },
           title: 'Eén probleem, alle aanpakken',
           example: {
             kind: 'worked',
