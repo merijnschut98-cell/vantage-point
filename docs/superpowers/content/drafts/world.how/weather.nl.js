@@ -61,7 +61,7 @@ export default {
           title: 'Onweer',
           teach: [
             'Donder doet ongeveer drie seconden over een kilometer. Tel na een flits de seconden en deel door drie: zo weet je hoe ver weg de bliksem was.\n\nGebruik dat niet om te wachten. Hoor je donder, dan kan de volgende flits al bij jou inslaan. Ga dus meteen een gebouw in. Kan dat niet, dan is een auto met een dicht metalen dak de beste plek. Doe de ramen dicht en raak geen metaal aan.',
-            'Buiten is geen plek echt veilig. Schuil niet onder een boom. Blijf weg van open velden, water, palen en hekken, en zet je fiets weg. Kun je nergens heen? Hurk dan met je voeten tegen elkaar en ga niet liggen. Dat is een noodgreep.\n\nWacht na de laatste donder minstens 30 minuten. Dat adviseert de Amerikaanse weerdienst.\n\nIs iemand geraakt? Bel 112 en reanimeer als hij niet ademt. Je kunt hem veilig aanraken.',
+            'Buiten is geen plek echt veilig. Schuil niet onder een boom of in een dug-out. Blijf weg van open velden, water, palen en hekken, en zet je fiets weg. Kun je nergens heen? Hurk dan met je voeten tegen elkaar en ga niet liggen. Dat is een noodgreep.\n\nWacht na de laatste donder minstens 30 minuten. Dat adviseert de Amerikaanse weerdienst.\n\nIs iemand geraakt? Bel 112 en reanimeer als hij niet ademt. Je kunt hem veilig aanraken.',
           ],
           why: ['Bliksem verhit de lucht zo snel dat ze hard uitzet: dat hoor je. Licht is er vrijwel meteen, geluid komt later aan. In een auto leidt het metaal de stroom om je heen naar de grond.', 'Na een inslag loopt de stroom ook door de grond. Hurk je met je voeten tegen elkaar, dan raak je maar een klein stukje. Lig je, dan raak je veel meer.'],
           simpler: ['Denk aan vuurwerk in de verte: je ziet het eerder dan je het hoort. Bij onweer is dat hetzelfde, alleen wil je dan vooral binnen staan.', 'Zie dat half uur als een lange rust: thee, napraten, en niemand die als eerste weer naar buiten hoeft. Bij elke nieuwe donder begint de klok opnieuw.'],
@@ -121,7 +121,7 @@ export default {
           options: ['De scheidsrechters vragen om nu te stoppen', 'Met je team in de dug-out gaan zitten', 'Met je team het clubhuis in gaan', 'Onder de hoge bomen langs het veld wachten', 'In een dichte auto gaan zitten als het clubhuis dicht is', 'Doorspelen tot je ook flitsen boven het veld ziet'],
           answers: ['De scheidsrechters vragen om nu te stoppen', 'Met je team het clubhuis in gaan', 'In een dichte auto gaan zitten als het clubhuis dicht is'],
           why: 'Een boom kan geraakt worden, en dan springt de stroom over naar jou. Een dug-out beschermt niet. Zie je flitsen boven het veld, dan ben je te laat. De hockeybond KNHB laat staken onder tien seconden tussen flits en donder, maar zegt ook: neem het zekere voor het onzekere. Eerder stoppen mag dus.',
-          lintOk: 'offtopic: de dug-out staat niet op de kaart; de KNHB noemt hem juist als schijnveilige plek',
+          lintOk: 'offtopic: de kaart noemt de dug-out, maar de lint herkent de optie niet als woord uit de les',
         },
         {
           q: 'Een lagedrukgebied trekt over Nederland: eerst met een warmtefront, daarna met een koufront. Zet wat je meestal ziet in de juiste volgorde.',

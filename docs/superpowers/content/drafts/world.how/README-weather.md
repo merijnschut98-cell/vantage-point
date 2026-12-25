@@ -63,7 +63,7 @@ Index entry to add at wiring: `{ id: 'weather', title: { en: 'Weather', nl: 'Wee
 
 Not opened: rodekruis.nl and knvb.nl on thunderstorms (404, KNVB in maintenance), redcross.org.uk (403). The KNHB rules of the game pdf did not load; its weather protocol did. SWOV has no driving advice on aquaplaning that we could find.
 
-Differences between the sources, and our choice: the KNHB lets umpires stop below ten seconds, the Met Office and the US weather service say you are in range as soon as you hear thunder. The lesson takes the stricter one and gives the reason; the feedback names the KNHB rule. Only the US weather service gives a waiting time (30 minutes). The US weather service no longer mentions crouching; the Met Office and the Rode Kruis do, so the lesson calls it a last resort. No sea breeze in this topic: the coast is about showers.
+Differences between the sources, and our choice: the KNHB lets umpires stop below ten seconds, the Met Office and the US weather service say you are in range as soon as you hear thunder. The lesson takes the stricter one and gives the reason; the feedback names the KNHB rule. Only the US weather service gives a waiting time (30 minutes). The two pages of the US weather service that we opened say no place outside is safe and do not mention crouching; the Met Office, the Rode Kruis and Weerplaza do advise it, so the lesson calls it a last resort. No sea breeze in this topic: the coast is about showers.
 
 ## Own reasoning, not on a source page in so many words
 
@@ -80,18 +80,20 @@ Basis: Luchtdruk, Front, Lagedrukgebied. Werkkennis: Neerslagkans, Code geel/ora
 
 In `models.js`, both `own: true`: `world.how.forecast.codes` (`stairs`; the arrow of that shape points at the lowest step, so the note says "minst ernstig") and `world.how.climate.worlds` (`stack`, `split: true`).
 
-Left out until they are drawn: a front on `steps` shows a list and not the slope, a plume on `funnel` reads as a filter with fewer and fewer of something. After building: add the card and `model: { id, after: 0 }` to the micro lessons `front` and `plume`, nl and en. Coordinates below are for the 300 wide drawing, y downwards, text 14 px; `->` is an arrow.
+Left out until they are drawn: a front on `steps` shows a list and not the slope, a plume on `funnel` reads as a filter with fewer and fewer of something. After building: add the card and `model: { id, after: 0 }` to the micro lessons `front` and `plume`, nl and en. Coordinates below are for the 300 wide drawing, y downwards, text 14 px; `->` is an arrow. Both were drawn once from these coordinates in Liberation Sans: the Dutch labels fit and do not overlap. The English labels and the shapes in the app are not checked.
 
 **`world.how.sky.front`, "Een front van opzij" / "A front from the side", height 325.** The weather moves from left to right.
 
 - Ground: line (2,230) to (298,230).
-- Cold air left (cool tone): path M2 230 H88 C92 190 70 120 44 50 H2 Z, a steep front. Cold air right (same tone): polygon (150,230) (298,100) (298,230), a shallow slope. Everything between is warm air (warm tone).
+- Cold air left (cool tone): path M2 230 H88 C92 190 70 120 44 26 H2 Z, a steep front. Cold air right (same tone): polygon (150,230) (298,100) (298,230), a shallow slope. Everything between is warm air (warm tone).
 - Warm air sliding up: arrow (194,178) -> (262,116), just above the slope.
 - Clouds: tower on the cold front, x 62 to 108, y 48 to 130; layer above the slope, x 176 to 240, y 92 to 118; three thin wisps, x 215 to 292, y 56 to 72. Sun, circle (18,42) r 9.
 - Rain: thick strokes x 66 to 96, y 135 to 226; four thin short strokes x 190 to 210, y 202 to 226.
 - Labels (10): "opklaring" start (4,20); "sluierwolken" end (296,44); "koude lucht" on two lines, middle (34,180); "warme lucht" middle (144,165); "koude lucht" middle (256,212); "koufront" middle (80,250); "warmtefront" middle (164,250); "buien" middle (80,268); "motregen" middle (200,268); "het weer trekt deze kant op" middle (150,316) under arrow (110,296) -> (190,296).
-- English labels: clearing, high, thin cloud, cold air, warm air, cold air, cold front, warm front, showers, drizzle, the weather moves this way.
+- English labels: "clearing"; "high, thin cloud"; "cold air"; "warm air"; "cold air"; "cold front"; "warm front"; "showers"; "drizzle"; "the weather moves this way".
+- Alt: "Doorsnede van een lagedrukgebied: links een steil koufront met buien, rechts een flauw warmtefront met sluierwolken en motregen." / "Cross-section of a low: on the left a steep cold front with showers, on the right a shallow warm front with thin cloud and drizzle."
 - Back: 1. Warmtefront: "Lichte warme lucht glijdt langzaam over de koude lucht: eerst sluierwolken, dan motregen." 2. Koufront: "Koude lucht duwt de warme lucht steil omhoog: korte, felle buien." 3. Opklaring: "Achter het koufront klaart het meestal op." Work: "Sta je rechts in de tekening, dan komt alles van rechts naar links aan de beurt: eerst sluierwolken, dan motregen, dan buien."
+- Back in English: 1. Warm front: "Light warm air slides slowly over the cold air: first thin cloud, then drizzle." 2. Cold front: "Cold air pushes the warm air up steeply: short, heavy showers." 3. Clearing: "Behind the cold front it usually clears." Work: "If you stand on the right of the drawing, everything reaches you from right to left: first thin cloud, then drizzle, then showers."
 
 **`world.how.chaos.plume`, "De pluim" / "The plume", height 362.** Time from left to right, temperature upwards, no numbers.
 
@@ -102,10 +104,12 @@ Left out until they are drawn: a front on `steps` shows a list and not the slope
 - Labels (6): "temperatuur" start (4,20); "vandaag" start (40,290); "over twee weken" end (296,290); legend with a swatch at x 44 to 64 and text from x 72: "lijn: middelste uitkomst" (y 312), "donker: de helft" (y 332), "licht: 90 procent" (y 352).
 - English labels: temperature, today, in two weeks, line: middle result, dark: half, light: 90 percent.
 - Back: 1. Lijn: "De middelste van ongeveer vijftig uitkomsten, geen belofte." 2. Donkere band: "Hier valt de helft van de uitkomsten in." 3. Lichte band: "Hier valt 90 procent in. Hoe breder, hoe onzekerder." Work: "Over twaalf dagen wil je de schutting verven en de band is breed. Koop de verf gerust, maar kies de dag later."
+- Alt: "Grafiek van de temperatuur over twee weken: een middelste lijn met een donkere en een lichte band die naar rechts breder worden." / "Graph of the temperature over two weeks: a middle line with a dark and a light band that widen to the right."
+- Back in English: 1. Line: "The middle one of about fifty results, not a promise." 2. Dark band: "Half of the results fall in here." 3. Light band: "90 percent falls in here. The wider, the less certain." Work: "In twelve days you want to paint the fence and the band is wide. Do buy the paint, but pick the day later."
 
 ## Checks
 
-A scratch script with a made-up index entry for this one topic ran `validateModule`, `selectAllOrderFindings`, `checkOpeners`, `checkModuleModels` (of next-814), `lintModule`, `textsOf` with `LIMITS`, question and feedback length, key length and key position. Only finding: "needs 2-8 topics", expected. Key positions over the 28 single-answer questions: 6, 5, 9, 8. `lintOk` only for the rule `offtopic`, with the reason per question; `absolute` and `echo` findings were repaired. `validateModule` allows one example per lesson.
+A scratch script with a made-up index entry for this one topic ran `validateModule`, `selectAllOrderFindings`, `checkOpeners`, `checkModuleModels` (of next-814), `lintModule`, `textsOf` with `LIMITS`, question and feedback length, key length and key position. No findings. Key positions over the 27 questions with one right option: 6, 5, 9, 7. `lintOk` only for the rule `offtopic`, with the reason per question; `absolute` and `echo` findings were repaired. `validateModule` allows one example per lesson.
 
 ## Paintings (not sent yet; style "Lesson paintings" in briefs/gemini-image-kit.md)
 
