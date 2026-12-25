@@ -130,7 +130,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term with what it means.',
+          q: 'You look at an electric motor and its power use with a mechanic. Four terms come up. What does each one tell you?',
           kind: 'match',
           pairs: [
             ['kW', 'How fast you use energy'],
@@ -168,9 +168,9 @@ export default {
       pre: [
         {
           q: 'A plant measures 900 kW during production and 350 kW on a Sunday with no production at all. What does the 350 kW mainly show?',
-          options: ['A fault in the main electricity meter', 'The power the plant has contracted', 'The monthly peak the grid operator charges for', 'Base load: partly needed, partly waste'],
-          answer: 'Base load: partly needed, partly waste',
-          why: 'Some base load is needed (cooling, IT, safety); the rest is often compressors, fans and machines left on. The monthly peak is the highest quarter-hour, and here that falls during production.',
+          options: ['A fault in the main electricity meter', 'The power the plant has contracted', 'The monthly peak the grid operator charges for', 'What keeps running: partly needed, partly wasted'],
+          answer: 'What keeps running: partly needed, partly wasted',
+          why: 'This is called the base load. Part of it has to run, such as cooling, IT and security. The rest is often compressors, fans and machines that nobody switched off. The monthly peak is the highest quarter-hour, and here that falls during production.',
         },
       ],
       parts: [
@@ -265,16 +265,16 @@ export default {
           why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
         },
         {
-          q: 'A Dutch plant in a congested grid area wants to install a large electric boiler. What is the first question?',
-          options: ['Whether its steam is cheaper than from a gas boiler', 'Whether the kW fit the contracted capacity', 'How many kWh it will use in a year', 'How much CO₂ it will save the plant'],
-          answer: 'Whether the kW fit the contracted capacity',
-          why: 'With congestion, the limit is kW capacity on the connection, not the energy price; if it doesn’t fit, ask whether it can run when the grid has room.',
+          q: 'A Dutch plant wants to install a large electric boiler. In its region the power grid is full (grid congestion). What do you ask first?',
+          options: ['Whether its steam is cheaper than from a gas boiler', 'Whether it fits within the agreed capacity', 'How many kWh it will use in a year', 'How much CO₂ it will save the plant'],
+          answer: 'Whether it fits within the agreed capacity',
+          why: 'The plant has agreed a maximum number of kW with the grid operator. If the grid is full, it will not get more for the time being, however cheap the steam is. If the boiler does not fit, ask whether it can run in hours when there is room.',
         },
         {
           q: 'A plant asks for a quote on a bigger, efficient compressor. What do you want to know first?',
-          options: ['Whether the new compressor fits in the room', 'What leaks or can be switched off before you size it', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
-          answer: 'What leaks or can be switched off before you size it',
-          why: 'What you switch off or seal does not have to be bought: shrinking the demand first makes the new installation smaller.',
+          options: ['Whether the new compressor fits in the room', 'How much air you need once the leaks are sealed', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
+          answer: 'How much air you need once the leaks are sealed',
+          why: 'Part of the air leaks away or goes to machines that can be switched off. If you buy on today’s use, the compressor is too large as soon as that is solved. You may not even need a new one then. Warranty, space and service come after that.',
         },
         {
           q: 'Which statements about peak power and kWh are right? Choose all that apply.',
@@ -318,10 +318,10 @@ export default {
       title: 'Power factor and reactive power',
       pre: [
         {
-          q: 'A motor circuit runs at a power factor of 0.8. Compared with the same useful power at a power factor of 1.0, how much current flows in its cables?',
+          q: 'Only 80% of a motor’s current does work: its power factor is 0.8. Another motor delivers just as much, with a power factor of 1.0. How much current flows in the cables of the first, compared with the second?',
           options: ['The same current', '20% less current', '25% more current', '80% more current'],
           answer: '25% more current',
-          why: 'Current scales with 1 / power factor: 1 / 0.8 = 1.25, so 25% more current for the same useful power.',
+          why: 'Of every 10 amps only 8 do work. To deliver just as much anyway, it takes 1 / 0.8 = 1.25 times the current. That extra 25% brings nothing, but it does make cables and transformer warmer.',
         },
       ],
       parts: [
@@ -411,10 +411,10 @@ export default {
           why: 'Motors also need current for their magnetic field: reactive current. It delivers no kW, but it does flow through the transformer and heats it. All the current together counts in kVA, and that is where its limit lies. If there is a lot of kVA against few kW, the power factor is low.',
         },
         {
-          q: 'A plant has a low power factor, but the charge for it on the bill is small. Why can it still matter in an area where the grid is full?',
-          options: ['It uses up kVA capacity in transformer and cables', 'It raises the price per kWh at the energy supplier', 'It makes induction motors turn more slowly', 'It stops the meter from recording the monthly peak'],
-          answer: 'It uses up kVA capacity in transformer and cables',
-          why: 'Cables and transformers carry kVA, not kW; reactive current takes headroom the grid may not be able to add.',
+          q: 'In a plant a good part of the current does no work: the power factor is low. It costs little on the bill. Why can it still matter when the grid in the area is full?',
+          options: ['That current does take up room in the cables and transformer', 'That current makes a kWh dearer at the energy supplier', 'That current makes the motors in the plant turn more slowly', 'That current stops the meter from recording the monthly peak'],
+          answer: 'That current does take up room in the cables and transformer',
+          why: 'A cable gets warm from all current, including current that does no work. So that takes up room you need for a new machine. If the grid is full, you get no extra power. Capacitors can supply that current on the spot, and then room is freed up.',
         },
         {
           q: 'Motors also draw current that does no work. Capacitors can supply it on the spot, so that it need not come through the grid cables. What must you know to decide how large the capacitors should be?',
@@ -429,11 +429,11 @@ export default {
           why: 'It works like a swing: push in the right rhythm and it goes higher and higher. Capacitors and transformer together also have such a rhythm (resonance). Coils in front of the capacitors shift that rhythm. Bigger fuses solve nothing and are dangerous. Motors on a drive actually start gently.',
         },
         {
-          q: 'Which of these loads cause a low power factor? Choose all that apply.',
+          q: 'The power factor says what share of the current really does work. What makes it low in a plant? Choose all that apply.',
           kind: 'all',
           options: ['A thicker cable to the main distribution board', 'Lightly loaded induction motors', 'Transformers running almost empty', 'A high efficiency of the motors', 'Welding sets', 'Older lighting'],
           answers: ['Lightly loaded induction motors', 'Transformers running almost empty', 'Welding sets', 'Older lighting'],
-          why: 'Anything whose magnetic field takes much current for little useful work pulls the power factor down: light motors, empty transformers, welding sets and older lighting.',
+          why: 'Motors, transformers and welding sets need current for their magnetic field, and that does no work. If they do little, like a motor with a light load, that is the largest part. A thicker cable changes nothing about it, and a high efficiency is about something else: loss as heat.',
         },
       ],
       practice: [
@@ -561,9 +561,9 @@ export default {
       recall: [
         {
           q: 'A plant wants to know how much energy it saved in a month. It compares the use with a baseline: a prediction based on an earlier period. How is that prediction built up?',
-          options: ['A fixed part plus a slope times that month’s output', 'The use of the same month a year earlier', 'The average use per tonne of the reference year times the output', 'The kWh of the month before, corrected for outdoor temperature'],
-          answer: 'A fixed part plus a slope times that month’s output',
-          why: 'The model has a fixed part (the base load) and a part that grows with output. The saving is that predicted use minus the actual use.',
+          options: ['A fixed part, plus a part that grows along with the output', 'The use of the same month a year earlier', 'The average use per tonne of the reference year times the output', 'The kWh of the month before, corrected for outdoor temperature'],
+          answer: 'A fixed part, plus a part that grows along with the output',
+          why: 'Lighting, leaks and standby carry on even when nothing is made: that is the fixed part. The rest grows with output. With an average per tonne you predict too little in a quiet month, because the fixed part does not shrink. The saving is the prediction minus the real use.',
         },
         {
           q: 'In a month with low output, kWh per tonne rose, though no one ran the line worse. What is the most likely reason?',
@@ -579,9 +579,9 @@ export default {
         },
         {
           q: 'A supplier promises 12% energy savings from a new control system in his brochure. What is the best response?',
-          options: ['Put the 12% in the action plan of the energy review', 'Ask against which baseline, corrected for what and with which meter it was shown', 'Ask for a higher percentage, because a brochure is usually cautious', 'Install the system and derive the saving from the next year’s energy bill'],
-          answer: 'Ask against which baseline, corrected for what and with which meter it was shown',
-          why: 'A saving from a brochure is not a measurement. Only when baseline, correction and meter are known can you trust it or measure it yourself.',
+          options: ['Put the 12% in the action plan of the energy review', 'Ask what it was compared with, at what output and how it was measured', 'Ask for a higher percentage, because a brochure is usually cautious', 'Install the system and derive the saving from the next year’s energy bill'],
+          answer: 'Ask what it was compared with, at what output and how it was measured',
+          why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know what it was compared with (the baseline) and how it was measured can you see whether it holds for you. On a bill a year later everything is mixed up.',
         },
         {
           q: 'Which of these belong in an energy management system under ISO 50001? Choose all that apply.',
@@ -629,7 +629,7 @@ export default {
           q: 'A 4-pole motor runs on the 50 Hz grid. Its nameplate says 1,460 rpm, not 1,500. Why?',
           options: ['Slip: the rotor lags the rotating field', 'The motor is faulty and needs a check', 'The grid frequency is slightly too low', 'The nameplate was rounded the wrong way'],
           answer: 'Slip: the rotor lags the rotating field',
-          why: 'An induction motor needs slip to induce current in its rotor and make torque.',
+          why: 'The magnetic field in the motor goes round 1,500 times a minute here. The shaft lags 40 turns behind, and it has to: if they turned equally fast, no current would flow in the rotor and nothing would pull it along. With a lighter load the difference gets smaller.',
         },
       ],
       parts: [
@@ -722,10 +722,10 @@ export default {
           why: 'With 2 poles the next pole of the same kind is a full turn away, with 8 poles only a quarter turn. At 50 Hz that gives a field of 3,000 against 750 turns per minute. So more poles means slower, but with more torque at the same power.',
         },
         {
-          q: 'A motor runs a little slower under a heavier load. What happens to its slip?',
-          options: ['It falls, because the rotor gets closer to the field', 'It stays the same, because it depends on the number of poles', 'It rises, because more torque needs more current in the rotor', 'It becomes zero, because the motor then runs in step with the field'],
-          answer: 'It rises, because more torque needs more current in the rotor',
-          why: 'More load needs more torque. That takes more current in the rotor, which only comes with a bigger difference between rotor and field: more slip.',
+          q: 'In a motor a magnetic field goes round, and the shaft lags slightly behind it. That difference is called slip. The motor now gets a heavier load. What happens to the slip?',
+          options: ['It gets smaller, because the shaft gets closer to the magnetic field', 'It stays the same, because it depends on the number of magnetic poles', 'It gets larger, because for more force the shaft has to lag more', 'It becomes zero, because the shaft keeps pace with the magnetic field'],
+          answer: 'It gets larger, because for more force the shaft has to lag more',
+          why: 'A heavier load slows the shaft. So the magnetic field moves past the shaft faster, and that generates more current in it. The extra current gives the extra force. In this way the motor settles by itself at a slightly lower speed: from 1,480 to 1,460 rpm, for example.',
         },
         {
           q: 'A 10 : 1 gearbox sits behind a motor that delivers 11 kW at its shaft. What happens at the output shaft of the gearbox?',
@@ -737,7 +737,7 @@ export default {
           q: 'A motor runs 10 °C hotter than its insulation rating allows, continuously. Using the common rule of thumb, what happens to the life of its winding insulation?',
           options: ['No effect', 'It roughly halves', 'It roughly doubles', 'It drops by about 10%'],
           answer: 'It roughly halves',
-          why: 'Insulation ageing roughly doubles with every 10 °C rise in temperature.',
+          why: 'Heat makes the insulation around the copper wires old and brittle sooner. The motor does not fail at once, but it does break down much earlier. If it is 20 °C too hot, only a quarter is left. So look for the cause: overload, dirt on the cooling or a room that is too warm.',
         },
         {
           q: 'Which statements about efficiency classes are right? Choose all that apply.',
@@ -749,13 +749,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each part or term with what it is.',
+          q: 'A mechanic takes an electric motor apart and explains why it turns. He uses four technical terms. What does each mean?',
           kind: 'match',
           pairs: [
             ['Stator', 'The fixed outer part with the windings'],
             ['Rotor', 'The turning part on the shaft'],
-            ['Synchronous speed', 'The speed of the rotating field'],
-            ['Slip', 'The speed difference between rotor and field'],
+            ['Synchronous speed', 'The speed of the rotating magnetic field'],
+            ['Slip', 'How much slower the rotor turns than the magnetic field'],
           ],
           why: 'The stator stands still and makes a magnetic field that goes round. The rotor is pulled along but cannot quite keep up: if it turned just as fast, no current would flow in it and the pull would vanish. That is why a motor says 1,460 instead of 1,500 turns per minute.',
         },
@@ -874,7 +874,7 @@ export default {
           q: 'A motor that is too big can be replaced by a smaller one. Which of these motors is the strongest candidate for that?',
           options: ['A 30 kW motor measured delivering 9 kW at the shaft', 'A 30 kW motor measured delivering 24 kW at the shaft', 'A 30 kW motor measured delivering 30 kW at the shaft', 'A 30 kW motor that runs 500 h a year'],
           answer: 'A 30 kW motor measured delivering 9 kW at the shaft',
-          why: 'At 30% load it is far oversized; efficiency and power factor are poor below about 40% load.',
+          why: 'It uses only 30% of what it can do. Such a motor costs more to buy than needed, and below about 40% load the efficiency drops. A motor that runs few hours may well be too big, but you only know that once you measure the load, and the saving is then small.',
         },
         {
           q: 'An IE4 motor saves a little over one kW on paper against an IE3 motor. What does the yearly saving then still mainly depend on?',
@@ -889,10 +889,10 @@ export default {
           why: 'Fan power rises with the cube of speed, so a few rpm more can cancel part of the efficiency gain.',
         },
         {
-          q: 'A department wants to replace a working motor by an IE4 motor, while the pump behind it throttles the flow with a valve. What is the sharpest question?',
-          options: ['Which brand of IE4 motor has the lowest purchase price in this size and from this dealer', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load than the old one', 'What the motor drives, how many hours it runs and what the system throttles away'],
-          answer: 'What the motor drives, how many hours it runs and what the system throttles away',
-          why: 'The motor is often the smallest part of the loss: the machine, the throttle valve and the transmission weigh more than a few points of efficiency.',
+          q: 'A pump delivers too much water, and a valve holds part of it back. The department wants to replace the working motor by a more efficient one (IE4). What is the best question?',
+          options: ['Which brand of IE4 motor has the lowest purchase price in this size and from this dealer', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load than the old one', 'How many hours the pump runs and how much energy is lost in the valve'],
+          answer: 'How many hours the pump runs and how much energy is lost in the valve',
+          why: 'A more efficient motor saves a few percent. But this pump makes pressure that the valve takes away again at once, and that often costs much more. Running the pump slower may then bring more than a new motor. The running hours say how heavily the loss counts.',
         },
         {
           q: 'You want to know how heavily a motor is loaded. What does each of these four ways give you?',
@@ -1039,15 +1039,15 @@ export default {
         },
         {
           q: 'A motor that stood for months in a damp store is about to be installed. What should be done first?',
-          options: ['Test its insulation resistance with a megger', 'Run it at full load for an hour to dry it out', 'Set its overload relay about 20% higher', 'Grease the bearings and start it straight away'],
-          answer: 'Test its insulation resistance with a megger',
-          why: 'Moisture lowers insulation resistance; a low reading means drying the winding before it is energised.',
+          options: ['Measure whether the winding insulation is still good', 'Run it at full load for an hour to dry it out', 'Set its overload relay about 20% higher', 'Grease the bearings and start it straight away'],
+          answer: 'Measure whether the winding insulation is still good',
+          why: 'Moisture weakens the insulation around the copper wires. If you then switch the power on, it can short-circuit and the motor burns out. So a skilled person first measures the insulation resistance, with a megger. If the value is too low, the winding is dried first.',
         },
         {
           q: 'A motor trips after its third start within an hour. The maker gives a maximum number of starts per hour. What do you do?',
-          options: ['Set the overload relay higher so that it no longer trips at starting', 'Bring the starts per hour down: a start counts like minutes of full load', 'Raise the insulation resistance with a higher test voltage on the winding', 'Protect the motor one class higher and leave the trip as it is'],
-          answer: 'Bring the starts per hour down: a start counts like minutes of full load',
-          why: 'Starts heat a motor: on a direct start it draws 6 to 8 times rated current. A higher relay setting only hides the problem.',
+          options: ['Set the overload relay higher so that it no longer trips at starting', 'Start less often: a start takes a lot of current and heats the motor', 'Raise the insulation resistance with a higher test voltage on the winding', 'Protect the motor one class higher and leave the trip as it is'],
+          answer: 'Start less often: a start takes a lot of current and heats the motor',
+          why: 'On a direct start the motor briefly draws 6 to 8 times its normal current. That heat must be gone before it starts again. If you set the relay higher, it no longer trips, but the motor gets just as hot and can burn out.',
         },
         {
           q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Choose all that apply.',
@@ -1185,14 +1185,14 @@ export default {
         },
         {
           q: 'A plant only decides whether to repair or replace when a motor fails. Why does a list of all motors with that choice made in advance work better?',
-          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because otherwise haste decides, and what is on the shelf wins'],
-          answer: 'Because otherwise haste decides, and what is on the shelf wins',
-          why: 'Without an inventory and policy every failure is decided in a hurry: the answer is what is on the shelf or quickest to repair, not what is cheapest over the life.',
+          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because otherwise, in a hurry, you take whatever happens to be ready'],
+          answer: 'Because otherwise, in a hurry, you take whatever happens to be ready',
+          why: 'When production is down, whatever is quick wins. That may be an old motor that uses too much power for years. With a list you know beforehand which motors run a lot and so deserve an efficient successor, and you can have it ready in time.',
         },
         {
           q: 'A rewind shop offers a cheap repair: it strips the old winding by burning it out at a high, uncontrolled temperature. Why should you care?',
-          options: ['The motor will turn the other way afterwards', 'The motor loses its IE label and cannot be sold', 'Heat can damage the core and cost efficiency', 'Rewinding is no longer allowed under EU rules'],
-          answer: 'Heat can damage the core and cost efficiency',
+          options: ['The motor will turn the other way afterwards', 'The motor loses its IE label and cannot be sold', 'The heat can damage the iron, so it needs more power', 'Rewinding is no longer allowed under EU rules'],
+          answer: 'The heat can damage the iron, so it needs more power',
           why: 'Inside a motor are thin metal sheets with an insulating layer between them: the core. If that gets too hot, the layer disappears and extra currents run through the metal. The motor runs warmer and uses more electricity for years. So ask whether the shop controls and records the temperature.',
         },
         {
@@ -1211,11 +1211,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term with what it is.',
+          q: 'A plant records in advance what it does when an electric motor burns out. That plan uses four terms. What does each mean?',
           kind: 'match',
           pairs: [
             ['Life-cycle cost', 'All costs over the life; for motors energy dominates'],
-            ['Motor inventory', 'List with power, hours, load and criticality'],
+            ['Motor inventory', 'List with the power, hours, load and importance of each motor'],
             ['Rewinding', 'Replacing the winding with new copper'],
             ['Repair-or-replace policy', 'A decision rule set in advance'],
           ],
@@ -1251,7 +1251,7 @@ export default {
           q: 'A motor is switched straight onto the grid (direct on line). What current does it draw for the first moments of the start?',
           options: ['Well below its rated current, at first', 'About its rated current, from the start', 'About 100 times its rated current', 'About 6 to 8 times its rated current'],
           answer: 'About 6 to 8 times its rated current',
-          why: 'A standing rotor acts almost like a short-circuited transformer until it speeds up.',
+          why: 'As long as the motor stands still, little holds the current back. Only as it speeds up does the current drop to normal. That often takes just a few seconds, but the grid notices: lights may dim briefly. With a soft starter the voltage ramps up gently and the peak is smaller.',
         },
       ],
       parts: [
@@ -1342,14 +1342,14 @@ export default {
         },
         {
           q: 'Which device do you use to keep a motor running for long periods at a different speed that you choose?',
-          options: ['A contactor with an overload relay', 'A soft starter with a long ramp', 'A variable frequency drive (VFD)', 'A star-delta starter with a timer'],
-          answer: 'A variable frequency drive (VFD)',
-          why: 'Only a VFD changes the supply frequency, which sets the running speed.',
+          options: ['A contactor with an overload relay', 'A soft starter with a long ramp', 'A frequency drive before the motor', 'A star-delta starter with a timer'],
+          answer: 'A frequency drive before the motor',
+          why: 'Only a variable frequency drive changes the supply frequency, which sets the running speed.',
         },
         {
           q: 'A packaging machine must stop a product at an exact position, to a tenth of a millimetre, many times a minute. Which kind of drive fits?',
-          options: ['A direct-on-line motor with a brake', 'A soft starter with a stop ramp', 'A servo with closed-loop feedback', 'A star-delta starter and a timer'],
-          answer: 'A servo with closed-loop feedback',
+          options: ['A direct-on-line motor with a position brake', 'A soft starter with a stop ramp', 'A servo with position feedback', 'A star-delta starter and a timer'],
+          answer: 'A servo with position feedback',
           why: 'A servo keeps measuring where the shaft is and corrects at once if it is too far or too short. The other three do not know where the product is. A brake does stop the motor, but with a heavier product or a worn brake it stops in a slightly different place each time.',
         },
         {
@@ -1359,11 +1359,11 @@ export default {
           why: 'A fan starts with little load and needs no speed control, so a soft starter limits the inrush at low cost.',
         },
         {
-          q: 'Which side effects can a VFD have? Choose all that apply.',
+          q: 'With a variable frequency drive you can choose the speed of a motor. Which side effects can such a drive have? Choose all that apply.',
           kind: 'all',
-          options: ['It raises the starting current to 6 to 8 times the rated current', 'Its electronics draw current in pulses and put harmonics on the supply', 'Fast switching can drive current through the motor bearings, which then get pitted', 'With a VFD, screened cables and filters are no longer needed', 'It saves as much on a constant torque load as on a fan'],
-          answers: ['Its electronics draw current in pulses and put harmonics on the supply', 'Fast switching can drive current through the motor bearings, which then get pitted'],
-          why: 'A VFD keeps the starting current around rated. The side effects are harmonics, electrical noise and bearing currents, and you catch those with cables, filters and earthing.',
+          options: ['It raises the starting current to 6 to 8 times the rated current', 'It draws its current in bursts and so pollutes the power supply', 'Fast switching can drive current through the motor bearings, which then get pitted', 'With a drive, screened cables and filters are no longer needed', 'It saves as much on a constant torque load as on a fan'],
+          answers: ['It draws its current in bursts and so pollutes the power supply', 'Fast switching can drive current through the motor bearings, which then get pitted'],
+          why: 'The bursts of current give harmonics: extra waves that heat cables and transformers. A grounding ring or an insulated bearing helps against bearing currents. Screened cables and sometimes filters do belong with it. Starting is gentle, without a high inrush. And on a conveyor you save much less than on a fan.',
         },
       ],
       practice: [
@@ -1373,7 +1373,7 @@ export default {
           pairs: [
             ['Direct on line', 'Simple and cheap, but 6 to 8 times the rated current'],
             ['Soft starter', 'Voltage ramps up, with less starting torque'],
-            ['VFD', 'Stepless speed and full torque from low speed'],
+            ['Variable frequency drive', 'Stepless speed and full torque from low speed'],
             ['Servo', 'Precise position with an encoder'],
           ],
           why: 'Do not choose more than you need. A small pump can go straight on the grid. If the start gives a jolt or a voltage dip, a soft starter is enough. If the speed must change during the work, you need a variable speed drive. And only when position counts to the millimetre does a costly servo pay off.',
@@ -1498,37 +1498,37 @@ export default {
           why: 'The power of a fan falls with the cube of the speed: at 60% speed a little over a fifth is left.',
         },
         {
-          q: 'On which machine does a VFD usually save the most energy?',
+          q: 'On which machine does a variable speed drive usually save the most energy?',
           options: ['A conveyor that runs fully loaded continuously', 'A positive displacement pump that doses at a fixed rate', 'A fan with a varying air demand', 'A mixer that runs at one fixed speed'],
           answer: 'A fan with a varying air demand',
-          why: 'A fan is a variable torque load: power falls with the cube of the speed, and a varying demand means hours at low speed.',
+          why: 'A fan asks for much less at a lower speed: at 80% only about half the power. If the demand varies, it can run slower for many hours. The other three run at a fixed rate or fully loaded, so a drive has little to gain there.',
         },
         {
-          q: 'A VFD was fitted to a pump two years ago, but the energy bill did not move. What do you check first?',
-          options: ['Whether it runs at 50 Hz all the time', 'Whether the motor has the right IE class', 'Whether the pump impeller has worn down', 'Whether the cable to the drive is shielded'],
-          answer: 'Whether it runs at 50 Hz all the time',
-          why: 'A drive left at full speed saves nothing and adds its own losses; the speed trend shows it in minutes.',
+          q: 'A variable speed drive was fitted to a pump two years ago, but the energy bill did not move. What do you check first?',
+          options: ['Whether it runs at full speed all the time', 'Whether the motor has the right IE class', 'Whether the pump impeller has worn down', 'Whether the cable to the drive is shielded'],
+          answer: 'Whether it runs at full speed all the time',
+          why: 'A drive only saves when it makes the pump run slower. Sometimes it is left at full speed after fitting and the old valve simply keeps controlling. Then the pump uses just as much, and the loss of the drive comes on top. Look at the speed over the last few weeks.',
         },
         {
-          q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a VFD?',
+          q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a variable speed drive?',
           hint: 'Both give the same 70% flow. Ask how each one gets there, and what the motor is doing meanwhile.',
-          options: ['The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A VFD has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the VFD the flow but not the resistance'],
-          answer: 'The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed',
-          why: 'Throttling leaves the motor at full speed and burns off the extra head as a loss. A VFD lowers the speed, and the power falls with the cube.',
+          options: ['The damper leaves the motor at full speed and holds back pressure; the drive lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A variable speed drive has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the drive the flow but not the resistance'],
+          answer: 'The damper leaves the motor at full speed and holds back pressure; the drive lowers the speed',
+          why: 'With a damper the motor simply runs on at full speed, and the extra pressure is lost in the damper. A drive does not even make that pressure: it lets the fan run slower. The power then falls with the cube: at 70% speed about a third is left.',
         },
         {
-          q: 'With some machines the motor must twist the shaft equally hard whether they go slowly or fast (constant torque). With others, going slowly is much lighter. Which ones always ask for about the same force? Select all that apply.',
+          q: 'Some machines ask the same force of the motor whether they turn slowly or fast (constant torque). Others turn much more easily when slow. Which belong to the first group? Select all that apply.',
           kind: 'all',
-          options: ['A centrifugal pump, which flings water away', 'A conveyor, which moves boxes', 'A positive displacement pump, which pushes fixed portions', 'A fan, which moves air at low pressure', 'A mixer, which kneads thick dough', 'A screw compressor, which compresses air'],
+          options: ['A centrifugal pump, which flings water away', 'A conveyor, which moves boxes', 'A positive displacement pump, which pushes fixed portions', 'A fan, which blows air through a hall at speed', 'A mixer, which kneads thick dough', 'A screw compressor, which compresses air'],
           answers: ['A conveyor, which moves boxes', 'A positive displacement pump, which pushes fixed portions', 'A mixer, which kneads thick dough', 'A screw compressor, which compresses air'],
           why: 'A box on a belt is just as heavy slowly as fast. Water and air that you fling away give far less resistance at low speed. That is why a speed drive saves so much on a fan or a centrifugal pump, and much less on a conveyor.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps of a savings estimate for a VFD in order.',
+          q: 'Put the steps of a savings estimate for a variable speed drive in order.',
           kind: 'order',
-          items: ['Measure the load profile: hours per flow', 'Determine the power per flow, with damper and with VFD', 'Count the drive loss of about 3%', 'Establish the payback time of the drive'],
+          items: ['Measure the load profile: hours per flow', 'Determine the power per flow, with valve and with drive', 'Count the drive loss of about 3%', 'Establish the payback time of the drive'],
           why: 'A drive saves only in the hours when less water or air is needed, so you must know those hours first. Then you compare what a valve and a drive cost at those moments. The drive also uses something itself; leave that out and the payback time looks too good.',
         },
       ],
@@ -1558,8 +1558,8 @@ export default {
         {
           q: 'The current from the grid goes back and forth 50 times per second, as a neat wave. Equipment such as variable speed drives distorts that wave. Electricians then say there are harmonics on the network. What are those?',
           hint: 'The word comes from music: think of the overtones that sit above a basic note.',
-          options: ['Short drops in the voltage when a large motor starts', 'Extra waves that go a whole number of times faster than 50 Hz', 'A slow drift of the 50 Hz to slightly more or less', 'Energy that a drive gives back to the grid when braking'],
-          answer: 'Extra waves that go a whole number of times faster than 50 Hz',
+          options: ['Short drops in the voltage when a large motor starts', 'Extra waves that go, for example, 5 or 7 times as fast as 50 Hz', 'A slow drift of the 50 Hz to slightly more or less', 'Energy that a drive gives back to the grid when braking'],
+          answer: 'Extra waves that go, for example, 5 or 7 times as fast as 50 Hz',
           why: 'You can see a distorted wave as the neat wave with faster ripples on top, for example at 250 or 350 Hz. They do no useful work, but they do make cables and transformers warmer. The name comes from music, where overtones sound along above a base note.',
         },
       ],
@@ -1664,9 +1664,9 @@ export default {
         },
         {
           q: 'A motor is fed by a variable speed drive. Its bearing shows a pattern of ridges, like a washboard. That is because small currents run from the shaft through the bearing. What removes the cause?',
-          options: ['Greasing the bearing twice as often with the same grease', 'Making the drive switch as fast as it can', 'Choosing a motor that is one size larger', 'A bearing that blocks current, or a ring that carries it away'],
+          options: ['Greasing the bearing twice as often with the same grease', 'Making the drive switch faster, so that the motor runs more quietly', 'Choosing a motor that is one size larger, with larger bearings', 'A bearing that blocks current, or a ring that carries it away'],
           answer: 'A bearing that blocks current, or a ring that carries it away',
-          why: 'The currents burn pits into the metal, and those grow into ridges (fluting). An insulated bearing stops the current; a grounding ring on the shaft gives it an easier way out. A new ordinary bearing fails in the same way. Faster switching gives such currents more often.',
+          why: 'The currents burn pits into the metal, and those grow into ridges (fluting). An insulated bearing blocks most of the current; a grounding ring on the shaft gives it an easier way out. A new ordinary bearing fails in the same way. Faster switching gives such currents more often.',
         },
         {
           q: 'The drives in a plant distort the current (harmonics). A supplier wants to sell expensive filters for that. What is it wise for the plant to do before it buys? Select all that apply.',
@@ -1715,10 +1715,10 @@ export default {
       title: 'Specifying a drive system',
       pre: [
         {
-          q: 'A conveyor motor on a VFD runs for hours at 25% speed and full torque. It overheats. What is the most likely cause?',
-          options: ['The VFD feeds it too high a voltage', 'Harmonics heat the rotor bars too much', 'Its fan, on the shaft, cools far less', 'The overload relay is set far too low'],
+          q: 'A conveyor motor on a variable speed drive runs for hours at 25% speed and full torque. It overheats. What is the most likely cause?',
+          options: ['The drive feeds it too high a voltage', 'Harmonics heat the rotor bars too much', 'Its fan, on the shaft, cools far less', 'The overload relay is set far too low'],
           answer: 'Its fan, on the shaft, cools far less',
-          why: 'A standard motor cools itself with a fan on its own shaft; at low speed and full current it gets too little air.',
+          why: 'A standard motor cools itself with a fan on its own shaft. At a quarter of the speed that fan blows very little. Full torque still takes the full current, so the heat keeps coming. A separate fan with its own small motor solves that.',
         },
       ],
       parts: [
@@ -1842,9 +1842,9 @@ export default {
         {
           q: 'A machine was stopped with STO (safe torque off), so the drive makes no more torque. Now a fitter has to work on the motor. Which steps belong to that? Choose all that apply.',
           kind: 'all',
-          options: ['Lock out the drive and verify the absence of voltage', 'Treat the STO stop as isolation', 'Wait until the DC link has discharged, as the label says', 'Start as soon as the motor has stopped', 'Remember that the drive itself stays live'],
-          answers: ['Lock out the drive and verify the absence of voltage', 'Wait until the DC link has discharged, as the label says', 'Remember that the drive itself stays live'],
-          why: 'STO removes the torque but isolates nothing: the drive stays connected and the DC link stays charged. So lock-out, discharge and verification are still needed.',
+          options: ['Lock out the drive and verify the absence of voltage', 'Treat the STO stop as isolation', 'Wait until the capacitors in the drive are empty, as the label says', 'Start as soon as the motor has stopped', 'Remember that the drive itself stays live'],
+          answers: ['Lock out the drive and verify the absence of voltage', 'Wait until the capacitors in the drive are empty, as the label says', 'Remember that the drive itself stays live'],
+          why: 'STO only takes the torque away. The drive stays connected to the grid, and the capacitors in the DC link hold a dangerous voltage for minutes more. A motor standing still says nothing about that. So lock out, wait the time on the label and measure that the voltage is really gone.',
         },
       ],
       situation: {
@@ -1992,16 +1992,16 @@ export default {
         },
         {
           q: 'Condensed water collects in the pipes and damages valves and cylinders. What helps most?',
-          options: ['A bigger compressor that delivers more air', 'A higher network pressure so the water blows away', 'A filter before the compressor on the intake', 'A dryer after the compressor'],
-          answer: 'A dryer after the compressor',
+          options: ['A bigger compressor that delivers more air', 'A higher network pressure so the water blows away', 'A filter before the compressor on the intake', 'A dryer that takes the moisture out of the air'],
+          answer: 'A dryer that takes the moisture out of the air',
           why: 'Air always contains moisture. In the compressor it gets hot and holds on to it, but in cool pipes it settles as water. A dryer takes it out before the air enters the network. A filter on the intake stops only dust, and more pressure actually gives condensation sooner.',
         },
         {
           q: 'Match each misuse of compressed air with the more efficient alternative.',
           kind: 'match',
           pairs: [
-            ['Cooling with compressed air', 'An electric fan'],
-            ['An open blow pipe', 'A blower'],
+            ['Cooling with compressed air', 'A fan that blows room air past the hot part'],
+            ['An open blow pipe', 'A blower: it delivers a lot of air at low pressure'],
             ['Making a vacuum with compressed air', 'A vacuum pump'],
           ],
           why: 'Compressed air is first squeezed with a lot of electricity and then released again. For cooling or blowing you do not need that high pressure: a fan or blower moves the air directly. And making a vacuum with compressed air is a detour; a vacuum pump simply does the suction itself.',
@@ -2141,16 +2141,16 @@ export default {
         },
         {
           lintOk: 'Thick oil and high pressure are often linked in people’s minds; the load sets the pressure.',
-          q: 'In a hydraulic system, what sets the pressure?',
-          options: ['The size and speed of the pump', 'The load, up to the relief valve setting', 'The volume of oil in the tank', 'The viscosity grade of the oil used'],
-          answer: 'The load, up to the relief valve setting',
-          why: 'The pump makes flow; pressure builds only as far as the load resists, capped by the relief valve.',
+          q: 'The pump of a hydraulic machine pushes oil to a cylinder that lifts a load. What does the pressure of the oil depend on?',
+          options: ['How large the pump is and how fast it turns', 'How heavy the load is, until a valve opens', 'How much oil is in the tank of the machine', 'How thick the oil is that you chose'],
+          answer: 'How heavy the load is, until a valve opens',
+          why: 'The pump delivers only flow. Pressure appears only when something holds the oil back: the heavier the load, the harder the pump has to push. If it gets too much, the relief valve opens and the oil runs back to the tank. A larger pump makes the cylinder faster, not stronger.',
         },
         {
-          q: 'A hydraulic machine has an accumulator. Before maintenance, the pump is switched off and locked out. What else must be done?',
+          q: 'A hydraulic machine has an accumulator: a vessel that stores oil under pressure. Before maintenance, the pump is switched off and locked out. What else must be done?',
           hint: 'Switching off the pump stops new oil. Think about what the vessel named in the question was built to do.',
-          options: ['That is enough: the system is now safe', 'Bleed off the stored pressure', 'Drain the oil from the tank first', 'Replace the return-line filters first'],
-          answer: 'Bleed off the stored pressure',
+          options: ['That is enough: the system is now safe', 'Let the pressure out of the accumulator', 'Drain the oil from the tank first', 'Replace the filters of the accumulator'],
+          answer: 'Let the pressure out of the accumulator',
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
         },
         {
@@ -2161,10 +2161,10 @@ export default {
           why: 'The three numbers count particles larger than 4, 6 and 14 micrometres; lower is cleaner. Contamination is the biggest enemy of a hydraulic system.',
         },
         {
-          q: 'The oil in a hydraulic machine is getting warmer: from 45 to 65 °C. A rule of thumb says that oil lasts only half as long for each 10 °C extra. Roughly what is left of its life?',
-          options: ['Double, because warm hydraulic oil is thinner and lubricates better', 'The same, because 65 °C is not yet warm for hydraulic oil', 'A quarter, because the life halves twice', 'Half, because the oil has become warmer'],
+          q: 'The oil in a hydraulic machine is getting too warm: from 60 to 80 °C. A rule of thumb says that oil lasts only half as long for each 10 °C extra. Roughly what is left of its life?',
+          options: ['Double, because warm hydraulic oil is thinner and lubricates better', 'The same, because 80 °C is not yet warm for hydraulic oil', 'A quarter, because the life halves twice', 'Half, because the oil has become warmer'],
           answer: 'A quarter, because the life halves twice',
-          why: 'The oil is 20 °C warmer: from 45 to 55 °C is the first halving, from 55 to 65 °C the second. Warm oil ages faster, turns acidic and leaves deposits in the valves. So find out where the heat comes from, a dirty cooler for example, before you simply change the oil more often.',
+          why: 'The oil is 20 °C warmer: from 60 to 70 °C is the first halving, from 70 to 80 °C the second. Warm oil ages faster, turns acidic and leaves deposits in the valves. So find out where the heat comes from, a dirty cooler for example, before you simply change the oil more often.',
         },
       ],
       practice: [
@@ -2201,10 +2201,10 @@ export default {
       title: 'Compressed air: compressors, controls and air quality',
       pre: [
         {
-          q: 'Demand is a steady half of one compressor’s output. Which setup usually wastes the most energy?',
-          options: ['A fixed-speed unit in load/unload', 'A variable-speed unit sized to the demand', 'A base unit plus a variable-speed trim unit', 'A variable-speed unit with a master controller'],
-          answer: 'A fixed-speed unit in load/unload',
-          why: 'In load/unload the compressor spends much of its time running unloaded, still drawing a good share of its power.',
+          q: 'All day a plant asks for half of the air that one compressor can deliver. Which setup usually wastes the most energy?',
+          options: ['One fixed-speed compressor, which keeps running along empty', 'One well-sized compressor that adapts its speed to the demand', 'A small fixed compressor plus one that adapts its speed', 'A compressor with adjustable speed and a central controller'],
+          answer: 'One fixed-speed compressor, which keeps running along empty',
+          why: 'At a fixed speed a compressor cannot work at half rate. So it compresses air for a while and then runs along empty for a while: unloaded. It then still draws about a quarter to a third of its power without delivering air. If the speed adapts, most of that disappears.',
         },
       ],
       parts: [
@@ -2294,10 +2294,10 @@ export default {
           why: 'A whole room is often well above the value of the compressor itself. The difference sits in unloaded running, leaks, pressure and control; the electricity price plays no part in kW per m³/min.',
         },
         {
-          q: 'A fixed-speed compressor keeps running unloaded at night, when hardly any air is asked for. What does it draw in that time?',
+          q: 'At night hardly anyone asks for air. A fixed-speed compressor still runs on unloaded: the motor turns, but no air comes out. What does it draw in that time?',
           options: ['Almost nothing, since the compressor pumps no air', 'About its full-load power', 'About a quarter to a third of full load', 'About 5% of its full-load power'],
           answer: 'About a quarter to a third of full load',
-          why: 'Unloaded, it still drives the motor and the air end: roughly 25 to 35% of full-load power.',
+          why: 'Even without delivering air, the motor has to turn itself and the screws. That takes roughly 25 to 35% of full power. So running on for a night costs real money. Ask whether it can switch itself off when no air is needed for a long time.',
         },
         {
           q: 'One packaging machine needs very dry air. An engineer proposes a desiccant dryer for the whole plant, with a −40 °C dew point (the lower, the drier). What do you ask first?',
@@ -2329,7 +2329,7 @@ export default {
         {
           q: 'A plant wants to renew its compressor room and make it more efficient. In what order do you tackle it?',
           kind: 'order',
-          items: ['Measure air demand and power over a few weeks', 'Fix the leaks that show up in that measurement', 'Size the VSD trim compressor on the demand left without those leaks', 'Use the running hours of that new set-up to work out whether heat recovery pays'],
+          items: ['Measure air demand and power over a few weeks', 'Fix the leaks that show up in that measurement', 'Choose a variable-speed compressor for the demand that is left without those leaks', 'Use the running hours of that new set-up to work out whether heat recovery pays'],
           why: 'First measure what you have, then shrink the demand, and only then choose the machine. How much heat can be recovered depends on the hours the new set-up runs.',
         },
       ],
@@ -2457,10 +2457,10 @@ export default {
           why: 'Pneumatics runs on the most expensive energy in the plant. For frequent, precise movements electric actuators use much less energy; hydraulics wins only at very large forces.',
         },
         {
-          q: 'On a cylinder that holds a load overhead, which component stops the load from dropping if a hose bursts?',
-          options: ['A flow control valve', 'A thicker hose to the cylinder', 'A pressure gauge', 'A load-holding valve'],
-          answer: 'A load-holding valve',
-          why: 'A load-holding valve sits on the cylinder and only opens on a pilot signal, so a burst hose cannot drain it.',
+          q: 'A hydraulic cylinder holds a load up. The hose to the cylinder bursts. What stops the load from dropping?',
+          options: ['A valve in the hose, which makes the oil flow more slowly', 'A thicker hose, which can let more oil through at once', 'A pressure gauge on the cylinder, which shows the pressure', 'A valve on the cylinder, which stays shut until you signal it'],
+          answer: 'A valve on the cylinder, which stays shut until you signal it',
+          why: 'The valve sits on the cylinder itself, so before the hose that bursts. Without a control signal it stays shut and the oil cannot get out. This is called a load-holding valve. A valve in the hose only slows things down. Even with such a valve, never go under a load that is not blocked.',
         },
         {
           q: 'Why does a pneumatic cylinder use more energy than its own volume suggests?',
