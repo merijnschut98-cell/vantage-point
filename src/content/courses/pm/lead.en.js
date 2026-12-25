@@ -2059,6 +2059,7 @@ export default {
         {
           id: 'pies',
           title: 'PIES: paraphrasing and probing',
+          model: { id: 'pm.lead.listen.pies', after: 0 },
           teach: [
             'Paraphrasing: restate the content in your own words. Inquiry: dig one level deeper. Experience: share your own only when it helps them. Silence: let it work.\n\nUnder pressure you skip straight to defending or solving. The rule: reflect or paraphrase first, then ask, then answer. Reflecting: “That sounds frustrating.” Paraphrasing: “So the forms took more time than the change saved.” When someone attacks the project, there’s usually a worry underneath: workload, blame, losing control.',
           ],
@@ -2292,6 +2293,7 @@ export default {
         {
           id: 'shape',
           title: 'A kata and four steps',
+          model: { id: 'pm.lead.kata.shape', after: 0 },
           teach: [
             'Toyota Kata is a way of making improvement a daily habit, described by Mike Rother in Toyota Kata (2009) from his research into how Toyota managers develop people. A kata is a small routine you practise until it becomes automatic, as in martial arts.\n\nThe improvement kata has four steps: understand the direction or challenge; grasp the current condition; set the next target condition; experiment towards it, step by step. The coaching kata is how a coach teaches someone to do that.',
           ],
@@ -2325,6 +2327,7 @@ export default {
         {
           id: 'five',
           title: 'The five coaching questions',
+          model: { id: 'pm.lead.kata.five', after: 0 },
           teach: [
             'The five coaching questions, asked in every coaching cycle, often daily, in about 15 to 20 minutes at the learner’s board:\n\n1. What is the target condition?\n2. What is the actual condition now?\n3. What obstacles do you think are preventing you from reaching the target condition? Which one are you addressing now?\n4. What is your next step? What do you expect?\n5. When can we go and see what we have learned from taking that step?',
           ],
@@ -2827,6 +2830,7 @@ export default {
         {
           id: 'styles',
           title: 'Four styles',
+          model: { id: 'pm.lead.situational.styles', after: 0 },
           teach: [
             'Coaching is not always the right style. Situational Leadership, from Paul Hersey and Ken Blanchard (late 1960s), says your style should fit the person’s development level for this task: how competent and how committed they are.\n\nFour styles: directing (clear instructions, close follow-up), coaching (still directing, but explaining and asking), supporting (helping them decide, less direction) and delegating (handing it over). Blanchard’s later version, SLII, uses levels from “enthusiastic beginner” to “self-reliant achiever”.',
           ],
@@ -2860,6 +2864,7 @@ export default {
         {
           id: 'grow',
           title: 'GROW for loose questions',
+          model: { id: 'pm.lead.situational.grow', after: 0 },
           teach: [
             'GROW, popularised by John Whitmore in Coaching for Performance (1992), is a general coaching conversation: Goal (what do you want?), Reality (what is happening now?), Options (what could you do?), Will or way forward (what will you do, and by when?).\n\nGROW fits one-off questions, such as a colleague stuck on a client issue; Toyota Kata fits daily practice on one process. Both rest on the same habit: the other person does the thinking.',
           ],
@@ -3342,6 +3347,7 @@ export default {
         {
           id: 'five',
           title: 'Tuckman’s five stages',
+          model: { id: 'pm.lead.stages.five', after: 0 },
           teach: [
             'Bruce Tuckman reviewed studies of small groups in 1965 and proposed four stages: forming, storming, norming, performing. In 1977, with Mary Ann Jensen, he added a fifth: adjourning.\n\nForming: polite, unsure, looking to the leader. Storming: disagreement about goals, roles and methods. Norming: the team agrees how it works. Performing: the team gets on with the work, largely on its own. Adjourning: the team ends, and people need a proper close.',
           ],
@@ -3596,6 +3602,7 @@ export default {
         {
           id: 'pyramid',
           title: 'Lencioni’s pyramid',
+          model: { id: 'pm.lead.teams.pyramid', after: 0 },
           teach: [
             'A widely used model comes from Patrick Lencioni’s The Five Dysfunctions of a Team (2002). Trust makes healthy conflict possible; conflict makes real commitment possible; commitment makes accountability and results possible.\n\nTrust here means saying “I don’t know” or “I got that wrong” without paying for it. Commitment means backing a decision, even one you argued against. Accountability means team members hold each other to what was agreed, instead of leaving that to the boss.',
           ],
@@ -3874,6 +3881,7 @@ export default {
         {
           id: 'zones',
           title: 'Safety and standards',
+          model: { id: 'pm.lead.safety.zones', after: 0 },
           teach: [
             'Psychological safety, as Amy Edmondson uses it, is not being nice. It is the belief that you can speak up with a question, a mistake or a concern without being punished or humiliated. In The Fearless Organization (2018) she pairs it with standards: how demanding the goals are.\n\nLow safety, low standards: the apathy zone. High safety, low standards: the comfort zone. Low safety, high standards: the anxiety zone. Both high: the learning zone, where people stretch and say what they see.',
           ],
