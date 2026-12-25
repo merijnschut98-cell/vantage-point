@@ -709,7 +709,7 @@ export default {
           id: 'compare',
           title: 'Leningen vergelijken',
           teach: [
-            'Een lage rente kan duur uitvallen door kosten. Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen. Zo kun je leningen vergelijken.\n\nEen weetje voor op een feestje: de rente van DUO op studieschuld hangt aan wat de Nederlandse staat zelf betaalt om te lenen. Na je studie staat ze telkens vijf jaar vast. Voor 2025 stelde DUO het onder de 35-jaarsregels vast op 2,57 procent.',
+            'Een lage rente kan duur uitvallen door kosten. Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen. Zo kun je leningen vergelijken.\n\nEen weetje voor op een feestje: de rente van DUO op studieschuld hangt aan wat de Nederlandse staat zelf betaalt om te lenen. Na je studie staat ze telkens vijf jaar vast. Voor 2027 stelde DUO het onder de 35-jaarsregels vast op 2,70 procent.',
           ],
           why: ['De overheid leent het geld eerst zelf, voordat ze het doorleent. Haar eigen rente is dan de basis voor wat jij betaalt.'],
           simpler: ['Twee telefoonabonnementen met dezelfde maandprijs kunnen anders uitpakken als één van de twee instapkosten vraagt. Je vergelijkt daarom het hele plaatje, niet alleen de maandprijs.'],
@@ -2295,7 +2295,7 @@ export default {
           id: 'shock',
           title: 'Eén schip in de weg',
           teach: [
-            'In maart 2021 liep het containerschip Ever Given vast in het Suezkanaal. Zes dagen lang kon er niets door. Door dat kanaal gaat ongeveer 12 procent van de wereldhandel.\n\nEen toeleveringsketen is zo sterk als zijn smalste stuk. Bij weinig voorraad voel je een vertraging snel: de lijn staat stil voor een onderdeel van een paar euro.',
+            'In maart 2021 liep het containerschip Ever Given vast in het Suezkanaal. Zes dagen lang kon er niets door. Door dat kanaal ging toen ongeveer 12 procent van de wereldhandel.\n\nEen toeleveringsketen is zo sterk als zijn smalste stuk. Bij weinig voorraad voel je een vertraging snel: de lijn staat stil voor een onderdeel van een paar euro.',
           ],
           why: ['Schakels hangen achter elkaar. Valt er één uit en is er geen omweg of buffer, dan wacht de rest mee.'],
           simpler: ['Denk aan een file op de enige brug van de stad. Iedereen erachter wacht, ook wie maar een klein stukje verder moet zijn.'],

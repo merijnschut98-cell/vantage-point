@@ -709,7 +709,7 @@ export default {
           id: 'compare',
           title: 'Comparing loans',
           teach: [
-            'A low rate can turn out expensive because of fees. The annual percentage rate, APR (JKP in Dutch), adds rate and costs together. That is how you compare loans.\n\nOne for a party: DUO’s interest on student debt follows what the Dutch state itself pays to borrow. After your studies it is fixed for five years at a time. For 2025 DUO set it at 2.57 percent under the 35-year repayment rules.',
+            'A low rate can turn out expensive because of fees. The annual percentage rate, APR (JKP in Dutch), adds rate and costs together. That is how you compare loans.\n\nOne for a party: DUO’s interest on student debt follows what the Dutch state itself pays to borrow. After your studies it is fixed for five years at a time. For 2027 DUO set it at 2.70 percent under the 35-year repayment rules.',
           ],
           why: ['The government borrows the money first and then lends it on. Its own rate is therefore the base of what you pay.'],
           simpler: ['Two phone plans with the same monthly price can end up different if one of the two has a start-up fee. So you compare the whole picture, not just the monthly price.'],
@@ -2294,7 +2294,7 @@ export default {
           id: 'shock',
           title: 'One ship in the way',
           teach: [
-            'In March 2021 the container ship Ever Given ran aground in the Suez Canal. For six days nothing could pass. About 12 percent of world trade goes through that canal.\n\nA supply chain is as strong as its narrowest piece. With little stock you feel a delay fast: the line stands still for a part worth a few euros.',
+            'In March 2021 the container ship Ever Given ran aground in the Suez Canal. For six days nothing could pass. At the time, about 12 percent of world trade went through that canal.\n\nA supply chain is as strong as its narrowest piece. With little stock you feel a delay fast: the line stands still for a part worth a few euros.',
           ],
           why: ['The links hang one behind the other. If one drops out and there is no detour or buffer, the rest waits with it.'],
           simpler: ['A jam on the only bridge. Everyone behind it waits, including the driver who only needs to go one kilometre further.'],
