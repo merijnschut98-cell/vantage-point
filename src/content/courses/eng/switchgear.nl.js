@@ -101,7 +101,7 @@ export default {
         },
         {
           q: 'In een schakelkast zit een scheider: een schakelaar die je niet mag openen zolang er stroom loopt. Waarvoor zit hij er dan?',
-          hint: 'Zijn contacten zijn niet gemaakt om een vlamboog te doven. Wat volgt daaruit voor het moment waarop je hem bedient?',
+          hint: 'Deze schakelaar kan geen vlam doven. Wat moet er dus al gebeurd zijn voordat je hem opent?',
           options: ['Om een betrouwbare, veilige opening te maken als de stroom al uit is', 'Om de stroom te stoppen als er kortsluiting is', 'Om huizen aan en uit te schakelen terwijl ze stroom gebruiken', 'Om door te smelten als de stroom te groot wordt'],
           answer: 'Om een betrouwbare, veilige opening te maken als de stroom al uit is',
           why: 'Een scheider kan de vlam tussen de contacten (vlamboog) niet doven. Trek je hem open terwijl er stroom loopt, dan blijft die vlam staan, en dat is levensgevaarlijk. Een andere schakelaar stopt dus eerst de stroom; de scheider houdt het deel daarna veilig los.',
@@ -179,7 +179,7 @@ export default {
       pre: [
         {
           q: 'Een stroomnet heet een “10 kV-net” (10.000 volt), maar de spanning kan af en toe wat hoger zijn. Je koopt er een schakelkast voor. Op het plaatje van elke kast staat de hoogste spanning die hij aankan. Welke kast kies je?',
-          hint: 'De spanning van een net is nooit precies constant. Wat betekent dat voor waarop de apparatuur gebouwd moet zijn?',
+          hint: 'De spanning is nooit helemaal gelijk. Hoeveel ruimte wil je boven de naam van het net?',
           options: ['Een kast voor 10 kV: zo hoog is de spanning van het net', 'Een kast voor 8 kV: dan slijt hij minder', 'Een kast voor 20 kV: dan zit je op het dubbele', 'Een kast voor 12 kV: dat is de eerstvolgende standaardmaat'],
           answer: 'Een kast voor 12 kV: dat is de eerstvolgende standaardmaat',
           why: 'Met 10 kV zit er geen ruimte in als de spanning even stijgt, en 8 kV is te laag. 20 kV is meer dan nodig. Daarom is 12 kV de standaardmaat voor een 10 kV-net, en 24 kV voor een 20 kV-net.',
@@ -274,7 +274,7 @@ export default {
         },
         {
           q: 'Op het plaatje van een schakelkast staat “toegekende stroom 630 A”. Een collega denkt dat dit de stroom is die de kast bij kortsluiting aankan. Wat zegt het getal echt?',
-          hint: 'De typeplaat hoort bij het apparaat, niet bij de instellingen. Wat begrenst het op een gewone dag zonder fout?',
+          hint: 'Denk aan een gewone dag zonder storing. Wat gebeurt er met metaal waar urenlang stroom door loopt?',
           options: ['De stroom die de kast bij kortsluiting één seconde aankan', 'De stroom die er dag en nacht door mag zonder te veel hitte', 'De stroom waarbij de beveiliging de kast uitschakelt', 'De hoogste piek in het begin van een kortsluiting'],
           answer: 'De stroom die er dag en nacht door mag zonder te veel hitte',
           why: '630 A gaat over gewoon gebruik: urenlang stroom geeft warmte, en die moet weg kunnen. Bij kortsluiting loopt er veel meer, duizenden ampères. Daarvoor staan er andere getallen op het plaatje.',
@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'Wisselstroom gaat heen en weer, even ver naar beide kanten. Begint een kortsluiting op een ongelukkig moment, dan ligt de stroom eerst naar één kant verschoven; na tientallen milliseconden is dat weg. Wat betekent dat voor de schakelaar?',
-          hint: 'Stel je de stroomgolf voor, naar één kant opgeschoven. Wat gebeurt er met de eerste top, en met de stroom die de contacten moeten onderbreken?',
+          hint: 'Stel je een golf voor die in zijn geheel omhoog is geschoven. Hoe hoog komt de eerste top dan?',
           options: ['De eerste piek is hoger, en ook die stroom moet hij kunnen stoppen', 'De stroom is kleiner, dus hij krijgt het juist makkelijker', 'Hij moet een paar seconden wachten tot de stroom weer recht ligt', 'De eerste piek is voorbij voordat hij opengaat, dus die telt niet mee'],
           answer: 'De eerste piek is hoger, en ook die stroom moet hij kunnen stoppen',
           why: 'Door de verschuiving kan de eerste piek 2,5 keer zo hoog worden als de stroom daarna. Een snelle schakelaar gaat open terwijl de stroom nog verschoven is. Daarom wordt hij ook met zo’n verschoven stroom getest.',
@@ -599,7 +599,7 @@ export default {
         },
         {
           q: 'Een verkoper zegt dat zijn schakelkast een kortsluiting van 20 kA aankan. “Kijk maar hoe stevig hij is.” Jij vraagt om een typekeuring. Wat is dat?',
-          hint: 'Vraag je af wat een berekening of folder niet kan laten zien over een veld bij een zware fout.',
+          hint: 'Een folder en een berekening zijn papier. Hoe weet je zeker wat een echte kast doet?',
           options: ['Een berekening die de kortsluiting op jouw plek schat', 'Een controle op locatie, nadat de kast is geplaatst', 'Een verklaring van klanten die dezelfde kast gebruiken', 'Een test in een lab waarin zo’n kast die stroom echt kreeg'],
           answer: 'Een test in een lab waarin zo’n kast die stroom echt kreeg',
           why: 'Stevig uitzien is geen bewijs. Bij een typekeuring gaat de volle kortsluitstroom door een kast van dit ontwerp. Daarna weet je of hij heel blijft en de stroom kan stoppen.',
@@ -757,7 +757,7 @@ export default {
         },
         {
           q: 'Een stroomkabel loopt langs alle transformatorhuisjes in een wijk: hij komt een huisje in en gaat er weer uit. In het huisje maakt een transformator er 400 volt van. Welke drie schakelaars heb je daar minstens nodig?',
-          hint: 'Begin bij de naam, ring main unit. Wat moet zo’n kast voor de ring doen, en wat voor de straat?',
+          hint: 'Volg de stroom: waar komt hij het huisje in, waar gaat hij eruit, en waar gaat hij naar de straat?',
           options: ['Drie voor de straat: één per kabel naar de huizen', 'Eén voor de transformator en twee voor de huizen', 'Twee voor de kabel, erin en eruit, en één voor de transformator', 'Eén voor de kabel en twee voor twee transformatoren'],
           answer: 'Twee voor de kabel, erin en eruit, en één voor de transformator',
           why: 'Zo kun je elk deel apart uitzetten. Werk je aan de transformator, dan loopt de stroom door de kabel gewoon door naar het volgende huisje. Zo’n compact blok met drie schakelaars heet een RMU (ring main unit).',
@@ -938,7 +938,7 @@ export default {
         {
           lintOk: 'Relais en ringlogica worden vaak verward: de logica schakelt na de beveiliging, zij vervangt die niet.',
           q: 'Een netbeheerder heeft een stroomkabel die zichzelf “herstelt” na een kortsluiting. Een klant denkt dat de kabel zich vanzelf repareert. Wat doet het systeem echt?',
-          hint: 'Bedenk wat een ploeg moet doen voordat het licht weer brandt, lang voordat de kapotte kabel hersteld is.',
+          hint: 'Schakelen kan op afstand. Kan een gat in een kabel ook op afstand dicht?',
           options: ['Het schakelt het kapotte stuk los en geeft de rest stroom, vaak binnen een minuut', 'Het maakt het kapotte stuk kabel weer heel, zonder dat er een monteur komt', 'Het zet kabels die te warm worden uit voordat ze kapotgaan', 'Het belt een monteur en stuurt hem naar het kapotte stuk'],
           answer: 'Het schakelt het kapotte stuk los en geeft de rest stroom, vaak binnen een minuut',
           why: 'Het systeem doet het schakelwerk dat anders een bedrijfsvoerder doet: het zoekt de fout, zet de schakelaars eromheen open en voedt de rest vanaf de andere kant. De kabel zelf moet een monteur nog gewoon repareren.',
@@ -1094,7 +1094,7 @@ export default {
         {
           lintOk: 'De koeling van de transformator lijkt ook vitaal bij een storing; zij draait op de gewone voeding, niet op de batterij.',
           q: 'In een onderstation staat een batterij voor als de gewone stroom uitvalt. Wat werkt er op die batterij?',
-          hint: 'Vraag je af welke delen nog moeten werken als de wisselspanning weg is, om te beveiligen en te schakelen.',
+          hint: 'Welke apparaten moeten het juist doen op het moment dat er iets misgaat?',
           options: ['De kastjes en spoelen die bij kortsluiting een schakelaar openen', 'De grote transformator en de ventilatoren die hem koelen', 'De computers op het kantoor van de netbeheerder', 'De meters waarmee klanten hun rekening krijgen'],
           answer: 'De kastjes en spoelen die bij kortsluiting een schakelaar openen',
           why: 'Op de batterij zit alles wat bij een storing móét werken: kortsluiting zien, schakelaars openen en contact met de controlekamer houden. De transformator en de computers hebben daarvoor veel te veel stroom nodig of een eigen voeding.',
@@ -1102,7 +1102,7 @@ export default {
         {
           lintOk: 'Een verouderde instelling is een echte verborgen fout uit deze module, maar de bewaking kijkt naar de bedrading.',
           q: 'Een meetkastje in een onderstation moet bij kortsluiting via een draad een schakelaar openen. Door die draad stuurt men dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, terwijl er geen kortsluiting is. Wat is er aan de hand?',
-          hint: 'Kijk naar de naam: er wordt een circuit bewaakt. Wat kan er met een circuit misgaan zonder dat iemand het merkt?',
+          hint: 'Het kleine stroompje loopt niet meer. Wat kan er dan met de draad zijn?',
           options: ['De huizen gebruiken te veel stroom, dus de schakelaar gaat zo open', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het kastje voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
           answer: 'De draad is ergens los, dus de schakelaar zou niet opengaan',
           why: 'Een losse draad merk je anders pas als het misgaat: bij een kortsluiting blijft de schakelaar dan dicht. Het kleine stroompje loopt niet meer, en dat geeft het alarm. Zo kun je de draad op tijd maken.',
@@ -1165,7 +1165,7 @@ export default {
       pre: [
         {
           q: 'Het is 2026. Een netbeheerder wil voor een nieuw transformatorhuisje van 10.000 volt een schakelkast kopen met SF6, een heel sterk broeikasgas. Mag dat in Europa nog?',
-          hint: 'Let op de datum en het spanningsniveau, en bedenk wat de EU met dit gas deed voor nieuwe apparatuur.',
+          hint: 'Let op het jaartal en bedenk wat Europa met sterke broeikasgassen wil.',
           options: ['Ja, als hij ieder jaar netjes meldt hoeveel gas erin zit', 'Ja, als de nieuwe kast bijna geen gas lekt', 'Ja, als er in de buurt al kasten met SF6 staan', 'In principe niet; er zijn smalle uitzonderingen'],
           answer: 'In principe niet; er zijn smalle uitzonderingen',
           why: 'Sinds 1 januari 2026 verbiedt een Europese wet nieuwe kasten met zulke gassen tot 24.000 volt. Een uitzondering is bijvoorbeeld een kast die al vóór 11 maart 2024 is besteld. Weinig lekken of melden is niet genoeg.',
@@ -1265,7 +1265,7 @@ export default {
         },
         {
           q: 'Je vergelijkt twee schakelkasten met een verschillend gas. In de folder staat bij het ene gas “GWP 23.500” en bij het andere “GWP 1”. Wat zegt dat getal?',
-          hint: 'Bedenk waarom SF6 wordt uitgefaseerd, en wat een weggelekte kilo nog lang na het lek doet.',
+          hint: 'Waarom wil Europa van zulke gassen af? Daar gaat dit getal over.',
           options: ['Hoe snel een kilo gas uit de schakelkast lekt', 'Hoe goed het gas stroom tegenhoudt, vergeleken met lucht', 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2', 'Hoeveel het kost om het gas later op te ruimen'],
           answer: 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2',
           why: 'CO2 is de maatlat en heeft GWP 1. Een kilo gas met GWP 23.500 warmt het klimaat over honderd jaar even sterk op als 23.500 kilo CO2. Over lekken zegt het niets, maar het vertelt wel hoe erg een lek is.',
@@ -1434,7 +1434,7 @@ export default {
       recall: [
         {
           q: 'Een kastje (relais) moet de spanning van een kabel van 10.000 volt in de gaten houden. Je sluit het niet rechtstreeks aan, maar via een transformator die er 100 volt van maakt. Waarom?',
-          hint: 'Wat zou er in een relais en zijn kast nodig zijn om 10 kV rechtstreeks aan te kunnen?',
+          hint: 'Wat zou er gebeuren met een klein kastje, en met wie eraan werkt, als er 10.000 volt op staat?',
           options: ['Het kastje kan stroom meten en geen spanning', 'Het kastje kan 10.000 volt aan, maar de monteurs lezen liever 100 volt af', 'De spanning schommelt, en de transformator maakt hem vlak', 'Het kastje en de monteur eraan zouden 10.000 volt niet overleven'],
           answer: 'Het kastje en de monteur eraan zouden 10.000 volt niet overleven',
           why: 'Het kastje is gebouwd voor lage spanning, en er werken mensen aan. De transformator maakt de spanning honderd keer kleiner. Schommelt de spanning op de kabel, dan schommelt de 100 volt gewoon mee: dat wil je juist zien.',
@@ -1593,7 +1593,7 @@ export default {
         },
         {
           q: 'Langs een stroomkabel zitten meerdere beveiligingen achter elkaar. Bij een kortsluiting moet zo min mogelijk uitvallen. Daarom stel je ze in met tijdselectiviteit. Wat betekent dat?',
-          hint: 'Hoeveel van de streng wordt donker bij een fout aan het eind? Dat hangt af van welk relais opent.',
+          hint: 'Schakelt de beveiliging vooraan uit, dan valt de hele kabel uit. Welke wil je dus als eerste?',
           options: ['Ze schakelen op hetzelfde moment af, zodat het net snel veilig is', 'Ze schakelen na een kortsluiting vanzelf om naar een andere kabel', 'Ze meten hoe ver weg de kortsluiting zit en geven dat door aan de controlekamer', 'Die het dichtst bij de fout schakelt eerst af, de volgende wacht iets langer'],
           answer: 'Die het dichtst bij de fout schakelt eerst af, de volgende wacht iets langer',
           why: 'Is de fout al weg, dan hoeft de volgende niets te doen en houden de huizen daar stroom. Weigert de eerste, dan schakelt de volgende even later alsnog uit. Het wachten is meestal 0,3 tot 0,4 seconde.',
@@ -1907,7 +1907,7 @@ export default {
         },
         {
           q: 'Halverwege een lange kabel staat een zonnepark. Helemaal aan het eind ontstaat kortsluiting. De beveiliging in het onderstation schakelt niet uit, terwijl ze dat vóór de komst van het park wel deed. Hoe kan dat?',
-          hint: 'Het relais in het onderstation heeft nu een tweede bron op de streng naast zich. Wie voedt de fout?',
+          hint: 'De beveiliging meet alleen wat er uit het onderstation komt. Wie levert er nu nog meer stroom?',
           options: ['Het park levert een deel, dus het onderstation ziet minder stroom', 'Het park zet de beveiliging in het onderstation op afstand uit', 'Het park maakt de kabel langer, dus de kortsluiting is te ver weg', 'Het park heeft de batterij van het onderstation leeggetrokken'],
           answer: 'Het park levert een deel, dus het onderstation ziet minder stroom',
           why: 'De beveiliging meet alleen wat er uit het onderstation komt. Levert het park een deel, dan kan dat onder de ingestelde grens blijven. Engineers noemen dat verblinding.',
@@ -1921,7 +1921,7 @@ export default {
         },
         {
           q: 'Voor een groot zonnepark gelden twee regels. Zakt de spanning even, dan moet het aanblijven. Is de verbinding met het net helemaal weg, dan moet het uit. Waarom zijn die regels tegengesteld?',
-          hint: 'De ene regel gaat over een korte spanningsdip, de andere over een losgeraakt stuk net. Wat moet het park bij elk doen?',
+          hint: 'Wat gebeurt er als alle parken bij een korte dip tegelijk stoppen? En als een los stuk net blijft doordraaien?',
           options: ['Omdat de ene regel voor grote zonneparken geldt en de andere voor windparken', 'Omdat de ene regel ouder is en nog niet op zonneparken is aangepast', 'Omdat het park anders bij een korte dip te weinig geld verdient', 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is'],
           answer: 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is',
           why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Is de verbinding weg, dan denken monteurs dat de kabel dood is. In de eerste tel lijken die twee op elkaar, dus de instelling moet ze goed uit elkaar houden.',
@@ -2235,7 +2235,7 @@ export default {
         },
         {
           q: 'Een kabel is uitgeschakeld en gemeten: geen spanning. De ploeg klemt er nu dikke kabels op die alle drie de draden met elkaar en met de aarde verbinden. Iemand zet de kabel per ongeluk aan. Wat gebeurt er?',
-          hint: 'Hij komt erop nadat is vastgesteld dat er geen spanning staat. Wat moet er gebeuren als er tóch spanning terugkomt?',
+          hint: 'De stroom kiest de makkelijkste weg. Welke weg is dat hier?',
           options: ['De stroom loopt door de dikke kabels en de beveiliging schakelt uit', 'Een alarm op de klemmen waarschuwt de ploeg, zodat die op tijd weg kan', 'De schakelaar gaat niet dicht, want de klemmen zetten hem op slot', 'De dikke kabels houden de stroom klein, zodat aanraken geen kwaad kan'],
           answer: 'De stroom loopt door de dikke kabels en de beveiliging schakelt uit',
           why: 'De stroom kiest de makkelijke weg en niet de monteur. De kortsluiting is juist groot, zodat de beveiliging snel ingrijpt. De ploeg blijft wel van de kabel af tot alles weer is gecontroleerd.',
@@ -2390,7 +2390,7 @@ export default {
       recall: [
         {
           q: 'Er zijn Nederlandse normen voor veilig werken aan elektriciteit. Daarnaast hebben de netbeheerders de BEI. Een aannemer vraagt waarom er twee stapels papier zijn. Wat voegt de BEI toe?',
-          hint: 'NEN-normen zijn algemeen. Wat ligt er dan nog open voor een aannemer die voor meerdere netbeheerders werkt?',
+          hint: 'De normen zijn algemeen. Wat wil een aannemer die voor meerdere netbeheerders werkt?',
           options: ['De BEI vervangt de normen, die nog wel voor huizen gelden', 'De BEI regelt wat netbeheerders voor het werk betalen', 'De BEI maakt van de normen één gedeelde werkwijze', 'De BEI geeft per station de schakelstappen op een rij'],
           answer: 'De BEI maakt van de normen één gedeelde werkwijze',
           why: 'De normen gelden voor iedereen en laten ruimte over. De netbeheerders hebben die ruimte samen ingevuld, ook wie wat mag. De normen blijven dus gewoon gelden, en de stappen voor één klus staan in een apart plan.',
@@ -2555,7 +2555,7 @@ export default {
       recall: [
         {
           q: 'Een fabriek en een woonwijk hangen aan dezelfde stroomkabel. De netbeheerder schakelt die kabel bij kortsluiting na 1 seconde uit. De fabriek heeft ook een eigen beveiliging. Hoe snel moet die zijn bij een kortsluiting in de fabriek?',
-          hint: 'Twee beveiligingen zien een fout in de fabriek. Welke moet eerst handelen, en wat gebeurt er met de buren als dat niet zo is?',
+          hint: 'Twee beveiligingen zien dezelfde fout in de fabriek. Wat merken de buren als de verkeerde eerst uitgaat?',
           options: ['Sneller dan 1 seconde, zodat de wijk stroom houdt', 'Ook 1 seconde, zodat beide tegelijk uitschakelen', 'Trager dan 1 seconde, zodat de netbeheerder eerst kan ingrijpen', 'Dat maakt niet uit, want de netbeheerder schakelt toch uit'],
           answer: 'Sneller dan 1 seconde, zodat de wijk stroom houdt',
           why: 'Is de fabriek eerder, dan is de fout weg voordat de netbeheerder iets hoeft te doen. Alleen de fabriek zit dan zonder stroom. Er moet wel genoeg tijd tussen zitten, meestal minstens 0,3 seconde.',

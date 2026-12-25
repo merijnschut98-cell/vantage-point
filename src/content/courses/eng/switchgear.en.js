@@ -101,7 +101,7 @@ export default {
         },
         {
           q: 'In a switch cabinet sits a disconnector: a switch you must not open while current is flowing. What is it there for, then?',
-          hint: 'Its contacts are not made to put out an arc. What follows for the moment you operate it?',
+          hint: 'This switch cannot put out a flame. So what must already have happened before you open it?',
           options: ['To make a reliable safe gap once the current is already off', 'To stop the current when there is a short circuit', 'To switch homes on and off while they are using power', 'To melt when the current gets too large'],
           answer: 'To make a reliable safe gap once the current is already off',
           why: 'A disconnector cannot put out the flame between the contacts (the arc). Pull it open while current flows and that flame keeps burning, which is deadly. So another switch stops the current first; the disconnector then keeps the part safely apart.',
@@ -179,7 +179,7 @@ export default {
       pre: [
         {
           q: 'A power grid is called a “10 kV grid” (10,000 volts), but the voltage can be a bit higher now and then. You buy a switch cabinet for it. The plate on each cabinet gives the highest voltage it can take. Which cabinet do you choose?',
-          hint: 'A network voltage is never perfectly constant. What does that mean for what the equipment must be built for?',
+          hint: 'The voltage is never quite constant. How much room do you want above the name of the grid?',
           options: ['A cabinet for 10 kV: that is the name of the grid', 'A cabinet for 8 kV: then it wears less', 'A cabinet for 20 kV: then you are at double', 'A cabinet for 12 kV: that is the next standard size up'],
           answer: 'A cabinet for 12 kV: that is the next standard size up',
           why: '10 kV leaves no room when the voltage rises for a moment, and 8 kV is too low. 20 kV is more than needed. That is why 12 kV is the standard size for a 10 kV grid, and 24 kV for a 20 kV grid.',
@@ -274,7 +274,7 @@ export default {
         },
         {
           q: 'The plate on a switch cabinet says “rated current 630 A”. A colleague thinks this is the current the cabinet can take in a short circuit. What does the figure really say?',
-          hint: 'The nameplate belongs to the equipment, not to its settings. What limits it on an ordinary day without a fault?',
+          hint: 'Think of an ordinary day without a fault. What happens to metal that carries current for hours?',
           options: ['The current the cabinet can take for one second in a short circuit', 'The current that may flow day and night without it getting too hot', 'The current at which the protection switches the cabinet off', 'The highest peak at the start of a short circuit'],
           answer: 'The current that may flow day and night without it getting too hot',
           why: '630 A is about normal use: hours of current give heat, and that heat has to get away. In a short circuit far more flows, thousands of amps. The plate has other figures for that.',
@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'Alternating current swings back and forth, equally far to both sides. If a short circuit starts at an unlucky moment, the current is first shifted to one side; after tens of milliseconds that is gone. What does that mean for the switch?',
-          hint: 'Picture the current wave pushed up to one side. What happens to its first swing, and to the current the contacts must break?',
+          hint: 'Picture a wave that has been pushed up as a whole. How high does the first top get then?',
           options: ['The first peak is higher, and it must be able to stop that current too', 'The current is smaller, so its job gets easier', 'It has to wait a few seconds until the current is centred again', 'The first peak is over before it opens, so that does not count'],
           answer: 'The first peak is higher, and it must be able to stop that current too',
           why: 'Because of the shift the first peak can be 2.5 times as high as the current after it. A fast switch opens while the current is still shifted. That is why it is tested with such a shifted current too.',
@@ -599,7 +599,7 @@ export default {
         },
         {
           q: 'A salesman says his switch cabinet can take a short circuit of 20 kA. “Just look how sturdy it is.” You ask for a type test. What is that?',
-          hint: 'Ask what a calculation or a brochure cannot show about a panel under a heavy fault.',
+          hint: 'A brochure and a calculation are paper. How do you know for sure what a real cabinet does?',
           options: ['A calculation that estimates the short circuit at your spot', 'A check on site, after the cabinet has been installed', 'A statement from customers who use the same cabinet', 'A test in a lab in which such a cabinet really got that current'],
           answer: 'A test in a lab in which such a cabinet really got that current',
           why: 'Looking sturdy is no proof. In a type test the full short-circuit current goes through a cabinet of this design. After that you know whether it stays whole and can stop the current.',
@@ -757,7 +757,7 @@ export default {
         },
         {
           q: 'A power cable runs past the transformer kiosks in a neighbourhood: it enters a kiosk and leaves it again. In the kiosk a transformer turns it into 400 volts. Which three switches do you need there at least?',
-          hint: 'Start from the name, ring main unit. What must such a unit do for the ring, and what for the street?',
+          hint: 'Follow the current: where does it enter the kiosk, where does it leave, and where does it go to the street?',
           options: ['Three for the street: one per cable to the homes', 'One for the transformer and two for the homes', 'Two for the cable and one for the transformer', 'One for the cable and two for two transformers'],
           answer: 'Two for the cable and one for the transformer',
           why: 'That way you can switch off each part separately. If you work on the transformer, the current simply runs on through the cable to the next kiosk. Such a compact block with three switches is called an RMU (ring main unit).',
@@ -936,7 +936,7 @@ export default {
         {
           lintOk: 'Relays and ring logic are easily confused: the logic acts after the protection and does not replace it.',
           q: 'A grid operator has a power cable that “heals” itself after a short circuit. A customer thinks the cable repairs itself. What does the system really do?',
-          hint: 'Think of what a crew has to do before the lights are back on, long before the damaged cable is repaired.',
+          hint: 'Switching can be done remotely. Can a hole in a cable be closed remotely too?',
           options: ['It isolates the broken stretch and feeds the rest, often within a minute', 'It makes the broken stretch of cable whole again, without a technician', 'It switches off cables that get too hot before they break', 'It calls a technician and sends him to the broken stretch'],
           answer: 'It isolates the broken stretch and feeds the rest, often within a minute',
           why: 'The system does the switching that an operator would otherwise do: it finds the fault, opens the switches around it and feeds the rest from the other side. A technician still has to repair the cable itself.',
@@ -1091,14 +1091,14 @@ export default {
         },
         {
           q: 'A substation has a battery for when normal power fails. What runs on that battery?',
-          hint: 'Ask which parts must still act when the alternating voltage is gone, to protect and to switch.',
+          hint: 'Which devices have to work at the very moment something goes wrong?',
           options: ['The boxes and coils that open a switch in a short circuit', 'The large transformer and the fans that cool it', 'The computers at the grid operator’s office', 'The meters used to bill customers'],
           answer: 'The boxes and coils that open a switch in a short circuit',
           why: 'On the battery is whatever must work in a fault: spotting a short circuit, opening switches and staying in touch with the control room. The transformer and the computers need far too much power or have their own supply.',
         },
         {
           q: 'In a short circuit a measuring box in a substation has to open a switch through a wire. Day and night a tiny current is sent through that wire. One day an alarm goes off, although there is no short circuit. What is going on?',
-          hint: 'Look at the name: a circuit is being watched. What can go wrong with a circuit without anyone noticing?',
+          hint: 'The tiny current no longer flows. What could then be wrong with the wire?',
           options: ['The homes use too much power, so the switch is about to open', 'The switch has been used too often and must be replaced', 'A short circuit is coming, and the box senses it beforehand', 'The wire is loose somewhere, so the switch would not open'],
           answer: 'The wire is loose somewhere, so the switch would not open',
           why: 'Otherwise you notice a loose wire when things go wrong: in a short circuit the switch then stays closed. The tiny current no longer flows, and that sets off the alarm. So you can fix the wire in time.',
@@ -1161,7 +1161,7 @@ export default {
       pre: [
         {
           q: 'It is 2026. For a new 10,000-volt transformer kiosk a grid operator wants to buy a switch cabinet with SF6, a very strong greenhouse gas. Is that still allowed in Europe?',
-          hint: 'Look at the date and at the voltage level, and think of what the EU did with this gas for new equipment.',
+          hint: 'Look at the year and think of what Europe wants with strong greenhouse gases.',
           options: ['Yes, if he reports yearly how much gas is inside', 'Yes, if the cabinet leaks almost no gas', 'Yes, if there are already cabinets with SF6 nearby', 'In principle no; there are a few narrow exceptions'],
           answer: 'In principle no; there are a few narrow exceptions',
           why: 'Since 1 January 2026 a European law bans new cabinets with such gases up to 24,000 volts. One exception is a cabinet that was already ordered before 11 March 2024. Leaking little or reporting is not enough.',
@@ -1261,7 +1261,7 @@ export default {
         },
         {
           q: 'You compare two switch cabinets with different gases. The brochure gives “GWP 23,500” for one gas and “GWP 1” for the other. What does that figure say?',
-          hint: 'Think about why SF6 is being phased out, and what a leaked kilo does long after the leak.',
+          hint: 'Why does Europe want to get rid of such gases? That is what this figure is about.',
           options: ['How fast a kilo of the gas leaks out of the switch cabinet', 'How well the gas holds back current, compared with air', 'How strongly a kilo of gas warms the climate, compared with CO2', 'How much it costs to clean up a kilo of the gas later on'],
           answer: 'How strongly a kilo of gas warms the climate, compared with CO2',
           why: 'CO2 is the yardstick and has GWP 1. A kilo of gas with GWP 23,500 warms the climate over a hundred years as strongly as 23,500 kilos of CO2. It says nothing about leaking, but it does tell you how bad a leak is.',
@@ -1430,7 +1430,7 @@ export default {
       recall: [
         {
           q: 'A small box (relay) has to keep an eye on the voltage of a 10,000-volt cable. You do not connect it directly, but through a transformer that turns it into 100 volts. Why?',
-          hint: 'What would have to be built into a relay, and into its cabinet, to take 10 kV directly?',
+          hint: 'What would happen to a small box, and to whoever works on it, with 10,000 volts on it?',
           options: ['The box can measure current but not voltage', 'The box can take 10,000 volts, but technicians prefer to read 100 volts', 'The voltage swings, and the transformer makes it flat', 'The box and the technician working on it would not survive 10,000 volts'],
           answer: 'The box and the technician working on it would not survive 10,000 volts',
           why: 'The box is built for low voltage, and people work on it. The transformer makes the voltage a hundred times smaller. If the voltage on the cable swings, the 100 volts simply swings along: that is what you want to see.',
@@ -1588,7 +1588,7 @@ export default {
         },
         {
           q: 'Along a power cable several protection devices sit one after another. In a short circuit as little as possible should go dark. So you set them with time grading. What does that mean?',
-          hint: 'How much of the feeder goes dark for a fault at the far end? That depends on which relay opens.',
+          hint: 'If the protection at the front switches off, the whole cable goes dark. So which one do you want to go first?',
           options: ['They switch off at the same moment, so the grid is safe quickly', 'After a short circuit they switch over to another cable by themselves', 'They measure how far away the short circuit is and pass that on', 'The one closest to the fault switches off first, the next waits a little longer'],
           answer: 'The one closest to the fault switches off first, the next waits a little longer',
           why: 'If the fault is already gone, the next one has nothing to do and the homes there keep their power. If the first one refuses, the next one still switches off a moment later. The wait is usually 0.3 to 0.4 seconds.',
@@ -1902,7 +1902,7 @@ export default {
         },
         {
           q: 'Halfway along a long cable stands a solar farm. At the far end a short circuit occurs. The protection in the substation does not switch off, although it did before the farm came. How can that be?',
-          hint: 'The relay in the substation now has a second source next to it on the feeder. Who supplies the fault?',
+          hint: 'The protection measures just what comes out of the substation. Who else supplies current now?',
           options: ['The farm supplies part of the current, so the substation sees less of it', 'The farm switches off the protection in the substation remotely', 'The farm makes the cable longer, so the short circuit is too far away', 'The farm has drained the battery of the substation'],
           answer: 'The farm supplies part of the current, so the substation sees less of it',
           why: 'The protection measures just what comes out of the substation. If the farm supplies part, that can stay below the set limit. Engineers call this blinding.',
@@ -1915,7 +1915,7 @@ export default {
         },
         {
           q: 'Two rules apply to a large solar farm. If the voltage dips for a moment, it must stay on. If the link with the grid is gone altogether, it must switch off. Why are those rules opposite?',
-          hint: 'One rule is for a short voltage dip, the other for a cut-off piece of grid. What should the park do in each?',
+          hint: 'What happens if all farms stop at once in a short dip? And if a loose piece of grid keeps running?',
           options: ['Because one rule is for solar farms and the other for wind farms', 'Because one rule is older and has not been updated for solar farms yet', 'Because otherwise the farm earns too little money in a dip', 'Because the grid needs the farm in a dip, but a loose piece of grid is dangerous'],
           answer: 'Because the grid needs the farm in a dip, but a loose piece of grid is dangerous',
           why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. If the link is gone, technicians think the cable is dead. In the first instant the two look alike, so the setting has to tell them apart well.',
@@ -2229,7 +2229,7 @@ export default {
         },
         {
           q: 'A cable has been switched off and measured: no voltage. The crew now clamps thick cables onto it that connect all three wires to each other and to earth. Someone switches the cable on by accident. What happens?',
-          hint: 'It is fitted after the voltage is proven gone. What must happen if voltage comes back anyway while people are working?',
+          hint: 'The current takes the easiest way. Which way is that here?',
           options: ['The current runs through the thick cables and the protection trips', 'An alarm on the clamps warns the crew, so they can get away in time', 'The switch does not close, because the clamps lock it', 'The thick cables keep the current small, so touching does no harm'],
           answer: 'The current runs through the thick cables and the protection trips',
           why: 'The current takes the easy way and not the technician. The short circuit is in fact large, so the protection steps in fast. The crew does stay off the cable until everything has been checked again.',
@@ -2384,7 +2384,7 @@ export default {
       recall: [
         {
           q: 'There are Dutch standards for working safely on electricity. On top of that the grid operators have the BEI. A contractor asks why there are two stacks of paper. What does the BEI add?',
-          hint: 'NEN standards are general. What is then still open for a contractor who works for several grid operators?',
+          hint: 'The standards are general. What does a contractor who works for several grid operators want?',
           options: ['The BEI replaces the Dutch standards, which now apply to homes', 'The BEI sets what grid operators pay for the work', 'The BEI turns the standards into one shared way of working', 'The BEI lists the switching steps for a given station'],
           answer: 'The BEI turns the standards into one shared way of working',
           why: 'The standards apply to everyone and leave some room. The grid operators filled that room in together, including who may do what. So the standards still apply, and the steps for one job are in a separate plan.',
@@ -2549,7 +2549,7 @@ export default {
       recall: [
         {
           q: 'A factory and a neighbourhood hang on the same power cable. In a short circuit the grid operator switches that cable off after 1 second. The factory also has its own protection. How fast must that be for a short circuit in the factory?',
-          hint: 'Two protections see a fault in the factory. Which should act first, and what happens to the neighbours if it does not?',
+          hint: 'Two protection devices see the same fault in the factory. What do the neighbours notice if the wrong one goes first?',
           options: ['Faster than 1 second, so the neighbourhood keeps its power', 'Also 1 second, so both switch off together', 'Slower than 1 second, so the grid operator can step in first', 'It does not matter, because the grid operator switches off anyway'],
           answer: 'Faster than 1 second, so the neighbourhood keeps its power',
           why: 'If the factory is faster, the fault is gone before the grid operator has to do anything. The factory alone is then without power. There must be enough time in between, usually at least 0.3 seconds.',

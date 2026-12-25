@@ -229,7 +229,7 @@ export default {
       level: 1,
       source: { lesson: 'eng.gridbasics.roles', quote: 'De meeste storingen ontstaan in het MS- en LS-net: een graafmachine raakt een kabel' },
       q: 'Op zaterdag raakt een graafmachine een kabel onder de stoep. Een hele straat zit zonder stroom. Wie stuurt monteurs om dat te herstellen?',
-      options: ['De regionale netbeheerder, want die beheert de kabels in de buurt', 'De energieleverancier, want die levert de bewoners hun stroom', 'TenneT, want die beheert het landelijke stroomnet', 'De toezichthouder ACM, want die let op de kwaliteit van het net'],
+      options: ['De regionale netbeheerder, want die beheert de kabels in de buurt', 'De energieleverancier, want die levert de bewoners hun stroom', 'TenneT, want die beheert het landelijke stroomnet', 'De toezichthouder ACM, want die let op de kwaliteit van het stroomnet'],
       answer: 'De regionale netbeheerder, want die beheert de kabels in de buurt',
       why: 'De kabels onder de stoep zijn van de regionale netbeheerder, dus die herstelt ze, ook in het weekend. Bel hem dus bij een storing, en niet het bedrijf dat je rekening stuurt. TenneT gaat over de hoge masten, en de ACM controleert achteraf maar heeft geen monteurs.',
     },
