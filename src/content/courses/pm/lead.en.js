@@ -1415,7 +1415,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What fits how Kim Scott gives praise and criticism? Select all that apply.',
+          q: 'A team member made a strong report with two careless mistakes. You follow the approach of Kim Scott, who wrote about honest feedback. Which rules fit it? Select all that apply.',
           options: [
             'You give criticism in front of the whole group, so everyone learns',
             'You give criticism in private',
@@ -3759,7 +3759,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put a premortem in the right order.',
+          q: 'Your team nods at the plan, but you suspect silent doubts. You do a premortem, an exercise before the project starts. Put the steps in order.',
           items: [
             'Imagine the project has failed months from now',
             'Ask everyone why it failed',

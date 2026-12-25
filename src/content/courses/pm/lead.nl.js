@@ -1415,7 +1415,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Wat past bij hoe Kim Scott lof en kritiek geeft? Kies alle juiste antwoorden.',
+          q: 'Een teamlid maakte een sterk rapport met twee slordige fouten. Je volgt de aanpak van Kim Scott, die schreef over eerlijke feedback. Welke regels passen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Kritiek geef je voor de hele groep, zodat iedereen ervan leert',
             'Kritiek geef je onder vier ogen',
@@ -3757,7 +3757,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet een premortem in de goede volgorde.',
+          q: 'Je team knikt bij het plan, maar je vermoedt stille twijfels. Je doet een premortem, een oefening voordat het project begint. Zet de stappen op volgorde.',
           items: [
             'Stel je voor dat het project over maanden mislukt is',
             'Vraag iedereen waarom het mislukte',

@@ -1117,10 +1117,10 @@ export default {
       said: 'What you hear at portfolio reviews: “We can’t stop it now, we’ve already put so much into it.”',
       recall: [
         {
-          q: 'Why take mandatory projects off the top before ranking the rest?',
-          options: ['They have the highest value per scarce day on the whole list', 'Finance books them in a separate budget anyway, outside the capex', 'They must happen whatever their score, so they use capacity first', 'The board prefers not to see them in the ranking next to the rest'],
-          answer: 'They must happen whatever their score, so they use capacity first',
-          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep them as small as allowed.',
+          q: 'You have too few people for your projects. One project is required by law. You set it apart before you rank the rest by value. Why?',
+          options: ['It has the highest value per scarce day on the whole list', 'Finance books it in a separate budget anyway, outside the capex', 'It must happen whatever its score, so it uses capacity first', 'The board prefers not to see it in the ranking next to the rest'],
+          answer: 'It must happen whatever its score, so it uses capacity first',
+          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep it as small as allowed.',
         },
         {
           q: 'You choose projects by score, and small, safe projects keep winning. No time is left for the work the company needs in five years. What helps best against that?',

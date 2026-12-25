@@ -109,10 +109,10 @@ export default {
       "said": "What you hear in projects: “You’re not an engineer, are you? So how are you going to lead this?”",
       "recall": [
         {
-          "q": "What does the project leader own when the content is outside his field?",
+          "q": "You lead a project with experts from a field you don’t know. What do you own, then?",
           "options": [
             "The process: who decides what, when, and how progress is shown",
-            "The technical solution, since he answers for the overall result",
+            "The technical solution, since you answer for the overall result",
             "The schedule and the reporting, while the experts make the decisions",
             "The technical reviews, so quality is checked independently"
           ],
@@ -2135,15 +2135,15 @@ export default {
           "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A nice CV says something about the past, not about this work."
         },
         {
-          "q": "What is the four-eyes principle?",
+          "q": "An expert has written the control software of a machine. You ask for the four-eyes principle. What has to happen then?",
           "hint": "The name counts body parts. Turn that into people and their jobs.",
           "options": [
-            "Important work is checked by a second qualified person",
-            "Critical parts are bought from two different suppliers",
-            "The project has two leaders who share the role",
-            "Experts work with a junior who watches over their shoulder"
+            "A second qualified person checks the work",
+            "A second supplier delivers the same software",
+            "A second project leader decides along from now on",
+            "A junior looks over the expert’s shoulder"
           ],
-          "answer": "Important work is checked by a second qualified person",
+          "answer": "A second qualified person checks the work",
           "why": "You easily read past your own mistake, because you know what should have been there. Someone else does see it. That person has to know the field, though: a junior who looks on learns from it, but may miss the very mistake that matters."
         },
         {
@@ -3141,7 +3141,7 @@ export default {
           "why": "You can’t check it, and the last part of the work usually takes longest. That makes the work look further along than it is."
         },
         {
-          "q": "When does a milestone count as done?",
+          "q": "An expert builds something you cannot judge. Your schedule has a milestone for Friday. When do you mark it as done?",
           "options": [
             "When the expert responsible says it is done",
             "When its planned date has passed and no issue was reported",

@@ -371,7 +371,7 @@ export default {
       },
       kind: 'gap',
       q: 'Fill in the missing word.',
-      text: 'A hospital lab must finish 97% of urgent blood tests within 60 minutes and has reached 93% for years. After the new target the night shift starts the clock at sorting, not on arrival, and the figure jumps to 97%. In Joiner’s terms, the lab is distorting the ___.',
+      text: 'A lab must finish 97% of urgent tests within 60 minutes and has reached 93% for years. From now on the night shift starts the clock only at sorting, not on arrival. Now it says 97%. The lab is distorting the ___.',
       accept: [
         'data',
       ],
@@ -381,7 +381,7 @@ export default {
         'goal',
         'method',
       ],
-      why: 'The work did not change; only the moment at which time is counted did. Changing how the number is counted or recorded is distorting the data. Improving the system would have changed the work, such as faster sorting, and distorting the system would change what flows in, for example by sending the hardest samples elsewhere.',
+      why: 'Nothing got faster; only the counting changed. Sorting faster would improve the system. Sending the hardest samples to another lab would distort the system, because then what comes in changes. These three ways to reach a target come from Brian Joiner.',
     },
     {
       id: 'b20',

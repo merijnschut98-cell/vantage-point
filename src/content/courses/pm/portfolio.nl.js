@@ -1119,10 +1119,10 @@ export default {
       said: 'Wat je hoort bij portfolioreviews: “We kunnen nu niet stoppen, we hebben er al zoveel in gestoken.”',
       recall: [
         {
-          q: 'Waarom haal je verplichte projecten er bovenaf voordat je de rest rangschikt?',
-          options: ['Ze hebben de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt ze toch al in een apart budget, buiten de capex', 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit', 'De directie ziet ze liever niet in de rangorde naast de rest'],
-          answer: 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit',
-          why: 'Een wettelijk verplicht project doe je, ook als het weinig oplevert. Vergelijken met andere projecten heeft dan geen zin. Haal eerst de dagen en het geld ervoor weg, dan zie je wat er echt over is om te verdelen. Houd ze wel zo klein als mag.',
+          q: 'Je hebt te weinig mensen voor al je projecten. Eén project moet van de wet. Dat zet je apart voordat je de rest op waarde rangschikt. Waarom?',
+          options: ['Het heeft de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt het toch al in een apart budget, buiten de capex', 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit', 'De directie ziet het liever niet in de rangorde naast de rest'],
+          answer: 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit',
+          why: 'Een wettelijk verplicht project doe je, ook als het weinig oplevert. Vergelijken met andere projecten heeft dan geen zin. Haal eerst de dagen en het geld ervoor weg, dan zie je wat er echt over is om te verdelen. Houd het wel zo klein als mag.',
         },
         {
           q: 'Je kiest projecten op score, en kleine, veilige projecten winnen steeds. Voor het werk dat het bedrijf over vijf jaar nodig heeft, blijft geen tijd over. Wat helpt daar het best tegen?',

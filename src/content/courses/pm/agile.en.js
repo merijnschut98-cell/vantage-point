@@ -327,14 +327,14 @@ export default {
       said: 'What engineers say: “We can always add those fields later. Let’s first see what they actually use.”',
       recall: [
         {
-          q: 'According to the Agile Manifesto, what is the primary measure of progress?',
+          q: '“We’re at 80%,” a team of programmers has been saying for two months. You want to know how far it really is. What do you look at above all, according to the Agile Manifesto?',
           options: [
             'The hours the team works',
             'The percentage complete in the status report',
-            'Working software',
+            'Software that you can already use and that works',
             'The number of lines of code written',
           ],
-          answer: 'Working software',
+          answer: 'Software that you can already use and that works',
           why: 'You can keep saying “80% done” for months. If you show a screen that works, everyone sees how far you are, and you hear at once what isn’t right yet. This is the seventh of the twelve principles.',
         },
         {
@@ -350,15 +350,15 @@ export default {
         },
         {
           lintOk: 'Reading debt literally, as money carried over, is the mistake this term question tests.',
-          q: 'What is technical debt?',
+          q: 'A programmer says: “This screen works, but there’s a lot of technical debt in it.” What does he mean?',
           hint: 'In this comparison, what would be the loan and what the interest?',
           options: [
-            'Money IT still owes a supplier for software',
-            'Hours of overtime the team still has to take off',
-            'Budget overrun carried over to the next year',
-            'Quick, messy fixes that cost extra work later',
+            'There is still an open bill with the software supplier',
+            'The team worked overtime that it still has to take off',
+            'The screen cost more, and that is carried over to next year',
+            'It was built fast and messily, and that costs extra work later',
           ],
-          answer: 'Quick, messy fixes that cost extra work later',
+          answer: 'It was built fast and messily, and that costs extra work later',
           why: 'You finish fast now, but with every next change someone first has to work around the mess. That is like interest: the longer you wait to clean up, the more you pay. It has nothing to do with real money owed to a supplier.',
         },
         {
@@ -3152,16 +3152,16 @@ export default {
           why: '60% of 30 hours is lost, so 40% is left: 0.4 × 30 = 12 hours. Split over 4 projects that is 3 hours each.',
         },
         {
-          q: 'What is a WIP limit?',
+          q: 'Above the Testing column on a task board there is a 3: the WIP limit. Three cards are in it now. What does that mean for the team?',
           hint: 'Look at what each option counts, and which of those the abbreviation is about.',
           options: [
-            'An agreed maximum of items at once in a step',
-            'A cap on working hours per week',
-            'A deadline that a work item must meet',
-            'The number of people allowed in the team',
+            'A new card may only come in when one is done',
+            'A card may be worked on for three hours',
+            'A card has to be done within three days',
+            'Three people may be testing at the same time',
           ],
-          answer: 'An agreed maximum of items at once in a step',
-          why: 'When the step is full, you start nothing new. That makes the board a pull system. A limit can also be set on the whole system instead of per step.',
+          answer: 'A new card may only come in when one is done',
+          why: 'WIP is work in progress. The 3 counts cards, not hours, days or people. If the step is full, you first help finish something, and less half-done work stays behind. A limit can also be set on the whole board instead of per step.',
         },
         {
           q: 'A team agrees how many cards may sit in each column of its board at once (a WIP limit). The “review” column is full. You have just finished a design. What do you do?',
