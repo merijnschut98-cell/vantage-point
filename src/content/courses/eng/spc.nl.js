@@ -2634,7 +2634,7 @@ export default {
             ],
             [
               "Tijdsafhankelijk model",
-              "Voor een proces waarvan het gemiddelde bewust meeloopt, zoals bij slijtage"
+              "Voor een proces waarvan het gemiddelde voorspelbaar opschuift, zoals bij slijtage"
             ],
             [
               "Cpm",
@@ -3008,11 +3008,11 @@ export default {
           "q": "Een draaibank maakt assen en de regelkaart is rustig. Wanneer hoort de operator de machine bij te stellen?",
           "options": [
             "Zodra één as een maat heeft die iets afwijkt van het gemiddelde",
-            "Bij een alarm, of volgens plan bij slijtage",
+            "Als de kaart alarm geeft, of volgens plan bij slijtage",
             "Als de klant klaagt over afwijkende assen",
             "Bij de ploegwissel, voor zekerheid over de assen"
           ],
-          "answer": "Bij een alarm, of volgens plan bij slijtage",
+          "answer": "Als de kaart alarm geeft, of volgens plan bij slijtage",
           "why": "Op een rustige kaart is het verschil tussen assen toeval. Stel je na één as bij, dan jaag je het toeval na en wordt de spreiding groter. Een alarm wijst op een echte verandering. En weet je dat de beitel per honderd assen iets slijt, dan mag je dat volgens plan corrigeren."
         },
         {

@@ -276,9 +276,9 @@ export default {
         },
         {
           hint: 'Picture yourself working on such a line. What makes you finish in time, even if you would like a bit longer?',
-          q: 'On a paced line the products move one station on at fixed moments. What sets that rhythm?',
-          options: ['The conveyor, which moves at takt', 'The operators, with their own pace', 'The supplier that is the slowest', 'The final test, which releases products'],
-          answer: 'The conveyor, which moves at takt',
+          q: 'On a paced line one operator finishes sooner than another. What decides when the products move one station on?',
+          options: ['The conveyor, which moves on by itself', 'The operators, once the last one is done', 'The supplier that is the slowest', 'The final test, which releases products'],
+          answer: 'The conveyor, which moves on by itself',
           why: 'The conveyor moves on after the same time each round: the takt, the time available per product. Each station must be done by then, whether you work fast or slowly. Anyone who cannot make it needs help or has to stop the line.',
         },
         {

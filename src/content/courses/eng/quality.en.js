@@ -1642,16 +1642,16 @@ export default {
       said: "What engineers say: “Is that four sigma with or without the one-and-a-half shift? And what’s the RTY? Because 97% at the end says nothing about what goes on in the repair corner.”",
       recall: [
         {
-          q: "A manager says proudly: “This line is at 4 sigma.” Four of what does the line have, then?",
+          q: "A manager says proudly: “This line is at 4 sigma.” That 4 counts something. What?",
           hint: 'Higher is better, and it is not a count of defects. What in the histogram shows that a line has room to spare?',
           options: [
-            "Steps into which the process is split on paper",
-            "Bad parts per million products from that line",
-            "Standard deviations from the middle to the limit",
-            "Readings used to work out the standard deviation",
+            "Into how many steps the process is split on paper",
+            "How many bad parts the line makes per million",
+            "How often the usual spread fits between middle and limit",
+            "How often it was measured to work out the spread",
           ],
-          answer: "Standard deviations from the middle to the limit",
-          why: "The standard deviation is the usual spread of the process. The more often it fits between the average and the nearest limit, the rarer a bad part. So sigma measures room. The number of defects per million follows from it, but is a different figure.",
+          answer: "How often the usual spread fits between middle and limit",
+          why: "The usual spread of the process is called the standard deviation, or sigma. The more often it fits between the average and the nearest limit, the rarer a bad part. So sigma measures room. The number of defects per million follows from it, but is a different figure.",
         },
         {
           q: "A department compares a simple product with few chances for defects and a complex product with many. Why is DPMO, a measure of defects, handy for that?",
@@ -3086,7 +3086,7 @@ export default {
           q: "In an FMEA (risk analysis) a possible fault gets three scores. You take three actions. Which score does each action lower?",
           kind: "match",
           pairs: [
-            ["Changing the design, so that a loose part stays hanging", "Severity: how bad the consequence is"],
+            ["Changing the design, so that a part that comes loose stays hanging and does not fall", "Severity: how bad the consequence is"],
             ["A jig the part fits into in only one way", "Occurrence: how often the fault happens"],
             ["A camera that checks each part", "Detection: how well you find the fault"],
           ],

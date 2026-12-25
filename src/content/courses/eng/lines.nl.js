@@ -276,9 +276,9 @@ export default {
         },
         {
           hint: 'Stel je voor dat je aan zo’n lijn werkt. Wat dwingt jou op tijd klaar te zijn, ook al wil je nog even doorwerken?',
-          q: 'Op een getakte lijn schuiven de producten op vaste momenten een station verder. Wat bepaalt dat ritme?',
-          options: ['De transportband, die op takt loopt', 'De operators, met hun eigen tempo', 'De leverancier die het langzaamst is', 'De eindtest, die producten vrijgeeft'],
-          answer: 'De transportband, die op takt loopt',
+          q: 'Op een getakte lijn is de ene operator eerder klaar dan de andere. Wat bepaalt wanneer de producten een station verder gaan?',
+          options: ['De transportband, die vanzelf doorschuift', 'De operators, zodra de laatste klaar is', 'De leverancier die het langzaamst is', 'De eindtest, die producten vrijgeeft'],
+          answer: 'De transportband, die vanzelf doorschuift',
           why: 'De band schuift steeds door na dezelfde tijd: de takt, de tijd die er per product is. Elk station moet dan klaar zijn, of je nu snel of langzaam werkt. Wie het niet redt, moet hulp krijgen of de lijn stilzetten.',
         },
         {

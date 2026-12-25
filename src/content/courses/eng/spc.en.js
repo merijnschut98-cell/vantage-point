@@ -2634,7 +2634,7 @@ export default {
             ],
             [
               "Time-dependent model",
-              "For a process whose mean moves on purpose, as with wear"
+              "For a process whose mean shifts in a predictable way, as with wear"
             ],
             [
               "Cpm",

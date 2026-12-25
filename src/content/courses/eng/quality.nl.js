@@ -1637,16 +1637,16 @@ export default {
       said: "Wat engineers zeggen: “Zeg je vier sigma met of zonder die anderhalve verschuiving? En wat is de RTY? Want 97% aan het eind zegt niks over wat er in de herstelhoek gebeurt.”",
       recall: [
         {
-          q: "Een manager zegt trots: “Deze lijn zit op 4 sigma.” Waarvan heeft de lijn er dan vier?",
+          q: "Een manager zegt trots: “Deze lijn zit op 4 sigma.” Die 4 telt iets. Wat?",
           hint: 'Hoger is beter, en het is geen telling van fouten. Waaraan in het histogram zie je dat een lijn ruimte over heeft?',
           options: [
-            "Stappen waarin het proces op papier is verdeeld",
-            "Foute delen per miljoen producten van die lijn",
-            "Standaardafwijkingen van het midden tot de grens",
-            "Metingen waarmee de standaardafwijking is bepaald",
+            "In hoeveel stappen het proces op papier is verdeeld",
+            "Hoeveel foute delen de lijn per miljoen maakt",
+            "Hoe vaak de gewone spreiding past tussen midden en grens",
+            "Hoe vaak er is gemeten om de spreiding te bepalen",
           ],
-          answer: "Standaardafwijkingen van het midden tot de grens",
-          why: "De standaardafwijking is de gewone spreiding van het proces. Hoe vaker die past tussen het gemiddelde en de dichtstbijzijnde grens, hoe zeldzamer een fout deel. Sigma meet dus ruimte. Het aantal fouten per miljoen volgt daaruit, maar is een ander getal.",
+          answer: "Hoe vaak de gewone spreiding past tussen midden en grens",
+          why: "De gewone spreiding van het proces heet de standaardafwijking, of sigma. Hoe vaker die past tussen het gemiddelde en de dichtstbijzijnde grens, hoe zeldzamer een fout deel. Sigma meet dus ruimte. Het aantal fouten per miljoen volgt daaruit, maar is een ander getal.",
         },
         {
           q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO, een maat voor fouten, daarvoor handig?",
@@ -3081,7 +3081,7 @@ export default {
           q: "In een FMEA (risicoanalyse) krijgt een mogelijke fout drie scores. Je neemt drie maatregelen. Welke score gaat door elke maatregel omlaag?",
           kind: "match",
           pairs: [
-            ["Het ontwerp aanpassen, zodat een los deel blijft hangen", "Ernst: hoe erg het gevolg is"],
+            ["Het ontwerp aanpassen, zodat een deel dat losraakt blijft hangen en niet valt", "Ernst: hoe erg het gevolg is"],
             ["Een mal waarin het deel maar op één manier past", "Kans: hoe vaak de fout voorkomt"],
             ["Een camera die elk deel nakijkt", "Detectie: hoe goed je de fout ontdekt"],
           ],

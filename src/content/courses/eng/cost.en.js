@@ -1270,11 +1270,11 @@ export default {
           q: "A plant will soon buy a part instead of making it. Which costs will probably simply go on?",
           options: [
             "The steel that goes into the part",
-            "The share in the rent and the management",
+            "The share in the rent and the director’s salary",
             "The power of the machines that make it",
             "The cutters for this part, which wear out",
           ],
-          answer: "The share in the rent and the management",
+          answer: "The share in the rent and the director’s salary",
           why: "The building and the director do not get cheaper when one part leaves. Their cost is just spread over fewer products, which then look more expensive. So do not count it as a saving. Material, energy and tools you really stop using.",
         },
         {

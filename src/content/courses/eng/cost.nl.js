@@ -1270,11 +1270,11 @@ export default {
           q: "Een fabriek maakt een onderdeel straks niet meer zelf, maar koopt het in. Welke kosten lopen waarschijnlijk gewoon door?",
           options: [
             "Het staal dat in het onderdeel gaat",
-            "Het aandeel in de huur en de directie",
+            "Het aandeel in de huur en het directiesalaris",
             "De stroom van de machines die het maken",
             "De frezen voor dit onderdeel, die verslijten",
           ],
-          answer: "Het aandeel in de huur en de directie",
+          answer: "Het aandeel in de huur en het directiesalaris",
           why: "Het gebouw en de directeur worden niet goedkoper als er één onderdeel weggaat. Hun kosten worden alleen over minder producten verdeeld, die daardoor duurder lijken. Tel ze dus niet als besparing. Materiaal, energie en gereedschap gebruik je echt niet meer.",
         },
         {
