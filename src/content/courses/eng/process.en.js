@@ -292,7 +292,7 @@ export default {
             'The order in which the operators start and stop each piece of equipment',
           ],
           answer: 'The design flow, temperature, pressure and composition of each stream',
-          why: 'The stream table is the design balance of the plant. Tags of valves and instruments are on the P&ID.',
+          why: 'The drawing only shows lines, each with a number. Look up that number in the table and you know what should run through the pipe, how much and how hot. Codes of valves and instruments are on another drawing: the P&ID.',
         },
         {
           q: 'A pipe in a food plant has a side branch that no longer leads anywhere, a dead leg. Why do hygiene engineers dislike it?',
@@ -528,7 +528,7 @@ export default {
             ['Minimum level', 'Below it the pump sucks air'],
             ['Maximum level', 'Leaves room for foam'],
           ],
-          why: 'The swing is the movement of the level, the usable volume the room between two limits: at the bottom for the pump, at the top for foam.',
+          why: 'If the level drops below the minimum, the pump runs dry and breaks. If it rises above the maximum, foam spills over the edge. You can use only the room in between. So the swing has to fit in there.',
         },
         {
           q: 'A buffer tank catches batches and feeds a filler that runs on. You decide how big that tank has to be. Put the steps in order.',
@@ -700,7 +700,7 @@ export default {
             'Seasonal sauces whose recipe changes after a few weeks',
           ],
           answer: 'One milk powder at 30,000 tonnes a year, few recipe changes',
-          why: 'High volume and few changes keep start-up and interface losses small per tonne, which is where continuous pays.',
+          why: 'A continuous line loses product at each start and each change. If you make the same thing all year, that happens rarely and you hardly notice it per tonne. The other three keep changing recipe or are too small to pay for a line of their own.',
         },
       ],
       practice: [
@@ -1805,7 +1805,7 @@ export default {
           why: 'Evaporating water takes a great deal of heat, about 2,260 kJ per kg (the latent heat). With pressing or centrifuging the water stays liquid and you only have to move it. Pressing does not remove it all, so the last water still has to be evaporated.',
         },
         {
-          q: 'A plant wants to cut the heating energy of a continuous pasteuriser. Which measure usually saves the most?',
+          q: 'A dairy heats milk briefly to make it keep longer (pasteurising). The milk flows through all day. Which measure usually saves the most heating energy?',
           options: [
             'Raise the temperature setpoint so the milk heats up faster',
             'Let the hot outgoing product preheat the cold incoming product',
@@ -2204,7 +2204,7 @@ export default {
             'Hot and cold streams often do not occur at the same time',
           ],
           answer: 'Hot and cold streams often do not occur at the same time',
-          why: 'Heat can only pass between streams that flow at the same moment, unless you store it, for example in a hot water tank.',
+          why: 'In the morning a hot batch drains, and only in the afternoon does a cold one need heating. By then the heat is gone. You can store it, for example in a hot water tank, but that costs money and space. In a continuous plant they flow side by side all the time.',
         },
       ],
       practice: [
@@ -2775,7 +2775,7 @@ export default {
             'It allows a larger batch than the working volume of the vessel',
           ],
           answer: 'It takes preparation out of the vessel’s cycle, which gets shorter',
-          why: 'The raw materials are ready before the vessel is free, so charging takes minutes and the vessel spends less time per batch.',
+          why: 'You do not need the vessel for weighing. If you do it while the previous batch is still running, filling can start as soon as the vessel is empty. That way more batches fit in a week. It does not make weighing more accurate, and the vessel gets no bigger.',
         },
         {
           q: 'The schedule of a mixing vessel is just full on paper, but it slips every day. The batches themselves take as long as planned. What is the most likely cause?',

@@ -82,10 +82,10 @@ export default {
           why: '(1,200 − 300) / 1,200 = 75% planned, ten points under the 85% often quoted for good plants.',
         },
         {
-          q: 'Which part suits time-based preventive replacement best?',
+          q: 'A plant wants to replace some parts at fixed times, before they fail. For which part does that work best?',
           options: ['A PLC input card (electronics in the machine’s control cabinet)', 'A V-belt that wears and stretches steadily', 'A frequency inverter (the electronic box that sets a motor’s speed)', 'A light curtain (a row of light beams that stops the machine when someone reaches in)'],
           answer: 'A V-belt that wears and stretches steadily',
-          why: 'Preventive replacement works when a part clearly wears with use. Electronics mostly fail at random, whatever their age.',
+          why: 'A belt stretches and wears a little each day, so you know roughly when it is worn out. Electronics mostly fail out of the blue. A new box can fail tomorrow, so replacing it on time does not help.',
         },
         {
           q: 'When is run-to-failure a sound choice?',
@@ -313,7 +313,7 @@ export default {
           q: 'Which of these methods usually detects a developing defect in a rolling bearing earliest?',
           options: ['Feeling the housing for heat', 'Hearing a new noise', 'Vibration analysis', 'Seeing smoke rise'],
           answer: 'Vibration analysis',
-          why: 'Vibration picks up bearing damage weeks to months before heat or audible noise.',
+          why: 'A small pit in the bearing gives a tap with each turn. A sensor feels that weeks to months before you hear it. Heat comes only when there is much friction, and smoke when it is too late.',
         },
       ],
       parts: [
@@ -545,7 +545,7 @@ export default {
           q: 'A plant is cleaning up its list of preventive jobs. Which job stays on it even if it has found nothing for years?',
           options: ['The statutory crane inspection', 'A wear check from the manual', 'A yearly swap of a cooling fan', 'An inspection added after a breakdown'],
           answer: 'The statutory crane inspection',
-          why: 'The law requires it, so its find rate does not decide whether it stays. A task from a manual or from after a breakdown has to prove its worth in the review.',
+          why: 'The law requires this inspection, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
         },
         {
           q: 'Working out for a machine how it can fail and which task fits (RCM) takes a lot of time. Going through the existing task list is faster. When is the thorough method worth its price?',
@@ -843,11 +843,11 @@ export default {
           why: 'Too much grease is as bad as too little, and grease guns differ. So weigh what one stroke of this gun gives and convert the amount into strokes. Then everyone gives the bearing the same.',
         },
         {
-          q: 'What is a match mark across a nut and bolt for?',
+          q: 'Some nuts and bolts have a thin stripe of paint across them, half on the nut and half on the bolt. What is it for?',
           hint: 'Think of an operator’s daily round: what would they want to check on a bolt without any tools?',
           options: ['It shows the torque the nut was tightened to', 'It marks which bolts belong to which machine', 'It shows which technician fitted the bolt', 'It shows at a glance if the nut has turned'],
           answer: 'It shows at a glance if the nut has turned',
-          why: 'If the two halves of the line no longer meet, the nut has moved, so it may be working loose.',
+          why: 'After tightening, the technician draws the stripe across both in one go. If the two halves no longer meet, the nut has started to turn and may be coming loose. How hard it was tightened you cannot see from it.',
         },
         {
           q: 'Every box on a line’s daily check sheet has said OK for four months, yet technicians keep finding oil leaks there. What is the likely problem?',
@@ -1344,7 +1344,7 @@ export default {
           kind: 'all',
           options: ['How the technician rates the planner', 'What was found on the machine', 'The price of the machine when new', 'What was done to fix it', 'The name of the CMMS supplier'],
           answers: ['What was found on the machine', 'What was done to fix it'],
-          why: 'Feedback records what was found and what was done, so later analysis can find repeat failures and their causes.',
+          why: 'In half a year another technician may be standing at the same machine. They want to know: what was it then, and what helped? If the same failure keeps returning, you see that too only if it was written down.',
         },
       ],
       situation: {
@@ -1792,7 +1792,7 @@ export default {
           q: 'A plant manager asks what makes an hour of a shutdown so expensive. What is the best answer?',
           options: ['The licence fee of the shutdown planning software', 'Lost output plus labour, contractors and parts', 'The extra signage needed during the shutdown', 'The yearly training of the shutdown planner'],
           answer: 'Lost output plus labour, contractors and parts',
-          why: 'Output is lost while the line stands still, and labour, contractors and parts are paid at the same time, so every hour counts.',
+          why: 'You pay twice. The line makes nothing, so no money comes in. At the same time there are more people around than usual, and they cost money by the hour. That is why you prepare a stop for months: each hour less counts on both sides.',
         },
         {
           q: 'Each year a plant stops for a week to open up and check its machines. To save money, that becomes once every two years. Nobody has looked into whether that is possible. What will probably happen?',
@@ -2450,11 +2450,11 @@ export default {
           why: 'The repair itself is often the smallest amount: standstill and urgency cost more. For the finance department it also matters how you book something. You pay for a new machine over years, for a repair at once. And with the price as new you compare plants of different sizes.',
         },
         {
-          q: 'A finance controller asks what the cost of unreliability includes beyond the repair. What do you list? Select all that apply.',
+          q: 'A machine that often breaks down costs more than its repairs. A finance controller asks what else comes on top. What do you list? Select all that apply.',
           kind: 'all',
           options: ['Lost margin when the bottleneck stops', 'The price of new machines', 'Rush parts and overtime', 'The yearly insurance of the plant', 'The yearly licence of the maintenance system'],
           answers: ['Lost margin when the bottleneck stops', 'Rush parts and overtime'],
-          why: 'The cost of unreliability is what failures cost beyond the repair: lost margin on the bottleneck, rush parts, overtime and scrap.',
+          why: 'Ask of each cost: would it have been there without a failure too? The insurance and the licence would, you pay those anyway. Lost sales, rush freight, extra hours and scrap would not. Together they often cost much more than the repair itself.',
         },
       ],
       situation: {

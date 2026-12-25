@@ -264,7 +264,7 @@ export default {
           q: 'Just before a job the crew goes through the questions of the LMRA, a short safety check. The answer to one question is unclear. What do you do?',
           options: ['Start and keep an eye on it', 'Don’t start until it is clear', 'Write it on the card and start', 'Ask a colleague to start first'],
           answer: 'Don’t start until it is clear',
-          why: 'An unclear answer is a reason to stop and sort it out, not to take the risk.',
+          why: 'What you do not know may be the very danger: is that pipe still under pressure, is the power off? Finding out takes a few minutes. Do not let a colleague start first either, because then they run the risk instead of you.',
         },
         {
           q: 'An operator sees that someone could be badly injured at any moment. Article 29 of the Arbowet, the Dutch Working Conditions Act, then gives him a right. Which one?',
@@ -292,7 +292,7 @@ export default {
           kind: 'all',
           options: ['What does this job cost, and who pays for a new work order?', 'What can go wrong here and now?', 'Have the measures from the work order and the permit been taken?', 'Who made the planning?', 'Do I have the right tools and protective equipment?'],
           answers: ['What can go wrong here and now?', 'Have the measures from the work order and the permit been taken?', 'Do I have the right tools and protective equipment?'],
-          why: 'The LMRA is about the situation on the spot: what can go wrong, are the measures taken, and do you have the right tools. Cost and planning do not belong in it.',
+          why: 'The check is about you, this place and this moment. A measure that is on paper may have been forgotten, and the tool in your hand may be the wrong one. Who planned the job and what it costs changes nothing about the danger.',
         },
         {
           q: 'You look at how stopping work goes in a crew, including at the LMRA (the short safety check before a job). What follows from each situation?',
@@ -580,7 +580,7 @@ export default {
           hint: 'A quick fix feels small and short-lived. What does that feeling do to how carefully people treat it?',
           options: ['They often skip the review, then stay', 'They are usually larger than permanent ones', 'The law forbids temporary changes', 'They are checked more strictly than permanent changes'],
           answer: 'They often skip the review, then stay',
-          why: 'Flixborough’s temporary bypass pipe is the classic example. An end date and an owner keep “temporary” honest.',
+          why: '“It is just for a while”, so nobody checks the design. Then it works, and it stays. In Flixborough (1974) such a temporary pipe gave way and 28 people died. So agree a check, an end date and an owner beforehand.',
         },
         {
           q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence. Now comes the pre-startup review. What does it involve?',
@@ -599,7 +599,7 @@ export default {
           q: 'A team leader wants to connect a rented pump for a trial with a temporary hose, “just two weeks”. What do you ask for?',
           options: ['Nothing special: after two weeks the hose is gone again anyway', 'A new label on the rented pump with the name of the rental firm', 'Whether the hose has a CE marking and a data sheet from the supplier', 'A short check beforehand, an end date and an owner for the hose'],
           answer: 'A short check beforehand, an end date and an owner for the hose',
-          why: 'Temporary changes skip the review and often stay. A check beforehand, an end date and an owner keep “temporary” honest.',
+          why: 'A hose can come loose within two weeks too. Can it take the pressure and the liquid? That is the check. Without an end date it will still hang there next year, and without an owner nobody removes it. A CE marking says nothing about this spot.',
         },
       ],
       practice: [
@@ -733,7 +733,7 @@ export default {
         { q: 'You have isolated, locked and tagged the energy sources, and released the stored energy. What is the next step?',
           options: ['Start the work, because the sources are locked', 'Verify zero energy: try a start and read the gauges', 'Give the key of your lock to the team leader', 'Sign the logbook so the next shift knows'],
           answer: 'Verify zero energy: try a start and read the gauges',
-          why: 'You prove it is dead instead of assuming it. A wrong switch or a second source shows up here, even with the locks on. You keep the key of your own lock yourself.',
+          why: 'Perhaps you locked the wrong switch, or there is a second source. You cannot see that from the locks. So try to start, put the controls back to off and measure whether all is at zero. Only then do you begin. You keep the key of your lock yourself.',
         },
         {
           lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Four mechanics are working in a line. The power is off and locked. The key to that lock is in a box, on which people can hang a lock of their own. Who puts a lock on that box?',
@@ -746,7 +746,7 @@ export default {
           q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
           options: ['Cut the lock off at once, since the supervisor is responsible for the machine and the crew', 'A colleague hangs their own lock over the first lock and then starts the work on the machine', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again as soon as somebody has found the spare key to that lock'],
           answer: 'The written procedure: try to reach the technician, check the machine, the supervisor decides',
-          why: 'Only the owner removes a lock. If they are gone, a strict procedure follows: reach them, check the machine is safe and let a supervisor decide.',
+          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide.',
         },
         {
           q: 'A technician locks the main switch of an extruder with their own lock, but leaves the compressed air valve open: “that has nothing to do with the motor”. What is wrong here?',
@@ -905,7 +905,7 @@ export default {
           hint: 'One is skilled, the other instructed. What do you expect of a tradesperson, and what of someone with only instructions?',
           options: ['A VOP has more experience than a VP and may do more', 'A VP can judge the risks; a VOP does defined tasks', 'They are two names for the same role in another standard', 'A VP works on high voltage, a VOP on low'],
           answer: 'A VP can judge the risks; a VOP does defined tasks',
-          why: 'A VOP does a fixed task well; a VP can assess a situation that isn’t standard.',
+          why: 'A VOP has been instructed in a few tasks and sticks to those. If it looks different from what was explained, they stop and ask. A VP has enough training and experience to decide for themselves whether and how it can be done safely.',
         },
         {
           q: 'You are at a substation, a small building where power is switched, to record switching times. During the break the switch room is empty and the door is open. What do you do?',
@@ -1395,10 +1395,10 @@ export default {
           why: 'The machine runs again, but it no longer stops for a hand either. That is not a repair: the cause of the needless stops is still there. Some curtains do have a built-in pause (muting), but that is for a fixed situation and has been tested.',
         },
         {
-          q: 'What does a defeated guard usually tell you?',
+          q: 'Operators have put the guard of their machine out of action. What does that usually tell you?',
           options: ['The operators do not care about safety', 'The guard is too old and must be replaced', 'The guard gets in the way of the work', 'The operators do not know how the guard works'],
           answer: 'The guard gets in the way of the work',
-          why: 'People defeat guards to get the job done. Fix the reason, and keep the guard.',
+          why: 'If someone has to unscrew a cover ten times a day for a jam, one day that cover stays open. Let the machine run again only when the guard is back, and find out what was in the way. Getting angry alone does not solve that.',
         },
         {
           q: 'At every changeover of a machine, operators take a guard off, and somebody wants to warn them all once more. Which question gets you further?',
@@ -2246,7 +2246,7 @@ export default {
             'Months later somebody checks whether the change still works',
           ],
           answers: ['An action gets an owner and a date', 'The people involved hear what has changed', 'Months later somebody checks whether the change still works'],
-          why: 'The loop is closed with an owner and a date, feedback to those involved and a check later. Posters and a person as the cause are the weakest outcomes.',
+          why: 'Without a name and a date an action is left undone. If people hear nothing back, they report less next time. And only after months do you see whether the change has lasted. If you point at one person, the situation that led to the accident simply remains.',
         },
       ],
       situation: {
@@ -2370,7 +2370,7 @@ export default {
           hint: 'Look at the letters: the R in TRIR and the LT in LTIF. Which injuries fall under each?',
           options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
           answer: 'The TRIR also counts injuries without lost time',
-          why: 'The TRIR counts recordable injuries that need more than first aid, with or without lost time. The LTIF only counts injuries that cause lost time.',
+          why: 'A cut that needs stitches counts for the TRIR, even if the person works as usual the next day. For the LTIF it does not count then: for that someone has to stay at home. A plaster is first aid and counts in neither.',
         },
         {
           q: 'At a press someone can be badly crushed. You are looking for a figure that warns you before anything happens. Which figure is best for that?',
@@ -2461,7 +2461,7 @@ export default {
           hint: 'Safety-I looks at what goes wrong. What else happens on an ordinary working day that you could study?',
           options: ['The accidents that had the most serious outcome', 'The differences between the procedures of two departments', 'How normal work goes right under varying conditions', 'The personality traits of employees who are careful'],
           answer: 'How normal work goes right under varying conditions',
-          why: 'Safety-II looks at everyday work and how people adapt to make it succeed, alongside learning from failures.',
+          why: 'Almost every day things go well, even if someone is ill or material comes late. People solve that along the way. If you know how, you can make it easier. You learn from accidents too, but those are rare.',
         },
       ],
       parts: [
@@ -2544,7 +2544,7 @@ export default {
           hint: 'Restorative comes from restoring. What would such a question be aimed at?',
           options: ['Which rule was broken, and by whom?', 'What penalty fits the seriousness of the damage?', 'Which department pays for the damage?', 'Who was hurt, and what do they need?'],
           answer: 'Who was hurt, and what do they need?',
-          why: 'Rules broken and sanctions are retributive questions. Restorative looks at harm, needs and obligations.',
+          why: 'First you look at the people who suffered from it and what has to be put right, and only then at what must change. Questions about blame, rule and penalty belong to the usual, punishing approach. That makes people go quiet.',
         },
         {
           q: 'A manager wants to drop a few barriers, measures that stop an accident. “Safety-II says people adapt anyway.” What is wrong with that?',

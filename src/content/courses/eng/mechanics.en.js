@@ -369,15 +369,15 @@ export default {
           why: 'Bending is about stiffness, and that is about the same for any steel grade. Stronger steel breaks later, but bends just as far. A taller section does help: it puts material far from the middle, where it resists the bending best.',
         },
         {
-          q: 'A beam is made twice as tall, with the same width and material. What happens to its bending stiffness?',
+          q: 'A beam is made twice as tall, with the same width and material. How much stiffer does that make it in bending?',
           options: [
-            'It becomes twice as large',
-            'It becomes four times as large',
-            'It becomes eight times as large',
-            'It stays the same, as the width decides',
+            'It becomes twice as stiff',
+            'It becomes four times as stiff',
+            'It becomes eight times as stiff',
+            'It stays as stiff, as the width decides',
           ],
-          answer: 'It becomes eight times as large',
-          why: 'Bending stiffness rises with height cubed: 2 × 2 × 2 = 8.',
+          answer: 'It becomes eight times as stiff',
+          why: 'Height counts to the third power: 2 × 2 × 2 = 8. You can feel it with a ruler: flat it bends easily, on its edge hardly at all. Making it twice as wide gives only twice the stiffness.',
         },
         {
           q: 'Which statements about E, the modulus of elasticity, are true? Select all that apply.',
@@ -560,16 +560,16 @@ export default {
       said: 'What engineers say: “It’s the same flat bar, but you’ve put it on its weak axis. Turn it on edge or it’ll fold.”',
       recall: [
         {
-          q: 'A cantilever bracket carries a load at its free end. Where is the bending moment largest?',
+          q: 'A bracket is fixed to the wall on one side. A load hangs at the free end. Where is the bending moment, the effect that tries to bend the bracket, largest?',
           hint: 'A moment is force times lever arm. Walk from the load towards the wall and watch what the arm does.',
           options: [
             'Halfway along the bracket',
             'At the free end, where the load hangs',
             'The same along the whole bracket',
-            'At the fixed end, where it is attached',
+            'At the wall, where the bracket is fixed',
           ],
-          answer: 'At the fixed end, where it is attached',
-          why: 'The moment is the force times the distance to the place you look at. That distance is largest at the fixed end, so that is where the moment is largest.',
+          answer: 'At the wall, where the bracket is fixed',
+          why: 'The moment is force times distance to the load. At the load itself that distance is zero, at the wall it is largest. That is why such a bracket usually breaks at the wall, and why you make it strongest there.',
         },
         {
           q: 'A beam bends under a load. You take a beam that is twice as tall, with the same width and the same load. Roughly what happens to the stress in the beam from bending?',
@@ -959,7 +959,7 @@ export default {
           id: 'cert',
           title: 'The material certificate',
           teach: [
-            'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
+            'Each batch of steel should come with a material certificate, often a 3.1 certificate (EN 10204): the measured yield, tensile strength, elongation (stretch at break) and, if required, impact energy of that batch. Ask for it on safety-critical parts.\n\nA common failure: someone quotes a safety factor of 2, but against breaking instead of yield, or on the static weight while the load is dynamic. Experts argue less about the number than about what it is measured against. The sharp question: “Safety factor against what, and on which load?”',
           ],
           why: [
             'Steel from one melt has the same composition and properties, but another melt can differ. The certificate is therefore valid for that one heat. To know what your part can do, you must know the properties of that heat.',
@@ -1003,13 +1003,13 @@ export default {
             'The tensile strength and the yield strength',
           ],
           answer: 'The tensile strength and the yield strength',
-          why: 'The first number of the class gives the tensile strength and the second the yield strength as a share of it. With 8.8 both are lower than with 10.9.',
+          why: 'The first number stands for the tensile strength, the second for how close the yield strength is to it. With 8.8 both are lower. The bolt is the same size and simply fits, so nobody sees the mistake. So look at the numbers on the head.',
         },
         {
           q: 'Which of these materials breaks with the least warning?',
           options: ['Mild steel', 'Aluminium', 'Cast iron', 'Copper'],
           answer: 'Cast iron',
-          why: 'Grey cast iron is brittle: it barely stretches before it breaks.',
+          why: 'Ordinary (grey) cast iron hardly stretches: it is whole, and then suddenly broken. The other three are tough. They visibly bend or stretch first, and that gives you time to take the load off.',
         },
         {
           q: 'What does the yield strength mark?',
@@ -1023,22 +1023,22 @@ export default {
           why: 'Up to the yield strength a part springs back as soon as the load is off. Go beyond it and the part stays bent or longer. It does not break yet: that only happens at a higher stress.',
         },
         {
-          q: 'What is on a 3.1 certificate for a batch of steel? Select all that apply.',
+          q: 'You buy a batch of steel and get a 3.1 certificate with it: a statement from the steel mill with test results. What can you find on it? Select all that apply.',
           kind: 'all',
           options: [
             'The sales price of the delivered batch',
             'The measured yield strength of that batch',
             'The elongation at fracture',
             'The measured tensile strength of that batch',
-            'The impact energy',
+            'The impact energy, if that test was required',
           ],
           answers: [
             'The measured yield strength of that batch',
             'The elongation at fracture',
             'The measured tensile strength of that batch',
-            'The impact energy',
+            'The impact energy, if that test was required',
           ],
-          why: 'A 3.1 certificate gives the measured values of the delivered batch: yield strength, tensile strength, elongation at fracture and impact energy. A sales price does not belong on it.',
+          why: 'The mill reports what it measured on your batch. The tensile test gives three numbers: yield strength, tensile strength and elongation. The impact energy is on it only if the standard or your order asks for that test. So ask for it if the steel has to take blows in the cold. The price is on the invoice.',
         },
         {
           q: 'A bracket of ordinary steel (S235) will soon carry twice the load. A quick estimate says it will then stay bent. A colleague wants to order the stronger S355 at once. What is the best reaction?',
@@ -1209,7 +1209,7 @@ export default {
             'The hardness, converted to MPa',
           ],
           answer: 'The tensile strength: the maximum force divided by the original cross-section',
-          why: 'Rm is the tensile strength: the highest force in the test divided by the original cross-section. The yield strength is called ReH or Rp0.2.',
+          why: 'The m stands for maximum: the highest point of the test. Go beyond it and the bar breaks. Steel gets bent for good earlier, at the yield strength. The report gives that as ReH or Rp0.2.',
         },
         {
           q: 'Which figure in a tensile test report says how much longer the test bar became before it broke?',
@@ -1220,7 +1220,7 @@ export default {
             'Rp0.2, the proof stress',
           ],
           answer: 'A, the elongation at fracture',
-          why: 'A is the elongation at fracture: how much longer the gauge length is after the break, in percent. Rm, ReH and Rp0.2 are stresses, not stretch.',
+          why: 'A is a percentage: at 20%, 100 mm has become 120 mm after the break. The higher it is, the tougher the steel, and the sooner you see that something is wrong. If the letters start with an R, it is a stress in MPa.',
         },
         {
           q: 'A gear is hardened just on the outside, to a depth of 0.5 mm. You saw it through and want to measure how hard that thin rim is. Which hardness test suits that?',
@@ -1490,7 +1490,7 @@ export default {
             'Aluminium, thick section, frost and a blow on the sharp crack',
           ],
           answer: 'Carbon steel, thick section, frost, a blow and a sharp crack',
-          why: 'Brittle fracture needs carbon steel below the transition temperature, a thick section, a fast blow and a sharp notch. Stainless steel and aluminium stay tough in the cold.',
+          why: 'Plain carbon steel can no longer stretch in the cold. In thick material that is harder too, and with a blow there is no time for it. The sharp crack is the start. Take one of them away and the risk already drops. This stainless steel and aluminium stay tough even in frost.',
         },
       ],
       practice: [
@@ -1717,7 +1717,7 @@ export default {
       ],
       practice: [
         {
-          q: 'For a hook block that failed, nobody can find out which heat the steel came from. What is the best improvement of the process?',
+          q: 'A crane hook has broken. The mill once sent a certificate, but nobody can find which batch (heat) the steel of this hook came from. What is the best improvement of the process?',
           options: [
             'Add an extra inspector at the proof load',
             'Proof load the hooks more often',
@@ -1725,7 +1725,7 @@ export default {
             'Let the supplier keep the certificate',
           ],
           answer: 'Put the heat number on the pieces when sawing',
-          why: 'The number was lost at sawing. You fix it where it went wrong: a standard step that carries the number to each piece.',
+          why: 'At sawing, a piece loses the number that was on the bar. If you carry it over to each piece, the hook stays traceable. Proof loading more often makes sense if you are looking for weak hooks, but it does not tell you which other hooks are of the same steel.',
         },
       ],
       situation: {
@@ -1879,7 +1879,7 @@ export default {
             'At higher speeds the shaft gets stronger and counts fewer cycles',
           ],
           answer: 'Each turn takes a point at the edge from tension to compression and back',
-          why: 'On a bending shaft a point at the edge goes from tension to compression and back with every turn. One turn is therefore one load cycle, and at 1,500 rpm that adds up fast.',
+          why: 'The load keeps pulling down while the shaft turns under it. So the same bit of steel is on top one moment and at the bottom the next, and gets pressed and pulled. Each turn counts once. That is over two million a day, even if the load never changes.',
         },
         {
           q: 'Over the course of months a turning shaft has slowly cracked through. What does the fracture usually look like then?',
@@ -2122,7 +2122,7 @@ export default {
             'Oil them against rust till the lab sees them',
           ],
           answer: 'Keep them dry and apart, and photograph them',
-          why: 'Fitting, brushing or oiling destroys the fine marks a lab needs to read the fracture.',
+          why: 'The fracture surface has fine lines that show where and how the break began. Pushing the halves together or brushing rubs them away, and oil covers them. So does rust, so keep the pieces dry. A photo does no harm, and then you have it.',
         },
         {
           lintOk: 'Ripples on a weld bead do show the direction of welding, so this is a real mix-up with chevron marks.', q: 'A steel part broke in one blow in the cold. On the fracture you see a row of V-shaped lines. What do they show?',
@@ -2161,7 +2161,7 @@ export default {
             'Mainly clean the broken shaft nicely and keep it',
           ],
           answer: 'First ask where the crack began and why there, or the next shaft breaks too',
-          why: 'Without knowing where the crack began and why there, the same fault can break the next shaft. A stronger shaft without a cause is a gamble.',
+          why: 'Something made the shaft break: a sharp corner, a scratch, too heavy a load. If you do not know what, you put a new shaft in the same situation. Simply replacing it is defensible if the shaft was years past its life and a break does little harm.',
         },
       ],
       practice: [
@@ -2659,7 +2659,7 @@ export default {
           hint: 'The same shape means the same volume. Think about how heavy the two materials are per litre.',
           options: ['About 3 kg: same shape', 'About 2 kg', 'About 1 kg', 'About 0.3 kg'],
           answer: 'About 1 kg',
-          why: 'Aluminium (2,700 kg/m³) is about a third as dense as steel (7,850 kg/m³).',
+          why: 'The same shape is the same amount of material. A litre of steel weighs almost 8 kg and a litre of aluminium 2.7 kg, so about a third. Of 3 kg, about 1 kg is left.',
         },
       ],
       parts: [
@@ -2750,7 +2750,7 @@ export default {
             'Aluminium contains many air inclusions',
           ],
           answer: 'The density of aluminium is about a third of that of steel',
-          why: 'With the same shape you have the same volume. Aluminium has a density of about 2,700 kg/m³ against 7,850 for steel, so it weighs about a third.',
+          why: 'Density is how much a material weighs per litre: 2.7 kg for aluminium, almost 8 kg for steel. The shape is the same, so there is as much material in it and the wall is as thick. Soft or hard has nothing to do with weight.',
         },
         {
           lintOk: 'Price and availability are real reasons in a material choice, here the wrong way round.', q: 'Why do food plants often specify 316 rather than 304 stainless steel?',
@@ -2796,7 +2796,7 @@ export default {
             'It has no true fatigue limit',
             'Next to a weld it loses part of its strength',
           ],
-          why: 'Aluminium weighs about a third of steel and is about a third as stiff, has no true fatigue limit and loses strength next to welds. It does not rust, but strong caustic attacks it.',
+          why: 'Light is not better by itself: an aluminium frame of the same shape bends three times as far. It can also crack one day under small, repeated loads. It does not rust, but caustic soda, a strong cleaning agent, dissolves it.',
         },
         {
           q: 'A pump on a new machine bed shakes the whole workshop. The bed must absorb that and not be too expensive. What is the best material?',
@@ -2818,9 +2818,9 @@ export default {
             ['Carbon steel', 'Rusts without protection'],
             ['Stainless 304', 'Pitting by chlorides'],
             ['Aluminium', 'Is attacked by caustic soda'],
-            ['PE-UHMW', 'Creep under a constant load'],
+            ['PE-UHMW (a plastic)', 'Creep under a constant load'],
           ],
-          why: 'Carbon steel rusts, 304 stainless pits in chlorides, aluminium dissolves in strong caustic, and plastics like PE-UHMW creep under a constant load.',
+          why: 'So choose your material by the place. Salt water needs a better stainless steel than 304. Where people clean with caustic, aluminium does not belong. A plastic part that always carries the same load slowly sags. And carbon steel has to be painted or galvanised.',
         },
       ],
       situation: {
@@ -3017,7 +3017,7 @@ export default {
             'Quenching causes distortion and sometimes hardening cracks',
             'A quenched part that is not tempered can crack by itself',
           ],
-          why: 'Steel with enough carbon becomes hard by quenching, but also brittle: it can distort, crack, or even break by itself without tempering.',
+          why: 'In hardening you make steel red hot and cool it quickly (quenching). The carbon then makes it hard, but also brittle like glass, and there is much stress in it. That is why tempering follows: heating it mildly, so it becomes tough again.',
         },
         {
           q: 'According to the drawing a shaft must be hardened. Incoming inspection measures 120 HB, about the same as ordinary structural steel. What do you do?',
@@ -3033,7 +3033,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of quench and temper in the right order.',
+          q: 'Quenching and tempering makes steel hard first and then tough again. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Heat the steel to roughly 800 to 900 °C',

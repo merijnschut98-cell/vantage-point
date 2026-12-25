@@ -378,7 +378,7 @@ export default {
             "What the rule is for and who owns it",
             "Whether the rule may read or also write"
           ],
-          "why": "A good request states source, destination, port, read or write, purpose and owner. That lets the network team judge the risk and remove the rule later. The make of the firewall and who builds the interface do not help with that."
+          "why": "The network team has to know which traffic may pass: from where, to where, through which port, and whether it may also change anything. The purpose and the owner are for later: if the connection goes away, someone knows whether the rule can go too. The brand of the firewall changes none of that."
         }
       ],
       "practice": [
@@ -607,7 +607,7 @@ export default {
             "A PLC that controls a machine",
             "An operator screen (HMI) at a machine"
           ],
-          "why": "A PLC and an operator screen control and operate a physical process: that is OT. The ERP, the laptops and the email are office IT."
+          "why": "Ask yourself: does something in the plant move when this system gives a command? With a PLC and the operating screen of a machine it does, so that is OT. The ERP, the laptops and email process data. If email fails that is a nuisance, but no machine will move differently because of it."
         }
       ],
       "practice": [
@@ -824,7 +824,7 @@ export default {
             "Replace the old machines first with new ones with better security"
           ],
           "answer": "Measure and map the existing traffic for a few weeks",
-          "why": "If you don’t know what traffic there is, you close interfaces nobody knew about. Measure first, then write rules."
+          "why": "Between all those devices run connections that nobody ever wrote down. If you simply put walls between them, something stops and you do not know why. So first measure for a few weeks who talks to whom. After that you know which connections have to stay open."
         },
         {
           "q": "You make a list of all devices in the plant network, an asset inventory. When a new security hole is reported, you want to see at once which devices are affected and whom to call. Which details do you put in it? Select all that apply.",
@@ -1055,7 +1055,7 @@ export default {
             "On-prem servers are more reliable than cloud servers"
           ],
           "answer": "The line must keep going if the internet drops",
-          "why": "An internet outage must not stop production. Reporting can wait."
+          "why": "If the system is in the cloud, every command goes over the internet. One failure at the provider and the line stops. A server in your own building simply keeps working. For reports the cloud is handy: if a report comes an hour later, the line does not notice."
         },
         {
           "q": "Which statements about how long a server and its software last are true? Select all that apply.",
@@ -1072,7 +1072,7 @@ export default {
             "A server for operating machines (SCADA) often stays longer, because the supplier does not yet support the new version",
             "Software has an end date for support of its own, apart from the hardware"
           ],
-          "why": "Hardware often goes after about five years because of the warranty and scarce parts. Software has an end date of its own, and a SCADA server waits for the supplier. So the operating system does not run in step with the hardware."
+          "why": "A server and its software age at their own moments. The computer often goes when the warranty stops, because parts are harder to get after that. Software ends on the date its maker chooses, even if the computer is still fine. And a SCADA server often waits for the supplier."
         }
       ],
       "practice": [
@@ -1149,7 +1149,7 @@ export default {
             "The provider that supplies the service"
           ],
           "answer": "The provider that supplies the service",
-          "why": "With SaaS the provider runs the whole software. You use it and manage your own data and users."
+          "why": "With SaaS (software as a service) the program runs on the provider’s computers. So only the provider can get at it to update it, just as with your webmail. Your own IT department still has work: deciding who may log in and making sure your data are right."
         }
       ],
       "parts": [
@@ -1283,7 +1283,7 @@ export default {
             "You have to keep patching the servers’ operating system yourself"
           ],
           "answer": "You follow the provider’s update rhythm, even when it suits you badly",
-          "why": "The provider decides when a new version comes. Ask about the rhythm and about a test environment."
+          "why": "Everyone runs the same version, so you usually cannot postpone an update. If it falls in your busiest week, a screen suddenly looks different or a connection stops working. So ask beforehand how often updates come and whether you can try them in a test environment first."
         },
         {
           "q": "Which statements about software as a service (SaaS) are true? Select all that apply.",
@@ -1299,7 +1299,7 @@ export default {
             "You use the software through the browser",
             "The provider takes care of the servers and the updates"
           ],
-          "why": "With SaaS you use the complete software in the browser and the provider does servers and updates. You install nothing and manage no operating system."
+          "why": "Compare it with webmail: you open the browser and log in. The computers, the operating system and the updates are the provider’s work. You do not buy the software either, you pay for using it. Installing and maintaining it yourself belongs to software that runs in your own building (on-premises)."
         }
       ],
       "practice": [
@@ -1612,7 +1612,7 @@ export default {
             "The system is available on 99.9% of the days of the year"
           ],
           "answer": "A small part of the time the system is allowed to be down",
-          "why": "Availability is the share of time a system works. 99.9% therefore leaves a small share in which the system may be down."
+          "why": "The promise is about hours, not about days or the number of failures. 0.1% of a year is almost 9 hours. So the system may be down that long without the provider breaking its promise, in one go or spread out. So also ask what happens if it falls right in your shift."
         }
       ],
       "parts": [
@@ -1755,7 +1755,7 @@ export default {
             "Counts on a form that is entered later",
             "Practising the procedure with the people who use it"
           ],
-          "why": "A fallback procedure is an alternative agreed in advance, such as orders on paper, labels from a local printer or counts on a form, that people know and practise. Waiting is not an alternative."
+          "why": "If the system fails, the line has to go on with what is left: paper, a printer that does not depend on the network, and a form. Practising is part of it, because during a failure there is no time to find out how it works. Waiting until IT is done simply means downtime."
         }
       ],
       "practice": [
@@ -2192,7 +2192,7 @@ export default {
             "Being able to read a query shows what a report really counts",
             "SQL has small dialect differences between database systems"
           ],
-          "why": "SQL has been a standard since 1986, with small dialect differences, and a query is a question to the database. You do not need to write SQL to talk with IT, but reading helps you see what a report counts."
+          "why": "With a query you ask the database a question, for example: how many stops did line 2 have? If you can read that question, you see whether short stops were counted. You do not have to write it yourself. The language has been agreed since 1986, but every database system has a few words of its own."
         }
       ],
       "practice": [
@@ -2642,7 +2642,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "In a database NULL means that a field has not been filled in. What does each of these do, or what holds for it?",
+          "q": "A table of machine stops has the columns reason and minutes. If a field has not been filled in, it says NULL. COUNT counts, AVG gives an average. Match each item with what holds for it.",
           "kind": "match",
           "pairs": [
             [
@@ -2662,7 +2662,7 @@ export default {
               "Is filled in with the number 0, so not NULL"
             ]
           ],
-          "why": "COUNT(reason) and AVG ignore NULL, COUNT(*) counts every row and a stop of 0 minutes is not NULL."
+          "why": "Say three stops have 10 minutes, 20 minutes and NULL. COUNT(*) counts three rows. AVG(minutes) only looks at the two that are filled in and gives 15. Had it said 0 instead of NULL, that stop would have counted and the result would be 10. So an empty field changes your average without anyone noticing."
         }
       ],
       "situation": {
@@ -2871,7 +2871,7 @@ export default {
             "With a web application an update on the server reaches the users at once",
             "With a thick client you install a program on the PC"
           ],
-          "why": "You open a web application in the browser and an update on the server reaches the users at once. A thick client is a program you install on the PC. Without a connection to the server a web application does not work."
+          "why": "With a web application the program is on the server and your browser is only the window onto it. So one update on the server is enough, but if the connection drops you see nothing any more. A thick client sits on each PC itself: you have to install and update it on every one."
         },
         {
           "q": "Operators complain that the system is slow all day. What do you ask IT first?",
@@ -2882,7 +2882,7 @@ export default {
             "Whether the operators can change their password and log in again"
           ],
           "answer": "Whether it is slow in the screen, on the application server or in the database",
-          "why": "“Slow” does not say in which layer the problem sits. First measure where the time goes: in the screen, on the application server or in the database."
+          "why": "A click goes from the screen to the application server, then to the database and back again. The delay can sit in any of those three. If you buy a faster PC while the database is the problem, it stays just as slow. IT can measure where the time goes; then you know what to improve."
         }
       ],
       "practice": [

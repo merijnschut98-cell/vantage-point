@@ -962,7 +962,7 @@ export default {
           q: 'Zet de stappen om de besparing van een toerenregeling te onderbouwen in de goede volgorde.',
           kind: 'order',
           items: ['Leg vast hoeveel uur per jaar de pomp op welk debiet draait', 'Bepaal bij elk debiet het vermogen met afsluiter en met toerenregeling', 'Reken het verschil om naar kWh en euro’s per jaar', 'Controleer na de installatie toerental en klepstand over een normale week'],
-          why: 'Zonder belastingprofiel is er geen besparing te rekenen, en zonder controle achteraf blijft de afsluiter soms gewoon smoren.',
+          why: 'Een pomp die het hele jaar voluit moet draaien, levert met een regelaar niets op. Daarom begin je met de uren per debiet. Dan vergelijk je per debiet wat hij nu gebruikt en straks, en pas dan heb je kWh en euro’s. Na de inbouw kijk je of de oude afsluiter nu open staat; anders knijpt die nog steeds.',
         },
       ],
       situation: {
@@ -1415,7 +1415,7 @@ export default {
           q: 'Welk van deze materialen geleidt warmte het slechtst?',
           options: ['Koolstofstaal', 'Rvs', 'Water', 'Minerale wol'],
           answer: 'Minerale wol',
-          why: 'Minerale wol, zo’n 0,04 W per m per °C, houdt stilstaande lucht vast; water is 0,6, rvs zo’n 16, koolstofstaal zo’n 50.',
+          why: 'Minerale wol zit vol kleine holtes met stilstaande lucht, en die geeft warmte heel slecht door: zo’n 0,04 W per m per °C. Water zit op 0,6, rvs op zo’n 16 en koolstofstaal op zo’n 50. Daarom pak je een hete leiding met wol in, en brandt een kale stalen leiding je hand.',
         },
         {
           q: 'Door buizen stroomt een dikke, trage saus. Heet water om de buizen warmt haar op, maar dat gaat te langzaam. Waar kun je de warmte het best sneller laten doorstromen?',
@@ -1437,9 +1437,9 @@ export default {
         {
           q: 'Welke uitspraken over isolatie kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
-          answers: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
-          why: 'Isolatie werkt doordat ze stilstaande lucht vasthoudt in vezels of schuim, en ze beschermt mensen ook tegen brandwonden. De andere drie zijn de dingen die je op een rondgang tegenkomt.',
+          options: ['Het Amerikaanse energieministerie adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
+          answers: ['Het Amerikaanse energieministerie adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
+          why: 'Isolatie werkt als een dikke trui: ze houdt lucht vast die niet kan bewegen. Wordt ze nat, dan zit er water in plaats van lucht en werkt ze niet meer; het metaal eronder gaat roesten. Ze beschermt ook je handen. En afsluiters blijven vaak kaal, omdat niemand ze na een reparatie weer inpakt.',
         },
       ],
       practice: [
@@ -1589,7 +1589,7 @@ export default {
           kind: 'all',
           options: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een platenwisselaar heeft een bundel buizen in een grote mantel', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes', 'Een pijpenbundelwisselaar is compact en makkelijk te reinigen'],
           answers: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes'],
-          why: 'De platenwisselaar is een pakket dunne platen met pakkingen: compact, maar beperkt in druk. De pijpenbundelwisselaar met zijn buizen in een mantel is robuuster en hoort bij chemie en raffinaderijen.',
+          why: 'Een platenwisselaar is een pakket dunne platen dat je uit elkaar kunt halen: klein en goed schoon te maken. Maar de pakkingen ertussen kunnen niet tegen hoge druk, en deeltjes blijven in de smalle spleten steken. Een pijpenbundel, buizen in een grote mantel, is groter en sterker en kan daar juist wel tegen.',
         },
         {
           q: 'Een warmtewisselaar warmt product op. Dat lukt niet meer tot de gewenste temperatuur. Wat wil je als eerste weten?',
@@ -2126,7 +2126,7 @@ export default {
           hint: 'De lucht in de toren neemt maar weinig warmte op door zelf warmer te worden. Wat kan hij nog meer opnemen?',
           options: ['Door een klein deel van het water in de lucht te laten verdampen', 'Door het water door vinnenbuizen te laten stromen waar lucht overheen blaast', 'Door een koelmachine in de toren die met elektriciteit koude maakt', 'Door koude buitenlucht die het water afkoelt zonder dat er water verdampt'],
           answer: 'Door een klein deel van het water in de lucht te laten verdampen',
-          why: 'Water verdampen kost veel warmte, dus een klein deel dat verdampt koelt de rest.',
+          why: 'Het is hetzelfde als met zweet: als water verdampt, neemt het warmte mee. In de toren valt het warme water door een luchtstroom. Een klein deel verdampt, en de rest wordt daar koeler van. Daarom moet je steeds wat water bijvullen, en kan zo’n toren kouder water maken dan een droge koeler.',
         },
       ],
       parts: [
@@ -2211,7 +2211,7 @@ export default {
           q: 'Een koeltoren koelt zijn circulatiewater 12 °C af in plaats van 6 °C, bij hetzelfde debiet. Wat gebeurt er met de verdamping?',
           options: ['Ze blijft gelijk: ze volgt het debiet, niet de afkoeling', 'Ze verdubbelt: dubbele afkoeling, dubbele verdamping', 'Ze halveert: een groter bereik heeft minder water nodig', 'Ze stijgt een beetje: de meeste warmte gaat met de lucht mee'],
           answer: 'Ze verdubbelt: dubbele afkoeling, dubbele verdamping',
-          why: 'Een kg verdampen kost ongeveer 2.400 kJ, en een toren verliest ruwweg 1% van zijn water per 6 °C afkoeling. Een dubbel bereik voert dubbel zoveel warmte af, dus verdampt er dubbel zoveel water.',
+          why: 'Twee keer zoveel graden kouder betekent twee keer zoveel warmte weghalen. In een koeltoren doet verdamping het meeste van dat werk, dus verdampt er ook twee keer zoveel. Als vuistregel verdwijnt er ongeveer 1% van het water per 6 °C, dus hier zo’n 2%. Dat moet je steeds bijvullen.',
         },
         {
           q: 'Een koeltoren loost water (spui), anders wordt het te zout. De indikkingsfactor zegt hoeveel keer zo zout het torenwater is als vers water. Spui = verdamping gedeeld door (factor − 1). De factor gaat van 2 naar 4. Wat gebeurt er met de spui?',
@@ -2229,7 +2229,7 @@ export default {
           q: 'Een proces heeft koelwater van zo’n 30 °C nodig maar wordt gekoeld met ijswater van 6 °C. Waar zit de verspilling?',
           options: ['Nergens: kouder is voor het proces de veiligste keus', 'De pompenergie voor het extra debiet aan ijswater', 'Koelmachinestroom voor koude die een toren goedkoper levert', 'De isolatie die de ijswaterleidingen nodig hebben'],
           answer: 'Koelmachinestroom voor koude die een toren goedkoper levert',
-          why: 'Een koelmachine maakt koude met elektriciteit; torenwater van 30 °C kost alleen ventilator- en pompenergie.',
+          why: 'Een koelmachine werkt als een koelkast: hoe kouder, hoe meer stroom. Water van 30 °C kan een koeltoren ook leveren, en die gebruikt alleen stroom voor een ventilator en een pomp. Je betaalt dus voor kou die het proces niet nodig heeft. Vraag bij elke gebruiker van ijswater welke temperatuur echt nodig is.',
         },
         {
           q: 'Koppel elke koelmethode aan wat hij doet.',
@@ -2289,7 +2289,7 @@ export default {
           q: 'Waar verliest een gewone gasgestookte stoomketel de meeste warmte?',
           options: ['Met het hete rookgas de schoorsteen uit', 'Via de buitenmantel en de deuren van de ketel', 'In de waterbehandeling voor het voedingswater', 'Via de spui, het aflaten van ingedikt ketelwater'],
           answer: 'Met het hete rookgas de schoorsteen uit',
-          why: 'Het rookgasverlies, warmte die met de uitlaatgassen weggaat, is meestal het grootste ketelverlies; mantel- en spuiverliezen zijn kleiner.',
+          why: 'Een ketel lijkt op een grote fluitketel op het gas: de vlam verwarmt het water, maar de hete lucht gaat ernaast omhoog. Hoe heter de rook, hoe meer gas je voor niets verbrandt. De mantel is geïsoleerd, en met de spui gaat maar weinig water weg. Kijk dus eerst naar de rookgastemperatuur.',
         },
       ],
       parts: [
@@ -2376,7 +2376,7 @@ export default {
           q: 'Welke drie getallen bepalen de gaskosten van een ton stoom uit een gasgestookte ketel?',
           options: ['Stoomdruk, leidinglengte en het aantal condenspotten', 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs', 'Waterprijs, de gebruikte chemicaliën en lozingskosten', 'Ketelgrootte, bedrijfsuren en het aantal ketels'],
           answer: 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs',
-          why: 'De kosten volgen uit de warmte die het water moet opnemen (warmte in de stoom min warmte in het voedingswater), het ketelrendement en de brandstofprijs: zo’n 2.445 MJ per ton, ofwel 2.780 MJ gas bij 88%.',
+          why: 'Volg de euro. Eerst: hoeveel warmte moet er in elke kilo water? Dan: hoeveel gaat er in de ketel verloren, want daarvoor moet je extra gas verbranden. Dat is het rendement. En dan: wat kost dat gas? Condenspotten en draaiuren bepalen hoeveel stoom je nodig hebt, niet wat een ton kost.',
         },
         {
           q: 'Een fabriek heeft 400 condenspotten die al vier jaar niemand heeft getest. Wat verwacht je ongeveer aan defecte potten?',

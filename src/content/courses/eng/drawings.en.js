@@ -142,7 +142,7 @@ export default {
             ['Isometric view', 'A 3D-looking picture, for orientation only'],
             ['Scale 2:1', 'The part is drawn at double size'],
           ],
-          why: 'A section looks into the part, a detail enlarges, an isometric picture is for orientation only and 2:1 is double size.',
+          why: 'You use a detail when something is too small to read on the normal drawing. In a scale the drawing comes first: 2:1 is twice as big as real, 1:2 is half as big. Never measure in the 3D picture, because it distorts.',
         },
         {
           q: 'Bottom right on a drawing there is a box with details about the part: the title block. Which details do you find in it? Select all that apply.',
@@ -374,7 +374,7 @@ export default {
             'It depends on the material of the part',
           ],
           answer: 'The coarse pitch for M10: 1.5 mm',
-          why: 'A metric thread without a pitch is the coarse series; a fine thread is written out, such as M10×1.25.',
+          why: 'With metric thread, coarse is the normal choice, so nobody writes it down. If the designer wants something else, the pitch comes after the size: M10×1.25 is fine thread. A bolt with fine thread does not fit in a hole with coarse thread.',
         },
       ],
       parts: [
@@ -511,7 +511,7 @@ export default {
             'A thinner hole is needed because fine thread is smaller than coarse thread',
           ],
           answer: 'The thread is cut into the wall, so the hole must be thinner than the thread',
-          why: 'A tap cuts the thread into the material around the hole. The drill therefore makes a core hole smaller than the nominal diameter, so material is left for the thread flanks.',
+          why: 'A tap is a tool that cuts the thread into the wall of the hole. Material has to be left for that. If you drill the hole at 8 mm straight away, nothing is left to cut thread into and the bolt drops through.',
         },
       ],
       practice: [
@@ -565,14 +565,14 @@ export default {
       title: 'Drawing control: changes, effectivity and the 3D model',
       pre: [
         {
-          q: 'An engineering change makes a hole slightly bigger; the new part still fits wherever the old one went. What does it usually get?',
+          q: 'A hole in a part is made slightly bigger. The new part still fits wherever the old one went. How do you usually record that change?',
           options: [
-            'A brand-new part number in the ERP system',
-            'Nothing: small changes need no record',
-            'A new revision on the same part number',
-            'A new serial number for the changed parts',
+            'With a brand-new part number in the ERP system',
+            'You don’t: a small change needs no record',
+            'With a new revision on the same part number',
+            'With a new serial number for the changed parts',
           ],
-          answer: 'A new revision on the same part number',
+          answer: 'With a new revision on the same part number',
           why: 'If the new part fits everywhere the old one did, it does not matter which of the two someone takes from the bin. One number is enough then. If it no longer fits everywhere, it gets a new number, so nobody mixes them up.',
         },
       ],
@@ -1090,14 +1090,14 @@ export default {
       title: 'The GD&T symbols in depth: form, runout and profile',
       pre: [
         {
-          q: 'A face carries a flatness tolerance of 0.05 mm. How much may the face be out of flat in total?',
+          q: 'A drawing gives a surface a flatness tolerance of 0.05 mm. How much height difference may there be at most between the lowest and the highest point?',
           options: [
-            '0.10 mm in total, because it is ±0.05',
-            '0.025 mm on both sides of the face',
+            '0.10 mm, because a point may go 0.05 up or 0.05 down',
+            '0.025 mm, because the height is split over two sides',
             'As much as the size tolerance allows',
-            '0.05 mm in total: the band width',
+            '0.05 mm, because that number is the full room',
           ],
-          answer: '0.05 mm in total: the band width',
+          answer: '0.05 mm, because that number is the full room',
           why: 'Picture two flat glass plates, 0.05 mm apart. The whole surface has to fit between them. So that number is the full room, from the lowest to the highest spot, and not a deviation to two sides.',
         },
       ],
@@ -1204,7 +1204,7 @@ export default {
           why: 'The number is the full width of the band, and by default it is split evenly around the ideal form. If you read 0.6 as “on each side”, you accept parts that deviate twice as far as allowed.',
         },
         {
-          q: 'The centre of a hole may lie 0.1 mm from the ideal spot, in whatever direction. How do you put that on the drawing?',
+          q: 'A hole should sit at one ideal spot. Its centre may lie 0.1 mm off, to any side. Together that is a round area 0.2 mm wide. How do you put that on the drawing?',
           options: [
             'As a demand on position, with Ø before the 0.2',
             'As a demand on flatness, with ± before the 0.2',
@@ -1630,7 +1630,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each valve to what it does.',
+          q: 'The piping diagram of a plant shows four kinds of valve. What does each do?',
           kind: 'match',
           pairs: [
             ['Control valve', 'Is opened and closed by a controller'],
@@ -1865,7 +1865,7 @@ export default {
       title: 'Reading an electrical schematic',
       pre: [
         {
-          q: 'On a circuit diagram, in what state are the contacts of a relay drawn?',
+          q: 'A relay is a switch that flips when current runs through its coil. In which state are its contacts drawn on a circuit diagram?',
           hint: 'A drawing has to pick one fixed state. Which state can everyone picture without explanation?',
           options: [
             'At rest: coil off, nothing pressed',
@@ -1874,7 +1874,7 @@ export default {
             'Energised: coil on, so you see the action',
           ],
           answer: 'At rest: coil off, nothing pressed',
-          why: 'Circuit diagrams show contacts de-energised and not actuated, so you can reason from rest to running.',
+          why: 'Everyone draws the same state: no current, and nobody pressing anything. From there you follow what happens when someone presses start. So a contact drawn open can be closed in the running machine.',
         },
       ],
       parts: [
@@ -2009,7 +2009,7 @@ export default {
           why: 'The wiring diagram names each terminal with the wire on it. The circuit diagram shows how the circuit works, the cabinet layout where each device sits and the parts list what to order.',
         },
         {
-          q: 'A schematic shows that terminal X1:12 must carry voltage. Who measures that in the cabinet?',
+          q: 'According to a schematic, there must be voltage on a terminal in the control cabinet. You want to know whether that is so. Who may measure it?',
           options: [
             'Any engineer who can read the schematic',
             'The machine operator, because they know the cabinet best',

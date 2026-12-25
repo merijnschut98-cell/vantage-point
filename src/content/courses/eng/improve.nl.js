@@ -133,7 +133,7 @@ export default {
           why: "Noem je iets een oplossing, dan kijkt er niemand meer naar. Toyota zegt “tegenmaatregel”: iets wat je probeert tegen de oorzaak. Pas als het probleem wegblijft, weet je dat het klopt. Tot die tijd kun je het bijstellen.",
         },
         {
-          q: "Een 5 keer waarom eindigt bij “de operator vergat het”. Welke vervolgvragen maken er iets van waar je mee aan de slag kunt? Kies alle juiste antwoorden.",
+          q: "Een team vraagt steeds “waarom?” en eindigt bij: “De operator vergat het.” Met welke vervolgvragen vind je iets wat je kunt veranderen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Welke operator was het, zodat we die persoon kunnen aanspreken?",
@@ -143,7 +143,7 @@ export default {
             "Kunnen we de keten hier stoppen, want mensen maken nu eenmaal fouten?",
           ],
           answers: ["Waarom liet het proces hen het vergeten?", "Waarom ving niets de misser op?"],
-          why: "Vragen wat het proces toeliet en waarom niets de misser ving, leidt tot omstandigheden die je kunt veranderen; een naam of een herinnering niet.",
+          why: "Iedereen vergeet weleens iets, morgen ook. Maar je kunt wel zorgen dat het opvalt, of dat vergeten niet kan: een mal, een lampje, een vaste volgorde. Een naam of “let beter op” verandert niets aan het werk zelf.",
         },
         {
           q: "Een machine valt vaak stil. Een team zoekt de oorzaak door steeds “waarom?” te vragen. Zet de stappen op volgorde.",
@@ -514,11 +514,11 @@ export default {
           options: [
             "Omdat auditors een volledige tijdlijn van gebeurtenissen willen zien",
             "Omdat recente veranderingen het goedkoopst terug te draaien zijn",
-            "Omdat een probleem dat op een datum begint meestal een trigger heeft",
+            "Omdat een probleem dat op een datum begint meestal een aanleiding heeft",
             "Omdat operators veranderingen van die datum beter onthouden dan oude",
           ],
-          answer: "Omdat een probleem dat op een datum begint meestal een trigger heeft",
-          why: "Gereedschap, programma’s, leveranciers, mensen en onderhoudsklussen zijn de gebruikelijke triggers. Thuis net zo: “niemand is eraan geweest” betekent meestal dat iemand eraan is geweest. Vraag wat er veranderde, niet wie het deed.",
+          answer: "Omdat een probleem dat op een datum begint meestal een aanleiding heeft",
+          why: "Denk aan ander gereedschap, een nieuw programma, een andere leverancier of een onderhoudsklus. Thuis net zo: “niemand is eraan geweest” betekent meestal dat iemand eraan is geweest. Vraag wat er veranderde, niet wie het deed.",
         },
         {
           q: "Een tegelpers heeft een defect. Je beschrijft het in vier regels: wat, waar, wanneer en hoeveel, elk met wat wel en wat niet zo is. Op welke regel hoort elke notitie?",
@@ -597,7 +597,7 @@ export default {
             "Dat het defect naar een andere productfamilie is verhuisd",
           ],
           answer: "Bijna niks; 3 weken is korter dan de normale tussenpoos",
-          why: "Bij een defect dat eens per maand optreedt, zie je ook zonder fix vaak 3 rustige weken.",
+          why: "Komt iets eens per maand voor, dan zijn drie rustige weken heel gewoon, ook zonder verandering. Wacht een paar keer de normale tussentijd af, of probeer of je het defect kunt laten terugkomen door de oude situatie te herstellen.",
         },
       ],
       parts: [
@@ -897,7 +897,7 @@ export default {
             "“Wie stond er vannacht op deze machine?”",
           ],
           answer: "“Kun je me laten zien waar je het voor het eerst ziet?”",
-          why: "Een open vraag over het proces nodigt mensen uit te laten zien wat ze weten; de andere klinken als schuld.",
+          why: "Iemand die iets laat zien, vertelt er vanzelf bij wat hij weet. Op “waarom niet eerder?” en “wie stond er?” gaat hij zich verdedigen. En op “is het vaker voorgekomen?” krijg je ja of nee.",
         },
         {
           q: "Je wilt weten waar in het werk tijd verloren gaat. Je blijft op één plek staan en bekijkt dezelfde handeling twintig keer. Wat levert dat op?",
@@ -1103,7 +1103,7 @@ export default {
             "Zo verdeel je het werk gelijk over de verbeterteams",
           ],
           answer: "Elk klein probleem heeft weinig oorzaken die je kunt testen",
-          why: "Een concreet probleem op één plek heeft weinig oorzaken; een fabrieksbreed probleem mengt er tientallen.",
+          why: "Vraag je “waarom hebben we uitval?”, dan krijg je tientallen antwoorden. Vraag je “waarom zit er sinds maandag een kras op delen van machine 3?”, dan blijven er een paar over. Die kun je deze week nog nagaan.",
         },
         {
           q: "Je weet alleen hoeveel afval de hele fabriek heeft en wilt uitkomen bij de plek waar je moet gaan kijken. Zet de stappen in de goede volgorde.",
@@ -1309,7 +1309,7 @@ export default {
             "Nagaan dat er niets anders veranderde, zoals productmix, charge of dienstpatroon",
             "Nagaan hoe goed het meetmiddel is",
           ],
-          why: "Je vergelijkt met de normale variatie, sluit andere veranderingen uit en vertrouwt de meting. De goedkeuring van een manager of de beste dag bewijst niets.",
+          why: "Een goede dag kan toeval zijn: cijfers schommelen altijd. Of er veranderde tegelijk iets anders, zoals het materiaal. Of de meter klopt niet. Pas als die drie afvallen, komt het waarschijnlijk door jouw verandering. Een handtekening van de baas maakt het niet waar.",
         },
         {
           q: "Een team wil weten of een verandering de uitval echt heeft verlaagd. Wat betekent elke term die het daarbij gebruikt?",
@@ -2792,7 +2792,7 @@ export default {
             "De sessie eindigt vroeg met het juiste antwoord",
           ],
           answer: "De anderen komen niet meer met alternatieven",
-          why: "Een vroeg antwoord van iemand met gezag verankert de groep; stillere mensen met nuttige feiten zeggen niks meer.",
+          why: "Als de belangrijkste persoon het al zegt, durven of willen anderen er niet meer tegenin. De operator die iets vreemds zag, houdt dat dan voor zich. Laat daarom eerst iedereen zijn idee opschrijven, en de senior als laatste praten.",
         },
       ],
       parts: [
@@ -2937,7 +2937,7 @@ export default {
             "De echte foute delen op tafel",
             "De operator, insteller, onderhoud, kwaliteit en procesengineer uitgenodigd",
           ],
-          why: "Voorbereiding is een probleemstelling met cijfers, data uitgesplitst per machine en in de tijd, de echte foute delen en de mensen die het probleem aanraken. Een kant-en-klare lijst met oorzaken zou de sessie op meningen laten beginnen, en de sessie blijft bij voorkeur rond de 60 tot 90 minuten.",
+          why: "Met cijfers en een fout deel op tafel praat je over wat er is, niet over wat iemand denkt. De mensen die ermee werken, weten dingen die in geen rapport staan. Begin je met de lijst van de baas, dan zoekt niemand verder. En na 60 tot 90 minuten is de aandacht op.",
         },
         {
           q: "Je leidt een gesprek over waarom delen breken. Je hebt vier vragen achter de hand. Wat bereik je met elke vraag?",

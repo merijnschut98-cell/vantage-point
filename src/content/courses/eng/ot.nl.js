@@ -133,7 +133,7 @@ export default {
             "De operators wachten tot het ERP terug is, want zonder order starten ze niet"
           ],
           "answer": "De lijn draait door; boekingen worden later ingehaald",
-          "why": "Hoe hoger het niveau, hoe minder direct de invloed op de machine. Valt een PLC uit, dan staat de machine wel stil."
+          "why": "De machine wordt bestuurd door de PLC ernaast, en die heeft het ERP daar niet voor nodig. De orders voor deze dienst staan meestal al in het MES. Wat er in dat uur gemaakt is, boek je later. Duurt de storing veel langer, dan raken de orders op. Valt een PLC uit, dan staat de machine wel meteen stil."
         },
         {
           "q": "De norm ISA-95 deelt fabriekssystemen in van niveau 0 tot 4. Niveau 1 en 2 zijn het meten, sturen en bewaken van de machines zelf. Welke horen daarbij? Kies alle juiste antwoorden.",
@@ -171,7 +171,7 @@ export default {
               "Seconden en fracties van seconden"
             ]
           ],
-          "why": "Hoe hoger het niveau, hoe trager de beslissingen: maanden tot dagen op niveau 4, dagen tot seconden op niveau 3, en seconden of sneller op niveau 1 en 2."
+          "why": "Denk aan de vraag die elk niveau beantwoordt. Het ERP: wat leveren we volgende maand? Het MES: wat maakt deze lijn vandaag, en waarom staat hij nu stil? De PLC: moet deze klep nu dicht? Hoe dichter bij de machine, hoe minder tijd er is om te beslissen."
         }
       ],
       "situation": {
@@ -584,7 +584,7 @@ export default {
               "Een continu proces, zoals een kolom"
             ]
           ],
-          "why": "ISA-95 noemt een productielijn voor losse stuks, een procescel voor batches en een productie-eenheid voor continue processen."
+          "why": "Kijk naar het product. Kun je het tellen, zoals deksels, dan heet de plek een productielijn. Maak je steeds een afgepaste hoeveelheid in een ketel, dan is het een procescel. Stroomt het dag en nacht door, zonder begin of eind, dan is het een productie-eenheid. Met vaste namen kun je fabrieken beter vergelijken."
         }
       ],
       "situation": {
@@ -856,7 +856,7 @@ export default {
             "In de historian, als meetwaarde met tijdstempel"
           ],
           "answer": "In het ERP, als stamdata bij het product",
-          "why": "Stuklijsten en routings zijn stamdata en worden meestal in het ERP beheerd. Het MES krijgt een kopie mee met de order."
+          "why": "De stuklijst hoort bij het product en verandert niet per order. Zulke vaste gegevens heten stamdata, en die houd je op één plek bij: meestal het ERP, dat er ook materiaal mee bestelt. Het MES krijgt een kopie mee met elke order. Pas je alleen die kopie aan, dan kloppen de twee niet meer."
         }
       ],
       "parts": [
@@ -949,7 +949,7 @@ export default {
         },
         {
           hint: 'Denk aan een routebeschrijving voor het product door de fabriek. Wat moet daar allemaal in staan?',
-          "q": "Wat zegt de routing van een product?",
+          "q": "Bij elk product hoort in het systeem een “routing”. Wat staat daarin?",
           "options": [
             "Welke materialen er in het product gaan en hoeveel",
             "Langs welke vrachtwagenroute het product naar de klant gaat",
@@ -957,7 +957,7 @@ export default {
             "Welke operator welke machine mag bedienen"
           ],
           "answer": "Welke bewerkingen in welke volgorde, waar en hoe lang",
-          "why": "De materialen staan in de stuklijst; de routing beschrijft de bewerkingen, het werkcentrum en de standaardtijd."
+          "why": "De routing is de routebeschrijving door de fabriek. Bijvoorbeeld: eerst persen op werkcentrum 3, dan bedrukken, dan inpakken, met bij elke stap de standaardtijd. De planner rekent daarmee uit wanneer een order klaar is. De materialen staan ergens anders: in de stuklijst."
         },
         {
           "lintOk": "De PLC bestuurt de machine, dus denken dat de operator hem ook daar bedient ligt voor de hand.",
@@ -1226,7 +1226,7 @@ export default {
             "Automatisch afboeken (backflush) met een oude stuklijst",
             "Een gereedmelding in de verkeerde eenheid"
           ],
-          "why": "Backflush boekt materiaal af met de stuklijst en de terugmelding, dus een oude stuklijst of een verkeerde eenheid laat de voorraad afwijken. Een recept, tellen en volgorde raken de voorraad niet."
+          "why": "Backflush telt niet wat er echt verbruikt is, maar rekent: gemelde stuks maal de hoeveelheid uit de stuklijst. Is die lijst oud, dan gaat er te veel of te weinig af. Meld je dozen waar het ERP stuks verwacht, dan klopt de voorraad ook niet. Een recept of de volgorde van orders komt niet in die som voor."
         }
       ],
       "situation": {
@@ -1396,7 +1396,7 @@ export default {
             "Dat een stuk verloren gaat als het MES even traag is"
           ],
           "answer": "Dat een stuk verloren gaat als het MES even traag is",
-          "why": "De PLC wacht op de bevestiging van het MES voordat de gegevens van het volgende stuk klaargezet worden."
+          "why": "Een handshake werkt als een ontvangstbewijs. De PLC zet de gegevens van een stuk klaar en laat ze staan tot het MES zegt: ik heb ze. Pas dan komt het volgende stuk. Zonder dat antwoord zou de PLC de gegevens overschrijven terwijl het MES nog bezig was, en mis je een stuk."
         },
         {
           "q": "Een waarde komt bij het MES aan met de kwaliteitsvlag “slecht”. Wat moet het MES doen?",
@@ -1603,10 +1603,10 @@ export default {
             "Per stuk, direct na de cyclus",
             "Per order of per dienst van de lijn",
             "Per uur, voor het productieoverleg",
-            "Per kwartaal, bij de jaarafsluiting"
+            "Per kwartaal, bij de kwartaalafsluiting"
           ],
           "answer": "Per order of per dienst van de lijn",
-          "why": "Per stuk is te veel voor het ERP; per kwartaal te weinig voor voorraad en planning. Per order of dienst is gangbaar."
+          "why": "Het ERP werkt met voorraad, planning en geld. Daarvoor moet het weten wat er per order of dienst gemaakt is, niet elke seconde wat er van de band komt. Per stuk melden geeft duizenden boekingen waar niemand iets mee doet. Wacht je een kwartaal, dan plant het bedrijf met een voorraad die niet klopt."
         },
         {
           "lintOk": "Eigenaar klinkt als degene die wensen verzamelt; dat is de producteigenaar, niet de bewaker van de koppeling.",
@@ -1618,7 +1618,7 @@ export default {
             "Bepalen welke producten de fabriek gaat maken"
           ],
           "answer": "Bewaken dat de koppeling werkt en fouten oppakken",
-          "why": "Zonder eigenaar wijzen IT, MES-leverancier en ERP-partner naar elkaar en blijven fouten liggen."
+          "why": "Een koppeling kan stil stoppen: beide systemen werken nog, maar de berichten komen niet aan. Zonder eigenaar merkt niemand dat, of wijzen IT en de twee leveranciers naar elkaar. De eigenaar kijkt of de berichten doorkomen en regelt dat iemand een fout oplost. Hij hoeft dat niet allemaal zelf te doen."
         },
         {
           "q": "Na de ochtendafstemming van MES tegen ERP: welk verschil moet je het meest zorgen baren?",
@@ -2082,7 +2082,7 @@ export default {
             "Abonnementen die veranderingen melden",
             "Een informatiemodel met namen en eenheden"
           ],
-          "why": "OPC UA brengt beveiliging, certificaten, abonnementen en een informatiemodel mee. Een prijslijst van bouwers hoort niet bij een protocol."
+          "why": "OPC UA is meer dan een kabel met getallen. De machine stuurt niet alleen 72, maar ook dat het een temperatuur in °C is. Met certificaten weten beide kanten met wie ze praten, en de verbinding is versleuteld. Met een abonnement krijg je alleen bericht als er iets verandert. Prijzen horen niet in zo’n standaard."
         }
       ],
       "situation": {
@@ -2683,7 +2683,7 @@ export default {
           "why": "Er moet per taak één persoon zijn die uiteindelijk ja of nee zegt en erop wordt aangesproken: dat is de A. Zet je er twee neer, dan wachten ze op elkaar en doet niemand het. Advies geven hoort al bij de C."
         },
         {
-          "q": "Wat doet een systeemintegrator?",
+          "q": "Voor een nieuwe lijn huurt de fabriek een systeemintegrator in. Wat doet die?",
           "options": [
             "Systemen van verschillende leveranciers koppelen",
             "De mechanische delen van de machine zelf bouwen",
@@ -2691,7 +2691,7 @@ export default {
             "De machine keuren volgens de veiligheidswet"
           ],
           "answer": "Systemen van verschillende leveranciers koppelen",
-          "why": "Vaak schrijft de integrator ook PLC- of SCADA-software. De machinebouwer levert de machine zelf."
+          "why": "Op een lijn staan vaak een robot, een camera en een pers van verschillende merken. De integrator zorgt dat ze samenwerken en schrijft daar vaak ook de besturingssoftware voor (PLC of SCADA). De machinebouwer levert zijn eigen machine, en de kantoor-pc’s zijn het werk van IT."
         },
         {
           "q": "Productie heeft zelf een dataverzamelaar met dashboard op de lijn gezet, buiten IT en OT om. Wat is het grootste risico?",
@@ -2702,7 +2702,7 @@ export default {
             "De dataverzamelaar stuurt dubbele boekingen naar het ERP"
           ],
           "answer": "Geen patches, geen back-up, en de kennis zit bij één persoon",
-          "why": "Schaduw-IT lost vaak een echt probleem op, maar zonder beheer wordt het een risico."
+          "why": "Dit heet schaduw-IT: vaak een slimme oplossing voor een echt probleem. Maar niemand houdt hem bij. Gaat het kastje stuk of gaat de maker weg, dan is alles kwijt, en een oud lek blijft open staan. Verbieden is meestal niet nodig: geef het een eigenaar, updates en een back-up."
         },
         {
           "lintOk": "Een frequentieregelaar heeft ook software en instellingen, dus hij lijkt grijs gebied; hij is duidelijk van de technische kant.",
@@ -2916,7 +2916,7 @@ export default {
             "Een update die voor kantoor-pc’s bedoeld is"
           ],
           "answer": "Een update die de bouwer heeft getest en goedgekeurd",
-          "why": "De bouwer test of de software met de patch blijft werken. Andere patches kunnen de ondersteuning kosten."
+          "why": "Een update herstelt een lek, maar kan ook de software van de machine in de war brengen. De bouwer probeert hem daarom eerst uit op zijn eigen systeem. Zet je er zelf een andere update op en gaat het mis, dan kun je de garantie of de hulp van de bouwer kwijt zijn."
         },
         {
           "q": "De pc waarmee een operator een oude machine bedient, krijgt geen beveiligingsupdates meer. Vervangen kan pas over een jaar. Wat verkleint het risico tot die tijd het best?",
@@ -3142,7 +3142,7 @@ export default {
             "De versie die het minst geheugen gebruikt"
           ],
           "answer": "De laatst goedgekeurde versie in het archief",
-          "why": "Wijkt de PLC af van de referentieversie, dan is er iets veranderd zonder het vast te leggen."
+          "why": "Je wilt weten wat er veranderd is sinds iedereen het ermee eens was. Dat is de laatst goedgekeurde versie. Is het programma in de PLC anders, dan heeft iemand iets gewijzigd zonder het vast te leggen. De allereerste versie van de bouwer mist alle wijzigingen die daarna wél goedgekeurd zijn."
         },
         {
           "q": "Wat moet er gebeuren als een wijziging een veiligheidsfunctie raakt, zoals een lichtscherm?",
@@ -3400,7 +3400,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Een OT-stuurgroep stelt standaarden vast voor een groep fabrieken. Welke van deze horen daarbij?",
+          "q": "Een OT-stuurgroep stelt standaarden vast voor een groep fabrieken. Welke van deze horen daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De naamgevingsconventie",
@@ -3415,7 +3415,7 @@ export default {
             "Back-ups van PLC’s",
             "Remote-toegang voor bouwers"
           ],
-          "why": "De groep stelt de standaarden vast die over de fabrieken heen gaan: naamgeving, netwerkzones, PLC-back-ups en remote-toegang. De kleur van een scherm is een lokale keuze."
+          "why": "De vraag is steeds: hebben de fabrieken er last van als ieder het anders doet? Bij namen wel, want dan kun je cijfers niet vergelijken. Bij netwerkzones, back-ups en inloggen op afstand ook, want één zwakke fabriek is een ingang voor de rest. De kleur van een scherm in één fabriek raakt de andere niet."
         },
         {
           "q": "Een groep fabrieken wil de computers en besturingen op de vloer (OT) overal op dezelfde manier beheren. In het plan staan drie termen. Wat betekent elke term?",

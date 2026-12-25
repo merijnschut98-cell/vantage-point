@@ -11,7 +11,7 @@ export default {
           q: 'Een pomp trekt 6 uur lang constant 25 kW elektrisch vermogen. Hoeveel energie heeft hij verbruikt?',
           options: ['25 kWh', '4,2 kWh', '150 kW', '150 kWh'],
           answer: '150 kWh',
-          why: 'Energie = vermogen × tijd = 25 kW × 6 uur = 150 kWh.',
+          why: 'kW is hoe snel de pomp energie gebruikt, kWh is hoeveel hij in totaal gebruikte. Elk uur komt er 25 kWh bij, dus na 6 uur is dat 6 × 25 = 150 kWh. 150 kW kan niet kloppen: dat is een snelheid, en die bleef de hele tijd 25.',
         },
       ],
       parts: [
@@ -119,14 +119,14 @@ export default {
           q: 'Op het typeplaatje van een motor staat 30 kW. Wat betekent dat getal?',
           options: ['Het elektrisch vermogen dat hij opneemt', 'Het nominale mechanische vermogen aan de as', 'Het piekvermogen van de motor bij het aanlopen', 'Zijn jaarlijkse energieverbruik in kWh'],
           answer: 'Het nominale mechanische vermogen aan de as',
-          why: 'Motoren worden opgegeven in asvermogen; het opgenomen elektrisch vermogen is hoger door de verliezen.',
+          why: 'Op een motor staat wat hij kan leveren aan de as, bij volle belasting. Uit het net haalt hij dan iets meer, want een deel wordt warmte. Draait hij op halve kracht, dan gebruikt hij juist veel minder. Aan het plaatje kun je dus niet aflezen wat een motor nu verbruikt.',
         },
         {
           q: 'Welke uitspraken over de arbeidsfactor kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een hogere arbeidsfactor betekent dat de motor zelf minder energie verliest', 'Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor verlaagt het toerental van de motor', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
           answers: ['Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
-          why: 'De arbeidsfactor gaat over de stroom, niet over het rendement of het toerental. Een lage factor betekent meer stroom, dus dikkere kabels en grotere transformatoren.',
+          why: 'Een deel van de stroom gaat heen en weer voor het magneetveld en doet geen werk. Bij een lichte last is dat deel groot, en dan is de arbeidsfactor laag. De motor zelf wordt er niet langzamer of slechter van, maar de kabels en de transformator moeten wel al die stroom aankunnen.',
         },
       ],
       practice: [
@@ -279,11 +279,11 @@ export default {
           why: 'Een deel van de lucht lekt weg of gaat naar machines die uit kunnen. Koop je op het verbruik van nu, dan is de compressor te groot zodra dat is opgelost. Misschien heb je dan niet eens een nieuwe nodig. Garantie, plaats en service komen daarna.',
         },
         {
-          q: 'Welke uitspraken over piekvermogen en kWh kloppen? Kies alle juiste antwoorden.',
+          q: 'Gecontracteerd transportvermogen is het vermogen dat een fabriek vooraf met de netbeheerder afspreekt. Welke uitspraken over haar piekvermogen (kW) en verbruik (kWh) kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Zonnepanelen op het dak verlagen het gecontracteerd transportvermogen vanzelf', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen', 'De netbeheerder rekent kWh af, het vermogen in kW speelt daarbij geen rol', 'Het gecontracteerd transportvermogen past zich aan het verbruik van de maand aan'],
           answers: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen'],
-          why: 'Energie in kWh en piekvermogen in kW worden apart betaald. Het hoogste kwartier bepaalt de piekkosten, en gespreid opstarten haalt die piek omlaag.',
+          why: 'Vergelijk het met water: je betaalt voor de liters (kWh) en apart voor hoe ver de kraan op zijn drukst openstond (kW). Start alles om zeven uur tegelijk, dan telt dat ene kwartier de hele maand. Machines na elkaar starten helpt dus, ook al gebruik je evenveel kWh. Het contract zelf verandert niet vanzelf mee.',
         },
       ],
       practice: [
@@ -586,11 +586,11 @@ export default {
           why: 'Twaalf procent minder dan wat? Maakte de fabriek uit de folder toen ook minder, dan zakte het verbruik vanzelf. Pas als je weet waarmee is vergeleken (de baseline) en hoe er is gemeten, kun je zien of het ook voor jou geldt. Na een jaar op de rekening loopt alles door elkaar.',
         },
         {
-          q: 'Wat hoort er bij een energiemanagementsysteem volgens ISO 50001 thuis? Kies alle juiste antwoorden.',
+          q: 'ISO 50001 is een norm voor bedrijven die planmatig aan hun energieverbruik willen werken. Wat hoort daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Een garantie dat het verbruik daalt zodra het certificaat er hangt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
-          answers: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
-          why: 'ISO 50001 legt de cirkel vast: beoordelen, meten, doelen stellen en actie nemen. Het certificaat bewijst niet dat het verbruik daalde.',
+          options: ['Een onderzoek dat de grootste energieverbruikers vindt', 'Een garantie dat het verbruik daalt zodra het certificaat er hangt', 'Voor de grote verbruikers een meetgetal, een beginpunt en een doel', 'Actieplannen, en steeds opnieuw kijken of ze hielpen'],
+          answers: ['Een onderzoek dat de grootste energieverbruikers vindt', 'Voor de grote verbruikers een meetgetal, een beginpunt en een doel', 'Actieplannen, en steeds opnieuw kijken of ze hielpen'],
+          why: 'ISO 50001 is een manier van werken: zoek de grote verbruikers, spreek per verbruiker af hoe je meet en wat het doel is, doe iets en kijk of het hielp. Daarna begin je opnieuw. Het certificaat zegt dat je zo werkt. Of het verbruik echt daalt, zie je alleen aan de metingen.',
         },
       ],
       practice: [
@@ -733,7 +733,7 @@ export default {
           q: 'Een tandwielkast van 10 : 1 zit achter een motor die 11 kW aan de as levert. Wat gebeurt er aan de uitgaande as van de kast?',
           options: ['Het toerental daalt tot ongeveer een tiende en het koppel stijgt ongeveer tien keer', 'Het toerental daalt tot een tiende en het koppel blijft gelijk', 'Het toerental en het koppel dalen allebei tot ongeveer een tiende', 'Het toerental daalt tot een tiende en het vermogen stijgt ongeveer tien keer'],
           answer: 'Het toerental daalt tot ongeveer een tiende en het koppel stijgt ongeveer tien keer',
-          why: 'Vermogen is koppel maal toerental. Bij gelijk vermogen, min de verliezen van de kast, geeft een tien keer lager toerental ongeveer een tien keer hoger koppel.',
+          why: 'Denk aan een fiets in de lichtste versnelling: je wiel draait langzamer, maar je komt wel de berg op. Een tandwielkast ruilt toerental voor koppel, de draaikracht. Extra vermogen maakt hij niet; er gaat zelfs een klein beetje verloren als warmte. Tien keer langzamer geeft dus bijna tien keer meer koppel.',
         },
         {
           q: 'Een motor draait continu 10 °C warmer dan zijn isolatieklasse toestaat. Wat gebeurt er volgens de gangbare vuistregel met de levensduur van de wikkelisolatie?',
@@ -746,7 +746,7 @@ export default {
           kind: 'all',
           options: ['IE1 is de zuinigste klasse en IE5 de minst zuinige', 'De IE-klasse staat op het typeplaatje van de motor', 'De IE-klasse bepaalt het toerental van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien', 'Sinds 2021 mogen de meeste nieuwe motoren in de EU nog IE1 zijn'],
           answers: ['De IE-klasse staat op het typeplaatje van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien'],
-          why: 'De klasse staat op het typeplaatje; hoe hoger het getal, hoe zuiniger. De EU eist voor de meeste nieuwe motoren minstens IE3, en een hogere klasse loont bij veel draaiuren.',
+          why: 'Hoe hoger het getal na IE, hoe minder stroom er als warmte verdwijnt: IE5 is dus de zuinigste. Dat verschil telt per draaiuur, dus een motor die dag en nacht draait verdient een hogere klasse sneller terug. In de EU moeten de meeste nieuwe motoren minstens IE3 zijn. Over het toerental zegt de klasse niets.',
         },
       ],
       practice: [
@@ -788,10 +788,10 @@ export default {
       title: 'Motorbelasting, dimensionering en wanneer een betere motor loont',
       pre: [
         {
-          q: 'Een motor van 55 kW levert gemeten 22 kW aan de as. Op welk deel van zijn nominaal vermogen, zijn belasting, draait hij?',
+          q: 'Een motor van 55 kW levert volgens de meting 22 kW aan de as. Hoeveel procent van zijn nominale vermogen is dat?',
           options: ['22%', '55%', '33%', '40%'],
           answer: '40%',
-          why: 'Belasting = werkelijk asvermogen / nominaal vermogen = 22 / 55 = 40%.',
+          why: 'Je vergelijkt wat hij doet met wat hij kan: 22 van de 55 is 40%. Hij gebruikt dus nog niet de helft van zijn kracht. Bij vervanging kun je dan vaak een kleinere kiezen. Kijk wel eerst of hij op andere momenten meer moet leveren, bijvoorbeeld bij het aanlopen.',
         },
       ],
       parts: [
@@ -882,13 +882,13 @@ export default {
           q: 'Een IE4-motor bespaart op papier ruim één kW tegenover een IE3-motor. Waar hangt de jaarlijkse besparing dan vooral nog van af?',
           options: ['Van het toerental op het typeplaatje en de netfrequentie', 'Van het aantal draaiuren en de belasting van de motor', 'Van de lengte van de kabel naar de motor', 'Van de spanning waarop de motor is aangesloten'],
           answer: 'Van het aantal draaiuren en de belasting van de motor',
-          why: 'De bespaarde kW maal de draaiuren geeft de kWh. Een motor die weinig draait of op lage belasting werkt, verdient de meerprijs van een hogere klasse niet terug.',
+          why: 'Eén kW minder scheelt elk uur dat hij draait één kWh. Bij 500 uur per jaar merk je dat nauwelijks, bij 8.000 uur is het zestien keer zoveel. Draait hij op lage last, dan is de winst in kW ook kleiner. Vraag dus eerst naar de uren en de belasting, dan pas naar de prijs.',
         },
         {
           q: 'Een nieuwe premium motor op een ventilator bespaarde minder dan de rendementswinst beloofde. Wat is de waarschijnlijkste reden?',
-          options: ['Zijn hogere IE-klasse verlaagt de arbeidsfactor', 'Hij heeft een dikkere kabel en grotere zekering nodig', 'Hij loopt op een hoger toerental, dus de last trekt meer', 'Hij draait op een lagere voedingsspanning dan eerst'],
-          answer: 'Hij loopt op een hoger toerental, dus de last trekt meer',
-          why: 'Het vermogen van een ventilator stijgt met de derde macht van het toerental, dus een paar toeren meer kan een deel van de winst tenietdoen.',
+          options: ['Zijn hogere IE-klasse verlaagt de arbeidsfactor', 'Hij heeft een dikkere kabel en grotere zekering nodig', 'Hij draait sneller en moet daardoor meer vermogen leveren', 'Hij draait op een lagere voedingsspanning dan eerst'],
+          answer: 'Hij draait sneller en moet daardoor meer vermogen leveren',
+          why: 'Een zuiniger motor blijft minder achter bij zijn magneetveld en draait daardoor vaak een paar toeren sneller. Een ventilator is daar gevoelig voor: iets sneller draaien kost meteen veel meer vermogen. De motor is dus zuiniger, maar de ventilator vraagt meer. Een andere riemschijf of een regelaar brengt het toerental weer terug.',
         },
         {
           q: 'Een pomp levert te veel water, en een klep houdt een deel tegen. De afdeling wil de goed werkende motor vervangen door een zuinigere (IE4). Wat is de beste vraag?',
@@ -941,10 +941,10 @@ export default {
       title: 'Motorbeveiliging en waarom motoren falen',
       pre: [
         {
-          q: 'Het thermisch relais van een motor staat op 30 A, maar de nominale stroom op het typeplaatje is 22 A. Wat is het risico?',
+          q: 'Het thermisch relais moet een motor uitschakelen als er te lang te veel stroom loopt. Het staat op 30 A, maar op het typeplaatje van de motor staat 22 A. Wat is het risico?',
           options: ['De motor valt bij het starten meteen uit', 'De contacten van het relais branden snel op', 'Oververhitting zonder dat het relais afschakelt', 'De motor draait duidelijk langzamer dan nominaal'],
           answer: 'Oververhitting zonder dat het relais afschakelt',
-          why: 'Het relais hoort op de stroom van het typeplaatje te staan; 36% hoger laat het een schadelijke overbelasting doordraaien.',
+          why: 'Het relais bewaakt de stroom, zoals een oppas die pas ingrijpt bij 30 A. Maar de motor wordt al te heet als er lang meer dan 22 A loopt. Alles daartussen laat het relais gewoon doorgaan. De isolatie van de wikkeling verbrandt dan langzaam. Zet het relais dus op de stroom van het typeplaatje.',
         },
       ],
       parts: [
@@ -1096,7 +1096,7 @@ export default {
           q: 'Een motor draait 15 jaar lang het grootste deel van het jaar. Welke kostenpost is over zijn leven meestal het grootst?',
           options: ['Het stroomverbruik', 'Zijn aanschafprijs', 'Reparaties en herwikkelen', 'Installatie en bekabeling'],
           answer: 'Het stroomverbruik',
-          why: 'Bij een motor die de meeste uren draait, wordt energie vaak op 90% of meer van de levensduurkosten geschat.',
+          why: 'Een motor koop je één keer, maar stroom betaal je elk uur dat hij draait. Over 15 jaar is dat bij veel draaiuren vaak 90% of meer van alles wat hij kost. Kijk bij aankoop dus niet alleen naar de prijs: een iets duurdere, zuiniger motor kan veel goedkoper uitpakken.',
         },
       ],
       parts: [
@@ -1180,10 +1180,10 @@ export default {
       said: 'Wat engineers zeggen: “Herwikkelen is de halve prijs, maar het is een negentig die het hele jaar draait. De IE4 verdient het verschil in minder dan drie jaar terug. Vervangen, en schrijf de regel op zodat we er volgende keer niet over discussiëren.”',
       recall: [
         {
-          q: 'Alle vier motoren zijn net kapotgegaan. Welke verdient als eerste een IE4-vervanger?',
+          q: 'Vier motoren zijn tegelijk kapotgegaan. Bij welke levert een IE4-motor, een extra zuinig type, het meeste op?',
           options: ['Een motor van 4 kW die 1.000 uur per jaar draait', 'Een motor van 110 kW die 6.500 uur per jaar draait', 'Een reservemotor van 90 kW die 200 uur per jaar draait', 'Een motor van 15 kW die 2.000 uur per jaar draait'],
           answer: 'Een motor van 110 kW die 6.500 uur per jaar draait',
-          why: 'Besparingen schalen met de kWh: veel vermogen en veel uren. De reservemotor is groot maar draait bijna niet.',
+          why: 'Een zuinige motor bespaart een paar procent van wat hij verbruikt. Dat is dus het meest bij de motor die het meest verbruikt: groot én bijna altijd aan. De reservemotor is ook groot, maar draait maar 200 uur. Bij de kleine van 4 kW valt er weinig te besparen.',
         },
         {
           q: 'Een fabriek bedenkt pas bij een motorstoring of ze repareert of vervangt. Waarom werkt een lijst van alle motoren met die keuze vooraf beter?',
@@ -1208,7 +1208,7 @@ export default {
           kind: 'all',
           options: ['Maten en bevestigingen standaardiseren zodat één reservemotor er meerdere dekt', 'De reserves voor kritieke motoren verkopen om voorraadkosten te besparen', 'Reserves aanhouden voor de kritieke motoren', 'Bij inkoop vooral op de laagste prijs sturen', 'Rekening houden met levertijden van weken of maanden bij grote motoren'],
           answers: ['Maten en bevestigingen standaardiseren zodat één reservemotor er meerdere dekt', 'Reserves aanhouden voor de kritieke motoren', 'Rekening houden met levertijden van weken of maanden bij grote motoren'],
-          why: 'Standaardiseren, reserves voor de kritieke motoren en oog voor levertijden verkorten de stilstand. Alleen op prijs inkopen en reserves verkopen doen het tegendeel.',
+          why: 'Stilstand duurt vooral lang als de nieuwe motor nog moet komen, en bij grote motoren kan dat maanden zijn. Ligt er een reserve, dan is het een klus van uren. Hebben motoren dezelfde maat en bevestiging, dan is één reserve genoeg voor meerdere. Reserves verkopen spaart een beetje en kost bij een storing veel.',
         },
       ],
       practice: [
@@ -1346,7 +1346,7 @@ export default {
           q: 'Welk apparaat gebruik je om een motor langdurig op een zelfgekozen, ander toerental te laten draaien?',
           options: ['Een magneetschakelaar met thermisch relais', 'Een softstarter met een lange aanloop', 'Een frequentieregelaar tussen net en motor', 'Een ster-driehoekschakeling met tijdrelais'],
           answer: 'Een frequentieregelaar tussen net en motor',
-          why: 'Alleen een frequentieregelaar verandert de voedingsfrequentie, en die bepaalt het toerental.',
+          why: 'Het toerental van zo’n motor volgt de frequentie van het net, en die is altijd 50 Hz. Een frequentieregelaar maakt zelf een andere frequentie, dus kun je elk toerental kiezen. Een softstarter en een ster-driehoekschakeling helpen alleen bij het starten; daarna draait de motor gewoon op volle snelheid.',
         },
         {
           q: 'Een verpakkingsmachine moet een product vele keren per minuut op een exacte positie stoppen, tot op een tiende millimeter. Welke aandrijving past?',
@@ -1410,7 +1410,7 @@ export default {
           q: 'Een pomp draait op de helft van zijn toerental, geregeld met een frequentieregelaar. Wat gebeurt er ongeveer met het debiet?',
           options: ['Het blijft gelijk', 'Het daalt tot ongeveer de helft', 'Het daalt tot ongeveer een kwart', 'Het daalt tot ongeveer een achtste'],
           answer: 'Het daalt tot ongeveer de helft',
-          why: 'Het debiet volgt het toerental: de helft van het toerental geeft de helft van het debiet. De druk daalt met het kwadraat en het vermogen met de derde macht.',
+          why: 'Per omwenteling verplaatst de waaier ongeveer evenveel water. Draait hij half zo snel, dan komt er dus ongeveer half zoveel. Een kwart en een achtste horen er ook bij, maar dan voor iets anders: de druk zakt naar een kwart en het vermogen naar een achtste. Daarom bespaart langzamer draaien zoveel.',
         },
       ],
       parts: [
@@ -1814,7 +1814,7 @@ export default {
           q: 'Een takelmotor van 22 kW levert vaak en veel vermogen terug tijdens het zakken. Wat is de logische keuze voor die energie?',
           options: ['Een remweerstand die de energie in warmte omzet', 'Een terugleverende regelaar die de energie terugvoert', 'Een grotere motor die het remmen overneemt', 'Een softstarter die de last dempt tijdens het zakken'],
           answer: 'Een terugleverende regelaar die de energie terugvoert',
-          why: 'Waar vaak en veel wordt geremd, zoals bij takels en kranen, loont terugleveren. Een remweerstand is prima voor een ventilator die één keer per dag uitloopt.',
+          why: 'Een last die zakt, duwt de motor rond, zoals een fiets die een heuvel af rolt. Dat levert stroom op. Gebeurt dat vaak, dan is het zonde om die te verstoken: de regelaar stuurt haar terug naar het fabrieksnet. Komt remmen maar één keer per dag voor, dan is een weerstand goedkoper en goed genoeg.',
         },
         {
           q: 'Een machinebouwer kiest overal zware frequentieregelaars (heavy duty), die een tijdje 150% stroom aankunnen. Ook voor koelwaterpompen, die licht starten en zelden overbelast raken. Wat vraag je hem?',
@@ -1985,7 +1985,7 @@ export default {
           q: 'Een persluchtnet draait op 8 bar. Eén machine heeft 7,5 bar nodig, al het andere 6 bar. Wat is de beste aanpak?',
           options: ['Het hele net voor de zekerheid op 8 bar houden', 'Bij die machine de druk opvoeren, de rest verlagen', 'Het net op 7,5 bar zetten, wat die machine vraagt', 'Een tweede compressor zodat 8 bar blijft'],
           answer: 'Bij die machine de druk opvoeren, de rest verlagen',
-          why: 'Een booster of dikkere aanvoerleiding voor die ene machine laat het net zakken; één veeleisende gebruiker hoort niet de druk, en de energiekosten, van de hele fabriek te bepalen.',
+          why: 'Hoe hoger de druk, hoe meer stroom de compressor nodig heeft, en hoe meer er door lekken wegblaast. Nu betaalt de hele fabriek dat voor één machine. Een kleine drukverhoger bij die machine, of een dikkere leiding ernaartoe, lost het ter plekke op. Dan kan de rest naar ongeveer 6 bar.',
         },
         {
           q: 'Perslucht is schoon en handig. Waarom kijkt een energiespecialist er toch kritisch naar?',
@@ -2132,15 +2132,15 @@ export default {
       recall: [
         {
           q: 'Waar hangt de kracht af die een hydraulische cilinder kan leveren?',
-          options: ['Het debiet van de pomp en de viscositeit van de olie', 'De inhoud van de tank en het toerental van de pomp', 'De slaglengte van de cilinder en de olietemperatuur', 'De druk van de olie en het zuigeroppervlak'],
-          answer: 'De druk van de olie en het zuigeroppervlak',
-          why: 'Kracht is druk maal oppervlak: met 150 bar en 2.000 mm² krijg je 30 kN. Het debiet bepaalt de snelheid, niet de kracht.',
+          options: ['Het debiet van de pomp en de viscositeit van de olie', 'De inhoud van de tank en het toerental van de pomp', 'De slaglengte van de cilinder en de olietemperatuur', 'De druk van de olie en het oppervlak van de zuiger'],
+          answer: 'De druk van de olie en het oppervlak van de zuiger',
+          why: 'De olie duwt op elk stukje van de zuiger. Meer druk is harder duwen, een grotere zuiger is meer plek om op te duwen. Zo tilt een kleine krik een auto op. Hoeveel olie de pomp per minuut levert, bepaalt alleen hoe snel de cilinder beweegt, niet hoe sterk hij is.',
         },
         {
           q: 'Waar hangt de snelheid van de zuiger van een hydraulische cilinder vooral van af?',
           options: ['Het debiet dat erin gaat, gedeeld door het zuigeroppervlak', 'De druk waarop het drukbegrenzingsventiel is afgesteld', 'De viscositeit van de olie in de tank', 'Het gewicht van de last op de zuiger'],
           answer: 'Het debiet dat erin gaat, gedeeld door het zuigeroppervlak',
-          why: 'Snelheid is debiet gedeeld door oppervlak: 0,0005 m³/s op 0,01 m² geeft 50 mm/s. De last bepaalt de druk, niet de snelheid.',
+          why: 'Zie de cilinder als een emmer die je vult: hoe verder de kraan open, hoe sneller het peil stijgt, en in een brede emmer gaat het langzamer. Zo schuift de zuiger ook. Een zwaardere last vraagt meer druk, maar de olie heeft evenveel ruimte nodig, dus de snelheid blijft bijna gelijk.',
         },
         {
           q: 'De pomp van een hydraulische machine duwt olie naar een cilinder, die een last optilt. Waar hangt de druk van de olie van af?',
@@ -2160,7 +2160,7 @@ export default {
           kind: 'all',
           options: ['Een hoger getal in de code betekent schonere olie', 'De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De code geeft de viscositeitsklasse van de olie', 'De meeste storingen komen van vuil, water of lucht in de olie'],
           answers: ['De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De meeste storingen komen van vuil, water of lucht in de olie'],
-          why: 'De drie getallen tellen deeltjes groter dan 4, 6 en 14 micrometer; lager is schoner. Vervuiling is de grootste vijand van een hydraulisch systeem.',
+          why: 'Vuile olie werkt als schuurpapier: de deeltjes slijten de pomp en laten ventielen haken. De code telt hoeveel deeltjes er in de olie zitten, in drie groottes: groter dan 4, 6 en 14 micrometer. Lager is dus schoner. Hoe dik de olie is, de viscositeit, staat er niet in.',
         },
         {
           q: 'De olie in een hydraulische machine wordt te warm: van 60 naar 80 °C. Een vuistregel zegt dat olie bij elke 10 °C erbij nog maar half zo lang meegaat. Wat blijft er ongeveer over van de levensduur?',
@@ -2173,8 +2173,8 @@ export default {
         {
           q: 'Zet de stappen voor veilig onderhoud aan een hydraulische machine in de goede volgorde.',
           kind: 'order',
-          items: ['Zet de pomp uit en vergrendel hem', 'Laat de accumulator leeglopen en ondersteun verhoogde lasten', 'Stel vast dat de manometer op nul staat', 'Begin met het werk'],
-          why: 'Een accumulator en een opgetilde last houden energie vast nadat de pomp stilstaat. Pas als alles is afgelaten en ondersteund, is het veilig.',
+          items: ['Zet de pomp uit en vergrendel hem', 'Ondersteun verhoogde lasten en laat de accumulator leeglopen', 'Stel vast dat de manometer op nul staat', 'Begin met het werk'],
+          why: 'Met de pomp uit is de machine nog niet veilig. Een opgetilde last kan zakken, dus die ondersteun je eerst. Daarna laat je de accumulator leeglopen, een vat met olie onder druk. Kijk dan naar de manometer: hij moet op nul staan voordat je een leiding losmaakt.',
         },
       ],
       situation: {
@@ -2311,14 +2311,14 @@ export default {
           q: 'Systeem A heeft 6 kW nodig om 1 m³ perslucht per minuut te maken, systeem B 9 kW. De stroomprijs is gelijk. Wat klopt?',
           options: ['Systeem B kost per m³ lucht ongeveer 9% meer', 'Systeem B kost per m³ lucht ongeveer de helft meer', 'Beide kosten evenveel, ze leveren dezelfde lucht', 'Systeem A kost meer, want het is zuiniger gebouwd'],
           answer: 'Systeem B kost per m³ lucht ongeveer de helft meer',
-          why: 'De kosten per m³ volgen het specifiek vermogen: 9 / 6 = 1,5, dus de helft meer voor dezelfde lucht.',
+          why: 'Dit getal, kW per m³ lucht per minuut, is een soort verbruik per kilometer. Systeem B heeft 3 kW meer nodig boven op 6, en dat is de helft erbij. Bij dezelfde stroomprijs kost dezelfde lucht dus ook de helft meer. Daarom kun je systemen hiermee eerlijk vergelijken, ook als ze niet even groot zijn.',
         },
         {
           q: 'Welke uitspraken over een persluchtvat na de compressoren kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het maakt de lucht droog genoeg voor ISO-waterklasse 2', 'Het vangt korte pieken in de vraag op', 'Het vervangt de compressor als die uitvalt', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
           answers: ['Het vangt korte pieken in de vraag op', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
-          why: 'Een persluchtvat is een opslagtank na de compressoren. Het droogt de lucht niet en maakt er ook geen lucht bij; het dempt pieken en houdt de druk stabiel.',
+          why: 'Zie het vat als een voorraadje. Vraagt een machine even veel lucht, dan komt die uit het vat en hoeft er geen extra compressor te starten. De druk blijft rustiger. Maar het vat maakt zelf geen lucht: valt de compressor uit, dan is het snel leeg. En drogen doet de droger.',
         },
         {
           q: 'Een compressor maakt vooral warmte. Blaas je die warme lucht een hal in, dan gebruik je zo’n 80 tot 90% ervan. Een fabriek wil er liever water mee verwarmen, via een warmtewisselaar. Hoeveel is dan gewoonlijk bruikbaar?',
@@ -2363,7 +2363,7 @@ export default {
           q: 'Een pneumatische machine is uitgezet en de hoofdluchtkraan is dicht. Eén cilinder houdt een klem nog dicht. Waarom?',
           options: ['De PLC houdt de ventieluitgang nog aan', 'De compressor draait op de achtergrond door', 'Ingesloten lucht houdt de druk vast', 'De cilinder is met een veer open gezet'],
           answer: 'Ingesloten lucht houdt de druk vast',
-          why: 'De toevoer dichtdraaien maakt leidingen en cilinders niet leeg; ingesloten lucht kan een last vasthouden, of plotseling laten bewegen.',
+          why: 'De kraan houdt nieuwe lucht tegen, maar de lucht die al in de cilinder zit, kan er niet uit. Die blijft duwen, net als in een opgepompte band. Maak je een slang los, dan kan de klem ineens bewegen. Zet dus eerst vast wat kan bewegen, ontlucht, en controleer dat de druk echt weg is.',
         },
       ],
       parts: [
@@ -2450,7 +2450,7 @@ export default {
           q: 'De stempel van een hydraulische pers staat omhoog en de pomp is vergrendeld. Wat maakt het veilig om onder de stempel te reiken?',
           options: ['De pompmotor uitschakelen in de kast', 'Mechanisch blokkeren en nul druk aantonen', 'Het stuurventiel met de hand dichtzetten', 'De noodstop indrukken en vergrendelen'],
           answer: 'Mechanisch blokkeren en nul druk aantonen',
-          why: 'Een opgeheven stempel is opgeslagen energie: hij moet mechanisch geblokkeerd zijn en de druk aantoonbaar weg, voordat iemand eronder reikt.',
+          why: 'De stempel hangt op olie. Lekt er een klep of knapt er een slang, dan komt hij omlaag, ook met de pomp uit. Een stevig blok of een pen houdt hem tegen, wat de olie ook doet. Kijk daarna of de druk op nul staat en probeer te starten. Een noodstop houdt de stempel niet tegen.',
         },
         {
           q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
@@ -2465,10 +2465,10 @@ export default {
           why: 'De klep zit op de cilinder zelf, dus vóór de slang die knapt. Zonder stuursignaal blijft hij dicht en kan de olie er niet uit. Dit heet een lasthoudventiel. Een klep in de slang vertraagt alleen. Ga ook met zo’n ventiel nooit onder een last die niet geblokkeerd is.',
         },
         {
-          q: 'Waarom kost een pneumatische cilinder meer energie dan zijn eigen volume doet vermoeden?',
-          options: ['De zuiger moet bij elke slag de stang zelf ook verplaatsen', 'De cilinder lekt van zichzelf meer dan een hydraulische cilinder', 'Elke vulling is lucht op meerdere bar, dus een veelvoud van het volume', 'De lucht moet bij elke slag eerst opnieuw worden gedroogd'],
-          answer: 'Elke vulling is lucht op meerdere bar, dus een veelvoud van het volume',
-          why: 'Een vulling op 6 bar overdruk is zo’n 7 keer het cilindervolume aan vrije lucht, en die lucht moet de compressor eerst maken.',
+          q: 'In een persluchtcilinder op 6 bar past 1 liter. Toch moet de compressor voor elke vulling zo’n 7 liter buitenlucht aanzuigen. Hoe komt dat?',
+          options: ['De zuiger moet tijdens de slag ook de stang zelf verplaatsen', 'De cilinder lekt van zichzelf meer dan een hydraulische cilinder', 'De lucht in de cilinder is samengeperst, dus er zit veel meer in', 'De lucht moet voor de volgende slag opnieuw worden gedroogd'],
+          answer: 'De lucht in de cilinder is samengeperst, dus er zit veel meer in',
+          why: 'De lucht in de cilinder is samengeperst. Op 6 bar zit er zo’n zeven keer zoveel gewone buitenlucht in als er zonder druk in zou passen. Al die lucht moet de compressor eerst aanzuigen en samenpersen, en na de slag blaas je haar gewoon weg. Daarom is een kleine cilinder die vaak beweegt toch een grote verbruiker.',
         },
         {
           q: 'Koppel elke norm of regel aan waar hij over gaat.',
