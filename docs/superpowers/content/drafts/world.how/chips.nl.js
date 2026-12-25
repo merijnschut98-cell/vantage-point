@@ -378,8 +378,8 @@ export default {
         {
           q: 'Een chipfabriek wil fijnere patronen op silicium zetten dan haar machine nu kan. Wat moet er vooral aan het licht veranderen?',
           hint: 'Wat bepaalt hoe dun een lijn kan zijn die je met licht tekent?',
-          options: ['Het licht op het silicium moet veel feller', 'De golven van het licht moeten korter worden', 'Het moet langer op het silicium schijnen', 'De lichtgolven moeten langer worden'],
-          answer: 'De golven van het licht moeten korter worden',
+          options: ['Het licht op het silicium moet veel feller', 'De golven van het licht moeten korter zijn', 'Het moet langer op het silicium schijnen', 'De golven van het licht moeten langer zijn'],
+          answer: 'De golven van het licht moeten korter zijn',
           why: 'Een korte golf kan kleinere details tekenen. Feller of langer licht belicht sterker, maar maakt de lijnen niet fijner.',
         },
         {

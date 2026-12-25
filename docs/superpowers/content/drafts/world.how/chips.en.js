@@ -378,7 +378,7 @@ export default {
         {
           q: 'A chip factory wants to put finer patterns on silicon than its machine can now. What mainly has to change about the light?',
           hint: 'What decides how thin a line drawn with light can be?',
-          options: ['The light on the silicon has to be much brighter', 'The waves of the light have to be shorter', 'It has to shine on the silicon for longer', 'The light waves have to be longer'],
+          options: ['The light on the silicon has to be much brighter', 'The waves of the light have to be shorter', 'It has to shine on the silicon for longer', 'The waves of the light have to be longer'],
           answer: 'The waves of the light have to be shorter',
           why: 'A short wave can draw smaller details. Brighter or longer light exposes more strongly, but does not make the lines finer.',
         },
