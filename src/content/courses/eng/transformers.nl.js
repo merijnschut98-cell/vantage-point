@@ -10,10 +10,10 @@ export default {
       title: 'Hoe een transformator werkt',
       pre: [
         {
-          q: 'Een distributietransformator van 630 kVA zet 10 kV om naar 400 V (driefasig). Hoeveel stroom loopt er ongeveer aan de 400 V-kant bij vollast?',
-          options: ['Zo’n 63 A', 'Zo’n 36 A', 'Zo’n 1.575 A', 'Zo’n 900 A'],
-          answer: 'Zo’n 900 A',
-          why: 'Driefasig deel je het vermogen door 1,73 × de spanning: bij 400 V geeft 630 kVA zo’n 900 A. Aan de 10 kV-kant, 25 keer hogere spanning, is het 25 keer minder: zo’n 36 A.',
+          q: 'Een netbeheerder brengt stroom met 10.000 volt naar de wijk. Pas daar maakt een transformator er 400 volt van. Waarom niet de hele weg op 400 volt?',
+          options: ['Bij hoge spanning gaat de stroom sneller, dus hij is eerder in de wijk', 'Bij hoge spanning maakt de transformator in de wijk extra vermogen', 'Bij 400 volt zou de kabel een veel dikkere isolatie nodig hebben', 'Bij hoge spanning is minder stroom nodig, dus kan de kabel dunner'],
+          answer: 'Bij hoge spanning is minder stroom nodig, dus kan de kabel dunner',
+          why: 'Vermogen is spanning maal stroom. Voor hetzelfde vermogen loopt er bij 10.000 volt zo’n 25 keer minder stroom dan bij 400 volt. Minder stroom geeft minder warmte, dus is een dunnere kabel genoeg. De transformator zelf maakt geen vermogen.',
         },
       ],
       parts: [
@@ -486,9 +486,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Een inkoper wil de A-waarde verlagen omdat de energieprijs dit jaar tijdelijk is gedaald. Wat is het beste antwoord?',
-          options: ['Laat A weg en gun op de aanschafprijs, want de energieprijs schommelt toch', 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten', 'Baseer A op de verwachte prijs over de levensduur en toets de keuze bij een hoge en een lage prijs', 'Zet B gelijk aan A, zodat de schommeling in de energieprijs uitmiddelt'],
-          answer: 'Baseer A op de verwachte prijs over de levensduur en toets de keuze bij een hoge en een lage prijs',
+          q: 'Een inkoper vergelijkt transformatoren en geeft elke kilowatt die dag en nacht verloren gaat een prijs, de A-waarde. Energie is dit jaar even goedkoop, dus wil hij A verlagen. Wat is het beste antwoord?',
+          options: ['Laat A weg en gun op de aanschafprijs, want de energieprijs schommelt toch', 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten', 'Neem de verwachte prijs over de levensduur, en toets bij een hoge en een lage prijs', 'Geef verlies onder belasting dezelfde prijs als A, zodat de schommeling uitmiddelt'],
+          answer: 'Neem de verwachte prijs over de levensduur, en toets bij een hoge en een lage prijs',
           why: 'A is de waarde vandaag van een kilowatt die veertig jaar lang verloren gaat, dus één goedkoop jaar zegt er weinig over. Wie A meebeweegt met de prijs van dit jaar, koopt transformatoren die tientallen jaren te veel verliezen. Toets de rangorde bij een hoge en een lage prijs.',
         },
       ],
@@ -616,16 +616,16 @@ export default {
           why: 'De stand staat het hele jaar vast: zet je hem lager voor de zomer, dan kan de winteravond, met zijn grote daling langs de kabel, onder 207 V komen.',
         },
         {
-          q: 'Waarom helpt blindvermogen van omvormers op LS-kabels minder tegen spanningsstijging dan op MS-lijnen?',
-          options: ['LS-kabels voeren helemaal geen blindstroom', 'In LS-kabels overheerst de weerstand, niet de reactantie', 'Omvormers kunnen op laagspanning helemaal geen blindvermogen maken', 'De Systeemcode verbiedt blindvermogen op laagspanning helemaal'],
-          answer: 'In LS-kabels overheerst de weerstand, niet de reactantie',
-          why: 'Blindvermogen verschuift de spanning via reactantie; LS-kabels hebben daar weinig van vergeleken met hun weerstand.',
+          q: 'Omvormers van zonnepanelen kunnen blindvermogen opnemen: stroom die heen en weer pendelt zonder energie te leveren. Op middenspanning verlaagt dat de spanning goed, op een kabel in de straat nauwelijks. Waarom?',
+          options: ['Blindvermogen kan door zo’n dunne kabel in de straat helemaal niet lopen', 'Een kabel in de straat heeft vooral weerstand, en daar doet blindvermogen weinig mee', 'Omvormers kunnen op de lage spanning in de straat geen blindvermogen opnemen', 'De Systeemcode verbiedt omvormers om op laagspanning blindvermogen op te nemen'],
+          answer: 'Een kabel in de straat heeft vooral weerstand, en daar doet blindvermogen weinig mee',
+          why: 'Blindvermogen verandert de spanning via de reactantie: de tegenwerking door het magnetische veld van de kabel. Een dunne kabel in de straat heeft daar naar verhouding weinig van en juist veel weerstand. Je krijgt dan wel extra stroom en verlies, maar weinig effect.',
         },
         {
-          q: 'Welk probleem kan een regelbare distributietransformator NIET in zijn eentje oplossen?',
-          options: ['Spanningsstijging in de zomer op het hele station', 'Spanningsdaling in de winter op het hele station', 'Eén lange kabel te hoog terwijl de andere goed zitten', 'Een dagelijkse slinger tussen zomerpiek en winterdal'],
-          answer: 'Eén lange kabel te hoog terwijl de andere goed zitten',
-          why: 'Hij schuift de spanning van het hele station omhoog of omlaag; een verschil tussen kabels vraagt kabelwerk of een nieuw station.',
+          q: 'Een regelbare transformator in een wijkstation past de spanning vanzelf aan, voor alle straatkabels tegelijk. Welk probleem kan hij NIET in zijn eentje oplossen?',
+          options: ['In de zomer is de spanning in de hele wijk te hoog', 'In de winter is de spanning in de hele wijk te laag', 'Op één lange kabel is de spanning te hoog, op een andere te laag', '’s Middags is de spanning in de wijk te hoog en ’s avonds te laag'],
+          answer: 'Op één lange kabel is de spanning te hoog, op een andere te laag',
+          why: 'Hij schuift de spanning van alle kabels samen omhoog of omlaag. Verlaag je haar voor de ene kabel, dan zakt ze op de andere nog verder. Een groot verschil tussen kabels vraagt een zwaardere kabel of een extra station.',
         },
         {
           q: 'Klanten aan het eind van een lange straatkabel hebben een verkeerde spanning. Je zet vier oplossingen naast elkaar. Wat doet elke oplossing?',
@@ -787,7 +787,7 @@ export default {
           q: 'Van de olie in een transformator wordt een monster onderzocht: welke gassen zitten erin opgelost? Welk gas wijst op vlambogen?',
           options: ['Kooldioxide', 'Zuurstof', 'Stikstof', 'Acetyleen'],
           answer: 'Acetyleen',
-          why: 'Acetyleen ontstaat bij de zeer hoge temperaturen van een vlamboog.',
+          why: 'Acetyleen ontstaat pas bij heel hoge temperaturen, zoals in een vlamboog. Zo zie je aan de olie dat er binnenin vonken overslaan, zonder de transformator te openen. De andere drie gassen zitten ook in lucht en wijzen niet op vlambogen.',
         },
         {
           q: 'Waarom is een piek van een uur op 120% meestal minder schadelijk dan weken op 120%?',
@@ -799,7 +799,7 @@ export default {
           q: 'Waarom worden netstationtransformatoren zelden op olie bemonsterd?',
           options: ['Hun olie veroudert niet, dus bemonsteren hoeft niet', 'Bemonsteren is verboden door de toezichthouder', 'Er zijn er tienduizenden, meestal hermetisch dicht', 'Het zijn droge transformatoren zonder olie'],
           answer: 'Er zijn er tienduizenden, meestal hermetisch dicht',
-          why: 'Netbeheerders gebruiken daar leeftijd, belasting en storingsdata.',
+          why: 'Een monster nemen bij tienduizenden kleine, dichte transformatoren kost meer dan het oplevert. De olie veroudert wel, dus letten netbeheerders daar op leeftijd, belasting en storingen. Bij een grote onderstationtransformator loont een monster wel.',
         },
         {
           q: 'Welke van deze dingen laten een netstation warmer en langer draaien dan waarvoor het ontworpen is? Kies alles wat past.',
@@ -962,10 +962,10 @@ export default {
         },
         {
           lintOk: 'Een regelschakelaar die vastloopt door hitte is een geloofwaardige schade; de les noemt gasbellen in de isolatie.',
-          q: 'Wat kan er gebeuren boven een hotspot van zo’n 140 °C, ook kortstondig?',
-          options: ['De olie wordt stroperig en stroomt niet meer naar de ribben', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'De nullastverliezen stijgen blijvend', 'Er ontstaan gasbellen die een doorslag kunnen geven'],
+          q: 'Een transformator wordt zo zwaar belast dat het heetste punt van zijn wikkeling (de hotspot) boven de 140 °C komt. Waarom is dat gevaarlijk, zelfs als het kort duurt?',
+          options: ['De olie wordt stroperig en stroomt niet meer naar de ribben', 'De aftakschakelaar kan vastlopen in zijn huidige stand', 'De kern gaat blijvend meer energie verliezen', 'Er ontstaan gasbellen die een doorslag kunnen geven'],
           answer: 'Er ontstaan gasbellen die een doorslag kunnen geven',
-          why: 'Bij die temperaturen kan vocht in het papier gasbellen vormen, die de isolatie meteen verzwakken.',
+          why: 'In het papier om de wikkeling zit altijd wat vocht. Bij die hitte wordt dat gas, en de bellen isoleren slecht: er kan meteen een doorslag komen. Dat is iets anders dan verouderen, wat langzaam gaat.',
         },
         {
           q: 'De richtlijn voor het belasten van transformatoren noemt vier grenswaarden; de hotspot is het heetste punt van de wikkeling. Wat betekent elke waarde?',
@@ -986,20 +986,20 @@ export default {
           why: 'Het vermogen is een continue belasting bij een referentietemperatuur; echte belasting is meestal lager en de lucht vaak kouder. De gids staat toe daarboven te gaan zolang je temperatuur en veroudering bijhoudt, dus overbelasting is geen plotselinge storing.',
         },
         {
-          q: 'Welke data heb je nodig om een belastingprofiel om te rekenen naar hotspot en veroudering?',
-          options: ['Belasting per kwartier en omgevingstemperatuur, liefst ook de topolie', 'De aanschafprijs en het bouwjaar van de transformator', 'Het aantal klanten op het station en hun hoofdzekeringen', 'De schakelgroep en de kortsluitspanning op het typeplaatje'],
-          answer: 'Belasting per kwartier en omgevingstemperatuur, liefst ook de topolie',
-          why: 'Een thermisch model heeft de belasting per kwartier, de omgevingstemperatuur en liefst de topolietemperatuur nodig. Netstationmonitoring en slimme meters leveren dat nu voor veel stations.',
+          q: 'Een netbeheerder wil berekenen hoe heet een transformator van binnen wordt en hoe snel hij daardoor veroudert. Welke gegevens heeft hij nodig?',
+          options: ['Belasting per kwartier en luchttemperatuur, liefst ook van de olie', 'De aanschafprijs en het bouwjaar van de transformator', 'Het aantal klanten op het station en hun hoofdzekeringen', 'De schakelgroep en de kortsluitspanning op het typeplaatje'],
+          answer: 'Belasting per kwartier en luchttemperatuur, liefst ook van de olie',
+          why: 'De warmte komt van de belasting, en de buitenlucht bepaalt hoe goed die weg kan. Per kwartier, want een korte piek warmt de olie nauwelijks op en een lange wel. Een meting van de olie maakt de berekening nauwkeuriger.',
         },
       ],
       practice: [
         {
-          q: 'Een planner wil een station van 400 kVA dat op koude avonden 125% piekt meteen vervangen. Wat is de beste eerste vraag?',
+          q: 'Een transformator van 400 kVA wordt op koude avonden 125% belast. Een planner wil hem meteen vervangen. Wat is de beste eerste vraag?',
           kind: 'best',
-          options: ['Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?', 'Welke transformator van 630 kVA is het snelst leverbaar?', 'Mag de aftakschakelaar een stap hoger, zodat de stroom daalt?', 'Hoe lang duurt die piek, en wat doet de hotspot dan, gemeten over een heel jaar?'],
-          answer: 'Hoe lang duurt die piek, en wat doet de hotspot dan, gemeten over een heel jaar?',
+          options: ['Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?', 'Welke transformator van 630 kVA is het snelst leverbaar, en tegen welke prijs?', 'Mag de aftakschakelaar een stap hoger, zodat de stroom daalt?', 'Hoe lang duurt die piek, en hoe heet wordt de wikkeling dan, over een heel jaar?'],
+          answer: 'Hoe lang duurt die piek, en hoe heet wordt de wikkeling dan, over een heel jaar?',
           close: 'Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?',
-          why: 'Een korte piek op een koude avond kan de transformator prima doorstaan. Of deze piek kwaad doet, hangt af van hoe lang hij duurt en hoe heet de hotspot wordt. De leeftijd is de goede tweede vraag: doet de piek kwaad, dan gaat een oude voor. Een aftakstap verandert de spanning, niet de belasting.',
+          why: 'Een korte piek op een koude avond kan hij prima doorstaan. Of deze piek kwaad doet, hangt af van hoe lang hij duurt en hoe heet het heetste punt wordt. De leeftijd is de goede tweede vraag: doet de piek kwaad, dan gaat een oude voor. Een aftakstap verandert de spanning, niet de belasting.',
         },
       ],
       situation: {
@@ -1133,10 +1133,10 @@ export default {
           why: 'Furanen ontstaan alleen als cellulose afbreekt, dus ze zijn een venster op het papier en zijn DP.',
         },
         {
-          q: 'Waarom is de trend tussen monsters vaak belangrijker dan één hoge waarde?',
-          options: ['Labs verwisselen vaak monsters van verschillende transformatoren', 'Gasniveaus dalen vanzelf na het bemonsteren', 'Een snelle stijging wijst op een fout die nu actief is', 'IEC 60599 verbiedt het gebruik van één monster'],
+          q: 'Een netbeheerder laat de olie van een transformator elk jaar onderzoeken op gassen die op een fout kunnen wijzen. Waarom zegt een stijging tussen twee monsters vaak meer dan één hoge waarde?',
+          options: ['Labs verwisselen vaak monsters van verschillende transformatoren', 'Gasniveaus dalen vanzelf na het bemonsteren', 'Een snelle stijging wijst op een fout die nu actief is', 'De norm IEC 60599 verbiedt het gebruik van één monster'],
           answer: 'Een snelle stijging wijst op een fout die nu actief is',
-          why: 'Normale niveaus verschillen per transformator en type; een snelle stijging laat een proces zien dat nu gaande is.',
+          why: 'De ene transformator heeft van zichzelf meer gas in de olie dan de andere, soms van een oude, gestopte fout. Eén hoge waarde kan dus onschuldig zijn. Komt er snel gas bij, dan gebeurt er nu iets.',
         },
         {
           q: 'Koppel elk gas in de olie aan waar het op wijst.',
@@ -1281,10 +1281,10 @@ export default {
       said: 'Wat engineers zeggen: “De index zegt: vervang er 400. De helft is gewoon oud. Laat me de oude zien die heet draaien en een historie hebben.”',
       recall: [
         {
-          q: 'Hoe achterhaal je of een health index meer toevoegt dan alleen de ouderdom?',
+          q: 'Een netbeheerder geeft elke transformator een score voor zijn conditie: de health index. Een collega denkt dat de score eigenlijk alleen de leeftijd laat zien. Hoe ga je dat na?',
           options: ['Meer invoer toevoegen tot de scores gelijkmatig over de schaal verdeeld zijn', 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt', 'De fabrikant vragen de score van de transformatoren in het park te bevestigen', 'Nagaan of de gewichten van de invoer in het rekenblad samen 100% zijn'],
           answer: 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt',
-          why: 'Een index die units alleen op leeftijd ordent, voegt niets toe. Voorspelt de ranglijst zonder leeftijd nog echte storingen, dan dragen de andere invoer informatie.',
+          why: 'Klopt de ranglijst zonder leeftijd nog met de echte storingen, dan zeggen de andere gegevens ook iets. Zakt hij in elkaar, dan heeft je collega gelijk en kun je net zo goed op leeftijd sorteren.',
         },
         {
           q: 'Een health index zegt dat twee units even waarschijnlijk binnenkort falen. De ene voedt een ziekenhuis, de andere een paar garages. Wat voeg je toe om te bepalen welke eerst gaat?',
@@ -1294,10 +1294,10 @@ export default {
           why: 'De index rangschikt hoe waarschijnlijk units falen. Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze risico, en dat bepaalt de volgorde.',
         },
         {
-          q: 'Een health-indexscore van 0 tot 100 zegt op zich weinig over hoe vaak een station faalt. Wat maakt er een faalkans van?',
-          options: ['De score afronden op hele getallen', 'Meer invoer met kleinere gewichten', 'Kalibreren tegen echte storingen', 'Goedkeuring van de index door de ACM'],
-          answer: 'Kalibreren tegen echte storingen',
-          why: 'Alleen een vergelijking met echte storingen laat zien hoe vaak transformatoren met een bepaalde score echt falen.',
+          q: 'Een netbeheerder geeft elke transformator een score van 0 tot 100 voor zijn conditie. Hoe vaak een transformator met score 80 echt kapotgaat, weet nog niemand. Hoe maak je van de score een kans?',
+          options: ['De score afronden op hele getallen', 'Meer invoer met kleinere gewichten', 'De scores naast de echte storingen leggen', 'Goedkeuring van de index door de ACM'],
+          answer: 'De scores naast de echte storingen leggen',
+          why: 'Je kijkt hoeveel transformatoren met score 80 de afgelopen jaren echt kapotgingen. Dat aandeel is de kans; dit heet kalibreren. Zonder die vergelijking weet je alleen dat 80 slechter is dan 60, niet hoeveel.',
         },
         {
           q: 'Een oude transformator draait elke avond heet. Een jongere, in een ander station, is licht belast. Een collega stelt voor om ze om te wisselen. Wat houdt dat in?',
@@ -1325,10 +1325,10 @@ export default {
           why: 'Omwisselen, de oudste units vervangen bij verzwaring en grote units reviseren zijn gebruiken van de index naast vervangen of laten staan. Bestellen op een score zonder kalibratie, of de belastingdata weglaten, maakt de index zwakker.',
         },
         {
-          q: 'Een heel gedetailleerde health index is gebouwd op gebrekkige data. Wat is het typische risico?',
-          options: ['Schijnprecisie: scores met decimalen die meer zeggen dan de data dragen', 'De ranglijst zet de jongste transformatoren vooraan', 'De index kan niet tegen storingen gekalibreerd worden', 'De index wordt afgekeurd door de Nederlandse norm voor assetmanagement'],
-          answer: 'Schijnprecisie: scores met decimalen die meer zeggen dan de data dragen',
-          why: 'Veel transformatoren hebben geen belastingdata van vóór de slimme meter en storingsoorzaken worden wisselend gecodeerd, dus een gedetailleerde index op slechte data geeft schijnprecisie.',
+          q: 'Een netbeheerder geeft elke transformator een cijfer voor zijn conditie: de health index. Het cijfer heeft twee decimalen, maar veel gegevens eronder ontbreken of kloppen niet. Wat is het gevaar?',
+          options: ['Schijnprecisie: het cijfer lijkt nauwkeuriger dan de gegevens zijn', 'De ranglijst zet de jongste transformatoren vooraan', 'De index kan niet tegen storingen gekalibreerd worden', 'De index wordt afgekeurd door de Nederlandse norm voor assetmanagement'],
+          answer: 'Schijnprecisie: het cijfer lijkt nauwkeuriger dan de gegevens zijn',
+          why: 'Twee decimalen wekken vertrouwen, maar bij veel transformatoren ontbreken oude belastingdata en zijn storingsoorzaken wisselend genoteerd. Dan kies je tussen 7,31 en 7,28 op basis van ruis. Grove klassen zijn hier eerlijker.',
         },
       ],
       practice: [
@@ -1472,11 +1472,11 @@ export default {
           why: 'Graafmachines die kabels raken veroorzaken veel storingen, ondanks de verplichte KLIC-melding, de aanvraag van kabelkaarten vóór het graven.',
         },
         {
-          q: 'Waarom zijn overgangsmoffen gevoelig?',
+          q: 'Een overgangsmof is een verbinding tussen twee stukken kabel die in de grond ligt. Waarom gaat zo’n mof vaker kapot dan een gewone?',
           hint: 'Vraag je af wat deze mof lastiger te monteren maakt dan een gewone. Het woord overgang helpt je.',
-          options: ['Ze voeren meer stroom dan andere moffen', 'Ze verbinden twee verschillende kabeltypes', 'Ze komen vooral voor in oude LS-netten', 'Ze worden in een fabriek gemaakt, niet ter plaatse'],
-          answer: 'Ze verbinden twee verschillende kabeltypes',
-          why: 'Papierkabel en XLPE aan elkaar maken vraagt andere materialen, extra vakmanschap en zorg.',
+          options: ['Hij voert meer stroom dan de andere moffen in hetzelfde tracé', 'Hij verbindt een oude papierkabel met een nieuwe kunststofkabel', 'Hij zit vooral in oude laagspanningsnetten onder de stoep', 'Hij wordt in een fabriek gemaakt en niet in de sleuf'],
+          answer: 'Hij verbindt een oude papierkabel met een nieuwe kunststofkabel',
+          why: 'Papier met olie en droge kunststof vragen elk hun eigen materiaal en aanpak, en die moeten in één mof samenkomen. Dat vraagt extra vakmanschap, in een sleuf, met de hand. Een klein foutje wordt later een storing.',
         },
         {
           q: 'Koppel elke kabelterm aan wat het is.',
@@ -1637,16 +1637,16 @@ export default {
           why: 'Hoogspanningspulsen geven een klap op de foutplek die je met een bodemmicrofoon precies kunt vinden.',
         },
         {
-          q: 'Waarom is de periode na het omschakelen maar vóór de reparatie een risico?',
-          options: ['Zonder reserve duurt een tweede storing langer', 'Klanten op de gesloten ring krijgen een hogere spanning', 'Het gerepareerde stuk wordt warm terwijl het nog open ligt', 'Het defecte stuk blijft onder spanning tot de ploeg er is'],
-          answer: 'Zonder reserve duurt een tweede storing langer',
-          why: 'Met het openpunt gesloten is er voor die ring geen tweede voeding meer.',
+          q: 'In een ring van stations is een kabel stukgegaan. De klanten hebben weer stroom, van de andere kant van de ring. De kabel is nog niet gerepareerd. Waarom is het nu een riskante tijd?',
+          options: ['Bij een tweede storing is er geen andere kant meer over', 'Klanten krijgen van de andere kant een te hoge spanning', 'Het kapotte stuk wordt warm terwijl het open ligt', 'Het kapotte stuk blijft onder spanning tot de ploeg er is'],
+          answer: 'Bij een tweede storing is er geen andere kant meer over',
+          why: 'Een ring kan van twee kanten stroom krijgen, en één kant is nu weg. Gaat er nog iets stuk, dan zitten klanten zonder stroom tot de reparatie klaar is. Daarom wil je niet te lang wachten met repareren.',
         },
         {
           q: 'Wat is in Nederland verplicht vóór mechanisch graven?',
           options: ['Een vergunning van TenneT, de landelijke netbeheerder', 'Een telefoontje naar de energieleverancier van de klant vooraf', 'Kabels in de buurt vooraf uitschakelen', 'Een KLIC-melding voor de kaarten van kabels en leidingen'],
           answer: 'Een KLIC-melding voor de kaarten van kabels en leidingen',
-          why: 'Via de KLIC-melding krijgt de grondroerder de kaarten van ondergrondse kabels en leidingen.',
+          why: 'Je meldt bij het KLIC waar je gaat graven en krijgt kaarten van alles wat daar in de grond ligt. Zo raak je geen kabel of gasleiding. Uitschakelen hoeft daarvoor niet, en een vergunning laat niet zien waar iets ligt.',
         },
         {
           q: 'Zet de stappen van een MS-kabelstoring op volgorde, van de uitval tot het herstel.',
@@ -1672,11 +1672,11 @@ export default {
           why: 'De schakelaar ruimt de fout op, verklikkers beperken het stuk, de reflectiemeter schat de afstand, en de microfoon vindt de exacte plek nadat de stootgenerator de fout laat doorslaan.',
         },
         {
-          q: 'Waarvoor dient het normaal openpunt in een MS-ring?',
+          q: 'Een ring van middenspanningskabels voedt de stations in een wijk. Op één punt staat de ring altijd open, het normaal openpunt. Wat heb je daaraan?',
           hint: 'Zie de ring als een lus die op één plek open staat. Wanneer zou het helpen die opening te verplaatsen?',
-          options: ['De kortsluitverklikkers kunnen maandelijks getest worden', 'De ring voert in normaal bedrijf twee keer zoveel stroom', 'Na een storing kan het gezonde deel van de andere kant gevoed worden', 'Klanten aan de ring krijgen een hogere spanning'],
+          options: ['De kortsluitverklikkers kunnen maandelijks getest worden', 'De ring kan op een gewone dag twee keer zoveel stroom voeren', 'Na een storing kan het gezonde deel van de andere kant gevoed worden', 'Klanten aan de ring krijgen een hogere spanning'],
           answer: 'Na een storing kan het gezonde deel van de andere kant gevoed worden',
-          why: 'De ring is als lus gebouwd maar wordt open bedreven, dus elke helft wordt van één kant gevoed. Na een storing voedt het sluiten van het openpunt het gezonde deel van de andere kant.',
+          why: 'Door de opening krijgt elke helft stroom van één kant, dus een storing raakt maar één helft. Daarna sluit je het openpunt, en dan komt de stroom voor het gezonde deel van de andere kant.',
         },
       ],
       practice: [
@@ -1813,18 +1813,18 @@ export default {
           why: 'Een frequentie per lengte en per jaar maakt bestanden van verschillende grootte vergelijkbaar. Uitgesplitst naar type, moftype en leeftijd laat ze zien welke moftypes steeds weer falen, zodat je een campagne kunt starten.',
         },
         {
-          q: 'Een kabelstuk laat bij een test een hoge tan delta zien. Waar wijst dat vooral op?',
+          q: 'Een meetploeg meet aan een oude kabel hoeveel energie er in de isolatie verloren gaat (tan delta). De waarde is hoog. Waar wijst dat vooral op?',
           hint: 'Tan delta meet hoeveel energie verloren gaat in het materiaal tussen geleider en scherm. Wat zou dat verlies verhogen?',
-          options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting is slecht gemonteerd', 'Het kabelstuk is overbelast en wordt te warm'],
+          options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting zit slecht op de isolatie', 'De kabel is overbelast en wordt te warm'],
           answer: 'De isolatie als geheel is nat of aangetast',
-          why: 'Tan delta meet verliezen over de hele isolatie; losse zwakke plekken vind je met PD.',
+          why: 'Tan delta geeft één getal voor de isolatie over de hele lengte. Is die nat of aangetast, dan gaat er overal wat energie verloren. Eén slechte mof valt daarin weg; die vind je met een meting van partiële ontlading (PD).',
         },
         {
           lintOk: 'Verwart de twee kabelsoorten: de test werkt ook op papier, het bezwaar is de extra belasting.',
-          q: 'Waarom kan een offline test op verhoogde spanning omstreden zijn bij oude GPLK-kabel?',
-          options: ['Hij kan een zwakke mof laten falen', 'Hij verdrijft vocht en maakt de kabel beter', 'Hij werkt wel op XLPE, maar niet op papier', 'Hij vraagt een langere onderbreking dan de reparatie zelf'],
-          answer: 'Hij kan een zwakke mof laten falen',
-          why: 'De verhoogde testspanning belast de isolatie; een mof aan het eind van zijn leven kan tijdens de test doorslaan.',
+          q: 'Een netbeheerder wil een oude papierkabel (GPLK) testen: uit bedrijf, met een hogere spanning dan normaal. Een collega is daar geen voorstander van. Welk argument heeft hij?',
+          options: ['De test kan een zwakke mof slopen die nu nog werkt', 'De test verdrijft vocht, zodat je de kabel te goed inschat', 'De test werkt op kunststof kabel, maar niet op papier', 'De test duurt langer dan de reparatie van een storing zelf'],
+          answer: 'De test kan een zwakke mof slopen die nu nog werkt',
+          why: 'De hogere spanning belast de isolatie extra. Een mof die nog jaren had kunnen meegaan, kan dan tijdens de test doorslaan. Voorstanders zeggen: liever nu, met een ploeg erbij, dan straks met klanten zonder stroom.',
         },
         {
           q: 'Je wilt weten hoe goed een oude middenspanningskabel er nog aan toe is. Wat vertelt of doet elke test?',
@@ -1998,11 +1998,11 @@ export default {
         },
         {
           lintOk: 'Meten en beveiligen worden vaak verward: DTS meet de temperatuur en schakelt zelf niets.',
-          q: 'Een netbeheerder laat naast een zwaar belast MS-tracé een glasvezel voor DTS meelopen. Wat voegt DTS toe aan het tracé?',
+          q: 'Langs een zwaar belaste kabel legt een netbeheerder een glasvezel met een meetsysteem dat DTS heet. Wat levert dat op?',
           hint: 'Wat begrenst dit zwaar belaste tracé, en waar erlangs kan dat het ergst zijn?',
-          options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
+          options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede kabel als reserve'],
           answer: 'Elke meter een temperatuurmeting',
-          why: 'Een glasvezel langs de kabel meet de temperatuur over de hele lengte, zodat je het echte hete punt kent.',
+          why: 'De warmste plek bepaalt hoeveel stroom de kabel mag voeren, maar je weet niet waar die ligt. De glasvezel meet over de hele lengte, dus je vindt het echte hete punt in plaats van te rekenen met aannames.',
         },
         {
           q: 'Je wilt weten hoeveel stroom een kabeltracé mag voeren. Wat betekent elk van deze dingen daarvoor?',
@@ -2157,14 +2157,14 @@ export default {
           q: 'Hoe wordt een kleine aansluiting tot 3 × 80 A meestal aangesloten?',
           options: ['Rechtstreeks op de MS-ring in de straat', 'Op de LS-kabel in de straat voor de deur', 'Op een eigen kleine transformator ter plaatse', 'Op het hoogspanningsnet van TenneT'],
           answer: 'Op de LS-kabel in de straat voor de deur',
-          why: 'Kleine aansluitingen hangen aan het lokale LS-net.',
+          why: 'Onder de stoep ligt al een laagspanningskabel, en die kan zo’n klein vermogen er meestal bij hebben. Een eigen transformator of een plek op de middenspanningsring is pas nodig bij een veel grotere vraag.',
         },
         {
           lintOk: 'Toetst of je grootte aan spanningsniveau koppelt; dit is het ene uiterste, het 150 kV-net het andere.',
           q: 'Wat krijgt een grote klant van een paar honderd kVA of meer meestal?',
           options: ['Een gewone huisaansluiting van 3 × 25 A, als een woning', 'Twee of drie aansluitingen van 3 × 80 A naast elkaar', 'Een directe aansluiting op het 150 kV-net van TenneT', 'Een MS-aansluiting met een eigen station of MS-ruimte'],
           answer: 'Een MS-aansluiting met een eigen station of MS-ruimte',
-          why: 'Boven een paar honderd kVA worden LS-kabels onpraktisch.',
+          why: 'Bij 400 V hoort bij zoveel vermogen een heel grote stroom, en daarvoor zijn de kabels in de straat te dun. Op middenspanning is de stroom veel kleiner. De klant zet die spanning dan in een eigen station om.',
         },
         {
           q: 'Welke maatregel maakt de doorlooptijd van aansluitingen het vaakst korter?',
@@ -2173,7 +2173,7 @@ export default {
           why: 'Wachten op vergunningen is vaak de langste stap; parallel werken scheelt weken.',
         },
         {
-          q: 'Zet de vijf stappen van een nieuwe aansluiting op volgorde.',
+          q: 'Een bedrijf wil een nieuwe aansluiting op het stroomnet. Welke stappen doorloopt dat? Zet ze op volgorde.',
           kind: 'order',
           items: [
             'Aanvraag',
@@ -2182,7 +2182,7 @@ export default {
             'Werkvoorbereiding',
             'Uitvoering',
           ],
-          why: 'De klant vraagt aan, de netbeheerder checkt de capaciteit, ontwerpt het tracé, bereidt het werk voor met vergunningen en materiaal, en daarna voert de ploeg het uit.',
+          why: 'Eerst kijkt de netbeheerder of het net de gevraagde stroom aankan; anders ontwerp je iets dat niet mag worden aangesloten. Het ontwerp bepaalt welke vergunningen en materialen nodig zijn, en pas als die er zijn kan de ploeg beginnen.',
         },
         {
           q: 'Een klant wacht op een grote nieuwe aansluiting en vraagt wat de begrippen en aantallen weken betekenen. Wat hoort bij wat?',
@@ -2328,16 +2328,16 @@ export default {
           why: 'Een standaard past de meeste gevallen goed, maar niet elk geval perfect; sommige plekken krijgen meer capaciteit dan ze vandaag nodig hebben.',
         },
         {
-          q: 'Waarom stemmen netbeheerders specificaties met elkaar af?',
-          options: ['Omdat de wet één leverancier verplicht stelt', 'Omdat de toezichthouder gelijke specificaties voorschrijft', 'Zodat leveranciers in serie en sneller maken', 'Zodat ze monteurs en busjes kunnen delen'],
-          answer: 'Zodat leveranciers in serie en sneller maken',
-          why: 'Gedeelde specificaties geven leveranciers grotere, voorspelbare volumes.',
+          q: 'Een netbeheerder koopt transformatoren volgens een lijst met eisen, de specificatie. Waarom spreekt hij met andere netbeheerders af om dezelfde lijst te gebruiken?',
+          options: ['Omdat de wet één leverancier verplicht stelt', 'Omdat de toezichthouder gelijke specificaties voorschrijft', 'Zodat leveranciers in grote series en sneller kunnen maken', 'Zodat ze monteurs en busjes kunnen delen'],
+          answer: 'Zodat leveranciers in grote series en sneller kunnen maken',
+          why: 'Vraagt iedereen hetzelfde, dan maakt een fabriek één type in grote aantallen in plaats van voor elke klant iets anders. Dat gaat sneller en de vraag is beter te voorspellen. Niemand verplicht het: het is in ieders voordeel.',
         },
         {
-          q: 'Wat ondermijnt een standaard het vaakst?',
-          options: ['Te weinig types in de catalogus om uit te kiezen', 'Leveranciers die hun product zonder bericht wijzigen', 'Slecht weer dat het bouwen op locatie vertraagt', 'Veel uitzonderingen zonder helder proces'],
-          answer: 'Veel uitzonderingen zonder helder proces',
-          why: 'Elke uitzondering brengt maatwerk en voorraadproblemen terug.',
+          q: 'Een netbeheerder bouwt met een paar standaardstations. Na twee jaar is toch bijna elk station weer anders. Wat is daarvan meestal de oorzaak?',
+          options: ['De catalogus heeft te weinig types om uit te kiezen', 'De leveranciers wijzigen hun product zonder bericht', 'Slecht weer vertraagt het bouwen op locatie', 'Er worden veel uitzonderingen gemaakt, zonder proces'],
+          answer: 'Er worden veel uitzonderingen gemaakt, zonder proces',
+          why: 'Elke uitzondering lijkt op zichzelf redelijk, maar vraagt een eigen ontwerp en eigen onderdelen. Moet je een afwijking aanvragen met een reden, dan blijft het bij de gevallen waar het echt niet anders kan.',
         },
         {
           q: 'Een netbeheerder gaat over op standaard netstations. Welke uitleg hoort bij welke term?',
@@ -2351,17 +2351,17 @@ export default {
           why: 'Een standaard werkt via een catalogus van prefab kiosken, raamovereenkomsten die leveranciers voorspelbare volumes geven voor serieproductie, en een uitzonderingsproces dat afwijkingen onder controle houdt.',
         },
         {
-          q: 'Wat levert een standaard op? Kies alles wat past.',
+          q: 'Een netbeheerder bouwt overal hetzelfde type netstation in plaats van elk station apart te ontwerpen. Wat levert dat op? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Geen uitzonderingsregels meer nodig', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen'],
+          options: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Een proces voor uitzonderingen is niet meer nodig', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen'],
           answers: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen'],
-          why: 'Hoe meer klussen een standaard volgen, hoe minder engineering elke klus vraagt en hoe minder verrassingen er op locatie zijn. Monteurs leren één manier van werken en onderdelen passen. De standaard heeft nog steeds een uitzonderingsproces nodig.',
+          why: 'Wat je één keer hebt uitgezocht, hoef je bij de volgende klus niet opnieuw te doen: tekenen, leren en onderdelen op voorraad leggen. Toch past het type niet op elke plek, dus een proces voor uitzonderingen blijft nodig.',
         },
         {
-          q: 'Een ontwerper begint aan een nieuw netstation. Wat verandert een standaard voor het ontwerpwerk?',
-          options: ['Het dichtstbijzijnde bestaande station op de kaart kopiëren', 'Het station ontwerpen maar een standaardkabel gebruiken', 'Eerst de transformator bestellen en daarna ontwerpen', 'Een type kiezen uit een catalogus in plaats van ontwerpen'],
-          answer: 'Een type kiezen uit een catalogus in plaats van ontwerpen',
-          why: 'Met een standaard kiest de ontwerper een prefab type uit een catalogus, zodat elk station uren kost om te kiezen en aan te passen in plaats van een volledig ontwerp.',
+          q: 'Een ontwerper tekende elk nieuw netstation zelf. Nu heeft zijn bedrijf een standaard voor netstations. Hoe begint hij voortaan aan een nieuw station?',
+          options: ['Hij kopieert het dichtstbijzijnde bestaande station op de kaart', 'Hij ontwerpt het station zelf, maar met een standaardkabel', 'Hij bestelt eerst de transformator en ontwerpt daarna', 'Hij kiest een type uit de catalogus en past het aan de plek aan'],
+          answer: 'Hij kiest een type uit de catalogus en past het aan de plek aan',
+          why: 'Een station tekenen kost veel meer tijd dan er een kiezen en aan de plek aanpassen. Het denkwerk zit al in de catalogus. Een bestaand station kopiëren lijkt hetzelfde, maar dan neem je ook de eigenaardigheden van die plek mee.',
         },
       ],
       practice: [
@@ -2505,10 +2505,10 @@ export default {
           why: 'Netbeheerders vallen onder de speciale sectoren; boven de drempel moeten ze volgens die richtlijn aanbesteden. Richtlijn 2014/24/EU is voor gewone overheidsopdrachten. Ecodesign stelt de verliesgrenzen, niet de procedure.',
         },
         {
-          q: 'Waarom indexeren kopers in een raamcontract vaak de koper- en staalprijzen?',
-          options: ['De wet eist een vaste prijs voor metalen', 'Die bewegen veel over een contract van jaren', 'Het maakt de transformatoren zuiniger in gebruik', 'De leverancier moet dan sneller leveren'],
-          answer: 'Die bewegen veel over een contract van jaren',
-          why: 'Een indexclausule deelt het prijsrisico, zodat leveranciers er geen grote marge voor hoeven op te tellen.',
+          q: 'Een netbeheerder sluit een contract voor jaren om transformatoren te kopen. De prijs beweegt mee met die van koper en staal. Waarom spreken ze dat af?',
+          options: ['De wet verbiedt een vaste prijs voor metalen', 'Metaalprijzen kunnen in die jaren sterk veranderen', 'Het maakt de transformatoren zuiniger in gebruik', 'De leverancier moet dan sneller leveren'],
+          answer: 'Metaalprijzen kunnen in die jaren sterk veranderen',
+          why: 'Bij een vaste prijs draagt de leverancier al het risico, en daarvoor rekent hij vooraf een flinke marge. Beweegt de prijs mee (indexeren), dan hoeft dat niet. De koper betaalt dan soms meer, soms minder.',
         },
         {
           q: 'Zet de fasen van het inkopen van distributietransformatoren op volgorde.',
@@ -2531,7 +2531,7 @@ export default {
             ['FAT', 'Routinetests die de koper bijwoont, voor een eerste exemplaar of een steekproef'],
             ['Verliezen boven de garantie', 'Kunnen een boete geven, of afkeur boven de Ecodesigngrenzen'],
           ],
-          why: 'Routinetests gebeuren bij elke transformator, typetests één keer per ontwerp, en bij een FAT is de koper erbij. Gemeten verliezen boven de gegarandeerde waarden hebben gevolgen in het contract.',
+          why: 'Een opwarmproef is duur, dus die doe je één keer per ontwerp. Fouten in één exemplaar vind je met de routinetest. Bij een FAT kijkt de koper mee, zodat hij een probleem ziet voordat de transformator op transport gaat.',
         },
       ],
       practice: [

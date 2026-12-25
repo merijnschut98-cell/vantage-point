@@ -458,10 +458,10 @@ export default {
           why: 'Een pijl betekent “moet vóór”. Zonder pijl is er geen volgorde afgesproken, dus de taken kunnen op elk moment of op verschillende stations tegelijk.',
         },
         {
-          q: 'Je verdeelt het werk over een lijn en let alleen op welke taak vóór welke moet. Op de vloer werkt die verdeling toch niet. Waar had je ook op moeten letten? Kies alle juiste antwoorden.',
+          q: 'Je verdeelt de taken over een lijn en let alleen op de volgorde: welke taak vóór welke moet. Op papier klopt het, maar op de vloer kun je de lijn zo niet neerzetten. Waar had je ook op moeten letten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'De pauzetijden van de operators', 'Of taken veilig naast elkaar kunnen gebeuren', 'Hoeveel operators er graag aan de lijn willen staan', 'Hoe lang de lijn op de vloer kan worden'],
-          answers: ['Waar een taak moet gebeuren, door gereedschap of kant van het product', 'Of taken veilig naast elkaar kunnen gebeuren', 'Hoe lang de lijn op de vloer kan worden'],
+          options: ['Of een taak aan één plek vastzit, bijvoorbeeld door een grote machine', 'De pauzetijden van de operators', 'Of taken veilig naast elkaar kunnen gebeuren', 'Hoeveel operators er graag aan de lijn willen staan', 'Hoeveel meter ruimte er op de vloer is'],
+          answers: ['Of een taak aan één plek vastzit, bijvoorbeeld door een grote machine', 'Of taken veilig naast elkaar kunnen gebeuren', 'Hoeveel meter ruimte er op de vloer is'],
           why: 'Naast de volgorde tellen de plek waar een taak moet gebeuren (een zone), de veiligheid en de ruimte op de vloer: een lijn kan niet langer worden dan de hal toelaat. Pauzes zitten al in de beschikbare tijd en het aantal operators volgt uit de verdeling, niet andersom.',
         },
       ],
@@ -1096,7 +1096,7 @@ export default {
       said: 'Wat engineers zeggen: “Zolang de lasrobot in de pauze stilstaat, hoeven we het over een tweede robot niet te hebben.”',
       recall: [
         {
-          q: 'Eén machine is de langzaamste en houdt de hele fabriek op. De directeur wil er een tweede naast kopen. Wat doe je vóór die tijd?',
+          q: 'Eén machine is de langzaamste en houdt de hele fabriek op. De directeur wil er een tweede naast kopen. Wat probeer je eerst, voordat jullie dat geld uitgeven?',
           hint: 'Een extra machine kost veel geld en tijd. Wat kost bijna niets en levert ook output op?',
           options: ['De andere machines voller laten draaien', 'Meer voorraad aan het begin van de lijn leggen', 'De klant vragen of hij langer wil wachten', 'Haar beter gebruiken en de rest op haar afstemmen'],
           answer: 'Haar beter gebruiken en de rest op haar afstemmen',
@@ -1124,7 +1124,7 @@ export default {
           q: 'Een fabriek draait volle series, ook als de klant kleinere orders wil, en de output blijft achter. Wat voor beperking is dat?',
           options: ['Een machinebeperking: er moet een tweede machine bij', 'Een marktbeperking: er is te weinig vraag', 'Een beleidsbeperking: een regel, die weinig kost om op te heffen', 'Een personeelsbeperking: er zijn te weinig operators voor de orders'],
           answer: 'Een beleidsbeperking: een regel, die weinig kost om op te heffen',
-          why: 'Een regel die de output begrenst is een beleidsbeperking. Opheffen kost vooral discussie, geen investering.',
+          why: 'Machines en mensen zijn er genoeg, en de klant wil bestellen. Alleen de eigen regel “altijd volle series” houdt kleine orders tegen. Zo’n regel kun je veranderen zonder iets te kopen, maar je moet er wel met elkaar over praten.',
         },
       ],
       practice: [
@@ -1460,7 +1460,7 @@ export default {
             ['Kwaliteit', 'Goede stuks gedeeld door gemaakte stuks'],
             ['Rework', 'Een fout stuk alsnog repareren'],
           ],
-          why: 'Elk deel heeft een eigen noemer en teller: tijd, snelheid of goede stuks. Rework is een kwaliteitsverlies.',
+          why: 'Elk deel vangt een ander verlies: stilstaan, te langzaam draaien en foute stuks maken. Een gerepareerd stuk telt niet als in één keer goed. Het heeft de machine of een mens extra tijd gekost, dus het hoort bij het kwaliteitsverlies.',
         },
         {
           q: 'Na een dienst reken je de OEE van een machine uit, de score voor goede stuks op volle snelheid. Zet de stappen in de goede volgorde.',
@@ -1605,10 +1605,10 @@ export default {
           why: 'Als 30% op overig staat, passen de codes niet bij wat er echt gebeurt. Weglaten verstopt juist de grootste post. Vraag je alleen om minder “overig”, dan verhuizen de minuten naar een verkeerde code.',
         },
         {
-          q: 'Welke gegevens leg je bij elke stop minimaal vast?',
+          q: 'Een machine staat af en toe stil. Je wilt later kunnen zien welke oorzaak de meeste tijd kost. Wat leg je bij elke stop minimaal vast?',
           options: ['De oorzaak in vrije tekst; de rest volgt uit de planning', 'De begintijd, de duur, de machine en een oorzaakcode', 'De naam van de operator en de oorzaak in vrije tekst', 'De totale duur van de dienst en de OEE'],
           answer: 'De begintijd, de duur, de machine en een oorzaakcode',
-          why: 'Met begintijd, duur, machine en oorzaakcode kun je later per oorzaak minuten optellen. Zonder duur of oorzaak is de lijst niet te sorteren.',
+          why: 'Met een vaste code en de duur kun je per oorzaak de minuten optellen. In vrije tekst schrijft iedereen iets anders, en dan valt er niets op te tellen. De naam van de operator zegt niets over de oorzaak.',
         },
         {
           q: 'Naast een lijn hangt een bord dat de ploeg ieder uur invult. Het doel: vandaag nog ingrijpen als het misloopt. Wat moet er op dat bord staan?',
@@ -2109,7 +2109,7 @@ export default {
             ['Instelkaart', 'Blad met de juiste instellingen per product'],
             ['Vaste aanslag', 'Waar het gereedschap tegenaan schuift'],
           ],
-          why: 'Intern en extern verschillen in of de machine stil moet staan, de instelkaart legt de instellingen vast en een vaste aanslag zorgt dat de instelling in één keer goed is.',
+          why: 'Hoe meer intern werk je extern maakt, hoe korter de machine stilstaat. De instelkaart en de vaste aanslag helpen bij wat overblijft: je hoeft niet te zoeken naar de goede stand, dus er zijn minder proefstukken nodig.',
         },
       ],
       situation: {
@@ -2238,13 +2238,13 @@ export default {
           q: 'Een team heeft het ombouwen van een machine een stuk korter gemaakt. Wat zorgt ervoor dat die winst blijft?',
           options: ['Een tweede workshop over een jaar', 'De video goed bewaren als instructie voor nieuwe mensen', 'Een bonus voor snelle omstellingen', 'Een vaste werkwijze met een eigenaar en een gemeten tijd'],
           answer: 'Een vaste werkwijze met een eigenaar en een gemeten tijd',
-          why: 'Zonder vastgelegde werkwijze, iemand die hem bewaakt en een gemeten tijd zakt de winst weg.',
+          why: 'Zonder vaste werkwijze doet iedereen het na een tijd weer op zijn eigen manier. De gemeten tijd laat zien dat het langzamer wordt, en de eigenaar doet er dan iets aan. Een bonus beloont haast, en een video alleen houdt niemand bij de les.',
         },
         {
-          q: 'Waarom film je de omstelling in plaats van de omsteller te vragen hoe het gaat?',
+          q: 'Je wilt het ombouwen van een machine korter maken. Waarom film je het, in plaats van de omsteller te vragen hoe het gaat?',
           options: ['Zo kun je de omsteller later beoordelen', 'Mensen onderschatten zoeken en lopen; de video toont elke stap', 'De klant eist bij elke audit een video van elke omstelling op de lijn', 'Een video is sneller dan een gesprek'],
           answer: 'Mensen onderschatten zoeken en lopen; de video toont elke stap',
-          why: 'Wie het werk doet, ziet de eigen zoek- en looptijd nauwelijks. De video met tijden maakt het zichtbaar.',
+          why: 'Wie druk bezig is, merkt niet dat hij drie keer naar de kast loopt. Op de video kun je elke stap terugkijken en de tijd erbij schrijven. Film het werk en niet de persoon: wie zich beoordeeld voelt, werkt anders dan normaal.',
         },
         {
           q: 'Een team bracht het ombouwen van een machine van 48 naar 28 minuten, met een vaste werkwijze en een kar met gereedschap. Welke signalen waarschuwen dat het weer langzamer gaat worden? Kies alle juiste antwoorden.',

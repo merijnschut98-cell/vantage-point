@@ -458,10 +458,10 @@ export default {
           why: 'An arrow means “must come before”. With no arrow no order is agreed, so the tasks can go at any moment or on different stations at the same time.',
         },
         {
-          q: 'You share out the work over a line and only watch which task must come before which. On the floor it still does not work. What else should you have watched? Select all that apply.',
+          q: 'You divide the tasks over a line and only watch the order: which task must come before which. It works on paper, but on the floor you cannot set the line up like that. What else should you have watched? Select all that apply.',
           kind: 'all',
-          options: ['Where a task must happen, because of tools or the side of the product', 'The operators’ break times', 'Whether tasks can safely happen side by side', 'How many operators would like to work on the line', 'How long the line can be on the floor'],
-          answers: ['Where a task must happen, because of tools or the side of the product', 'Whether tasks can safely happen side by side', 'How long the line can be on the floor'],
+          options: ['Whether a task is tied to one place, for example by a big machine', 'The operators’ break times', 'Whether tasks can safely happen side by side', 'How many operators would like to work on the line', 'How many metres of space there are on the floor'],
+          answers: ['Whether a task is tied to one place, for example by a big machine', 'Whether tasks can safely happen side by side', 'How many metres of space there are on the floor'],
           why: 'Besides the order, three things count: the place where a task must happen (a zone), safety and floor space, because a line cannot get longer than the hall allows. Breaks are already in the available time and the number of operators follows from the split, not the other way round.',
         },
       ],
@@ -1096,7 +1096,7 @@ export default {
       said: 'What engineers say: “As long as the welding robot stands still during the break, there’s no point talking about a second robot.”',
       recall: [
         {
-          q: 'One machine is the slowest and holds up the whole plant. The director wants to buy a second one next to it. What do you do before that?',
+          q: 'One machine is the slowest and holds up the whole plant. The director wants to buy a second one next to it. What do you try first, before you spend that money?',
           hint: 'An extra machine costs a lot of money and time. What costs almost nothing and still gives output?',
           options: ['Run the rest of the machines at full load', 'Put more stock at the start of the line', 'Ask the customer to wait longer', 'Use it better and tune the rest to it'],
           answer: 'Use it better and tune the rest to it',
@@ -1124,7 +1124,7 @@ export default {
           q: 'A plant runs full batches, even when customers want smaller orders, and output falls behind. What kind of constraint is that?',
           options: ['A machine constraint: a second machine is needed', 'A market constraint: there is too little demand', 'A policy constraint: a rule, which costs little to lift', 'A people constraint: there are too few operators for the orders'],
           answer: 'A policy constraint: a rule, which costs little to lift',
-          why: 'A rule that caps output is a policy constraint. Lifting it costs mostly discussion, not investment.',
+          why: 'There are machines and people enough, and the customer wants to order. Only the plant’s own rule “always full batches” holds up small orders. You can change such a rule without buying anything, but you do have to talk it through.',
         },
       ],
       practice: [
@@ -1460,7 +1460,7 @@ export default {
             ['Quality', 'Good parts divided by parts made'],
             ['Rework', 'Fixing a bad part after all'],
           ],
-          why: 'Each part has its own numerator and denominator: time, speed or good parts. Rework is a quality loss.',
+          why: 'Each part catches a different loss: standing still, running too slowly and making bad parts. A repaired part does not count as good the first time. It cost the machine or a person extra time, so it belongs to the quality loss.',
         },
         {
           q: 'After a shift you work out the OEE of a machine, the score for good parts at full speed. Put the steps in the right order.',
@@ -1605,10 +1605,10 @@ export default {
           why: 'If 30% is booked as other, the codes don’t match what really happens. Leaving it out hides the biggest item. If you only ask for less “other”, the minutes move to a wrong code.',
         },
         {
-          q: 'Which data do you record at minimum for every stop?',
+          q: 'A machine stops now and then. Later you want to see which cause costs the most time. What do you record at minimum for every stop?',
           options: ['The cause in free text; the rest follows from the plan', 'The start time, the duration, the machine and a reason code', 'The operator’s name and the cause in free text', 'The total length of the shift and the OEE'],
           answer: 'The start time, the duration, the machine and a reason code',
-          why: 'With start time, duration, machine and reason code you can add up minutes per cause later. Without duration or cause the list cannot be sorted.',
+          why: 'With a fixed code and the duration you can add up the minutes per cause. In free text everyone writes something else, and then there is nothing to add up. The operator’s name says nothing about the cause.',
         },
         {
           q: 'Next to a line hangs a board that the crew fills in every hour. The aim: to step in today when things go wrong. What has to be on that board?',
@@ -2109,7 +2109,7 @@ export default {
             ['Setting sheet', 'Sheet with the right settings per product'],
             ['Fixed locator', 'What the tool slides against'],
           ],
-          why: 'Internal and external differ in whether the machine must stop, the setting sheet fixes the settings and a fixed locator makes the setting right the first time.',
+          why: 'The more internal work you turn into external work, the shorter the machine stands still. The setting sheet and the fixed locator help with what is left: you do not have to search for the right position, so you need fewer trial parts.',
         },
       ],
       situation: {
@@ -2238,13 +2238,13 @@ export default {
           q: 'A team has made a machine changeover a good deal shorter. What makes sure that gain lasts?',
           options: ['A second workshop in a year’s time', 'Keeping the video safe as training for new people', 'A bonus for fast changeovers', 'A fixed method with an owner and a measured time'],
           answer: 'A fixed method with an owner and a measured time',
-          why: 'Without a fixed method, someone who guards it and a measured time, the gain fades.',
+          why: 'Without a fixed method everyone goes back to their own way after a while. The measured time shows that it is getting slower, and the owner then does something about it. A bonus rewards haste, and a video alone keeps nobody on track.',
         },
         {
-          q: 'Why do you film the changeover instead of asking the setter how it goes?',
+          q: 'You want to make a machine changeover shorter. Why do you film it, instead of asking the setter how it goes?',
           options: ['So you can assess the setter later', 'People underestimate searching and walking; the video shows every step', 'The customer requires a video of every changeover at every single audit', 'A video is quicker than a conversation'],
           answer: 'People underestimate searching and walking; the video shows every step',
-          why: 'Whoever does the work barely sees their own searching and walking time. The video with times makes it visible.',
+          why: 'Someone who is busy does not notice walking to the cupboard three times. On the video you can play back every step and write down the time. Film the work and not the person: whoever feels judged works differently from normal.',
         },
         {
           q: 'A team brought a machine changeover from 48 to 28 minutes, with a fixed way of working and a cart of tools. Which signs warn that it is about to get slower again? Select all that apply.',

@@ -343,16 +343,16 @@ export default {
           why: 'The surplus of every roof flows back at the same time: a feed-in peak in the other direction, which the grid was not designed for.',
         },
         {
-          q: 'What does simultaneity describe?',
+          q: 'In a street every home has its own peak. A grid planner wants to know how heavy the street cable must be and works with simultaneity. What does that say?',
           hint: 'A planner knows the peak of every single home. Why may he not just add them up for one cable?',
           options: [
-            'How many homes in a street have solar panels on the roof',
-            'How much of the maximum load occurs at the same moment',
+            'How many homes in the street have solar panels on the roof',
+            'How much of everyone’s peak falls at the same moment',
             'How far the voltage drops at the end of a cable',
-            'How many years a cable or transformer has been in service',
+            'How many years the street cable has been in service',
           ],
-          answer: 'How much of the maximum load occurs at the same moment',
-          why: 'Planners use it to size cables and transformers below the sum of all connections.',
+          answer: 'How much of everyone’s peak falls at the same moment',
+          why: 'One cooks early, another late, so the peaks of all homes do not add up. The cable only has to carry what really coincides. That is why it can be thinner than the sum of all connections.',
         },
         {
           q: 'Why do heat pumps hit the grid harder than you might expect from their kWh?',
@@ -363,7 +363,7 @@ export default {
             'They feed power back into the grid on cold days',
           ],
           answer: 'On cold evenings almost all of them run at the same time',
-          why: 'High simultaneity makes the peak large even if the yearly energy is moderate.',
+          why: 'When it freezes, all homes want heat at the same moment. The kWh figure adds up a whole year and does not show that one evening. That evening is exactly what the cable has to cope with.',
         },
         {
           q: 'A resident complains that the solar inverter keeps switching off on sunny days. What is a likely cause?',
@@ -375,13 +375,13 @@ export default {
             'The neighbours’ heat pump draws too much current from the cable',
           ],
           answer: 'The voltage at the end of the LV cable rises above the limit',
-          why: 'Inverters disconnect when the voltage goes above about 253 V.',
+          why: 'When many roofs feed in at once, the voltage on the street cable rises, most of all at the end. Above about 253 V the inverter switches itself off. Then it is not broken. A heat pump next door lowers the voltage instead.',
         },
         {
           q: 'A planner uses three terms to say how heavily a cable is loaded. Which description goes with each term?',
           kind: 'match',
           pairs: [['kVA', 'What a cable or transformer has to carry'], ['kW', 'The useful part that does the work'], ['Power factor', 'kW divided by kVA, 0.9 to 1 for homes']],
-          why: 'kVA is what the equipment carries, kW is the useful part, and the ratio of the two is the power factor.',
+          why: 'Part of the current only goes back and forth and does no work, but it does heat the cable. That is why you choose a cable by kVA and not by kW. The power factor says how large the useful part is.',
         },
         {
           q: 'A planner works out how heavily 200 new heat pumps will load the grid. He has to choose what share runs at the same time, the simultaneity, and asks your advice. What is the best reply?',
@@ -414,7 +414,7 @@ export default {
             'Add that extra demand to today’s peak',
             'Compare that total with what the transformer can carry',
           ],
-          why: 'Start from the peak of today, add the new loads at their high simultaneity, and only then compare the result with what the transformer can carry.',
+          why: 'Only what falls in the same hour adds up. So you first look up the peak of today and then estimate what comes on top in that hour. Heat pumps and chargers nearly all run together in the evening, so they count heavily.',
         },
         {
           q: 'Complete the sentence.',
@@ -422,7 +422,7 @@ export default {
           text: 'Simultaneity is the share of everyone’s maximum that happens at the same ___.',
           accept: ['moment'],
           choices: ['moment', 'voltage', 'year', 'phase'],
-          why: 'Not every home peaks at once: simultaneity is about the same moment.',
+          why: 'One cooks at five, another at seven. So at any moment only part of the street uses its maximum. A year is too long: a cable feels what runs at the same time now.',
         },
       ],
       situation: {
@@ -929,9 +929,9 @@ export default {
       pre: [
         {
           q: 'A large wind farm connects to the 150 kV grid. Who runs that grid in the Netherlands?',
-          options: ['Enexis, Liander and Stedin', 'The energy suppliers', 'TenneT', 'The municipalities'],
-          answer: 'TenneT',
-          why: 'TenneT runs all grids of 110 kV and higher; regional operators run the lower voltages.',
+          options: ['Enexis, Liander or Stedin, by region', 'The energy supplier of the wind farm', 'TenneT, the national grid operator', 'The municipality of the wind farm'],
+          answer: 'TenneT, the national grid operator',
+          why: 'The line lies at 110 kV. Everything at or above it belongs to TenneT, the national grid operator. Enexis, Liander and Stedin run the lower voltages in their own areas, and a supplier only sells the energy.',
         },
       ],
       parts: [
@@ -1222,19 +1222,19 @@ export default {
           hint: 'Follow the power: it arrives at medium voltage and must leave for the homes. What is needed for that, on each side?',
           options: ['A 150/10 kV transformer with its own high-voltage busbar', 'A small power plant that supplies the street itself', 'Switches, a 10 kV to 400 V transformer and fuses', 'A row of meters for the homes, without a transformer'],
           answer: 'Switches, a 10 kV to 400 V transformer and fuses',
-          why: 'The distribution substation steps MV down to LV and spreads it over the street cables.',
+          why: 'The power comes in at 10 kV and has to go into the street at 400 V. That is what the transformer is for. The switches turn off a section of cable, and the fuses protect the street cables. The meters hang in people’s homes.',
         },
         {
           q: 'On a map you want to show where TenneT’s national grid passes into the regional grid. Where is that handover?',
           options: ['At the house meter', 'At the substation', 'At the distribution substation', 'At the power plant'],
           answer: 'At the substation',
-          why: 'The substation steps 150 or 110 kV down to MV, where the regional operator takes over.',
+          why: 'At the substation TenneT’s power comes in at 150 or 110 kV. Large transformers turn it into medium voltage, and those cables are run by the regional operator. So the distribution substation in the street already lies fully in the regional grid.',
         },
         {
           q: 'A resident asks up to where the grid operator is responsible for his house connection. What do you say?',
-          options: ['The street cable', 'The distribution substation', 'The first socket in the house', 'Up to and including the meter'],
-          answer: 'Up to and including the meter',
-          why: 'The connection and meter belong to the grid operator; the installation after it to the owner.',
+          options: ['Up to and including the street cable', 'Up to and including the substation', 'Up to and including the first socket', 'Up to and including the electricity meter'],
+          answer: 'Up to and including the electricity meter',
+          why: 'The cable into the house, the connection and the meter belong to the grid operator. Everything after that, such as the consumer unit and the sockets, belongs to the owner. So for a fault behind the meter you call an electrician.',
         },
         {
           q: 'A medium-voltage cable runs as a ring that is normally open at one point. One section fails. What happens then, from first to last?',
@@ -1596,7 +1596,7 @@ export default {
           q: 'TenneT builds a new 2 GW platform for a wind farm far out at sea. Which connection to land does it use?',
           options: ['220 kV alternating current', '150 kV alternating current', '525 kV direct current', '66 kV direct current'],
           answer: '525 kV direct current',
-          why: 'For long distances and 2 GW per platform TenneT uses a standard 525 kV direct-current connection; the older 700 MW platforms closer to the coast use 220 kV AC.',
+          why: 'At the same power a higher voltage means less current, and a cable can only take a certain current. Over such a distance alternating current also loses too much room to charging current. The older 700 MW platforms, closer to the coast, do use 220 kV AC.',
         },
         {
           q: 'The older 700 MW platforms come ashore on 220 kV AC, the new 2 GW ones on 525 kV direct current. Why was a much higher voltage chosen for the bigger platform?',
@@ -1631,7 +1631,7 @@ export default {
             'Transformers are delivered slowly to the regional operators',
           ],
           answer: 'Planning, permits and objections take most of the time',
-          why: 'Building the lines is the shortest part. Most of the time goes into planning, permits and objection procedures.',
+          why: 'A line crosses the land of many people and affects nature and residents. Each of those has its own procedure, and they often follow one after another. The building itself is the shortest part.',
         },
         {
           q: 'A colleague mixes up the connections abroad. Match each connection to the country or countries it links the Netherlands with.',
@@ -1839,14 +1839,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each party to what it does.',
+          q: 'A household deals with three parties for its electricity. Match each party to what it does.',
           kind: 'match',
           pairs: [
             ['Energy supplier', 'Sells you energy, and you choose it yourself'],
             ['Regional grid operator', 'Connects, transports, maintains and restores the grid'],
             ['ACM', 'Sets allowed income and rules, and checks quality'],
           ],
-          why: 'The supplier sells the energy. The regional operator runs the grid and fixes faults. The ACM supervises the monopoly of the operators.',
+          why: 'There is only one grid in your street, so you cannot choose your grid operator. That is why the ACM watches what it may earn and how well it works. Suppliers do compete, so you choose one yourself.',
         },
       ],
       situation: {
@@ -2034,7 +2034,7 @@ export default {
             ['What a defined term means', 'Electricity Definitions Code 2026'],
             ['The rules for connecting, transport and congestion management', 'Electricity System Code 2026'],
           ],
-          why: 'There are three codes: the System Code for connection, transport and congestion, the Tariff Code for tariffs and the Definitions Code for the terms.',
+          why: 'For a question about who may be connected and when, you take the System Code. If it is about money, you take the Tariff Code. If you doubt what a word means exactly, you first look it up in the Definitions Code.',
         },
       ],
       situation: {
@@ -2238,11 +2238,11 @@ export default {
           q: 'A company wants to know what it has agreed with the grid operator. Which term goes with which description?',
           kind: 'match',
           pairs: [
-            ['The physical link with cable, switchgear and meter', 'Connection capacity'],
+            ['What the physical link with cable, switchgear and meter can carry, in kVA', 'Connection capacity'],
             ['The right to take power from or feed power into the grid, in kW', 'Contracted transport capacity (CTC)'],
             ['The contract with the operator for both', 'Connection and transport agreement'],
           ],
-          why: 'The connection is physical, the CTC is a right, and both are written down in the connection and transport agreement.',
+          why: 'Think of a slip road to the motorway. The connection capacity is how wide the slip road is, the CTC how much traffic you may send over it. Even if the link can carry more, you may not exceed your CTC. Both are in the connection and transport agreement.',
         },
       ],
       situation: {
@@ -2483,9 +2483,9 @@ export default {
       pre: [
         {
           q: 'A substation is officially “congested”. For how many hours a year is it typically actually overloaded?',
-          options: ['About the whole year, day and night', 'Often tens to a few hundred hours', 'About half of the year, in the summer', 'Hardly any hours: it is a legal status on paper'],
+          options: ['About the whole year, day and night', 'Often tens to a few hundred hours', 'About half of the year, in the summer', 'Hardly any hours: it is overloaded on paper'],
           answer: 'Often tens to a few hundred hours',
-          why: 'Congestion is about the peak hours; most of the year there is room left.',
+          why: 'The grid is full at the busiest moments, such as a cold evening or a sunny afternoon. The rest of the year there is room. That is why it already helps a lot if customers ask for less in just those hours.',
         },
       ],
       parts: [
@@ -2660,11 +2660,11 @@ export default {
           q: 'A substation is full in the busy hours and the grid operator is looking for a solution. Which explanation goes with which word?',
           kind: 'match',
           pairs: [
-            ['Congestion management', 'Paying or contracting customers to use less or feed in less at the peak'],
+            ['Congestion management', 'Offering customers money to use less or feed in less at the peak'],
             ['GOPACS', 'The joint platform of the grid operators where companies offer to shift'],
             ['Flexible contract', 'Capacity except at peak hours, usually at a lower tariff'],
           ],
-          why: 'Congestion management is the idea, GOPACS is where the operators buy it, and a flexible contract is the connection agreement that builds it in.',
+          why: 'With congestion management the grid operator buys room in the busy hours, and GOPACS is the place where that happens. With a flexible contract it need not buy anything: the customer agreed beforehand to get less or nothing in those hours.',
         },
       ],
       situation: {
@@ -3070,7 +3070,7 @@ export default {
             ['Hybrid installation', 'Uses electricity when there is room and gas otherwise'],
             ['Own solar panels', 'Cover part of the use itself, so less comes from the grid'],
           ],
-          why: 'A battery moves energy in time, a hybrid installation switches source, and own generation covers part of the demand on the spot.',
+          why: 'With a battery you use as much electricity, but at another hour. The hybrid installation has gas in reserve for the busy hours. Panels only help when the sun shines, so not with a peak on a winter evening.',
         },
       ],
       situation: {

@@ -241,7 +241,7 @@ export default {
       topic: "oee",
       level: 1,
       source: { lesson: "eng.flow.oee", quote: "Eerlijk gemeten zit je in de discrete maakindustrie (losse producten maken, geen vloeistoffen) meestal ruim daaronder: rond de 60% is gangbaar, en lager is geen uitzondering." },
-      q: "Een team meet voor het eerst eerlijk welk deel van de geplande tijd een machinelijn goede stuks maakt op volle snelheid (de OEE). Het komt op 52 procent. De fabrieksdirecteur schrikt en vermoedt een fout. Hoe reageert de planner het beste?",
+      q: "Een team meet voor het eerst eerlijk welk deel van de geplande tijd een verspaningslijn goede stuks maakt op volle snelheid (de OEE). Het komt op 52 procent. De fabrieksdirecteur schrikt en vermoedt een fout. Hoe reageert de planner het beste?",
       options: ["52 procent bewijst dat de lijn slecht draait, want de maatstaf voor fabrieken is 85 procent en dit zit er ver onder","Meet opnieuw met een tragere ideale cyclustijd tot het getal dichter bij de maatstaf van 85 procent komt","Rapporteer de beschikbaarheid los van de rest, want dat is het deel dat mensen op de vloer direct kunnen beïnvloeden","Zo’n uitkomst is normaal bij een eerste eerlijke meting; gebruik hem om te zien waar de tijd verloren gaat"],
       answer: "Zo’n uitkomst is normaal bij een eerste eerlijke meting; gebruik hem om te zien waar de tijd verloren gaat",
       why: "Tel je alle stops, traag draaien en afkeur eerlijk mee, dan komen veel fabrieken rond de 60 procent of lager uit. De bekende 85 procent is een streefgetal. Het getal is nuttig omdat het laat zien waar tijd weglekt. De norm verlagen of een deel weglaten maakt het mooier, niet beter.",
