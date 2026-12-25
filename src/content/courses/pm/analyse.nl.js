@@ -53,6 +53,10 @@ export default {
             "Denk aan een sollicitatieronde. Veel mensen sturen een brief. Een check van de cv’s houdt er een paar over, en pas een proefdag, waarop iemand het werk echt doet, laat zien wie de baan krijgt.",
             "Denk aan een brandweerman die rook uit één huis ziet komen. Dat huis is verdacht, maar pas als hij daar het vuur vindt, weet hij het zeker. Pas daarna kiest hij het blusmiddel."
           ],
+          "model": {
+            "id": "pm.analyse.funnel.layers",
+            "after": 1
+          },
           "ask": [
             "r0",
             "c1"
@@ -2756,6 +2760,10 @@ export default {
             "Denk aan een restaurantbezoek. De gast betaalt voor het eten. Het afwassen moet gebeuren omdat de hygiëne dat eist, maar niemand betaalt ervoor. Een bord dat opnieuw gemaakt moet worden omdat het mislukte, is pure verspilling.",
             "Denk aan het opruimen van een zolder met het hele gezin. Samen beslis je wat bewaard wordt, wat moet blijven en wat weg kan. Iedereen kent de spullen uit zijn eigen hoek, dus de keuzes kloppen en worden gedragen."
           ],
+          "model": {
+            "id": "pm.analyse.valueadd.classes",
+            "after": 1
+          },
           "ask": [
             "r2",
             "c0"
@@ -3190,6 +3198,10 @@ export default {
             "Denk aan een snelweg. Is hij halfvol, dan rijdt het verkeer door. Zit hij bijna vol, dan veroorzaakt één remlicht een file die lang blijft staan. Hoe voller, hoe minder ruimte om een verstoring op te vangen.",
             "Denk aan een agenda. Met een paar lege uren per dag past een onverwachte afspraak. Is hij tot de rand gevuld, dan schuift elk extra ding alles door, en het inhalen duurt lang."
           ],
+          "model": {
+            "id": "pm.analyse.constraint.queue",
+            "after": 1
+          },
           "ask": [
             "r1",
             "c1"

@@ -53,6 +53,10 @@ export default {
             "Think of a job application round. Many people send a letter. A check of the CVs keeps a few, and only a trial day, where someone really does the work, shows who gets the job.",
             "Think of a fire fighter who sees smoke from one house. That house is suspect, but only when they find the fire there do they know for sure. Only then do they choose what to put it out with."
           ],
+          "model": {
+            "id": "pm.analyse.funnel.layers",
+            "after": 1
+          },
           "ask": [
             "r0",
             "c1"
@@ -2756,6 +2760,10 @@ export default {
             "Think of a restaurant visit. The guest pays for the food. The washing up has to happen because hygiene demands it, but nobody pays for it. A plate that has to be made again because it failed is pure waste.",
             "Think of clearing out an attic with the whole family. Together you decide what is kept, what has to stay and what can go. Everyone knows the things from their own corner, so the choices are right and shared."
           ],
+          "model": {
+            "id": "pm.analyse.valueadd.classes",
+            "after": 1
+          },
           "ask": [
             "r2",
             "c0"
@@ -3190,6 +3198,10 @@ export default {
             "Think of a motorway. When it is half full, traffic keeps moving. When it is almost full, one brake light causes a jam that stays for a long time. The fuller it is, the less room to absorb a disturbance.",
             "Think of a diary. With a few empty hours a day, an unexpected appointment fits. If it is filled to the brim, every extra thing pushes everything on, and catching up takes long."
           ],
+          "model": {
+            "id": "pm.analyse.constraint.queue",
+            "after": 1
+          },
           "ask": [
             "r1",
             "c1"
