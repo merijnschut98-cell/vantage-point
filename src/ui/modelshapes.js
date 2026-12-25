@@ -79,6 +79,7 @@ function quad(m, L) {
     const on = i === m.on;
     out.push(rect(x, y, w, h, on ? 'mc-cell-on' : 'mc-cell'), ...text(x + w / 2, y + h / 2, L(c), { width: w - 20, cls: on ? 'mc-b mc-on' : 'mc-b' }));
   });
+  if (m.mark) out.push(rect(96, y0 + 8, 108, 52, 'mc-node-on', 26), ...text(150, y0 + 34, L(m.mark), { width: 96, cls: 'mc-b mc-s mc-on', font: 13 }));
   out.push(...text(298, y0 + 2 * h + 26, `${L(m.x)} →`, { width: 280, anchor: 'end', cls: 'mc-m', from: 'top' }));
   return [out, 364];
 }
@@ -92,7 +93,8 @@ function curve(m, L) {
   let from = 0;
   m.zones.forEach((z, i) => {
     if (i % 2 === 0) out.push(rect(X(from), y1, X(z.to) - X(from), y0 - y1, 'mc-zone', 0));
-    out.push(...text((X(from) + X(z.to)) / 2, y0 + 20, L(z.label), { width: X(z.to) - X(from) - 4, cls: 'mc-b', from: 'top' }));
+    const [ty, tw] = m.stagger ? [y0 + 20 + (i % 2) * 20, 110] : [y0 + 20, X(z.to) - X(from) - 4];
+    out.push(...text((X(from) + X(z.to)) / 2, ty, L(z.label), { width: tw, cls: 'mc-b', from: 'top' }));
     from = z.to;
   });
   out.push(line(x0, y0, x1, y0, 'mc-axis'), line(x0, y0, x0, y1 - 6, 'mc-axis'));
@@ -222,16 +224,17 @@ function steps(m, L) {
   return [out, 4 + m.steps.length * pitch + tip];
 }
 
-// A pyramid on its tip: the widest and strongest layer on top.
+// A pyramid on its tip: the widest and strongest layer on top. up: it stands on its base, the last layer carries the rest.
 function funnel(m, L) {
   const k = m.layers.length;
-  const [y0, h, top, bottom] = [30, 62, 296, 52];
+  const [y0, h, top, bottom] = [30, 62, ...(m.up ? [96, 296] : [296, 52])];
   const half = (y) => (top + ((bottom - top) * (y - y0)) / (k * h)) / 2;
-  const out = [...text(2, 13, `${L(m.note)} ↓`, { width: 280, anchor: 'start', cls: 'mc-m' })];
+  const out = [...text(2, 13, `${L(m.note)} ${m.up ? '↑' : '↓'}`, { width: 280, anchor: 'start', cls: 'mc-m' })];
+  const on = m.up ? k - 1 : 0;
   m.layers.forEach((l, i) => {
     const [a, b] = [y0 + i * h, y0 + (i + 1) * h - 4];
-    out.push(poly([[150 - half(a), a], [150 + half(a), a], [150 + half(b), b], [150 - half(b), b]], i ? 'mc-node' : 'mc-node-on'));
-    out.push(...text(150, (a + b) / 2, L(l), { width: 2 * half(b), cls: i ? 'mc-b' : 'mc-b mc-on' }));
+    out.push(poly([[150 - half(a), a], [150 + half(a), a], [150 + half(b), b], [150 - half(b), b]], i === on ? 'mc-node-on' : 'mc-node'));
+    out.push(...text(150, (a + b) / 2, L(l), { width: 2 * half(m.up ? a : b), cls: i === on ? 'mc-b mc-on' : 'mc-b' }));
   });
   return [out, y0 + k * h];
 }
@@ -336,7 +339,43 @@ function melon(m, L) {
   return [out, 352];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, melon };
+// Rings around a core, inner name first: each name stands at the top of its own ring.
+function rings(m, L) {
+  const k = m.rings.length;
+  const [R, core, cy] = [146, k > 3 ? 44 : 56, 150];
+  const r = (i) => core + (i * (R - core)) / (k - 1);
+  const out = [];
+  for (let i = k - 1; i >= 0; i--) out.push(el('circle', { class: i ? (i % 2 ? 'mc-gap' : 'mc-cell') : 'mc-node-on', cx: 150, cy, r: r1(r(i)) }));
+  m.rings.forEach((t, i) => out.push(...text(150, i ? cy - (r(i - 1) + r(i)) / 2 : cy, L(t), { width: i ? r(i - 1) * 2 : core * 1.8, cls: i ? 'mc-b' : 'mc-b mc-on' })));
+  return [out, 300];
+}
+
+// Boxes under each other in groups. A group may have a heading and be narrow; a box may have a second line.
+// water: a wave under the first group, so that it stands above the surface and the rest below it.
+function stack(m, L) {
+  const out = [];
+  let y = 2;
+  m.groups.forEach((g, gi) => {
+    if (m.water && gi === 1) {
+      out.push(path(`M2 ${y + 8}q18 -8 37 0${'t37 0'.repeat(7)}`, 'mc-wave'));
+      y += 20;
+    }
+    if (g.head) { out.push(...text(2, y + 10, L(g.head), { width: 290, anchor: 'start', cls: 'mc-m' })); y += 24; }
+    const [x, w] = g.narrow ? [46, 208] : [2, 296];
+    for (const it of g.items) {
+      const h = it.note ? 52 : 32;
+      out.push(rect(x, y, w, h, g.on ? 'mc-cell-on' : 'mc-cell'));
+      const on = g.on ? ' mc-on' : '';
+      out.push(...text(150, y + (it.note ? 16 : h / 2), L(it.label), { width: w - 8, cls: `mc-b${on}` }));
+      if (it.note) out.push(...text(150, y + 36, L(it.note), { width: w - 8, cls: `mc-s${on}`, font: 13 }));
+      y += h + 4;
+    }
+    y += 6;
+  });
+  return [out, y - 4];
+}
+
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, blocks, stopbars, melon, rings, stack };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

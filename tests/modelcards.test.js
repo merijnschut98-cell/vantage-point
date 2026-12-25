@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -47,7 +47,7 @@ test('a card that cannot be shown leaves the lesson as it was without it', () =>
   assert.ok(l.parts[0].model, 'the lesson itself is not touched');
 });
 
-test('the thirteen cards are each in one lesson, nl and en; every other lesson has the cards it had', async () => {
+test('the cards are each in one lesson, nl and en; every other lesson has the cards it had', async () => {
   for (const lang of ['nl', 'en']) {
     const found = [];
     for (const m of MODULES.filter((x) => !x.coming)) {
