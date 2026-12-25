@@ -212,7 +212,6 @@ export default {
       parts: [
         {
           id: 'what',
-          model: { id: 'pm.land.standardwork.what', after: 1 },
           title: 'What standardised work is',
           teach: [
             'On a soup packing line one shift picks up the tub first and then the film, another shift does the opposite, and a third walks off halfway to fetch film. Standardised work captures the current best way to do a task: who does what, in which order, in how much time. It is not a thick procedure, but one sheet at the workplace.',
@@ -264,6 +263,7 @@ export default {
         },
         {
           id: 'wip',
+          model: { id: 'pm.land.standardwork.wip', after: 0 },
           title: 'The work in process',
           teach: [
             'The standard work-in-process is the smallest number of pieces that must be in the process to keep working smoothly. That is one in each machine, plus the pieces that first have to cool, dry or cure. If there is much more, the stock hides problems. If there is less, someone waits.',
@@ -2284,7 +2284,6 @@ export default {
       parts: [
         {
           id: 'chain',
-          model: { id: 'pm.land.benefits.chain', after: 1 },
           title: 'Output, outcome and benefit',
           teach: [
             'A project delivers a new changeover process: standardised work, a changeover cart and trained operators. Is the improvement in? Not yet. Benefits realisation is the work of making sure the improvement a project promises actually arrives after delivery. The idea comes from programme management, among others from Gerald Bradley, who wrote a book on it in 2006.',
@@ -2302,6 +2301,7 @@ export default {
         },
         {
           id: 'owner',
+          model: { id: 'pm.land.benefits.owner', after: 0 },
           title: 'Baseline and owner',
           teach: [
             'Every benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. Without a starting point every claim is an opinion. Benefits usually come after go-live and grow slowly: a new changeover method is still awkward in week one; only after a few months do you see the full gain.',

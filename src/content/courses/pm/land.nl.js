@@ -215,7 +215,6 @@ export default {
       parts: [
         {
           id: 'what',
-          model: { id: 'pm.land.standardwork.what', after: 1 },
           title: 'Wat standaardwerk is',
           teach: [
             'Op een inpaklijn voor soep pakt de ene ploeg eerst het bakje en dan de folie, de andere ploeg andersom, en een derde loopt halverwege weg om folie te halen. Standaardwerk (standardized work) legt de huidige beste manier vast om een taak te doen: wie doet wat, in welke volgorde, in hoeveel tijd. Het is geen dikke procedure, maar één blad bij de werkplek.',
@@ -267,6 +266,7 @@ export default {
         },
         {
           id: 'wip',
+          model: { id: 'pm.land.standardwork.wip', after: 0 },
           title: 'Het onderhanden werk',
           teach: [
             'Het standaard onderhanden werk (standard work-in-process) is het kleinste aantal stuks dat in het proces moet liggen om soepel door te werken. Dat is één in elke machine, plus de stuks die eerst moeten afkoelen, drogen of uitharden. Ligt er veel meer, dan verbergt de voorraad problemen. Ligt er minder, dan staat iemand te wachten.',
@@ -2303,7 +2303,6 @@ export default {
       parts: [
         {
           id: 'chain',
-          model: { id: 'pm.land.benefits.chain', after: 1 },
           title: 'Output, uitkomst en baat',
           teach: [
             'Een project levert een nieuw omstelproces op: standaardwerk, een omstelkar en getrainde operators. Is de verbetering daarmee binnen? Nog niet. Batenrealisatie (benefits realisation) is het werk om ervoor te zorgen dat de verbetering die een project belooft er na de oplevering ook echt komt. Het begrip komt uit het programmamanagement, onder meer van Gerald Bradley, die er in 2006 een boek over schreef.',
@@ -2321,6 +2320,7 @@ export default {
         },
         {
           id: 'owner',
+          model: { id: 'pm.land.benefits.owner', after: 0 },
           title: 'Nulmeting en eigenaar',
           teach: [
             'Elke baat heeft een nulmeting (baseline) nodig, de stand van voor het project, en een afgesproken manier en moment van meten. Zonder vertrekpunt is elke claim een mening. Baten komen meestal na de livegang en groeien langzaam: een nieuwe omstelmethode is in week één nog onwennig, pas na een paar maanden zie je de volle winst.',

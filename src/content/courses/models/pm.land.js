@@ -29,18 +29,18 @@ export default {
 
   // The four levels, 1959 and "stuck in levels 1 and 2": https://en.wikipedia.org/wiki/Donald_Kirkpatrick. "A taxonomy, flawed as an evaluation model": E. Holton, Human Resource Development Quarterly, 1996 (abstract, https://api.openalex.org/works/doi:10.1002/hrdq.3920070103); Alliger and Janak, 1989, question the causal links.
   'pm.land.training.check': {
-    shape: 'funnel',
+    shape: 'stairs',
     name: L('Kirkpatrick-niveaus®', 'Kirkpatrick levels®'),
     by: L('Donald Kirkpatrick, 1959. Het ene niveau leidt niet vanzelf tot het volgende: onderzoekers noemen het een indeling, geen bewezen keten.', 'Donald Kirkpatrick, 1959. One level does not automatically lead to the next: researchers call it a classification, not a proven chain.'),
     source: 'https://en.wikipedia.org/wiki/Donald_Kirkpatrick',
-    alt: L('Vier lagen, van breed naar smal: reactie, leren, gedrag en resultaat, elk met een vraag. De meeste projecten meten alleen de bovenste.', 'Four layers, from wide to narrow: reaction, learning, behaviour and results, each with a question. Most projects only measure the top one.'),
+    alt: L('Trap van vier treden, van onder naar boven: reactie, leren, gedrag en resultaat, elk met een vraag. De meeste projecten stoppen op de eerste trede.', 'Stairs of four, from the bottom up: reaction, learning, behaviour and results, each with a question. Most projects stop on the first step.'),
     draw: {
       note: L('de meeste stoppen bij de eerste', 'most stop at the first'),
-      layers: [
-        L('Reactie: leuk?', 'Reaction: liked it?'),
-        L('Leren: geleerd?', 'Learning: learned it?'),
-        L('Gedrag: doen ze het?', 'Behaviour: doing it?'),
-        L('Resultaat: beter?', 'Results: better?'),
+      steps: [
+        { mark: '1', on: true, label: L('Reactie: leuk?', 'Reaction: liked it?') },
+        { mark: '2', label: L('Leren: geleerd?', 'Learning: learned it?') },
+        { mark: '3', label: L('Gedrag: doen ze het?', 'Behaviour: doing it?') },
+        { mark: '4', label: L('Resultaat: beter?', 'Results: better?') },
       ],
     },
     parts: [
@@ -49,68 +49,68 @@ export default {
       [L('Gedrag: doen ze het?', 'Behaviour: doing it?'), L('Kijk op de werkplek, een week later, zonder hulp.', 'Look at the workplace, a week later, without help.')],
       [L('Resultaat: beter?', 'Results: better?'), L('Is het werk beter: minder fouten, minder overdoen?', 'Is the work better: fewer faults, less rework?')],
     ],
-    work: L('Na een training over de nieuwe lasinstelling geeft iedereen een acht. Een week later gebruikt de halve nachtploeg nog de oude instelling. Laag één was goed, laag drie niet.', 'After a training on the new weld setting everyone scores it eight out of ten. A week later half the night shift still uses the old one. Layer one was fine, layer three was not.'),
+    work: L('Na een training over de nieuwe lasinstelling geeft iedereen een acht. Een week later gebruikt de halve nachtploeg nog de oude instelling. Niveau 1 was goed, niveau 3 niet.', 'After a training on the new weld setting everyone scores it eight out of ten. A week later half the night shift still uses the old one. Level 1 was fine, level 3 was not.'),
   },
 
   // Imai, maintenance (SDCA) and improvement (PDCA): the lesson, https://kaizen.com/concept-library/ and https://kaizen.com/insights/standardize-improve-standards/; Kaizen, 1986: https://en.wikipedia.org/wiki/Masaaki_Imai; PDCA after Shewhart and Deming: https://en.wikipedia.org/wiki/PDCA.
   'pm.land.sdca.two': {
     shape: 'curve',
     name: L('SDCA en PDCA', 'SDCA and PDCA'),
-    by: L('Naar Masaaki Imai, Kaizen, 1986. PDCA komt van Shewhart en Deming.', 'After Masaaki Imai, Kaizen, 1986. PDCA comes from Shewhart and Deming.'),
+    by: L('Naar Masaaki Imai, die kaizen in het Westen bekend maakte. PDCA komt van Shewhart en Deming.', 'After Masaaki Imai, who made kaizen known in the West. PDCA comes from Shewhart and Deming.'),
     source: 'https://kaizen.com/insights/standardize-improve-standards/',
-    alt: L('Trapvormige lijn over de tijd: bij PDCA gaat de prestatie omhoog, bij SDCA blijft ze op dat niveau, daarna volgt de volgende stap.', 'Staircase line over time: during PDCA performance rises, during SDCA it stays at that level, then the next step follows.'),
+    alt: L('Lijn met één traptrede over de tijd: bij SDCA blijft de prestatie gelijk, bij PDCA gaat ze omhoog, daarna houdt SDCA het nieuwe niveau vast.', 'Line with one stair over time: with SDCA performance stays level, with PDCA it rises, then SDCA holds the new level.'),
     draw: {
       y: L('prestatie', 'performance'),
       x: L('tijd', 'time'),
       line: [
-        [0, 8],
-        [7, 12],
-        [18, 36],
-        [25, 42],
-        [37, 43],
-        [50, 43],
-        [57, 47],
-        [68, 71],
-        [75, 77],
-        [87, 78],
-        [100, 78],
+        [0, 28],
+        [18, 28],
+        [31, 29],
+        [40, 38],
+        [58, 72],
+        [67, 80],
+        [82, 81],
+        [100, 81],
       ],
       zones: [
-        { to: 25, label: L('PDCA', 'PDCA') },
-        { to: 50, label: L('SDCA', 'SDCA') },
-        { to: 75, label: L('PDCA', 'PDCA') },
-        { to: 100, label: L('SDCA', 'SDCA') },
+        { to: 33, label: L('SDCA: onderhoud', 'SDCA: maintenance') },
+        { to: 67, label: L('PDCA: verbeteren', 'PDCA: improvement') },
+        { to: 100, label: L('SDCA: onderhoud', 'SDCA: maintenance') },
       ],
     },
     parts: [
-      [L('PDCA', 'PDCA'), L('Plan, Do, Check, Act: de standaard omhoog brengen.', 'Plan, Do, Check, Act: raising the standard.')],
-      [L('SDCA', 'SDCA'), L('Standardize, Do, Check, Act: vastleggen, doen, checken en bijsturen.', 'Standardize, Do, Check, Act: fix it, do it, check and correct.')],
+      [L('PDCA: verbeteren', 'PDCA: improvement'), L('Plan, Do, Check, Act: de standaard omhoog brengen.', 'Plan, Do, Check, Act: raising the standard.')],
+      [L('SDCA: onderhoud', 'SDCA: maintenance'), L('Standardize, Do, Check, Act: vastleggen, doen, checken en bijsturen.', 'Standardize, Do, Check, Act: set the standard, do, check and correct.')],
       [L('Prestatie over de tijd', 'Performance over time'), L('Na elke PDCA volgt SDCA, anders zakt de winst weg.', 'After every PDCA comes SDCA, or the gain slips away.')],
     ],
-    work: L('Een inpaklijn haalt na een verbeterweek meer dozen per uur. De teamleider legt de nieuwe volgorde op één blad vast en kijkt elke dienst of ze gevolgd wordt.', 'A packing line reaches more boxes per hour after an improvement week. The team leader puts the new sequence on one sheet and checks every shift that it is followed.'),
+    work: L('Een inpaklijn gaat in een verbeterweek van 40 naar 48 dozen per uur (PDCA). Twee maanden lang houdt elke ploeg die 48 vast (SDCA). Dan pas begint de volgende verbetering.', 'In an improvement week a packing line goes from 40 to 48 boxes an hour (PDCA). For two months every shift holds that 48 (SDCA). Only then does the next improvement start.'),
   },
 
   // The eight steps: https://www.kotterinc.com/methodology/8-steps/ (the words here are those of the lesson). Leading Change, 1996: https://en.wikipedia.org/wiki/John_Kotter. Own experience, support for most steps, no study of the whole: Appelbaum and others, Journal of Management Development, 2012 (abstract, https://api.openalex.org/works/doi:10.1108/02621711211253231).
   'pm.land.change.models': {
-    shape: 'steps',
+    shape: 'stairs',
     name: L('De acht stappen van Kotter', 'Kotter’s eight steps'),
     by: L('John Kotter, Leading Change, 1996, op eigen ervaring. Een overzicht uit 2012 vond geen onderzoek dat de acht als geheel toetst.', 'John Kotter, Leading Change, 1996, from his own experience. A 2012 review found no study testing all eight as a whole.'),
     source: 'https://en.wikipedia.org/wiki/John_Kotter',
-    alt: L('Drie pijlen onder elkaar met samen acht stappen: van urgentie creëren tot verankeren in hoe dingen werken.', 'Three arrows below each other with eight steps in total: from creating urgency to anchoring it in how things work.'),
+    alt: L('Trap van acht treden in drie kleurblokken, van onder naar boven: van urgentie creëren tot verankeren in hoe dingen werken.', 'Stairs of eight in three blocks of colour, from the bottom up: from creating urgency to anchoring it in how things work.'),
     draw: {
       steps: [
-        { label: L('1 tot 3', '1 to 3'), ask: L('1 urgentie, 2 een groep, 3 helder beeld', '1 urgency, 2 a group, 3 a clear picture') },
-        { label: L('4 tot 6', '4 to 6'), ask: L('4 communiceren, 5 obstakels weg, 6 quick wins', '4 communicate, 5 remove obstacles, 6 quick wins') },
-        { label: L('7 en 8', '7 and 8'), ask: L('7 doorzetten, 8 verankeren', '7 keep going, 8 anchor it') },
+        { mark: '1', on: true, label: L('urgentie', 'urgency') },
+        { mark: '2', on: true, label: L('een groep die trekt', 'a group to pull it') },
+        { mark: '3', on: true, label: L('een helder beeld', 'a clear picture') },
+        { mark: '4', label: L('communiceren', 'communicate') },
+        { mark: '5', label: L('obstakels weg', 'remove obstacles') },
+        { mark: '6', label: L('quick wins', 'quick wins') },
+        { mark: '7', on: true, label: L('doorzetten', 'keep going') },
+        { mark: '8', on: true, label: L('verankeren', 'anchor it') },
       ],
     },
     parts: [
-      [L('Stap 1 tot 3', 'Steps 1 to 3'), L('1 urgentie, 2 een groep, 3 helder beeld: waarom, wie en waarheen.', '1 urgency, 2 a group, 3 a clear picture: why, who and where to.')],
-      [L('Stap 4 tot 6', 'Steps 4 to 6'), L('4 communiceren, 5 obstakels weg, 6 quick wins: snelle zichtbare successen.', '4 communicate, 5 remove obstacles, 6 quick wins: early visible successes.')],
-      [L('Stap 7 en 8', 'Steps 7 and 8'), L('7 doorzetten, 8 verankeren in hoe dingen werken.', '7 keep going, 8 anchor it in how things work.')],
-      [L('Voor wie', 'For whom'), L('Voor de organisatie. ADKAR kijkt naar één persoon.', 'For the organisation. ADKAR looks at one person.')],
+      [L('Stap 1 tot 3', 'Steps 1 to 3'), L('Urgentie, een groep die trekt, een helder beeld: waarom, wie en waarheen.', 'Urgency, a group to pull it, a clear picture: why, who and where to.')],
+      [L('Stap 4 tot 6', 'Steps 4 to 6'), L('Communiceren, obstakels weg, quick wins: snelle zichtbare successen.', 'Communicate, remove obstacles, quick wins: early visible successes.')],
+      [L('Stap 7 en 8', 'Steps 7 and 8'), L('Doorzetten na het eerste succes, en verankeren in hoe dingen werken.', 'Keep going after the first success, and anchor it in how things work.')],
     ],
-    work: L('Een fabriek wil digitale werkorders op drie afdelingen. Jij begint niet met training: eerst laat de fabrieksleider zien wat de papieren bonnen nu kosten, en kiest hij een trekkersgroep.', 'A factory wants digital work orders in three departments. You do not start with training: first the plant manager shows what paper slips cost now, and picks a lead group.'),
+    work: L('Een fabriek wil digitale werkorders op drie afdelingen. Jij begint niet met training: eerst laat de fabrieksleider zien wat de papieren bonnen nu kosten, en kiest hij de mensen die het gaan trekken.', 'A factory wants digital work orders in three departments. You do not start with training: first the plant manager shows what paper slips cost now, and picks the people who will pull it.'),
   },
 
   // Our own drawing. The dip is a rule of thumb from practice, as the lesson says.
@@ -141,55 +141,61 @@ export default {
     parts: [
       [L('Tijdens het project', 'During the project'), L('Iedereen let op. Het resultaat klimt.', 'Everyone pays attention. The result climbs.')],
       [L('3 maanden erna', '3 months later'), L('Aandacht weg, mensen wisselen, uitzonderingen worden gewoontes.', 'Attention moves on, people change jobs, exceptions become habits.')],
-      [L('Inplannen', 'Plan for it'), L('Verwacht de dip in je resultaat en houd er vooraf rekening mee, met tijd om terug te komen.', 'Expect the dip in your result and allow for it in advance, with time to come back.')],
+      [L('Inplannen', 'Plan for it'), L('Reken vooraf op de dip en plan tijd om terug te komen.', 'Expect the dip in advance and plan time to come back.')],
     ],
-    work: L('Een gieterij had na je project 90% van de orders op tijd, drie maanden later 81%. Je had dat terugkommoment al afgesproken en bespreekt met de teamleider wat is teruggekomen.', 'A foundry had 90% of orders on time after your project, three months later 81%. You had booked that return visit and discuss with the team leader what has crept back.'),
+    work: L('Een gieterij leverde na je project 92% van de orders op tijd, drie maanden later 84%. Je had al een terugkomdag gepland. Daar bespreek je met de teamleider welke oude gewoontes terug zijn.', 'A foundry delivered 92% of orders on time after your project, three months later 84%. You had already planned a return visit. There you discuss with the team leader which old habits are back.'),
   },
-  // Takt time, work sequence and standard work-in-process as the three elements: https://en.wikipedia.org/wiki/Standardized_work. Part of the Toyota Production System, from the 1950s: https://umbrex.com/resources/frameworks/project-management-frameworks/toyota-production-system-tps/. Replaces the tree picture.
-  'pm.land.standardwork.what': {
-    shape: 'steps',
+  // Takt time, work sequence and standard work-in-process as the three elements: https://en.wikipedia.org/wiki/Standardized_work. Replaces the tree picture. Three equal elements, so no arrows. Shown in the last micro lesson, after takt, sequence and stock have each been explained.
+  'pm.land.standardwork.wip': {
+    shape: 'blocks',
     name: L('Standaardwerk', 'Standardised work'),
-    by: L('Uit het Toyota-productiesysteem, opgebouwd vanaf de jaren vijftig', 'From the Toyota Production System, built up from the 1950s'),
+    by: L('Uit het Toyota-productiesysteem', 'From the Toyota Production System'),
     source: 'https://en.wikipedia.org/wiki/Standardized_work',
-    alt: L('Drie pijlen onder elkaar, de drie elementen van standaardwerk: takttijd, werkvolgorde en standaard onderhanden werk.', 'Three arrows below each other, the three elements of standardised work: takt time, work sequence and standard work-in-process.'),
+    alt: L('Eén blok standaardwerk, gedragen door drie gelijke blokken: takttijd, werkvolgorde en standaard onderhanden werk, elk met uitleg.', 'One block, standardised work, carried by three equal blocks: takt time, work sequence and standard work in process, each explained.'),
     draw: {
-      steps: [
-        { label: L('Takttijd', 'Takt time'), ask: L('het tempo dat de klant vraagt', 'the pace the customer asks for') },
-        { label: L('Werkvolgorde', 'Work sequence'), ask: L('de vaste volgorde van de stappen', 'the fixed order of the steps') },
-        { label: L('Onderhanden werk', 'Work in process'), ask: L('het kleinste aantal stuks dat in het proces moet liggen', 'the smallest number of pieces that must be in the process') },
+      note: L('één blad bij de werkplek', 'one sheet at the workplace'),
+      top: L('Standaardwerk', 'Standardised work'),
+      points: [
+        L('takttijd', 'takt time'),
+        L('werkvolgorde', 'work sequence'),
+        L('standaard onderhanden werk', 'standard work in process'),
+      ],
+      under: [
+        L('het tempo dat de klant vraagt', 'the pace the customer asks for'),
+        L('de vaste volgorde van de stappen', 'the fixed order of the steps'),
+        L('het kleinste aantal stuks in het proces', 'the smallest number of pieces in the process'),
       ],
     },
     parts: [
       [L('Takttijd', 'Takt time'), L('Beschikbare tijd gedeeld door de vraag.', 'Available time divided by demand.')],
       [L('Werkvolgorde', 'Work sequence'), L('Vaste stappen, lopen inbegrepen. Minder vergeten en zoeken.', 'Fixed steps, walking included. Less forgetting and searching.')],
-      [L('Onderhanden werk (standaard)', 'Work in process (standard)'), L('Zonder die stuks komt het werk stil te liggen.', 'Without those pieces the work comes to a halt.')],
+      [L('Standaard onderhanden werk', 'Standard work in process'), L('Het kleinste aantal stuks in het proces. Met minder staat iemand te wachten.', 'The smallest number of pieces in the process. With fewer, someone stands waiting.')],
       [L('Alle drie', 'All three'), L('Ontbreekt er één, dan is het een werkinstructie, nog geen standaardwerk.', 'Miss one and it is a work instruction, not yet standardised work.')],
     ],
-    work: L('Een assemblagecel heeft mooie instructies met foto’s. Toch loopt elke ploeg anders en liggen er soms dertig halve producten. De werkvolgorde staat vast, takttijd en onderhanden werk niet.', 'An assembly cell has nice instructions with photos. Yet each shift works differently and sometimes thirty half products pile up. The work sequence is fixed, takt time and work in process are not.'),
+    work: L('Bij een montagelijn hangt een blad met alleen de werkvolgorde. Niemand ziet of het tempo klopt, en soms liggen er dertig halve pompen. Takttijd en standaard onderhanden werk ontbreken nog.', 'At an assembly line hangs a sheet with only the work sequence. Nobody sees whether the pace is right, and sometimes thirty half-built pumps pile up. Takt time and standard work in process are missing.'),
   },
 
-  // The four letters, the strokes and the attribution to Toyota: https://merca.team/en/lean-competency-matrix/ (a supplier of such software, not a primary source). Replaces the flow picture; the wording is that of the lesson.
+  // The four letters, the strokes and the attribution to Toyota: https://merca.team/en/lean-competency-matrix/ (a supplier of such software, the only page found that opens; so its claim that Toyota made it is not on the card). Replaces the flow picture; the wording is that of the lesson.
   'pm.land.skills.iluo': {
-    shape: 'steps',
+    shape: 'stairs',
     name: L('ILUO-vaardigheidsmatrix', 'ILUO skills matrix'),
-    by: L('Schaal uit de Japanse industrie, vaak aan Toyota toegeschreven; de bedenker is niet bekend', 'A scale from Japanese industry, often credited to Toyota; the maker is not known'),
+    by: L('Schaal uit de Japanse industrie; wie hem bedacht, is niet zeker', 'A scale from Japanese industry; who devised it is not certain'),
     source: 'https://merca.team/en/lean-competency-matrix/',
-    alt: L('Vier pijlen onder elkaar: I, L, U en O, elk met wat iemand op dat niveau kan.', 'Four arrows below each other: I, L, U and O, each with what someone at that level can do.'),
+    alt: L('Trap van vier treden, van onder naar boven: I, L, U en O, elk met wat iemand op dat niveau kan.', 'Stairs of four, from the bottom up: I, L, U and O, each with what someone at that level can do.'),
     draw: {
       steps: [
-        { label: L('I', 'I'), ask: L('in opleiding, alleen onder begeleiding', 'in training, only under supervision') },
-        { label: L('L', 'L'), ask: L('doet het zelfstandig volgens de standaard', 'does it alone to the standard') },
-        { label: L('U', 'U'), ask: L('haalt ook de standaardtijd en lost gewone problemen op', 'also meets the standard time and solves normal problems') },
-        { label: L('O', 'O'), ask: L('kan het anderen leren', 'can teach it to others') },
+        { mark: 'I', label: L('in opleiding, alleen onder begeleiding', 'in training, only under supervision') },
+        { mark: 'L', label: L('doet het zelfstandig volgens de standaard', 'does it alone to the standard') },
+        { mark: 'U', label: L('haalt ook de standaardtijd en lost gewone problemen op', 'also meets the standard time and solves normal problems') },
+        { mark: 'O', on: true, label: L('kan het anderen leren', 'can teach it to others') },
       ],
     },
     parts: [
       [L('De matrix', 'The matrix'), L('Namen in de rijen, taken in de kolommen, in elk vak een letter.', 'Names in the rows, tasks in the columns, a letter in each cell.')],
-      [L('Elke letter een streep erbij', 'One stroke more per letter'), L('I is één streep, L twee, U drie, O een gesloten rondje.', 'I is one stroke, L two, U three, O a closed loop.')],
-      [L('Beoordelen', 'Rating'), L('Op wat je ziet in het werk, niet op gevolgde uren.', 'On what you see in the work, not on hours of training.')],
-      [L('Per fabriek', 'Per plant'), L('Spreek af wat elke letter betekent.', 'Agree what each letter means.')],
+      [L('Elke letter een streep erbij', 'One stroke more per letter'), L('I is één streep, L twee, U drie, en de O is dicht: het niveau is rond.', 'I is one stroke, L two, U three, and the O is closed: the level is complete.')],
+      [L('Per fabriek', 'Per plant'), L('Bedrijven gebruiken de letters niet allemaal hetzelfde. Vraag dus na wat ze hier betekenen.', 'Companies do not all use the letters the same way. So ask what they mean here.')],
     ],
-    work: L('Op de ochtend zijn twee operators ziek. De teamleider kijkt op het bord bij de pers: alleen Sanne staat op U. Zij neemt de pers over, en morgen leert iemand mee.', 'Two operators are sick one morning. The team leader checks the board at the press: only Sanne is at U. She takes the press, and tomorrow someone learns alongside.'),
+    work: L('Op een ochtend zijn twee operators ziek. De teamleider kijkt op de matrix wie de pers zelfstandig kan draaien. Tim staat op I, Sanne op U. Sanne neemt de pers over.', 'One morning two operators are sick. The team leader checks the matrix to see who can run the press alone. Tim is at I, Sanne at U. Sanne takes over the press.'),
   },
 
   // The five elements and the mark ADKAR®: https://www.prosci.com/methodology/adkar. Jeff Hiatt, developed in the 1990s, book in 2006: https://www.prosci.com/blog/adkar-core-to-the-people-side-of-change (Prosci gives 1994 on another page and 1996 here, so the card says the 1990s). Replaces the flow picture.
@@ -213,14 +219,14 @@ export default {
       [L('Van boven naar beneden', 'From top to bottom'), L('Zoek de eerste stap die nog niet lukt.', 'Find the first step that does not work yet.')],
       [L('Daar begint het', 'Start there'), L('Oefenen helpt niet als iemand nog niet wil.', 'Practice does not help if someone does not want to yet.')],
     ],
-    work: L('Een verpakker kent de nieuwe etiketcontrole, wil haar en kan haar, en deed haar drie weken. Nu slaat ze haar over, want niemand vraagt er meer naar: Reinforcement.', 'A packer knows the new label check, wants it and can do it, and did it for three weeks. Now she skips it, because nobody asks any more: Reinforcement.'),
+    work: L('Een verpakker weet hoe de nieuwe etiketcontrole gaat en deed hem drie weken lang goed. Nu slaat ze hem over, want niemand vraagt er meer naar. Wat ontbreekt, is Reinforcement.', 'A packer knows how the new label check works and did it well for three weeks. Now she skips it, because nobody asks about it any more. What is missing is Reinforcement.'),
   },
 
   // Tiers from the team up, escalation and the answer back to the team: https://kaizen.com/insights/daily-management-manufacturing-plant/ and this lesson. No known maker. Replaces the flow picture of the micro lesson "ladder".
   'pm.land.tiered.escalate': {
     shape: 'blocks',
     name: L('Getrapt overleg', 'Tiered meetings'),
-    by: L('Uit de Lean-praktijk; geen bekende bedenker', 'From Lean practice; no known maker'),
+    by: L('Uit de Lean-praktijk. Het aantal lagen verschilt per fabriek.', 'From Lean practice. The number of levels differs per plant.'),
     source: 'https://kaizen.com/insights/daily-management-manufacturing-plant/',
     alt: L('Piramide van overleggen: onder de teams bij hun bord, daarboven de teamleiders, bovenaan de plantmanager. Problemen gaan omhoog, het antwoord komt terug.', 'Pyramid of meetings: at the bottom the teams at their boards, above them the team leaders, on top the plant manager. Problems go up, the answer comes back.'),
     draw: {
@@ -236,14 +242,14 @@ export default {
     parts: [
       [L('Tier 1: teams, problemen ↑', 'Tier 1: teams, problems ↑'), L('Het team bij zijn bord, aan het begin van de dienst.', 'The team at its board, at the start of the shift.')],
       [L('Tier 2: teamleiders', 'Tier 2: team leaders'), L('Met hun afdelingsleider, over wat het team niet zelf oplost.', 'With their supervisor, on what the team cannot solve itself.')],
-      [L('Tier 3: plantmanager', 'Tier 3: plant manager'), L('Met de afdelingsleiders; kan meteen middelen inzetten.', 'With the supervisors; can deploy resources straight away.')],
+      [L('Tier 3: plantmanager', 'Tier 3: plant manager'), L('Met de afdelingsleiders, over wat meer dan één afdeling raakt.', 'With the supervisors, on what touches more than one department.')],
       [L('Antwoord terug op het bord', 'Answer back on the board'), L('De volgende dag. Anders stopt het team met melden.', 'The next day. Otherwise the team stops raising things.')],
     ],
     work: L('In een kabelfabriek meldt een operator om 6:15 dat het koper te laat komt. Om half tien hoort de plantmanager het, en de volgende ochtend staat het antwoord op het teambord.', 'In a cable plant an operator reports at 6:15 that the copper is late. At half past nine the plant manager hears it, and next morning the answer is on the team board.'),
   },
 
-  // Output, outcome and benefit: an AXELOS blog of 2021 on MSP, https://www.wired-gov.net/wg/news.nsf/articles/These+arent+just+any+outcomes%E2%80%A6these+are+MSP+outcomes+of+benefit+10062021132000?open. Gerald Bradley as in the lesson. Replaces the flow picture.
-  'pm.land.benefits.chain': {
+  // Output, outcome and benefit: an AXELOS blog of 2021 on MSP, https://www.wired-gov.net/wg/news.nsf/articles/These+arent+just+any+outcomes%E2%80%A6these+are+MSP+outcomes+of+benefit+10062021132000?open. Gerald Bradley, Benefit Realisation Management, Gower, 2006: https://www.emerald.com/insight/content/doi/10.1108/mbe.2007.11.2.85.3/full/html. Replaces the flow picture. A chain, so arrows: each leads to the next. Shown one micro lesson later, where "after the project" is explained.
+  'pm.land.benefits.owner': {
     shape: 'steps',
     name: L('Output, uitkomst, baat', 'Output, outcome, benefit'),
     by: L('Uit programmamanagement, onder meer MSP en Gerald Bradley (2006)', 'From programme management, among others MSP and Gerald Bradley (2006)'),
@@ -270,45 +276,43 @@ export default {
     name: L('Gelaagde procesaudit', 'Layered process audit'),
     by: L('Uit de auto-industrie: richtlijn CQI-8 van de AIAG, tweede druk 2014', 'From the car industry: AIAG guideline CQI-8, second edition 2014'),
     source: 'https://blog.aiag.org/detail-and-examples-promote-more-effective-layered-process-audits',
-    alt: L('Drie lagen, van breed naar smal: teamleiders dagelijks, afdelingsleiders wekelijks, plantmanager maandelijks. Hoe hoger de functie, hoe minder vaak.', 'Three layers, from wide to narrow: team leaders daily, supervisors weekly, plant manager monthly. The higher the role, the less often.'),
+    alt: L('Piramide van drie lagen: onderaan breed de teamleiders, dagelijks; daarboven de afdelingsleiders, wekelijks; bovenaan smal de plantmanager, maandelijks.', 'Pyramid of three layers: wide at the bottom the team leaders, daily; above them the supervisors, weekly; narrow at the top the plant manager, monthly.'),
     draw: {
-      note: L('breder = vaker auditen', 'wider = audits more often'),
+      up: true,
+      note: L('hoe hoger, hoe minder vaak', 'the higher, the less often'),
       layers: [
-        L('teamleiders: dagelijks', 'team leaders: daily'),
-        L('afdelingsleiders: wekelijks', 'supervisors: weekly'),
         L('plantmanager: maandelijks', 'plant manager: monthly'),
+        L('afdelingsleiders: wekelijks', 'supervisors: weekly'),
+        L('teamleiders: dagelijks', 'team leaders: daily'),
       ],
     },
     parts: [
       [L('teamleiders: dagelijks', 'team leaders: daily'), L('Dicht bij het werk: vaak en in detail. Daar zie je afwijkingen het eerst.', 'Close to the work: often and in detail. There you see deviations first.')],
       [L('afdelingsleiders: wekelijks', 'supervisors: weekly'), L('Minder vaak en breder.', 'Less often and more broadly.')],
       [L('plantmanager: maandelijks', 'plant manager: monthly'), L('Het minst vaak en het breedst.', 'Least often and most broadly.')],
-      [L('Frequentie', 'Frequency'), L('Breder = vaker auditen is een voorbeeld. CQI-8 laat het bedrijf kiezen, naar risico.', 'Wider = audits more often is an example. CQI-8 leaves the choice to the company, by risk.')],
-      [L('De auditvraag', 'The audit question'), L('Met ja of nee te beantwoorden door te kijken.', 'Answered yes or no, by looking.')],
+      [L('Frequentie', 'Frequency'), L('Hoe hoger, hoe minder vaak. Dit ritme is een voorbeeld: elk bedrijf kiest zelf, op basis van risico.', 'The higher, the less often. This rhythm is an example: each company chooses, based on risk.')],
     ],
-    work: L('Bij een pompenfabriek controleert de teamleider elke dienst of het momentgereedschap op 25 Nm staat. De plantmanager kijkt eens per maand mee bij dezelfde pers.', 'At a pump factory the team leader checks every shift that the torque tool is set to 25 Nm. Once a month the plant manager looks along at the same press.'),
+    work: L('Bij een pompenfabriek kijkt de teamleider elke dag op één werkplek of de stappen gevolgd worden. De plantmanager loopt eens per maand langs een paar afdelingen en doet daar dezelfde check.', 'At a pump factory the team leader checks one workplace every day to see whether the steps are followed. Once a month the plant manager visits a few departments and does the same check there.'),
   },
 
   // Our own drawing of the three things this lesson asks: see it, understand why, adapt it. "Copy and improve": https://www.leanblog.org/2011/05/what-is-yokoten-copy-and-improve-lean/.
   'pm.land.yokoten.copy': {
-    shape: 'steps',
+    shape: 'stones',
     name: L('Yokoten: kopieer en verbeter', 'Yokoten: copy and improve'),
     own: true,
     by: L('Eigen tekening bij het Japanse begrip yokoten', 'Our own drawing for the Japanese term yokoten'),
-    alt: L('Drie pijlen onder elkaar: een ander team gaat kijken, begrijpt waarom het werkt en past het aan de eigen lijn aan.', 'Three arrows below each other: another team goes to look, understands why it works and adapts it to its own line.'),
+    alt: L('Drie stenen in het water, van lijn 1 waar het werkt naar lijn 2 met een eigen versie: zien, begrijpen, aanpassen.', 'Three stones in the water, from line 1 where it works to line 2 with its own version: see, understand, adapt.'),
     draw: {
-      steps: [
-        { label: L('Zien', 'See'), ask: L('teams gaan bij elkaar kijken', 'teams going to look at each other') },
-        { label: L('Begrijpen', 'Understand'), ask: L('waarom het werkt', 'why it works') },
-        { label: L('Aanpassen', 'Adapt'), ask: L('aan eigen machines, producten en mensen', 'to its own machines, products and people') },
-      ],
+      from: L('lijn 1: het werkt', 'line 1: it works'),
+      steps: [L('Zien', 'See'), L('Begrijpen', 'Understand'), L('Aanpassen', 'Adapt')],
+      to: L('lijn 2: eigen versie', 'line 2: its own version'),
     },
     parts: [
-      [L('Zien', 'See'), L('Bij Toyota vooral: teams gaan bij elkaar kijken.', 'At Toyota mainly: teams going to look at each other.')],
+      [L('Zien', 'See'), L('Lijn 1: het werkt. Het team van lijn 2 gaat daar kijken.', 'Line 1: it works. The team of line 2 goes there to look.')],
       [L('Begrijpen', 'Understand'), L('Neem het denken over, niet alleen de uitvoering: waarom het werkt.', 'Take over the thinking, not just the execution: why it works.')],
-      [L('Aanpassen', 'Adapt'), L('De oplossing aan eigen machines, producten en mensen. Niet knippen en plakken.', 'Fit the solution to its own machines, products and people. Not cut and paste.')],
+      [L('Aanpassen', 'Adapt'), L('Lijn 2: eigen versie, voor de eigen machines, producten en mensen. Niet knippen en plakken.', 'Line 2: its own version, for its own machines, products and people. Not cut and paste.')],
     ],
-    work: L('Lijn 2 kijkt bij lijn 1 hoe de omstelling in stappen is gesplitst. Hun matrijzen zijn zwaarder, dus ze nemen de volgorde over en kiezen een andere kar.', 'Line 2 watches how line 1 split its changeover into steps. Their moulds are heavier, so they take over the sequence and choose a different cart.'),
+    work: L('In een spuitgietfabriek kijkt lijn 2 bij lijn 1 hoe de omstelling in stappen is gesplitst. Hun matrijzen zijn zwaarder, dus ze nemen de volgorde over en kiezen een andere kar.', 'In a moulding plant line 2 watches how line 1 split its changeover into steps. Their moulds are heavier, so they take over the sequence and choose a different cart.'),
   },
 
   // Developed by the US Army in the 1970s: https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-at-work/2012/04/after-action-reviews/ and https://en.wikipedia.org/wiki/After-action_review. The four questions as this lesson words them. Replaces the flow picture.
@@ -328,10 +332,10 @@ export default {
     },
     parts: [
       [L('Bedoeld en gebeurd', 'Intended and actual'), L('Samen een kwart van de tijd.', 'Together a quarter of the time.')],
-      [L('Verschil', 'Gap'), L('Een kwart. Zoek de oorzaak, niet de schuldige.', 'A quarter. Look for the cause, not for someone to blame.')],
+      [L('Verschil', 'Gap'), L('Een kwart. Vraag waarom, niet wie.', 'A quarter. Ask why, not who.')],
       [L('Vervolg', 'Next'), L('Vaak de helft: alleen deze vraag verandert iets.', 'Often half: only this question changes anything.')],
       [L('Vuistregel', 'Rule of thumb'), L('Die verdeling komt uit handleidingen en is geen vaste norm.', 'That split comes from guides and is not a fixed norm.')],
     ],
-    work: L('Een proefserie in een spuitgietfabriek duurde 70 minuten om te stellen in plaats van 30. De kar stond niet klaar; hij staat nu op de checklist.', 'At a moulding plant the setup for a trial batch took 70 minutes instead of 30. The cart was not ready; it is now on the checklist.'),
+    work: L('Een nieuwe palletrobot moest maandag draaien (bedoeld). Hij startte woensdag (gebeurd), want de vloer was nog niet droog (verschil). Voortaan is de vloer een week eerder klaar (vervolg).', 'A new pallet robot had to run on Monday (intended). It started on Wednesday (actual), because the floor was not dry yet (gap). From now on the floor is ready a week earlier (next).'),
   },
 };
