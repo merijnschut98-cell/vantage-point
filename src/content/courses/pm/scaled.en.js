@@ -1805,7 +1805,7 @@ export default {
             'A fixed share of the money goes to ideas for later',
             'A fixed share of the money goes to technical upkeep',
             'Big plans go to management first for a decision',
-            'The business leaders come to the demos of the product',
+            'The business leaders join the planning days and demos',
           ],
           answer: 'A fixed share of the money goes to ideas for later',
           why: 'There is hardly ever time left, so without a fixed share nothing new comes and someone else overtakes you. SAFe calls this investment horizons: money for what is new, what runs now and what stops. The other agreements say nothing about now or later.',

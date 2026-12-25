@@ -440,7 +440,7 @@ export default {
         'Pause the cause discussion, ask one person to check both numbers against the shipping records, and restart from the agreed figure',
         'Take the lower number to be safe, since an overstated number would hide a problem and the lower one is easier to defend in front of the team',
         'Discuss the causes for both numbers in this review, so that no time is lost',
-        'Carry on with the planner’s number, since their is the official report and there is little time left',
+        'Carry on with the planner’s number, since that is the official report and there is little time left',
       ],
       answer: 'Pause the cause discussion, ask one person to check both numbers against the shipping records, and restart from the agreed figure',
       why: 'As long as nobody knows which number is right, talking about causes is pointless. One person can check it; the others need not wait for that. Picking the lowest or the official figure looks quick, but it may be wrong. And looking for causes for two figures is double work.',
