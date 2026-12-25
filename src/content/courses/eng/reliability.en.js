@@ -759,7 +759,7 @@ export default {
           q: 'A plant records after how many hours its pumps fail, to predict how the rest will do. What does each word from that analysis mean?',
           kind: 'match',
           pairs: [
-            ['Median rank', 'The estimated share of the pumps that had failed at that age'],
+            ['Median rank', 'The estimated share of the pumps that has failed by a given age'],
             ['Suspension', 'A pump that is still running or was removed without a failure'],
             ['Confidence interval', 'The range in which the true value probably lies'],
             ['Crow-AMSAA plot', 'A graph that shows whether failures come more or less often'],
@@ -1604,7 +1604,7 @@ export default {
           pairs: [
             ['Health index', 'A score for the condition, used to estimate the chance of failure'],
             ['Value framework', 'Agreed euro amounts per kind of damage, such as a minute without power'],
-            ['ALARP', 'Lowering the risk until going further is out of all proportion in cost'],
+            ['ALARP', 'Lowering the risk until a next step costs far too much for what it gains'],
             ['Consequence of failure', 'What a failure does: injuries, environment, customers and money'],
           ],
           why: 'Likelihood times consequence gives the risk. The health index helps to estimate the likelihood, the valuation framework turns each consequence into euros. With safety you do not simply go by profit: ALARP asks you to carry on until the cost is truly out of proportion.',

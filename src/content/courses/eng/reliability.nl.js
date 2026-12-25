@@ -764,7 +764,7 @@ export default {
           q: 'Een fabriek houdt bij na hoeveel uur haar pompen uitvallen, om te voorspellen hoe het met de rest gaat. Wat betekent elk woord uit die analyse?',
           kind: 'match',
           pairs: [
-            ['Mediaanrang', 'Het geschatte deel van de pompen dat op die leeftijd is uitgevallen'],
+            ['Mediaanrang', 'Het geschatte deel van de pompen dat op een bepaalde leeftijd is uitgevallen'],
             ['Suspensie', 'Een pomp die nog draait of zonder storing is weggehaald'],
             ['Betrouwbaarheidsinterval', 'Het bereik waarin de echte waarde waarschijnlijk ligt'],
             ['Crow-AMSAA-plot', 'Een grafiek die laat zien of storingen vaker of minder vaak komen'],
@@ -1604,7 +1604,7 @@ export default {
           pairs: [
             ['Health index', 'Een cijfer voor de conditie, waarmee je de kans op uitval schat'],
             ['Waarderingskader', 'Afgesproken eurobedragen per soort schade, zoals een minuut zonder stroom'],
-            ['ALARP', 'Het risico verlagen tot nog verder gaan buiten verhouding duur is'],
+            ['ALARP', 'Het risico verlagen tot een volgende stap veel te duur is voor wat hij oplevert'],
             ['Gevolg van falen', 'Wat een storing aanricht: gewonden, milieu, klanten en geld'],
           ],
           why: 'Kans maal gevolg geeft het risico. De health index helpt de kans schatten, het waarderingskader zet elk gevolg om in euro’s. Bij veiligheid reken je niet zuiver op winst: ALARP vraagt je door te gaan tot de kosten echt buiten verhouding zijn.',

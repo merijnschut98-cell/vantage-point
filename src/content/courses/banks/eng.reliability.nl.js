@@ -101,7 +101,7 @@ export default {
       source: { lesson: "eng.reliability.lifedata", quote: "Een Crow-AMSAA-plot zet het cumulatieve aantal storingen tegen de cumulatieve tijd op log-log-assen: een helling onder 1 betekent verbetering, boven 1 verslechtering." },
       kind: "match",
       q: 'Je rekent aan storingen. Bèta zegt of iets slijt: boven 1 komt uitval vaker naarmate het ouder wordt. Welke volgende stap past bij elke situatie?',
-      pairs: [['Het onderhoudshoofd wil weten of de storingen van 12 treinen zeldzamer worden sinds de werkplaats anders werkt','Zet het totaal aan storingen uit tegen de totale tijd (Crow-AMSAA) en lees de helling af'],["Je wilt garantie geven tot de leeftijd waarop hooguit 2% van de tandwielkasten is uitgevallen",'Neem de leeftijd waarop 2% is uitgevallen (B2), niet die waarop 63% dat is (èta)'],['De berekening geeft bèta 2,2, maar met een marge van 0,9 tot 4,8: slijt het onderdeel echt?','Niet bewezen: de marge bevat ook waarden onder 1'],['De eerste afdichting valt pas na 14 maanden uit, de meeste andere kort daarna, en de punten in de grafiek buigen','Zoek uit of er een storingsvrije start is of twee oorzaken door elkaar, voordat je een rechte lijn trekt']],
+      pairs: [['Hebben 12 treinen minder vaak storing sinds de werkplaats anders werkt?','Zet het totaal aan storingen uit tegen de tijd (Crow-AMSAA)'],["Hoe lang geef je garantie als hooguit 2% van de tandwielkasten mag uitvallen?",'Neem de leeftijd waarop 2% is uitgevallen (B2), niet 63% (èta)'],['Bèta is 2,2, met een marge van 0,9 tot 4,8. Slijt het onderdeel?','Niet bewezen: de marge bevat ook waarden onder 1'],['De eerste storing komt pas na 14 maanden, en de punten in de grafiek buigen','Zoek eerst uit of er een storingsvrije start is, of twee oorzaken']],
       why: "Treinen worden gerepareerd en vallen opnieuw uit, dus kijk je naar de trend in de tijd. Bij garantie telt de leeftijd waarop 2% is uitgevallen; bij èta is dat al 63%. Slijtage is pas aangetoond als het hele interval van bèta boven 1 ligt. Buigen de punten, dan klopt één rechte lijn niet.",
     },
     // ---- risk: FMEA and criticality ----
@@ -250,7 +250,7 @@ export default {
       q: 'Sommige storingen merkt niemand zolang de fabriek gewoon draait: verborgen storingen. Welke hiervan zijn dat? Kies alle juiste antwoorden.',
       options: ['De beveiliging die een tank tegen overlopen beschermt, reageert niet meer','Een pompmotor slaat af, en de lijn valt stil door die storing','Een cel is dood in de accu van een noodvoeding, die pas bij stroomuitval nodig is','Een tandwielkast lekt olie, en de operator ziet dat op zijn ronde','De transportband breekt, en iedereen op de lijn merkt het'],
       answers: ['De beveiliging die een tank tegen overlopen beschermt, reageert niet meer','Een cel is dood in de accu van een noodvoeding, die pas bij stroomuitval nodig is'],
-      why: 'Een verborgen storing zit in iets wat niets doet tot je het nodig hebt. De tankbeveiliging en de accu zien er goed uit, tot de dag dat ze moeten werken. Daarom test je zulke dingen op vaste momenten. Een stilgevallen lijn, een plas olie en een alarm melden zichzelf.',
+      why: 'Een verborgen storing zit in iets wat niets doet tot je het nodig hebt. De tankbeveiliging en de accu zien er goed uit, tot de dag dat ze moeten werken. Daarom test je zulke dingen op vaste momenten. Een stilgevallen lijn, een plas olie en een gebroken band vallen vanzelf op.',
     },
     {
       id: "b25",

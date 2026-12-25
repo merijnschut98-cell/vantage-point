@@ -101,7 +101,7 @@ export default {
       source: { lesson: "eng.reliability.lifedata", quote: "A Crow-AMSAA plot draws cumulative failures against cumulative time on log-log axes: a slope below 1 means improving, above 1 getting worse." },
       kind: "match",
       q: 'You are analysing failures. Beta says whether something wears out: above 1, failures come more often with age. Which next step fits each situation?',
-      pairs: [['The maintenance lead wants to know whether breakdowns of 12 trains are getting rarer since the workshop changed its routine','Plot total failures against total time (Crow-AMSAA) and read the slope'],["You want the warranty to run to the age by which at most 2% of the gearboxes have failed",'Take the age at which 2% have failed (B2), not the one at which 63% have (eta)'],['The calculation gives beta 2.2, but with a margin from 0.9 to 4.8: is the part really wearing out?','Not proven: the margin also contains values below 1'],['The first seal fails only after 14 months, most others soon after, and the points on the graph bend','Find out whether there is a failure-free start or two causes mixed, before drawing a straight line']],
+      pairs: [['Do 12 trains break down less often since the workshop changed its routine?','Plot total failures against time (Crow-AMSAA)'],["How long a warranty do you give if at most 2% of the gearboxes may fail?",'Take the age at which 2% have failed (B2), not 63% (eta)'],['Beta is 2.2, with a margin from 0.9 to 4.8. Is the part wearing out?','Not proven: the margin also contains values below 1'],['The first failure comes only after 14 months, and the points on the graph bend','First find out whether there is a failure-free start, or two causes']],
       why: "Trains are repaired and fail again, so you look at the trend over time. For a warranty the age counts at which 2% have failed; at eta that is already 63%. Wear-out is only shown when the whole interval of beta lies above 1. If the points bend, one straight line does not fit.",
     },
     // ---- risk: FMEA and criticality ----
@@ -250,7 +250,7 @@ export default {
       q: 'Some failures nobody notices as long as the plant runs normally: hidden failures. Which of these are? Select all that apply.',
       options: ['The device that keeps a tank from overflowing no longer reacts','A pump motor trips, and that failure stops the line','A cell is dead in the battery of an emergency supply, needed only in a power cut','A gearbox leaks oil, and the operator sees it on the round','The conveyor belt snaps, and everyone on the line notices'],
       answers: ['The device that keeps a tank from overflowing no longer reacts','A cell is dead in the battery of an emergency supply, needed only in a power cut'],
-      why: 'A hidden failure sits in something that does nothing until you need it. The tank protection and the battery look fine, until the day they have to work. That is why you test such things at fixed times. A stopped line, a pool of oil and an alarm announce themselves.',
+      why: 'A hidden failure sits in something that does nothing until you need it. The tank protection and the battery look fine, until the day they have to work. That is why you test such things at fixed times. A stopped line, a pool of oil and a snapped belt show by themselves.',
     },
     {
       id: "b25",

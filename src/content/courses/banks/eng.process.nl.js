@@ -240,9 +240,9 @@ export default {
       source: {"lesson":"eng.process.mass","quote":"Verliezen verstoppen zich in spoelwater, filterkoek (filter cake, de vaste stof die op een filter achterblijft), opstartproduct en labmonsters."},
       kind: "all",
       q: 'Een siroopfabriek telt elke week alle kilo’s die het proces in en uit gaan, om te zien waar product verdwijnt. Wat moet er op die lijst? Kies alle juiste antwoorden.',
-      options: ['Het spoelwater met siroopresten dat naar het riool gaat','De stroom voor de pompen in de fabriek','De potjes siroop die het lab meeneemt','De stoom die het vat met siroop verwarmt','Hoeveel voller of leger de tanks deze week zijn geworden','De uren dat het proces die week stilstond'],
+      options: ['Het spoelwater met siroopresten dat naar het riool gaat','De stroom voor de pompen in de fabriek','De potjes siroop die het lab meeneemt','De stoom in de dubbele wand die het vat met siroop verwarmt','Hoeveel voller of leger de tanks deze week zijn geworden','De uren dat het proces die week stilstond'],
       answers: ['Het spoelwater met siroopresten dat naar het riool gaat','De potjes siroop die het lab meeneemt','Hoeveel voller of leger de tanks deze week zijn geworden'],
-      why: 'Op de lijst staat elke kilo die erin of eruit gaat, ook de kleine stromen, en wat er in de tanks achterblijft. Stroom en uren hebben geen kilo’s. De stoom blijft om het vat heen en komt nooit bij de siroop.',
+      why: 'Op de lijst staat elke kilo die erin of eruit gaat, ook de kleine stromen, en wat er in de tanks achterblijft. Stroom en uren hebben geen kilo’s. De stoom blijft in de wand en komt nooit bij de siroop.',
     },
     {
       id: "b24",

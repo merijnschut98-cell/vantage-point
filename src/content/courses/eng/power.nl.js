@@ -2316,9 +2316,9 @@ export default {
         {
           q: 'Een fabriek zet een groot vat achter haar compressoren, waarin perslucht wordt bewaard. Wat heeft ze daaraan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De lucht komt helemaal droog uit het vat', 'Vraagt een machine even veel lucht, dan levert het vat die', 'Als de compressor uitvalt, kan de fabriek uren doordraaien', 'De compressoren hoeven minder vaak aan en uit te gaan', 'De druk in de leidingen schommelt minder'],
-          answers: ['Vraagt een machine even veel lucht, dan levert het vat die', 'De compressoren hoeven minder vaak aan en uit te gaan', 'De druk in de leidingen schommelt minder'],
-          why: 'Zie het vat als een voorraadje. Vraagt een machine even veel lucht, dan komt die uit het vat en hoeft er geen extra compressor te starten. De druk blijft rustiger. Maar het vat maakt zelf geen lucht: valt de compressor uit, dan is het snel leeg. En drogen doet de droger.',
+          options: ['De lucht komt helemaal droog uit het vat', 'Vraagt een machine kort veel lucht, dan levert het vat die', 'Als de compressor uitvalt, kan de fabriek uren doordraaien', 'De compressoren hoeven minder vaak aan en uit te gaan', 'De druk in de leidingen schommelt minder'],
+          answers: ['Vraagt een machine kort veel lucht, dan levert het vat die', 'De compressoren hoeven minder vaak aan en uit te gaan', 'De druk in de leidingen schommelt minder'],
+          why: 'Zie het vat als een voorraadje. Vraagt een machine kort veel lucht, dan komt die uit het vat en hoeft er geen extra compressor te starten. De druk blijft rustiger. Maar het vat maakt zelf geen lucht: valt de compressor uit, dan is het snel leeg. En drogen doet de droger.',
         },
         {
           q: 'Een compressor maakt vooral warmte. Blaas je die warme lucht een hal in, dan gebruik je zo’n 80 tot 90% ervan. Een fabriek wil er liever water mee verwarmen, via een warmtewisselaar. Hoeveel is dan gewoonlijk bruikbaar?',

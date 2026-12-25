@@ -240,9 +240,9 @@ export default {
       source: {"lesson":"eng.process.mass","quote":"Losses hide in rinse water, filter cake (the solids caught on a filter), start-up product and lab samples."},
       kind: "all",
       q: 'A syrup factory counts every week all the kilos that go in and out of the process, to see where product disappears. What must be on that list? Select all that apply.',
-      options: ['The rinse water with syrup residue that goes to the drain','The electricity for the pumps in the factory','The jars of syrup the lab takes away','The steam that heats the vessel of syrup','How much fuller or emptier the tanks have become this week','The hours the process stood still that week'],
+      options: ['The rinse water with syrup residue that goes to the drain','The electricity for the pumps in the factory','The jars of syrup the lab takes away','The steam in the double wall that heats the vessel of syrup','How much fuller or emptier the tanks have become this week','The hours the process stood still that week'],
       answers: ['The rinse water with syrup residue that goes to the drain','The jars of syrup the lab takes away','How much fuller or emptier the tanks have become this week'],
-      why: 'The list shows every kilo that goes in or out, the small streams too, and what stays behind in the tanks. Electricity and hours have no kilos. The steam stays around the vessel and never touches the syrup.',
+      why: 'The list shows every kilo that goes in or out, the small streams too, and what stays behind in the tanks. Electricity and hours have no kilos. The steam stays in the wall and never touches the syrup.',
     },
     {
       id: "b24",
