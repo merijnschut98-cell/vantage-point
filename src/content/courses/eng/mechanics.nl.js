@@ -374,15 +374,15 @@ export default {
           why: 'Doorbuigen gaat over stijfheid, en die is voor elke staalsoort ongeveer gelijk. Sterker staal breekt later, maar buigt net zo ver. Een hoger profiel helpt wel: dan ligt er materiaal ver van het midden, waar het de buiging het best tegenhoudt.',
         },
         {
-          q: 'Een balk wordt twee keer zo hoog gemaakt, met dezelfde breedte en hetzelfde materiaal. Wat gebeurt er met de buigstijfheid?',
+          q: 'Een balk wordt twee keer zo hoog gemaakt, met dezelfde breedte en hetzelfde materiaal. Hoeveel stijver wordt hij daardoor bij buigen?',
           options: [
-            'Die wordt twee keer zo groot',
-            'Die wordt vier keer zo groot',
-            'Die wordt acht keer zo groot',
-            'Die blijft gelijk, want de breedte telt',
+            'Hij wordt twee keer zo stijf',
+            'Hij wordt vier keer zo stijf',
+            'Hij wordt acht keer zo stijf',
+            'Hij blijft even stijf, want de breedte telt',
           ],
-          answer: 'Die wordt acht keer zo groot',
-          why: 'Buigstijfheid groeit met de hoogte tot de derde macht: 2 × 2 × 2 = 8.',
+          answer: 'Hij wordt acht keer zo stijf',
+          why: 'De hoogte telt tot de derde macht: 2 × 2 × 2 = 8. Je voelt het aan een liniaal: plat buigt hij makkelijk, op zijn kant bijna niet. Twee keer zo breed maken geeft maar twee keer zoveel stijfheid.',
         },
         {
           q: 'Welke uitspraken over E, de elasticiteitsmodulus, kloppen? Kies alle juiste antwoorden.',
@@ -565,16 +565,16 @@ export default {
       said: 'Wat engineers zeggen: “Het is dezelfde strip, maar je hebt hem op zijn slappe as gezet. Zet hem op zijn kant, anders vouwt hij.”',
       recall: [
         {
-          q: 'Een uitkragende beugel draagt een last aan het vrije eind. Waar is het buigend moment het grootst?',
+          q: 'Een beugel zit aan één kant vast aan de muur. Aan het vrije eind hangt een last. Waar is het buigend moment, het effect dat de beugel wil buigen, het grootst?',
           hint: 'Een moment is kracht keer arm. Loop van de last naar de muur en kijk wat de arm doet.',
           options: [
             'Op de helft van de beugel',
             'Bij het vrije eind, waar de last hangt',
             'Overal even groot langs de beugel',
-            'Bij de inklemming, waar hij vastzit',
+            'Bij de muur, waar de beugel vastzit',
           ],
-          answer: 'Bij de inklemming, waar hij vastzit',
-          why: 'Het moment is kracht maal de afstand tot de plek die je bekijkt. Die afstand is het grootst bij de inklemming, dus daar is het moment het grootst.',
+          answer: 'Bij de muur, waar de beugel vastzit',
+          why: 'Het moment is kracht maal afstand tot de last. Bij de last zelf is die afstand nul, bij de muur het grootst. Daarom breekt zo’n beugel meestal bij de muur, en maak je hem daar het sterkst.',
         },
         {
           q: 'Een balk buigt onder een last. Je neemt een balk die twee keer zo hoog is, met dezelfde breedte en dezelfde last. Wat gebeurt er ongeveer met de spanning in de balk door het buigen?',
@@ -1008,13 +1008,13 @@ export default {
             'De treksterkte en de vloeigrens',
           ],
           answer: 'De treksterkte en de vloeigrens',
-          why: 'Het eerste getal van de klasse geeft de treksterkte en het tweede de vloeigrens als deel daarvan. Met 8.8 zijn beide lager dan met 10.9.',
+          why: 'Het eerste getal staat voor de treksterkte, het tweede voor hoe dicht de vloeigrens daarbij ligt. Bij 8.8 zijn beide lager. De bout is even groot en past gewoon, dus niemand ziet de fout. Kijk daarom naar de cijfers op de kop.',
         },
         {
           q: 'Welk van deze materialen breekt met de minste waarschuwing?',
           options: ['Constructiestaal', 'Aluminium', 'Gietijzer', 'Koper'],
           answer: 'Gietijzer',
-          why: 'Grijs gietijzer is bros: het rekt nauwelijks uit voordat het breekt.',
+          why: 'Gewoon (grijs) gietijzer rekt bijna niet uit: het is heel, en dan ineens kapot. De andere drie zijn taai. Die buigen of rekken eerst zichtbaar, en dat geeft je tijd om de last eraf te halen.',
         },
         {
           q: 'Wat markeert de vloeigrens?',
@@ -1028,22 +1028,22 @@ export default {
           why: 'Tot de vloeigrens veert een onderdeel terug zodra de last eraf is. Ga je eroverheen, dan blijft het krom of langer. Breken doet het dan nog niet: dat gebeurt pas bij een hogere spanning.',
         },
         {
-          q: 'Wat staat er op een 3.1-certificaat van een partij staal? Kies alle juiste antwoorden.',
+          q: 'Je koopt een partij staal en krijgt er een 3.1-certificaat bij: een verklaring van de staalfabriek met testresultaten. Wat kun je daarop vinden? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De verkoopprijs van de geleverde partij',
             'De gemeten vloeigrens van die partij',
             'De rek bij breuk',
             'De gemeten treksterkte van die partij',
-            'De kerfslagwaarde',
+            'De kerfslagwaarde, als die test gevraagd was',
           ],
           answers: [
             'De gemeten vloeigrens van die partij',
             'De rek bij breuk',
             'De gemeten treksterkte van die partij',
-            'De kerfslagwaarde',
+            'De kerfslagwaarde, als die test gevraagd was',
           ],
-          why: 'Een 3.1-certificaat geeft de gemeten waarden van de geleverde partij: vloeigrens, treksterkte, rek bij breuk en kerfslagwaarde. Een verkoopprijs hoort er niet op.',
+          why: 'De fabriek meldt wat ze aan jouw partij gemeten heeft. De trekproef geeft drie getallen: vloeigrens, treksterkte en rek. De kerfslagwaarde staat er alleen op als de norm of je bestelling die test vraagt. Vraag er dus om als het staal in de kou tegen klappen moet kunnen. De prijs staat op de factuur.',
         },
         {
           q: 'Een beugel van gewoon staal (S235) krijgt straks twee keer zoveel last. Een snelle schatting zegt dat hij dan blijvend krom gaat. Een collega wil meteen het sterkere S355 bestellen. Wat is de beste reactie?',
@@ -1214,7 +1214,7 @@ export default {
             'De hardheid, omgerekend naar MPa',
           ],
           answer: 'De treksterkte: de maximale kracht gedeeld door de oorspronkelijke doorsnede',
-          why: 'Rm is de treksterkte: de hoogste kracht uit de proef gedeeld door de oorspronkelijke doorsnede. De vloeigrens heet ReH of Rp0,2.',
+          why: 'De m staat voor maximaal: het hoogste punt van de proef. Ga je daar voorbij, dan breekt de staaf. Blijvend krom wordt staal al eerder, bij de vloeigrens. Die staat in het rapport als ReH of Rp0,2.',
         },
         {
           q: 'Welk getal in een trekproefrapport zegt hoeveel langer de proefstaaf is geworden voordat hij brak?',
@@ -1225,7 +1225,7 @@ export default {
             'Rp0,2, de rekgrens',
           ],
           answer: 'A, de rek bij breuk',
-          why: 'A is de rek bij breuk: hoeveel langer de meetlengte na de breuk is, in procenten. Rm, ReH en Rp0,2 zijn spanningen, geen uitrekking.',
+          why: 'A is een percentage: bij 20% is 100 mm na de breuk 120 mm geworden. Hoe hoger, hoe taaier het staal, en hoe eerder je ziet dat het misgaat. Beginnen de letters met een R, dan gaat het om een spanning in MPa.',
         },
         {
           lintOk: 'A file test is a real quick hardness check on the shop floor, too crude for a thin layer.', q: 'Een tandwiel is alleen aan de buitenkant gehard, tot 0,5 mm diep. Je zaagt het door en wilt in dat dunne randje meten hoe hard het is. Welke hardheidsmeting past daarbij?',
@@ -1495,7 +1495,7 @@ export default {
             'Aluminium, dikke doorsnede, vorst en een klap op de scherpe scheur',
           ],
           answer: 'Koolstofstaal, dikke doorsnede, vorst, een klap en een scherpe scheur',
-          why: 'Brosse breuk vraagt koolstofstaal onder de overgangstemperatuur, een dikke doorsnede, een snelle klap en een scherpe kerf. Rvs en aluminium blijven in de kou taai.',
+          why: 'Gewoon koolstofstaal kan zich in de kou niet meer uitrekken. In dik materiaal gaat dat ook moeilijker, en bij een klap is er geen tijd voor. De scherpe scheur is het begin. Haal je er één weg, dan daalt het risico al. Dit rvs en aluminium blijven ook bij vorst taai.',
         },
       ],
       practice: [
@@ -1722,7 +1722,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Bij een haakblok dat faalde is niet meer te vinden uit welke charge het staal kwam. Wat is de beste verbetering van het proces?',
+          q: 'Een kraanhaak is gebroken. Van de staalfabriek kwam ooit een certificaat mee, maar niemand kan nog vinden uit welke partij (charge) het staal van deze haak kwam. Wat is de beste verbetering van het proces?',
           options: [
             'Een extra keurder bij de proefbelasting inzetten',
             'De haken vaker laten proefbelasten',
@@ -1730,7 +1730,7 @@ export default {
             'Het certificaat bij de leverancier laten bewaren',
           ],
           answer: 'Het chargenummer bij het zagen op de stukken zetten',
-          why: 'Het nummer ging verloren bij het zagen. Je lost het op waar het misging: een vaste stap die het nummer meeneemt naar elk stuk.',
+          why: 'Bij het zagen raakt een stuk het nummer kwijt dat op de staaf stond. Neem je het mee naar elk stuk, dan blijft de haak te volgen. Vaker proefbelasten is zinvol als je zwakke haken zoekt, maar het vertelt je niet welke andere haken van hetzelfde staal zijn.',
         },
       ],
       situation: {
@@ -1884,7 +1884,7 @@ export default {
             'Bij hogere toeren wordt de as sterker en telt hij minder wisselingen',
           ],
           answer: 'Elke omwenteling brengt een punt aan de rand van trek naar druk en terug',
-          why: 'Op een doorbuigende as gaat een punt aan de rand bij elke omwenteling van trek naar druk en terug. Eén omwenteling is dus één lastwisseling, en bij 1.500 toeren per minuut loopt dat snel op.',
+          why: 'De last blijft naar beneden trekken, terwijl de as eronder doordraait. Hetzelfde stukje staal zit dus steeds even boven en even onder, en wordt gedrukt en getrokken. Elke omwenteling telt één keer. Dat zijn er ruim twee miljoen per dag, ook als de last nooit verandert.',
         },
         {
           q: 'Een draaiende as is in de loop van maanden langzaam doorgescheurd. Hoe ziet het breukvlak er dan meestal uit?',
@@ -2127,7 +2127,7 @@ export default {
             'Ze oliën tegen roest, tot het lab ze ziet',
           ],
           answer: 'Droog en apart houden, en ze fotograferen',
-          why: 'Passen, borstelen of oliën vernielt de fijne sporen die een lab nodig heeft om de breuk te lezen.',
+          why: 'Op het breukvlak staan fijne lijntjes die laten zien waar en hoe de breuk begon. Tegen elkaar duwen of borstelen wrijft ze weg, en olie bedekt ze. Roest ook, dus houd de stukken droog. Een foto kan altijd, en die heb je maar vast.',
         },
         {
           lintOk: 'Ripples on a weld bead do show the direction of welding, so this is a real mix-up with chevron marks.', q: 'Een stalen onderdeel is in de kou in één klap gebroken. Op het breukvlak zie je een rij V-vormige lijnen. Wat laten die zien?',
@@ -2166,7 +2166,7 @@ export default {
             'De gebroken as vooral netjes schoonmaken en bewaren',
           ],
           answer: 'Eerst vragen waar de scheur begon en waarom daar, anders breekt de volgende as ook',
-          why: 'Zonder te weten waar de scheur begon en waarom daar, kan dezelfde fout de volgende as breken. Een sterkere as zonder oorzaak is een gok.',
+          why: 'De as brak door iets: een scherpe hoek, een krasje, een te zware last. Weet je dat niet, dan zet je een nieuwe as in dezelfde situatie. Gewoon vervangen is verdedigbaar als de as al jaren over zijn levensduur was en een breuk weinig kwaad doet.',
         },
       ],
       practice: [
@@ -2664,7 +2664,7 @@ export default {
           hint: 'Dezelfde vorm is hetzelfde volume. Bedenk hoe zwaar de twee materialen per liter zijn.',
           options: ['3 kg, want de vorm is gelijk', 'Ongeveer 2 kg', 'Ongeveer 1 kg', 'Ongeveer 0,3 kg'],
           answer: 'Ongeveer 1 kg',
-          why: 'Aluminium (2.700 kg/m³) heeft ongeveer een derde van de dichtheid van staal (7.850 kg/m³).',
+          why: 'Dezelfde vorm is evenveel materiaal. Per liter weegt staal bijna 8 kg en aluminium 2,7 kg, dus ongeveer een derde. Van 3 kg blijft dan ongeveer 1 kg over.',
         },
       ],
       parts: [
@@ -2755,7 +2755,7 @@ export default {
             'Aluminium bevat veel lucht-insluitingen',
           ],
           answer: 'De dichtheid van aluminium is ongeveer een derde van die van staal',
-          why: 'Bij dezelfde vorm heb je hetzelfde volume. Aluminium heeft een dichtheid van ongeveer 2.700 kg/m³ tegen 7.850 voor staal, dus het weegt ongeveer een derde.',
+          why: 'Dichtheid is hoeveel een materiaal weegt per liter: 2,7 kg voor aluminium, bijna 8 kg voor staal. De vorm is gelijk, dus er zit evenveel materiaal in en de wand is even dik. Zacht of hard heeft met gewicht niets te maken.',
         },
         {
           lintOk: 'Detectability of fragments is a real demand in food plants, attached to a wrong property of 316.', q: 'Waarom schrijven voedingsfabrieken vaak rvs 316 voor in plaats van 304?',
@@ -2801,7 +2801,7 @@ export default {
             'Het heeft geen echte vermoeiingsgrens',
             'Naast een las verliest het een deel van zijn sterkte',
           ],
-          why: 'Aluminium weegt ongeveer een derde van staal en is ongeveer een derde zo stijf, heeft geen echte vermoeiingsgrens en verliest sterkte naast lassen. Het roest niet, maar sterke loog tast het aan.',
+          why: 'Licht is niet vanzelf beter: een aluminium frame buigt bij dezelfde vorm drie keer zo ver door. Het kan ook bij kleine, herhaalde lasten ooit scheuren. Roesten doet het niet, maar natronloog, een sterk schoonmaakmiddel, lost het op.',
         },
         {
           q: 'Een pomp op een nieuw machinebed schudt de hele werkplaats. Het bed moet dat opvangen en niet te duur zijn. Wat is het beste materiaal?',
@@ -2823,9 +2823,9 @@ export default {
             ['Koolstofstaal', 'Roest zonder bescherming'],
             ['Rvs 304', 'Putcorrosie door chloriden'],
             ['Aluminium', 'Wordt aangetast door natronloog'],
-            ['PE-UHMW', 'Kruip onder constante last'],
+            ['PE-UHMW (kunststof)', 'Kruip onder constante last'],
           ],
-          why: 'Koolstofstaal roest, rvs 304 krijgt putcorrosie door chloriden, aluminium lost op in sterke loog, en kunststof zoals PE-UHMW kruipt onder constante last.',
+          why: 'Kies je materiaal dus naar de plek. Zout water vraagt een beter rvs dan 304. Waar met loog wordt schoongemaakt, hoort geen aluminium. Een kunststof deel dat altijd dezelfde last draagt, zakt langzaam door. En koolstofstaal moet je verven of verzinken.',
         },
       ],
       situation: {
@@ -3022,7 +3022,7 @@ export default {
             'Afschrikken geeft vervorming en soms hardingsscheuren',
             'Een afgeschrikt onderdeel dat niet ontlaten wordt, kan vanzelf scheuren',
           ],
-          why: 'Staal met genoeg koolstof wordt hard door afschrikken, maar ook bros: het kan vervormen, scheuren of vanzelf breken zonder ontlaten.',
+          why: 'Bij harden maak je staal gloeiend heet en koel je het snel af (afschrikken). De koolstof maakt het dan hard, maar ook bros als glas, en er zit veel spanning in. Daarom volgt ontlaten: matig verwarmen, zodat het weer taai wordt.',
         },
         {
           q: 'Een as moet volgens de tekening gehard zijn. De ingangscontrole meet 120 HB, ongeveer evenveel als bij gewoon constructiestaal. Wat doe je?',
@@ -3038,7 +3038,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van veredelen in de goede volgorde.',
+          q: 'Veredelen maakt staal eerst hard en daarna weer taai. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Het staal verhitten tot grofweg 800 à 900 °C',
