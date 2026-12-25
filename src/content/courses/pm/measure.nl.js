@@ -85,8 +85,8 @@ export default {
         },
         {
           q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',
-          options: ['Dat klopt: wat de klant niet betaalt, gaat eruit', 'Hij blijft staan als het team hem zelf goed vindt', 'Hij blijft staan tot de operator zelf zegt dat hij overbodig is', 'Hij voegt voor de klant niets toe, maar hij moet blijven omdat de wet hem eist'],
-          answer: 'Hij voegt voor de klant niets toe, maar hij moet blijven omdat de wet hem eist',
+          options: ['Dat klopt: wat de klant niet betaalt, gaat eruit', 'Hij blijft staan als het team hem zelf goed vindt', 'Hij blijft staan tot de operator zelf zegt dat hij overbodig is', 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist'],
+          answer: 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist',
           why: 'Zonder die controle mag de fabriek het product niet leveren, en kan er iemand gewond raken. Wel kun je kijken of hij sneller of op een beter moment kan. Zo spaar je tijd zonder de wet te overtreden.',
         },
       ],

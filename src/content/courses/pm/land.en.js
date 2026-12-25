@@ -1149,16 +1149,16 @@ export default {
           options: [
             'Say it is true and why you still think it is right',
             'Describe them to management as a troublemaker',
-            'Offer a coffee, one-on-one, and ask about earlier changes',
-            'Promise they will earn the same in the long run',
+            'Ask them in private how earlier changes turned out for them',
+            'Promise that the overtime pay will come back in time',
             'Involve them in designing the board rules',
           ],
           answers: [
             'Say it is true and why you still think it is right',
-            'Offer a coffee, one-on-one, and ask about earlier changes',
+            'Ask them in private how earlier changes turned out for them',
             'Involve them in designing the board rules',
           ],
-          why: 'Being honest, listening and letting them help design keeps trust intact. A label sticks and a promise about later cannot be kept.',
+          why: 'Being honest, listening and letting them help design keeps trust intact. Perhaps they lost something in an earlier change too, and you only hear that if you ask. A label sticks and a promise about later cannot be kept.',
         },
       ],
       situation: {

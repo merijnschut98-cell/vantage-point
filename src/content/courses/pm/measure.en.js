@@ -85,8 +85,8 @@ export default {
         },
         {
           q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',
-          options: ['Right: what the customer does not pay for goes', 'It stays if the team itself thinks it is good', 'It stays until the operator says it is unnecessary', 'It adds nothing for the customer, but it has to stay because the law requires it'],
-          answer: 'It adds nothing for the customer, but it has to stay because the law requires it',
+          options: ['Right: what the customer does not pay for goes', 'It stays if the team itself thinks it is good', 'It stays until the operator says it is unnecessary', 'It adds nothing, but has to stay as the law requires it'],
+          answer: 'It adds nothing, but has to stay as the law requires it',
           why: 'Without that check the factory may not deliver the product, and someone could get hurt. You can see whether it can be done faster or at a better moment. That way you save time without breaking the law.',
         },
       ],

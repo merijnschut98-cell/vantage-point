@@ -1155,16 +1155,16 @@ export default {
           options: [
             'Zeggen dat het klopt en waarom je het toch goed vindt',
             'Hem in het management omschrijven als dwarsligger',
-            'Hem koffie aanbieden, één op één, en vragen naar eerdere veranderingen',
+            'Hem onder vier ogen vragen hoe eerdere veranderingen voor hem uitpakten',
             'Beloven dat het overwerkgeld op termijn terugkomt',
             'Hem bij het ontwerp van de bordregels betrekken',
           ],
           answers: [
             'Zeggen dat het klopt en waarom je het toch goed vindt',
-            'Hem koffie aanbieden, één op één, en vragen naar eerdere veranderingen',
+            'Hem onder vier ogen vragen hoe eerdere veranderingen voor hem uitpakten',
             'Hem bij het ontwerp van de bordregels betrekken',
           ],
-          why: 'Eerlijk zijn, luisteren en hem laten meedenken houdt het vertrouwen heel. Een label blijft plakken en een belofte over later kun je niet waarmaken.',
+          why: 'Eerlijk zijn, luisteren en hem laten meedenken houdt het vertrouwen heel. Misschien raakte hij bij een vorige verandering ook al iets kwijt, en dat hoor je alleen als je ernaar vraagt. Een label blijft plakken en een belofte over later kun je niet waarmaken.',
         },
       ],
       situation: {

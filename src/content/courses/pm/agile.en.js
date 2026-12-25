@@ -813,7 +813,7 @@ export default {
         {
           q: 'A company doubts whether agile suits its projects. In which situation does agile deliver the most?',
           options: [
-            'When everything is known up front and nothing changes',
+            'When the requirements are known up front and stay stable',
             'When a lot is uncertain about what you make or how',
             'When the contract fixes price and scope',
             'When the team is large and has many agreements',
