@@ -103,7 +103,7 @@ export default {
           why: 'The life falls with the third power: 1.5 × 1.5 × 1.5 is about 3.4. So less than a third is left. That is why aligning a shaft properly is cheaper than fitting new bearings again and again.',
         },
         {
-          q: 'Which mechanism can strike at any age, without a gradual warning you could measure?',
+          q: 'Machine parts fail in different ways. Often you can measure it beforehand, because the part slowly gets worse. What can break a part suddenly at any age, without you seeing it coming?',
           options: [
             'Fatigue cracking of a rotating shaft at a sharp corner',
             'Abrasive wear of a chute liner by the product',
@@ -111,7 +111,7 @@ export default {
             'Corrosion of a tank wall in a damp room',
           ],
           answer: 'Overload from a sudden jam that stalls the machine',
-          why: 'An overload is one load above the part’s strength; it does not build up over time, so it looks random. The others weaken the part step by step.',
+          why: 'In a jam a part gets more force in one blow than it can take, whether it is new or old. A crack, wear and rust grow slowly, so you can measure those along the way.',
         },
         {
           q: 'The paper insulation in a transformer ages roughly twice as fast for every 6 °C above 98 °C. At its hottest spot it is 110 °C for a long time. How fast does the paper age there, compared with 98 °C?',
@@ -159,7 +159,7 @@ export default {
           why: 'What you see (seized) does not yet tell you how it came about. The broken grease film tells you how the metal failed, and the forgotten greasing round why. If you only solve the first with a new bearing, the failure comes back.',
         },
         {
-          q: 'Which of these mechanisms usually give a warning you can measure? Select all that apply.',
+          q: 'Machines and pipes can fail in all sorts of ways. With which of these can you measure beforehand that it is coming? Select all that apply.',
           kind: 'all',
           options: ['Wear of a gear tooth', 'A lightning strike on an overhead line', 'Corrosion of a pipe', 'A sudden jam in a machine'],
           answers: ['Wear of a gear tooth', 'Corrosion of a pipe'],
@@ -938,15 +938,15 @@ export default {
           why: 'A classification helps you choose: which machine gets the technician, the spare part and the money first? If three quarters have priority, nothing has priority. Raise the bar, for example until 10 to 20% falls in A.',
         },
         {
-          q: 'Class A assets are the most critical machines. What changes for them when a plant really uses that ranking? Select all that apply.',
+          q: 'A plant ranks its machines by how bad it is if they fail. The most critical ones are in class A. What do those machines get, if the plant really uses the ranking? Select all that apply.',
           kind: 'all',
           options: [
-            'They run to failure',
-            'They get a check on spare parts',
-            'They get a fixed measurement round',
-            'They get a fast response time when they fail',
+            'Use until they break, without maintenance',
+            'A check on spare parts',
+            'A fixed measurement round',
+            'A fast response time when they fail',
           ],
-          answers: ['They get a check on spare parts', 'They get a fixed measurement round', 'They get a fast response time when they fail'],
+          answers: ['A check on spare parts', 'A fixed measurement round', 'A fast response time when they fail'],
           why: 'The ranking is there to direct time and money. If an A machine fails it hurts a lot, so you want to follow its wear, have parts ready and send a technician fast. Running until it breaks suits machines where a failure costs little.',
         },
         {
@@ -2227,10 +2227,10 @@ export default {
           why: 'Without data you do not know which machine is worst, and without analysis you do not know what to change. You can only measure once the change has run for a while. That measurement is new data again, so the loop starts over.',
         },
         {
-          q: 'A plant starts a programme to make machines fail less and wants results fast. Which actions are such quick wins? Select all that apply.',
+          q: 'A plant wants its machines to fail less often, and wants to see a difference within a few months. Which actions do you start with? Select all that apply.',
           kind: 'all',
-          options: ['Listing the ten machines with the most problems', 'Adding extra preventive tasks to be safe', 'Finding out why the same failure keeps coming back', 'Fixing the lubrication: the right grease in the right amount'],
-          answers: ['Listing the ten machines with the most problems', 'Finding out why the same failure keeps coming back', 'Fixing the lubrication: the right grease in the right amount'],
+          options: ['Listing the ten machines with the most problems', 'Adding extra preventive tasks to be safe', 'Taking away the cause of a failure that keeps coming back', 'Fixing the lubrication: the right grease in the right amount'],
+          answers: ['Listing the ten machines with the most problems', 'Taking away the cause of a failure that keeps coming back', 'Fixing the lubrication: the right grease in the right amount'],
           why: 'A few machines and a few recurring failures often cause most of the downtime, so that is where you win fastest. Wrong greasing is a well-known cause of bearing damage and cheap to fix. Extra tasks cost hours you do not have.',
         },
       ],
@@ -3226,15 +3226,15 @@ export default {
       said: 'What engineers say: “Don’t tell me the repair is cheaper. Tell me what the next ten years cost both ways.”',
       recall: [
         {
-          q: 'A cost ten years from now is discounted at 8% a year. How does its value today compare with the amount itself?',
+          q: 'In ten years you have to replace a large part. You work that amount back to today, at 8% a year. How much does the cost count today, compared with the amount itself?',
           options: [
-            'It is worth less than half today',
-            'It is worth just as much today',
-            'It is worth more today, because prices rise',
-            'It is worth about 80% today',
+            'Less than half of the amount',
+            'Just as much as the amount itself',
+            'More than the amount, because prices rise',
+            'About 80% of the amount',
           ],
-          answer: 'It is worth less than half today',
-          why: 'A later cost counts for less today: at 8% a year, €1 in ten years is worth about €0.46, so less than half.',
+          answer: 'Less than half of the amount',
+          why: 'Money you do not spend yet can earn something for ten years. At 8% a year, €0.46 today grows to about €1. That is why a cost far away weighs much less than one now.',
         },
         {
           q: 'A machine had an overhaul of €120,000 last year. Now another repair of €30,000 is needed. How does last year’s €120,000 count in the decision?',

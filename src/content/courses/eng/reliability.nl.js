@@ -103,7 +103,7 @@ export default {
           why: 'De levensduur daalt met de derde macht: 1,5 × 1,5 × 1,5 is ongeveer 3,4. Er blijft dus minder dan een derde over. Daarom is een as netjes uitlijnen goedkoper dan steeds nieuwe lagers.',
         },
         {
-          q: 'Welk mechanisme kan op elke leeftijd toeslaan, zonder geleidelijke waarschuwing die je kunt meten?',
+          q: 'Machineonderdelen gaan op verschillende manieren stuk. Vaak kun je het vooraf meten, omdat het onderdeel langzaam slechter wordt. Wat kan een onderdeel op elke leeftijd ineens breken, zonder dat je het ziet aankomen?',
           options: [
             'Vermoeiingsscheur in een as bij een scherpe hoek',
             'Slijtage van een stortgootbekleding door het product',
@@ -111,7 +111,7 @@ export default {
             'Corrosie van een tankwand in een vochtige ruimte',
           ],
           answer: 'Overbelasting door een plotselinge blokkade',
-          why: 'Overbelasting is één belasting boven de sterkte van het onderdeel; die bouwt niet op in de tijd en lijkt daardoor willekeurig. De andere verzwakken het onderdeel stap voor stap.',
+          why: 'Bij een blokkade krijgt een onderdeel in één klap meer kracht dan het aankan, of het nu nieuw is of oud. Een scheur, slijtage en roest groeien langzaam, dus die kun je onderweg meten.',
         },
         {
           q: 'De papierisolatie in een transformator veroudert ruwweg twee keer zo snel bij elke 6 °C boven 98 °C. Op het heetste punt is het lange tijd 110 °C. Hoe snel veroudert het papier daar, vergeleken met 98 °C?',
@@ -159,7 +159,7 @@ export default {
           why: 'Wat je ziet (vastgelopen) zegt nog niet hoe het kwam. De gebroken smeerfilm vertelt hoe het metaal kapotging, en de vergeten smeerronde waarom. Los je alleen het eerste op met een nieuw lager, dan komt de storing terug.',
         },
         {
-          q: 'Welke van deze mechanismen geven meestal een waarschuwing die je kunt meten? Selecteer alles wat past.',
+          q: 'Machines en leidingen kunnen op allerlei manieren kapotgaan. Bij welke van deze manieren kun je vooraf meten dat het eraan komt? Selecteer alles wat past.',
           kind: 'all',
           options: ['Slijtage van een tandwiel', 'Blikseminslag op een bovenleiding', 'Corrosie van een leiding', 'Een plotselinge blokkade in een machine'],
           answers: ['Slijtage van een tandwiel', 'Corrosie van een leiding'],
@@ -943,15 +943,15 @@ export default {
           why: 'Een indeling helpt je kiezen: welke machine krijgt de monteur, het reservedeel en het geld eerst? Als driekwart voorrang heeft, heeft niets voorrang. Leg de lat hoger, bijvoorbeeld tot 10 à 20% in A valt.',
         },
         {
-          q: 'Assets in klasse A zijn de meest kritieke machines. Wat verandert er voor hen als een fabriek die ranking echt gebruikt? Selecteer alles wat past.',
+          q: 'Een fabriek deelt haar machines in op hoe erg het is als ze uitvallen. De meest kritieke staan in klasse A. Wat krijgen die machines, als de fabriek de indeling echt gebruikt? Selecteer alles wat past.',
           kind: 'all',
           options: [
-            'Ze draaien tot ze stukgaan',
-            'Ze krijgen een controle op reservedelen',
-            'Ze krijgen een vaste meetronde',
-            'Ze krijgen een snelle responstijd bij storing',
+            'Gebruik tot ze stukgaan, zonder onderhoud',
+            'Een controle op reservedelen',
+            'Een vaste meetronde',
+            'Een snelle responstijd bij storing',
           ],
-          answers: ['Ze krijgen een controle op reservedelen', 'Ze krijgen een vaste meetronde', 'Ze krijgen een snelle responstijd bij storing'],
+          answers: ['Een controle op reservedelen', 'Een vaste meetronde', 'Een snelle responstijd bij storing'],
           why: 'De ranking is er om tijd en geld te richten. Valt een A-machine uit, dan doet dat veel pijn, dus wil je haar slijtage volgen, delen klaar hebben liggen en snel een monteur sturen. Laten draaien tot ze stukgaat past bij machines waar een storing weinig kost.',
         },
         {
@@ -2236,10 +2236,10 @@ export default {
           why: 'Zonder data weet je niet welke machine het slechtst is, en zonder analyse niet wat je moet veranderen. Meten kan pas als de verandering een tijd loopt. Die meting is weer nieuwe data, dus begint de kringloop opnieuw.',
         },
         {
-          q: 'Een fabriek begint een programma om machines minder te laten uitvallen en wil snel resultaat. Welke acties zijn zulke quick wins? Selecteer alles wat past.',
+          q: 'Een fabriek wil dat haar machines minder vaak uitvallen, en wil binnen een paar maanden al verschil zien. Met welke acties begin je? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De tien machines met de meeste problemen op een rij zetten', 'Extra preventieve taken toevoegen voor de zekerheid', 'Uitzoeken waarom dezelfde storing steeds terugkomt', 'De smering op orde brengen: het juiste vet in de juiste hoeveelheid'],
-          answers: ['De tien machines met de meeste problemen op een rij zetten', 'Uitzoeken waarom dezelfde storing steeds terugkomt', 'De smering op orde brengen: het juiste vet in de juiste hoeveelheid'],
+          options: ['De tien machines met de meeste problemen op een rij zetten', 'Extra preventieve taken toevoegen voor de zekerheid', 'De oorzaak wegnemen van een storing die steeds terugkomt', 'De smering op orde brengen: het juiste vet in de juiste hoeveelheid'],
+          answers: ['De tien machines met de meeste problemen op een rij zetten', 'De oorzaak wegnemen van een storing die steeds terugkomt', 'De smering op orde brengen: het juiste vet in de juiste hoeveelheid'],
           why: 'Een paar machines en een paar steeds terugkerende storingen geven vaak de meeste stilstand, dus daar win je het snelst. Verkeerd smeren is een bekende oorzaak van lagerschade en goedkoop te verhelpen. Extra taken kosten juist uren die je niet hebt.',
         },
       ],
@@ -3251,15 +3251,15 @@ export default {
       said: 'Wat engineers zeggen: “Vertel me niet dat repareren goedkoper is. Vertel me wat de komende tien jaar kosten, allebei.”',
       recall: [
         {
-          q: 'Een uitgave over tien jaar wordt verdisconteerd tegen 8% per jaar. Hoe verhoudt haar waarde van vandaag zich tot het bedrag zelf?',
+          q: 'Over tien jaar moet je een groot onderdeel vervangen. Je rekent dat bedrag terug naar vandaag, met 8% per jaar. Hoeveel telt de uitgave dan vandaag, vergeleken met het bedrag zelf?',
           options: [
-            'Ze is vandaag minder dan de helft waard',
-            'Ze is vandaag net zoveel waard',
-            'Ze is vandaag meer waard, want de prijzen stijgen',
-            'Ze is vandaag ongeveer 80% waard',
+            'Minder dan de helft van het bedrag',
+            'Net zoveel als het bedrag zelf',
+            'Meer dan het bedrag, want de prijzen stijgen',
+            'Ongeveer 80% van het bedrag',
           ],
-          answer: 'Ze is vandaag minder dan de helft waard',
-          why: 'Een uitgave later telt vandaag minder: bij 8% per jaar is €1 over tien jaar ongeveer €0,46 waard, dus minder dan de helft.',
+          answer: 'Minder dan de helft van het bedrag',
+          why: 'Geld dat je nu nog niet uitgeeft, kan tien jaar lang iets opleveren. Bij 8% per jaar groeit €0,46 van vandaag uit tot ongeveer €1. Daarom weegt een uitgave ver weg veel minder dan een van nu.',
         },
         {
           q: 'Een machine kreeg vorig jaar een revisie van €120.000. Nu is er weer een reparatie van €30.000 nodig. Hoe telt die €120.000 van vorig jaar mee in de beslissing?',

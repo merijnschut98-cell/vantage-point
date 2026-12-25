@@ -343,16 +343,16 @@ export default {
           why: 'Het overschot van elk dak stroomt tegelijk terug: een terugleverpiek de andere kant op, waar het net niet voor ontworpen is.',
         },
         {
-          q: 'Wat beschrijft gelijktijdigheid?',
+          q: 'In een straat heeft elk huis zijn eigen piek. Een netplanner wil weten hoe zwaar de straatkabel moet zijn en rekent met de gelijktijdigheid. Wat zegt die?',
           hint: 'Een planner kent de piek van elk huis apart. Waarom mag hij die voor één kabel niet zomaar optellen?',
           options: [
-            'Hoeveel woningen in een straat zonnepanelen op het dak hebben',
-            'Welk deel van de maximale belasting op hetzelfde moment optreedt',
+            'Hoeveel woningen in de straat zonnepanelen op het dak hebben',
+            'Welk deel van ieders piek op hetzelfde moment valt',
             'Hoe ver de spanning aan het eind van een kabel daalt',
-            'Hoeveel jaar een kabel of transformator al in het net in bedrijf is',
+            'Hoeveel jaar de straatkabel al in het net in bedrijf is',
           ],
-          answer: 'Welk deel van de maximale belasting op hetzelfde moment optreedt',
-          why: 'Planners gebruiken het om kabels en transformatoren kleiner te dimensioneren dan de som van alle aansluitingen.',
+          answer: 'Welk deel van ieders piek op hetzelfde moment valt',
+          why: 'De een kookt vroeg, de ander laat, dus de pieken van alle huizen tellen niet op. De kabel hoeft alleen aan te kunnen wat echt samenvalt. Daardoor kan hij dunner zijn dan de som van alle aansluitingen.',
         },
         {
           q: 'Waarom belasten warmtepompen het net harder dan je op basis van hun kWh zou verwachten?',
@@ -363,7 +363,7 @@ export default {
             'Ze leveren op koude dagen stroom terug aan het net',
           ],
           answer: 'Op koude avonden draaien ze bijna allemaal tegelijk',
-          why: 'Door de hoge gelijktijdigheid is de piek groot, ook al is het jaarverbruik gematigd.',
+          why: 'Als het vriest, willen alle huizen op hetzelfde moment warmte. Het kWh-getal telt een heel jaar op en laat die ene avond niet zien. De kabel moet juist die avond aankunnen.',
         },
         {
           q: 'Een bewoner klaagt dat zijn omvormer op zonnige dagen steeds afschakelt. Wat is een waarschijnlijke oorzaak?',
@@ -375,13 +375,13 @@ export default {
             'De warmtepomp van de buren trekt te veel stroom uit de kabel',
           ],
           answer: 'De spanning aan het eind van de LS-kabel komt boven de grens',
-          why: 'Omvormers schakelen af als de spanning boven zo’n 253 V komt.',
+          why: 'Als veel daken tegelijk terugleveren, stijgt de spanning op de straatkabel, het meest aan het eind. Komt ze boven zo’n 253 V, dan schakelt de omvormer zichzelf uit. Hij is dan niet kapot. Een warmtepomp bij de buren verlaagt de spanning juist.',
         },
         {
           q: 'Een planner gebruikt drie termen als hij zegt hoe zwaar een kabel belast is. Welke omschrijving hoort bij elke term?',
           kind: 'match',
           pairs: [['kVA', 'Wat een kabel of transformator moet dragen'], ['kW', 'Het nuttige deel dat werk doet'], ['Arbeidsfactor', 'kW gedeeld door kVA, voor woningen 0,9 tot 1']],
-          why: 'kVA is wat de apparatuur draagt, kW is het nuttige deel, en de verhouding tussen die twee is de arbeidsfactor.',
+          why: 'Een deel van de stroom gaat alleen heen en weer en doet geen werk, maar maakt de kabel wel warm. Daarom kies je een kabel op kVA en niet op kW. De arbeidsfactor zegt hoe groot het nuttige deel is.',
         },
         {
           q: 'Een planner rekent uit hoe zwaar 200 nieuwe warmtepompen het net belasten. Hij moet kiezen welk deel ervan tegelijk draait, de gelijktijdigheid, en vraagt jouw advies. Wat is het beste antwoord?',
@@ -414,7 +414,7 @@ export default {
             'Tel die extra vraag bij de piek van nu op',
             'Vergelijk die som met wat de transformator kan dragen',
           ],
-          why: 'Begin bij de piek van nu, tel de nieuwe belasting op met hun hoge gelijktijdigheid, en vergelijk het resultaat pas dan met wat de transformator kan dragen.',
+          why: 'Alleen wat op hetzelfde uur valt, telt op. Daarom zoek je eerst de piek van nu en schat je daarna wat er op dát uur bij komt. Warmtepompen en laders draaien ’s avonds bijna allemaal tegelijk, dus die tellen zwaar mee.',
         },
         {
           q: 'Maak de zin af.',
@@ -422,7 +422,7 @@ export default {
           text: 'Gelijktijdigheid is het deel van ieders maximum dat op hetzelfde ___ optreedt.',
           accept: ['moment'],
           choices: ['moment', 'spanning', 'jaar', 'fase'],
-          why: 'Niet elke woning piekt tegelijk: gelijktijdigheid gaat over hetzelfde moment.',
+          why: 'De een kookt om vijf uur, de ander om zeven uur. Op elk moment gebruikt dus maar een deel van de straat zijn maximum. Een jaar is te lang: een kabel voelt wat er nu tegelijk loopt.',
         },
       ],
       situation: {
@@ -931,7 +931,7 @@ export default {
           q: 'Een groot windpark sluit aan op het 150 kV-net. Wie beheert dat net in Nederland?',
           options: ['Enexis, Liander en Stedin', 'De energieleveranciers', 'TenneT', 'De gemeenten'],
           answer: 'TenneT',
-          why: 'TenneT beheert alle netten van 110 kV en hoger; de regionale netbeheerders de lagere spanningen.',
+          why: 'De grens ligt bij 110 kV. Alles daarop en daarboven is van TenneT, de landelijke netbeheerder. Enexis, Liander en Stedin beheren de lagere spanningen in hun eigen gebied, en een leverancier verkoopt alleen de energie.',
         },
       ],
       parts: [
@@ -1222,19 +1222,19 @@ export default {
           hint: 'Volg de stroom: hij komt op middenspanning binnen en moet naar de huizen. Wat is daarvoor nodig, aan elke kant?',
           options: ['Een 150/10 kV-transformator met een rail voor hoogspanning', 'Een kleine centrale die de straat zelf van stroom voorziet', 'Schakelaars, een trafo van 10 kV naar 400 V en zekeringen', 'Een rij meters van de woningen, zonder transformator'],
           answer: 'Schakelaars, een trafo van 10 kV naar 400 V en zekeringen',
-          why: 'Het netstation zet MS om naar LS en verdeelt dat over de straatkabels.',
+          why: 'De stroom komt binnen op 10 kV en moet als 400 V de straat in. Daarvoor is de transformator. Met de schakelaars zet je een stuk kabel uit, en de zekeringen beschermen de straatkabels. De meters hangen bij de mensen thuis.',
         },
         {
           q: 'Op een kaart wil je laten zien waar het landelijke net van TenneT overgaat in het regionale net. Waar ligt die overgang?',
           options: ['Bij de meter in huis', 'In het onderstation', 'In het netstation', 'Bij de centrale'],
           answer: 'In het onderstation',
-          why: 'Het onderstation zet 150 of 110 kV om naar MS, waar de regionale netbeheerder het overneemt.',
+          why: 'In het onderstation komt de stroom van TenneT binnen op 150 of 110 kV. Grote transformatoren maken er middenspanning van, en die kabels beheert de regionale netbeheerder. Het netstation in de straat ligt dus al helemaal in het regionale net.',
         },
         {
           q: 'Een bewoner vraagt tot waar de netbeheerder verantwoordelijk is voor zijn huisaansluiting. Wat zeg je?',
           options: ['De straatkabel', 'Het netstation', 'Het eerste stopcontact in huis', 'Tot en met de meter'],
           answer: 'Tot en met de meter',
-          why: 'De aansluiting en de meter zijn van de netbeheerder; de installatie daarachter van de eigenaar.',
+          why: 'De kabel naar binnen, de aansluiting en de meter zijn van de netbeheerder. Alles daarna, zoals de groepenkast en de stopcontacten, is van de eigenaar. Bij een storing achter de meter bel je dus een installateur.',
         },
         {
           q: 'Een middenspanningskabel loopt als een ring, die normaal op één punt open staat. Er gaat een stuk kapot. Wat gebeurt er dan, van eerst naar laatst?',
@@ -1596,7 +1596,7 @@ export default {
           q: 'TenneT bouwt een nieuw platform van 2 GW voor een windpark ver op zee. Welke verbinding naar land gebruikt het?',
           options: ['220 kV wisselstroom', '150 kV wisselstroom', '525 kV gelijkstroom', '66 kV gelijkstroom'],
           answer: '525 kV gelijkstroom',
-          why: 'Voor grote afstanden en 2 GW per platform gebruikt TenneT een standaard 525 kV-gelijkstroomverbinding; de oudere 700 MW-platforms dichter bij de kust gebruiken 220 kV-wisselstroom.',
+          why: 'Bij hetzelfde vermogen geeft een hogere spanning minder stroom, en een kabel kan maar een bepaalde stroom aan. Over zo’n afstand verliest wisselstroom bovendien te veel ruimte aan laadstroom. De oudere platforms van 700 MW, dichter bij de kust, gebruiken wel 220 kV-wisselstroom.',
         },
         {
           q: 'De oudere platforms van 700 MW komen aan land op 220 kV wisselstroom, de nieuwe van 2 GW op 525 kV gelijkstroom. Waarom is voor het grotere platform een veel hogere spanning gekozen?',
@@ -1631,7 +1631,7 @@ export default {
             'Transformatoren worden trager geleverd aan de regionale netbeheerders',
           ],
           answer: 'Planvorming, vergunningen en bezwaarprocedures kosten de meeste tijd',
-          why: 'Het bouwen van de lijnen is het kortste deel. De meeste tijd gaat zitten in planvorming, vergunningen en bezwaarprocedures.',
+          why: 'Een lijn loopt over land van veel mensen en raakt natuur en omwonenden. Voor elk daarvan is er een eigen procedure, en die volgen vaak na elkaar. Het bouwen zelf is het kortste deel.',
         },
         {
           q: 'Een collega noemt de verbindingen met het buitenland door elkaar. Koppel elke verbinding aan het land of de landen waarmee ze Nederland verbindt.',
@@ -1839,14 +1839,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke partij aan wat ze doet.',
+          q: 'Een huishouden heeft met drie partijen te maken voor zijn stroom. Koppel elke partij aan wat ze doet.',
           kind: 'match',
           pairs: [
             ['Energieleverancier', 'Verkoopt je energie, en die kies je zelf'],
             ['Regionale netbeheerder', 'Sluit aan, transporteert, onderhoudt en herstelt het net'],
             ['ACM', 'Bepaalt inkomsten en regels, en controleert kwaliteit'],
           ],
-          why: 'De leverancier verkoopt de energie. De regionale netbeheerder beheert het net en verhelpt storingen. De ACM houdt toezicht op het monopolie van de netbeheerders.',
+          why: 'Er ligt maar één net in je straat, dus je netbeheerder kun je niet kiezen. Daarom houdt de ACM toezicht op wat hij mag verdienen en hoe goed hij werkt. Leveranciers concurreren wel, dus die kies je zelf.',
         },
       ],
       situation: {
@@ -2039,7 +2039,7 @@ export default {
             ['Wat een vakterm betekent', 'Begrippencode elektriciteit 2026'],
             ['De regels voor aansluiten, transport en congestiemanagement', 'Systeemcode elektriciteit 2026'],
           ],
-          why: 'Er zijn drie codes: de Systeemcode voor aansluiten, transport en congestie, de Tarievencode voor de tarieven en de Begrippencode voor de termen.',
+          why: 'Gaat je vraag over wie wanneer mag worden aangesloten, dan pak je de Systeemcode. Gaat het om geld, dan de Tarievencode. Twijfel je wat een woord precies betekent, dan zoek je het eerst op in de Begrippencode.',
         },
       ],
       situation: {
@@ -2243,11 +2243,11 @@ export default {
           q: 'Een bedrijf wil weten wat het met de netbeheerder heeft afgesproken. Welke term hoort bij welke omschrijving?',
           kind: 'match',
           pairs: [
-            ['De fysieke verbinding met kabel, schakelaars en meter', 'Aansluitcapaciteit'],
+            ['Wat de fysieke verbinding met kabel, schakelaars en meter aankan, in kVA', 'Aansluitcapaciteit'],
             ['Het recht om stroom af te nemen of in te voeden, in kW', 'Gecontracteerd transportvermogen (GTV)'],
             ['Het contract met de netbeheerder voor beide', 'Aansluit- en transportovereenkomst (ATO)'],
           ],
-          why: 'De aansluiting is fysiek, het GTV is een recht, en beide staan in de aansluit- en transportovereenkomst.',
+          why: 'Denk aan een afrit naar de snelweg. De aansluitcapaciteit is hoe breed de afrit is, het GTV hoeveel verkeer je er mag laten rijden. Ook als de verbinding meer aankan, mag je niet boven je GTV. Beide afspraken staan in de ATO.',
         },
       ],
       situation: {
@@ -2490,7 +2490,7 @@ export default {
           q: 'Een onderstation is officieel “congestiegebied”. Hoeveel uur per jaar is het meestal echt overbelast?',
           options: ['Ongeveer het hele jaar, dag en nacht', 'Vaak tientallen tot een paar honderd uur', 'Ongeveer de helft van het jaar, in de zomer', 'Bijna geen uur: het station is op papier overbelast'],
           answer: 'Vaak tientallen tot een paar honderd uur',
-          why: 'Congestie gaat over de piekuren; het grootste deel van het jaar is er nog ruimte.',
+          why: 'Het net zit vol op de drukste momenten, zoals een koude avond of een zonnige middag. De rest van het jaar is er ruimte. Daarom helpt het al veel als klanten alleen op die uren minder vragen.',
         },
       ],
       parts: [
@@ -2665,7 +2665,7 @@ export default {
           q: 'Een onderstation zit in de drukke uren vol en de netbeheerder zoekt een oplossing. Welke uitleg hoort bij welk woord?',
           kind: 'match',
           pairs: [
-            ['Congestiemanagement', 'Klanten betalen of contracteren om op de piek minder af te nemen of in te voeden'],
+            ['Congestiemanagement', 'Klanten geld bieden om op de piek minder af te nemen of in te voeden'],
             ['GOPACS', 'Het gezamenlijke platform van de netbeheerders waar bedrijven aanbieden om te schuiven'],
             ['Flexibel contract', 'Capaciteit behalve op piekuren, meestal tegen een lager tarief'],
           ],
@@ -3075,7 +3075,7 @@ export default {
             ['Hybride installatie', 'Gebruikt stroom als er ruimte is en anders gas'],
             ['Eigen zonnepanelen', 'Dekken een deel van het gebruik zelf, dus er komt minder van het net'],
           ],
-          why: 'Een batterij verschuift energie in de tijd, een hybride installatie wisselt van bron, en eigen opwek dekt een deel van de vraag ter plekke.',
+          why: 'Bij een batterij gebruik je evenveel stroom, maar op een ander uur. De hybride installatie heeft gas als reserve voor de drukke uren. Panelen helpen alleen als de zon schijnt, dus niet bij een piek op een winteravond.',
         },
       ],
       situation: {
