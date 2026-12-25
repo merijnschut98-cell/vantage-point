@@ -109,15 +109,15 @@ export default {
         },
         {
           hint: 'Think of the contacts in your phone: you tap a person, not digits. Which job in a network is like that?',
-          "q": "What does DNS do?",
+          "q": "You open a program through the name of the server, but computers find each other with a number, the IP address. That is where DNS comes in. What does it do?",
           "options": [
-            "It translates a server name into an IP address",
-            "It hands laptops a free address automatically",
-            "It blocks traffic between two subnets",
-            "It connects two buildings with a fibre-optic cable"
+            "It looks up the right IP address for a server name",
+            "It gives a laptop a free IP address automatically",
+            "It stops traffic between two parts of the network",
+            "It connects the computers of two buildings with a cable"
           ],
-          "answer": "It translates a server name into an IP address",
-          "why": "DNS is the phone book: name in, address out. Handing out addresses is DHCP."
+          "answer": "It looks up the right IP address for a server name",
+          "why": "DNS is the phone book of the network: name in, number out. If the server gets a new address, you change it in one place and the name keeps working. Handing a free address to a laptop is the work of another system, DHCP."
         },
         {
           "q": "One device has address 10.20.5.17/24, another 10.20.6.10/24. The /24 means that the first three numbers show which part of the network a device is in. What is needed to let the two talk to each other?",
@@ -181,7 +181,7 @@ export default {
               "Hands out an address to laptops automatically"
             ]
           ],
-          "why": "A switch connects inside a LAN, a router between subnets. DNS turns names into numbers; a DHCP server hands out addresses."
+          "why": "The switch is the distribution point in one part of the network. If traffic has to go to another part or to the internet, the router shows the way. People remember names and computers numbers, so DNS translates. And thanks to DHCP nobody has to type an address into each laptop."
         }
       ],
       "situation": {
@@ -236,7 +236,7 @@ export default {
             "Traffic to the internet is stopped; inside, traffic moves freely"
           ],
           "answer": "Nothing gets through, except what is explicitly allowed",
-          "why": "Default deny is the usual safe setting: every connection needs a rule of its own."
+          "why": "If someone forgets a rule, an interface does not work and you notice at once. The other way round, with everything open, you notice a forgotten rule only when someone is inside. So for the new interface you have to request a rule of its own."
         }
       ],
       "parts": [
@@ -318,14 +318,14 @@ export default {
       "recall": [
         {
           hint: 'The V stands for virtual: the split is not made by pulling new cables. So what can change?',
-          "q": "What does a VLAN do?",
+          "q": "The office and production hang on the same cables and switches. IT puts each in a VLAN of its own. What changes because of that?",
           "options": [
-            "It encrypts the traffic that crosses the network",
-            "It connects the plant to the internet over a secure line",
-            "It translates server names into their IP addresses",
-            "It splits one physical network into separate networks"
+            "The traffic over the cables is now encrypted",
+            "Production now has a secure line to the internet",
+            "The office servers can now be found by name",
+            "They are now separate networks on the same cables"
           ],
-          "answer": "It splits one physical network into separate networks",
+          "answer": "They are now separate networks on the same cables",
           "why": "The office and production can then use the same cables and switches and still not simply reach each other. So you do not have to buy a second network. Translating names is what DNS does, and a VLAN does not encrypt: it only separates."
         },
         {
@@ -557,7 +557,7 @@ export default {
             "These devices need no security updates, because they aren’t on the internet"
           ],
           "answer": "An update often needs a shutdown and can touch the warranty",
-          "why": "Patching on the floor needs planning with production and the machine builder. That is why OT security leans heavily on segmentation."
+          "why": "An office PC simply restarts in the evening, but a line has to stop for it. And if you install something the machine builder has not tested, the warranty may lapse. Because updates come late, you shield the machines with a network part of their own and a firewall."
         },
         {
           hint: 'Think of a serving hatch between a kitchen and a dining room. What is it for, and who stays on which side?',
@@ -805,7 +805,7 @@ export default {
           "why": "About 0.5 Mbit/s is a fraction of 1,000 Mbit/s. Machine data is small; camera images for quality inspection can fill a connection."
         },
         {
-          "q": "Which of these setups in a plant network is a single point of failure?",
+          "q": "You check a plant network for a single point of failure: a part that brings the whole plant to a halt when it fails. Which setup is that?",
           "options": [
             "Two switches in a ring that take over each other’s work",
             "A spare power supply in every network cabinet",
@@ -1012,14 +1012,14 @@ export default {
       "recall": [
         {
           hint: 'Take the cloud as the opposite. Where is the server then, and who looks after it? Now turn that around.',
-          "q": "What does on-premises mean?",
+          "q": "A supplier sells its program in two forms: in the cloud or on-premises. You choose on-premises. Where does the program run then?",
           "options": [
-            "The software runs in a cloud provider’s data centre",
-            "The server is at the company itself, which also runs it",
-            "The software runs in the user’s browser, without a server of your own",
-            "The server is rented per month from an outside supplier"
+            "On a server in the data centre of a cloud provider",
+            "On a server in your own company, which you run yourself",
+            "In the browser, without a server standing anywhere",
+            "On a server that you rent from the supplier per month"
           ],
-          "answer": "The server is at the company itself, which also runs it",
+          "answer": "On a server in your own company, which you run yourself",
           "why": "On-premises literally means ‘on your own site’: the company has the server in its own building and also fixes its own failures. If you rent the server or it runs in a provider’s data centre, someone else looks after the machine. That is called cloud."
         },
         {
@@ -1247,7 +1247,7 @@ export default {
             "IaaS: you rent the bare computers",
             "PaaS: you rent a full platform",
             "SaaS: you rent complete software",
-            "On-premises: you buy computers"
+            "On-premises: you buy your own computers"
           ],
           "answer": "IaaS: you rent the bare computers",
           "why": "Here you rent only the computers; the operating system and everything above it is yours to arrange. That is IaaS, infrastructure as a service. With PaaS the provider would already have taken care of the operating system, and on-premises you would buy the computers yourself."
@@ -1261,7 +1261,7 @@ export default {
             "Replacing broken hardware in the servers"
           ],
           "answer": "Who may log in and what data is in it",
-          "why": "The provider cannot know who has left your company or which data is confidential. So logins and data are yours to guard, even with ready-made software. The building, the servers and their updates are the provider’s job in all three forms."
+          "why": "The provider cannot know who has left your company or which data is confidential. So logins and data are yours to guard, even with ready-made software. The building and the real servers are always the provider’s job. With IaaS alone you also keep the operating system of your virtual computer up to date."
         },
         {
           "q": "An office screen fetches new report figures from the cloud every five seconds. The delay to the cloud (latency) is 40 milliseconds. What do you conclude?",
@@ -1482,7 +1482,7 @@ export default {
             "The SLA agreement: how much of the month the system must be available"
           ],
           "answer": "The RPO, the maximum data loss expressed in time",
-          "why": "RPO looks back: how much work is gone. RTO looks forward: how long it is stopped."
+          "why": "The RPO looks back: how much work may be gone? With an RPO of an hour you must therefore make a copy at least once an hour. The RTO looks forward: how long may it take before everything runs again? A system can be back quickly and still miss a day of data."
         },
         {
           "q": "The MES crashes at 02:00. The on-call engineer only gets the alert at 03:30, restoring then takes 2.5 hours and testing an hour. From which moment does the recovery time (RTO) of this MES count?",
@@ -1504,7 +1504,7 @@ export default {
             "3 copies, on 2 kinds of storage, 1 outside the building"
           ],
           "answer": "3 copies, on 2 kinds of storage, 1 outside the building",
-          "why": "That way at least one copy survives a broken disk, a fire or ransomware."
+          "why": "This is called the 3-2-1 rule. If one disk breaks, you still have copies. If the building burns down, there is one elsewhere. Against ransomware that copy helps only if it is disconnected from the network or cannot be changed; otherwise it is encrypted too."
         },
         {
           "q": "IT says: “We have backups, so we’re safe.” What is the best follow-up question?",
@@ -1557,7 +1557,7 @@ export default {
               "Up to a day of data can be lost"
             ]
           ],
-          "why": "Each measure covers a risk of its own. A copy that cannot be changed helps against ransomware that also encrypts backups."
+          "why": "A backup you never restore is a gamble; the restore test takes that away. A copy outside the building is still there after a fire. Immutable means that nobody can change the copy, not even an attacker. And if you copy once a night, a crash costs you everything from that day."
         }
       ],
       "situation": {
@@ -1710,18 +1710,18 @@ export default {
           "q": "A short network outage stops a sensor from sending its readings to the server. The sensor uses store-and-forward. What happens to those readings?",
           "options": [
             "The machine stops until the connection to the server is back",
-            "The data is averaged at the source into one value per hour",
-            "The readings are stored locally and sent on afterwards",
+            "The readings are merged into one average per hour",
+            "The readings are kept locally and sent later",
             "The system switches automatically to a second data centre"
           ],
-          "answer": "The readings are stored locally and sent on afterwards",
-          "why": "That way a short outage loses no data. Switching to a standby system is failover."
+          "answer": "The readings are kept locally and sent later",
+          "why": "Store-and-forward means keep and send on. The readings wait in memory near the sensor until the server can be reached again, so you miss nothing. If the outage lasts too long, that memory does fill up. Switching to a standby system is something else: failover."
         },
         {
           "q": "A supplier promised a minimum availability in the contract (the SLA). The supplier misses it: your lines stood still for 8 hours. What do you usually get compensated?",
           "options": [
             "A discount on the monthly fee of the service",
-            "The full production damage of those eight hours",
+            "The production damage of the eight hours of downtime",
             "Nothing, because an SLA is legally not enforceable",
             "The right to switch supplier immediately"
           ],
@@ -1737,7 +1737,7 @@ export default {
             "Measure availability over the whole chain, not just the server"
           ],
           "answer": "Measure availability over the whole chain, not just the server",
-          "why": "For the line what counts is whether the operator can work. Network, interfaces and ERP belong in that measurement."
+          "why": "An order goes from the screen through the network to the server, and then through an interface to the business system. If one of those steps falters, the order does not get through, even though the server runs fine. So measure whether the operator can work, not whether one computer is on."
         },
         {
           "q": "What belongs to a good fallback procedure for when the production system goes down? Select all that apply.",
@@ -1899,14 +1899,14 @@ export default {
       "said": "What the data analyst says: “Don’t join on machine name, it isn’t unique. Use the machine number, that’s the key.”",
       "recall": [
         {
-          "q": "What is a primary key?",
+          "q": "In a table of machines “Press 3” appears twice, because two halls have one. Still, the database must find the right row each time. For that the table has a primary key. What is that?",
           "options": [
-            "The column that makes each row in a table unique",
-            "The password of the database",
-            "The most important table in a database",
-            "The first row of a table, which holds the column names"
+            "A column with a value that differs per row",
+            "The password with which you open the table",
+            "The most important table of the database",
+            "The first row of a table, with the column names"
           ],
-          "answer": "The column that makes each row in a table unique",
+          "answer": "A column with a value that differs per row",
           "why": "Think of a staff number: two people can both be called John Smith, but each number belongs to one person. A table needs such a column to find exactly the right row. That is why the database refuses a second row with the same number."
         },
         {
@@ -1941,7 +1941,7 @@ export default {
             "The administrator must approve text in a column first"
           ],
           "answer": "Each column has a fixed type of data it accepts",
-          "why": "A column for minutes accepts only numbers. That keeps the data usable for calculation."
+          "why": "The column is set to numbers, and “about 10” is text. If the database allowed it, you could no longer add up the minutes. So refusing is not a fault, but a protection of your report."
         },
         {
           "q": "A database keeps data in tables. Which statements about how that goes in practice are true? Select all that apply.",
@@ -2039,7 +2039,7 @@ export default {
             "Today’s longest stop, with its reason"
           ],
           "answer": "The total minutes of downtime per reason",
-          "why": "SUM adds up the minutes, GROUP BY reason makes one line per reason."
+          "why": "GROUP BY puts all stops with the same reason on one pile. SUM then adds up the minutes per pile. So you get one line per reason, for example ‘breakdown, 120’. Counting how many stops there were is done by another word: COUNT."
         }
       ],
       "parts": [
@@ -2143,15 +2143,15 @@ export default {
           "why": "WHERE is followed by a condition: here only rows with ‘long’ as their type take part, so short stops drop out. SELECT picks which columns you see, FROM which table they come from, and GROUP BY makes groups of the rows that remain."
         },
         {
-          "q": "In a database table every stop is a row with a number of minutes. An analyst uses SQL. Which function gives the total minutes of downtime of a shift?",
+          "q": "An analyst wants to know how many minutes a line stood still in total during the night shift. In the table every stop is a row with a number of minutes. Which piece of SQL does he use?",
           "options": [
-            "COUNT(minutes): counts the number of stops, not the minutes",
-            "SUM(minutes): adds all the minutes together",
-            "AVG(minutes): gives the average length of a stop",
-            "SELECT minutes: shows the column without adding anything up"
+            "COUNT(minutes)",
+            "SUM(minutes)",
+            "AVG(minutes)",
+            "SELECT minutes"
           ],
-          "answer": "SUM(minutes): adds all the minutes together",
-          "why": "SUM adds up the values, so the minutes. COUNT gives the number of rows and AVG the average length."
+          "answer": "SUM(minutes)",
+          "why": "SUM adds the minutes of all rows together. COUNT counts how many rows there are, so the number of stops. AVG (average) gives the average length of a stop. With just SELECT you see the separate minutes in a list."
         },
         {
           hint: 'All stops of just that one machine are gone, not a random few. What do they share that a JOIN looks at?',
@@ -2163,7 +2163,7 @@ export default {
             "That machine’s stops were merged into a single row by the JOIN"
           ],
           "answer": "The machine isn’t in the machine table: no match",
-          "why": "A plain JOIN only shows rows with a match in both tables."
+          "why": "For every stop, a plain JOIN looks for the machine with the same number. If that machine is not in the other table, the stop drops out without a message. With a LEFT JOIN such rows stay, with an empty field, and you can see what is missing."
         },
         {
           "q": "Why do analysts often get read-only access to a copy, not to the MES production database?",
@@ -2174,7 +2174,7 @@ export default {
             "The MES production database is too complicated for analysts to read"
           ],
           "answer": "Heavy queries can slow the MES while the line runs on it",
-          "why": "Reports run on a copy, so the line isn’t affected."
+          "why": "A question about a whole year of stops makes the database work hard. If you do that on the system the line runs on, operators have to wait at their screens. On a copy it bothers nobody, and with read-only access an analyst cannot change anything by accident either."
         },
         {
           "q": "Reports often get their figures from a database with SQL. Which statements about SQL are true? Select all that apply.",
@@ -2351,15 +2351,15 @@ export default {
       "said": "What the controller says: “My report is the state at 03:00 last night, in UTC. Your MES screen is live, in local time. Of course they differ.”",
       "recall": [
         {
-          "q": "Every night at 02:00, MES data is fetched, converted and loaded into the data warehouse. What is that process called?",
+          "q": "Every night a program takes the stops from the production system (MES). It converts times and units, and then puts the result in the data warehouse, the database for reports. What is that process called?",
           "options": [
-            "ETL: fetch, convert, load into the data warehouse",
-            "ELT: load into the data warehouse first, then convert",
-            "Backup: a copy of the MES at a second location",
-            "Replication: a live copy of the database for failover"
+            "ETL: fetch, convert, load",
+            "ELT: fetch, load, convert",
+            "Backup: keeping a copy of the database",
+            "Replication: copying the database live"
           ],
-          "answer": "ETL: fetch, convert, load into the data warehouse",
-          "why": "Extract, transform, load: fetch, convert, load, often once a night."
+          "answer": "ETL: fetch, convert, load",
+          "why": "ETL stands for extract, transform, load. The converting happens on the way here, before the loading. With ELT the raw data goes in first and is converted only there. A backup or a live copy does not change the data at all."
         },
         {
           "q": "The production system (MES) counts a day from 06:00 to 06:00 local time. Another report counts from 00:00 to 00:00 in UTC, the world time. What does that mean for the night shift?",
@@ -2381,7 +2381,7 @@ export default {
             "The MES stores the quantities at night, the data warehouse right away"
           ],
           "answer": "The data warehouse shows last night’s state, the MES shows now",
-          "why": "The refresh time decides how old the numbers are. Always compare the same moment."
+          "why": "What was made after 03:00 is already in the MES but not yet in the data warehouse. So both are right, each for its own moment. If you want to compare them, take yesterday’s figures: those are in both."
         },
         {
           "q": "What is the best fix when production and finance each report their own “OEE” with a different formula?",
@@ -2599,7 +2599,7 @@ export default {
             "The duration is unknown or not filled in"
           ],
           "answer": "The duration is unknown or not filled in",
-          "why": "NULL is unknown, not zero. Averages ignore NULL rows, which can skew your result."
+          "why": "NULL means nothing was filled in; 0 is a number that was filled in. An average skips the empty rows. If the long stops are the ones often left empty, the average stop looks shorter than it is. So first count how many rows are empty."
         },
         {
           "q": "For reporting, an analyst arranges machine data in a star schema: one fact table in the middle and other tables around it. What goes into that fact table?",
@@ -2962,7 +2962,7 @@ export default {
             "Through an automatic interface between ERP and MES"
           ],
           "answer": "Through an automatic interface between ERP and MES",
-          "why": "Retyping costs time and causes errors. Systems talk to each other through interfaces, usually through an API."
+          "why": "Retyping or loading a list takes time each day, and one typing error sets the line to the wrong work. An interface passes the orders on by itself. That usually goes through an API: a fixed agreement on how programs ask each other for something."
         }
       ],
       "parts": [
@@ -3055,18 +3055,18 @@ export default {
       "said": "What the integration specialist says: “The MES call gets a 400 back: the ERP thinks the order is closed. That’s not a bug in the interface, that’s a process.”",
       "recall": [
         {
-          "q": "What is an API?",
+          "q": "A supplier says: “Our program has an API, so your ERP (business system) can fetch data from it by itself.” What is an API?",
           "options": [
-            "A database in which the ERP stores its orders and data",
-            "A screen where operators enter breakdowns",
-            "The agreed way programs talk to each other",
-            "A security program that stops viruses on servers"
+            "A database in which the ERP stores its data",
+            "A screen on which people type in data",
+            "A fixed way for programs to ask each other things",
+            "A safeguard that keeps viruses out of programs"
           ],
-          "answer": "The agreed way programs talk to each other",
-          "why": "An API sets which questions you may ask, in what form, and what you get back."
+          "answer": "A fixed way for programs to ask each other things",
+          "why": "An API works like a service desk: it is fixed which questions another program may ask, in what form, and what it gets back. So no person has to sit in between retyping data. The program behind it may change, as long as the desk stays the same."
         },
         {
-          "q": "A reporting program automatically requests data from another system. Instead of data it gets the answer ‘401’. That is a standard code on the web, like 404 and 500. What is probably the problem?",
+          "q": "A reporting program automatically requests data from another system. Instead of data it gets the answer ‘401 Unauthorized’. The whole web uses fixed codes like that. What is probably the problem?",
           "options": [
             "The program is not logged in or uses an invalid key",
             "The other system has crashed and must be restarted",
@@ -3077,15 +3077,15 @@ export default {
           "why": "401 means the other system does not know who is asking. So look at the program’s password or key. The system itself still works, because it answered. A crash often shows as 500, a wrong address as 404, and 200 means success."
         },
         {
-          "q": "Which data usually goes from the production system (MES) to the business system (ERP) in a plant?",
+          "q": "An order is finished on the line. The production system (MES) reports that to the business system (ERP), which keeps track of stock and purchasing. Which data goes along?",
           "options": [
-            "Production orders, bills of materials and routings for the line",
-            "The status and sensor values of the machines, once per second",
-            "Salaries and hours worked of the operators",
-            "Completion reports, material used and rejects"
+            "What the line must make, with the bill of materials",
+            "What the sensors of the line measured per second",
+            "What the operators earned on the order",
+            "What was made, used up and rejected"
           ],
-          "answer": "Completion reports, material used and rejects",
-          "why": "Orders and bills of materials go from ERP to MES; what was really made and used goes back."
+          "answer": "What was made, used up and rejected",
+          "why": "With this data the ERP can update the stock and order material in time. What has to be made, with the bill of materials, goes the other way: from ERP to MES. The sensor values per second stay at the machine, because purchasing has no use for them."
         },
         {
           "q": "Six systems must exchange data. You can link each pair directly, or use a program in between (middleware). Why are fewer interfaces needed with middleware?",
@@ -3296,18 +3296,18 @@ export default {
             "The interface no longer needs to be managed by IT"
           ],
           "answer": "The MES can keep working when the ERP is briefly down",
-          "why": "The queue catches the messages; the receiver picks them up when it can again."
+          "why": "A queue works like a letterbox. The MES drops its reports in and carries on; the ERP collects them once it works again. Without a queue the line would have to wait, or a report gets lost. Checking is still needed: a wrong report comes out just as wrong."
         },
         {
-          "q": "A supplier says the interface between the production system (MES) and the business system (ERP) is idempotent. What may you expect when the same message arrives again?",
+          "q": "Because of a glitch the production system (MES) sends the same report of 600 pieces to the business system (ERP) twice. The supplier says: “Don’t worry, the interface is idempotent.” What does the ERP show afterwards?",
           "options": [
-            "The ERP forwards the message once more to be safe",
-            "The repeated message is sent encrypted against eavesdropping",
-            "The ERP waits and processes repeated messages in groups of 100",
-            "The outcome is the same as with a single message"
+            "An error, until someone removes one report",
+            "1,200 pieces, because both reports count",
+            "0 pieces, because duplicate reports both drop out",
+            "600 pieces, as if the report came once"
           ],
-          "answer": "The outcome is the same as with a single message",
-          "why": "Idempotent means that repeating it adds nothing. If a report of 600 pieces comes in twice because of a glitch, the ERP still shows only 600. So the production system can safely send a message again when it is not sure it arrived."
+          "answer": "600 pieces, as if the report came once",
+          "why": "Idempotent means that repeating adds nothing. The ERP recognises the second report, by a unique message number for example, and does not book it again. So the MES can safely send again when it is not sure a message arrived."
         },
         {
           "q": "The production system (MES) reports quantities in pieces, the business system (ERP) counts in boxes of 12. A fault in the interface books 600 pieces as 600 boxes. What is the result?",
@@ -3428,7 +3428,7 @@ export default {
             "It is a test version for a small group of customers, not yet meant for production"
           ],
           "answer": "It holds changes that can break interfaces",
-          "why": "Under semantic versioning a new first number means: no longer compatible with the previous version."
+          "why": "Many suppliers number by a fixed convention: a new first number means that the version no longer fits what is already there. So an interface that worked with 4.7.2 can break. Read the list of changes and test in a separate environment first."
         }
       ],
       "parts": [
