@@ -378,7 +378,7 @@ export default {
             "Waarvoor de regel is en wie de eigenaar is",
             "Of de regel mag lezen of ook mag schrijven"
           ],
-          "why": "Een goede aanvraag noemt bron, bestemming, poort, lezen of schrijven, doel en eigenaar. Daarmee kan het netwerkteam het risico beoordelen en de regel later opruimen. Het merk van de firewall en wie de koppeling bouwt, helpen daarbij niet."
+          "why": "Het netwerkteam moet weten welk verkeer erdoor mag: van wie, naar wie, via welke poort, en of er ook iets veranderd mag worden. Het doel en de eigenaar zijn voor later: verdwijnt de koppeling, dan weet iemand of de regel weg kan. Het merk van de firewall verandert daar niets aan."
         }
       ],
       "practice": [
@@ -607,7 +607,7 @@ export default {
             "Een PLC die een machine bestuurt",
             "Een bedieningsscherm (HMI) bij een machine"
           ],
-          "why": "Een PLC en een bedieningsscherm sturen en bedienen een fysiek proces: dat is OT. Het ERP, de laptops en de e-mail zijn kantoor-IT."
+          "why": "Vraag je af: beweegt er iets in de fabriek als dit systeem een opdracht geeft? Bij een PLC en het bedieningsscherm van een machine wel, dus dat is OT. Het ERP, de laptops en de e-mail verwerken gegevens. Valt e-mail uit, dan is dat lastig, maar er gaat geen machine anders door bewegen."
         }
       ],
       "practice": [
@@ -824,7 +824,7 @@ export default {
             "De oude machines eerst vervangen door nieuwe met betere beveiliging"
           ],
           "answer": "Het bestaande verkeer een paar weken meten en in kaart brengen",
-          "why": "Wie niet weet welk verkeer er is, zet koppelingen dicht die niemand kende. Eerst meten, dan regels maken."
+          "why": "Tussen al die apparaten lopen verbindingen die niemand ooit heeft opgeschreven. Zet je er zomaar schotten tussen, dan valt er iets stil en weet je niet waarom. Meet daarom eerst een paar weken wie met wie praat. Daarna weet je welke verbindingen open moeten blijven."
         },
         {
           "q": "Je maakt een lijst van alle apparaten in het fabrieksnetwerk, een assetinventaris. Bij een nieuw beveiligingslek wil je meteen zien welke apparaten geraakt zijn en wie je moet bellen. Welke gegevens zet je erin? Kies alle juiste antwoorden.",
@@ -1055,7 +1055,7 @@ export default {
             "On-prem servers zijn betrouwbaarder dan cloudservers"
           ],
           "answer": "De lijn moet door kunnen als internet wegvalt",
-          "why": "Een internetstoring mag de productie niet stilleggen. Rapportage kan wel wachten."
+          "why": "Staat het systeem in de cloud, dan loopt elke opdracht via internet. Eén storing bij de provider en de lijn staat stil. Een server in het eigen gebouw werkt dan gewoon door. Voor rapporten is de cloud wel handig: komt een rapport een uur later, dan merkt de lijn daar niets van."
         },
         {
           "q": "Welke uitspraken over hoe lang een server en zijn software meegaan kloppen? Kies alle juiste antwoorden.",
@@ -1072,7 +1072,7 @@ export default {
             "Een server voor de bediening van machines (SCADA) blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
             "Software heeft een eigen einddatum voor ondersteuning, los van de hardware"
           ],
-          "why": "Hardware gaat vaak na zo’n vijf jaar weg door garantie en schaarse onderdelen. Software heeft een eigen einddatum, en een SCADA-server wacht op de leverancier. Het besturingssysteem loopt dus niet gelijk met de hardware."
+          "why": "Een server en zijn software verouderen elk op hun eigen moment. De computer gaat vaak weg als de garantie stopt, want daarna zijn onderdelen moeilijker te krijgen. Software stopt op de datum die de maker kiest, ook als de computer nog prima is. En een SCADA-server wacht vaak op de leverancier."
         }
       ],
       "practice": [
@@ -1149,7 +1149,7 @@ export default {
             "De aanbieder van de dienst"
           ],
           "answer": "De aanbieder van de dienst",
-          "why": "Bij SaaS beheert de aanbieder de hele software. Jij gebruikt de software en beheert je eigen gegevens en gebruikers."
+          "why": "Bij SaaS (software as a service) draait het programma op de computers van de aanbieder. Alleen hij kan er dus bij om het bij te werken, net als bij je webmail. Je eigen IT-afdeling houdt wel werk: bepalen wie mag inloggen en zorgen dat jullie gegevens kloppen."
         }
       ],
       "parts": [
@@ -1283,7 +1283,7 @@ export default {
             "Je moet het besturingssysteem van de servers zelf blijven patchen"
           ],
           "answer": "Je volgt het updateritme van de aanbieder, ook als het slecht uitkomt",
-          "why": "De aanbieder bepaalt wanneer er een nieuwe versie komt. Vraag naar het ritme en naar een testomgeving."
+          "why": "Iedereen draait dezelfde versie, dus je kunt een update meestal niet uitstellen. Valt die in jullie drukste week, dan ziet een scherm er opeens anders uit of werkt een koppeling niet meer. Vraag daarom vooraf hoe vaak er updates komen en of je ze eerst in een testomgeving kunt proberen."
         },
         {
           "q": "Welke uitspraken over software als dienst (SaaS) kloppen? Kies alle juiste antwoorden.",
@@ -1299,7 +1299,7 @@ export default {
             "Je gebruikt de software via de browser",
             "De aanbieder zorgt voor de servers en de updates"
           ],
-          "why": "Bij SaaS gebruik je de complete software in de browser en doet de aanbieder servers en updates. Jij installeert niets en beheert geen besturingssysteem."
+          "why": "Vergelijk het met webmail: je opent de browser en logt in. De computers, het besturingssysteem en de updates zijn het werk van de aanbieder. Je koopt de software ook niet, je betaalt voor het gebruik. Zelf installeren en zelf onderhouden hoort bij software die in je eigen gebouw draait (on-premises)."
         }
       ],
       "practice": [
@@ -1612,7 +1612,7 @@ export default {
             "Het systeem is op 99,9% van de dagen van het jaar beschikbaar"
           ],
           "answer": "Een klein deel van de tijd mag het systeem uitvallen",
-          "why": "Beschikbaarheid is het deel van de tijd dat een systeem werkt. 99,9% laat dus een klein deel over waarin het systeem mag uitvallen."
+          "why": "De belofte gaat over uren, niet over dagen of over het aantal storingen. 0,1% van een jaar is bijna 9 uur. Zo lang mag het systeem dus stilliggen zonder dat de aanbieder zijn belofte breekt, in één keer of verdeeld. Vraag daarom ook wat er gebeurt als het net tijdens jullie dienst is."
         }
       ],
       "parts": [
@@ -1755,7 +1755,7 @@ export default {
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
           ],
-          "why": "Een terugvalprocedure is een vooraf afgesproken alternatief, zoals orders op papier, etiketten van een lokale printer of tellingen op een formulier, dat de mensen kennen en oefenen. Wachten is geen alternatief."
+          "why": "Als het systeem uitvalt, moet de lijn verder kunnen met wat er dan nog is: papier, een printer die niet van het netwerk afhangt en een formulier. Oefenen hoort erbij, want tijdens een storing is er geen tijd om uit te zoeken hoe het werkt. Wachten tot IT klaar is, betekent gewoon stilstand."
         }
       ],
       "practice": [
@@ -2192,7 +2192,7 @@ export default {
             "Een query kunnen lezen laat zien wat een rapport echt telt",
             "SQL heeft kleine dialectverschillen tussen databasesystemen"
           ],
-          "why": "SQL is al sinds 1986 een standaard, met kleine dialectverschillen, en een query is een vraag aan de database. Je hoeft SQL niet te schrijven om met IT te praten, maar lezen helpt je zien wat een rapport telt."
+          "why": "Met een query stel je de database een vraag, bijvoorbeeld: hoeveel stops waren er op lijn 2? Kun je die vraag lezen, dan zie je of korte stops zijn meegeteld. Zelf schrijven hoeft niet. De taal is al sinds 1986 gelijk afgesproken, maar elk databasesysteem heeft een paar eigen woorden."
         }
       ],
       "practice": [
@@ -2662,7 +2662,7 @@ export default {
               "Is ingevuld met het getal 0, dus niet NULL"
             ]
           ],
-          "why": "COUNT(reden) en AVG negeren NULL, COUNT(*) telt elke rij en een stilstand van 0 minuten is geen NULL."
+          "why": "Zeg dat drie stops 10 minuten, 20 minuten en NULL hebben. COUNT(*) telt drie rijen. AVG(minuten) kijkt alleen naar de twee ingevulde en geeft 15. Stond er 0 in plaats van NULL, dan telde die stop wel mee en kwam er 10 uit. Een leeg veld verandert je gemiddelde dus ongemerkt."
         }
       ],
       "situation": {
@@ -2871,7 +2871,7 @@ export default {
             "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
             "Bij een dikke client installeer je een programma op de pc"
           ],
-          "why": "Een webapplicatie open je in de browser en een update op de server is meteen bij de gebruikers. Een dikke client is een programma dat je op de pc installeert. Zonder verbinding met de server werkt een webapplicatie niet."
+          "why": "Bij een webapplicatie staat het programma op de server en is je browser alleen het raam ernaartoe. Eén update op de server is dus genoeg, maar valt de verbinding weg, dan zie je niets meer. Een dikke client staat op elke pc zelf: die moet je overal apart installeren en bijwerken."
         },
         {
           "q": "Operators klagen dat het systeem de hele dag traag is. Wat vraag je IT als eerste?",
@@ -2882,7 +2882,7 @@ export default {
             "Of de operators hun wachtwoord kunnen wijzigen en opnieuw inloggen"
           ],
           "answer": "Of het traag is in het scherm, op de applicatieserver of in de database",
-          "why": "“Traag” zegt niet in welke laag het probleem zit. Eerst meten waar de tijd blijft: in het scherm, op de applicatieserver of in de database."
+          "why": "Een klik gaat van het scherm naar de applicatieserver, dan naar de database en weer terug. De vertraging kan in elk van die drie zitten. Koop je een snellere pc terwijl de database het probleem is, dan blijft het even traag. IT kan meten waar de tijd blijft; daarna weet je wat je moet verbeteren."
         }
       ],
       "practice": [

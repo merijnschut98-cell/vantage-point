@@ -132,7 +132,7 @@ export default {
             "The operators wait until the ERP is back, because they do not start without an order"
           ],
           "answer": "The line keeps running; bookings are caught up later",
-          "why": "The higher the level, the less direct its effect on the machine. If a PLC fails, the machine does stop."
+          "why": "The machine is controlled by the PLC next to it, and that does not need the ERP for it. The orders for this shift are usually already in the MES. What was made in that hour is booked later. If the failure lasts much longer, the orders run out. If a PLC fails, the machine does stop at once."
         },
         {
           "q": "The ISA-95 standard sorts plant systems from level 0 to 4. Levels 1 and 2 are measuring, controlling and monitoring the machines themselves. Which belong there? Select all that apply.",
@@ -170,7 +170,7 @@ export default {
               "Seconds and fractions of a second"
             ]
           ],
-          "why": "The higher the level, the slower the decisions: months to days at level 4, days down to seconds at level 3, and seconds or faster at levels 1 and 2."
+          "why": "Think of the question each level answers. The ERP: what do we deliver next month? The MES: what does this line make today, and why is it stopped now? The PLC: does this valve have to close now? The closer to the machine, the less time there is to decide."
         }
       ],
       "situation": {
@@ -583,7 +583,7 @@ export default {
               "A continuous process, such as a column"
             ]
           ],
-          "why": "ISA-95 names a production line for discrete parts, a process cell for batches and a production unit for continuous processes."
+          "why": "Look at the product. If you can count it, like lids, the place is called a production line. If you make a measured amount in a vessel each time, it is a process cell. If it flows day and night without a start or an end, it is a production unit. With fixed names you can compare plants better."
         }
       ],
       "situation": {
@@ -855,7 +855,7 @@ export default {
             "In the historian, as a measurement with a timestamp"
           ],
           "answer": "In the ERP, as master data for the product",
-          "why": "Bills of materials and routings are master data and are usually managed in the ERP. The MES gets a copy with the order."
+          "why": "The bill of materials belongs to the product and does not change per order. Such fixed data are called master data, and you keep them in one place: usually the ERP, which also orders material with them. The MES gets a copy with each order. If you change only that copy, the two no longer agree."
         }
       ],
       "parts": [
@@ -948,7 +948,7 @@ export default {
         },
         {
           hint: 'Think of route directions for the product through the plant. What has to be in them?',
-          "q": "What does a product’s routing say?",
+          "q": "In the system, each product has a “routing”. What does it contain?",
           "options": [
             "Which materials go into the product and how much",
             "Which truck route the product takes to the customer",
@@ -956,7 +956,7 @@ export default {
             "Which operator may run which machine"
           ],
           "answer": "Which operations, in what order, where and how long",
-          "why": "The materials are in the bill of materials; the routing describes the operations, the work center and the standard time."
+          "why": "The routing is the set of route directions through the plant. For example: first press at work center 3, then print, then pack, with the standard time for each step. The planner uses it to work out when an order is ready. The materials are somewhere else: in the bill of materials."
         },
         {
           "q": "An operator wants to start a machine and see whether there is a fault. Four things in the plant work with data from that machine. Which of them does the operator use?",
@@ -1224,7 +1224,7 @@ export default {
             "Automatic booking (backflush) on an old bill of materials",
             "A completion report in the wrong unit"
           ],
-          "why": "Backflush uses the bill of materials and the confirmation to book material, so an old bill or a wrong unit makes the stock drift. A recipe, counting and sequencing do not touch the stock."
+          "why": "Backflush does not count what was really used, it calculates: reported pieces times the amount in the bill of materials. If that list is old, too much or too little is booked off. If you report boxes where the ERP expects pieces, the stock is wrong as well. A recipe or the order sequence is not in that sum."
         }
       ],
       "situation": {
@@ -1394,7 +1394,7 @@ export default {
             "A part being lost when the MES is briefly slow"
           ],
           "answer": "A part being lost when the MES is briefly slow",
-          "why": "The PLC waits for the MES to confirm before it prepares the data of the next part."
+          "why": "A handshake works like a receipt. The PLC puts the data of a part ready and leaves them there until the MES says: I have them. Only then comes the next part. Without that answer the PLC would overwrite the data while the MES was still busy, and you would miss a part."
         },
         {
           "q": "A value arrives at the MES with the quality flag “bad”. What should the MES do?",
@@ -1604,7 +1604,7 @@ export default {
             "Per quarter, at the year-end close"
           ],
           "answer": "Per order or per shift of the line",
-          "why": "Per part is too much for the ERP; per quarter too little for stock and planning. Per order or shift is common."
+          "why": "The ERP deals with stock, planning and money. For that it has to know what was made per order or shift, not every second what comes off the line. Reporting per piece gives thousands of bookings nobody uses. If you wait a quarter, the company plans with stock figures that are wrong."
         },
         {
           "lintOk": "Owner sounds like the person who collects wishes; that is a product owner, not the one who watches the interface.",
@@ -1616,7 +1616,7 @@ export default {
             "Deciding which products the plant will make"
           ],
           "answer": "Keeping the interface working and handling errors",
-          "why": "Without an owner, IT, the MES supplier and the ERP partner point at each other and errors stay put."
+          "why": "A connection can stop silently: both systems still work, but the messages do not arrive. Without an owner nobody notices, or IT and the two suppliers point at each other. The owner watches whether messages get through and arranges for someone to fix an error. The owner does not have to do all of it personally."
         },
         {
           "q": "After the morning reconciliation of MES against ERP, which difference should worry you most?",
@@ -2080,7 +2080,7 @@ export default {
             "Subscriptions that report changes",
             "An information model with names and units"
           ],
-          "why": "OPC UA brings security, certificates, subscriptions and an information model. A price list of builders is no part of a protocol."
+          "why": "OPC UA is more than a cable with numbers. The machine does not just send 72, but also that it is a temperature in °C. With certificates both sides know who they are talking to, and the connection is encrypted. With a subscription you only get a message when something changes. Prices have no place in such a standard."
         }
       ],
       "situation": {
@@ -2680,7 +2680,7 @@ export default {
           "why": "For each task there must be one person who finally says yes or no and is held to it: that is the A. Put in two and they wait for each other, so nobody does it. Giving advice already belongs to the C."
         },
         {
-          "q": "What does a system integrator do?",
+          "q": "For a new line the plant hires a system integrator. What does that company do?",
           "options": [
             "Connects systems from different suppliers",
             "Builds the mechanical parts of the machine itself",
@@ -2688,7 +2688,7 @@ export default {
             "Inspects the machine under the safety law"
           ],
           "answer": "Connects systems from different suppliers",
-          "why": "Often the integrator also writes PLC or SCADA software. The machine builder supplies the machine itself."
+          "why": "A line often has a robot, a camera and a press from different brands. The integrator makes them work together and often writes the control software for it too (PLC or SCADA). The machine builder supplies its own machine, and the office PCs are the work of IT."
         },
         {
           "q": "Production has put its own data collector with a dashboard on the line, outside IT and OT. What is the biggest risk?",
@@ -2699,7 +2699,7 @@ export default {
             "The data collector sends duplicate bookings to the ERP"
           ],
           "answer": "No patches, no backup, and the knowledge sits with one person",
-          "why": "Shadow IT often solves a real problem, but without management it becomes a risk."
+          "why": "This is called shadow IT: often a clever solution to a real problem. But nobody maintains it. If the box breaks or its maker leaves, everything is gone, and an old hole stays open. Banning it is usually not needed: give it an owner, updates and a backup."
         },
         {
           "lintOk": "A frequency inverter also has software and settings, so it seems a grey area; it clearly belongs to the technical side.",
@@ -2912,7 +2912,7 @@ export default {
             "An update meant for the office PCs of the plant"
           ],
           "answer": "An update the builder has tested and approved",
-          "why": "The builder tests whether the software keeps working with the patch. Other patches can cost you support."
+          "why": "An update repairs a hole, but it can also upset the software of the machine. So the builder tries it on its own system first. If you install a different update yourself and it goes wrong, you may lose the warranty or the builder’s help."
         },
         {
           "q": "The PC an operator uses to run an old machine no longer gets security updates. It cannot be replaced for another year. What best reduces the risk until then?",
@@ -3137,7 +3137,7 @@ export default {
             "The version that uses the least memory"
           ],
           "answer": "The last approved version in the archive",
-          "why": "If the PLC differs from the baseline, something has changed without being recorded."
+          "why": "You want to know what has changed since everyone agreed on it. That is the last approved version. If the program in the PLC is different, someone changed something without recording it. The builder’s very first version lacks all the changes that were approved after it."
         },
         {
           "q": "What must happen when a change touches a safety function, such as a light curtain?",
@@ -3395,7 +3395,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "An OT steering group sets standards for a group of plants. Which of these belong to those standards?",
+          "q": "An OT steering group sets standards for a group of plants. Which of these belong to those standards? Select all that apply.",
           "kind": "all",
           "options": [
             "The naming convention",
@@ -3410,7 +3410,7 @@ export default {
             "Backups of PLCs",
             "Remote access for builders"
           ],
-          "why": "The group sets the standards that cross the plants: naming, network zones, PLC backups and remote access. The colour of a screen is a local choice."
+          "why": "The question each time is: does it hurt the plants if each does it differently? With names it does, because then you cannot compare figures. With network zones, backups and remote access too, because one weak plant is a way in to the rest. The colour of a screen in one plant does not touch the others."
         },
         {
           "q": "A group of plants wants to manage the computers and controllers on the floor (OT) in the same way everywhere. The plan contains three terms. What does each term mean?",
