@@ -1,5 +1,5 @@
 // Drawings that belong to one model, or a few. The shapes that many cards share are in modelshapes.js, charts and tables in modelcharts.js.
-import { r1, el, path, line, poly, rect, arrow, text } from './modeldraw.js';
+import { need, r1, el, path, line, poly, rect, arrow, text } from './modeldraw.js';
 
 // Our own drawing: stones across the water. Three steps from your side to the other side.
 export function stones(m, L) {
@@ -191,6 +191,7 @@ export function kata(m, L) {
 export function strip(m, L) {
   const X = (v) => 2 + (296 * v) / m.total;
   const sum = m.pieces.reduce((n, p) => n + p.size, 0);
+  need(m.pieces.every((p, i) => p.at >= (i ? m.pieces[i - 1].at + m.pieces[i - 1].size : 0) && p.at + p.size <= m.total), 'the pieces overlap or leave the bar');
   const [y0, h, y1] = [52, 72, 200];
   const out = [...text(150, 10, `${L(m.whole.label)}: ${L(m.whole.value)}`, { width: 290, cls: 'mc-b' })];
   out.push(line(12, 34, 288, 34, 'mc-axis'), arrow(2, 34, -1, 0, 'mc-head-m'), arrow(298, 34, 1, 0, 'mc-head-m'), rect(2, y0, 296, h, 'mc-cell', 3));
@@ -214,6 +215,7 @@ export function pipe(m, L) {
   m.pipes.forEach((p, i) => {
     const y = 86 + i * 142;
     const n = p.open / m.rate;
+    need(Number.isInteger(n) && n >= 1 && n <= len, `a pipe holds 1 to ${len} whole blocks`);
     const end = 4 + len * bw;
     out.push(...text(2, y - 14, L(p.label), { width: 180, anchor: 'start', cls: 'mc-b' }));
     out.push(line(2, y - 2, end + 4, y - 2, 'mc-spine'), line(2, y + bh + 2, end + 4, y + bh + 2, 'mc-spine'));

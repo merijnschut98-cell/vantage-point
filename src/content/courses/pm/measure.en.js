@@ -79,10 +79,10 @@ export default {
           why: 'If you follow one real item, you see where it lies waiting and where it comes back. The manual says how it should go, and an average does not show at which step it waits. A new design comes later: first you want to know what goes wrong now.',
         },
         {
-          q: 'Ohno listed seven wastes at Toyota. Which one was added later as the eighth?',
-          options: ['Unevenness: workload that swings between rush and idle time', 'Unused talent: ideas and skills of people that nobody asks for', 'Overburden: asking people or machines for more than they can sustain', 'Overproduction: making more or earlier than the next step needs'],
-          answer: 'Unused talent: ideas and skills of people that nobody asks for',
-          why: 'If you never ask an operator what he would change, his best idea stays in his head. That is unused talent. Fluctuating work (mura) and overburden (muri) belong to Lean too, but not to this list. Overproduction was already on it.',
+          q: 'A mechanic has learned to program robots. His company does not know this and hires a specialist for every change to the robot. Which of the eight wastes is this mainly?',
+          options: ['Overproduction: making more or earlier than the next step needs', 'Unused talent: not using what people know and can do', 'Overprocessing: making a product nicer or more elaborate than needed', 'Motion: people walk or reach more than the work needs'],
+          answer: 'Unused talent: not using what people know and can do',
+          why: 'The mechanic can do it himself, but nobody has asked him. So the company pays twice for the same knowledge. Nothing is made too much or too well, and nobody walks further because of it. So ask people what else they can do.',
         },
         {
           q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',

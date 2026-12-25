@@ -79,10 +79,10 @@ export default {
           why: 'Volg je één echt item, dan zie je waar het blijft liggen en waar het terugkomt. In het handboek staat hoe het hoort te gaan, en een gemiddelde laat niet zien bij welke stap het wacht. Een nieuw ontwerp komt later: eerst wil je weten wat er nu misgaat.',
         },
         {
-          q: 'Ohno noemde bij Toyota zeven verspillingen. Welke kwam er later als achtste bij?',
-          options: ['Ongelijkmatigheid: werk dat schommelt tussen piek en stilstand', 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt', 'Overbelasting: mensen of machines meer vragen dan ze kunnen volhouden', 'Overproductie: meer of eerder maken dan de volgende stap nodig heeft'],
-          answer: 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt',
-          why: 'Vraag je een operator nooit wat hij zou veranderen, dan blijft zijn beste idee in zijn hoofd. Dat is onbenut talent. Schommelend werk (mura) en overbelasting (muri) horen ook bij Lean, maar niet bij deze lijst. Overproductie stond er al op.',
+          q: 'Een monteur heeft geleerd om robots te programmeren. Zijn bedrijf weet dat niet en huurt voor elke aanpassing aan de robot een specialist in. Welke van de acht verspillingen is dit vooral?',
+          options: ['Overproductie: meer of eerder maken dan de volgende stap nodig heeft', 'Onbenut talent: niet gebruiken wat mensen weten en kunnen', 'Overbewerking: een product mooier of uitgebreider maken dan nodig is', 'Beweging: mensen lopen of reiken meer dan het werk nodig heeft'],
+          answer: 'Onbenut talent: niet gebruiken wat mensen weten en kunnen',
+          why: 'De monteur kan het zelf, maar niemand heeft het hem gevraagd. Zo betaalt het bedrijf twee keer voor dezelfde kennis. Er wordt niets te veel of te mooi gemaakt, en niemand loopt er meer door. Vraag mensen dus wat ze nog meer kunnen.',
         },
         {
           q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',

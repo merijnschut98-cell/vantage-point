@@ -242,6 +242,23 @@ test('sheet: the totals are score times weight, added up, and the two highest st
   assert.equal(plan.draw.rows.length, 5);
 });
 
+test('data that would draw something false is refused with a clear message', async () => {
+  const wrong = async (id, change, message) => {
+    const m = await live(id);
+    const errs = [];
+    checkModelData({ ...m, draw: { ...m.draw, ...change(m.draw) } }, 'card', errs);
+    assert.match(errs.join(), message, id);
+  };
+  await wrong('pm.analyse.pareto.vital', () => ({ bars: [54, 68, 30, 22, 12, 8, 6] }), /from high to low/);
+  await wrong('pm.analyse.pareto.vital', () => ({ few: 7 }), /few/);
+  await wrong('pm.measure.map.lanes', (d) => ({ steps: [...d.steps.slice(0, 4), { ...d.steps[4], lane: 4 }] }), /lane that is not there/);
+  await wrong('pm.measure.walk.eight', (d) => ({ tiles: d.tiles.map((t) => ({ ...t, sign: 'boat' })) }), /no sign boat/);
+  await wrong('pm.measure.little.law', (d) => ({ pipes: [{ ...d.pipes[0], open: 100 }, d.pipes[1]] }), /whole blocks/);
+  await wrong('pm.measure.flowbasics.times', () => ({ pieces: [{ at: 159, size: 2 }] }), /leave the bar/);
+  await wrong('pm.analyse.evidence.scatter', (d) => ({ panels: [{ ...d.panels[0], dots: [[8, 120]] }, d.panels[1]] }), /outside 0 to 100/);
+  await wrong('pm.analyse.choose.matrix', (d) => ({ rows: [{ cells: d.rows[0].cells.slice(0, 2) }] }), /cells/);
+});
+
 test('the drawing files stay small', () => {
   for (const f of ['modelshapes', 'modelscenes', 'modelcharts']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
 });

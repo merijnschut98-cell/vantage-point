@@ -1,6 +1,6 @@
 // The model cards that are a chart, a table or a map: tiles, swimlanes, a pareto, a fork, scatter plots and a sheet.
 // Same pencil and same rules as modelshapes.js: data in, plain nodes out, colours through the mc- classes.
-import { W, r1, el, path, line, rect, arrow, wrap, text } from './modeldraw.js';
+import { W, need, r1, el, path, line, rect, arrow, wrap, text } from './modeldraw.js';
 
 // A small sign per tile, around a middle point.
 const box = (x, y, cls = 'mc-ladder') => rect(x, y, 12, 11, cls, 1);
@@ -21,6 +21,7 @@ export function tiles(m, L) {
   const [w, h, gap] = [146, 82, 4];
   const out = [];
   m.tiles.forEach((t, i) => {
+    need(SIGNS[t.sign], `no sign ${t.sign}`);
     const [x, y] = [2 + (i % 2) * (w + gap), 2 + Math.floor(i / 2) * (h + gap)];
     out.push(rect(x, y, w, h, t.later ? 'mc-ext' : 'mc-cell'), ...SIGNS[t.sign](x + w / 2, y + (t.later ? 23 : 28)));
     out.push(...text(x + w / 2, y + (t.later ? 53 : 65), L(t.label), { width: w - 8, cls: 'mc-b' }));
@@ -35,6 +36,8 @@ const hourglass = (x, y) => [el('circle', { class: 'mc-warn', cx: x, cy: y, r: 1
 // crossing gets an hourglass, because work waits there. steps: { lane: number of the lane, label }; wait: what the sign means.
 export function lanes(m, L) {
   const [h, bw, bh] = [Math.min(82, 328 / m.lanes.length), 80, 34];
+  need(m.steps.every((s) => m.lanes[s.lane]), 'a step in a lane that is not there');
+  need(m.steps.every((s, i) => !i || s.lane !== m.steps[i - 1].lane), 'a step in the same lane as the one before');
   const pitch = (W - 24 - bw) / (m.steps.length - 1);
   const [arrows, marks, boxes] = [[], [], []];
   const at = m.steps.map((s, i) => [18 + i * pitch, 2 + s.lane * h + h - bh - 22]);
@@ -44,7 +47,6 @@ export function lanes(m, L) {
     boxes.push(rect(x, y, bw, bh, 'mc-node-on', 4), ...text(x + bw / 2, y + bh / 2, L(s.label), { width: bw, cls: 'mc-b mc-s mc-on', font: 13 }));
     const next = m.steps[i + 1];
     if (!next) return;
-    if (next.lane === s.lane) throw new Error('a step in the same lane as the one before');
     const down = next.lane > s.lane;
     const nx = at[i + 1][0] + bw / 2;
     const end = at[i + 1][1] + (down ? 0 : bh);
@@ -59,6 +61,8 @@ export function lanes(m, L) {
 // line starts at the top of the first bar. bars: the counts; few: how many of them are the vital few.
 export function pareto(m, L) {
   const total = m.bars.reduce((a, b) => a + b, 0);
+  need(m.bars.every((n, i) => n > 0 && (!i || n <= m.bars[i - 1])), 'the bars go from high to low');
+  need(m.few >= 1 && m.few < m.bars.length, 'few: at least one bar, and not all of them');
   const [base, high] = [270, 226];
   const slot = (W - 20) / m.bars.length;
   const X = (i) => 12 + (i + 0.5) * slot;
@@ -109,6 +113,7 @@ export function scatter(m, L) {
   const out = [];
   m.panels.forEach((p, i) => {
     const x0 = 3 + i * (W - 6 - w);
+    need([...p.dots, ...(p.line || [])].every((d) => d.length === 2 && d.every((v) => v >= 0 && v <= 100)), 'a dot outside 0 to 100');
     const at = ([x, y]) => [x0 + (w * x) / 100, top + h - (h * y) / 100];
     out.push(rect(x0, top, w, h, 'mc-zone', 0), ...text(x0 + w / 2, 18, L(p.title), { width: w, cls: 'mc-b' }));
     if (p.line) out.push(line(...at(p.line[0]), ...at(p.line[1]), 'mc-dash'));
@@ -133,6 +138,7 @@ export function sheet(m, L) {
     y += 42;
   }
   for (const r of m.rows) {
+    need(r.cells.length === m.widths.length - (m.weights ? 1 : 0), 'a row with too few or too many cells');
     const sum = m.weights ? r.cells.slice(1).reduce((n, s, i) => n + s * m.weights[i], 0) : 0;
     const cells = m.weights ? [...r.cells, sum] : r.cells;
     const h = Math.max(m.weights ? 78 : 58, ...cells.filter((c) => c.nl).map((c) => wrap(L(c), m.widths[cells.indexOf(c)] - 12, S).length * 16 + 16));
