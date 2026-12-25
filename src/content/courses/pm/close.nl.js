@@ -1250,14 +1250,14 @@ export default {
           "why": "Open punten met een eigenaar in de lijnorganisatie sluiten het project af zonder de losse eindjes kwijt te raken. Wachten op perfect laat de laatste 10% maanden hangen."
         },
         {
-          "q": "De klant komt vlak voor de ondertekening met een nieuwe wens. Wat zeg je?",
+          "q": "Je project is klaar. De klant gaat tekenen dat hij het resultaat goedkeurt, maar komt vlak daarvoor met een nieuwe wens. Wat zeg je?",
           "options": [
             "“Prima, dat nemen we nog mee voor de ondertekening, dan tekent u straks met uw wens erin.”",
             "“Die wens is mooi, maar ondertekend wordt wat we hebben afgesproken, dus daar beginnen we niet aan.”",
-            "“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”",
+            "“Laten we eerst toetsen wat we hebben afgesproken. Deze wens zetten we op de lijst voor daarna, met een eigenaar.”",
             "“Dan stel ik voor dat we de ondertekening een maand uitstellen en de criteria nog eens met u en uw team doornemen.”"
           ],
-          "answer": "“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”",
+          "answer": "“Laten we eerst toetsen wat we hebben afgesproken. Deze wens zetten we op de lijst voor daarna, met een eigenaar.”",
           "why": "Je houdt je aan de afspraak en neemt de wens toch serieus: hij krijgt een eigenaar op de lijst. Erbij nemen schuift de einddatum op; afwijzen laat de klant met zijn wens zitten."
         },
         {
@@ -1471,7 +1471,7 @@ export default {
             "Omdat het eindrapport pas klaar is als de uren van het team definitief vaststaan"
           ],
           "answer": "Zodat niemand er nog uren op boekt voor werk dat het project niet meer bestelde",
-          "why": "Een open urencode trekt uren aan van werk dat geen project meer is, en dan klopt de eindafrekening niet."
+          "why": "Er is altijd wel iemand die nog even een vraag beantwoordt en dat op de oude code schrijft. Dan is er werk gedaan waar niemand voor betaalt, en klopt de eindafrekening niet meer. Is de code dicht, dan valt dat meteen op."
         },
         {
           "q": "Je rondt een project af en de lijn moet over een jaar kunnen nagaan hoe er gemeten is. Waar bewaar je het projectarchief?",
@@ -2207,7 +2207,7 @@ export default {
             "“De planners moeten de volgende keer eerder bij het ontwerp betrokken worden.”"
           ],
           "answer": "“De testomgeving wordt bij de volgende uitrol in week 1 geboekt; eigenaar: de teamleider test.”",
-          "why": "Hij is concreet, heeft een eigenaar en een moment waarop hij gebruikt wordt. De andere drie zijn wensen zonder eigenaar of moment."
+          "why": "Hier weet iemand wat hij moet doen en wanneer. Bij de andere drie knikt iedereen, maar niemand voelt zich aangesproken. Over een half jaar gaat het dan weer net zo."
         },
         {
           "q": "Je leidt een terugblik met het team van de klant. Je merkt dat niemand durft te vertellen wat hij zelf fout deed. Wat kun je als leider van het gesprek het best doen?",
@@ -2229,7 +2229,7 @@ export default {
             "Mensen denken beter na als ze eerst een kwartier stil zijn"
           ],
           "answer": "Zodat de stille stemmen meetellen en niet alleen de eerste spreker",
-          "why": "Eerst schrijven haalt ieders kijk op voordat de groep naar één verhaal trekt."
+          "why": "Zegt de eerste spreker dat alles aan IT lag, dan praat de rest daar al snel op door. Heeft iedereen zijn eigen briefje al geschreven, dan komen ook de andere verhalen op tafel."
         },
         {
           "q": "De terugblik slaat om in schuldigen zoeken. Wat zeg je?",
@@ -2240,7 +2240,7 @@ export default {
             "“Eens, dat was een mislukking, laten we eerlijk opschrijven wat er misging.”"
           ],
           "answer": "“Laten we kijken naar wat het moeilijk maakte, niet naar wie het deed.”",
-          "why": "Het stuurt terug naar oorzaken, en daar zit het leren. Wie noemen maakt de volgende spreker voorzichtig."
+          "why": "Wijst de groep iemand aan, dan zegt de volgende niets meer over zijn eigen fout. Vraag je wat het moeilijk maakte, dan hoor je bijvoorbeeld dat de instructie te laat kwam. Daar kun je de volgende keer iets aan doen."
         },
         {
           "q": "Je organiseert de terugblik aan het eind van een project. Wie nodig je uit?",
@@ -2343,7 +2343,7 @@ export default {
             "“Wat is één ding dat ik moet blijven doen en één ding dat ik anders moet doen?”"
           ],
           "answer": "“Wat is één ding dat ik moet blijven doen en één ding dat ik anders moet doen?”",
-          "why": "Een concrete vraag krijgt een concreet antwoord; een algemene krijgt “prima”."
+          "why": "De klant hoeft maar twee dingen te noemen, dus dat lukt hem ter plekke. Vraag je hoe het in het algemeen ging, dan zegt hij “prima” en weet je nog niets."
         }
       ],
       "parts": [
@@ -2439,7 +2439,7 @@ export default {
             "Een collega om een tweede mening over de feedback vragen om te zien of het klopt"
           ],
           "answer": "Luisteren, bedanken en zo nodig om een voorbeeld vragen: “Wanneer zag je dat?”",
-          "why": "Verdedigen stopt de feedback; nieuwsgierigheid levert je er meer van op."
+          "why": "Leg je uit waarom het zo ging, dan denkt hij dat je het niet wilt horen, en zegt hij de volgende keer niets. Met een voorbeeld weet je precies welk moment hij bedoelt en wat je anders kunt doen."
         },
         {
           "q": "Je wilt je project later kunnen navertellen aan je baas of een nieuwe klant, en maakt er daarom één A4 over. Wat zet je erop?",
@@ -2462,7 +2462,7 @@ export default {
             "Omdat je manager het verlangt als bewijs dat je het project goed hebt afgerond"
           ],
           "answer": "Omdat over meerdere projecten patronen zichtbaar worden waar je aan moet werken",
-          "why": "Eén project is een anekdote; terugkerende thema’s zijn je ontwikkelpunten."
+          "why": "Eén keer te laat slecht nieuws melden kan toeval zijn. Staat het bij drie projecten in je aantekeningen, dan weet je dat je daaraan moet werken. Zonder aantekeningen ben je dat eerste project dan allang vergeten."
         },
         {
           "q": "Je wilt feedback van de klant na afloop van het project. Hoe vraag je die het best?",
@@ -3085,7 +3085,7 @@ export default {
             "Het resultaat tegen het afgesproken doel, in één zin"
           ],
           "answer": "Het resultaat tegen het afgesproken doel, in één zin",
-          "why": "Senior mensen willen eerst het antwoord; de rest is onderbouwing."
+          "why": "Zij willen weten of het gelukt is. Hebben ze dat gehoord, dan luisteren ze rustig naar hoe je het deed. Begin je met de achtergrond of een bedankje, dan zitten ze te wachten op het antwoord."
         }
       ],
       "parts": [
@@ -3424,7 +3424,7 @@ export default {
             "De afgesproken follow-ups doen, plus af en toe iets nuttigs dat bij hun probleem past"
           ],
           "answer": "De afgesproken follow-ups doen, plus af en toe iets nuttigs dat bij hun probleem past",
-          "why": "Geplande contactmomenten en relevante hulp houden de relatie warm. Verkoopmails en bellen om werk voelen als drukken."
+          "why": "Stuur je bijvoorbeeld een artikel over precies het probleem dat ze noemden, dan zijn ze blij dat je belt. Een verkoopmail of elke maand vragen om werk wordt al snel vervelend. En als je wacht, vergeten ze je."
         },
         {
           "q": "Je sluit een project af en wilt weten waar het volgende project waarschijnlijk begint. Waar zoek je?",
@@ -3435,7 +3435,7 @@ export default {
             "Bij een aanbesteding van een andere regio van dezelfde klant"
           ],
           "answer": "Bij de open punten, de verliezen die je zag en de mensen met wie je werkte",
-          "why": "Je kent de problemen en de mensen al; dat is je voorsprong."
+          "why": "Je weet al wat er nog niet werkt en met wie je daarover kunt praten. Bij een aanbesteding of een campagne begin je bij mensen die je nog niet kennen."
         },
         {
           "q": "Na de afsluiting weet je niet of de klant een volgende uitdaging heeft. Wat doe je?",

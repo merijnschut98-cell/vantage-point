@@ -554,7 +554,7 @@ export default {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
           options: ['The departments find an objective they feel responsible for', 'Attention spreads so thin that few of them really change', 'The plant improves faster because more topics are covered', 'The X-matrix becomes the main report for the group board'],
           answer: 'Attention spreads so thin that few of them really change',
-          why: 'Breakthroughs need people and attention. Fifteen at once usually means none get enough.',
+          why: 'A breakthrough takes people, time and attention from the leaders. With fifteen at once each goal gets a little, and at the end of the year you have started everything and finished nothing. Better to pick a few.',
         },
       ],
       situation: {
@@ -712,7 +712,7 @@ export default {
           q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
           options: ['Accept it and move on quickly to the next number on the board', 'Tell him it sounds like an excuse and ask him to try harder next time', 'Accept the outside part, and ask which part the team could influence', 'Escalate it to his manager, who can judge whether it holds'],
           answer: 'Accept the outside part, and ask which part the team could influence',
-          why: 'Denying a real outside cause costs trust. Asking about the inside part keeps the conversation on what the team can change.',
+          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves next time.',
         },
         {
           q: 'Last week 40 jobs were planned and 30 started on the planned day. Of the 10 jobs that didn’t, 4 were held up by the weather and 6 by missing materials. What share of the missed jobs was due to missing materials, in %?',
@@ -885,10 +885,10 @@ export default {
           why: 'He finds out how the work runs, and nobody suffers when the number is bad. Then people stay honest. If a bonus, a ranking or a talk depends on it, they start making the number look better. Austin calls the first informational measurement.',
         },
         {
-          q: 'Which number should stay away from bonuses so that people keep reporting?',
+          q: 'A company gives teams a bonus on their numbers. With which number is it better not to do that, because people would then report less?',
           options: ['Parts produced per shift by the team', 'Near misses reported by the teams', 'Energy cost per tonne of product for the team', 'Order lines shipped on time'],
           answer: 'Near misses reported by the teams',
-          why: 'You want more of these reported. Any penalty or bonus on the count teaches people to stay quiet.',
+          why: 'You only see a near miss if someone tells you. If that costs the team a bonus, everyone keeps quiet, and you only hear of it when someone really gets hurt. The other three numbers come from measurements, not from what someone reports.',
         },
       ],
       situation: {
@@ -967,7 +967,7 @@ export default {
           q: 'When do you give a plant manager feedback on how he ran the review?',
           options: ['Privately and soon, about specific behaviour and its effect', 'In the meeting itself, so that everyone sees the standard is high', 'At the end of the project, as a section in the final report', 'Not until he asks for it himself, so it isn’t pushy'],
           answer: 'Privately and soon, about specific behaviour and its effect',
-          why: 'Private keeps his face; soon keeps the memory fresh; specific makes it usable.',
+          why: 'In front of his team he has to defend himself. One on one he can listen. If you do it the same day, he still knows exactly what he said. In a final report it is no use to him any more.',
         },
         {
           q: 'You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?',
@@ -1015,7 +1015,7 @@ export default {
           q: 'What should a passer-by be able to see on a team’s performance board within about a minute?',
           options: ['The team’s full set of KPIs, for full transparency on the board', 'The team’s ranking against the other teams in the plant this month', 'Whether the team is on plan today, and what is being done where it isn’t', 'The full monthly report, printed and pinned up for anyone to read'],
           answer: 'Whether the team is on plan today, and what is being done where it isn’t',
-          why: 'A board steers when it shows the gap and the action at a glance. Everything else belongs in a report.',
+          why: 'If you see that the team is twelve pieces behind and who will solve that this afternoon, the board works. If everything is on it, nobody can read it in a minute.',
         },
       ],
       teach: [
@@ -1098,7 +1098,7 @@ export default {
           q: 'Six months after a consultant leaves, what most often kills a new performance review routine?',
           options: ['The KPIs turn out to be the wrong ones once the consultant is gone', 'The licence for the dashboard software expires and nobody renews it', 'Nobody in the line owns the meeting, so it slowly slips away', 'The targets were set too low, so the team loses interest in the meeting'],
           answer: 'Nobody in the line owns the meeting, so it slowly slips away',
-          why: 'A routine run by an outsider stops when the outsider stops. Ownership by a line manager, someone who runs the daily work, is what keeps it alive.',
+          why: 'If the meeting ran on the consultant, there is nobody afterwards to call people together. First it is skipped once, and then every time. So let a line manager lead it while you are still there.',
         },
       ],
       teach: [
@@ -1124,7 +1124,7 @@ export default {
           q: 'Which of these numbers fits a monthly review rather than a daily one?',
           options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available for tomorrow’s review'],
           answer: 'Cost per completed connection',
-          why: 'Cost per connection moves slowly and needs a month of data to mean something. The others change every day.',
+          why: 'One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it.',
         },
         {
           q: 'In a weekly meeting about the numbers, the team keeps agreeing on new actions, but hardly anyone carries them out. What do you start the next meeting with?',
@@ -1167,7 +1167,7 @@ export default {
       terms: [
         { term: 'Review cascade', def: 'A chain of short meetings at team, department and management level, each feeding the next.' },
         { term: 'Escalation', def: 'Moving a problem a team can’t solve to the next level, with a decision coming back.' },
-        { term: 'Fixed agenda', def: 'The same short order every meeting: last actions, numbers against target, problems, new actions.' },
+        { term: 'Fixed agenda', def: 'A short fixed list of points for every meeting: last actions, numbers against target, problems, new actions.' },
         { term: 'Action list', def: 'One visible list of who does what by when, opened at the start of every review.' },
         { term: 'Handover', def: 'Moving ownership of a routine to the line in steps, while the consultant can still coach.' },
       ],
@@ -1266,7 +1266,7 @@ export default {
           q: 'A weekly KPI went from 86% to 83%. What do you need to know before calling it a real change?',
           options: ['Who was in charge of the team in the week of the drop', 'What the annual target is for this KPI', 'What the number was in the same week last year', 'How much the number normally moves each week'],
           answer: 'How much the number normally moves each week',
-          why: 'A drop of three points means nothing if the number routinely moves by five.',
+          why: 'If the number goes up and down about five points every week, three points off is quite normal. If it hardly ever moves, something has probably happened. The annual goal only tells you whether you are satisfied, not whether something changed.',
         },
       ],
       teach: [

@@ -554,7 +554,7 @@ export default {
           q: 'Een fabriek heeft vijftien doorbraakdoelen voor volgend jaar. Wat is het meest waarschijnlijke gevolg?',
           options: ['Iedere afdeling vindt een doel waar ze zich verantwoordelijk voor voelt', 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert', 'De fabriek verbetert sneller omdat er meer onderwerpen gedekt zijn', 'De X-matrix wordt de belangrijkste rapportage voor de raad van bestuur'],
           answer: 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert',
-          why: 'Doorbraken vragen mensen en aandacht. Vijftien tegelijk betekent meestal dat geen enkele genoeg krijgt.',
+          why: 'Een doorbraak vraagt mensen, tijd en aandacht van de leiding. Met vijftien tegelijk krijgt elk doel een beetje, en ben je aan het eind van het jaar met alles begonnen en met niets klaar. Kies er liever een paar.',
         },
       ],
       situation: {
@@ -712,7 +712,7 @@ export default {
           q: 'Een teamleider schuift een gemist doel helemaal af op iets buiten de invloed van zijn team. Wat is de beste reactie?',
           options: ['Het accepteren en snel doorgaan naar het volgende cijfer op het bord', 'Zeggen dat het als een smoes klinkt en vragen of hij beter zijn best doet', 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden', 'Escaleren naar zijn leidinggevende, die kan beoordelen of het klopt'],
           answer: 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden',
-          why: 'Een echte oorzaak van buiten ontkennen kost vertrouwen. Vragen naar het deel van binnen houdt het gesprek bij wat het team kan veranderen.',
+          why: 'Kwam het materiaal echt te laat, dan is het oneerlijk om dat weg te wuiven. Maar misschien had het team het eerder kunnen melden. Daarover praat je dan, want dat kunnen ze de volgende keer zelf anders doen.',
         },
         {
           q: 'Vorige week stonden er 40 klussen gepland en startten er 30 op de geplande dag. Van de 10 klussen die dat niet deden, werden er 4 opgehouden door het weer en 6 door ontbrekend materiaal. Welk deel van de gemiste klussen kwam door ontbrekend materiaal, in %?',
@@ -885,10 +885,10 @@ export default {
           why: 'Hij zoekt uit hoe het werk loopt, en niemand heeft er last van als het cijfer slecht is. Dan blijven mensen eerlijk. Hangt er een bonus, een ranglijst of een gesprek aan, dan gaan ze het cijfer mooier maken. Austin noemt het eerste informatief meten.',
         },
         {
-          q: 'Welk cijfer houd je weg van bonussen, zodat mensen blijven melden?',
+          q: 'Een bedrijf geeft teams een bonus op hun cijfers. Bij welk cijfer doe je dat beter niet, omdat mensen dan minder gaan melden?',
           options: ['Gemaakte stuks per dienst door het team', 'Bijna-ongevallen gemeld door de teams', 'Energiekosten per ton product van het team', 'Orderregels op tijd verzonden door het team'],
           answer: 'Bijna-ongevallen gemeld door de teams',
-          why: 'Daarvan wil je er juist meer gemeld zien. Elke straf of bonus op het aantal leert mensen hun mond te houden.',
+          why: 'Een bijna-ongeval zie je alleen als iemand het vertelt. Kost dat het team een bonus, dan zwijgt iedereen, en hoor je er pas van als er echt iemand gewond raakt. De andere drie cijfers komen uit metingen en niet uit wat iemand meldt.',
         },
       ],
       situation: {
@@ -967,7 +967,7 @@ export default {
           q: 'Wanneer geef je een plantmanager feedback op hoe hij het overleg leidde?',
           options: ['Onder vier ogen en snel, over specifiek gedrag en het effect', 'In het overleg zelf, zodat iedereen ziet dat de lat hoog ligt', 'Aan het eind van het project, als hoofdstuk in het eindrapport', 'Pas als hij er zelf om vraagt, zodat het niet opdringerig is'],
           answer: 'Onder vier ogen en snel, over specifiek gedrag en het effect',
-          why: 'Onder vier ogen spaart zijn gezicht; kort erna houdt het geheugen vers; specifiek maakt het bruikbaar.',
+          why: 'Waar zijn team bij is, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. In een eindrapport heeft hij er niets meer aan.',
         },
         {
           q: 'Je helpt een plantmanager om bij een rood cijfer anders te beginnen, zodat mensen problemen blijven melden. Welke eerste vraag helpt daarbij?',
@@ -1015,7 +1015,7 @@ export default {
           q: 'Wat moet een voorbijganger binnen ongeveer een minuut op het prestatiebord van een team kunnen zien?',
           options: ['Iedere KPI van het team, voor volledige transparantie op het bord', 'De plek van het team op de ranglijst van de teams in de fabriek deze maand', 'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is', 'Het volledige maandrapport, geprint en opgehangen zodat iedereen het kan lezen'],
           answer: 'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is',
-          why: 'Een bord stuurt als het in één oogopslag het gat en de actie laat zien. De rest hoort in een rapportage.',
+          why: 'Zie je dat het team twaalf stuks achterloopt en wie dat vanmiddag oplost, dan werkt het bord. Hangt alles erop, dan leest niemand het in een minuut.',
         },
       ],
       teach: [
@@ -1098,7 +1098,7 @@ export default {
           q: 'Wat is zes maanden nadat een consultant is vertrokken de meest voorkomende reden dat een nieuw prestatieoverleg doodbloedt?',
           options: ['De KPI’s blijken de verkeerde te zijn zodra de consultant weg is', 'De licentie van de dashboardsoftware verloopt en niemand verlengt hem', 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert', 'De doelen waren te laag, dus het team verliest de interesse in het overleg'],
           answer: 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert',
-          why: 'Een overleg dat een buitenstaander draait, stopt als de buitenstaander stopt. Eigenaarschap bij een lijnmanager, iemand die het dagelijkse werk aanstuurt, houdt het in leven.',
+          why: 'Liep het overleg op de consultant, dan is er daarna niemand die de mensen bij elkaar roept. Eerst valt het een keer uit, en dan steeds. Laat dus een manager uit de lijn het leiden terwijl je er nog bent.',
         },
       ],
       teach: [
@@ -1124,7 +1124,7 @@ export default {
           q: 'Welk van deze cijfers past bij een maandoverleg in plaats van een dagelijks overleg?',
           options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare ploegen voor het overleg van morgen'],
           answer: 'Kosten per opgeleverde aansluiting',
-          why: 'Kosten per aansluiting bewegen langzaam en hebben een maand data nodig om iets te zeggen. De andere veranderen elke dag.',
+          why: 'Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen.',
         },
         {
           q: 'In een wekelijks overleg over de cijfers maakt het team steeds nieuwe afspraken, maar bijna niemand voert ze uit. Waar begin je het volgende overleg mee?',
@@ -1167,7 +1167,7 @@ export default {
       terms: [
         { term: 'Overlegstructuur', def: 'Een keten van korte overleggen op team-, afdelings- en managementniveau die elkaar voeden.' },
         { term: 'Escaleren', def: 'Een probleem dat een team niet kan oplossen een niveau hoger leggen, met een besluit dat terugkomt.' },
-        { term: 'Vaste agenda', def: 'Elk overleg dezelfde korte volgorde: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties.' },
+        { term: 'Vaste agenda', def: 'Een vast lijstje punten voor elk overleg: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties.' },
         { term: 'Actielijst', def: 'Eén zichtbare lijst van wie wat voor wanneer doet, die elk overleg als eerste opengaat.' },
         { term: 'Overdracht', def: 'Het eigenaarschap van een overleg in stappen naar de lijn brengen, terwijl de consultant nog kan coachen.' },
       ],
@@ -1266,7 +1266,7 @@ export default {
           q: 'Een wekelijkse KPI ging van 86% naar 83%. Wat moet je weten voordat je het een echte verandering noemt?',
           options: ['Wie er in de week van de daling de leiding over het team had', 'Wat het jaardoel voor deze KPI is', 'Wat het cijfer in dezelfde week vorig jaar was', 'Hoeveel dit cijfer normaal per week schommelt'],
           answer: 'Hoeveel dit cijfer normaal per week schommelt',
-          why: 'Een daling van drie punten zegt niks als het cijfer gewoonlijk vijf punten beweegt.',
+          why: 'Gaat het cijfer elke week zo’n vijf punten op en neer, dan is drie punten eraf heel gewoon. Beweegt het bijna nooit, dan is er waarschijnlijk iets gebeurd. Het jaardoel zegt alleen of je tevreden bent, niet of er iets veranderd is.',
         },
       ],
       teach: [
