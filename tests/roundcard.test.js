@@ -48,7 +48,7 @@ const TURN = 150 + 360 + 360 + 60;
 const EIGHT = 'een twee drie vier vijf zes zeven acht';
 
 // The app with its real way from the round to the feedback screen: the cleanup first, then the new screen.
-function world({ mode = 'speak', record = false, session = null, lessonRound = null, level = 1 } = {}) {
+function world({ mode = 'speak', record = false, session = null, lessonRound = null, level = 1, voiceStats = false } = {}) {
   recs.length = 0;
   document.visibilityState = 'visible';
   globalThis.window.speechSynthesis = undefined;
@@ -57,7 +57,7 @@ function world({ mode = 'speak', record = false, session = null, lessonRound = n
   let cleanup = null;
   const app = {
     t, lang: 'nl', content: nl, session, lessonRound, calls: [], ended: [],
-    state: { ...base, drillLevels: { ...base.drillLevels, frame: level }, settings: { ...base.settings, mode, record, voiceStats: false }, ui: { ...(base.ui || {}), recordAsked: true } },
+    state: { ...base, drillLevels: { ...base.drillLevels, frame: level }, settings: { ...base.settings, mode, record, voiceStats }, ui: { ...(base.ui || {}), recordAsked: true } },
     setState(s) { this.state = s; }, updateSettings() {}, toast() {}, today: () => '2026-12-25', addToSession() {},
     nextAfterRound(r) { this.ended.push(r); this.go('home'); },
     go(screen, params = {}) {
@@ -241,6 +241,87 @@ test('the double tap on Start does not end the take', async () => {
   w.leave();
 });
 
+test('the time runs out while he taps Done: one feedback screen, one round, microphone closed', async () => {
+  const w = world({ record: true });
+  w.app.go('round', { prompt: PROMPT, modifier: null, timing: { prepS: 0, answerS: 0.3, questions: 1 } });
+  w.press(t('start'));
+  await tick();
+  recs.at(-1).say(EIGHT);
+  const done = w.find(t('done'));
+  for (let i = 0; i < 60 && w.screens().length < 2; i++) { await tick(10); if (i > 20) for (const fn of done.listeners.click) fn({}); }
+  await tick(TURN);
+  assert.deepEqual(w.screens(), ['round', 'feedback']);
+  assert.equal(mic.live, 0);
+  w.press(t('next'));
+  assert.equal(w.app.state.history.length, 1);
+});
+
+test('every way out of a take closes the microphone, also when only the voice meter holds it', async () => {
+  for (const opts of [{ record: true }, { voiceStats: true }, { record: true, voiceStats: true }]) {
+    for (const out of [(w) => w.root.querySelector('.icon-btn').click(), (w) => { w.back(); w.back(); }, (w) => w.press(t('done'))]) {
+      const w = await take(opts);
+      assert.equal(mic.live, 1, 'one microphone for everything');
+      out(w);
+      await tick(30);
+      assert.equal(mic.live, 0);
+      assert.ok(recs.every((x) => !x.on));
+      w.leave();
+    }
+  }
+});
+
+// A real tap (with its detail) as the card's own listener meets it. True when it is stopped there.
+const stopped = (el, detail) => {
+  let hit = false;
+  for (const fn of el.listeners.click || []) fn({ type: 'click', detail, stopPropagation() { hit = true; }, preventDefault() {} });
+  return hit;
+};
+
+test('too short: a tap meant for Done does not land on Again or Skip, which come in its place; a key does', async () => {
+  const w = await take();
+  w.press(t('done'));
+  await tick(15);
+  const front = w.card().querySelector('.fc-front');
+  assert.ok(stopped(front, 2), 'the second tap of a double one');
+  assert.ok(stopped(front, 1), 'a tap just after the time ran out');
+  assert.ok(!stopped(front, 0), 'Enter and Space');
+  await tick(520);
+  assert.ok(!stopped(front, 1), 'and a real tap after it');
+  w.leave();
+});
+
+test('the thinking time runs out under his thumb: the tap on "ready" does not end the take', async () => {
+  const w = world();
+  w.app.go('round', { prompt: PROMPT, modifier: null, timing: { prepS: 0.05, answerS: 30, questions: 1 } });
+  w.press(t('start'));
+  await tick();
+  assert.ok(w.find(t('goNow')));
+  await tick(220);
+  assert.ok(w.find(t('done')), 'the take began by itself');
+  assert.ok(stopped(w.card(), 1));
+  await tick(520);
+  assert.ok(!stopped(w.card(), 1));
+  w.leave();
+});
+
+test('who hears the screen: the focus stays on the card after Start, the take is announced, and nothing talks through it', async (ctx) => {
+  const w = world({ record: true });
+  w.app.go('round', { prompt: PROMPT, modifier: null, timing: { prepS: 0, answerS: 30, questions: 1 } });
+  const start = w.find(t('start'));
+  const proto = Object.getPrototypeOf(start);
+  const { focus } = proto;
+  proto.focus = function real() { document.activeElement = this; };
+  ctx.after(() => { proto.focus = focus; document.activeElement = null; });
+  start.focus();
+  start.click();
+  assert.equal(document.activeElement, w.card(), 'not lost with the disabled button while the microphone opens');
+  await tick();
+  assert.equal(document.activeElement, w.card());
+  assert.ok([...w.root.querySelectorAll('.sr-only')].some((p) => p.getAttribute('role') === 'status' && p.textContent === t('roundRuns')));
+  assert.equal(w.root.querySelector('.live').getAttribute('aria-live'), null);
+  w.leave();
+});
+
 // ---- the microphone goes wrong
 test('no permission: he types on the same card, and the round counts as any other', async () => {
   for (const refuse of [true, false]) {
@@ -302,13 +383,16 @@ test('the app to the background or a call halfway: the start of the round on a f
   document.visibilityState = 'hidden'; document.dispatchEvent('visibilitychange');
   await tick();
   assert.deepEqual(w.screens(), ['round', 'round']);
-  assert.ok(w.card().textContent.includes(t('drillStopped')));
+  assert.equal(w.card().querySelector('.fc-face').children[0].textContent, t('drillStopped'), 'at the top, not under Start');
   assert.equal(w.card().getAttribute('data-no-swipe'), null);
   assert.ok(w.find(t('start')));
   assert.equal(mic.live, 0);
   assert.equal(w.app.state.history.length, 0);
-  w.leave();
   document.visibilityState = 'visible';
+  w.press(t('start'));
+  await tick();
+  assert.ok(!w.card().textContent.includes(t('drillStopped')), 'the new take does not say that it stopped');
+  w.leave();
 });
 
 test('the frames drill: the structure he picks turns the card to the right one, one choice counts and the clock does not wait', async () => {

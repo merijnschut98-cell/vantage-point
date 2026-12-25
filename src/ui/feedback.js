@@ -53,6 +53,8 @@ function roundCard(from) {
 // After app.go has put the focus on the title of the screen: the card is where he was.
 const focusSoon = (el) => setTimeout(() => { if (el && typeof el.focus === 'function') el.focus({ preventScroll: true }); }, 0);
 
+const DOUBLE_MS = 500;
+
 export function renderFeedback(app, params, root) {
   const t = app.t;
   const { prompt, durationS, targetS, audio, mode, previous, prepS = null, modifier = null } = params;
@@ -87,10 +89,18 @@ export function renderFeedback(app, params, root) {
     // A mic clash (round.js switched the competing feature off): say why, same retry.
     const asked = from ? host.querySelector('.prompt-card') : null;
     const says = h('p', { class: `note round-short${params.micClash ? ' mic-clash' : ''}`, role: 'status', tabindex: '-1' }, params.micClash ? t(clashNotice(params.micClash)) : t('tooShort'));
-    host.replaceChildren(h('div', { class: 'fc-face fc-front' }, asked, says,
+    const front = h('div', { class: 'fc-face fc-front' }, asked, says,
       h('div', { class: 'sticky-cta' },
         h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('round', { prompt, modifier }) }, t('retry')),
-        h('button', { class: 'btn btn-quiet', 'data-back': '', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip')))));
+        h('button', { class: 'btn btn-quiet', 'data-back': '', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip'))));
+    // Again and Skip come where Done was: a second tap, or one just after the time ran out, was meant for Done.
+    const since = Date.now();
+    front.addEventListener('click', (e) => {
+      if (!from || !(e.detail > 0) || Date.now() - since >= DOUBLE_MS) return;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
+    host.replaceChildren(front);
     main.classList.add('is-short');
     if (from) { roundEl.scrollTop = 0; buzz(roundEl); focusSoon(says); }
     return undefined;

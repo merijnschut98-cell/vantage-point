@@ -277,3 +277,5 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 7. During a take the card has `data-no-swipe`. The phone's back asks once (`quit.vpBack`, 5 seconds), the cross leaves at once.
 8. The frames drill turns its card when he picks a structure (`fill(..., { turn: true })`); the clock runs on as before.
 9. Step 8: `drillround.js` needs nothing new for the round itself; only its own card in the lesson. A double tap on Start is stopped on the round card (`DOUBLE_MS`): copy that where Start and Stop share a place.
+10. Added in the review: buttons that come where Done was (Again, Skip, or Done itself when the thinking time runs out) take no tap in their first half second; do the same in step 8. The live text gets the room above Done (`keepInView`), a new question or twist scrolls the card back up (`toTop`). The live text is not a live region: a screen reader would talk into the microphone.
+11. Known and left: after two slow backs in one take (more than 5 seconds apart, no tap in between) there is no history entry left, so a third back leaves the app instead of the round.

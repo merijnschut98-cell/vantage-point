@@ -458,6 +458,25 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   await page.waitForTimeout(900);
   check(await page.locator('.round-card .fc-back').count() === 0 && await page.getByRole('button', { name: 'Opnieuw' }).count() === 1, 'turn: too short turns nothing and offers again');
   check(await kept() === '1,1', 'turn: too short is not counted');
+  // a double tap on Done after too little: the second one does not land on Again, which came in its place
+  await start();
+  await page.waitForTimeout(600); // longer than the guard against a double tap on Start
+  const done = await page.locator('.round-card .sticky-cta .btn-primary').boundingBox();
+  for (let k = 0; k < 2; k++) { await page.touchscreen.tap(done.x + done.width / 2, done.y + done.height / 2); await page.waitForTimeout(120); }
+  await page.waitForTimeout(700);
+  check(await page.locator('.round-short').count() === 1, 'turn: a double tap on Done skipped the message');
+  // the smallest phone: his last words stay above Done while he talks, and the assignment stays in view
+  await page.setViewportSize({ width: 320, height: 568 });
+  await start();
+  for (let n = 5; n <= 90; n += 5) await page.evaluate((k) => window.__say(Array(k).fill('woord').join(' ')), n);
+  const lines = await page.evaluate(() => {
+    const at = (sel) => document.querySelector(sel).getBoundingClientRect();
+    const live = document.querySelector('.round-card .live');
+    return { end: at('.round-card .live').bottom, foot: at('.round-card .sticky-cta').top, asked: at('.round-card .prompt-main').top, card: at('.round-card').top, last: live.scrollHeight - live.scrollTop - live.clientHeight };
+  });
+  check(lines.end <= lines.foot && lines.last <= 2, `turn: the last words lie under Done ${JSON.stringify(lines)}`);
+  check(lines.asked >= lines.card, `turn: the assignment went out of view ${JSON.stringify(lines)}`);
+  check(await page.evaluate(() => document.activeElement === document.querySelector('.round-card')), 'turn: the focus fell off the card at Start');
   await ctx.close();
 }
 

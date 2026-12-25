@@ -86,6 +86,7 @@ async function blobLevels(blob) {
 
 const DOUBLE_MS = 500;
 const LEAVE_MS = 5000; // how long the question of the phone's back stands
+const READ_MS = 4000; // how long a new question or twist stays in view before the card follows his words again
 
 const RING_R = 52;
 const RING_C = 2 * Math.PI * RING_R;
@@ -327,7 +328,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   const card = h('section', { class: 'card round-card', tabindex: '-1', 'aria-label': t(`drill_${prompt.drill}`) }, host);
   const pager = reelPager(app, { axis: 'x' });
   pager.add(card);
-  const main = h('main', { class: 'screen round reel-on' }, pager.el);
+  const said = h('p', { class: 'sr-only', role: 'status' }); // for who hears the screen: the take runs
+  const main = h('main', { class: 'screen round reel-on' }, pager.el, said);
   root.append(header, main);
   const measure = () => {
     if (typeof pager.el.getBoundingClientRect !== 'function' || typeof main.style.setProperty !== 'function') return;
@@ -339,12 +341,18 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
 
   let face = null; // the front as it is now
   let changed = 0;
+  let bySelf = 0; // when the thinking time ran out and Done came under his thumb without a tap
+  let byHand = false; // he scrolled this front himself
+  let away = false; // and left the end of the live text
+  let readUntil = 0;
   // Where he was on the card goes on being on the card: the button he pressed is gone with the front it stood on.
   const onCard = () => { for (let n = document.activeElement; n; n = n.parentNode) if (n === card) return true; return false; };
   // turn: the card turns to its new front (he picked an answer) instead of changing in place.
   function fill(nodes, { turn = false } = {}) {
     const focus = onCard();
     changed = Date.now();
+    byHand = false;
+    away = false;
     const next = h('div', { class: 'fc-face fc-front' }, nodes.filter(Boolean));
     face = next;
     const settle = () => {
@@ -357,12 +365,43 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
     else { host.replaceChildren(next); settle(); }
   }
   const foot = (...nodes) => h('div', { class: 'sticky-cta' }, nodes.filter(Boolean));
-  // Start, "I'm ready" and Done stand in the same place: the second tap of a double one may not end the take.
+  // Start, "I'm ready" and Done stand in the same place: the second tap of a double one may not end the take, and
+  // neither may a tap on "I'm ready" that comes just after the time did it for him.
   card.addEventListener('click', (e) => {
-    if (st.phase === 'intro' || !(e.detail > 1) || Date.now() - changed >= DOUBLE_MS) return;
+    const second = st.phase !== 'intro' && e.detail > 1 && Date.now() - changed < DOUBLE_MS;
+    const late = e.detail > 0 && Date.now() - bySelf < DOUBLE_MS;
+    if (!second && !late) return;
     e.stopPropagation();
     e.preventDefault();
   }, true);
+
+  // While he talks he cannot scroll: the live text gets the room there is above Done, and where that is too little the
+  // card scrolls along. Not when he scrolled up himself to read the assignment again.
+  const box = (el) => (el && typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null);
+  const hidden = () => {
+    const a = box(st.live);
+    const b = box(st.foot);
+    return a && b && a.height ? a.bottom - b.top : 0;
+  };
+  function keepInView() {
+    const a = box(st.live);
+    const b = box(st.foot);
+    if (!a || !b || !a.height || !st.live.style.setProperty) return;
+    st.live.style.setProperty('--live-room', `${Math.floor(b.top - a.top - (card.scrollTop || 0) - 8)}px`);
+    st.live.scrollTop = st.live.scrollHeight;
+    const over = away || Date.now() < readUntil ? 0 : hidden();
+    if (over > 0) card.scrollTop += Math.ceil(over);
+  }
+  // Something new on the assignment (the next question, a twist): that is what he has to see now.
+  function toTop() {
+    if (!st.live) return;
+    card.scrollTop = 0;
+    away = false;
+    byHand = false;
+    readUntil = Date.now() + READ_MS;
+  }
+  for (const type of ['touchmove', 'wheel']) card.addEventListener(type, () => { byHand = true; }, { passive: true });
+  card.addEventListener('scroll', () => { if (byHand) away = hidden() > 4; });
 
   // The phone's back while a take runs would lose it at one slip of the thumb: the first one asks, the second leaves.
   // The cross is a clear choice and leaves at once, as it always did.
@@ -374,6 +413,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
     askedAt = Date.now();
     st.leaveEl.hidden = false;
     st.leaveEl.textContent = t('roundLeave');
+    if (st.live) keepInView();
     const el = st.leaveEl;
     const timer = setTimeout(() => { el.hidden = true; el.textContent = ''; }, LEAVE_MS);
     if (timer && typeof timer.unref === 'function') timer.unref();
@@ -434,6 +474,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
         onclick: () => { st.mode = m; showIntro('.on'); },
       }, ico(m === 'speak' ? 'mic' : 'keyboard'), ' ', m === 'speak' ? t('speak') : t('type'))));
     fill([
+      // First: on a small phone it stood under Start, and he would not know why his take was gone.
+      st.notice ? h('p', { class: 'note', role: 'status' }, st.notice) : null,
       h('section', { class: 'card intro-card' },
         h('div', { class: 'intro-icon' }, ico(DRILL_ICON[prompt.drill])),
         h('h1', {}, t(`drill_${prompt.drill}`)),
@@ -453,9 +495,12 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
         class: `btn btn-quiet small harder${st.modifier ? ' on' : ''}`,
         onclick: () => { st.modifier = st.modifier ? null : pickModifier(Math.random, 5, true, prompt.drill); st.modFrom = null; showIntro('.harder'); },
       }, ico(st.modifier ? 'undo-2' : 'zap'), ' ', st.modifier ? t('harderOff') : t('harderOn')),
-      st.notice ? h('p', { class: 'note' }, st.notice) : null,
       // Pinned to the bottom of the card, so Start is visible without scrolling past the tip.
-      foot(h('button', { class: 'btn btn-primary btn-big', onclick: (e) => { e.currentTarget.disabled = true; begin(); } }, t('start'))),
+      foot(h('button', { class: 'btn btn-primary btn-big', onclick: (e) => {
+        card.focus({ preventScroll: true }); // a disabled button lets the focus fall off the card
+        e.currentTarget.disabled = true;
+        begin();
+      } }, t('start'))),
     ]);
     const pressed = again && face.querySelector(again);
     if (!pressed) return;
@@ -465,6 +510,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
 
   async function begin() {
     begun = true;
+    if (st.notice === t('drillStopped')) st.notice = ''; // about the take before this one
     card.setAttribute('data-no-swipe', ''); // from here on the card does not move under a finger
     if (st.mode === 'speak') stayAwake();
     if ((app.state.ui || {}).nextModifier && modifier === undefined) app.setState(takeQueuedModifier(app.state).state);
@@ -508,7 +554,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
       foot(h('button', { class: 'btn btn-primary btn-big', onclick: () => { clearTimer(); showAnswer(); } }, t('goNow'))),
     ], picked());
     const prepS = prepFor();
-    countdown(prepS, (el) => r.set(1 - el / prepS, fmtTime(prepS - el)), () => showAnswer());
+    countdown(prepS, (el) => r.set(1 - el / prepS, fmtTime(prepS - el)), () => { bySelf = Date.now(); showAnswer(); });
   }
 
   function updateLive(text, interim = '') {
@@ -548,6 +594,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
     if (st.live) {
       st.live.replaceChildren(text, interim ? h('span', { class: 'interim' }, ` ${interim}`) : '');
       st.live.scrollTop = st.live.scrollHeight;
+      keepInView();
     }
     if (st.wordChips) {
       const all = `${text} ${interim}`;
@@ -585,6 +632,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
     const x = prompt.extra;
     const cue = x.cues[i];
     st.phase = 'cue';
+    toTop();
     st.label.replaceChildren(ico(voiceSupported ? 'volume-2' : 'book-open'), ' ', voiceSupported ? t('cueListening') : t('cueRead'));
     st.label.classList.remove('go');
     const itemS = (x.itemS && x.itemS[i]) || timing.answerS; // pressure: opening, then reply
@@ -652,7 +700,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
     const asked = promptCard(app, prompt, st);
     let input;
     if (st.mode === 'speak') {
-      st.live = h('div', { class: 'live', 'aria-live': 'polite' }, h('span', { class: 'muted' }, t('listening')));
+      // Not a live region: a screen reader would talk through his take, into the microphone.
+      st.live = h('div', { class: 'live' }, h('span', { class: 'muted' }, t('listening')));
       st.cleanEl = h('div', { class: 'clean-chip' }, ico('eraser'), ` ${t('cleanRun')}: 0`);
       input = h('div', {}, st.cleanEl, st.live);
       if (!cued) {
@@ -668,7 +717,9 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
     st.budgetEl = st.budget ? h('div', { class: 'budget-chip' }, ico('ruler'), ` 0 / ${st.budget} ${t('m_words')}`) : null;
     st.label = h('div', { class: 'phase-label go' }, st.mode === 'speak' ? t('speakNow') : t('typeNow'));
     st.leaveEl = h('p', { class: 'note round-leave', role: 'status', hidden: true });
+    st.foot = foot(st.leaveEl, h('button', { class: 'btn btn-primary btn-big', onclick: () => finish() }, t('done')));
     // Said when the focus comes to the card: the take runs, and Done is the one control on it.
+    const there = document.activeElement === card;
     card.setAttribute('aria-label', st.mode === 'speak' ? t('roundRuns') : t('typeNow'));
     fill([
       asked,
@@ -676,8 +727,9 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
       st.notice ? h('p', { class: 'note' }, st.notice) : null,
       st.budgetEl,
       st.inputSlot,
-      foot(st.leaveEl, h('button', { class: 'btn btn-primary btn-big', onclick: () => finish() }, t('done'))),
+      st.foot,
     ], picked());
+    if (there) said.textContent = card.getAttribute('aria-label'); // the focus does not move, so it is not said
     st.answerStart = performance.now();
     if (cued) {
       st.answeredS = 0;
@@ -689,6 +741,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
       if (prompt.drill === 'boss' && st.twistChip && el >= 30 && !st.twistsShown.length) {
         const twist = prompt.extra.twists[0];
         st.twistsShown.push(twist);
+        toTop();
         st.twistChip.hidden = false;
         st.twistChip.replaceChildren(h('small', {}, ico('zap'), ` ${t('twist')}`), h('b', {}, twist));
         st.twistChip.classList.add('pop');
@@ -699,6 +752,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
         const side = debateSide(el, totalS);
         if (side !== st.side) {
           st.side = side;
+          toTop();
           st.sideEl.replaceChildren(ico('thumbs-down'), ` ${t('sideAgainst')}`);
           st.sideEl.classList.add('against', 'pop');
           play('switch', settings);
@@ -711,6 +765,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
         if (n > st.twistsShown.length && st.twistChip) {
           const twist = prompt.extra.twists[n - 1];
           st.twistsShown.push(twist);
+          toTop();
           st.twistChip.hidden = false;
           st.twistChip.replaceChildren(h('small', {}, ico('zap'), ` ${t('twist')} ${n}`), h('b', {}, twist));
           st.twistChip.classList.remove('pop');
@@ -724,6 +779,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
         const qi = Math.min(timing.questions - 1, Math.floor(el / timing.answerS));
         if (st.rapidQ && st.rapidQ.textContent !== prompt.extra.questions[qi]) {
           st.rapidQ.textContent = prompt.extra.questions[qi];
+          toTop();
           st.rapidDots.forEach((d, i) => d.classList.toggle('on', i <= qi));
           if (navigator.vibrate) navigator.vibrate(40);
         }

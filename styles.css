@@ -340,7 +340,8 @@ h1.round-title { margin: 0; }
 .stat.ok b { color: var(--ok-text); }
 .stat.bad b { color: var(--bad); }
 .transcript { margin: 0; white-space: pre-wrap; }
-.transcript mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 4px; }
+/* a filler word: a colour and a line, for who does not see the colour (a vague word has a dashed one) */
+.transcript mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
 /* Vague words: a different colour from fillers, plus an underline (not colour alone). */
 .vague { background: var(--tint); border-radius: 2px; padding: 0 4px;
   text-decoration: underline dashed var(--accent-dark); text-underline-offset: 3px; }
@@ -1430,7 +1431,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .round-card .answer-row .ring-wrap { width: max(84px, 4.6em); height: max(84px, 4.6em); }
 .round-card .ring-label { white-space: nowrap; }
 .round-card .budget-chip { align-self: flex-start; margin: 0; }
-.round-card .live { min-height: 72px; } /* on a small phone the words stay above Done */
+.round-card .live { min-height: 72px; max-height: min(32dvh, max(96px, var(--live-room, 100dvh))); } /* on a small phone the words stay above Done */
 .round-card .harder { color: var(--muted); }
 .round-card .harder.on { color: var(--accent-dark); }
 .round-short { text-align: center; outline: none; }
