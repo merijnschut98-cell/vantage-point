@@ -322,7 +322,7 @@ export default {
         },
         {
           lintOk: 'Volt en ampère blijven gelijk, dus wie de snelheid vergeet denkt dat de warmte ook gelijk blijft.',
-          q: 'De lasser gaat van 400 naar 200 mm per minuut, met dezelfde volt en ampère. Wat gebeurt er met de warmte-inbreng?',
+          q: 'Een lasser gaat half zo snel langs de naad: van 400 naar 200 mm per minuut. De stroom en de spanning blijven gelijk. Wat gebeurt er met de warmte die elke millimeter las krijgt?',
           options: [
             'Die halveert',
             'Die blijft gelijk',
@@ -330,7 +330,7 @@ export default {
             'Die wordt vier keer zo groot',
           ],
           answer: 'Die verdubbelt',
-          why: 'De warmte-inbreng is omgekeerd evenredig met de lassnelheid: half zo snel is twee keer zoveel warmte per mm.',
+          why: 'De boog geeft per seconde evenveel warmte, maar blijft bij elke millimeter twee keer zo lang. De plaat wordt dus heter en trekt sneller krom. Trager lassen lijkt zorgvuldig, maar is niet vanzelf beter.',
         },
         {
           q: 'Een lasser moet plaat van 1,5 mm dun lassen, rechtop tegen een wand. Het gesmolten metaal kan door de plaat zakken of naar beneden lopen. Welke boog kiest hij?',
@@ -988,7 +988,7 @@ export default {
             ['Stepper', 'Geeft meer stroom naarmate de kap slijt'],
             ['Kappenfrees', 'Snijdt de kap weer in vorm'],
           ],
-          why: 'Te weinig warmte geeft een kleine lens of plakpunt, te veel geeft uitspatten en deuken. De stepper compenseert slijtage met meer stroom en de frees snijdt de kap weer in vorm.',
+          why: 'Te weinig warmte smelt het metaal nauwelijks, te veel laat het wegspuiten. De koperen kap wordt door het lassen steeds platter, en dan verdeelt de stroom zich over een groter vlak. De stepper geeft daarom meer stroom, tot de frees de kap weer spits maakt.',
         },
       ],
       situation: {
@@ -1389,7 +1389,7 @@ export default {
             'Welke punten kritisch zijn, zoals bij gordels en stoelen',
             'Hoe vaak per tang wordt gemeten',
           ],
-          why: 'Een plan bepaalt welke punten kritisch zijn, hoe vaak je per tang meet en wat er bij een te klein punt gebeurt. Controles sla je niet over omdat de lijn achterloopt.',
+          why: 'Je kunt maar een klein deel openbreken, dus kies je waar je kijkt: eerst de punten die iemand moeten beschermen. Elke tang slijt in haar eigen tempo, dus meet je per tang. Juist als de lijn achterloopt, wordt er gehaast. Dan is een controle overslaan het gevaarlijkst.',
         },
       ],
       practice: [
@@ -1554,7 +1554,7 @@ export default {
             'Er is minder marge tegen slechte pasvorm',
             'Een kleine afwijking raakt eerder de rand van het venster',
           ],
-          why: 'Een smal venster betekent minder marge tegen kapslijtage, slechte pasvorm en variatie, dus een afwijking raakt sneller de rand. Meer ruimte om de stroom hoog te zetten krijg je er niet van.',
+          why: 'Bij te weinig stroom is de las te klein, bij te veel spat hij. Een smal venster betekent dat die twee dicht bij elkaar liggen. Een versleten kap of een kier tussen de platen is dan al genoeg om erbuiten te vallen. Controleer dus vaker.',
         },
         {
           q: 'Bij puntlassen komt de warmte van de weerstand tussen de twee platen. Op verzinkt staal moet een lasser meer stroom zetten dan op kaal staal. Waarom?',
@@ -1649,7 +1649,7 @@ export default {
             'Bindingsfout (las niet in het werkstuk opgesmolten)',
           ],
           answer: 'Bindingsfout (las niet in het werkstuk opgesmolten)',
-          why: 'De las kan er perfect uitzien terwijl hij van binnen nooit aan het basismateriaal gehecht is.',
+          why: 'Bij een bindingsfout ligt het lasmetaal als een gladde rups op de plaat, maar het zit er niet aan vast. Van buiten lijkt alles goed, tot er kracht op komt. Spatten, verkleuring en een groefje zie je tenminste, dus die kun je herstellen.',
         },
       ],
       parts: [
@@ -1796,17 +1796,17 @@ export default {
           why: 'Alleen de ontwerper weet hoeveel kracht er op de las komt en wat er gebeurt als hij breekt. Daarom ligt het niveau vooraf vast. Bij een kraan kan een breuk levens kosten, dus daar hoort B. De norm is ISO 5817.',
         },
         {
-          q: 'Bindingsfouten komen vooral voor bij de nachtploeg, sinds een nieuw lasprogramma draait. Wat is het beste eerste voorstel?',
+          q: 'Bij veel lassen van de nachtploeg zit het lasmetaal niet goed aan de plaat vast. Dat begon toen de lasrobots een nieuw programma kregen. Wat is het beste eerste voorstel?',
           kind: 'best',
           options: [
             'De nachtploeg een cursus lassen laten volgen',
-            'De nieuwe programma-instellingen met de LMB vergelijken',
+            'De nieuwe instellingen vergelijken met het geteste lasrecept',
             'De kwaliteitseis voor die lassen verlagen',
             'Meer lassers inzetten om de reparaties snel bij te benen',
           ],
-          answer: 'De nieuwe programma-instellingen met de LMB vergelijken',
+          answer: 'De nieuwe instellingen vergelijken met het geteste lasrecept',
           close: 'De nachtploeg een cursus lassen laten volgen',
-          why: 'De fouten kwamen samen met het nieuwe programma, dus de instellingen zijn de eerste verdachte. Ze met de LMB vergelijken is snel gedaan. Een cursus voor de nachtploeg is pas de beste stap als de instellingen kloppen en de fouten bij een paar lassers blijven.',
+          why: 'De fouten kwamen samen met het nieuwe programma, dus kijk je daar eerst. Vergelijken met het lasrecept (de LMB) is zo gedaan. Een cursus voor de nachtploeg is pas de beste stap als de instellingen kloppen en de fouten bij een paar lassers blijven.',
         },
       ],
       practice: [
@@ -1964,15 +1964,15 @@ export default {
       said: 'Wat engineers zeggen: “Is er een LMB, het lasrecept, voor die las, en is die lasser gekwalificeerd voor verticaal opgaand, van onder naar boven lassen op een staande naad? Want de auditor vraagt naar allebei.”',
       recall: [
         {
-          q: 'Waarom wordt destructief testen veel duurder naarmate er meer robots en ploegen zijn?',
+          q: 'Een fabriek controleert puntlassen door af en toe een onderdeel open te trekken (een peeltest). Er komen meer robots en ploegen bij. Waarom wordt dat testen dan veel duurder?',
           options: [
-            'Een peeltest vraagt een duurdere meetkop dan ultrasoon',
-            'Peeltests maken de kappen van de robot sneller kapot',
-            'Een peeltest moet door een extern lab gedaan worden',
-            'Het geteste onderdeel is vernield en niet te verkopen',
+            'Voor een peeltest is per robot een eigen meetkop nodig',
+            'De punten van de robot slijten sneller door een peeltest',
+            'Een extern lab moet de peeltest uitvoeren',
+            'De geteste onderdelen zijn kapot en niet te verkopen',
           ],
-          answer: 'Het geteste onderdeel is vernield en niet te verkopen',
-          why: 'Bij een peeltest gaat het geteste onderdeel verloren. Hoe meer robots en ploegen, hoe meer onderdelen je per dag opoffert, en die kosten tellen op.',
+          answer: 'De geteste onderdelen zijn kapot en niet te verkopen',
+          why: 'Je test per robot en per ploeg. Komen er meer bij, dan trek je dus elke dag meer goede onderdelen kapot. Daarom stappen fabrieken bij grote aantallen vaak over op meten met geluid, want dat laat het onderdeel heel.',
         },
         {
           q: 'Je zoekt een heel fijn scheurtje dat aan het oppervlak van een las begint. De las is van roestvast staal dat niet magnetisch is. Welke methode past het best?',
@@ -2278,15 +2278,15 @@ export default {
       title: 'Terugkerende lasfouten, vervorming en restspanning',
       pre: [
         {
-          q: 'Bindingsfouten zitten verspreid over alle lassers, maar bijna alleen in verticaal opgaande lassen. Waar zoek je de oorzaak eerst?',
+          q: 'Bij veel lassen zit het lasmetaal niet goed vast aan de plaat. Het gebeurt bij alle lassers, maar bijna alleen als ze van onder naar boven lassen. Waar zoek je de oorzaak eerst?',
           options: [
-            'In de techniek of de LMB voor die positie',
+            'In de techniek of het lasrecept voor die houding',
             'Bij één zwakke lasser',
             'Bij de partij draad van de draadleverancier',
             'Bij de leverancier van het beschermgas',
           ],
-          answer: 'In de techniek of de LMB voor die positie',
-          why: 'Als de fout de positie volgt en niet de persoon, zit de oorzaak in de manier van lassen in die positie.',
+          answer: 'In de techniek of het lasrecept voor die houding',
+          why: 'Lag het aan een lasser, de draad of het gas, dan zag je de fout ook bij andere lassen. Nu volgt hij de houding. Kijk dus hoe er omhoog gelast wordt, en of het recept (de LMB) daar goede instellingen voor geeft.',
         },
       ],
       parts: [
@@ -4140,7 +4140,7 @@ export default {
           why: 'Een schroef of bout kun je terugdraaien en laat de delen heel. Een gelijmde naad is één vast geheel over het hele vlak en gaat niet los zonder schade.',
         },
         {
-          q: 'Wat helpt tegen galvanische corrosie tussen aluminium en staal? Kies alle juiste antwoorden.',
+          q: 'Zit aluminium tegen staal en komt er water bij, dan gaat het aluminium snel roesten (galvanische corrosie). Wat helpt daartegen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De metalen zonder laag direct tegen elkaar drukken',
@@ -4149,7 +4149,7 @@ export default {
             'Het ontwerp droog houden en afdichten',
           ],
           answers: ['Een isolerende lijmlaag ertussen leggen', 'Het ontwerp droog houden en afdichten'],
-          why: 'Een isolerende laag en een droog, afgedicht ontwerp nemen het vocht of het contact weg. Een kleine aluminium nagel in grote stalen plaat is juist het slechtste geval.',
+          why: 'Er zijn twee dingen nodig: contact tussen de metalen en vocht. Haal je er één weg, dan stopt het. Een kleine aluminium nagel in een grote stalen plaat is juist het slechtste geval: alle aantasting komt dan op dat kleine stukje terecht.',
         },
         {
           q: 'Een ontwerper voegt constructielijm toe aan een klinknagelverbinding voor stijfheid en afdichting. Welke kosten brengt dat naast de lijm zelf mee?',
@@ -4229,7 +4229,7 @@ export default {
       title: 'De lasrobotcel: wat erin staat en waarom',
       pre: [
         {
-          q: 'Waarom hebben veel lasrobotcellen twee stations?',
+          q: 'Bij veel lasrobots staat een tafel met twee plekken voor een werkstuk. Waarom zijn dat er twee?',
           options: [
             'Voor twee verschillende lasprocessen op hetzelfde moment',
             'Omdat de machinenorm twee stations eist',
@@ -4237,7 +4237,7 @@ export default {
             'Laden aan één kant terwijl de robot aan de andere last',
           ],
           answer: 'Laden aan één kant terwijl de robot aan de andere last',
-          why: 'Dan gebeuren laden en lassen tegelijk, en hoeft de robot niet op de mens te wachten.',
+          why: 'Terwijl de robot last, haalt de operator aan de andere kant het klare stuk weg en legt hij het volgende klaar. Daarna draait de tafel. Zo wacht de robot niet op de mens, en andersom ook bijna niet.',
         },
       ],
       parts: [
@@ -4311,7 +4311,7 @@ export default {
       said: 'Wat operators zeggen: “Ik ben eerder klaar met laden dan hij met lassen. In die minuten pak ik de nabewerking van het vorige frame.”',
       recall: [
         {
-          q: 'Een cel met twee stations last langer per stuk dan de operator nodig heeft om te laden. Wat bepaalt de cyclustijd per stuk?',
+          q: 'Een lasrobot heeft twee stations: de operator laadt aan de ene kant terwijl de robot aan de andere last. Daarna draait de tafel. Het lassen duurt langer dan het laden. Hoelang duurt één stuk?',
           options: [
             'De laadtijd min de lastijd van het werkstuk',
             'De lastijd plus de laadtijd van de operator',
@@ -4766,7 +4766,7 @@ export default {
             'Arbeid en machinetijd per meter',
           ],
           answer: 'Arbeid en machinetijd per meter',
-          why: 'De betaalde tijd per meter is boogtijd gedeeld door de bedrijfsfactor, en die weegt veel zwaarder dan draad of gas.',
+          why: 'Een lasser wordt per uur betaald, maar de boog brandt maar een deel van dat uur. De rest is klaarleggen, meten en slijpen. Daar gaat het meeste geld heen. Goedkopere draad kopen scheelt dus weinig; de boog vaker laten branden scheelt veel.',
         },
         {
           q: 'Een lasapparaat wordt heet en moet af en toe afkoelen. Op het plaatje staat: 60% inschakelduur bij 300 ampère. Dat percentage geldt steeds voor een blok van tien minuten. Wat betekent dat?',
@@ -4958,15 +4958,15 @@ export default {
       said: 'Wat engineers zeggen: “EXC3 is niet alleen een strengere tekening. Dat is 3834-2, een IWE achter de schermen en een auditor die je hele administratie doorloopt.”',
       recall: [
         {
-          q: 'Een staalbouwer neemt meer lassers aan. Waarom groeit het werk van de lascoördinator mee?',
+          q: 'Bij een staalbouwer let de lascoördinator erop dat het lassen volgens de regels gaat. Er komen lassers bij. Waarom krijgt hij het daardoor drukker?',
           options: [
-            'Elk lassercertificaat wordt regelmatig bevestigd',
-            'De coördinator moet de lassen zelf uitvoeren',
-            'Meer lassers vragen een hogere uitvoeringsklasse',
-            'De coördinator moet de lassers in de ploeg opleiden',
+            'Hij moet hun certificaten regelmatig aftekenen',
+            'Hij moet de moeilijke lassen zelf uitvoeren',
+            'Voor meer lassers gelden strengere regels',
+            'Hij moet de lassers in de ploeg opleiden',
           ],
-          answer: 'Elk lassercertificaat wordt regelmatig bevestigd',
-          why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Zelf lassen of opleiden hoort niet bij die rol.',
+          answer: 'Hij moet hun certificaten regelmatig aftekenen',
+          why: 'Een lasser mag alleen lassen waar zijn certificaat voor geldt. De coördinator bevestigt met vaste tussenpozen dat elke lasser dat werk nog echt doet. Zonder die handtekening verloopt het certificaat. Zelf lassen of opleiden hoort niet bij zijn rol.',
         },
         {
           q: 'Een constructiebedrijf wil aan een stadion meebouwen en kiest een deel van ISO 3834, de norm voor laskwaliteit. Welk deel stelt de strengste eisen?',
