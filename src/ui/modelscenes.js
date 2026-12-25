@@ -1,4 +1,4 @@
-// Drawings that belong to one model, or a few. The shapes that many cards share are in modelshapes.js.
+// Drawings that belong to one model, or a few. The shapes that many cards share are in modelshapes.js, charts and tables in modelcharts.js.
 import { r1, el, path, line, poly, rect, arrow, text } from './modeldraw.js';
 
 // Our own drawing: stones across the water. Three steps from your side to the other side.

@@ -96,4 +96,84 @@ export default {
     ],
     work: L('Een werkplaats meldt dat een reparatie gemiddeld 3 dagen duurt. Je zet er veertig op volgorde: pas na 9 dagen is 85% klaar. Voortaan noemt de chef beide getallen.', 'A workshop reports that a repair takes 3 days on average. You put forty of them in order: only after 9 days are 85% done. From now on the manager quotes both numbers.'),
   },
+  // Ohno's seven and the eighth, "unused skills", added later; TIM WOODS: https://en.wikipedia.org/wiki/Muda_(Japanese_term). Names and order of the lesson.
+  'pm.measure.walk.eight': {
+    shape: 'tiles',
+    name: L('De acht verspillingen', 'The eight wastes'),
+    by: L('Naar Taiichi Ohno (Toyota). Ezelsbrug: TIM WOODS, de Engelse beginletters (S = skills)', 'After Taiichi Ohno (Toyota). Memory aid: TIM WOODS, the first letters (S = skills)'),
+    source: 'https://en.wikipedia.org/wiki/Muda_(Japanese_term)',
+    alt: L('Acht even grote vakken met elk een teken: transport, voorraad, beweging, wachten, overproductie, overbewerking, fouten en, later toegevoegd, onbenut talent.', 'Eight equal tiles, each with a sign: transport, inventory, motion, waiting, overproduction, overprocessing, defects and, added later, unused talent.'),
+    draw: {
+      tiles: [
+        { label: L('transport', 'transport'), sign: 'truck' },
+        { label: L('voorraad', 'inventory'), sign: 'pile' },
+        { label: L('beweging', 'motion'), sign: 'walk' },
+        { label: L('wachten', 'waiting'), sign: 'clock' },
+        { label: L('overproductie', 'overproduction'), sign: 'extra' },
+        { label: L('overbewerking', 'overprocessing'), sign: 'twice' },
+        { label: L('fouten', 'defects'), sign: 'cross' },
+        { label: L('onbenut talent', 'unused talent'), sign: 'bulb', later: L('kwam er later bij', 'added later') },
+      ],
+    },
+    parts: [
+      [L('Transport en beweging', 'Transport and motion'), L('Bij transport verplaats je spullen. Bij beweging lopen of reiken mensen.', 'Transport is moving things. Motion is people walking or reaching.')],
+      [L('Voorraad en wachten', 'Inventory and waiting'), L('Bij voorraad ligt er te veel. Bij wachten staat het werk of een mens stil.', 'Inventory is too much lying around. Waiting is work or a person standing still.')],
+      [L('Overproductie en overbewerking', 'Overproduction and overprocessing'), L('Te veel of te vroeg maken, en iets twee keer of te mooi doen.', 'Making too much or too early, and doing something twice or too well.')],
+      [L('Fouten', 'Defects'), L('Alles wat je moet weggooien of overdoen.', 'Everything you have to throw away or do again.')],
+      [L('Onbenut talent', 'Unused talent'), L('Ideeën en vaardigheden waar niemand om vraagt. Deze achtste kwam er later bij, na de zeven van Ohno.', 'Ideas and skills nobody asks for. This eighth one was added later to Ohno’s seven.')],
+    ],
+    work: L('Je volgt één order bij een plaatwerker. De heftruck zet platen twee keer om (transport), iemand zoekt zijn mal (beweging) en er worden tien stuks extra gebogen (overproductie).', 'At a sheet-metal shop you follow one order. A forklift moves the sheets twice (transport), someone looks for his jig (motion) and ten extra pieces are bent (overproduction).'),
+  },
+  // Lanes with arrows between them, and the name from Rummler and Brache (1990): https://en.wikipedia.org/wiki/Swimlane. The lanes are those of this lesson.
+  'pm.measure.map.lanes': {
+    shape: 'lanes',
+    name: L('Swimlane-kaart', 'Swimlane map'),
+    by: L('Naar Geary Rummler en Alan Brache, die de kaart in 1990 deze naam gaven', 'After Geary Rummler and Alan Brache, who gave the map this name in 1990'),
+    source: 'https://en.wikipedia.org/wiki/Swimlane',
+    alt: L('Vier banen onder elkaar met vijf stappen. Elke pijl gaat naar een andere baan en daar staat een zandloper: daar wacht het werk.', 'Four lanes below each other with five steps. Every arrow goes to another lane, with an hourglass at the crossing: work waits there.'),
+    draw: {
+      lanes: [L('klantenservice', 'customer service'), L('planbureau', 'planning office'), L('ontwerp', 'design'), L('monteurs', 'crews')],
+      steps: [
+        { lane: 0, label: L('ontvangen', 'receive') },
+        { lane: 1, label: L('controleren', 'check') },
+        { lane: 2, label: L('tekenen', 'draw') },
+        { lane: 1, label: L('inplannen', 'schedule') },
+        { lane: 3, label: L('aansluiten', 'connect') },
+      ],
+      wait: L('hier wacht het werk vaak', 'work often waits here'),
+    },
+    parts: [
+      [L('Baan', 'Lane'), L('Eén persoon of afdeling. Je ziet meteen wie wat doet.', 'One person or department. You see at once who does what.')],
+      [L('Vak', 'Box'), L('Eén stap, zoals tekenen of aansluiten. Eronder zet je je cijfers, zoals de bewerkingstijd.', 'One step, such as draw or connect. Below it you put your figures, such as the process time.')],
+      [L('Overdracht', 'Hand-off'), L('Een pijl naar een andere baan. Let op de zandloper: hier wacht het werk vaak.', 'An arrow to another lane. Look for the hourglass: work often waits here.')],
+      [L('Zo lees je hem', 'How to read it'), L('Tel de zandlopers. Vraag daar als eerste hoe lang het werk blijft liggen.', 'Count the hourglasses. Ask there first how long the work stays lying.')],
+    ],
+    work: L('In een garage teken je één reparatie, samen met de mensen die het doen. Het sleutelen kost een uur. Bij balie, magazijn en monteur ligt de klus samen drie dagen te wachten.', 'In a garage you draw one repair, together with the people who do it. The repair takes an hour. Between front desk, stockroom and mechanic the job waits three days in all.'),
+  },
+  // What is in such a plan (what, how measured, who): https://sixsigmastudyguide.com/data-collection-plan/ and https://citoolkit.com/templates/data-collection-plan-template/. The columns and the values are those of this lesson.
+  'pm.measure.plan.table': {
+    shape: 'sheet',
+    name: L('Dataverzamelplan', 'Data collection plan'),
+    by: L('Een vast onderdeel van Measure in Six Sigma', 'A standard part of Measure in Six Sigma'),
+    source: 'https://sixsigmastudyguide.com/data-collection-plan/',
+    alt: L('Eén ingevulde regel van een plan, onder elkaar: wat precies, bron, wie verzamelt, hoe lang en hoeveel, en hoe vastgelegd.', 'One filled-in row of a plan, listed downwards: what exactly, source, who collects it, how long and how many, and how it is recorded.'),
+    draw: {
+      widths: [112, 184],
+      rows: [
+        { cells: [L('wat precies', 'what exactly'), L('doorlooptijd in werkdagen', 'lead time in working days')] },
+        { cells: [L('bron', 'source'), L('tijdstempels van het planningssysteem', 'planning system stamps')] },
+        { cells: [L('wie verzamelt', 'who collects it'), L('dienstdoende planner', 'planner on duty')] },
+        { cells: [L('hoe lang en hoeveel', 'how long and how many'), L('20 werkdagen met zo’n 10 aanvragen per dag', '20 working days with about 10 requests a day')] },
+        { cells: [L('hoe vastgelegd', 'how it is recorded'), L('één regel per aanvraag op een turflijst', 'one line per request on a check sheet')] },
+      ],
+    },
+    parts: [
+      [L('Wat precies', 'What exactly'), L('De maat, met de definitie erbij, zodat iedereen hetzelfde telt.', 'The measure with its definition, so that everyone counts the same thing.')],
+      [L('Bron', 'Source'), L('Waar het getal vandaan komt. Controleer tien items met de hand voordat je een systeem gelooft.', 'Where the number comes from. Check ten items by hand before you believe a system.')],
+      [L('Wie verzamelt', 'Who collects it'), L('Eén rol of naam. Anders denkt iedereen dat een ander het doet.', 'One role or name. Otherwise everyone thinks someone else is doing it.')],
+      [L('Hoe lang en hoeveel', 'How long and how many'), L('Reken vooraf uit wat het oplevert. Hier: 20\u00a0×\u00a010 = 200 aanvragen.', 'Work out in advance what it gives. Here: 20\u00a0×\u00a010 = 200 requests.')],
+      [L('Hoe vastgelegd', 'How it is recorded'), L('Met de hand op een turflijst, of als export uit het systeem.', 'By hand on a check sheet, or as an extract from the system.')],
+    ],
+    work: L('Afkeur bij een spuitgietmachine. Wat: afgekeurde stuks per matrijs. Bron: de afkeurbak. Wie: de operator. Hoe lang: vier weken, elke dienst. Hoe: een turflijst naast de machine.', 'Scrap at a moulding machine. What: rejected parts per mould. Source: the scrap bin. Who: the operator. How long: four weeks, every shift. How: a check sheet at the machine.'),
+  },
 };

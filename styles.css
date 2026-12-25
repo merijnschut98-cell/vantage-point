@@ -1996,6 +1996,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-rule { stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
 .mc-lost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .mc-ext { fill: var(--card); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.mc-ext-solid { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.mc-lane { fill: none; stroke: var(--hairline); stroke-width: 1; }
+.mc-run { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.mc-run-dot { fill: var(--ink); }
 .mc-stop { stroke: var(--ink); stroke-width: 2; }
 .mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
 .mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }

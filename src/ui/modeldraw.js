@@ -1,4 +1,4 @@
-// The pencil for the model cards: lines, boxes, arrows and wrapped text as a plain tree, for modelshapes.js and modelscenes.js.
+// The pencil for the model cards: lines, boxes, arrows and wrapped text as a plain tree, for modelshapes.js, modelscenes.js and modelcharts.js.
 export const W = 300;
 export const MAX_HEIGHT = 370;
 export const NS = 'http://www.w3.org/2000/svg';
