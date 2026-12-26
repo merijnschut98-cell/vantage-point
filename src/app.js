@@ -31,6 +31,7 @@ import { needsWeeklyReset, weekFocus, chooseFocus } from './core/weekly.js';
 import { ownedDrills, maintenanceDrill } from './core/mastery.js';
 import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
+import { recoverRound } from './core/round.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
 import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
@@ -493,6 +494,9 @@ document.documentElement.lang = app.lang;
 app.applyTheme();
 // A plan typed on a lesson-done card when the app was closed: keep it as the plan.
 if ((app.state.ui || {}).planDraft) app.setState(commitPlanDraft(app.state, app.today(), newPlanId()));
+// The app was closed on the cards after a take: that round is counted now, on its own day. Before the streak freezes
+// look at the missed days (reconcileNow below).
+{ const next = recoverRound(app.state); if (next !== app.state) app.setState(next); }
 // First v16 start: medals and titles for what he already did, quietly, once (Q7).
 // Ken's name medal for earlier work is checked on every start (backfillFlair returns the same state when nothing changes).
 { const back = backfillFlair(app.state, Date.now()).state; if (back !== app.state) app.setState(back); }

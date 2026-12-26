@@ -387,7 +387,15 @@ audio { width: 100%; margin-top: 4px; }
 .big-emoji, .done-mark { font-size: var(--text-2xl); color: var(--accent-dark); margin: 4px 0; line-height: 1; }
 
 /* Done */
-.screen.done { align-items: center; justify-content: center; text-align: center; padding-top: 10dvh; }
+.screen.done { text-align: center; }
+.screen.done.reel-on { padding-bottom: 16px; }
+.reel-card.done-card { align-items: center; text-align: center; padding-bottom: 16px; }
+.done-card > :first-child { margin-top: auto; } /* in the middle of the card, and from its top when it is longer than the card */
+.done-card > :last-child { margin-bottom: auto; }
+.done-card > * { flex: none; }
+/* what a swipe cannot do, and the way on: words, stacked */
+.round-acts { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: stretch; }
+.round-acts .btn { min-height: 44px; max-width: 100%; }
 .done-mark { animation: vp-rise var(--motion-slow) var(--ease-entrance) both; }
 .screen.done h1 { margin: 0; font-size: var(--text-xl); }
 .xp-big { font-family: var(--font-mono); font-size: var(--text-2xl); font-weight: 500; color: var(--accent-dark); }
@@ -1411,9 +1419,9 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the progress line grows when a micro lesson is done (transform only) */
 .screen.lesson.reel-on .part-bar-wrap.grow .part-bar::after { transform-origin: left center; animation: deck-pg-grow 600ms cubic-bezier(.2,.8,.2,1); }
 
-/* The speaking round is one card (src/ui/round.js), and the end of the take turns it on the feedback screen
-   (src/ui/feedback.js): .round-stack puts it there in the very place and size it had in the reel. */
-.screen.round.reel-on { padding-bottom: 16px; }
+/* The speaking round is one card (src/ui/round.js). The end of the take turns it on the feedback screen
+   (src/ui/feedback.js), where it is the first of a few cards, in the very place and size it had. */
+.screen.round.reel-on, .screen.feedback.reel-on { padding-bottom: 16px; }
 .top:has(+ .round) .round-title, .top:has(+ .feedback) .round-title { overflow-wrap: anywhere; hyphens: auto; }
 .round-card > .fc, .round-card > .fc > .fc-face { flex: 1 0 auto; }
 .round-card .fc-face { gap: 12px; min-width: 0; }
@@ -1439,23 +1447,24 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .round-card .stats { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: auto; padding-top: 12px; gap: 8px 4px; }
 .round-card .stat { max-width: 4.9em; padding: 0; border: 0; box-shadow: none; background: none; }
 .round-card .stat b { font-size: var(--text-md); }
-.round-card .round-more { position: sticky; bottom: 0; flex: none; margin: 0 -16px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--card); color: var(--muted); }
 .round-card .ken-hop { animation-delay: 420ms; } /* when the card lies still */
 .feedback .rate-row { display: flex; flex-wrap: wrap; } /* five in a row, and more rows only with large text */
 .feedback .rate-btn { flex: 1 1 0; }
-.cross-gap { flex: none; width: 44px; height: 44px; }
-.round-stack { position: relative; overflow: hidden; flex: none; margin-bottom: -12px; }
-.round-stack .deck-sheet { bottom: auto; height: var(--front-h); box-sizing: border-box; }
-.reel-x.round-stack .reel-card.round-card { position: relative; inset: auto; margin: 12px 8px; height: var(--front-h, auto); overscroll-behavior: auto; } /* a long back scrolls on the card, and then the page */
 .screen.feedback.from-round, .from-round .fc-front * { animation: none; } /* the same card: nothing on it comes up again */
-.screen.feedback.is-short { padding-bottom: 16px; }
-.screen.feedback.from-round > .round-stack + * { scroll-margin-top: 72px; }
-.screen.feedback.turning > :not(.round-stack) { display: none; }
+/* the cards behind it: one thing each, the arrows at the bottom */
+.reel-card.fb-card > * { flex: none; }
+.fb-card > .card, .fb-card .fc-face { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fb-card p, .fb-card h2 { margin: 0; }
+.fb-card .fc-title.card-title { margin: 0; }
+.fb-card .fc-back .fc-title { font-size: var(--text-lg); }
+.fb-card .round-acts { margin-top: auto; padding-bottom: 8px; }
+.fb-card .turn-change { align-self: flex-start; min-height: 44px; padding-left: 0; color: var(--muted); }
+.fb-card .btn.small, .fb-card summary { min-height: 44px; }
+.fb-card .stronger-text, .fb-card .self-fix, .fb-card .coach-line { overflow-wrap: anywhere; }
+.fb-card .fc-face .row { flex-wrap: wrap; }
 @media (max-width: 479px) {
-  .screen.round.reel-on .reel-x, .round-stack { margin-left: -16px; margin-right: -16px; }
-  .reel-x.round-stack .reel-card.round-card { margin-left: 24px; margin-right: 24px; }
+  .screen.round.reel-on .reel-x, .screen.feedback.reel-on .reel-x { margin-left: -16px; margin-right: -16px; }
 }
-@media (max-width: 349px) { .reel-x.round-stack .reel-card.round-card { margin-left: 16px; margin-right: 16px; } }
 
 /* ---- "Wereld nu" (src/ui/nowpack.js) ---- */
 .now-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
