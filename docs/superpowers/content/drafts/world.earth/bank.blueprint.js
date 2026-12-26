@@ -1,4 +1,4 @@
-// Blueprint world.earth, draft: map, resources and people; climate follows.
+// Blueprint world.earth, draft: map, resources, people and climate.
 export default {
  "module": "world.earth",
  "topics": {
@@ -268,6 +268,96 @@ export default {
       "Reading a one-year figure as a group’s whole life",
       "Taking a larger share for a larger number",
       "Using the total when one age group counts"
+     ]
+    }
+   }
+  },
+  "climate": {
+   "1": {
+    "aims": {
+     "nl": [
+      "Uit zonhoogte, seizoen, zee en luchtstroming afleiden welk weer een plek kan verwachten."
+     ],
+     "en": [
+      "Work out from sun angle, season, sea and air flow which climate a place can expect."
+     ]
+    },
+    "traps": {
+     "nl": [
+      "Denken dat een bergtop merkbaar dichter bij de zon ligt",
+      "Alleen naar de eerste maand van een periode kijken",
+      "Denken dat hitte vanzelf droogte geeft"
+     ],
+     "en": [
+      "Thinking a mountain top is noticeably closer to the sun",
+      "Looking only at the first month of a period",
+      "Thinking heat gives drought by itself"
+     ]
+    }
+   },
+   "2": {
+    "aims": {
+     "nl": [
+      "Het verschil tussen broeikasgassen gebruiken, en zien welke uitstoot een telling weglaat."
+     ],
+     "en": [
+      "Use the difference between greenhouse gases, and see which emissions a count leaves out."
+     ]
+    },
+    "traps": {
+     "nl": [
+      "Denken dat eigen uitstoot nul ook totaal nul is",
+      "Denken dat stikstof warmte vasthoudt",
+      "Waterdamp even lang in de lucht denken als CO2"
+     ],
+     "en": [
+      "Thinking zero emissions on site means zero in total",
+      "Thinking nitrogen holds heat",
+      "Thinking water vapour stays in the air as long as CO2"
+     ]
+    }
+   },
+   "3": {
+    "aims": {
+     "nl": [
+      "Gevolgen van een ingreep aan kust of polder overzien, en een zeespiegelcijfer kiezen dat past."
+     ],
+     "en": [
+      "Oversee what a change to coast or polder does, and choose a sea level figure that fits."
+     ]
+    },
+    "traps": {
+     "nl": [
+      "Denken dat verdwenen veen met hoger water terugkomt",
+      "Weggespoeld zand zien als een mislukking",
+      "Een cijfer voor 2100 gebruiken voor de komende tien jaar"
+     ],
+     "en": [
+      "Thinking lost peat returns with higher water",
+      "Seeing washed away sand as a failure",
+      "Using a figure for 2100 for the next ten years"
+     ]
+    }
+   },
+   "4": {
+    "aims": {
+     "nl": [
+      "Gebied, kans en keuze achter een klimaatuitspraak uit elkaar houden, ook in een gesprek."
+     ],
+     "en": [
+      "Keep area, chance and choice apart behind a climate statement, in conversation too."
+     ]
+    },
+    "traps": {
+     "nl": [
+      "Een landcijfer naast het wereldgemiddelde leggen",
+      "Van onderzoek een antwoord op een keuze verwachten",
+      "Een kleine kans lezen als een verwachting"
+     ],
+     "en": [
+      "Setting one country beside the world average",
+      "Expecting research to settle a choice",
+      "Reading a small chance as a forecast"
      ]
     }
    }
