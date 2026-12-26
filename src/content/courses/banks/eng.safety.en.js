@@ -71,9 +71,9 @@ export default {
       source: { lesson: "eng.safety.bowtie", quote: "Anything that stops a hazard from turning into harm, or limits the harm; it should be specific, independent and testable." },
       kind: "all",
       q: "Against too much pressure in a reactor you need two safeguards that do not fail together. In which pairs can one cause take out both? Select all that apply.",
-      options: ["Two valves that work on the same compressed air line","An alarm, and a valve that is opened by a spring","A valve with a spring, and a disc that breaks at high pressure","Two pressure gauges that were set with the same faulty gauge","An alarm, and an operator who reads a separate gauge hourly"],
+      options: ["Two valves that work on the same compressed air line","An alarm, and a valve that is opened by a spring","A valve with a spring, and a disc that breaks at high pressure","Two pressure gauges that were set with the same faulty gauge","A valve that works on compressed air, and a valve that is opened by a spring"],
       answers: ["Two valves that work on the same compressed air line","Two pressure gauges that were set with the same faulty gauge"],
-      why: "If the compressed air fails, both valves stop working. And two pressure gauges with the same error both show too little. In the other pairs the safeguards work in their own way: a spring or a breaking disc needs no power, air or alarm, and the separate gauge does not depend on the alarm.",
+      why: "If the compressed air fails, both valves stop working. And two pressure gauges with the same error can both show too little: then it looks safe. In the other pairs the safeguards work in their own way. If the alarm or the air fails, the valve with the spring still opens. If that one does not work, the disc breaks.",
     },
     {
       id: "b8",

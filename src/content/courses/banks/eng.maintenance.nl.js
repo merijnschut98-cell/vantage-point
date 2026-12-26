@@ -288,7 +288,7 @@ export default {
       q: "Volgens het systeem zijn de pakkingen op. Toch staat er een volle doos met 20 in het magazijn. De laatste levering is bij binnenkomst goed geteld. Daarna waren er twee reparaties. Hoe komt dit waarschijnlijk?",
       options: ["Iemand heeft pakkingen gepakt zonder dat te boeken","Het magazijn wordt te vaak geteld, wat fouten geeft","Iemand heeft pakkingen teruggelegd zonder dat te boeken","De laatste levering was groter dan besteld"],
       answer: "Iemand heeft pakkingen teruggelegd zonder dat te boeken",
-      why: "Het systeem weet alleen wat iemand boekt. Een monteur haalt een doos, heeft hem niet nodig en legt hem terug zonder boeking: de teller blijft op nul. Pakken zonder boeken geeft het omgekeerde: dan ligt er te weinig. De levering was geteld, dus die klopt. Vaker tellen vindt zulke verschillen juist.",
+      why: "Het systeem weet alleen wat iemand boekt. Een monteur boekt een doos af, heeft die niet nodig en legt hem terug zonder te boeken: de teller blijft op nul. Pakken zonder boeken geeft het omgekeerde: dan ligt er te weinig. De levering was geteld, dus die klopt. Vaker tellen vindt zulke verschillen juist.",
     },
     {
       id: "b28",

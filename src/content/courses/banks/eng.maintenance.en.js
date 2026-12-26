@@ -288,7 +288,7 @@ export default {
       q: "According to the system the gaskets are gone. Yet there is a full box of 20 in the stores. The last delivery was counted correctly on arrival. After that there were two repairs. What is the likely cause?",
       options: ["Someone took gaskets without booking it","The stores are counted too often, which causes errors","Someone put gaskets back without booking it","The last delivery was larger than ordered"],
       answer: "Someone put gaskets back without booking it",
-      why: "The system only knows what someone books. A technician fetches a box, does not need it and puts it back without booking: the counter stays at zero. Taking without booking gives the opposite: then there is too little on the shelf. The delivery was counted, so that is right. Counting more often finds such differences.",
+      why: "The system only knows what someone books. A technician books a box out, does not need it and puts it back without booking: the counter stays at zero. Taking without booking gives the opposite: then there is too little on the shelf. The delivery was counted, so that is right. Counting more often finds such differences.",
     },
     {
       id: "b28",

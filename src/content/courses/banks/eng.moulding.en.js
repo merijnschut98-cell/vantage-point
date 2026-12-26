@@ -294,7 +294,7 @@ export default {
       level: 2,
       source: {"lesson":"eng.moulding.diagnose","quote":"Jetting is a snake-like line near the gate: plastic squirts from a small gate into open space and folds over itself."},
       q: "A product did not fill completely. So the setter injects almost twice as fast. Now it is full, but at the place where the plastic enters there is a winding line. The granules had been dried well. What happened?",
-      options: ["The plastic was too wet, and that gives streaks","The plastic shot inside like a jet","The plastic hardened too early at the entrance and broke","Two flows met there while cold"],
+      options: ["The plastic was too wet, and that gives streaks","The plastic shot inside like a jet","The plastic hardened too early at the entrance and broke","Two flows came together there"],
       answer: "The plastic shot inside like a jet",
       why: "With a fast start the plastic squirts through the small entrance like water from a hose, and folds over itself. This is called jetting. Start more slowly and then go faster. Also find out why the product did not fill at first: perhaps the air could not escape.",
     },

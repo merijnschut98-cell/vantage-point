@@ -61,7 +61,7 @@ export default {
       source: { lesson: "eng.cost.abc", quote: "Kies per pool een kostendrijver (cost driver), de gebeurtenis die het werk veroorzaakt: het aantal omstellingen, orders of inspecties." },
       kind: "match",
       q: "Vier producten brengen evenveel geld op, maar geven niet op dezelfde afdeling werk. Welk product geeft welke afdeling het meeste werk?",
-      pairs: [["De ontvangst van goederen","Zestig onderdelen, die los binnenkomen"],["De planning","Elke dag een kleine order"],["De balie voor retouren","Eén op de tien klanten is niet tevreden"],["De uitgifte van gereedschap","Bij elke stap een ander hulpstuk nodig"]],
+      pairs: [["De ontvangst van goederen","Eén order per maand, met zestig onderdelen van zestig leveranciers"],["De planning","Drie onderdelen, en elke dag een andere kleine order"],["De balie voor retouren","Eén order per maand, en een op de tien stuks komt kapot bij de klant"],["De uitgifte van gereedschap","Drie onderdelen, en bij elke stap een andere boor of mal"]],
       why: "Een product met veel kleine leveringen en orders geeft veel werk, ook als het goedkoop is. Tel per afdeling wat het werk veroorzaakt, zoals leveringen of orders: dat heet een kostendrijver. Dan zie je wat een product echt kost. Verdeel je de kosten naar omzet, dan betalen simpele producten voor de lastige.",
     },
     {
