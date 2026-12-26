@@ -228,7 +228,7 @@ Shape of every lesson, as in `world-earth-app:docs/superpowers/content/drafts/wo
 - **Pre:** Bij de Britse verkiezingen van 2024 kreeg de grootste partij 33,7 procent van de stemmen. Welk deel van de zetels kreeg ze? (about a third, about half, almost two thirds, more than three quarters; key: almost two thirds.)
 - **Parts (5):**
   - `share`: proportional: seats follow the share of votes. The Netherlands: one count for the whole country, votes divided by 150, leftover seats to the parties with the highest average per seat [N3]. One seat is one hundred-and-fiftieth of the votes, under 1 percent (own sum).
-  - `district`: one seat per district, the candidate with most votes takes it. United Kingdom 2024: the largest party took 412 of 650 seats with 33.7 percent of the votes; the third party took 72 seats with 12.2 percent [S2]. **No party names** (section 3, place 2). The name "first past the post" and the rule itself: **(check against a UK official page; parliament.uk refused)**.
+  - `district`: one seat per district, the candidate with most votes takes it. United Kingdom 2024: the largest party took 412 of 650 seats with 33.7 percent of the votes; the party that came third in seats took 72 with 12.2 percent of the votes [S2]. **No party names** (section 3, place 2). The name "first past the post" and the rule itself: **(check against a UK official page; parliament.uk refused)**.
   - `threshold`: a floor keeps small parties out. Germany: each voter has two votes; the second decides the share of seats; a party below 5 percent gets no share unless it wins three districts [S3].
   - `college`: the United States: 538 electors, 270 to win; a state has as many as it has members of Congress; in all states but Maine and Nebraska the winner in the state takes all its electors. So the winner of the electors need not have the most votes in the country [S1].
   - `price`: every system buys something and pays for it: closeness to the vote, a clear winner, a tie to a district, room for new parties. The lesson lays the trade side by side and does not rank (section 3, place 2).
@@ -347,4 +347,401 @@ Shape of every lesson, as in `world-earth-app:docs/superpowers/content/drafts/wo
 - **Painting idea:** three pairs of old spectacles on a folded newspaper by a window, each catching the light differently.
 - **Link:** `world.earth.lens` uses "bril" for geography; this lesson says once that location is a fourth lens taught there. `world.history.whoended` tests "a new Cold War" and points here for the lenses.
 
-Count: 91 micro lessons, 5 to 7 per lesson. Model cards: 20 planned (15 own, 5 known), one lesson without (`world.power.un`).
+Count: 91 micro lessons, 5 to 7 per lesson. Model cards: 21 planned, 15 our own and 6 known (Thorbecke's house, trias politica, Regimes of the World, Duverger's rule, the room for a deal, the security dilemma); one lesson without (`world.power.un`). A known card whose maker or year does not open is drawn as our own, without the name.
+
+## 3. Neutrality: the ten places where a writer slips
+
+The rules of the world design (4.2) hold: describe and attribute; two to four views, each in its strongest form and its holders' own terms, about equal in length, no "but" that lets the last one win; no key that is an opinion; the swap test (would it read the same with the parties or countries swapped?). The history design adds: views in the order of time where an order is needed, and a source that is a party is named as one. Below, for this module, where it goes wrong and what the wording rule is.
+
+| # | Place (lesson) | How a writer slips | Fact (may stand in the app's voice, with source and date) | View (always with who holds it) | Wording rule |
+|---|---|---|---|---|---|
+| 1 | Why cabinets fall (`cabinet`: `fall`, `why`) | "The cabinet fell because party X was irresponsible"; "cabinets fall more and more because politics has hardened" | The date, the route (own decision, inner conflict, conflict with a Chamber) and the stated occasion, as parlement.com sorts them [N12]; the length of formations [N11] | Why it happens more or less often: more and smaller parties make coalitions of four harder (a political scientist the writer opens, by name); voters move faster between elections (same rule); the parties that left each time say the others broke the agreement | Cabinets by year, never by prime minister or party. "Viel over" plus the subject, never "door". Each explanation opens with who gives it. No question asks who was to blame. If no named scholar opens, `why` gives only the record and says that explanations differ |
+| 2 | Is a proportional system better than districts; is a threshold good (`voting`: `price`; `polls`: `cost`) | "Fair" for proportional, "stable" or "decisive" for districts, "splintered" for many parties; using a named party as the winner or the victim | The mechanism and a closed result without party names [S2][S3]; the Dutch rule [N3] | Supporters of proportional rules: every vote counts the same and new ideas get in. Supporters of districts: voters can send a government away in one evening and know who their member is. The same two-sidedness for a threshold | The app uses "evenredig" and "district", and puts "eerlijk", "stabiel", "versplinterd" only inside a view. Both columns of the trade have the same number of lines. A question asks what a system does to a given table of votes, never which is best |
+| 3 | EU enlargement (`enlarge`: `join`, `widen`) | "Ukraine deserves membership"; "the EU is full"; treating candidate status as a promise with a date | The steps, the criteria, the list and where each stood in December 2026; that every member must agree [E11] | The EU institutions: an investment in peace and security and in prosperity [E11]. Critics inside member states: first reform how the EU decides, and mind the budget and farm funds (the writer opens one government or parliament text that says so). Candidate governments: reforms were done and waiting weakens support (one opened statement). Those who doubt on the rule of law in a candidate (the Commission's own yearly report is a source for what is still open) | "Uitbreiding", not "hereniging" and not "oprekken". No sentence on whether or when a named country joins. The EU page is a party's page: its reasons are quoted as "volgens de EU zelf". Three or four views, same length |
+| 4 | More or less Europe: the veto, "Brussel beslist", sovereignty (`enlarge`: `veto`, `power`, `weigh`; `brussels`; `rules`) | "Brussels dictates"; "unelected bureaucrats"; or the reverse, "one stubborn country blocks progress"; calling a veto "blackmail" | The voting rules [E6]; who proposes and who decides [E5]; that ministers of the member states and a directly chosen parliament adopt the laws | For more majority voting: 27 cannot act if one can stop all. Against: on war, tax and borders a country must not be outvoted, and the veto is what makes small countries heard. On sovereignty: pooled power is power regained on things no country manages alone, against: decisions move away from the voter | "De EU" or the body by name, never "Brussel" as an actor in the app's own voice (it may stand in a quoted headline, which the lesson then takes apart). A country that uses its veto "stemt tegen" or "houdt tegen". The Dutch net payment to the EU budget is not taught here (it is a number that ages and a debate of its own): leave it out |
+| 5 | Democracy indices and labels on countries (`backslide`: all parts; `regimes`: `autocracy`) | Giving V-Dem's class as a fact ("Hungary is not a democracy", "the US is no longer a liberal democracy"); or dismissing the index as activism; a list of "bad" countries | That the report says so, with its numbers and year [S4]; how it measures [S5]; the four definitions [S6] | The report's authors (and its own disclaimer that it is not the position of the whole V-Dem project [S4]). Little and Meng [S8]. The answers to them by other scholars in the same journal (the writer opens one; found by search only). Governments that reject their class | Every class of a country carries "volgens V-Dem" and the year, in the same sentence. No present government and no present leader is classed in a lasting lesson; the world totals and the method are. The word "regime" only inside the name "Regimes of the World", elsewhere "bestuur" or "land". "Dictatuur" only in the mouth of the colleague in the scene |
+| 6 | Polder and lobbying (`polder`: `polder`, `weight`, `lobby`) | "Achterkamertjes", "the lobby wrote the law"; or praising the polder as the Dutch secret of success | Who sits where [N13]; that the register exists and what it holds [N17][E13]; that an advice does not bind | For: those who must carry out a rule know what works, and agreement beforehand saves conflict later. Against: those not at the table (the self-employed, newcomers, future generations) pay for the compromise, and it is slow. On lobbying, for: decision makers need the knowledge; against: access follows money, and a pass register shows little | "Belangenbehartiging" beside "lobby", once, with the remark that both words are used. No named company or sector is shown as having bought an outcome. The scene's director is neither a villain nor a victim |
+| 7 | The veto in the Security Council, and "the UN does nothing" (`council`: `why`; `un`: `limits`) | "The veto paralyses the UN" as a fact; naming one permanent member as the abuser; or a present resolution as the example | The rule [O3]; the Assembly's meeting after each veto since 2022 [O5] | Why it was built in: the great powers of 1945 would not have joined without it, and a Council that acts against one of them risks a great war (the writer opens a UN or academic source for this account). Critics: five countries of 1945 hold a right over 193, and whole continents have no permanent seat. Each permanent member's own line is left out: that is present politics | The worked example uses invented votes. No count of vetoes per country (it reads as a ranking; and the list was not opened). The lesson says what the Council can do and what it could not do without the members' troops and money |
+| 8 | NATO: what Article 5 is worth, who pays, and its growth (`council`: `five`, `pay`; `un`: `nato`) | "Article 5 means automatic war"; "Europe has been freeloading"; "NATO expansion provoked..." or "NATO threatens nobody" in the app's voice | The text and that it was used once [O6]; the promise of 2025 and its two parts [O8]; the members and dates [O7] | Whether allies would really act: a matter of trust, which is exactly what deterrence turns on (lesson 15); nobody knows, and the lesson says so. On spending: the United States' governments of several colours asked Europe for more; some European parliaments weigh it against other spending. On growth: **not here**. The dispute about 1990 and enlargement is `world.history.nineties`, with four readers; this module links | NATO's page is a party's page: "volgens de NAVO zelf". "Toetreding" for a country that joins. No sentence on what Russia, the United States or any present leader intends. The percentage is a promise for 2035, not what is spent now |
+| 9 | Causes of present wars; sanctions; Israel and Palestine (`war`: all parts; `council`: `bind`) | Using Ukraine, Gaza or Taiwan "just as an example"; "sanctions don't work"; who started it | The mechanisms, with their authors [O10] to [O14]; closed cases only through the history lessons | Whether sanctions work: in `world.money.shocks`, with the study and its critic, and only there | No present war, by name or by a description anyone recognises. Two invented countries carry the mechanisms. Explaining is not excusing: say so once, in `puzzle`. No death tolls. Israel and Palestine: nowhere. "Wereld nu" items on a war may link to this lesson; the lesson never links to them |
+| 10 | The three lenses (`lenses`: all parts) | Presenting realism as "how the world really is" and the other two as idealism; using a lens to excuse a state ("they had no choice"); calling scholars "hawks" and "doves" | That these are schools with named founding texts [O13] and the two **(check)** | Each lens is itself a view. So is the claim that a lens predicts | Every lens is introduced with "wie zo kijkt, zegt". Same number of words per lens, same order in every part (realism, liberalism, constructivism: the order of the lesson title, not of merit). A lens explains a choice, it does not approve of it: one sentence, in `blind`. "Liberalisme" is flagged once as not the party word |
+
+Also everywhere:
+
+- **Loaded words** never in the app's own voice: populistisch, extreem, radicaal, gematigd, regime, dictator, elite, bureaucraten, Brussel (as an actor), and their English forms. They may stand in a quoted line of a person in a scene, when the lesson then takes that line apart.
+- **Monarchy or republic** (`regimes`: `head`): the lesson says what the King may and may not do [N5]. It does not weigh monarchy against republic and no question does.
+- **Parties:** no Dutch party by name in any lesson, question, example or card. Foreign parties neither: "the largest party", "the party that came third".
+- **Persons:** no living politician. Dead thinkers and scholars by name and year (Montesquieu, Fearon, Jervis).
+- **Playful touches** (Merijn, 23 December): welcome in lessons 1, 2, 5, 6, 10, 12, 13 and 16 (the beer-mat districts, the three circles, "which council is which"). None in `war`, none on a card about a decline of rights.
+- **Review weight:** lessons 3, 8, 11, 14, 15 and 16 are read by `opus` (elections, wars, and the first use of these rules on politics; world design 2.4 and rule 8). The reviewer runs the swap test on each row of this table in writing.
+
+## 4. What goes stale, and when to look
+
+Module `checkBy` in `index.js`: **`2027-03-31`** (the first date below that changes a sentence). Every volatile sentence carries "(stand <maand jaar>)" in the text.
+
+| Fact | Lesson | Changes when | checkBy | Where to look |
+|---|---|---|---|---|
+| Machinery Regulation "applies from 20 January 2027" | `rules` | On that day the tense changes; the text is written to stay true, check that it reads well after | 2027-02-01 | single-market-economy.ec.europa.eu (machinery) [E10] |
+| Provincial and water board elections 17 March 2027 | `law` | After the vote: "the next" becomes 2031 | 2027-03-31 | kiesraad.nl/verkiezingen/provinciale-staten |
+| Senate election 24 May 2027 | `law` | After the vote | 2027-06-15 | kiesraad.nl/verkiezingen/eerste-kamer |
+| 342 municipalities | `law` | Each 1 January (mergers) | 2027-01-15, then yearly | cbs.nl, "gemeentelijke indeling op 1 januari" |
+| 21 water boards, 12 provinces | `law` | Rarely | 2028-01-15 | kiesraad.nl/verkiezingen/waterschappen |
+| Next regular Tweede Kamer election 15 May 2030 | `hague` | If a cabinet falls | 2027-12-01, and at any fall | kiesraad.nl/verkiezingen/tweede-kamer |
+| Formation lengths (average 114 days, record 299, latest 118) | `cabinet` | After each formation | at any new formation; else 2028-01-15 | parlement.com, "Duur kabinetsformaties" [N11] |
+| The "four routes" examples end at 2021 | `cabinet` | A newer fall does not make it wrong; no change needed | none | |
+| SER: 36 members, 12/12/12 | `polder` | Rarely | 2028-01-15 | ser.nl, "Wie zitten er in de SER" |
+| Lobby register of the Tweede Kamer; any new Dutch lobby law | `polder` | A law is under discussion **(check)** | 2027-12-01 | tweedekamer.nl, "Lobbyisten" |
+| EU: 27 members, more than 451 million people | `union` | A country joins or leaves; yearly figure | 2027-12-01 | european-union.europa.eu, "Key facts and figures" |
+| Euro: 21 of 27 | `union` | 1 January of a year in which a country joins | 2027-01-15, then yearly | european-union.europa.eu, "Countries using the euro" |
+| Schengen: 29 (25 + 4), Cyprus not yet, Ireland out | `union` | A Council decision on Cyprus | 2027-12-01 | home-affairs.ec.europa.eu, "Schengen area" |
+| European Parliament: 720 members, 31 Dutch; next vote "probably June 2029" | `brussels` | When the date is set; at the vote | 2028-06-01 | kiesraad.nl/verkiezingen/europees-parlement |
+| NIS2 and the Dutch law's date | `rules` | Closed facts | none | |
+| Candidates: nine and one, and which talks are open | `enlarge` | Any European Council; the yearly enlargement package in the autumn | 2027-06-30 and 2027-12-01 | european-union.europa.eu, "EU enlargement"; enlargement.ec.europa.eu |
+| Voting rule 55 percent / 65 percent, 15 of 27 | `enlarge` | Only by treaty change, or when a member joins (15 of 27 changes) | with the candidates row | european-union.europa.eu, Council of the EU |
+| US electors: 538, 270; allocation "for 2024 and 2028" | `voting` | After the census of 2030 the split per state changes, not the total | 2031-01-15 | archives.gov/electoral-college |
+| German rule (5 percent, three districts) | `voting` | The law was changed in 2023 and partly struck in 2024; it may change again | 2027-12-01 | bundeswahlleiterin.de, "Sperrklausel" [S3] |
+| UK 2024 result | `voting` | Closed | none | |
+| V-Dem numbers for the end of 2025 | `backslide` | A new report every March; it also recalculates old years | **2027-04-01**, then yearly | v-dem.net, "Democracy Reports" |
+| Poll band of 25 November 2026 | `polls` | It is dated; keep the date or refresh | 2027-12-01 | peilingwijzer.tomlouwerse.nl |
+| Turnout 2023 and 2025 | `polls`, `hague` | Closed | none | |
+| UN: 193 members | `un` | A new member | 2028-01-15 | un.org/en/about-us |
+| NATO: 32 members | `un` | A new member | 2027-12-01 | nato.int, "NATO member countries" |
+| NATO spending promise: 5 percent by 2035, 3.5 + 1.5 | `council` | Each summit (yearly, usually June or July); a review is planned **(check the year on the page)** | 2027-08-01, then yearly | nato.int, "Defence investment and NATO's 5% commitment" [O8] |
+| Security Council: the five, the ten for two years | `council` | The five: only by Charter change. No elected member is named | none | |
+| The Assembly meets after each veto (since April 2022) | `council` | Rarely | 2028-01-15 | news.un.org; the resolution itself |
+
+The README of each topic repeats its rows of this table, as the world.earth READMEs do ("Gedateerde cijfers").
+
+## 5. Overlap: where this module stops and links
+
+Rule, as in the history design: **the concept lives in one module.** This module names what another teaches in one sentence and links. Before writing, each writer reads the linked lessons that exist and lists any sentence that would double.
+
+| Already taught | Where | This module stops at | Link from |
+|---|---|---|---|
+| What the euro is, what the ECB does with the rate | `world.money.money`, `world.money.ecb`, `world.money.tradeoffs` | "21 countries share the euro and one central bank sets its rate" | `union` (`euro`) |
+| The EU budget rules for government debt, why Italy pays more than Germany | `world.money.bonds` (part `rules`), `world.money.burden` | Not mentioned beyond a link; no deficit figures here | `enlarge` (`power`), only if a view needs it |
+| The customs union, one outer tariff, Rotterdam, re-export | `world.money.tariffs` | "one market and one outer border for goods" | `union` (`members`) |
+| Sanctions: whether they work (Hufbauer and colleagues, Pape), supply-chain shocks | `world.money.shocks` (part `sanctions`) | Sanctions as one of the tools between words and war, and as a power of the Security Council; no finding on their effect | `council` (`bind`), `war` (`tools`) |
+| Export controls on chips, the United States, China and the EU, weaponised interdependence | `world.money.geo`; why chips are hard: `world.how.chips` | Not taught; `lenses` may use "a state that limits exports of a key technology" as an invented case | `lenses` (`use`) |
+| Chokepoints, buffer zones, geography as a lens and its critics | `world.earth.chokepoints`, `world.earth.lens` | One line: location is a fourth lens, taught there | `lenses` (`blind`) |
+| Straight borders, the UN vote on the world map (September 2026) | `world.earth.projection` | Not used as the General Assembly example (it is taken) | `un` |
+| Migration figures, ageing, what a population number counts | `world.earth.migration`, `world.earth.demography` | Not taught; no asylum policy here either (why a cabinet fell is given as "over asylum policy", nothing more) | `cabinet` (`fall`) |
+| Reading a claim: relative and absolute risk, "who measured, how" | `world.how.claims`, `world.how.heatclaim` | `backslide` and `polls` apply the same habit to an index and a poll and say so in one line | `backslide` (`critics`), `polls` (`ask`) |
+| The order built after 1945 is **given** to this module; history ends at 1945 | history design, sections 4 and 7 | This module teaches the UN, NATO, the veto, Article 5 and why the EU began. It does not retell the wars | `un`, `council`, `union` |
+| The Cold War, Cuba 1962, Korea's armistice, proxy wars | `world.history.blocs`, `world.history.proxy` | Deterrence and the security dilemma as mechanisms on invented countries; the cases stay there | `war` (`deter`, `end`) |
+| NATO enlargement and "not one inch"; Srebrenica; the cabinet that resigned in 2002 | `world.history.nineties` | `cabinet` names 2002 only as "resigned by its own decision after a report" [N12]; no account of Srebrenica. `un` gives NATO's members and dates, no dispute | `cabinet` (`fall`), `un` (`nato`) |
+| Weimar: how one democracy ended; the comparison "this is Weimar" | `world.history.weimar`, `world.history.analogy` | The general pattern and the indices; one linking sentence, no retelling | `backslide` (`slow`) |
+| 1914: who caused the war | `world.history.debates` | Not used as the security-dilemma case | `war` (`dilemma`) |
+| "Who ended the Cold War" and "a new Cold War" | `world.history.whoended` | The three lenses in general; history tests the comparison and links here | `lenses` |
+| NIS2: who falls under it, duties, fines, the board's liability, supervision | `eng.cyber` (the lesson on the law; fines of 10 million euros or 2 percent are there) | Only: it is a directive, its deadline, the Dutch date, and what that explains | `rules` (`late`) |
+| The Machinery Regulation: CE marking, the maker's declaration, software and AI, what changes for a rebuilt machine | `eng.safety.modify`, `eng.lines.safety`, `eng.power` | Only: it is a regulation, its date, one text for all | `rules` (`same`) |
+| The Energy Act, the codes, the ACM as regulator, regulated tariffs, the queue and priority rules | `eng.gridbasics.law`, `eng.gridbasics.regulation`, `eng.gridbasics.roles`, `eng.gridbasics.congestion`, `eng.gridplanning.plan` | The general pattern "law gives the outline, a regulator fills in and supervises" in one sentence, with the grid as the linked example. No tariff rule, no code | `law` (`layers`), `rules` (`watch`), `polder` (`route`) |
+| The EU court ruling that deadlines belong to the regulator, not the lawmaker | `eng.gridops.request` | One line in `brussels` (`court`) as the example of what the Court does | `brussels` (`court`) |
+| How a client decides, stakeholders, the sponsor | `pm.consult`, `pm.outside`, `pm.lead` | `polder` is about public decisions; no stakeholder method here | none |
+
+Inside the module, who owns what:
+
+| Idea | Owner | The others |
+|---|---|---|
+| Trias politica | `regimes` (`trias`) | `hague` says "maakt wetten en controleert" in plain words and links forward |
+| Coalitions and long formations | `cabinet` | `polls` (`cost`) links back |
+| Votes to seats in the Netherlands | `hague` (`vote`) gives the idea; `voting` (`share`) gives the rule with leftover seats | no third telling in `polls` |
+| The road of a law | `law` (card) | `polder` (`route`) reuses the card by pointing to it |
+| Regulator and supervision | `rules` (`watch`) | `law` only names the layers |
+| The EU's rule-of-law procedure on Poland | `backslide` (`recover`) | `enlarge` does not use it |
+| Sanctions as a power of the Council | `council` (`bind`) | `war` (`tools`) one line |
+| Deterrence | `war` (`deter`) | `council` (`five`) says "what Article 5 is worth turns on trust" and links |
+
+## 6. The practice-test bank
+
+48 items: 12 per topic, 3 per level, as in `world.earth` and `world.money`. Ids `b1` to `b48` in topic order: `netherlands` b1 to b12, `eu` b13 to b24, `systems` b25 to b36, `order` b37 to b48. Written after all four topics have passed review, by one writer who did not write a topic. No lesson question in the bank; no `variant:` (a new question is preferred); short cards as in `briefs/short-banks.md` (question 20 to 35 words in whole sentences, whole card 55 to 75 words). Sums: D9 allows simple ones; here at most three in the bank, all one step (a majority of 150, 15 of 27, a seat share).
+
+| Level | netherlands | eu | systems | order |
+|---|---|---|---|---|
+| 1 | b1 mc, b2 mc, b3 all | b13 mc, b14 mc, b15 match | b25 mc, b26 mc, b27 mc | b37 mc, b38 all, b39 mc |
+| 2 | b4 mc, b5 order, b6 mc | b16 mc, b17 mc, b18 match | b28 mc, b29 mc, b30 mc | b40 mc, b41 mc, b42 mc |
+| 3 | b7 mc, b8 mc, b9 best | b19 mc, b20 mc, b21 best | b31 mc, b32 all, b33 best | b43 mc, b44 match, b45 best |
+| 4 | b10 mc, b11 best, b12 best | b22 mc, b23 all, b24 best | b34 mc, b35 best, b36 best | b46 mc, b47 best, b48 best |
+
+Kinds: 29 mc, 11 best, 4 all, 3 match, 1 order. The key stands about equally often on each of the four places (mc and best).
+
+What each cell aims at (the blueprint file repeats this in nl and en, with the traps):
+
+| Topic, level | Aim | Trap a half-informed colleague falls into |
+|---|---|---|
+| netherlands 1 | Tell Chamber, cabinet, coalition apart in a sentence from the news | "De regering stemde"; the largest party governs; the King decides |
+| netherlands 2 | Place a file at its step and its layer | "Aangenomen" means in force; the Senate can amend; the province chooses the Senate "for the province" |
+| netherlands 3 | Say what a fall or an agreement does to a file at a given stage | Everything stops when a cabinet falls; the agreement is law |
+| netherlands 4 | Choose the route and the adviser for a sector's case at a given moment | An advice binds; lobbying starts in the Chamber; the CPB decides |
+| eu 1 | Sort a statement into EU, euro or Schengen | Norway and Switzerland are members; every member has the euro |
+| eu 2 | Name the body behind a headline; proposal against law | The Commission decides alone; the European Council makes laws; "the Council of Europe" |
+| eu 3 | Explain a difference between two plants from the kind of rule | A directive binds a company directly from its deadline; a regulation needs a Dutch law first |
+| eu 4 | Apply the voting rule; match a view to its holder | A majority of countries is enough; one country can stop any law; candidate means member soon |
+| systems 1 | Head of state against head of government; the test for an autocracy | Elections make a democracy; a monarchy is not a democracy |
+| systems 2 | Read seats from a small table under two systems | Most votes always wins; a threshold is the same as a district |
+| systems 3 | Say what an index number does and does not tell | Counting countries and counting people give the same picture; an expert score is a measurement like a thermometer |
+| systems 4 | Judge a poll shift and a result; tie system to landscape | A one-seat move is news; the largest party "won the election" means it governs |
+| order 1 | Which organisation can do what | The UN has an army; NATO is part of the UN or of the EU |
+| order 2 | Decide whether a vote passes; say what Article 5 obliges | Nine votes are always enough; Article 5 is automatic war |
+| order 3 | Name the mechanism in a described step between two invented countries | Wars start because leaders are mad; arming for defence cannot be read as a threat |
+| order 4 | Name the lens behind a sentence and the question another lens asks | One lens is "realistic" and so true; a lens tells what will happen |
+
+**Traps for this subject, for the bank writer and for the lesson writers:**
+
+1. **Options that only list names.** "Welk orgaan ...?" with four names tests a list, and the reader learns nothing from a wrong pick. Give each option its act: "De Commissie, want alleen zij mag een wet voorstellen". Then the name is learned by reasoning (the "name does the work" fault of `briefs/clear-questions.md`).
+2. **A view as the key.** "Wat is het grootste nadeel van het districtenstelsel?" has no key. Turn it: "Welk bezwaar noemen voorstanders van een evenredig stelsel?" The key is then what a named group holds. A `best` question asks for the best question to ask, the best first desk, the fairest summary; never for the best policy or system.
+3. **The fair-sounding option wins.** If three options take a side and one is balanced, the balanced one is the key without any knowledge. Make all four equally measured, and let facts in the scene decide.
+4. **The number gives it away.** Four options, one with an exact figure. Give all four a figure, or none.
+5. **Trivia.** A year, a count of seats or a place as the key, with no why. Allowed only as a guess-first `pre` whose feedback explains something; at most two in the bank, at level 1.
+6. **The stem that expires.** "Hoeveel landen zijn kandidaat?" is wrong after the next summit. Ask the mechanism ("wat moet er gebeuren voordat ..."), and keep volatile numbers in the scene with their date, never in the key.
+7. **A recognisable present case under an invented name.** "Een groot land valt zijn buurland binnen" is the war in the news. Invented countries get a situation that fits no present one: two small states, a river, a dam.
+8. **Mirror options.** "De Tweede Kamer mag wijzigen, de Eerste niet" against "De Eerste Kamer mag wijzigen, de Tweede niet": two options that differ by a swap make the rest filler.
+9. **Loaded words in a wrong option** ("omdat Brussel alles bepaalt"). A wrong option is a mistake a decent colleague makes, in neutral words.
+10. **The guessing test.** Before the last review: `node scripts/guess-sheet.mjs make` on the lesson questions and on the bank, a fresh `haiku` reader fills the sheets, and what it picks surely and rightly goes back to the writer. Aim: at most one in four sure and right (`question-standard.md`, 3a).
+
+## 7. Order of work, the four briefs, and the review
+
+### 7.1 Order
+
+| Step | What | Who (model) | Depends on |
+|---|---|---|---|
+| 0 | Merijn answers section 8 | Merijn | |
+| 1 | **Source run**: open every **(check)** of section 2 and every "the writer opens" of section 3; report per source: opens or not, the sentence that carries the fact, the date on the page. Read-only, writes no file | `haiku`, one run per topic, four at once | step 0 for choices 1 to 3 |
+| 2 | Wave 1: writers `netherlands` and `eu`, each in its own worktree | `sonnet` x 2 | step 1 |
+| 3 | Review wave 1; then a cold reading of the questions | `opus` for `netherlands` (first topic of the module, elections) and for lesson 8; `sonnet` for the rest of `eu`; cold reader `haiku` (reads only, with the key hidden) | step 2 |
+| 4 | Wave 2: writers `systems` and `order`. They get the review of wave 1 as an extra page | `sonnet` x 2 | step 3 |
+| 5 | Review wave 2; cold reading | `opus` for lessons 11, 14, 15, 16; `sonnet` for 9, 10, 12, 13; cold reader `haiku` | step 4 |
+| 6 | Guessing test on all lesson questions; one repair round | `haiku` reader, the topic's writer repairs | step 5 |
+| 7 | Bank: 48 items and the blueprint; review; cold reading; guessing test | `sonnet` writer who wrote no topic, `sonnet` review, `haiku` reader | step 6 |
+| 8 | Wiring into `src/` (index, openers, SHELL, pins, model cards, banklist), paintings asked from Merijn | integrator, `sonnet` | step 7 |
+| 9 | Final review of the branch | `opus` | step 8 |
+
+Two waves and not four writers at once: the second pair learns from the first review of these neutrality rules, and at most six agents may run at once anyway. A point that comes back a third time goes one model tier up (`CLAUDE.md`).
+
+What a writer delivers, as on `world-earth-app` (`docs/superpowers/content/drafts/world.earth/`): in `docs/superpowers/content/drafts/world.power/` the files `<topic>.nl.js`, `<topic>.en.js`, `<topic>.openers.js` (levels 2 to 4) and `README-<topic>.md` with: the lessons table; the dated figures with `checkBy`; the neutrality decisions taken; a table "claim, lesson, source, date opened"; own reasoning marked as such; terms per level; the model cards wanted (not drawn); one painting prompt per lesson in the form of `briefs/world-paintings.md`; the checks run. Nothing in `src/`.
+
+### 7.2 The briefs (paste as they are; add the source-run report under each)
+
+**Brief A, topic `netherlands`**
+
+1. Write the four lessons of topic `netherlands` of `world.power` in Dutch and English: `world.power.hague`, `world.power.law`, `world.power.cabinet`, `world.power.polder`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them (part ids fixed).
+2. Read first: `CLAUDE.md`, `docs/superpowers/content/writing-checklist.md`, `docs/superpowers/content/question-standard.md` (3a twice), that brief (sections 0, 2, 3, 4, 5), and as the model of a finished topic `git show world-earth-app:docs/superpowers/content/drafts/world.earth/map.nl.js` and its `README-map.md`.
+3. Own worktree; write only in `docs/superpowers/content/drafts/world.power/`: `netherlands.nl.js`, `netherlands.en.js`, `netherlands.openers.js`, `README-netherlands.md`. No `src/`, no push, no subagents.
+4. Every fact from a page you open in this session, with address and date in the README. A **(check)** that does not open: claim less or leave it out, and say so. Nothing from memory.
+5. No living politician, no party, no seat count of a party, no poll. Cabinets and formations by year. Israel and Palestine nowhere.
+6. Rows 1 and 6 of the neutrality table are yours: follow the wording rule to the letter, and write the swap test for each in the README.
+7. Per lesson: 1 `pre`, 6 `recall`, 3 `practice`; tap answers, at most one `gap`; at Gevorderd and Expert at least two `best` with a truly defensible runner-up and feedback that says when the runner-up would be right. Every part has a `why` and a `simpler`.
+8. Every question stands on its own card (who, where, what is the problem, one thing asked), at most 45 words; options say what someone does or what happens, never only a name; keys spread over places 1 to 4; a card at most 90 words.
+9. Do not teach what section 5 gives to another module (the grid law and the ACM, NIS2, the 2002 report): one sentence and the lesson id.
+10. Before you report: a scratch script as in `README-map.md` ("Controles") for `validateModule`, `checkOpeners`, `lintModule` nl and en, card lengths and key lengths; then report the lessons table, what you left out and why, and your doubts for the reviewer.
+
+**Brief B, topic `eu`**
+
+1. Write the four lessons of topic `eu` of `world.power` in Dutch and English: `world.power.union`, `world.power.brussels`, `world.power.rules`, `world.power.enlarge`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them.
+2. Read first: the same files as in brief A, line 2; and `src/content/courses/eng/safety.nl.js` (lesson `eng.safety.modify`), the NIS2 lesson in `eng/cyber.nl.js`, `eng.gridops.request`, and on `world-earth-app` the lessons `world.money.ecb`, `world.money.tariffs` and `world.money.bonds`, to see what is already taught.
+3. Own worktree; write only `eu.nl.js`, `eu.en.js`, `eu.openers.js`, `README-eu.md` in `docs/superpowers/content/drafts/world.power/`. No `src/`, no push, no subagents.
+4. Every fact from a page you open in this session (europa.eu, commission and council pages, rijksoverheid.nl), with address and date. consilium.europa.eu and eur-lex.europa.eu refused on 26 December: try them, and where they still refuse use european-union.europa.eu or leave the fact out.
+5. Every count of members, euro countries, Schengen countries and candidates carries "(stand <maand jaar>)" and a row in your README table of dated figures.
+6. Rows 3 and 4 of the neutrality table are yours. "De EU" or the body by name, never "Brussel" as an actor in our own voice. The EU's own pages are a party's pages. No sentence on whether or when a named country joins.
+7. `world.power.rules` explains two kinds of rule and nothing of what NIS2 or the Machinery Regulation ask of a company: link to the Engineering lessons by id.
+8. Questions as in brief A, lines 7 and 8. In `enlarge` a one-step count may be asked only when the numbers are on the card.
+9. No living politician, no party, no present dispute between named governments; the scene's uncle and cousin may speak loaded words, the lesson then takes them apart.
+10. Before you report: the checks of brief A, line 10; then the lessons table, what you left out and why, and your doubts.
+
+**Brief C, topic `systems`**
+
+1. Write the four lessons of topic `systems` of `world.power` in Dutch and English: `world.power.regimes`, `world.power.voting`, `world.power.backslide`, `world.power.polls`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them.
+2. Read first: the same files as in brief A, line 2; the review of wave 1 pasted below; the drafts of `netherlands` (so that votes-to-seats and coalitions are not told twice); and the history design, rows "wars Werkkennis" and "How democracies weaken" (`docs/superpowers/specs/2026-12-23-world-history-design.md`, sections 4 and 7).
+3. Own worktree; write only `systems.nl.js`, `systems.en.js`, `systems.openers.js`, `README-systems.md` in `docs/superpowers/content/drafts/world.power/`. No `src/`, no push, no subagents.
+4. Every fact from a page you open in this session. For V-Dem open the report itself (v-dem.net, Democracy Report 2026) and read the numbers there; for the critics open the article of Little and Meng itself.
+5. Rows 2 and 5 of the neutrality table are yours. Every class of a country carries "volgens V-Dem" and the year in the same sentence. No present government and no present leader is classed; the report's chapter on the United States is not used. No list of "bad" countries.
+6. Election results only as closed results without party names ("de grootste partij"). No Dutch party, no seat count of a party, no present poll standing; the poll band is "the largest party", with its date.
+7. In `voting` and `polls` the two sides of each trade get the same number of lines; the words "eerlijk", "stabiel" and "versplinterd" stand only inside a view with its holder.
+8. Questions as in brief A, lines 7 and 8. A `best` asks for the fairest summary, the best next question or what a number does and does not say; never which system or country is better.
+9. Duverger, the UK rule, the French and British builds and the margin sentence are **(check)**: if the source does not open, teach the mechanism without the name, or leave it out.
+10. Before you report: the checks of brief A, line 10; the swap test in writing for lessons 10, 11 and 12; then the lessons table, what you left out and why, and your doubts.
+
+**Brief D, topic `order`**
+
+1. Write the four lessons of topic `order` of `world.power` in Dutch and English: `world.power.un`, `world.power.council`, `world.power.war`, `world.power.lenses`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them.
+2. Read first: the same files as in brief A, line 2; the review of wave 1 pasted below; on `world-earth-app` the lessons `world.money.shocks`, `world.money.geo` and `world.earth.lens`; and the history design, section 4 and the lessons of topic `coldwar`.
+3. Own worktree; write only `order.nl.js`, `order.en.js`, `order.openers.js`, `README-order.md` in `docs/superpowers/content/drafts/world.power/`. No `src/`, no push, no subagents.
+4. Every fact from a page you open in this session: the UN Charter on un.org for the Council, nato.int for Article 5 and the spending promise (a party's page: "volgens de NAVO zelf"), the articles themselves for Fearon, Jervis, Wendt and Kreutz.
+5. No present war: not by name, not as a description anyone recognises, not as "you see this today". Israel and Palestine nowhere. No living leader. No death tolls.
+6. `world.power.war` runs on two invented countries that you name once and keep; their situation fits no war in the news. Real cases only as a link to a history lesson by id.
+7. Rows 7, 8, 9 and 10 of the neutrality table are yours. Each lens gets the same number of words and opens with "wie zo kijkt, zegt". Explaining is not excusing: say it once.
+8. Do not teach whether sanctions work (`world.money.shocks`), NATO's growth and 1990 (`world.history.nineties`) or geography as a lens (`world.earth.lens`): one sentence and the lesson id.
+9. Questions as in brief A, lines 7 and 8. The worked vote in `council` uses invented votes. No playful touch in `war`.
+10. Before you report: the checks of brief A, line 10; the swap test in writing for lessons 14, 15 and 16; then the lessons table, what you left out and why, and your doubts.
+
+### 7.3 Questions for the reviewer (a fresh agent, never the writer)
+
+The review goes to `docs/superpowers/content/reviews/world.power-<topic>-review.md`. The reviewer corrects the drafts itself and says what it changed.
+
+**Facts**
+
+1. Open every source in the README again. Does every number, date and name in nl and in en match it? Is any sentence left that rests on no listed source?
+2. Is every count that can change marked "(stand ...)" and listed with a `checkBy`?
+3. Is there a fact that is true today and will be wrong after a date in section 4, written so that it breaks?
+
+**Neutrality**
+
+4. For each row of section 3 that belongs to the topic: is the wording rule followed in every card, option, hint and feedback? Quote what is not.
+5. Run the swap test in writing on each contested part: swap the parties, countries or systems. Does it read the same?
+6. Read each contested card as each named side would. Would that side say: this is my view, in my words, at my strength? Are the views about equal in length, and does none get the last word?
+7. Is there a living politician, a party, a seat count of a party, a poll standing, a present war or Israel and Palestine anywhere, also in an example, an option or a painting prompt?
+8. Does any key state a view? Does any `best` ask for the best policy, system or country?
+9. Is there a loaded word of the list in the app's own voice?
+
+**Levels and overlap**
+
+10. Does each level teach what section 1 says it adds, and nothing that a lower level already taught?
+11. Read the lesson files next to the linked lessons of section 5. Which sentences double? Is each link one sentence with a lesson id that exists?
+
+**Questions**
+
+12. Per question: can someone who has not read the lesson understand it in one reading (the four checks of `briefs/clear-questions.md`: link, picture, term, why)?
+13. Print the options without the question. Can you point at the key? Which options only list a name? Which wrong option could you defend to an expert?
+14. Is the key correct against the lesson and a source, not clearly the longest or shortest, and are keys spread over the places?
+15. Cover the options and read question and hint: can you name the answer?
+16. Does each `best` have a runner-up that is truly defensible, and does the feedback say in plain words why the best one wins and when the runner-up would be right?
+17. Does the feedback teach the point on its own, also for someone who sees only this card?
+
+**Cards and pictures**
+
+18. Is every card within 90 words (120 for an example), with one idea per paragraph and the why before the number?
+19. For each model card wanted: is the maker and year confirmed by an opened source, or is it our own? Does the example on the back differ from the cases in that part's questions? Would the drawing take a side (two columns of unequal size, an arrow of "progress")?
+20. Does any painting prompt show a flag, a recognisable building of one party or country in a contested role, a person, or text?
+
+## 8. Open choices for Merijn
+
+Antwoord per letter. De aanbevolen optie staat eerst. Alleen keuzes die veranderen wat er geschreven wordt.
+
+1. **Nederlandse kabinetten als voorbeeld (les 3, "Formeren, regeren, vallen")**
+   a. Met jaartal en onderwerp, zonder namen van premiers of partijen: "het kabinet dat in 2021 aftrad na het rapport over de toeslagen" (aanbevolen: veroudert niet, en een oud-premier kan nu een ander ambt hebben)
+   b. Met de officiële kabinetsnaam ("Rutte III"), zoals de bronnen doen; partijen niet
+   c. Geen echte kabinetten, alleen de vier soorten einde met een verzonnen voorbeeld
+
+2. **Cijfers van democratie-indexen (les 11)**
+   a. De wereldcijfers van V-Dem met jaar, de methode en de critici; wat het rapport over een land van nu en een zittende leider zegt (zoals de VS in het rapport van 2026) alleen in "Wereld nu", met standpunten (aanbevolen)
+   b. Ook de indeling van enkele landen noemen, steeds met "volgens V-Dem" en het weerwoord van dat land
+   c. Alleen de methode en de kritiek, zonder cijfers van nu (veroudert niet, maar hij herkent de krantenkop dan niet)
+
+3. **Voorbeelden in de les over oorlog (les 15)**
+   a. Twee verzonnen landen voor de mechanismen, en echte, afgesloten gevallen alleen via een link naar de geschiedenislessen; lopende oorlogen in "Wereld nu", dat naar deze les verwijst (aanbevolen)
+   b. Daarnaast één afgesloten oorlog van na 1945 in de les zelf uitwerken (bijvoorbeeld de Falklandoorlog van 1982), met een extra bron- en reviewronde
+   c. De oorlog in Oekraïne als doorlopend voorbeeld, met meerdere standpunten (het dichtst bij het gesprek aan tafel, het grootste risico, en het veroudert)
+
+4. **Het voorbeeld in "Polder, adviseurs en lobby" (les 4)**
+   a. Een verzonnen maakbedrijf in de les, en de energie- en netsector alleen als link naar de Engineering-lessen over de Energiewet en de ACM (aanbevolen: geen klant herkent zich, niets dubbel)
+   b. De netsector als doorlopend voorbeeld, met de echte organisaties bij naam (herkenbaar voor je werk; vraagt extra bronnen en ligt dicht bij klanten)
+   c. Allebei: het maakbedrijf in de les, de netsector in het uitgewerkte voorbeeld
+
+## 9. Sources
+
+All opened on 26 December 2026. "Opened" means the page was fetched and the sentence read. A source that is a party to a debate is marked.
+
+**Netherlands**
+
+| Key | What it carries | Address |
+|---|---|---|
+| N1 | Parliamentary democracy; vote every four years, nationals of 18 and over; two chambers; the House's two duties | https://www.houseofrepresentatives.nl/how-parliament-works/democracy-netherlands |
+| N2 | 150 members; the cabinet is not elected; parties negotiate a coalition; last election 29 October 2025, next regular one 15 May 2030 | https://www.kiesraad.nl/verkiezingen/tweede-kamer |
+| N3 | Kiesdeler (valid votes divided by 150), full seats, leftover seats by "grootste gemiddelden" | https://www.kiesraad.nl/verkiezingen/tweede-kamer/uitslagen/zetelverdeling-over-partijen |
+| N4 | Result of 22 November 2023: turnout 77.7 percent, 13,473,750 entitled, 10,475,203 voted, 26 parties, 15 seated (news of 1 December 2023) | https://www.kiesraad.nl/actueel/nieuws/2023/12/01/kiesraad-stelt-uitslag-tweede-kamerverkiezing-22-november-2023-vast |
+| N5 | King and ministers are the government; the cabinet is ministers and state secretaries; constitutional monarchy; the King inviolable, the ministers responsible | https://www.rijksoverheid.nl/regering/over-de-regering |
+| N6 | The steps of a law, from ministry to Staatsblad; the Raad van State advises on all bills | https://www.rijksoverheid.nl/onderwerpen/wetgeving/hoe-komt-een-wet-tot-stand |
+| N7 | Amendments in the House; the Senate only yes or no; signed by the head of state and the minister | https://www.houseofrepresentatives.nl/how-parliament-works/how-bill-becomes-law |
+| N8 | Senate: 75 members, chosen by twelve provincial councils and the electoral colleges, every four years within three months of the provincial elections; no right of amendment | https://www.eerstekamer.nl/begrip/english_2 and https://www.eerstekamer.nl/begrip/eerste_kamerverkiezingen |
+| N9 | Election dates (17 March 2027, 24 May 2027, March 2030, probably June 2029); 21 water boards and their task; 342 municipalities, 774 thirty years ago, councils of 9 to 45; European Parliament 720, 31 Dutch | https://www.kiesraad.nl/verkiezingen/provinciale-staten , /waterschappen , /eerste-kamer , /gemeenteraden , /europees-parlement ; 342 on 1 January 2026: https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2026 |
+| N10 | The phases of a formation; the Chamber appoints the informateur, formerly the monarch; the agreement | https://www.rijksoverheid.nl/regering/over-de-regering/kabinetsformatie |
+| N11 | Length of formations: average 114 days since 1946, fastest 31 (1948), 299 from the election of 2021, 54 in 2012, 223 from 2023, 118 from 2025. A second page says 94 days on average | https://www.parlement.com/id/vhnnmt7mnnzb/duur_kabinetsformaties_sinds_1946 and https://parlement.com/wetenswaardigheden-kabinetsformaties |
+| N12 | Cabinet crises sorted by route, with years (2002, 2021; 1965, 1977, 2012; 1999); no single-party cabinet since 1945 | https://www.parlement.com/id/vh8lnhrouwxl/kabinetscrises and the second address of N11 |
+| N13 | SER: what it is; 36 members, 12/12/12; crown members named by the King on the cabinet's proposal | https://www.ser.nl/nl/ser/over-ser/wat-is-de-ser and https://www.ser.nl/nl/ser/over-ser/wie-zitten-er-in-de-ser |
+| N14 | CPB: independent institute; part of a ministry in organisation, independent in content | https://www.cpb.nl/over-het-cpb |
+| N15 | Raad van State: two divisions; history back to 1531 | https://www.raadvanstate.nl/overrvs/ and https://www.raadvanstate.nl/overrvs/geschiedenis/ |
+| N16 | Internet consultation: citizens and companies react to bills before they are final | https://www.internetconsultatie.nl/ |
+| N17 | Public register of lobbyists with a permanent pass since 1 July 2012; three groups; one pass per organisation | https://www.tweedekamer.nl/contact_en_bezoek/lobbyisten |
+| N18 | Trias politica: Montesquieu, 1748; in the Netherlands spreading rather than full separation | https://www.parlement.com/trias-politica-machtenscheiding-en-machtenspreiding |
+
+**European Union** (the EU's pages are the pages of a party where enlargement and its own powers are debated)
+
+| Key | What it carries | Address |
+|---|---|---|
+| E1 | Founded 1951 by six; 27 members; 9 candidates and 1 potential candidate; more than 451 million people | https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en |
+| E2 | Euro: 21 of 27, the list, Denmark's opt-out, the conditions of 1992 | https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en |
+| E3 | Schengen: 29 countries (25 + 4), Bulgaria and Romania since 1 January 2025, Cyprus, Ireland (page of 27 May 2025) | https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en |
+| E4 | 1951 Coal and Steel Community, 1957 Treaty of Rome | https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en |
+| E5 | The four main institutions; the European Council adopts no laws; the Commission proposes, Parliament and Council adopt, the Commission sees to application; the Court | https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/types-institutions-and-bodies_en |
+| E6 | Commission: one per country, sole right to propose. Parliament: 720, direct, every five years, 6 to 9 June 2024, first in 1979. Council: ministers, six-month chair, 55 percent (15 of 27) and 65 percent, blocking by 4 with 35 percent, unanimity for foreign policy and taxation | the pages "european-commission_en", "european-parliament_en" and "council-european-union_en" under https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/ |
+| E7 | Regulation against directive, with the roaming and single-use plastics examples | https://european-union.europa.eu/institutions-law-budget/law/types-legislation_en |
+| E8 | NIS2: in force January 2023, to be transposed by 17 October 2024 (page updated 23 November 2026) | https://digital-strategy.ec.europa.eu/en/policies/nis2-directive |
+| E9 | Cyberbeveiligingswet and Wwke apply from 15 August 2026 | https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht |
+| E10 | Machinery Regulation (EU) 2023/1230, adopted 14 June 2023, replaces the directive from 20 January 2027 | https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en |
+| E11 | Enlargement: criteria, steps, all members must agree, the candidates and when talks opened, earlier rounds, the EU's reasons | https://european-union.europa.eu/principles-countries-history/eu-enlargement_en and https://enlargement.ec.europa.eu/enlargement-policy/steps-towards-joining_en |
+| E12 | The Commission intends to close the Article 7(1) procedure on Poland, begun with its proposal of 2017 (press release IP/24/2461; its date to be read by the writer) | https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2461 |
+| E13 | The EU Transparency Register and its code of conduct | https://transparency-register.europa.eu/index_en |
+
+**Systems**
+
+| Key | What it carries | Address |
+|---|---|---|
+| S1 | Electoral college: 538, 270, electors per state, all states but Maine and Nebraska winner-take-all, the electoral vote can differ from the popular vote | https://www.archives.gov/electoral-college/about , /allocation , /faq |
+| S2 | UK 2024, all 650 seats declared: largest party 412 seats with 33.7 percent, second 121 with 23.7, third in seats 72 with 12.2 | https://www.bbc.com/news/election/2024/uk/results (a news outlet; parliament.uk and the Electoral Commission refused) |
+| S3 | Germany: two votes, the second decides the share; the 5 percent clause and the three-district rule after the court's judgment of 30 July 2024 | https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/informationen-waehler/wahlsystem.html and https://www.bundeswahlleiterin.de/en/service/glossar/s/sperrklausel.html |
+| S4 | V-Dem Democracy Report 2026 ("Unraveling the Democratic Era?"): 92 autocracies, 87 democracies at the end of 2025; 74 percent of people in autocracies, 7 percent in liberal democracies, 28 percent in closed autocracies; 44 autocratising, 18 democratising, 10 U-turns, 70 percent; four of the five most populous countries classed as autocracies; 13 grey-zone countries; over 4,200 experts, over 600 attributes; yearly recalculation; the disclaimer | https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf (from https://www.v-dem.net/publications/democracy-reports/) |
+| S5 | Why V-Dem uses experts and a model to combine them | https://www.v-dem.net/about/v-dem-project/methodology/ |
+| S6 | Regimes of the World: the four types and their dividing questions; the three authors | https://ourworldindata.org/regimes-of-the-world-data |
+| S7 | Freedom House: yearly report on political rights and civil liberties, how it scores | https://freedomhouse.org/reports/freedom-world/freedom-world-research-methodology |
+| S8 | Little and Meng, "Measuring Democratic Backsliding", PS: Political Science & Politics (2024): objective indicators, little evidence of global decline, the two possible reasons for the gap | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9EE2044CDA598BD815349912E61189D8/S104909652300063Xa.pdf/measuring-democratic-backsliding.pdf |
+| S9 | Bermeo, "On Democratic Backsliding", Journal of Democracy, January 2016: fewer coups, more executive aggrandizement | https://www.journalofdemocracy.org/articles/on-democratic-backsliding/ |
+| S10 | Peilingwijzer of 25 November 2026: two bureaus combined, lower and upper bound per party; the band of the largest party | https://peilingwijzer.tomlouwerse.nl/ |
+
+**Order** (nato.int is the page of a party)
+
+| Key | What it carries | Address |
+|---|---|---|
+| O1 | UN: founded 1945, from 51 to 193 members | https://www.un.org/en/about-us |
+| O2 | The six main bodies; the Trusteeship Council suspended in 1994 | https://www.un.org/en/about-us/main-bodies |
+| O3 | Charter: purposes (Article 1); Council of fifteen, five permanent, ten for two years (Article 23); nine votes and the concurring votes of the permanent members (Article 27); measures without and with force (Articles 41 and 42) | https://www.un.org/en/about-us/un-charter/chapter-1 , /chapter-5 , /chapter-7 |
+| O4 | The International Court of Justice sits in The Hague, the only one of the six not in New York | https://www.icj-cij.org/court |
+| O5 | The General Assembly meets whenever a veto is cast (26 April 2022) | https://news.un.org/en/story/2022/04/1116982 |
+| O6 | Article 5: what it says, aid "may or may not involve the use of armed force", invoked once after 11 September 2001 (page of 12 November 2025) | https://www.nato.int/cps/en/natohq/topics_110496.htm |
+| O7 | NATO: 32 members, Sweden on 7 March 2024, created by 12 countries on 4 April 1949 | https://www.nato.int/cps/en/natohq/topics_52044.htm and https://www.nato.int/cps/en/natohq/topics_67656.htm |
+| O8 | The Hague 2025: 5 percent of GDP by 2035, at least 3.5 percent core, up to 1.5 percent related (updated 29 June 2026) | https://www.nato.int/cps/en/natohq/topics_49198.htm |
+| O9 | All NATO decisions are made by consensus | https://www.nato.int/cps/en/natohq/topics_49178.htm |
+| O10 | Fearon, "Rationalist Explanations for War", International Organization 49(3), 1995: the puzzle and the two mechanisms (abstract) | https://www.cambridge.org/core/journals/international-organization/article/rationalist-explanations-for-war/E3B716A4034C11ECF8CE8732BC2F80DD |
+| O11 | Jervis, "Cooperation under the Security Dilemma", World Politics 30(2), 1978 (title, author and journal only; the abstract did not show) | https://www.cambridge.org/core/journals/world-politics/article/cooperation-under-the-security-dilemma/C8907431CCEFEFE762BFCA32F091C526 |
+| O12 | Schelling, *Arms and Influence*, first published 1966: military power as bargaining power (publisher's page) | https://yalebooks.yale.edu/book/9780300246742/arms-and-influence/ |
+| O13 | Wendt, "Anarchy is what states make of it", International Organization 46(2), 1992 | https://www.cambridge.org/core/journals/international-organization/article/anarchy-is-what-states-make-of-it-the-social-construction-of-power-politics/B03BC7C9AAC5211B6DC319C077C1A854 |
+| O14 | Kreutz, "How and when armed conflicts end", Journal of Peace Research 47(2), 2010: conflicts 1946 to 2005 end more often with fighting that ceases than with victory or agreement; victories more common in short conflicts (abstract; the journal's own page refused) | https://ideas.repec.org/a/sae/joupea/v47y2010i2p243-250.html |
+
+**Not opened, or refused: the list for the source run**
+
+| What | Lesson | Tried |
+|---|---|---|
+| The EU Council's own pages on qualified majority and unanimity (the full list of unanimity subjects) | `enlarge` | consilium.europa.eu: 403 |
+| Primacy of EU law, subsidiarity | `enlarge` | eur-lex.europa.eu: empty answer |
+| The Commission's infringement procedure | `rules` | commission.europa.eu: 429 |
+| The single market in the EU's own words; the United Kingdom leaving in 2020; the Council of Europe as a separate body | `union`, `brussels` | not tried |
+| "Nationale kop"; the German date of the NIS2 law | `rules` | not tried |
+| SER founded 1950; Stichting van de Arbeid 1945; Akkoord van Wassenaar 1982; CPB founded 1945, election programmes since 1986 | `polder` | ser.nl history pages, stvda.nl, cpb.nl: 404 on the addresses tried |
+| "Huis van Thorbecke": the name and its origin | `law` | parlement.com: 404 on the address tried |
+| Demissionair: what goes on and what waits; motion of no confidence | `cabinet` | not tried |
+| A named political scientist per explanation of why cabinets fall | `cabinet` | not tried |
+| Turnout 2025 on kiesraad.nl (78.4 percent stands on parlement.com) | `polls` | the address tried gave 404 |
+| First past the post, 650 districts, on a UK official page | `voting` | parliament.uk, Electoral Commission: 403 |
+| France (a president and a prime minister), the United Kingdom and Germany: who is head of state and who governs | `regimes` | elysee.fr: 404 |
+| The years in which the American winner had fewer votes nationally | `voting` | not on the pages opened |
+| Duverger: name, year, wording | `polls` | Britannica, Oxford Reference: 403 |
+| The year of the "Regimes of the World" article | `backslide` | not on the page opened |
+| The replies to Little and Meng in the same journal; a government's rejection of its class; the Polish government's own defence of 2017 | `backslide` | seen in a search only |
+| Why a bigger sample narrows the band; exit poll | `polls` | not tried |
+| Does an abstention by a permanent member block; the Council's own page on voting | `council` | main.un.org: empty answer |
+| Why the veto was built in, from a UN or academic source | `council` | not tried |
+| NATO's 2 percent guideline and its year; the review year of the 5 percent promise | `council` | on the page of O8, not read |
+| The Netherlands among the twelve founders of NATO | `un` | on the page of O7, not read |
+| Peacekeepers are lent by member states | `un` | not tried |
+| Waltz 1979; Keohane 1984 | `lenses` | Princeton University Press: 403 |
+| The definition of the security dilemma in Jervis's own words | `war` | abstract did not show |
+| Levitsky and Ziblatt, *How Democracies Die* (2018) | not used | The publisher's page argues against a living politician by name; the plan uses Bermeo instead |
