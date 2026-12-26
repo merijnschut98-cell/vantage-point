@@ -772,15 +772,15 @@ export default {
           "why": "Scatter is not the problem, because the first score is good. So what remains is that all the readings are off by about the same amount. You can usually adjust that. The scores are called Cg (scatter only) and Cgk (scatter and offset)."
         },
         {
-          "q": "A report says: of the spread in your readings, 30% comes from the gauge, counted in standard deviations. A colleague says: “So 70% comes from the parts.” Only variances, the squares, may be added up to 100%. Is he right?",
+          "q": "A report says: the gauge gives 30% of the spread, counted in standard deviations. A colleague thinks: “So 70% comes from the parts.” But only squares (variances) add up to 100%. Which share comes from the parts, in squares?",
           "options": [
-            "Yes: in variances too it is 30% to 70%",
-            "No: in variances it is 55% to 45%",
-            "No: in variances it is 9% to 91%",
-            "No: in variances it is 60% to 40%"
+            "About 70%, because together the shares must make 100%",
+            "About 45%, because a small share gets bigger in squares",
+            "About 90%, because a small share gets smaller in squares",
+            "About 40%, because the gauge counts double in squares"
           ],
-          "answer": "No: in variances it is 9% to 91%",
-          "why": "The square of 0.3 is 0.09, so 9% of the variance comes from the gauge and 91% from the parts. A gauge at “30%” is therefore less bad than it sounds. Still, many customers reject anything above 30%, because their manual sets that limit."
+          "answer": "About 90%, because a small share gets smaller in squares",
+          "why": "The square of 0.3 is 0.09. So just 9% comes from the gauge, and 91% from the parts. With shares that you may simply add up, the colleague would be right. A gauge at “30%” is therefore less bad than it sounds. Still, many customers reject anything above 30%, because their manual sets that limit."
         },
         {
           "q": "In a tensile test each sample breaks, so you can measure it only once. So each operator tests samples of their own that are nearly the same. Why does the gauge then often look worse than it is?",
@@ -2591,15 +2591,15 @@ export default {
           "why": "In 30 parts the tool hardly wears, so they are alike and the result looks good. With fifty in a row that is still so. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
         },
         {
-          "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably a process fits within the requirements. The supplier proves it himself. What must at least be added, so that the figure says something about deliveries during the whole year?",
+          "q": "In the contract a customer demands “Cpk at least 1.33”: how comfortably a process fits within the requirements. The supplier proves it himself. What must be added, so that the figure says something about deliveries during the whole year?",
           "options": [
             "Which figure applies next year, and the year after",
             "How many bad parts go with it, and who sorts them",
             "How many parts he measures, and over what period",
-            "Which department of the supplier signs the report"
+            "How good his gauge is, and when it was last calibrated"
           ],
           "answer": "How many parts he measures, and over what period",
-          "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33. With a number and a period, other shifts and batches count too. Then record what happens if he misses it. Who sorts out bad parts is a good agreement too, but does not make the figure more reliable."
+          "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33, with a calibrated gauge too. With a number and a period, other shifts and batches count as well. Who sorts out bad parts is a good agreement too, but does not make the figure more reliable."
         },
         {
           "q": "A customer demands a Cpk of 1.67. That figure says how comfortably your sizes stay within the limits. You just miss it and make only 300 parts a year. Which proposals are sensible? Select all that apply.",

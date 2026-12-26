@@ -1276,7 +1276,7 @@ export default {
           why: 'Hoeveel er uitkomt, hangt af van de langzaamste machine, en die merkt er niets van. De andere haalt het uur later in. Duurt de stilstand zo lang dat het werk vóór de langzaamste opraakt, dan kost het wel geld.',
         },
         {
-          q: 'In de Theory of Constraints is throughput het geld dat één extra verkocht stuk oplevert. Een product wordt verkocht voor €200. Het materiaal en de vracht kosten €140. Aan lonen en huur rekent de fabriek €20 per stuk. Wat is de throughput per stuk?',
+          q: 'Throughput is het geld dat je extra overhoudt als je één stuk meer verkoopt (Theory of Constraints). Een product kost de klant €200. Materiaal en vracht kosten €140, lonen en huur €20 per stuk. Wat is de throughput per stuk?',
           hint: 'Welke kosten maak je alleen als je dit ene stuk verkoopt? Lonen en huur betaal je toch wel.',
           options: ['€200', '€60', '€180', '€40'],
           answer: '€60',
@@ -2568,7 +2568,7 @@ export default {
         },
         {
           q: 'Een machine maakt tien producten in een vaste volgorde en begint dan weer vooraan. Welke twee dingen bepalen samen hoe lang zo’n ronde mag duren?',
-          options: ['De uren voor onderhoud aan de machine en de levertijd', 'De uren voor ombouwen en de voorraad die je wilt houden', 'De uren per ploeg en het aantal operators bij de machine', 'De uren tot de levering en de afstand van machine tot klant'],
+          options: ['De uren voor onderhoud aan de machine en de levertijd', 'De uren voor ombouwen en de voorraad die je wilt houden', 'De uren per ploeg en het aantal operators bij de machine', 'De marge per product en de volgorde waarin klanten bestellen'],
           answer: 'De uren voor ombouwen en de voorraad die je wilt houden',
           why: 'Een korte ronde betekent vaak ombouwen, en daar zijn maar beperkt uren voor. Een lange ronde betekent dat je van ieder product veel voorraad nodig hebt tot het weer aan de beurt is. Daartussen kies je. Zo’n vaste ronde heet een productwiel. Onderhoud en ploegen bepalen hoeveel uren er in totaal zijn, niet hoe je ze verdeelt.',
         },

@@ -1273,9 +1273,9 @@ export default {
         {
           q: 'A plant thinks its large cooling water pump delivers more than needed and therefore uses too much power. What is the best first step?',
           kind: 'best',
-          options: ['Measure the motor current for a day, and compare it with the nameplate', 'Have the impeller made smaller, because oversized pumps are common', 'Track the pump’s kWh for a year, and compare it month by month', 'Measure flow, pressure and power for a day, and compare with demand'],
+          options: ['Measure the motor current for a day, and compare it with the nameplate', 'Have the impeller made smaller, and compare the use after a month', 'Track the pump’s kWh for a year, and compare it month by month', 'Measure flow, pressure and power for a day, and compare with demand'],
           answer: 'Measure flow, pressure and power for a day, and compare with demand',
-          close: 'Have the impeller made smaller, because oversized pumps are common',
+          close: 'Have the impeller made smaller, and compare the use after a month',
           why: 'Only flow, pressure and power together tell you what the pump really delivers and what that costs. Current alone does not show how much water comes out. A smaller impeller is right if the measurement shows that the pump always delivers too much. It cannot be undone, so measure first.',
         },
       ],

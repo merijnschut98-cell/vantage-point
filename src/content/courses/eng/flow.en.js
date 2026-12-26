@@ -1252,7 +1252,7 @@ export default {
       said: 'What engineers say: “On cost price that order looks loss-making, but it doesn’t touch the laser. It runs on the press brake, and that has room.”',
       recall: [
         {
-          q: 'The bottleneck, the machine that sets the pace of the plant, is full of sold orders. Product P brings in more per part, but product Q takes far less time per part on that machine. What do you rank them by?',
+          q: 'The bottleneck, the machine that sets the pace of the plant, is full of sold orders. Product P brings in more per part, but product Q takes far less time per part there. What do you rank them by?',
           options: ['By price minus material, per minute on the bottleneck', 'By price minus material, per part sold', 'By margin after wages, per minute on bottleneck and rest', 'By price minus the full cost price, per part sold'],
           answer: 'By price minus material, per minute on the bottleneck',
           why: 'The minutes on the bottleneck are scarce, so you want to earn as much as possible per minute. That way Q can come above P. Price minus material is called throughput. Ranking per part is right if there is machine time left and you can only sell a limited number of parts.',
@@ -1264,7 +1264,7 @@ export default {
           why: 'The missed parts are not made up anywhere, so you lose the whole selling price. Only the material you did not have to buy. Wages and rent you pay anyway. Price minus material is called throughput, and the slowest machine the bottleneck.',
         },
         {
-          q: 'A customer offers less than the cost price, but more than the material and freight cost. The order fits on machines with plenty to spare and does not pass the bottleneck, the machine that sets the pace. What do you advise?',
+          q: 'A customer offers less than the cost price, but more than the material and freight cost. The order fits on machines with plenty to spare, not on the bottleneck, the machine that sets the pace. What do you advise?',
           options: ['Turn it down, because it pays too little towards rent and wages', 'Turn it down, because it takes time you could sell otherwise', 'Accept it, because it brings in more than it costs extra', 'Accept it, because the cost price falls by itself with volume'],
           answer: 'Accept it, because it brings in more than it costs extra',
           why: 'You pay rent and wages anyway, with or without this order. What is left above material and freight you would otherwise miss. Turning it down is right if the order takes time on a full bottleneck, because then it pushes out better work. As a standard price it does not work: rent and wages have to be paid.',
@@ -1276,7 +1276,7 @@ export default {
           why: 'How much comes out depends on the slowest machine, and that one does not notice. The other makes up the hour later. If the standstill lasts so long that the work in front of the slowest runs out, it does cost money.',
         },
         {
-          q: 'In the Theory of Constraints throughput is the money that one extra part sold brings in. A product sells for €200. Material and freight cost €140. For wages and rent the plant counts €20 per part. What is the throughput per part?',
+          q: 'Throughput is the extra money you keep when you sell one more part (Theory of Constraints). A product sells for €200. Material and freight cost €140, wages and rent €20 per part. What is the throughput per part?',
           hint: 'Which costs do you have only because you sell this one part? You pay wages and rent anyway.',
           options: ['€200', '€60', '€180', '€40'],
           answer: '€60',
@@ -1924,7 +1924,7 @@ export default {
           why: 'Making more is pointless if nobody buys it. But the work is finished sooner, and you can use those hours for maintenance, another product or fewer shifts. If this machine had been the slowest and customers were waiting, it would have brought more sales.',
         },
         {
-          q: 'The OEE is a score for how much good output a machine makes in its planned time. In a plant the machines and products differ a lot, and so do the causes of lost time. Which target for next year is the best?',
+          q: 'The OEE is a score for how much good output a machine makes in its planned time. In a plant the machines, the products and the causes of lost time differ a lot. Which target for next year is best?',
           options: ['The machines together go to 85%, because that counts as world class', 'The machines each go up five points, so that it is fair', 'The machines each tackle their biggest loss, from their own score', 'The machines go to the score of the best machine in the plant'],
           answer: 'The machines each tackle their biggest loss, from their own score',
           why: 'A machine that is changed over often cannot reach the same as one that makes the same thing for weeks. So start from its own score and its biggest loss. Five points more seems fair, but is easy for one and out of reach for another. One score for all only fits equal machines and products.',
@@ -2562,15 +2562,15 @@ export default {
       recall: [
         {
           q: 'A machine makes ten products in a fixed order that repeats, a product wheel. All the hours for changeovers are used up, and there will be no more. Management wants each product to get its turn more often. What helps?',
-          options: ['Making the batches longer, so less time disappears into changeovers', 'Making the changeovers shorter, so more turns fit into the week', 'Raising the stock, so a product can wait longer for its turn', 'Dropping the order, so a product comes when the customer orders it'],
-          answer: 'Making the changeovers shorter, so more turns fit into the week',
+          options: ['Making the batches longer, so less time disappears into changeovers', 'Making the changeovers shorter, so more cycles fit into the week', 'Raising the stock, so a product can wait longer for its turn', 'Dropping the order, so a product comes when the customer orders it'],
+          answer: 'Making the changeovers shorter, so more cycles fit into the week',
           why: 'The wheel turns as often as the changeover hours allow. If one changeover takes less time, more of them fit into the same hours and each product comes round more often. The time between two turns is called the EPEI. Longer batches are right if you want to make more, but they slow the wheel down.',
         },
         {
-          q: 'A machine makes ten products in a fixed order and then starts again at the first. Which two things together decide how long such a turn may take?',
-          options: ['The hours for maintenance and the lead time of the material', 'The hours for changeovers and the stock you want to keep', 'The hours per shift and the operators at the machine', 'The hours until delivery and the distance to customers'],
+          q: 'A machine makes ten products in a fixed order and then starts again at the first. Which two things together decide how long such a cycle may take?',
+          options: ['The hours for maintenance and the lead time of the material', 'The hours for changeovers and the stock you want to keep', 'The hours per shift and the operators at the machine', 'The margin per product and the order in which customers buy'],
           answer: 'The hours for changeovers and the stock you want to keep',
-          why: 'A short turn means changing over often, and there are only so many hours for that. A long turn means a lot of stock of each product until it comes round again. You choose between those. Such a fixed turn is called a product wheel. Maintenance and shifts decide how many hours there are, not how you divide them.',
+          why: 'A short cycle means changing over often, and there are only so many hours for that. A long cycle means a lot of stock of each product until it comes round again. You choose between those. Such a fixed cycle is called a product wheel. Maintenance and shifts decide how many hours there are, not how you divide them.',
         },
         {
           q: 'A line fills mild, hot and extra hot sauce every week. At every change you clean the line. Nobody tastes a trace of mild in hot, but they do taste a trace of hot in mild. Which fixed order takes the least cleaning time?',

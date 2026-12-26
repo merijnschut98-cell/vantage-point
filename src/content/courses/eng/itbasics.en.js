@@ -3546,7 +3546,7 @@ export default {
           "why": "If the ERP looks for a field that no longer exists, nothing comes in. A new middle number should not break anything, but the list says otherwise here, and it wins. Watching on day one is too late: you are already missing reports. A version of your own means work again at every update."
         },
         {
-          "q": "The PC of a machine runs an ordinary Windows 10, which gets no more free security updates. The machine software does not work on Windows 11. The machine will be replaced in the summer of 2028. What is the soundest plan?",
+          "q": "The PC of a machine runs an ordinary Windows 10, which gets no more free security updates. The machine software does not work on Windows 11. The machine will be replaced in summer 2028. What is the soundest plan?",
           "options": [
             "Buy paid updates until the replacement, and shield the PC",
             "Buy paid updates, and put the PC on the office network",

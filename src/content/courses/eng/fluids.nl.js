@@ -1273,9 +1273,9 @@ export default {
         {
           q: 'Een fabriek denkt dat haar grote koelwaterpomp meer levert dan nodig is en daardoor te veel stroom gebruikt. Wat is de beste eerste stap?',
           kind: 'best',
-          options: ['Een dag de motorstroom meten, en die met het typeplaatje vergelijken', 'De waaier kleiner laten maken, want te grote pompen komen veel voor', 'De kWh van de pomp een jaar bijhouden, en die per maand vergelijken', 'Een dag debiet, druk en vermogen meten, en die met de vraag vergelijken'],
+          options: ['Een dag de motorstroom meten, en die met het typeplaatje vergelijken', 'De waaier kleiner laten maken, en na een maand het verbruik vergelijken', 'De kWh van de pomp een jaar bijhouden, en die per maand vergelijken', 'Een dag debiet, druk en vermogen meten, en die met de vraag vergelijken'],
           answer: 'Een dag debiet, druk en vermogen meten, en die met de vraag vergelijken',
-          close: 'De waaier kleiner laten maken, want te grote pompen komen veel voor',
+          close: 'De waaier kleiner laten maken, en na een maand het verbruik vergelijken',
           why: 'Pas met debiet, druk en vermogen samen weet je wat de pomp echt levert en wat dat kost. Aan stroom alleen zie je niet hoeveel water er komt. Een kleinere waaier is goed als de meting laat zien dat de pomp steeds te veel levert. Terugdraaien kan niet, dus eerst meten.',
         },
       ],

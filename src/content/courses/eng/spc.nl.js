@@ -772,15 +772,15 @@ export default {
           "why": "Aan uiteenlopen ligt het niet, want de eerste score is goed. Dan blijft over dat alle metingen er even ver naast zitten. Dat kun je meestal bijstellen. De scores heten Cg (alleen spreiding) en Cgk (spreiding en afwijking)."
         },
         {
-          "q": "Een rapport zegt: van de spreiding in je metingen komt 30% van het meetmiddel, gerekend in standaardafwijkingen. Een collega zegt: “Dan komt dus 70% van de onderdelen.” Alleen varianties, de kwadraten, mag je optellen tot 100%. Heeft hij gelijk?",
+          "q": "Een rapport zegt: het meetmiddel geeft 30% van de spreiding, gerekend in standaardafwijkingen. Een collega denkt: “Dus 70% komt van de onderdelen.” Maar alleen kwadraten (varianties) tellen op tot 100%. Welk deel komt in kwadraten van de onderdelen?",
           "options": [
-            "Ja: ook in varianties is het 30% om 70%",
-            "Nee: in varianties is het 55% om 45%",
-            "Nee: in varianties is het 9% om 91%",
-            "Nee: in varianties is het 60% om 40%"
+            "Zo’n 70%, want samen moeten de delen op 100% uitkomen",
+            "Zo’n 45%, want een klein deel wordt in kwadraten groter",
+            "Zo’n 90%, want een klein deel wordt in kwadraten kleiner",
+            "Zo’n 40%, want het meetmiddel telt in kwadraten dubbel"
           ],
-          "answer": "Nee: in varianties is het 9% om 91%",
-          "why": "Het kwadraat van 0,3 is 0,09, dus 9% van de variantie komt van het meetmiddel en 91% van de onderdelen. Een meetmiddel met “30%” is dus minder erg dan het klinkt. Toch keuren veel klanten boven 30% af, omdat hun handboek die grens zo stelt."
+          "answer": "Zo’n 90%, want een klein deel wordt in kwadraten kleiner",
+          "why": "Het kwadraat van 0,3 is 0,09. Van het meetmiddel komt dus maar 9%, en van de onderdelen 91%. Bij delen die je gewoon mag optellen, had de collega gelijk. Een meetmiddel met “30%” is dus minder erg dan het klinkt. Toch keuren veel klanten boven 30% af, omdat hun handboek die grens zo stelt."
         },
         {
           "q": "Bij een trekproef breekt elk proefstuk, dus je kunt het maar één keer meten. Elke operator test daarom eigen, bijna gelijke proefstukken. Waarom lijkt het meetmiddel dan vaak slechter dan het is?",
@@ -2591,15 +2591,15 @@ export default {
           "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze op elkaar en is het resultaat mooi. Met vijftig op een rij is dat nog zo. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
         },
         {
-          "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim een proces binnen de eisen past. De leverancier toont het zelf aan. Wat moet er minstens bij, zodat het cijfer iets zegt over de leveringen van het hele jaar?",
+          "q": "In het contract eist een klant “Cpk minstens 1,33”: dat zegt hoe ruim een proces binnen de eisen past. De leverancier toont het zelf aan. Wat moet erbij, zodat het cijfer iets zegt over de leveringen van het hele jaar?",
           "options": [
             "Welk cijfer er volgend jaar geldt, en het jaar daarna",
             "Hoeveel foute stuks erbij horen, en wie die uitzoekt",
             "Hoeveel stuks hij meet, en over welke periode dat is",
-            "Welke afdeling van de leverancier het rapport tekent"
+            "Hoe goed zijn meetmiddel is, en wanneer dat is geijkt"
           ],
           "answer": "Hoeveel stuks hij meet, en over welke periode dat is",
-          "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker. Met een aantal en een periode tellen ook andere ploegen en partijen mee. Leg daarna vast wat er gebeurt als hij het niet haalt. Wie foute stuks uitzoekt, is ook een goede afspraak, maar maakt het cijfer niet betrouwbaarder."
+          "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker, ook met een geijkt meetmiddel. Met een aantal en een periode tellen ook andere ploegen en partijen mee. Wie foute stuks uitzoekt, is ook een goede afspraak, maar maakt het cijfer niet betrouwbaarder."
         },
         {
           "q": "Een klant eist een Cpk van 1,67. Dat cijfer zegt hoe ruim je maten binnen de grenzen blijven. Jullie halen het net niet en maken maar 300 stuks per jaar. Welke voorstellen zijn verstandig? Kies alle juiste antwoorden.",
