@@ -17,8 +17,8 @@ export default {
     },
     parts: [
       [L('Brandstof', 'Fuel'), L('Wat er brandt: hout, gas, vet, papier. Is het op, dan stopt het vuur.', 'What burns: wood, gas, fat, paper. When it runs out, the fire stops.')],
-      [L('Zuurstof', 'Oxygen'), L('Komt uit de lucht. Een deksel op de pan houdt haar tegen.', 'Comes from the air. A lid on the pan keeps it out.')],
-      [L('Warmte', 'Heat'), L('Er moet genoeg om te branden zijn. Koelen haalt haar weg.', 'There must be enough to burn. Cooling takes it away.')],
+      [L('Zuurstof', 'Oxygen'), L('Komt uit de lucht. Een deksel op de pan houdt die tegen.', 'Comes from the air. A lid on the pan keeps it out.')],
+      [L('Warmte', 'Heat'), L('Er moet genoeg om te branden zijn. Koelen haalt die weg.', 'There must be enough to burn. Cooling takes it away.')],
     ],
     work: L('Een kampvuur wil niet branden. Je hebt droog hout en een lucifer, maar de blokken liggen strak op elkaar. Stapel ze losser: er moet lucht tussen.', 'A campfire will not burn. You have dry wood and a match, but the logs lie tightly together. Stack them more loosely: they need air in between.'),
   },
@@ -83,7 +83,7 @@ export default {
       [L('Groen', 'Green'), L('Groen: geen waarschuwing, het minst ernstig. Elke trede hoger heeft het weer grotere gevolgen.', 'Green: no warning, the least severe. With each step up the weather has bigger consequences.')],
       [L('Geel', 'Yellow'), L('Geel: let extra op, vooral onderweg. Kans op gevaarlijk weer.', 'Yellow: take care, above all on the road. Chance of dangerous weather.')],
       [L('Oranje', 'Orange'), L('Oranje: reis uitstellen als het kan. Grote kans, grote impact.', 'Orange: postpone travel if you can. High chance, large impact.')],
-      [L('Rood', 'Red'), L('Rood: blijf binnen. Weeralarm; volg de hulpdiensten, bel 112 bij acuut gevaar.', 'Red: stay indoors. Weather alarm; follow emergency services, call 112 in acute danger.')],
+      [L('Rood', 'Red'), L('Rood: blijf binnen. Weeralarm; doe wat de hulpdiensten zeggen, bel 112 bij acuut gevaar.', 'Red: stay indoors. Weather alarm; do what the emergency services say, call 112 in acute danger.')],
     ],
     work: L('Vanmorgen oranje voor gladheid. Je belt dat je thuis werkt en later komt, in plaats van toch te rijden.', 'This morning orange for slippery roads. You ring to say you work from home and come later, instead of driving anyway.'),
   },
@@ -105,6 +105,6 @@ export default {
       [L('Zonder', 'Without'), L('Zonder opwarming: dezelfde vragen, in modellen zonder de invloed van de mens.', 'Without warming: the same questions, in models without human influence.')],
       [L('Verschil', 'Difference'), L('Het verschil laat zien wat de opwarming doet, met een marge.', 'The difference shows what the warming does, with a margin.')],
     ],
-    work: L('Stel: zulke regen valt nu eens in de 50 jaar, en zonder opwarming eens in de 100 jaar. Dan maakte de opwarming haar twee keer zo waarschijnlijk.', 'Suppose: such rain now falls once in 50 years, and without warming once in 100 years. Then the warming made it twice as likely.'),
+    work: L('Stel: zulke regen valt nu eens in de 50 jaar, en zonder opwarming eens in de 100 jaar. Dan maakte de opwarming die regen twee keer zo waarschijnlijk.', 'Suppose: such rain now falls once in 50 years, and without warming once in 100 years. Then the warming made it twice as likely.'),
   },
 };

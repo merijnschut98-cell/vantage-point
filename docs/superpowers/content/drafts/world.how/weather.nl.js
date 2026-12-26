@@ -23,7 +23,7 @@ export default {
             'Lucht weegt iets: een liter ongeveer 1,3 gram. Alle lucht boven je drukt op de grond. Dat heet luchtdruk.\n\nWarme lucht is lichter en drukt minder. Lucht stroomt van een gebied met hoge druk naar een gebied met lage druk. Dat voel je als wind. Hoe groter het drukverschil over een stuk land, hoe harder het waait.',
           ],
           why: ['De lucht wil het verschil in druk opheffen. Een groot verschil op korte afstand duwt haar dus harder vooruit.'],
-          simpler: ['Knijp in een opgeblazen ballon en laat de opening los: de lucht schiet van de volle plek naar buiten. Hoe harder je knijpt, hoe harder ze blaast.'],
+          simpler: ['Knijp in een opgeblazen ballon en laat de opening los: de lucht schiet van de volle plek naar buiten. Hoe harder je knijpt, hoe harder het blaast.'],
           ask: ['r0'],
         },
         {
@@ -83,7 +83,7 @@ export default {
         },
         {
           q: 'Op een zomermiddag heeft de zon het land flink opgewarmd. Boven de weilanden groeien hoge witte stapelwolken. Hoe zijn die wolken ontstaan?',
-          hint: 'Volg de lucht vlak boven de warme grond. Waar gaat ze heen, en wat merkt ze daar?',
+          hint: 'Volg de lucht vlak boven de warme grond. Waar gaat die heen, en wat gebeurt er daar?',
           options: ['Koele lucht van zee bleef boven de weilanden hangen', 'De zon verdampte water, en die damp zie je als wolk', 'Koude lucht zakte, warmde op en gaf haar water af', 'Warme lucht steeg, koelde af en de damp werd druppels'],
           answer: 'Warme lucht steeg, koelde af en de damp werd druppels',
           why: 'Warme lucht is licht en stijgt. Hogerop koelt ze af en kan ze minder waterdamp vasthouden. Waterdamp zelf zie je niet: een wolk bestaat uit druppeltjes of ijs. Lucht die zakt, wordt juist warmer en droger.',
@@ -176,7 +176,7 @@ export default {
           id: 'chance',
           title: 'Kans en hoeveelheid',
           teach: [
-            'Een neerslagkans is de kans dat een willekeurige vaste plek in Nederland die dag (0 tot 24 uur) minstens 0,3 millimeter krijgt. Het zegt niets over de duur: dat kan tien minuten zijn of de hele dag.\n\nDe hoeveelheid staat er apart bij. Bij 50 procent kans en 10 millimeter is regen onzeker, maar als ze komt, kan het flink zijn. Bij 30 procent noemt het KNMI regen “mogelijk”.',
+            'Een neerslagkans is de kans dat een willekeurige vaste plek in Nederland die dag (0 tot 24 uur) minstens 0,3 millimeter krijgt. Het zegt niets over de duur: dat kan tien minuten zijn of de hele dag.\n\nDe hoeveelheid staat er apart bij. Bij 50 procent kans en 10 millimeter is regen onzeker, maar als het regent, kan het flink zijn. Bij 30 procent noemt het KNMI regen “mogelijk”.',
           ],
           why: ['Een kans en een hoeveelheid zijn twee vragen: komt er iets, en zo ja, hoeveel. Eén getal kan niet allebei beantwoorden.'],
           simpler: ['Het is als een trein die misschien komt: de kans zegt of hij komt, niet hoeveel wagons hij heeft. En “mogelijk” betekent bij het weer: leg je paraplu toch maar niet te ver weg.'],
@@ -186,7 +186,7 @@ export default {
           id: 'codes',
           title: 'Geel, oranje, rood',
           teach: [
-            'Groen of grijs: er geldt geen waarschuwing.\n\nGeel: kans op gevaarlijk weer. Let extra op, vooral onderweg.\n\nOranje: grote kans op gevaarlijk weer met veel impact: schade, letsel of overlast. Stel je reis uit als het kan.\n\nRood: een weeralarm. Het weer kan de samenleving ontwrichten. Blijf binnen en volg de overheid en hulpdiensten op. Bel 112 bij acuut gevaar. Rood kan ook bij een kleine kans, als het risico groot is.',
+            'Groen of grijs: er geldt geen waarschuwing.\n\nGeel: kans op gevaarlijk weer. Let extra op, vooral onderweg.\n\nOranje: grote kans op gevaarlijk weer met veel impact: schade, letsel of overlast. Stel je reis uit als het kan.\n\nRood: een weeralarm. Het weer kan de samenleving ontwrichten. Blijf binnen en volg de aanwijzingen van de overheid en hulpdiensten op. Bel 112 bij acuut gevaar. Rood kan ook bij een kleine kans, als het risico groot is.',
           ],
           why: ['De kleur zegt vooral hoe groot de gevolgen kunnen zijn, niet alleen hoe hard het waait of regent.'],
           simpler: ['Geel: je gaat, maar je let op. Oranje: je verandert je plan als het kan. Rood: je blijft binnen, ook als je net een heel goede regenjas hebt gekocht.'],
@@ -283,7 +283,7 @@ export default {
           kind: 'match',
           hint: 'Vraag bij elk bericht: wat moet ik aan mijn dag veranderen?',
           pairs: [['Af en toe een gewone bui, je kunt gewoon op pad', 'Groen'], ['Plaatselijk kan het glad zijn, let op onderweg', 'Geel'], ['Grote kans op schade door omwaaiende bomen', 'Oranje'], ['Het hele land kan vastlopen, blijf binnen', 'Rood']],
-          why: 'Een bui is nat, maar niet gevaarlijk. Bij geel let je extra op. Bij oranje is de kans op schade of letsel groot, en stel je je reis uit als het kan. Bij rood kan het weer de samenleving ontwrichten: je blijft binnen en volgt de overheid.',
+          why: 'Een bui is nat, maar niet gevaarlijk. Bij geel let je extra op. Bij oranje is de kans op schade of letsel groot, en stel je je reis uit als het kan. Bij rood kan het weer de samenleving ontwrichten: je blijft binnen en doet wat de overheid zegt.',
         },
         {
           q: 'Je fietst door de stad en wordt nat van fijne motregen. Op de neerslagradar is het boven jouw stad droog. Hoe kan dat?',
@@ -349,7 +349,7 @@ export default {
             'Het KNMI toont die spreiding als een pluim, vijftien dagen vooruit. De zwarte lijn is de middelste uitkomst. Binnen de donkere band valt de helft van de berekeningen, binnen de lichte band 90 procent.\n\nSmal is zekerder, breed is onzeker. Verder vooruit wordt de band meestal breder. De middelste lijn is geen belofte.',
           ],
           why: ['Eén lijn verbergt hoe ver de uitkomsten uit elkaar liggen. De band laat zien wat er nog meer kan gebeuren.'],
-          simpler: ['Zie de pluim als rook die uitwaaiert. Dicht bij de schoorsteen is ze smal en weet je waar ze is. Verder weg kan ze alle kanten op.'],
+          simpler: ['Zie de pluim als rook die uitwaaiert. Dicht bij de schoorsteen is hij smal en weet je waar hij is. Verder weg kan hij alle kanten op.'],
           ask: ['r2'],
         },
         {
@@ -400,7 +400,7 @@ export default {
           hint: 'Alles gaat over één moment. Waar komt het verschil tussen 9 en 21 dan vandaan?',
           options: ['Het wordt 15 graden, met 9 ’s nachts en 21 overdag', 'De meeste berekeningen komen uit op 15 graden', 'De thermometers kunnen er 6 graden naast zitten', 'Het kan 15 worden, maar 10 of 20 kan ook nog'],
           answer: 'Het kan 15 worden, maar 10 of 20 kan ook nog',
-          why: 'De lijn is de middelste uitkomst, geen belofte. In de lichte band valt 90 procent van de berekeningen, dus ook 10 en 20 zijn nog mogelijk. Het gaat om hetzelfde moment, niet om dag en nacht. Een brede band betekent: neem een trui én een T-shirt mee.',
+          why: 'De lijn is de middelste uitkomst: de helft van de berekeningen ligt erboven, de helft eronder. In de lichte band valt 90 procent van de berekeningen, dus ook 10 en 20 zijn nog mogelijk. Het gaat om hetzelfde moment, niet om dag en nacht. Een brede band betekent: neem een trui én een T-shirt mee.',
         },
         {
           q: 'Je regelt een teamuitje buiten, over vijf dagen. De verwachting is nog erg onzeker. Je wilt over een paar dagen nog kunnen kiezen tussen binnen en buiten. Wat doe je nu het beste?',
@@ -499,7 +499,7 @@ export default {
           id: 'worlds',
           title: 'Twee werelden',
           teach: [
-            'Na extreem weer vraagt men: kwam dit door klimaatverandering? Een attributiestudie vergelijkt twee werelden: die van nu, ongeveer 1,3 graad warmer, en een wereld zonder die opwarming.\n\nMet metingen en klimaatmodellen die zo’n gebeurtenis goed nabootsen, schat men hoeveel vaker en hoeveel heviger zij nu is. Het KNMI werkt hierin vaak samen met World Weather Attribution.',
+            'Na extreem weer vraagt men: kwam dit door klimaatverandering? Een attributiestudie vergelijkt twee werelden: die van nu, ongeveer 1,3 graad warmer, en een wereld zonder die opwarming.\n\nMet metingen en klimaatmodellen die zo’n gebeurtenis goed nabootsen, schat men hoeveel vaker zoiets nu voorkomt en hoeveel heviger het is. Het KNMI werkt hierin vaak samen met World Weather Attribution.',
           ],
           why: ['Je kunt de aarde niet opnieuw draaien zonder uitstoot. Modellen maken die tweede wereld na, en daarmee wordt het verschil zichtbaar.'],
           simpler: ['Stel je twee dobbelstenen voor, een eerlijke en een verzwaarde. Eén keer zes gooien zegt niets, maar je kunt wel zeggen hoeveel vaker de verzwaarde zes geeft.'],
@@ -578,7 +578,7 @@ export default {
           why: 'De studie zegt iets over de kans op hitte, niet over jullie machine. Misschien zat een filter dicht of was de koeling te klein: daar kun je iets aan doen. De opwarming één van de oorzaken noemen klopt ook, en past als de vraag is waar de hitte vandaan kwam.',
         },
         {
-          q: 'Onderzoekers bekijken of de opwarming een zware herfststorm waarschijnlijker maakte. Ze vinden geen duidelijk verschil. Een collega wil dat in één zin samenvatten. Welke zin klopt?',
+          q: 'Onderzoekers bekijken of de opwarming een zware herfststorm waarschijnlijker maakte. In hun modellen komt zo’n storm met en zonder opwarming ongeveer even vaak voor, met een brede marge. Een collega wil dat in één zin samenvatten. Welke zin klopt?',
           hint: 'Er is één storm bekeken, met een marge. Welke zin gaat niet verder dan dat?',
           options: ['De opwarming heeft geen invloed op stormen', 'De opwarming speelde bij deze storm bewezen geen rol', 'Bij deze storm is geen duidelijke invloed aangetoond', 'De studie is mislukt, want er kwam geen antwoord uit'],
           answer: 'Bij deze storm is geen duidelijke invloed aangetoond',
@@ -598,7 +598,7 @@ export default {
         {
           q: 'Een collega komt steeds met vragen over regen. Welke informatie past bij welke vraag?',
           kind: 'match',
-          hint: 'Kijk bij elke vraag hoe ver vooruit ze gaat.',
+          hint: 'Kijk bij elke vraag hoe ver vooruit die gaat.',
           pairs: [['Fiets ik zo droog naar huis?', 'De neerslagradar'], ['Kan het uitje van volgende week buiten?', 'De pluim met de spreiding'], ['Komt er morgen gevaarlijk weer?', 'De waarschuwingen van het KNMI'], ['Welke buien moet een nieuw riool in 2080 aankunnen?', 'Klimaatscenario’s']],
           why: 'De radar kijkt uren vooruit, de pluim dagen, een waarschuwing komt tot twee dagen vooraf. Voor tientallen jaren zijn er scenario’s: die noemen geen datum, maar kansen.',
         },

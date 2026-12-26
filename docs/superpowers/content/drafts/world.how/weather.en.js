@@ -186,7 +186,7 @@ export default {
           id: 'codes',
           title: 'Yellow, orange, red',
           teach: [
-            'Green or grey: there is no warning.\n\nYellow: a chance of dangerous weather. Take extra care, above all on the road.\n\nOrange: a high chance of dangerous weather with a large impact: damage, injury or disruption. Postpone your journey if you can.\n\nRed: a weather alarm. The weather can disrupt society. Stay indoors and follow the authorities and emergency services. Call 112 in acute danger. Red can also come with a small chance, if the risk is great.',
+            'Green or grey: there is no warning.\n\nYellow: a chance of dangerous weather. Take extra care, above all on the road.\n\nOrange: a high chance of dangerous weather with a large impact: damage, injury or disruption. Postpone your journey if you can.\n\nRed: a weather alarm. The weather can disrupt society. Stay indoors and do what the authorities and emergency services say. Call 112 in acute danger. Red can also come with a small chance, if the risk is great.',
           ],
           why: ['The colour mainly says how big the consequences can be, not only how hard it blows or rains.'],
           simpler: ['Yellow: you go, but you watch out. Orange: you change your plan if you can. Red: you stay indoors, even if you have just bought a very good raincoat.'],
@@ -282,7 +282,7 @@ export default {
           kind: 'match',
           hint: 'For each message, ask: what do I have to change about my day?',
           pairs: [['An ordinary shower now and then, you can go out as usual', 'Green'], ['It may be slippery here and there, take care on the road', 'Yellow'], ['High chance of damage from trees blowing over', 'Orange'], ['The whole country may grind to a halt, stay indoors', 'Red']],
-          why: 'A shower is wet, but not dangerous. At yellow you take extra care. At orange the chance of damage or injury is high, and you postpone your journey if you can. At red the weather can disrupt society: you stay indoors and follow the authorities.',
+          why: 'A shower is wet, but not dangerous. At yellow you take extra care. At orange the chance of damage or injury is high, and you postpone your journey if you can. At red the weather can disrupt society: you stay indoors and do what the authorities say.',
         },
         {
           q: 'You are cycling through town and getting wet from fine drizzle. The rain radar shows it is dry over your town. How can that be?',
@@ -399,7 +399,7 @@ export default {
           hint: 'It is all about one moment. So where does the difference between 9 and 21 come from?',
           options: ['It will be 15 degrees, with 9 at night and 21 by day', 'Most calculations come out at 15 degrees', 'The thermometers can be 6 degrees off', 'It may be 15, but 10 or 20 is still possible too'],
           answer: 'It may be 15, but 10 or 20 is still possible too',
-          why: 'The line is the middle result, not a promise. The light band holds 90 percent of the calculations, so 10 and 20 are still possible too. It is about the same moment, not day and night. A wide band means: take a jumper and a T-shirt.',
+          why: 'The line is the middle result: half of the calculations lie above it, half below. The light band holds 90 percent of the calculations, so 10 and 20 are still possible too. It is about the same moment, not day and night. A wide band means: take a jumper and a T-shirt.',
         },
         {
           q: 'You are arranging a team outing outdoors, in five days. The forecast is still very uncertain. In a few days you still want to be able to choose between indoors and outdoors. What is best to do now?',
@@ -576,7 +576,7 @@ export default {
           why: 'The study says something about the chance of heat, not about your machine. Perhaps a filter was blocked or the cooling was too small: that is something you can fix. Calling the warming one of the causes is true too, and fits if the question is where the heat came from.',
         },
         {
-          q: 'Researchers look at whether the warming made a heavy autumn storm more likely. They find no clear difference. A colleague wants to sum that up in one sentence. Which sentence is right?',
+          q: 'Researchers look at whether the warming made a heavy autumn storm more likely. In their models such a storm comes about equally often with and without the warming, with a wide margin. A colleague sums that up in one sentence. Which sentence is right?',
           hint: 'One storm was studied, with a margin. Which sentence goes no further than that?',
           options: ['The warming has no influence on storms', 'It is proven that the warming played no part in this storm', 'For this storm no clear influence has been shown', 'The study failed, since no answer came out of it'],
           answer: 'For this storm no clear influence has been shown',
