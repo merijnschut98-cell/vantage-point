@@ -1292,7 +1292,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator can replace 200 of its 5,000 panels with the greenhouse gas SF6 this year. For each it knows type, age, amount of gas and number of top-ups. Which panels first is best for the climate?',
+          q: 'A grid operator has 5,000 panels containing the greenhouse gas SF6 and can replace 200 this year. For each it knows type, age, amount of gas and number of top-ups. Which is it best to replace first for the climate?',
           kind: 'best',
           options: ['The oldest panels, because they will start leaking first', 'The panels topped up often, because they already leak', 'The panels with the most gas, because the most can escape', 'The panels of a type that leaks more, because they are next'],
           answer: 'The panels topped up often, because they already leak',
@@ -1908,7 +1908,7 @@ export default {
           why: 'The protection measures just what comes out of the substation. If the farm supplies part, that can stay below the set limit. Engineers call this blinding.',
         },
         {
-          q: 'Cable A has a short circuit. The solar farm on healthy cable B feeds current back to that fault, and B switches off too. For a real fault, B must still trip as quickly and surely. How do you solve this?',
+          q: 'Cable A has a short circuit. The solar farm on healthy cable B feeds current back to that fault, and B switches off too. A fault on B must still trip B quickly and surely. How do you solve this?',
           options: ['With protection on B that trips at a higher current', 'With protection on B that also sees the direction', 'With protection on B that waits a little longer', 'With protection on B that trips even faster'],
           answer: 'With protection on B that also sees the direction',
           why: 'The protection saw a lot of current and took it for a fault on B. But that current was flowing out of B, not in. With the direction added, B stays on. Waiting longer can work too, but then a real fault on B burns longer. A higher limit can miss such a fault. That is dangerous.',

@@ -1296,7 +1296,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder kan dit jaar 200 van zijn 5.000 schakelkasten met het broeikasgas SF6 vervangen. Per kast kent hij type, leeftijd, hoeveelheid gas en hoe vaak er is bijgevuld. Welke kasten eerst is het beste voor het klimaat?',
+          q: 'Een netbeheerder heeft 5.000 schakelkasten met het broeikasgas SF6 en kan er dit jaar 200 vervangen. Per kast kent hij type, leeftijd, hoeveelheid gas en hoe vaak er is bijgevuld. Welke kasten eerst vervangen is het beste voor het klimaat?',
           kind: 'best',
           options: ['De oudste kasten, want die gaan straks het eerst lekken', 'De kasten die vaak zijn bijgevuld, want die lekken al', 'De kasten met het meeste gas, want daar kan het meeste uit', 'De kasten van een type dat vaker lekt, want die volgen straks'],
           answer: 'De kasten die vaak zijn bijgevuld, want die lekken al',
@@ -1914,7 +1914,7 @@ export default {
         },
         {
           lintOk: 'De directe trap hoger zetten is de voor de hand liggende ingreep; het relais ziet dan nog steeds niet welke kant de stroom op loopt.',
-          q: 'Kabel A heeft kortsluiting. Het zonnepark aan de gezonde kabel B stuurt stroom terug naar die fout, en daardoor schakelt ook B uit. Bij een echte fout moet B wel even snel en zeker uitschakelen. Hoe los je dit op?',
+          q: 'Kabel A heeft kortsluiting. Het zonnepark aan de gezonde kabel B stuurt stroom terug naar die fout, en daardoor schakelt ook B uit. Bij een fout op B zelf moet die wel even snel en zeker uitschakelen. Hoe los je dit op?',
           options: ['Met een beveiliging op B die pas bij meer stroom uitschakelt', 'Met een beveiliging op B die ook de stroomrichting ziet', 'Met een beveiliging op B die wat langer wacht', 'Met een beveiliging op B die nog sneller uitschakelt'],
           answer: 'Met een beveiliging op B die ook de stroomrichting ziet',
           why: 'De beveiliging zag veel stroom en dacht aan een fout op B. Maar die stroom liep B uit, niet in. Met de richting erbij blijft B aan. Langer wachten kan ook werken, maar dan brandt een echte fout op B langer door. Een hogere grens kan zo’n fout missen. Dat is gevaarlijk.',
