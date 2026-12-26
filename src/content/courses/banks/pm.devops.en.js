@@ -107,7 +107,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.devops.trunk', quote: 'Many teams therefore keep pull requests small and review within a few hours.' },
       kind: 'best',
-      q: 'A developer waits two days for a colleague to check his code. Meanwhile he builds on, from 40 to 900 lines. The team keeps half an hour free in the morning to check code, but his work keeps being put off. What is the best agreement?',
+      q: 'A developer waits two days for a colleague to check his code. Meanwhile he builds on, from 40 to 900 lines. The team keeps half an hour free every morning to check code, but his work keeps being put off. What is the best agreement?',
       options: ['Make the half hour in the morning longer, a full hour', 'Offer small pieces, and check them the same day', 'Have two colleagues check the code from now on', 'Check everyone’s code together once a week'],
       answer: 'Offer small pieces, and check them the same day',
       close: 'Make the half hour in the morning longer, a full hour',
@@ -597,9 +597,9 @@ export default {
       pairs: [
         ['The monthly update of the printers, which has gone well for a year', 'Once beforehand, for all the next times'],
         ['That same update, but now for the first time on the production line’s computers', 'Discuss the risks first, then plan'],
-        ['Closing a leak that intruders are already abusing today', 'As soon as possible, with a short check'],
+        ['Closing a security hole that intruders are already using today', 'As soon as possible, with a short check'],
       ],
-      why: 'Meeting about the printers each month is a waste. On the production line the same update is suddenly new, and there a fault can stop the line. And with the leak, waiting is more dangerous than changing. In ITIL these three are called a standard change, a normal change and an emergency change.',
+      why: 'Meeting about the printers each month is a waste. On the production line the same update is suddenly new, and there a fault can stop the line. And with the hole, waiting is more dangerous than changing. In ITIL these three are called a standard change, a normal change and an emergency change.',
     },
     {
       id: 'b39',

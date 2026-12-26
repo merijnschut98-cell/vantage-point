@@ -298,7 +298,7 @@ export default {
       text: 'He chooses for himself how he works and learns a lot. Still, he says: “I don’t even know who uses my report.” What he is missing is ___.',
       choices: ['autonomy', 'mastery', 'purpose', 'status'],
       accept: ['purpose'],
-      why: 'He does not see what his work is good for. So tell him that planners use it in the morning to find free beds. The writer Daniel Pink names two more things that motivate people: choosing for yourself how you work (autonomy) and getting better at your trade (mastery). He already has those.',
+      why: 'He does not see what his work is good for. So tell him who uses his report and what those people do with it. The writer Daniel Pink names two more things that motivate people: choosing for yourself how you work (autonomy) and getting better at your trade (mastery). He already has those.',
     },
     {
       id: 'b29',

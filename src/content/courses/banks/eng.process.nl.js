@@ -398,8 +398,8 @@ export default {
       source: { lesson: "eng.process.scheduling", quote: "Allebei falen ze als ze de vrijgavetijd van het lab of de echte reinigingstijden negeren." },
       kind: "all",
       q: "In een fabriek wachten batches vaak op het lab. De planner twijfelt tussen planningssoftware en een whiteboard. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
-      options: ["‘Software kan met veel regels tegelijk rekenen’", "‘Met software hoef je op de vloer niets meer te controleren’", "‘Zonder de wachttijd van het lab gaan ze allebei mis’", "‘Op een whiteboard kun je niet per vat plannen’", "‘Een whiteboard is preciezer, want mensen houden het bij’"],
-      answers: ["‘Software kan met veel regels tegelijk rekenen’", "‘Zonder de wachttijd van het lab gaan ze allebei mis’"],
+      options: ["‘Software kan met veel regels tegelijk rekenen’", "‘Met software hoef je op de vloer niets meer te controleren’", "‘Reken je het wachten op het lab niet mee, dan gaan ze allebei mis’", "‘Op een whiteboard kun je vaten niet apart plannen’", "‘Een whiteboard is preciezer, want mensen houden het bij’"],
+      answers: ["‘Software kan met veel regels tegelijk rekenen’", "‘Reken je het wachten op het lab niet mee, dan gaan ze allebei mis’"],
       why: "Het hulpmiddel is niet het probleem, maar de tijden die je erin zet. Ontbreekt het wachten op het lab, dan klopt geen van beide. Software rekent beter, het whiteboard hangt waar de ploeg kijkt. Plannen per vat kan daar gewoon: je tekent een balk voor elk vat.",
     },
     {

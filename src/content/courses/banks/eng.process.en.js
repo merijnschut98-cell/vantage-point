@@ -398,8 +398,8 @@ export default {
       source: { lesson: "eng.process.scheduling", quote: "Both fail if they ignore lab release times or the real cleaning times." },
       kind: "all",
       q: "In a factory batches often wait for the lab. The planner hesitates between planning software and a whiteboard. Which statements are right? Choose all correct answers.",
-      options: ["‘Software can calculate with many rules at once’", "‘With software you no longer need to check on the floor’", "‘Without the waiting time of the lab both go wrong’", "‘On a whiteboard you cannot plan per vessel’", "‘A whiteboard is more precise, because people update it’"],
-      answers: ["‘Software can calculate with many rules at once’", "‘Without the waiting time of the lab both go wrong’"],
+      options: ["‘Software can calculate with many rules at once’", "‘With software you no longer need to check on the floor’", "‘If you leave out the wait for the lab, both go wrong’", "‘On a whiteboard you cannot plan vessels separately’", "‘A whiteboard is more precise, because people update it’"],
+      answers: ["‘Software can calculate with many rules at once’", "‘If you leave out the wait for the lab, both go wrong’"],
       why: "The tool is not the problem, but the times you put into it. If the waiting for the lab is missing, neither is right. Software calculates better, the whiteboard hangs where the team looks. Planning per vessel is possible there: you draw a bar for each vessel.",
     },
     {
