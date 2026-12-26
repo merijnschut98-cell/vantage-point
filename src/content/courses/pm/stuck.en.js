@@ -34,6 +34,7 @@ export default {
             "Think of a car that will not start. It could be an empty tank, a lost key, a broken engine or nobody who can drive. It all feels the same: the car does not go. But each cause needs its own repair.",
             "Think of a pilot who goes through a checklist before take-off: fuel, route, crew, weight. As soon as an item is not in order, the pilot stops there and fixes it. Carrying on down the list makes no sense."
           ],
+          "model": {"id": "pm.stuck.diagnose.kinds", "after": 1},
           "ask": [
             "r4"
           ]
@@ -265,6 +266,7 @@ export default {
           "simpler": [
             "Think of a detective who looks at the crime scene, hears witnesses and studies the camera footage. If they all tell the same story, the picture holds. If they contradict each other, the detective knows where to dig further."
           ],
+          "model": {"id": "pm.stuck.facts.triangulate", "after": 0},
           "ask": [
             "r1",
             "c0"
@@ -535,6 +537,7 @@ export default {
           "simpler": [
             "Think of a tree: you see the leaves and branches, but what makes the tree grow sits in the roots and the soil. Yellow leaves are a signal; whoever only picks leaves changes nothing about the soil."
           ],
+          "model": {"id": "pm.stuck.rootcause.iceberg", "after": 0},
           "ask": [
             "r1",
             "c0"
@@ -1809,6 +1812,7 @@ export default {
           "simpler": [
             "Think of a pan that catches fire. You do not stop to work out why: you cover the pan and turn off the gas. Only afterwards is there time to look at how it happened."
           ],
+          "model": {"id": "pm.stuck.cynefin.chaos", "after": 0},
           "ask": [
             "r2"
           ]
@@ -2028,6 +2032,7 @@ export default {
           "simpler": [
             "Think of someone who refuses a new phone. Maybe the menu makes no sense to them, they think it is ugly or they distrust the seller. Each reason calls for a different answer."
           ],
+          "model": {"id": "pm.stuck.blocker.levels", "after": 0},
           "ask": [
             "r0",
             "c0"
@@ -2766,6 +2771,7 @@ export default {
           "simpler": [
             "Think of a laundry where the washers are rewarded for speed and the ironers for flawless shirts. The washers rush and leave stains, the ironers refuse every stained shirt, and the customer waits for clean shirts."
           ],
+          "model": {"id": "pm.stuck.turf.clash", "after": 0},
           "ask": [
             "r0"
           ]
@@ -3289,6 +3295,7 @@ export default {
           "simpler": [
             "Think of a board game in which you see your points rise. Even small points make the evening more fun, but a loss lowers the mood more than a point lifts it."
           ],
+          "model": {"id": "pm.stuck.smallwins.principle", "after": 0},
           "ask": [
             "r0"
           ]

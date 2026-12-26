@@ -35,6 +35,7 @@ export default {
             "Denk aan een auto die niet start. Het kan een lege tank zijn, een zoekgeraakte sleutel, een kapotte motor of niemand die kan rijden. Alles voelt hetzelfde: de auto doet het niet. Maar elke oorzaak heeft een eigen reparatie.",
             "Denk aan een piloot die voor het opstijgen een lijst afloopt: brandstof, route, bemanning, gewicht. Zodra een punt niet in orde is, stopt de piloot daar en lost het op. Verder doorlopen heeft dan geen zin."
           ],
+          "model": {"id": "pm.stuck.diagnose.kinds", "after": 1},
           "ask": [
             "r4"
           ]
@@ -267,6 +268,7 @@ export default {
           "simpler": [
             "Denk aan een rechercheur die de plaats van het delict bekijkt, getuigen hoort en camerabeelden bestudeert. Vertellen ze allemaal hetzelfde, dan klopt het beeld. Spreken ze elkaar tegen, dan weet de rechercheur waar verder gezocht moet worden."
           ],
+          "model": {"id": "pm.stuck.facts.triangulate", "after": 0},
           "ask": [
             "r1",
             "c0"
@@ -537,6 +539,7 @@ export default {
           "simpler": [
             "Denk aan een boom: je ziet de bladeren en de takken, maar wat de boom laat groeien zit in de wortels en de grond. Gele bladeren zijn een signaal; wie alleen bladeren plukt, verandert niets aan de grond."
           ],
+          "model": {"id": "pm.stuck.rootcause.iceberg", "after": 0},
           "ask": [
             "r1",
             "c0"
@@ -1809,6 +1812,7 @@ export default {
           "simpler": [
             "Denk aan een pan die vlam vat. Je zoekt niet eerst uit waarom: je dekt de pan af en zet het gas uit. Pas daarna is er tijd om te kijken hoe het gebeurde."
           ],
+          "model": {"id": "pm.stuck.cynefin.chaos", "after": 0},
           "ask": [
             "r2"
           ]
@@ -2028,6 +2032,7 @@ export default {
           "simpler": [
             "Denk aan iemand die een nieuwe telefoon weigert. Misschien snapt die het menu niet, vindt het ding lelijk of vertrouwt de verkoper niet. Elke reden vraagt een ander antwoord."
           ],
+          "model": {"id": "pm.stuck.blocker.levels", "after": 0},
           "ask": [
             "r0",
             "c0"
@@ -2770,6 +2775,7 @@ export default {
           "simpler": [
             "Denk aan een wasserij waar de wassers beloond worden voor snelheid en de strijkers voor foutloze overhemden. De wassers jakkeren en laten vlekken zitten, de strijkers weigeren elk overhemd met een vlek, en de klant wacht op schone overhemden."
           ],
+          "model": {"id": "pm.stuck.turf.clash", "after": 0},
           "ask": [
             "r0"
           ]
@@ -3295,6 +3301,7 @@ export default {
           "simpler": [
             "Denk aan een bordspel waarin je punten ziet stijgen. Zelfs kleine punten maken de avond leuker, maar een verlies drukt de stemming meer dan een punt de stemming verbetert."
           ],
+          "model": {"id": "pm.stuck.smallwins.principle", "after": 0},
           "ask": [
             "r0"
           ]
