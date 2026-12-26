@@ -117,7 +117,7 @@ export default {
           why: 'Now she knows where she stands, and when she will hear more. “I’ll get back to you soon” is just as honest, but she’ll end up ringing you. And she may pass on “probably” as if it were settled.',
         },
         {
-          q: 'The client asks: “Is the presentation ready?” In which answers does he hear that in the first sentence? Pick every correct answer.',
+          q: 'The client asks: “Is the presentation ready?” In which answers does he hear that in the first sentence? Select all that apply.',
           kind: 'all',
           hint: 'Suppose the connection drops after each first sentence. Does he know?',
           options: [
@@ -305,7 +305,7 @@ export default {
           why: 'Everyone stepped around it and no one said a word: that is what the puddle shows. “Hear from the people” is close, but here nobody told him anything. That reason needs a different example.',
         },
         {
-          q: 'You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Choose all that apply.',
+          q: 'You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Select all that apply.',
           kind: 'all',
           hint: 'Suppose someone walks in at your last sentence. Does he know what you want?',
           options: [

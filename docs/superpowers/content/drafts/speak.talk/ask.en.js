@@ -105,7 +105,7 @@ export default {
           why: 'He can’t say yes to “What went differently”. “Missing parts” is your explanation, and he can only say yes or no to it. That way you may never hear it was the rain.',
         },
         {
-          q: 'A colleague says an inspection was strict. Which of these questions are closed? Choose every right answer.',
+          q: 'A colleague says an inspection was strict. Which of these questions are closed? Select all that apply.',
           kind: 'all',
           hint: 'Look at the first word of each question.',
           options: [
@@ -318,7 +318,7 @@ export default {
           why: 'Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime.',
         },
         {
-          q: 'Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Choose all that apply.',
+          q: 'Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Select all that apply.',
           kind: 'all',
           hint: 'Which words make you want to know what came before?',
           options: ['still', 'yesterday', 'stopped saying anything', 'six', 'the customer'],
@@ -713,7 +713,7 @@ export default {
           why: 'First what you need it for, then one question. “Why” with no reason sounds like criticism. Saying what people think, or what you want undone, isn’t asking.',
         },
         {
-          q: 'Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Choose every right answer.',
+          q: 'Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Select all that apply.',
           kind: 'all',
           hint: 'Who may not hear it yet, and who could be put on the spot?',
           options: [

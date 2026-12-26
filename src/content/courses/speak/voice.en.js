@@ -99,7 +99,7 @@ export default {
           why: 'Stress speeds up breath and speech, and you hear your own pace poorly. A recording makes it visible.',
         },
         {
-          q: 'What does a short pause do for the listener? Pick every correct answer.',
+          q: 'What does a short pause do for the listener? Select all that apply.',
           kind: 'all',
           options: [
             'The listener gets time to take in what you said',
@@ -396,7 +396,7 @@ export default {
       said: 'What speakers say: “It was not the long sentence that made it hard, but that I had no breath points.”',
       recall: [
         {
-          q: 'You say: “Yesterday we stopped the line because the sensor drifted and that cost two hours.” Where do you put a small silence? Pick every correct spot.',
+          q: 'You say: “Yesterday we stopped the line because the sensor drifted and that cost two hours.” Where do you put a small silence? Select all that apply.',
           kind: 'all',
           options: ['Between “the” and “line”', 'After “yesterday we stopped the line”', 'After “because the sensor drifted”', 'In the middle of the word “sensor”'],
           answers: ['After “yesterday we stopped the line”', 'After “because the sensor drifted”'],
@@ -574,7 +574,7 @@ export default {
           why: 'The question is sharp, and a short silence gives you time to choose what you say. Answering at once is fine for a simple fact, but here you soon sound rushed. If you first tell what is going well, you dodge the question.',
         },
         {
-          q: 'You are in a video call with colleagues from other countries. You speak English, and for most it is not their own language. What helps? Pick every correct answer.',
+          q: 'You are in a video call with colleagues from other countries. You speak English, and for most it is not their own language. What helps? Select all that apply.',
           kind: 'all',
           options: ['Talk a little slower, in short stretches', 'Wait a little longer after a question', 'Talk faster, because the connection costs time', 'Ask whether it is easy to follow', 'Use sayings and jokes to keep it lively'],
           answers: ['Talk a little slower, in short stretches', 'Wait a little longer after a question', 'Ask whether it is easy to follow'],
@@ -626,7 +626,7 @@ export default {
       practice: [
         {
           hint: 'Imagine you are the one who has to decide. After each reaction, what would you think about what was asked?',
-          q: 'You have just made a proposal and nobody says anything. Which reactions make your own proposal smaller? Choose all that apply.',
+          q: 'You have just made a proposal and nobody says anything. Which reactions make your own proposal smaller? Select all that apply.',
           kind: 'all',
           options: [
             'Saying the same thing again straight away, in other words',
@@ -781,7 +781,7 @@ export default {
           why: 'Movement on the key word gives the listener something to follow. Louder makes everything louder, not livelier.',
         },
         {
-          q: 'You do the voice exercise called the siren, to see how far your pitch can move. What is true about it? Choose all that apply.',
+          q: 'You do the voice exercise called the siren, to see how far your pitch can move. What is true about it? Select all that apply.',
           kind: 'all',
           options: [
             'You glide smoothly up and down',
@@ -1288,7 +1288,7 @@ export default {
           why: 'Weight asks for calm, energy asks for movement. If the melody does not fit the message, it sounds false or lifeless.',
         },
         {
-          q: 'What can go wrong if you speak English with the melody of your Dutch? Choose all that apply.',
+          q: 'What can go wrong if you speak English with the melody of your Dutch? Select all that apply.',
           kind: 'all',
           options: [
             'You can sound flatter than you mean',
@@ -1641,7 +1641,7 @@ export default {
           why: 'Usually that is just one idea. Then you breathe in a place where a pause fits anyway, and the listener hears what belongs together.',
         },
         {
-          q: 'You are reading a text aloud. Where is it best to breathe? Choose all that apply.',
+          q: 'You are reading a text aloud. Where is it best to breathe? Select all that apply.',
           kind: 'all',
           options: [
             'Right between an article and its noun',
@@ -1883,7 +1883,7 @@ export default {
       practice: [
         {
           hint: 'For each colleague, check which number belongs to which part of the breath.',
-          q: 'Some colleagues want to calm down before a meeting and count their breathing. Who breathes in the way that helps with that? Choose all that apply.',
+          q: 'Some colleagues want to calm down before a meeting and count their breathing. Who breathes in the way that helps with that? Select all that apply.',
           kind: 'all',
           options: [
             'Sam: in for three counts and out for five',
@@ -2228,7 +2228,7 @@ export default {
           why: 'When someone mumbles, the mouth hardly opens and the consonants disappear. With a loose jaw and a clear p, t and k you hear again where a word starts and ends. If he speaks louder, you just get louder mumbling.',
         },
         {
-          q: 'What helps you make consonants clear? Choose all that apply.',
+          q: 'What helps you make consonants clear? Select all that apply.',
           kind: 'all',
           options: [
             'Keeping your mouth almost closed',
@@ -2431,7 +2431,7 @@ export default {
           why: 'Slowly you learn to make the sounds well. Speed up too early, and you practise the mistakes too. Whether it was still clear at that higher pace, you hear when you listen back.',
         },
         {
-          q: 'You want the last words of your sentences to be heard well and to stick. What helps with that? Choose all that apply.',
+          q: 'You want the last words of your sentences to be heard well and to stick. What helps with that? Select all that apply.',
           kind: 'all',
           options: [
             'Breathing on until the last word',
@@ -2607,7 +2607,7 @@ export default {
           why: 'Close and short, with sharp consonants and a repeat, catches what the noise drowns out. Simply speaking louder does not.',
         },
         {
-          q: 'You are wearing hearing protection and talking with a colleague. What is true about that? Choose all that apply.',
+          q: 'You are wearing hearing protection and talking with a colleague. What is true about that? Select all that apply.',
           kind: 'all',
           options: [
             'Your own voice often sounds louder inside your head',
@@ -2793,7 +2793,7 @@ export default {
           why: 'If you speak faster, your voice often goes up too and you sound flatter. If you slow down again, your pitch and volume often follow by themselves. So practising them apart helps less.',
         },
         {
-          q: 'You are in the third hour of a workshop and your voice is flattening. What helps your energy? Choose all that apply.',
+          q: 'You are in the third hour of a workshop and your voice is flattening. What helps your energy? Select all that apply.',
           kind: 'all',
           options: [
             'Not starting at full power',

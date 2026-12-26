@@ -116,7 +116,7 @@ export default {
           why: 'This adds something he can build on. The hours are a fair point, but after “and” it is still a brake. Cheering alone adds nothing.',
         },
         {
-          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Choose all that apply.',
+          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Select all that apply.',
           kind: 'all',
           hint: 'For each sentence, look at what happens to her idea after “and”.',
           options: [
@@ -546,7 +546,7 @@ export default {
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
-          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Choose all that are right.',
+          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Select all that apply.',
           kind: 'all',
           hint: 'Which of her words do the sentences leave lying?',
           options: [

@@ -156,7 +156,7 @@ export default {
           why: 'Voltage pushes, current flows and power is the rate at which energy is used, usually counted in kilowatts of 1,000 W each.',
         },
         {
-          q: 'A family has a modest yearly total, but the main fuse switches off at 18:00. Which statements fit? Tick all that apply.',
+          q: 'A family has a modest yearly total, but the main fuse switches off at 18:00. Which statements fit? Select all that apply.',
           kind: 'all',
           options: ['The yearly kWh decides what the main fuse can carry', 'Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment', 'A modest yearly total rules out a high peak'],
           answers: ['Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment'],
@@ -397,7 +397,7 @@ export default {
           why: 'Experts do not agree on this number, so ask for the source and see whether the plan holds at a high and a low value. One high value can open up streets years too early. It is a good choice, though, when the street is already open now.',
         },
         {
-          q: 'A neighbourhood goes off gas. Which of these push its evening peak up? Tick all that apply.',
+          q: 'A neighbourhood goes off gas. Which of these push its evening peak up? Select all that apply.',
           kind: 'all',
           options: ['Panels that feed back at noon', 'Heat pumps that run together on a cold evening', 'Cars that charge after work at 11 kW a car', 'Many households cooking at 18:00', 'Smart charging that spreads cars over the night'],
           answers: ['Heat pumps that run together on a cold evening', 'Cars that charge after work at 11 kW a car', 'Many households cooking at 18:00'],
@@ -635,7 +635,7 @@ export default {
           why: 'First find out whether it is a voltage problem, then measure it, pick the cheapest fix and check that it does not cause a new problem on a winter evening.',
         },
         {
-          q: 'On a sunny afternoon, solar roofs feed back along a long street cable. Which of these push the voltage at the far end higher? Tick all that apply.',
+          q: 'On a sunny afternoon, solar roofs feed back along a long street cable. Which of these push the voltage at the far end higher? Select all that apply.',
           kind: 'all',
           options: ['More roofs on the cable feeding back at the same time', 'Homes on the cable using more of their own power at noon', 'An extra cable next to the old one', 'A transformer set one position higher', 'A longer cable to the last home'],
           answers: ['More roofs on the cable feeding back at the same time', 'A transformer set one position higher', 'A longer cable to the last home'],

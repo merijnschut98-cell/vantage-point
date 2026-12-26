@@ -283,7 +283,7 @@ export default {
       said: 'What an experienced trainer might tell you: “Learn your first sentence. You already know the rest.”',
       recall: [
         {
-          q: 'You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Pick every correct answer.',
+          q: 'You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Select all that apply.',
           kind: 'all',
           hint: 'Say them out loud, in one breath. What do you picture?',
           options: [
@@ -575,7 +575,7 @@ export default {
           why: 'He keeps the penguin at the bar, and meanwhile he looks for the punchline. Starting all over can help too, but then he’ll soon be stuck in exactly the same spot. The punchline was never found.',
         },
         {
-          q: 'Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Choose all that apply.',
+          q: 'Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Select all that apply.',
           kind: 'all',
           hint: 'Say the sentence out loud. Does the room know afterwards that you’ll go on?',
           options: [
@@ -738,7 +738,7 @@ export default {
           why: 'If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little.',
         },
         {
-          q: 'In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Pick every correct answer.',
+          q: 'In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences do you not want to have to search?',
           options: [

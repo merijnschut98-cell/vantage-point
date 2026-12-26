@@ -325,7 +325,7 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Select all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
@@ -476,7 +476,7 @@ export default {
           hint: 'How much is at stake for this man?',
         },
         {
-          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
+          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Select all that apply.',
           kind: 'all',
           options: [
             'That someone can get hurt: a safety guard is switched off',
@@ -662,7 +662,7 @@ export default {
           hint: 'What do you know for certain, and what will the sponsor wonder after your sentence?',
         },
         {
-          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
+          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Select all that apply.',
           kind: 'all',
           options: [
             'Who on the evening shift brought it up',
@@ -687,7 +687,7 @@ export default {
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Select all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -901,7 +901,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -1034,7 +1034,7 @@ export default {
           why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
-          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',
+          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
@@ -1409,7 +1409,7 @@ export default {
           why: 'He asks and you already know, so he gets the answer. “Like everyone else” sounds fair, but it leaves him waiting for something that is settled. “Probably not” gives him hope that isn’t there.',
         },
         {
-          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Pick every correct answer.',
+          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Select all that apply.',
           kind: 'all',
           hint: 'With each sentence, look at which of the two of you it is really about.',
           options: [
@@ -1833,7 +1833,7 @@ export default {
       said: 'What you hear: “Just tell me what you do know and what you don’t.”',
       recall: [
         {
-          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
+          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Select all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
           options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it works differently. What did you see?”'],

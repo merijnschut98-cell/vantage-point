@@ -137,7 +137,7 @@ export default {
           why: '“No load” means nobody is using power; the iron core still costs energy then. “Load” is what customers use: the busier, the more heat in the copper. Dyn5 is a code that has to match when you connect two transformers to each other.',
         },
         {
-          q: 'In a secondary substation (transformer kiosk) along the street a transformer turns 10,000 volts into 400 volts for the homes. What is true about it? Choose all the right answers.',
+          q: 'In a secondary substation (transformer kiosk) along the street a transformer turns 10,000 volts into 400 volts for the homes. What is true about it? Select all that apply.',
           kind: 'all',
           options: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'At night, with no use, it loses no energy', 'Its core is solid copper, not iron', 'It hums softly, even when nothing is wrong'],
           answers: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'It hums softly, even when nothing is wrong'],
@@ -305,7 +305,7 @@ export default {
           why: 'The power follows this route: in through the switchgear, through the transformer, and via the rack to the streets. If one street has a short circuit, that one fuse blows and the rest stays on. The grilles are needed because a transformer gets warm.',
         },
         {
-          q: 'You walk past a secondary substation (transformer kiosk) in a residential area. What suggests that something is not right? Choose all the right answers.',
+          q: 'You walk past a secondary substation (transformer kiosk) in a residential area. What suggests that something is not right? Select all that apply.',
           kind: 'all',
           options: ['The transformer hums softly and steadily day and night', 'The ventilation grilles have been closed off', 'On cold evenings fuses blow', 'It is a small grey building with grilles in the door'],
           answers: ['The ventilation grilles have been closed off', 'On cold evenings fuses blow'],
@@ -476,7 +476,7 @@ export default {
           why: 'What does not meet the law drops out at once: no need to calculate it. Then you turn the loss into an amount, because you cannot add kW and euros. It takes the total to show who is really cheaper.',
         },
         {
-          q: 'A colleague compares offers for transformers. He wants to include what their energy loss costs: in the core (day and night) and in the copper (when it is busy). Which steps are wrong? Choose all the right answers.',
+          q: 'A colleague compares offers for transformers. He wants to include what their energy loss costs: in the core (day and night) and in the copper (when it is busy). Which steps are wrong? Select all that apply.',
           kind: 'all',
           options: ['Choosing on the lowest purchase price after all', 'Calculating the loss of the core over a whole year', 'Calculating with an energy price from years ago', 'Checking that the winner also wins if energy gets dearer', 'Counting loss in the copper as heavily as in the core'],
           answers: ['Choosing on the lowest purchase price after all', 'Calculating with an energy price from years ago', 'Counting loss in the copper as heavily as in the core'],
@@ -638,7 +638,7 @@ export default {
           why: 'The first two tackle the loss on the way: a better path or a shorter path. The third shifts everything at once, so it does not help if one street is too high and the other too low. The fourth costs little, but also does little in a street.',
         },
         {
-          q: 'A cable runs from a transformer along a long street with homes and solar panels. What is true about the voltage in that street? Choose all the right answers.',
+          q: 'A cable runs from a transformer along a long street with homes and solar panels. What is true about the voltage in that street? Select all that apply.',
           kind: 'all',
           options: ['On a sunny afternoon it is lowest at the end', 'On a winter evening it is lowest at the end', 'Solar panels sending power back push it up', 'It may be 20% higher or lower than 230 volts', 'The transformer starts at 230 volts, without margin'],
           answers: ['On a winter evening it is lowest at the end', 'Solar panels sending power back push it up'],
@@ -801,7 +801,7 @@ export default {
           why: 'Visiting tens of thousands and opening a sealed tank costs more than it yields. Their oil does age. So for small transformers the grid operator watches other things: age, how busy they are and which types often fail.',
         },
         {
-          q: 'A transformer has been in the same street for thirty years. It now gets warm more often and for longer than before. What can cause that? Choose all the right answers.',
+          q: 'A transformer has been in the same street for thirty years. It now gets warm more often and for longer than before. What can cause that? Select all that apply.',
           kind: 'all',
           options: ['The oil and steel inside warm up slowly', 'The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening', 'A bigger transformer was put in the secondary substation'],
           answers: ['The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening'],
@@ -976,7 +976,7 @@ export default {
           why: 'Think of a rev counter: up to 98 degrees at the hottest place (the hotspot) is the green part. Up to 120 is allowed, but it costs lifetime. In an emergency, when a neighbouring station fails, more current may pass for a while. At 140 a short circuit can occur at once.',
         },
         {
-          q: 'A transformer says 400 kVA. What is true about that number? Choose all the right answers.',
+          q: 'A transformer says 400 kVA. What is true about that number? Select all that apply.',
           kind: 'all',
           options: ['This much it may supply day and night at a normal temperature', 'On a cold evening it can go above it for a while', 'If it goes above it, it breaks at once', 'Above it is allowed, if you track how hot it gets', 'It already allows for long hot summer afternoons'],
           answers: ['This much it may supply day and night at a normal temperature', 'On a cold evening it can go above it for a while', 'Above it is allowed, if you track how hot it gets'],
@@ -1316,7 +1316,7 @@ export default {
           why: 'The score says which transformer is in poor condition. The British method and the Dutch agreements say how to go about that properly. Whether the score is right shows once you put it next to real faults, and those are in Nestor.',
         },
         {
-          q: 'A grid operator knows which transformers are in the worst condition. It cannot replace them all. What else can it do that is smart? Choose all the right answers.',
+          q: 'A grid operator knows which transformers are in the worst condition. It cannot replace them all. What else can it do that is smart? Select all that apply.',
           kind: 'all',
           options: ['Order at once on a bad score, without checking that the score is right', 'Let a busy and a quiet transformer swap places', 'No longer count in the score how busy a transformer is', 'Replace the oldest where the street has to be opened anyway', 'Have a big one refurbished: dry the oil and seal the leaks'],
           answers: ['Let a busy and a quiet transformer swap places', 'Replace the oldest where the street has to be opened anyway', 'Have a big one refurbished: dry the oil and seal the leaks'],
@@ -1488,7 +1488,7 @@ export default {
           why: 'The first two say what the insulation is made of. That matters when something breaks: a paper cable needs other materials and other hands. The last two are places where work was done by hand, and there it goes wrong more often.',
         },
         {
-          q: 'A power cable in the ground has failed. Which of these things can be the cause? Choose all the right answers.',
+          q: 'A power cable in the ground has failed. Which of these things can be the cause? Select all that apply.',
           kind: 'all',
           options: ['Someone hit the cable while digging', 'A joint between two cables was made in a hurry, in a wet pit', 'While a joint was made, a tent stood over the pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
           answers: ['Someone hit the cable while digging', 'A joint between two cables was made in a hurry, in a wet pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],

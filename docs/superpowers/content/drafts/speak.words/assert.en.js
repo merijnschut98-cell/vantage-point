@@ -162,7 +162,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -295,7 +295,7 @@ export default {
           why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
-          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',
+          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
@@ -670,7 +670,7 @@ export default {
           why: 'He asks and you already know, so he gets the answer. “Like everyone else” sounds fair, but it leaves him waiting for something that is settled. “Probably not” gives him hope that isn’t there.',
         },
         {
-          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Pick every correct answer.',
+          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Select all that apply.',
           kind: 'all',
           hint: 'With each sentence, look at which of the two of you it is really about.',
           options: [

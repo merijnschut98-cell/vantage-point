@@ -88,7 +88,7 @@ export default {
           why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
-          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
+          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Select all that apply.',
           kind: 'all',
           hint: 'Take the price change away in your head and see what is left.',
           options: ['More bikes come off the line at the same price', 'The same bikes get 10 percent more expensive', 'A hospital treats more patients', 'Petrol gets more expensive and the same amount is filled up', 'Barbers cut more customers’ hair for the same fee'],
@@ -244,7 +244,7 @@ export default {
           why: 'One hour of paid work a week is enough to count. She does want more hours, but that is not in the unemployment figure.',
         },
         {
-          q: 'Who counts as unemployed? Choose all that apply.',
+          q: 'Who counts as unemployed? Select all that apply.',
           kind: 'all',
           hint: 'Test each case against every part of the definition.',
           options: ['Tom lost his job, is applying and can start tomorrow', 'Ria stopped looking because she thinks there are no jobs', 'A student without a side job who wants one and can start now', 'Bas works three hours a week and wants more', 'Noor wants a job but cannot start until next year'],
@@ -429,7 +429,7 @@ export default {
           why: 'This is the Baumol effect. Sectors compete for the same people, even when they do not become more productive at the same pace.',
         },
         {
-          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Choose all that apply.',
+          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Select all that apply.',
           kind: 'all',
           hint: 'Ask yourself where extra people for all those vacancies would have to come from.',
           options: ['More people are reaching retirement age', 'Dutch people rarely work part-time', 'Few young people are added who can work', 'Many people who could work do not want to', 'Most who can and want to work already have a job'],
@@ -543,7 +543,7 @@ export default {
       said: 'What you hear: “GDP is nonsense, it is about happiness.”',
       recall: [
         {
-          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Choose all that apply.',
+          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Select all that apply.',
           kind: 'all',
           hint: 'Ask of each: does the total go up, and does anyone really gain from it?',
           options: ['More traffic jams mean more petrol is sold', 'Prices go up, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],

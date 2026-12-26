@@ -263,7 +263,7 @@ export default {
           why: 'Keep the original first, or there is no way back. Check before you calculate, or a double or empty line is already in your figure. Only then do you know what you left out. With that noted next to it, someone else can check your figure.',
         },
         {
-          q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.',
+          q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Select all that apply.',
           kind: 'all',
           options: ['The columns are in another order than you asked', 'Thirty lines have no end time', 'The machine names in the extract are in capitals', 'One report number is in there twice with the same times', 'The first line is from three weeks before June'],
           answers: ['Thirty lines have no end time', 'One report number is in there twice with the same times', 'The first line is from three weeks before June'],
@@ -442,7 +442,7 @@ export default {
           why: 'First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong.',
         },
         {
-          q: 'Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.',
+          q: 'Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Select all that apply.',
           kind: 'all',
           options: ['Who enters it, and at what moment?', 'Which system counts as the official one?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which source gives the kindest number?'],
           answers: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?'],
@@ -580,7 +580,7 @@ export default {
           why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing.',
         },
         {
-          q: 'A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.',
+          q: 'A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Select all that apply.',
           kind: 'all',
           options: ['The end time from before the change', 'The colour the number gets afterwards', 'Who changed it and on which day', 'The reason for the change', 'The appraisal of the technician on the fault', 'The end time after the change'],
           answers: ['The end time from before the change', 'Who changed it and on which day', 'The reason for the change', 'The end time after the change'],

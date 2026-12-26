@@ -134,7 +134,7 @@ export default {
      "why": "Now she knows where she stands, and when she will hear more. “I’ll get back to you soon” is just as honest, but she’ll end up ringing you. And she may pass on “probably” as if it were settled."
     },
     {
-     "q": "The client asks: “Is the presentation ready?” In which answers does he hear that in the first sentence? Pick every correct answer.",
+     "q": "The client asks: “Is the presentation ready?” In which answers does he hear that in the first sentence? Select all that apply.",
      "kind": "all",
      "hint": "Suppose the connection drops after each first sentence. Does he know?",
      "options": [
@@ -358,7 +358,7 @@ export default {
      "why": "Everyone stepped around it and no one said a word: that is what the puddle shows. “Hear from the people” is close, but here nobody told him anything. That reason needs a different example."
     },
     {
-     "q": "You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Choose all that apply.",
+     "q": "You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Select all that apply.",
      "kind": "all",
      "hint": "Suppose someone walks in at your last sentence. Does he know what you want?",
      "options": [
@@ -984,7 +984,7 @@ export default {
      "why": "For you every box comes with a story. For her it is a box with a name in it. That you drew it for your team explains why she doesn’t get it, but not why you missed the gaps."
     },
     {
-     "q": "It is a new colleague’s first day. Which sentences can he follow without further explanation? Pick all the right ones.",
+     "q": "It is a new colleague’s first day. Which sentences can he follow without further explanation? Select all that apply.",
      "kind": "all",
      "hint": "Is there a word in it you didn’t know on your own first day?",
      "options": [
@@ -1387,7 +1387,7 @@ export default {
      "why": "He knows stock better than you do. What is new is what the cards change, so begin there. The cupboard is a good picture for someone who never reorders anything; he does it every day. And rules without that difference are just things to memorise."
     },
     {
-     "q": "You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Choose all that apply.",
+     "q": "You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Select all that apply.",
      "kind": "all",
      "hint": "Can he answer it with just “yes”?",
      "options": [
@@ -1827,7 +1827,7 @@ export default {
    "said": "What a colleague may say after a long story: “Right… and then?”",
    "recall": [
     {
-     "q": "A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Choose all that apply.",
+     "q": "A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Select all that apply.",
      "kind": "all",
      "hint": "Where had the speaker expected something else?",
      "options": [
@@ -2053,7 +2053,7 @@ export default {
      "why": "She now knows what you did and what the shift did. “We” is a good answer when someone asks about the project, but this conversation is about you. If you just say “I”, you leave out the shift, and that will come out one day."
     },
     {
-     "q": "You helped a team with the store for spare parts. Which sentences are a result? Choose all that apply.",
+     "q": "You helped a team with the store for spare parts. Which sentences are a result? Select all that apply.",
      "kind": "all",
      "hint": "Imagine someone asks what is different now from before you came.",
      "options": [
@@ -2291,7 +2291,7 @@ export default {
      "why": "He asks why the morning ran late: four hours of standstill is the answer. The lamp comes after; that sentence belongs first when he asks how to prevent it. A lamp in the night is nicely told, but he has one minute."
     },
     {
-     "q": "Your point: the customer can’t find the manual because it is at the bottom of the box. Which details can go? Choose all that apply.",
+     "q": "Your point: the customer can’t find the manual because it is at the bottom of the box. Which details can go? Select all that apply.",
      "kind": "all",
      "hint": "Take out one at a time and say the point again.",
      "options": [
@@ -2699,7 +2699,7 @@ export default {
      "why": "They now know what is coming and what it asks of them. “I’ll take you through” names the subject, but not what is in it for them. Four fields fewer is good news: your first point, after the opening."
     },
     {
-     "q": "Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Choose all that apply.",
+     "q": "Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Select all that apply.",
      "kind": "all",
      "hint": "Imagine they are inside a minute from now. What must they already know?",
      "options": [
@@ -2915,7 +2915,7 @@ export default {
      "why": "This sentence closes the filling in and opens the start date. “First point, second point” faces both ways too, but it gives just numbers: anyone who drifted off still doesn’t know what it is about."
     },
     {
-     "q": "Which bridge sentences let you hear what one point has to do with the other? Choose all that apply.",
+     "q": "Which bridge sentences let you hear what one point has to do with the other? Select all that apply.",
      "kind": "all",
      "hint": "After the sentence, can you explain why the second point follows the first?",
      "options": [
@@ -3193,7 +3193,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Choose all that apply.",
+     "q": "You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Select all that apply.",
      "kind": "all",
      "hint": "What is the manager standing next to tomorrow, with his own people?",
      "options": [
@@ -3377,7 +3377,7 @@ export default {
    "said": "What a chair may say after a good short version: “Clear. Send that page and we’ll decide.”",
    "recall": [
     {
-     "q": "You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Choose all that apply.",
+     "q": "You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Select all that apply.",
      "kind": "all",
      "hint": "What must someone know to say yes? The rest can go on paper.",
      "options": [

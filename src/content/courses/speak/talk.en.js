@@ -142,7 +142,7 @@ export default {
      "why": "The three ways and the sail belong together: that is his point. “In one fixed place” is a good idea, but it is your idea. With just the wrong sail, you lose how it came to that."
     },
     {
-     "q": "A painter says: “The new brushes are fine. But after a day they lose hairs, and then I pick those out of the varnish.” Which summaries say something he did not say? Choose all correct answers.",
+     "q": "A painter says: “The new brushes are fine. But after a day they lose hairs, and then I pick those out of the varnish.” Which summaries say something he did not say? Select all that apply.",
      "kind": "all",
      "hint": "For each sentence, look for the painter’s words it rests on.",
      "options": [
@@ -407,7 +407,7 @@ export default {
      "why": "A shaking voice is more than “a bit of a shame”. After a disaster he has to calm you down. And the poster surely looks great, but then you act as if you did not hear that voice."
     },
     {
-     "q": "A forklift driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think the screen is a good idea. Which sentences show that you understand him, without pretending you agree? Choose all correct answers.",
+     "q": "A forklift driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think the screen is a good idea. Which sentences show that you understand him, without pretending you agree? Select all that apply.",
      "kind": "all",
      "hint": "Which sentences can you mean, while still liking that screen?",
      "options": [
@@ -928,7 +928,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "You want to invite someone to say something, and give him the room not to. Which sentences have a way out? Choose all correct answers.",
+     "q": "You want to invite someone to say something, and give him the room not to. Which sentences have a way out? Select all that apply.",
      "kind": "all",
      "hint": "Suppose he does not want to. What can he do then, without it being noticed?",
      "options": [
@@ -1101,7 +1101,7 @@ export default {
      "why": "He can’t say yes to “What went differently”. “Missing parts” is your explanation, and he can only say yes or no to it. That way you may never hear it was the rain."
     },
     {
-     "q": "A colleague says an inspection was strict. Which of these questions are closed? Choose every right answer.",
+     "q": "A colleague says an inspection was strict. Which of these questions are closed? Select all that apply.",
      "kind": "all",
      "hint": "Look at the first word of each question.",
      "options": [
@@ -1348,7 +1348,7 @@ export default {
      "why": "Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime."
     },
     {
-     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Choose all that apply.",
+     "q": "Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Select all that apply.",
      "kind": "all",
      "hint": "Which words make you want to know what came before?",
      "options": [
@@ -1813,7 +1813,7 @@ export default {
      "why": "First what you need it for, then one question. “Why” with no reason sounds like criticism. Saying what people think, or what you want undone, isn’t asking."
     },
     {
-     "q": "Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Choose every right answer.",
+     "q": "Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Select all that apply.",
      "kind": "all",
      "hint": "Who may not hear it yet, and who could be put on the spot?",
      "options": [
@@ -2307,7 +2307,7 @@ export default {
      "why": "She hears why you are going and that you listened. “Sorry, got to run” is honest, and enough if you are already late, but then she doesn’t know whether you heard her story. “Another time” sounds warm, but it is a promise, and she doesn’t know you have to go."
     },
     {
-     "q": "Someone asks: “Done anything fun?” Which answers give him something to carry on with? Choose all the correct answers.",
+     "q": "Someone asks: “Done anything fun?” Which answers give him something to carry on with? Select all that apply.",
      "kind": "all",
      "hint": "Can you think of a follow-up question other than “such as?”",
      "options": [
@@ -2526,7 +2526,7 @@ export default {
      "why": "He offers a little attention, with his eyes on the bottles. Ten questions are far more than that. Walking off turns down what he offered, and standing there waiting looks over his shoulder."
     },
     {
-     "q": "First day at the belt, you know nobody. Which questions are curious without prying? Choose all the correct answers.",
+     "q": "First day at the belt, you know nobody. Which questions are curious without prying? Select all that apply.",
      "kind": "all",
      "hint": "With which question could the answer cause someone trouble later?",
      "options": [
@@ -3027,7 +3027,7 @@ export default {
      "why": "This adds something he can build on. The hours are a fair point, but after “and” it is still a brake. Cheering alone adds nothing."
     },
     {
-     "q": "Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Choose all that apply.",
+     "q": "Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Select all that apply.",
      "kind": "all",
      "hint": "For each sentence, look at what happens to her idea after “and”.",
      "options": [
@@ -3521,7 +3521,7 @@ export default {
      "lintOk": "a natural wrong answer from real life; it happens to share no word with the lesson"
     },
     {
-     "q": "Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Choose all that are right.",
+     "q": "Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Select all that apply.",
      "kind": "all",
      "hint": "Which of her words do the sentences leave lying?",
      "options": [

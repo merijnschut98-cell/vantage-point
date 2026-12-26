@@ -335,7 +335,7 @@ export default {
           why: 'She hears why you are going and that you listened. “Sorry, got to run” is honest, and enough if you are already late, but then she doesn’t know whether you heard her story. “Another time” sounds warm, but it is a promise, and she doesn’t know you have to go.',
         },
         {
-          q: 'Someone asks: “Done anything fun?” Which answers give him something to carry on with? Choose all the correct answers.',
+          q: 'Someone asks: “Done anything fun?” Which answers give him something to carry on with? Select all that apply.',
           kind: 'all',
           hint: 'Can you think of a follow-up question other than “such as?”',
           options: [
@@ -525,7 +525,7 @@ export default {
           why: 'He offers a little attention, with his eyes on the bottles. Ten questions are far more than that. Walking off turns down what he offered, and standing there waiting looks over his shoulder.',
         },
         {
-          q: 'First day at the belt, you know nobody. Which questions are curious without prying? Choose all the correct answers.',
+          q: 'First day at the belt, you know nobody. Which questions are curious without prying? Select all that apply.',
           kind: 'all',
           hint: 'With which question could the answer cause someone trouble later?',
           options: [

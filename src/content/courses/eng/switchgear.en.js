@@ -305,7 +305,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a neighbourhood a short circuit can become heavier than before. You check the rating plate to see if the switchgear panel can take it. Which figures are about short circuits? Choose all that apply.',
+          q: 'In a neighbourhood a short circuit can become heavier than before. You check the rating plate to see if the switchgear panel can take it. Which figures are about short circuits? Select all that apply.',
           kind: 'all',
           options: ['The highest current peak the panel can bear', 'The current that may flow day and night: 630 A', 'The largest current the circuit breaker can stop', 'The current the panel can bear for one second'],
           answers: ['The highest current peak the panel can bear', 'The largest current the circuit breaker can stop', 'The current the panel can bear for one second'],
@@ -796,7 +796,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You stand in front of a switchgear panel with a technician and look at the front. What can you usually see there, without opening anything? Choose all that apply.',
+          q: 'You stand in front of a switchgear panel with a technician and look at the front. What can you usually see there, without opening anything? Select all that apply.',
           kind: 'all',
           options: ['A drawing with pointers (mimic diagram): is the switch open, closed or connected to earth', 'A map that shows where the cables lie in the street', 'A gauge that shows whether the gas is still in the panel', 'Interlocks that block a wrong action', 'A screen with the temperature inside the panel'],
           answers: ['A drawing with pointers (mimic diagram): is the switch open, closed or connected to earth', 'A gauge that shows whether the gas is still in the panel', 'Interlocks that block a wrong action'],
@@ -1625,7 +1625,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit the fuse closest to the fault should go first. That worked well for years. Which changes can upset that order? Choose all that apply.',
+          q: 'In a short circuit the fuse closest to the fault should go first. That worked well for years. Which changes can upset that order? Select all that apply.',
           kind: 'all',
           options: ['A blown fuse was replaced by one of the same size', 'Another source now also supplies power to the grid', 'The protection was tested and not adjusted', 'A larger fuse was fitted, because the old one kept blowing', 'An extra earth connection was added at the secondary substation'],
           answers: ['Another source now also supplies power to the grid', 'A larger fuse was fitted, because the old one kept blowing'],
@@ -1787,7 +1787,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit in a substation current flows to the fault from all sides. Which changes make that short circuit heavier? Choose all that apply.',
+          q: 'In a short circuit in a substation current flows to the fault from all sides. Which changes make that short circuit heavier? Select all that apply.',
           kind: 'all',
           options: ['A second transformer starts running beside the first', 'A cable in the neighbourhood gets a kilometre longer', 'A factory with a very large motor arrives nearby', 'A hundred new homes are connected to that cable', 'Two halves of the station are connected to each other'],
           answers: ['A second transformer starts running beside the first', 'A factory with a very large motor arrives nearby', 'Two halves of the station are connected to each other'],

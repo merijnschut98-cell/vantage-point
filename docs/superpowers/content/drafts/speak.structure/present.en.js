@@ -92,7 +92,7 @@ export default {
           why: 'They now know what is coming and what it asks of them. “I’ll take you through” names the subject, but not what is in it for them. Four fields fewer is good news: your first point, after the opening.',
         },
         {
-          q: 'Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Choose all that apply.',
+          q: 'Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Select all that apply.',
           kind: 'all',
           hint: 'Imagine they are inside a minute from now. What must they already know?',
           options: [
@@ -268,7 +268,7 @@ export default {
           why: 'This sentence closes the filling in and opens the start date. “First point, second point” faces both ways too, but it gives just numbers: anyone who drifted off still doesn’t know what it is about.',
         },
         {
-          q: 'Which bridge sentences let you hear what one point has to do with the other? Choose all that apply.',
+          q: 'Which bridge sentences let you hear what one point has to do with the other? Select all that apply.',
           kind: 'all',
           hint: 'After the sentence, can you explain why the second point follows the first?',
           options: [
@@ -515,7 +515,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Choose all that apply.',
+          q: 'You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Select all that apply.',
           kind: 'all',
           hint: 'What is the manager standing next to tomorrow, with his own people?',
           options: [
@@ -656,7 +656,7 @@ export default {
       said: 'What a chair may say after a good short version: “Clear. Send that page and we’ll decide.”',
       recall: [
         {
-          q: 'You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Choose all that apply.',
+          q: 'You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Select all that apply.',
           kind: 'all',
           hint: 'What must someone know to say yes? The rest can go on paper.',
           options: [

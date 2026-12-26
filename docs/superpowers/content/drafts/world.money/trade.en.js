@@ -137,11 +137,11 @@ export default {
           why: 'The country pays more for goods from abroad than it earns from abroad. That difference is called a trade deficit. It is about buying and selling, so it is not the same as a government deficit.',
         },
         {
-          q: 'Cheap imports hit a factory in a small village. Why do you often hear that loss louder than the gain?',
+          q: 'A village factory closes because its products are cheaper from abroad. Buyers all over the country now pay a little less. Yet you mostly hear about the closure. Why?',
           hint: 'Compare how much each person notices.',
-          options: ['The loss adds up to more than what buyers gain', 'The gain reaches buyers after many years', 'A few people lose a lot and many gain a little', 'The gain ends up with firms in other countries'],
-          answer: 'A few people lose a lot and many gain a little',
-          why: 'A few euros of benefit per buyer goes unnoticed, a lost job does not. That does not yet say which of the two adds up to more.',
+          options: ['The loss adds up to more than what buyers save', 'Buyers notice the lower price after decades', 'A few people lose a lot, and many people gain a little', 'The benefit ends up with firms in other countries'],
+          answer: 'A few people lose a lot, and many people gain a little',
+          why: 'A few euros of benefit per buyer goes unnoticed, and nobody rings a newspaper about it. Someone who loses their job notices every day, and the whole village sees it. That does not yet say which of the two adds up to more.',
         },
       ],
       situation: {
@@ -299,7 +299,7 @@ export default {
           why: 'After the outer border it moves freely through the customs union. Italy charges nothing extra.',
         },
         {
-          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Choose all that apply.',
+          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Select all that apply.',
           kind: 'all',
           hint: 'A tariff makes imports dearer. What could you want to achieve with that?',
           options: ['Protecting jobs at home', 'Making goods cheaper for buyers', 'Raising money for the government', 'Answering state support elsewhere'],
@@ -409,15 +409,15 @@ export default {
           why: 'Without a seal no pump is finished, even with plenty of motors. What counts is not the price, but how long your stock lasts. Another company usually has no such special seal on the shelf, and you have to approve it first. A few weeks of extra seals would have made a big difference.',
         },
         {
-          q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop one day. It looks at three measures. Match each measure to what it brings.',
+          q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop. It looks at three measures. Which danger remains with each measure?',
           kind: 'match',
-          hint: 'For each measure, ask which problem it makes smaller.',
+          hint: 'For each measure, imagine it has already been taken. What can still go wrong?',
           pairs: [
-            ['Four weeks of extra stock', 'Time to sit out a disruption'],
-            ['Approving a second supplier', 'Another address if the first one drops out'],
-            ['Having the part made in Poland', 'A shorter road and less time on the way'],
+            ['Four weeks of extra stock', 'A disruption of three months'],
+            ['A second supplier, also in Asia', 'A sea route that closes for both'],
+            ['Having it all made in one factory in Poland', 'A strike in that one factory'],
           ],
-          why: 'With extra stock you keep working for four weeks while delivery is at a standstill. A second supplier takes over if the first drops out. Poland shortens the trip, but with one factory there you are still vulnerable. None of the three helps against everything.',
+          why: 'With four weeks of stock you keep working for four weeks, but after that you stand still. A second supplier takes over if the first drops out, unless both deliver across the same sea. Poland shortens the trip, but you still depend on one factory. None of the three helps against everything.',
         },
         {
           q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by weight for profit and supply risk. Which box is the screw in, and what do you do?',
@@ -434,7 +434,7 @@ export default {
           why: 'The road gets shorter, but you still depend on one supplier. If a fire breaks out there, your factory stops just the same. With a second supplier you can then keep going.',
         },
         {
-          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Select all that apply.',
           kind: 'all',
           hint: 'Keep two things apart: doing damage, and really making a country act differently.',
           options: ['The study counted success in about a third of the cases', 'Researchers agree on how much sanctions contribute', 'A critic finds the study too positive about sanctions', 'A sanction that does damage has thereby reached its goal'],
@@ -620,7 +620,7 @@ export default {
           why: 'A licence requirement is not a ban. Exports can still be delayed or refused though, so a second source and some stock remain wise.',
         },
         {
-          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Choose all that apply.',
+          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Select all that apply.',
           kind: 'all',
           hint: 'Think about effect, counter-moves and costs.',
           options: ['Can that country build such a machine itself?', 'Who once invented the machine?', 'Can that country hit back with something else?', 'Do allies join the ban?'],

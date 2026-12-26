@@ -121,7 +121,7 @@ export default {
           why: 'The three ways and the sail belong together: that is his point. “In one fixed place” is a good idea, but it is your idea. With just the wrong sail, you lose how it came to that.',
         },
         {
-          q: 'A painter says: “The new brushes are fine. But after a day they lose hairs, and then I pick those out of the varnish.” Which summaries say something he did not say? Choose all correct answers.',
+          q: 'A painter says: “The new brushes are fine. But after a day they lose hairs, and then I pick those out of the varnish.” Which summaries say something he did not say? Select all that apply.',
           kind: 'all',
           hint: 'For each sentence, look for the painter’s words it rests on.',
           options: [
@@ -350,7 +350,7 @@ export default {
           why: 'A shaking voice is more than “a bit of a shame”. After a disaster he has to calm you down. And the poster surely looks great, but then you act as if you did not hear that voice.',
         },
         {
-          q: 'A forklift driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think the screen is a good idea. Which sentences show that you understand him, without pretending you agree? Choose all correct answers.',
+          q: 'A forklift driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think the screen is a good idea. Which sentences show that you understand him, without pretending you agree? Select all that apply.',
           kind: 'all',
           hint: 'Which sentences can you mean, while still liking that screen?',
           options: [
@@ -807,7 +807,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to invite someone to say something, and give him the room not to. Which sentences have a way out? Choose all correct answers.',
+          q: 'You want to invite someone to say something, and give him the room not to. Which sentences have a way out? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he does not want to. What can he do then, without it being noticed?',
           options: [

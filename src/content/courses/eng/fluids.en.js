@@ -119,7 +119,7 @@ export default {
           why: 'The hot sauce stays along the wall. The cold sauce in the middle hardly gets there, so the heat has to creep through slowly. Flowing in layers is called laminar. That is why mixing helps far more than a better wall.',
         },
         {
-          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Choose all that apply.',
+          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Select all that apply.',
           kind: 'all',
           options: ['For water he often picks a speed of 1 to 3 metres per second', 'The size “DN50” means that the pipe is 50.0 mm inside', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom', 'The faster it flows, the less friction the pump has to overcome'],
           answers: ['For water he often picks a speed of 1 to 3 metres per second', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom'],
@@ -281,7 +281,7 @@ export default {
           why: 'What slows the water is the path it takes, not whether the valve is open. Through an open gate valve it runs almost straight, because the plate is completely out of the way. An open globe valve easily costs 25 times as much pressure. That one is better for controlling, but that is not needed here.',
         },
         {
-          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Choose all that apply.',
+          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Select all that apply.',
           kind: 'all',
           options: ['Steel gets smoother over the years, and that costs pressure', 'Rust and scale make the wall rougher', 'Water gets heavier when it flows in the same pipe for long', 'Scale makes the opening smaller', 'Water flowing calmly in layers suffers most from a rough wall'],
           answers: ['Rust and scale make the wall rougher', 'Scale makes the opening smaller'],
@@ -776,7 +776,7 @@ export default {
           why: 'The pump is shaped for much more water. At 40% the water collides and swirls inside, and that keeps pushing the shaft sideways. Bearings and seals wear because of it. A larger share of the energy also becomes heat instead of flow. So less water does not mean less wear here.',
         },
         {
-          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Choose all that apply.',
+          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Select all that apply.',
           kind: 'all',
           options: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It delivers the same amount of water, however high the pressure is', 'It suits large amounts of thin liquid, such as water', 'It suits small amounts of something very thick, such as paste'],
           answers: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It suits large amounts of thin liquid, such as water'],
@@ -1102,7 +1102,7 @@ export default {
           why: 'The pressure now drops exactly where it is already lowest: at the pump inlet. The liquid can start to boil there, and the bubbles knock pits into the impeller. That is called cavitation. If you throttle after the pump, the pressure at the inlet stays good. Better still is running the pump slower.',
         },
         {
-          q: 'A pump has cavitation: vapour bubbles form in the liquid and collapse again in the pump wheel (the impeller). What may you notice then? Choose all that apply.',
+          q: 'A pump has cavitation: vapour bubbles form in the liquid and collapse again in the pump wheel (the impeller). What may you notice then? Select all that apply.',
           kind: 'all',
           options: ['Rising head as the bubbles grow', 'A crackling noise as if gravel is going through', 'A pump churning against a closed valve', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
           answers: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
@@ -1281,7 +1281,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Choose all that apply.',
+          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Select all that apply.',
           kind: 'all',
           options: ['The pump runs 30% or more away from its BEP flow', 'Two parallel pumps both run close to their BEP', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped has stayed the same for years', 'The valve after the pump is fully open', 'The kWh per m³ pumped rises month after month'],
           answers: ['The pump runs 30% or more away from its BEP flow', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped rises month after month'],
@@ -1585,7 +1585,7 @@ export default {
           why: 'Everything that goes in is the same, so the cooler itself passes on less heat. Deposits on the plates work like a blanket; engineers say that the U-value drops. Colder water or a larger cooler would make the product colder instead.',
         },
         {
-          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Choose all that apply.',
+          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Select all that apply.',
           kind: 'all',
           options: ['The pack of plates is small and easy to open for cleaning', 'The pack of plates can take the highest pressure', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates', 'The bundle of tubes takes up the least space'],
           answers: ['The pack of plates is small and easy to open for cleaning', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates'],
@@ -2243,7 +2243,7 @@ export default {
           why: 'Each way has its price. Using water once takes a lot of water. An open tower evaporates a small part and so cools deeper than air alone. A dry cooler saves that water, but falls short on a hot day. A chiller gets lower, but takes the most electricity.',
         },
         {
-          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Choose all that apply.',
+          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Select all that apply.',
           kind: 'all',
           options: ['The bacterium Legionella grows mainly in ice-cold water', 'A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'A chiller makes cold without using electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
           answers: ['A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
@@ -2560,7 +2560,7 @@ export default {
           why: 'What you do not use, you need not generate. If you buy a new boiler first, it is too large as soon as the leaks are sealed. Using less is usually the cheapest too: switching off and sealing leaks costs little.',
         },
         {
-          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Choose all that apply.',
+          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Select all that apply.',
           kind: 'all',
           options: ['The consumption per tonne of product at full production', 'Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'The payback time of a measure', 'Chillers and tower fans still running'],
           answers: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running'],

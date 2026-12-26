@@ -109,7 +109,7 @@ export default {
           why: 'For you every box comes with a story. For her it is a box with a name in it. That you drew it for your team explains why she doesn’t get it, but not why you missed the gaps.',
         },
         {
-          q: 'It is a new colleague’s first day. Which sentences can he follow without further explanation? Pick all the right ones.',
+          q: 'It is a new colleague’s first day. Which sentences can he follow without further explanation? Select all that apply.',
           kind: 'all',
           hint: 'Is there a word in it you didn’t know on your own first day?',
           options: [
@@ -459,7 +459,7 @@ export default {
           why: 'He knows stock better than you do. What is new is what the cards change, so begin there. The cupboard is a good picture for someone who never reorders anything; he does it every day. And rules without that difference are just things to memorise.',
         },
         {
-          q: 'You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Choose all that apply.',
+          q: 'You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Select all that apply.',
           kind: 'all',
           hint: 'Can he answer it with just “yes”?',
           options: [

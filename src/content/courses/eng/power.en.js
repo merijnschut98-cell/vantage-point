@@ -121,7 +121,7 @@ export default {
           why: 'A motor states what it can deliver at the shaft, at full load. It then takes a little more from the grid, because part of it becomes heat. If it runs at half load, it uses much less. So you cannot read from the plate what a motor is using now.',
         },
         {
-          q: 'A motor draws current that does work, and current that just goes back and forth for its magnetic field. The power factor says how large the useful part is. What is true? Choose all that apply.',
+          q: 'A motor draws current that does work, and current that just goes back and forth for its magnetic field. The power factor says how large the useful part is. What is true? Select all that apply.',
           kind: 'all',
           options: ['With a higher power factor the motor itself becomes more efficient', 'At a power factor of 1 all the current does useful work', 'A motor that has almost nothing to do has a low power factor', 'A low power factor makes the motor turn more slowly', 'With a low power factor more current runs through the cables'],
           answers: ['At a power factor of 1 all the current does useful work', 'A motor that has almost nothing to do has a low power factor', 'With a low power factor more current runs through the cables'],
@@ -277,7 +277,7 @@ export default {
           why: 'Part of the air leaks away or goes to machines that can be switched off. If you buy on today’s use, the compressor is too large as soon as that is solved. You may not even need a new one then. Warranty, space and service come after that.',
         },
         {
-          q: 'Contracted transport capacity is the power a plant agrees with the grid operator in advance. Which statements about its peak power (kW) and its energy use (kWh) are right? Choose all that apply.',
+          q: 'Contracted transport capacity is the power a plant agrees with the grid operator in advance. Which statements about its peak power (kW) and its energy use (kWh) are right? Select all that apply.',
           kind: 'all',
           options: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'Solar panels on the roof lower the contracted transport capacity by themselves', 'One careless quarter-hour with many machines at once can set the charge for the whole month', 'The grid operator bills kWh, and the power in kW plays no part in it', 'The contracted transport capacity adjusts itself to the month’s use'],
           answers: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'One careless quarter-hour with many machines at once can set the charge for the whole month'],
@@ -429,7 +429,7 @@ export default {
           why: 'It works like a swing: push in the right rhythm and it goes higher and higher. Capacitors and transformer together also have such a rhythm (resonance). Coils in front of the capacitors shift that rhythm. Bigger fuses solve nothing and are dangerous. Motors on a drive actually start gently.',
         },
         {
-          q: 'The power factor says what share of the current really does work. What makes it low in a plant? Choose all that apply.',
+          q: 'The power factor says what share of the current really does work. What makes it low in a plant? Select all that apply.',
           kind: 'all',
           options: ['A thicker cable to the main distribution board', 'Lightly loaded induction motors', 'Transformers running almost empty', 'A high efficiency of the motors', 'Welding sets', 'Older lighting'],
           answers: ['Lightly loaded induction motors', 'Transformers running almost empty', 'Welding sets', 'Older lighting'],
@@ -584,7 +584,7 @@ export default {
           why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know what it was compared with (the baseline) and how it was measured can you see whether it holds for you. On a bill a year later everything is mixed up.',
         },
         {
-          q: 'ISO 50001 is a standard for companies that want to work on their energy use in a planned way. What belongs to it? Choose all that apply.',
+          q: 'ISO 50001 is a standard for companies that want to work on their energy use in a planned way. What belongs to it? Select all that apply.',
           kind: 'all',
           options: ['A study that finds the biggest energy users', 'A guarantee that energy use falls once the certificate is on the wall', 'For the big users a measure, a starting point and a target', 'Action plans, and checking again and again whether they helped'],
           answers: ['A study that finds the biggest energy users', 'For the big users a measure, a starting point and a target', 'Action plans, and checking again and again whether they helped'],
@@ -740,7 +740,7 @@ export default {
           why: 'Heat makes the insulation around the copper wires old and brittle sooner. The motor does not fail at once, but it does break down much earlier. If it is 20 °C too hot, only a quarter is left. So look for the cause: overload, dirt on the cooling or a room that is too warm.',
         },
         {
-          q: 'Electric motors have a class from IE1 to IE5, which says how efficient they are. You help a factory choose new motors. What is true? Choose all that apply.',
+          q: 'Electric motors have a class from IE1 to IE5, which says how efficient they are. You help a factory choose new motors. What is true? Select all that apply.',
           kind: 'all',
           options: ['IE1 is the most efficient and IE5 the least', 'The class is on the plate on the motor', 'A motor with a higher class turns faster', 'A higher class pays mainly on motors that run many hours', 'In the EU you may still buy most new motors in IE1'],
           answers: ['The class is on the plate on the motor', 'A higher class pays mainly on motors that run many hours'],
@@ -1050,7 +1050,7 @@ export default {
           why: 'On a direct start a motor briefly draws 6 to 8 times its normal current. That heat must be gone before the next start. So the protection is doing its job here. If you set it higher or keep resetting, the motor gets too hot and can burn out.',
         },
         {
-          q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Choose all that apply.',
+          q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Select all that apply.',
           kind: 'all',
           options: ['A grid frequency that is too low at the motor', 'Poor lubrication of the bearings', 'A supply cable that is too thick to the motor', 'A poor supply voltage', 'Too many starts per hour'],
           answers: ['Poor lubrication of the bearings', 'A poor supply voltage', 'Too many starts per hour'],
@@ -1202,7 +1202,7 @@ export default {
           why: 'A rewind is only cheap when the repair stays well below the new price and the energy loss is small. At many running hours the more efficient motor often pays for itself.',
         },
         {
-          q: 'A plant wants shorter downtime at a motor failure. Which measures help? Choose all that apply.',
+          q: 'A plant wants shorter downtime at a motor failure. Which measures help? Select all that apply.',
           kind: 'all',
           options: ['Standardise sizes and mountings so that one spare motor covers several', 'Sell the spares for critical motors to save stock costs', 'Hold spares for the critical motors', 'Go mainly by the lowest price when buying', 'Allow for lead times of weeks or months on large motors'],
           answers: ['Standardise sizes and mountings so that one spare motor covers several', 'Hold spares for the critical motors', 'Allow for lead times of weeks or months on large motors'],
@@ -1359,7 +1359,7 @@ export default {
           why: 'A fan starts with little load and needs no speed control, so a soft starter limits the inrush at low cost.',
         },
         {
-          q: 'With a variable frequency drive you can choose the speed of a motor. Which side effects can such a drive have? Choose all that apply.',
+          q: 'With a variable frequency drive you can choose the speed of a motor. Which side effects can such a drive have? Select all that apply.',
           kind: 'all',
           options: ['It raises the starting current to 6 to 8 times the rated current', 'It draws its current in bursts and so pollutes the power supply', 'Fast switching can drive current through the motor bearings, which then get pitted', 'With a drive, screened cables and filters are no longer needed', 'It saves as much on a constant torque load as on a fan'],
           answers: ['It draws its current in bursts and so pollutes the power supply', 'Fast switching can drive current through the motor bearings, which then get pitted'],
@@ -1840,7 +1840,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A machine was stopped with STO (safe torque off), so the drive makes no more torque. Now a fitter has to work on the motor. Which steps belong to that? Choose all that apply.',
+          q: 'A machine was stopped with STO (safe torque off), so the drive makes no more torque. Now a fitter has to work on the motor. Which steps belong to that? Select all that apply.',
           kind: 'all',
           options: ['Lock out the drive and verify the absence of voltage', 'Treat the STO stop as isolation', 'Wait until the capacitors in the drive are empty, as the label says', 'Start as soon as the motor has stopped', 'Remember that the drive itself stays live'],
           answers: ['Lock out the drive and verify the absence of voltage', 'Wait until the capacitors in the drive are empty, as the label says', 'Remember that the drive itself stays live'],
@@ -2154,7 +2154,7 @@ export default {
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
         },
         {
-          q: 'A lab measures how clean the oil in a machine is. It gives a code, for example 18/16/13. What do you need to know about it? Choose all that apply.',
+          q: 'A lab measures how clean the oil in a machine is. It gives a code, for example 18/16/13. What do you need to know about it? Select all that apply.',
           kind: 'all',
           options: ['The higher the numbers, the cleaner the oil', 'The three numbers are about coarse, medium and fine particles', 'One point lower means about half as many particles', 'The code also shows how thick and syrupy the oil is', 'Dirt in the oil is one of the biggest causes of failures'],
           answers: ['The three numbers are about coarse, medium and fine particles', 'One point lower means about half as many particles', 'Dirt in the oil is one of the biggest causes of failures'],
@@ -2312,7 +2312,7 @@ export default {
           why: 'This figure, kW per m³ of air per minute, is a kind of fuel use per kilometre. System B needs 3 kW more on top of 6: half as much again. So at the same electricity price the same air costs half as much more too. That lets you compare systems fairly, even if they differ in size.',
         },
         {
-          q: 'A factory puts a large vessel behind its compressors in which compressed air is kept. What does it gain? Choose all that apply.',
+          q: 'A factory puts a large vessel behind its compressors in which compressed air is kept. What does it gain? Select all that apply.',
           kind: 'all',
           options: ['The air comes out of the vessel completely dry', 'If a machine briefly needs a lot of air, the vessel supplies it', 'If the compressor fails, the factory can run on for hours', 'The compressors have to switch on and off less often', 'The pressure in the pipes varies less'],
           answers: ['If a machine briefly needs a lot of air, the vessel supplies it', 'The compressors have to switch on and off less often', 'The pressure in the pipes varies less'],

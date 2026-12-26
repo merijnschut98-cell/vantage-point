@@ -301,7 +301,7 @@ export default {
           why: 'Fast past the edge gives heat, so wear. More feed puts the grooves further apart. A thin shaft has a short circumference and must turn more often for the same speed. And a deeper cut takes a thicker layer.',
         },
         {
-          q: 'You hear and see the following while turning. Which things point to a problem with the cut? Choose all that apply.',
+          q: 'You hear and see the following while turning. Which things point to a problem with the cut? Select all that apply.',
           kind: 'all',
           options: ['A steady hiss', 'A high whine or screech', 'Chips that break into short curls', 'Long strings of chips wrapping around the part', 'A wavy surface after the cut'],
           answers: ['A high whine or screech', 'Long strings of chips wrapping around the part', 'A wavy surface after the cut'],
@@ -897,7 +897,7 @@ export default {
           why: 'You first choose the bite per tooth (fz), and from it follows how fast the table moves (vf). The two a’s say how big the cut is: ap along the length of the cutter, ae sideways. Mix those up and the cutter may break.',
         },
         {
-          q: 'An operator lets a cutter spin faster, but does not change how fast the part moves underneath it. What can go wrong? Choose all that apply.',
+          q: 'An operator lets a cutter spin faster, but does not change how fast the part moves underneath it. What can go wrong? Select all that apply.',
           kind: 'all',
           options: ['The cutting edge breaks because the chip is too thick', 'The cutting edge scrapes instead of cutting', 'The cutting edge stays sharp for longer', 'The cutting edge gets warmer', 'The cutting edge wears faster'],
           answers: ['The cutting edge scrapes instead of cutting', 'The cutting edge gets warmer', 'The cutting edge wears faster'],
@@ -1033,7 +1033,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In climb milling each tooth starts with a thick chip and ends thin. What does that bring on a modern CNC machine? Choose all that apply.',
+          q: 'In climb milling each tooth starts with a thick chip and ends thin. What does that bring on a modern CNC machine? Select all that apply.',
           kind: 'all',
           options: ['The tooth rubs first and then starts to cut', 'Less heat arises at the tooth', 'The cutter lasts longer', 'The chip stays stuck to the tooth', 'The table jerks forward because of play'],
           answers: ['Less heat arises at the tooth', 'The cutter lasts longer'],
@@ -1506,7 +1506,7 @@ export default {
           why: 'The capital letter belongs to the hole, the small letter to the pin. The hole stays H7 and you choose the pin to go with it: g6 comes out just smaller and slides, p6 comes out bigger and grips. A gauge quickly feels whether the hole is right.',
         },
         {
-          q: 'You cut a thread in a hole that does not go through the part. You do that with a tap, a thin tool shaped like a screw. What can go wrong? Choose all that apply.',
+          q: 'You cut a thread in a hole that does not go through the part. You do that with a tap, a thin tool shaped like a screw. What can go wrong? Select all that apply.',
           kind: 'all',
           options: ['The tap breaks', 'The hole gets much deeper because of the tap', 'The chips cannot get out', 'An almost finished part is scrapped', 'The distance between the threads changes'],
           answers: ['The tap breaks', 'The chips cannot get out', 'An almost finished part is scrapped'],
@@ -2926,7 +2926,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You turn the same shaft, but let the metal move past the cutting edge faster. What happens? Choose all that apply.',
+          q: 'You turn the same shaft, but let the metal move past the cutting edge faster. What happens? Select all that apply.',
           kind: 'all',
           options: ['The cutting time per part becomes shorter', 'The cutting edge lasts longer', 'The cutting edge lasts much shorter', 'The size of the shaft gets smaller by itself', 'The cutting edge stays just as cool'],
           answers: ['The cutting time per part becomes shorter', 'The cutting edge lasts much shorter'],
@@ -3428,7 +3428,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A hole must be accurate to a hundredth of a millimetre. Which instruments can you use for it? Choose all that apply.',
+          q: 'A hole must be accurate to a hundredth of a millimetre. Which instruments can you use for it? Select all that apply.',
           kind: 'all',
           options: ['A steel ruler', 'A tape measure', 'A bore gauge with small measuring pins', 'A plug that does or does not fit in', 'A micrometer that closes round a pin'],
           answers: ['A bore gauge with small measuring pins', 'A plug that does or does not fit in'],
@@ -3600,7 +3600,7 @@ export default {
           why: 'If one person differs from himself, it is often the gauge. If people differ from each other, it is the way of measuring. A fine display solves neither. A gauge R&R shows which part is the largest.',
         },
         {
-          q: 'You measure parts with a gauge that shows something different time after time. What can that lead to in practice? Choose all that apply.',
+          q: 'You measure parts with a gauge that shows something different time after time. What can that lead to in practice? Select all that apply.',
           kind: 'all',
           options: ['A process that improves by itself', 'Good parts are rejected', 'Bad parts get through', 'A tolerance that automatically becomes wider', 'The figure for your process (the Cpk) says little'],
           answers: ['Good parts are rejected', 'Bad parts get through', 'The figure for your process (the Cpk) says little'],

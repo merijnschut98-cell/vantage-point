@@ -105,7 +105,7 @@ export default {
           why: 'You can check those figures, and they are about exactly this: whether Friday is the worst day. “Head already at the weekend” is a possible reason. “An extra engineer” is yet another claim.',
         },
         {
-          q: 'You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Choose all the correct answers.',
+          q: 'You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he says: “Show me.” With which sentences can you then show or point at something?',
           options: [
@@ -480,7 +480,7 @@ export default {
           why: 'He is right, and your trial can take it: you ask nothing of the other three. So don’t claim how things are there either. Counting for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere.',
         },
         {
-          q: 'Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.',
+          q: 'Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Select all that apply.',
           kind: 'all',
           hint: 'With which sentence can she think: he heard it, the way I said it?',
           options: [
@@ -660,7 +660,7 @@ export default {
       said: 'What a client might say months later: “You disagreed with me, and I could just stay in my chair.”',
       recall: [
         {
-          q: 'You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Choose all that apply.',
+          q: 'You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Select all that apply.',
           kind: 'all',
           hint: 'Which ones can you check, and which really touch the reason for your advice?',
           options: [
@@ -716,7 +716,7 @@ export default {
           why: 'It wasn’t the visitors, so someone watching won’t solve it. You say that your advice changes, and what you want to do now. A long apology doesn’t help her. And you change because of what has come out, not because she sees it that way.',
         },
         {
-          q: 'Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.',
+          q: 'Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Select all that apply.',
           kind: 'all',
           hint: 'After the change, does a reader still know what happened and how often?',
           options: [

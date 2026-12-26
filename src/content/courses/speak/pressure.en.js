@@ -336,7 +336,7 @@ export default {
    "said": "What an experienced trainer might tell you: “Learn your first sentence. You already know the rest.”",
    "recall": [
     {
-     "q": "You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Pick every correct answer.",
+     "q": "You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Select all that apply.",
      "kind": "all",
      "hint": "Say them out loud, in one breath. What do you picture?",
      "options": [
@@ -663,7 +663,7 @@ export default {
      "why": "He keeps the penguin at the bar, and meanwhile he looks for the punchline. Starting all over can help too, but then he’ll soon be stuck in exactly the same spot. The punchline was never found."
     },
     {
-     "q": "Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Choose all that apply.",
+     "q": "Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Select all that apply.",
      "kind": "all",
      "hint": "Say the sentence out loud. Does the room know afterwards that you’ll go on?",
      "options": [
@@ -861,7 +861,7 @@ export default {
      "why": "If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little."
     },
     {
-     "q": "In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Pick every correct answer.",
+     "q": "In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Select all that apply.",
      "kind": "all",
      "hint": "For which sentences do you not want to have to search?",
      "options": [
@@ -1758,7 +1758,7 @@ export default {
      "why": "The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell."
     },
     {
-     "q": "Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Pick all that apply.",
+     "q": "Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Select all that apply.",
      "lintOk": "absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment",
      "kind": "all",
      "hint": "Can you picture it: who, where, what did he do?",
@@ -1945,7 +1945,7 @@ export default {
      "why": "“Staff, yes” shows what you heard without saying he is right. With “True” you say yes first and the opposite next. The rota is an answer, but he can’t tell that his worry arrived."
     },
     {
-     "q": "Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Pick every correct one.",
+     "q": "Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Select all that apply.",
      "kind": "all",
      "hint": "After the second sentence, does she know where she stands?",
      "options": [
@@ -2192,7 +2192,7 @@ export default {
      "why": "He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out."
     },
     {
-     "q": "You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.",
+     "q": "You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Select all that apply.",
      "kind": "all",
      "hint": "Ask of each case: can this wait until your sentence is done?",
      "options": [
@@ -2441,7 +2441,7 @@ export default {
    "said": "What a shift lead may say later: “I was winding you up with that question, and you just answered it.”",
    "recall": [
     {
-     "q": "You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.",
+     "q": "You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Select all that apply.",
      "kind": "all",
      "hint": "Put “is that so?” after each question and see where it means something.",
      "options": [
@@ -2691,7 +2691,7 @@ export default {
    "said": "What their own expert may say afterwards: “Three times you said you didn’t know something. That’s why I believe the rest.”",
    "recall": [
     {
-     "q": "For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Pick every correct one.",
+     "q": "For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Select all that apply.",
      "kind": "all",
      "hint": "What was really on the meters, and what has someone thought on top of it?",
      "options": [
@@ -2941,7 +2941,7 @@ export default {
      "why": "You can check those figures, and they are about exactly this: whether Friday is the worst day. “Head already at the weekend” is a possible reason. “An extra engineer” is yet another claim."
     },
     {
-     "q": "You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Choose all the correct answers.",
+     "q": "You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Select all that apply.",
      "kind": "all",
      "hint": "Suppose he says: “Show me.” With which sentences can you then show or point at something?",
      "options": [
@@ -3373,7 +3373,7 @@ export default {
      "why": "He is right, and your trial can take it: you ask nothing of the other three. So don’t claim how things are there either. Counting for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere."
     },
     {
-     "q": "Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.",
+     "q": "Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Select all that apply.",
      "kind": "all",
      "hint": "With which sentence can she think: he heard it, the way I said it?",
      "options": [
@@ -3579,7 +3579,7 @@ export default {
    "said": "What a client might say months later: “You disagreed with me, and I could just stay in my chair.”",
    "recall": [
     {
-     "q": "You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Choose all that apply.",
+     "q": "You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Select all that apply.",
      "kind": "all",
      "hint": "Which ones can you check, and which really touch the reason for your advice?",
      "options": [
@@ -3635,7 +3635,7 @@ export default {
      "why": "It wasn’t the visitors, so someone watching won’t solve it. You say that your advice changes, and what you want to do now. A long apology doesn’t help her. And you change because of what has come out, not because she sees it that way."
     },
     {
-     "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.",
+     "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Select all that apply.",
      "kind": "all",
      "hint": "After the change, does a reader still know what happened and how often?",
      "options": [

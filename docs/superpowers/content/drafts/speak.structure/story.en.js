@@ -73,7 +73,7 @@ export default {
       said: 'What a colleague may say after a long story: “Right… and then?”',
       recall: [
         {
-          q: 'A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Choose all that apply.',
+          q: 'A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Select all that apply.',
           kind: 'all',
           hint: 'Where had the speaker expected something else?',
           options: [
@@ -278,7 +278,7 @@ export default {
           why: 'She now knows what you did and what the shift did. “We” is a good answer when someone asks about the project, but this conversation is about you. If you just say “I”, you leave out the shift, and that will come out one day.',
         },
         {
-          q: 'You helped a team with the store for spare parts. Which sentences are a result? Choose all that apply.',
+          q: 'You helped a team with the store for spare parts. Which sentences are a result? Select all that apply.',
           kind: 'all',
           hint: 'Imagine someone asks what is different now from before you came.',
           options: [
@@ -472,7 +472,7 @@ export default {
           why: 'He asks why the morning ran late: four hours of standstill is the answer. The lamp comes after; that sentence belongs first when he asks how to prevent it. A lamp in the night is nicely told, but he has one minute.',
         },
         {
-          q: 'Your point: the customer can’t find the manual because it is at the bottom of the box. Which details can go? Choose all that apply.',
+          q: 'Your point: the customer can’t find the manual because it is at the bottom of the box. Which details can go? Select all that apply.',
           kind: 'all',
           hint: 'Take out one at a time and say the point again.',
           options: [

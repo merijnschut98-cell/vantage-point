@@ -1128,7 +1128,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.",
+     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Select all that apply.",
      "kind": "all",
      "options": [
       "Over a month the gap averages out",
@@ -1392,7 +1392,7 @@ export default {
      "why": "Double adds, missed takes away, and guessing goes both ways."
     },
     {
-     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.",
+     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Select all that apply.",
      "kind": "all",
      "options": [
       "Watching at the workplace",
@@ -1621,7 +1621,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.",
+     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Select all that apply.",
      "kind": "all",
      "options": [
       "67 to 73",
@@ -1672,7 +1672,7 @@ export default {
      "why": "Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number."
     },
     {
-     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.",
+     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Select all that apply.",
      "kind": "all",
      "options": [
       "Which decision do you take with this percentage?",
@@ -1891,7 +1891,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which numbers are mainly someone’s judgement? Pick all the right answers.",
+     "q": "Which numbers are mainly someone’s judgement? Select all that apply.",
      "kind": "all",
      "options": [
       "The satisfaction mark of a customer",
@@ -2337,7 +2337,7 @@ export default {
      "why": "Keep the original first, or there is no way back. Check before you calculate, or a double or empty line is already in your figure. Only then do you know what you left out. With that noted next to it, someone else can check your figure."
     },
     {
-     "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.",
+     "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Select all that apply.",
      "kind": "all",
      "options": [
       "The columns are in another order than you asked",
@@ -2590,7 +2590,7 @@ export default {
      "why": "First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong."
     },
     {
-     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.",
+     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Select all that apply.",
      "kind": "all",
      "options": [
       "Who enters it, and at what moment?",
@@ -2777,7 +2777,7 @@ export default {
      "why": "His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing."
     },
     {
-     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.",
+     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Select all that apply.",
      "kind": "all",
      "options": [
       "The end time from before the change",
@@ -3211,7 +3211,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.",
+     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Select all that apply.",
      "options": [
       "How many orders are behind the percentage",
       "Whether open orders are already past the promise",
@@ -3422,7 +3422,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.",
+     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Select all that apply.",
      "options": [
       "The percentage per kind of work in both periods",
       "The number of cases per kind of work in both periods",
@@ -3692,7 +3692,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.",
+     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Select all that apply.",
      "options": [
       "Average and median side by side for a while",
       "A mark at the month in which it was switched",

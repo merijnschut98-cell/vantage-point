@@ -266,7 +266,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.',
+          q: 'Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Select all that apply.',
           options: [
             'How many orders are behind the percentage',
             'Whether open orders are already past the promise',
@@ -415,7 +415,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.',
+          q: 'A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Select all that apply.',
           options: [
             'The percentage per kind of work in both periods',
             'The number of cases per kind of work in both periods',
@@ -629,7 +629,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.',
+          q: 'The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Select all that apply.',
           options: [
             'Average and median side by side for a while',
             'A mark at the month in which it was switched',
