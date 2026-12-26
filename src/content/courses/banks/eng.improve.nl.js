@@ -245,7 +245,7 @@ export default {
       level: 1,
       source: { lesson: "eng.improve.pdca", quote: "Deskundigen verschillen over de grootte van de cyclus: een grote A3-cyclus over maanden, of veel kleine experimenten per week, zoals in Toyota Kata (Mike Rother, 2009), een routine van kleine experimenten." },
       q: "Een team werkt een half jaar aan minder uitval. Probleem, doel en plan staan op één vel, een A3. De teamleider doet liever elke week een kleine proef. ‘Dat vel is kantoorwerk’, zegt hij. Wat antwoord je?",
-      options: ["‘Doe de proeven, en schrijf de A3 aan het eind’", "‘Maak eerst de A3 af, en doe daarna de proeven’", "‘Laat het vel weg, want van proeven leer je sneller’", "‘Doe allebei: het vel bepaalt wat je gaat proberen’"],
+      options: ["‘Doe de proeven, en schrijf de A3 aan het eind’", "‘Maak eerst het plan af, en doe daarna de proeven’", "‘Laat het plan weg, want van proeven leer je sneller’", "‘Doe allebei: het vel bepaalt wat je gaat proberen’"],
       answer: "‘Doe allebei: het vel bepaalt wat je gaat proberen’",
       why: "Het vel houdt vast waar je naartoe wilt en waarom. De proeven laten snel en goedkoop zien wat werkt, en wat je leert, schrijf je weer op het vel. Vul je het pas aan het eind in, dan is het een verslag. Zonder vel worden het losse proeven zonder richting.",
     },
