@@ -416,7 +416,7 @@ export default {
           why: 'Heads of department decide whether the project happens, but not how the work is divided. The people doing the work have to arrange that themselves. If the heads do not agree yet or the reason is unclear, you go back to them. Your team cannot solve that.',
         },
         {
-          q: 'Match each kick-off block with the question it answers.',
+          q: 'You are preparing the first meeting of a project: the kick-off. Everyone comes in with questions. In which block do you answer which question?',
           kind: 'match',
           pairs: [
             [
@@ -3505,7 +3505,7 @@ export default {
           why: 'People each see a different part: the order picker the searching, the manager the figures, Sales the late changes. Twenty people from one shift mostly tell you the same thing twenty times. The sponsor’s names are a good start, but they may pick people who agree with them.',
         },
         {
-          q: 'Which question fits best in an interview guide of open questions?',
+          q: 'You are going to interview ten planners and want to hear what you have not thought of yourself. Which question do you best start with?',
           options: [
             'What do you run into in your work?',
             'Do you think the planning should be better?',
@@ -4022,19 +4022,19 @@ export default {
           why: 'If team members are called away in between, nothing gets finished. If the sponsor says it matters, nobody dares to disturb them. And if the team gets no answer at the end, the proposals stay on a list and the work was for nothing.',
         },
         {
-          q: 'Which things belong to a good follow-up list after a kaizen event? Select all that apply.',
+          q: 'In four days a team improved a workplace: a kaizen event. Twelve actions are still open. Last time such a list was left undone. What do you agree now? Select all that apply.',
           kind: 'all',
           options: [
-            'An owner and a date are fixed per action',
-            'One person owns the list afterwards',
-            'The sponsor works out the actions personally in the week after the event',
-            'For the first 30 days the team meets briefly once a week',
-            'The list is kept for the evaluation at the end of the year',
+            'Every action gets an owner and a date',
+            'One person guards the list afterwards',
+            'The sponsor does the actions personally in the week after',
+            'For the first 30 days the team meets briefly every week',
+            'The list comes back at the evaluation at the end of the year',
           ],
           answers: [
-            'An owner and a date are fixed per action',
-            'One person owns the list afterwards',
-            'For the first 30 days the team meets briefly once a week',
+            'Every action gets an owner and a date',
+            'One person guards the list afterwards',
+            'For the first 30 days the team meets briefly every week',
           ],
           why: 'After the event everyone goes back to their normal work, and then the rest is soon left undone. If one person asks every week how it is going, it does get done. By the end of the year nobody remembers what it was about.',
         },

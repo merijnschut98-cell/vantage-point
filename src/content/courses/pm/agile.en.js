@@ -634,7 +634,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each software waste to what it looks like.',
+          q: 'A software team is busy, but little gets finished. You look for four kinds of waste. What do you see with each kind?',
           pairs: [
             [
               'Waiting',

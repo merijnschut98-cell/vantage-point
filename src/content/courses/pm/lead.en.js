@@ -645,14 +645,14 @@ export default {
           why: 'She has not picked a side yet, so a good conversation can win her over. Then her colleagues come along more easily. The director and the planner you already have. The surgeon has influence too, but someone that fiercely against is usually not the first to turn.',
         },
         {
-          q: 'Why do you talk to key people one-on-one before a group meeting?',
+          q: 'Tomorrow you ask a group of managers for a decision. Today you first call the three most important ones, one by one. What is the best reason for that?',
           options: [
-            'To save time, so the group meeting itself can be short and formal',
-            'Because key people say more when the sponsor is not in the group',
-            'To get the decision through before they can raise objections in public, in front of their peers',
-            'People rarely change position in public, and nobody likes surprises in front of peers',
+            'Then the meeting tomorrow is shorter',
+            'Then the sponsor does not hear their objections',
+            'Then you get the decision through before they object',
+            'Then they can name their doubts without an audience',
           ],
-          answer: 'People rarely change position in public, and nobody likes surprises in front of peers',
+          answer: 'Then they can name their doubts without an audience',
           why: 'If someone says in the group that he is against it, it is hard for him to go back on that. One on one he can name his doubts, and you can still adjust your plan. So you don’t do it to corner anyone.',
         },
         {

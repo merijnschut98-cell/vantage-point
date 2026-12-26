@@ -841,15 +841,15 @@ export default {
           why: 'A department can have enough people on paper while that one engineer is booked twice. You see that when you look per person. Count the days he really has left, so without holidays and his normal work.',
         },
         {
-          q: 'Which way of solving a resource conflict hides the real cost?',
+          q: 'Two projects need the same expert in the same month, and he has too little time. With which solution does the management not see what it really costs?',
           options: ['Showing the owner two options with their consequences', 'Delaying the start of one of the projects', 'Asking the expert to work evenings', 'Hiring a contractor for part of the work'],
           answer: 'Asking the expert to work evenings',
           why: 'On paper the planning is right, so nobody steps in. Meanwhile your best person gets tired, makes mistakes or leaves. Delaying, hiring or showing two options costs something too, but then everyone sees it and someone can decide about it.',
         },
         {
-          q: 'Why run fewer projects in parallel with the same experts?',
-          options: ['The experts spend less travel time between sites', 'Most managers simply prefer a shorter list', 'It mainly saves meetings, and lead times stay the same', 'Less switching and waiting, so each finishes sooner'],
-          answer: 'Less switching and waiting, so each finishes sooner',
+          q: 'The same three experts now work on six projects at once. You propose doing two at a time and starting the rest later. What is the best argument for that?',
+          options: ['The experts spend less travel time between sites', 'Most managers find a short list more pleasant', 'It saves meetings, though the projects take just as long', 'Less switching and waiting, so projects finish sooner'],
+          answer: 'Less switching and waiting, so projects finish sooner',
           why: 'If an expert finishes project A first and then B, A is ready much sooner, and B usually no later. He also has to work out less often where he was. That it saves some meetings is pleasant, but not the main reason.',
         },
       ],
@@ -1729,9 +1729,9 @@ export default {
           why: 'People who work on the programme often see it too brightly. Someone from outside can say that it is not ready yet, while there is still something to choose. It is not a rating of the programme manager: he would then start hiding problems.',
         },
         {
-          q: 'Why is a programme manager’s own green status not enough assurance?',
-          options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'Programme managers do not know the details well enough to judge the programme', 'The board wants the status in a fixed format from the finance team'],
-          answer: 'Whoever does the work and reports on it has a stake in the outcome',
+          q: 'A programme manager has reported for three months that everything is green. Still, the board has someone from outside the programme take a look. Why is that wise?',
+          options: ['Whoever judges their own work has a stake in good news', 'A programme manager may not report on status himself', 'A programme manager knows too little detail to judge', 'The board then gets the status in a fixed format'],
+          answer: 'Whoever judges their own work has a stake in good news',
           why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So also have someone look who has nothing to gain from it. He can simply keep reporting himself.',
         },
         {

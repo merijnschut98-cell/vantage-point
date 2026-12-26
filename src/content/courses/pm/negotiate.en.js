@@ -3561,14 +3561,14 @@ export default {
           "why": "Change one point, for example, so he can say: “Now it is right.” He then changes his mind without his team thinking he lost. The image comes from William Ury. A bonus or a referee does not take away that embarrassment."
         },
         {
-          "q": "When do most experts accept going over someone’s head without telling them first?",
+          "q": "Normally you tell a manager himself before you go to his boss. In which case may you skip that?",
           "options": [
-            "When you are sure that your option is better",
-            "For safety, integrity or a legal breach",
-            "When the other person is more senior than you",
-            "When you have already tried twice to settle it with him"
+            "Your plan is better than his, and you can prove it",
+            "He has inspection reports of a machine falsified",
+            "He is a more senior manager than you and rarely listens",
+            "He often gets angry when you raise something with him"
           ],
-          "answer": "For safety, integrity or a legal breach",
+          "answer": "He has inspection reports of a machine falsified",
           "why": "If someone can get hurt or there is fraud, waiting costs too much. In other cases you tell the person first. If he hears later that you went behind his back, he no longer trusts you, even if you were right."
         }
       ],

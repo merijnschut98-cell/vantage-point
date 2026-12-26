@@ -1000,14 +1000,14 @@ export default {
       title: 'Working with resistance',
       pre: [
         {
-          q: 'Which form of resistance is easiest for a consultant to work with?',
+          q: 'You introduce a new planning at a client. Four team leaders see little in it, and each shows it in a different way. With whom can you move on most easily?',
           options: [
-            'Passive resistance: yes in the meeting and then nothing',
-            'Hidden resistance: quietly keeping the old spreadsheet going',
-            'Quiet agreement: nodding in the meeting and asking no questions',
-            'Open resistance: objections said out loud with arguments',
+            'He says yes in the meeting and then does nothing',
+            'He quietly keeps his old spreadsheet going',
+            'He nods in the meeting and asks no questions',
+            'He says out loud why he thinks it will not work',
           ],
-          answer: 'Open resistance: objections said out loud with arguments',
+          answer: 'He says out loud why he thinks it will not work',
           why: 'Open resistance tells you what is wrong. Passive and hidden resistance you must find first, and quiet agreement hides problems until go-live.',
         },
       ],

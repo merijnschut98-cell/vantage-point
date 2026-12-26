@@ -634,7 +634,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke softwareverspilling aan hoe ze eruitziet.',
+          q: 'Een softwareteam heeft het druk, maar er komt weinig af. Je zoekt naar vier soorten verspilling. Wat zie je bij elke soort?',
           pairs: [
             [
               'Wachten',

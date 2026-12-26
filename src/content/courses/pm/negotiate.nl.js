@@ -3561,14 +3561,14 @@ export default {
           "why": "Pas bijvoorbeeld één punt aan, zodat hij kan zeggen: “Nu is het wel goed.” Dan verandert hij van mening zonder dat zijn team denkt dat hij verloor. Het beeld is van William Ury. Een bonus of een scheidsrechter neemt die schaamte niet weg."
         },
         {
-          "q": "Wanneer vinden de meeste deskundigen het acceptabel om over iemands hoofd heen te gaan zonder het eerst te zeggen?",
+          "q": "Normaal zeg je het eerst tegen een manager zelf voordat je naar zijn baas gaat. In welk geval mag je dat overslaan?",
           "options": [
-            "Als je zeker weet dat jouw optie beter is",
-            "Bij veiligheid, integriteit of een wetsovertreding",
-            "Als de ander hoger in de organisatie staat dan jij",
-            "Als je al twee keer geprobeerd hebt het met hem op te lossen"
+            "Jouw plan is beter dan het zijne, en je kunt het bewijzen",
+            "Hij laat keuringsrapporten van een machine vervalsen",
+            "Hij is een hogere manager dan jij en luistert zelden",
+            "Hij is een manager die vaak boos reageert op kritiek"
           ],
-          "answer": "Bij veiligheid, integriteit of een wetsovertreding",
+          "answer": "Hij laat keuringsrapporten van een machine vervalsen",
           "why": "Als iemand gewond kan raken of er wordt gefraudeerd, kost wachten te veel. In andere gevallen zeg je het eerst tegen de ander zelf. Hoort hij later dat je achter zijn rug om ging, dan vertrouwt hij je niet meer, ook als je gelijk had."
         }
       ],

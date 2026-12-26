@@ -2486,15 +2486,15 @@ export default {
           why: 'Zegt niemand iets, dan staat het project niet stil. En wie optie A niet wil, weet dat hij vóór de 15e moet reageren. De sponsor kan nog steeds iets anders kiezen.',
         },
         {
-          q: 'Welk besluit neem je het best snel en zo laag mogelijk in de organisatie?',
+          q: 'Een projectteam wacht steeds op de directeur, ook voor kleine dingen. Jij wilt dat het sommige besluiten zelf en meteen neemt. Voor welke besluiten kan dat het best?',
           options: [
-            'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
-            'Een eenrichtingsdeur: een besluit dat moeilijk terug te draaien is',
-            'Een besluit waar de sponsor al een sterke mening over heeft',
-            'Een besluit met grote gevolgen voor de planning van het project',
+            'Besluiten die je makkelijk weer ongedaan maakt',
+            'Besluiten die daarna moeilijk terug te draaien zijn',
+            'Besluiten waar de sponsor een sterke mening over heeft',
+            'Besluiten met grote gevolgen voor de planning',
           ],
-          answer: 'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
-          why: 'Een andere indeling van het bord draai je morgen weer terug. Daar hoeft geen directeur voor na te denken. Neem de tijd voor besluiten waar je niet meer van terugkomt, zoals een machine bestellen.',
+          answer: 'Besluiten die je makkelijk weer ongedaan maakt',
+          why: 'Zo’n besluit heet een tweerichtingsdeur: je kunt weer terug. Een andere indeling van het bord draai je morgen terug, en daar hoeft geen directeur over na te denken. Neem de tijd voor besluiten waar je niet meer van terugkomt, zoals een machine bestellen.',
         },
       ],
       practice: [

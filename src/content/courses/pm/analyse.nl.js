@@ -1514,19 +1514,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Je maakt voor de sponsor een grafiek van redenen voor vertraging. Je telt niet alleen hoe vaak een reden voorkomt, maar ook hoe zwaar hij weegt, bijvoorbeeld in dagen. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "De sponsor wil kortere levertijden. Je maakt een staafgrafiek van redenen voor vertraging, waarin een zware reden meer telt dan een lichte. Hoe doe je dat goed? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De volgorde van de staven blijft gelijk aan die bij gewoon tellen",
-            "De grootste staaf is vanzelf ook de staaf die je het eerst moet aanpakken",
-            "Een staaf is het aantal keren maal het gemiddelde gewicht per keer",
-            "Je weegt in de eenheid van je projectdoel, zoals dagen of euro’s",
-            "Je zegt erbij als het gemiddelde uit een steekproef komt"
+            "De volgorde aanhouden die je bij gewoon tellen kreeg",
+            "De grootste staaf als eerste aanpakken, wat de reden ook is",
+            "Per reden het aantal keren maal de gemiddelde vertraging nemen",
+            "Wegen in dagen, want het doel gaat over tijd",
+            "Erbij zeggen als het gemiddelde uit een steekproef komt"
           ],
           "answers": [
-            "Een staaf is het aantal keren maal het gemiddelde gewicht per keer",
-            "Je weegt in de eenheid van je projectdoel, zoals dagen of euro’s",
-            "Je zegt erbij als het gemiddelde uit een steekproef komt"
+            "Per reden het aantal keren maal de gemiddelde vertraging nemen",
+            "Wegen in dagen, want het doel gaat over tijd",
+            "Erbij zeggen als het gemiddelde uit een steekproef komt"
           ],
           "why": "Door te wegen kan een zeldzame maar dure reden vooraan komen te staan. De grootste staaf kan iets zijn waar je project niet over gaat, zoals een termijn van de gemeente. Dan kies je de grootste waar je wel iets aan kunt doen."
         },

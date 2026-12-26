@@ -629,7 +629,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Bij een team leest een collega elke wijziging in de software na voordat die bij de rest mag. Dat heet een pull request. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een softwareteam wil elke wijziging door een collega laten nalezen: een pull request. Het vraagt jou wat dat oplevert en wat het kost. Wat vertel je? Kies alle juiste antwoorden.',
           options: [
             'Door het nalezen hoeft het team zijn werk niet meer dagelijks samen te voegen',
             'Zolang de collega niet leest, ligt de wijziging te wachten',
@@ -2771,17 +2771,17 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team vraagt zich af of het na een fout altijd terug kan naar de vorige versie van zijn programma. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Je team zet vanavond een nieuwe versie van het voorraadprogramma live. Een collega zegt: “Gaat het mis, dan zetten we gewoon de oude versie terug.” Wat antwoord je? Kies alle juiste antwoorden.',
           options: [
-            'Een plan om terug te gaan maak je het best tijdens de storing',
-            'Heeft de nieuwe versie gegevens gewist, dan krijg je die zo niet terug',
-            'Staat het plan op papier, dan is oefenen niet nodig',
-            'Kun je snel bouwen en testen, dan is herstellen soms sneller dan teruggaan',
-            'Wie snel een nieuwe versie kan maken, heeft geen plan nodig',
+            '“Het plan daarvoor maken we wel als het misgaat”',
+            '“Gegevens die de nieuwe versie wist, krijg je zo niet terug”',
+            '“Dat plan staat op papier, dus oefenen hoeft niet”',
+            '“Soms is de fout herstellen sneller dan teruggaan”',
+            '“Wij bouwen snel, dus een plan is niet nodig”',
           ],
           answers: [
-            'Heeft de nieuwe versie gegevens gewist, dan krijg je die zo niet terug',
-            'Kun je snel bouwen en testen, dan is herstellen soms sneller dan teruggaan',
+            '“Gegevens die de nieuwe versie wist, krijg je zo niet terug”',
+            '“Soms is de fout herstellen sneller dan teruggaan”',
           ],
           why: 'Wat gewist is, komt niet terug door een oude versie te plaatsen. En is een fout in tien minuten hersteld en getest, dan is vooruit gaan vaak het snelst. Voor de andere gevallen heb je een plan nodig dat je vooraf hebt geoefend.',
         },
