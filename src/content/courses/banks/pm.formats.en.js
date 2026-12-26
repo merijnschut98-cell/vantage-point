@@ -237,9 +237,9 @@ export default {
       topic: 'ideas',
       level: 1,
       source: { lesson: 'pm.formats.diverge', quote: 'The others wait for their turn, hold on to their idea, forget it or let it go.' },
-      q: 'Eight people take turns saying their ideas aloud. Everybody does their best, and there is no criticism. Still, after half an hour there are only ten ideas. What is the likely reason?',
-      options: ['Free riding: some leave the work to the rest', 'Fear: people hold back, for what will the rest think?', 'Group pressure: they move towards the same idea', 'Blocking: while waiting for a turn, people lose their idea'],
-      answer: 'Blocking: while waiting for a turn, people lose their idea',
+      q: 'Eight people take turns saying their ideas aloud. Everybody does their best, and there is no criticism. Still, after half an hour there are only ten ideas. What probably holds the group back most?',
+      options: ['They try less hard, as the rest name ideas too', 'They keep an odd idea to themselves, out of fear of the rest', 'They name ideas that look like the first idea', 'They have to wait and forget their idea meanwhile'],
+      answer: 'They have to wait and forget their idea meanwhile',
       why: 'Only one can speak at a time. The other seven wait, forget their idea or let it go. That is called production blocking, and research by Diehl and Stroebe (1987) found that it explains the largest part of the loss. Free riding and fear of being judged played a smaller part.',
     },
     {

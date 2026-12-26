@@ -237,9 +237,9 @@ export default {
       topic: 'ideas',
       level: 1,
       source: { lesson: 'pm.formats.diverge', quote: 'De anderen wachten op hun beurt, houden hun idee vast, vergeten het of laten het varen.' },
-      q: 'Acht mensen noemen om de beurt hardop hun ideeën. Iedereen doet zijn best, en kritiek is er niet. Toch hangen er na een half uur maar tien ideeën. Waar ligt dat waarschijnlijk aan?',
-      options: ['Meeliften: sommigen laten het werk aan de rest over', 'Angst: mensen houden zich in, want wat vindt de rest?', 'Groepsdruk: ze schuiven op naar hetzelfde idee', 'Blokkade: wie op zijn beurt wacht, raakt zijn idee kwijt'],
-      answer: 'Blokkade: wie op zijn beurt wacht, raakt zijn idee kwijt',
+      q: 'Acht mensen noemen om de beurt hardop hun ideeën. Iedereen doet zijn best, en kritiek is er niet. Toch hangen er na een half uur maar tien ideeën. Wat houdt de groep waarschijnlijk het meest tegen?',
+      options: ['Ze doen minder moeite, want de rest noemt ook ideeën', 'Ze houden een gek idee voor zich, uit angst voor de rest', 'Ze noemen ideeën die lijken op het eerste idee', 'Ze moeten wachten en vergeten intussen hun idee'],
+      answer: 'Ze moeten wachten en vergeten intussen hun idee',
       why: 'Er kan er maar één tegelijk praten. De andere zeven wachten, vergeten hun idee of laten het zitten. Dat heet productieblokkade, en onderzoek van Diehl en Stroebe (1987) vond dat dit het grootste deel van het verlies verklaart. Meeliften en angst voor een oordeel speelden een kleinere rol.',
     },
     {
