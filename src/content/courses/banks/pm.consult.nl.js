@@ -117,15 +117,15 @@ export default {
       topic: 'offer',
       level: 3,
       source: { lesson: 'pm.consult.valuefee', quote: 'Het deel van een fee dat afhangt van een gemeten resultaat.' },
-      q: 'Van een adviseur haar fee is 40% succesfee over besparingen die ze zelf helpt berekenen. Wat beschermt haar onafhankelijkheid het best?',
+      q: 'Van een adviseursfee is 40% een succesfee op besparingen die de adviseur zelf helpt berekenen. Wat beschermt de onafhankelijkheid het best?',
       options: [
         'De controller van de klant rekent, methode vooraf vast',
         'In het eindrapport melden dat de fee eraan hangt',
-        'Een collega van haar kantoor laat de berekening nakijken',
+        'Een collega van het eigen kantoor kijkt de berekening na',
         'Besparingen 10% naar beneden afronden, als voorzichtige claim'
       ],
       answer: 'De controller van de klant rekent, methode vooraf vast',
-      why: 'Het risico: haar inkomen hangt aan een getal dat ze zelf meet. Het schoonst is dat de klant meet, met een methode die vóór het werk vaststaat. Melden, intern nakijken en afronden laten het getal bij haar.'
+      why: 'Het risico: het inkomen hangt aan een getal dat de adviseur zelf meet. Het schoonst is dat de klant meet, met een methode die vóór het werk vaststaat. Melden, intern nakijken en afronden laten het getal bij de adviseur.'
     },
     {
       id: 'b8',
@@ -337,15 +337,15 @@ export default {
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'bouw een persoonlijke relatie op niveau 2, vraag nederig en zet kleine adaptieve stappen' },
-      q: 'Je hebt een warme band met een CEO. Je analyse zegt: zijn lievelingsproject mist het doel ruim. Beste aanpak?',
+      q: 'Een CEO die je goed kent, vraagt donderdag extra budget voor zijn lievelingsproject. Jouw cijfers: het mist zijn doel ruim. Hij weet dat nog niet. Beste aanpak?',
       options: [
-        'Onder vier ogen duidelijk zeggen en samen verder kijken',
-        'In de stuurgroep de cijfers laten spreken',
-        'Eerst losjes hinten, zodat hij het zelf ontdekt',
-        'Een collega laten vertellen: jij staat te dichtbij'
+        'Vóór donderdag onder vier ogen zeggen en opties bespreken',
+        'Donderdag de cijfers in de stuurgroep leggen: die beslist',
+        'Nu voorzichtig polsen en na donderdag de analyse geven',
+        'De analyse eerst nog twee weken steviger onderbouwen'
       ],
-      answer: 'Onder vier ogen duidelijk zeggen en samen verder kijken',
-      why: 'Omdat hij je vertrouwt, kan hij dit van jou horen, en onder vier ogen kan hij schrikken en vragen. In de stuurgroep staat hij voor schut. Een hint mist hij, en een collega sturen voelt als weglopen.'
+      answer: 'Vóór donderdag onder vier ogen zeggen en opties bespreken',
+      why: 'Hij vraagt donderdag geld, dus hij moet het vóór die tijd weten, en onder vier ogen kan hij schrikken en vragen. In de stuurgroep staat hij voor schut. Polsen of nog twee weken onderzoek komt na het besluit.'
     },
     {
       id: 'b21',
@@ -459,22 +459,23 @@ export default {
     },
     {
       id: 'b27',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'ethics',
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'Een keuze waarin twee legitieme waarden botsen, zodat geen optie schoon is.' },
       kind: 'all',
       q: 'Soms botsen twee goede dingen, soms is iets gewoon fout. Waar botsen twee goede waarden? Kies alle juiste.',
       options: [
-        'Sponsor wil slechtste afdelingen uit de bestuursgrafiek',
+        'Sponsor wil zwakke afdelingen uit de bestuursgrafiek, om mensen te sparen',
         'Teamleider wil vertrekken, geheim; sponsor vraagt naar vertrekkers',
-        'Voor het budget van de klant niet-gewerkte dagen factureren',
+        'Dagen factureren die je later onbetaald inhaalt, voor zijn budget',
         'Zuinigste rooster botst met schooltijden van 15 operators'
       ],
       answers: [
         'Teamleider wil vertrekken, geheim; sponsor vraagt naar vertrekkers',
         'Zuinigste rooster botst met schooltijden van 15 operators'
       ],
-      why: 'Haar geheim bewaren én eerlijk zijn tegen de sponsor; geld sparen én gezinnen ontzien: daar moet je wegen. Slechte cijfers weglaten misleidt, en niet-gewerkte dagen factureren is fraude.'
+      why: 'Haar geheim bewaren én eerlijk zijn tegen de sponsor; geld sparen én gezinnen ontzien: daar moet je wegen. Cijfers weglaten misleidt het bestuur, en nog niet gewerkte dagen factureren klopt niet, ook als je ze later werkt.'
     },
     {
       id: 'b28',
@@ -501,11 +502,11 @@ export default {
       q: 'Je stapte uit een opdracht na ruzie over een rapport. Maanden later vraagt een journalist waarom. Wat zeg je?',
       options: [
         'Vertellen zonder namen: de klant blijft onherkenbaar',
-        'Over een oud-klant praat je niet; het paste niet',
+        'Over een oud-klant zwijg je; de opdracht paste niet',
         'Het hele verhaal: je bent weg en de feiten kloppen',
         'Vertellen off the record, als hij belooft het niet te publiceren'
       ],
-      answer: 'Over een oud-klant praat je niet; het paste niet',
+      answer: 'Over een oud-klant zwijg je; de opdracht paste niet',
       why: 'Vertrouwelijkheid stopt niet als je weg bent. Ook zonder namen raden lezers vaak wie het is, en ‘off the record’ beschermt niets zodra je het zei. Kort en neutraal houdt jou en de klant veilig.'
     },
     {
@@ -659,7 +660,7 @@ export default {
       q: 'Een prospect: “Waarom betalen voor je beoordelingsmodel? Je geeft het gratis weg in je artikel.” Beste antwoord?',
       options: [
         '“Klopt, ik haal het model uit het artikel.”',
-        '“Dat model is versimpeld; het echte krijgen klanten pas.”',
+        '“Dat is de simpele versie; betalende klanten krijgen de echte.”',
         '“Het artikel is marketing; mijn beste methoden publiceer ik niet.”',
         '“Het model is makkelijk; je data en mensen vullen is het werk.”'
       ],

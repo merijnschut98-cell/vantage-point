@@ -343,15 +343,15 @@ export default {
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'build a personal level 2 relationship, ask humbly and take small adaptive moves' },
-      q: 'You have a warm bond with a CEO. Your analysis says his pet project will badly miss its target. Best approach?',
+      q: 'A CEO you know well asks for extra budget for his pet project on Thursday. Your figures: it will badly miss target. He does not know. Best approach?',
       options: [
-        'Say it clearly one-to-one and look ahead together',
-        'Let the figures speak in the steering group',
-        'Hint casually first, so he discovers it himself',
-        'Have a colleague tell him: you\'re too close'
+        'Tell him one-to-one before Thursday and discuss options',
+        'Put the figures to the steering group Thursday: it decides',
+        'Sound him out gently now and give the analysis after Thursday',
+        'First spend two more weeks making the analysis stronger'
       ],
-      answer: 'Say it clearly one-to-one and look ahead together',
-      why: 'Because he trusts you, he can hear this from you, and one-to-one he can be shocked and ask questions. In the steering group he loses face. He may miss a hint, and sending a colleague feels like walking away.'
+      answer: 'Tell him one-to-one before Thursday and discuss options',
+      why: 'He asks for money Thursday, so he must know before then, and one-to-one he can be shocked and ask questions. In the steering group he loses face. Sounding out or two more weeks comes after the decision.'
     },
     {
       id: 'b21',
@@ -470,16 +470,16 @@ export default {
       kind: 'all',
       q: 'Sometimes two good things clash, sometimes something is simply wrong. Where do two good values clash? Pick all.',
       options: [
-        'Sponsor wants worst departments off the board chart',
+        'Sponsor wants weak departments off the board chart, to spare people',
         'Team lead secretly plans to leave; sponsor asks who is leaving',
-        'Bill unworked days to fit the client\'s budget',
+        'Bill days now that you will work unpaid later, for their budget',
         'Cheapest roster clashes with 15 operators\' school runs'
       ],
       answers: [
         'Team lead secretly plans to leave; sponsor asks who is leaving',
         'Cheapest roster clashes with 15 operators\' school runs'
       ],
-      why: 'Keeping her secret and being honest with the sponsor; saving money and sparing families: there you must weigh. Leaving out bad figures misleads, and billing unworked days is fraud.'
+      why: 'Keeping her secret and being honest with the sponsor; saving money and sparing families: there you must weigh. Leaving out figures misleads the board, and billing days not yet worked is false, even if you work them later.'
     },
     {
       id: 'b28',
@@ -505,11 +505,11 @@ export default {
       q: 'You left an assignment after a row over a report. Months later a journalist asks why. Best answer?',
       options: [
         'The story without names: nobody will recognise them',
-        'Nothing about a former client; it did not fit',
+        'You keep quiet on a former client; the work did not fit',
         'The whole story: you\'re gone and the facts hold',
         'Tell it off the record, if he promises not to publish'
       ],
-      answer: 'Nothing about a former client; it did not fit',
+      answer: 'You keep quiet on a former client; the work did not fit',
       why: 'Confidentiality does not end when you leave. Without names readers often guess who it is, and \'off the record\' protects nothing once said. Short and neutral keeps you and the client safe.'
     },
     {
@@ -663,7 +663,7 @@ export default {
       q: 'A prospect: “Why pay for your assessment model? You give it away in your article.” Best answer?',
       options: [
         '“True, I\'ll take the model out of the article and keep it for clients.”',
-        '“That model is simplified; paying clients get the real one.”',
+        '“That is the simple version; paying clients get the real one.”',
         '“The article is marketing; my best methods I don\'t publish.”',
         '“The model is easy; filling it with your data and people is the work.”'
       ],
