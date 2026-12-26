@@ -10,22 +10,22 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next: the 11 subject cards, then the 8 left in perf.data, then perf.kpis.**
+3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then the first lessons of world.money, then perf.data.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
 
 | Set | Paintings |
 |---|---|
-| **Subject cards (next)** | 11 |
+| **Subject cards (next)** | 13 |
+| World knowledge: header and round picture | 2 |
+| world.money (live now) | 16 |
 | perf.data | 8 |
 | perf.kpis | 16 |
 | perf.goals | 20 |
 | perf.variation | 12 |
 | eng.maintenance | 16 |
 | eng.safety | 16 |
-| world.money | 16 |
-| World knowledge: header and round picture ([prompts](world-paintings.md)) | 2 |
 | Read-card pictures | 4 |
 
 ## Primer 1: paintings without Ken
@@ -62,9 +62,9 @@ There are two primers. Use a separate Gemini chat for each.
 
 All with primer 1. Name each one "Scene – <set>.<lesson>", for example "Scene – perf.data.record".
 
-### Subject cards (11, new)
+### Subject cards (13)
 
-The new page of each subject has big cards with a painting. These eleven still show a plain icon, so each picture is seen every day. The card cuts a little off the sides: keep the main object in the middle. Name each "Scene – <name>".
+The new page of each subject has big cards with a painting. These thirteen still show a plain icon, so each picture is seen every day. The card cuts a little off the sides: keep the main object in the middle. Name each "Scene – <name>".
 
 | Name | Card | Request |
 |---|---|---|
@@ -79,6 +79,40 @@ The new page of each subject has big cards with a painting. These eleven still s
 | eng.field.digital | Engineering: Automation and IT | A control room corner in an old brick factory: a grey steel cabinet with its door open showing neat rows of cables and small controllers, one cable tray running through the wall towards the machines seen through a window. |
 | perf.field.direction | Performance: Direction | A wooden signpost with blank boards at a fork of two dike paths in Dutch polder land, a church tower far off, early morning. |
 | perf.field.people | Performance: People and rhythm | The inside of a small farm cooperative hall in the early morning: a half circle of simple chairs before a blank chalkboard, a wall clock, one window open. |
+| world.field.works | World: How the world works | A dune landscape by the North Sea under a changing sky: a passing rain shower, sunlight on the water, a tide line with shells. |
+| world.field.society | World: Money, power and business | The quay of an old Dutch trading town: merchant houses, a weigh house with its scales, stacked crates and a moored barge. |
+
+### World knowledge: header and round picture (2)
+
+World knowledge is live and borrows the mountain painting until these are there.
+
+| Name | Where | Request |
+|---|---|---|
+| world | Header, 3:2 | The view from a high dune over a wide river mouth that opens into the sea, early morning. In the middle distance, near the centre, a harbour with a few cranes and two or three cargo ships heading out to the horizon. On the near bank fields and a small church tower. The top third is calm, pale sky. |
+| world-round | Round picture, **square 1:1** | A close view of one old globe on a desk in a quiet study, centred, filling about four fifths of the square. Only two or three large, simple land shapes in dark grey-green on a pale slate-grey sea, a plain curved brass arm along one side. Behind it a soft, darker brown wall that fills the square to all four edges: for this picture no paper edge. Strong contrast, no thin lines, no small objects, no place names. |
+
+Check the round picture by making it very small: it must still read as a globe.
+
+### world.money (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| money | A shopping basket with bread, coffee and vegetables on a shop counter, a few coins and a blank bank card beside it, soft morning light. |
+| measure | A kitchen table with a long blank till receipt, a set of old brass balance scales holding a loaf on one side and a small house model on the other. |
+| ecb | The hallway of a block of flats in the evening, one large round thermostat dial without numbers on the wall, warm light under some doors and cold blue light under others. |
+| tradeoffs | A wooden seesaw in an empty park, a piggy bank on one end and a small brick house on the other, long evening shadows. |
+| loan | A small snowball rolling down a gentle snowy hill, leaving a widening track, a wooden house with warm windows at the foot. |
+| budget | An old white bathtub standing in a meadow, the tap running and the drain open, evening light on the water. |
+| bonds | A harbour quay with two sailing boats of the same size, one riding high and calm, one low with a heavy load, a lighthouse behind. |
+| burden | A mountain path with a hiker's large backpack leaning on a rock, the path climbing on to a clear summit. |
+| gdp | A village bakery at dawn, a sack of flour by the door, loaves on wooden shelves, a windmill visible through the window. |
+| cycle | A quiet factory hall in morning light, a large blank wall clock, two workbenches, one tidy and busy with parts, one empty. |
+| wages | A barber's shop next to a factory gate on one street, a violin case leaning against the barber's window, evening light. |
+| broad | A wide Dutch landscape seen from a dike: houses, a motorway with a line of cars, meadows, a heron in a ditch, hazy air over a far chimney. |
+| swap | A market stall table where two plain wooden crates have been swapped halfway, one with fish and one with bananas, a calm sea behind. |
+| tariffs | A wide river harbour in morning mist, stacked containers in muted colours, a single striped barrier arm half raised on the quay. |
+| shocks | A very large container ship lying crosswise in a narrow desert canal, small boats waiting behind it, warm evening light. |
+| geo | One narrow stone bridge as the only way between two cliffs, a lit workshop with a round silver wafer on a bench in the foreground. |
 
 ### perf.data (8 left of 16)
 
@@ -197,27 +231,6 @@ The new page of each subject has big cards with a painting. These eleven still s
 | investigate | A cutting blade housing tucked awkwardly behind a tangle of pipes on a machine, a fresh blade in its sleeve on the floor below. |
 | indicators | A large wing mirror on a parked lorry, reflecting the empty road already travelled. |
 | culture | A neat paved path round a lawn, and a well-worn shortcut of bare earth cutting straight across the grass. |
-
-### world.money (16 lessons)
-
-| Lesson | Request |
-|---|---|
-| money | A shopping basket with bread, coffee and vegetables on a shop counter, a few coins and a blank bank card beside it, soft morning light. |
-| measure | A kitchen table with a long blank till receipt, a set of old brass balance scales holding a loaf on one side and a small house model on the other. |
-| ecb | The hallway of a block of flats in the evening, one large round thermostat dial without numbers on the wall, warm light under some doors and cold blue light under others. |
-| tradeoffs | A wooden seesaw in an empty park, a piggy bank on one end and a small brick house on the other, long evening shadows. |
-| loan | A small snowball rolling down a gentle snowy hill, leaving a widening track, a wooden house with warm windows at the foot. |
-| budget | An old white bathtub standing in a meadow, the tap running and the drain open, evening light on the water. |
-| bonds | A harbour quay with two sailing boats of the same size, one riding high and calm, one low with a heavy load, a lighthouse behind. |
-| burden | A mountain path with a hiker's large backpack leaning on a rock, the path climbing on to a clear summit. |
-| gdp | A village bakery at dawn, a sack of flour by the door, loaves on wooden shelves, a windmill visible through the window. |
-| cycle | A quiet factory hall in morning light, a large blank wall clock, two workbenches, one tidy and busy with parts, one empty. |
-| wages | A barber's shop next to a factory gate on one street, a violin case leaning against the barber's window, evening light. |
-| broad | A wide Dutch landscape seen from a dike: houses, a motorway with a line of cars, meadows, a heron in a ditch, hazy air over a far chimney. |
-| swap | A market stall table where two plain wooden crates have been swapped halfway, one with fish and one with bananas, a calm sea behind. |
-| tariffs | A wide river harbour in morning mist, stacked containers in muted colours, a single striped barrier arm half raised on the quay. |
-| shocks | A very large container ship lying crosswise in a narrow desert canal, small boats waiting behind it, warm evening light. |
-| geo | One narrow stone bridge as the only way between two cliffs, a lit workshop with a round silver wafer on a bench in the foreground. |
 
 ## Read-card pictures (one-offs)
 
