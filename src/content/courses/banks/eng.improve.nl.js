@@ -144,7 +144,7 @@ export default {
       level: 2,
       source: { lesson: "eng.improve.breakdown", quote: "Stel dan een doel voor dat stuk: wat, hoeveel, wanneer." },
       q: "Ovenlijn 2 in een bakkerij staat vaak onverwacht stil. De teamleider wil er met zijn team aan werken en schrijft een doel op het bord. Welk doel is het bruikbaarst?",
-      options: ["Vóór 1 juni van 12 naar 4 stops per week", "Vóór 1 juni een tweede rijskast in gebruik", "Vóór 1 juni duidelijk minder stops per week", "Vóór 1 juni 10 van de 12 operators getraind in herstarten"],
+      options: ["Vóór 1 juni van 12 naar 4 stops per week", "Vóór 1 juni een tweede rijskast erbij", "Vóór 1 juni duidelijk minder stops per week", "Vóór 1 juni 10 van de 12 operators getraind in herstarten"],
       answer: "Vóór 1 juni van 12 naar 4 stops per week",
       why: "Een bruikbaar doel zegt welk resultaat je wilt, met een getal en een datum. Dan zie je op 1 juni of het gelukt is. ‘Duidelijk minder’ kan iedereen anders uitleggen. De rijskast en de training zijn acties, ook met een getal erbij: ze kunnen klaar zijn terwijl de lijn nog net zo vaak stilstaat.",
     },
