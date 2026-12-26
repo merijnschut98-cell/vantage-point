@@ -187,7 +187,7 @@ export default {
       q: 'Een inkoper en een leverancier van dozen maken een afspraak voor een jaar. Met welke stappen worden ze er allebei beter van? Kies alle juiste antwoorden.',
       options: ['De inkoper bestelt alles in één keer en krijgt gratis levering', 'Ze praten over de prijs per doos tot ze elkaar halverwege vinden', 'De inkoper mag later betalen en neemt een vast minimum af', 'De een vraagt 5% korting, de ander biedt 3%, en het wordt 4%', 'Na het tekenen zoeken ze samen naar iets beters', 'De leverancier vraagt wat de inkoper het belangrijkst vindt'],
       answers: ['De inkoper bestelt alles in één keer en krijgt gratis levering', 'De inkoper mag later betalen en neemt een vast minimum af', 'Na het tekenen zoeken ze samen naar iets beters', 'De leverancier vraagt wat de inkoper het belangrijkst vindt'],
-      why: 'In één keer leveren is goedkoop voor de leverancier en gratis voor de inkoper. Zo’n ruil vind je door te vragen en ook na de deal nog te zoeken. Praten ze alleen over de prijs per doos of over het percentage, dan is elke euro voor de een er een minder voor de ander.',
+      why: 'In één keer leveren is goedkoop voor de leverancier en gratis voor de inkoper. Later betalen helpt de inkoper, een vast minimum de leverancier. Zo’n ruil vind je door te vragen, ook na het tekenen. Praten ze alleen over prijs of korting, dan is elke euro voor de een er een minder voor de ander.',
     },
     {
       id: 'b19',

@@ -60,7 +60,7 @@ export default {
       topic: 'diagnose',
       level: 3,
       source: { lesson: 'pm.stuck.rootcause', quote: 'look first at what the system does (roles, priorities, rewards, hours) before you blame a person.' },
-      q: 'The head of a warehouse says: “My people don’t care whether they scan properly.” Last month they had another explanation. They are paid per order line, and only the client sees a scanning error. How do you explain the errors?',
+      q: 'The head of a warehouse says: “My people don’t care whether they scan properly.” Last month it was explained to them again. They are paid per order line, and only the client sees a scanning error. How do you explain the errors?',
       options: ['A few people are not motivated; he needs to talk to them', 'Working fast brings them something, and scanning with care does not', 'The scanners are too slow, so people skip a scan', 'The explanation was too short, so they still do not know how'],
       answer: 'Working fast brings them something, and scanning with care does not',
       why: 'Whoever is fast earns more, and nobody in the warehouse hears about an error. A new colleague would do the same within a month. More explanation does not change that, and you know nothing of slow scanners. First look at how the work is set up, and only then at the person.',
@@ -72,7 +72,7 @@ export default {
       source: { lesson: 'pm.stuck.rootcause', quote: 'Above water the events, below them the patterns, below those the structures that create them, and at the bottom the mental model, what people believe.' },
       kind: 'order',
       q: 'In the purchasing department, orders go out without approval. You hear four things. Put them in order, from what you see at once to what lies deepest beneath it.',
-      items: ['Last week three orders went out without approval', 'It happens in each team, at the end of each month', 'The screen asks for six extra clicks, and the bonus counts only orders', 'Nearly everyone finds approving the controller’s job'],
+      items: ['Last week three orders went out without approval', 'It happens in each team, at the end of each month', 'The screen asks for six extra clicks, and the bonus counts only orders', 'Nearly everyone sees approval as the controller’s job'],
       why: 'First you see what happened. Then you notice that it happens more often. Beneath that is how the work is set up: the screen and the bonus. Deepest is what people take for granted. The deeper you change something, the longer it lasts. This is called the iceberg model.',
     },
     {
@@ -188,7 +188,7 @@ export default {
       source: { lesson: 'pm.stuck.cynefin', quote: 'Complex: you see cause and effect only in hindsight, because people and factors react to each other.' },
       kind: 'match',
       q: 'Sometimes the answer is ready, sometimes you still have to discover it. What do you do first in each situation?',
-      pairs: [['An order comes in without a signature, as happens more often', 'Do what the rules say'], ['A pump keeps losing pressure, and there are six known causes', 'Have a specialist look for it'], ['Four departments use a new program, each in a way nobody expected', 'Try something small and see what happens'], ['A drum starts leaking and the floor is filling up', 'Act at once and find out why later']],
+      pairs: [['An order comes in without a signature, as happens now and then', 'Do what the rules say'], ['A pump keeps losing pressure, and there are six known causes', 'Have a specialist look for it'], ['Four departments use a new program, each in a way nobody expected', 'Try something small and see what happens'], ['A drum starts leaking and the floor is filling up', 'Act at once and find out why later']],
       why: 'The more is known, the less you have to try out. A specialist finds out why a pump loses pressure, but cannot predict what people do with a program. With a leak you first get people to safety. In the Cynefin model these four are called simple, complicated, complex and chaotic.',
     },
     {

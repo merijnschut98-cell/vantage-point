@@ -297,7 +297,7 @@ export default {
       text: 'Hij kiest zelf hoe hij werkt en leert veel nieuws. Toch zegt hij: “Ik weet niet eens wie mijn rapport gebruikt.” Wat hij mist, is ___.',
       choices: ['autonomie', 'meesterschap', 'zingeving', 'status'],
       accept: ['zingeving'],
-      why: 'Hij ziet niet waar zijn werk goed voor is. Vertel hem dus dat planners er ’s ochtends vrije bedden mee vinden. Schrijver Daniel Pink noemt nog twee dingen die mensen motiveren: zelf mogen kiezen hoe je werkt (autonomie) en beter worden in je vak (meesterschap). Die heeft hij al.',
+      why: 'Hij ziet niet waar zijn werk goed voor is. Vertel hem dus wie zijn rapport gebruikt en wat die mensen ermee doen. Schrijver Daniel Pink noemt nog twee dingen die mensen motiveren: zelf mogen kiezen hoe je werkt (autonomie) en beter worden in je vak (meesterschap). Die heeft hij al.',
     },
     {
       id: 'b29',
