@@ -278,9 +278,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.stuck.hidden', quote: 'A specific commitment turns a vague yes into an agreement, or brings the objection to the table after all.' },
       q: 'After a steering decision: which minute line turns a vague yes into a commitment?',
-      options: ['“Logistics fully supports and will get to work.”', '“Planning time frees up if practical.”', '“Management endorses and asks departments to make it succeed.”', '“Dewi frees two planners every Tuesday from 14 May.”'],
+      options: ['“Logistics frees planning time from 14 May.”', '“Planning time frees up if practical.”', '“Management endorses and asks departments to make it succeed.”', '“Dewi frees two planners every Tuesday from 14 May.”'],
       answer: '“Dewi frees two planners every Tuesday from 14 May.”',
-      why: 'Who, what, when and how you see it. “Fully supports”, “if practical” and “make it succeed” can\'t be checked: a silent veto hides there.',
+      why: 'Who, what, when and how you see it. “Planning time” with no name or number, “if practical” and “make it succeed” can\'t be checked: a silent veto hides there.',
     },
     {
       id: 'b27',
@@ -419,9 +419,9 @@ export default {
       level: 4,
       source: { lesson: 'pm.stuck.recovery', quote: 'Measure on milestones with evidence, not on a percentage complete.' },
       q: 'Recovery plan to shorten changeovers on three lines. Which week-2 milestone is best?',
-      options: ['The changeover work is 60% done, says the team lead in the report', 'Changeover card used on three lines, shown in stop log', 'The 20 planned days spent', 'Sponsor sees good progress'],
+      options: ['The changeover work is 60% done, says the team lead in the report', 'Changeover card used on three lines, shown in stop log', 'The 20 planned days spent', 'Changeover card finished and emailed to the three lines'],
       answer: 'Changeover card used on three lines, shown in stop log',
-      why: 'A milestone is done or not, with proof for all. Percentages and days spent measure effort, sponsor satisfaction is opinion.',
+      why: 'A milestone is done or not, with proof for all. Percentages and days spent measure effort, an emailed card is not yet in use.',
     },
     {
       id: 'b40',

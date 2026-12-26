@@ -280,9 +280,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.stuck.hidden', quote: 'Een specifieke toezegging maakt van een vage ja een afspraak, of brengt het bezwaar alsnog op tafel.' },
       q: 'Na een stuurgroepbesluit: welke verslagregel maakt van een vage ja een afspraak?',
-      options: ['“Logistiek steunt volledig en gaat ermee aan de slag.”', '“Planningstijd komt vrij als het praktisch kan.”', '“MT onderschrijft en vraagt afdelingen het te laten slagen.”', '“Dewi maakt vanaf 14 mei dinsdags twee planners vrij.”'],
+      options: ['“Logistiek maakt vanaf 14 mei planningstijd vrij.”', '“Planningstijd komt vrij als het praktisch kan.”', '“MT onderschrijft en vraagt afdelingen het te laten slagen.”', '“Dewi maakt vanaf 14 mei dinsdags twee planners vrij.”'],
       answer: '“Dewi maakt vanaf 14 mei dinsdags twee planners vrij.”',
-      why: 'Wie, wat, wanneer en hoe je het ziet. “Volledig steunt”, “als het kan” en “laten slagen” kun je niet checken: daar schuilt een stil veto.',
+      why: 'Wie, wat, wanneer en hoe je het ziet. “Planningstijd” zonder naam of aantal, “als het kan” en “laten slagen” kun je niet checken: daar schuilt een stil veto.',
     },
     {
       id: 'b27',
@@ -421,9 +421,9 @@ export default {
       level: 4,
       source: { lesson: 'pm.stuck.recovery', quote: 'Meet op mijlpalen met bewijs, niet op een percentage gereed.' },
       q: 'Herstelplan voor korter omstellen op drie lijnen. Welke mijlpaal voor week 2 is de beste?',
-      options: ['Het werk is voor 60% klaar volgens de teamleider in het statusoverzicht', 'Omstelkaart in gebruik op drie lijnen, zichtbaar in stoplog', 'De 20 geplande dagen besteed', 'Sponsor ziet goede voortgang'],
+      options: ['Het werk is voor 60% klaar volgens de teamleider in het statusoverzicht', 'Omstelkaart in gebruik op drie lijnen, zichtbaar in stoplog', 'De 20 geplande dagen besteed', 'Omstelkaart af en gemaild naar de drie lijnen'],
       answer: 'Omstelkaart in gebruik op drie lijnen, zichtbaar in stoplog',
-      why: 'Een mijlpaal is af of niet, met bewijs voor iedereen. Percentages en bestede dagen meten inspanning, sponsortevredenheid is een mening.',
+      why: 'Een mijlpaal is af of niet, met bewijs voor iedereen. Percentages en bestede dagen meten inspanning, een gemailde kaart is nog niet in gebruik.',
     },
     {
       id: 'b40',
