@@ -121,7 +121,7 @@ export default {
         {
           q: 'Small customers have other rules and time limits than large ones. The difference is how heavy the connection is. Which customer counts as small?',
           hint: 'Look at two things in each option: the size of the fuse and where the cable comes from.',
-          options: ['A factory with its own cable from the transformer kiosk', 'A shop with 3 × 80 amp fuses, on the cable in the street', 'A data centre on a cable of 10,000 volts', 'A business park with its own large transformer station'],
+          options: ['A factory with its own cable from the distribution substation', 'A shop with 3 × 80 amp fuses, on the cable in the street', 'A data centre on a cable of 10,000 volts', 'A business park with its own large transformer station'],
           answer: 'A shop with 3 × 80 amp fuses, on the cable in the street',
           why: 'The line is 3 × 80 amps: up to and including that fuse you are a small customer and share the cable with the homes in the street. If you need more, you get your own cable or a higher voltage, and count as a large customer.',
         },
@@ -175,10 +175,10 @@ export default {
       title: 'From request to commissioning',
       pre: [
         {
-          q: 'A factory applies for a heavier power connection and has it a year later. How much of that year are crews at work on the spot?',
+          q: 'A factory applies for a heavier power connection and has it a year later. For how much of that year are crews at work on site?',
           options: ['About a third of the year', 'Roughly half of the year', 'About a quarter of the year', 'Usually less than 10% of it'],
           answer: 'Usually less than 10% of it',
-          why: 'Digging and connecting often takes only days or weeks. The rest of the year the job waits: for a design, a permit, materials and a moment when the power can go off. So to deliver faster, tackle the waiting first.',
+          why: 'Digging and connecting often takes only days or weeks. The rest of the year the job waits: for a design, a permit, materials and a moment when the power can go off. So if you want to deliver faster, tackle the waiting first.',
         },
       ],
       parts: [
@@ -275,25 +275,25 @@ export default {
           why: 'An order lies idle much longer than it is worked on. A list of end dates does not show that. If you write down waiting and working separately for each step, you see at once where an order sits for weeks, and that is where there is something to gain.',
         },
         {
-          q: 'A grid operator builds a new power connection for a company. Put the steps in order, from first to last.',
+          q: 'A company has received a quote for a new power connection. What happens after that? Put the steps in order, from first to last.',
           kind: 'order',
           items: [
-            'The customer signs the contract for the connection',
+            'The customer signs the quote for the connection',
             'A planner looks at the site and makes the design',
-            'Apply for the permit and order the materials',
+            'The permit is applied for and the materials are ordered',
             'The crew digs and lays the cable',
             'The power goes on and the drawing is updated',
           ],
-          why: 'Without a contract nobody makes costs, and without a design you do not know which permit and material you need. The crew only comes when those are there. The as-built record closes the job, because only then do you know how it really lies.',
+          why: 'Without a signature nobody starts spending, and without a design you do not know which permit and materials you need. The crew only comes when those are there. The updated drawing (the as-built record) closes the job, because only then do you know how it really lies.',
         },
       ],
       practice: [
         {
-          q: 'On Monday a crew will replace a power cable. For that the power has to go off for a few hours. What must be ready before the crew may set out? Choose all the right answers.',
+          q: 'On Monday a crew will replace a power cable. For that the power has to go off for a few hours. What must be ready before the crew may set out? Select all that apply.',
           kind: 'all',
           options: ['The design of the work', 'The updated drawing of how the cable now lies', 'The materials', 'Switching the new cable back on', 'The approved plan for taking the power off'],
           answers: ['The design of the work', 'The materials', 'The approved plan for taking the power off'],
-          why: 'If one thing is missing, the crew stands idle at an open street. So the design, permit, materials and the plan for switching off must be ready. Updating the drawing and switching back on can only happen once the new cable is there.',
+          why: 'If one thing is missing, the crew stands idle at an open street. So the design, permit, materials and the plan for switching off (the switching plan) must be ready. Updating the drawing and switching back on can only happen once the new cable is there.',
         },
       ],
       situation: {
@@ -411,7 +411,7 @@ export default {
           q: 'A crew repairs a power cable and finds a different type of cable than the digital map shows. The repair works out fine. What must the crew still do at the end, so that a colleague is not surprised later?',
           options: ['Have a colleague check that it was switched off safely', 'Put the cable on the list for the next inspection round', 'Have it recalculated how much current the cable can take', 'Update the map with the cable that is really there'],
           answer: 'Update the map with the cable that is really there',
-          why: 'Whoever prepares a later job looks at the map, not in the ground. If the old cable is still on it, he orders the wrong materials. The crew that sees the cable can fix the mistake in a few minutes.',
+          why: 'Whoever prepares a later job looks at the digital map (the GIS), not in the ground. If the old cable is still on it, he orders the wrong materials. The crew that sees the cable can fix the mistake in a few minutes.',
         },
         {
           q: 'Next week a crew will replace a power cable. Now it turns out that a very different type of cable lies in the ground than the map shows. What does that usually mean for the job?',
@@ -421,9 +421,9 @@ export default {
         },
         {
           q: 'A computer model of the power grid says the cable in a street is overloaded. The technicians who often work there do not recognise that. What is the most likely cause?',
-          options: ['In the model, some homes hang on the wrong cable', 'The measurements in the model are fifteen minutes old', 'The computer calculates less accurately than a person', 'The model is too detailed, and gets confused by that'],
-          answer: 'In the model, some homes hang on the wrong cable',
-          why: 'A model adds up the use of the homes that hang on a cable according to the map. If the model puts twenty homes too many on it, that cable looks overloaded while nothing is wrong. The sum is right then, but the picture is not.',
+          options: ['In the model, some homes are linked to the wrong cable', 'The measurements in the model are fifteen minutes old', 'The computer calculates less accurately than a person', 'The model is too detailed, and gets confused by that'],
+          answer: 'In the model, some homes are linked to the wrong cable',
+          why: 'A model adds up the use of the homes that are on a cable according to the map. If the model puts twenty homes too many on it, that cable looks overloaded while nothing is wrong. The sum is right then, but the picture is not.',
         },
         {
           q: 'A grid operator spent half a year taking all the mistakes out of the digital map of its cables. A year later there are just as many mistakes in it again. What is the most likely cause?',
@@ -588,7 +588,7 @@ export default {
           why: 'How long similar orders really took says the most about what will happen now. The fastest order was an exception, and what the customer wants does not change how busy it is. If you miss the date, he will call to ask where his connection is.',
         },
         {
-          q: 'A department for power connections is drowning in calls and emails. Some would not have been needed if things had gone right earlier. Which ones? Choose all the right answers.',
+          q: 'A department for power connections is drowning in calls and emails. Some would not have been needed if things had gone right earlier. Which ones? Select all that apply.',
           kind: 'all',
           options: ['A customer who wants a heavier connection', '“Where is my connection?”', 'A customer who is moving and wants power there too', 'An application that comes back because something was missing', 'A customer who has to be given a new date'],
           answers: ['“Where is my connection?”', 'An application that comes back because something was missing', 'A customer who has to be given a new date'],
@@ -786,9 +786,9 @@ export default {
       pre: [
         {
           q: 'For many jobs on power cables the power has to go off first. The crew is ready, the materials are there, and still such a job often waits for weeks. What for, usually?',
-          options: ['For a new cable, which has to come from the central warehouse', 'For a contractor’s digging crew, which is still busy elsewhere', 'For a technician who may switch off, and a moment when it can', 'For money for the materials, and for the contractor’s bill'],
+          options: ['For a new cable, which has to come from the central warehouse', 'For a second crew from a contractor, which is still busy elsewhere', 'For a technician who may switch off, and a moment when it can', 'For money for the materials, and for the contractor’s bill'],
           answer: 'For a technician who may switch off, and a moment when it can',
-          why: 'Only someone with a special authorisation may switch off, and there are few of them. Besides, the power cannot simply go off: other cables have to take over the work. That makes people and moments scarcer than crews or cable.',
+          why: 'Only a switching technician may switch off: someone appointed for it in writing. There are few of them. Besides, the power cannot simply go off: other cables have to take over the work. That makes people and moments scarcer than crews or cable.',
         },
       ],
       parts: [
@@ -871,11 +871,11 @@ export default {
       said: 'What engineers say: “The crew’s there, the transformer’s there, but there’s no switching slot until week 14.”',
       recall: [
         {
-          q: 'A technician is going to work on a power cable. He has to do three things: switch the cable off on all sides, lock the switches, and measure whether there is really no voltage left on it. In which order?',
+          q: 'There are five fixed rules for working safely on a power cable. The first three, in mixed order: lock the switches, measure whether there is really no voltage left, and switch the cable off on all sides. In which order must that happen?',
           hint: 'Walk through it as the person who will touch the cable. Which step only makes sense after another one is done?',
           options: ['First measure, then switch off, then lock', 'First switch off, then lock, then measure', 'First lock, then measure, then switch off', 'First switch off, then measure, then lock'],
           answer: 'First switch off, then lock, then measure',
-          why: 'If you measure before the switch is locked, a colleague can still turn it on afterwards and your measurement no longer holds. Test the voltage detector right before and after measuring. Only then does the technician connect the cable to earth and screen off what stays live next to it.',
+          why: 'Without a lock a colleague can switch back on after your measurement. Test the voltage detector right before and after measuring. In jargon: isolate, secure against re-closing, prove dead. Then come rule 4, earth and short-circuit, and rule 5, screen off what stays live next to it. Only then does the work start.',
         },
         {
           q: 'A technician opens a switch in the power grid out in the field, as the plan says. He forgets to phone it in to the control centre, where colleagues watch over the whole grid. What is the danger?',
@@ -891,12 +891,12 @@ export default {
         },
         {
           q: 'A crew is working on a power cable in the street. One person leads the work there and is responsible for the safety of the crew. Who is that?',
-          options: ['The operator who watches the whole grid in the control centre', 'The manager who decides which cables in the region get replaced', 'The installer who works behind the meter for the customer', 'The person in charge of the work, who is with the crew on site'],
-          answer: 'The person in charge of the work, who is with the crew on site',
-          why: 'The safety of the crew belongs with someone who sees what happens and can stop the work. That is the person in charge of the work. He may start only once the person responsible for the installation, who is in charge of this part of the grid, gives permission.',
+          options: ['The operator who watches the whole grid in the control centre', 'The manager who decides which cables in the region get replaced', 'The installer who works behind the meter for the customer', 'The person in control of the work, who is with the crew on site'],
+          answer: 'The person in control of the work, who is with the crew on site',
+          why: 'The safety of the crew belongs with someone who sees what happens and can stop the work. That is the person in control of the work (WV in Dutch). Work may start only once the person in control of the installation (IV), who is in charge of this part of the grid, gives permission.',
         },
         {
-          q: 'A technician is going to switch off part of the power grid step by step. It is all on paper beforehand in a switching plan. What must be there for each step? Choose all the right answers.',
+          q: 'A technician is going to switch off part of the power grid step by step. It is all on paper beforehand in a switching plan. What must be there for each step? Select all that apply.',
           kind: 'all',
           options: ['How much it will cost the customer', 'Which switch it is, and where it is', 'Whether it must open or close', 'What the technician checks afterwards'],
           answers: ['Which switch it is, and where it is', 'Whether it must open or close', 'What the technician checks afterwards'],
@@ -1056,7 +1056,7 @@ export default {
           why: 'Break-in work comes anyway; with a buffer it need not blow up a planned job.',
         },
         {
-          q: 'A planner wants his crews to do each week what is in the weekly schedule. That now goes badly. Which habits make it worse? Choose all the right answers.',
+          q: 'A planner wants his crews to do each week what is in the weekly schedule. That now goes badly. Which habits make it worse? Select all that apply.',
           kind: 'all',
           options: ['Keeping a few hours a week free in the schedule', 'Filling the week up to the last hour', 'Planning a job once the materials and the permit are there', 'Counting what is done, and not asking why the rest was left'],
           answers: ['Filling the week up to the last hour', 'Counting what is done, and not asking why the rest was left'],
@@ -1102,7 +1102,7 @@ export default {
       pre: [
         {
           q: 'A technician works on the power grid and has a shift of 8 hours. What often costs him the most time, besides the real work?',
-          options: ['Travel, waiting and searching for parts', 'Administration such as filling in timesheets and job reports', 'Safety routines such as the last-minute risk analysis and toolbox meetings', 'Meetings and training at the depot'],
+          options: ['Travel, waiting and searching for parts', 'Administration such as filling in timesheets and job reports', 'Safety, such as the last check before the work (LMRA)', 'Meetings and training at the depot'],
           answer: 'Travel, waiting and searching for parts',
           why: 'His jobs are spread over a whole region. So he drives a lot, waits until the power may go off, and sometimes looks for a part that is not in the van. The safety check and the paperwork together take much less.',
         },
@@ -1212,7 +1212,7 @@ export default {
           why: 'The crews mostly wait for things the grid operator has to supply. The contractor can organise his own work as cleverly as he likes, but without a permit, or while the power is still on, the crew cannot start.',
         },
         {
-          q: 'A crew of technicians starts each day with a short meeting at the van. What makes such a daily start good? Choose all the right answers.',
+          q: 'A crew of technicians starts each day with a short meeting at the van. What makes such a daily start good? Select all that apply.',
           kind: 'all',
           options: ['Discussing what happens today and what went wrong yesterday', 'Skipping the safety check when it is busy', 'Passing on a problem the crew cannot solve itself on the same day', 'Taking half a shift for it, so that everyone can talk at length'],
           answers: ['Discussing what happens today and what went wrong yesterday', 'Passing on a problem the crew cannot solve itself on the same day'],
@@ -1261,10 +1261,10 @@ export default {
       title: 'Handling an outage',
       pre: [
         {
-          q: 'A power cable forms a loop past thirty transformer kiosks and can get power from two sides. It breaks in one place, and all the kiosks go dark. What gives most customers power back fastest?',
-          options: ['Digging up the broken spot, and repairing the cable there at once', 'Looking for the exact broken spot in the cable with a test van', 'Closing off the broken part, and feeding the rest from two sides', 'Waiting until the big breaker in the station comes back on'],
-          answer: 'Closing off the broken part, and feeding the rest from two sides',
-          why: 'Digging up and repairing a cable takes hours, often until the next day. Switching is much faster. If you close off the broken part on both sides, the kiosks before it get power from one side and those after it from the other.',
+          q: 'A power cable forms a ring past thirty distribution substations (transformer kiosks) and can get power from two sides. It breaks in one place, and all the kiosks go dark. What gives most customers power back fastest?',
+          options: ['Digging up the broken spot, and repairing the cable there at once', 'Looking for the exact broken spot in the cable with a test van', 'Isolating the broken part, and feeding the rest from two sides', 'Waiting until the big breaker in the station comes back on'],
+          answer: 'Isolating the broken part, and feeding the rest from two sides',
+          why: 'Digging up and repairing a cable takes hours, often until the next day. Switching is much faster. If you isolate the broken part on both sides, the kiosks before it get power from one side and those after it from the other.',
         },
       ],
       parts: [
@@ -1369,10 +1369,10 @@ export default {
           why: 'How often it went wrong did not change, only how long it lasted. Multiply the two and you have the total per customer: that went up by a quarter. In jargon: SAIFI (how often) stayed the same, CAIDI (how long) rose, and so SAIDI (the total) rose too.',
         },
         {
-          q: 'A cable with forty transformer kiosks is broken in one place. A technician closes off the broken part on both sides. The rest of the cable gets power again, each from its own side. Who is still in the dark?',
-          options: ['Everyone on this cable, until the repair is done', 'The customers of the neighbouring cable, which now has to help out', 'Nobody any more, because the switching is done', 'The customers on the closed-off part itself'],
-          answer: 'The customers on the closed-off part itself',
-          why: 'The closed-off part gets no power from either side, and that is how it should be: a crew is going to work on it. The kiosks before and after it do have power again. So only a few are waiting for the repair instead of all forty.',
+          q: 'A cable with forty distribution substations (transformer kiosks) is broken in one place. A technician isolates the broken part on both sides. The rest of the cable gets power again, each part from its own side. Who is still in the dark?',
+          options: ['Everyone on this cable, until the repair is done', 'The customers of the neighbouring cable, which now has to help out', 'Nobody any more, because the switching is done', 'The customers on the isolated part itself'],
+          answer: 'The customers on the isolated part itself',
+          why: 'The isolated part gets no power from either side, and that is how it should be: a crew is going to work on it. The kiosks before and after it do have power again. So only a few are waiting for the repair instead of all forty.',
         },
         {
           q: 'An excavator hits a big power cable and a village goes dark. Put in order what happens in the first seconds.',
@@ -1383,7 +1383,7 @@ export default {
             'A breaker in the station switches the cable off',
             'The outage appears on the screen in the control centre',
           ],
-          why: 'The protection device and the breaker do their work by themselves, within a second or two. They have to, because the current in a short circuit is dangerously large. So the people in the control centre do not switch the cable off: they see the result and then get to work.',
+          why: 'The protection (a relay) and the circuit breaker do their work by themselves, within a second or two. They have to, because the current in a short circuit is dangerously large. So the people in the control centre do not switch the cable off: they see the result and then get to work.',
         },
         {
           q: 'In one street the power goes out in the evening because of a broken cable. No alarm goes off in the control centre. How does the grid operator usually hear about it?',
@@ -1517,7 +1517,7 @@ export default {
         {
           q: 'Last night there were two outages. In one, 500 customers had no power for 10 minutes; in the other, 50 customers for 5 hours. The grid operator compares them on customer minutes, not on the number of customers. Why?',
           hint: 'Compare one street dark for a day with a whole town dark for a minute. What do you need to know about each?',
-          options: ['Then the number of customers and the duration both count', 'Then a hospital counts more heavily than a home', 'Then he sees how fast the technician was there', 'Then he knows how much money a customer gets back'],
+          options: ['Then the number of customers and the duration both count', 'Then a hospital counts more heavily than a home', 'Then it sees how fast the technician was there', 'Then it knows how much money a customer gets back'],
           answer: 'Then the number of customers and the duration both count',
           why: 'The first outage cost 500 × 10 = 5,000 customer minutes, the second 50 × 300 = 15,000. By number of customers the first looked ten times as bad, but together the people in the second outage were in the dark three times as long.',
         },
@@ -1541,7 +1541,7 @@ export default {
           why: 'The first 8 hours give € 35. From 8 to 12 hours one block of 4 hours is full: another € 20. The thirteenth hour does not count, because that block is not full yet. Together € 55. The family does not have to ask for it.',
         },
         {
-          q: 'The power goes out somewhere. How can the grid operator notice that within a few minutes? Choose all the right answers.',
+          q: 'The power goes out somewhere. How can the grid operator notice that within a few minutes? Select all that apply.',
           kind: 'all',
           options: ['A computer reports that a big breaker has tripped', 'Residents call the national outage number', 'Someone reads the overview of last year’s outages', 'Smart meters and sensors give a signal'],
           answers: ['A computer reports that a big breaker has tripped', 'Residents call the national outage number', 'Smart meters and sensors give a signal'],
@@ -1595,10 +1595,10 @@ export default {
       title: 'Asset management and risk',
       pre: [
         {
-          q: 'A power cable of 50 years old, of an old type with paper and lead, has never had a fault. The measurements are good. What does a grid operator do who looks at the risk?',
+          q: 'A 50-year-old power cable, of an old type with paper and lead, has never had a fault. The measurements are good. What does a grid operator do if it looks at the risk?',
           options: ['Replace it, because it is older than what it was designed for', 'Replace it this year, because old cables break unexpectedly', 'Make it remotely operated, so that nobody has to go near it', 'Keep it in use, and measure again from time to time how good it is'],
           answer: 'Keep it in use, and measure again from time to time how good it is',
-          why: 'Old is not the same as bad. Many of these old cables are in fact very reliable. The money and technicians you save here can go to a younger cable that does have poor measurements.',
+          why: 'Old is not the same as bad. Many of these old cables (PILC, with paper and lead) are in fact very reliable. The money and technicians you save here can go to a younger cable that does have poor measurements.',
         },
       ],
       parts: [
@@ -1682,7 +1682,7 @@ export default {
       said: 'What engineers say: “It’s not about age. That switchgear type has a known failure mode, so the whole population is in the replacement programme.”',
       recall: [
         {
-          q: 'A grid operator can replace one of two cables this year. One breaks often, but few customers are on it. The other rarely breaks, but feeds a hospital. How does he compare them best?',
+          q: 'A grid operator can replace one of two cables this year. One breaks often, but few customers are on it. The other rarely breaks, but feeds a hospital. What is the best way to compare them?',
           kind: 'best',
           options: ['By how big the chance is that they break', 'By how old the cables are according to the records', 'By the chance they break, times how bad that is', 'By what a new cable costs per metre of length'],
           answer: 'By the chance they break, times how bad that is',
@@ -1696,8 +1696,8 @@ export default {
           why: 'If one feeds a hospital and the other a few garages, a failure of the first is much worse. The chance is equal, but the consequence is not. And risk is chance times consequence, so you replace the first one sooner.',
         },
         {
-          q: 'One type of cable joint breaks strikingly often across the whole region. A thousand of them are still in the ground. How does the grid operator best handle that?',
-          options: ['Repair the broken joint per outage, as with other outages', 'Lay thicker cables to them, so that the joints get less hot', 'Make a plan for the whole thousand, as the type itself is weak', 'Visit more often to look at the joints from the outside'],
+          q: 'Cables are linked by connecting pieces: joints. One type of joint breaks strikingly often across the whole region. A thousand of them are still in the ground. What is the best way for the grid operator to handle that?',
+          options: ['Repair the broken joint per outage, as with other outages', 'Connect thicker cables to them, so that the joints get less hot', 'Make a plan for the whole thousand, as the type itself is weak', 'Visit more often to look at the joints from the outside'],
           answer: 'Make a plan for the whole thousand, as the type itself is weak',
           why: 'It is no coincidence, and not wear of one joint either: the design is weak. So each of the thousand can be the next. If you repair them one by one, you keep running after the outages.',
         },
@@ -1760,7 +1760,7 @@ export default {
       title: 'Learning from outages',
       pre: [
         {
-          q: 'Customers in a region are without power for too long this year. The grid operator can tackle only a few things. What does he find out first?',
+          q: 'Customers in a region are without power for too long this year. The grid operator can tackle only a few things. What does it find out first?',
           options: ['Which causes and cables cost the most minutes without power', 'Which causes occur most often, from many to few', 'Which cables in the region are the oldest', 'How many technicians are on call in the evening and at weekends'],
           answer: 'Which causes and cables cost the most minutes without power',
           why: 'A hundred small outages of one home each may cost less together than one outage of a thousand homes. So whoever steers on the number of outages easily tackles the wrong thing. The minutes point to the place where you can prevent the most trouble.',
@@ -1856,7 +1856,7 @@ export default {
           q: 'Of all outside causes, digging gives the most power outages. Still, digging does not necessarily cost the most minutes without power. How can that be?',
           options: ['A cable that was hit while digging is fixed within a few minutes', 'Minutes from an outside cause are not counted', 'An excavator often hits a street cable, and few homes are on it', 'Digging happens during the day, and then most people are not at home'],
           answer: 'An excavator often hits a street cable, and few homes are on it',
-          why: 'A street cable feeds a few dozen homes. If a joint breaks in a big cable, a thousand soon have no power. So one outage like that weighs more than a whole series of dug-up street cables.',
+          why: 'A street cable (low voltage) feeds a few dozen homes. If a joint breaks in a medium-voltage cable, a thousand soon have no power. So one outage like that weighs more than a whole series of dug-up street cables.',
         },
         {
           q: 'In a region a customer is without power for only 15 minutes a year on average. In one village on a long cable the power fails four times a year, each time because of something else. What is such a group called in the figures?',
@@ -1887,7 +1887,7 @@ export default {
           q: 'A grid operator looks at a year of outages and notices three things. What is each of those things called?',
           kind: 'match',
           pairs: [
-            ['Repeat outage', 'The same cable breaks in the same way for the third time'],
+            ['Repeat fault', 'The same cable breaks in the same way for the third time'],
             ['Type problem', 'In eight places the same type of joint fails'],
             ['Worst-served customers', 'One village goes dark far more often than the rest of the region'],
           ],
@@ -2006,14 +2006,14 @@ export default {
       said: 'What engineers say: “The forecast says 43 on a 40 transformer. We need three megawatts from five to seven, the request is on GOPACS.”',
       recall: [
         {
-          q: 'At busy hours the grid in an area is full. The grid operator asks companies to use less in return for payment. They ask far too much money for it. What may he then do under the rules?',
+          q: 'At busy hours the grid in an area is full. The grid operator asks companies to use less in return for payment. They ask far too much money for it. What may the operator then do under the rules?',
           options: ['Cut the companies off, and reconnect them once they ask less', 'Pay the companies a fixed amount that is set by the rules', 'Have the transformer replaced by a bigger one within a week', 'Close the trading platform for that area until the price drops'],
           answer: 'Pay the companies a fixed amount that is set by the rules',
           why: 'In a full area there are sometimes only a few companies that can help. They could then ask any price. With a fixed amount as a fallback, the grid operator does not have to go along with that.',
         },
         {
           q: 'In a full area a factory is paid to use 2 megawatts less power. At the same time the trading platform has a company elsewhere in the Netherlands use 2 megawatts more. Why does it do that?',
-          options: ['Otherwise the factory does not get its money', 'Otherwise the national balance is no longer right', 'The grid operator of the area wants that', 'The price for the grid operator gets lower from it'],
+          options: ['Otherwise the factory does not get its money', 'Otherwise the national balance is no longer right', 'The grid operator of the area wants that', 'It makes the price lower for the grid operator'],
           answer: 'Otherwise the national balance is no longer right',
           why: 'Across the Netherlands as much power must be made as is used at any moment. If the factory suddenly uses less, there is some left over nationally. By using it elsewhere, the full area is helped and the rest of the country notices nothing.',
         },
@@ -2032,7 +2032,7 @@ export default {
           why: 'With redispatch you hope that enough customers bid that day. With a capacity-limiting contract (CBC) the customer is obliged to stay below the agreed level. So before a cold day you already know what you can count on.',
         },
         {
-          q: 'In an area the power grid is full for a few hours on winter evenings. A bigger station comes only in five years. The grid operator chooses congestion management. What does he do then?',
+          q: 'In an area the power grid is full for a few hours on winter evenings. A bigger station will not be there for five years. The grid operator chooses congestion management. What does it do then?',
           hint: 'Think about when the grid is actually full, and what could be changed at exactly that time.',
           options: ['Put a heavier transformer in the existing station', 'Disconnect customers from the grid as soon as it gets too busy', 'Have the new station built sooner, for next winter', 'Pay customers to use less at those busy hours'],
           answer: 'Pay customers to use less at those busy hours',
@@ -2090,9 +2090,9 @@ export default {
       pre: [
         {
           q: 'More requests come in than a substation can carry. What must the operator do before putting new customers on a queue?',
-          options: ['Study whether flexibility can solve it', 'Open the queue straight away, first come first served', 'Refuse the new requests in writing', 'Start building a new substation at once'],
-          answer: 'Study whether flexibility can solve it',
-          why: 'Perhaps the station is full for only a few hours a day. If customers are willing to use less then in return for payment, there is room for new ones after all. So the rules say: study it first, and only start a queue if that fails.',
+          options: ['Study whether customers will use less at busy hours', 'Open the queue straight away, first come first served', 'Refuse the new requests in writing', 'Start building a new substation at once'],
+          answer: 'Study whether customers will use less at busy hours',
+          why: 'Perhaps the station is full for only a few hours a day. If customers are willing to use less then in return for payment (flexibility), there is room for new ones after all. So the rules say: study it first, and only start a queue if that fails.',
         },
       ],
       parts: [
@@ -2206,8 +2206,8 @@ export default {
           why: 'Flexible capacity is capacity a customer can shift or reduce on call, such as a cold store, a battery or a factory with a backup boiler. A heavier transformer is reinforcement, not flexibility.',
         },
         {
-          q: 'A grid operator looks for companies that want to use less power on cold evenings. On paper they offer 10 megawatts together. In his plan he counts on only 6. Why is that wise?',
-          options: ['By law he may not make the whole offer public', 'Some cannot really deliver on such a cold evening', 'He then also has to pay for 6 megawatts, not 10', 'He can then sell the other 4 megawatts to other areas'],
+          q: 'A grid operator looks for companies that want to use less power on cold evenings. On paper they offer 10 megawatts together. In its plan it counts on only 6. Why is that wise?',
+          options: ['By law it may not make the whole offer public', 'Some cannot really deliver on such a cold evening', 'It then also has to pay for 6 megawatts, not 10', 'It can then sell the other 4 megawatts to other areas'],
           answer: 'Some cannot really deliver on such a cold evening',
           why: 'A factory may be too busy that evening, and a battery may be empty. If the grid operator counts on all 10, the grid gets overloaded when a few drop out. Looking at how much was really delivered last winter gives a more honest number.',
         },
@@ -2217,7 +2217,7 @@ export default {
           q: 'A large transformer station gets more applications than it can handle. The grid operator studies whether customers can use less at busy hours. Put the steps in order.',
           kind: 'order',
           items: [
-            'He announces the study and asks customers to think along',
+            'It announces the study and asks customers for ideas',
             'Large customers offer of their own accord to use less',
             'If that is too little, some customers have to take part',
             'A report says whether room will come, and until when',
@@ -2251,8 +2251,8 @@ export default {
       pre: [
         {
           q: 'A cold store was paid to use 2 megawatts less power last night. The meter shows how much it used. How does the grid operator know whether it was really 2 megawatts less?',
-          options: ['He compares the meter with what the cold store normally uses', 'He asks the cold store for a report with its own measurements', 'He checks whether the cold store said yes in time', 'He compares the meter with the forecast for the whole station'],
-          answer: 'He compares the meter with what the cold store normally uses',
+          options: ['It compares the meter with what the cold store normally uses', 'It asks the cold store for a report with its own measurements', 'It checks whether the cold store said yes in time', 'It compares the meter with the forecast for the whole station'],
+          answer: 'It compares the meter with what the cold store normally uses',
           why: 'The meter shows only what was used, not what was saved. For that you need an estimate of an ordinary evening. That estimate is called the baseline. If the cold store normally uses 5 megawatts and used 3 last night, it delivered 2.',
         },
       ],
@@ -2337,10 +2337,10 @@ export default {
       said: 'What engineers say: “He was going to cut four megawatts, it was three. And our forecast was one and a half too low as well.”',
       recall: [
         {
-          q: 'A factory was to use 4 megawatts less power on busy evenings, but each time it was only 2. The grid operator keeps track of the delivery rate for that. Here it is 50%. What does that figure tell him?',
-          options: ['How much the factory earned with its help', 'How much of the requested help really came', 'How much the factory could do without at most', 'How well he had forecast how busy the grid would be'],
+          q: 'A factory was to use 4 megawatts less power on busy evenings, but each time it was only 2. The grid operator keeps track of the delivery rate for that. Here it is 50%. What does that figure tell the operator?',
+          options: ['How much the factory earned with its help', 'How much of the requested help really came', 'How much the factory could do without at most', 'How well the operator had forecast the busy evenings'],
           answer: 'How much of the requested help really came',
-          why: 'Delivery rate is delivered divided by requested: 2 of the 4. With that figure he can plan better next time. If he needs 4 megawatts and usually half comes, he asks other customers for help as well.',
+          why: 'Delivery rate is delivered divided by requested: 2 of the 4. With that figure the operator can plan better next time. If it needs 4 megawatts and usually half comes, it asks other customers for help as well.',
         },
         {
           q: 'A factory was paid to use 2 megawatts less power. “We did that”, says the factory. “It was only 1”, says the grid operator. They agree on the meter. Then what is the quarrel about?',
@@ -2361,13 +2361,13 @@ export default {
           why: 'If a cable is off for maintenance, the rest of the grid has to carry its power. On those very days customers may have to use a little less. If the desk knows a week ahead, it can arrange that in time, or ask for a quieter day.',
         },
         {
-          q: 'A grid operator forecasts that a station will get 2 megawatts too much tonight. He pays customers to use 2 megawatts less together. In the evening it is busier than forecast. What is the result?',
-          options: ['He paid for help that was not needed', 'The customers have to give back their money for tonight', 'There is too little help, so the station gets overloaded', 'The customers delivered less than they had promised'],
+          q: 'A grid operator forecasts that a station will get 2 megawatts too much tonight. It pays customers to use 2 megawatts less together. In the evening it is busier than forecast. What is the result?',
+          options: ['The operator paid for help that was not needed', 'The customers have to give back their money for tonight', 'There is too little help, so the station gets overloaded', 'The customers delivered less than they had promised'],
           answer: 'There is too little help, so the station gets overloaded',
           why: 'Forecasting too low is the most dangerous here: the customers do their part, but it is not enough. Forecasting too high only costs money, for help you did not need. That is why a grid operator often adds a little extra.',
         },
         {
-          q: 'Tomorrow evening a station will probably get too busy. What can the grid operator still do to prevent that? Choose all the right answers.',
+          q: 'Tomorrow evening a station will probably get too busy. What can the grid operator still do to prevent that? Select all that apply.',
           kind: 'all',
           options: ['Ask companies in the area to use less in return for payment', 'Call on a customer with a contract to use less', 'Stop putting new customers on the waiting list for now', 'Adjust during the day tomorrow if it seems to get busier'],
           answers: ['Ask companies in the area to use less in return for payment', 'Call on a customer with a contract to use less', 'Adjust during the day tomorrow if it seems to get busier'],
@@ -2412,10 +2412,10 @@ export default {
       title: 'Flexibility or waiting: the trade-off',
       pre: [
         {
-          q: 'A grid operator always keeps some room free on a station for emergencies. Now he sells that room too, to customers who promise to use less at times. On a cold evening a cable breaks. What is the problem?',
+          q: 'A grid operator always keeps some room free on a station for emergencies. Now it sells that room too, to customers who promise to use less at times. On a cold evening a cable breaks. What is the problem?',
           options: ['The agreements with those customers lapse when a cable breaks', 'The cable may not be repaired as long as those agreements run', 'There is no room left to send the power through another cable', 'The customers then have to use more power instead'],
           answer: 'There is no room left to send the power through another cable',
-          why: 'The free room seemed unused, but it was a spare wheel: you need it only when something breaks. Without that room it stays dark until the broken cable is fixed, or customers have to be cut off at a very bad moment.',
+          why: 'The free room seemed unused, but it was a spare wheel: you need it only when something breaks. Engineers call that demand for backup N-1. Without that room it stays dark until the cable is fixed, or customers have to be cut off at a very bad moment.',
         },
       ],
       parts: [
@@ -2513,9 +2513,9 @@ export default {
         {
           q: 'On a sunny afternoon solar panels in an area supply more power than the cables can carry away. The grid operator wants a large battery there to charge at that very moment. Why can he ask that with a capacity steering contract?',
           hint: 'First work out what would relieve a grid with too much fed into it. Then check each option against that.',
-          options: ['Because such a contract is meant mainly for homes with solar panels', 'Because with such a contract he operates the battery remotely himself', 'Because he can ask for more use with it too, not only for less', 'Because such a contract puts the customer at the front of the queue'],
-          answer: 'Because he can ask for more use with it too, not only for less',
-          why: 'If there is too much power, it helps if someone nearby uses it. With the ordinary contract the grid operator can only ask to stay under a limit. This contract works both ways: less when it is busy, more when there is too much.',
+          options: ['Because such a contract is meant mainly for homes with solar panels', 'Because with such a contract it operates the battery remotely itself', 'Because it can ask for more use with it too, not only for less', 'Because such a contract puts the customer at the front of the queue'],
+          answer: 'Because it can ask for more use with it too, not only for less',
+          why: 'If there is too much power, it helps if someone nearby uses it. With the ordinary contract (CBC in Dutch) the grid operator can only ask to stay under a limit. This contract (CSC) works both ways: less when it is busy, more when there is too much.',
         },
         {
           q: 'A grid operator pays customers to use less at busy hours, so that new customers can join. The board wants one figure to see whether that yields anything. Which figure do you choose?',
@@ -2524,7 +2524,7 @@ export default {
           why: 'The goal is that companies on the waiting list get power sooner. Spending a lot or asking often only says that you are busy. Only when you put the freed room next to the cost do you see whether it beats, say, building sooner.',
         },
         {
-          q: 'A station is full. The grid operator wants to pay customers to use less at busy hours, so that new ones can join. What must he look at before he says yes? Choose all the right answers.',
+          q: 'A station is full. The grid operator wants to pay customers to use less at busy hours, so that new ones can join. What must it look at before it says yes? Select all that apply.',
           kind: 'all',
           options: ['What a freed megawatt costs', 'What the company that brings the customers together is called', 'Whether the customers really use less on a cold evening', 'Whether enough room is left if a cable breaks'],
           answers: ['What a freed megawatt costs', 'Whether the customers really use less on a cold evening', 'Whether enough room is left if a cable breaks'],
@@ -2538,7 +2538,7 @@ export default {
           pairs: [
             ['Bridging period', 'Those four years'],
             ['Released capacity', 'The room this creates for companies on the waiting list'],
-            ['Non-firm', 'A connection where the grid operator may turn you down at busy hours'],
+            ['Non-firm', 'A connection where the grid operator may reduce your power at busy hours'],
             ['CSC (capacity steering contract)', 'A contract with which the grid operator can also ask you to use more'],
           ],
           why: 'Until the reinforcement is there, a grid operator can still help customers. If others use less at busy hours, power is freed for the queue. With non-firm a customer connects sooner, in return for sometimes less. A CSC can also ask for more use.',

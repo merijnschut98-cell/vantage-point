@@ -121,7 +121,7 @@ export default {
         {
           q: 'Voor kleine klanten gelden andere regels en termijnen dan voor grote. Het verschil zit in de zwaarte van de aansluiting. Welke klant telt als klein?',
           hint: 'Kijk bij elke optie naar twee dingen: de grootte van de zekering en waar de kabel vandaan komt.',
-          options: ['Een fabriek met een eigen kabel vanaf het transformatorhuisje', 'Een winkel met zekeringen van 3 × 80 ampère, op de kabel in de straat', 'Een datacentrum op een kabel van 10.000 volt', 'Een bedrijventerrein met een eigen groot transformatorstation'],
+          options: ['Een fabriek met een eigen kabel vanaf het netstation (transformatorhuisje)', 'Een winkel met zekeringen van 3 × 80 ampère, op de kabel in de straat', 'Een datacentrum op een kabel van 10.000 volt', 'Een bedrijventerrein met een eigen groot transformatorstation'],
           answer: 'Een winkel met zekeringen van 3 × 80 ampère, op de kabel in de straat',
           why: 'De grens ligt bij 3 × 80 ampère: tot en met die zekering ben je kleinverbruiker en zit je op dezelfde kabel als de huizen in de straat. Wie meer nodig heeft, krijgt een eigen kabel of een hogere spanning, en telt als grootverbruiker.',
         },
@@ -175,7 +175,7 @@ export default {
       title: 'Van aanvraag tot inbedrijfname',
       pre: [
         {
-          q: 'Een fabriek vraagt een zwaardere stroomaansluiting aan en heeft die een jaar later. Hoe groot deel van dat jaar zijn er monteurs aan het werk op de plek zelf?',
+          q: 'Een fabriek vraagt een zwaardere stroomaansluiting aan en heeft die een jaar later. Welk deel van dat jaar zijn er monteurs aan het werk op de plek zelf?',
           options: ['Ongeveer een derde van het jaar', 'Ruwweg de helft van het jaar', 'Ongeveer een kwart van het jaar', 'Meestal minder dan 10% van het jaar'],
           answer: 'Meestal minder dan 10% van het jaar',
           why: 'Het graven en aansluiten duurt vaak maar dagen of weken. De rest van het jaar wacht de klus: op een ontwerp, een vergunning, materiaal en een moment waarop de stroom eraf kan. Wie sneller wil leveren, moet dus vooral het wachten aanpakken.',
@@ -275,16 +275,16 @@ export default {
           why: 'Een order ligt veel langer stil dan dat eraan gewerkt wordt. Een lijst met einddatums laat dat niet zien. Schrijf je per stap het wachten en het werken apart op, dan zie je meteen op welke plek een order weken blijft liggen, en dáár valt iets te winnen.',
         },
         {
-          q: 'Een netbeheerder legt een nieuwe stroomaansluiting aan voor een bedrijf. Zet de stappen op volgorde, van eerst naar laatst.',
+          q: 'Een bedrijf heeft een offerte gekregen voor een nieuwe stroomaansluiting. Wat gebeurt er daarna? Zet de stappen op volgorde, van eerst naar laatst.',
           kind: 'order',
           items: [
-            'De klant tekent het contract voor de aansluiting',
-            'Een voorbereider bekijkt de plek en maakt het ontwerp',
-            'De vergunning aanvragen en het materiaal bestellen',
+            'De klant tekent de offerte voor de aansluiting',
+            'Een werkvoorbereider bekijkt de plek en maakt het ontwerp',
+            'De vergunning wordt aangevraagd en het materiaal besteld',
             'De ploeg graaft en legt de kabel',
             'De stroom gaat erop en de tekening wordt bijgewerkt',
           ],
-          why: 'Zonder contract maakt niemand kosten, en zonder ontwerp weet je niet welke vergunning en welk materiaal je nodig hebt. De ploeg komt pas als dat er is. De revisie sluit de klus af, want dan pas weet je hoe het echt ligt.',
+          why: 'Zonder handtekening gaat niemand kosten maken, en zonder ontwerp weet je niet welke vergunning en welk materiaal je nodig hebt. De ploeg komt pas als dat er is. De bijgewerkte tekening (de revisie) sluit de klus af, want dan pas weet je hoe het echt ligt.',
         },
       ],
       practice: [
@@ -293,7 +293,7 @@ export default {
           kind: 'all',
           options: ['Het ontwerp van het werk', 'De bijgewerkte tekening van hoe de kabel nu ligt', 'Het materiaal', 'Het weer inschakelen van de nieuwe kabel', 'Het goedgekeurde plan om de stroom eraf te halen'],
           answers: ['Het ontwerp van het werk', 'Het materiaal', 'Het goedgekeurde plan om de stroom eraf te halen'],
-          why: 'Mist er één ding, dan staat de ploeg stil bij een open straat. Daarom moeten ontwerp, vergunning, materiaal en het plan voor het afschakelen klaar zijn. De tekening bijwerken en weer inschakelen kan pas als de nieuwe kabel er ligt.',
+          why: 'Mist er één ding, dan staat de ploeg stil bij een open straat. Daarom moeten ontwerp, vergunning, materiaal en het plan voor het afschakelen (het schakelplan) klaar zijn. De tekening bijwerken en weer inschakelen kan pas als de nieuwe kabel er ligt.',
         },
       ],
       situation: {
@@ -411,13 +411,13 @@ export default {
           q: 'Een ploeg repareert een stroomkabel en ontdekt dat er een ander type kabel ligt dan op de digitale kaart staat. De reparatie lukt gewoon. Wat moet de ploeg aan het eind nog doen, zodat een collega later niet verrast wordt?',
           options: ['Een collega laten controleren of er veilig is afgeschakeld', 'De kabel op de lijst zetten voor de volgende inspectieronde', 'Opnieuw laten berekenen hoeveel stroom de kabel aankan', 'De kaart bijwerken met de kabel die er echt ligt'],
           answer: 'De kaart bijwerken met de kabel die er echt ligt',
-          why: 'Wie later een klus voorbereidt, kijkt op de kaart en niet in de grond. Staat daar nog de oude kabel, dan bestelt hij het verkeerde materiaal. De ploeg die de kabel ziet liggen, kan de fout in een paar minuten herstellen.',
+          why: 'Wie later een klus voorbereidt, kijkt op de digitale kaart (het GIS) en niet in de grond. Staat daar nog de oude kabel, dan bestelt hij het verkeerde materiaal. De ploeg die de kabel ziet liggen, kan de fout in een paar minuten herstellen.',
         },
         {
           q: 'Volgende week gaat een ploeg een stroomkabel vervangen. Nu blijkt dat er een heel ander type kabel in de grond ligt dan op de kaart staat. Wat betekent dat meestal voor de klus?',
-          options: ['De klus gaat niet door, en de klant moet opnieuw aanvragen', 'Het ontwerp en het afschakelplan moeten over, dus de klus schuift op', 'De vergunning geldt niet meer, dus de gemeente moet opnieuw beslissen', 'De klus gaat gewoon door, en de ploeg lost het ter plekke op'],
-          answer: 'Het ontwerp en het afschakelplan moeten over, dus de klus schuift op',
-          why: 'Het ontwerp en het materiaal waren gekozen voor de kabel op de kaart. Voor een ander type zijn andere verbindingsstukken nodig, en soms een ander plan om veilig af te schakelen. Dat kost dagen, en de ploeg moet opnieuw worden ingepland.',
+          options: ['De klus gaat niet door, en de klant moet opnieuw aanvragen', 'Het ontwerp en het schakelplan moeten over, dus de klus schuift op', 'De vergunning geldt niet meer, dus de gemeente moet opnieuw beslissen', 'De klus gaat gewoon door, en de ploeg lost het ter plekke op'],
+          answer: 'Het ontwerp en het schakelplan moeten over, dus de klus schuift op',
+          why: 'Het ontwerp en het materiaal waren gekozen voor de kabel op de kaart. Voor een ander type zijn andere moffen nodig (de verbindingsstukken tussen kabels), en soms een ander plan om veilig af te schakelen. Dat kost dagen, en de ploeg moet opnieuw worden ingepland.',
         },
         {
           q: 'Een computermodel van het stroomnet zegt dat de kabel in een straat overbelast is. De monteurs die daar vaak werken, herkennen dat niet. Wat is de meest waarschijnlijke oorzaak?',
@@ -788,7 +788,7 @@ export default {
           q: 'Voor veel klussen aan stroomkabels moet eerst de stroom eraf. De ploeg staat klaar, het materiaal ligt er, en toch wacht zo’n klus vaak weken. Waar meestal op?',
           options: ['Op een nieuwe kabel, die uit het centrale magazijn moet komen', 'Op een tweede ploeg van een aannemer, die nog elders bezig is', 'Op een monteur die mag afschakelen, en een moment dat het kan', 'Op geld voor het materiaal, en voor de rekening van de aannemer'],
           answer: 'Op een monteur die mag afschakelen, en een moment dat het kan',
-          why: 'Afschakelen mag alleen iemand met een speciale bevoegdheid, en die zijn er weinig. Bovendien kan de stroom er niet zomaar af: andere kabels moeten het werk dan overnemen. Mensen en momenten zijn daardoor schaarser dan ploegen of kabel.',
+          why: 'Afschakelen mag alleen een schakelmonteur: iemand die daar schriftelijk voor is aangewezen. Daar zijn er weinig van. Bovendien kan de stroom er niet zomaar af: andere kabels moeten het werk dan overnemen. Mensen en momenten zijn daardoor schaarser dan ploegen of kabel.',
         },
       ],
       parts: [
@@ -871,17 +871,17 @@ export default {
       said: 'Wat engineers zeggen: “De ploeg staat er, de trafo staat er, maar er is geen schakelmoment tot week 14.”',
       recall: [
         {
-          q: 'Een monteur gaat aan een stroomkabel werken. Hij moet drie dingen doen: de kabel aan alle kanten uitschakelen, de schakelaars op slot zetten, en meten of er echt geen spanning meer op staat. In welke volgorde?',
+          q: 'Voor veilig werken aan een stroomkabel zijn er vijf vaste regels. De eerste drie zijn, door elkaar: de schakelaars op slot zetten, meten of er echt geen spanning meer op staat, en de kabel aan alle kanten uitschakelen. In welke volgorde moet dat?',
           hint: 'Loop het door als degene die de kabel gaat aanraken. Welke stap heeft pas zin nadat een andere is gedaan?',
           options: ['Eerst meten, dan uitschakelen, dan op slot zetten', 'Eerst uitschakelen, dan op slot zetten, dan meten', 'Eerst op slot zetten, dan meten, dan uitschakelen', 'Eerst uitschakelen, dan meten, dan op slot zetten'],
           answer: 'Eerst uitschakelen, dan op slot zetten, dan meten',
-          why: 'Meet je voordat de schakelaar op slot zit, dan kan een collega hem daarna nog aanzetten en klopt je meting niet meer. Test het meetapparaat vlak voor én na het meten. Pas daarna verbindt de monteur de kabel met de aarde en schermt hij af wat ernaast onder spanning blijft.',
+          why: 'Zonder slot kan een collega na jouw meting weer inschakelen. Test de spanningzoeker vlak voor én na het meten. In vaktaal: vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen. Daarna komen regel 4, aarden en kortsluiten, en regel 5, afschermen wat ernaast onder spanning blijft. Pas dan begint het werk.',
         },
         {
           q: 'Een monteur zet in het veld een schakelaar van het stroomnet open, zoals in het plan staat. Hij vergeet dat door te bellen naar het bedrijfsvoeringscentrum, waar collega’s het hele net bewaken. Wat is het gevaar?',
           options: ['Die collega’s denken dat de schakelaar nog dicht is, en beslissen daarop', 'De klus telt niet mee als afgerond, en wordt de week erna opnieuw gepland', 'De monteur moet de stap overdoen, terwijl een collega met hem meekijkt', 'Het plan vervalt, en iemand moet het eerst helemaal opnieuw goedkeuren'],
           answer: 'Die collega’s denken dat de schakelaar nog dicht is, en beslissen daarop',
-          why: 'De mensen in het centrum zien niet overal zelf hoe een schakelaar staat. Ze vertrouwen op wat er gemeld wordt. Klopt hun beeld niet, dan kunnen ze een volgende stap goedkeuren die in het echt gevaarlijk is. Zo ontstaan ongelukken die net wel of net niet gebeuren.',
+          why: 'De mensen in het centrum zien niet overal zelf hoe een schakelaar staat. Ze vertrouwen op wat er gemeld wordt. Klopt hun beeld niet, dan kunnen ze een volgende stap goedkeuren die in het echt gevaarlijk is. Zo ontstaan ongelukken en bijna-ongevallen.',
         },
         {
           q: 'Aan één stroomkabel moeten tien klussen gebeuren. Voor elke klus moet de stroom eraf, en er zijn weinig monteurs die dat mogen doen. De planner zet zoveel mogelijk klussen op dezelfde dag. Waarom?',
@@ -893,14 +893,14 @@ export default {
           q: 'Een ploeg werkt aan een stroomkabel in de straat. Eén persoon leidt het werk daar en is verantwoordelijk voor de veiligheid van de ploeg. Wie is dat?',
           options: ['De medewerker die in het bedrijfsvoeringscentrum het hele net bewaakt', 'De beheerder die bepaalt welke kabels in de regio worden vervangen', 'De installateur die in opdracht van de klant achter de meter werkt', 'De werkverantwoordelijke, die zelf bij de ploeg op de werkplek is'],
           answer: 'De werkverantwoordelijke, die zelf bij de ploeg op de werkplek is',
-          why: 'De veiligheid van de ploeg hoort bij iemand die ziet wat er gebeurt en het werk kan stoppen. Dat is de werkverantwoordelijke. Hij mag pas beginnen als de installatieverantwoordelijke, die over dit deel van het net gaat, toestemming geeft.',
+          why: 'De veiligheid van de ploeg hoort bij iemand die ziet wat er gebeurt en het werk kan stoppen. Dat is de werkverantwoordelijke (WV). Het werk mag pas beginnen als de installatieverantwoordelijke (IV), die over dit deel van het net gaat, toestemming geeft.',
         },
         {
           q: 'Een monteur gaat stap voor stap een deel van het stroomnet uitschakelen. Alles staat van tevoren op papier in een schakelplan. Wat moet er bij elke stap staan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Hoeveel het de klant gaat kosten', 'Welke schakelaar het is, en waar hij zit', 'Of hij open of dicht moet', 'Wat de monteur daarna controleert'],
           answers: ['Welke schakelaar het is, en waar hij zit', 'Of hij open of dicht moet', 'Wat de monteur daarna controleert'],
-          why: 'De monteur moet zonder nadenken de goede schakelaar vinden, en meteen zien of het gelukt is. De kosten helpen daar niet bij. Verschuift het tijdstip, controleer dan opnieuw: in 2006 ging een Duitse hoogspanningslijn eerder uit dan gepland, en zaten ruim 15 miljoen huishoudens in Europa zonder stroom.',
+          why: 'De monteur moet zonder twijfel de goede schakelaar vinden, en meteen zien of het gelukt is. De kosten helpen daar niet bij. Verschuift het tijdstip, controleer dan opnieuw: in 2006 ging een Duitse hoogspanningslijn eerder uit dan gepland, en zaten ruim 15 miljoen huishoudens in Europa zonder stroom.',
         },
       ],
       practice: [
@@ -1102,7 +1102,7 @@ export default {
       pre: [
         {
           q: 'Een monteur werkt aan het stroomnet en heeft een dienst van 8 uur. Wat kost hem vaak de meeste tijd, naast het echte werk?',
-          options: ['Reizen, wachten en zoeken naar onderdelen', 'Administratie zoals urenstaten en werkbonnen invullen', 'Veiligheidsroutines zoals de LMRA en toolboxmeetings', 'Overleg en opleiding in het depot'],
+          options: ['Reizen, wachten en zoeken naar onderdelen', 'Administratie zoals urenstaten en werkbonnen invullen', 'Veiligheid, zoals de laatste check voor het werk (LMRA)', 'Overleg en opleiding in het depot'],
           answer: 'Reizen, wachten en zoeken naar onderdelen',
           why: 'Zijn klussen liggen verspreid over een hele regio. Hij rijdt dus veel, wacht tot de stroom eraf mag, en zoekt soms naar een onderdeel dat niet in de bus ligt. De veiligheidscheck en de administratie kosten samen veel minder.',
         },
@@ -1261,7 +1261,7 @@ export default {
       title: 'Een storing afhandelen',
       pre: [
         {
-          q: 'Een stroomkabel vormt een kring langs dertig transformatorhuisjes en kan van twee kanten stroom krijgen. Op één plek gaat hij stuk, en alle huisjes vallen uit. Wat geeft de meeste klanten het snelst weer stroom?',
+          q: 'Een stroomkabel vormt een ring langs dertig netstations (transformatorhuisjes) en kan van twee kanten stroom krijgen. Op één plek gaat hij stuk, en alle huisjes vallen uit. Wat geeft de meeste klanten het snelst weer stroom?',
           options: ['De kapotte plek opgraven, en de kabel daar meteen repareren', 'Met een meetwagen in de grond de exacte plek zoeken', 'Het kapotte stuk afsluiten, en de rest van twee kanten voeden', 'Wachten tot de grote schakelaar in het station weer aangaat'],
           answer: 'Het kapotte stuk afsluiten, en de rest van twee kanten voeden',
           why: 'Een kabel opgraven en repareren duurt uren, vaak tot de volgende dag. Schakelen gaat veel sneller. Sluit je het kapotte stuk aan beide kanten af, dan krijgen de huisjes ervoor stroom van de ene kant en die erna van de andere kant.',
@@ -1369,7 +1369,7 @@ export default {
           why: 'Hoe vaak het misging veranderde niet, alleen hoe lang het duurde. Keer die twee en je hebt het totaal per klant: dat ging met een kwart omhoog. Vaktaal: SAIFI (hoe vaak) bleef gelijk, CAIDI (hoe lang) steeg, en dus steeg SAIDI (het totaal) ook.',
         },
         {
-          q: 'Een kabel met veertig transformatorhuisjes is op één plek kapot. Een monteur sluit het kapotte stuk aan beide kanten af. De rest van de kabel krijgt weer stroom, elk van zijn eigen kant. Wie zit er nu nog in het donker?',
+          q: 'Een kabel met veertig netstations (transformatorhuisjes) is op één plek kapot. Een monteur sluit het kapotte stuk aan beide kanten af. De rest van de kabel krijgt weer stroom, elk van zijn eigen kant. Wie zit er nu nog in het donker?',
           options: ['Iedereen aan deze kabel, tot de reparatie klaar is', 'De klanten van de buurkabel, die nu moet bijspringen', 'Niemand meer, want het schakelen is klaar', 'De klanten aan het afgesloten stuk zelf'],
           answer: 'De klanten aan het afgesloten stuk zelf',
           why: 'Het afgesloten stuk krijgt van geen van beide kanten meer stroom, en dat moet ook: daar gaat een ploeg aan werken. De huisjes ervoor en erna hebben wel weer stroom. Zo wachten er nog maar een paar op de reparatie in plaats van alle veertig.',
@@ -1383,7 +1383,7 @@ export default {
             'Een schakelaar in het station zet de kabel uit',
             'In het bedrijfsvoeringscentrum verschijnt de storing op het scherm',
           ],
-          why: 'De beveiliging en de schakelaar doen hun werk vanzelf, binnen een seconde of twee. Dat moet ook, want de stroom bij kortsluiting is gevaarlijk groot. De mensen in het bedrijfsvoeringscentrum zetten de kabel dus niet zelf uit: zij zien het resultaat en gaan dan aan de slag.',
+          why: 'De beveiliging (een relais) en de vermogensschakelaar doen hun werk vanzelf, binnen een seconde of twee. Dat moet ook, want de stroom bij kortsluiting is gevaarlijk groot. De mensen in het bedrijfsvoeringscentrum zetten de kabel dus niet zelf uit: zij zien het resultaat en gaan dan aan de slag.',
         },
         {
           q: 'In één straat valt ’s avonds de stroom uit door een kapotte kabel. In het bedrijfsvoeringscentrum gaat er geen alarm af. Hoe hoort de netbeheerder het dan meestal?',
@@ -1598,7 +1598,7 @@ export default {
           q: 'Een stroomkabel van 50 jaar oud, van een oud type met papier en lood, heeft nog nooit een storing gehad. De metingen zijn goed. Wat doet een netbeheerder die naar het risico kijkt?',
           options: ['Vervangen, want hij is ouder dan waarvoor hij ontworpen is', 'Dit jaar nog vervangen, want oude kabels gaan onverwacht stuk', 'Op afstand bedienbaar maken, zodat er niemand bij hoeft te komen', 'In gebruik houden, en af en toe opnieuw meten hoe goed hij nog is'],
           answer: 'In gebruik houden, en af en toe opnieuw meten hoe goed hij nog is',
-          why: 'Oud is niet hetzelfde als slecht. Veel van deze oude kabels zijn juist erg betrouwbaar. Het geld en de monteurs die je hier spaart, kun je inzetten voor een jongere kabel die wél slechte metingen heeft.',
+          why: 'Oud is niet hetzelfde als slecht. Veel van deze oude kabels (GPLK, met papier en lood) zijn juist erg betrouwbaar. Het geld en de monteurs die je hier spaart, kun je inzetten voor een jongere kabel die wél slechte metingen heeft.',
         },
       ],
       parts: [
@@ -1696,9 +1696,9 @@ export default {
           why: 'Voedt de ene een ziekenhuis en de andere een paar garages, dan is een storing bij de eerste veel erger. De kans is gelijk, maar het gevolg niet. En risico is kans maal gevolg, dus vervang je de eerste eerder.',
         },
         {
-          q: 'Eén soort verbindingsstuk in stroomkabels gaat in de hele regio opvallend vaak stuk. Er liggen er nog duizend van in de grond. Hoe pakt de netbeheerder dat het beste aan?',
-          options: ['Per storing het kapotte stuk repareren, zoals bij andere storingen', 'Er dikkere kabels aan leggen, zodat de verbindingsstukken minder heet worden', 'Een plan maken voor de hele duizend, want het soort zelf heeft een zwakke plek', 'Vaker langsgaan om ieder verbindingsstuk van buiten te bekijken'],
-          answer: 'Een plan maken voor de hele duizend, want het soort zelf heeft een zwakke plek',
+          q: 'Kabels zitten aan elkaar met verbindingsstukken: moffen. Eén soort mof gaat in de hele regio opvallend vaak stuk. Er liggen er nog duizend van in de grond. Hoe pakt de netbeheerder dat het beste aan?',
+          options: ['Per storing de kapotte mof repareren, zoals bij andere storingen', 'Er dikkere kabels aan leggen, zodat de moffen minder heet worden', 'Een plan maken voor de hele duizend, want het soort is zwak', 'Vaker langsgaan om de duizend moffen van buiten te bekijken'],
+          answer: 'Een plan maken voor de hele duizend, want het soort is zwak',
           why: 'Het is geen toeval en ook geen slijtage van één stuk: het ontwerp is zwak. Elk van de duizend kan dus de volgende zijn. Repareer je ze één voor één, dan loop je achter de storingen aan.',
         },
         {
@@ -1850,13 +1850,13 @@ export default {
           q: 'Na elke storing vult de monteur in wat de oorzaak was. Vaak is het laat, en dan kiest hij “onbekend”. Bij de helft van de storingen staat dat er nu. Wat is daarvan het grootste nadeel?',
           options: ['De uitvaltijd per storing wordt te hoog berekend', 'De helft van de storingen telt niet mee in het jaarverslag', 'Je ziet niet meer wat je moet verbeteren om storingen te voorkomen', 'De monteurs krijgen de schuld van de storingen zonder oorzaak'],
           answer: 'Je ziet niet meer wat je moet verbeteren om storingen te voorkomen',
-          why: 'Wie storingen wil voorkomen, moet weten waardoor ze komen: graafwerk, oude verbindingen, vocht. Is de helft onbekend, dan kies je een verbetering op gevoel. Wat één monteur ’s nachts invult, bepaalt zo waar volgend jaar het geld heen gaat.',
+          why: 'Wie storingen wil voorkomen, moet weten waardoor ze komen: graafwerk, oude moffen (verbindingsstukken), vocht. Is de helft onbekend, dan kies je een verbetering op gevoel. Wat één monteur ’s nachts invult, bepaalt zo waar volgend jaar het geld heen gaat.',
         },
         {
           q: 'Van alle oorzaken van buitenaf zorgt graafwerk voor de meeste stroomstoringen. Toch kost graafwerk niet per se de meeste minuten zonder stroom. Hoe kan dat?',
           options: ['Een kabel die is geraakt bij het graven, is binnen een paar minuten gemaakt', 'Minuten door een oorzaak van buitenaf worden niet meegeteld', 'Een graafmachine raakt vaak een straatkabel, en daar zitten weinig huizen aan', 'Graafwerk gebeurt overdag, en dan zijn de meeste mensen niet thuis'],
           answer: 'Een graafmachine raakt vaak een straatkabel, en daar zitten weinig huizen aan',
-          why: 'Een straatkabel voedt een paar tientallen huizen. Gaat er een verbinding stuk in een grote kabel, dan zitten er al snel duizend zonder stroom. Eén zo’n storing weegt dus zwaarder dan een hele reeks kapotgegraven straatkabels.',
+          why: 'Een straatkabel (laagspanning) voedt een paar tientallen huizen. Gaat er een mof, een verbindingsstuk, stuk in een middenspanningskabel, dan zitten er al snel duizend zonder stroom. Eén zo’n storing weegt dus zwaarder dan een hele reeks kapotgegraven straatkabels.',
         },
         {
           q: 'In een regio zit een klant gemiddeld maar 15 minuten per jaar zonder stroom. In één dorp aan een lange kabel valt de stroom vier keer per jaar uit, steeds door iets anders. Hoe heet zo’n groep in de cijfers?',
@@ -1888,7 +1888,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Herhaalstoring', 'Dezelfde kabel gaat voor de derde keer op dezelfde manier stuk'],
-            ['Typeprobleem', 'In acht plaatsen gaat hetzelfde soort verbindingsstuk kapot'],
+            ['Typeprobleem', 'In acht plaatsen gaat hetzelfde soort mof (verbindingsstuk) kapot'],
             ['Slechtst bediende klanten', 'Eén dorp valt veel vaker uit dan de rest van de regio'],
           ],
           why: 'Bij elk hoort een andere aanpak. Bij een herhaalstoring is de echte oorzaak nog niet weg. Bij een typeprobleem moet je alle stukken van dat soort nalopen. En slechtst bediende klanten vind je alleen als je verder kijkt dan het gemiddelde.',
@@ -2090,9 +2090,9 @@ export default {
       pre: [
         {
           q: 'Er komen meer aanvragen binnen dan een onderstation kan dragen. Wat moet de netbeheerder doen voordat hij nieuwe klanten op een wachtrij zet?',
-          options: ['Onderzoeken of flexibiliteit het oplost', 'Direct de wachtrij openen, op volgorde van binnenkomst', 'De nieuwe aanvragen schriftelijk weigeren', 'Meteen een nieuw onderstation gaan bouwen'],
-          answer: 'Onderzoeken of flexibiliteit het oplost',
-          why: 'Misschien is het station maar een paar uur per dag vol. Willen klanten dan tegen betaling minder gebruiken, dan is er toch plek voor nieuwe. De regels zeggen daarom: eerst onderzoeken, en pas als het niet lukt een wachtrij.',
+          options: ['Onderzoeken of klanten op drukke uren minder willen gebruiken', 'Direct de wachtrij openen, op volgorde van binnenkomst', 'De nieuwe aanvragen schriftelijk weigeren', 'Meteen een nieuw onderstation gaan bouwen'],
+          answer: 'Onderzoeken of klanten op drukke uren minder willen gebruiken',
+          why: 'Misschien is het station maar een paar uur per dag vol. Willen klanten dan tegen betaling minder gebruiken (flexibiliteit), dan is er toch plek voor nieuwe. De regels zeggen daarom: eerst onderzoeken, en pas als het niet lukt een wachtrij.',
         },
       ],
       parts: [
@@ -2415,7 +2415,7 @@ export default {
           q: 'Een netbeheerder houdt op een station altijd wat ruimte vrij voor noodgevallen. Nu verkoopt hij ook die ruimte, aan klanten die beloven soms minder te gebruiken. Op een koude avond gaat er een kabel kapot. Wat is het probleem?',
           options: ['De afspraken met die klanten vervallen als er een kabel kapotgaat', 'De kabel mag niet worden gemaakt zolang die afspraken lopen', 'Er is geen ruimte meer om de stroom via een andere kabel te sturen', 'De klanten moeten dan juist méér stroom gaan gebruiken'],
           answer: 'Er is geen ruimte meer om de stroom via een andere kabel te sturen',
-          why: 'De vrije ruimte leek ongebruikt, maar was een reservewiel: je hebt het pas nodig als er iets stukgaat. Zonder die ruimte blijft het donker tot de kapotte kabel is gemaakt, of moeten klanten op een heel slecht moment afgeschakeld worden.',
+          why: 'De vrije ruimte leek ongebruikt, maar was een reservewiel: je hebt het pas nodig als er iets stukgaat. Vakmensen noemen die eis van reserve N-1. Zonder die ruimte blijft het donker tot de kabel is gemaakt, of moeten klanten op een heel slecht moment afgeschakeld worden.',
         },
       ],
       parts: [
@@ -2515,7 +2515,7 @@ export default {
           hint: 'Ga eerst na wat een net met te veel invoeding ontlast. Houd daar dan elke optie naast.',
           options: ['Omdat zo’n contract vooral bedoeld is voor huizen met zonnepanelen', 'Omdat hij met zo’n contract de batterij zelf op afstand bedient', 'Omdat hij daarmee ook om méér gebruik kan vragen, niet alleen om minder', 'Omdat zo’n contract de klant vooraan op de wachtlijst zet'],
           answer: 'Omdat hij daarmee ook om méér gebruik kan vragen, niet alleen om minder',
-          why: 'Is er te veel stroom, dan helpt het als iemand in de buurt die stroom gebruikt. Met het gewone contract kan de netbeheerder alleen vragen om onder een grens te blijven. Dit contract werkt twee kanten op: minder als het druk is, meer als er te veel is.',
+          why: 'Is er te veel stroom, dan helpt het als iemand in de buurt die stroom gebruikt. Met het gewone contract (CBC) kan de netbeheerder alleen vragen om onder een grens te blijven. Dit contract (CSC) werkt twee kanten op: minder als het druk is, meer als er te veel is.',
         },
         {
           q: 'Een netbeheerder betaalt klanten om op drukke uren minder te gebruiken, zodat er nieuwe klanten bij kunnen. De directie wil één cijfer om te zien of dat iets oplevert. Welk cijfer kies je?',
