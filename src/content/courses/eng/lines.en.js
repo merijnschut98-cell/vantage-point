@@ -3044,9 +3044,9 @@ export default {
         {
           hint: 'Suppose someone is still inside the machine while another person pulls the button out. What is safe then?',
           q: 'An operator presses an emergency stop and then pulls the button out again. What should the machine do?',
-          options: ['Restart by itself where it stopped', 'Restart by itself after 10 seconds without a reset', 'Stay stopped until someone resets and starts it', 'Run on at low speed until released'],
+          options: ['Restart by itself where it stopped', 'Restart by itself after 10 seconds without a reset', 'Stay stopped until someone resets and starts it', 'Run on at low speed'],
           answer: 'Stay stopped until someone resets and starts it',
-          why: 'Releasing or resetting an emergency stop must never restart the machine by itself.',
+          why: 'Whoever pulls the button out may not see that a colleague is still inside the machine. That is why pulling it out only makes starting possible again. Someone has to look first and then reset and start on purpose. Going on by itself or running slowly can injure that colleague.',
         },
       ],
       parts: [

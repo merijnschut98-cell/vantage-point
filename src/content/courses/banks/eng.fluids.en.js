@@ -738,15 +738,15 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Avoid double counting between projects that claim the same kWh.'
       },
-      q: 'A compressor house uses 1,000,000 kWh a year. Project A repairs leaks and is written up as saving 20%. Project B fits a speed-controlled compressor and is written up as saving 15%, also on today’s use. The energy manager adds them and reports a saving of 35%. What is the best view?',
+      q: 'A plant wants to save on compressed air. First it fixes leaks: that saves 20%. Then a more efficient compressor: that saves 15%, worked out on today’s use. The energy manager promises 35% together. Is that right?',
       options: [
-        'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
-        'Right: both claims are a percentage of the same yearly use, so they can simply be added up to a total saving of 35%',
-        'Too low: the two projects strengthen one another, so the combined saving is more than the 35% that was reported',
-        'Right, once both projects have run for a full year, since then the claims have been confirmed by the bills'
+        'No, too high: the compressor saves 15% of what is left after the leaks',
+        'Yes: both are about today’s use, so you may simply add them',
+        'No, too low: the two strengthen one another, so together it is over 35%',
+        'Yes, once both have run for a full year and the bill confirms it'
       ],
-      answer: 'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
-      why: 'After project A the use is still 800,000 kWh. Project B saves 15% of that: 120,000 kWh, not 150,000. Together that is 320,000 kWh, so 32% and not 35%. Calculate the second project from the situation after the first, or the report promises more than the bill will show. Waiting a year does not change that.'
+      answer: 'No, too high: the compressor saves 15% of what is left after the leaks',
+      why: 'Suppose today’s use is 100. Without the leaks it is 80. The compressor saves 15% of that: 12, not 15. Together that is 32% and not 35%. So work out the second project from the situation after the first, or the report promises more than the bill will show.'
     },
     {
       id: 'b40',

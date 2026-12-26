@@ -2084,11 +2084,11 @@ export default {
           why: 'Het land betaalt meer voor spullen uit het buitenland dan het aan het buitenland verdient. Dat verschil heet een tekort op de handelsbalans. Het gaat over kopen en verkopen, en is dus iets anders dan een tekort van de overheid.',
         },
         {
-          q: 'Goedkope invoer treft een fabriek in een klein dorp. Waarom hoor je dat verlies vaak luider dan de winst?',
+          q: 'Een dorpsfabriek sluit, omdat haar producten uit het buitenland goedkoper zijn. Kopers in het hele land betalen nu iets minder. Toch hoor je vooral over de sluiting. Waarom?',
           hint: 'Vergelijk hoeveel ieder afzonderlijk merkt.',
-          options: ['Het verlies is opgeteld groter dan de winst van de kopers', 'De winst komt pas na tientallen jaren terecht bij de kopers', 'Weinig mensen verliezen veel en velen winnen een beetje', 'De winst komt terecht bij bedrijven in het buitenland'],
-          answer: 'Weinig mensen verliezen veel en velen winnen een beetje',
-          why: 'Een paar euro voordeel per koper valt niet op, een verloren baan wel. Dat zegt nog niet welke van de twee opgeteld groter is.',
+          options: ['Het verlies is opgeteld groter dan wat de kopers besparen', 'De kopers merken de lagere prijs pas na tientallen jaren', 'Weinig mensen verliezen veel, en veel mensen winnen een beetje', 'Het voordeel komt terecht bij bedrijven in het buitenland'],
+          answer: 'Weinig mensen verliezen veel, en veel mensen winnen een beetje',
+          why: 'Een paar euro voordeel per koper valt niet op en niemand belt er een krant over. Wie zijn baan verliest, merkt dat elke dag, en het hele dorp ziet het. Dat zegt nog niet welke van de twee opgeteld groter is.',
         },
       ],
       situation: {
@@ -2364,15 +2364,15 @@ export default {
           why: 'Zonder buffer en zonder tweede adres wacht de hele lijn op het kleinste onderdeel. Een nieuwe leverancier keuren kost tijd.',
         },
         {
-          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',
+          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',
           kind: 'match',
-          hint: 'Vraag per maatregel welk probleem hij kleiner maakt.',
+          hint: 'Stel je bij elke maatregel voor dat hij al genomen is. Wat kan er dan nog misgaan?',
           pairs: [
-            ['Vier weken extra voorraad', 'Tijd om een storing uit te zitten'],
-            ['Een tweede leverancier keuren', 'Een ander adres als de eerste wegvalt'],
-            ['Het onderdeel in Polen laten maken', 'Een kortere weg en minder lang onderweg'],
+            ['Vier weken extra voorraad', 'Een storing van drie maanden'],
+            ['Een tweede leverancier, ook in Azië', 'Een zeeroute die voor allebei dichtgaat'],
+            ['Alles in één fabriek in Polen laten maken', 'Een staking in die ene fabriek'],
           ],
-          why: 'Met extra voorraad werk je vier weken door terwijl de levering stilligt. Een tweede leverancier neemt het over als de eerste wegvalt. Polen verkort de reis, maar met één fabriek daar blijf je kwetsbaar. Geen van de drie helpt tegen alles.',
+          why: 'Met vier weken voorraad werk je vier weken door, maar daarna sta je stil. Een tweede leverancier neemt het over als de eerste wegvalt, tenzij ze allebei over dezelfde zee leveren. Polen verkort de reis, maar je hangt nog van één fabriek af. Geen van de drie helpt tegen alles.',
         },
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',

@@ -81,7 +81,7 @@ export default {
       options: [
         'Uitzoeken waarom een tafel maar 1,4 keer bezet wordt, bijvoorbeeld hoe traag tafels worden afgeruimd en bestellingen uitgaan',
         'De menuprijzen verhogen tot de gemiddelde besteding €15 per gast is',
-        'Een actie draaien die de gemiddelde besteding met €1 per gast optilt, want die tak is het snelst te bewegen en levert snel resultaat op',
+        'Een actie draaien die de gemiddelde besteding met €1 per gast optilt, want dat is dit kwartaal het snelst te veranderen',
         'Een uur langer open zijn voor de lunch, zodat de stoelen vaker worden gebruikt',
       ],
       answer: 'Uitzoeken waarom een tafel maar 1,4 keer bezet wordt, bijvoorbeeld hoe traag tafels worden afgeruimd en bestellingen uitgaan',

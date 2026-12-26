@@ -2209,16 +2209,16 @@ export default {
           why: 'The check costs time on every round and brings nothing. It can even do harm: a cover that is opened often lets dirt in. Those hours are better spent on a failure that does occur.',
         },
         {
-          q: 'Finding the deeper cause of every failure takes too much time. So a plant does it for a repeat failure. Which failure is one?',
+          q: 'A plant looks for the deeper cause only with a repeat failure, because studying every failure takes too much time. For which pump does it do that?',
           hint: 'An analysis costs time. Think about what has to be the same, and how often it has to come back.',
           options: [
-            'The same failure on the same machine, three times in a year',
-            'The failure with the longest downtime of the whole year',
-            'A failure that a technician could not fix on their own',
-            'A failure in the first month after a major overhaul',
+            'In pump A the same bearing seized three times in one year',
+            'Pump B stood still once for a whole week, the longest stop of the year',
+            'Pump C had a fault the technician could not fix alone',
+            'Pump D had three faults: a bearing, a fuse and a leaking hose',
           ],
-          answer: 'The same failure on the same machine, three times in a year',
-          why: 'If the same part fails in the same way again, the repair did not remove the cause. So the next one is coming too. Three times a year is a common limit. A long stop also deserves a look, but it is not yet a repeat.',
+          answer: 'In pump A the same bearing seized three times in one year',
+          why: 'If the same bearing keeps seizing, the repair did not remove the cause, and the next failure is coming too. Three times a year is a common limit. Pump D also had three, but something different each time. A long stop also deserves a look, but it is not yet a repeat.',
         },
         {
           q: 'A programme to make machines fail less runs as a loop. In what order do you start?',

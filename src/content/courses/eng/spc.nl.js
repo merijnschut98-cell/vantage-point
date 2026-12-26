@@ -648,7 +648,7 @@ export default {
         },
         {
           "term": "Grensmonster",
-          "def": "Een afgesproken fysiek voorbeeld van de grens tussen acceptabel en niet acceptabel; ook limietmonster."
+          "def": "Een echt product waarvan is afgesproken dat het nog net goed is, of net niet meer; keurders leggen twijfelgevallen ernaast."
         }
       ]
     },

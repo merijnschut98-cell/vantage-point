@@ -1575,15 +1575,15 @@ export default {
      "why": "If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway."
     },
     {
-     "q": "A figure on waiting time lacks a whole crew, and that cannot be repaired. The team uses it to set the order of the work. Which choice fits best?",
+     "q": "A team looks at waiting times to choose which work goes first. The data of one whole crew is missing, and it will not come any more. What do you do with the figure?",
      "options": [
-      "Stop showing it, and tell the team why it has been removed",
-      "Use it as it is, since figures for some crews beat nothing",
-      "Show it with a footnote and keep setting the order by it",
-      "Fill it in yourself with an estimate for the missing crew"
+      "Stop showing it, and tell the team why it is gone",
+      "Keep using it, since figures for some crews beat nothing",
+      "Show the figure with a footnote, and keep setting the order by it",
+      "Fill in an estimate yourself for the crew that is missing"
      ],
-     "answer": "Stop showing it, and tell the team why it has been removed",
-     "why": "The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it."
+     "answer": "Stop showing it, and tell the team why it is gone",
+     "why": "The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the figure and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly."
     },
     {
      "q": "The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?",

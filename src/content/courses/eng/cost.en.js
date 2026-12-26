@@ -625,12 +625,12 @@ export default {
           q: "A factory wants to spread general costs, such as purchasing and changeovers, fairly over its products. A product that needs many changeovers should carry more. Put the steps in the right order.",
           kind: "order",
           items: [
-            "Add up the costs per kind of work, such as all changeover costs",
-            "Choose what to count for each kind, such as the number of changeovers",
-            "Divide those costs by that number: now you know the price per time",
+            "Split the general costs into kinds of work, such as changeovers and purchasing",
+            "Count how often each of those kinds of work happens, such as 1,200 changeovers",
+            "Divide the costs of each kind by that number: now you know the price per time",
             "Charge each product that price for as often as it needs the work",
           ],
-          why: "You can only choose what to count once you know which work it is about. Without a count there is no price per time, and without that price you cannot charge a product anything. This is called activity-based costing (ABC).",
+          why: "You can only count once you know which kinds of work there are. Without a count there is no price per time, and without that price you cannot charge a product anything. This is called activity-based costing (ABC).",
         },
       ],
       situation: {
@@ -1280,13 +1280,13 @@ export default {
         {
           q: "A company keeps making a part in-house even though buying is somewhat cheaper. Which reason is a sound strategic one?",
           options: [
-            "The part is core technology that sets the company apart",
-            "The machine operator likes the job and asked to keep it",
-            "The supplier is located abroad, so it must be riskier",
-            "The cost price system calculates making as dearer than buying",
+            "The part makes the product better than the competitor’s",
+            "The company has made it itself for twenty years, and has the people for it",
+            "The supplier is abroad, so buying is riskier",
+            "The machine for it has been paid for, so making it costs next to nothing",
           ],
-          answer: "The part is core technology that sets the company apart",
-          why: "If you let someone else make the part that makes your product special, the knowledge leaves the company. It is hard to get back, and the supplier can take it to your competitor. A small price difference does not outweigh that.",
+          answer: "The part makes the product better than the competitor’s",
+          why: "If you let someone else make this very part, the knowledge leaves the company. It is hard to get back, and the supplier can take it to your competitor. That outweighs a small price difference. Habit and a paid machine say something about the past, not about what you will win with.",
         },
         {
           q: "Besides the supplier’s price, which costs belong on the buy side of a make-or-buy comparison? Select all that apply.",

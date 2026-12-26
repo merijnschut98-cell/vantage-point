@@ -811,7 +811,7 @@ export default {
             'Changeovers belong in the group breakdowns, since the machine stops then too',
           ],
           answer: 'Breakdowns and machine problems overlap, and speed and quality are missing',
-          why: 'A breakdown is often a machine problem too, so you count it twice. For running too slowly and scrap there is no group at all. So you do not know where most of the loss sits. The order and the names come later.',
+          why: 'A breakdown is often a machine problem too, so you count it twice. For running too slowly and scrap there is no group at all. So you do not know where most of the loss sits. The order, and who at the client supplies the data, you settle once the groups are right.',
         },
         {
           q: 'Line 5 reaches 62% OEE and so loses 38 points: 14 through breakdowns, 10 through running slow, 9 through changeovers and 5 through scrap. You tackle the two biggest. About what percentage of the loss is that?',

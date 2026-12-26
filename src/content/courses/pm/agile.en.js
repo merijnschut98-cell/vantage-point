@@ -2466,19 +2466,19 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Teams measure their velocity, the number of story points finished per sprint. Match each situation to the explanation that fits it.',
+          q: 'A team estimates each job in points. Velocity is the number of points it finishes per sprint. What do you say in each situation?',
           pairs: [
             [
-              'Velocity rises, but nothing more is done',
-              'A target on the measure makes teams estimate looser',
+              'The points per sprint go up, but no more work gets done',
+              '“We have started to estimate the same jobs higher”',
             ],
             [
-              'A team plans on its best sprint of 30 points, although sprints ran from 18 to 30',
-              'Use the spread of velocity, not a single number',
+              'The sprints gave 18 to 30 points, and the team now plans 30',
+              '“Use that whole spread, not the best sprint”',
             ],
             [
-              'A team simply counts the finished items',
-              'That predicts just as well when the items are small and about the same size',
+              'The jobs are small and about the same size',
+              '“Then you might as well simply count the jobs”',
             ],
           ],
           why: 'If you judge a team on points, it simply gives the same job a higher number. If you plan on the best round ever, you almost always fall short. And if the jobs are the same size, you may as well count them.',

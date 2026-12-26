@@ -2815,7 +2815,7 @@ export default {
         },
         {
           term: 'Vrijgevigheid',
-          def: 'Je ideeën vrij weggeven, omdat klanten je inhuren om ze toe te passen.',
+          def: 'Alles wat je weet gewoon publiceren, omdat klanten je toch inhuren om het toe te passen.',
         },
       ],
     },

@@ -487,15 +487,15 @@ export default {
         "lesson": "pm.measure.people",
         "quote": "Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer."
       },
-      "q": "Your run chart of 20 weekly points shows an even level, except week 7: a storm stopped field work for four days and lead time was three times higher. The process owner wants week 7 left out, the sponsor wants it kept, and the baseline is signed next week. What do you record?",
+      "q": 'You measure lead time for 20 weeks, as the starting point of your project. In week 7 it was three times higher because of a storm. The process owner wants to leave that week out, the sponsor does not. What do you record?',
       "options": [
-        "Leave week 7 out, because the process owner knows the work best",
-        "Keep week 7, because the sponsor pays for the baseline and does not want to lose data",
-        "Mark week 7 as a one-off with its reason and put both versions in the signed note",
-        "Replace week 7 with the average of weeks 6 and 8, so that both get a smooth number"
+        'The measurement without week 7, because the process owner knows the work best',
+        'The measurement with week 7, because the sponsor pays for it and wants to see it',
+        'Both versions of the measurement, explaining why week 7 is an exception',
+        'Week 7 as the average of weeks 6 and 8, so that both get a smooth number'
       ],
-      "answer": "Mark week 7 as a one-off with its reason and put both versions in the signed note",
-      "why": "With both versions in the signed note nobody can say at the end that the baseline was smoothed, and the decision stays visible. Leaving it out or keeping it lets one party win, and smoothing hides a fact."
+      "answer": 'Both versions of the measurement, explaining why week 7 is an exception',
+      "why": 'With both versions everyone can see what the storm does to the figure, and nobody can say later that you made the starting point look better. If you pick one version, one of the two wins and the dispute stays. Filling in an average is making up a number.'
     },
     {
       id: 'b21',
@@ -804,16 +804,16 @@ export default {
         "quote": "With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%."
       },
       "kind": "best",
-      "q": "Of 40 quotes, 34 were ready within 10 working days. The process is stable and the goal is that 95% are ready within 10 days. What is the best statement for the board?",
+      "q": 'Of 40 quotes, 34 were ready within 10 working days. The goal is 95%. The board wants to know how things stand, and how certain that figure is. What is the best statement?',
       "options": [
-        "Most quotes are on time, so the process can meet the demand and there is little to gain",
-        "The process capability (Cpk) is 1.0, so the process meets the demand of 10 days",
-        "About 85% make it, against a goal of 95%; with 40 quotes that can differ by some points",
-        "About 85% make it, against a goal of 95%, with the sigma level added as a translation"
+        '“Most quotes are on time, so there is not much left to gain”',
+        '“The process capability (Cpk) is 1.0, so the process meets the demand”',
+        '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
+        '“85% are on time, which converts to a sigma level of just over 2.5”'
       ],
-      "answer": "About 85% make it, against a goal of 95%; with 40 quotes that can differ by some points",
-      "close": "About 85% make it, against a goal of 95%, with the sigma level added as a translation",
-      "why": "The board understands a percentage at once, and with 40 quotes you add that the true share may be higher or lower. Adding the sigma level wins when the board works with nothing else, but even then you mention that uncertainty."
+      "answer": '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
+      "close": '“85% are on time, which converts to a sigma level of just over 2.5”',
+      "why": 'The board also asked how certain it is. From just 40 quotes you do not know the true share exactly: it can be some 15 points lower or 8 points higher. Even then the goal of 95% is not met. The sigma level is handy if they want to compare with a plant, but it says nothing about that certainty.'
     },
     {
       "id": "b38",

@@ -1969,10 +1969,10 @@ export default {
       said: 'What you hear on projects: “The supplier’s own dashboard says 98%. Why would we not use it?”',
       recall: [
         {
-          q: 'You doubt whether a measuring device measures correctly. Finding out stops the line for two days and costs about 4,000 euro. A decision rests on the measurements that costs 200,000 euro if wrong. What do you advise?',
-          options: ['Do not check: the device is calibrated yearly and can therefore be trusted', 'Do check: 4,000 euro is little against a mistake of 200,000 euro', 'Check the measuring devices of the whole plant in one go', 'Do not check, unless the sponsor expressly asks for it'],
-          answer: 'Do check: 4,000 euro is little against a mistake of 200,000 euro',
-          why: 'The check is small compared with what a wrong decision costs. Calibration says that the device is set correctly, not that it measures this part well. Checking the whole plant goes far beyond what this decision needs.',
+          q: 'A decision worth 200,000 euros rests on measurements. You doubt whether the instrument measures this part well. A test costs 4,000 euros. The supplier says: “It was calibrated just last month.” What do you advise?',
+          options: ['Do not test: an instrument that has just been calibrated measures well', 'Do test: after calibration it can still measure this part badly', 'First test the instruments of the whole plant in one go', 'Take the decision first, and test if something goes wrong'],
+          answer: 'Do test: after calibration it can still measure this part badly',
+          why: 'Calibration is done with a fixed reference piece: it says the instrument is set correctly, not that different people measure this part well with it. The test is cheap next to a wrong decision of 200,000 euros. Testing afterwards no longer helps, and the whole plant goes far beyond what this decision needs.',
         },
         {
           q: 'A supplier’s on-time dashboard was set up to work out the bonuses of their drivers. Your sponsor wants to put its figure in the business case. What do you advise?',

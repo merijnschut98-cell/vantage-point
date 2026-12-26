@@ -2468,19 +2468,19 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Teams meten hun velocity, het aantal story points dat per sprint af komt. Koppel elke situatie aan de uitleg die erbij past.',
+          q: 'Een team schat elke klus in punten. Velocity is het aantal punten dat het per sprint afmaakt. Wat zeg je in elke situatie?',
           pairs: [
             [
-              'De velocity stijgt, maar er is niet meer af',
-              'Een doel op de maat zet teams aan tot ruimer schatten',
+              'De punten per sprint stijgen, maar er komt niet meer werk af',
+              '“We zijn dezelfde klussen hoger gaan schatten”',
             ],
             [
-              'Een team plant op zijn beste sprint van 30 punten, terwijl de sprints van 18 tot 30 liepen',
-              'Gebruik de spreiding van de velocity, geen enkel getal',
+              'De sprints gaven 18 tot 30 punten, en het team plant er nu 30',
+              '“Reken met die hele spreiding, niet met de beste sprint”',
             ],
             [
-              'Een team telt gewoon de afgemaakte items',
-              'Dat voorspelt even goed als de items klein en ongeveer even groot zijn',
+              'De klussen zijn klein en ongeveer even groot',
+              '“Dan kun je de klussen net zo goed gewoon tellen”',
             ],
           ],
           why: 'Reken je een team af op punten, dan geeft het dezelfde klus gewoon een hoger cijfer. Plan je op de beste ronde ooit, dan kom je bijna altijd tekort. En zijn de klussen even groot, dan kun je ze net zo goed tellen.',

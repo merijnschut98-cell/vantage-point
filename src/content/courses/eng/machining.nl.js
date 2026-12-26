@@ -3085,11 +3085,11 @@ export default {
           why: 'Het snijden duurt korter, maar de snijkant slijt sneller. Je betaalt dus meer snijkanten en meer stilstand om te wisselen. Tel je alles op, dan daalt het totaal eerst en stijgt het daarna. Ergens ertussenin zit de goedkoopste snelheid.',
         },
         {
-          q: 'Sneller snijden verslijt het gereedschap sneller, dus je wisselt vaker. Wat zorgt ervoor dat sneller snijden toch eerder loont? Kies alle juiste antwoorden.',
+          q: 'Een draaierij wil sneller draaien. De snijkanten zijn dan eerder bot, dus ze moeten vaker gewisseld worden. Wat zorgt ervoor dat dat vaker wisselen weinig kost? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een houder waarmee je snel wisselt', 'Duurder gereedschap', 'Een reservegereedschap dat klaarstaat in de machine', 'Traag draaien uit gewoonte', 'Een langere wisseltijd'],
-          answers: ['Een houder waarmee je snel wisselt', 'Een reservegereedschap dat klaarstaat in de machine'],
-          why: 'Een houder waarmee je snel wisselt en een reservegereedschap in de machine (een zustergereedschap) verkorten de wisseltijd, waardoor een kortere standtijd loont. Duur gereedschap en lange wissels pleiten juist voor rustiger lopen.',
+          options: ['Een houder waarmee je in seconden wisselt', 'Duurdere snijkanten, zodat je er zuiniger op bent', 'Een reservegereedschap dat al in de machine klaarstaat', 'Een grotere voorraad snijkanten in het magazijn', 'De machine na een wissel opnieuw laten instellen'],
+          answers: ['Een houder waarmee je in seconden wisselt', 'Een reservegereedschap dat al in de machine klaarstaat'],
+          why: 'Vaker wisselen kost vooral tijd waarin de machine stilstaat. Een snelle houder en een reservegereedschap in de machine (een zustergereedschap) maken die tijd kort, en dan kan sneller draaien uit. Duurdere snijkanten en opnieuw instellen maken elke wissel juist duurder. Met meer voorraad in het magazijn staat de machine nog even lang stil.',
         },
       ],
       situation: {

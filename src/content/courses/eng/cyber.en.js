@@ -116,7 +116,7 @@ export default {
             "The safety of the operators on the line"
           ],
           "answer": "The availability of data and systems",
-          "why": "The system does not work when you need it: that is an availability problem, the most feared effect in plants."
+          "why": "The data is still there, but nobody can get at it, and so the work stops. That is availability. Confidentiality is hit if someone can read the orders, integrity if someone changes them unnoticed. In a plant standing still is often what costs most, so talks about security usually start there."
         },
         {
           "q": "A vendor offers a monitoring service for the plant at a yearly price far below the damage of one ransomware stop. A colleague says: “Then it pays for itself.” What is the right reply?",

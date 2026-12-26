@@ -319,9 +319,9 @@ export default {
       pre: [
         {
           q: 'Three projects must all be ready before a new line can start up. Each is 80% likely to be on time, independently of the others. What is the chance the start-up date holds?',
-          options: ['80%, the same as one project on its own', 'About 65%, because a late project can be made up by the others', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
+          options: ['80%, the same as one project on its own', 'About 65%, because the other two can make up for one late project', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
           answer: 'About 50%, because three projects must be on time',
-          why: '0.8 × 0.8 × 0.8 = 0.51. When paths merge, any single late path makes the merge point late.',
+          why: '0.8 × 0.8 × 0.8 = 0.51. The line can only start when the last one is ready. If one is late, the start is late, even if the other two are neatly on time. Being early does not help here: that project simply waits for the rest.',
         },
       ],
       parts: [

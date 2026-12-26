@@ -625,12 +625,12 @@ export default {
           q: "Een fabriek wil algemene kosten, zoals inkoop en omstellen, eerlijk over haar producten verdelen. Een product dat veel omstellingen vraagt, moet er meer van dragen. Zet de stappen in de goede volgorde.",
           kind: "order",
           items: [
-            "Tel de kosten per soort werk op, zoals alle kosten van omstellen",
-            "Kies per soort werk wat je telt, zoals het aantal omstellingen",
-            "Deel die kosten door dat aantal: zo weet je de prijs per keer",
+            "Verdeel de algemene kosten over soorten werk, zoals omstellen en inkoop",
+            "Tel hoe vaak elk van die soorten werk gebeurt, zoals 1.200 omstellingen",
+            "Deel de kosten van elke soort door dat aantal: zo weet je de prijs per keer",
             "Reken elk product die prijs, zo vaak als het dat werk vraagt",
           ],
-          why: "Je kunt pas kiezen wat je telt als je weet om welk werk het gaat. Zonder telling is er geen prijs per keer, en zonder die prijs kun je een product niets rekenen. Dit heet activity-based costing (ABC).",
+          why: "Je kunt pas tellen als je weet welke soorten werk er zijn. Zonder telling is er geen prijs per keer, en zonder die prijs kun je een product niets rekenen. Dit heet activity-based costing (ABC).",
         },
       ],
       situation: {
@@ -1280,13 +1280,13 @@ export default {
         {
           q: "Een bedrijf blijft een onderdeel zelf maken, ook al is kopen iets goedkoper. Welke reden is strategisch gezien goed?",
           options: [
-            "Het onderdeel is kerntechnologie die het bedrijf onderscheidt",
-            "De machinist vindt het leuk werk en vroeg om het te houden",
-            "De leverancier zit in het buitenland, dus die is vast riskanter",
-            "Het kostprijssysteem rekent zelf maken duurder dan kopen",
+            "Het onderdeel maakt het product beter dan dat van de concurrent",
+            "Het bedrijf maakt het al twintig jaar zelf, en heeft er de mensen voor",
+            "De leverancier zit in het buitenland, dus kopen is riskanter",
+            "De machine ervoor is al betaald, dus zelf maken kost bijna niets",
           ],
-          answer: "Het onderdeel is kerntechnologie die het bedrijf onderscheidt",
-          why: "Laat je een ander het onderdeel maken dat jouw product bijzonder maakt, dan verdwijnt de kennis uit huis. Die krijg je moeilijk terug, en de leverancier kan ermee naar je concurrent. Daar weegt een klein prijsverschil niet tegenop.",
+          answer: "Het onderdeel maakt het product beter dan dat van de concurrent",
+          why: "Laat je juist dit onderdeel door een ander maken, dan gaat de kennis de deur uit. Die krijg je moeilijk terug, en de leverancier kan ermee naar je concurrent. Dat weegt zwaarder dan een klein prijsverschil. Gewoonte en een betaalde machine zeggen iets over vroeger, niet over waar je straks mee wint.",
         },
         {
           q: "Welke kosten horen naast de prijs van de leverancier bij de koopkant van een make-or-buyvergelijking? Selecteer alles wat past.",

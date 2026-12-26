@@ -1969,10 +1969,10 @@ export default {
       said: 'Wat je hoort in projecten: “Het eigen dashboard van de leverancier zegt 98%. Waarom zouden we dat niet gebruiken?”',
       recall: [
         {
-          q: 'Je twijfelt of een meetapparaat goed meet. Dat uitzoeken legt de lijn twee dagen stil en kost zo’n 4.000 euro. Op de metingen rust een beslissing die bij een fout 200.000 euro kost. Wat adviseer je?',
-          options: ['Niet uitzoeken: het apparaat wordt jaarlijks gekalibreerd en is dus te vertrouwen', 'Wel uitzoeken: 4.000 euro is weinig tegenover een fout van 200.000 euro', 'De meetapparaten van de hele fabriek in één keer uitzoeken', 'Niet uitzoeken, tenzij de sponsor er uitdrukkelijk om vraagt'],
-          answer: 'Wel uitzoeken: 4.000 euro is weinig tegenover een fout van 200.000 euro',
-          why: 'De controle is klein vergeleken met wat een verkeerde beslissing kost. Kalibratie zegt dat het apparaat goed is afgesteld, niet dat het dit onderdeel goed meet. De hele fabriek onderzoeken gaat veel verder dan deze beslissing vraagt.',
+          q: 'Op metingen rust een besluit van 200.000 euro. Je twijfelt of het apparaat dit onderdeel goed meet. Een test kost 4.000 euro. De leverancier zegt: “Het is vorige maand nog gekalibreerd.” Wat adviseer je?',
+          options: ['Niet testen: een apparaat dat pas gekalibreerd is, meet zoals het hoort', 'Wel testen: na kalibratie kan het dit onderdeel nog slecht meten', 'Eerst de meetapparaten van de hele fabriek in één keer testen', 'Eerst het besluit nemen, en pas testen als er iets misgaat'],
+          answer: 'Wel testen: na kalibratie kan het dit onderdeel nog slecht meten',
+          why: 'Kalibreren gebeurt met een vast ijkstuk: het zegt dat het apparaat goed is afgesteld, niet dat verschillende mensen er dit onderdeel goed mee meten. De test is goedkoop naast een verkeerd besluit van 200.000 euro. Achteraf testen helpt niet meer, en de hele fabriek gaat veel verder dan dit besluit vraagt.',
         },
         {
           q: 'Het dashboard van een leverancier over op tijd leveren is opgezet om de bonussen van hun chauffeurs te berekenen. Je sponsor wil het cijfer in de businesscase zetten. Wat raad je aan?',

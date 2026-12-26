@@ -510,15 +510,15 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt."
       },
-      "q": "Een fabriek bewaart van 3.000 meetpunten elke seconde een waarde. Een team wil alles naar de cloud kopiëren “voor AI, later”. Nu is er één toepassing: een wekelijks rapport over het energieverbruik per lijn. Wat is het beste advies?",
+      "q": 'Een fabriek bewaart elke seconde de waarden van 3.000 meetpunten. Een team wil alles naar de betaalde cloud sturen, “voor AI, later”. Het hoofdkantoor gebruikt daar nu één weekrapport: het energieverbruik per lijn. Wat is het beste advies?',
       "options": [
-        "Kopieer het energieverbruik per lijn en dienst, en bewaar de rest in de fabriek",
-        "Kopieer niets, en laat het rapport de waarden wekelijks in de fabriek ophalen",
-        "Kopieer de meetpunten van de grootste verbruikers, met een waarde per seconde",
-        "Kopieer het geheel, want opslag is goedkoop en AI heeft later detail nodig"
+        'Stuur het energieverbruik per lijn door, en bewaar de rest in de fabriek',
+        'Stuur niets door, en laat het hoofdkantoor zelf in het fabriekssysteem zoeken',
+        'Stuur de meetpunten van de grootste verbruikers door, met een waarde per seconde',
+        'Stuur het geheel door, want opslag is goedkoop en AI heeft later detail nodig'
       ],
-      "answer": "Kopieer het energieverbruik per lijn en dienst, en bewaar de rest in de fabriek",
-      "why": "Voor een weekrapport heb je geen waarden per seconde nodig. Alles kopiëren kost elke maand geld, terwijl niemand het gebruikt. Er gaat niets verloren: de details blijven in de fabriek en kunnen later alsnog mee. Laat je het rapport elke week alle ruwe waarden ophalen, dan belast je het systeem in de fabriek onnodig."
+      "answer": 'Stuur het energieverbruik per lijn door, en bewaar de rest in de fabriek',
+      "why": 'Voor een weekrapport heb je geen waarden per seconde nodig. Alles doorsturen kost elke maand geld voor niets. Er gaat niets verloren: de details blijven in de fabriek en kunnen later alsnog mee. Laat je het hoofdkantoor zelf zoeken, dan heeft het geen rapport meer, en krijgen mensen van buiten toegang tot het systeem dat de fabriek nodig heeft.'
     },
     {
       "id": "b26",

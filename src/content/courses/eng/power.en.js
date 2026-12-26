@@ -158,7 +158,7 @@ export default {
         { term: 'Efficiency', def: 'Useful output divided by input; losses along a chain multiply.' },
         { term: 'Three-phase', def: 'The industrial supply: three alternating voltages, in Europe 400 V between phases at 50 Hz.' },
         { term: 'Power factor', def: 'Cos φ: the share of the current that does useful work; low on lightly loaded motors.' },
-        { term: 'Nameplate', def: 'The plate on a motor with its rated shaft power, voltage, current, speed, power factor and IE class.' },
+        { term: 'Nameplate', def: 'Here you read, on the motor itself, for which power, voltage, current and speed it was made, and how efficient it is (IE class).' },
       ],
     },
     {
@@ -1862,7 +1862,7 @@ export default {
         { term: 'IES class', def: 'Efficiency class of a motor and drive together (IES0 to IES2), from IEC 61800-9-2.' },
         { term: 'Braking resistor', def: 'A resistor that turns the energy a load sends back into the drive into heat.' },
         { term: 'Regenerative drive', def: 'A drive that feeds braking energy back to the plant supply instead of burning it.' },
-        { term: 'Safe torque off', def: 'A drive safety function that cuts the power that makes torque; it is not isolation. Short: STO.' },
+        { term: 'Safe torque off', def: 'A function in a motor drive that stops the motor from producing any turning force. The voltage is still there, so it is not isolation.' },
         { term: 'EMC category', def: 'The class in IEC 61800-3, C1 to C4, that says where a drive may be used without disturbing other equipment.' },
       ],
     },

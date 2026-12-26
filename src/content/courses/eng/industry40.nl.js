@@ -353,16 +353,16 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een fabriek legt stops automatisch vast en vraagt de operator pas boven een ingestelde duur om een reden. Het weektotaal laat veel meer stilstand zien dan de grafiek van stops per reden. Een manager zegt dat het systeem data kwijtraakt. Wat antwoord je?",
+          "q": "Een systeem telt elke stop van een machine. Pas bij stops langer dan vijf minuten vraagt het de operator naar de reden. Het weektotaal is veel hoger dan de stops mét reden bij elkaar. Een manager denkt aan een meetfout. Wat zeg je?",
           "options": [
             "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
-            "Klopt: een stop die geen reden krijgt, raakt ook zijn duur kwijt",
-            "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
-            "Niet waar: het totaal telt een deel van de lange stops een tweede keer"
+            "Klopt: van een stop zonder reden gaat ook de duur verloren",
+            "Klopt niet: korte stops tellen mee, maar krijgen geen reden",
+            "Klopt niet: het totaal telt een deel van de lange stops dubbel"
           ],
-          "answer": "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+          "answer": "Klopt niet: korte stops tellen mee, maar krijgen geen reden",
           "hint": "Welke stops kunnen wel in het ene cijfer zitten en niet in het andere?",
-          "why": "De machine legt elke stop en de duur vast, dus in het totaal zitten ze allemaal. De reden is mensenwerk en wordt hier pas boven de ingestelde duur gevraagd. Kortere stops zitten wel in het totaal maar hebben geen reden, dus de grafiek per reden laat minder zien."
+          "why": "De machine legt elke stop en de duur zelf vast, dus in het totaal zitten ze allemaal. De reden vult een mens in, en die wordt pas na vijf minuten gevraagd. Veel korte stops samen zijn dan uren zonder reden. Er is niets kwijt, je weet alleen nog niet waaróm de machine zo vaak kort stilstaat."
         },
         {
           hint: 'Er komen kale getallen binnen van een machine die je niet kent. Wat wil je geregeld hebben voordat een ander systeem ermee werkt?',
