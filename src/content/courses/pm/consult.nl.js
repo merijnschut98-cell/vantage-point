@@ -214,6 +214,7 @@ export default {
             'Een taximeter rekent per minuut: staat de taxi in de file, dan betaal jij meer. Een vooraf afgesproken ritprijs maakt de file het probleem van de chauffeur. Dagtarief en vaste prijs verschillen op dezelfde manier: wie draagt het risico op uitloop?',
             'Denk aan een verkoper die een deel van de opbrengst krijgt van wat hij verkoopt. Hij verdient meer als de klant meer verdient, maar het is alleen eerlijk als hij die opbrengst echt kan beïnvloeden. Een waardefee werkt zo: de beloning volgt de uitkomst.',
           ],
+          model: { id: 'pm.consult.pricing.forms', after: 1 },
           ask: ['r1', 'r4'],
         },
         {
@@ -780,6 +781,7 @@ export default {
             'Denk aan de monteur van je auto. Je vertrouwt hem als hij zijn vak kent, doet wat hij belooft en eerlijk is over wat nodig is. Maar vermoed je dat hij vooral extra onderdelen wil verkopen, dan telt zijn kunde ineens niet meer.',
             'Denk aan een buurman die de sleutel van je huis bewaart. Hij kent het huis, geeft de sleutel terug en luistert naar je zorgen. Maar praat hij steeds over zichzelf en wat hem oplevert, dan wegen die drie dingen veel minder zwaar.',
           ],
+          model: { id: 'pm.consult.trust.equation', after: 1 },
           ask: ['r0', 'r4'],
         },
         {
@@ -972,6 +974,7 @@ export default {
             'Denk aan een tuin. Een hovenier kan de tuin voor je aanleggen (expert), jouw instructies uitvoeren (extra handen) of samen met jou ontwerpen en planten (samenwerken). Hoe meer je zelf meedoet, hoe beter je de tuin kent.',
             'Wie zelf een kast heeft helpen bouwen, weet hoe hij gemaakt is en kan hem later repareren. Een kast die kant-en-klaar werd bezorgd, kun je alleen terugbellen om te laten maken. Een oplossing die de klant meebouwt, blijft bij hem.',
           ],
+          model: { id: 'pm.consult.roles.block', after: 1 },
           ask: ['r0', 'r2', 'r4'],
         },
         {
@@ -986,6 +989,7 @@ export default {
           simpler: [
             'Een goede huisarts begint met vragen: sinds wanneer, waar, wat helpt? Pas als hij het beeld heeft, schrijft hij iets voor. Wie meteen een recept uitdeelt, mist vaak de echte oorzaak. Een procesadviseur doet in een bedrijf wat die arts in zijn spreekkamer doet.',
           ],
+          model: { id: 'pm.consult.roles.schein', after: 0 },
           ask: ['r1', 'r3'],
         },
         {
@@ -1353,6 +1357,7 @@ export default {
           simpler: [
             'Tegen de kassamedewerker zeg je niets persoonlijks, tegen een goede collega wel. Dat is het verschil tussen een zakelijke en een persoonlijke relatie. Wat iemand je vertelt, hangt af van de vraag of hij je als mens ziet of als functie.',
           ],
+          model: { id: 'pm.consult.humble.levels', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2844,6 +2849,7 @@ export default {
           simpler: [
             'Een nieuw gadget is duur omdat bijna niemand het kan maken. Zodra veel winkels het verkopen, daalt de prijs. Zo gaat het met adviesstukken: eerst nieuw en duur, later bekend en goedkoper, en dan komt er routine voor in de plaats.',
           ],
+          model: { id: 'pm.consult.scale.maister', after: 0 },
           ask: ['r3', 'r4'],
         },
         {
@@ -2858,6 +2864,7 @@ export default {
           simpler: [
             'Een kapper die een medewerker inhuurt, houdt een deel van wat die medewerker verdient voor de stoel, de klanten en de kwaliteit. Dat verschil is geen winst voor niets maar de prijs van verantwoordelijkheid dragen voor andermans werk.',
           ],
+          model: { id: 'pm.consult.scale.leverage', after: 0 },
           ask: ['r0'],
         },
         {

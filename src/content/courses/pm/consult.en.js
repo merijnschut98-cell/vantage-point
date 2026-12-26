@@ -219,6 +219,7 @@ export default {
             'A taxi meter charges per minute: if the taxi sits in traffic, you pay more. A ride price agreed in advance makes the traffic the driver’s problem. Day rate and fixed price differ in the same way: who carries the risk of overrun?',
             'Think of a salesperson who gets a share of what they sell. They earn more when the business earns more, but it is only fair if they can really influence that revenue. A value fee works like that: the reward follows the outcome.',
           ],
+          model: { id: 'pm.consult.pricing.forms', after: 1 },
           ask: ['r1', 'r4'],
         },
         {
@@ -773,6 +774,7 @@ export default {
             'Think of your car mechanic. You trust them when they know their trade, do what they promise and are honest about what is needed. But if you suspect they mainly want to sell extra parts, their skill suddenly stops counting.',
             'Think of a neighbour who keeps the key to your house. They know the house, gives the key back and listens to your worries. But if they keep talking about themselves and what they get out of it, those three things weigh far less.',
           ],
+          model: { id: 'pm.consult.trust.equation', after: 1 },
           ask: ['r0', 'r4'],
         },
         {
@@ -952,6 +954,7 @@ export default {
             'Think of a garden. A gardener can lay it out for you (expert), carry out your instructions (pair of hands) or design and plant it together with you (collaborating). The more you take part yourself, the better you know the garden.',
             'Someone who helped build a cabinet knows how it is made and can repair it later. A cabinet delivered ready-made you can only phone about. A solution the client builds with you stays with him.',
           ],
+          model: { id: 'pm.consult.roles.block', after: 1 },
           ask: ['r0', 'r2', 'r4'],
         },
         {
@@ -966,6 +969,7 @@ export default {
           simpler: [
             'A good family doctor starts with questions: since when, where, what helps? Only once they have the picture do they prescribe. Someone who hands out a prescription at once often misses the real cause. A process consultant does in a company what that doctor does in their consulting room.',
           ],
+          model: { id: 'pm.consult.roles.schein', after: 0 },
           ask: ['r1', 'r3'],
         },
         {
@@ -1328,6 +1332,7 @@ export default {
           simpler: [
             'To the cashier you say nothing personal, to a good colleague you do. That is the difference between a businesslike and a personal relationship. What someone tells you depends on whether they see you as a person or as a function.',
           ],
+          model: { id: 'pm.consult.humble.levels', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2752,6 +2757,7 @@ export default {
           simpler: [
             'A new gadget is expensive because almost nobody can make it. As soon as many shops sell it, the price falls. Consulting work goes the same way: first new and expensive, later known and cheaper, and then routine takes its place.',
           ],
+          model: { id: 'pm.consult.scale.maister', after: 0 },
           ask: ['r3', 'r4'],
         },
         {
@@ -2766,6 +2772,7 @@ export default {
           simpler: [
             'A hairdresser who hires an employee keeps part of what that employee earns for the chair, the customers and the quality. That difference is not profit for nothing but the price of being responsible for someone else’s work.',
           ],
+          model: { id: 'pm.consult.scale.leverage', after: 0 },
           ask: ['r0'],
         },
         {

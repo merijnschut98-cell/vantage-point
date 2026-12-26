@@ -169,7 +169,9 @@ export function iceberg(m, L) {
   out.push(path(`M2 133q18 -8 37 0${'t37 0'.repeat(7)}`, 'mc-wave'));
   const put = (t, y, w, on) => out.push(...text(150, y, L(t.label), { width: w, cls: `mc-b${on}` }), ...text(150, y + 25, L(t.note), { width: w, cls: `mc-s${on}`, font: 13 }));
   put(m.above, 66, 140, '');
-  m.below.forEach((t, i) => put(t, 188 + i * 74, 210, ' mc-on'));
+  // three layers below stand closer than two
+  const [first, pitch] = m.below.length > 2 ? [170, 56] : [188, 74];
+  m.below.forEach((t, i) => put(t, first + i * pitch, 210, ' mc-on'));
   out.push(...text(2, 14, L(m.over), { width: 110, anchor: 'start', cls: 'mc-m' }), ...text(2, 342, L(m.under), { width: 110, anchor: 'start', cls: 'mc-m' }));
   return [out, 354];
 }
