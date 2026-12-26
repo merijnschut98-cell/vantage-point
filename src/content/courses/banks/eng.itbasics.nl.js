@@ -20,9 +20,9 @@ export default {
       level: 1,
       source: { lesson: "eng.itbasics.ipaddress", quote: "Hoor je “ik kom er niet bij”, dan is de eerste vraag: zitten ze in hetzelfde subnet, en zo niet, mag het verkeer ertussen door?" },
       kind: "match",
-      q: "Een /24 achter een adres betekent dat apparaten met dezelfde eerste drie getallen in hetzelfde netwerk (subnet) zitten. Een pc kan een ander apparaat niet bereiken. Koppel elke situatie aan wat je als eerste controleert.",
-      pairs: [["De pc is 192.168.40.12/24 en het andere apparaat 192.168.40.230/24","De kabels en de switch waar ze allebei aan hangen"],["De pc is 192.168.40.12/24 en het andere apparaat 192.168.41.12/24","Of de router of firewall het verkeer ertussen doorlaat"],["De pc bereikt niets buiten zijn eigen subnet, en de pc ernaast wel","De standaardgateway die op deze pc is ingesteld"]],
-      why: "In hetzelfde subnet gaat het verkeer alleen langs de switch. Is het derde getal anders, dan moet het door een router of firewall, en die kan het tegenhouden. Lukt het de buurman wel, dan werkt de router. Dan klopt waarschijnlijk op deze pc de standaardgateway niet: het adres waar verkeer naar buiten heen gaat.",
+      q: "Een fabriek heeft een paar aparte netwerken, en een router verbindt ze met elkaar. Drie keer meldt iemand dat een pc iets niet kan bereiken. Wat controleer je in elke situatie als eerste?",
+      pairs: [["De pc bereikt een printer in zijn eigen netwerk niet","De kabels en de switch waar ze allebei aan hangen"],["Geen enkele pc bereikt een server in een ander netwerk","Of de router of firewall het verkeer doorlaat"],["Eén pc komt zijn netwerk niet uit, de pc ernaast wel","Het adres van de router dat op die pc is ingesteld"]],
+      why: "Binnen één netwerk gaat het verkeer alleen langs kabels en een switch. Naar een ander netwerk moet het langs de router of firewall, en die kan het tegenhouden. Lukt het de pc ernaast wel, dan werkt de router. Dan staat het routeradres (de standaardgateway) waarschijnlijk verkeerd op die ene pc.",
     },
     {
       id: "b3",

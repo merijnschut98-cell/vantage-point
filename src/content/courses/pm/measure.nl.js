@@ -28,6 +28,7 @@ export default {
           teach: ['Kijk tijdens de wandeling door de bril van verspilling, in Lean het woord muda: werk dat tijd of geld kost en niets toevoegt waarvoor de klant betaalt. Op een bottelarij rijdt een pallet met eindproduct naar het magazijn, terug naar de inpakhal en dan naar de laaddock. De klant krijgt niets van die ritjes. Dat is transport: dingen verplaatsen zonder dat het iets oplevert.', 'Er zijn acht verspillingen: transport, voorraad (te veel liggend), beweging (mensen die lopen of reiken), wachten, overproductie (meer of eerder maken dan nodig), overbewerking (iets twee keer of te uitgebreid doen), fouten en onbenut talent. De eerste zeven zijn de lijst van Ohno, de man die het productiesysteem van Toyota bedacht. De achtste, de ideeën en vaardigheden van mensen waar niemand om vraagt, kwam later in het Westen erbij.'],
           why: ['De klant is de maatstaf. Een stap telt als waarde als de klant hem zou missen als hij wegviel. Wat niemand wil betalen, kost tijd en geld zonder iets op te leveren.', 'Ohno keek naar materiaal en machines in een fabriek, dus zijn lijst gaat daarover. Dat mensen ideeën hebben die ongebruikt blijven, werd later als aparte verspilling toegevoegd.'],
           simpler: ['Denk aan een restaurantrekening. Je betaalt voor het eten dat je kreeg, niet voor het bord dat in de keuken viel of het gerecht dat twee keer werd klaargemaakt. Alles wat je niet had willen betalen, is verspilling.', 'Denk aan een keuken waar de afwasser een snellere manier weet om borden te stapelen, maar niemand het ooit vraagt. Een gevallen bord zie je meteen, een ongebruikt idee niet. Toch is die kennis betaald en doet ze niets.'],
+          model: { id: 'pm.measure.walk.eight', after: 1 },
           ask: ['r0', 'r3', 'c0'],
         },
         {
@@ -78,10 +79,10 @@ export default {
           why: 'Volg je één echt item, dan zie je waar het blijft liggen en waar het terugkomt. In het handboek staat hoe het hoort te gaan, en een gemiddelde laat niet zien bij welke stap het wacht. Een nieuw ontwerp komt later: eerst wil je weten wat er nu misgaat.',
         },
         {
-          q: 'Je loopt door een fabriek en let op verspilling. Ohno van Toyota noemde zeven soorten, zoals wachten en voorraad. Later kwam er een achtste bij. Welke?',
-          options: ['Ongelijkmatigheid: werk dat schommelt tussen piek en stilstand', 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt', 'Overbelasting: mensen of machines meer vragen dan ze kunnen volhouden', 'Overproductie: meer of eerder maken dan de volgende stap nodig heeft'],
-          answer: 'Onbenut talent: ideeën en vaardigheden van mensen waar niemand om vraagt',
-          why: 'Vraag je een operator nooit wat hij zou veranderen, dan blijft zijn beste idee in zijn hoofd. Dat is onbenut talent. Schommelend werk (mura) en overbelasting (muri) horen ook bij Lean, maar niet bij deze lijst. Overproductie stond er al op.',
+          q: 'Een monteur heeft geleerd om robots te programmeren. Zijn bedrijf weet dat niet en huurt voor elke aanpassing aan de robot een specialist in. Welke van de acht verspillingen is dit vooral?',
+          options: ['Overproductie: meer of eerder maken dan de volgende stap nodig heeft', 'Onbenut talent: niet gebruiken wat mensen weten en kunnen', 'Overbewerking: een product mooier of uitgebreider maken dan nodig is', 'Beweging: mensen lopen of reiken meer dan het werk nodig heeft'],
+          answer: 'Onbenut talent: niet gebruiken wat mensen weten en kunnen',
+          why: 'De monteur kan het zelf, maar niemand heeft het hem gevraagd. Zo betaalt het bedrijf twee keer voor dezelfde kennis. Er wordt niets te veel of te mooi gemaakt, en niemand loopt er meer door. Vraag mensen dus wat ze nog meer kunnen.',
         },
         {
           q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',
@@ -156,6 +157,7 @@ export default {
           teach: ['Een aansluitaanvraag gaat bij een netbeheerder langs de klantenservice, het planbureau, ontwerp en de monteurs. Teken dat als een swimlane-kaart (zwembaankaart): één baan per persoon of afdeling, een vak per stap en pijlen voor de overdrachten. Een overdracht is het moment waarop werk van de ene baan naar de volgende gaat. Teken op papier, met de mensen die het werk doen. Een kaart aan een bureau laat de procedure zien, niet het proces.', 'Onder elk vak zet je gegevens. Bewerkingstijd: de uren echt werk in de stap. Wachttijd: hoe lang het item ligt voor de volgende stap. Het aantal overdrachten, want elke overdracht is een kans om te wachten of iets kwijt te raken. En % compleet en juist (%C&A): het aandeel items dat bruikbaar bij de volgende stap aankomt, zonder herstel of retour. Komen 7 van de 10 aanvragen compleet aan, dan is dat 70%.'],
           why: ['Elke baan is een persoon of afdeling met eigen prioriteiten. Wat tussen twee banen gebeurt, hoort bij niemand, dus de wachttijd zit vaak op de pijlen tussen de banen.', 'Een stap kan snel zijn en toch veel kosten, als een deel van de items terugkomt. Bewerkingstijd telt alleen de uren in de stap, %C&A telt hoeveel werk later opnieuw moet.'],
           simpler: ['Denk aan een estafette. Elke loper rent zijn stuk snel, maar de tijd gaat zitten in het doorgeven van het stokje: wie wacht er op wie? Die momenten zie je pas op de plek van de wissel.', 'Denk aan een bakker die taarten maakt. Hij is er elk uur een kwijt, maar de vulling ontbrak bij een deel van de taarten en die gaan terug de oven in. De klok van de bakker laat dat extra werk niet zien.'],
+          model: { id: 'pm.measure.map.lanes', after: 1 },
           ask: ['r3', 'c0'],
         },
         {
@@ -523,10 +525,10 @@ export default {
       title: 'Wat een nulmeting is',
       pre: [
         {
-          q: 'Je projectopdracht zegt dat de tijd tot een aansluitofferte moet dalen naar een streefwaarde. Een collega wil in week 1 met de veranderingen beginnen en aan het eind “meten hoeveel beter het is geworden”. Wat is het probleem?',
-          options: ['Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken', 'De maat moet na de veranderingen gekozen worden, als je weet wat er het meest verbetert', 'Een nulmeting is nodig als de sponsor erom vraagt', 'De veranderingen moeten wachten tot Analyse de oorzaken heeft gevonden'],
-          answer: 'Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken',
-          why: 'Het resultaat is het verschil tussen voor en na, dus het voor moet eerst gemeten zijn, op dezelfde manier. De maat achteraf kiezen nodigt uit tot kiezen wat er het beste uitziet, en de oorzaken horen bij Analyse, niet bij het begin van de nulmeting.',
+          q: 'Een offerte maken duurt te lang. De oorzaken zijn bekend, en een collega begint maandag met de oplossingen. Pas aan het eind gaat hij meten hoe lang een offerte dan nog duurt. Wat gaat er mis?',
+          options: ['Hij weet straks niet hoeveel sneller het is geworden', 'Hij kiest te vroeg wat hij meet: er kan nog meer verbeteren', 'Hij mag nog niet meten: de sponsor vroeg er niet om', 'Hij moet halverwege meten, want dat is het eerlijkst'],
+          answer: 'Hij weet straks niet hoeveel sneller het is geworden',
+          why: 'Een verbetering is het verschil tussen voor en na, en hij heeft straks alleen het getal van na. Meet dus voordat je begint: de nulmeting. Halverwege is het werk al veranderd, dus dan lijkt de winst kleiner. Kies je achteraf wat je meet, dan pak je al snel het mooiste cijfer.',
         },
       ],
       parts: [
@@ -658,6 +660,7 @@ export default {
           teach: ['Je gaat de doorlooptijd van offertes verzamelen. Wie legt wat vast, waar halen ze het vandaan en hoe lang? Het antwoord is het dataverzamelplan: een tabel van één pagina, één rij per maat. De kolommen: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export. Leg naast de projectmaat ook uitsplitsingen vast, zoals aanvraagtype of regio.', 'Systeemdata is goedkoop en dekt veel items, maar legt vast wat mensen boekten, met de definities van dat systeem. Met de hand verzamelen kost dagen maar volgt jouw definitie. Gebruik systeemdata als de definitie overeenkomt met de jouwe en tien items die je controleerde ermee kloppen. Een mengvorm is gebruikelijk: het systeem voor de maat, met de hand voor de redenen erachter.'],
           why: ['Een uitsplitsing is een eigenschap van het item zelf, zoals zijn type. Wie die niet bij het item opschrijft, kan hem later niet meer terugvinden en moet opnieuw meten.', 'Een systeem is gebouwd voor werk, niet voor jouw vraag. Het bewaart wat voor het werk nodig was, dus je moet controleren of dat bij jouw definitie past.'],
           simpler: ['Denk aan een boodschappenbonnetje. Wie bij het afrekenen alleen het totaal noteert, kan later niet meer zien hoeveel de groenten kostten. Wat je niet per item opschrijft, krijg je niet terug.', 'Denk aan een bankafschrift. Het toont snel en volledig elke betaling, maar alleen wat er is betaald. Wil je de reden achter een betaling weten, dan moet je het de betaler zelf vragen.'],
+          model: { id: 'pm.measure.plan.table', after: 1 },
           ask: ['r1', 'c0'],
         },
         {
@@ -1022,6 +1025,7 @@ export default {
           teach: ['Een warmtepompaanvraag komt op maandag binnen en de klant krijgt de aansluitdatum vier weken later. In DMAIC telt Measure ook hoe werk stroomt, want de meeste projectdoelen zijn flowmaten: hoe lang, hoeveel, hoe vaak goed. Doorlooptijd is de verstreken tijd vanaf het moment dat een item binnenkomt tot het vertrekt. Hier: 20 werkdagen. Bewerkingstijd, of aanraaktijd, is de tijd dat iemand er echt aan werkt. Hier: 8 uur.', 'Op kantoor is de doorlooptijd vaak tien keer de bewerkingstijd of meer: 8 uur in 160 uur is een factor 20. Het verschil is wachttijd: werk duurt niet lang, het ligt stil. Daarom verkort een snellere medewerker de doorlooptijd zelden, terwijl het wegnemen van een wachttijd dat wel doet.'],
           why: ['Doorlooptijd telt alles wat verstrijkt, bewerkingstijd alleen het werk. Het verschil is dus de tijd dat niemand aan het item werkt, en dat is meestal wachten.', 'Sneller werken verkort alleen de uren dat iemand aan het item zit. Het wachten blijft even lang, en dat is het grootste deel van de tijd.'],
           simpler: ['Denk aan een bruiloftsjurk bij de kleermaker. Het naaien kost een paar uur, maar de jurk is pas na weken klaar, omdat hij tussen de afspraken in een rij ligt. Het wachten is het grootste stuk.', 'Denk aan een taxi die in de file staat. Een snellere chauffeur brengt je niet eerder thuis, want het probleem is niet zijn rijden maar het stilstaan.'],
+          model: { id: 'pm.measure.flowbasics.times', after: 1 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1159,6 +1163,7 @@ export default {
           teach: ['Een team heeft 120 openstaande aanvragen en rondt er 30 per week af. Hoe lang duurt een aanvraag gemiddeld? Dat zegt de wet van Little, naar John Little (1961): gemiddeld is doorlooptijd = onderhanden werk ÷ throughput. Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken. Het geldt voor elk stabiel proces: een werkplaats, een wachtrij, een kantoor, een Kanbanbord. Wil je de doorlooptijd verkorten bij dezelfde throughput, dan moet je het onderhanden werk verlagen.', 'De voorwaarden: het proces is stabiel, je gebruikt gemiddelden over dezelfde periode, en onderhanden werk en throughput tellen dezelfde items. Het is een verband tussen gemiddelden, geen belofte voor één aanvraag: de ene kan 2 weken duren en de andere 8. Ken je twee van de drie getallen, dan kun je het derde uitrekenen en als controle op je data gebruiken.'],
           why: ['Komt er evenveel binnen als eruit gaat, dan loopt de stapel leeg in het tempo van de doorvoer. Een stapel van 120 die met 30 per week afneemt, duurt vier weken: de wachttijd is stapel gedeeld door tempo.', 'De formule klopt alleen als er gemiddeld evenveel binnenkomt als vertrekt. Groeit of krimpt de stapel, dan zegt een gemiddelde niets meer over één aanvraag.'],
           simpler: ['Denk aan een bad met een kraan en een afvoer. Hoe meer water erin staat en hoe langzamer het wegloopt, hoe langer een druppel in het bad blijft.', 'Denk aan de gemiddelde wachttijd bij de huisarts van een kwartier. De een wacht vijf minuten, de ander drie kwartier. Het gemiddelde klopt, maar zegt niet hoe lang jij wacht.'],
+          model: { id: 'pm.measure.little.law', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1292,12 +1297,7 @@ export default {
           teach: ['Voeg tegenmaten toe. Er zijn drie soorten maten: de uitkomstmaat is wat de klant voelt, zoals het aandeel offertes dat binnen 10 werkdagen is verstuurd. Een procesmaat laat zien of de stappen lopen zoals gepland, bijvoorbeeld % compleet en juist bij de controle. Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien. Kies er een of twee en geef ze een nulmeting in hetzelfde plan.'],
           why: ['Een verbetering op de ene plek kan elders iets kosten: sneller een offerte maken kan betekenen dat je minder controleert. Een tegenmaat meet dat mogelijke verlies, zodat winst en verlies samen zichtbaar zijn.'],
           simpler: ['Denk aan een auto die zuiniger wordt gemaakt met lichtere onderdelen. Het verbruik is je doel, maar je let ook op de veiligheid, want die kan eronder lijden. De veiligheidsmeting is de tegenmaat.'],
-          pictures: [
-            {
-              id: 'pm.measure.metrics.set',
-              alt: 'Tabel met drie soorten maat en een voorbeeld van elk: uitkomst, proces en tegenmaat, voor het offerteproject.',
-            },
-          ],
+          model: { id: 'pm.measure.metrics.balancing', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -1312,6 +1312,7 @@ export default {
             ask: 'Wat rapporteer je als nulmeting, en welke tegenmaat voeg je toe?',
             reveal: 'Het gemiddelde verbergt de staart. Binnen de belofte: 15 van de 20 offertes zitten op 10 dagen of minder, dus 75%. Het 85e percentiel is de 17e waarde, 14 dagen. Rapporteer het aandeel binnen 10 dagen als hoofdmaat (75%), met het gemiddelde van 9 en het 85e percentiel van 14 ernaast.\n\nVoeg een tegenmaat toe: het aandeel offertes dat na verzending is herzien, en de overuren van de planners. Spreek beide af met de sponsor vóór de fasepoort, zodat een snellere offerte niet met meer herzieningen kan worden gekocht.',
           },
+          model: { id: 'pm.measure.metrics.percentile', after: 0 },
           ask: ['r1', 'c1'],
         },
         {

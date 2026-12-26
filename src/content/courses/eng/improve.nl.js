@@ -2067,15 +2067,15 @@ export default {
           why: "Iedereen maakt weleens een fout. Train of vervang je de operator, dan kan de volgende dezelfde fout maken. Zoek dus wat in het proces de fout mogelijk maakte, en waarom geen enkele controle hem vond. Daar kun je iets aan veranderen.",
         },
         {
-          q: "De klant eist na de klacht dat jullie blijven sorteren. Waarom is 100% sorteren geen blijvende corrigerende maatregel?",
+          q: "Een klant kreeg foute onderdelen. Sindsdien bekijken jullie elk onderdeel met de hand en halen jullie de foute eruit. De klant wil dat jullie dat blijven doen. Waarom is het probleem daarmee niet opgelost?",
           options: [
-            "Klanten in de automotive accepteren sorteren niet als maatregel",
-            "Het mist een deel van de fouten en laat de oorzaak bestaan",
-            "Het sorteren is te duur om lang vol te houden",
-            "Er is een eigen aparte 8D voor nodig die goedgekeurd moet worden",
+            "De klant moet de onderdelen dan zelf ook nog nakijken",
+            "Je mist er altijd een paar, en de oorzaak blijft bestaan",
+            "Het is pas opgelost als de klant weer tevreden is",
+            "Er moet eerst een rapport zijn dat de klant goedkeurt",
           ],
-          answer: "Het mist een deel van de fouten en laat de oorzaak bestaan",
-          why: "Sorteren houdt slechte delen tegen, maar het proces blijft ze maken. En mensen zien bij het sorteren nooit alles. Het is een goede eerste stap om de klant te beschermen, tot de oorzaak weg is.",
+          answer: "Je mist er altijd een paar, en de oorzaak blijft bestaan",
+          why: "Jullie halen foute onderdelen eruit, maar het proces blijft ze maken. En wie met het oog controleert, ziet nooit alles. Dus glipt er af en toe een door naar de klant, hoe tevreden hij nu ook is. Controleren is een goede eerste stap, tot de oorzaak weg is.",
         },
         {
           q: "Een klant heeft foute delen gekregen en jullie pakken dat aan in een 8D, een vaste reeks stappen. Zet deze stappen in de goede volgorde.",

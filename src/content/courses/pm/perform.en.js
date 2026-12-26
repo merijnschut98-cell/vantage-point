@@ -1046,10 +1046,10 @@ export default {
           why: 'Safety comes first, because no order is worth an accident. Then comes whether the product is good and whether it is on time, and after that the cost. So a crew sees at once what takes priority when there is too little time.',
         },
         {
-          q: 'On a team’s board, several days in recent weeks are red: the target was missed then. None of those days has an explanation or an action next to it. What does that tell you?',
-          options: ['The team had a bad week and will catch up again by itself', 'The target on the board is set too high for this team', 'The data on the board was probably entered wrongly', 'The board is filled in, but nobody does anything with it'],
-          answer: 'The board is filled in, but nobody does anything with it',
-          why: 'Red means that something went wrong. If nobody asks why and nobody does anything about it, the board is just paperwork. So next to red, write briefly what happened and who does what. Whether the target is too high, you know only after finding that out.',
+          q: 'On a team’s board eight days were red this month: the target was missed then. The box “cause and action” stayed empty. The team leader now wants to lower the target. What do you advise him first?',
+          options: ['Wait a month, because the team will make up for a bad one', 'Lower the target, because eight red days discourage people', 'Have the figures checked, because so much red cannot be right', 'Write down for each red day what went wrong and who acts on it'],
+          answer: 'Write down for each red day what went wrong and who acts on it',
+          why: 'Red means that something went wrong. If nobody asks what, it comes back tomorrow and the board is just paperwork. Whether the target really is too high, you know only once you know the causes. Lower it now, and the board turns green while nothing changes on the floor.',
         },
         {
           q: 'A board at the line shows for each hour how many parts were planned and how many were made. A computer could keep track of that too. Why do many factories still have an operator write it down himself?',

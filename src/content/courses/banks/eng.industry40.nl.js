@@ -201,21 +201,21 @@ export default {
         "quote": "Los het op bij de bron, niet in het rapport."
       },
       "kind": "all",
-      "q": "Elke pallet moet een partijnummer hebben. Op lijn 2 had eerst 99% er een, en drie weken later nog 91%. Wat past bij het echt oplossen van dit probleem? Kies alle juiste antwoorden.",
+      "q": "Op elke pallet hoort een partijnummer. Op lijn 2 daalde het deel met nummer in drie weken van 99% naar 91%. Je zoekt de oorzaak en wilt schade voorkomen zolang er nummers ontbreken. Wat doe je? Kies alle juiste antwoorden.",
       "options": [
         "De pallets zonder partijnummer uit het rapport weglaten",
-        "Uitzoeken wat er drie weken geleden op lijn 2 is veranderd, zoals een nieuwe scanner",
+        "Uitzoeken wat er drie weken geleden op lijn 2 veranderde",
         "De eis verlagen naar 90%, zodat de lijn er weer aan voldoet",
-        "Kijken of de nummers vooral ontbreken bij één dienst, product of scanner",
-        "De ontbrekende nummers wekelijks met de hand laten aanvullen",
-        "Mensen die met de nummers werken waarschuwen dat er meer ontbreken"
+        "Kijken of nummers vooral bij één dienst of product ontbreken",
+        "De ontbrekende nummers achteraf laten schatten en invullen",
+        "Mensen die de nummers gebruiken waarschuwen dat er meer ontbreken"
       ],
       "answers": [
-        "Uitzoeken wat er drie weken geleden op lijn 2 is veranderd, zoals een nieuwe scanner",
-        "Kijken of de nummers vooral ontbreken bij één dienst, product of scanner",
-        "Mensen die met de nummers werken waarschuwen dat er meer ontbreken"
+        "Uitzoeken wat er drie weken geleden op lijn 2 veranderde",
+        "Kijken of nummers vooral bij één dienst of product ontbreken",
+        "Mensen die de nummers gebruiken waarschuwen dat er meer ontbreken"
       ],
-      "why": "Door te kijken wanneer en waar het misgaat, vind je de oorzaak. Tot die weg is, moeten anderen weten dat ze niet op de nummers kunnen rekenen, bijvoorbeeld bij een terugroepactie. Weglaten, de eis verlagen en aanvullen maken alleen het cijfer mooier: morgen gaat er weer een pallet zonder nummer de deur uit."
+      "why": "Kijk wanneer en waar het misgaat, dan vind je de oorzaak. Tot die weg is, moeten anderen weten dat er nummers ontbreken. Anders missen ze pallets als een partij terug moet. Weglaten en de eis verlagen maken alleen het cijfer mooier. Een geschat nummer is erger: dat kan de verkeerde pallet aanwijzen."
     },
     // ---- dashboards: dashboards and visual management ----
     {

@@ -618,9 +618,9 @@ export default {
           "q": "Het productiesysteem (MES) berekent of een machine te langzaam draait. Het vergelijkt de echte tijd per stuk met een ideale tijd, die jij moet invullen. Waar haal je die tijd vandaan?",
           "options": [
             "Van het typeplaatje, of de beste snelheid die de machine ooit bewees",
-            "Uit de kostprijs, want die cyclustijd gebruikt de financiële afdeling al",
-            "Uit de gemiddelde cyclustijd van vorig jaar, want die is echt gemeten",
-            "Van de planner, want die heeft een cyclustijd met de lijnleider afgesproken"
+            "Uit de kostprijs, want met die tijd rekent de financiële afdeling al",
+            "Uit de gemiddelde snelheid van vorig jaar, want die is echt gemeten",
+            "Van de planner, want die heeft de tijd met de lijnleider afgesproken"
           ],
           "answer": "Van het typeplaatje, of de beste snelheid die de machine ooit bewees",
           "why": "Je wilt zien hoeveel snelheid je verliest vergeleken met wat de machine kan. In een gemiddelde of een afgesproken tijd zit het langzame draaien al verwerkt. Dan haalt de lijn netjes 100% en blijft het verlies onzichtbaar."

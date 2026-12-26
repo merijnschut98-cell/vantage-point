@@ -2586,7 +2586,7 @@ export default {
       recall: [
         {
           q: 'Een station bouwt model A, met weinig werk, en model B, met veel werk. De meeste producten zijn A. Waar ligt het gewogen gemiddelde van het werk?',
-          why: 'Het gewogen gemiddelde laat elk model meetellen naar zijn aandeel in de mix, dus het ligt tussen de twee en dichter bij het grootste aandeel.',
+          why: 'In een gewogen gemiddelde telt elk product mee. Er komen meer lichte A’s langs dan zware B’s, dus de A’s trekken het gemiddelde naar hun kant. Precies in het midden kom je pas uit als er van allebei evenveel zijn. En boven B kan niet: een gemiddelde ligt altijd tussen de laagste en de hoogste waarde.',
           options: [
             'Tussen de twee, dichter bij A want A is het grootste deel',
             'Bij B, want het zwaarste model beslist',

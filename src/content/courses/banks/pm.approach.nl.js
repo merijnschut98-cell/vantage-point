@@ -56,9 +56,9 @@ export default {
       level: 2,
       source: { lesson: 'pm.approach.takeover', quote: 'Vul aan wat ontbreekt, in de volgorde van de route: niet alles tegelijk en niet door opnieuw te beginnen.' },
       kind: 'order',
-      q: 'Dinsdag neem je een lopend verbeterproject over van een collega. Zet de stappen van je eerste dagen in de goede volgorde.',
-      items: ['Lees de documenten, zodat je weet wat de bedoeling was', 'Kijk wat er van die bedoeling terechtkomt: tel de open en de oude acties', 'Ga met dat beeld per fase na welk resultaat nog ontbreekt', 'Maak alsnog wat ontbreekt, fase voor fase'],
-      why: 'Eerst lezen, dan weet je wat de bedoeling was. Daarna tellen wat open en oud is, zodat je ziet waar het project echt staat. Dan pas kijk je per fase wat ontbreekt en vul je dat in volgorde aan, zonder opnieuw te beginnen.',
+      q: 'Dinsdag neem je een verbeterproject over dat al maanden loopt. In welke volgorde pak je je eerste dagen aan?',
+      items: ['Lees de opdracht: wat had het project moeten opleveren?', 'Tel hoeveel van dat werk af is en hoeveel te laat', 'Zoek met die telling per fase welk resultaat nog ontbreekt', 'Maak alsnog wat ontbreekt, te beginnen bij de eerste fase'],
+      why: 'Zonder de opdracht weet je niet welk werk je moet tellen. De telling laat zien waar het project echt staat, ook als iedereen zegt dat het goed loopt. Daarna zie je per fase wat er ontbreekt. Vul dat aan vanaf de eerste fase, want de latere fasen bouwen daarop voort.',
     },
     {
       id: 'b6',
@@ -364,7 +364,7 @@ export default {
         ['ITSM', 'Incidenten, wijzigingen en verzoeken in de IT'],
         ['PPM', 'Welke projecten er zijn, wat ze vragen en wie capaciteit heeft'],
       ],
-      why: 'Elk systeem heeft één taak: het ERP geld, uren en materiaal, het PLM productgegevens, het ITSM IT-meldingen en het PPM de projectportfolio met de beschikbare capaciteit.',
+      why: 'Denk aan wie er elke dag mee werkt. De financiële afdeling zoekt kosten en uren in het ERP, een ontwerper zijn tekeningen in het PLM. De IT-helpdesk werkt storingen af in het ITSM. Wie over alle projecten gaat, kijkt in het PPM. Zo weet je ook bij wie je een gegeven kunt opvragen.',
     },
     {
       id: 'b32',

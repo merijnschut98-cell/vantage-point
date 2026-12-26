@@ -2586,7 +2586,7 @@ export default {
       recall: [
         {
           q: 'A station builds model A, with little work, and model B, with a lot. Most products are A. Where does the weighted average of the work lie?',
-          why: 'The weighted average counts each model by its share of the mix, so it lies between the two, closer to the larger share.',
+          why: 'In a weighted average every product counts. More light A’s come past than heavy B’s, so the A’s pull the average to their side. You end up exactly in the middle only if there are as many of each. And above B is impossible: an average always lies between the lowest and the highest value.',
           options: [
             'Between the two, closer to A because A is the larger share',
             'At B, because the heaviest model decides',

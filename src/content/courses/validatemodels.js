@@ -12,7 +12,7 @@ const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).lengt
 // Every { nl, en } pair in a piece of data.
 const pairs = (o) => (!o || typeof o !== 'object' ? [] : 'nl' in o || 'en' in o ? [o] : Object.values(o).flatMap(pairs));
 // The lists a shape draws at fixed places: any other length leaves a hole or draws one part over another.
-const EXACT = { loop: ['steps', 4], quad: ['cells', 4], fishbone: ['bones', 6], columns: ['columns', 5], blocks: ['points', 3], stopbars: ['bars', 4] };
+const EXACT = { loop: ['steps', 4], quad: ['cells', 4], fishbone: ['bones', 6], columns: ['columns', 5], blocks: ['points', 3], stopbars: ['bars', 4], tiles: ['tiles', 8], fork: ['pair', 2], scatter: ['panels', 2] };
 const nodesOf = (nodes) => nodes.flatMap((n) => [n, ...nodesOf(n.kids || [])]);
 
 // Where a text lands, on the same estimated width as the wrapping in modelshapes.js. The browser check (e2e/look.mjs)

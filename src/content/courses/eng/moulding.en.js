@@ -2057,10 +2057,10 @@ export default {
       said: 'What engineers say: “It’s short-shotting at the end of fill. Before you crank up pressure, check the vents.” (Short-shotting: making short shots; end of fill: the last spot the plastic reaches.)',
       recall: [
         {
-          q: 'A part with a large area runs on a press with too little clamp force. What is the result?',
-          options: ['Sink marks, because the holding time lasts too long', 'Short shots, because the melt cools too much on the way', 'Burn marks, because too much air is trapped in the melt', 'Flash, because the melt pushes the halves apart'],
-          answer: 'Flash, because the melt pushes the halves apart',
-          why: 'The melt pressure times the area pushes the halves apart. If the clamp force is lower, plastic is pressed into the gap.',
+          q: 'In injection moulding a machine presses molten plastic into a mould made of two halves. The clamp force holds those halves together. For this large part that force is too small. What do you see on the part?',
+          options: ['Small dents above the thick sections', 'A piece of plastic missing at the far end', 'Brown, burnt spots along the edge', 'A thin rim of plastic along the seam'],
+          answer: 'A thin rim of plastic along the seam',
+          why: 'The plastic pushes hard against both halves. If the clamp force is too small, they open a crack and plastic runs into it. That rim is called flash. If a piece is missing instead, the mould did not fill, for example because of too little pressure.',
         },
         {
           q: 'A plastic part has burn marks, always at the spot that fills last in the mould. What is the most likely cause?',

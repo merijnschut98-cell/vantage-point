@@ -1992,7 +1992,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* The model card of a lesson (src/ui/modelcard.js): the drawing on the front, what it means on the back. Every colour is a
    token, so light and dark both work. */
 .model-card { cursor: pointer; }
-.fc.mc { flex: 1 0 auto; perspective: 2400px; }
+/* No perspective of its own: the whole card turns (.card-turn-in), and with one Chrome left the back painted askew after the turn. */
+.fc.mc { flex: 1 0 auto; perspective: none; }
 .mc-face { flex: 1 0 auto; gap: 12px; }
 .mc-title:focus { outline: none; }
 .mc-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
@@ -2012,7 +2013,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-work-title { margin: 0 0 4px; font: 600 var(--text-sm)/1.4 var(--font-read); letter-spacing: normal; }
 .mc-by { margin: 0; font-size: var(--text-sm); color: var(--muted); }
 /* the once-only hint between the arrows, in the place of the deck's own .swipe-tip */
-.reel-card > .reel-row .mc-tip { flex: 1; align-self: center; margin: 0; padding: 0 4px; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
+.reel-card > .reel-row .mc-tip { flex: 1; min-width: 0; align-self: center; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
 .reel-card > .reel-row .mc-tip[hidden] { display: none; }
 /* the drawings (src/ui/modelshapes.js) */
 .mc-t { font: 400 14px var(--font-read); fill: var(--ink); }
@@ -2043,6 +2044,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-rule { stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
 .mc-lost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .mc-ext { fill: var(--card); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.mc-ext-solid { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.mc-lane { fill: none; stroke: var(--hairline); stroke-width: 1; }
+.mc-run { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.mc-run-dot { fill: var(--ink); }
 .mc-stop { stroke: var(--ink); stroke-width: 2; }
 .mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
 .mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
