@@ -1709,6 +1709,7 @@ export default {
           simpler: [
             'Denk aan de winkel die in de avond en op zondag dicht is. Ook als de kassa tijdens openingstijd vol draait, blijft de rest van de week onbenut. Dat zie je pas als je naar de hele week kijkt.',
           ],
+          model: { id: 'eng.flow.teep.teep', after: 0 },
           ask: ['r0', 'c0'],
         },
         {

@@ -1709,6 +1709,7 @@ export default {
           simpler: [
             'Think of the shop that is closed in the evening and on Sundays. Even when the till is busy during opening hours, the rest of the week stays unused. You only see that when you look at the whole week.',
           ],
+          model: { id: 'eng.flow.teep.teep', after: 0 },
           ask: ['r0', 'c0'],
         },
         {

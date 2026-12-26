@@ -55,4 +55,27 @@ export default {
     ],
     work: L('Matrijswissel van 90 minuten. Klaarzetten scheelt er 25, voorverwarmen 20, snelkoppelingen 10. Er blijven 35 over, waarvan 30 aan proefschoten. SMED mikt op onder de 10: je volgende vraag.', 'Mould change of 90 minutes. Setting out saves 25, preheating 20, quick couplings 10. That leaves 35, of which 30 are trial shots. SMED aims for under 10: your next question.'),
   },
+
+  // TEEP = OEE × utilisation (planned time ÷ all time): https://www.oee.com/teep/ (26 December 2026). Other numbers than the lesson's: 120 of 168 hours, OEE 70%.
+  'eng.flow.teep.teep': {
+    shape: 'shrink',
+    name: L('TEEP: de hele kalender', 'TEEP: the whole calendar'),
+    by: L('Naar de formule van oee.com, die bij de OEE van Nakajima aansluit', 'After the formula on oee.com, which builds on Nakajima’s OEE'),
+    source: 'https://www.oee.com/teep/',
+    alt: L('Drie balken, steeds korter: alle tijd 168 uur, geplande tijd 120 uur en 84 uur goede productie na de OEE.', 'Three bars, each shorter: all time 168 hours, planned time 120 hours and 84 hours of good output after OEE.'),
+    draw: {
+      unit: L('uur', 'h'),
+      bars: [
+        { value: 168, label: L('alle tijd', 'all time') },
+        { value: 120, label: L('geplande tijd', 'planned time'), step: L('kalenderbezetting', 'calendar utilisation') },
+        { value: 84, label: L('goede productie', 'good output'), step: L('OEE', 'OEE') },
+      ],
+    },
+    parts: [
+      [L('Kalenderbezetting', 'Calendar utilisation'), L('Geplande tijd ÷ alle tijd: 120 ÷ 168 = 71%.', 'Planned time ÷ all time: 120 ÷ 168 = 71%.')],
+      [L('Goede productie', 'Good output'), L('Wat OEE overlaat: 70% van 120 is 84 uur.', 'What OEE leaves: 70% of 120 is 84 hours.')],
+      [L('TEEP', 'TEEP'), L('OEE × kalenderbezetting: 84 van 168 uur, dus 50%.', 'OEE × calendar utilisation: 84 of 168 hours, so 50%.')],
+    ],
+    work: L('Een lasrobot draait één ploeg: 40 van 168 uur, bij 75% OEE. TEEP is dan 18%. Vraag vóór je een tweede koopt of er een ploeg bij kan.', 'A welding robot runs one shift: 40 of 168 hours, at 75% OEE. TEEP is then 18%. Before buying a second, ask if a shift can be added.'),
+  },
 };
