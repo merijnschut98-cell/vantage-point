@@ -3553,14 +3553,14 @@ export default {
           q: 'In het rollenoverzicht (RACI) van je project staat bij “nieuwe weekplanning”: Kim is Responsible, Bas is Accountable, Jan is Consulted en Els is Informed. Wat mag je dan verwachten? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Kim beslist welke van de twee versies het wordt',
-            'Bas zegt wanneer de weekplanning af is',
+            'Kim beslist of de weekplanning goed genoeg is',
+            'Bas keurt de weekplanning goed als ze af is',
             'Jan geeft advies voordat het besluit valt',
             'Bas maakt de weekplanning, want hij is eindverantwoordelijk',
             'Els hoort wat er is besloten',
           ],
           answers: [
-            'Bas zegt wanneer de weekplanning af is',
+            'Bas keurt de weekplanning goed als ze af is',
             'Jan geeft advies voordat het besluit valt',
             'Els hoort wat er is besloten',
           ],

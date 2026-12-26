@@ -505,7 +505,7 @@ export default {
       "title": "Credible without the content",
       "pre": [
         {
-          "q": "Two project leads do not know their experts’ field. The experts come to Sara with problems on their own accord, not to her colleague. What does Sara probably do differently?",
+          "q": "Two project leads do not know their experts’ field. The experts come to Sara with problems of their own accord, not to her colleague. What does Sara probably do differently?",
           "options": [
             "She reads up in the evening and uses the experts’ jargon",
             "She keeps bad news from the sponsor, so that things stay calm",

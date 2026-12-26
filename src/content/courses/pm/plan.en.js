@@ -3553,14 +3553,14 @@ export default {
           q: 'In your project’s role overview (RACI) it says for “new weekly plan”: Kim is Responsible, Bas is Accountable, Jan is Consulted and Els is Informed. What can you expect then? Select all that apply.',
           kind: 'all',
           options: [
-            'Kim decides which of the two versions it will be',
-            'Bas says when the weekly plan is finished',
+            'Kim decides whether the weekly plan is good enough',
+            'Bas approves the weekly plan when it is finished',
             'Jan gives advice before the decision falls',
             'Bas makes the weekly plan, because he is accountable',
             'Els hears what has been decided',
           ],
           answers: [
-            'Bas says when the weekly plan is finished',
+            'Bas approves the weekly plan when it is finished',
             'Jan gives advice before the decision falls',
             'Els hears what has been decided',
           ],

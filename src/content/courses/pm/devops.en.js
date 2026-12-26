@@ -2300,7 +2300,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'An app contains thirty switches that turn functions on or off (feature flags). Nobody knows any more which ones are still needed. Which agreements keep it from getting this far again? Select all that apply.',
+          q: 'An app contains thirty switches that turn functions on or off (feature flags). Nobody knows any more which ones are still needed, and sometimes something breaks when someone flips one. Which agreements help? Select all that apply.',
           options: [
             'We don’t test what sits behind a switch that is off',
             'A temporary switch gets an end date when it is made',

@@ -1066,15 +1066,15 @@ export default {
           why: 'Wie iets kan tegenhouden, staat vaak niet hoog in het organogram. Het kan een planner zijn, of iemand naar wie de hele ploeg luistert. Je klant weet meestal meteen een naam. De andere vragen leveren namen op die je al hebt, of mensen die al vóór zijn.',
         },
         {
-          q: 'Een fabriek gaat haar orders anders plannen. Jij schrijft op wie er bij het project betrokken is. Welke rol past bij wie?',
+          q: 'Een fabriek gaat haar orders anders plannen. In je project heeft ieder een eigen rol. Welke vraag stel je aan wie?',
           kind: 'match',
           pairs: [
-            ['Sponsor', 'De directeur, die het betaalt en mag beslissen'],
-            ['Proceseigenaar', 'Het hoofd planning, die de planning straks elke dag runt'],
-            ['Gebruikers', 'De planners, die met een nieuw scherm gaan werken'],
-            ['Blokkeerders', 'De verkoopchef, die voorrang kwijtraakt en het kan tegenhouden'],
+            ['Sponsor', '“Mag het doorgaan als het meer geld kost?”'],
+            ['Proceseigenaar', '“Zorg jij dat het blijft werken als ik weg ben?”'],
+            ['Gebruikers', '“Waar loop je nu bij het plannen tegenaan?”'],
+            ['Blokkeerders', '“Wat raak je kwijt als dit doorgaat?”'],
           ],
-          why: 'De rol zegt wat je van iemand nodig hebt: een besluit van de sponsor, eigenaarschap van de proceseigenaar en ervaring van de gebruikers. Met een mogelijke blokkeerder praat je vroeg, want die kan je project stilleggen. Eén persoon kan twee rollen hebben.',
+          why: 'De sponsor betaalt en beslist. De proceseigenaar runt de planning straks elke dag. Gebruikers doen het werk en weten waar het hapert. Een blokkeerder verliest iets en kan je project stilleggen, dus met hem praat je vroeg. Eén persoon kan twee rollen hebben.',
         },
         {
           q: 'Je project verandert hoe een fabriek zijn werk plant. Je maakt een overzicht van de mensen met invloed op het project. Wie zet je er ook op, al staat hij niet hoog in het organogram? Kies alle juiste antwoorden.',

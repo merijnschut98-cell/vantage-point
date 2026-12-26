@@ -2030,13 +2030,13 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Een planner vertelt wat hij van een nieuw programma wil. Je schrijft zijn wens op als user story, een korte zin met een vaste opbouw. Zet de drie stukken in de goede volgorde.',
+          q: 'Een planner vertelt wat hij van een nieuw programma wil. Je schrijft het op als user story: “Als …, wil ik …, zodat …”. In welke volgorde vul je deze drie stukken in?',
           items: [
-            'Als planner',
-            'wil ik zien welke machine vrij is,',
-            'zodat ik een spoedorder snel kan inplannen',
+            'De planner',
+            'Zien welke machine vrij is',
+            'Een spoedorder snel inplannen',
           ],
-          why: 'Je begint met wie het nodig heeft, want een operator wil iets anders dan een planner. Dan volgt de wens. Het waarom sluit af. Daarmee kan het team nagaan of er een eenvoudiger manier is om hetzelfde te bereiken.',
+          why: 'De planner heeft het nodig. Hij wil iets van het programma: zien welke machine vrij is. Een spoedorder snel inplannen is waarom hij dat wil. Draai je wens en reden om, dan bouwt het team misschien een knop voor spoedorders, terwijl een lijst met vrije machines genoeg was.',
         },
       ],
       situation: {

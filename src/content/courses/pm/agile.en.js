@@ -2029,13 +2029,13 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'A planner tells you what he wants from a new program. You write his wish down as a user story, a short sentence with a fixed structure. Put the three pieces in the right order.',
+          q: 'A planner tells you what he wants from a new program. You write it down as a user story: “As …, I want …, so that …”. In what order do you fill in these three pieces?',
           items: [
-            'As a planner',
-            'I want to see which machine is free,',
-            'so that I can fit in a rush order quickly',
+            'The planner',
+            'Seeing which machine is free',
+            'Fitting in a rush order quickly',
           ],
-          why: 'You begin with who needs it, because an operator wants something different from a planner. Then comes the wish. The reason closes the sentence. With it the team can check whether there is a simpler way to achieve the same.',
+          why: 'The planner needs it. He wants something from the program: to see which machine is free. Fitting in a rush order quickly is why he wants that. If you swap the wish and the reason, the team may build a button for rush orders, while a list of free machines was enough.',
         },
       ],
       situation: {
@@ -2904,7 +2904,7 @@ export default {
             'Make two bins, so there is one in reserve',
             'Keep the card and make what the weekly plan says',
             'Make one bin to replace the empty one',
-            'Ask sales for a forecast and make that many parts',
+            'Ask the sales department what it expects next month',
           ],
           answer: 'Make one bin to replace the empty one',
           why: 'The card says: this bin has been used, refill it. If you make more or follow a forecast, you end up with stock nobody needs. Software teams borrowed the idea: only start something new when there is room.',

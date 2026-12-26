@@ -647,13 +647,13 @@ export default {
         {
           q: 'Tomorrow you ask five managers together for a decision. You suspect that one of them has doubts, but he says nothing about it. Today you call him first. What do you gain most from that?',
           options: [
-            'You know who had better not get the floor tomorrow',
+            'He hears that the others are in favour and goes along',
             'You can ask the sponsor to win him over tonight',
             'He hears your arguments twice, and that convinces',
             'He can name his doubts without colleagues listening in',
           ],
           answer: 'He can name his doubts without colleagues listening in',
-          why: 'If he says in the group that he is against it, it is hard for him to go back on that. In private he names his doubts more easily, and you can still adjust your plan. So you call to listen. Repeating your arguments or sidelining him only brings silent resistance.',
+          why: 'If he says in the group that he is against it, it is hard for him to go back on that. In private he names his doubts more easily, and you can still adjust your plan. So you call to listen. Repeating your arguments or putting him under pressure often brings silent resistance.',
         },
         {
           q: 'You’re the youngest in the room. What builds credibility fastest?',
@@ -3758,7 +3758,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A colleague is making a training on teamwork. He uses Patrick Lencioni (a pyramid of team problems) and Amy Edmondson (daring to speak in a team). You check whether his texts are right. Which do you leave in? Select all that apply.',
+          q: 'A colleague is making a teamwork training. He names Patrick Lencioni (a pyramid of team problems), Amy Edmondson (daring to speak up) and Google’s study of its own teams. Which sentences in his training are right? Select all that apply.',
           options: [
             '“Other scientists have checked Google’s study of its own teams”',
             '“Lencioni wrote a story, with little hard research behind it”',

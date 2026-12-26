@@ -2300,7 +2300,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'In een app zitten dertig schakelaars waarmee je functies aan- of uitzet (feature flags). Niemand weet meer welke nog nodig zijn. Welke afspraken voorkomen dat het weer zo ver komt? Kies alle juiste antwoorden.',
+          q: 'In een app zitten dertig schakelaars waarmee je functies aan- of uitzet (feature flags). Niemand weet meer welke nog nodig zijn, en soms gaat er iets stuk als iemand er een omzet. Welke afspraken helpen? Kies alle juiste antwoorden.',
           options: [
             'Wat achter een schakelaar zit die uit staat, testen we niet',
             'Een tijdelijke schakelaar krijgt bij het maken al een einddatum',

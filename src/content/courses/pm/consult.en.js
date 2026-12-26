@@ -1931,9 +1931,9 @@ export default {
           why: 'If you take the tickets, you may not want to disappoint the supplier, even if you don’t notice it yourself. And if the client hears about it, he no longer trusts your advice. If you explain why you decline, the supplier understands that it is not about him.',
         },
         {
-          q: 'The director asks you in private which team leader could go. You are inclined simply to answer. First you put the question to a fellow adviser, without names. What do you gain from that above all?',
-          options: ['Your peer knows which rule applies in such cases', 'With two advisers you stand stronger against the director', 'Your peer can give the director a more neutral answer', 'Your peer asks about what you have talked yourself into'],
-          answer: 'Your peer asks about what you have talked yourself into',
+          q: 'The director asks you in private which team leader could go. You feel like simply answering. Still, you first put the question to a fellow adviser, without names. What helps you most about that?',
+          options: ['Your colleague knows which rule applies in such cases', 'With two advisers you stand stronger against the director', 'Your colleague can give the director a more neutral answer', 'Your colleague asks about something you overlooked'],
+          answer: 'Your colleague asks about something you overlooked',
           why: 'In your head, your own story soon sounds good. A peer asks about what you skipped, such as what the team leaders told you in confidence. Often there is no rule that says exactly what to do. So the answer to the director stays yours.',
         },
         {
@@ -2288,7 +2288,7 @@ export default {
         {
           q: 'As an adviser you are looking for a new assignment. You can call an old, satisfied client or a company you do not know. What speaks for the old client? Select all that apply.',
           kind: 'all',
-          options: ['A few talks can be enough to settle an assignment', 'He will not put your proposal next to someone else’s', 'He has seen how you work', 'A second assignment is usually bigger than the first', 'With an unknown company you are often busy for months'],
+          options: ['A few talks can be enough to settle an assignment', 'He can no longer compare your proposal with others', 'He has seen how you work', 'A second assignment is usually bigger than the first', 'With an unknown company you are often busy for months'],
           answers: ['A few talks can be enough to settle an assignment', 'He has seen how you work', 'With an unknown company you are often busy for months'],
           why: 'An unknown company first has to learn who you are, and that takes talks and proposals. An old client already knows. He can still compare you with others, and a second assignment is not automatically bigger.',
         },

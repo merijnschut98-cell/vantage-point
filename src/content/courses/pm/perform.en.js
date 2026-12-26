@@ -429,7 +429,7 @@ export default {
           q: 'A team finishes 78% of its jobs on time. The team leader wants it to go better and is looking for a target. Which target usually works best, according to research?',
           options: ['“Do your best”, because a number puts people under pressure', '79%, because they will surely make it and that builds trust', '85%: hard but feasible, and the team stands behind it', '99%, because the higher the target, the harder people work'],
           answer: '85%: hard but feasible, and the team stands behind it',
-          why: 'With “do your best” nobody knows when it is good enough, and you reach 79% without changing anything. At 99% people give up, because it won’t work anyway. A clear and difficult target that the team supports makes people look for what can be better.',
+          why: 'With “do your best” nobody knows when it is good enough, and you reach 79% without changing anything. At 99% people often give up, because it feels out of reach. A clear and difficult target that the team supports makes people look for what can be better.',
         },
       ],
       teach: [

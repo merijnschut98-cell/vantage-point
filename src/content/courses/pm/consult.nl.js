@@ -1965,14 +1965,14 @@ export default {
           why: 'Neem je de kaartjes aan, dan wil je de leverancier misschien niet teleurstellen, ook als je dat zelf niet merkt. En hoort de klant ervan, dan vertrouwt hij je advies niet meer. Leg je uit waarom je weigert, dan snapt de leverancier dat het niet om hem gaat.',
         },
         {
-          q: 'De directeur vraagt je onder vier ogen welke teamleider weg kan. Je neigt ernaar gewoon antwoord te geven. Eerst leg je de vraag zonder namen voor aan een collega-adviseur. Wat levert dat je vooral op?',
+          q: 'De directeur vraagt je onder vier ogen welke teamleider weg kan. Je wilt gewoon antwoorden. Toch leg je de vraag eerst, zonder namen, voor aan een collega-adviseur. Wat heb je daar het meest aan?',
           options: [
             'Je collega weet welke regel er voor zulke gevallen geldt',
             'Met twee adviseurs sta je sterker tegenover de directeur',
             'Je collega kan de directeur neutraler antwoord geven',
-            'Je collega vraagt naar wat jij hebt goedgepraat',
+            'Je collega vraagt naar iets waar jij overheen keek',
           ],
-          answer: 'Je collega vraagt naar wat jij hebt goedgepraat',
+          answer: 'Je collega vraagt naar iets waar jij overheen keek',
           why: 'In je hoofd klinkt je eigen verhaal al snel goed. Een vakgenoot vraagt naar wat je oversloeg, zoals wat de teamleiders je in vertrouwen vertelden. Een regel die precies zegt wat je moet doen, is er vaak niet. Het antwoord aan de directeur blijft dus van jou.',
         },
         {
@@ -2359,7 +2359,7 @@ export default {
           kind: 'all',
           options: [
             'Met een paar gesprekken kan een opdracht al rond zijn',
-            'Hij legt je offerte niet naast die van een ander',
+            'Hij kan je offerte niet meer met andere vergelijken',
             'Hij heeft gezien hoe je werkt',
             'Een tweede opdracht is meestal groter dan de eerste',
             'Bij een onbekend bedrijf ben je vaak maanden bezig',

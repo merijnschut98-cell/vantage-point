@@ -647,13 +647,13 @@ export default {
         {
           q: 'Morgen vraag je vijf managers samen om een besluit. Je vermoedt dat één van hen twijfelt, maar hij zegt er niets over. Vandaag bel je hem eerst apart op. Wat win je daar het meest mee?',
           options: [
-            'Je weet wie je morgen beter niet het woord geeft',
+            'Hij hoort dat de anderen al voor zijn en stemt dan mee',
             'Je kunt de sponsor vragen om hem vanavond om te praten',
             'Hij hoort je argumenten twee keer, en dat overtuigt',
             'Hij kan zijn twijfel noemen zonder dat collega’s meeluisteren',
           ],
           answer: 'Hij kan zijn twijfel noemen zonder dat collega’s meeluisteren',
-          why: 'Zegt hij in de groep dat hij tegen is, dan komt hij daar moeilijk van terug. Onder vier ogen noemt hij zijn twijfel makkelijker, en kun jij je plan nog aanpassen. Je belt dus om te luisteren. Je argumenten herhalen of hem buitenspel zetten levert alleen stil verzet op.',
+          why: 'Zegt hij in de groep dat hij tegen is, dan komt hij daar moeilijk van terug. Onder vier ogen noemt hij zijn twijfel makkelijker, en kun jij je plan nog aanpassen. Je belt dus om te luisteren. Je argumenten herhalen of hem onder druk zetten levert vaak stil verzet op.',
         },
         {
           q: 'Je bent de jongste in de kamer. Wat bouwt het snelst geloofwaardigheid op?',
@@ -3757,7 +3757,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een collega maakt een training over samenwerken. Hij gebruikt Patrick Lencioni (een piramide van teamproblemen) en Amy Edmondson (durven spreken in een team). Jij kijkt na of zijn teksten kloppen. Welke laat je staan? Kies alle juiste antwoorden.',
+          q: 'Een collega maakt een training over samenwerken. Hij noemt Patrick Lencioni (een piramide van teamproblemen), Amy Edmondson (durven spreken in een team) en Googles onderzoek naar zijn eigen teams. Welke zinnen in zijn training kloppen? Kies alle juiste antwoorden.',
           options: [
             '“Andere wetenschappers hebben Googles onderzoek naar zijn teams getoetst”',
             '“Lencioni schreef een verhaal, met weinig hard onderzoek erachter”',
