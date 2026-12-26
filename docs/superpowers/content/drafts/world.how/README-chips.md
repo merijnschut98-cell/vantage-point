@@ -76,7 +76,7 @@ Basis: server, IP-adres, DNS. Werkkennis: satellietnavigatie, Galileo, zendmast.
 
 `world.how.web.route` (steps), `world.how.chips.chain` (steps), `world.how.ai.nextword` (stack), `world.how.ai.questions` (stack), all `own: true`.
 
-`world.how.gps.distances` (`distances`, `src/ui/modelworld.js`), built 2026-12-26, `own: true`. Three circles that meet at the phone; circles 1 and 2 also cross at an open ring. Checked against the ESA page (three for longitude, latitude and height, a fourth for the clock offset). The back says that it is a flat drawing and that the circles are spheres.
+`world.how.gps.distances` (`distances`, `src/ui/modelworld.js`), built 2026-12-26, `own: true`. Three circles that meet at the phone; circles 1 and 2 also cross at an open ring. Checked against the ESA page (three for longitude, latitude and height, a fourth for the clock offset). The back says that the satellites are high above you and that the circles are really spheres.
 
 Question changed in `gps`: r1 (was: why two satellites are too few; the card answers that) is now what happens when a block of flats takes away two of eight. The ESA page says that four is the minimum and that more is more exact.
 
