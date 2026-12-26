@@ -817,15 +817,15 @@ export default {
           "why": "The client hears that you are afraid of losing the job, and then calmly asks for more. With the other three you show what it costs him if you are not there. That makes you stronger, even if you badly need the job."
         },
         {
-          "q": "Three small suppliers are being pressed by the same large client, each on their own. What strengthens their position most?",
+          "q": "Three small firms each supply a different part of one machine. The large client puts them under pressure separately: “For your part I can easily find someone else.” The talks are next week. What strengthens their position most now?",
           "options": [
-            "Making separate deals one by one, so the client can’t compare them",
-            "Signing a multi-year contract that ties the three to the client",
-            "Forming a coalition and negotiating together as one group",
-            "Bringing their own managers to the meeting with the client"
+            "Each asking for a longer contract in return for a discount",
+            "Each showing how their own price is built up",
+            "Making one proposal together for the whole machine",
+            "Each looking for a second client, as an alternative"
           ],
-          "answer": "Forming a coalition and negotiating together as one group",
-          "why": "The client can do without one small supplier, but not without three at once. If each makes its own deal, the client plays them off against each other with “the other one is cheaper”. Do check beforehand whether negotiating together is allowed in your case."
+          "answer": "Making one proposal together for the whole machine",
+          "why": "One part can be replaced, a whole machine not so easily. A second client makes you stronger too, and is the best route when you have months; now you have a week. Have it checked beforehand whether negotiating together is allowed in your case. Such a group is called a coalition."
         },
         {
           "q": "You are talking to a buyer about a job. For the same days another client made a firm offer and can wait two weeks for your answer. The buyer asks about other work. What is best to do?",
@@ -1619,15 +1619,16 @@ export default {
       "title": "Hard tactics, and tools from hostage talks",
       "pre": [
         {
-          "q": "The other side says: “This is our final offer. Take it or leave it by five o’clock.” What is usually best?",
+          lintOk: 'De opties zijn gesproken antwoorden op het laatste bod; een vakwoord erin klinkt niet als een mens',
+          "q": "You almost agree on an assignment you would like to have. Yesterday there was no hurry. Now the other side suddenly says: “This is our final offer, valid until five o’clock.” What do you answer?",
           "options": [
-            "Accept, because a firm deadline shows they are serious about it",
-            "Make one big concession so that they don’t walk away from you",
-            "Name the tactic calmly and test whether the deadline is real",
-            "Walk out yourself to show that you can’t be pressured like that"
+            "“Then I will sign today, if you can start on it soon.”",
+            "“I can make that, if we round the price up a little.”",
+            "“What happens at five o’clock if I have not signed yet?”",
+            "“Then it ends here for me. Call me if that changes.”"
           ],
-          "answer": "Name the tactic calmly and test whether the deadline is real",
-          "why": "Say, for example: “That is a hard deadline. What happens at five?” If it is real, the other side can explain it. If it is made up, there is often suddenly more time."
+          "answer": "“What happens at five o’clock if I have not signed yet?”",
+          "why": "You do not know yet whether the deadline is real, and this question tells you. If it is, the other side can explain it; if not, there is often suddenly more time. Walking away only fits when the offer is below your limit. Now you would lose an assignment you want."
         }
       ],
       "parts": [
@@ -1710,15 +1711,15 @@ export default {
       "said": "What you hear in projects: “Help me understand where that deadline comes from.”",
       "recall": [
         {
-          "q": "A buyer first keeps you waiting for an hour and then pressures you to sign on the spot. You recognise it as a trick. What do Fisher and Ury, who wrote about negotiating, advise?",
+          "q": "A buyer keeps you waiting for an hour and then wants you to sign at once. You may decide yourself, and you have no other client for these days. You want the pressure off without lying. What fits the advice of negotiators Fisher and Ury?",
           "options": [
-            "Show nothing and wait to see whether he stops by himself",
-            "Say that you see through the trick and then use it yourself too",
-            "Leave the room and come back later with a new offer",
-            "Calmly name the trick and ask whether this is fair negotiating"
+            "“I will sign now, if you bring the payment forward a month.”",
+            "“Another client wants to book these days today as well.”",
+            "“I have to put this to my director first.”",
+            "“First a wait, then a rush. Shall we take our time?”"
           ],
-          "answer": "Calmly name the trick and ask whether this is fair negotiating",
-          "why": "A trick works as long as nobody says anything about it. If you calmly ask whether this is how you both want to do business, he has to explain or stop. Silence lets him go on, and paying him back turns it into a fight."
+          "answer": "“First a wait, then a rush. Shall we take our time?”",
+          "why": "Fisher and Ury advise: recognise the trick, name it out loud, and ask whether this is fair. After that it often stops working. Naming another client or a director gives you room too, and is fine if it is true. Here it would be a lie, and those come out some day."
         },
         {
           "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. Your colleague told you beforehand: “Go to the balcony then.” What do you do?",
@@ -2637,15 +2638,16 @@ export default {
           "why": "Each side carries what it caused, and naming your own part builds trust."
         },
         {
-          "q": "You absorb two days of overrun yourself, as goodwill towards a client you want to keep. When does that build trust?",
+          lintOk: '“Het” is het gebaar uit de vraag; het herhalen maakt de opties zwaar',
+          "q": "A job runs two days over. You do not charge for them, as a gesture to a client you want to keep. He does not see your hours. How do you make sure this gesture builds trust?",
           "options": [
-            "When you do it quietly, so the client is not bothered by it",
-            "When you name it: “These two days are on us”",
-            "When you mention it if the client asks about it",
-            "When you ask for something in return at the next deal"
+            "You keep it quiet, so that he does not feel awkward",
+            "You write to him briefly: “These two days are on us.”",
+            "You save it, and mention it with the next proposal",
+            "You mention it, and ask a small favour in return"
           ],
-          "answer": "When you name it: “These two days are on us”",
-          "why": "If the client doesn’t know that you worked two extra days, he thinks all went to plan. If you say it briefly, he sees that you did something for him. If you ask for something back later, it was not goodwill but a trade."
+          "answer": "You write to him briefly: “These two days are on us.”",
+          "why": "If he does not know, he thinks everything went to plan. If you say it briefly now, he sees that you carry something. If you save it for the next proposal, or ask for something back, the gesture becomes a bill. Trading is fine, but then say beforehand that it is a trade."
         }
       ],
       "practice": [
@@ -3538,16 +3540,16 @@ export default {
           "why": "For example: “I understand, and the price stays as it is.” If you give a new example or argument, the client has something to push against again. Asking why is often good, but after three times it reopens the discussion. If you come back to it later, he keeps hoping for a discount."
         },
         {
-          "q": "You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?",
+          "q": "After three talks you and the client’s manager still disagree about extra work. Only the sponsor may decide on that. You will work together for another year. How do you put it to him?",
           "hint": "Ask what each option does to your relationship with that manager afterwards.",
           "options": [
-            "You present it together, with one shared description of both options",
-            "You put it to your own sponsor first, and the other side follows the same day",
-            "You put both managers in cc from now on on emails about this issue",
-            "The sponsor and you decide together, without the other side present"
+            "Make one page together, with both points of view on it",
+            "Make a page each, and send them at the same time",
+            "Call him yourself first, and let the manager respond later",
+            "Have a colleague from outside explain it for you both"
           ],
-          "answer": "You present it together, with one shared description of both options",
-          "why": "The sponsor gets one fair account with both options. If you go to him alone first, the other side feels bypassed, and the sponsor has to work out who is right."
+          "answer": "Make one page together, with both points of view on it",
+          "why": "With one page you at least agree on the problem, and the sponsor sees a fair picture. Two pages seem fair too, but then he has to work out where they clash. If you call first, the other feels bypassed. This is called a joint escalation."
         },
         {
           "q": "A manager at the client told his team that your proposal will not go ahead. Now he likes it after all, but he does not dare to back down. How do you build a “golden bridge” for him?",

@@ -817,15 +817,15 @@ export default {
           "why": "De klant hoort dat je bang bent de klus te missen, en vraagt daarna rustig om nog meer. Met de andere drie laat je zien wat het hem kost als jij er niet bent. Dat maakt je sterker, ook als je de klus hard nodig hebt."
         },
         {
-          "q": "Drie kleine leveranciers worden door dezelfde grote klant onder druk gezet, ieder apart. Wat versterkt hun positie het meest?",
+          "q": "Drie kleine bureaus leveren elk een ander deel van één machine. De grote klant zet ze apart onder druk: “Voor jouw deel heb ik zo een ander.” De gesprekken zijn volgende week. Wat versterkt hun positie nu het meest?",
           "options": [
-            "Ieder apart een eigen deal sluiten, zodat de klant ze niet kan vergelijken",
-            "Een meerjarig contract tekenen dat de drie aan de klant bindt",
-            "Een coalitie vormen en samen onderhandelen als één groep",
-            "Hun eigen managers meenemen naar het overleg met de klant"
+            "Ieder een langer contract vragen in ruil voor korting",
+            "Ieder de opbouw van de eigen prijs laten zien",
+            "Samen één voorstel voor de hele machine doen",
+            "Ieder een tweede klant zoeken, als alternatief"
           ],
-          "answer": "Een coalitie vormen en samen onderhandelen als één groep",
-          "why": "Eén kleine leverancier kan de klant missen, drie tegelijk niet. Sluit ieder een eigen deal, dan speelt de klant hen tegen elkaar uit met “de ander is goedkoper”. Laat wel vooraf nakijken of samen onderhandelen in jullie geval mag."
+          "answer": "Samen één voorstel voor de hele machine doen",
+          "why": "Eén deel is te vervangen, een hele machine niet zomaar. Een tweede klant maakt je ook sterker, en is de beste weg als je maanden hebt; nu heb je een week. Laat vooraf nakijken of samen onderhandelen in jullie geval mag. Zo’n groep heet een coalitie."
         },
         {
           "q": "Je praat met een inkoper over een klus. Voor dezelfde dagen heb je een vast aanbod van een andere klant, die nog twee weken op antwoord wacht. De inkoper vraagt of je ander werk hebt. Wat doe je het best?",
@@ -1619,15 +1619,16 @@ export default {
       "title": "Harde tactieken, en gereedschap uit gijzelingsgesprekken",
       "pre": [
         {
-          "q": "De ander zegt: “Dit is ons laatste bod. Graag of niet, vóór vijf uur.” Wat is meestal het best?",
+          lintOk: 'De opties zijn gesproken antwoorden op het laatste bod; een vakwoord erin klinkt niet als een mens',
+          "q": "Je bent het bijna eens over een opdracht die je graag wilt. Gisteren was er geen haast. Nu zegt de ander opeens: “Dit is ons laatste bod, geldig tot vijf uur.” Wat antwoord je?",
           "options": [
-            "Accepteren, want een harde deadline laat zien dat ze het menen",
-            "Eén grote concessie doen, zodat ze niet bij je weglopen",
-            "De tactiek rustig benoemen en testen of de deadline echt is",
-            "Zelf weglopen om te laten zien dat je je zo niet laat opjagen"
+            "“Dan teken ik vandaag, als u er snel mee kunt beginnen.”",
+            "“Dat haal ik, als we de prijs nog iets naar boven afronden.”",
+            "“Wat gebeurt er om vijf uur als ik nog niet getekend heb?”",
+            "“Dan houdt het voor mij hier op. Bel me als dat verandert.”"
           ],
-          "answer": "De tactiek rustig benoemen en testen of de deadline echt is",
-          "why": "Zeg bijvoorbeeld: “Dat is een harde deadline. Wat gebeurt er om vijf uur?” Is hij echt, dan kan de ander dat uitleggen. Is hij verzonnen, dan is er vaak ineens meer tijd."
+          "answer": "“Wat gebeurt er om vijf uur als ik nog niet getekend heb?”",
+          "why": "Je weet nog niet of de deadline echt is, en met deze vraag kom je erachter. Is hij echt, dan kan de ander hem uitleggen; anders is er vaak ineens meer tijd. Weglopen past pas als het bod onder je ondergrens ligt. Nu verlies je een opdracht die je wilt."
         }
       ],
       "parts": [
@@ -1710,15 +1711,15 @@ export default {
       "said": "Wat je hoort in projecten: “Help me even begrijpen waar die deadline vandaan komt.”",
       "recall": [
         {
-          "q": "Een inkoper laat je eerst een uur wachten en zet je dan onder druk om meteen te tekenen. Je herkent het als een truc. Wat raden Fisher en Ury, schrijvers over onderhandelen, je aan?",
+          "q": "Een inkoper laat je een uur wachten en wil dan dat je meteen tekent. Je mag zelf beslissen, en een andere klant voor deze dagen heb je niet. Je wilt de druk eraf zonder te liegen. Wat past bij het advies van onderhandelaars Fisher en Ury?",
           "options": [
-            "Niets laten merken en afwachten of hij er zelf mee ophoudt",
-            "Zeggen dat je de truc doorhebt en die daarna zelf ook inzetten",
-            "Bij de inkoper weglopen en later met een nieuw bod terugkomen",
-            "De truc rustig benoemen en vragen of dit een eerlijke manier is"
+            "“Ik teken nu, als u de betaling een maand vervroegt.”",
+            "“Een andere klant wil deze dagen vandaag ook vastleggen.”",
+            "“Ik moet dit eerst aan mijn directeur voorleggen.”",
+            "“Eerst wachten, dan haast. Zullen we het rustig aan doen?”"
           ],
-          "answer": "De truc rustig benoemen en vragen of dit een eerlijke manier is",
-          "why": "Een truc werkt zolang niemand er iets over zegt. Vraag je rustig of dit de manier is waarop jullie zaken willen doen, dan moet hij uitleg geven of stoppen. Zwijgen laat hem doorgaan, en terugdoen maakt er een gevecht van."
+          "answer": "“Eerst wachten, dan haast. Zullen we het rustig aan doen?”",
+          "why": "Fisher en Ury raden aan: herken de truc, noem hem hardop, en vraag of dit eerlijk is. Daarna werkt hij vaak niet meer. Een andere klant of een directeur noemen geeft ook lucht, en mag als het waar is. Hier zou het een leugen zijn, en die komt een keer uit."
         },
         {
           "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Je collega zei vooraf: “Ga dan naar het balkon.” Wat doe je dan?",
@@ -2637,15 +2638,16 @@ export default {
           "why": "Elke kant draagt wat ze veroorzaakte, en je eigen deel benoemen bouwt vertrouwen."
         },
         {
-          "q": "Je vangt twee dagen overschrijding zelf op, als goede wil naar een klant die je wilt houden. Wanneer bouwt dat vertrouwen op?",
+          lintOk: '“Het” is het gebaar uit de vraag; het herhalen maakt de opties zwaar',
+          "q": "Een klus loopt twee dagen uit. Je rekent die niet door, als gebaar naar een klant die je wilt houden. Hij ziet je uren niet. Hoe zorg je dat dit gebaar vertrouwen geeft?",
           "options": [
-            "Als je het stil doet, zodat de klant er geen last van heeft",
-            "Als je het benoemt: “Deze twee dagen zijn voor ons”",
-            "Als je het pas noemt wanneer de klant ernaar vraagt",
-            "Als je er bij de volgende deal iets voor terugvraagt"
+            "Je houdt het stil, zodat hij zich niet bezwaard voelt",
+            "Je schrijft hem kort: “Deze twee dagen zijn voor ons.”",
+            "Je bewaart het, en noemt het bij de volgende offerte",
+            "Je noemt het, en vraagt er een kleine gunst voor terug"
           ],
-          "answer": "Als je het benoemt: “Deze twee dagen zijn voor ons”",
-          "why": "Weet de klant niet dat je twee dagen extra hebt gewerkt, dan denkt hij dat alles volgens plan ging. Zeg je het kort, dan ziet hij dat je iets voor hem doet. Vraag je er later iets voor terug, dan was het geen goede wil maar een ruil."
+          "answer": "Je schrijft hem kort: “Deze twee dagen zijn voor ons.”",
+          "why": "Weet hij het niet, dan denkt hij dat alles volgens plan ging. Zeg je het nu kort, dan ziet hij dat jij iets draagt. Bewaar je het voor de volgende offerte, of vraag je iets terug, dan wordt het gebaar een rekening. Ruilen is prima, maar zeg dan vooraf dat het een ruil is."
         }
       ],
       "practice": [
@@ -3538,16 +3540,16 @@ export default {
           "why": "Bijvoorbeeld: “Ik snap het, en de prijs blijft zoals hij is.” Geef je een nieuw voorbeeld of argument, dan heeft de klant weer iets om tegenin te gaan. Vragen waarom is vaak goed, maar na drie keer open je zo de discussie opnieuw. Kom je er later op terug, dan blijft er hoop op korting."
         },
         {
-          "q": "Jij en de klantmanager komen er niet uit en het punt moet naar de sponsor. Hoe pak je een gezamenlijke escalatie aan?",
+          "q": "Jij en de manager van de klant zijn het na drie gesprekken oneens over extra werk. Alleen de sponsor mag daarover beslissen. Jullie werken nog een jaar samen. Hoe leg je het voor?",
           "hint": "Vraag bij elke optie wat die daarna met je relatie met die manager doet.",
           "options": [
-            "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
-            "Je legt het eerst voor aan je eigen sponsor, de ander volgt dezelfde dag",
-            "Jullie zetten beide managers vanaf nu in de cc bij de mails over dit punt",
-            "De sponsor en jij beslissen samen, zonder dat de andere kant erbij is"
+            "Samen één blad maken, met beide standpunten erop",
+            "Ieder apart een blad maken, en ze tegelijk opsturen",
+            "Zelf eerst bellen, en hem daarna laten reageren",
+            "Een collega van buiten het voor jullie laten uitleggen"
           ],
-          "answer": "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
-          "why": "De sponsor krijgt één eerlijk verhaal met allebei de opties. Ga je eerst alleen naar hem toe, dan voelt de ander zich gepasseerd, en moet de sponsor uitzoeken wie er gelijk heeft."
+          "answer": "Samen één blad maken, met beide standpunten erop",
+          "why": "Met één blad zijn jullie het in elk geval eens over het probleem, en ziet de sponsor een eerlijk beeld. Twee bladen lijkt ook eerlijk, maar dan moet hij uitzoeken waar ze botsen. Bel je eerst zelf, dan voelt de ander zich gepasseerd. Dit heet een gezamenlijke escalatie."
         },
         {
           "q": "Een manager bij de klant zei tegen zijn team dat jouw voorstel er niet komt. Nu vindt hij het toch goed, maar hij durft niet terug te krabbelen. Hoe bouw je een “gouden brug” voor hem?",

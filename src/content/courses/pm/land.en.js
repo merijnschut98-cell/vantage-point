@@ -685,10 +685,10 @@ export default {
           options: [
             'Setting a new goal that is sharper than 30 minutes',
             'Having the shifts think along about the new way',
-            'Recording the new way and following whether it is used',
+            'Making a work sheet and regularly watching the shifts',
             'Having the gain of ten minutes worked out in money',
           ],
-          answer: 'Recording the new way and following whether it is used',
+          answer: 'Making a work sheet and regularly watching the shifts',
           why: 'They had thought along already. But without a sheet with the new way, people go back to what they were used to, and nobody notices. A sharper goal fits once the 30 minutes hold. Improving is called PDCA, holding on is called SDCA: record, work that way, check and adjust.',
         },
         {

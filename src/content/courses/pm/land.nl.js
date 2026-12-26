@@ -691,10 +691,10 @@ export default {
           options: [
             'Een nieuw doel stellen dat scherper is dan 30 minuten',
             'De ploegen laten meedenken over de nieuwe manier',
-            'De nieuwe manier vastleggen en volgen of het zo gaat',
+            'Een werkblad maken en geregeld meekijken bij de ploegen',
             'De winst van tien minuten in geld laten uitrekenen',
           ],
-          answer: 'De nieuwe manier vastleggen en volgen of het zo gaat',
+          answer: 'Een werkblad maken en geregeld meekijken bij de ploegen',
           why: 'Meegedacht hadden ze al. Maar zonder blad met de nieuwe manier doet ieder het weer zoals hij gewend was, en niemand merkt het. Een scherper doel past als de 30 minuten vaststaan. Verbeteren heet PDCA, vasthouden heet SDCA: vastleggen, zo werken, nagaan en bijsturen.',
         },
         {
