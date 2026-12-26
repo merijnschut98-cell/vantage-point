@@ -27,7 +27,7 @@ test('balance: four pairs, the left side heavier and lower, the right side not e
   const [left, right] = ['mc-cell-on', 'mc-cell'].map((c) => ofClass(n, c, 'rect'));
   assert.equal(left.length, 4);
   assert.equal(right.length, 4);
-  assert.ok(left[0].attrs.width > right[0].attrs.width);
+  assert.ok(left[0].attrs.height > right[0].attrs.height);
   const beam = ofClass(n, 'mc-spine', 'line')[0].attrs;
   assert.ok(beam.y1 > beam.y2);
   refused('balance', { ...balance, rows: balance.rows.slice(1) }, /four/);

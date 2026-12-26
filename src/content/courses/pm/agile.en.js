@@ -39,6 +39,7 @@ export default {
         {
           id: 'rounds',
           title: 'Short rounds and feedback',
+          model: { id: 'pm.agile.whyagile.rounds', after: 0 },
           teach: [
             'Agile is an umbrella term for ways of working that do this differently. You work in short rounds of one to four weeks, called iterations. Each iteration delivers a small piece that really works.\n\nUsers try it, react, and the team adjusts the plan. That cycle of making, showing and adjusting is a feedback loop. The shorter the loop, the less work you throw away when you misunderstood something.',
           ],
@@ -71,6 +72,7 @@ export default {
         {
           id: 'lean',
           title: 'The link with Lean',
+          model: { id: 'pm.agile.whyagile.lean', after: 0 },
           teach: [
             'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile relies less on standard work and more on learning fast.',
           ],
@@ -950,6 +952,7 @@ export default {
         {
           id: 'sprint',
           title: 'Scrum and the sprint',
+          model: { id: 'pm.agile.scrumbasics.sprint', after: 1 },
           teach: [
             'Scrum is a framework for a small team to build complex products. It is the best-known agile way of working. The official description is the Scrum Guide by Ken Schwaber and Jeff Sutherland; the current version is from November 2020 and runs to about thirteen pages.\n\nScrum deliberately says little about how you do the work. It gives a few fixed accountabilities, events and lists, and leaves the rest to the team.',
             'The work happens in sprints: fixed periods of one month or less, often two weeks. A new sprint starts right after the previous one ends.\n\nIn each sprint the team finishes something usable. A fixed length gives rhythm: every two weeks everyone knows when there is planning, showing and looking back. Too long is risky: the goal can go stale and problems stay hidden longer.',
@@ -1002,6 +1005,7 @@ export default {
         {
           id: 'factory',
           title: 'In the factory, and an example',
+          model: { id: 'pm.agile.scrumbasics.factory', after: 0 },
           teach: [
             'In factories you mostly see Scrum in IT teams for MES (the system for orders and production on the floor), ERP changes, data and machine software.\n\nA common mistake: the IT manager becomes Product Owner and Scrum Master at once. Then one person decides what gets built and also watches over whether the process is healthy; nobody holds up a mirror to that person. Ask: “Who decides here what comes first, and who looks after how we work?”',
           ],
@@ -1198,6 +1202,7 @@ export default {
         {
           id: 'planning',
           title: 'Sprint Planning',
+          model: { id: 'pm.agile.events.planning', after: 0 },
           teach: [
             'Sprint Planning opens the sprint. The whole Scrum Team answers three questions. Why is this sprint valuable? From that comes the sprint goal. What can be done this sprint? The Developers pick work from the list. How will the chosen work get done? They break it into pieces of usually a day or less.\n\nThe Developers decide how much they take on. The Product Owner says what matters most, not how much must go in.',
           ],
@@ -1456,6 +1461,7 @@ export default {
         {
           id: 'increment',
           title: 'Increment and Definition of Done',
+          model: { id: 'pm.agile.artefacts.increment', after: 0 },
           teach: [
             'The Increment is a concrete piece of working product that is done and adds to the Product Goal. Several increments can be created in one sprint, and they may go into use earlier.\n\nIts commitment is the Definition of Done: the shared agreement on when work is really done, for example tested, documented and installed on the test environment. Work that does not meet it cannot be released or shown at the review. It goes back to the Product Backlog.',
           ],
@@ -1912,6 +1918,7 @@ export default {
         {
           id: 'criteria',
           title: 'Acceptance criteria',
+          model: { id: 'pm.agile.stories.criteria', after: 0 },
           teach: [
             'Those checking agreements are called acceptance criteria: concrete, testable conditions the story must meet to be accepted.\n\nFor the downtime story: “The pick list shows at most 8 causes.” “Picking works with work gloves on.” “The choice appears in the shift leader’s overview within 1 minute.” Without such criteria nobody knows when the story is done, and the argument only starts at delivery.',
           ],
@@ -2151,6 +2158,7 @@ export default {
         {
           id: 'ready',
           title: 'Definition of Ready and ordering',
+          model: { id: 'pm.agile.refine.ready', after: 0 },
           teach: [
             'Many teams use a Definition of Ready: a checklist for when a story is ready to enter a sprint, such as “acceptance criteria known, dependencies sorted”. It is not in the Scrum Guide. Beware of it becoming a new gate where everything waits.\n\nOrdering is deciding the sequence of the backlog. The Product Owner does it on value, risk and dependencies: often first what delivers a lot or removes a lot of uncertainty.',
           ],
@@ -2381,6 +2389,7 @@ export default {
         {
           id: 'velocity',
           title: 'Velocity as a range',
+          model: { id: 'pm.agile.points.velocity', after: 0 },
           teach: [
             'Velocity is the number of points a team finishes per sprint, by the Definition of Done. Over several sprints it gives a range for how much work fits in the coming sprints.\n\nUse the spread, not one average. A team that does 18 to 30 points should not be planned at 30. Velocity only works when the points come from the same team and the way of estimating stays stable.',
           ],

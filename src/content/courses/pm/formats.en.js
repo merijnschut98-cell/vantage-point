@@ -1122,12 +1122,6 @@ export default {
           simpler: [
             'Think of cooking for guests. First you put all the ingredients on the counter without choosing. Then you decide what goes in the dish. At the end you lay the table and tell everyone who does what.',
           ],
-          pictures: [
-            {
-              id: 'pm.formats.workshop.arc',
-              alt: 'The arc of every session in four steps: open, diverge, converge and close, each with what happens then.',
-            },
-          ],
           ask: [
             'r3',
             'r4',
@@ -1136,6 +1130,7 @@ export default {
         {
           id: 'roles',
           title: 'Three roles in the room',
+          model: { id: 'pm.formats.workshop.roles', after: 1 },
           teach: [
             'Three roles. The facilitator leads the process and does not steer the content. The outcome owner is whoever will use the result and decide about it; they are present at the opening and the close. The scribe writes visibly and photographs the result.',
             'One person can combine the roles of facilitator and scribe in a small group. Facilitator and owner are never the same person.',
@@ -2428,6 +2423,7 @@ export default {
         {
           id: 'room',
           title: 'Without a tool: 1-2-4-All',
+          model: { id: 'pm.formats.session.room', after: 0 },
           teach: [
             'If you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 12 minutes.',
           ],
@@ -2614,12 +2610,6 @@ export default {
           simpler: [
             'Think of a group ordering a pizza. Whoever places the order listens to everyone’s taste and chooses alone. Or the pizza is ordered if nobody has a real objection. Or the most votes win. Or they talk until everyone is happy.',
           ],
-          pictures: [
-            {
-              id: 'pm.formats.decide.forms',
-              alt: 'Table of four decision rules: advice process, consent, majority and consensus, with how the decision is made in each.',
-            },
-          ],
           ask: [
             'r0',
             'r1',
@@ -2629,6 +2619,7 @@ export default {
         {
           id: 'weight',
           title: 'Choosing by weight and pace',
+          model: { id: 'pm.formats.decide.weight', after: 0 },
           teach: [
             'Choose by weight and pace. Small and reversible: the owner decides after a quick question. Larger, but still reversible: consent or a majority. Hard to reverse and affecting many people: consent from those affected, or an advice process with real input. Consensus is slowest; reserve it for decisions where support is truly needed. You state a decision rule before the conversation, not after.',
           ],

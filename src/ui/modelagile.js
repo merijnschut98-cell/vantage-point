@@ -33,11 +33,11 @@ export function falls(m, L) {
 // Four pairs: the left one weighs more, the right one is smaller and still there; the beam below tips to the left.
 export function balance(m, L) {
   need(m.rows.length === 4, 'rows: exactly four pairs');
-  const out = [...text(2, 14, L(m.more), { width: 168, anchor: 'start', cls: 'mc-b' }), ...text(298, 14, L(m.also), { width: 116, anchor: 'end', cls: 'mc-m' })];
+  const out = [...text(2, 14, L(m.more), { width: 130, anchor: 'start', cls: 'mc-b' }), ...text(298, 14, L(m.also), { width: 150, anchor: 'end', cls: 'mc-m' })];
   m.rows.forEach(([a, b], i) => {
     const y = 28 + i * 60;
-    out.push(rect(2, y, 170, 54, 'mc-cell-on'), ...text(87, y + 27, L(a), { width: 164, cls: 'mc-b mc-on' }));
-    out.push(rect(180, y + 6, 118, 42, 'mc-cell'), ...text(239, y + 27, L(b), { width: 116, ...small }));
+    out.push(rect(2, y, 120, 56, 'mc-cell-on'), ...text(62, y + 28, L(a), { width: 116, cls: 'mc-b mc-on' }));
+    out.push(rect(126, y + 9, 172, 38, 'mc-cell'), ...text(212, y + 28, L(b), { width: 170, ...small }));
   });
   out.push(line(20, 298, 280, 274, 'mc-spine'), poly([[150, 288], [166, 312], [134, 312]], 'mc-head'));
   return [out, 314];
@@ -48,16 +48,16 @@ export function slice(m, L) {
   need(m.layers.length === 3, 'layers: exactly three');
   has(m, 'across', 'down', 'none', 'works');
   const out = [];
-  const cake = (y, names) => m.layers.forEach((l, i) => {
-    out.push(rect(2, y + i * 34, 296, 32, 'mc-zone', 3));
-    if (names) out.push(...text(14, y + 16 + i * 34, L(l), { width: 140, anchor: 'start', cls: 'mc-b' }));
+  // on: the layer cut off whole
+  const cake = (y, on) => m.layers.forEach((l, i) => {
+    out.push(rect(2, y + i * 34, 296, 32, i === on ? 'mc-cell-on' : 'mc-zone', 3));
+    out.push(...text(14, y + 16 + i * 34, L(l), { width: 140, anchor: 'start', cls: i === on ? 'mc-b mc-on' : 'mc-b' }));
   });
   out.push(...text(2, 14, L(m.across), { width: 280, anchor: 'start', cls: 'mc-b' }));
-  cake(28, true);
-  out.push(rect(2, 96, 296, 32, 'mc-cell-on', 3), ...text(14, 112, L(m.layers[2]), { width: 140, anchor: 'start', cls: 'mc-b mc-on' }));
+  cake(28, 2);
   out.push(...text(2, 146, L(m.none), { width: 290, anchor: 'start', cls: 'mc-m' }));
   out.push(...text(2, 188, L(m.down), { width: 280, anchor: 'start', cls: 'mc-b' }));
-  cake(202, true);
+  cake(202);
   for (let i = 0; i < 3; i++) out.push(rect(192, 202 + i * 34, 74, 32, 'mc-cell-on', 3));
   out.push(arrow(229, 198, 0, 1, 'mc-head', 12), ...text(298, 320, L(m.works), { width: 290, anchor: 'end', cls: 'mc-b' }));
   return [out, 334];
@@ -143,7 +143,7 @@ export function joins(m, L) {
   const out = [];
   [1, 2, 4, 8].forEach((size, row) => {
     const y = 2 + row * 78;
-    out.push(...text(2, y + 14, L(m.steps[row]), { width: 280, anchor: 'start', cls: 'mc-b' }));
+    out.push(...text(2, y + 14, L(m.steps[row]), { width: 230, anchor: 'start', cls: 'mc-b' }), ...text(298, y + 46, row < 3 ? String(size) : 'All', { width: 40, anchor: 'end', cls: 'mc-big' }));
     const step = 36;
     const x0 = 24;
     // one plate under each group of this size

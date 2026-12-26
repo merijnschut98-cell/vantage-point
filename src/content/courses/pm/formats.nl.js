@@ -1122,12 +1122,6 @@ export default {
           simpler: [
             'Denk aan koken voor gasten. Eerst leg je alle ingrediënten op het aanrecht zonder te kiezen. Dan bepaal je wat in het gerecht gaat. Aan het eind dek je de tafel en vertel je wie wat doet.',
           ],
-          pictures: [
-            {
-              id: 'pm.formats.workshop.arc',
-              alt: 'De boog van elke sessie in vier stappen: openen, divergeren, convergeren en afsluiten, elk met wat er dan gebeurt.',
-            },
-          ],
           ask: [
             'r3',
             'r4',
@@ -1136,6 +1130,7 @@ export default {
         {
           id: 'roles',
           title: 'Drie rollen in de zaal',
+          model: { id: 'pm.formats.workshop.roles', after: 1 },
           teach: [
             'Drie rollen. De facilitator leidt het proces en stuurt niet op de inhoud. De eigenaar van de uitkomst (outcome owner) is wie de uitkomst straks gebruikt en erover beslist; die is bij de opening en het slot aanwezig. De scribent (scribe) schrijft zichtbaar op en fotografeert het resultaat.',
             'Eén persoon kan de rollen van facilitator en scribent combineren bij een kleine groep. Facilitator en eigenaar zijn nooit dezelfde persoon.',
@@ -2428,6 +2423,7 @@ export default {
         {
           id: 'room',
           title: 'Zonder tool: 1-2-4-All',
+          model: { id: 'pm.formats.session.room', after: 0 },
           teach: [
             'Als je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 12 minuten.',
           ],
@@ -2614,12 +2610,6 @@ export default {
           simpler: [
             'Denk aan een groep die een pizza bestelt. Degene die de bestelling doet, luistert naar ieders smaak en kiest zelf. Of de pizza wordt besteld als niemand echt bezwaar heeft. Of de meeste stemmen winnen. Of ze praten door tot iedereen blij is.',
           ],
-          pictures: [
-            {
-              id: 'pm.formats.decide.forms',
-              alt: 'Tabel van vier besluitvormen: adviesbesluit, consent, meerderheid en consensus, met hoe het besluit in elke vorm valt.',
-            },
-          ],
           ask: [
             'r0',
             'r1',
@@ -2629,6 +2619,7 @@ export default {
         {
           id: 'weight',
           title: 'Kiezen naar gewicht en tempo',
+          model: { id: 'pm.formats.decide.weight', after: 0 },
           teach: [
             'Kies naar gewicht en tempo. Klein en terug te draaien: de eigenaar beslist na een snelle vraag. Groter, maar nog terug te draaien: consent of een meerderheid. Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng. Consensus is het traagst; reserveer het voor besluiten waar steun echt nodig is. Een besluitvorm (decision rule) zeg je vóór het gesprek, niet erna.',
           ],
