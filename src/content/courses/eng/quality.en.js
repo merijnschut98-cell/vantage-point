@@ -1616,6 +1616,7 @@ export default {
         {
           id: "rty",
           title: "Rolled throughput yield and hidden factory",
+          model: { id: 'eng.quality.sigma.rty', after: 0 },
           teach: [
             "For a whole line you look at yield. First pass yield (FPY) is the share of products that go through a step without repair or scrap. Rolled throughput yield (RTY) multiplies the FPY of all steps: 95%, 98% and 97% together give about 90%.\n\nThe difference is the hidden factory: the repair station that shows up in no final figure, because a repaired product simply counts as good.",
           ],
@@ -1688,21 +1689,21 @@ export default {
           why: "The number is an assumption from experience. How well a process is controlled decides how much it drifts.",
         },
         {
-          q: "At each step of a line, 92% to 99% of the products are right first time, without repair. The rolled throughput yield says how many get through all the steps right first time. Which statements about it are true? Select all that apply.",
+          q: "Three assembly steps for a pump each get 90% right first time. Repaired pumps count as good at final inspection, which reports 99% good. What is true? Select all that apply.",
           kind: "all",
           options: [
-            "It is lower than the percentage of the separate steps",
-            "A product that was repaired along the way still lowers it",
-            "It equals the percentage of the last step",
-            "It is the average of the percentages per step",
-            "It shows repair work that you cannot see in the final figure",
+            "The rolled throughput yield is about 73%, lower than any single step",
+            "A pump repaired along the way does not count in that 73%",
+            "The rolled throughput yield is 90%, the same as the last step",
+            "The rolled throughput yield is 90%, the average of the three steps",
+            "The 99% hides repair work: a hidden factory",
           ],
           answers: [
-            "It is lower than the percentage of the separate steps",
-            "A product that was repaired along the way still lowers it",
-            "It shows repair work that you cannot see in the final figure",
+            "The rolled throughput yield is about 73%, lower than any single step",
+            "A pump repaired along the way does not count in that 73%",
+            "The 99% hides repair work: a hidden factory",
           ],
-          why: "At each step another part drops out, so you multiply the percentages. A repaired product does not count, even if it is good in the end. That way you see work that otherwise stays invisible: the “hidden factory”.",
+          why: "You multiply the steps: 0.9 × 0.9 × 0.9 is about 0.73, so not the last step and not the average. A repaired pump was not right first time. The 99% does not show that repair work: that is the hidden factory.",
         },
         {
           q: "A factory reports that 98% of its products are good. But at final inspection products are repaired every day, and those then count as good too. What do you ask first?",
@@ -2957,6 +2958,7 @@ export default {
         {
           id: "levers",
           title: "Which action lowers which score?",
+          model: { id: 'eng.quality.fmea.levers', after: 0 },
           teach: [
             "Each score has its own lever. Only a design change lowers severity, because severity is about the effect. Prevention lowers occurrence: better tooling, or a poka-yoke, a device that makes the error impossible. Better checks lower detection.\n\nA typical failure: the team answers a severity-9 risk with “train the operators”. Training is one of the weakest controls; ask what changes in the machine or the product.",
           ],
@@ -3019,16 +3021,16 @@ export default {
           why: "With a 1 the check almost certainly finds the failure before it reaches the customer. With a 10 nobody sees it. That way a high figure always means more risk. How often it happens and how bad it is sits in the two other scores.",
         },
         {
-          q: "In a risk analysis every fault gets three scores: for severity, occurrence and detection. Which action can lower the severity score?",
-          hint: 'Severity is about the effect once the failure is there. Which action touches that effect, not the chance or the check?',
+          q: "The glass in an oven door can break, and the shards can cut someone. In the risk analysis (FMEA) severity scores 9. Which action can lower that 9?",
+          hint: "Severity is about the effect once the glass breaks. Which action touches that effect, not the chance or the check?",
           options: [
-            "Add a camera check to see the effect",
-            "Train the operators on the effect of the failure",
-            "Do maintenance on the machine more often",
-            "Change the design so the effect is less bad",
+            "Check the glass with a camera at final inspection",
+            "Train the assemblers to fit the pane carefully",
+            "Choose thicker glass that breaks less easily",
+            "Choose glass that breaks into small blunt pieces",
           ],
-          answer: "Change the design so the effect is less bad",
-          why: "Severity is how bad it is when the failure does occur. A camera improves detection; training and maintenance reduce the chance. It takes a different design to make the consequence itself less bad, such as a valve that closes by itself when the power fails.",
+          answer: "Choose glass that breaks into small blunt pieces",
+          why: "Severity is how bad it is when the glass does break. A camera improves detection, training reduces the chance. Thicker glass is a design change too, but if it does break, the shards are just as sharp. Glass that breaks into blunt pieces makes the consequence itself less bad.",
         },
         {
           q: "An FMEA is a team session in which you list what can go wrong, how bad it is and how you would notice. When does such a session pay off most?",
@@ -3153,6 +3155,7 @@ export default {
         {
           id: "plan",
           title: "The control plan",
+          model: { id: 'eng.quality.controlplan.plan', after: 0 },
           teach: [
             "The control plan is a table that says, for every process step, which characteristics are checked: the spec, the gauge (measuring instrument), sample size and frequency, who checks, how it’s recorded, and the reaction plan. It is the bridge from the FMEA to the shop floor.\n\nExample row: “Bore Ø30 +0.021/0, air gauge (measures the bore with air pressure), 1 part in 20, operator, SPC chart; if out: stop, quarantine back to the last good check, call the team leader.”",
           ],
@@ -3258,16 +3261,16 @@ export default {
           why: "Between 10 and 30% it is a trade-off. For a size that little depends on, an expensive tool is a waste. For a size that affects safety you do pay for it: you do not want to approve a bad part there. The test is called a gauge R&R.",
         },
         {
-          q: "A control plan says for each dimension how you check it. You write the line for one hole. What must the operator find there in any case?",
-          hint: 'Think of the operator at the machine: what does he need to know to measure, and what if it is wrong?',
+          q: "A control plan says what you check at a process step. One line reads: every hour the operator checks a thread with a thread ring gauge. At night the ring does not fit, and everyone does something different. What is missing from that line?",
+          hint: "The operator did measure, and found something wrong. What must the line tell him then?",
           options: [
-            "What material the part is made of, and who supplies it",
-            "What to measure with, how often, and what to do if it is wrong",
-            "Who put the hole on the drawing, and when that was done",
-            "How long drilling the hole takes and what that costs",
+            "A finer measuring instrument than a thread ring gauge",
+            "A reaction plan: what to stop, set aside and whom to call",
+            "A higher frequency, for instance six times an hour",
+            "A second operator who checks the threads again",
           ],
-          answer: "What to measure with, how often, and what to do if it is wrong",
-          why: "An operator has to be able to work with that one line, even in the middle of the night. If you forget what to do about a wrong size, everyone will do something different. Material, designer and cost are kept elsewhere: you cannot measure with those.",
+          answer: "A reaction plan: what to stop, set aside and whom to call",
+          why: "The reaction plan says what happens on a deviation. Measuring more often or more finely does not help if nobody knows what to do with a wrong part. So write it in the same line, and people can carry on with it even in the middle of the night.",
         },
         {
           q: "Before a supplier may deliver in series, he submits a PPAP: drawing, risk analysis (FMEA), control plan and capability studies. What must that package mainly show?",

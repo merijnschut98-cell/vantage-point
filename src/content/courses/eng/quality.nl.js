@@ -1611,6 +1611,7 @@ export default {
         {
           id: "rty",
           title: "Ketenrendement en verborgen fabriekje",
+          model: { id: 'eng.quality.sigma.rty', after: 0 },
           teach: [
             "Voor een hele lijn kijk je naar rendement. Goed-in-één-keer (first pass yield, FPY) is het deel van de producten dat een stap doorloopt zonder herstel of afkeur. Het ketenrendement (rolled throughput yield, RTY) vermenigvuldigt de FPY van alle stappen: 95%, 98% en 97% geven samen zo’n 90%.\n\nHet verschil zit in het verborgen fabriekje (hidden factory): de herstelplek die in geen eindcijfer opduikt, omdat een hersteld product gewoon als goed telt.",
           ],
@@ -1683,21 +1684,21 @@ export default {
           why: "Het getal is een aanname uit ervaring. Hoe goed een proces wordt bewaakt, bepaalt hoeveel het verloopt.",
         },
         {
-          q: "Bij iedere stap van een lijn gaat 92% tot 99% van de producten in één keer goed, zonder herstel. Het ketenrendement zegt hoeveel er door álle stappen heen in één keer goed gaan. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          q: "Drie montagestappen voor een pomp halen elk 90% in één keer goed. Herstelde pompen tellen bij de eindkeuring als goed, en die meldt 99% goed. Wat klopt? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
-            "Het is lager dan het percentage van de afzonderlijke stappen",
-            "Een product dat onderweg is hersteld, drukt het toch omlaag",
-            "Het is gelijk aan het percentage van de laatste stap",
-            "Het is het gemiddelde van de percentages per stap",
-            "Het laat herstelwerk zien dat in het eindcijfer niet te zien is",
+            "Het ketenrendement is ongeveer 73%, lager dan elke stap apart",
+            "Een pomp die onderweg is hersteld, telt niet mee in die 73%",
+            "Het ketenrendement is 90%, net als de laatste stap",
+            "Het ketenrendement is 90%, het gemiddelde van de drie stappen",
+            "De 99% verbergt herstelwerk: een verborgen fabriekje",
           ],
           answers: [
-            "Het is lager dan het percentage van de afzonderlijke stappen",
-            "Een product dat onderweg is hersteld, drukt het toch omlaag",
-            "Het laat herstelwerk zien dat in het eindcijfer niet te zien is",
+            "Het ketenrendement is ongeveer 73%, lager dan elke stap apart",
+            "Een pomp die onderweg is hersteld, telt niet mee in die 73%",
+            "De 99% verbergt herstelwerk: een verborgen fabriekje",
           ],
-          why: "Bij iedere stap valt er weer een deel af, dus je vermenigvuldigt de percentages. Een hersteld product telt niet mee, ook al is het aan het eind goed. Zo zie je werk dat anders onzichtbaar blijft: het “verborgen fabriekje”.",
+          why: "Je vermenigvuldigt de stappen: 0,9 × 0,9 × 0,9 is ongeveer 0,73, dus niet de laatste stap en niet het gemiddelde. Een herstelde pomp was niet in één keer goed. De 99% laat dat herstelwerk niet zien: dat is het verborgen fabriekje.",
         },
         {
           q: "Een fabriek meldt dat 98% van de producten goed is. Maar bij de eindinspectie worden iedere dag producten gerepareerd, en die tellen dan ook als goed. Wat vraag je als eerste?",
@@ -2952,6 +2953,7 @@ export default {
         {
           id: "levers",
           title: "Welke maatregel verlaagt welke score?",
+          model: { id: 'eng.quality.fmea.levers', after: 0 },
           teach: [
             "Elke score heeft zijn eigen hefboom. Alleen een ontwerpwijziging verlaagt de ernst, want ernst gaat over het effect. Preventie verlaagt de kans op optreden: beter gereedschap, of een poka-yoke, een voorziening die de fout onmogelijk maakt. Betere controles verlagen de detectiescore.\n\nEen typische fout: het team beantwoordt een risico met ernst 9 met “operators trainen”. Training is een van de zwakste maatregelen; vraag wat er verandert aan de machine of het product.",
           ],
@@ -3014,16 +3016,16 @@ export default {
           why: "Bij een 1 vindt de controle de fout vrijwel zeker voordat hij bij de klant komt. Bij een 10 ziet niemand hem. Zo betekent een hoog cijfer steeds meer risico. Hoe vaak en hoe erg de fout is, staat in de twee andere scores.",
         },
         {
-          q: "In een risicoanalyse krijgt elke fout drie scores: voor ernst, kans en detectie. Welke actie kan de score voor ernst verlagen?",
-          hint: 'Ernst gaat over het effect als de fout er eenmaal is. Welke maatregel raakt dat effect, en niet de kans of de controle?',
+          q: "Het glas van een ovendeur kan breken, en de scherven kunnen iemand snijden. In de risicoanalyse (FMEA) krijgt de ernst een 9. Welke actie kan die 9 verlagen?",
+          hint: "Ernst gaat over het effect als het glas breekt. Welke maatregel raakt dat effect, en niet de kans of de controle?",
           options: [
-            "Een cameracontrole toevoegen om het effect te zien",
-            "De operators trainen op het effect van de fout",
-            "Vaker onderhoud doen aan de machine",
-            "Het ontwerp veranderen zodat het effect minder erg is",
+            "Het glas bij de eindkeuring met een camera controleren",
+            "De monteurs trainen om de ruit voorzichtig te plaatsen",
+            "Dikker glas kiezen dat minder snel breekt",
+            "Glas kiezen dat in kleine botte korrels breekt",
           ],
-          answer: "Het ontwerp veranderen zodat het effect minder erg is",
-          why: "Ernst is hoe erg het is als de fout er toch komt. Een camera verbetert de detectie; training en onderhoud verkleinen de kans. Pas met een ander ontwerp wordt het gevolg zelf minder erg, zoals een klep die vanzelf dichtgaat als de stroom uitvalt.",
+          answer: "Glas kiezen dat in kleine botte korrels breekt",
+          why: "Ernst is hoe erg het is als het glas toch breekt. Een camera verbetert de detectie, training verkleint de kans. Dikker glas is ook een ander ontwerp, maar breekt het toch, dan zijn de scherven even scherp. Glas dat in botte korrels breekt, maakt het gevolg zelf minder erg.",
         },
         {
           q: "Een FMEA is een teamsessie waarin je op een rij zet wat er mis kan gaan, hoe erg dat is en hoe je het merkt. Wanneer levert zo’n sessie het meeste op?",
@@ -3148,6 +3150,7 @@ export default {
         {
           id: "plan",
           title: "Het control plan",
+          model: { id: 'eng.quality.controlplan.plan', after: 0 },
           teach: [
             "Het control plan (beheersplan) is een tabel die per processtap zegt welke kenmerken je controleert: de spec, het meetmiddel (gauge), steekproefgrootte en frequentie, wie meet, hoe het wordt vastgelegd en het reactieplan. Het is de brug van de FMEA naar de werkvloer.\n\nVoorbeeldregel: “Boring Ø30 +0,021/0, luchtmeter (meet de boring met luchtdruk), 1 op de 20 stuks, operator, SPC-kaart; bij afwijking: stoppen, terug tot de laatste goede meting in quarantaine, teamleider bellen.”",
           ],
@@ -3253,16 +3256,16 @@ export default {
           why: "Tussen 10 en 30% is het een afweging. Bij een maat waar weinig van afhangt, is een duur meetmiddel zonde. Bij een maat die de veiligheid raakt, betaal je het wel: dan wil je geen fout deel goedkeuren. De test heet een gauge R&R.",
         },
         {
-          q: "In een control plan staat per maat hoe je hem controleert. Jij schrijft de regel voor één gat. Wat moet de operator daar in elk geval vinden?",
-          hint: 'Denk aan de operator aan de machine: wat moet die weten om te meten, en wat als het fout is?',
+          q: "Een control plan zegt wat je bij een processtap controleert. Eén regel luidt: de operator controleert elk uur een draad met een draadring. ’s Nachts past de ring niet, en iedereen doet iets anders. Wat ontbreekt er in die regel?",
+          hint: "De operator heeft wel gemeten en iets fouts gevonden. Wat moet de regel hem dan vertellen?",
           options: [
-            "Van welk materiaal het deel is en wie het levert",
-            "Waarmee hij meet, hoe vaak, en wat hij doet als het fout is",
-            "Wie het gat op de tekening heeft gezet en wanneer",
-            "Hoe lang het boren van het gat duurt en wat dat kost",
+            "Een fijner meetmiddel dan een draadring",
+            "Een reactieplan: wat stoppen, wat apart zetten en wie bellen",
+            "Een hogere frequentie, bijvoorbeeld om de tien minuten",
+            "Een tweede operator die de draden nog eens nakijkt",
           ],
-          answer: "Waarmee hij meet, hoe vaak, en wat hij doet als het fout is",
-          why: "Een operator moet met die ene regel verder kunnen, ook midden in de nacht. Als je vergeet wat hij moet doen bij een foute maat, gaat iedereen iets anders doen. Materiaal, ontwerper en kosten staan ergens anders: daar kan hij niet mee meten.",
+          answer: "Een reactieplan: wat stoppen, wat apart zetten en wie bellen",
+          why: "Het reactieplan zegt wat er bij een afwijking gebeurt. Vaker of fijner meten helpt niet als niemand weet wat hij met een fout deel moet doen. Schrijf het daarom in dezelfde regel, zodat iemand er ook midden in de nacht mee verder kan.",
         },
         {
           q: "Voordat een leverancier in serie mag leveren, dient hij een PPAP in: tekening, risicoanalyse (FMEA), controleplan en capability-studies. Wat moet dat pakket vooral aantonen?",
