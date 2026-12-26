@@ -58,10 +58,10 @@ export default {
       topic: 'transformer',
       level: 3,
       source: { lesson: 'eng.transformers.losses', quote: 'Aanbiedingen worden vergeleken op totale kosten = prijs + A × P0 + B × Pk, met A en B in euro per kW.' },
-      q: 'Een zuinige transformator kost € 2.800 meer dan een gewone, en verliest dag en nacht 0,35 kW minder. Hoeveel moet één kW minder verlies je over de hele levensduur minstens opleveren, zodat je die meerprijs terugverdient?',
+      q: 'Een zuinige transformator kost € 2.800 meer dan een gewone, en verliest 0,35 kW minder. Je rekent uit wat één kW minder verlies over de hele levensduur waard is. Vanaf welk bedrag per kW verdien je de meerprijs terug?',
       options: ['€980 per kW', '€2.800 per kW', '€8.000 per kW', '€12.000 per kW'],
       answer: '€8.000 per kW',
-      why: 'Je betaalt € 2.800 voor 0,35 kW: 2.800 / 0,35 = € 8.000 per kW. Bespaart een kW minder verlies je over de hele levensduur meer dan dat, dan is de duurdere de beste koop. Is stroom goedkoop en kom je lager uit, dan wint de andere.',
+      why: 'Je betaalt € 2.800 voor 0,35 kW: 2.800 / 0,35 = € 8.000 per kW. Is een kW minder verlies over de hele levensduur meer waard dan dat, dan is de zuinige de beste koop. Is stroom goedkoop en kom je lager uit, dan wint de gewone.',
       hint: 'Zoek het bedrag waarbij het bespaarde verlies precies de meerprijs oplevert.',
     },
     {
@@ -155,9 +155,9 @@ export default {
       level: 2,
       source: { lesson: 'eng.transformers.loading', quote: 'Bij noodbelasting (emergency loading), na een storing elders, mag het tijdelijk tot 1,8 keer de nominale stroom en een hotspot van 140 °C.' },
       kind: 'match',
-      q: 'Hoe heet een transformator op zijn heetste punt mag worden, hangt ervan af hoe vaak dat gebeurt. Wat geldt in deze vier gevallen?',
+      q: 'Hoe heet een transformator vanbinnen mag worden, hangt af van hoe vaak dat gebeurt. Wat geldt in deze vier gevallen?',
       pairs: [
-        ['Hij levert dag en nacht zijn vermogen, en wordt 98 °C', 'Hiervoor is hij ontworpen'],
+        ['Op vol vermogen is hij dag en nacht 98 °C', 'Hiervoor is hij ontworpen'],
         ['Op winteravonden wordt hij drie uur lang 114 °C', 'Dit mag terugkomen, al slijt hij sneller'],
         ['Het buurstation valt uit, en hij wordt vier uur lang 133 °C', 'Dit mag bij uitzondering, als noodgeval'],
         ['Door een geplande piek zou hij 150 °C worden', 'Dit mag niet, want er kan kortsluiting komen'],
@@ -174,7 +174,7 @@ export default {
       options: ['De belasting halveren, zodat er minder vonken ontstaan', 'Hem vandaag uitzetten, want er kunnen ook binnenin vonken zijn', 'Wachten op het jaarlijkse monster, want het lek verklaart het gas', 'Dagelijks meten, het lek laten dichten, en uitzetten als het gas stijgt'],
       answer: 'Dagelijks meten, het lek laten dichten, en uitzetten als het gas stijgt',
       close: 'Hem vandaag uitzetten, want er kunnen ook binnenin vonken zijn',
-      why: 'Het lek verklaart het gas, en de waarde stijgt niet. Daarom mag hij aanblijven, zolang je elke dag meet. Meteen uitzetten is de juiste keuze zodra het gas toch stijgt, of als er geen lek is: dan vonkt het binnenin, en kan de tank ontploffen. Een jaar niet meten is dus levensgevaarlijk.',
+      why: 'Het lek is een goede verklaring, en de waarde stijgt niet. Maar zeker weet je het niet, dus mag hij alleen aanblijven als je elke dag meet. Meteen uitzetten is de juiste keuze zodra het gas toch stijgt, of als er geen lek is: dan vonkt het binnenin, en kan de tank ontploffen. Een jaar niet meten is dus levensgevaarlijk.',
     },
     {
       id: 'b17',
@@ -227,7 +227,7 @@ export default {
       q: 'Drie kunststof kabels uit 1993 gaan kapot, op plekken waar nooit is gegraven en geen verbinding zit. Er liep altijd weinig stroom door. In de isolatie zie je piepkleine kanaaltjes, als takken van een boom. Wat is waarschijnlijk de oorzaak?',
       options: ['De kunststof is te heet geworden door te veel stroom', 'Vocht heeft de kunststof langzaam aangetast', 'Een graafmachine heeft de kabels ooit geraakt', 'De kabels zijn bij het leggen te scherp gebogen'],
       answer: 'Vocht heeft de kunststof langzaam aangetast',
-      why: 'Vocht en spanning samen maken in jaren heel fijne kanaaltjes in de kunststof, tot er een vonk doorheen slaat. Vaklui noemen dat “water trees”. Oude kunststofkabels in natte grond hebben er het meest last van. Een graafmachine laat een deuk of een snee na.',
+      why: 'Vocht en spanning samen maken in jaren heel fijne kanaaltjes in de kunststof, tot er een vonk doorheen slaat. Vaklui noemen dat “water trees”. Te heet werd de kabel niet, want er liep weinig stroom. En een graafmachine laat een deuk of een snee na, geen kanaaltjes.',
     },
     {
       id: 'b22',
