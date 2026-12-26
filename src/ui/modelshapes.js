@@ -4,7 +4,8 @@
 // A drawing is 300 units wide, about its real width on a 360 px phone, so 14 units is about 14 px there. It may be 370 high.
 // Design: docs/superpowers/specs/2026-12-23-model-cards-design.md, section 3.
 import { W, NS, r1, el, path, line, poly, rect, arrow, wrap, text } from './modeldraw.js';
-import { stones, shrink, streammap, stopbars, melon, rings, stack, iceberg, kata } from './modelscenes.js';
+import { stones, shrink, streammap, stopbars, melon, rings, stack, iceberg, kata, strip, pipe } from './modelscenes.js';
+import { tiles, lanes, pareto, fork, scatter, sheet } from './modelcharts.js';
 
 export { MAX_HEIGHT } from './modeldraw.js';
 
@@ -53,14 +54,15 @@ function quad(m, L) {
   return [out, 364];
 }
 
-// A line over an axis. line: points 0 to 100 in both directions, joined smoothly; zones: borders and labels.
+// A line over an axis. line: points 0 to 100 in both directions, joined smoothly; zones: borders and labels. marks: upright
+// lines from the axis to a height, with a point on the line and its two numbers (tick and value), or with a name and a value.
 function curve(m, L) {
   const [x0, x1, y0, y1] = [10, 292, 286, 34];
   const X = (v) => x0 + ((x1 - x0) * v) / 100;
   const Y = (v) => y0 + ((y1 - y0) * v) / 100;
   const out = [];
   let from = 0;
-  m.zones.forEach((z, i) => {
+  (m.zones || []).forEach((z, i) => {
     if (i % 2 === 0) out.push(rect(X(from), y1, X(z.to) - X(from), y0 - y1, 'mc-zone', 0));
     const [ty, tw] = m.stagger ? [y0 + 20 + (i % 2) * 20, 110] : [y0 + 20, X(z.to) - X(from) - 4];
     out.push(...text((X(from) + X(z.to)) / 2, ty, L(z.label), { width: tw, cls: 'mc-b', from: 'top' }));
@@ -74,6 +76,16 @@ function curve(m, L) {
     d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, ...c].map(r1).join(' ')}`;
   }
   out.push(path(d, 'mc-curve'));
+  for (const k of m.marks || []) {
+    const [x, y] = [X(k.x), Y(k.y)];
+    const edge = k.x === 0;
+    out.push(line(x, y0, x, y, 'mc-axis'));
+    if (k.tick) out.push(el('circle', { class: 'mc-dot-on', cx: r1(x), cy: r1(y), r: 5 }), ...text(x + (edge ? 4 : -11), y - (edge ? 18 : 6), k.value, { width: 40, anchor: edge ? 'start' : 'end', cls: 'mc-big' }), ...text(x + (edge ? -8 : 0), y0 + 18, k.tick, { width: 40, anchor: edge ? 'start' : 'middle', cls: 'mc-s', font: 13, from: 'top' }));
+    else {
+      const name = text(x + 6, y + 10, L(k.name), { width: 292 - x, anchor: 'start', cls: 'mc-b', from: 'top' });
+      out.push(...name, ...text(x + 6, y + 10 + 17 * name.length, L(k.value), { width: 292 - x, anchor: 'start', from: 'top' }));
+    }
+  }
   out.push(...text(x0, 18, `${L(m.y)} ↑`, { width: 280, anchor: 'start', cls: 'mc-m', from: 'top' }));
   out.push(...text(x1, 344, `${L(m.x)} →`, { width: 280, anchor: 'end', cls: 'mc-m', from: 'top' }));
   return [out, 354];
@@ -148,12 +160,13 @@ function steps(m, L) {
 }
 
 // A pyramid on its tip: the widest and strongest layer on top. up: it stands on its base, the last layer carries the rest.
+// on: the layer that stands out, when it is another one.
 function funnel(m, L) {
   const k = m.layers.length;
   const [y0, h, top, bottom] = [30, 62, ...(m.up ? [96, 296] : [296, 52])];
   const half = (y) => (top + ((bottom - top) * (y - y0)) / (k * h)) / 2;
   const out = [...text(2, 13, `${L(m.note)} ${m.up ? '↑' : '↓'}`, { width: 280, anchor: 'start', cls: 'mc-m' })];
-  const on = m.up ? k - 1 : 0;
+  const on = m.on ?? (m.up ? k - 1 : 0);
   m.layers.forEach((l, i) => {
     const [a, b] = [y0 + i * h, y0 + (i + 1) * h - 4];
     out.push(poly([[150 - half(a), a], [150 + half(a), a], [150 + half(b), b], [150 - half(b), b]], i === on ? 'mc-node-on' : 'mc-node'));
@@ -206,7 +219,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

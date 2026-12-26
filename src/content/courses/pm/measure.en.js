@@ -28,6 +28,7 @@ export default {
           teach: ['Look through the lens of waste, in Lean the word muda: work that takes time or money and adds nothing the customer pays for. At a bottling plant a pallet of finished product drives to the warehouse, back to the packing hall and then to the dock. The customer gets nothing from those trips. That is transport: moving things without gaining anything.', 'There are eight wastes: transport, inventory (too much lying around), motion (people walking or reaching), waiting, overproduction (making more or earlier than needed), overprocessing (doing something twice or too elaborately), defects and unused talent. The first seven are the list from Ohno, the man behind the Toyota production system. The eighth, the ideas and skills of people that nobody asks for, was added later in the West.'],
           why: ['The customer is the yardstick. A step adds value if the customer would miss it when it was gone. What nobody wants to pay for costs time and money and yields nothing.', 'Ohno looked at material and machines in a factory, so his list is about those. That people have ideas that go unused was added later as a waste of its own.'],
           simpler: ['Think of a restaurant bill. You pay for the meal you got, not for the plate that fell in the kitchen or the dish that was cooked twice. Whatever you would not have wanted to pay for is waste.', 'Think of a kitchen where the dishwasher has a quicker way to stack plates, but nobody ever asks. A dropped plate is easy to see, an unused idea is not. Still, the skill is paid for and does nothing.'],
+          model: { id: 'pm.measure.walk.eight', after: 1 },
           ask: ['r0', 'r3', 'c0'],
         },
         {
@@ -78,10 +79,10 @@ export default {
           why: 'If you follow one real item, you see where it lies waiting and where it comes back. The manual says how it should go, and an average does not show at which step it waits. A new design comes later: first you want to know what goes wrong now.',
         },
         {
-          q: 'You walk through a factory looking for waste. Ohno of Toyota listed seven kinds, such as waiting and inventory. Later an eighth was added. Which one?',
-          options: ['Unevenness: workload that swings between rush and idle time', 'Unused talent: ideas and skills of people that nobody asks for', 'Overburden: asking people or machines for more than they can sustain', 'Overproduction: making more or earlier than the next step needs'],
-          answer: 'Unused talent: ideas and skills of people that nobody asks for',
-          why: 'If you never ask an operator what he would change, his best idea stays in his head. That is unused talent. Fluctuating work (mura) and overburden (muri) belong to Lean too, but not to this list. Overproduction was already on it.',
+          q: 'A mechanic has learned to program robots. His company does not know this and hires a specialist for every change to the robot. Which of the eight wastes is this mainly?',
+          options: ['Overproduction: making more or earlier than the next step needs', 'Unused talent: not using what people know and can do', 'Overprocessing: making a product nicer or more elaborate than needed', 'Motion: people walk or reach more than the work needs'],
+          answer: 'Unused talent: not using what people know and can do',
+          why: 'The mechanic can do it himself, but nobody has asked him. So the company pays twice for the same knowledge. Nothing is made too much or too well, and nobody walks further because of it. So ask people what else they can do.',
         },
         {
           q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',
@@ -156,6 +157,7 @@ export default {
           teach: ['At a grid operator a connection request passes customer service, the planning office, design and the crews. Draw that as a swimlane map: one lane per person or department, a box per step and arrows for the hand-offs. A hand-off is the moment work passes from one lane to the next. Draw on paper, with the people who do the work. A map made at a desk shows the procedure, not the process.', 'Under each box you put data. Process time: the hours of real work in the step. Waiting time: how long the item lies before the next step. The number of hand-offs, because each hand-off is a chance to wait or to lose something. And % complete and accurate (%C&A): the share of items that arrive usable at the next step, without repair or return. If 7 of 10 requests arrive complete, that is 70%.'],
           why: ['Each lane is a person or department with its own priorities. What happens between two lanes belongs to nobody, so the waiting often sits on the arrows between the lanes.', 'A step can be fast and still cost a lot if part of the items come back. Process time counts only the hours in the step; %C&A counts how much work has to be redone later.'],
           simpler: ['Think of a relay race. Each runner covers their stretch fast, but the time goes into passing the baton: who waits for whom? You only see those moments at the changeover.', 'Think of a baker making cakes. Each takes an hour, but the filling was missing from some and they go back in the oven. The baker’s clock does not show that extra work.'],
+          model: { id: 'pm.measure.map.lanes', after: 1 },
           ask: ['r3', 'c0'],
         },
         {
@@ -658,6 +660,7 @@ export default {
           teach: ['You are going to collect the lead time of quotes. Who records what, where do they get it from and for how long? The answer is the data collection plan: a table of one page, one row per measure. The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract. Next to the project metric, also record splits, such as request type or region.', 'System data is cheap and covers many items, but it records what people booked, with the definitions of that system. Collecting by hand costs days but follows your definition. Use system data when its definition matches yours and ten items you checked agree with it. A mix is usual: the system for the measure, by hand for the reasons behind it.'],
           why: ['A split is a property of the item itself, such as its type. If you do not write it down with the item, you cannot find it again later and have to measure again.', 'A system is built for work, not for your question. It keeps what the work needed, so you must check whether that fits your definition.'],
           simpler: ['Think of a shopping receipt. If you only write down the total at checkout, you can no longer see later what the vegetables cost. What you do not write down per item, you do not get back.', 'Think of a bank statement. It lists every payment quickly and completely, but only what was paid. If you want to know the reason behind a payment, you have to ask the person who made it.'],
+          model: { id: 'pm.measure.plan.table', after: 1 },
           ask: ['r1', 'c0'],
         },
         {
@@ -1022,6 +1025,7 @@ export default {
           teach: ['A heat-pump request comes in on a Monday and the customer gets the connection date four weeks later. In DMAIC, Measure also counts how work flows, because most project goals are flow measures: how long, how many, how often right. Lead time is the elapsed time from the moment an item enters until it leaves. Here: 20 working days. Process time, or touch time, is the time someone really works on it. Here: 8 hours.', 'In an office the lead time is often ten times the process time or more: 8 hours in 160 hours is a factor of 20. The difference is waiting time: the work does not take long, it lies still. That is why a faster employee rarely shortens the lead time, while removing a wait does.'],
           why: ['Lead time counts everything that passes, process time only the work. The difference is therefore the time nobody works on the item, and that is mostly waiting.', 'Working faster shortens only the hours someone spends on the item. The waiting stays just as long, and that is most of the time.'],
           simpler: ['Think of a wedding dress at the tailor. The sewing takes a few hours, but the dress is only ready after weeks, because it lies in a queue between appointments. The waiting is the biggest part.', 'Think of a taxi stuck in a jam. A faster driver does not get you home sooner, because the problem is not the driving but the standing still.'],
+          model: { id: 'pm.measure.flowbasics.times', after: 1 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1159,6 +1163,7 @@ export default {
           teach: ['A team has 120 open requests and finishes 30 a week. How long does a request take on average? Little’s law, after John Little (1961), says: on average lead time = work in progress ÷ throughput. With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks. It holds for any stable process: a workshop, a queue, an office, a Kanban board. To shorten the lead time at the same throughput, you must lower the work in progress.', 'The conditions: the process is stable, you use averages over the same period, and work in progress and throughput count the same items. It is a relation between averages, not a promise for one request: one may take 2 weeks and another 8. If you know two of the three numbers, you can work out the third and use it as a check on your data.'],
           why: ['If as much leaves as arrives, the pile empties at the speed of the throughput. A pile of 120 clearing at 30 a week takes four weeks, so the wait is the pile divided by the rate.', 'The formula only holds if on average as much comes in as leaves. If the pile grows or shrinks, an average says nothing more about one request.'],
           simpler: ['Think of a bath with a tap and a drain. The more water is in it and the slower it drains, the longer a drop stays in the bath.', 'Think of an average waiting time at the doctor of a quarter of an hour. One person waits five minutes, another three quarters. The average is right, but it does not say how long you wait.'],
+          model: { id: 'pm.measure.little.law', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1292,12 +1297,7 @@ export default {
           teach: ['Add balancing measures. There are three kinds of measure: the outcome measure is what the customer feels, such as the share of quotes sent within 10 working days. A process measure shows whether the steps run as planned, for example % complete and accurate at the check. A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending. Choose one or two and give them a baseline in the same plan.'],
           why: ['An improvement in one place can cost something elsewhere: making a quote faster may mean checking less. A balancing measure captures that possible loss, so gain and loss are visible together.'],
           simpler: ['Think of a car made more economical with lighter parts. Fuel use is your goal, but you also watch safety, because it may suffer. The safety check is the balancing measure.'],
-          pictures: [
-            {
-              id: 'pm.measure.metrics.set',
-              alt: 'Table with three kinds of measure and an example of each: outcome, process and balancing, for the quote project.',
-            },
-          ],
+          model: { id: 'pm.measure.metrics.balancing', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -1312,6 +1312,7 @@ export default {
             ask: 'What do you report as the baseline, and which balancing measure do you add?',
             reveal: 'The average hides the tail. Within the promise: 15 of 20 quotes are at 10 days or less, so 75%. The 85th percentile is the 17th value, 14 days. Report the share within 10 days as the primary metric (75%), with the average of 9 and the 85th percentile of 14 beside it.\n\nAdd a balancing measure: the share of quotes revised after sending, and the planners’ overtime hours. Agree both with the sponsor before the tollgate, so a faster quote cannot be bought with more revisions.',
           },
+          model: { id: 'pm.measure.metrics.percentile', after: 0 },
           ask: ['r1', 'c1'],
         },
         {
