@@ -33,10 +33,10 @@ export function concede(m, L) {
     [x, y] = [x + 72, next];
   }
   out.push(line(x, y, 298, y, 'mc-spine'));
-  const floor = y + 26;
+  const floor = y + 30;
   out.push(line(2, floor, 298, floor, 'mc-stop'), ...text(2, floor + 18, L(m.floor), { width: 200, anchor: 'start', cls: 'mc-b' }));
-  out.push(...text(150, floor + 42, L(m.note), { width: 290, cls: 'mc-m' }));
-  return [out, floor + 60];
+  out.push(...text(x - 8, y + 12, `${L(m.note)} →`, { width: 206, anchor: 'end', cls: 'mc-m' }));
+  return [out, floor + 34];
 }
 
 // Two cakes: the small one is only cut, the bigger one is made bigger first by swapping.
@@ -55,7 +55,7 @@ export function tree(m, L) {
   need(m.offers.length === 3, 'offers: exactly three branches');
   const out = [line(2, 222, 298, 222, 'mc-stop')];
   for (const d of ['M150 222Q140 244 92 258', 'M150 222Q154 246 146 266', 'M150 222Q166 242 214 256', 'M146 232Q124 250 128 264', 'M156 232Q178 248 176 264']) out.push(path(d, 'mc-arc'));
-  for (const [x, y] of [[46, 72], [150, 46], [254, 72]]) out.push(path(`M150 134Q${(150 + x) / 2} ${y + 44} ${x} ${y + 18}`, 'mc-arc'));
+  for (const [x, y] of [[46, 72], [150, 46], [254, 72]]) out.push(path(`M150 134Q${(150 + x) / 2} ${y + 44} ${x} ${y + 24}`, 'mc-arc'));
   out.push(rect(122, 122, 56, 100, 'mc-cell-on', 8), ...text(150, 172, L(m.no), { width: 54, cls: 'mc-big mc-on' }));
   [[46, 72], [150, 46], [254, 72]].forEach(([x, y], i) => out.push(el('ellipse', { class: 'mc-cell', cx: x, cy: y, rx: 45, ry: 24 }), ...text(x, y, L(m.offers[i]), { width: 82, cls: 'mc-b' })));
   out.push(...text(150, 12, L(m.third), { width: 280, cls: 'mc-b' }));
@@ -79,40 +79,43 @@ export function modes(m, L) {
 export function prep(m, L) {
   need(m.rows.length === 5, 'rows: exactly five lines');
   const out = [rect(2, 2, 296, 252, 'mc-frame', 8)];
-  out.push(...text(150, 20, L(m.you), { width: 90, cls: 'mc-b' }), ...text(246, 20, L(m.them), { width: 100, cls: 'mc-b' }));
+  out.push(...text(168, 20, L(m.you), { width: 60, cls: 'mc-b' }), ...text(246, 20, L(m.them), { width: 100, cls: 'mc-b' }));
   m.rows.forEach((r, i) => {
     const y = 34 + i * 44;
-    out.push(line(2, y, 298, y, 'mc-thin'), ...text(12, y + 22, L(r), { width: 96, anchor: 'start', cls: 'mc-b' }));
-    for (const [dy, len] of [[16, 62], [29, 44]]) out.push(line(118, y + dy, 118 + len, y + dy, 'mc-rule'));
+    out.push(line(2, y, 298, y, 'mc-thin'), ...text(12, y + 22, L(r), { width: 130, anchor: 'start', cls: 'mc-b' }));
+    for (const [dy, len] of [[16, 40], [29, 28]]) out.push(line(148, y + dy, 148 + len, y + dy, 'mc-rule'));
     out.push(rect(198, y + 6, 92, 32, 'mc-ext', 4), ...text(244, y + 22, '?', { cls: 'mc-big' }));
   });
-  out.push(...text(150, 272, L(m.note), { width: 290, cls: 'mc-m' }));
+  out.push(...text(246, 270, L(m.note), { width: 104, cls: 'mc-m' }));
   return [out, 286];
 }
 
-// An anchor at the first number; the estimates are on ropes to it.
+// An anchor hangs at the first number on the line; later estimates are tied to it and get pulled back along the line.
 export function anchor(m, L) {
-  const [ax, ay] = [68, 168];
-  const out = [line(2, 232, 298, 232, 'mc-axis'), ...text(296, 250, `${L(m.axis)} →`, { width: 120, anchor: 'end', cls: 'mc-m' })];
-  for (const x of [156, 214, 272]) {
-    out.push(path(`M${x} 228Q${(x + ax) / 2} ${r1(292 - x / 2)} ${ax + 6} ${ay - 66}`, 'mc-dash'), dot(x, 232, 9, 'mc-head'), arrow(x - 26, 232, -1, 0, 'mc-head-m', 10));
+  const [x, y] = [66, 78];
+  const out = [line(2, y, 288, y, 'mc-axis'), arrow(298, y, 1, 0, 'mc-head-m'), ...text(298, y + 22, `${L(m.axis)} →`, { width: 100, anchor: 'end', cls: 'mc-m' })];
+  for (const [cx, sag] of [[150, 46], [204, 82], [258, 118]]) {
+    out.push(path(`M${cx} ${y}Q${(cx + x) / 2} ${y + sag} ${x} ${y}`, 'mc-dash'), line(cx - 10, y, cx - 24, y, 'mc-spine'), arrow(cx - 34, y, -1, 0, 'mc-head', 13), dot(cx, y, 9, 'mc-head'));
   }
-  out.push(dot(ax, ay - 66, 10, 'mc-ladder'), path(`M${ax} ${ay - 56}V${ay + 46}M${ax - 26} ${ay - 36}H${ax + 26}M${ax - 44} ${ay + 8}Q${ax - 36} ${ay + 48} ${ax} ${ay + 46}Q${ax + 36} ${ay + 48} ${ax + 44} ${ay + 8}`, 'mc-ladder'));
-  out.push(...text(ax, 30, L(m.first), { width: 130, cls: 'mc-b' }), line(ax, 62, ax, ay - 80, 'mc-thin'));
-  out.push(...text(216, 270, L(m.guesses), { width: 160, cls: 'mc-b' }), ...text(150, 310, L(m.note), { width: 290, cls: 'mc-m' }));
-  return [out, 328];
+  const b = y + 160; // the lowest point of the anchor
+  out.push(path(`M${x} ${y}V${b}M${x - 24} ${y + 44}H${x + 24}M${x - 48} ${b - 46}Q${x - 40} ${b} ${x} ${b}Q${x + 40} ${b} ${x + 48} ${b - 46}`, 'mc-ladder'));
+  for (const s of [-1, 1]) out.push(arrow(x + 50 * s, b - 60, 0.2 * s, -1, 'mc-head', 20));
+  out.push(dot(x, y, 11, 'mc-node-on'));
+  out.push(...text(x, 34, L(m.first), { width: 124, cls: 'mc-b' }), ...text(204, 34, L(m.guesses), { width: 150, cls: 'mc-b' }), ...text(150, b + 28, L(m.note), { width: 290, cls: 'mc-m' }));
+  return [out, b + 46];
 }
 
-// A golden bridge over the water, from their position to a yes. planks: three things that make it easy to cross.
+// A golden bridge over the water, from their no to a yes. planks: three things that make it easy to cross.
 export function bridge(m, L) {
   need(m.planks.length === 3, 'planks: exactly three');
   const out = [path('M2 120H66Q84 124 82 146V162H2Z', 'mc-bank'), path('M298 120H234Q216 124 218 146V162H298Z', 'mc-bank')];
   out.push(path('M74 160q19 -8 38 0t38 0t38 0t38 0', 'mc-wave'));
-  out.push(path('M56 120Q150 28 244 120L228 120Q150 62 72 120Z', 'mc-wait'), path('M56 120Q150 28 244 120M72 120Q150 62 228 120', 'mc-ladder'));
+  out.push(path('M56 120Q150 28 244 120L228 120Q150 62 72 120Z', 'mc-wait'), dot(28, 84, 9, 'mc-head'), path('M14 118a14 20 0 0 1 28 0z', 'mc-head'), path('M56 120Q150 28 244 120M72 120Q150 62 228 120', 'mc-ladder'));
   for (const t of [0.25, 0.5, 0.75]) {
     const x = r1(56 + 188 * t);
     const top = r1(120 - 184 * t * (1 - t));
-    out.push(line(x, top, x, r1(120 - 116 * t * (1 - t)), 'mc-ladder'));
+    const u = (x - 72) / 156; // the lower arch starts further in, so the same x lies elsewhere on it
+    out.push(line(x, top, x, r1(120 - 116 * u * (1 - u)), 'mc-ladder'));
   }
   out.push(...text(2, 24, L(m.from), { width: 90, anchor: 'start', cls: 'mc-b' }), ...text(298, 24, L(m.to), { width: 90, anchor: 'end', cls: 'mc-b' }));
   m.planks.forEach((p, i) => {
@@ -192,9 +195,10 @@ export function doors(m, L) {
 
 // A small iceberg for two layers: what is said above the water, the reason below it.
 export function berg(m, L) {
-  const out = [poly([[138, 4], [190, 20], [232, 108], [68, 108], [100, 32]], 'mc-cell'), poly([[38, 134], [264, 134], [288, 190], [226, 262], [136, 278], [52, 232], [16, 184]], 'mc-cell-on')];
-  out.push(path(`M2 122q18 -8 37 0${'t37 0'.repeat(7)}`, 'mc-wave'));
-  out.push(...text(150, 62, L(m.above.label), { width: 130, cls: 'mc-b' }), ...text(150, 86, L(m.above.note), { width: 140, cls: 'mc-s', font: 13 }));
-  out.push(...text(150, 180, L(m.below.label), { width: 200, cls: 'mc-b mc-on' }), ...text(150, 208, L(m.below.note), { width: 210, cls: 'mc-s mc-on', font: 13 }));
-  return [out, 282];
+  const water = 116;
+  const out = [poly([[104, 24], [146, 4], [196, 26], [250, water], [50, water]], 'mc-cell'), poly([[50, water], [250, water], [286, 178], [226, 256], [136, 276], [52, 228], [16, 172]], 'mc-cell-on')];
+  out.push(path(`M2 ${water}q18 -8 37 0${'t37 0'.repeat(7)}`, 'mc-wave'));
+  out.push(...text(150, 48, L(m.above.label), { width: 100, cls: 'mc-b' }), ...text(150, 82, L(m.above.note), { width: 116, cls: 'mc-s', font: 13 }));
+  out.push(...text(150, 176, L(m.below.label), { width: 200, cls: 'mc-b mc-on' }), ...text(150, 204, L(m.below.note), { width: 210, cls: 'mc-s mc-on', font: 13 }));
+  return [out, 280];
 }

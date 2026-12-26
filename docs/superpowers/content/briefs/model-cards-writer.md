@@ -5,7 +5,7 @@
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
 5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
-6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Aim lower: at 360 px the back should need little scrolling.
+6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
 9. Check: `node src/content/courses/validate.js`, add the id to `LIVE` in `tests/modelcards.test.js`, then `LOOK_ONLY='deck model' node e2e/look.mjs <folder>` measures every drawing in nl and en.
@@ -80,12 +80,12 @@ Numbers are written with a comma in Dutch and a point in English by the shape it
 |---|---|---|---|
 | `berg` | A small iceberg with two layers | `above`, `below` ({ `label`, `note` } L) | `pm.negotiate.interests.position` |
 | `zopa` | Two price bars that overlap (the zone), and two that do not; BATNA leads to your limit | `batna`, `you`, `them`, `floor`, `zone`, `theirs`, `none`, `price` L | `pm.negotiate.batna.theirs` |
-| `concede` | Drops on one scale, each smaller, ending above the walk-away line | `open`, `floor`, `note` L; `steps` (3 of { `size`, `label` L }, each smaller) | `pm.negotiate.concede.pattern` |
+| `concede` | Drops on one scale, each smaller, ending above the walk-away line; `note` points at the last step | `open`, `floor`, `note` L; `steps` (3 of { `size`, `label` L }, each smaller) | `pm.negotiate.concede.pattern` |
 | `cakes` | A small cake cut in two, a bigger one below | `claim`, `you`, `them`, `cut`, `trade`, `create`, `bigger` L | `pm.negotiate.package.value` |
 | `tree` | Yes in the roots, no as the trunk, three branches | `offers` (3 L), `third`, `no`, `clear`, `first` L | `pm.negotiate.no.yesnoyes` |
 | `modes` | Two axes, four corners and one in the middle | `y`, `x`, `competing`, `collaborating`, `compromising`, `avoiding`, `accommodating` L | `pm.negotiate.assert.modes` |
-| `prep` | Sheet: five lines, your column filled, theirs as estimates | `you`, `them`, `note` L; `rows` (5 L) | `pm.negotiate.prepare.sheet` |
-| `anchor` | An anchor at the first number, later estimates on ropes | `first`, `guesses`, `axis`, `note` L | `pm.negotiate.anchor.anchor` |
+| `prep` | Sheet: five lines, your column filled, theirs with question marks and `note` below it | `you`, `them`, `note` L; `rows` (5 L) | `pm.negotiate.prepare.sheet` |
+| `anchor` | An anchor hangs at the first number on a line, later estimates are pulled back to it | `first`, `guesses`, `axis`, `note` L | `pm.negotiate.anchor.anchor` |
 | `bridge` | A golden bridge over water, three numbered things below | `from`, `to` L; `planks` (3 L) | `pm.negotiate.escalate.bridge` |
 | `quartiles` | Real score and own estimate per quarter, numbers on the outer two | `actual`, `guess` (4 numbers, 0 to 100); `y`, `low`, `high`, `real`, `own` L | `pm.outside.humility.trap` |
 | `lookback` | From the failed end back to today, three notes | `notes` (3); `failed`, `now`, `back`, `why`, `note` L | `pm.outside.fail.premortem` |

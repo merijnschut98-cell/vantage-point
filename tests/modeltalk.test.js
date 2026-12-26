@@ -50,7 +50,8 @@ test('modes: competing top left, collaborating top right, compromise in the midd
 
 test('quartiles: the real numbers of Kruger and Dunning 1999, study 2; no mountain', async () => {
   const m = await live('pm.outside.humility.trap');
-  assert.deepEqual([m.draw.actual[0], m.draw.guess[0], m.draw.actual[3], m.draw.guess[3]], [12, 62, 86, 68]);
+  // The outer four are in the text of the paper, the inner four are read from its figure 2 (the line "perceived test score").
+  assert.deepEqual([m.draw.actual, m.draw.guess], [[12, 32, 56, 86], [62, 64, 52, 68]]);
   assert.ok(m.draw.actual.every((v, i, a) => !i || v > a[i - 1]), 'real score rises with the quartile');
   for (const t of ['12', '62', '86', '68']) assert.ok(texts(drawn(m)).includes(t), t);
   await refused('pm.outside.humility.trap', (d) => ({ guess: [62, 64, 52, 120] }), /0 to 100/);
@@ -65,6 +66,37 @@ test('cloud: every dot is an earlier project and the plan stands left of the mid
 
 test('doors: one door has two arrows, the other one', async () => {
   assert.equal(ofClass(drawn(await live('pm.outside.decide.doors')), 'mc-head', 'polygon').length, 3);
+});
+
+test('berg: one iceberg, cut by the waterline and not by a gap', async () => {
+  const [top, below] = drawn(await live('pm.negotiate.interests.position')).filter((n) => n.tag === 'polygon').map((n) => n.attrs.points.split(' ').map((p) => p.split(',').map(Number)));
+  const line = Math.max(...top.map((p) => p[1]));
+  const at = (pts) => pts.filter((p) => p[1] === line).map((p) => p[0]).sort((a, b) => a - b);
+  assert.equal(at(top).length, 2);
+  assert.deepEqual(at(top), at(below));
+});
+
+test('concede: the note stands beside the last step, above the walk-away line', async () => {
+  const m = await live('pm.negotiate.concede.pattern');
+  const nodes = drawn(m);
+  assert.ok(nodes.find((n) => n.text?.startsWith(m.draw.note.nl)).attrs.y < ofClass(nodes, 'mc-stop', 'line')[0].attrs.y1);
+});
+
+test('prep: "estimates" stands under the column of the other side', async () => {
+  const m = await live('pm.negotiate.prepare.sheet');
+  const at = (l) => drawn(m).find((n) => n.text === l.nl).attrs.x;
+  assert.equal(at(m.draw.note), at(m.draw.them));
+});
+
+test('anchor: the anchor hangs at the first number on the line, and every estimate lies on that line and is pulled back to it', async () => {
+  const nodes = drawn(await live('pm.negotiate.anchor.anchor'));
+  const y = ofClass(nodes, 'mc-axis', 'line')[0].attrs.y1;
+  const first = nodes.find((n) => n.tag === 'circle' && n.attrs.class === 'mc-node-on').attrs;
+  const later = ofClass(nodes, 'mc-head', 'circle').map((n) => n.attrs);
+  assert.equal(first.cy, y);
+  assert.equal(later.length, 3);
+  assert.ok(later.every((c) => c.cy === y && c.cx > first.cx));
+  assert.equal(ofClass(nodes, 'mc-dash', 'path').filter((p) => p.attrs.d.endsWith(` ${first.cx} ${y}`)).length, 3);
 });
 
 test('the shape file is small and in the shell', () => {
