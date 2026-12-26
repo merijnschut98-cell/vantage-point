@@ -359,7 +359,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.drawings.gdt` | 1/4 frame | Feature control frame | The frame cut open: symbol, value, datums | ASME Y14.5, ISO 1101 | yes | - | new card |
 | `eng.drawings.sis` | 1/5 layers | Layers of protection | Onion of control, alarm, trip, relief | CCPS | yes | - | new card |
 | `eng.drawings.pid_control` | 1/5 p | PID: now, past, coming | Own: one error line; P looks at now, I at the area behind, D at the slope ahead | our own | own | - | new card |
-| `eng.flow.takt` | 5/5 lead | Takt, cycle and lead time | Own: three rulers on one product: the customer's beat, the station's beat, the whole way | our own | own | - | new card |
+| `eng.flow.takt` | 4/5 lead | Takt, cycle and lead time | Own: three rulers on one product: the customer's beat, the station's beat, the whole way | our own | own | - | new card |
 | `eng.flow.balance` | 5/5 yamazumi | Yamazumi chart | Stacked bars per operator under the takt line | Toyota practice | yes | - | new card |
 | `eng.flow.toc` | 1/5 steps | Five focusing steps | Five steps in a ring, back to the first | Goldratt | yes | - | new card |
 | `eng.flow.toc` | 3/5 subordinate | Drum, buffer, rope | Drum at the narrow step, buffer before it, rope to the start | Goldratt | yes | - | new card |
