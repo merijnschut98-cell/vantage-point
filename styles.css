@@ -1945,7 +1945,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* The model card of a lesson (src/ui/modelcard.js): the drawing on the front, what it means on the back. Every colour is a
    token, so light and dark both work. */
 .model-card { cursor: pointer; }
-.fc.mc { flex: 1 0 auto; perspective: 2400px; }
+/* No perspective of its own: the whole card turns (.card-turn-in), and with one Chrome left the back painted askew after the turn. */
+.fc.mc { flex: 1 0 auto; perspective: none; }
 .mc-face { flex: 1 0 auto; gap: 12px; }
 .mc-title:focus { outline: none; }
 .mc-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
