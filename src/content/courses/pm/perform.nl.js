@@ -414,7 +414,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat SMART toetst en wat niet, met één doel van een productievloer.',
       terms: [
-        { term: 'SMART', def: 'Vijf eisen van Doran (1981) aan een goed opgeschreven doel: het is duidelijk, je kunt het meten, iemand is ervan, het is haalbaar en er hangt een datum aan.' },
+        { term: 'SMART', def: 'Vijf eisen van Doran (1981) aan een goed opgeschreven doel: het is duidelijk, je kunt het meten, iemand is er verantwoordelijk voor, het is haalbaar en er hangt een datum aan.' },
         { term: 'Toewijsbaar', def: 'De A in Dorans oorspronkelijke SMART (assignable): er is een persoon verantwoordelijk voor het doel.' },
         { term: 'Doel', def: 'Wat je wilt bereiken en waarom, zoals minder klachten van klanten.' },
         { term: 'Streefwaarde', def: 'Het niveau van een KPI waar je op een bepaalde datum op mikt, vaak de groene lijn op een bord.' },

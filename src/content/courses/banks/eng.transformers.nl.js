@@ -203,7 +203,7 @@ export default {
       topic: 'condition',
       level: 4,
       source: { lesson: 'eng.transformers.health', quote: 'Kalibratie maakt van een score een faalkans per jaar.' },
-      q: 'Een netbeheerder geeft elke transformator een cijfer voor zijn conditie. Van de 1.000 met het slechtste cijfer gingen er vorig jaar 12 stuk. Van de 1.000 oudste waren dat er 11. Wat zegt dat over het cijfer?',
+      q: 'Een netbeheerder geeft elke transformator een cijfer voor zijn conditie. Gemiddeld gaan er 3 op de 1.000 per jaar stuk. Van de 1.000 met het slechtste cijfer gingen er vorig jaar 12 stuk. Van de 1.000 oudste waren dat er 11. Wat zegt dat over het cijfer?',
       options: ['Het werkt goed: vervang voortaan op dit cijfer, en niet meer op leeftijd', 'Het is fout: slechte transformatoren horen veel vaker stuk te gaan dan oude', 'Het voegt nog weinig toe: wie de oudste kiest, vindt er bijna evenveel', 'Het zegt niets: 1.000 transformatoren zijn te weinig om iets te zien'],
       answer: 'Het voegt nog weinig toe: wie de oudste kiest, vindt er bijna evenveel',
       why: 'Het cijfer vindt wel slechte transformatoren, maar alleen naar leeftijd kijken doet dat bijna net zo goed: 11 tegen 12. Alle metingen achter het cijfer hebben hun nut dus nog niet bewezen. Vraag wat ze toevoegen voordat je er miljoenen aan vervanging op baseert.',

@@ -1864,7 +1864,7 @@ export default {
         { term: 'IES-klasse', def: 'Rendementsklasse van motor en regelaar samen (IES0 tot IES2), uit IEC 61800-9-2.' },
         { term: 'Remweerstand', def: 'Een weerstand die de energie die een last terugstuurt naar de regelaar omzet in warmte.' },
         { term: 'Terugleverende regelaar', def: 'Een regelaar die remenergie terugvoedt naar het fabrieksnet in plaats van haar te verstoken.' },
-        { term: 'Safe torque off', def: 'Een functie in een motorregelaar waardoor de motor geen draaikracht meer kan maken. De spanning is er dan niet af, dus het is geen scheiding.' },
+        { term: 'Safe torque off', def: 'Een functie in een motorregelaar waardoor de motor geen draaikracht meer kan maken. De spanning is er dan niet af: om veilig aan de motor te werken moet je hem nog van het net scheiden.' },
         { term: 'EMC-categorie', def: 'De klasse in IEC 61800-3, C1 tot C4, die zegt waar een regelaar mag worden gebruikt zonder andere apparatuur te storen.' },
       ],
     },

@@ -9,7 +9,7 @@ export default {
       level: 1,
       source: { lesson: "eng.mechanics.forces", quote: "Een moment is een draaiende kracht: kracht × arm, de afstand van het draaipunt tot waar de kracht aangrijpt." },
       kind: "gap",
-      q: 'Een heftruck pakt twee keer dezelfde pallet. De tweede keer ligt het zwaartepunt verder van de mast. De pallet is even zwaar, maar nu wil de truck voorover kantelen. Wat is er groter geworden?',
+      q: 'Een heftruck pakt twee keer dezelfde pallet. De tweede keer ligt het zwaartepunt verder van de mast. De pallet is even zwaar, maar nu wil de truck voorover kantelen. Welk woord ontbreekt hieronder?',
       text: 'Groter geworden is, gerekend om de voorwielen: ___',
       accept: ["moment","koppel"],
       choices: ["moment","massa","dichtheid","wrijving"],
