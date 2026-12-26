@@ -4,7 +4,7 @@ const top = '.screen.feedback .reel-card:not([aria-hidden])';
 
 // Press on until the card that holds `selector` lies on top; back again from the start when it was passed.
 export async function toCard(page, selector) {
-  await page.locator('.screen.feedback .reel-card').first().waitFor();
+  await page.locator('.screen.feedback .reel-card').first().waitFor({ state: 'attached' });
   const has = () => page.evaluate(([t, s]) => { const c = document.querySelector(t); return !!c && (c.matches(s) || !!c.querySelector(s)); }, [top, selector]);
   for (const dir of ['reel-next', 'reel-prev']) {
     for (let i = 0; i < 20; i++) {

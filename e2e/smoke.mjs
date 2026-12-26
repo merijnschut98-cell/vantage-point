@@ -1512,9 +1512,9 @@ await step('lesson: 3 rounds', async () => {
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor();
     await seeCard(page, '.coach-card .scores', { timeout: 5000 });
-    await page.locator('.rate-btn').nth(3).click();
+    await rate(page, 4);
     if (i === 0) await shot('04-feedback');
-    await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
+    await goOn(page);
   }
   await page.getByRole('heading', { name: 'Les voltooid' }).waitFor(); // the live region says it too
   await shot('05-done');
@@ -1865,6 +1865,7 @@ await step('make it harder adds a modifier with a feedback note', async () => {
   if (await ready.isVisible().catch(() => false)) await ready.click();
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await seeCard(page, '.modifier-card', { timeout: 3000 });
   await page.locator('.note', { hasText: '+5 XP' }).waitFor({ timeout: 3000 });
 });
 
