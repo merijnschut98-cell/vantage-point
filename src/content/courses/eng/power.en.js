@@ -566,10 +566,10 @@ export default {
           why: 'Lighting, leaks and standby carry on even when nothing is made: that is the fixed part. The rest grows with output. With an average per tonne you predict too little in a quiet month, because the fixed part does not shrink. The saving is the prediction minus the real use.',
         },
         {
-          q: 'In a month with low output, kWh per tonne rose, though no one ran the line worse. What is the most likely reason?',
-          options: ['The meter reads high when output is low', 'The grid tariff rises when output falls', 'Base load is spread over fewer tonnes', 'Operators waste more energy on slow days'],
-          answer: 'Base load is spread over fewer tonnes',
-          why: 'The fixed part of the energy stays while the tonnes drop, so the ratio rises by itself.',
+          q: 'In a month with low output the energy use per tonne rose. The settings, the number of starts and the weather were the same as the month before. What is the most likely reason?',
+          options: ['The line started up more often, and that costs energy', 'The plant used more heating, because it was colder', 'The fixed energy use was spread over fewer tonnes', 'The machines were set wrongly for a low speed'],
+          answer: 'The fixed energy use was spread over fewer tonnes',
+          why: 'A plant also uses energy when little comes out: lighting, ventilation, compressors. That fixed part, the base load, stays while the tonnes drop. So per tonne it rises by itself. More starts or colder weather can explain it too, but those were the same here.',
         },
         {
           q: 'You want to prove what a new compressor saves. It has a meter of its own that measures all its electricity before and after the project. A protocol for such proof (IPMVP) has four ways. Which one do you use here?',
@@ -578,10 +578,10 @@ export default {
           why: 'The meter hangs on the project and you need not estimate anything. On the main meter a busy month or a new line can hide your saving. A meter of its own does cost money. If the saving is small and something runs very evenly, one measurement with an estimate can be enough.',
         },
         {
-          q: 'A supplier promises 12% energy savings from a new control system in his brochure. What is the best response?',
-          options: ['Put the 12% in the action plan of the energy review', 'Ask what it was compared with, at what output and how it was measured', 'Ask for a higher percentage, because a brochure is usually cautious', 'Install the system and derive the saving from the next year’s energy bill'],
-          answer: 'Ask what it was compared with, at what output and how it was measured',
-          why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know what it was compared with (the baseline) and how it was measured can you see whether it holds for you. On a bill a year later everything is mixed up.',
+          q: 'A supplier promises 12% energy savings from a new control system in his brochure. You want to know whether that figure says anything about your plant. What is the best first question?',
+          options: ['How many plants in our sector already have this system?', 'What was the 12% compared with, and at what output?', 'What do you pay back if the 12% is not reached?', 'How soon does the system pay back at 12% savings?'],
+          answer: 'What was the 12% compared with, and at what output?',
+          why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know the starting point (the baseline) can you apply the 12% to yours. A guarantee is a good question for the contract, but that needs a clear starting point too.',
         },
         {
           q: 'ISO 50001 is a standard for companies that want to work on their energy use in a planned way. What belongs to it? Select all that apply.',
@@ -1190,16 +1190,16 @@ export default {
           why: 'When production is down, whatever is quick wins. That may be an old motor that uses too much power for years. With a list you know beforehand which motors run a lot and so deserve an efficient successor, and you can have it ready in time.',
         },
         {
-          q: 'A rewind shop offers a cheap repair: it strips the old winding by burning it out at a high, uncontrolled temperature. Why should you care?',
-          options: ['The motor will turn the other way afterwards', 'The motor loses its IE label and cannot be sold', 'The heat can damage the iron, so it needs more power', 'Rewinding is no longer allowed under EU rules'],
-          answer: 'The heat can damage the iron, so it needs more power',
-          why: 'Inside a motor are thin metal sheets with an insulating layer between them: the core. If that gets too hot, the layer disappears and extra currents run through the metal. The motor runs warmer and uses more electricity for years. So ask whether the shop controls and records the temperature.',
+          q: 'An old motor, long out of warranty, needs new copper wire. A cheap shop burns out the old winding at a high temperature that it does not control. The motor simply runs afterwards. Why can this still become expensive?',
+          options: ['The new winding wears much faster because of the heat', 'The motor loses the warranty of its manufacturer', 'The motor takes more power, as the iron is damaged', 'The motor runs slower, as the copper is thinner'],
+          answer: 'The motor takes more power, as the iron is damaged',
+          why: 'Inside a motor are thin metal sheets with an insulating layer between them. If that gets too hot, the layer can disappear and extra currents run through the metal. The motor then uses more for years. The new winding only goes in after the burning. Ask whether the shop controls and records the temperature.',
         },
         {
-          q: 'A large fan motor that runs many hours has burnt out. A rewind costs almost half of a new, efficient IE4 motor. What belongs in the decision under a good motor policy?',
-          options: ['The repair price: it is below the new price, so rewinding wins', 'What the energy loss after a rewind costs at so many running hours', 'Which supplier can deliver the motor first, whatever the energy use', 'The brand of the old motor, because another brand does not fit the foundation'],
-          answer: 'What the energy loss after a rewind costs at so many running hours',
-          why: 'A rewind is only cheap when the repair stays well below the new price and the energy loss is small. At many running hours the more efficient motor often pays for itself.',
+          q: 'A large fan motor has burnt out. It runs almost all year. A spare motor is in place now, so there is no rush. A rewind costs almost half of a new, efficient motor. What weighs most in the choice?',
+          options: ['Which motor of the two can be delivered fastest', 'What the difference in power costs per year', 'What the old motor cost when it was bought', 'How much lower the bill for the rewind is'],
+          answer: 'What the difference in power costs per year',
+          why: 'For a motor that runs so many hours, electricity is by far the largest cost. A small difference in efficiency then adds up every year and can outgrow what you save on the repair. Delivery time weighs most if the line stands still. What the old motor once cost no longer changes anything.',
         },
         {
           q: 'A plant wants shorter downtime at a motor failure. Which measures help? Select all that apply.',
@@ -1809,10 +1809,10 @@ export default {
           why: 'STO stops the drive from making torque; it is not isolation, and the drive stays live.',
         },
         {
-          q: 'A hoist motor of 22 kW often feeds back a lot of power while lowering. What is the logical choice for that energy?',
-          options: ['A braking resistor that turns the energy into heat', 'A regenerative drive that returns the energy', 'A bigger motor that takes over the braking', 'A soft starter that cushions the load while lowering'],
-          answer: 'A regenerative drive that returns the energy',
-          why: 'A load that is lowered pushes the motor round, like a bicycle rolling down a hill. That produces electricity. If it happens often, it is a waste to burn it off: the drive sends it back to the plant grid. If braking happens only once a day, a resistor is cheaper and good enough.',
+          q: 'A hoist lowers heavy loads all day. The falling load then pushes the motor round, which keeps producing a lot of energy. Which choice suits that energy?',
+          options: ['A braking resistor, which turns the energy into heat', 'A drive that feeds the energy back into the grid', 'A soft starter, which lowers the load more gently', 'A heavier motor, which absorbs the energy itself'],
+          answer: 'A drive that feeds the energy back into the grid',
+          why: 'A motor that is pushed round produces electricity, like a bicycle dynamo. If that happens all day, it is a waste to burn it off: the drive sends it to the plant grid. If a machine brakes only once a day, a resistor is cheaper and good enough. A soft starter only helps with starting and stopping.',
         },
         {
           q: 'A machine builder chooses heavy-duty drives everywhere, which can take 150% current for a while. Also for cooling water pumps, which start light and are rarely overloaded. What do you ask him?',
@@ -2358,10 +2358,10 @@ export default {
       title: 'Fluid power: safe by design, and choosing the actuator',
       pre: [
         {
-          q: 'A pneumatic machine is switched off and its main air valve closed. One cylinder still holds a clamp shut. Why?',
-          options: ['The PLC still holds the valve output on', 'The compressor keeps running in the background', 'Air trapped behind a valve keeps the pressure', 'The cylinder is spring-loaded to open'],
-          answer: 'Air trapped behind a valve keeps the pressure',
-          why: 'The valve stops new air, but the air that is already in the cylinder cannot get out. It keeps pushing, just as in a pumped-up tyre. If you loosen a hose, the clamp can move suddenly. So first secure what can move, vent, and check that the pressure is really gone.',
+          q: 'A compressed-air machine is off: the power is cut and the main air valve is closed. Yet a cylinder without a spring still holds a clamp firmly shut. What is the likely reason?',
+          options: ['The control system still operates the valve of the clamp', 'The compressor still feeds air to the clamp', 'The air in the cylinder is trapped and keeps pushing', 'The spring in the cylinder is stronger than the air'],
+          answer: 'The air in the cylinder is trapped and keeps pushing',
+          why: 'The valve stops new air, but the air in the cylinder cannot get out and keeps pushing, as in a pumped-up tyre. If you loosen a hose, the clamp can move suddenly and injure someone. So first secure what can move, vent, and check that the pressure is gone.',
         },
       ],
       parts: [
@@ -2445,10 +2445,10 @@ export default {
       said: 'What engineers say: “Isolator off isn’t enough. Dump the air, block the ram, check the gauge reads zero, then try it. And that hose is nine years old.”',
       recall: [
         {
-          q: 'The ram of a hydraulic press is raised, and the pump is locked out. What makes it safe to reach under the ram?',
-          options: ['Switching off the pump motor at the panel', 'Blocking the ram, proving zero pressure', 'Closing the directional valve by hand', 'Pressing and latching the emergency stop'],
-          answer: 'Blocking the ram, proving zero pressure',
-          why: 'The ram hangs on oil. If a valve leaks or a hose bursts, it comes down, even with the pump off. A sturdy block or a pin holds it, whatever the oil does. Then check that the pressure is at zero and try to start. An emergency stop does not hold the ram.',
+          q: 'The heavy ram of a hydraulic press hangs raised on oil pressure. The pump is switched off and locked out. A technician has to work under the ram. What has to happen first?',
+          options: ['Release the pressure of the ram and prove zero on the gauge', 'Block the ram, then release pressure and prove zero', 'Close the control valve of the press, then measure leaks', 'Latch the emergency stop of the press, then try to start'],
+          answer: 'Block the ram, then release pressure and prove zero',
+          why: 'The ram hangs on oil. If you release the pressure without a block, it comes down and can crush someone. So first a sturdy block or a pin, then release the pressure, check for zero and try to start. A valve can leak, and an emergency stop holds nothing up. Without a block only if nothing can drop.',
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
@@ -2463,10 +2463,10 @@ export default {
           why: 'The valve sits on the cylinder itself, so before the hose that bursts. Without a control signal it stays shut and the oil cannot get out. This is called a load-holding valve. A valve in the hose only slows things down. Even with such a valve, never go under a load that is not blocked.',
         },
         {
-          q: 'A pneumatic cylinder at 6 bar holds 1 litre. Yet the compressor has to draw in about 7 litres of outside air for each filling. Why is that?',
-          options: ['The piston has to move the rod itself during the stroke too', 'The cylinder leaks more by nature than a hydraulic cylinder', 'The air in the cylinder is compressed, so much more of it fits in', 'The air has to be dried again before the next stroke'],
-          answer: 'The air in the cylinder is compressed, so much more of it fits in',
-          why: 'The air in the cylinder is compressed. At 6 bar it holds about seven times as much ordinary outside air as would fit without pressure. The compressor first has to draw in and compress all that air, and after the stroke you simply blow it away. That is why a small cylinder that moves often is still a big user.',
+          q: 'A compressed-air cylinder at 6 bar holds 1 litre. There are no leaks. Yet the compressor has to draw in about 7 litres of outside air for each filling. Why is that?',
+          options: ['The cylinder is filled on two sides in one stroke', 'The dryer and filters keep a large part of the outside air', 'The air in the cylinder is strongly compressed', 'The air expands from the heat of the compressor'],
+          answer: 'The air in the cylinder is strongly compressed',
+          why: 'At 6 bar the same space holds about seven times as much air as outside. The compressor first has to draw in and compress all that air, and after the stroke you blow it away. That is why a small cylinder that moves often is a big user. Drying costs something too, but not nearly as much.',
         },
         {
           q: 'A builder makes a machine that moves with oil and with compressed air. For safety he needs three documents. What is each about?',

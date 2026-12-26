@@ -635,11 +635,11 @@ export default {
           why: 'You cannot hire part of an operator. Five gives waiting time, four needs overtime or a better balance, and you weigh those two against each other. Takt comes from demand, so you cannot shorten it to fill a person.',
         },
         {
-          q: 'A line has to make 500 parts one week and 900 the next. Each time a different number of people is needed. A colleague suggests heijunka, an approach that takes away the cause. What does it involve?',
-          hint: 'Look at where the swings come from. Does the measure deal only with the effect, or with the cause?',
-          options: ['Speeding up the line in the weeks with 900 parts', 'Keeping agency workers in reserve for busy weeks', 'Using the best operators in the weeks with 900 parts', 'Spreading the orders so there are about 700 each week'],
-          answer: 'Spreading the orders so there are about 700 each week',
-          why: 'The other three measures help you through a busy week, but the peaks remain. If you spread the work, you can run each week with the same people and the same split of work. You do need a small stock to absorb the differences.',
+          q: 'A line has to make 500 parts one week and 900 the next, so it needs a different number of people each time. A colleague wants to take away the swing itself with heijunka. What does he propose?',
+          hint: 'Three of the plans help you cope with changing weeks. What changes about the weeks themselves?',
+          options: ['Preparing a split of work for both numbers in advance', 'Trading overtime in one week for time off in the other', 'Training operators so that they can run more stations', 'Spreading the orders to about 700 parts per week'],
+          answer: 'Spreading the orders to about 700 parts per week',
+          why: 'Heijunka evens out the demand on the line, so you can run with the same people and the same split of work. You do need a small stock to absorb differences. A prepared split or broadly trained people are good if demand keeps swinging, but then the swing itself stays.',
         },
       ],
       practice: [
@@ -1252,10 +1252,10 @@ export default {
       said: 'What engineers say: “On cost price that order looks loss-making, but it doesn’t touch the laser. It runs on the press brake, and that has room.”',
       recall: [
         {
-          q: 'The bottleneck is full of sold orders. Product P brings more throughput per part (price minus material), but product Q takes far less bottleneck time per part. What do you rank them by?',
-          options: ['By throughput per minute on the bottleneck, so Q may come above P', 'By throughput per part, as the higher figure earns the plant more', 'By full cost price, as the product with the lower cost price wins', 'By margin per part, as the highest margin wins'],
-          answer: 'By throughput per minute on the bottleneck, so Q may come above P',
-          why: 'With a full bottleneck you rank by throughput (price minus material) per constraint minute. A product with less throughput per part but far fewer minutes can earn more per bottleneck hour; the cost price weighs every hour the same.',
+          q: 'The bottleneck, the machine that sets the pace of the plant, is full of sold orders. Product P brings in more per part, but product Q takes far less time per part on that machine. What do you rank them by?',
+          options: ['By price minus material, per minute on the bottleneck', 'By price minus material, per part sold', 'By margin after wages, per minute on bottleneck and rest', 'By price minus the full cost price, per part sold'],
+          answer: 'By price minus material, per minute on the bottleneck',
+          why: 'The minutes on the bottleneck are scarce, so you want to earn as much as possible per minute. That way Q can come above P. Price minus material is called throughput. Ranking per part is right if there is machine time left and you can only sell a limited number of parts.',
         },
         {
           q: 'The slowest machine in the plant stands still for an hour. Customers are waiting for the products. How do you work out what that hour costs the plant?',
@@ -1264,10 +1264,10 @@ export default {
           why: 'The missed parts are not made up anywhere, so you lose the whole selling price. Only the material you did not have to buy. Wages and rent you pay anyway. Price minus material is called throughput, and the slowest machine the bottleneck.',
         },
         {
-          q: 'A customer offers less than the cost price: the material plus a share of the fixed costs. The order fits on machines with plenty of spare capacity. What do you do?',
-          options: ['Turn it down, because the price does not cover the full cost price', 'Accept it once the customer pays the full cost price', 'Accept it if the price is above the material and the bottleneck stays free', 'Leave it until the cost price of the product has come down'],
-          answer: 'Accept it if the price is above the material and the bottleneck stays free',
-          why: 'You pay the fixed costs anyway, with or without this order. If the price is above the material and other costs per part, each part brings in money you would otherwise miss. That holds as long as the order takes no time on the bottleneck.',
+          q: 'A customer offers less than the cost price, but more than the material and freight cost. The order fits on machines with plenty to spare and does not pass the bottleneck, the machine that sets the pace. What do you advise?',
+          options: ['Turn it down, because it pays too little towards rent and wages', 'Turn it down, because it takes time you could sell otherwise', 'Accept it, because it brings in more than it costs extra', 'Accept it, because the cost price falls by itself with volume'],
+          answer: 'Accept it, because it brings in more than it costs extra',
+          why: 'You pay rent and wages anyway, with or without this order. What is left above material and freight you would otherwise miss. Turning it down is right if the order takes time on a full bottleneck, because then it pushes out better work. As a standard price it does not work: rent and wages have to be paid.',
         },
         {
           q: 'A machine with a lot of time to spare stands still for an hour. The slowest machine in the plant just keeps running, because there is still enough work for it. How much revenue does the plant miss?',
@@ -1276,11 +1276,11 @@ export default {
           why: 'How much comes out depends on the slowest machine, and that one does not notice. The other makes up the hour later. If the standstill lasts so long that the work in front of the slowest runs out, it does cost money.',
         },
         {
-          q: 'In the Theory of Constraints you look at what one extra part sold brings in: the throughput. A product sells for €200 and costs €140 in material and freight. What is the throughput per part?',
+          q: 'In the Theory of Constraints throughput is the money that one extra part sold brings in. A product sells for €200. Material and freight cost €140. For wages and rent the plant counts €20 per part. What is the throughput per part?',
           hint: 'Which costs do you have only because you sell this one part? You pay wages and rent anyway.',
-          options: ['€200 throughput, the full selling price', '€60, what remains after the variable costs', '€140, the material and freight', 'Less than €60, after deducting part of the wages'],
-          answer: '€60, what remains after the variable costs',
-          why: 'Of the €200, €140 goes straight to material and freight. That leaves €60 to cover wages, rent and profit. You do not deduct the wages here, because you pay them even if you do not sell this part.',
+          options: ['€200', '€60', '€180', '€40'],
+          answer: '€60',
+          why: 'Of the €200, €140 goes straight to material and freight, so €60 is left. You do not deduct wages and rent here, because you pay them even if you do not sell this part. Taking off that €20 gives €40: that is the profit by the usual cost price.',
         },
       ],
       practice: [
@@ -1906,10 +1906,10 @@ export default {
       said: 'What engineers say: “Ten OEE points on the press is a sixth of a machine. You can’t buy that for the price of a SMED workshop and a maintenance plan.”',
       recall: [
         {
-          q: 'Thanks to fewer hiccups a machine can make 32 more good parts a week. A colleague works out straight away how much extra revenue that is. What do you check first?',
-          options: ['Whether other machines in the plant do even better', 'Whether this machine holds up the rest and customers wait', 'How much the machine is depreciated per year', 'What the cost price of one part is'],
-          answer: 'Whether this machine holds up the rest and customers wait',
-          why: 'If there are no customers for them, or another machine cannot keep up, you do not sell one part more. It still saves hours, and that cuts costs. You only gain revenue if this machine is the bottleneck.',
+          q: 'Thanks to fewer hiccups a machine has been able to make 32 more good parts a week for months. A colleague multiplies that by the selling price and calls it extra revenue. What do you check first?',
+          options: ['Whether the selling price has stayed the same this year', 'Whether orders in the plant were waiting for this machine', 'Whether the hiccups might come back again', 'Whether the material cost has already been deducted'],
+          answer: 'Whether orders in the plant were waiting for this machine',
+          why: 'Only if this machine held up the rest and orders were waiting do you sell the extra parts. Otherwise you make the same orders in fewer hours: that saves cost, but is not revenue. You deduct material to know what the extra revenue really earns. That is the step after this.',
         },
         {
           q: 'Of everything a machine could make in its planned time, 50% used to come out as good parts. Now it is 60%, in the same time. How many more good parts is that?',
@@ -1924,10 +1924,10 @@ export default {
           why: 'Making more is pointless if nobody buys it. But the work is finished sooner, and you can use those hours for maintenance, another product or fewer shifts. If this machine had been the slowest and customers were waiting, it would have brought more sales.',
         },
         {
-          q: 'A plant gives each machine a score for how much good output it makes in its planned time: the OEE. The machines and products differ a lot. Which target for next year is the best?',
-          options: ['85% on the machines, because that counts as world class', 'As close to 100% on the machines as possible', 'Better than now per machine, starting with the biggest loss', 'The average of machines in the sector, from a recent report'],
-          answer: 'Better than now per machine, starting with the biggest loss',
-          why: 'A machine that is changed over often cannot reach the same as one that makes the same thing for weeks. So compare it with itself. The sector figure is nice to know, and usable if everyone measures the same way. That is hardly ever the case.',
+          q: 'The OEE is a score for how much good output a machine makes in its planned time. In a plant the machines and products differ a lot, and so do the causes of lost time. Which target for next year is the best?',
+          options: ['The machines together go to 85%, because that counts as world class', 'The machines each go up five points, so that it is fair', 'The machines each tackle their biggest loss, from their own score', 'The machines go to the score of the best machine in the plant'],
+          answer: 'The machines each tackle their biggest loss, from their own score',
+          why: 'A machine that is changed over often cannot reach the same as one that makes the same thing for weeks. So start from its own score and its biggest loss. Five points more seems fair, but is easy for one and out of reach for another. One score for all only fits equal machines and products.',
         },
         {
           q: 'Suppose the OEE of a machine, its score in per cent, goes up by one point. What decides how many extra good parts per week that yields?',
@@ -2561,16 +2561,16 @@ export default {
       said: 'What engineers say: “We plan by due date now, so we go from black to white three times a week. With a wheel it’s once.”',
       recall: [
         {
-          q: 'A machine makes ten products in a fixed repeating order, a product wheel. There are 15 hours a week for changeovers. Management wants each product to get its turn more often. What helps most?',
-          options: ['Lengthen the batches, so a turn makes more of the products', 'Shorten the changeover: the same hours then buy more turns of the wheel', 'Add more products to the wheel, so a changeover serves more output', 'Plan by due date instead of the fixed sequence, so products come when ordered'],
-          answer: 'Shorten the changeover: the same hours then buy more turns of the wheel',
-          why: 'The wheel turns as often as the changeover hours allow. A shorter changeover gives more changeovers in the same hours, so each product comes round more often. The time between two turns is called the EPEI. More products or longer batches slow the wheel down.',
+          q: 'A machine makes ten products in a fixed order that repeats, a product wheel. All the hours for changeovers are used up, and there will be no more. Management wants each product to get its turn more often. What helps?',
+          options: ['Making the batches longer, so less time disappears into changeovers', 'Making the changeovers shorter, so more turns fit into the week', 'Raising the stock, so a product can wait longer for its turn', 'Dropping the order, so a product comes when the customer orders it'],
+          answer: 'Making the changeovers shorter, so more turns fit into the week',
+          why: 'The wheel turns as often as the changeover hours allow. If one changeover takes less time, more of them fit into the same hours and each product comes round more often. The time between two turns is called the EPEI. Longer batches are right if you want to make more, but they slow the wheel down.',
         },
         {
           q: 'A machine makes ten products in a fixed order and then starts again at the first. Which two things together decide how long such a turn may take?',
-          options: ['The cost price and the selling price of the products', 'The time you have for changeovers and the stock you want', 'The number of operators and the products per box', 'The age of the machine and the distance to the customer'],
-          answer: 'The time you have for changeovers and the stock you want',
-          why: 'A short turn means changing over often, and there is only so much time for that. A long turn means you need a lot of stock of each product until it comes round again. You choose between those. Such a fixed turn is called a product wheel.',
+          options: ['The hours for maintenance and the lead time of the material', 'The hours for changeovers and the stock you want to keep', 'The hours per shift and the operators at the machine', 'The hours until delivery and the distance to customers'],
+          answer: 'The hours for changeovers and the stock you want to keep',
+          why: 'A short turn means changing over often, and there are only so many hours for that. A long turn means a lot of stock of each product until it comes round again. You choose between those. Such a fixed turn is called a product wheel. Maintenance and shifts decide how many hours there are, not how you divide them.',
         },
         {
           q: 'A line fills mild, hot and extra hot sauce every week. At every change you clean the line. Nobody tastes a trace of mild in hot, but they do taste a trace of hot in mild. Which fixed order takes the least cleaning time?',
@@ -2585,10 +2585,10 @@ export default {
           why: 'That way you lose the two hours only half as often, and there is enough for the week in between. Every week is possible too, but costs much changeover time for few tins. A year of stock ties up money and space, and making to order leaves the customer waiting.',
         },
         {
-          q: 'EPEI is the time in which a machine makes each of its products once. You make that time shorter. What happens to batches and stock?',
-          options: ['Batches get bigger and stock rises, with fewer changeovers', 'Batches get smaller and stock falls, with more changeovers', 'Batches and stock stay the same, just the order changes', 'The changeovers disappear, so the stock disappears too'],
-          answer: 'Batches get smaller and stock falls, with more changeovers',
-          why: 'When each product comes round more often, a batch only has to last a short while until the next time. So you make fewer and store fewer. It does cost more changeovers. That is why you shorten those first.',
+          q: 'EPEI is the time in which a machine makes each of its products once. You make that time shorter, with the same customer demand. What happens?',
+          options: ['You get smaller batches, less stock and fewer changeovers', 'You get smaller batches, less stock, and you change over more often', 'Stock rises, as you change over more often and make smaller batches', 'You get bigger batches and fewer changeovers, with less stock'],
+          answer: 'You get smaller batches, less stock, and you change over more often',
+          why: 'When each product comes round more often, a batch only has to last a short while until the next time. So you make fewer and store fewer. The price is that you change over more often. That is why you shorten the changeover first, otherwise production time is lost.',
         },
         {
           q: 'A planner wants to drop the fixed order of products on a machine and plan purely on customers’ due dates, to be more flexible. What does the plant usually get?',

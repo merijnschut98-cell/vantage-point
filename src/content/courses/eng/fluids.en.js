@@ -600,9 +600,9 @@ export default {
         {
           q: 'The economic diameter is the pipe size that costs least over all the years together: purchase plus pump power. A plant expects electricity to get much dearer. What happens to that size on a new project?',
           hint: 'The economic diameter balances two costs. Which of the two changes with the power price, and which pipe size lowers it?',
-          options: ['It gets smaller, because steel gets dearer along with power', 'It gets smaller, because pumping faster then pays better', 'It gets larger, because each bar of friction costs more money', 'It stays the same, because flow and velocity are fixed'],
-          answer: 'It gets larger, because each bar of friction costs more money',
-          why: 'In a wide pipe the water flows more slowly, so there is less friction and the pump uses less power. If power is dear, the wider pipe pays for itself sooner. Pumping faster through a thin pipe takes more power instead.',
+          options: ['It gets smaller, because a thin pipe is cheaper', 'It gets larger, because the pump has to deliver more water', 'It gets larger, because friction in the pipe costs more then', 'It stays the same, because the flow does not change'],
+          answer: 'It gets larger, because friction in the pipe costs more then',
+          why: 'In a wide pipe the water flows more slowly, so there is less friction and the pump uses less power. If power is dear, the wider pipe pays for itself sooner. A thin pipe is cheaper to buy; that one wins if power is cheap or the pump runs little.',
         },
         {
           q: 'A thick sauce flows calmly in layers through a pipe (laminar). Assume it stays equally thick. The flow goes up by 20%. Roughly what happens to the pressure drop from friction?',
@@ -1153,10 +1153,10 @@ export default {
       title: 'Pump systems: from wire to water',
       pre: [
         {
-          q: 'Two identical cooling water pumps run together all year. Behind each of them a valve is half closed, because they deliver too much. One pump would be enough for most of the year. What do you do first?',
-          options: ['Replace both pumps with larger and more efficient models', 'Open both valves fully and accept the extra water', 'Fit a speed drive to both pumps and keep them running', 'Measure, then run one pump and add the second when needed'],
-          answer: 'Measure, then run one pump and add the second when needed',
-          why: 'A pump that is off uses nothing, and switching off needs no investment. Do measure first whether one pump can really cope. A speed drive may make sense later, but if you buy two now, you also pay for the pump you could have switched off.',
+          q: 'Two identical cooling water pumps run together all year. Behind each a valve is half closed, because for most of the year they supply almost twice what is needed. What do you do first?',
+          options: ['Have the impellers of both pumps made smaller', 'Open both valves, so that there is less resistance', 'Have a variable speed drive fitted to both pumps', 'Measure if one pump will do, then stop the other'],
+          answer: 'Measure if one pump will do, then stop the other',
+          why: 'A pump that is off uses nothing, and switching off needs no investment. On a hot day you add the second. Smaller impellers or speed drives fit if you need both pumps all the time. With the valves open they deliver even more water that nobody asks for.',
         },
       ],
       parts: [
@@ -1242,9 +1242,9 @@ export default {
         {
           q: 'A pump system has a motor, a variable speed drive and a pump, each with its own efficiency. How do you work out the efficiency of the whole system, from socket to water?',
           hint: 'Try it with round numbers: feed 100 units of electricity in and follow them through each part.',
-          options: ['The average of the motor, drive and pump efficiencies', 'The pump efficiency, because motor and drive lose little', 'The product of the motor, drive and pump efficiencies', 'The lowest of the three efficiencies'],
-          answer: 'The product of the motor, drive and pump efficiencies',
-          why: 'Each link loses a share of what the previous one passes on, so the efficiencies multiply. With 95%, 97% and 70% only about 64% is left: lower than any single link.',
+          options: ['Take the average of the three efficiencies', 'Take the lowest of the three efficiencies', 'Multiply the three efficiencies together', 'Add up the three losses and deduct them from 100%'],
+          answer: 'Multiply the three efficiencies together',
+          why: 'Each link loses a share of what the previous one passes on, so not of the full 100%. That is why you multiply. With 95%, 97% and 70% about 64% is left: lower than any single link. Adding up losses comes close if they are small, but counts part of them twice.',
         },
         {
           q: 'A pump has run for years at 30 kW and 150 m³ per hour. Now it still draws 30 kW but delivers only 120 m³ per hour. What does its specific pumping energy (kWh per m³) show?',
@@ -1271,12 +1271,12 @@ export default {
           why: 'A pump that is off no longer needs improving, so that comes first. If you then remove resistance, the pump can be smaller; buy it earlier and it is too large again at once. Speed control is for what still varies after that. And you overhaul only the pump that stays.',
         },
         {
-          q: 'A plant thinks its large cooling water pump uses too much power. What is the best first step?',
+          q: 'A plant thinks its large cooling water pump delivers more than needed and therefore uses too much power. What is the best first step?',
           kind: 'best',
-          options: ['Order a more efficient pump and remove the old one', 'Have the impeller trimmed, because pumps are often oversized', 'Order a speed drive based on the power on the nameplate', 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point'],
-          answer: 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point',
-          close: 'Have the impeller trimmed, because pumps are often oversized',
-          why: 'The plant only thinks the pump uses too much; nobody has measured it. With flow, pressure and power you know the real duty point. Trimming the impeller is right if the measurement shows that the pump always delivers too much, but it cannot be undone, so measure first.',
+          options: ['Measure the motor current for a day, and compare it with the nameplate', 'Have the impeller made smaller, because oversized pumps are common', 'Track the pump’s kWh for a year, and compare it month by month', 'Measure flow, pressure and power for a day, and compare with demand'],
+          answer: 'Measure flow, pressure and power for a day, and compare with demand',
+          close: 'Have the impeller made smaller, because oversized pumps are common',
+          why: 'Only flow, pressure and power together tell you what the pump really delivers and what that costs. Current alone does not show how much water comes out. A smaller impeller is right if the measurement shows that the pump always delivers too much. It cannot be undone, so measure first.',
         },
       ],
       practice: [
@@ -1908,10 +1908,10 @@ export default {
           why: 'Dirt on the wall holds heat back. So the heater needs more and more steam, and sometimes the milk has to run slower. It does not show as downtime, but you pay daily. With very little cleaning it costs more than the cleans you save; with a great deal of cleaning it is the other way round.',
         },
         {
-          q: 'In a batch plant, hot waste water comes in the afternoon and the process needs warm water in the morning. What makes heat recovery possible?',
-          options: ['A bigger steam boiler for the mornings', 'A faster pump on the waste water line', 'Thermal storage, such as a buffer tank', 'Mixing the waste water in the product'],
-          answer: 'Thermal storage, such as a buffer tank',
-          why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
+          q: 'In a plant the hot waste water is released in the afternoon, and the process needs warm water in the morning. Those times are fixed, and the waste water is hot enough. What do you need to use the heat?',
+          options: ['A heat exchanger with a larger surface', 'A heat pump that raises the temperature', 'A buffer tank that is well insulated', 'A control that keeps both flows equal'],
+          answer: 'A buffer tank that is well insulated',
+          why: 'The heat is there, just at the wrong moment. An insulated tank keeps it until the next morning. A larger heat exchanger helps if both flows run at the same time, and a heat pump if the heat is not hot enough. Here time is the one problem.',
         },
         {
           q: 'A dairy warms cold raw milk with the heat of pasteurised milk, in a plate exchanger. It wants to add plates to save energy. What must it count on? Select all that apply.',
@@ -2554,10 +2554,10 @@ export default {
           why: 'The little word “or” decides: reaching one limit is enough. With 30,000 m³ of gas the site is over the gas limit, even though its electricity stays below. A site that stays just under both limits does not fall under it; you do not add the two numbers together.',
         },
         {
-          q: 'A plant wants a lower energy bill for its steam, compressed air and cooling. In what order do you work?',
-          options: ['First a new energy source, then generate more efficiently, then use less', 'First generate more efficiently, then a new energy source, then use less', 'First use less, then generate more efficiently, then a new energy source', 'First the measure with the biggest investment, then the cheaper ones'],
-          answer: 'First use less, then generate more efficiently, then a new energy source',
-          why: 'What you do not use, you need not generate. If you buy a new boiler first, it is too large as soon as the leaks are sealed. Using less is usually the cheapest too: switching off and sealing leaks costs little.',
+          q: 'In a plant compressed air leaks, the steam boiler is old and management wants to stop using gas. All of it has to be done at some point. In what order do you work?',
+          options: ['First another energy source, then generate more efficiently, then use less', 'First generate more efficiently, then use less, then another energy source', 'First use less, then generate more efficiently, then another energy source', 'First another energy source, then use less, then generate more efficiently'],
+          answer: 'First use less, then generate more efficiently, then another energy source',
+          why: 'What you do not use, you need not generate. If you buy a new boiler or heat pump first, it is too large as soon as the leaks are sealed. Using less is usually the cheapest too: switching off and sealing leaks costs little. A boiler that breaks down cannot wait, of course.',
         },
         {
           q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Select all that apply.',

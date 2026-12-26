@@ -1166,9 +1166,9 @@ export default {
         {
           q: 'Het is 2026. Een netbeheerder wil voor een nieuw netstation (transformatorhuisje) van 10.000 volt een schakelinstallatie (schakelkast) kopen met SF6, een heel sterk broeikasgas. Mag dat in Europa nog?',
           hint: 'Let op het jaartal en bedenk wat Europa met sterke broeikasgassen wil.',
-          options: ['Ja, als hij ieder jaar netjes meldt hoeveel gas erin zit', 'Ja, als de nieuwe kast bijna geen gas lekt', 'Ja, als er in de buurt al kasten met SF6 staan', 'In principe niet; er zijn smalle uitzonderingen'],
-          answer: 'In principe niet; er zijn smalle uitzonderingen',
-          why: 'Sinds 1 januari 2026 verbiedt een Europese wet nieuwe kasten met zulke gassen tot 24.000 volt. Een uitzondering is bijvoorbeeld een kast die al vóór 11 maart 2024 is besteld. Weinig lekken of melden is niet genoeg.',
+          options: ['Ja, als hij jaarlijks meldt hoeveel gas erin zit', 'Ja, tot 2030, want dan pas begint het verbod', 'Nee, en ook de kasten die er al staan moeten weg', 'Nee, op een paar smalle uitzonderingen na'],
+          answer: 'Nee, op een paar smalle uitzonderingen na',
+          why: 'Sinds 1 januari 2026 verbiedt een Europese wet nieuwe kasten met zulke gassen tot 24.000 volt. Voor hogere spanningen begint het verbod later, bijvoorbeeld in 2030. Kasten die er al staan, mogen blijven. Een uitzondering is een kast die al vóór 11 maart 2024 is besteld.',
         },
       ],
       parts: [
@@ -1253,9 +1253,9 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder heeft duizenden schakelinstallaties (schakelkasten) met het broeikasgas SF6. De directie vraagt hoeveel er vorig jaar is weggelekt. Niemand weet het. Wat heb je nodig om dat te kunnen zeggen?',
-          options: ['Een plan om de schakelkasten binnen een jaar te vervangen', 'Een uitzondering van de inspectie voor de oude kasten', 'Een vaste schatting: 1% lek per jaar voor de hele groep', 'Een lijst per kast: hoeveel gas zit erin en hoeveel is bijgevuld'],
-          answer: 'Een lijst per kast: hoeveel gas zit erin en hoeveel is bijgevuld',
-          why: 'Wat je moet bijvullen, is eerder weggelekt. Zonder die lijst per kast weet je dus niets over het lek. Met een vaste schatting mis je juist de paar kasten die veel lekken.',
+          options: ['Per kast het type en de datum van de laatste controle', 'Per kast de hoeveelheid gas en het bouwjaar', 'Per type het lekpercentage dat de maker opgeeft', 'Per kast de hoeveelheid gas en wat er is bijgevuld'],
+          answer: 'Per kast de hoeveelheid gas en wat er is bijgevuld',
+          why: 'Wat je moet bijvullen, is eerder weggelekt. Met een lijst per kast tel je dat op en zie je ook welke kasten het zijn. Een percentage van de maker is bruikbaar voor een eerste schatting, maar mist juist de paar kasten die veel lekken.',
         },
         {
           q: 'Een netbeheerder plant een station van 30.000 volt. Nieuwe schakelinstallaties (schakelkasten) met sterke broeikasgassen zijn tot 24.000 volt al sinds 2026 verboden. Tot wanneer mag hij ze op 30.000 volt nog in gebruik nemen?',
@@ -1266,9 +1266,9 @@ export default {
         {
           q: 'Je vergelijkt twee schakelinstallaties (schakelkasten) met een verschillend gas. In de folder staat bij het ene gas “GWP 23.500” en bij het andere “GWP 1”. Wat zegt dat getal?',
           hint: 'Waarom wil Europa van zulke gassen af? Daar gaat dit getal over.',
-          options: ['Hoe snel een kilo gas uit de schakelkast lekt', 'Hoe goed het gas stroom tegenhoudt, vergeleken met lucht', 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2', 'Hoeveel het kost om het gas later op te ruimen'],
+          options: ['Hoe lang een kilo gas in de lucht blijft, vergeleken met CO2', 'Hoe goed het gas stroom tegenhoudt, vergeleken met lucht', 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2', 'Hoe giftig een kilo gas voor mensen is, vergeleken met CO2'],
           answer: 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2',
-          why: 'CO2 is de maatlat en heeft GWP 1. Een kilo gas met GWP 23.500 warmt het klimaat over honderd jaar even sterk op als 23.500 kilo CO2. Over lekken zegt het niets, maar het vertelt wel hoe erg een lek is.',
+          why: 'CO2 is de maatlat en heeft GWP 1. Een kilo gas met GWP 23.500 warmt het klimaat over honderd jaar even sterk op als 23.500 kilo CO2. Hoe lang het gas blijft hangen telt daarin mee, maar is niet het getal zelf. Hoe goed het isoleert, staat er los van.',
         },
         {
           q: 'Een netbeheerder heeft nog duizenden schakelinstallaties (schakelkasten) met het broeikasgas SF6. In 2035 worden de Europese regels strenger. Wat betekent dat voor kasten die er dan al staan?',
@@ -1296,12 +1296,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder heeft geld om dit jaar 200 van zijn 5.000 schakelinstallaties (schakelkasten) met het broeikasgas SF6 te vervangen. Hij wil het klimaat zo veel mogelijk sparen. Wat is de beste keuze: welke kasten eerst?',
+          q: 'Een netbeheerder kan dit jaar 200 van zijn 5.000 schakelkasten met het broeikasgas SF6 vervangen. Hij weet per kast hoe oud hij is, hoeveel gas erin zit en hoe vaak er is bijgevuld. Wat is de beste keuze voor het klimaat: welke kasten eerst?',
           kind: 'best',
-          options: ['De oudste kasten, want die zijn het eerst versleten', 'De kasten die al lekten of van een type zijn dat vaak problemen geeft', 'De kasten met het meeste gas erin, want daar kan het meeste uit', 'Wachten tot een kast op is, want de meeste lekken weinig'],
-          answer: 'De kasten die al lekten of van een type zijn dat vaak problemen geeft',
-          close: 'Wachten tot een kast op is, want de meeste lekken weinig',
-          why: 'Een dichte kast doet het klimaat geen kwaad, ook niet als hij oud is of veel gas bevat. Eén lekkende telt zwaarder dan veel dichte. Wachten is verdedigbaar voor kasten waarvan je zeker weet dat ze dicht zijn, maar niet voor de lekkende.',
+          options: ['De oudste kasten, want die gaan straks het eerst lekken', 'De kasten die vaak zijn bijgevuld, want die lekken al', 'De kasten met het meeste gas, want daar kan het meeste uit', 'De kasten op plekken waar toch gebouwd wordt, want dat is goedkoper'],
+          answer: 'De kasten die vaak zijn bijgevuld, want die lekken al',
+          close: 'De kasten op plekken waar toch gebouwd wordt, want dat is goedkoper',
+          why: 'Een dichte kast doet het klimaat geen kwaad, ook niet als hij oud is of veel gas bevat. Bijvullen betekent dat er gas is weggelekt. Meeliften met bouwwerk is verdedigbaar als je geen lekkende kasten hebt: de meeste lekken weinig. Maar hier blijft een lek dan jaren doorgaan.',
         },
         {
           q: 'Europa verbiedt sterke broeikasgassen in nieuwe schakelinstallaties (schakelkasten). Niet alles tegelijk: elke spanning heeft een eigen datum. Zet de groepen van de vroegste naar de laatste datum.',
@@ -1914,10 +1914,10 @@ export default {
         },
         {
           lintOk: 'De directe trap hoger zetten is de voor de hand liggende ingreep; het relais ziet dan nog steeds niet welke kant de stroom op loopt.',
-          q: 'Uit een onderstation lopen twee kabels. Op kabel A zit kortsluiting. Op kabel B is niets mis, maar het zonnepark aan B stuurt stroom terug, richting de fout op A. Daardoor schakelt ook B uit. Hoe voorkom je dat?',
-          options: ['Met een beveiliging die sneller uitschakelt bij veel stroom', 'Met een beveiliging die ook ziet welke kant de stroom op loopt', 'Met een grotere zekering bij het zonnepark op kabel B', 'Met een regel dat het zonnepark uitgaat bij een kortsluiting op kabel A'],
-          answer: 'Met een beveiliging die ook ziet welke kant de stroom op loopt',
-          why: 'De beveiliging van B zag veel stroom en dacht dat de fout op B zat. Maar die stroom liep B uit, niet B in. Een richtingsgevoelige beveiliging kijkt ook naar de richting, en dan blijft B aan. Sneller uitschakelen maakt het juist erger.',
+          q: 'Kabel A heeft kortsluiting. Het zonnepark aan de gezonde kabel B stuurt stroom terug naar die fout, en daardoor schakelt ook B uit. Een echte fout op B moet wel even snel en zeker uitgaan als nu. Hoe los je dit op?',
+          options: ['Met een beveiliging op B die pas bij meer stroom uitschakelt', 'Met een beveiliging op B die ook de stroomrichting ziet', 'Met een beveiliging op B die wat langer wacht', 'Met een beveiliging op B die nog sneller uitschakelt'],
+          answer: 'Met een beveiliging op B die ook de stroomrichting ziet',
+          why: 'De beveiliging zag veel stroom en dacht aan een fout op B. Maar die stroom liep B uit, niet in. Met de richting erbij blijft B aan. Langer wachten kan ook werken, maar dan brandt een echte fout op B langer door. Een hogere grens kan zo’n fout missen. Dat is gevaarlijk.',
         },
         {
           q: 'Voor een groot zonnepark gelden twee regels. Zakt de spanning even, dan moet het aanblijven. Is de verbinding met het net helemaal weg, dan moet het uit. Waarom zijn die regels tegengesteld?',
@@ -2570,9 +2570,9 @@ export default {
         {
           lintOk: 'De handleiding is waar je bij onderhoud naar kijkt; de norm neemt het veiligheidsniveau van nu.',
           q: 'Een inspecteur controleert de schakelinstallaties (schakelkasten) van een fabriek. Ze komen uit 1978. De fabrieksbaas zegt: “Toen ze werden gebouwd, waren ze goedgekeurd.” Waaraan toetst de inspecteur?',
-          options: ['Aan de regels van 1978, want de kasten zijn toen gebouwd', 'Aan het boekje dat de maker van de kasten meeleverde', 'Aan wat de netbeheerder zelf in zijn stations gebruikt', 'Aan wat we nu veilig vinden, met de kennis van vandaag'],
-          answer: 'Aan wat we nu veilig vinden, met de kennis van vandaag',
-          why: 'De mensen die er nu werken, verdienen de veiligheid van nu. Dat heet de stand der techniek. De kast hoeft niet aan elke nieuwe bouwregel te voldoen, maar een verschil telt als gebrek. De verantwoordelijke beoordeelt dan hoe groot het risico is.',
+          options: ['Aan de regels van 1978, zolang de kasten niet zijn verbouwd', 'Aan de voorschriften van de maker, zolang die er nog zijn', 'Aan de eisen van de netbeheerder, want die levert de stroom', 'Aan het veiligheidsniveau van nu, ook al zijn ze oud'],
+          answer: 'Aan het veiligheidsniveau van nu, ook al zijn ze oud',
+          why: 'De mensen die er nu werken, lopen nu het risico. Daarom telt de stand der techniek: wat we vandaag veilig vinden. Een verschil daarmee is een gebrek, en de verantwoordelijke beoordeelt hoe groot het risico is. De regels van 1978 leggen uit waarom de kast zo gebouwd is, niet of hij nu veilig genoeg is.',
         },
         {
           q: 'Een fabriek heeft een eigen ruimte met schakelinstallaties (schakelkasten) van 10.000 volt. Er is nooit iets mis, dus er komt nooit iemand. Hoe vaak moet er volgens de norm minstens iemand gaan kijken?',

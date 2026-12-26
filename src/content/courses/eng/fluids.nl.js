@@ -600,9 +600,9 @@ export default {
         {
           q: 'De economische diameter is de leidingmaat die over alle jaren samen het minst kost: aanschaf plus pompstroom. Een fabriek verwacht dat stroom veel duurder wordt. Wat gebeurt er met die maat bij een nieuw project?',
           hint: 'De economische diameter weegt twee kosten af. Welke van de twee verandert met de stroomprijs, en welke leidingmaat verlaagt die?',
-          options: ['Die wordt kleiner, want staal wordt met de stroom mee duurder', 'Die wordt kleiner, want sneller pompen loont dan beter', 'Die wordt groter, want elke bar wrijving kost dan meer geld', 'Die blijft gelijk, want het debiet en de snelheid staan vast'],
-          answer: 'Die wordt groter, want elke bar wrijving kost dan meer geld',
-          why: 'In een dikke leiding stroomt het water langzamer, dus er is minder wrijving en de pomp gebruikt minder stroom. Is stroom duur, dan verdien je de dikkere leiding sneller terug. Harder pompen door een dunne leiding kost juist meer stroom.',
+          options: ['Die wordt kleiner, want een dunne leiding is goedkoper', 'Die wordt groter, want de pomp moet meer water leveren', 'Die wordt groter, want wrijving in de leiding kost dan meer', 'Die blijft gelijk, want het debiet verandert niet'],
+          answer: 'Die wordt groter, want wrijving in de leiding kost dan meer',
+          why: 'In een dikke leiding stroomt het water langzamer, dus er is minder wrijving en de pomp gebruikt minder stroom. Is stroom duur, dan verdien je de dikkere leiding sneller terug. Een dunne leiding is wel goedkoper in aanschaf; die wint als stroom goedkoop is of de pomp weinig draait.',
         },
         {
           q: 'Een dikke saus stroomt rustig in laagjes door een leiding (laminair). Ga ervan uit dat hij even dik blijft. Het debiet gaat 20% omhoog. Wat gebeurt er ongeveer met de drukval door wrijving?',
@@ -1153,10 +1153,10 @@ export default {
       title: 'Pompsystemen: van net tot water',
       pre: [
         {
-          q: 'Twee gelijke koelwaterpompen draaien het hele jaar samen. Achter allebei staat een klep half dicht, omdat ze te veel leveren. Eén pomp zou het grootste deel van het jaar genoeg zijn. Wat doe je als eerste?',
-          options: ['Beide pompen vervangen door grotere en zuinigere modellen', 'Beide kleppen helemaal openzetten en het extra water accepteren', 'Op beide pompen een toerenregelaar zetten en ze laten draaien', 'Meten, dan één pomp draaien en de tweede bijzetten als het nodig is'],
-          answer: 'Meten, dan één pomp draaien en de tweede bijzetten als het nodig is',
-          why: 'Een pomp die uitstaat gebruikt niets, en uitzetten kost geen investering. Meet wel eerst of één pomp het echt aankan. Een toerenregelaar kan later zinvol zijn, maar koop je er nu twee, dan betaal je ook voor de pomp die je had kunnen uitzetten.',
+          q: 'Twee gelijke koelwaterpompen draaien het hele jaar samen. Achter allebei staat een klep half dicht, omdat ze samen het grootste deel van het jaar bijna twee keer zoveel leveren als nodig. Wat doe je als eerste?',
+          options: ['Van beide pompen de waaier kleiner laten maken', 'Beide kleppen openzetten, zodat er minder weerstand is', 'Op beide pompen een toerenregelaar laten zetten', 'Meten of één pomp genoeg is, en dan de andere uitzetten'],
+          answer: 'Meten of één pomp genoeg is, en dan de andere uitzetten',
+          why: 'Een pomp die uitstaat gebruikt niets, en uitzetten kost geen investering. Is het een warme dag, dan zet je de tweede erbij. Kleinere waaiers of toerenregelaars passen als je steeds beide pompen nodig hebt. Met de kleppen open leveren ze nog meer water dat niemand vraagt.',
         },
       ],
       parts: [
@@ -1242,9 +1242,9 @@ export default {
         {
           q: 'Een pompsysteem heeft een motor, een frequentieregelaar en een pomp, elk met een eigen rendement. Hoe bereken je het rendement van het hele systeem, van stopcontact tot water?',
           hint: 'Probeer het met ronde getallen: stop er 100 eenheden stroom in en volg die door elk onderdeel.',
-          options: ['Het gemiddelde van de rendementen van motor, regelaar en pomp', 'Het rendement van de pomp, want motor en regelaar verliezen weinig', 'Het product van de rendementen van motor, regelaar en pomp', 'Het laagste van de drie rendementen'],
-          answer: 'Het product van de rendementen van motor, regelaar en pomp',
-          why: 'Elke schakel verliest een deel van wat de vorige doorgeeft, dus de rendementen worden met elkaar vermenigvuldigd. Met 95%, 97% en 70% blijft er maar zo’n 64% over: lager dan elke schakel apart.',
+          options: ['Het gemiddelde nemen van de drie rendementen', 'Het laagste nemen van de drie rendementen', 'De drie rendementen met elkaar vermenigvuldigen', 'De drie verliezen optellen en van 100% aftrekken'],
+          answer: 'De drie rendementen met elkaar vermenigvuldigen',
+          why: 'Elke schakel verliest een deel van wat de vorige doorgeeft, en dus niet van de volle 100%. Daarom vermenigvuldig je. Met 95%, 97% en 70% blijft er zo’n 64% over: lager dan elke schakel apart. Verliezen optellen komt in de buurt als ze klein zijn, maar telt een deel dubbel.',
         },
         {
           q: 'Een pomp draait al jaren op 30 kW en 150 m³ per uur. Nu neemt hij nog steeds 30 kW op, maar levert hij maar 120 m³ per uur. Wat laat zijn specifiek pompenergieverbruik (kWh per m³) zien?',
@@ -1271,12 +1271,12 @@ export default {
           why: 'Een pomp die uitstaat hoef je niet meer te verbeteren, dus dat komt eerst. Haal je daarna weerstand weg, dan kan de pomp kleiner; koop je hem eerder, dan is hij meteen weer te groot. Toerenregeling is voor wat dan nog wisselt. En reviseren doe je alleen aan de pomp die blijft.',
         },
         {
-          q: 'Een fabriek denkt dat haar grote koelwaterpomp te veel stroom gebruikt. Wat is de beste eerste stap?',
+          q: 'Een fabriek denkt dat haar grote koelwaterpomp meer levert dan nodig is en daardoor te veel stroom gebruikt. Wat is de beste eerste stap?',
           kind: 'best',
-          options: ['Een zuinigere pomp bestellen en de oude weghalen', 'De waaier laten afdraaien, want pompen zijn vaak te groot', 'Een toerenregelaar bestellen op basis van het vermogen op het typeplaatje', 'Debiet, druk en vermogen meten, zodat je kWh per m³ en het echte werkpunt kent'],
-          answer: 'Debiet, druk en vermogen meten, zodat je kWh per m³ en het echte werkpunt kent',
-          close: 'De waaier laten afdraaien, want pompen zijn vaak te groot',
-          why: 'De fabriek dénkt dat de pomp te veel gebruikt; niemand heeft het gemeten. Met debiet, druk en vermogen ken je het echte werkpunt. De waaier afdraaien is goed als de meting laat zien dat de pomp altijd te veel levert, maar terugdraaien kan niet, dus eerst meten.',
+          options: ['Een dag de motorstroom meten, en die met het typeplaatje vergelijken', 'De waaier kleiner laten maken, want te grote pompen komen veel voor', 'De kWh van de pomp een jaar bijhouden, en die per maand vergelijken', 'Een dag debiet, druk en vermogen meten, en die met de vraag vergelijken'],
+          answer: 'Een dag debiet, druk en vermogen meten, en die met de vraag vergelijken',
+          close: 'De waaier kleiner laten maken, want te grote pompen komen veel voor',
+          why: 'Pas met debiet, druk en vermogen samen weet je wat de pomp echt levert en wat dat kost. Aan stroom alleen zie je niet hoeveel water er komt. Een kleinere waaier is goed als de meting laat zien dat de pomp steeds te veel levert. Terugdraaien kan niet, dus eerst meten.',
         },
       ],
       practice: [
@@ -1908,10 +1908,10 @@ export default {
           why: 'Vuil op de wand houdt warmte tegen. De verwarmer vraagt dus steeds meer stoom, en soms moet de melk langzamer. Dat verlies zie je niet als stilstand, maar je betaalt het elke dag. Bij heel weinig reinigen kost het meer dan de reinigingen die je uitspaart; bij heel veel reinigen is het andersom.',
         },
         {
-          q: 'In een batchfabriek komt het hete afvalwater ’s middags en heeft het proces ’s ochtends warm water nodig. Wat maakt warmteterugwinning mogelijk?',
-          options: ['Een grotere stoomketel voor de ochtend', 'Een snellere pomp op de afvalwaterleiding', 'Warmteopslag, bijvoorbeeld een buffertank', 'Het afvalwater door het product mengen'],
-          answer: 'Warmteopslag, bijvoorbeeld een buffertank',
-          why: 'Opslag bewaart de warmte tot de koude stroom haar nodig heeft; zonder opslag komen de stromen elkaar nooit tegen.',
+          q: 'In een fabriek komt het hete afvalwater ’s middags vrij, en het proces heeft ’s ochtends warm water nodig. Die tijden liggen vast, en het afvalwater is heet genoeg. Wat heb je nodig om de warmte te gebruiken?',
+          options: ['Een warmtewisselaar met een groter oppervlak', 'Een warmtepomp die de temperatuur verhoogt', 'Een buffertank die goed geïsoleerd is', 'Een regeling die beide stromen gelijk houdt'],
+          answer: 'Een buffertank die goed geïsoleerd is',
+          why: 'De warmte is er, alleen op het verkeerde moment. Een geïsoleerde tank bewaart haar tot de volgende ochtend. Een grotere warmtewisselaar helpt als beide stromen tegelijk lopen, en een warmtepomp als de warmte niet heet genoeg is. Hier is alleen de tijd het probleem.',
         },
         {
           q: 'Een melkfabriek warmt koude rauwe melk op met de warmte van gepasteuriseerde melk, in een wisselaar met platen. Ze wil platen toevoegen om energie te besparen. Waar moet ze op rekenen? Kies alle juiste antwoorden.',
@@ -2554,10 +2554,10 @@ export default {
           why: 'Het woordje “of” beslist: één grens halen is genoeg. Met 30.000 m³ gas zit de locatie boven de gasgrens, ook al blijft de stroom eronder. Een locatie die bij allebei net onder de grens blijft valt er niet onder; de twee getallen tel je niet bij elkaar op.',
         },
         {
-          q: 'Een fabriek wil een lagere energierekening voor haar stoom, perslucht en koeling. In welke volgorde werk je?',
-          options: ['Eerst een nieuwe energiebron, dan zuiniger opwekken, dan minder gebruiken', 'Eerst zuiniger opwekken, dan een nieuwe energiebron, dan minder gebruiken', 'Eerst minder gebruiken, dan zuiniger opwekken, dan een nieuwe energiebron', 'Eerst de maatregel met de grootste investering, daarna de goedkopere'],
-          answer: 'Eerst minder gebruiken, dan zuiniger opwekken, dan een nieuwe energiebron',
-          why: 'Wat je niet verbruikt, hoef je ook niet op te wekken. Koop je eerst een nieuwe ketel, dan is die te groot zodra de lekken dicht zijn. Minder gebruiken is meestal ook het goedkoopst: uitzetten en lekken dichten kost weinig.',
+          q: 'In een fabriek lekt perslucht, is de stoomketel oud en wil de directie van het gas af. Alles moet een keer gebeuren. In welke volgorde werk je?',
+          options: ['Eerst een andere energiebron, dan zuiniger opwekken, dan minder gebruiken', 'Eerst zuiniger opwekken, dan minder gebruiken, dan een andere energiebron', 'Eerst minder gebruiken, dan zuiniger opwekken, dan een andere energiebron', 'Eerst een andere energiebron, dan minder gebruiken, dan zuiniger opwekken'],
+          answer: 'Eerst minder gebruiken, dan zuiniger opwekken, dan een andere energiebron',
+          why: 'Wat je niet verbruikt, hoef je ook niet op te wekken. Koop je eerst een nieuwe ketel of warmtepomp, dan is die te groot zodra de lekken dicht zijn. Minder gebruiken is meestal ook het goedkoopst: uitzetten en lekken dichten kost weinig. Een ketel die het begeeft, kan natuurlijk niet wachten.',
         },
         {
           q: 'Een fabriek meet op zaterdag, terwijl de productie stil ligt, wat er aan energie wordt gebruikt. Welke bevindingen wijzen op verspilling? Kies alles wat past.',
