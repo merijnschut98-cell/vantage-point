@@ -1431,7 +1431,7 @@ export default {
           why: 'Wie al maanden tijd en geld in een eigen plan stak, gaat makkelijk door, ook als stoppen beter is. Dat heet escalatie van commitment. Bij de start speelt dat nog niet. Stopcriteria garanderen geen budget en vervangen de businesscase niet.',
         },
         {
-          q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor onder vier ogen?',
+          q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor als eerste, onder vier ogen?',
           options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Welk deel levert het snelst iets op, zodat we daarmee doorgaan?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
           why: 'Die vraag kijkt vooruit, zonder het gewicht van eerdere keuzes. Wie vraagt hoeveel er al op is, kijkt terug. Wie vraagt naar extra mensen of naar het deel dat het snelst iets oplevert, gaat er al van uit dat jullie doorgaan. Dat kan de volgende vraag zijn, als het antwoord ja is.',

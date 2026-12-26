@@ -686,10 +686,10 @@ export default {
           why: 'Een project van € 500.000 dat 100 dagen kost, levert per dag minder op dan een van € 200.000 dat 10 dagen kost. In die 100 dagen kun je dus beter andere projecten doen. Kijk je alleen naar de totale waarde, dan zie je dat niet.',
         },
         {
-          q: 'De CEO wil dat er nu een nieuw project start. Hoe zeg je nee op portfolioniveau?',
+          q: 'De CEO beslist over alle projecten en wil er nu een nieuw project bij. De mensen die dat kunnen doen, zitten al vol. Wat antwoord je?',
           options: ['“Nee, de capaciteit voor dit jaar is al verdeeld over de projecten.”', '“Dat kan, zodra een van de andere projecten klaar is.”', '“Dat kan, als we er een paar mensen van buiten bij huren.”', '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”'],
           answer: '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”',
-          why: 'De CEO ziet nu wat zijn nieuwe project kost: iets anders wordt later klaar. Dat mag hij kiezen. Zeg je dat er geen plek is of dat hij moet wachten, dan kies jij voor hem en zoekt hij een omweg. Mensen van buiten moeten worden ingewerkt door dezelfde collega’s die het al druk hebben.',
+          why: 'Zo zeg je nee op portfolioniveau: de CEO ziet wat het nieuwe project kost en kiest zelf. Zeg je dat er geen plek is of dat het moet wachten, dan kies jij voor hem en zoekt hij een omweg. Mensen van buiten moeten worden ingewerkt door dezelfde collega’s die het al druk hebben.',
         },
         {
           lintOk: 'Versnipperd budget is wat een collega eerst noemt; volgens de les zijn schaarse mensen de grens en kost schakelen en wachten de tijd.',

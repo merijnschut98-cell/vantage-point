@@ -2384,7 +2384,7 @@ export default {
             "De feiten opschrijven, voor als je partner ernaar vraagt"
           ],
           "answer": "Je partner bellen en vertellen wat er speelt",
-          "why": "Hoort je partner het eerst van een boze klant, dan kent hij alleen dat verhaal. Weet hij wat er speelt, dan kan hij morgen rustig antwoorden. Daarna praat je verder met de klant: dat blijft nodig, maar het haalt morgen misschien niet. Geef je iets weg om het telefoontje te voorkomen, dan leert hij dat dreigen werkt."
+          "why": "Hoort je partner het eerst van een boze klant, dan kent hij alleen dat verhaal. Weet hij wat er speelt, dan kan hij morgen rustig antwoorden. Daarna praat je verder met de klant: dat blijft nodig, maar houdt het telefoontje misschien niet tegen. Geef je iets weg om dat te voorkomen, dan leert hij dat dreigen werkt."
         },
         {
           "q": "Een klant wil maandag een volledige livegang. Welke aanpak past het best?",
@@ -2620,12 +2620,12 @@ export default {
           "why": "Het brengt de verborgen prijs van het besluit op tafel voordat iemand ja zegt."
         },
         {
-          "q": "Een manager zegde iets toe, maar doet het niet, ook niet na een gesprek onder vier ogen. Je brengt het nu in de stuurgroep, de managers die het project sturen. Hoe doe je dat?",
+          "q": "De stuurgroep, de managers die het project sturen, nam een besluit. De manager die het moet uitvoeren, doet dat niet, ook niet na een gesprek onder vier ogen. Je brengt het terug in de groep. Hoe doe je dat?",
           "options": [
             "Met zijn naam erbij, zodat de groep weet bij wie het vastzit",
             "Je vraagt de voorzitter om die manager erop aan te spreken",
             "Als feit met het gevolg, en de vraag of het besluit blijft",
-            "Als algemeen punt: sommige managers doen niet wat ze toezegden"
+            "Als algemeen punt: sommige managers voeren besluiten niet uit"
           ],
           "answer": "Als feit met het gevolg, en de vraag of het besluit blijft",
           "why": "“De lijst is er niet, dus de proef start later. Blijft het besluit staan?” Zo gaat het over het besluit en kan de stuurgroep kiezen. Noem je hem bij naam, of laat je de voorzitter hem aanspreken, dan gaat het over de schuld. Houd je het algemeen, dan weet niemand wat er moet gebeuren."
@@ -2645,11 +2645,11 @@ export default {
           "q": "De directeur vraagt in de stuurgroep of iemand bezwaar heeft. Een manager kijkt naar de tafel en knikt. Daarna doet hij niets. Wat is de nuttigste eerste gedachte?",
           "options": [
             "Misschien heeft hij te weinig mensen om het uit te voeren",
-            "Misschien durft de ander in het openbaar geen nee te zeggen",
+            "Misschien durft hij in het openbaar geen nee te zeggen",
             "Misschien weet hij niet dat zijn afdeling aan zet is",
             "Misschien is hij het in een drukke week gewoon vergeten"
           ],
-          "answer": "Misschien durft de ander in het openbaar geen nee te zeggen",
+          "answer": "Misschien durft hij in het openbaar geen nee te zeggen",
           "why": "Hij keek weg toen om bezwaar werd gevraagd. Dat past bij iemand die iets op zijn lever heeft, maar het niet voor de groep zegt. Vergeten of te weinig mensen kan ook, maar dat had hij gewoon kunnen zeggen. Vraag onder vier ogen wat hem tegenhoudt."
         },
         {

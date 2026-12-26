@@ -1682,7 +1682,7 @@ export default {
             'Hem bedanken, en zeggen dat je het gesprek waardeert',
           ],
           answer: 'Hardop herhalen wie wat doet, en wanneer',
-          why: 'Zeg je niets hardop, dan denkt hij misschien dat jij het gesprek met de ploegleider voert, en jij dat hij het doet. “Jij praat donderdag met hem, ik bel je vrijdag” laat daar geen twijfel over. Bedanken of samen terugkijken is prettig, maar daarmee is dat nog niet afgesproken.',
+          why: 'Zeg je niets hardop, dan denkt hij misschien dat jij het gesprek met de ploegleider voert, en jij dat hij het doet. “Jij praat donderdag met hem, ik bel je vrijdag” laat daar geen twijfel over. Bedanken is prettig en een nieuw moment is handig, maar dan weet nog niemand wat hij tot die tijd doet.',
         },
         {
           kind: 'all',
@@ -3268,7 +3268,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een senior zegt in het overleg dat je voorstel te vroeg komt, en jij vindt van niet. Wat is de beste reactie?',
+          q: 'Een senior zegt in het overleg dat je voorstel te vroeg komt. Volgens jouw data kan het nu al, en je wilt hem meekrijgen. Wat is de beste reactie?',
           options: [
             '“Terecht punt. Dit laat de data zien. Hoe kijk jij daarnaar?”',
             '“Terecht punt. Wat moet er volgens jou eerst gebeuren?”',
@@ -3276,7 +3276,7 @@ export default {
             '“Laten we na het overleg samen kijken of het te vroeg is.”',
           ],
           answer: '“Terecht punt. Dit laat de data zien. Hoe kijk jij daarnaar?”',
-          why: 'Je erkent zijn punt, legt jouw feiten ernaast en vraagt hem mee te kijken. Vraag je wat er eerst moet gebeuren, dan geef je al toe dat het te vroeg is, en dat vind je niet. Zeg je dat het nu al kan, dan staat jouw mening tegenover de zijne en is het gesprek klaar.',
+          why: 'Je erkent zijn punt, legt je data ernaast en vraagt hem mee te kijken. Vraag je wat er eerst moet gebeuren, dan geef je toe dat het te vroeg is, terwijl je data iets anders zegt. Zeg je dat het nu al kan, dan wordt het een wedstrijd. En wacht je, dan blijft zijn oordeel in de groep hangen.',
         },
       ],
       situation: {

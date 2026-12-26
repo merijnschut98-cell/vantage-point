@@ -691,7 +691,7 @@ export default {
       "title": "Negotiating from a weaker position",
       "pre": [
         {
-          "q": "Your client is a large utility and your small firm needs the work. What usually gives you the most room?",
+          "q": "Your client is a large utility and your small firm needs the work. What usually makes you strongest in the negotiation?",
           "options": [
             "Offering a small first project, so they get to know you",
             "A lower price than the big firms, as buyers look at that",
@@ -828,15 +828,15 @@ export default {
           "why": "The client can do without one small supplier, but not without three at once. If each makes its own deal, the client plays them off against each other with “the other one is cheaper”. Do check beforehand whether negotiating together is allowed in your case."
         },
         {
-          "q": "You are talking to a buyer about a job. For the same days you already have a confirmed offer from another client. He asks whether you have other work. What is best to do?",
+          "q": "You are talking to a buyer about a job. For the same days another client made a firm offer and can wait two weeks for your answer. The buyer asks about other work. What is best to do?",
           "options": [
             "Say that you would rather not tell him about it",
-            "Mention it calmly, and go on talking about this job",
-            "Mention it, and give the client until tonight to decide",
-            "Mention it, and ask a higher rate straight away"
+            "Mention the offer calmly, and go on talking about this job",
+            "Mention the offer, and give him until tonight to decide",
+            "Mention the offer, and ask a higher rate straight away"
           ],
-          "answer": "Mention it calmly, and go on talking about this job",
-          "why": "He then knows you have something else you can do, and that makes you stronger. If you will not talk about it, he may think you badly need this job. If you add a deadline or a higher rate, information becomes a threat and he will push back."
+          "answer": "Mention the offer calmly, and go on talking about this job",
+          "why": "He then knows you have something else you can do, and that makes you stronger. If you will not talk about it, he may think you badly need this job. A deadline is honest if you really have to choose soon, but you still have two weeks. Then it becomes a threat, just like a higher rate."
         }
       ],
       "practice": [

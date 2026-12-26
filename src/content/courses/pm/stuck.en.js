@@ -2381,7 +2381,7 @@ export default {
             "Write down the facts, in case your partner asks for them"
           ],
           "answer": "Call your partner and tell them what is going on",
-          "why": "If your partner first hears it from an angry client, that is the only story they know. If they know what is going on, they can answer calmly tomorrow. After that you go on talking to the client: still needed, but it may not work before tomorrow. If you give something away to prevent the call, they learn threats work."
+          "why": "If your partner first hears it from an angry client, that is the only story they know. If they know what is going on, they can answer calmly tomorrow. After that you go on talking to the client: still needed, but it may not stop the call. If you give something away to prevent it, they learn threats work."
         },
         {
           "q": "A client wants a full go-live on Monday. Which approach fits best?",
@@ -2616,12 +2616,12 @@ export default {
           "why": "It brings the hidden price of the decision to the table before anyone says yes."
         },
         {
-          "q": "A manager committed to something but does not do it, even after a one-on-one talk. You now bring it to the steering group, the managers who steer the project. How do you do that?",
+          "q": "The steering group, the managers who steer the project, took a decision. The manager who has to carry it out does not do so, even after a one-on-one talk. You bring it back to the group. How?",
           "options": [
             "With their name, so the group knows where it is stuck",
             "You ask the chair to raise it with that manager in the group",
             "As a fact with its effect, asking whether the decision stands",
-            "As a general point: some managers do not do what they committed to"
+            "As a general point: some managers do not carry out decisions"
           ],
           "answer": "As a fact with its effect, asking whether the decision stands",
           "why": "“The list is not there, so the trial starts later. Does the decision stand?” That way it is about the decision and the steering group can choose. If you name them, or have the chair raise it with them, it is about blame. If you keep it general, nobody knows what has to happen."
@@ -2641,11 +2641,11 @@ export default {
           "q": "The director asks the steering group whether anyone objects. One manager looks at the table and nods. After that they do nothing. What is the most useful first thought?",
           "options": [
             "Perhaps they have too few people to carry it out",
-            "Perhaps the other person dares not say no in public",
+            "Perhaps they do not dare to say no in public",
             "Perhaps they do not know it is their department’s turn",
             "Perhaps they simply forgot about it in a busy week"
           ],
-          "answer": "Perhaps the other person dares not say no in public",
+          "answer": "Perhaps they do not dare to say no in public",
           "why": "They looked away when objections were asked for. That fits someone who has something on their mind but will not say it in front of the group. Forgetting or too few people is possible too, but they could simply have said that. Ask in private what is holding them back."
         },
         {

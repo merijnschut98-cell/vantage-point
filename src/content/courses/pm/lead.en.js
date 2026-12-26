@@ -1163,7 +1163,7 @@ export default {
           options: [
             'Name the facts again, with the time and the place',
             'Say what the effect on you was, whatever happened',
-            'Bring in a colleague who can confirm your feedback',
+            'Ask a colleague who also saw it to back up your feedback',
             'Ask what they saw, and listen to their version',
           ],
           answer: 'Ask what they saw, and listen to their version',
@@ -1681,7 +1681,7 @@ export default {
             'Thank them, and say that you value the conversation',
           ],
           answer: 'Repeat out loud who does what, and by when',
-          why: 'If you say nothing out loud, he may think you will talk to the shift lead, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that. Thanking him or looking back together is pleasant, but it does not settle this.',
+          why: 'If you say nothing out loud, he may think you will talk to the shift lead, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that. Thanking him is pleasant and setting a next date is handy, but then nobody knows yet what to do in the meantime.',
         },
         {
           kind: 'all',
@@ -3268,7 +3268,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A senior says in the meeting that your proposal comes too early, and you disagree. What is the best reaction?',
+          q: 'A senior says in the meeting that your proposal comes too early. According to your data it can be done now, and you want to win them over. What is the best reaction?',
           options: [
             '“Fair point. This is what the data shows. How do you see that?”',
             '“Fair point. What do you think has to happen first?”',
@@ -3276,7 +3276,7 @@ export default {
             '“Let’s look together after the meeting at whether it is too early.”',
           ],
           answer: '“Fair point. This is what the data shows. How do you see that?”',
-          why: 'You acknowledge their point, put your facts next to it and ask them to look along. If you ask what has to happen first, you already admit that it is too early, which you do not think. If you say it can be done now, it is your opinion against theirs and the talk is over.',
+          why: 'You acknowledge their point, put your data next to it and ask them to look along. If you ask what has to happen first, you admit that it is too early, and your data says otherwise. If you say it can be done now, it becomes a contest. And if you wait, the group is left with their verdict.',
         },
       ],
       situation: {

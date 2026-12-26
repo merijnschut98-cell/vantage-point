@@ -876,12 +876,12 @@ export default {
         {
           "q": "You make a table of who does what in your project, a RACI. For each task you also enter who is Accountable: who answers for it turning out right. How many people do you put there for one task?",
           "options": [
-            "One: the person you speak to about it",
+            "One: the person you go to if it goes wrong",
             "Two: the person doing it and his manager",
             "Two: someone from the client and one of yours",
             "As many as there are working on the task"
           ],
-          "answer": "One: the person you speak to about it",
+          "answer": "One: the person you go to if it goes wrong",
           "why": "With two names, each thinks the other is watching, and when there is a problem they point at each other. So client and supplier together does not work either. With one name you know whom to call. Those who do the task get a different letter in the table, the R."
         },
         {
@@ -2922,10 +2922,10 @@ export default {
             "Ask what does not work yet, and whether you can see it"
           ],
           "answer": "Ask what does not work yet, and whether you can see it",
-          "why": "Perhaps someone was ill. You hear that if you ask what does not work yet. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for the next demo, you may be too late. And a new date does not say what is going on."
+          "why": "Perhaps someone was ill. You hear that if you ask what does not work yet. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for the next demo, you may be too late. And you were given new dates before: they do not say why it keeps slipping."
         },
         {
-          "q": "You cannot judge the technical work in your project. What then tells you most about how the project is really doing?",
+          "q": "You cannot judge the technical work in your project. On paper everything looks fine. What then tells you most about how the project is really doing?",
           "options": [
             "Whether the team made its planned hours this month",
             "Whether someone says it is almost done week after week",
@@ -3678,15 +3678,15 @@ export default {
           "why": "The email is full of jargon, so the reader doesn’t understand what it means for him. He then does nothing with it, or gets it wrong. Write two sentences yourself: what changes and what he has to do. The email can go with it as an attachment."
         },
         {
-          "q": "A delay affects the factory director, the line operators and the supplier’s engineers. How do you tell them?",
+          "q": "A delay affects the factory director, the line operators and the supplier’s engineers. For the operators the shift schedule already changes on Monday. How do you tell them?",
           "options": [
             "One message for the whole group, so that everyone reads the same",
             "The same facts for each group, in its own terms",
             "First the director, who decides what the others hear",
-            "Each group the part that affects it, and the rest if it asks"
+            "The director and engineers now, and the operators once the new date is fixed"
           ],
           "answer": "The same facts for each group, in its own terms",
-          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. One message is honest, but half of them will not understand it or finish it. If you leave a part out, the groups start comparing and no longer trust you."
+          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. One message is honest, but half of them will not understand it or finish it. Waiting until the date is fixed sounds careful, but then the operators find out on Monday from their schedule."
         }
       ],
       "practice": [

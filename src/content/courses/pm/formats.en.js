@@ -2053,7 +2053,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In the middle of a session you say: “I think option B is the strongest, what do you think?” What goes wrong here?',
+          q: 'You are leading a session and say halfway: “I think option B is the strongest, what do you think?” What mainly goes wrong here?',
           options: [
             'You ask a closed question, so you get a yes or a no',
             'People will echo you, because you lead the session',
@@ -2061,7 +2061,7 @@ export default {
             'You ask the group for a decision while ideas are still coming',
           ],
           answer: 'People will echo you, because you lead the session',
-          why: 'Anyone who doubts B now keeps quiet: you lead the session and you seem to know already. Your question is open, but the answer comes before it. Better to ask: “What do you see in A, B and C?” If you really have a strong opinion, let someone else lead the session.',
+          why: 'Anyone who doubts B now keeps quiet: you lead the session and you seem to know already. Your question is open and does not ask for a decision yet, but the answer comes before it. Better to ask: “What do you see in A, B and C?” If you really have a strong opinion, let someone else lead the session.',
         },
       ],
       situation: {

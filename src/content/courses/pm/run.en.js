@@ -1431,7 +1431,7 @@ export default {
           why: 'People who have put months of time and money into their own plan easily carry on, even when stopping is better. That is called escalation of commitment. At the start it does not play a part yet. Kill criteria do not guarantee a budget and do not replace the business case.',
         },
         {
-          q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
+          q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor first, in private?',
           options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Which part pays off soonest, so that we go on with that?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
           why: 'That question looks ahead, without the weight of earlier choices. If you ask how much has been spent, you look back. If you ask about extra people or the part that pays off soonest, you already assume that you will carry on. That can be the next question, if the answer is yes.',

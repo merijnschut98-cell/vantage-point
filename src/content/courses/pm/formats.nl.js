@@ -2053,7 +2053,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je zegt midden in een sessie: “Ik denk dat optie B het sterkst is, wat vinden jullie?” Wat gaat hier mis?',
+          q: 'Je leidt een sessie en zegt halverwege: “Ik denk dat optie B het sterkst is, wat vinden jullie?” Wat gaat hier vooral mis?',
           options: [
             'Je stelt een gesloten vraag, dus je krijgt een ja of een nee',
             'Mensen gaan je napraten, want jij leidt de sessie',
@@ -2061,7 +2061,7 @@ export default {
             'Je vraagt om een besluit terwijl er nog ideeën komen',
           ],
           answer: 'Mensen gaan je napraten, want jij leidt de sessie',
-          why: 'Wie twijfelt aan B, houdt nu zijn mond: jij leidt de sessie en jij weet het blijkbaar al. Je vraag is wel open, maar het antwoord staat ervoor. Vraag liever: “Wat zien jullie bij A, B en C?” Heb je echt een sterke mening, laat dan iemand anders de sessie leiden.',
+          why: 'Wie twijfelt aan B, houdt nu zijn mond: jij leidt de sessie en jij weet het blijkbaar al. Je vraag is open en vraagt nog geen besluit, maar het antwoord staat ervoor. Vraag liever: “Wat zien jullie bij A, B en C?” Heb je echt een sterke mening, laat dan iemand anders de sessie leiden.',
         },
       ],
       situation: {

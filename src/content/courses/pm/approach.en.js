@@ -2586,7 +2586,7 @@ export default {
           why: 'The system that counts is the one where the figure is entered, by someone responsible for it, up to a fixed cut-off. The other systems often show a copy. Price, links and usage are useful to know, but they do not settle this.',
         },
         {
-          q: 'You set up a task board at a client. The team liked working with it and the subscription still runs. Three months after you left there are just old cards on it. What is the most likely cause?',
+          q: 'You set up a task board at a client. The team liked it and the subscription still runs. Three months after you left the work is the same, but the cards are all old. What is the most likely cause?',
           options: [
             'Nobody was given the task of keeping the board up to date',
             'The team got too little training to use the board',
@@ -2594,7 +2594,7 @@ export default {
             'The work changed, and the board no longer fitted it',
           ],
           answer: 'Nobody was given the task of keeping the board up to date',
-          why: 'A board needs someone who keeps it up to date. That the team liked working with it does not arrange that: people thought someone else was doing it. If the work changes, that person adapts the board. So before you leave, agree who maintains the board, and also who pays for it.',
+          why: 'A board needs someone who keeps it up to date. That the team liked working with it does not arrange that: people thought someone else was doing it. Often a board no longer fits because the work changed, but here the work stayed the same. So before you leave, agree who maintains the board, and also who pays for it.',
         },
         {
           q: 'A team member suggests having an AI assistant in the project board summarise the weekly status. Many cards have not been updated for months. What is the wisest use?',

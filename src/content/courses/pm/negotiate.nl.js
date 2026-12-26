@@ -691,7 +691,7 @@ export default {
       "title": "Onderhandelen vanuit een zwakkere positie",
       "pre": [
         {
-          "q": "Je klant is een groot energiebedrijf en jouw kleine bureau heeft het werk nodig. Wat geeft je meestal de meeste ruimte?",
+          "q": "Je klant is een groot energiebedrijf en jouw kleine bureau heeft het werk nodig. Wat maakt je in de onderhandeling meestal het sterkst?",
           "options": [
             "Een klein eerste project aanbieden, zodat ze je leren kennen",
             "Een lagere prijs dan de grote bureaus, want daar let inkoop op",
@@ -828,15 +828,15 @@ export default {
           "why": "Eén kleine leverancier kan de klant missen, drie tegelijk niet. Sluit ieder een eigen deal, dan speelt de klant hen tegen elkaar uit met “de ander is goedkoper”. Laat wel vooraf nakijken of samen onderhandelen in jullie geval mag."
         },
         {
-          "q": "Je praat met een inkoper over een klus. Voor dezelfde dagen heb je al een bevestigd aanbod van een andere klant. Hij vraagt of je nog ander werk hebt. Wat doe je het best?",
+          "q": "Je praat met een inkoper over een klus. Voor dezelfde dagen heb je een vast aanbod van een andere klant, die nog twee weken op antwoord wacht. De inkoper vraagt of je ander werk hebt. Wat doe je het best?",
           "options": [
             "Zeggen dat je daar in dit gesprek liever niets over vertelt",
             "Het rustig noemen, en verder praten over deze klus",
-            "Het noemen, en de klant tot vanavond de tijd geven",
+            "Het noemen, en hem tot vanavond de tijd geven",
             "Het noemen, en meteen een hoger dagtarief vragen"
           ],
           "answer": "Het rustig noemen, en verder praten over deze klus",
-          "why": "Hij weet dan dat je ook iets anders kunt doen, en dat maakt je sterker. Zeg je er niets over, dan denkt hij misschien dat je deze klus hard nodig hebt. Zet je er een deadline of hoger tarief bij, dan wordt informatie een dreigement en gaat hij terugduwen."
+          "why": "Hij weet dan dat je ook iets anders kunt doen, en dat maakt je sterker. Zeg je er niets over, dan denkt hij misschien dat je deze klus hard nodig hebt. Een deadline is eerlijk als je echt snel moet kiezen, maar je hebt nog twee weken. Dan wordt die, net als een hoger tarief, een dreigement."
         }
       ],
       "practice": [

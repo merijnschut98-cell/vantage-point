@@ -685,10 +685,10 @@ export default {
           why: 'A project of €500,000 that costs 100 days yields less per day than one of €200,000 that costs 10 days. So in those 100 days you had better do other projects. If you look just at the total value, you do not see that.',
         },
         {
-          q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
+          q: 'The CEO decides on all projects and wants to add a new one now. The people who could do it are already fully booked. What do you answer?',
           options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, as soon as one of the other projects is finished.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
           answer: '“We can; then project B slips three months. Which do you choose?”',
-          why: 'The CEO now sees what the new project costs: something else finishes later. That is the CEO’s choice to make. If you say there is no room or that it has to wait, you choose for the CEO, who then looks for a way round. People from outside have to be trained by the same colleagues who are already busy.',
+          why: 'This is how you say no at portfolio level: the CEO sees what the new project costs and makes the choice. If you say there is no room or that it has to wait, you choose for the CEO, who then looks for a way round. People from outside have to be trained by the same busy colleagues.',
         },
         {
           lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',

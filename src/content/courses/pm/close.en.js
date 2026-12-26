@@ -1851,7 +1851,7 @@ export default {
       "title": "Handing over registers and residual risks",
       "pre": [
         {
-          "q": "A line has been moved and you are closing the project. One risk is still open: at the new location nobody has checked yet whether traces of nuts remain after cleaning. The line team can do that check itself. What do you do with it?",
+          "q": "You are closing a line move. Nobody has checked whether traces of nuts remain after cleaning. Until that check the line only makes products with nuts. The line team can do the check. What do you do with this risk?",
           "options": [
             "Close it with the project, as the line team knows the check is still due",
             "Put it in the final report, with advice to the sponsor",
@@ -1859,7 +1859,7 @@ export default {
             "Keep the project open until the check at the new location is done"
           ],
           "answer": "Put it on the line’s risk list, with an owner and a date",
-          "why": "A risk does not disappear when the project stops. On the line’s list it has an owner who is still there after you. Keeping the project open sounds safe, but the line team has to do it anyway. Add that until then the line does not switch between products with and without nuts. Advice in a report has no owner."
+          "why": "A risk does not disappear when the project stops. On the line’s list it has an owner who is still there after you. The measure must go with it: no products without nuts until the check is passed. Keeping the project open sounds safe, but the line team does the check anyway. Advice in a report has no owner."
         }
       ],
       "parts": [
@@ -2958,15 +2958,15 @@ export default {
           "why": "While starting up you can still act on what someone else learned: a different schedule, an extra check. Once things go wrong or the project is over, the same lesson comes too late. That is why PRINCE2 makes it a fixed step at the start."
         },
         {
-          "q": "A firm has a knowledge base with 300 lessons from old projects. Under time pressure hardly anyone opens it. The newest lesson reads: “Communicate better.” The firm now wants to buy a better search system. What is probably the core of the problem?",
+          "q": "A firm has a knowledge base with 300 lessons from projects. Colleagues know it, but under time pressure hardly anyone opens it. The newest reads: “Communicate better.” The firm wants a better search system. What is probably the real problem?",
           "options": [
             "Searching is too slow, so people give up halfway",
             "The lessons are vague, and nobody starts searching",
-            "The lessons are filed by project name and not by topic",
+            "The lessons are too old to still fit the work",
             "There are too few lessons in it to find something useful"
           ],
           "answer": "The lessons are vague, and nobody starts searching",
-          "why": "People do not even open the knowledge base, so faster searching or an order by topic helps little. And whoever finds “communicate better” still does not know what to do. A lesson has to be concrete and come to the work. So put it in the template or checklist that people use anyway."
+          "why": "People do not even open the knowledge base, so faster searching helps little. Age is not the problem either: even whoever finds the newest lesson still does not know what to do. A lesson has to be concrete and come to the work. So put it in the template or checklist that people use anyway."
         },
         {
           "q": "After a construction project your team has eighteen lessons on post-its. The firm has a start template, a closing checklist and a monthly knowledge session. What is the best approach?",
@@ -3416,15 +3416,15 @@ export default {
           "why": "Proposals for a problem the client recognises are welcome. A problem you named is selling, even if it is free."
         },
         {
-          "q": "The project is closed and you want to stay in touch with the client in a natural way. What do you do?",
+          "q": "The project is closed and there is a follow-up in three months. The client is busy. Until then you want to stay in touch in a natural way. What do you do?",
           "options": [
-            "Send your firm’s newsletter once a quarter",
+            "Send the client your firm’s monthly newsletter",
             "Call once a month to ask how it goes and about new work",
-            "After six months, propose a meeting to catch up",
+            "Propose an extra meeting with the client to catch up",
             "Send something now and then that fits their problem"
           ],
           "answer": "Send something now and then that fits their problem",
-          "why": "If you send an article about the problem they mentioned, they are glad to hear from you. Also do what you promised at the closing. A newsletter is about you, and asking for work each month gets annoying. And after six months of silence, a meeting feels like selling."
+          "why": "An article about the problem the client mentioned is useful and takes little time. A newsletter is about you, and asking for work each month gets annoying. An extra meeting is kindly meant, but without a topic it costs a busy client time. It does fit when the client wants to discuss something."
         },
         {
           "q": "You close a project and want to know where the next project probably starts. Where do you look?",

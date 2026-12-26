@@ -2926,10 +2926,10 @@ export default {
             "Vragen wat er nog niet werkt, en of je dat mag zien"
           ],
           "answer": "Vragen wat er nog niet werkt, en of je dat mag zien",
-          "why": "Misschien was iemand ziek. Dat hoor je als je vraagt wat er nog niet werkt. Ga je meteen naar de sponsor, dan maak je ruzie over iets wat niets hoeft te zijn. Wacht je op de volgende demo, dan ben je misschien te laat. En een nieuwe datum zegt nog niet wat er speelt."
+          "why": "Misschien was iemand ziek. Dat hoor je als je vraagt wat er nog niet werkt. Ga je meteen naar de sponsor, dan maak je ruzie over iets wat niets hoeft te zijn. Wacht je op de volgende demo, dan ben je misschien te laat. En een nieuwe datum kreeg je al vaker: die zegt niet waarom hij steeds schuift."
         },
         {
-          "q": "Je kunt het technische werk in je project niet beoordelen. Wat zegt je dan het meest over hoe het project er echt voor staat?",
+          "q": "Je kunt het technische werk in je project niet beoordelen. Op papier ziet alles er goed uit. Wat zegt je dan het meest over hoe het project er echt voor staat?",
           "options": [
             "Of het team zijn geplande uren deze maand heeft gemaakt",
             "Of iemand week na week meldt dat het bijna klaar is",
@@ -3681,15 +3681,15 @@ export default {
           "why": "De mail staat vol vaktaal, dus de lezer begrijpt niet wat het voor hem betekent. Hij doet er dan niets mee, of hij begrijpt het verkeerd. Schrijf zelf twee zinnen: wat er verandert en wat hij moet doen. De mail kan er als bijlage bij."
         },
         {
-          "q": "Een vertraging raakt de fabrieksdirecteur, de operators aan de lijn en de engineers van de leverancier. Hoe vertel je het hun?",
+          "q": "Een vertraging raakt de fabrieksdirecteur, de operators aan de lijn en de engineers van de leverancier. Voor de operators verandert maandag het rooster al. Hoe vertel je het hun?",
           "options": [
             "Eén bericht voor de hele groep, zodat iedereen hetzelfde leest",
             "Dezelfde feiten voor elke groep, in de eigen termen",
             "Eerst de directeur, die daarna bepaalt wat de rest hoort",
-            "Elke groep het deel dat haar raakt, en de rest als ze ernaar vraagt"
+            "Nu de directeur en de engineers, en de operators als de nieuwe datum vaststaat"
           ],
           "answer": "Dezelfde feiten voor elke groep, in de eigen termen",
-          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Eén bericht is eerlijk, maar de helft snapt het niet of leest het niet uit. Laat je een deel weg, dan gaan de groepen vergelijken en vertrouwen ze je niet meer."
+          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Eén bericht is eerlijk, maar de helft snapt het niet of leest het niet uit. Wachten tot de datum vaststaat klinkt zorgvuldig, maar dan merken de operators maandag aan hun rooster dat er iets is."
         }
       ],
       "practice": [

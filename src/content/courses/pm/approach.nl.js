@@ -2583,7 +2583,7 @@ export default {
           why: 'Het systeem dat telt, is dat waar het cijfer wordt ingevoerd, door iemand die daarvoor verantwoordelijk is, tot een vast afsluitmoment. De andere systemen tonen vaak een kopie. Prijs, koppelingen en gebruik zijn nuttig om te weten, maar beslissen dit niet.',
         },
         {
-          q: 'Bij een klant zette je een takenbord op. Het team werkte er graag mee en het abonnement loopt nog. Drie maanden na je vertrek staan er alleen oude kaarten op. Wat is de meest waarschijnlijke oorzaak?',
+          q: 'Bij een klant zette je een takenbord op. Het team werkte er graag mee en het abonnement loopt nog. Drie maanden na je vertrek is het werk hetzelfde, maar zijn alle kaarten oud. Wat is de meest waarschijnlijke oorzaak?',
           options: [
             'Niemand kreeg de taak om het bord bij te houden',
             'Het team kreeg te weinig training om het bord te gebruiken',
@@ -2591,7 +2591,7 @@ export default {
             'Het werk veranderde, en het bord paste er niet meer bij',
           ],
           answer: 'Niemand kreeg de taak om het bord bij te houden',
-          why: 'Een bord heeft iemand nodig die het bijhoudt. Dat het team er graag mee werkte, regelt dat niet: ieder dacht dat een ander het deed. Verandert het werk, dan past zo iemand het bord aan. Spreek dus voor je vertrek af wie het bord beheert, en ook wie het betaalt.',
+          why: 'Een bord heeft iemand nodig die het bijhoudt. Dat het team er graag mee werkte, regelt dat niet: ieder dacht dat een ander het deed. Vaak past een bord niet meer omdat het werk veranderde, maar hier bleef het werk hetzelfde. Spreek dus voor je vertrek af wie het bord beheert, en ook wie het betaalt.',
         },
         {
           q: 'Een teamlid stelt voor een AI-assistent in het projectbord de wekelijkse status te laten samenvatten. Veel kaarten zijn maanden niet bijgewerkt. Wat is het verstandigste gebruik?',
