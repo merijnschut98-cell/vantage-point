@@ -231,10 +231,10 @@ export default {
         {
           kind: 'best',
           q: 'Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald, en dat ook kunnen narekenen. Welke vraag aan de planner is het beste?',
-          options: ['Alles over de afspraken in mei, met alle kolommen', 'Alle afspraken in mei: geplande datum, echte datum, status', 'Het percentage gemiste aansluitafspraken in mei, per week', 'De lijst met gemiste aansluitafspraken van het maandoverleg'],
+          options: ['Alles over de afspraken in mei, met alle kolommen', 'Alle afspraken in mei: geplande datum, echte datum, status', 'De gemiste afspraken in mei: geplande datum, echte datum, reden', 'Het aantal gehaalde en gemiste afspraken in mei, per week'],
           answer: 'Alle afspraken in mei: geplande datum, echte datum, status',
           close: 'Alles over de afspraken in mei, met alle kolommen',
-          why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
+          why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een getal, of een lijst met de gemiste, is al gefilterd: je ziet niet wat eruit is gelaten.',
         },
         {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',

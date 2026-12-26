@@ -886,11 +886,11 @@ export default {
      "options": [
       "Find out who sees the times and why, and discuss that",
       "Promise that nobody will be blamed for these figures",
-      "Explain that there is no need to worry about the travel times",
+      "Explain what you yourself need the travel times for",
       "Take the travel time from the vans’ gps from now on"
      ],
      "answer": "Find out who sees the times and why, and discuss that",
-     "why": "An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
+     "why": "His worry is what others do with the times. You have to know that first; explaining your own purpose is then not enough, and a broad promise is often one you cannot keep. With gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
     },
     {
      "q": "A team leader wants to drop a weekly inspection list that nobody reads. A colleague says: “The customer requires it.” What do you do?",
@@ -2283,12 +2283,12 @@ export default {
      "options": [
       "Everything about the May appointments, with every column",
       "All May appointments: planned date, actual date and status",
-      "The percentage of missed appointments in May, per week",
-      "The list of missed appointments from the monthly meeting"
+      "The missed appointments in May: planned date, actual date, reason",
+      "The number of appointments kept and missed in May, per week"
      ],
      "answer": "All May appointments: planned date, actual date and status",
      "close": "Everything about the May appointments, with every column",
-     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out."
+     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A number, or a list of the missed ones, is already filtered: you cannot see what is missing."
     },
     {
      "q": "An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?",

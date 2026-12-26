@@ -886,11 +886,11 @@ export default {
      "options": [
       "Uitzoeken wie de tijden ziet en waarvoor, en dat bespreken",
       "Beloven dat niemand op deze cijfers wordt aangesproken",
-      "Uitleggen dat ze zich geen zorgen hoeven te maken",
+      "Uitleggen waar jij zelf de reistijden voor nodig hebt",
       "De reistijd voortaan uit de gps van de busjes halen"
      ],
      "answer": "Uitzoeken wie de tijden ziet en waarvoor, en dat bespreken",
-     "why": "Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad."
+     "why": "Zijn zorg is wat anderen met de tijden doen. Dat moet je eerst weten; jouw eigen doel uitleggen is dan niet genoeg, en een ruime belofte kun je vaak niet waarmaken. Met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad."
     },
     {
      "q": "Een teamleider wil een wekelijkse keuringslijst schrappen die niemand leest. Een collega zegt: “Die moet van de klant.” Wat doe je?",
@@ -2283,12 +2283,12 @@ export default {
      "options": [
       "Alles over de afspraken in mei, met alle kolommen",
       "Alle afspraken in mei: geplande datum, echte datum, status",
-      "Het percentage gemiste aansluitafspraken in mei, per week",
-      "De lijst met gemiste aansluitafspraken van het maandoverleg"
+      "De gemiste afspraken in mei: geplande datum, echte datum, reden",
+      "Het aantal gehaalde en gemiste afspraken in mei, per week"
      ],
      "answer": "Alle afspraken in mei: geplande datum, echte datum, status",
      "close": "Alles over de afspraken in mei, met alle kolommen",
-     "why": "Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten."
+     "why": "Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een getal, of een lijst met de gemiste, is al gefilterd: je ziet niet wat eruit is gelaten."
     },
     {
      "q": "Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?",

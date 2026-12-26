@@ -231,10 +231,10 @@ export default {
         {
           kind: 'best',
           q: 'You want to know how many connection appointments in May were missed, and be able to check the sum. Which request to the planner is best?',
-          options: ['Everything about the May appointments, with every column', 'All May appointments: planned date, actual date and status', 'The percentage of missed appointments in May, per week', 'The list of missed appointments from the monthly meeting'],
+          options: ['Everything about the May appointments, with every column', 'All May appointments: planned date, actual date and status', 'The missed appointments in May: planned date, actual date, reason', 'The number of appointments kept and missed in May, per week'],
           answer: 'All May appointments: planned date, actual date and status',
           close: 'Everything about the May appointments, with every column',
-          why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
+          why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A number, or a list of the missed ones, is already filtered: you cannot see what is missing.',
         },
         {
           q: 'An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?',
