@@ -302,7 +302,7 @@ export default {
       options: ["“Let me finish my sentence, Dirk. Then it’s you.”","“No, it isn’t your fault, Dirk. On the contrary.”","“This gets to you, I see. Shall we talk about it later?”","“Go ahead, Dirk. I’ll pick up my story later.”"],
       answer: "“Go ahead, Dirk. I’ll pick up my story later.”",
       close: "“Let me finish my sentence, Dirk. Then it’s you.”",
-      why: "Dirk is too angry to hear your good news, and something is going on that you don’t know about. So let him talk first. Finishing your sentence is best when a person calmly wants to add something. With “it isn’t your fault” you contradict him before you know what is wrong. And with “later” he sits there feeling angry.",
+      why: "Dirk is too angry to hear your good news, and something is going on that you don’t know about. So let him talk first. Finishing your sentence is best when a person calmly adds something. With “it isn’t your fault” you contradict him before you know what is wrong. And if you talk later, he sits there feeling angry.",
       hint: "What is Dirk able to hear right now?",
     },
     {
@@ -410,10 +410,10 @@ export default {
       source: {"lesson":"speak.pressure.both","quote":"the objection that hits your plan hardest if it is true"},
       kind: "best",
       q: "Mechanics now get their route a day ahead. You want to send it in the morning instead, so that urgent jobs from the night fit in. Which objection is it best to prepare for, because it hits your plan hardest?",
-      options: ["“My people want to know the evening before.”","“In the morning the system is sometimes slow.”","“An urgent job hardly ever comes in at night.”","“A day ahead has worked well here for years.”"],
+      options: ["“My people want to know the evening before.”","“In the morning the system sometimes takes fifteen minutes.”","“An urgent job hardly ever comes in at night.”","“A day ahead has worked well here for years.”"],
       answer: "“An urgent job hardly ever comes in at night.”",
-      close: "“In the morning the system is sometimes slow.”",
-      why: "The urgent jobs are the reason for your plan. If there are hardly any, it gains you nothing. The slow system is the best one to prepare for when the route really can’t come any later. Here you solve that by sending it a little later. That people want to know earlier is probably what you will hear most.",
+      close: "“In the morning the system sometimes takes fifteen minutes.”",
+      why: "The urgent jobs are the reason for your plan. If there are hardly any, it gains you nothing. The slow system is the best one to prepare for when the route really can’t come any later. Here you solve that by sending it fifteen minutes later. That people want to know earlier is probably what you will hear most.",
       hint: "Suppose each objection is true. What is left of your plan?",
     },
     {

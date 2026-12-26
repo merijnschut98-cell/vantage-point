@@ -190,9 +190,9 @@ export default {
       source: {"lesson":"speak.words.hold","quote":"Er komt een nieuw feit bij waardoor je reden of je plan niet meer klopt: pas je antwoord aan."},
       kind: "mc",
       q: "Een teamleider wil haar twaalf mensen in één ochtend laten trainen. Jij zei nee, want dan neemt niemand de telefoon op. Ze dringt aan. Bij welke zin van haar verander je je antwoord?",
-      options: ["“Dinsdagochtend is er niemand vrij, dus dan kan iedereen.”","“Woensdagochtend neemt een ander bureau de telefoon over.”","“De directie wil dit echt voor het eind van de maand.”","“Je voorganger kreeg het wel in één ochtend klaar.”"],
+      options: ["“Dinsdagochtend zijn mijn twaalf mensen er, dus dan kan het.”","“Woensdagochtend neemt een ander bureau de telefoon over.”","“De directie wil dit echt voor het eind van de maand.”","“Je voorganger kreeg het wel in één ochtend klaar.”"],
       answer: "“Woensdagochtend neemt een ander bureau de telefoon over.”",
-      why: "Jouw reden was de telefoon, en die is woensdag geregeld. Dat is een nieuw feit, dus je antwoord mag mee veranderen. Dat dinsdag iedereen kan, is ook nieuw, maar dan neemt nog steeds niemand op. De haast van de directie en de vergelijking zijn dezelfde vraag met meer druk.",
+      why: "Jouw reden was de telefoon, en die is woensdag geregeld. Dat is een nieuw feit, dus je antwoord mag mee veranderen. Dat ze er dinsdag zijn, is ook nieuw, maar dan neemt nog steeds niemand op. De haast van de directie en de vergelijking zijn dezelfde vraag met meer druk.",
       hint: "Wat was je reden, en welke zin raakt die?",
     },
     {
