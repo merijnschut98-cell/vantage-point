@@ -798,11 +798,11 @@ export default {
           "kind": "best",
           "options": [
             "In de stuurgroep, samen met de andere uitkomsten, zodat iedereen tegelijk hetzelfde hoort",
-            "Niet: je laat de regel buiten het rapport, want de sponsor heeft hem zelf ingevoerd",
-            "Vooraf onder vier ogen aan de sponsor, met het bewijs en drie mogelijke oplossingen met kosten",
+            "In een bijlage van het rapport, zonder te noemen van wie de regel is",
+            "Vooraf onder vier ogen aan de sponsor, met bewijs en een paar oplossingen",
             "Via de ontwerpmanager, die er het meeste last van heeft en het de sponsor zelf kan vertellen"
           ],
-          "answer": "Vooraf onder vier ogen aan de sponsor, met het bewijs en drie mogelijke oplossingen met kosten",
+          "answer": "Vooraf onder vier ogen aan de sponsor, met bewijs en een paar oplossingen",
           "close": "In de stuurgroep, samen met de andere uitkomsten, zodat iedereen tegelijk hetzelfde hoort",
           "why": "Onder vier ogen kan de sponsor zijn eigen regel aanpassen zonder gezichtsverlies. Meteen in de stuurgroep is ook eerlijk, en beter als de sponsor zelf vraagt om alles daar te bespreken of als die groep over de regel beslist."
         },
@@ -829,15 +829,15 @@ export default {
           "why": "Als aanvragen ook met genoeg planners te laat zijn, is er meer aan de hand. Te weinig planners kan nog steeds meespelen, dus schrappen gaat te ver. Vaak werken meerdere oorzaken samen, en vijf keer “waarom?” volgt er maar één."
         },
         {
-          "q": "Klanten wachten lang op hun aansluiting, voor een deel doordat de gemeente wettelijk 12 werkdagen heeft om een vergunning te geven. Dat kan jouw project niet veranderen. Wat doe je ermee?",
+          "q": "Klanten wachten lang op hun aansluiting, voor een deel doordat de gemeente wettelijk 12 werkdagen heeft om een vergunning te geven. Die termijn kun je niet veranderen. Hoe zorg je dat klanten toch korter wachten?",
           "options": [
-            "Je vraagt de vergunning eerder in het proces aan en laat de 12 dagen in je cijfers zien",
-            "Je laat de vergunning uit je rapport, want het project kan er niets aan doen",
-            "Je breidt het project uit naar de gemeente, zodat je de termijn zelf kunt aanpakken",
-            "Je maakt een kortere termijn bij de gemeente een doel van je project"
+            "De vergunning eerder aanvragen, terwijl er ander werk doorgaat",
+            "De 12 dagen apart in het rapport zetten, los van jullie eigen tijd",
+            "De gemeente vragen om jullie aanvragen met voorrang te behandelen",
+            "De klant bij de start vertellen dat de vergunning 12 dagen duurt"
           ],
-          "answer": "Je vraagt de vergunning eerder in het proces aan en laat de 12 dagen in je cijfers zien",
-          "why": "De termijn ligt vast, maar wanneer je de vergunning aanvraagt niet. Zo gaan de 12 dagen lopen terwijl er ander werk gebeurt. Weglaten maakt je rapport oneerlijk, en de andere twee beloven iets waar je project niet over gaat."
+          "answer": "De vergunning eerder aanvragen, terwijl er ander werk doorgaat",
+          "why": "De termijn ligt vast, maar het moment waarop je aanvraagt niet. Zo lopen de 12 dagen terwijl er ander werk gebeurt. Vertel je het de klant of zet je de dagen apart in het rapport, dan ben je eerlijk, maar hij wacht even lang. Op voorrang van de gemeente kun je niet rekenen."
         }
       ],
       "practice": [
@@ -2637,13 +2637,13 @@ export default {
         {
           "q": "Volgende week presenteer je waarom aanvragen te laat zijn. De ontwerpdirecteur, de hoogste baas in de zaal, zegt nu al: “Het is gewoon een tekort aan mensen.” Hoe voorkom je dat zijn mening het onderzoek vervangt?",
           "options": [
-            "Je neemt zijn oorzaak over en onderzoekt die later, als iemand erom vraagt",
-            "Je noemt zijn idee niet in de presentatie, zodat de data voor zich spreken",
+            "Je begint in de zaal met zijn idee en laat daarna de cijfers zien",
+            "Je laat zijn idee weg en laat de zaal zelf naar de cijfers kijken",
             "Je bespreekt vooraf met hem hoe je zijn idee toetst, en begint in de zaal met de cijfers",
             "Je laat hem als eerste spreken, zodat hij zich gehoord voelt en daarna openstaat voor cijfers"
           ],
           "answer": "Je bespreekt vooraf met hem hoe je zijn idee toetst, en begint in de zaal met de cijfers",
-          "why": "Zijn idee kan kloppen, dus toets je het net als elk ander. Vooraf praten voorkomt dat hij in de zaal wordt verrast. Spreekt hij als eerste, dan durft bijna niemand hem nog tegen te spreken."
+          "why": "Zijn idee kan kloppen, dus toets je het net als elk ander. Vooraf praten voorkomt dat hij in de zaal wordt verrast. Begint de zaal met zijn idee of met hemzelf, dan durft bijna niemand hem nog tegen te spreken. Laat je het weg, dan brengt hij het zelf in."
         },
         {
           "q": "Je keek tien weken lang hoeveel aanvragen er lagen en hoe lang ze wachtten. In acht weken was het zoals je dacht: veel aanvragen en lang wachten, of weinig en kort. In twee weken niet. Hoe vertel je dat eerlijk en bruikbaar aan de sponsor?",

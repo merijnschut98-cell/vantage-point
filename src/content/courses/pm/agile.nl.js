@@ -240,13 +240,13 @@ export default {
         {
           q: 'Een softwareteam werkt al drie maanden elk weekend door om een datum te halen. Wat zegt een van de agile principes daarover?',
           options: [
-            'Prima, zolang de datum gehaald wordt',
-            'Overwerk hoort bij agile als een sprint in gevaar komt',
-            'De klant bepaalt de werktijden',
-            'Het team moet een tempo houden dat het onbeperkt kan volhouden',
+            'Een datum die het team belooft, moet het ook halen',
+            'Overwerk mag, zolang het team daar zelf voor kiest',
+            'Na een drukke tijd hoort het team extra vrij te krijgen',
+            'Het team moet zijn tempo steeds kunnen volhouden',
           ],
-          answer: 'Het team moet een tempo houden dat het onbeperkt kan volhouden',
-          why: 'Na drie maanden zonder weekend maken mensen fouten, en die kosten later weer tijd. Sommigen vertrekken. Eén keer doorwerken kan, maar niet als gewoonte. Een duurzaam tempo is het achtste van de twaalf principes.',
+          answer: 'Het team moet zijn tempo steeds kunnen volhouden',
+          why: 'Na drie maanden zonder weekend maken mensen fouten, en die kosten later weer tijd. Sommigen vertrekken. Eén keer doorwerken kan, maar niet als gewoonte, ook niet als het team het zelf wil. Een duurzaam tempo is het achtste van de twaalf principes.',
         },
       ],
       parts: [
@@ -365,12 +365,12 @@ export default {
           q: 'Een softwareteam plant zijn werk in rondes van twee weken, sprints. Het krijgt dat werk alleen af met overwerk op vrijdagavond. Wat is de logischste maatregel?',
           options: [
             'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
-            'De overwerkavond vast inroosteren zodat het structureel wordt',
-            'Het team strenger controleren op werkuren',
-            'Een extra overleg plannen om de voortgang te volgen',
+            'De rondes een week langer maken, zodat er meer in past',
+            'Iemand erbij halen voor het werk dat op vrijdag overblijft',
+            'Halverwege de sprint bespreken wie er achterloopt',
           ],
           answer: 'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
-          why: 'Lukt het steeds alleen met overwerk, dan zit er te veel werk in de ronde. Aan inzet ligt het niet. Agile werken vraagt om een duurzaam tempo (principe 8): plannen op wat het team echt kan.',
+          why: 'Lukt het alleen met overwerk, dan zit er te veel werk in de ronde. In een langere ronde komt er ook meer werk, dus dat helpt niet. Een extra collega moet eerst ingewerkt worden, en dat kost het team nu juist tijd. Agile werken vraagt om een duurzaam tempo (principe 8).',
         },
         {
           kind: 'all',
@@ -824,13 +824,13 @@ export default {
         {
           q: 'Een team werkt in rondes van twee weken, met een bord en elke ochtend een kort overleg. Na elke ronde ziet de directie slides. In december is ze trots: het plan van januari staat er nog precies zo. Wat zegt dat?',
           options: [
-            'Het team werkt agile in vorm, maar stuurt nergens op bij',
-            'Het team plande goed, want het plan bleef een jaar kloppen',
+            'Het team leert niets van de rondes, of doet er niets mee',
+            'Het team zocht de wensen in januari grondig uit',
             'De rondes zijn te lang om op tijd iets te veranderen',
-            'Het team mist slides voor de gebruikers, naast de directie',
+            'Het team is ervaren en hoeft daarom weinig bij te sturen',
           ],
-          answer: 'Het team werkt agile in vorm, maar stuurt nergens op bij',
-          why: 'Agile werk je om te leren en dan het plan te veranderen. Een plan dat een jaar gelijk blijft, betekent hier bijna zeker dat niemand iets nieuws hoorde: slides laten geen werkend product zien. Kortere rondes of meer slides helpen daar niet bij. Dit heet agile theater.',
+          answer: 'Het team leert niets van de rondes, of doet er niets mee',
+          why: 'Je werkt in korte rondes om te leren en dan het plan te veranderen. Goed uitzoeken en ervaring helpen, maar in een jaar hoor je bijna zeker iets nieuws. Dat gebeurt hier niet: de directie ziet slides, geen werkend product. Dit heet agile theater.',
         },
         {
           q: 'Een fabrikant ontwikkelt nieuwe machines volgens een stage-gate-proces. Er komt nu ook software in, die een team in korte rondes bouwt. De directie houdt haar eigen proces. Hoe werkt een stage-gate-proces?',
@@ -1060,12 +1060,12 @@ export default {
         {
           q: 'In een Scrum Team kiest de Product Owner wat er eerst gebouwd wordt. De Scrum Master let op of het team goed kan werken. Een bedrijf wil dat één persoon beide doet. Wat is het grootste risico?',
           options: [
-            'Het bedrijf betaalt twee salarissen voor één baan',
+            'Het team weet niet meer bij wie het moet zijn met een vraag',
             'Het is volgens de Scrum Guide verboden om dat te doen',
-            'Niemand remt nog af als die persoon te veel van het team vraagt',
-            'Die persoon moet dan naar twee keer zoveel vergaderingen',
+            'Niemand remt nog af als die persoon te veel vraagt',
+            'De persoon moet naar meer overleggen dan er tijd voor is',
           ],
-          answer: 'Niemand remt nog af als die persoon te veel van het team vraagt',
+          answer: 'Niemand remt nog af als die persoon te veel vraagt',
           why: 'Wie veel wil laten bouwen, zet het team snel onder druk. De Scrum Master is er om dan te zeggen dat het te veel wordt. Bij één persoon valt die tegenspraak weg, en meestal wint het bouwen. Verboden is het niet volgens de Scrum Guide.',
         },
         {
@@ -2216,12 +2216,12 @@ export default {
           q: 'Je team wil een checklist waar een wens aan moet voldoen voordat jullie hem gaan bouwen (een Definition of Ready). Een collega zegt dat Scrum dat verplicht. Klopt dat volgens de Scrum Guide?',
           options: [
             'Nee, veel teams gebruiken er een, maar het is eigen keus',
-            'Ja, hij hoort bij de vaste lijsten die een team bijhoudt',
+            'Nee, de Scrum Guide raadt zo’n lijst een team juist af',
             'Ja, zonder die lijst mag een team geen ronde plannen',
             'Ja, het team loopt hem door in het dagelijkse overleg',
           ],
           answer: 'Nee, veel teams gebruiken er een, maar het is eigen keus',
-          why: 'De Scrum Guide zegt alleen dat een wens klein genoeg moet zijn om in één ronde af te krijgen. Een checklist kan helpen om vage wensen tegen te houden. Maar jullie bedenken hem zelf, dus jullie mogen hem ook aanpassen of weggooien.',
+          why: 'De Scrum Guide noemt zo’n checklist niet: hij verplicht hem niet en verbiedt hem ook niet. Er staat alleen dat een wens klein genoeg moet zijn voor één ronde. Een checklist kan helpen om vage wensen tegen te houden. Jullie bedenken hem zelf, dus je mag hem ook aanpassen of weggooien.',
         },
         {
           lintOk: 'De manager die het budget draagt laat schatten is in bedrijven gewoon; de Guide legt het bij de Developers.',
@@ -2447,12 +2447,12 @@ export default {
           hint: 'Vraag je af wat zo’n groot verschil zegt over hoe elk van de twee het werk ziet.',
           options: [
             'Je neemt het gemiddelde van de getallen, dus 8, en gaat door',
-            'De Product Owner beslist',
+            'Het team stemt tussen 3 en 13, en de meerderheid beslist',
             'De hoogste schatting wint, want dan zit je aan de veilige kant',
             'Die twee leggen uit waarom, en dan schatten jullie opnieuw',
           ],
           answer: 'Die twee leggen uit waarom, en dan schatten jullie opnieuw',
-          why: 'Zo’n groot verschil betekent dat een van de twee iets weet of iets vergeet. De een kent misschien een lastige koppeling, de ander een bestaande oplossing. Wie het gemiddelde neemt, hoort dat nooit. Na de uitleg schat iedereen met dezelfde kennis.',
+          why: 'Zo’n groot verschil betekent dat een van de twee iets weet of iets vergeet. De een kent misschien een lastige koppeling, de ander een bestaande oplossing. Wie het gemiddelde neemt of laat stemmen, hoort dat nooit. Na de uitleg schat iedereen met dezelfde kennis.',
         },
         {
           q: 'Teams geven hun klussen punten voor hoe groot ze zijn (story points). Team A haalt 30 punten per ronde, team B 50. Een manager wil daarom weten waarom A zo achterblijft. Wat zeg je?',
@@ -3170,7 +3170,7 @@ export default {
           options: [
             'Een nieuwe klus van de lijst pakken om bezig te blijven',
             'De WIP-limiet voor ontwerpen met één verhogen',
-            'Aan je bureau wachten tot er weer plek is bij controle',
+            'Je ontwerp nog eens nakijken tot er plek is bij controle',
             'Helpen met controle, zodat daar een klus afkomt',
           ],
           answer: 'Helpen met controle, zodat daar een klus afkomt',

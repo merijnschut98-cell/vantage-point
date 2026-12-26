@@ -1046,13 +1046,13 @@ export default {
         {
           q: 'Een ploegleider maakt steeds geen operators vrij voor de workshops. Wat is je eerste stap?',
           options: [
-            'De sponsor vragen hem terecht te wijzen en zijn ploeg vrij te maken',
-            'De workshops houden met operators van andere ploegen',
-            'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
-            'Zijn ploeg een extra uitnodiging sturen met de naam van de sponsor erop',
+            'De sponsor vragen of die het belang aan hem wil uitleggen',
+            'De workshops korter maken en op een rustige dag zetten',
+            'Hem vragen wanneer en hoe het voor zijn ploeg wel past',
+            'Met de planner regelen dat er vervangers voor hen zijn',
           ],
-          answer: 'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
-          why: 'Vaak is er een reden: te weinig mensen, of net een drukke week. Vraag je daarnaar, dan kun je samen iets zoeken wat wel past. De sponsor komt pas in beeld als jullie er echt niet uitkomen, en dan vertel je de ploegleider dat eerst.',
+          answer: 'Hem vragen wanneer en hoe het voor zijn ploeg wel past',
+          why: 'Vaak is er een reden, zoals te weinig mensen of een drukke week. Kortere workshops of vervangers kunnen de oplossing zijn, maar je weet nog niet of het daaraan ligt. Vraag het hem, dan zoek je samen iets wat past. De sponsor komt pas in beeld als jullie er niet uitkomen, en dat vertel je hem dan eerst.',
         },
         {
           q: 'Je maakt een lijst van mensen met invloed op je project. Er staan nu alleen namen uit het organogram op. Je mist nog wie straks voor vertraging kan zorgen. Welke vraag aan je klant levert die namen het snelst op?',
@@ -2276,15 +2276,15 @@ export default {
       title: 'Grenzen trekken met SIPOC',
       pre: [
         {
-          q: 'Een team discussieert al een uur over waar “het orderproces” begint. Wat helpt het meest?',
+          q: 'Een team praat al een uur over “het orderproces”. De een bedoelt vanaf het telefoontje van de klant, de ander vanaf de planning. Wat helpt het meest?',
           options: [
-            'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
-            'Eerst de processen van het hele bedrijf in detail in kaart brengen',
-            'De sponsor zonder overleg laten beslissen waar het begint',
-            'Het onderwerp parkeren tot de pilot laat zien waar het ligt',
+            'Samen de eerste en de laatste stap vastleggen',
+            'De stappen van beide versies in detail uittekenen',
+            'De sponsor vragen welke van de twee versies klopt',
+            'De versie nemen waar de meeste teamleden voor zijn',
           ],
-          answer: 'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
-          why: 'De een begint bij de klant die belt, de ander bij de planning. Dan praten ze over twee verschillende dingen. Spreek je begin en eind af, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Een SIPOC is daar een handig blad voor.',
+          answer: 'Samen de eerste en de laatste stap vastleggen',
+          why: 'Nu praten ze over twee verschillende processen. Liggen de eerste en laatste stap vast, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Uittekenen kan daarna, voor één versie. Kiest de sponsor of de meerderheid, dan blijft een deel het oneens. Een SIPOC is hier een handig blad voor.',
         },
       ],
       parts: [
@@ -2645,13 +2645,13 @@ export default {
           q: 'Midden in de diagnose vraagt de productiemanager of je ook de assemblage meeneemt. Dat kost 5 dagen en €5.000 extra. Zoveel mag je van de sponsor niet zelf uitgeven. Wat doe je?',
           hint: 'Er is een grens afgesproken en die wordt overschreden. Wie mag daar dan over beslissen?',
           options: [
-            'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
-            'Het verzoek stilletjes meenemen en het bij de volgende check melden',
-            'Het weigeren, want de scope staat vast na de projectopdracht en het geld van deze fase is op',
-            'Het meenemen en de kosten uit het budget van de volgende fase halen',
+            'Een kort wijzigingsverzoek voorleggen, met tijd, geld en opbrengst',
+            'Alvast beginnen en het bij de volgende check melden',
+            'Het afwijzen, want de scope staat vast na de projectopdracht',
+            'Het meenemen en de kosten in de volgende fase verrekenen',
           ],
-          answer: 'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
-          why: 'De sponsor gaat over dit geld, dus die moet kunnen kiezen. In het verzoek staat wat het kost, wat het oplevert en wat het met de rest van het project doet. Neem je het stilletjes mee, dan is het geld later op en weet niemand waarom.',
+          answer: 'Een kort wijzigingsverzoek voorleggen, met tijd, geld en opbrengst',
+          why: 'De sponsor gaat over dit geld, dus die moet kunnen kiezen. In het verzoek staat wat het kost, wat het oplevert en wat het met de rest van het project doet. Begin je alvast, dan is het geld al deels op voordat iemand ja zei. Een vaste scope mag wel veranderen, als de sponsor dat besluit.',
         },
         {
           q: 'Na de diagnose zou de sponsor kiezen of er een pilot komt. Dat gesprek is steeds uitgesteld. In week 6 bouwt het team al aan de pilot, en trots ook. Wat doe je het eerst?',

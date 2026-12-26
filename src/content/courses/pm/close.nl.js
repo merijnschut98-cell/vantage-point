@@ -696,13 +696,13 @@ export default {
         {
           "q": "De storingen op een lijn stegen van 12 naar 15 per maand, maar de lijn draaide ook veel meer uren. Hoe maak je de vergelijking eerlijk?",
           "options": [
-            "De storingen per maand blijven tellen, want een storing is een storing",
+            "De storingen per maand tellen, maar over een langere periode",
             "Storingen per 100 draaiuren uitrekenen, in de nulmeting en erna",
-            "Kijken naar de maand met de meeste storingen als maatstaf",
-            "De draaiuren buiten de vergelijking laten, zodat de storingen op zichzelf staan"
+            "De twee maanden met de meeste storingen met elkaar vergelijken",
+            "De maanden met extra draaiuren uit de vergelijking laten"
           ],
           "answer": "Storingen per 100 draaiuren uitrekenen, in de nulmeting en erna",
-          "why": "Meer draaiuren geeft meer kans op een storing, ook als het proces beter werd. Per 100 draaiuren vergelijk je de kans per uur in plaats van het totaal."
+          "why": "Meer draaiuren geeft meer kans op een storing, ook als het proces beter werd. Per 100 draaiuren vergelijk je de kans per uur in plaats van het totaal. Langer tellen helpt niet, want die extra uren tellen dan nog steeds mee. En laat je de drukke maanden weg, dan gooi je je metingen weg."
         }
       ],
       "practice": [
@@ -953,15 +953,15 @@ export default {
           "why": "Netto per maand: 5.500 − 1.000 = 4.500 euro. 36.000 / 4.500 = 8 maanden. 6,5 deelt door de bruto opbrengst, 5,5 telt de blijvende kosten erbij op en 36 deelt door de blijvende kosten."
         },
         {
-          "q": "Na acht weken vraagt de sponsor een jaarbedrag. De fabriek draait 46 weken per jaar en die acht weken vielen in een rustige zomer. Wat is de beste manier om het effect om te rekenen?",
+          "q": "Je mat acht weken lang hoeveel euro een verbetering per week bespaart. Het was een rustige zomer. De fabriek draait 46 weken per jaar. De sponsor vraagt het bedrag per jaar. Wat is de beste berekening?",
           "options": [
-            "De mediaan van de beste vier weken maal 46, want die tonen wat de lijn echt aankan als het goed loopt",
-            "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
-            "Het gemiddelde van de acht weken maal 52, want zo krijg je een heel jaar",
-            "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen"
+            "De mediaan van de beste vier weken maal 46, want die tonen wat kan",
+            "De mediaan van de acht weken maal 46, gecorrigeerd voor de drukte",
+            "Het gemiddelde van de acht weken maal 52, want dat is een heel jaar",
+            "De mediaan van de acht weken maal 46, want zo lang draait de fabriek"
           ],
-          "answer": "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
-          "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. Zwijgen over het seizoen rekent de rustige zomerweken ongecorrigeerd door, dus dan klopt het jaarbedrag niet."
+          "answer": "De mediaan van de acht weken maal 46, gecorrigeerd voor de drukte",
+          "why": "De mediaan, de middelste week, schuift niet mee met één uitschieter, en 46 is het echte aantal draaiweken. Maar een rustige zomer lijkt niet op de rest van het jaar. Zonder correctie reken je die rust door naar de drukke maanden, en dan klopt het bedrag niet."
         },
         {
           "q": "De controller vraagt hoe zeker je jaarbedrag is. Het effect is gemeten op ongeveer 60.000 euro, maar het hangt af van het drukke najaar en de aanloop. Hoe presenteer je het?",
@@ -1851,15 +1851,15 @@ export default {
       "title": "Registers en restrisico’s overdragen",
       "pre": [
         {
-          "q": "Bij de afsluiting van een lijnverhuizing staat er nog een open risico: de schoonmaakvalidatie na een allergenenwissel, de check dat er geen sporen van bijvoorbeeld noten achterblijven, is nog niet herhaald op de nieuwe plek. Wat doe je ermee?",
+          "q": "Je sluit een lijnverhuizing af. Niemand checkte nog of er na schoonmaken sporen van noten achterblijven. Tot die check maakt de lijn alleen producten met noten. Het lijnteam kan de check zelf doen. Wat doe je met dit risico?",
           "options": [
-            "Afsluiten met het project, want het risico hoort bij de verhuizing en die is klaar",
-            "In het eindrapport noemen, zodat de sponsor ervan weet als hij het leest",
-            "Overdragen aan het risicoregister van de lijn, met een eigenaar en een datum",
-            "Het project openhouden tot de validatie op de nieuwe plek is herhaald"
+            "Afsluiten met het project, want het lijnteam weet dat de check nog moet",
+            "In het eindrapport zetten, met een advies aan de sponsor",
+            "Op de risicolijst van de lijn zetten, met een eigenaar en een datum",
+            "Het project openhouden tot de check op de nieuwe plek klaar is"
           ],
-          "answer": "Overdragen aan het risicoregister van de lijn, met een eigenaar en een datum",
-          "why": "Een risico verdwijnt niet als het project stopt. In het register van de lijn heeft het een eigenaar die er na jou nog is."
+          "answer": "Op de risicolijst van de lijn zetten, met een eigenaar en een datum",
+          "why": "Een risico verdwijnt niet als het project stopt. Op de lijst van de lijn heeft het een eigenaar die er na jou nog is. De maatregel moet mee: geen producten zonder noten tot de check goed is. Openhouden klinkt veilig, maar het lijnteam doet de check toch. Een advies in een rapport heeft geen eigenaar."
         }
       ],
       "parts": [
@@ -2734,15 +2734,15 @@ export default {
           "why": "Deze vier vragen gaan over de ervaring zelf. In de andere rijtjes zit al een vraag over veranderen, en dan slaat het gesprek over naar oplossingen. De vier heten samen de 4L, naar het Engels: liked, learned, lacked, longed for."
         },
         {
-          "q": "Verkoop en planning wantrouwen elkaar en jij leidt de terugblik. Wat doe je bij het verzamelen van gegevens?",
+          "q": "Verkoop en planning wantrouwen elkaar en jij leidt de terugblik. Hoe verzamel je wat er in het project gebeurde?",
           "options": [
-            "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
-            "Iedere afdeling apart laten presenteren, zodat de ander het hoort",
-            "De teamleider de situatie laten samenvatten voor de groep",
-            "Het verzamelen overslaan en direct stippenstemmen laten doen"
+            "Anoniem laten opschrijven, en de briefjes door elkaar hangen",
+            "Per afdeling laten opschrijven, en de lijsten naast elkaar hangen",
+            "De twee afdelingshoofden vooraf samen één lijst laten maken",
+            "Een rondje doen, waarin ieder om de beurt iets noemt"
           ],
-          "answer": "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
-          "why": "Anoniem schrijven haalt de echte meningen op en gemengd ophangen maakt er één beeld van in plaats van twee kampen."
+          "answer": "Anoniem laten opschrijven, en de briefjes door elkaar hangen",
+          "why": "Zonder naam durven mensen op te schrijven wat ze echt vonden, en door elkaar gehangen is het één verhaal. Twee lijsten naast elkaar lijken eerlijk, maar dan zie je weer twee kampen. In een rondje zegt niemand iets lastigs over de ander, en een lijst van de bazen mist de rest."
         }
       ],
       "practice": [
@@ -2958,15 +2958,15 @@ export default {
           "why": "Bij het opstarten kun je nog iets anders doen met wat een ander leerde: een andere planning, een extra controle. Gaat het al mis of is het project klaar, dan komt dezelfde les te laat. PRINCE2 maakt er daarom een vaste stap van bij de start."
         },
         {
-          "q": "Een bureau met een kennisbank van 300 lessen wil een duurder zoeksysteem kopen, omdat niemand erin zoekt. Wat is de kern van het probleem?",
+          "q": "Een bureau heeft een kennisbank met 300 lessen uit projecten. Collega’s kennen hem, maar onder tijdsdruk opent bijna niemand hem. De nieuwste les luidt: “Communiceer beter.” Het bureau wil een beter zoeksysteem kopen. Wat is waarschijnlijk het echte probleem?",
           "options": [
-            "Het zoeksysteem is niet goed genoeg, dus een betere en snellere zoekfunctie lost het op",
-            "De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in",
-            "De lessen zijn vertrouwelijk en mogen niet buiten het project worden gedeeld",
-            "Senioren schrijven erin, dus de lessen van junioren komen er niet in"
+            "Het zoeken gaat te traag, dus mensen haken onderweg af",
+            "De lessen zijn vaag, en niemand begint aan zoeken",
+            "De lessen zijn te oud om nog bij het werk te passen",
+            "Er staan te weinig lessen in om iets bruikbaars te vinden"
           ],
-          "answer": "De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in",
-          "why": "Een les moet naar het werk komen, niet andersom. Inbouwen in sjablonen werkt beter dan opzoeken, ook met een betere zoekfunctie."
+          "answer": "De lessen zijn vaag, en niemand begint aan zoeken",
+          "why": "Mensen openen de kennisbank niet eens, dus sneller zoeken helpt weinig. Aan de leeftijd ligt het ook niet: zelfs wie de nieuwste les vindt, weet nog niet wat hij moet doen. Een les moet concreet zijn en naar het werk komen. Zet haar daarom in het sjabloon of de checklist die mensen toch al gebruiken."
         },
         {
           "q": "Na een bouwproject heeft je team achttien lessen op post-its. Het bureau heeft een startsjabloon, een afsluitchecklist en een maandelijkse kennissessie. Wat is de beste aanpak?",
@@ -3208,15 +3208,15 @@ export default {
           "why": "Als het advies jou niets oplevert, hoeft de klant niet te twijfelen aan de reden. En omdat het komt uit wat je bij hem zag, kan hij het nagaan. Een vervolgproject kan nodig zijn, maar noem dan ook wat hij zelf kan doen."
         },
         {
-          "q": "Een directeur vraagt in de eindpresentatie een detail dat je niet weet. Wat doe je?",
+          "q": "Je geeft in je eentje de eindpresentatie. Een directeur vraagt naar een getal dat je niet weet en dat ook niet in je stukken staat. Wat doe je?",
           "options": [
-            "Je beste gok als feit brengen, zodat je geloofwaardig blijft in de zaal",
-            "Zeggen dat het in de bijlage staat en doorgaan met je verhaal",
-            "Zeggen dat het wel meevalt en het detail voor de rest van de presentatie laten rusten",
-            "Zeggen dat je het niet zeker weet en het de volgende dag stuurt"
+            "Een getal schatten, en erbij zeggen dat het een schatting is",
+            "Zeggen dat het in de bijlage staat, en doorgaan met je verhaal",
+            "Een getal noemen uit een vergelijkbaar project",
+            "Zeggen dat je het nakijkt, en het de volgende dag sturen"
           ],
-          "answer": "Zeggen dat je het niet zeker weet en het de volgende dag stuurt",
-          "why": "Blijkt je gok later fout, dan twijfelt de directeur ook aan de rest van je cijfers. Zeg je eerlijk dat je het nakijkt en stuur je het morgen echt, dan ziet hij dat hij op je antwoorden kan bouwen."
+          "answer": "Zeggen dat je het nakijkt, en het de volgende dag sturen",
+          "why": "Zeg je dat je het nakijkt en stuur je het morgen echt, dan ziet hij dat hij op je antwoorden kan bouwen. Een schatting lijkt behulpzaam, maar in een eindpresentatie wordt die al snel als cijfer opgeschreven. Klopt hij niet, dan twijfelt hij ook aan de rest."
         },
         {
           "q": "Je vertelt de afsluiting aan het management als verhaal. Welke opbouw past?",
@@ -3416,15 +3416,15 @@ export default {
           "why": "Voorstellen bij een probleem dat de klant herkent zijn welkom. Een probleem dat jij noemde is verkopen, ook als het gratis is."
         },
         {
-          "q": "Het project is afgesloten en je wilt op een natuurlijke manier in contact blijven met de klant. Wat doe je?",
+          "q": "Het project is afgesloten en over drie maanden is er een follow-up. De klant heeft het druk. Je wilt tot die tijd op een natuurlijke manier in contact blijven. Wat doe je?",
           "options": [
-            "Om de paar weken contact opnemen met een korte verkoopmail over de diensten van je bureau",
-            "Maandelijks bellen om te vragen of er nieuw werk is waarbij je kunt helpen",
-            "Wachten tot de klant je zelf belt, zodat je niet opdringerig overkomt",
-            "De afgesproken follow-ups doen, plus af en toe iets nuttigs dat bij hun probleem past"
+            "De klant maandelijks de nieuwsbrief van je bureau sturen",
+            "Iedere maand bellen hoe het gaat en of er nieuw werk is",
+            "Alvast een extra afspraak voorstellen om bij te praten",
+            "Af en toe iets sturen dat past bij hun probleem"
           ],
-          "answer": "De afgesproken follow-ups doen, plus af en toe iets nuttigs dat bij hun probleem past",
-          "why": "Stuur je bijvoorbeeld een artikel over precies het probleem dat ze noemden, dan zijn ze blij dat je belt. Een verkoopmail of elke maand vragen om werk wordt al snel vervelend. En als je wacht, vergeten ze je."
+          "answer": "Af en toe iets sturen dat past bij hun probleem",
+          "why": "Een artikel over het probleem dat de klant noemde, is nuttig en kost weinig tijd. Een nieuwsbrief gaat over jou, en elke maand vragen om werk wordt vervelend. Een extra afspraak is aardig bedoeld, maar zonder onderwerp kost die een drukke klant tijd. Die past wel als de klant zelf iets wil bespreken."
         },
         {
           "q": "Je sluit een project af en wilt weten waar het volgende project waarschijnlijk begint. Waar zoek je?",
@@ -3440,13 +3440,13 @@ export default {
         {
           "q": "Na de afsluiting weet je niet of de klant een volgende uitdaging heeft. Wat doe je?",
           "options": [
-            "Aannemen dat de klant geen volgende uitdaging heeft en het contact laten rusten",
-            "Een standaardofferte sturen over een volgend project, zodat de klant kan reageren",
+            "Het contact laten rusten tot de klant iets van zich laat horen",
+            "Een idee voor een volgend project sturen, met een prijs erbij",
             "Gewoon vragen: “Wat staat er volgend jaar op je bord?”, en luisteren",
-            "Je manager vragen de klant te bellen met een voorstel voor je bureau"
+            "Je manager vragen om te bellen, want die kent de directie"
           ],
           "answer": "Gewoon vragen: “Wat staat er volgend jaar op je bord?”, en luisteren",
-          "why": "Je weet nog niet wat er speelt, dus je kunt ook nog niets passends aanbieden. Met een open vraag vertelt de klant het zelf. Een offerte op de gok voelt als verkopen, en als je zwijgt hoor je het nooit."
+          "why": "Je weet nog niet wat er speelt, dus je kunt ook nog niets passends aanbieden. Met een open vraag vertelt de klant het zelf. Een idee met een prijs is een gok en voelt als verkopen. En jij kent de klant uit het project, je manager niet."
         }
       ],
       "practice": [
@@ -3685,13 +3685,13 @@ export default {
         {
           "q": "Je wilt het project als klantcase op de website zetten, met de naam van de klant. Wat regel je?",
           "options": [
-            "Niets: het resultaat is van het bureau, dus de klant hoeft niet te tekenen",
-            "Een mondeling akkoord van de projectleider bij de klant, vastgelegd in een gespreksnotitie",
-            "De naam weglaten; dan is er geen toestemming meer nodig",
+            "Akkoord van je eigen manager, want het resultaat is van het bureau",
+            "Een mondeling ja van de projectleider bij de klant, in je verslag gezet",
+            "Een mail aan de klant met de link, zodra de tekst online staat",
             "Schriftelijke toestemming, en de klant keurt de tekst goed"
           ],
           "answer": "Schriftelijke toestemming, en de klant keurt de tekst goed",
-          "why": "Klantgegevens en resultaten zijn vaak vertrouwelijk. Schriftelijke toestemming en een goedgekeurde tekst voorkomen problemen."
+          "why": "Klantgegevens en resultaten zijn vaak vertrouwelijk, ook als je bureau het werk deed. Een mondeling ja lijkt genoeg, maar later weet niemand meer waar het over ging. En staat de tekst al online, dan is het te laat om iets te schrappen."
         },
         {
           "q": "De sponsor vraagt waar de klantevaluatie eigenlijk over gaat. Wat antwoord je?",
@@ -3912,15 +3912,15 @@ export default {
       "said": "Wat je hoort in projecten: “Kun je niet gewoon nog een paar maanden blijven? Dan weten we zeker dat het goed gaat.”",
       "recall": [
         {
-          "q": "Je leidt al zes weken het dagelijkse stopoverleg bij een klant. Welk signaal wijst erop dat het werk afhankelijk is van jou als adviseur?",
+          "q": "Zes weken geleden zette je bij een klant een dagelijks overleg op over storingen. Je begeleidt het nog. Welk signaal laat zien dat het van jou afhangt?",
           "options": [
-            "De klant stelt kritische vragen over de dagelijkse planning en je aanpak",
-            "Het dagelijkse overleg valt uit als jij er een dag niet bent",
-            "De klant wil een eindrapport met de analyses erbij",
-            "De sponsor wil drie maanden na de afsluiting een follow-up"
+            "De teamleider leidt het overleg anders dan jij het deed",
+            "Op jouw vrije dag is het overleg niet doorgegaan",
+            "De teamleider vraagt je na het overleg om tips",
+            "Het overleg duurt langer als de teamleider het leidt"
           ],
-          "answer": "Het dagelijkse overleg valt uit als jij er een dag niet bent",
-          "why": "Als het werk alleen loopt met jou erbij, is het vermogen niet bij de klant terechtgekomen. Kritische vragen, een rapport en een follow-up zijn gewoon goed klantgedrag."
+          "answer": "Op jouw vrije dag is het overleg niet doorgegaan",
+          "why": "Het werk loopt pas zonder jou als het ook doorgaat op een dag dat jij er niet bent. Een eigen manier van leiden is juist een goed teken: de teamleider maakt het van zichzelf. Tips vragen en er in het begin langer over doen, horen bij leren."
         },
         {
           "q": "Je adviseert een vervolgproject dat jouw bureau zou uitvoeren. Hoe ga je om met het belangenconflict?",

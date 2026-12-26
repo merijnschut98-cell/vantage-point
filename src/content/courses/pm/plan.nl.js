@@ -1975,13 +1975,13 @@ export default {
         {
           q: 'Een sponsor wil een vaste datum én de volledige scope én het oorspronkelijke budget, terwijl de planning drie weken te lang is. Wat is de beste reactie?',
           options: [
-            'Je vraagt welke van de drie het minst belangrijk is, want alle drie vasthouden lukt niet',
-            'Je belooft alle drie en laat het team overwerken tot het klaar is',
-            'Je verschuift de basisplanning drie weken en meldt dat later',
-            'Je vraagt extra mensen en belooft dat het dan lukt',
+            'Je vraagt welke van de drie mag schuiven, want samen past het niet',
+            'Je laat het team overwerken en kijkt na een maand of het lukt',
+            'Je kiest zelf een latere datum, want kwaliteit gaat voor',
+            'Je vraagt geld voor extra mensen, zodat de datum blijft staan',
           ],
-          answer: 'Je vraagt welke van de drie het minst belangrijk is, want alle drie vasthouden lukt niet',
-          why: 'Tijd, scope en budget hangen aan elkaar: twee kun je vasthouden, de derde moet bewegen. Overwerk en extra mensen kopen tijd voor geld of risico, maar lossen de keuze niet op.',
+          answer: 'Je vraagt welke van de drie mag schuiven, want samen past het niet',
+          why: 'Tijd, scope en budget hangen aan elkaar: twee kun je vasthouden, de derde moet bewegen. Welke dat is, kiest de sponsor en niet jij. Extra mensen kosten geld, dus dan schuift het budget. Een maand proberen maakt de keuze alleen later.',
         },
         {
           q: 'Je wilt een week winnen door ergens extra mensen of geld in te zetten. Waar let je op? Kies alle juiste antwoorden.',
@@ -3594,8 +3594,8 @@ export default {
           options: [
             'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
             'Niemand is eigenaar van het resultaat, want negen meedenkers tellen als eigenaar',
-            'De sponsor moet het resultaat voortaan zelf maken',
-            'Het resultaat wordt sneller af, omdat meer mensen meedenken',
+            'De sponsor krijgt negen adviezen en moet daar zelf uit kiezen',
+            'Het resultaat wordt beter, dus de goedkeuring gaat sneller',
           ],
           answer: 'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
           why: 'Met negen meedenkers moet je eerst negen mensen horen voordat je kunt beslissen. Houd het aantal klein en laat de rest achteraf weten wat er is besloten.',

@@ -1164,13 +1164,13 @@ export default {
         {
           q: 'Een bedrijf voert een nieuw pakket in, met een leverancier en een adviesbureau. Twee weken na de start zegt het bureau: “Mensen trainen? Dat doen wij niet.” De leverancier zegt hetzelfde. Hoe had het bedrijf dit kunnen voorkomen?',
           options: [
-            'Door te kiezen voor het bureau met de mooiste presentatie',
-            'Door het contract met de leverancier langer te maken',
+            'Door een bureau te kiezen dat dit pakket al vaker invoerde',
+            'Door één partij te kiezen die software en advies levert',
             'Door vooraf samen per taak vast te leggen wie die doet',
-            'Door het bureau per uur te betalen in plaats van een vast bedrag',
+            'Door de mensen al voor de start een training te geven',
           ],
           answer: 'Door vooraf samen per taak vast te leggen wie die doet',
-          why: 'Ieder dacht dat een ander het deed. Met een tabel met een rij per taak zie je een leeg vakje voordat er getekend is. Een andere prijsafspraak of een langer contract verandert niets aan wie wat doet.',
+          why: 'Ieder dacht dat een ander het deed. Met een tabel met een rij per taak zie je een leeg vakje voordat er getekend is. Een training voor de start is goed, maar ook die moet iemand op zich nemen, en het volgende gat zie je zo niet. Dat geldt ook met een ervaren bureau of één partij.',
         },
       ],
       situation: {
@@ -3121,9 +3121,9 @@ export default {
           q: 'Medewerkers testen een nieuw systeem en schrijven 23 problemen op. Bij 6 daarvan blijkt het systeem precies te doen wat is afgesproken. Hoe kan het dat die toch op de lijst staan?',
           options: [
             'De testgegevens klopten niet, of iemand kende het scherm niet',
-            'Het adviesbureau probeert die 6 fouten te verbergen',
-            'Die 6 problemen verdwijnen vanzelf na de start',
-            'Het zijn fouten in het pakket die de leverancier niet wil oplossen',
+            'De testers hebben één fout zes keer opgeschreven',
+            'De 6 problemen komen te weinig voor om ze te laten herstellen',
+            'Het zijn fouten die de leverancier niet wil oplossen',
           ],
           answer: 'De testgegevens klopten niet, of iemand kende het scherm niet',
           why: 'Voor de tester voelt het als een fout, maar de oplossing is anders: gegevens verbeteren, iets uitleggen of een wens opschrijven. Loop de lijst daarom dagelijks samen door. Dan werkt de bouwer aan de 17 echte fouten.',
@@ -3591,13 +3591,13 @@ export default {
         {
           q: 'Acht weken na de start van een nieuw planningssysteem houden de planners ook nog hun eigen Excel-lijst bij. Wat doe je als eerste?',
           options: [
-            'De lijst verbieden en het bestand laten blokkeren door IT',
-            'Afwachten, want de planners wennen vanzelf aan het systeem',
+            'Een einddatum voor de lijst afspreken met de planners',
+            'De planners een extra training in het systeem geven',
             'Het systeem automatisch gegevens naar hun Excel laten sturen',
             'Vragen wat de lijst hun geeft dat het systeem niet geeft',
           ],
           answer: 'Vragen wat de lijst hun geeft dat het systeem niet geeft',
-          why: 'Niemand doet dubbel werk voor zijn plezier. Meestal mist er iets, zoals een overzicht van de hele week. Verbied je de lijst, dan houden ze hem stiekem bij en weet jij nog niets. Los eerst op wat er mist, dan kan de lijst weg.',
+          why: 'Niemand doet dubbel werk voor zijn plezier. Meestal mist er iets, zoals een overzicht van de hele week. Een training of einddatum lost dat niet op: ze houden de lijst bij en jij weet nog niets. Los eerst op wat er mist, dan kan de lijst weg.',
         },
       ],
       parts: [
@@ -3729,13 +3729,13 @@ export default {
         {
           q: 'Een bedrijf werkt met een nieuw systeem, maar een deel van de mensen gebruikt het oude nog. Wat is de beste aanpak?',
           options: [
-            'Het oude systeem meteen afsluiten, wat hun reden ook is',
-            'Vragen waarom, dat oplossen, en dan een einddatum afspreken',
-            'De ploegleiders tot het nieuwe systeem verplichten; de rest volgt wel',
+            'Een einddatum afspreken en die ruim van tevoren vertellen',
+            'De reden zoeken en oplossen, en dan een einddatum afspreken',
+            'De ploegleiders vragen om het goede voorbeeld te geven',
             'Een verplichte cursus geven en dan het oude systeem afsluiten',
           ],
-          answer: 'Vragen waarom, dat oplossen, en dan een einddatum afspreken',
-          why: 'Vaak is er een echte reden: een scherm dat traag is, of een functie die mist. Los je die op, dan is de einddatum eerlijk. Sluit je het oude meteen af, dan komt er een Excel-lijst voor in de plaats. Zonder datum blijft een deel hangen.',
+          answer: 'De reden zoeken en oplossen, en dan een einddatum afspreken',
+          why: 'Vaak is er een echte reden: een scherm dat traag is, of een functie die mist. Kondig je alleen een datum aan, dan komt er een Excel-lijst voor in de plaats. Een cursus helpt pas als ze het niet snappen. Zonder datum blijft een deel hangen.',
         },
         {
           kind: 'all',

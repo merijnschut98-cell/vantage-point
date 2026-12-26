@@ -783,13 +783,13 @@ export default {
         {
           q: 'De verwachte eindkosten van een fase liggen net boven de grens die de stuurgroep heeft afgesproken. De projectleider wil een getal in de berekening wat “bijstellen”, zodat ze er net onder vallen. Wat zeg je?',
           options: [
-            'Dat kan, zolang je de aanpassing in het rapport onderbouwt met een extra zinnetje',
-            'Meld de prognose met oorzaak, opties en advies; die grens is er om op tijd te kunnen bijsturen',
-            'Wacht tot de uitgaven de grens echt raken, dan is er geen discussie meer over de prognose',
-            'Laat de stuurgroep zelf het getal kiezen dat zij het meest aannemelijk vindt',
+            'Dat kan, als je erbij schrijft waarom je dat getal hebt aangepast',
+            'Meld het bedrag zoals het nu is, met je advies erbij',
+            'Vraag eerst een collega of de berekening niet te streng is',
+            'Wacht een maand, want de kosten kunnen nog meevallen',
           ],
-          answer: 'Meld de prognose met oorzaak, opties en advies; die grens is er om op tijd te kunnen bijsturen',
-          why: 'De grens is afgesproken zodat de stuurgroep het hoort zolang er nog iets te kiezen valt. Pas je het getal aan tot het past, dan hoort ze het pas als het geld al op is.',
+          answer: 'Meld het bedrag zoals het nu is, met je advies erbij',
+          why: 'De grens is afgesproken zodat de stuurgroep het hoort zolang er nog iets te kiezen valt. Wachten of het getal aanpassen kost haar die keuze, ook met uitleg erbij. Laten narekenen mag, maar je zoekt nu iemand die het lager maakt.',
         },
       ],
       situation: {
@@ -1431,10 +1431,10 @@ export default {
           why: 'Wie al maanden tijd en geld in een eigen plan stak, gaat makkelijk door, ook als stoppen beter is. Dat heet escalatie van commitment. Bij de start speelt dat nog niet. Stopcriteria garanderen geen budget en vervangen de businesscase niet.',
         },
         {
-          q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor onder vier ogen?',
-          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
+          q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor als eerste, onder vier ogen?',
+          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Welk deel levert het snelst iets op, zodat we daarmee doorgaan?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
-          why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. De uitgaven of het team uitbreiden houden de focus op het verleden of op doorgaan.',
+          why: 'Die vraag kijkt vooruit, zonder het gewicht van eerdere keuzes. Wie vraagt hoeveel er al op is, kijkt terug. Wie vraagt naar extra mensen of naar het deel dat het snelst iets oplevert, gaat er al van uit dat jullie doorgaan. Dat kan de volgende vraag zijn, als het antwoord ja is.',
         },
       ],
       practice: [
@@ -2469,15 +2469,15 @@ export default {
         },
         {
           q: 'In maand vier vraagt iemand: “Wie heeft dat eigenlijk besloten?” Waarom houd je een besluitenlijst bij?',
-          options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om vast te leggen wie de schuld krijgt als een besluit verkeerd uitpakt', 'Om het verslag van het overleg overbodig te maken'],
+          options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om te zien welke besluiten nog uitgevoerd moeten worden', 'Zodat je geen verslag van het overleg meer hoeft te maken'],
           answer: 'Om te voorkomen dat afgesloten discussies later weer opengaan',
-          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. Het is geen schuldregister en geen vervanging van het verslag. In maand vier herinnert iedereen zich graag de versie die hij zelf wilde.',
+          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. In maand vier herinnert ieder zich graag de versie die hij zelf wilde. Wat er nog moet gebeuren, staat op de actielijst. En bij een audit is de lijst handig, maar daar maak je hem niet voor.',
         },
         {
           q: 'Twee afdelingshoofden komen er niet uit over de volgorde van de lijnen en het besluit loopt vast. Jij gaat escaleren. Wat doe je?',
-          options: ['Naar de baas van één afdelingshoofd gaan en hem vragen zijn medewerker bij te sturen', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Wachten tot de volgende stuurgroep en het onder de rondvraag zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
+          options: ['De sponsor vragen om eerst zelf met de twee afdelingshoofden te gaan praten', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Het op de agenda van de stuurgroep van volgende maand zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
           answer: 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt',
-          why: 'Escaleer het besluit, niet de persoon: je legt het open besluit hoger neer, nadat je de betrokkenen hebt ingelicht. Naar iemands baas gaan maakt er een klacht van.',
+          why: 'Je legt het open besluit hoger neer, niet de personen. Met opties en een advies kan de sponsor meteen kiezen. Laat je hem eerst met de hoofden praten, dan begint de discussie opnieuw. Gaan ze ieder naar hun eigen baas, dan zijn er straks vier mensen die het oneens zijn. En een maand wachten kost een maand.',
         },
         {
           q: 'Je zet in een besluitnotitie: “Als er op de 15e geen besluit is, gaan we door met optie A.” Waarvoor dient dit?',
@@ -2823,9 +2823,9 @@ export default {
         },
         {
           q: 'Fabriek en leverancier houden elk hun eigen lijst met problemen bij, een issuelog. In het projectoverleg noemen ze voor dezelfde levering een andere datum. Wat verandert er met één gezamenlijke log?',
-          options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen'],
-          answer: 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen',
-          why: 'Met twee lijsten gaat het overleg over de vraag welke datum klopt. Met één lijst is dat duidelijk en kun je praten over de oplossing. Wie een probleem oplost en wat er in het contract staat, verandert er niet door.',
+          options: ['De leverancier levert sneller, want hij ziet de problemen eerder', 'De fabriek kan beter bewijzen wie er te laat was', 'Er is minder overleg nodig, want de problemen staan op papier', 'Jullie gaan uit van één datum en praten over de oplossing'],
+          answer: 'Jullie gaan uit van één datum en praten over de oplossing',
+          why: 'Met twee lijsten gaat het overleg over de vraag welke datum klopt. Met één lijst is dat duidelijk en kun je praten over de oplossing. Een schuldige aanwijzen kan ook, maar daar komt de levering niet eerder door. En overleg blijft nodig: een lijst lost niets op.',
         },
       ],
       practice: [

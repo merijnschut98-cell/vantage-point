@@ -1051,13 +1051,13 @@ export default {
         {
           q: 'A shift lead keeps not freeing up operators for the workshops. What is your first step?',
           options: [
-            'Ask the sponsor to correct him and free up his shift',
-            'Hold the workshops with operators from other shifts',
-            'Ask him what it would need to look like to work for his shift',
-            'Send his shift an extra invitation with the sponsor’s name on it',
+            'Ask the sponsor to explain the importance to him',
+            'Make the workshops shorter and move them to a quiet day',
+            'Ask him when and how it would suit his shift',
+            'Arrange with the planner that there are stand-ins for them',
           ],
-          answer: 'Ask him what it would need to look like to work for his shift',
-          why: 'There is often a reason: too few people, or a busy week. If you ask about it, you can look together for something that does fit. The sponsor comes in when you really cannot work it out, and then you tell the shift leader first.',
+          answer: 'Ask him when and how it would suit his shift',
+          why: 'There is often a reason, such as too few people or a busy week. Shorter workshops or stand-ins may be the solution, but you do not know yet whether that is the cause. Ask him, and you can look for something that fits together. The sponsor comes in when you cannot work it out, and then you tell him first.',
         },
         {
           q: 'You list the people who have influence on your project. It now holds only names from the org chart. You are still missing who may cause delay later. Which question to your client gets you those names fastest?',
@@ -2279,15 +2279,15 @@ export default {
       title: 'Drawing boundaries with SIPOC',
       pre: [
         {
-          q: 'A team has been arguing for an hour about where “the order process” starts. What helps most?',
+          q: 'A team has been talking for an hour about “the order process”. One means from the client’s phone call, the other from planning. What helps most?',
           options: [
-            'Agree the start and end, who supplies it and who gets the result',
-            'First map the processes of the whole company in detail',
-            'Let the sponsor decide where it starts without consultation',
-            'Park the topic until the pilot shows where it really sits',
+            'Agree together on the first and the last step',
+            'Draw the steps of both versions in detail',
+            'Ask the sponsor which of the two versions is right',
+            'Take the version that most team members prefer',
           ],
-          answer: 'Agree the start and end, who supplies it and who gets the result',
-          why: 'One starts at the client who calls, the other at the planning. Then they are talking about two different things. If you agree on start and end, you also know who supplies something and who waits for the result. A SIPOC is a handy sheet for that.',
+          answer: 'Agree together on the first and the last step',
+          why: 'Now they are talking about two different processes. Once the first and last step are fixed, you also know who supplies something and who waits for the result. Drawing can come after that, for one version. If the sponsor or the majority chooses, some still disagree. A SIPOC is a handy sheet for this.',
         },
       ],
       parts: [
@@ -2648,13 +2648,13 @@ export default {
           q: 'Midway through the diagnosis the production manager asks you to include assembly. That costs 5 extra days and €5,000. The sponsor does not let you spend that much yourself. What do you do?',
           hint: 'A limit was agreed and it is being passed. Who may decide about that?',
           options: [
-            'Write a half-page change request and put it forward with time, cost and yield',
-            'Take it on quietly and report it at the next check',
-            'Refuse, because the scope is fixed after the charter and the money is used up',
-            'Take it on and take the cost out of the next phase’s budget',
+            'Put forward a short change request, with time, cost and yield',
+            'Start on it and report it at the next check',
+            'Turn it down, because the scope is fixed after the charter',
+            'Take it on and settle the cost in the next phase',
           ],
-          answer: 'Write a half-page change request and put it forward with time, cost and yield',
-          why: 'The sponsor is in charge of this money, so the sponsor must be able to choose. The request says what it costs, what it yields and what it does to the rest of the project. If you take it on quietly, the money runs out later and nobody knows why.',
+          answer: 'Put forward a short change request, with time, cost and yield',
+          why: 'The sponsor is in charge of this money, so the sponsor must be able to choose. The request says what it costs, what it yields and what it does to the rest of the project. If you just start, part of the money is gone before anyone said yes. A fixed scope may change, if the sponsor decides so.',
         },
         {
           q: 'After the diagnosis the sponsor was to choose whether there would be a pilot. That talk has been put off again and again. In week 6 the team is already building the pilot, and proudly. What do you do first?',
@@ -3338,12 +3338,12 @@ export default {
         {
           q: 'The sponsor wants to improve all production lines in three months, but has no planner free. You think it will not work like this. Which answer helps him most?',
           options: [
-            'All lines in three months without a planner is not feasible. Let us talk about it again later on.',
+            '“All lines in three months without a planner is not feasible. Let us talk about it again later on.”',
             '“Our method needs a planner. Without a planner we do not start, that is simply how we work here.”',
             '“We will do our best, but we cannot promise it. We will see after three months how far we are.”',
-            'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
+            '“You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?”',
           ],
-          answer: 'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
+          answer: '“You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?”',
           why: 'This answer starts with his goal, names the risk and offers something that can be done. He can say yes to that. Just “that is not possible”, your method as an excuse or a vague promise give him nothing to decide on.',
         },
         {

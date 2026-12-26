@@ -546,9 +546,9 @@ export default {
         },
         {
           q: 'The plant manager discusses the annual targets back and forth with the departments. One department says a target cannot be reached with its current people. What is the best response?',
-          options: ['Keep the target: this round is there to inform the department', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
-          answer: 'Treat it as information: find the means or adjust the target openly',
-          why: 'This back and forth (catchball) exists to surface exactly this. Either the means change or the target does, visibly.',
+          options: ['Keep the target, as it belongs to the target of the plant', 'Divide the shortfall over the other departments', 'Have the department try it for a quarter first', 'Look together: more means, or a different target after all'],
+          answer: 'Look together: more means, or a different target after all',
+          why: 'This back and forth (catchball) is there to hear this now, and not in December. So something changes: the means or the target, and people can see it. Trying for a quarter first sounds reasonable, but the department has already said it cannot be done with these people.',
         },
         {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
@@ -710,9 +710,9 @@ export default {
         },
         {
           q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
-          options: ['Accept it and move on quickly to the next number on the board', 'Tell him it sounds like an excuse and ask him to try harder next time', 'Accept the outside part, and ask which part the team could influence', 'Escalate it to his manager, who can judge whether it holds'],
+          options: ['Accept it, because he cannot do anything about it himself', 'Ask whether the team can work harder next time', 'Accept the outside part, and ask which part the team could influence', 'Agree on a lower target together for the coming weeks'],
           answer: 'Accept the outside part, and ask which part the team could influence',
-          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves next time.',
+          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves. If you accept it all or lower the target, it happens again next week.',
         },
         {
           q: 'Last week 40 jobs were planned and 30 started on the planned day. Of the 10 jobs that didn’t, 4 were held up by the weather and 6 by missing materials. What share of the missed jobs was due to missing materials, in %?',

@@ -798,11 +798,11 @@ export default {
           "kind": "best",
           "options": [
             "In the steering group, together with the other findings, so that people hear it at the same time",
-            "Leave the rule out of the report, since the sponsor introduced it",
-            "Beforehand and in private to the sponsor, with the evidence and three possible solutions with costs",
+            "In an appendix to the report, without saying whose rule it is",
+            "Beforehand and in private to the sponsor, with evidence and a few solutions",
             "Through the design manager, who suffers from it most and can tell the sponsor in person"
           ],
-          "answer": "Beforehand and in private to the sponsor, with the evidence and three possible solutions with costs",
+          "answer": "Beforehand and in private to the sponsor, with evidence and a few solutions",
           "close": "In the steering group, together with the other findings, so that people hear it at the same time",
           "why": "In private the sponsor can change their own rule without losing face. Going straight to the steering group is honest too, and better if the sponsor asks to discuss everything there or if that group decides on the rule."
         },
@@ -829,15 +829,15 @@ export default {
           "why": "If requests are late with enough planners too, there is more going on. Too few planners may still play a part, so dropping it goes too far. Often several causes work together, and asking “why?” five times follows only one."
         },
         {
-          "q": "Customers wait long for their connection, partly because the municipality has 12 working days by law to grant a permit. Your project cannot change that. What do you do with it?",
+          "q": "Customers wait long for their connection, partly because the municipality has 12 working days by law to grant a permit. You cannot change that term. How do you make sure customers still wait less?",
           "options": [
-            "You apply for the permit earlier in the process and show the 12 days in your figures",
-            "You leave the permit out of your report, because the project can do nothing about it",
-            "You extend the project to the municipality, so that you can tackle the term yourself",
-            "You make a shorter term at the municipality one of the goals of your project"
+            "Apply for the permit earlier, while other work goes on",
+            "Show the 12 days apart in the report, separate from your own time",
+            "Ask the municipality to give your applications priority",
+            "Tell the customer at the start that the permit takes 12 days"
           ],
-          "answer": "You apply for the permit earlier in the process and show the 12 days in your figures",
-          "why": "The term is fixed, but the moment you apply is not. That way the 12 days run while other work is being done. Leaving it out makes your report dishonest, and the other two promise something your project does not control."
+          "answer": "Apply for the permit earlier, while other work goes on",
+          "why": "The term is fixed, but the moment you apply is not. That way the 12 days run while other work is being done. If you tell the customer, or show the days apart in the report, you are honest, but they wait just as long. You cannot count on priority from the municipality."
         }
       ],
       "practice": [
@@ -2637,13 +2637,13 @@ export default {
         {
           "q": "Next week you present why requests are late. The design director, the most senior person in the room, already says: “It is simply a shortage of people.” How do you prevent their opinion from replacing the investigation?",
           "options": [
-            "You adopt their cause and investigate it later, if someone asks for it",
-            "You do not mention their idea in the presentation, so that the data speak for themselves",
+            "You start with their idea in the room and show the figures afterwards",
+            "You leave their idea out and let the room look at the figures",
             "You discuss with them beforehand how you test their idea, and start with the figures in the room",
             "You let them speak first, so that they feel heard and are open to figures afterwards"
           ],
           "answer": "You discuss with them beforehand how you test their idea, and start with the figures in the room",
-          "why": "Their idea may be right, so you test it like any other. Talking beforehand prevents a surprise in the room. If they speak first, hardly anyone will dare to contradict them."
+          "why": "Their idea may be right, so you test it like any other. Talking beforehand prevents a surprise in the room. If the room starts with their idea, or with them, hardly anyone will dare to contradict it. If you leave it out, they will bring it up themselves."
         },
         {
           "q": "For ten weeks you watched how many requests were lying there and how long they waited. In eight weeks it was as you thought: many requests and long waits, or few and short. In two weeks it was not. How do you tell the sponsor honestly and usefully?",

@@ -1161,13 +1161,13 @@ export default {
         {
           q: 'A company introduces a new package, with a supplier and a consultancy. Two weeks after the start the consultancy says: “Train people? We do not do that.” The supplier says the same. How could the company have prevented this?',
           options: [
-            'By choosing the consultancy with the finest presentation',
-            'By making the contract with the supplier longer',
+            'By choosing a consultancy that introduced this package before',
+            'By choosing one party that supplies software and advice',
             'By recording together beforehand, per task, who does it',
-            'By paying the consultancy per hour instead of a fixed amount',
+            'By giving people a training before the start',
           ],
           answer: 'By recording together beforehand, per task, who does it',
-          why: 'Each thought another was doing it. With a table with a row per task you see an empty box before anything is signed. A different price agreement or a longer contract changes nothing about who does what.',
+          why: 'Each thought another was doing it. With a table with a row per task you see an empty box before anything is signed. A training before the start is good, but someone has to take that on too, and you do not see the next gap that way. The same goes for an experienced consultancy or one party.',
         },
       ],
       situation: {
@@ -3118,9 +3118,9 @@ export default {
           q: 'Employees test a new system and write down 23 problems. With 6 of them the system turns out to do just what was agreed. How can it be that those are on the list all the same?',
           options: [
             'The test data was wrong, or someone did not know the screen yet',
-            'The consultancy is trying to hide those 6 faults',
-            'Those 6 problems disappear by themselves after the start',
-            'They are faults in the package that the supplier will not solve',
+            'The testers wrote down one fault six times',
+            'The 6 problems are too rare to be worth repairing',
+            'They are faults that the supplier does not want to solve',
           ],
           answer: 'The test data was wrong, or someone did not know the screen yet',
           why: 'To the tester it feels like a fault, but the solution is different: correcting data, explaining something or recording a wish. So go through the list together daily. Then the builder works on the 17 real faults.',
@@ -3588,13 +3588,13 @@ export default {
         {
           q: 'Eight weeks after the start of a new planning system the planners still keep their own Excel list as well. What do you do first?',
           options: [
-            'Ban the list and have IT block the file',
-            'Wait, because the planners will get used to the system',
+            'Agree an end date for the list with the planners',
+            'Give the planners an extra training in the system',
             'Have the system send data to their Excel automatically',
             'Ask what the list gives them that the system does not',
           ],
           answer: 'Ask what the list gives them that the system does not',
-          why: 'Nobody does double work for fun. Usually something is missing, such as an overview of the whole week. If you ban the list, they keep it secretly and you still know nothing. First solve what is missing, and then the list can go.',
+          why: 'Nobody does double work for fun. Usually something is missing, such as an overview of the whole week. A training or an end date does not solve that: they keep the list and you still know nothing. First solve what is missing, and then the list can go.',
         },
       ],
       parts: [
@@ -3726,13 +3726,13 @@ export default {
         {
           q: 'A company works with a new system, but some of the people still use the old one. What is the best approach?',
           options: [
-            'Close the old system at once, whatever their reason is',
-            'Ask why, solve that, and then agree an end date',
-            'Oblige the team leaders, and the rest will then follow',
+            'Agree an end date and announce it well in advance',
+            'Find and solve the reason, and then agree an end date',
+            'Ask the team leaders to set a good example',
             'Give a compulsory course and then close the old system',
           ],
-          answer: 'Ask why, solve that, and then agree an end date',
-          why: 'Often there is a real reason: a screen that is slow, or a function that is missing. If you solve that, the end date is fair. If you close the old one at once, an Excel list takes its place. Without a date some people stay behind.',
+          answer: 'Find and solve the reason, and then agree an end date',
+          why: 'Often there is a real reason: a screen that is slow, or a function that is missing. If you just announce a date, an Excel list takes its place. A course helps only if they do not understand it. Without a date some people stay behind.',
         },
         {
           kind: 'all',

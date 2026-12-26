@@ -240,13 +240,13 @@ export default {
         {
           q: 'A software team has worked every weekend for three months to hit a date. What does one of the agile principles say about that?',
           options: [
-            'Fine, as long as the date is met',
-            'Overtime is part of agile when a sprint is at risk',
-            'The customer decides the working hours',
-            'The team should keep a pace it can sustain indefinitely',
+            'A date the team promises is a date the team has to meet',
+            'Overtime is fine, as long as the team itself chooses it',
+            'After a busy time the team should get extra time off',
+            'The team should be able to keep up its pace indefinitely',
           ],
-          answer: 'The team should keep a pace it can sustain indefinitely',
-          why: 'After three months without a weekend people make mistakes, and those cost time again later. Some leave. Working on once is possible, but not as a habit. A sustainable pace is the eighth of the twelve principles.',
+          answer: 'The team should be able to keep up its pace indefinitely',
+          why: 'After three months without a weekend people make mistakes, and those cost time again later. Some leave. Working on once is possible, but not as a habit, even if the team wants to. A sustainable pace is the eighth of the twelve principles.',
         },
       ],
       parts: [
@@ -365,12 +365,12 @@ export default {
           q: 'A software team plans its work in two-week rounds, sprints. It only gets that work done with overtime on Friday evenings. What is the most sensible measure?',
           options: [
             'Plan less work per sprint, so the pace can be kept up',
-            'Put the overtime evening in the roster so it becomes structural',
-            'Check the team more strictly on working hours',
-            'Add an extra meeting to follow the progress',
+            'Make the rounds a week longer, so that more fits in',
+            'Bring someone in for the work that is left on Friday',
+            'Discuss halfway through the sprint who is running behind',
           ],
           answer: 'Plan less work per sprint, so the pace can be kept up',
-          why: 'If it keeps taking overtime, there is too much work in the round. Effort is not the problem. Agile working asks for a sustainable pace (principle 8): planning on what the team can really do.',
+          why: 'If it only works with overtime, there is too much work in the round. A longer round also gets more work, so that does not help. An extra colleague first has to learn the work, and right now that costs the team time. Agile working asks for a sustainable pace (principle 8).',
         },
         {
           kind: 'all',
@@ -824,13 +824,13 @@ export default {
         {
           q: 'A team works in rounds of two weeks, with a board and a short meeting every morning. After each round management sees slides. In December they are proud: the plan of January is still just the same. What does that tell you?',
           options: [
-            'The team works agile in form, but adjusts nothing',
-            'The team planned well, because the plan held for a year',
+            'The team learns nothing new, or does nothing with it',
+            'The team worked out the wishes thoroughly in January',
             'The rounds are too long to change anything in time',
-            'The team lacks slides for the users, besides management',
+            'The team is experienced and so needs little adjusting',
           ],
-          answer: 'The team works agile in form, but adjusts nothing',
-          why: 'You work agile in order to learn and then change the plan. A plan that stays the same for a year almost certainly means here that nobody heard anything new: slides do not show a working product. Shorter rounds or more slides do not help with that. This is called agile theatre.',
+          answer: 'The team learns nothing new, or does nothing with it',
+          why: 'You work in short rounds in order to learn and then change the plan. Good preparation and experience help, but in a year you almost certainly hear something new. That does not happen here: management sees slides, not a working product. This is called agile theatre.',
         },
         {
           q: 'A manufacturer develops new machines with a stage-gate process. Now they will contain software too, which a team builds in short rounds. Management keeps its own process. How does a stage-gate process work?',
@@ -1059,12 +1059,12 @@ export default {
         {
           q: 'In a Scrum Team the Product Owner chooses what gets built first. The Scrum Master watches whether the team can work well. A company wants one person to do both. What is the biggest risk?',
           options: [
-            'The company pays two salaries for one single job',
+            'The team no longer knows whom to go to with a question',
             'The Scrum Guide does not allow one person to do that',
-            'Nobody objects when that person asks too much of the team',
-            'That person then has to go to twice as many meetings',
+            'Nobody objects any more when that person asks too much',
+            'The person has to go to more meetings than there is time for',
           ],
-          answer: 'Nobody objects when that person asks too much of the team',
+          answer: 'Nobody objects any more when that person asks too much',
           why: 'Someone who wants a lot built soon puts the team under pressure. The Scrum Master is there to say when it is too much. With one person that challenge disappears, and building usually wins. The Scrum Guide does not forbid it.',
         },
         {
@@ -2214,12 +2214,12 @@ export default {
           q: 'Your team wants a checklist that a wish must meet before you start building it (a Definition of Ready). A colleague says Scrum requires one. Is that true according to the Scrum Guide?',
           options: [
             'No, many teams use one, but it is their own choice',
-            'Yes, it is one of the fixed lists a team has to keep',
+            'No, the Scrum Guide in fact advises a team against such a list',
             'Yes, without that list a team may not plan a round',
             'Yes, the team goes through it in the daily meeting',
           ],
           answer: 'No, many teams use one, but it is their own choice',
-          why: 'The Scrum Guide only says that a wish must be small enough to finish in one round. A checklist can help to stop vague wishes. But you make it up yourselves, so you may also change it or throw it away.',
+          why: 'The Scrum Guide does not mention such a checklist: it neither requires nor forbids one. It only says that a wish must be small enough for one round. A checklist can help to stop vague wishes. You make it up yourselves, so you may also change it or throw it away.',
         },
         {
           lintOk: 'Letting the budget holder size work is common in firms; the Guide puts it with the Developers.',
@@ -2445,12 +2445,12 @@ export default {
           hint: 'Ask yourself what a gap that large says about how each of the two sees the work.',
           options: [
             'You take the average of the numbers, so 8, and move on',
-            'The Product Owner decides',
+            'The team votes between 3 and 13, and the majority decides',
             'The highest estimate wins, because that keeps you safe',
             'Those two explain why, and then you estimate again',
           ],
           answer: 'Those two explain why, and then you estimate again',
-          why: 'A gap that big means one of the two knows something or has forgotten something. One may know of a tricky link, the other of an existing solution. If you take the average, you never hear it. After the explanation everyone estimates with the same knowledge.',
+          why: 'A gap that big means one of the two knows something or has forgotten something. One may know of a tricky link, the other of an existing solution. If you take the average or hold a vote, you never hear it. After the explanation everyone estimates with the same knowledge.',
         },
         {
           q: 'Teams give their jobs points for how big they are (story points). Team A makes 30 points a round, team B 50. So a manager wants to know why A is lagging behind. What do you say?',
@@ -3168,7 +3168,7 @@ export default {
           options: [
             'Take a new job from the list to keep busy',
             'Raise the WIP limit for design by one',
-            'Wait at your desk until there is room in review again',
+            'Go over your design again until there is room in review',
             'Help with review, so a job gets finished there',
           ],
           answer: 'Help with review, so a job gets finished there',

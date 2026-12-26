@@ -783,13 +783,13 @@ export default {
         {
           q: 'The expected final cost of a stage is just above the limit agreed by the steering group. The project manager wants to “adjust” a number in the calculation so that it falls just below. What do you say?',
           options: [
-            'That is fine, as long as you back the adjustment in the report with an extra sentence',
-            'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
-            'Wait until the spending really reaches the limit, then there is no discussion about the forecast',
-            'Let the steering group pick the number it finds most plausible',
+            'That is fine, if you write down why you changed that number',
+            'Report the amount as it is now, with your advice',
+            'First ask a colleague whether the calculation is too strict',
+            'Wait a month, as the costs may still turn out lower',
           ],
-          answer: 'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
-          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. If you adjust the number until it fits, they hear about it once the money is gone.',
+          answer: 'Report the amount as it is now, with your advice',
+          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. Waiting or adjusting the number costs them that choice, even with an explanation. A second check is allowed, but now you are looking for someone to make it lower.',
         },
       ],
       situation: {
@@ -1431,10 +1431,10 @@ export default {
           why: 'People who have put months of time and money into their own plan easily carry on, even when stopping is better. That is called escalation of commitment. At the start it does not play a part yet. Kill criteria do not guarantee a budget and do not replace the business case.',
         },
         {
-          q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
+          q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor first, in private?',
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Which part pays off soonest, so that we go on with that?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
-          why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
+          why: 'That question looks ahead, without the weight of earlier choices. If you ask how much has been spent, you look back. If you ask about extra people or the part that pays off soonest, you already assume that you will carry on. That can be the next question, if the answer is yes.',
         },
       ],
       practice: [
@@ -2469,15 +2469,15 @@ export default {
         },
         {
           q: 'In month four someone asks: “Who actually decided that?” Why do you keep a decision log?',
-          options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To record who gets the blame if a decision turns out badly', 'To make the minutes of the meeting unnecessary'],
+          options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To see which decisions still have to be carried out', 'So that you no longer have to write minutes of the meeting'],
           answer: 'To stop closed discussions from being reopened later',
-          why: 'You can show what was decided, by whom and why, and which options were rejected. It is not a blame register and does not replace the minutes. By month four, everyone fondly remembers the version they wanted themselves.',
+          why: 'You can show what was decided, by whom and why, and which options were rejected. By month four, people fondly remember the version they wanted themselves. What still has to be done is on the action list. And in an audit the log is handy, but that is not why you keep it.',
         },
         {
           q: 'Two department heads cannot agree on the order of the lines and the decision is stuck. You are going to escalate. What do you do?',
-          options: ['Go to one department head’s boss and ask them to straighten out their employee', 'Let both department heads go to their own line manager', 'Wait for the next steering group and put it under any other business', 'Tell them you take the decision to the sponsor, with options and advice'],
+          options: ['Ask the sponsor to go and talk to the two department heads first', 'Let both department heads go to their own line manager', 'Put it on the agenda of next month’s steering group', 'Tell them you take the decision to the sponsor, with options and advice'],
           answer: 'Tell them you take the decision to the sponsor, with options and advice',
-          why: 'Escalate the decision, not the person: you put the open decision higher up, after informing those involved. Going to someone’s boss turns it into a complaint.',
+          why: 'You take the open decision higher up, not the people. With options and advice the sponsor can choose at once. If you have them talk to the heads first, the discussion starts again. If the heads go to their own bosses, there will soon be four people who disagree. And waiting a month costs a month.',
         },
         {
           q: 'In a decision note you write: “If there is no decision on the 15th, we carry on with option A.” What is this for?',
@@ -2823,9 +2823,9 @@ export default {
         },
         {
           q: 'Plant and supplier each keep their own list of problems, an issue log. In the project meeting they give different dates for the same delivery. What changes with one joint log?',
-          options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts and talk about solutions'],
-          answer: 'Both parties start from the same facts and talk about solutions',
-          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. Who solves a problem and what the contract says do not change.',
+          options: ['The supplier delivers faster, as they see the problems sooner', 'The plant can better prove who was late', 'Fewer meetings are needed, as the problems are on paper', 'You start from one date and talk about the solution'],
+          answer: 'You start from one date and talk about the solution',
+          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. You can also point out who was at fault, but that does not bring the delivery any sooner. And meetings are still needed: a list solves nothing.',
         },
       ],
       practice: [

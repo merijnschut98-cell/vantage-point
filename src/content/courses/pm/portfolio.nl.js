@@ -611,9 +611,9 @@ export default {
       pre: [
         {
           q: 'Een fabriek heeft 12 verbeterprojecten en capaciteit voor ongeveer 6. Niemand zegt nee. Wat gebeurt er meestal?',
-          options: ['De 6 beste projecten worden gedaan', 'Alle 12 gaan langzaam en er komen er weinig af', 'Mensen gaan harder werken en maken er toch 10 af', 'De sponsor stopt stilletjes de zwakste'],
+          options: ['De 6 belangrijkste projecten krijgen vanzelf voorrang', 'Alle 12 gaan langzaam en er komen er weinig af', 'De meeste komen af, maar een paar maanden later', 'De 6 kleinste zijn klaar, de grote blijven liggen'],
           answer: 'Alle 12 gaan langzaam en er komen er weinig af',
-          why: 'Als niemand kiest, begint alles en krijgt ieder project een beetje tijd. De mensen die overal nodig zijn, rennen van het ene naar het andere. Ze kiezen niet vanzelf de beste zes, en harder werken maakt van zes plekken geen twaalf.',
+          why: 'Als niemand kiest, begint alles en krijgt ieder project een beetje tijd. De mensen die overal nodig zijn, rennen van het ene naar het andere, en dat wisselen kost ook tijd. Daarom is het niet alleen wat later klaar. En niemand geeft vanzelf voorrang aan de belangrijkste of de kleinste.',
         },
       ],
       parts: [
@@ -686,10 +686,10 @@ export default {
           why: 'Een project van € 500.000 dat 100 dagen kost, levert per dag minder op dan een van € 200.000 dat 10 dagen kost. In die 100 dagen kun je dus beter andere projecten doen. Kijk je alleen naar de totale waarde, dan zie je dat niet.',
         },
         {
-          q: 'De CEO wil dat er nu een nieuw project start. Hoe zeg je nee op portfolioniveau?',
-          options: ['“Nee, daar hebben we dit jaar helaas geen capaciteit voor.”', '“We proberen het tussen de andere projecten door te proppen.”', '“Ja, als het team bereid is er een paar weekenden aan te werken.”', '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”'],
+          q: 'De CEO beslist over alle projecten en wil er nu een nieuw project bij. De mensen die dat kunnen doen, zitten al vol. Wat antwoord je?',
+          options: ['“Nee, de capaciteit voor dit jaar is al verdeeld over de projecten.”', '“Dat kan, zodra een van de andere projecten klaar is.”', '“Dat kan, als we er een paar mensen van buiten bij huren.”', '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”'],
           answer: '“Dat kan; dan schuift project B drie maanden op. Wat kies je?”',
-          why: 'De CEO ziet nu wat zijn nieuwe project kost: iets anders wordt later klaar. Dat mag hij kiezen. Zeg je alleen dat er geen plek is, dan zoekt hij een omweg. Zeg je ja en prop je het ertussen, dan loopt alles uit en heeft niemand daarvoor gekozen.',
+          why: 'Zo zeg je nee op portfolioniveau: de CEO ziet wat het nieuwe project kost en kiest zelf. Zeg je dat er geen plek is of dat het moet wachten, dan kies jij voor hem en zoekt hij een omweg. Mensen van buiten moeten worden ingewerkt door dezelfde collega’s die het al druk hebben.',
         },
         {
           lintOk: 'Versnipperd budget is wat een collega eerst noemt; volgens de les zijn schaarse mensen de grens en kost schakelen en wachten de tijd.',
@@ -1052,9 +1052,9 @@ export default {
       pre: [
         {
           q: 'De lijst van een fabriek telt 22 lopende projecten. Zeven bewegen al zes maanden niet, maar niemand heeft ze gestopt. Wat kosten ze?',
-          options: ['Aandacht en tijd, en ze verbergen hoe vol het portfolio is', 'Niks, want er werkt op dit moment niemand meer aan', 'Het budget dat er eerder al aan is uitgegeven', 'Ze besparen geld, want ze staan officieel in de wacht'],
-          answer: 'Aandacht en tijd, en ze verbergen hoe vol het portfolio is',
-          why: 'Stilstaande projecten kosten nog steeds overlegtijd, rapportage en aandacht, en laten de lijst lijken op werk dat gaat gebeuren.',
+          options: ['Overlegtijd en aandacht, want ze staan nog steeds op de agenda', 'Bijna niets: niemand werkt eraan, dus de mensen zijn vrij', 'Vooral het geld dat er al in zit, want dat is nu verloren', 'Vooral de baten die later komen, want ze kunnen zo weer starten'],
+          answer: 'Overlegtijd en aandacht, want ze staan nog steeds op de agenda',
+          why: 'Stilstaande projecten vragen nog steeds een regel in elk rapport en tijd in elk overleg. Ze laten de lijst ook voller lijken dan het werk is. Het geld dat al is uitgegeven, krijg je niet terug, ook niet door ze op de lijst te laten staan.',
         },
       ],
       parts: [
@@ -1292,10 +1292,10 @@ export default {
         },
         {
           lintOk: 'Stille onenigheid is de eerste verklaring die een collega geeft; de vraag zegt dat hij de voorstellen goed vindt, en de les wijst op mandaat.',
-          q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast, ook niet bij voorstellen die hij goed vindt. Wat is de meest waarschijnlijke reden?',
-          options: ['Hij is niet geïnteresseerd', 'De stukken komen te laat en zijn te onduidelijk', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
-          answer: 'Hij mist mandaat van zijn eigen baas',
-          why: 'Hij vindt het voorstel goed, dus daar ligt het niet aan. Waarschijnlijk mag hij van zijn baas niets toezeggen, en wil hij dat niet hardop zeggen. Spreek met die baas af waar hij over mag beslissen, of vraag om iemand die dat wel mag.',
+          q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast, ook niet bij voorstellen die hij goed vindt. Hij zegt dan: “Ik neem het mee naar mijn afdeling.” Wat is de meest waarschijnlijke reden?',
+          options: ['Hij heeft de stukken niet gelezen en durft dat niet te zeggen', 'Hij wil eerst zien wat de andere leden ervan vinden', 'Hij twijfelt of het project zijn doel wel haalt', 'Hij mag van zijn eigen baas niets toezeggen'],
+          answer: 'Hij mag van zijn eigen baas niets toezeggen',
+          why: 'Hij vindt het voorstel goed, en toch neemt hij het eerst mee terug. Waarschijnlijk mag hij van zijn baas niets toezeggen, en wil hij dat niet hardop zeggen. Wilde hij de anderen afwachten, dan had hij na hun ja ook ja gezegd. Spreek met die baas af waar hij over mag beslissen.',
         },
       ],
       practice: [
@@ -1508,7 +1508,7 @@ export default {
       pre: [
         {
           q: 'Je hebt 20 minuten op de agenda van het MT (managementteam). Wanneer zeg je welk besluit je nodig hebt?',
-          options: ['Aan het eind, na het bewijs, zodat de conclusie logisch volgt', 'Pas als iemand erom vraagt, om niet te sturen', 'In de eerste minuut, voordat je het bewijs laat zien', 'In het midden, zodra je de kern van het bewijs hebt laten zien'],
+          options: ['Aan het eind, na het bewijs, zodat de conclusie logisch volgt', 'Bij de vragen, zodat je eerst merkt hoe ze erover denken', 'In de eerste minuut, voordat je het bewijs laat zien', 'In het midden, zodra je de kern van het bewijs hebt laten zien'],
           answer: 'In de eerste minuut, voordat je het bewijs laat zien',
           why: 'Weet het MT waar het om gaat, dan luistert het met die vraag in het hoofd en stelt het betere vragen. Bewaar je het besluit voor het eind, dan raden mensen wat je wilt, en is de tijd soms op voordat je het vraagt.',
         },
@@ -1585,10 +1585,10 @@ export default {
           why: 'De directie beslist in de discussie, dus vroege vragen horen bij het werk. Ze uitstellen of sneller praten redt de slides en kost de discussie, en met pauzes tussen dezelfde slides blijft het verhaal te lang.',
         },
         {
-          q: 'Volgende week beslist de directie over jouw voorstel. Je bespreekt het deze week al met twee directieleden, ieder apart. Waarom doe je dat?',
-          options: ['Dan hoef je het in het overleg zelf niet meer te presenteren', 'Dan heb je hun handtekening al en is het voorstel goedgekeurd', 'Dan kan je stuk veel korter worden en hoeft er minder in te staan', 'Dan hoor je hun bezwaren nu, en niet pas in het overleg'],
-          answer: 'Dan hoor je hun bezwaren nu, en niet pas in het overleg',
-          why: 'Hoort een directielid in de vergadering voor het eerst iets vervelends, dan gaat hij zich verdedigen. Vooraf durft hij zijn bezwaar gewoon te zeggen en kun je je voorstel nog aanpassen. Je vraagt dus niet om een handtekening, maar om een eerlijk gesprek.',
+          q: 'Volgende week beslist de directie over jouw voorstel. Je bespreekt het deze week al met twee directieleden, ieder apart. Wat is de belangrijkste reden om dat te doen?',
+          options: ['Dan kennen ze de inhoud al, en duurt het overleg korter', 'Dan beloven ze jou hun stem, en is het besluit zeker', 'Dan merken de directieleden dat je hen serieus neemt', 'Dan hoor je hun bezwaren als je nog iets kunt aanpassen'],
+          answer: 'Dan hoor je hun bezwaren als je nog iets kunt aanpassen',
+          why: 'Hoort een directielid in de vergadering voor het eerst iets vervelends, dan gaat hij zich verdedigen. Vooraf zegt hij zijn bezwaar gewoon, en kun jij je voorstel nog beter maken. Je vraagt dus niet om zijn stem, maar om een eerlijk gesprek. Een korter overleg is mooi meegenomen.',
         },
         {
           q: 'Je vraagt de directie om geld voor je project. Een directielid zegt: “Is dit nu echt de prioriteit?” Je weet dat hij liever een nieuw ERP-systeem wil. Wat zeg je?',

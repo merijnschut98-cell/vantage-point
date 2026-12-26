@@ -286,20 +286,20 @@ export default {
         },
         {
           q: 'With value-based pricing your fee depends on what your work brings the client, not on your days. When does such a price fit well?',
-          options: ['When the scope is still unclear and likely to change', 'When you want to carry no risk yourself', 'When the client is small and has a tight budget', 'When you can measure and influence the gain'],
+          options: ['When the scope is still unclear and likely to change', 'When you have more experience than your day rate shows', 'When the client has little budget and expects a lot', 'When you can measure and influence the gain'],
           answer: 'When you can measure and influence the gain',
           why: 'If you cannot measure the gain, you end up arguing about the amount. If you have little influence on it, you may get nothing for good work. And while the assignment is still vague, neither of you knows which gain to agree on.',
         },
         {
           q: 'Halfway through a project the client asks for “one more analysis”. It is not part of what you agreed. What is the best response?',
           options: [
-            'Do it for free: “Of course, we’ll fit it in somewhere to keep you happy.”',
-            'Say: “That costs three extra days. Will you pay, or do we drop something?”',
-            'Refuse: “Scope is scope. We agreed the list, and this is not on it.”',
-            'Do it quietly and add the days to the final invoice without saying',
+            'Do it at no cost, and add that it is a one-off',
+            'Say that it costs three days, and let the client choose',
+            'Say that it cannot be done, as it is not in the agreement',
+            'Do it, and explain the three days on the final invoice',
           ],
-          answer: 'Say: “That costs three extra days. Will you pay, or do we drop something?”',
-          why: 'You do not refuse: you say what it costs and the client chooses. If you do it for free, the next request soon follows. If you quietly put the days on the invoice, the client is rightly surprised.',
+          answer: 'Say that it costs three days, and let the client choose',
+          why: 'Ask, for example: “Will you pay extra, or do we drop something?” You do not refuse and you give nothing away. If you do it for free as a “one-off”, the next request soon follows. And if the client first hears the price on the invoice, they are rightly surprised.',
         },
         {
           q: 'A client asks for a discount, and you are willing to give one. Afterwards he must still believe that your first price was right. What do you ask in return?',
@@ -1004,9 +1004,9 @@ export default {
       recall: [
         {
           q: 'A client wants you to simply carry out what he has thought up, and he keeps control himself. What is the main risk if you take that role?',
-          options: ['You take over the client’s decisions', 'The client has to learn too much at once', 'You become extra capacity with little influence', 'The work becomes much too expensive for the client'],
+          options: ['You get the blame if the client’s plan costs too much', 'You do not get to know the client’s organisation well', 'You become extra capacity with little influence', 'You have no more work as soon as the client has his plan'],
           answer: 'You become extra capacity with little influence',
-          why: 'This is called the pair-of-hands role. The client keeps control and uses your time; your advice has little weight.',
+          why: 'This is called the pair-of-hands role. The client keeps control and uses your time. If you see that his plan is wrong, your advice carries little weight. You do get to know the organisation this way. Sometimes this role fits, but then choose it on purpose.',
         },
         {
           q: 'Edgar Schein, who wrote about helping, advises mainly asking questions in a first conversation, not yet telling the client what to do. Why?',
@@ -1216,15 +1216,15 @@ export default {
           why: 'Someone with a real question can move on after a good answer. With resistance the objection is not the reason, so after every answer a new one comes. You cannot tell by volume: resistance can be very friendly and quiet.',
         },
         {
-          q: 'The sponsor asks for the same data for the fourth time. Which sentence names the resistance in neutral language, without blame?',
+          q: 'The sponsor asks for the same data for the fourth time. You think something else is going on. Which sentence names what is happening, without blame?',
           options: [
-            '“You’re being defensive because it’s about your own meeting.”',
-            '“With respect, the data is perfectly clear and you know it.”',
+            '“I think you don’t want to hear what the data says.”',
+            '“Shall I calmly go through the data with you once more?”',
             '“We keep returning to the data. Is something else up?”',
-            '“If you don’t accept this finding, the whole project will fail.”',
+            '“You are asking this for the fourth time. Don’t you trust me?”',
           ],
           answer: '“We keep returning to the data. Is something else up?”',
-          why: 'You say only what keeps happening, and ask what is going on. He can answer that without defending himself. If you call him defensive or say that he knows it anyway, the talk is about him and no longer about what bothers him.',
+          why: 'You say only what keeps happening, and ask what is going on. He can answer that calmly. Going through it again is kind, but then it stays under the table. If you fill in what he thinks or feels, he starts to defend himself.',
         },
         {
           q: 'You explain a new way of working. Four colleagues respond. With whom are you most likely to think all is well, while nothing will change later on?',
@@ -1376,22 +1376,22 @@ export default {
       said: 'What you hear in projects: “I don’t need a chat. I need a plan.”',
       recall: [
         {
-          q: 'Schein advises treating a client as a person from the first contact, and showing something of yourself too. Why?',
+          q: 'Schein advises treating a client as a person from the very first talk, and showing something of yourself too. You do not know yet what his problem is. What does it bring you most at that moment?',
           options: [
-            'Clients then tell you sooner what is really going on',
-            'The client then pays for the relationship rather than for the work',
-            'The client then becomes dependent on your judgement sooner',
-            'It lets you skip the diagnosis phase altogether',
+            'The client then tells you sooner what is really going on',
+            'The client then chooses your firm sooner',
+            'The client then takes your advice more quickly',
+            'You then notice sooner whether the client suits you',
           ],
-          answer: 'Clients then tell you sooner what is really going on',
-          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. If you hear the real problem earlier, you don’t solve the wrong one.',
+          answer: 'The client then tells you sooner what is really going on',
+          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. That he chooses or follows you sooner is a bonus, but you have no advice yet. Without the real problem you will solve the wrong one.',
         },
         {
-          q: 'At a client the problems are so tangled that you cannot make a full plan in advance. What is a good next move then?',
+          q: 'At a client the problems are so tangled that you cannot predict what a change will do. What is a good next move then?',
           hint: 'For each option, ask what happens if your first guess turns out wrong.',
-          options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
-          answer: 'A small joint step whose effect you watch together',
-          why: 'If you change one thing, you see how the rest reacts, and only then do you know what is wise to do next. A full plan would be out of date within a month. Schein calls such a small step an adaptive move.',
+          options: ['A full plan, with extra room for setbacks', 'Study it longer first, until you know the links', 'The approach that worked well at a similar client', 'Change something small together and see what happens'],
+          answer: 'Change something small together and see what happens',
+          why: 'If you change one thing, you see how the rest reacts, and only then do you know what is wise to do next. Studying longer sounds thorough, but meanwhile the situation shifts. Schein calls such a small step an adaptive move.',
         },
         {
           q: 'Some problems are puzzles, others are messes. Your client calls his “complicated”. How can you tell that it is a mess?',
@@ -1566,9 +1566,9 @@ export default {
       recall: [
         {
           q: 'You may recommend a vendor to a client, and you have a link with that company yourself. When do you tell the client?',
-          options: ['In writing, before you advise', 'Once the client asks', 'After the client accepts the recommendation', 'Skip it, if the advice is sound anyway'],
-          answer: 'In writing, before you advise',
-          why: 'If the client knows beforehand, he can weigh your advice or ask for a second opinion. If he finds out later, he wonders what else you kept quiet, even if your advice was good.',
+          options: ['Before you give advice, and on paper', 'As soon as the client chooses that vendor', 'In the meeting where you explain the advice', 'If you earn money from it, and otherwise not'],
+          answer: 'Before you give advice, and on paper',
+          why: 'If the client knows beforehand, he can weigh your advice or ask for a second opinion. If you tell him when you explain it, your advice is already there. And a link can colour your advice without money too. If he finds out later, he wonders what else you kept quiet.',
         },
         {
           q: 'You have bad news about progress for the client’s sponsor. Where do you say it first?',
@@ -1994,9 +1994,9 @@ export default {
       pre: [
         {
           q: 'In an assignment not everything goes the way you want. In which case is stopping the assignment the right step?',
-          options: ['When you must sign off figures that are wrong', 'When the sponsor disagrees with a finding', 'When a more interesting assignment comes along', 'When the project falls one week behind plan'],
+          options: ['When you must sign off figures that are wrong', 'When the sponsor does not follow your main advice', 'When you find an error in your own earlier figures', 'When the client makes the study smaller halfway'],
           answer: 'When you must sign off figures that are wrong',
-          why: 'A difference of opinion or a week’s delay you solve by talking or planning differently. With your name under false figures, others decide on something you know is not true. If the client will not correct them even after a talk, you stop.',
+          why: 'The client may set your advice aside or make the work smaller, and an error of your own you repair. With your name under false figures, others decide on something you know is not true. If the client will not correct them even after a talk, you stop.',
           hint: 'Sort the situations into what you can talk about and solve, and what you cannot.',
         },
       ],
@@ -2082,9 +2082,9 @@ export default {
       recall: [
         {
           q: 'You are considering ending an assignment because the client keeps ignoring your advice. What usually comes first, before you withdraw?',
-          options: ['A public statement explaining your reasons for leaving', 'A formal complaint to the Ooa about the client', 'Stopping the work at once, without warning them first', 'Raising it in private first, then in writing'],
-          answer: 'Raising it in private first, then in writing',
-          why: 'The client may not know how serious you think it is. If you say it calmly in private, he can still change something. After that it is on paper what you said. If you stop without warning, the problem might have been solved after all.',
+          options: ['Giving notice, with the agreed notice period', 'Putting it to the sponsor’s boss', 'Sending your advice once more, with better support', 'Talking about it in private, and then writing it down'],
+          answer: 'Talking about it in private, and then writing it down',
+          why: 'The client may not know how serious you think it is. If you say it in private, he can still change something, and after that it is on paper what you said. If you send your advice again, he does not hear that you want to stop. Giving notice comes later, and through his boss you go over his head.',
         },
         {
           q: 'A client claims that in the Netherlands you can’t simply call yourself a management consultant. Is it a protected title?',
@@ -2095,19 +2095,19 @@ export default {
         {
           q: 'You decide to end an assignment halfway. What protects the client most at that moment?',
           options: [
-            'Keeping your analysis until the client has found a new adviser',
-            'Handing over the work done, so nothing is lost',
-            'A letter explaining what the client did wrong',
-            'Finishing the report under your own name',
+            'Recommending another adviser who can finish the work',
+            'Handing over your analyses, files and agreements now',
+            'A letter in which you explain why you are stopping',
+            'Finishing the part of the assignment you are working on for free',
           ],
-          answer: 'Handing over the work done, so nothing is lost',
-          why: 'The people at the client have to go on without you. If they get your analyses, files and agreements, someone else doesn’t have to start again. If you hold something back until there is a successor, the work stops. A letter about what went wrong doesn’t help them now.',
+          answer: 'Handing over your analyses, files and agreements now',
+          why: 'The people at the client have to go on without you. If they get what you have, someone else doesn’t have to start again. Recommending a successor is decent, but they need your work too. One finished part helps little if the rest is still on your laptop.',
         },
         {
-          q: 'After the work, a client claims €200,000 in damage because of an error in your analysis. What does a liability cap in your general terms do?',
-          options: ['It limits what the client can claim from you', 'It caps the number of days you may bill the client', 'It sets the most the client must ever pay you', 'It also applies to damage caused by your gross negligence'],
-          answer: 'It limits what the client can claim from you',
-          why: 'Without such a limit, one mistake can cost you more than you earn in years. The terms say, for example, that you pay back at most the amount of the assignment. With gross negligence that usually doesn’t protect you, so careful work is still needed.',
+          q: 'A client wants €200,000 from you, because there was an error in your analysis. Your general terms contain a liability cap. What does that usually mean for you?',
+          options: ['You pay at most an amount that was set beforehand', 'You pay nothing, since the client approved your work', 'You may repair the error instead of paying for it', 'Your insurance pays, even with gross negligence'],
+          answer: 'You pay at most an amount that was set beforehand',
+          why: 'Without such a limit, one mistake can cost you more than you earn in years. The terms often say that you pay back at most the amount of the assignment. So you are not off the hook. With gross negligence the cap usually doesn’t protect you, so careful work is still needed.',
         },
         {
           q: 'You are thinking about stopping in the middle of an assignment. Which reasons are good enough for that? Select all that apply.',
@@ -2273,10 +2273,10 @@ export default {
           why: 'An improvement often fades when nobody looks at it any more, and that is where you can help him first. In such a talk he often tells you by himself what is going on now. If you start about a new project, your call feels like selling.',
         },
         {
-          q: 'Your only contact at a client is the sponsor. What is the risk?',
-          options: ['No risk; the sponsor is the one who decides anyway', 'The project costs more because she is busy', 'The client gets bored with the same face', 'The account ends when she leaves or changes role'],
-          answer: 'The account ends when she leaves or changes role',
-          why: 'If she gets another job, nobody there knows you or your work, and you start from zero again. So make sure you also know her boss and the people on the floor, and that they see what the project delivers.',
+          q: 'Your only contact at a client is the sponsor. What is the biggest risk for the relationship with that client?',
+          options: ['She mainly tells you what goes well in the project', 'She asks you more often to do something extra', 'She has too little time to answer your questions', 'She gets another job at a different company'],
+          answer: 'She gets another job at a different company',
+          why: 'If she leaves, nobody knows you and you start from zero again. That she is busy, asks for extra work or paints too rosy a picture is awkward, but you can talk to her about that. So make sure you also know her boss and the people on the floor, and that they see what the project delivers.',
         },
         {
           q: 'At the end of a project you want to point the client to an “adjacent problem”. What kind of problem is that?',
@@ -2660,10 +2660,10 @@ export default {
           why: 'You want to know whether it helps your practice, and work comes from clients. Whoever brings up your article unprompted is already talking with you. Invitations to speak show that peers know you; that is the best measure when you mainly want to be known in your field.',
         },
         {
-          q: 'You have finished three projects and are writing an article about them. What can you honestly claim in it?',
-          options: ['How performance management works at companies in general', 'What will probably happen in your next few projects', 'What you saw in those projects, and where it may not hold', 'That your method will work just as well at other companies'],
-          answer: 'What you saw in those projects, and where it may not hold',
-          why: 'Three projects show what happened there, not how it goes everywhere. So add what was special, for example that they were small factories. If you promise more, a reader only needs to know one other example and he no longer believes the rest either.',
+          q: 'You have finished three projects at small factories and are writing an article about them. What can you honestly claim in it?',
+          options: ['That your approach works well at small factories', 'That companies reach their goal more often with your approach', 'What you saw there, and where it may not hold', 'What a factory that starts like this can expect'],
+          answer: 'What you saw there, and where it may not hold',
+          why: 'Three projects show what happened there, not how it goes at small factories in general. So add what was special about those three. If you promise more, a reader only needs to know one other example and he no longer believes the rest either.',
         },
         {
           q: 'You are looking for an opening line for an article. You want a point of view that clients could disagree with. Which lines are suitable? Select all that apply.',

@@ -3294,7 +3294,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Drie Scrum-teams bouwen samen één product. Met Nexus, een aanpak voor drie tot negen teams, hebben ze drie extra overleggen. Wat doen ze in elk overleg?',
+          q: 'Drie Scrum-teams bouwen samen één product. Ze gebruiken Nexus, een aanpak voor drie tot negen teams. Daarbij horen onder andere deze drie overleggen. Wat doen de teams in elk overleg?',
           pairs: [
             [
               'Cross-Team Refinement',
@@ -3306,7 +3306,7 @@ export default {
             ],
             [
               'Nexus Daily Scrum',
-              'Elke dag kijken of de delen samen nog werken',
+              'Kijken of de stukken van de teams samen nog werken',
             ],
           ],
           why: 'Weet je vooraf wie op wie wacht, dan kun je het werk zo verdelen dat niemand stilstaat. Tijdens de ronde kan het toch nog misgaan waar delen samenkomen. Daarom kijken de teams daar elke dag naar, en niet pas aan het eind.',
@@ -3519,15 +3519,15 @@ export default {
           why: 'Binnen een afdeling overleggen mensen, dus daar passen de stukken. Tussen de afdelingen doet ieder een aanname over de ander, en die klopt vaak niet. Wil je een systeem uit één stuk, zet dan de mensen bij elkaar die het samen moeten maken.',
         },
         {
-          q: 'Een klant wil zijn teams indelen zoals in een artikel uit 2012 over Spotify, met dezelfde namen en groepen. In 2020 schreef oud-medewerker Jeremiah Lee hoe het daar echt ging. Welke les geef je de klant mee?',
+          q: 'Een klant wil zijn teams indelen zoals in een artikel uit 2012 over Spotify, met dezelfde namen en groepen. In 2020 schreef oud-medewerker Jeremiah Lee hoe het daar echt ging. Welke les haal je daaruit voor de klant?',
           options: [
-            'Teams van acht mensen zijn te klein om iets op te leveren',
-            'Vakgroepen werken beter als niemand de leiding heeft',
-            'Het was meer een wens van toen dan de dagelijkse praktijk',
-            'Vrijwillige groepen slagen pas als je ze verplicht maakt',
+            'Het werkte daar goed, maar het is sinds 2012 verouderd',
+            'Het werkte daar goed, omdat het hele bedrijf tegelijk begon',
+            'Ook daar was het meer een wens dan de dagelijkse praktijk',
+            'De groepen werkten daar goed, maar de namen gaven verwarring',
           ],
-          answer: 'Het was meer een wens van toen dan de dagelijkse praktijk',
-          why: 'Volgens Lee werkte ook Spotify nooit helemaal zo, en de schrijvers noemden hun stuk zelf een momentopname. Wie de namen overneemt, krijgt dus niet vanzelf het resultaat. Vraag de klant liever welk probleem hij heeft, en zoek daar iets bij.',
+          answer: 'Ook daar was het meer een wens dan de dagelijkse praktijk',
+          why: 'Volgens Lee werkte ook Spotify nooit helemaal zo, en de schrijvers noemden hun stuk zelf een momentopname. Het is dus niet een goed voorbeeld dat later verouderde. Vraag de klant liever welk probleem hij heeft, en zoek daar iets bij.',
         },
         {
           q: 'Tien teams hangen bij hun planning een bord op met wie op wie moet wachten. Een collega zegt: “Nu we het zien, hoeven we er niets meer aan te doen.” Wat is het sterkste antwoord?',

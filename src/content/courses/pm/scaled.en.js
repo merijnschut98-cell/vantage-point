@@ -3294,7 +3294,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Three Scrum teams build one product together. With Nexus, an approach for three to nine teams, they have three extra meetings. What do they do in each?',
+          q: 'Three Scrum teams build one product together. They use Nexus, an approach for three to nine teams. It includes these three meetings, among others. What do the teams do in each?',
           pairs: [
             [
               'Cross-Team Refinement',
@@ -3306,7 +3306,7 @@ export default {
             ],
             [
               'Nexus Daily Scrum',
-              'Check daily whether the parts still work together',
+              'Check whether the teams’ pieces still work together',
             ],
           ],
           why: 'If you know beforehand who waits for whom, you can divide the work so that nobody stands still. During the round things may still go wrong where parts come together. That is why the teams look at it daily, and not just at the end.',
@@ -3519,15 +3519,15 @@ export default {
           why: 'Within a department people consult each other, so there the pieces fit. Between departments people make assumptions about the other, and those are often wrong. If you want a system in one piece, put the people together who have to make it together.',
         },
         {
-          q: 'A client wants to organise its teams as in a 2012 article about Spotify, with the same names and groups. In 2020 former employee Jeremiah Lee wrote how it really went there. Which lesson do you pass on to the client?',
+          q: 'A client wants to organise its teams as in a 2012 article about Spotify, with the same names and groups. In 2020 former employee Jeremiah Lee wrote how it really went there. Which lesson do you draw from that for the client?',
           options: [
-            'Teams of eight people are too small to deliver anything',
-            'Craft groups work better if nobody is in charge of them',
-            'It was more a wish at the time than daily practice',
-            'Voluntary groups succeed once you make them compulsory',
+            'It worked well there, but it has been outdated since 2012',
+            'It worked well there, as the whole company started at once',
+            'There too it was more a wish than the daily practice',
+            'The groups worked well there, but the names were confusing',
           ],
-          answer: 'It was more a wish at the time than daily practice',
-          why: 'According to Lee, Spotify itself never quite worked that way, and the authors called their piece a snapshot. So copying the names does not bring you the result. Better ask the client which problem they have, and look for something that fits.',
+          answer: 'There too it was more a wish than the daily practice',
+          why: 'According to Lee, Spotify itself never quite worked that way, and the authors called their piece a snapshot. So it is not a good example that later went out of date. Better ask the client which problem they have, and look for something that fits.',
         },
         {
           q: 'When planning, ten teams put up a board showing who has to wait for whom. A colleague says: “Now that we can see it, we need not do anything about it.” What is the strongest answer?',

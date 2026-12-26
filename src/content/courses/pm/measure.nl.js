@@ -1642,9 +1642,9 @@ export default {
       pre: [
         {
           q: 'Drie planners geven dezelfde 20 aanvragen een vertragingsreden. Ze zijn het eens over 12. Wat doe je?',
-          options: ['De meerderheidscode per aanvraag gebruiken en doorgaan met de analyse op die codes', 'De planners die afwijken vervangen door anderen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
+          options: ['Per aanvraag de reden nemen die de meesten kozen, en doorgaan', 'De planner met de meeste ervaring de andere 8 laten beslissen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
           answer: 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen',
-          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. Zoek samen uit waar jullie verschillen, en probeer het nog een keer. Met nog meer codes wordt kiezen alleen lastiger.',
+          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. De meerderheid volgen of één planner laten beslissen verbergt dat, en bij de volgende aanvragen begint het opnieuw. Met nog meer codes wordt kiezen alleen lastiger.',
         },
       ],
       parts: [
@@ -1922,8 +1922,8 @@ export default {
       pre: [
         {
           q: 'Een leverancier zegt op zijn dashboard dat hij 98% op tijd levert. Jij controleert 20 leveringen: 15 kwamen op de dag die jij had gevraagd. Wat doe je eerst?',
-          options: ['De sponsor vertellen dat het cijfer van de leverancier niet waar is', 'Jouw 75% gebruiken, want het zijn je eigen data', 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen', 'De leverancier om een grotere steekproef leveringen vragen om het verschil tussen de twee cijfers te beslechten'],
-          answer: 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen',
+          options: ['De sponsor melden dat het cijfer van de leverancier niet klopt', 'Met jouw 75% verdergaan, want die heb je zelf gecontroleerd', 'Vragen wanneer hij een levering op tijd noemt, en dat vergelijken', 'Samen een veel groter aantal leveringen tellen'],
+          answer: 'Vragen wanneer hij een levering op tijd noemt, en dat vergelijken',
           why: 'Misschien telt hij de datum die hij later zelf heeft bevestigd, en jij de datum die je vroeg. Dan hebben jullie allebei goed geteld. Zeg je meteen dat hij liegt, dan praat hij niet meer. Meer leveringen tellen verandert niets aan dat verschil.',
         },
       ],
