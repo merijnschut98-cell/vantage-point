@@ -278,12 +278,12 @@ export default {
       kind: "mc",
       q: "Een analist maakt op zijn laptop in de fabriek een rapport in Power BI. De gegevens komen van een server in de fabriek. Op de laptop werkt het, maar in de cloud mislukt het verversen. Wat ontbreekt er?",
       options: [
-        "Een programma dat cloud en server verbindt (een gateway)",
+        "Een programma dat cloud en server verbindt",
         "Een duurdere licentie, die vaker mag verversen",
         "Een kolom die in de cloud de cijfers uitrekent",
         "Een kopie van het rapport op een tweede laptop",
       ],
-      answer: "Een programma dat cloud en server verbindt (een gateway)",
+      answer: "Een programma dat cloud en server verbindt",
       why: "De laptop zit in het netwerk van de fabriek, de cloud niet. Een gateway draait in de fabriek en stuurt de gegevens veilig door. Een duurdere licentie laat je vaker per dag verversen, maar legt geen verbinding. Een kolom rekent met gegevens die al binnen zijn, en een tweede laptop verandert niets aan de cloud.",
     },
     {
@@ -313,15 +313,15 @@ export default {
         lesson: "eng.industry40.floor",
         quote: "Veel Lean-fabrieken werken met getrapt overleg (tiered meetings): tier 1 bij de lijn aan het begin van elke dienst, tier 2 voor de afdeling, tier 3 voor de fabriek, waarbij elke laag doorgeeft wat hij zelf niet kan oplossen."
       },
-      q: "Lijn 5 loopt al drie dagen achter door een leverancier die te laat levert. Het team kan daar zelf niets aan doen. Elke dag is er overleg per lijn, dan per afdeling en dan voor de fabriek. Wat is de beste volgende stap?",
+      q: "Lijn 5 loopt al drie dagen achter, omdat een leverancier te laat levert. Elke ochtend is er overleg per lijn, dan per afdeling en dan voor de fabriek, waar inkoop bij zit. Wat is nu de beste stap voor het team?",
       options: [
         "Het probleem doorgeven aan het overleg van de afdeling",
         "Het probleem meteen in het overleg van de fabriek brengen",
-        "Het op het bord van de lijn laten tot het onderdeel er is",
+        "Het op het bord van de lijn laten tot de levering er is",
         "Zelf de leverancier bellen namens het team van lijn 5",
       ],
       answer: "Het probleem doorgeven aan het overleg van de afdeling",
-      why: "Een team lost op wat het zelf kan, en geeft de rest één laag hoger door. In het afdelingsoverleg zit iemand die bij inkoop kan aankloppen. Sla je de afdeling over, dan krijgt de fabrieksleiding elk klein probleem op tafel. Bel je zelf, dan lopen er straks twee gesprekken met de leverancier.",
+      why: "Een team lost op wat het zelf kan, en geeft de rest één laag hoger door. De afdeling kan misschien nu al schuiven met orders. Lukt dat niet, dan gaat het probleem dezelfde ochtend door naar het fabrieksoverleg, waar inkoop zit. Overslaan wint dus geen tijd, en zo krijgt de fabrieksleiding elk klein probleem op tafel.",
     },
     {
       id: "b17",
@@ -355,11 +355,11 @@ export default {
       q: "Engineers mogen zelf automatische waarschuwingen instellen. Nu zijn het er 400, en op de meeste reageert niemand. De directie wil een centraal team dat alles goedkeurt. Engineers vrezen dat nuttige waarschuwingen dan te lang wachten. Wat is de beste aanpak?",
       options: [
         "Het centrale team laten beslissen welke nuttig zijn",
-        "Een eigenaar en actie per stuk eisen, en ongebruikte wissen",
+        "Een eigenaar en actie eisen, en ongebruikte wissen",
         "De waarschuwingen uitzetten die het vaakst afgaan",
         "De waarschuwingen verzamelen in één mail per dag",
       ],
-      answer: "Een eigenaar en actie per stuk eisen, en ongebruikte wissen",
+      answer: "Een eigenaar en actie eisen, en ongebruikte wissen",
       close: "Het centrale team laten beslissen welke nuttig zijn",
       why: "Wie moet opschrijven wie wat gaat doen, maakt vanzelf minder zinloze waarschuwingen. Wissen ruimt de oude op. Een centraal team is beter bij de paar waarschuwingen over veiligheid, maar voor alle 400 wordt het een wachtrij. Een waarschuwing die vaak afgaat, kan juist een echt probleem melden, en in een dagelijkse mail komt ze te laat.",
     },
@@ -390,14 +390,14 @@ export default {
         quote: "Als niemand erop zou handelen, is het informatie."
       },
       kind: "match",
-      q: "Wat is in een fabriek de beste manier om elk signaal door te geven?",
+      q: "Vier signalen in een fabriek vragen niet allemaal evenveel haast. Wat is de beste manier om elk signaal door te geven?",
       pairs: [
-        ["Een metaaldetector keurt plotseling veel meer voedsel af", "Meteen iemand van kwaliteit bellen"],
+        ["Een metaaldetector keurt plotseling veel meer voedsel af", "Nu iemand bellen"],
         ["Een lijn haalde op drie van de laatste vijf dagen haar doel niet", "Bespreken in het weekoverleg"],
         ["Vandaag was 97,1% in één keer goed, bij een doel van 97,5%", "Op het bord laten staan, zonder bericht"],
-        ["Het rapport voor het ochtendoverleg is vannacht niet ververst", "Een bericht sturen aan de maker ervan"],
+        ["Het rapport voor het overleg van morgen is niet ververst", "Vandaag een bericht sturen, bellen hoeft niet"],
       ],
-      why: "Vraag wie er iets mee moet, en hoe snel. Metaal in voedsel is gevaarlijk, dus iemand moet nu komen. Een doel dat steeds niet gehaald wordt, vraagt een oorzaak, en die zoek je niet in vijf minuten. Eén dag net onder het doel kan toeval zijn. Stuur je daar berichten over, dan leest straks niemand ze meer.",
+      why: "Vraag wat er gebeurt als niemand nu iets doet. Metaal in voedsel is gevaarlijk, dus iemand moet meteen komen. Het rapport kan wachten tot vanmiddag, maar niet tot morgen. Een doel dat steeds niet gehaald wordt, vraagt een oorzaak, en die zoek je niet in vijf minuten. Eén dag net onder het doel kan toeval zijn.",
     },
     // ---- integration: integration ----
     {
@@ -416,7 +416,7 @@ export default {
         "Of de operators van lijn 3 een van de twee herkennen",
       ],
       answer: "Hoe elk systeem rekent, bijvoorbeeld of pauzes meetellen",
-      why: "Telt het ene systeem de pauzes mee en het andere niet, dan kunnen ze allebei goed rekenen en toch verschillen. Pas als je dat weet, kun je afspreken welke berekening de fabriek gebruikt. Dicht bij de machine zitten of vaak verversen zegt niets over hoe er gerekend wordt. Een gemiddelde verbergt het verschil alleen.",
+      why: "Telt het ene systeem de pauzes mee en het andere niet, dan kunnen ze allebei goed rekenen en toch verschillen. Pas als je dat weet, kun je afspreken welke berekening de fabriek gebruikt. Dicht bij de machine zitten of vaak verversen zegt niets over hoe er gerekend wordt.",
     },
     {
       id: "b22",
@@ -426,14 +426,14 @@ export default {
         lesson: "eng.industry40.stack",
         quote: "De PLC zit het dichtst bij de werkelijkheid; bestaande systemen zijn sneller en veiliger aan te tappen."
       },
-      q: "Een team wil de oventemperatuur van elke minuut in een rapport. De historian, een database in de fabriek, bewaart haar al om de 5 seconden. Een ontwikkelaar wil haar uit de besturing van de oven halen. Wat adviseer je?",
+      q: "Een team wil een rapport met de temperatuur van een oven per minuut. Een database in de fabriek, de historian, bewaart die temperatuur al om de 5 seconden. Een ontwikkelaar wil liever de besturing van de oven uitlezen. Wat adviseer je?",
       options: [
-        "Uit de besturing, want die zit het dichtst bij de oven",
-        "Uit de besturing, zodra IT het netwerk heeft opengezet",
-        "Uit het MES, want dat weet ook welke order er draait",
-        "Uit de historian, want daar staat ze al vaak genoeg in",
+        "Lees de besturing uit, want die zit het dichtst bij de oven",
+        "Lees de besturing uit, zodra IT het netwerk heeft opengezet",
+        "Lees het MES uit, want dat weet ook welke order er draait",
+        "Lees de historian uit, want die bewaart vaak genoeg een waarde",
       ],
-      answer: "Uit de historian, want daar staat ze al vaak genoeg in",
+      answer: "Lees de historian uit, want die bewaart vaak genoeg een waarde",
       why: "Een waarde om de 5 seconden is ruim genoeg voor een rapport per minuut. Een extra programma belast de besturing (PLC) die de oven laat draaien, dus daar moet ook de besturingsengineer iets van vinden, niet alleen IT. Het MES kent orders, maar bewaart zulke snelle metingen meestal niet.",
     },
     {
@@ -463,7 +463,7 @@ export default {
         lesson: "eng.industry40.pipeline",
         quote: "Veel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen."
       },
-      q: "Een fabriek bewaart gegevens in drie lagen. Brons is ruw, zilver is opgeschoond, en goud is opgeteld volgens vaste afspraken. Een nieuw rapport over afkeur moet kloppen met de andere rapporten. Uit welke laag haalt het die?",
+      q: "Een fabriek bewaart gegevens in drie lagen. Brons is ruw, zilver is opgeschoond, en goud is opgeteld volgens vaste afspraken. Een nieuw rapport over afkeur moet kloppen met de andere rapporten. Uit welke laag haalt het nieuwe rapport zijn cijfers?",
       options: [
         "Uit brons, want daar zitten de meeste details in",
         "Uit goud, want dan telt het op dezelfde manier",
@@ -481,14 +481,14 @@ export default {
         lesson: "eng.industry40.pipeline",
         quote: "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt."
       },
-      q: "Een fabriek bewaart elke seconde de waarden van 3.000 meetpunten. Een team wil alles naar de betaalde cloud sturen, “voor AI, later”. Het hoofdkantoor gebruikt er nu één weekrapport van: het energieverbruik per lijn. Wat adviseer je?",
+      q: "Een fabriek bewaart elke seconde de waarden van 3.000 meetpunten. Een team wil alles naar de betaalde cloud sturen, “voor AI, later”. Het hoofdkantoor leest nu één keer per week hoeveel energie elke lijn verbruikt. Wat adviseer je?",
       options: [
-        "Stuur het verbruik per lijn door, en bewaar de rest in de fabriek",
+        "Stuur een weektotaal door, en bewaar de rest in de fabriek",
         "Stuur de 3.000 meetpunten door, want AI heeft details nodig",
         "Stuur de meetpunten door die het meeste energie meten",
         "Stuur niets door, en geef het hoofdkantoor toegang tot de fabriek",
       ],
-      answer: "Stuur het verbruik per lijn door, en bewaar de rest in de fabriek",
+      answer: "Stuur een weektotaal door, en bewaar de rest in de fabriek",
       why: "Voor een weekrapport heb je geen waarden per seconde nodig. Alles doorsturen kost elke maand geld voor niets. Er gaat niets verloren: de details blijven in de fabriek en kunnen later alsnog mee. Laat je het hoofdkantoor zelf zoeken, dan heeft het geen rapport meer, en krijgen mensen van buiten toegang tot het systeem dat de fabriek nodig heeft.",
     },
     {
@@ -523,12 +523,12 @@ export default {
       q: "Veertig teamleiders mogen de cijfers van hun eigen lijn zien. Wisselt iemand van lijn, dan past het BI-team zijn rechten met de hand aan. Dat wordt vaak vergeten. Hoe los je dat het beste op?",
       options: [
         "Teamleiders vragen om een mail te sturen als ze wisselen",
-        "De rechten koppelen aan de functie, zoals “teamleider lijn 3”",
+        "De rechten koppelen aan de functie “teamleider lijn 3”",
         "De teamleiders de cijfers van de hele fabriek laten zien",
-        "Teamleiders voortaan wekelijks een pdf van hun lijn sturen",
+        "Het BI-team maandelijks de rechten laten nalopen",
       ],
-      answer: "De rechten koppelen aan de functie, zoals “teamleider lijn 3”",
-      why: "Krijgt iemand een andere functie, dan krijgt hij de nieuwe rechten en raakt hij de oude meteen kwijt: één wijziging in plaats van twee. Een mail sturen kan ook vergeten worden, net als nu. Alles openzetten geeft mensen meer te zien dan ze nodig hebben. Een pdf is na een dag al oud.",
+      answer: "De rechten koppelen aan de functie “teamleider lijn 3”",
+      why: "Krijgt iemand een andere functie, dan krijgt hij de nieuwe rechten en raakt hij de oude meteen kwijt. Een mail sturen kan ook vergeten worden, net als nu. Bij een controle per maand zit iemand soms weken met de verkeerde rechten. Alles openzetten geeft mensen meer te zien dan ze nodig hebben.",
     },
     {
       id: "b28",
@@ -539,15 +539,15 @@ export default {
         quote: "elk domein, zoals productie, onderhoud of kwaliteit, publiceert zijn data als product, met een eigenaar, documentatie en kwaliteitsbeloften, op een gedeeld platform"
       },
       kind: "mc",
-      q: "Productie wil haar gegevens over stilstand delen, zo dat een andere afdeling ze kan gebruiken zonder eerst te bellen. Zulke gegevens heten een dataproduct. Wat moet productie aanbieden?",
+      q: "Productie deelt haar tabel met stilstand, die elke nacht ververst. De afdeling kwaliteit gebruikt de tabel, maar belt elke week: wat betekent reden 9, en was de tabel vannacht compleet? Wat moet productie doen zodat bellen niet meer nodig is?",
       options: [
-        "Een kopie van de gegevens, die ’s nachts wordt ververst",
-        "Een kant-en-klaar rapport met de grafieken die managers willen",
-        "Een gedeelde map waarin de afdelingen hun bestanden zetten",
-        "Een tabel met een eigenaar, uitleg en een vast verversmoment",
+        "De tabel om het uur verversen in plaats van ’s nachts",
+        "Een rapport maken met de grafieken die kwaliteit wil zien",
+        "De tabel ook als bestand in een gedeelde map zetten",
+        "Per kolom uitleg geven, en een eigenaar aanwijzen",
       ],
-      answer: "Een tabel met een eigenaar, uitleg en een vast verversmoment",
-      why: "Een ander kan de gegevens pas vertrouwen als hij weet wat een kolom betekent, hoe vers ze zijn en wie een fout oplost. Bij een kopie, een rapport of een map belooft niemand dat, en dan ga je toch weer bellen. Zo’n belofte van de afdeling die de gegevens maakt, is het idee achter data mesh.",
+      answer: "Per kolom uitleg geven, en een eigenaar aanwijzen",
+      why: "Kwaliteit weet niet wat een kolom betekent en of ze de cijfers kan vertrouwen. Vaker verversen, een rapport of een map verandert daar niets aan. Gegevens met uitleg, een eigenaar en een belofte over kwaliteit heten een dataproduct. Dat de afdeling die de gegevens maakt dat zelf regelt, is het idee achter data mesh.",
     },
     {
       id: "b29",
@@ -582,15 +582,15 @@ export default {
         quote: "Bouw hem op de architectuur waarmee je zou opschalen, met goedgekeurde beveiliging."
       },
       kind: "mc",
-      q: "Een proef met machinegegevens werkte een jaar goed op één lijn. Hij draaide op de laptop van een leverancier, met een tijdelijke netwerkkabel. Andere lijnen willen het ook, maar het lukt niet. Wat is de waarschijnlijkste oorzaak?",
+      q: "Een proef met machinegegevens werkte een jaar goed op één lijn, vanaf de laptop van een leverancier. Vijf andere lijnen met dezelfde machines willen het ook. Na drie maanden werkt het daar nog steeds niet. Wat is de waarschijnlijkste oorzaak?",
       options: [
-        "De opstelling was tijdelijk, dus je moet per lijn opnieuw bouwen",
-        "De proef duurde te kort om te laten zien wat het oplevert",
-        "De andere lijnen maken andere producten dan de proeflijn",
+        "Een vaste opzet ontbreekt, dus elke lijn is nieuw bouwwerk",
+        "De proef duurde te kort om te laten zien wat het echt oplevert",
+        "De gegevens van de andere lijnen zien er heel anders uit",
         "De proef heeft te weinig gegevens verzameld om van te leren",
       ],
-      answer: "De opstelling was tijdelijk, dus je moet per lijn opnieuw bouwen",
-      why: "Een laptop en een losse kabel kun je niet op tien lijnen zetten. Eerst moet er een vaste opstelling komen, gekoppeld aan de andere systemen en goedgekeurd door de beveiliging. Veel proeven blijven daarop steken. Bouw een proef dus meteen zoals je hem later wilt uitrollen. Een jaar is lang genoeg voor gegevens en resultaat.",
+      answer: "Een vaste opzet ontbreekt, dus elke lijn is nieuw bouwwerk",
+      why: "Eén laptop kun je niet op vijf lijnen zetten. Eerst moet er een vaste opzet komen, gekoppeld aan de andere systemen en goedgekeurd door de beveiliging. Veel proeven blijven daarop steken. Bouw een proef dus meteen zoals je hem later wilt uitrollen. Een jaar was lang genoeg, en de machines zijn gelijk, dus de gegevens lijken op elkaar.",
     },
     // ---- ai: AI and models ----
     {
@@ -703,11 +703,11 @@ export default {
       kind: "match",
       q: "Een fabriek wil drie controles automatisch laten doen. Welke aanpak past het best bij elke controle?",
       pairs: [
-        ["Nagaan of een rubberen strip niet breder is dan 12 mm", "Een camera met een vaste regel, die meet en vergelijkt"],
-        ["Littekens vinden op leren huiden, waar elke fout er anders uitziet", "Een camera met AI, die leert van foto’s met goed en fout"],
-        ["Een losse schroef vinden in een dichte metalen kast", "Een techniek die naar binnen kijkt, zoals röntgen"],
+        ["Nagaan of een rubberen strip niet breder is dan 12 mm", "Een camera met een vaste regel"],
+        ["Littekens vinden op leren huiden", "Een camera met AI, die van voorbeelden leert"],
+        ["Een luchtbel vinden midden in een metalen onderdeel", "Röntgen in plaats van een camera"],
       ],
-      why: "Een breedte is een getal, dus een vaste regel is genoeg en makkelijk te controleren. Een litteken kun je niet in een regel vangen, omdat er geen twee hetzelfde zijn; van veel voorbeelden kan AI het wel leren. In een dichte kast ziet geen camera iets, hoe slim de software ook is.",
+      why: "Een breedte is een getal, dus een vaste regel is genoeg en makkelijk te controleren. Geen twee littekens zijn hetzelfde, dus die vang je niet in een regel; van veel voorbeelden kan AI het wel leren. Een camera ziet alleen de buitenkant, hoe slim de software ook is. Voor de binnenkant van metaal heb je röntgen nodig.",
     },
     {
       id: "b37",
@@ -741,10 +741,10 @@ export default {
       options: [
         "Het model gebruiken, want voor vergelijken is dat goed genoeg",
         "De uitkomsten van het model met 18% verlagen",
-        "Eerst uitzoeken wat het model mist, zoals korte stops",
+        "Eerst uitzoeken waarom het model te hoog uitkomt",
         "Het model gebruiken, want de nieuwe lijn zal beter lopen",
       ],
-      answer: "Eerst uitzoeken wat het model mist, zoals korte stops",
+      answer: "Eerst uitzoeken waarom het model te hoog uitkomt",
       why: "Het model mist waarschijnlijk stops. Juist door stops heb je wachtruimte nodig: als één machine stilstaat, kan de volgende even door. Een model zonder stops kiest dus een te kleine ruimte, ook als je er 18% afhaalt. Pas als het de lijn van nu goed nabootst, kun je het over een nieuwe lijn geloven.",
     },
     {
@@ -775,15 +775,15 @@ export default {
         quote: "Voed het met echte verdelingen van cyclustijden en storingen, niet met gemiddelden: een machine die gemiddeld 30 seconden doet maar soms 90, gedraagt zich heel anders dan een die altijd 30 doet."
       },
       kind: "mc",
-      q: "Een vulmachine doet 12 seconden over een stuk, maar bij een storing 60. Er past weinig voorraad achter. Een computermodel van de lijn rekent met de gemiddelde tijd. Wat doet dat met de voorspelde productie?",
+      q: "Een vulmachine doet 12 seconden over een stuk, maar soms hapert ze en duurt het 60 seconden. Bij de machine erna past maar weinig voorraad. Een computermodel van de lijn rekent met de gemiddelde vultijd. Hoe komt de voorspelde productie uit?",
       options: [
-        "Te hoog, want in het model staat de rest nooit te wachten",
-        "Te laag, want de storingen tellen in het gemiddelde dubbel",
-        "Goed, want over een hele dag is het gemiddelde gelijk",
-        "Pas goed als het model een paar weken heeft gelopen",
+        "Te hoog, want in het model hoeft de machine erna nooit te wachten",
+        "Te laag, want de haperingen tellen in het gemiddelde dubbel",
+        "Goed, want over een hele dag maken haperingen geen verschil",
+        "Eerst te laag, en goed als het model een paar weken heeft gelopen",
       ],
-      answer: "Te hoog, want in het model staat de rest nooit te wachten",
-      why: "Bij een echte storing van 60 seconden raakt de kleine voorraad op. Dan staat de machine erna stil, en die tijd haal je niet meer in. In het model loopt alles juist gelijkmatig door. Geef het model daarom de echte tijden, met de storingen erin, en niet alleen het gemiddelde.",
+      answer: "Te hoog, want in het model hoeft de machine erna nooit te wachten",
+      why: "Hapert de vulmachine 60 seconden, dan raakt de kleine voorraad op. De machine erna staat dan stil, en die tijd haal je niet meer in. In het model loopt alles juist gelijkmatig door. Geef het model daarom de echte tijden, met de haperingen erin, en niet het gemiddelde.",
     },
   ],
 };

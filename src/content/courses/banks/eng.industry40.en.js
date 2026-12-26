@@ -254,7 +254,7 @@ export default {
       q: "A team meets for fifteen minutes every morning. It then decides which orders go first and where people are needed. The screen has little room. What belongs on it? Select all that apply.",
       options: [
         "Which orders will probably be shipped late",
-        "The downtime per machine over the last twelve months",
+        "The downtime per line over the last twelve months",
         "A menu to choose a line and a period yourself",
         "Which deliveries still have to arrive today and tomorrow",
         "The list of parts that maintenance wants to order",
@@ -278,12 +278,12 @@ export default {
       kind: "mc",
       q: "On his laptop in the plant an analyst makes a report in Power BI. The data comes from a server in the plant. On the laptop it works, but in the cloud the refresh fails. What is missing?",
       options: [
-        "A program that connects cloud and server (a gateway)",
+        "A program that connects cloud and server",
         "A dearer licence, which may refresh more often",
         "A column that works out the figures in the cloud",
         "A copy of the report on a second laptop",
       ],
-      answer: "A program that connects cloud and server (a gateway)",
+      answer: "A program that connects cloud and server",
       why: "The laptop is in the plant network, the cloud is not. A gateway runs in the plant and passes the data on safely. A dearer licence lets you refresh more often a day, but does not make a connection. A column calculates with data that is already in, and a second laptop changes nothing about the cloud.",
     },
     {
@@ -313,15 +313,15 @@ export default {
         lesson: "eng.industry40.floor",
         quote: "Many Lean plants run tiered meetings: tier 1 at the line at the start of each shift, tier 2 for the department, tier 3 for the plant, each passing up the problems it cannot solve."
       },
-      q: "Line 5 has been behind for three days because of a late supplier. The team itself can do nothing about it. Every day there is a meeting per line, then per department and then for the plant. What is the best next step?",
+      q: "Line 5 has been behind for three days, because a supplier is late. Every morning there is a meeting per line, then per department and then for the plant, which purchasing attends. What is the best step for the team now?",
       options: [
         "Pass the problem on to the department meeting",
         "Take the problem straight to the plant meeting",
-        "Leave it on the line’s board until the part is there",
+        "Leave it on the line’s board until the delivery is there",
         "Call the supplier yourself on behalf of line 5",
       ],
       answer: "Pass the problem on to the department meeting",
-      why: "A team solves what it can and passes the rest one layer up. In the department meeting there is someone who can go to purchasing. If you skip the department, plant management gets every small problem on its table. If you call yourself, there will soon be two conversations with the supplier.",
+      why: "A team solves what it can and passes the rest one layer up. Perhaps the department can already shift orders around. If not, the problem goes on to the plant meeting the same morning, where purchasing is. So skipping a layer saves no time, and plant management would get every small problem on its table.",
     },
     {
       id: "b17",
@@ -355,11 +355,11 @@ export default {
       q: "Engineers may set up automatic alerts themselves. Now there are 400, and nobody responds to most of them. Management wants a central team that approves everything. Engineers fear that useful alerts will then wait too long. What is the best approach?",
       options: [
         "Have the central team decide which ones are useful",
-        "Require an owner and action each, and delete unused ones",
+        "Require an owner and action, and delete unused ones",
         "Switch off the alerts that go off most often",
         "Collect the alerts in one mail a day",
       ],
-      answer: "Require an owner and action each, and delete unused ones",
+      answer: "Require an owner and action, and delete unused ones",
       close: "Have the central team decide which ones are useful",
       why: "Whoever has to write down who will do what makes fewer pointless alerts by nature. Deleting clears out the old ones. A central team is better for the few alerts about safety, but for all 400 it becomes a queue. An alert that often goes off can report a real problem, and a daily mail comes too late.",
     },
@@ -390,14 +390,14 @@ export default {
         quote: "If no one would act on it, it is information."
       },
       kind: "match",
-      q: "What is the best way to pass on each signal in a plant?",
+      q: "Four signals in a plant are not all equally urgent. What is the best way to pass on each signal?",
       pairs: [
-        ["A metal detector suddenly rejects far more food", "Call someone from quality at once"],
+        ["A metal detector suddenly rejects far more food", "Call someone now"],
         ["A line missed its target on three of the last five days", "Discuss it in the weekly meeting"],
         ["Today 97.1% was right first time, with a target of 97.5%", "Leave it on the board, without a message"],
-        ["The report for the morning meeting was not refreshed last night", "Send a message to its maker"],
+        ["The report for tomorrow’s meeting has not been refreshed", "Send a message today, no need to call"],
       ],
-      why: "Ask who has to do something with it, and how fast. Metal in food is dangerous, so someone must come now. A target that keeps being missed needs a cause, and you do not find that in five minutes. One day just below target can be chance. If you send messages about that, soon nobody reads them any more.",
+      why: "Ask what happens if nobody acts now. Metal in food is dangerous, so someone must come at once. The report can wait until this afternoon, but not until tomorrow. A target that keeps being missed needs a cause, and you do not find that in five minutes. One day just below target can be chance.",
     },
     // ---- integration: integration ----
     {
@@ -416,7 +416,7 @@ export default {
         "Whether the operators of line 3 recognise one of the two",
       ],
       answer: "How each system calculates, for instance whether breaks count",
-      why: "If one system counts the breaks and the other does not, both can calculate correctly and still differ. Only when you know that can you agree which calculation the plant uses. Being close to the machine or refreshing often says nothing about how the figure is calculated. An average just hides the difference.",
+      why: "If one system counts the breaks and the other does not, both can calculate correctly and still differ. Only when you know that can you agree which calculation the plant uses. Being close to the machine or refreshing often says nothing about how the figure is calculated.",
     },
     {
       id: "b22",
@@ -426,14 +426,14 @@ export default {
         lesson: "eng.industry40.stack",
         quote: "The PLC is closest to reality; existing systems are quicker and safer to tap."
       },
-      q: "A team wants the oven temperature of every minute in a report. The historian, a database in the plant, already stores it every 5 seconds. A developer wants to take it straight from the controller of the oven. What do you advise?",
+      q: "A team wants a report with the temperature of an oven per minute. A database in the plant, the historian, already stores that temperature every 5 seconds. A developer would rather read the controller of the oven. What do you advise?",
       options: [
-        "From the controller, because it sits closest to the oven",
-        "From the controller, once IT has opened up the network",
-        "From the MES, because it also knows which order is running",
-        "From the historian, because it is in there often enough",
+        "Read the controller, because it sits closest to the oven",
+        "Read the controller, once IT has opened up the network",
+        "Read the MES, because it also knows which order is running",
+        "Read the historian, because it stores a value often enough",
       ],
-      answer: "From the historian, because it is in there often enough",
+      answer: "Read the historian, because it stores a value often enough",
       why: "A value every 5 seconds is plenty for a report per minute. An extra program loads the controller (PLC) that keeps the oven running, so the control engineer has to have a say in that too, not just IT. The MES knows orders, but usually does not store such fast measurements.",
     },
     {
@@ -463,7 +463,7 @@ export default {
         lesson: "eng.industry40.pipeline",
         quote: "Many platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary."
       },
-      q: "A plant keeps data in three layers. Bronze is raw, silver is cleaned up, and gold is added up by fixed agreements. A new report on rejects has to match the other reports. From which layer does it take them?",
+      q: "A plant keeps data in three layers. Bronze is raw, silver is cleaned up, and gold is added up by fixed agreements. A new report on rejects has to match the other reports. From which layer should the new report take its figures?",
       options: [
         "From bronze, because it holds the most details",
         "From gold, because then it counts in the same way",
@@ -481,14 +481,14 @@ export default {
         lesson: "eng.industry40.pipeline",
         quote: "Copying every second of every tag is expensive and rarely used."
       },
-      q: "Every second a plant stores the values of 3,000 measuring points. A team wants to send everything to the paid cloud, “for AI, later”. Head office now uses one weekly report from it: the energy use per line. What do you advise?",
+      q: "Every second a plant stores the values of 3,000 measuring points. A team wants to send everything to the paid cloud, “for AI, later”. Once a week head office now reads how much energy each line uses. What do you advise?",
       options: [
-        "Send the use per line, and keep the rest in the plant",
+        "Send a weekly total, and keep the rest in the plant",
         "Send the 3,000 measuring points, because AI needs details",
         "Send the measuring points that measure the most energy",
         "Send nothing, and give head office access to the plant",
       ],
-      answer: "Send the use per line, and keep the rest in the plant",
+      answer: "Send a weekly total, and keep the rest in the plant",
       why: "For a weekly report you do not need values per second. Sending everything costs money every month for nothing. Nothing is lost: the details stay in the plant and can still go along later. If head office has to search for itself, it no longer has a report, and people from outside get into the system the plant depends on.",
     },
     {
@@ -523,12 +523,12 @@ export default {
       q: "Forty team leaders may see the figures of their own line. When someone changes lines, the BI team adjusts their rights by hand. That is often forgotten. What is the best way to solve this?",
       options: [
         "Ask team leaders to send a mail when they change",
-        "Link the rights to the job, such as “team leader line 3”",
+        "Link the rights to the job “team leader line 3”",
         "Let the team leaders see the figures of the whole plant",
-        "Send team leaders a weekly PDF of their line from now on",
+        "Have the BI team go through the rights once a month",
       ],
-      answer: "Link the rights to the job, such as “team leader line 3”",
-      why: "If someone gets another job, they get the new rights and lose the old ones at once: one change instead of two. Sending a mail can be forgotten too, just like now. Opening everything shows people more than they need. A PDF is old after a day.",
+      answer: "Link the rights to the job “team leader line 3”",
+      why: "If someone gets another job, they get the new rights and lose the old ones at once. Sending a mail can be forgotten too, just like now. With a monthly check someone may have the wrong rights for weeks. Opening everything shows people more than they need.",
     },
     {
       id: "b28",
@@ -539,15 +539,15 @@ export default {
         quote: "each domain, such as production, maintenance or quality, publishes its data as a product with an owner, documentation and quality promises, on a shared platform"
       },
       kind: "mc",
-      q: "Production wants to share its data on downtime, so that another department can use it without calling first. Such data is called a data product. What does production have to offer?",
+      q: "Production shares its table with downtime, which refreshes every night. The quality department uses the table, but calls each week: what does reason 9 mean, and was the table complete last night? What must production do so that calling is no longer needed?",
       options: [
-        "A copy of the downtime table that refreshes at night",
-        "A ready-made report with the graphs that managers want",
-        "A shared folder in which the departments put their files",
-        "A table with an owner, notes and a fixed refresh time",
+        "Refresh the table by the hour instead of at night",
+        "Make a report with the graphs that quality wants to see",
+        "Also put the table as a file in a shared folder",
+        "Explain each column, and appoint an owner",
       ],
-      answer: "A table with an owner, notes and a fixed refresh time",
-      why: "Someone else can trust the data once they know what a column means, how fresh it is and who fixes a mistake. With a copy, a report or a folder nobody promises that, and then you end up calling after all. Such a promise from the department that makes the data is the idea behind data mesh.",
+      answer: "Explain each column, and appoint an owner",
+      why: "Quality does not know what a column means and whether it can trust the figures. Refreshing more often, a report or a folder does not change that. Data with an explanation, an owner and a promise about quality is called a data product. That the department which makes the data arranges this itself is the idea behind data mesh.",
     },
     {
       id: "b29",
@@ -582,15 +582,15 @@ export default {
         quote: "Build it on the architecture you would scale, with security approved."
       },
       kind: "mc",
-      q: "A trial with machine data worked well on one line for a year. It ran on a supplier’s laptop, with a temporary network cable. Other lines want it, but it is not working out. What is the most likely cause?",
+      q: "A trial with machine data worked well on one line for a year, from a supplier’s laptop. Five other lines with the same machines want it too. After three months it still does not work there. What is the most likely cause?",
       options: [
-        "The set-up was temporary, so you have to rebuild per line",
-        "The trial was too short to show what it brings in",
-        "The other lines make different products from the trial line",
+        "A permanent set-up is missing, so each line is new work",
+        "The trial was too short to show what it really brings in",
+        "The data of the other lines looks completely different",
         "The trial collected too little data to learn from",
       ],
-      answer: "The set-up was temporary, so you have to rebuild per line",
-      why: "You cannot put a laptop and a loose cable on ten lines. First there has to be a permanent set-up, linked to the other systems and approved by security. Many trials get stuck there. So build a trial from the start the way you want to roll it out later. A year is long enough for data and results.",
+      answer: "A permanent set-up is missing, so each line is new work",
+      why: "You cannot put one laptop on five lines. First there has to be a permanent set-up, linked to the other systems and approved by security. Many trials get stuck there. So build a trial the way you want to roll it out. A year was long enough, and the machines are the same, so the data is alike.",
     },
     // ---- ai: AI and models ----
     {
@@ -703,11 +703,11 @@ export default {
       kind: "match",
       q: "A plant wants to have three checks done automatically. Which approach fits each check best?",
       pairs: [
-        ["Checking that a rubber strip is no wider than 12 mm", "A camera with a fixed rule that measures and compares"],
-        ["Finding scars on leather hides, where each flaw looks different", "A camera with AI that learns from photos of good and bad"],
-        ["Finding a loose screw in a closed metal case", "A technique that looks inside, such as X-ray"],
+        ["Checking that a rubber strip is no wider than 12 mm", "A camera with a fixed rule"],
+        ["Finding scars on leather hides", "A camera with AI, which learns from examples"],
+        ["Finding an air bubble in the middle of a metal part", "X-ray instead of a camera"],
       ],
-      why: "A width is a number, so a fixed rule is enough and easy to check. You cannot catch a scar in a rule, because no two are the same; from many examples AI can learn it. Inside a closed box no camera sees anything, however clever the software.",
+      why: "A width is a number, so a fixed rule is enough and easy to check. No two scars are the same, so you cannot catch them in a rule; from many examples AI can learn it. A camera sees just the outside, however clever the software. For the inside of metal you need X-ray.",
     },
     {
       id: "b37",
@@ -741,10 +741,10 @@ export default {
       options: [
         "Use the model, because for comparing it is good enough",
         "Lower the outcomes of the model by 18%",
-        "First find out what the model misses, such as short stops",
+        "First find out why the model comes out too high",
         "Use the model, because the new line will run better",
       ],
-      answer: "First find out what the model misses, such as short stops",
+      answer: "First find out why the model comes out too high",
       why: "The model probably misses stops. It is because of stops that you need waiting space: when one machine stands still, the next can go on for a while. So a model without stops picks too small a space, even if you take off 18%. Only when it copies today’s line well can you believe it about a new one.",
     },
     {
@@ -775,15 +775,15 @@ export default {
         quote: "Feed it real distributions of cycle times and breakdowns, not averages: a machine that averages 30 seconds but sometimes takes 90 behaves very differently from one that always takes 30."
       },
       kind: "mc",
-      q: "A filling machine takes 12 seconds for a piece, but 60 when it fails. Little stock fits behind it. A computer model of the line uses the average time. What does that do to the predicted production?",
+      q: "A filling machine takes 12 seconds for a piece, but sometimes it jams and takes 60 seconds. There is little room for stock at the next machine. A computer model of the line uses the average filling time. How does the predicted production come out?",
       options: [
-        "Too high, because in the model the rest never has to wait",
-        "Too low, because failures count double in the average",
-        "Right, because over a whole day the average is the same",
-        "Right once the model has run for a few weeks",
+        "Too high, because in the model the next machine never has to wait",
+        "Too low, because the jams count double in the average",
+        "Right, because over a whole day the jams make no difference",
+        "Too low at first, and right once the model has run for a few weeks",
       ],
-      answer: "Too high, because in the model the rest never has to wait",
-      why: "In a real jam of 60 seconds the small stock runs out. Then the next machine stands still, and you do not make up that time. In the model everything runs on evenly. So give the model the real times, with the jams in them, and not just the average.",
+      answer: "Too high, because in the model the next machine never has to wait",
+      why: "If the filling machine jams for 60 seconds, the small stock runs out. The next machine then stands still, and you do not make up that time. In the model everything runs on evenly. So give the model the real times, with the jams in them, and not the average.",
     },
   ],
 };
