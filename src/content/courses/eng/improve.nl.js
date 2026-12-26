@@ -2071,11 +2071,11 @@ export default {
           options: [
             "De klant moet de onderdelen dan zelf ook nog nakijken",
             "Je mist er altijd een paar, en de oorzaak blijft bestaan",
-            "Het kost te veel om het lang vol te houden",
+            "Het is pas opgelost als de klant weer tevreden is",
             "Er moet eerst een rapport zijn dat de klant goedkeurt",
           ],
           answer: "Je mist er altijd een paar, en de oorzaak blijft bestaan",
-          why: "Jullie halen foute onderdelen eruit, maar het proces blijft ze maken. En wie met het oog controleert, ziet nooit alles. Duur is het ook, maar al was het gratis, dan kwamen er nog steeds foute bij de klant. Het is een goede eerste stap, tot de oorzaak weg is.",
+          why: "Jullie halen foute onderdelen eruit, maar het proces blijft ze maken. En wie met het oog controleert, ziet nooit alles. Dus glipt er af en toe een door naar de klant, hoe tevreden hij nu ook is. Controleren is een goede eerste stap, tot de oorzaak weg is.",
         },
         {
           q: "Een klant heeft foute delen gekregen en jullie pakken dat aan in een 8D, een vaste reeks stappen. Zet deze stappen in de goede volgorde.",

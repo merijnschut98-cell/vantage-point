@@ -228,7 +228,7 @@ export default {
       source: { lesson: 'pm.negotiate.scope', quote: 'Your job is not to refuse but to make the trade visible.' },
       kind: 'all',
       q: 'You work for a fixed price. During the project the client keeps asking for something extra. Which statements are correct? Select all that apply.',
-      options: ['More work in the same time comes at the cost of quality', 'If the extras make you work longer, the client pays for those days', 'Have the client sign for something big beforehand, with days and price', 'If the client is happy, you need not mention the extras', 'You put extras on paper when the client does not want to pay', 'Four extras of half a day cost you two days'],
+      options: ['More work in the same time comes at the cost of quality', 'If the extras make you work longer, the client pays for those days', 'Have the client sign for something big beforehand, with days and price', 'If the client is happy, you need not mention the extras', 'You put extras on paper once the client refuses to pay', 'Four extras of half a day cost you two days'],
       answers: ['More work in the same time comes at the cost of quality', 'Have the client sign for something big beforehand, with days and price', 'Four extras of half a day cost you two days'],
       why: 'With a fixed price you get the same amount, however many days you work. Only with a day rate does the client pay for an extra day by itself. So mention an extra at once, and have something big signed before you start. Afterwards, when the client does not want to pay, you are in a weak position.',
     },

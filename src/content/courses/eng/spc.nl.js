@@ -2609,12 +2609,12 @@ export default {
             "De foute stuks weghalen en daarna de Cpk meten",
             "De machine zelf testen en een streng controleplan maken",
             "Een Cpk uit 30 stuks geven, als hard bewijs",
-            "Elk stuk controleren, als dat goedkoper is dan 1,67 halen"
+            "Elk stuk controleren, als dat goedkoper is dan een Cpk van 1,67"
           ],
           "answers": [
             "Een iets lagere Cpk afspreken, met een plan voor extra controles",
             "De machine zelf testen en een streng controleplan maken",
-            "Elk stuk controleren, als dat goedkoper is dan 1,67 halen"
+            "Elk stuk controleren, als dat goedkoper is dan een Cpk van 1,67"
           ],
           "why": "Een klant neemt soms genoegen met iets minder, als er een plan bij zit. Met zo weinig stuks blijft een Cpk onzeker, zeker uit een meting van 30. Een machinetest en een controleplan geven meer houvast. Haal je foute stuks eerst weg, dan beschrijft het cijfer een proces dat niet bestaat."
         }

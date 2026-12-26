@@ -206,14 +206,14 @@ export default {
         "De pallets zonder partijnummer uit het rapport weglaten",
         "Uitzoeken wat er drie weken geleden op lijn 2 veranderde",
         "De eis verlagen naar 90%, zodat de lijn er weer aan voldoet",
-        "Kijken of ze vooral bij één dienst of product ontbreken",
+        "Kijken of nummers vooral bij één dienst of product ontbreken",
         "De ontbrekende nummers achteraf laten schatten en invullen",
-        "Mensen die met de nummers werken waarschuwen dat er meer ontbreken"
+        "Waarschuwen wie met de nummers werkt: er ontbreken er meer"
       ],
       "answers": [
         "Uitzoeken wat er drie weken geleden op lijn 2 veranderde",
-        "Kijken of ze vooral bij één dienst of product ontbreken",
-        "Mensen die met de nummers werken waarschuwen dat er meer ontbreken"
+        "Kijken of nummers vooral bij één dienst of product ontbreken",
+        "Waarschuwen wie met de nummers werkt: er ontbreken er meer"
       ],
       "why": "Kijk wanneer en waar het misgaat, dan vind je de oorzaak. Tot die weg is, moeten anderen weten dat er nummers ontbreken. Anders missen ze pallets als een partij terug moet. Weglaten en de eis verlagen maken alleen het cijfer mooier. Een geschat nummer is erger: dat kan de verkeerde pallet aanwijzen."
     },

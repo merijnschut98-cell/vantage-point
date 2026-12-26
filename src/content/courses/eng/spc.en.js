@@ -2609,12 +2609,12 @@ export default {
             "Take out the bad parts and then measure the Cpk",
             "Test the machine itself and make a strict control plan",
             "Give a Cpk from 30 parts, as hard proof",
-            "Check every part, if that is cheaper than reaching 1.67"
+            "Check every part, if that is cheaper than a Cpk of 1.67"
           ],
           "answers": [
             "Agree on a slightly lower Cpk, with a plan for extra checks",
             "Test the machine itself and make a strict control plan",
-            "Check every part, if that is cheaper than reaching 1.67"
+            "Check every part, if that is cheaper than a Cpk of 1.67"
           ],
           "why": "A customer sometimes settles for a little less, if a plan comes with it. With so few parts a Cpk stays uncertain, certainly from a measurement of 30. A machine test and a control plan give more to hold on to. If you take out bad parts first, the figure describes a process that does not exist."
         }

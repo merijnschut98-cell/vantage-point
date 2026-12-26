@@ -228,7 +228,7 @@ export default {
       source: { lesson: 'pm.negotiate.scope', quote: 'Jouw taak is niet weigeren, maar de ruil zichtbaar maken.' },
       kind: 'all',
       q: 'Je werkt voor een vaste prijs. De klant vraagt tijdens het project steeds om iets extra’s. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
-      options: ['Meer werk in dezelfde tijd gaat ten koste van de kwaliteit', 'Werk je door de extra’s langer, dan betaalt de klant die dagen', 'Laat de klant voor iets groots vooraf tekenen, met dagen en prijs', 'Is de klant tevreden, dan hoef je de extra’s niet te noemen', 'Extra’s zet je op papier als de klant niet wil betalen', 'Vier extraatjes van een halve dag kosten jou twee dagen'],
+      options: ['Meer werk in dezelfde tijd gaat ten koste van de kwaliteit', 'Werk je door de extra’s langer, dan betaalt de klant die dagen', 'Laat de klant voor iets groots vooraf tekenen, met dagen en prijs', 'Is de klant tevreden, dan hoef je de extra’s niet te noemen', 'Extra’s zet je pas op papier als de klant niet wil betalen', 'Vier extraatjes van een halve dag kosten jou twee dagen'],
       answers: ['Meer werk in dezelfde tijd gaat ten koste van de kwaliteit', 'Laat de klant voor iets groots vooraf tekenen, met dagen en prijs', 'Vier extraatjes van een halve dag kosten jou twee dagen'],
       why: 'Bij een vaste prijs krijg je hetzelfde bedrag, hoeveel dagen je ook werkt. Alleen bij een dagtarief betaalt de klant een extra dag vanzelf. Noem een extraatje dus meteen, en laat iets groots tekenen voordat je begint. Achteraf, als de klant niet wil betalen, sta je zwak.',
     },

@@ -524,7 +524,7 @@ export default {
       pre: [
         {
           q: 'Making a quote takes too long. The causes are known, and a colleague starts on the solutions on Monday. He will not measure how long a quote takes until the end. What goes wrong?',
-          options: ['He will not know how much faster it has become', 'He picks too early what to measure: more may improve', 'He may not measure yet: the sponsor did not ask', 'He measures quotes too late: halfway is the fairest'],
+          options: ['He will not know how much faster it has become', 'He picks too early what to measure: more may improve', 'He may not measure yet: the sponsor did not ask', 'He should measure quotes halfway: that is the fairest'],
           answer: 'He will not know how much faster it has become',
           why: 'An improvement is the difference between before and after, and he will have just the figure from after. So measure before you start: the baseline. Halfway the work has already changed, so the gain looks smaller. If you choose afterwards what to measure, you soon pick the nicest figure.',
         },

@@ -524,7 +524,7 @@ export default {
       pre: [
         {
           q: 'Een offerte maken duurt te lang. De oorzaken zijn bekend, en een collega begint maandag met de oplossingen. Pas aan het eind gaat hij meten hoe lang een offerte dan nog duurt. Wat gaat er mis?',
-          options: ['Hij weet straks niet hoeveel sneller het is geworden', 'Hij kiest te vroeg wat hij meet: er kan nog meer verbeteren', 'Hij mag nog niet meten: de sponsor vroeg er niet om', 'Hij meet te laat, want halverwege is het eerlijkst'],
+          options: ['Hij weet straks niet hoeveel sneller het is geworden', 'Hij kiest te vroeg wat hij meet: er kan nog meer verbeteren', 'Hij mag nog niet meten: de sponsor vroeg er niet om', 'Hij moet halverwege meten, want dat is het eerlijkst'],
           answer: 'Hij weet straks niet hoeveel sneller het is geworden',
           why: 'Een verbetering is het verschil tussen voor en na, en hij heeft straks alleen het getal van na. Meet dus voordat je begint: de nulmeting. Halverwege is het werk al veranderd, dus dan lijkt de winst kleiner. Kies je achteraf wat je meet, dan pak je al snel het mooiste cijfer.',
         },

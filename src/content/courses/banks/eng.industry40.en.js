@@ -206,14 +206,14 @@ export default {
         "Leaving the pallets without a lot number out of the report",
         "Finding out what changed on line 2 three weeks ago",
         "Lowering the requirement to 90%, so that the line meets it again",
-        "Checking whether they are mainly missing in one shift or product",
+        "Checking whether numbers are mainly missing in one shift or product",
         "Having the missing numbers estimated and filled in afterwards",
-        "Warning people who work with the numbers that more are missing"
+        "Warning those who work with the numbers: more are missing"
       ],
       "answers": [
         "Finding out what changed on line 2 three weeks ago",
-        "Checking whether they are mainly missing in one shift or product",
-        "Warning people who work with the numbers that more are missing"
+        "Checking whether numbers are mainly missing in one shift or product",
+        "Warning those who work with the numbers: more are missing"
       ],
       "why": "Look at when and where it goes wrong, and you find the cause. Until that is gone, others must know that numbers are missing. Otherwise they miss pallets when a lot has to come back. Leaving out and lowering the requirement only make the figure look better. An estimated number is worse: it can point to the wrong pallet."
     },

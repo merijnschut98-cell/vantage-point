@@ -2068,11 +2068,11 @@ export default {
           options: [
             "The customer then has to check the parts as well",
             "You always miss a few, and the cause is still there",
-            "It costs too much to keep it up for long",
+            "It is not solved until the customer is happy again",
             "There must first be a report the customer approves",
           ],
           answer: "You always miss a few, and the cause is still there",
-          why: "You take out bad parts, but the process keeps making them. And people who check by eye never see everything. It is expensive too, but even if it were free, bad parts would still reach the customer. It is a good first step, until the cause is gone.",
+          why: "You take out bad parts, but the process keeps making them. And people who check by eye never see everything. So now and then one slips through to the customer, however happy he is now. Checking is a good first step, until the cause is gone.",
         },
         {
           q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",
