@@ -584,16 +584,16 @@ export default {
       said: 'Wat engineers zeggen: “De elektrische verdient zich op energie in minder dan vier jaar terug, en het shotgewicht staat als een huis.”',
       recall: [
         {
-          q: 'Een spuitgieter wil twee persen eerlijk vergelijken op energie. Welke maat is het meest bruikbaar?',
-          options: ['Het aansluitvermogen van de pers op het typeplaatje', 'Het foldercijfer van de leverancier voor de besparing', 'De gemeten kWh per kg kunststof op eigen producten', 'De sluitkracht in ton per kW'],
-          answer: 'De gemeten kWh per kg kunststof op eigen producten',
-          why: 'Energie per kilo kunststof, gemeten op jouw producten en cycli, is de eerlijke vergelijking. Typeplaatje en folder zeggen niets over wat de pers echt gebruikt.',
+          q: 'Een spuitgieter wil twee persen eerlijk vergelijken op energie. Op de ene maakt hij kleine doppen, op de andere zware bakken. De productgewichten en cyclustijden verschillen dus sterk. Welke maat gebruikt hij?',
+          options: ['De gemeten kWh per uur dat de pers draait', 'De gemeten kWh per product dat de pers maakt', 'De gemeten kWh per kilo kunststof die hij verwerkt', 'De gemeten kW op het zwaarste moment van een cyclus'],
+          answer: 'De gemeten kWh per kilo kunststof die hij verwerkt',
+          why: 'Een pers die per uur of per product meer stroom gebruikt, kan gewoon meer kunststof verwerken. Deel je door de kilo’s, dan valt dat verschil weg. Kijken per product mag als beide persen hetzelfde product maken. Meet zelf: de folder kent jouw producten niet.',
         },
         {
-          q: 'Een spuitgieter wil zijn directie ervan overtuigen dat een volelektrische pers de hogere prijs waard is. Met welke vraag kom je aan het stevigste argument?',
-          options: ['Hoe snel kan de pers een droge cyclus draaien?', 'Welke energiebesparing belooft de folder?', 'Wat zou betere herhaalbaarheid ons aan afkeur besparen?', 'Hoeveel persen in onze regio zijn al volledig elektrisch?'],
-          answer: 'Wat zou betere herhaalbaarheid ons aan afkeur besparen?',
-          why: 'Een case staat of valt met eigen cijfers. Betere herhaalbaarheid geeft minder afkeur, en die besparing kun je zelf meten.',
+          q: 'Een spuitgieter wil een duurdere, volelektrische pers aan zijn directie voorstellen. De pers zal weinig uren draaien. Nu gaat veel weg doordat elk shot net iets anders weegt. Welke vraag levert het sterkste argument op?',
+          options: ['Wat besparen we per jaar aan stroom?', 'Wat besparen we per jaar aan onderhoud?', 'Wat besparen we per jaar aan afkeur?', 'Wat besparen we per jaar aan omstellen?'],
+          answer: 'Wat besparen we per jaar aan afkeur?',
+          why: 'Een elektrische pers herhaalt zijn bewegingen preciezer, dus het gewicht schommelt minder en er wordt minder afgekeurd. Hier zit het grote verlies, en je kunt het zelf meten. Stroom is het sterkste argument bij een pers die veel uren draait.',
         },
         {
           lintOk: 'A crate with a lid is the near miss of two-component moulding: two parts, but one material and no joint in the mould.', q: 'Een fabriek wil twee materialen in één matrijs combineren. Welk product is typisch werk voor tweecomponenten-spuitgieten?',
@@ -1223,10 +1223,10 @@ export default {
           why: 'Het tarief dekt alles wat doorloopt zolang de pers draait, welk product er ook op ligt. Kunststof, matrijs en verpakking horen bij dit ene product. Die staan daarom apart in de offerte.',
         },
         {
-          q: 'Een spuitgieter heeft de prijs van een matrijs verdeeld over de stukprijs van de producten. De klant neemt veel minder producten af dan verwacht. Wat gebeurt er met de spuitgieter?',
-          options: ['De matrijskosten per stuk dalen doordat de matrijs minder slijt', 'Hij verdient een deel van de matrijs niet terug', 'De klant betaalt automatisch het verschil bij', 'De machinekosten per stuk dalen mee met het volume'],
-          answer: 'Hij verdient een deel van de matrijs niet terug',
-          why: 'De matrijs wordt over een afgesproken aantal stuks verdeeld. Worden het er minder, dan blijft er een deel van de matrijs onbetaald.',
+          q: 'Een spuitgieter betaalde een matrijs zelf en rekent per product een vast deel van die kosten door. Dat deel is berekend op een afgesproken aantal. De klant neemt veel minder af en hoeft niets bij te betalen. Wat gebeurt er met de matrijskosten?',
+          options: ['Die verdient hij terug, maar met minder winst per product', 'Die verdient hij voor een deel niet meer terug', 'Die dalen mee, want de matrijs slijt nu veel minder', 'Die schuiven door naar het uurtarief van de pers'],
+          answer: 'Die verdient hij voor een deel niet meer terug',
+          why: 'Elk verkocht product betaalt een stukje van de matrijs. Worden het er minder, dan blijft er een stuk onbetaald, en minder slijtage geeft dat geld niet terug. Betaalt de klant de matrijs vooraf apart, dan loopt de spuitgieter dit risico niet.',
         },
         {
           q: 'Een fabriek maakt grote, zware kratten van kunststof. Welke post is meestal het grootste deel van de kosten per krat?',
@@ -1235,16 +1235,16 @@ export default {
           why: 'In een zwaar krat zit veel kunststof, en die betaal je per kilo. Bij een klein product is het andersom: daar kost de tijd op de pers het meest. Wil je een krat goedkoper maken, kijk dan dus eerst naar het gewicht.',
         },
         {
-          q: 'Een fabriek rekent de kosten van afkeur uit voor een productielijn. Waarom kost afkeur meer dan alleen het verloren materiaal?',
-          options: ['Het maakt de cyclus van de volgende shots langer', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het kost ook de perstijd om het te maken'],
-          answer: 'Het kost ook de perstijd om het te maken',
-          why: 'De pers was met het foute product net zo lang bezig als met een goed product. Die tijd ben je kwijt, en je moet er ook nog een nieuw voor maken. Heb je het druk, dan telt dat extra: in die tijd had je iets kunnen maken dat je verkoopt.',
+          q: 'Een fabriek rekent uit wat één afgekeurd spuitgietproduct kost. De pers liep gewoon door en het product gaat weg als schroot. Welke kosten tel je op bij het verloren materiaal?',
+          options: ['De tijd om de pers opnieuw in te stellen', 'De tijd om de oorzaak bij de pers te zoeken', 'De tijd om het materiaal te malen en te drogen', 'De tijd dat de pers bezig was met het product'],
+          answer: 'De tijd dat de pers bezig was met het product',
+          why: 'De pers was met het foute product net zo lang bezig als met een goed product, en voor het nieuwe product moet dat nog een keer. Instellen, zoeken of malen tel je mee als de pers ervoor stopte of als je het materiaal opnieuw gebruikt. Dat gebeurde hier niet.',
         },
         {
-          q: 'Een spuitgieter geeft een prijs per product. Je bekijkt die met een engineer en wilt weten of hij klopt. Met welke vraag laat je zien dat je snapt waar zo’n prijs van afhangt?',
-          options: ['Hoeveel operators werken er op deze pers vandaag?', 'Kan de pers sneller sluiten met meer olie erbij?', 'Waarom is PP goedkoper dan ABS per kilo?', 'Met welke cyclustijd en welk rendement is gerekend?'],
+          q: 'Een spuitgieter geeft een stukprijs voor een klein, licht dopje. De matrijs betaal je apart. Je wilt weten of de grootste kostenpost in die prijs klopt. Wat vraag je?',
+          options: ['Over hoeveel stuks is de matrijs verdeeld?', 'Met welk gewicht en welke kiloprijs is gerekend?', 'Met welke verpakking en welk transport is gerekend?', 'Met welke cyclustijd en welk rendement is gerekend?'],
           answer: 'Met welke cyclustijd en welk rendement is gerekend?',
-          why: 'Een prijs hangt af van zijn aannames. De cyclus en het rendement bepalen de machinepost, vaak de grootste.',
+          why: 'Bij een klein product zit het meeste geld in de perstijd, en die volgt uit de cyclustijd en het rendement. Bij een zwaar product, zoals een krat, vraag je eerst naar gewicht en kiloprijs. De matrijs zit hier niet in de stukprijs, dus die vraag controleert niets.',
         },
         {
           q: 'In de prijs per stuk van een product zit nu een deel van de matrijs. De klant wil de matrijs liever apart betalen en zelf bezitten. Wat verandert er aan de stukprijs?',
@@ -2570,10 +2570,10 @@ export default {
       said: 'Wat engineers zeggen: “Volgens de DOE is het de nadruktijd, niet de druk. En de sensor aan het eind van de vulling ziet het eerder dan de klant.”',
       recall: [
         {
-          q: 'Bij een proefopzet (DOE) verander je volgens een plan meerdere instellingen tegelijk. Wat leer je daarvan dat je mist als je er één tegelijk verandert?',
-          options: ['Je ziet of instellingen elkaars effect veranderen', 'Je hebt minder runs nodig dan met één instelling', 'Je hoeft de resultaten niet per instelling te meten', 'Je hoeft de instellingen per run niet meer vast te leggen'],
-          answer: 'Je ziet of instellingen elkaars effect veranderen',
-          why: 'Veranderen volgens een plan vergelijkt alle combinaties. Een interactie zie je alleen als je instellingen samen verandert.',
+          q: 'Een engineer wil weten wat nadruk en smelttemperatuur met inzakplekken doen. Hij kan ze apart testen, één tegelijk. Hij kan ze ook volgens een plan samen veranderen, in een proefopzet (DOE). Wat laat alleen de DOE hem zien?',
+          options: ['Of het effect van nadruk afhangt van de temperatuur', 'Of een hogere nadruk minder inzakplekken geeft', 'Of een hogere temperatuur meer inzakplekken geeft', 'Of dezelfde instelling twee keer hetzelfde geeft'],
+          answer: 'Of het effect van nadruk afhangt van de temperatuur',
+          why: 'Misschien helpt meer nadruk bij koele kunststof veel en bij hete nauwelijks. Zo’n interactie zie je pas als je beide samen verandert. Het effect van één instelling, of het verschil tussen twee gelijke runs, vind je ook als je er één tegelijk test.',
         },
         {
           lintOk: 'A mould that rarely runs is the one easy option beside large numbers and press breakdowns.', q: 'Een systeem dat elk product tijdens het spuiten controleert, is duur. Bij welke matrijs verdient het zich het snelst terug?',
@@ -2582,11 +2582,11 @@ export default {
           why: 'Komt er één slecht deel bij een patiënt terecht, dan zijn de gevolgen groot en kost terughalen veel geld. Een slecht bekertje kost een paar cent. Storingen aan de pers los je niet op door de producten te controleren.',
         },
         {
-          q: 'Soms is een product slecht, terwijl alle metingen van de pers zelf normaal zijn. Een druksensor in de holte van de matrijs merkt het wel. Hoe komt dat?',
+          q: 'De meters van een pers zijn pas geijkt en geven normale waarden. Toch zijn sommige producten niet helemaal vol. Een druksensor in de holte van de matrijs merkt dat wel. Hoe komt dat?',
           hint: 'Waar meten de signalen van de machine, en waar ontstaat het product?',
-          options: ['Hij meet nauwkeuriger dan de sensoren van de pers', 'Hij meet op de plek waar het product ontstaat', 'Hij meet ook hoe hard de pers de matrijs dichthoudt', 'Hij meet hoeveel kunststof de schroef terug laat lekken'],
-          answer: 'Hij meet op de plek waar het product ontstaat',
-          why: 'De pers meet bij zichzelf, vóór de matrijs. Lekt er onderweg iets of is de spuitmond te koud, dan komt er minder in de holte aan, terwijl de pers niets vreemds ziet. De sensor in de holte ziet die lagere druk meteen.',
+          options: ['Hij reageert sneller dan de sensoren van de pers', 'Hij meet de druk op de plek waar het product ontstaat', 'Hij meet nog door terwijl het product al afkoelt', 'Hij vergelijkt het shot met de vorige honderd shots'],
+          answer: 'Hij meet de druk op de plek waar het product ontstaat',
+          why: 'De pers meet bij zichzelf, vóór de matrijs. Lekt er onderweg iets of is de spuitmond te koud, dan komt er minder druk in de holte aan zonder dat de pers iets vreemds ziet. Meten tijdens het afkoelen helpt bij krimp, maar hier ging het al mis bij het vullen.',
         },
         {
           q: 'Procesbewaking sorteert elk shot uit dat buiten ingestelde grenzen valt. De operators hebben haar uitgezet, omdat ze vaak loos alarm gaf. Wat is een betere oplossing?',
@@ -2595,10 +2595,10 @@ export default {
           why: 'Op een run die goed was, zie je hoe veel het proces normaal schommelt. Grenzen net daarbuiten laten goede shots met rust en vangen de slechte. Verruim je tot het stil is, dan glippen er ook slechte shots door.',
         },
         {
-          q: 'Een spuitgietfout is na een aanpassing verdwenen. Waardoor kun je erop vertrouwen dat hij wegblijft?',
-          options: ['Een grotere pers', 'Een instelling die toevallig werkte', 'Een extra controle door de operator aan de pers', 'Een oorzaak die je met cijfers hebt bewezen'],
-          answer: 'Een oorzaak die je met cijfers hebt bewezen',
-          why: 'Een fout kan ook toevallig wegblijven, bijvoorbeeld door een drogere partij korrels. Weet je met cijfers waardoor hij ontstond, dan weet je wat je in de gaten moet houden. Een extra controle vangt de fout alleen op, maar voorkomt hem niet.',
+          q: 'Een spuitgietfout komt al jaren om de paar maanden terug. Na een nieuwe instelling is hij nu verdwenen. Wat geeft je het meeste vertrouwen dat hij wegblijft?',
+          options: ['Een maand productie waarin de fout niet voorkwam', 'Een goedgekeurde proefserie met de nieuwe instelling', 'Een extra controle op deze fout, direct bij de pers', 'Een oorzaak die met metingen is aangetoond'],
+          answer: 'Een oorzaak die met metingen is aangetoond',
+          why: 'Deze fout bleef vaker maanden weg, dus een goede maand of proefserie kan toeval zijn. Ken je de oorzaak uit metingen, dan weet je wat je moet bewaken. Een extra controle is nuttig zolang je de oorzaak zoekt, maar vangt de fout alleen op.',
         },
         {
           q: 'In een proefopzet (DOE) test je op een pers een korte en een lange nadruktijd: hoelang de pers blijft nadrukken. Je meet hoeveel het product krimpt. In de uitslag staat het “hoofdeffect” van de nadruktijd. Wat zegt dat getal?',
@@ -3171,11 +3171,11 @@ export default {
       title: 'Een proces valideren en bewaken',
       pre: [
         {
-          q: 'Een fabriek spuit onderdelen voor medische hulpmiddelen. De klant vraagt naar de IQ, OQ en PQ. Waar vraagt hij naar?',
+          q: 'Een fabriek spuit onderdelen voor medische hulpmiddelen. Achteraf is niet alles aan zo’n onderdeel te controleren. Daarom vraagt de klant naar de IQ, OQ en PQ. Waar vraagt hij naar?',
           hint: 'Elke Q staat voor qualification. Waar zouden de I, de O en de P voor kunnen staan?',
-          options: ['Drie keuringen van de kunststof die binnenkomt bij de pers', 'Drie klassen waarin medische matrijzen worden ingedeeld', 'Drie stappen die bewijzen dat het proces goed blijft werken', 'Drie controles van de producten, verdeeld over de diensten'],
-          answer: 'Drie stappen die bewijzen dat het proces goed blijft werken',
-          why: 'IQ bewijst dat de pers goed is geïnstalleerd, OQ dat de producten ook op de uiterste instellingen goed zijn, en PQ dat het in echte productie goed blijft gaan. Zo weet je het vooraf, en niet pas bij het keuren.',
+          options: ['Drie keuringen die laten zien dat de kunststof goed is', 'Drie klassen die laten zien hoelang de matrijs meegaat', 'Drie stappen die laten zien dat het proces goed blijft', 'Drie metingen die laten zien dat het onderdeel goed is'],
+          answer: 'Drie stappen die laten zien dat het proces goed blijft',
+          why: 'IQ bewijst dat de pers goed is geïnstalleerd, OQ dat de producten ook op de uiterste instellingen goed zijn, en PQ dat het in echte productie goed blijft gaan. Zo weet je het vooraf. Metingen aan het onderdeel volstaan als je achteraf alles kunt controleren.',
         },
       ],
       parts: [
@@ -3256,10 +3256,10 @@ export default {
       said: 'Wat engineers zeggen: “We hebben hem op pers zeven gevalideerd. Als hij verhuist, moet er minstens een OQ op de nieuwe pers, en de holtedrukcurves moeten gelijk zijn.”',
       recall: [
         {
-          q: 'Elk uur weeg je een product en zet je het gewicht in een grafiek, met grenzen op het gemiddelde plus en min drie standaardafwijkingen. Waar zijn die grenzen goed voor?',
-          options: ['Ze vervangen de installatiekwalificatie', 'Ze bepalen de sluitkracht van de pers', 'Ze zijn gelijk aan de tolerantie', 'Je ziet vroeg dat het proces verandert'],
-          answer: 'Je ziet vroeg dat het proces verandert',
-          why: 'Het gewicht schommelt normaal binnen die grenzen. Valt een gewicht erbuiten, dan is er iets veranderd, ook al is het product nog goed.',
+          q: 'Elk uur weeg je een product en zet je het gewicht in een grafiek. De grenzen staan op het gemiddelde plus en min drie standaardafwijkingen, berekend uit je eigen gewichten. Wat vertelt een punt buiten die grenzen?',
+          options: ['Dat het product niet meer aan de tekening voldoet', 'Dat de pers niet goed genoeg is voor dit product', 'Dat de klant deze producten waarschijnlijk afkeurt', 'Dat er waarschijnlijk iets in het proces is veranderd'],
+          answer: 'Dat er waarschijnlijk iets in het proces is veranderd',
+          why: 'Zolang er niets verandert, valt het gewicht bijna steeds binnen deze grenzen. Een punt erbuiten is dus een vroeg signaal, ook al is het product nog goed. Of het product goed is, lees je af aan de tolerantie op de tekening; die staat los van deze grenzen.',
         },
         {
           q: 'De Cpk zegt hoeveel ruimte een proces heeft tot de afkeurgrens. Een spuitgietproces heeft 1,0, terwijl 1,33 of meer het gangbare doel is. Wat betekent dat?',
@@ -3935,18 +3935,18 @@ export default {
           why: 'Het AIAG PPAP-handboek stelt 300 opeenvolgende producten als standaard.',
         },
         {
-          q: 'Een klant wil een nieuw kunststof product laten spuiten. Voordat er staal voor de matrijs wordt gekocht, bekijkt de spuitgieter samen met de klant de tekening van het product. Wat willen ze daarmee bereiken?',
+          q: 'Een klant wil een nieuw kunststof product laten spuiten. Prijs en aantallen zijn afgesproken. Voordat er staal wordt bewerkt, lopen matrijzenmaker, spuitgieter en klant samen de tekening van het product door. Wat willen ze vooral weten?',
           hint: 'Lees de letters: design for manufacturing. Waarom doe je dat vóór het staal en niet erna?',
-          options: ['Dat de klant tekent en later niets meer wijzigt', 'Dat ze nu al zien wat lastig te maken is', 'Dat de prijs per product meteen vaststaat', 'Dat de matrijs straks goed bij de tekening past'],
-          answer: 'Dat ze nu al zien wat lastig te maken is',
-          why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. Een matrijs die netjes bij een lastige tekening past, lost dat niet op. Dit gesprek heet een DFM-review: design for manufacturing, ontwerpen om goed te kunnen maken.',
+          options: ['Hoeveel producten de matrijs in zijn leven moet maken', 'Wat aan het product lastig te spuiten zal zijn', 'Wie de correcties na de eerste proef gaat betalen', 'Welke documenten de klant bij de vrijgave wil zien'],
+          answer: 'Wat aan het product lastig te spuiten zal zijn',
+          why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. De andere punten moet je ook afspreken, maar daar heb je de producttekening niet voor nodig. Dit heet een DFM-review: design for manufacturing.',
         },
         {
           q: 'Een matrijzenmaker laat op de computer kunststof in een ontworpen matrijs stromen, voordat er staal wordt bewerkt. Wat komt hij zo te weten?',
           hint: 'Denk aan wat er mis kan gaan terwijl kunststof de holte vult en daarna afkoelt.',
-          options: ['Wat de matrijs gaat kosten en wanneer hij klaar is', 'Hoe de holte volloopt en waar het product krom kan trekken', 'Of de klant de eerste producten later gaat goedkeuren', 'Hoeveel tijd de operator bij de pers nodig zal hebben'],
-          answer: 'Hoe de holte volloopt en waar het product krom kan trekken',
-          why: 'Deze vulsimulatie rekent uit hoe de kunststof stroomt en afkoelt. Je ziet dus vooraf zwakke naden, plekken die niet vol raken en kromtrekken. In het ontwerp verander je dat met een paar klikken, in staal kost het weken.',
+          options: ['Hoe lang de matrijs meegaat voordat het staal slijt', 'Waar het product naden krijgt en krom kan trekken', 'Hoe zwaar je het product later mag belasten', 'Hoeveel het gewicht per product gaat schommelen'],
+          answer: 'Waar het product naden krijgt en krom kan trekken',
+          why: 'De vulsimulatie rekent uit hoe de kunststof stroomt en afkoelt. Je ziet dus vooraf waar twee stromen een naad vormen en waar het product kromtrekt. Hoeveel belasting het aankan, vraagt een sterkteberekening, en hoeveel het gewicht schommelt, meet je pas op de pers.',
         },
         {
           lintOk: 'Maintenance after a year is where the costs are felt, so it is easily taken for where the mistakes are made.', q: 'Een fabriek laat een nieuwe stalen vorm maken voor een kunststof product. De projectleider wil weten in welke fase de fouten worden gemaakt die later duur uitpakken. Welke fase is dat meestal?',
@@ -3955,10 +3955,10 @@ export default {
           why: 'Op papier verander je een ontwerp in een uur. Zit de fout eenmaal in het staal, dan kost dezelfde wijziging weken en veel geld. De fouten die later duur worden, maak je dus in die eerste weken.',
         },
         {
-          lintOk: 'The steel is a sensible question about a mould, only it does not show the cost of corrections far away.', q: 'Een matrijs van een maker ver weg is veel goedkoper. Welke vraag laat het best zien wat hij je echt gaat kosten?',
-          options: ['Wat kost het transport naar ons?', 'Welke staalsoort gebruikt die matrijsmaker?', 'Hoeveel operators staan er bij de pers?', 'Wie betaalt de aanpassingen na de eerste proef?'],
-          answer: 'Wie betaalt de aanpassingen na de eerste proef?',
-          why: 'Een lage prijs kan meer correctierondes en reparaties op afstand betekenen. Die kosten tellen mee in wat de matrijs echt kost. Transport is een post die je vooraf kent.',
+          lintOk: 'The steel is a sensible question about a mould, only it does not show the cost of corrections far away.', q: 'Een matrijs van een maker ver weg is veel goedkoper dan die van een maker dichtbij. Volgens beide offertes gaat hij even lang mee, en de verzending is inbegrepen. Welke vraag laat het best zien wat hij echt gaat kosten?',
+          options: ['Wat kost het staal dat hij gebruikt?', 'Wat kost een tweede matrijs bij hem?', 'Wat kost een extra set reservedelen?', 'Wat kost een correctie na de proef?'],
+          answer: 'Wat kost een correctie na de proef?',
+          why: 'Na de eerste proef volgen bijna altijd correcties. Bij een maker ver weg betekent elke ronde extra tijd en kosten, dus daar kan het prijsvoordeel verdwijnen. Vraag ook wie dat betaalt. Reservedelen kosten bij beide makers iets, en de staalprijs zit al in de offerte.',
         },
         {
           q: 'Een matrijs hoeft in zijn hele leven maar 200.000 producten te maken. Offerte A: klasse 103 (voor minder dan 500.000 cycli), € 45.000. Offerte B: klasse 101 (een miljoen cycli of meer), € 75.000. Welke kies je?',

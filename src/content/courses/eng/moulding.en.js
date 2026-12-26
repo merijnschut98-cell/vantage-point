@@ -584,16 +584,16 @@ export default {
       said: 'What engineers say: “The electric pays back on energy in under four years, and the shot weight is rock steady.”',
       recall: [
         {
-          q: 'A moulder wants to compare two presses fairly on energy. Which measure is most useful?',
-          options: ['The connected power of the press on the rating plate', 'The supplier’s brochure figure for the saving', 'The measured kWh per kg of plastic on our own parts', 'The clamp force in tonnes per kW'],
-          answer: 'The measured kWh per kg of plastic on our own parts',
-          why: 'Energy per kilo of plastic, measured on your parts and cycles, is the fair comparison. A rating plate and a brochure say nothing about what the press really uses.',
+          q: 'A moulder wants to compare two presses fairly on energy. One makes small caps, the other heavy tubs, so part weights and cycle times differ a lot. Which measure does he use?',
+          options: ['The measured kWh per hour that the press runs', 'The measured kWh per part that the press makes', 'The measured kWh per kilo of plastic it processes', 'The measured kW at the heaviest moment of a cycle'],
+          answer: 'The measured kWh per kilo of plastic it processes',
+          why: 'A press that uses more power per hour or per part may simply process more plastic. Divide by the kilos and that difference disappears. Per part is fine if both presses make the same part. Measure it yourself: the brochure does not know your parts.',
         },
         {
-          q: 'A moulder wants to convince the management that an all-electric press is worth its higher price. Which question gets you the strongest argument?',
-          options: ['How fast can the press run a dry cycle?', 'What energy saving does the brochure promise?', 'What would better repeatability save us in scrap?', 'How many presses in our region are already electric?'],
-          answer: 'What would better repeatability save us in scrap?',
-          why: 'A case stands or falls with your own numbers. Better repeatability means less scrap, and that saving is yours to measure.',
+          q: 'A moulder wants to propose a more expensive all-electric press to the management. The press will run few hours. Now much is thrown away because every shot weighs slightly differently. Which question gives the strongest argument?',
+          options: ['What do we save on power per year?', 'What do we save on repairs per year?', 'What do we save on scrap per year?', 'What do we save on set-ups per year?'],
+          answer: 'What do we save on scrap per year?',
+          why: 'An electric press repeats its movements more precisely, so the weight varies less and less is rejected. That is the big loss here, and you can measure it yourself. Electricity is the strongest argument for a press that runs many hours.',
         },
         {
           lintOk: 'A crate with a lid is the near miss of two-component moulding: two parts, but one material and no joint in the mould.', q: 'A factory wants to combine two materials in one mould. Which part is a typical job for two-component moulding?',
@@ -1222,10 +1222,10 @@ export default {
           why: 'The rate covers everything that goes on as long as the press runs, whichever product is on it. Plastic, mould and packaging belong to this one product. So they are separate in the quote.',
         },
         {
-          q: 'A moulder has spread the price of a mould over the price of each part. The customer takes far fewer parts than expected. What happens to the moulder?',
-          options: ['The mould cost per part falls because the mould wears less', 'The moulder never earns back part of the mould', 'The customer automatically pays the difference', 'The machine cost per part falls with the volume'],
-          answer: 'The moulder never earns back part of the mould',
-          why: 'The mould is spread over an agreed number of parts. If there are fewer, part of the mould stays unpaid.',
+          q: 'A moulder paid for a mould himself and charges a fixed share of that cost per part. The share is based on an agreed number. The customer takes far fewer and does not have to pay extra. What happens to the mould cost?',
+          options: ['He earns it back, at less profit per part', 'He can no longer earn all of it back', 'It falls too, as the mould wears less', 'It moves to the hourly rate of the press'],
+          answer: 'He can no longer earn all of it back',
+          why: 'Each part sold pays a small piece of the mould. If there are fewer, a piece stays unpaid, and less wear does not bring that money back. If the customer pays for the mould separately beforehand, the moulder does not run this risk.',
         },
         {
           q: 'A plant makes large, heavy plastic crates. Which item is usually the largest part of the cost per crate?',
@@ -1234,16 +1234,16 @@ export default {
           why: 'A heavy crate holds a lot of plastic, and you pay for that by the kilo. With a small part it is the other way round: there the time on the press costs most. So if you want a cheaper crate, look at the weight first.',
         },
         {
-          q: 'A plant works out the cost of scrap for a production line. Why does scrap cost more than just the lost material?',
-          options: ['It makes the cycle of the next shots longer', 'Scrap must be paid back to the customer', 'Regrind is more expensive than new material', 'It also costs the press time to make it'],
-          answer: 'It also costs the press time to make it',
-          why: 'The press spent as long on the faulty part as on a good one. That time is gone, and you still have to make a new one as well. When you are busy that counts double: in that time you could have made something to sell.',
+          q: 'A plant works out what one rejected moulded part costs. The press simply kept running and the part goes out as waste. Which cost do you add to the lost material?',
+          options: ['The time to set up the press again', 'The time to look for the cause at the press', 'The time to grind and dry the material', 'The time the press spent on the part'],
+          answer: 'The time the press spent on the part',
+          why: 'The press spent as long on the faulty part as on a good one, and it has to do so again for the new part. You count set-up, searching or grinding if the press stopped for it or if you reuse the material. That did not happen here.',
         },
         {
-          q: 'A moulder quotes a price per part. You go through it with an engineer and want to know whether it holds. Which question shows you understand what such a price depends on?',
-          options: ['How many operators work on this press today?', 'Can the press close faster with extra oil?', 'Why is PP cheaper than ABS per kilo?', 'Which cycle time and yield is it based on?'],
-          answer: 'Which cycle time and yield is it based on?',
-          why: 'A price depends on its assumptions. The cycle and the yield decide the machine item, often the biggest.',
+          q: 'A moulder quotes a price per part for a small, light cap. You pay for the mould separately. You want to know whether the biggest cost item in that price is right. What do you ask?',
+          options: ['Over how many parts is the mould spread?', 'Which weight and price per kilo is it based on?', 'Which packaging and transport is it based on?', 'Which cycle time and efficiency is it based on?'],
+          answer: 'Which cycle time and efficiency is it based on?',
+          why: 'For a small part most of the money is in the press time, and that follows from the cycle time and the efficiency. For a heavy part, such as a crate, you first ask about weight and price per kilo. The mould is not in this price, so that question checks nothing.',
         },
         {
           q: 'The price per part of a product now includes a share of the mould. The customer would rather pay for the mould separately and own it. What changes in the piece price?',
@@ -2569,10 +2569,10 @@ export default {
       said: 'What engineers say: “The DOE says it’s hold time, not pressure. And the sensor at end of fill will tell us before the customer does.”',
       recall: [
         {
-          q: 'In a designed experiment (DOE) you change several settings at once, to a plan. What do you learn from it that you miss by changing one at a time?',
-          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results per setting', 'You no longer have to record the settings of each run'],
-          answer: 'You see whether settings change each other’s effect',
-          why: 'Changing to a plan compares all combinations. You only see an interaction if you change settings together.',
+          q: 'An engineer wants to know what holding pressure and melt temperature do to sink marks. He can test them separately, one at a time. He can also change them together, to a plan, in a designed experiment (DOE). What does only the DOE show him?',
+          options: ['Whether the effect of pressure depends on temperature', 'Whether a higher pressure gives fewer sink marks', 'Whether a higher temperature gives more sink marks', 'Whether the same setting gives the same result twice'],
+          answer: 'Whether the effect of pressure depends on temperature',
+          why: 'Perhaps more pressure helps a lot with cool plastic and hardly at all with hot. You only see such an interaction if you change both together. The effect of one setting, or the difference between two equal runs, you also find when testing one at a time.',
         },
         {
           q: 'A system that checks each part during moulding is expensive. On which mould does it pay for itself fastest?',
@@ -2581,11 +2581,11 @@ export default {
           why: 'If one bad part reaches a patient, the consequences are serious and a recall costs a lot of money. A bad cup costs a few cents. You do not solve faults of the press by checking the parts.',
         },
         {
-          q: 'Sometimes a part is bad while all the press’s own measurements are normal. A pressure sensor in the cavity of the mould does notice it. How come?',
+          q: 'The meters of a press have just been calibrated and show normal values. Still, some parts are not completely full. A pressure sensor in the mould cavity does notice it. How come?',
           hint: 'Where do the machine signals measure, and where is the part made?',
-          options: ['It measures more accurately than the press’s own sensors', 'It measures at the spot where the part is made', 'It also measures how hard the press holds the mould shut', 'It measures how much plastic the screw lets leak back'],
-          answer: 'It measures at the spot where the part is made',
-          why: 'The press measures at its own side, before the mould. If something leaks on the way or the nozzle is too cold, less arrives in the cavity while the press sees nothing odd. The sensor in the cavity sees that lower pressure at once.',
+          options: ['It reacts faster than the sensors of the press', 'It measures the pressure where the part is made', 'It keeps measuring while the part is cooling', 'It compares the shot with the previous hundred'],
+          answer: 'It measures the pressure where the part is made',
+          why: 'The press measures at its own side, before the mould. If something leaks on the way or the nozzle is too cold, less pressure arrives in the cavity while the press sees nothing odd. Measuring during cooling helps with shrinkage, but here it went wrong during filling.',
         },
         {
           q: 'Process monitoring rejects each shot that falls outside set limits. The operators switched it off because it often raised false alarms. What is a better fix?',
@@ -2594,10 +2594,10 @@ export default {
           why: 'A run that was good shows how much the process normally varies. Limits just outside that leave good shots alone and catch the bad ones. If you widen them until it is quiet, bad shots slip through as well.',
         },
         {
-          q: 'A moulding defect has gone after a change. What lets you trust that it will stay away?',
-          options: ['A bigger press', 'A setting that happened to work', 'An extra check by the operator at the press', 'A cause that you have proven with figures'],
-          answer: 'A cause that you have proven with figures',
-          why: 'A defect can also stay away by chance, for example because of a drier batch of granules. If figures show you what caused it, you know what to keep an eye on. An extra check only catches the defect; it does not prevent it.',
+          q: 'A moulding defect has come back every few months for years. After a new setting it has now gone. What gives you the most confidence that it will stay away?',
+          options: ['A month of production without the defect', 'An approved trial run with the new setting', 'An extra check for this defect at the press', 'A cause that measurements have confirmed'],
+          answer: 'A cause that measurements have confirmed',
+          why: 'This defect has stayed away for months before, so a good month or trial run may be luck. If you know the cause from measurements, you know what to monitor. An extra check is useful while you are still looking for the cause, but it only catches the defect.',
         },
         {
           q: 'In a designed experiment (DOE) you test a short and a long holding time on a press: how long it keeps pressing. You measure how much the product shrinks. The results give the “main effect” of the holding time. What does that number say?',
@@ -3170,11 +3170,11 @@ export default {
       title: 'Validating and monitoring a process',
       pre: [
         {
-          q: 'A factory moulds parts for medical devices. The customer asks about the IQ, OQ and PQ. What is the customer asking about?',
+          q: 'A factory moulds parts for medical devices. Not everything about such a part can be checked afterwards. That is why the customer asks about the IQ, OQ and PQ. What is the customer asking about?',
           hint: 'Each Q stands for qualification. What could the I, the O and the P stand for?',
-          options: ['Three inspections of the plastic that arrives at the press', 'Three classes that medical moulds are divided into', 'Three steps that prove the process will keep working', 'Three checks of the parts, spread over the shifts'],
-          answer: 'Three steps that prove the process will keep working',
-          why: 'IQ proves that the press is installed properly, OQ that the parts are still good at the most extreme settings, and PQ that it stays that way in real production. So you know beforehand, not only when you inspect.',
+          options: ['Three inspections that show the plastic is good', 'Three classes that show how long the mould lasts', 'Three steps that show the process stays good', 'Three measurements that show the part is good'],
+          answer: 'Three steps that show the process stays good',
+          why: 'IQ proves that the press is installed properly, OQ that the parts are still good at the most extreme settings, and PQ that it stays that way in real production. So you know beforehand. Measuring the part is enough if you can check everything afterwards.',
         },
       ],
       parts: [
@@ -3255,10 +3255,10 @@ export default {
       said: 'What engineers say: “We validated it on press seven. If it moves, we need at least an OQ on the new press, and the cavity pressure curves have to match.”',
       recall: [
         {
-          q: 'Each hour you weigh a part and plot the weight on a chart, with limits at the average plus and minus three standard deviations. What are those limits good for?',
-          options: ['They replace the installation qualification', 'They decide the clamp force of the press', 'They equal the tolerance limits on the drawing', 'You see early that the process is changing'],
-          answer: 'You see early that the process is changing',
-          why: 'The weight normally varies inside those limits. If a weight falls outside, something has changed, even if the part is still good.',
+          q: 'Each hour you weigh a part and plot the weight on a chart. The limits lie at the average plus and minus three standard deviations, calculated from your own weights. What does a point outside those limits tell you?',
+          options: ['That the part no longer matches the drawing', 'That the press is not good enough for this part', 'That the customer will probably reject these parts', 'That something in the process has probably changed'],
+          answer: 'That something in the process has probably changed',
+          why: 'As long as nothing changes, the weight almost always falls inside these limits. So a point outside is an early signal, even if the part is still good. Whether the part is good you read from the tolerance on the drawing, which is separate from these limits.',
         },
         {
           q: 'The Cpk says how much room a process has to the reject limit. A moulding process has 1.0, while 1.33 or more is the usual target. What does that mean?',
@@ -3934,18 +3934,18 @@ export default {
           why: 'The AIAG PPAP manual sets 300 consecutive parts as the default.',
         },
         {
-          q: 'A customer wants a new plastic product moulded. Before any steel is bought for the mould, the moulder and the customer look at the drawing of the product together. What do they want to achieve?',
+          q: 'A customer wants a new plastic product moulded. Price and numbers are agreed. Before any steel is cut, the mould maker, moulder and customer go through the drawing of the product together. What do they mainly want to know?',
           hint: 'Read the letters: design for manufacturing. Why do it before the steel and not after?',
-          options: ['That the customer signs and changes nothing later', 'That they see now what is difficult to make', 'That the price per product is fixed at once', 'That the mould will match the drawing'],
-          answer: 'That they see now what is difficult to make',
-          why: 'A wall that is too thick or an edge without a taper takes minutes to change on the drawing. If the mistake is in the steel, it costs weeks. A mould that neatly fits a difficult drawing does not solve that. This talk is called a DFM review: design for manufacturing.',
+          options: ['How many parts the mould has to make in its life', 'What about the product will be difficult to mould', 'Who will pay for corrections after the first trial', 'Which documents the customer wants at approval'],
+          answer: 'What about the product will be difficult to mould',
+          why: 'A wall that is too thick or an edge without a taper takes minutes to change on the drawing. If the mistake is in the steel, it costs weeks. The other points have to be agreed too, but you do not need the product drawing for that. This is called a DFM review: design for manufacturing.',
         },
         {
           q: 'A mould maker lets plastic flow into a designed mould on the computer, before any steel is cut. What does he find out this way?',
           hint: 'Think what can go wrong while plastic fills the cavity and then cools.',
-          options: ['What the mould will cost and when it will be ready', 'How the cavity fills and where the part may warp', 'Whether the customer will approve the first parts later', 'How much time the operator will need at the press'],
-          answer: 'How the cavity fills and where the part may warp',
-          why: 'This fill simulation works out how the plastic flows and cools. So you see weak seams, spots that do not fill and warping beforehand. In the design you change that with a few clicks; in steel it takes weeks.',
+          options: ['How long the mould lasts before the steel wears', 'Where the part gets seams and where it may warp', 'How heavily you may load the part later on', 'How much the weight will vary from part to part'],
+          answer: 'Where the part gets seams and where it may warp',
+          why: 'The fill simulation works out how the plastic flows and cools. So you see beforehand where two flows form a seam and where the part warps. How much load it can take needs a strength calculation, and how much the weight varies you only measure on the press.',
         },
         {
           q: 'A factory is having a new steel mould made for a plastic part. The project lead wants to know in which stage the mistakes that later turn out expensive are mostly made. Which stage is that usually?',
@@ -3954,10 +3954,10 @@ export default {
           why: 'On paper you change a design in an hour. Once the mistake is in the steel, the same change costs weeks and a lot of money. So the mistakes that get expensive later are made in those first weeks.',
         },
         {
-          q: 'A mould from a maker far away is much cheaper. Which question best shows what it will really cost you?',
-          options: ['What does shipping to us cost?', 'Which steel grade does the mould maker use?', 'How many operators stand at the press?', 'Who pays for the changes after the first trial?'],
-          answer: 'Who pays for the changes after the first trial?',
-          why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs. Shipping is a cost you know beforehand.',
+          q: 'A mould from a maker far away is much cheaper than one from a maker nearby. Both quotes promise the same lifetime, and shipping is included. Which question best shows what it will really cost?',
+          options: ['What does the steel he uses cost?', 'What does a second mould from him cost?', 'What does an extra set of spares cost?', 'What does a correction after the trial cost?'],
+          answer: 'What does a correction after the trial cost?',
+          why: 'After the first trial there are almost always corrections. With a maker far away each round means extra time and cost, so the price advantage can disappear there. Also ask who pays. Spares cost something with both makers, and the steel price is already in the quote.',
         },
         {
           q: 'A mould only has to make 200,000 parts in its whole life. Quote A: class 103 (for under 500,000 cycles), €45,000. Quote B: class 101 (a million cycles or more), €75,000. Which do you pick?',

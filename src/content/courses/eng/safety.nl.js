@@ -501,10 +501,10 @@ export default {
       title: 'Lean-veranderingen en veiligheid: wijzigingsbeheer',
       pre: [
         {
-          lintOk: 'An external ISO audit is a real check that might spot the blocked exit, only long after the move.', q: 'Een leanteam verplaatst een kanbanrek om een looproute te verkorten. Het rek blokkeert nu deels een nooduitgang. Welke routine had dit vóór de verplaatsing moeten vangen?',
-          options: ['De vluchtwegcontrole die facilitair twee keer per jaar doet', 'De volgende externe ISO-audit', 'Een wijzigingstoets vooraf (MOC)', 'De dagelijkse 5S-ronde van de teamleider'],
-          answer: 'Een wijzigingstoets vooraf (MOC)',
-          why: 'Een toets vooraf stelt bij iedere wijziging een paar vaste vragen, ook: verandert er iets aan de vluchtwegen? Dan was de nooduitgang opgevallen. Een 5S-ronde, audit of controle twee keer per jaar komt achteraf. Tot die tijd zit de uitgang half dicht.',
+          lintOk: 'An external ISO audit is a real check that might spot the blocked exit, only long after the move.', q: 'Een leanteam verplaatst een kanbanrek om een looproute te verkorten. Pas daarna ziet iemand dat het rek een nooduitgang half blokkeert. Welke routine had dit al bij het plan moeten vinden?',
+          options: ['De vluchtwegcontrole, die facilitair twee keer per jaar doet', 'De opstartcontrole, een ronde langs de plek vlak voor gebruik', 'De wijzigingstoets, een korte vaste vragenlijst over risico’s', 'De 5S-ronde, die de teamleider iedere ochtend loopt'],
+          answer: 'De wijzigingstoets, een korte vaste vragenlijst over risico’s',
+          why: 'De wijzigingstoets (MOC) stelt bij het plan al vaste vragen, ook of er iets aan de vluchtwegen verandert. De opstartcontrole kijkt pas als alles er staat, of de afgesproken acties klaar zijn. De andere rondes komen later, en tot die tijd kunnen mensen bij brand niet goed weg.',
         },
       ],
       parts: [
@@ -570,10 +570,10 @@ export default {
       said: 'Wat engineers zeggen: “Voordat we iets verplaatsen: is dit door wijzigingsbeheer gegaan, en wanneer is de opstartcontrole?”',
       recall: [
         {
-          lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'Een fabriek gaat op een andere manier werken. Volgens artikel 5 van de Arbowet moet de werkgever dan een document bijwerken. Welk document is dat?',
-          options: ['De werkinstructies van de operators', 'Het certificaat voor veilig werken', 'De meldingen aan de Arbeidsinspectie', 'De risicobeoordeling van het bedrijf'],
-          answer: 'De risicobeoordeling van het bedrijf',
-          why: 'Ander werk geeft andere risico’s, en dan klopt de oude beoordeling (de RI&E) niet meer. Een werkinstructie aanpassen is vaak ook slim, maar daar gaat dit artikel niet over. Begin ermee vóór de verandering, want dan kun je een nieuw gevaar nog voorkomen.',
+          lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'Een fabriek gaat op een andere manier werken, met andere risico’s. In artikel 5 van de Arbowet staat welk document de werkgever dan moet bijwerken. Welk document is dat?',
+          options: ['De werkinstructies van de operators', 'Het opleidingsplan van de fabriek', 'Het noodplan van de fabriek', 'De risicobeoordeling van de fabriek'],
+          answer: 'De risicobeoordeling van de fabriek',
+          why: 'Ander werk geeft andere risico’s, en dan klopt de oude beoordeling (de RI&E) niet meer. Uit de nieuwe beoordeling volgt vaak dat ook instructies, opleiding of het noodplan anders moeten, maar daar gaat dit artikel niet over. Begin vóór de verandering: dan kun je een nieuw gevaar nog voorkomen.',
         },
         {
           q: 'Een kapotte leiding krijgt een omleiding, “voor een paar weken”. Waarom is zo’n tijdelijke wijziging vaak gevaarlijker dan een blijvende?',
@@ -583,11 +583,11 @@ export default {
           why: 'In Flixborough (1974) bezweek zo’n tijdelijke leiding, en kwamen 28 mensen om. “Het is maar voor even” voelt klein, dus de controle schiet erbij in. Spreek daarom vooraf een toets, een einddatum en een eigenaar af.',
         },
         {
-          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek en een extra noodstop. Nu volgt de opstartcontrole. Wat doe je daarbij?',
-          hint: 'Kijk naar de naam: vlak voor de start. Wat kun je juist dan nog zelf zien, op de plek?',
-          options: ['Je vraagt het projectteam of de punten zijn afgevinkt', 'Je vraagt de leverancier om een verklaring dat de lijn veilig is', 'Je laat de lijn een uur proefdraaien en kijkt of het misgaat', 'Je loopt langs de lijn en kijkt zelf of alles er is en werkt'],
-          answer: 'Je loopt langs de lijn en kijkt zelf of alles er is en werkt',
-          why: 'Op papier is een punt snel afgevinkt. Bij de lijn zie je of het hek er staat en of de noodstop werkt. Ontbreekt er iets, dan start de lijn niet. Eerst proefdraaien is gevaarlijk: je merkt dan pas dat er een hek mist als er iemand bij kan. Een verklaring van de leverancier gaat niet over jullie eigen punten.',
+          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Vooraf waren een nieuw hek en een extra noodstop afgesproken. Op de actielijst staan die als klaar. Nu volgt de opstartcontrole (pre-startup review). Wat doe je?',
+          hint: 'Kijk naar de naam: vlak voor de start. Wat is er op dat moment al gedaan, en wat weet je nog niet zeker?',
+          options: ['Je loopt de actielijst nog eens door met het projectteam', 'Je vraagt bij de leverancier de papieren van de noodstop op', 'Je bespreekt met de ploeg welke risico’s de verbouwing geeft', 'Je kijkt bij de lijn of het hek er staat en de noodstop werkt'],
+          answer: 'Je kijkt bij de lijn of het hek er staat en de noodstop werkt',
+          why: 'Op papier is een punt snel afgevinkt. Bij de lijn zie je of het echt klaar is. Ontbreekt er iets, dan start de lijn niet: iemand kan anders bij bewegende delen komen. De risico’s bespreek je eerder, vóór de verbouwing. Papieren zijn nodig, maar tonen niet dat deze noodstop is aangesloten.',
         },
         {
           lintOk: 'The permit signature is a barrier that is on paper, the near miss of the question.', q: 'Een fabriek wil met minder mensen en minder papier werken. Bij welke verandering verdwijnt er veiligheid zonder dat iemand het in een document kan terugzien?',
@@ -1226,11 +1226,11 @@ export default {
       said: 'Wat engineers zeggen: “Wat is de invallende energie op dit veld, en kunnen we het van buiten schakelen?”',
       recall: [
         {
-          lintOk: 'A line marked for visitors is a real boundary on a switchgear floor, easily taken for the arc flash boundary.', q: 'Bij een vlamboog, een soort elektrische explosie, komt veel hitte vrij. Om een schakelkast ligt daarom een denkbeeldige lijn: de vlambooggrens. Wat geeft die lijn aan?',
-          hint: 'Het is een afstand, geen kleding en geen label. Wat moet er op die afstand nog net kunnen gebeuren met de huid?',
-          options: ['Tot waar je onbeschermd een ernstige brandwond kunt krijgen', 'Tot waar de beveiliging de stroom op tijd uitschakelt', 'Hoe ver je van een kabel zonder spanning moet blijven', 'Tot waar bezoekers in de schakelruimte mogen komen'],
-          answer: 'Tot waar je onbeschermd een ernstige brandwond kunt krijgen',
-          why: 'Hoe verder je van de kast staat, hoe minder hitte je bereikt. Op de grens is die gezakt tot 1,2 cal/cm²: daar kan blote huid nog net een tweedegraads brandwond krijgen. Wie dichterbij komt, heeft dus beschermende kleding nodig.',
+          lintOk: 'A line marked for visitors is a real boundary on a switchgear floor, easily taken for the arc flash boundary.', q: 'Bij een vlamboog, een soort elektrische explosie, komt veel hitte vrij. Rond een schakelkast horen verschillende denkbeeldige grenzen. Eén daarvan is de vlambooggrens. Wat geeft die aan?',
+          hint: 'Rond een kast kun je op verschillende manieren gewond raken. Welke daarvan hoort bij het woord vlamboog?',
+          options: ['Tot waar je blote huid nog een ernstige brandwond kan oplopen', 'Tot waar je zo dichtbij bent dat je onder spanning werkt', 'Tot waar je werk afscherming en toezicht nodig heeft', 'Tot waar je nog geraakt kunt worden door rondvliegend metaal'],
+          answer: 'Tot waar je blote huid nog een ernstige brandwond kan oplopen',
+          why: 'Op deze grens is de hitte gezakt tot 1,2 cal/cm²: blote huid kan daar nog net een tweedegraads brandwond krijgen. Dichterbij heb je dus beschermende kleding nodig. De andere afstanden gaan over aanraken: de zone voor werken onder spanning en de nabijheidszone daaromheen.',
         },
         {
           q: 'De hitte van een vlamboog bij een schakelkast (de invallende energie) loopt ruwweg op met hoe lang de boog brandt. Een tijdelijke instelling van de beveiliging voor onderhoud schakelt een fout in een kwart van de tijd af. Wat gebeurt er met die hitte?',
@@ -1258,11 +1258,11 @@ export default {
           why: 'Hoe langer een vlamboog brandt, hoe meer hitte. Schakelt de beveiliging later uit, dan komt er meer hitte vrij dan op het label staat, en kiest een ploeg te lichte bescherming. Een dik pak op goed geluk helpt niet: je weet niet of het genoeg is.',
         },
         {
-          q: 'Een ploeg moet werken in de buurt van een deel waar spanning op staat. Het deel zelf raakt ze niet aan. Wat moet er geregeld zijn?',
+          q: 'Een ploeg moet werken in de buurt van een deel dat onder spanning staat en nu niet uit kan. Ze komen niet zo dichtbij dat ze het deel zouden kunnen aanraken. Wat moet er minstens geregeld zijn?',
           hint: 'Je raakt niets aan, maar één misstap is genoeg. Wat moet er dan al geregeld zijn voordat je begint?',
-          options: ['Een ploeg die goed oplet en van het deel afblijft', 'Afscherming, afstand en toezicht door een vakbekwaam persoon', 'Kleding die tegen hitte beschermt voor de hele ploeg', 'Een bord en een lint die laten zien waar het deel begint'],
-          answer: 'Afscherming, afstand en toezicht door een vakbekwaam persoon',
-          why: 'Eén misstap of een lang stuk gereedschap is genoeg om het deel te raken. Opletten, kleding of een lint houdt dat niet tegen. Een scherm en genoeg afstand wel, en een vakbekwaam persoon grijpt in als het misgaat. Dit gebied heet de nabijheidszone.',
+          options: ['Vlamboogkleding, een gelaatsscherm en handschoenen', 'Afscherming, afstand en toezicht door een vakman', 'Geïsoleerd gereedschap en een ploeg voor werk onder spanning', 'Een lint, een waarschuwingsbord bij het deel en een bespreking'],
+          answer: 'Afscherming, afstand en toezicht door een vakman',
+          why: 'Uitschakelen is veiliger, maar kan hier niet. Eén misstap of een lang stuk gereedschap raakt het deel, en dat kan dodelijk zijn. Afscherming en afstand houden dat tegen, en een vakbekwaam persoon grijpt in. Kleding of een lint doet dat niet. Een speciale ploeg hoort bij werk ín de aanraakzone. Dit is de nabijheidszone.',
         },
       ],
       practice: [
@@ -1808,9 +1808,9 @@ export default {
       pre: [
         {
           q: 'Twee machines hebben elk een CE-markering: de maker verklaart dat ze aan de Europese veiligheidseisen voldoen. Een fabriek verbindt ze met een transportband en laat ze door één besturing aansturen. Wat klopt?',
-          options: ['De twee CE-markeringen gelden nu samen voor de hele lijn', 'De transportband heeft nu een eigen CE-markering nodig', 'De lijn moet misschien als geheel opnieuw worden beoordeeld', 'Een CE-markering telt niet meer zodra een machine in gebruik is'],
+          options: ['De twee CE-markeringen gelden nu samen voor de hele lijn', 'De transportband heeft een eigen CE-markering nodig, de lijn niet', 'De lijn moet misschien als geheel opnieuw worden beoordeeld', 'De twee machines moeten allebei opnieuw worden beoordeeld'],
           answer: 'De lijn moet misschien als geheel opnieuw worden beoordeeld',
-          why: 'Iedere maker keek naar zijn eigen machine. Op de plek waar ze samenkomen kan een nieuw gevaar ontstaan, bijvoorbeeld dat de ene machine start terwijl iemand in de andere werkt. Dan is de lijn een nieuw geheel (een samenstel) met een eigen beoordeling.',
+          why: 'Iedere maker keek naar zijn eigen machine. Waar ze samenkomen kan een nieuw gevaar ontstaan, bijvoorbeeld dat de ene start terwijl iemand in de andere werkt. Dan is de lijn een nieuw geheel (een samenstel) met een eigen beoordeling. Zonder koppeling hield elke machine gewoon haar eigen CE-markering.',
         },
       ],
       parts: [
@@ -1913,9 +1913,9 @@ export default {
         },
         {
           q: 'Na een ingrijpende wijziging moet de veiligheid van een machine opnieuw worden beoordeeld: een substantiële wijziging. Een aannemer past alleen de veiligheidssoftware aan, geen onderdelen. Kan dat er ook een zijn?',
-          options: ['Nee: een wijziging telt pas mee als er iets aan de machine zelf verandert', 'Nee: de Europese regels voor machines gaan niet over software', 'Ja, maar pas als de aannemer ook onderdelen van de machine vervangt', 'Ja, als er door de software een nieuw gevaar of een groter risico ontstaat'],
-          answer: 'Ja, als er door de software een nieuw gevaar of een groter risico ontstaat',
-          why: 'De software bepaalt bijvoorbeeld of de machine stopt als het hek opengaat. Eén verkeerde regel en ze draait door. De Europese machineverordening noemt daarom fysieke én digitale wijzigingen. Is de wijziging substantieel, dan staat de uitvoerder voortaan in voor de machine, net als een fabrikant.',
+          options: ['Nee, want zo’n wijziging gaat over de onderdelen van een machine', 'Nee, want de maker van de machine blijft ervoor verantwoordelijk', 'Ja, want een wijziging in veiligheidssoftware telt daar vanzelf onder', 'Ja, als er een nieuw gevaar ontstaat dat extra bescherming vraagt'],
+          answer: 'Ja, als er een nieuw gevaar ontstaat dat extra bescherming vraagt',
+          why: 'De software bepaalt bijvoorbeeld of de machine stopt als het hek opengaat. De Europese machineverordening noemt daarom ook digitale wijzigingen. Maar niet iedere aanpassing is substantieel: het gaat om een nieuw gevaar of groter risico dat nieuwe bescherming vraagt. Wie zo’n wijziging uitvoert, geldt voortaan als fabrikant.',
         },
       ],
       practice: [
@@ -2480,9 +2480,9 @@ export default {
         {
           q: 'Safety-II is een manier van kijken naar veiligheid, van Erik Hollnagel. Wat bestudeert die vooral?',
           hint: 'Safety-I kijkt naar wat misgaat. Wat zie je op een gewone werkdag nog meer gebeuren dat je zou kunnen bestuderen?',
-          options: ['De ongevallen met de ernstigste afloop', 'De verschillen tussen de procedures van twee afdelingen', 'Hoe normaal werk goed gaat bij wisselende omstandigheden', 'De karaktertrekken van werknemers die voorzichtig zijn'],
-          answer: 'Hoe normaal werk goed gaat bij wisselende omstandigheden',
-          why: 'Bijna elke dag gaat het goed, ook als er iemand ziek is of materiaal te laat komt. Mensen lossen dat onderweg op. Weet je hoe, dan kun je dat makkelijker maken. Van ongevallen leer je ook, maar die zijn zeldzaam.',
+          options: ['Hoe ernstige ongevallen stap voor stap ontstaan', 'Hoe barrières samen een ongeval tegenhouden', 'Hoe normaal werk onder wisselende omstandigheden goed gaat', 'Hoe mensen na een ongeval weer veilig aan het werk gaan'],
+          answer: 'Hoe normaal werk onder wisselende omstandigheden goed gaat',
+          why: 'Bijna elke dag gaat het goed, ook als er iemand ziek is of materiaal te laat komt. Mensen lossen dat onderweg op. Weet je hoe, dan kun je dat makkelijker maken. Ongevallen en barrières horen bij Safety-I. Dat blijft nodig, maar ongevallen zijn zeldzaam.',
         },
       ],
       parts: [
@@ -2548,11 +2548,11 @@ export default {
       said: 'Wat veiligheidsleiders zeggen: “Vertel me hoe de klus echt gaat. Ik ken liever het verschil dan dat we doen alsof het er niet is.”',
       recall: [
         {
-          q: 'Een auditor leest de procedure en ziet de operator anders werken. Wat is dan work-as-done?',
-          hint: 'Vertaal het woord done. Aan welk van de twee dingen die de auditor bekijkt denk je dan?',
-          options: ['Hoe het werk echt gaat op de vloer', 'Hoe de procedure zegt dat het werk moet gaan', 'Hoe de planner het werk in uren schatte', 'Hoe de auditor het werk vorig jaar scoorde'],
-          answer: 'Hoe het werk echt gaat op de vloer',
-          why: 'Work-as-done betekent: het werk zoals het gedaan wordt. Hoe het op papier staat, heet work-as-imagined: het werk zoals men het zich voorstelt. Zit daar verschil tussen, vraag dan eerst waarom. Vaak past de procedure niet bij wat er op de vloer nodig is.',
+          q: 'Een auditor leest de procedure, vraagt een operator hoe hij werkt en kijkt daarna een nachtdienst mee. Hij vindt drie verschillende versies van hetzelfde werk. Welke daarvan heet work-as-done?',
+          hint: 'Vertaal het woord done. Welke bron laat dat zien zonder dat iemand het hoeft uit te leggen?',
+          options: ['De versie die hij in de nachtdienst ziet gebeuren', 'De versie die in de procedure beschreven staat', 'De versie die de operator in het gesprek vertelt', 'De versie waar de drie het over eens zijn'],
+          answer: 'De versie die hij in de nachtdienst ziet gebeuren',
+          why: 'Work-as-done is het werk zoals het echt gaat, en dat zie je pas als je erbij staat. De procedure is work-as-imagined: hoe men denkt dat het gaat. Wat iemand vertelt, komt vaak dichterbij, maar mensen laten kleine omwegen makkelijk weg. Vraag bij een verschil eerst waarom.',
         },
         {
           q: 'Een bedrijf doet veel audits en maakt iedere maand een dik veiligheidsrapport. Of het werk daar veiliger van wordt, weet niemand. Op welke trede van Hudsons ladder, vijf niveaus van veiligheidscultuur, staat het bedrijf?',
@@ -2563,16 +2563,16 @@ export default {
         {
           q: 'Na een incident met schade wil een fabriek herstelgericht reageren (restorative just culture). Welke vraag hoort daarbij?',
           hint: 'Restorative komt van herstellen. Waar richt de vraag zich dan op?',
-          options: ['Welke regel is overtreden, en door wie?', 'Welke straf past bij de ernst van de schade?', 'Welke afdeling betaalt de schade?', 'Wie is geraakt, en wat hebben ze nodig?'],
+          options: ['Welke regel is overtreden, en door wie?', 'Welke barrière faalde, en hoe komt dat?', 'Welke instructie ontbrak bij het incident, en voor wie?', 'Wie is geraakt, en wat hebben ze nodig?'],
           answer: 'Wie is geraakt, en wat hebben ze nodig?',
-          why: 'Eerst kijk je naar de mensen die er last van hebben en wat er hersteld moet worden, dan pas naar wat er anders moet. Vragen naar schuld, regel en straf horen bij de gewone, straffende aanpak. Daar worden mensen stil van.',
+          why: 'Herstelgericht begint bij de mensen die er last van hebben, ook bij wie de fout maakte. De vraag naar de regel en de dader hoort bij de vergeldende aanpak. Vragen naar een barrière of instructie is nuttig in het onderzoek, maar daarmee is nog niemand geholpen.',
         },
         {
           q: 'Een manager wil een paar barrières, maatregelen die een ongeluk tegenhouden, schrappen. “Safety-II zegt dat mensen zich toch aanpassen.” Wat klopt daar niet aan?',
           hint: 'Mensen die zich aanpassen vangen veel op. Vraag je af wat er gebeurt op de dag dat dat niet lukt.',
-          options: ['Safety-II komt erbij, en de barrières blijven nodig', 'Niks: mensen die zich aanpassen maken barrières overbodig', 'Safety-II is bedoeld voor luchtvaart en ziekenhuizen', 'Barrières mogen pas na een ISO-audit weg'],
-          answer: 'Safety-II komt erbij, en de barrières blijven nodig',
-          why: 'Hollnagel ziet de twee als aanvullend. Leren van wat goed gaat is geen reden om bescherming weg te halen.',
+          options: ['Safety-II komt naast de barrières, niet ervoor in de plaats', 'Safety-II gaat over ongevallen, niet over hoe mensen werken', 'Safety-II ziet aanpassen als een fout, niet als iets goeds', 'Safety-II vraagt eerst betere procedures, dan minder barrières'],
+          answer: 'Safety-II komt naast de barrières, niet ervoor in de plaats',
+          why: 'Hollnagel ziet leren van wat goed gaat als aanvulling. Mensen passen zich inderdaad vaak goed aan, daar heeft de manager gelijk in. Maar op de dag dat het niet lukt, houdt een barrière het ongeluk tegen. Haal je die weg, dan kan iemand gewond raken.',
         },
         {
           q: 'Een fabriek heeft een certificaat voor veilig werken. De directie zegt: “Stop bij gevaar.” Maar ze prijst steeds de ploeg die dan toch doorgaat. Wat zeg je over de veiligheidscultuur?',

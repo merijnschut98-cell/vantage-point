@@ -501,10 +501,10 @@ export default {
       title: 'Lean changes and safety: management of change',
       pre: [
         {
-          lintOk: 'An external ISO audit is a real check that might spot the blocked exit, only long after the move.', q: 'A Lean team moves a kanban rack to shorten a walking route. It now partly blocks an emergency exit. Which routine should have caught this before the move?',
-          options: ['The escape route check that facilities does twice a year', 'The next external ISO audit', 'A management of change screen', 'The daily 5S round of the team leader'],
-          answer: 'A management of change screen',
-          why: 'A screening beforehand asks a few fixed questions about every change, including: does anything change about the escape routes? The emergency exit would have come up. A 5S round, an audit or a check twice a year comes afterwards. Until then the exit is half blocked.',
+          lintOk: 'An external ISO audit is a real check that might spot the blocked exit, only long after the move.', q: 'A Lean team moves a kanban rack to shorten a walking route. Only afterwards does someone see that the rack half blocks an emergency exit. Which routine should have found this at the planning stage?',
+          options: ['The escape route check that facilities does twice a year', 'The pre-startup review, a walk past the spot just before use', 'The change screen, a short fixed list of questions on risk', 'The 5S round that the team leader walks in the morning'],
+          answer: 'The change screen, a short fixed list of questions on risk',
+          why: 'The change screen (MOC) asks fixed questions about the plan, including whether anything changes about the escape routes. The pre-startup review only looks once everything is in place, to see if the agreed actions are done. The other rounds come later, and until then people cannot get out well in a fire.',
         },
       ],
       parts: [
@@ -570,10 +570,10 @@ export default {
       said: 'What engineers say: “Before we move anything: has this been through MOC, and when is the pre-startup walk?”',
       recall: [
         {
-          lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'A plant is going to work in a different way. Under article 5 of the Arbowet, the Dutch Working Conditions Act, the employer then has to update a document. Which one?',
-          options: ['The work instructions for operators', 'The certificate for safe working', 'The reports to the Labour Authority', 'The risk assessment of the company'],
-          answer: 'The risk assessment of the company',
-          why: 'Different work brings different risks, and then the old assessment (the RI&E) is no longer right. Updating a work instruction is often wise too, but this article is not about that. Start before the change, because then you can still prevent a new hazard.',
+          lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'A plant is going to work in a different way, with different risks. Article 5 of the Arbowet, the Dutch Working Conditions Act, says which document the employer then has to update. Which one is that?',
+          options: ['The work instructions of the operators', 'The training plan of the plant', 'The emergency plan of the plant', 'The risk assessment of the plant'],
+          answer: 'The risk assessment of the plant',
+          why: 'Different work brings different risks, and then the old assessment (the RI&E) is no longer right. The new assessment often shows that instructions, training or the emergency plan must change too, but this article is not about those. Start before the change: then you can still prevent a new hazard.',
         },
         {
           q: 'A broken pipe gets a bypass, “for a few weeks”. Why is such a temporary change often more dangerous than a permanent one?',
@@ -583,11 +583,11 @@ export default {
           why: 'In Flixborough (1974) such a temporary pipe gave way, and 28 people died. “It is just for a while” feels small, so the check gets skipped. So agree a review, an end date and an owner beforehand.',
         },
         {
-          q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence and an extra emergency stop. Now comes the pre-startup review. What do you do?',
-          hint: 'Look at the name: just before start-up. What can you still see for yourself then, at the spot?',
-          options: ['You ask the project team whether the points are ticked off', 'You ask the supplier for a statement that the line is safe', 'You run the line for an hour and see if anything goes wrong', 'You walk the line and check that it is all there and works'],
-          answer: 'You walk the line and check that it is all there and works',
-          why: 'On paper a point is quickly ticked off. At the line you see whether the fence is there and the emergency stop works. If something is missing, the line does not start. A trial run first is dangerous: you then notice a missing fence only when someone can get in. A supplier’s statement is not about your own points.',
+          q: 'A line has been rebuilt and starts running again tomorrow. A new fence and an extra emergency stop were agreed beforehand. The action list shows them as done. Now comes the pre-startup review. What do you do?',
+          hint: 'Look at the name: just before the start. What has already been done by then, and what do you not know for sure yet?',
+          options: ['You go through the list of actions again with the project team', 'You ask the supplier for the papers of the emergency stop', 'You discuss with the crew which risks the rebuild brings', 'You check at the line that the fence is there and the stop works'],
+          answer: 'You check at the line that the fence is there and the stop works',
+          why: 'On paper a point is quickly ticked off. At the line you see whether it is really done. If something is missing, the line does not start: otherwise someone could reach moving parts. You discuss the risks earlier, before the rebuild. Papers are needed, but do not show that this stop is connected.',
         },
         {
           q: 'A plant wants to work with fewer people and less paper. Which change takes away safety without anyone being able to see it in a document?',
@@ -1213,11 +1213,11 @@ export default {
       said: 'What engineers say: “What’s the incident energy on this panel, and can we switch it from outside?”',
       recall: [
         {
-          q: 'An arc flash, a kind of electrical explosion, releases a lot of heat. So there is an imaginary line around a switch cabinet: the arc flash boundary. What does that line show?',
-          hint: 'It is a distance, not clothing or a label. What can still just happen to skin at that distance?',
-          options: ['How far away you can still get a serious burn unprotected', 'How far the protection can cut the power in time', 'How far you have to stay from a cable without voltage', 'How far visitors may come into the switch room'],
-          answer: 'How far away you can still get a serious burn unprotected',
-          why: 'The further you are from the cabinet, the less heat reaches you. At the boundary it has dropped to 1.2 cal/cm²: bare skin can only just get a second-degree burn there. So anyone who comes closer needs protective clothing.',
+          q: 'An arc flash, a kind of electrical explosion, releases a lot of heat. There are several imaginary boundaries around a switch cabinet. One of them is the arc flash boundary. What does it show?',
+          hint: 'Around a cabinet you can get hurt in different ways. Which of them goes with the words arc flash?',
+          options: ['How far out your bare skin can still get a serious burn', 'How far out you are so close that you work live', 'How far out your work needs shielding and supervision', 'How far out you can still be hit by flying metal'],
+          answer: 'How far out your bare skin can still get a serious burn',
+          why: 'At this boundary the heat has dropped to 1.2 cal/cm²: bare skin can only just get a second-degree burn there. So closer in you need protective clothing. The other distances are about touching: the live working zone and the vicinity zone around it.',
         },
         {
           q: 'The heat of an arc flash at a switch cabinet (the incident energy) rises roughly with how long the arc burns. A temporary protection setting for maintenance clears a fault in a quarter of the time. What happens to that heat?',
@@ -1245,11 +1245,11 @@ export default {
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',
         },
         {
-          q: 'A crew has to work near a part that is live. They will not touch the part itself. What has to be arranged?',
+          q: 'A crew has to work near a part that is live and cannot be switched off now. They do not come so close that they could touch the part. What has to be arranged at the least?',
           hint: 'You touch nothing, but one wrong step is enough. What has to be arranged before you start?',
-          options: ['A crew that pays attention and keeps its hands off', 'Shielding, distance and supervision by a skilled person', 'Clothing against heat for the whole crew', 'A sign and tape that show where the part begins'],
-          answer: 'Shielding, distance and supervision by a skilled person',
-          why: 'One wrong step or a long tool is enough to touch the part. Paying attention, clothing or tape does not stop that. A screen and enough distance do, and a skilled person steps in when things go wrong. This area is called the vicinity zone.',
+          options: ['Arc-rated clothing, a face shield and gloves', 'Shielding, distance and a skilled supervisor', 'Insulated tools and a crew trained for live working', 'Tape, a sign near the part and a briefing beforehand'],
+          answer: 'Shielding, distance and a skilled supervisor',
+          why: 'Switching off is safer, but is not possible here. One wrong step or a long tool touches the part, and that can be fatal. Shielding and distance stop that, and a skilled person steps in. Clothing or tape does not. A special crew belongs to work inside touching range. This is the vicinity zone.',
         },
       ],
       practice: [
@@ -1795,9 +1795,9 @@ export default {
       pre: [
         {
           q: 'Two machines each have a CE marking: the maker declares that they meet the European safety requirements. A plant links them with a conveyor and lets one control system run both. What is true?',
-          options: ['The two CE markings now cover the whole line together', 'The conveyor needs its own CE marking now', 'The line may have to be assessed again as a whole', 'A CE marking stops counting once a machine is in use'],
+          options: ['The two CE markings now cover the whole line together', 'The conveyor needs its own CE marking, the line does not', 'The line may have to be assessed again as a whole', 'The two machines both have to be assessed again'],
           answer: 'The line may have to be assessed again as a whole',
-          why: 'Each maker looked at their own machine. Where the two meet, a new hazard can arise, for example that one machine starts while someone works in the other. The line is then a new whole (an assembly) with an assessment of its own.',
+          why: 'Each maker looked at their own machine. Where the two meet, a new hazard can arise, for example that one starts while someone works in the other. The line is then a new whole (an assembly) with an assessment of its own. Without the link each machine simply kept its own CE marking.',
         },
       ],
       parts: [
@@ -1895,9 +1895,9 @@ export default {
         },
         {
           q: 'After a drastic change the safety of a machine must be assessed again: a substantial modification. A contractor changes only the safety software, no parts. Can that be one too?',
-          options: ['No: a change counts when something on the machine itself changes', 'No: the European rules for machines are not about software', 'Yes, but not until the contractor also replaces parts of the machine', 'Yes, if the software creates a new danger or a bigger risk'],
-          answer: 'Yes, if the software creates a new danger or a bigger risk',
-          why: 'The software decides, for example, whether the machine stops when the gate opens. One wrong line and it keeps running. That is why the European Machinery Regulation names physical and digital changes. If the change is substantial, whoever made it vouches for the machine from then on, as a manufacturer does.',
+          options: ['No, because such a change is about the parts of a machine', 'No, because the maker of the machine stays responsible for it', 'Yes, because a change to safety software counts automatically', 'Yes, if a new danger arises that needs extra protection'],
+          answer: 'Yes, if a new danger arises that needs extra protection',
+          why: 'The software decides, for example, whether the machine stops when the gate opens. That is why the European Machinery Regulation names digital changes too. But not every change is substantial: it is about a new danger or bigger risk that needs new protection. Whoever makes such a change counts as the manufacturer from then on.',
         },
       ],
       practice: [
@@ -2459,9 +2459,9 @@ export default {
         {
           lintOk: 'Looking at careful employees is the behaviour-based view of safety, a real rival to Safety-II.', q: 'Safety-II is a way of looking at safety, from Erik Hollnagel. What does it mainly study?',
           hint: 'Safety-I looks at what goes wrong. What else happens on an ordinary working day that you could study?',
-          options: ['The accidents that had the most serious outcome', 'The differences between the procedures of two departments', 'How normal work goes right under varying conditions', 'The personality traits of employees who are careful'],
+          options: ['How serious accidents come about step by step', 'How barriers together hold back an accident', 'How normal work goes right under varying conditions', 'How people get back to work safely after an accident'],
           answer: 'How normal work goes right under varying conditions',
-          why: 'Almost every day things go well, even if someone is ill or material comes late. People solve that along the way. If you know how, you can make it easier. You learn from accidents too, but those are rare.',
+          why: 'Almost every day things go well, even if someone is ill or material comes late. People solve that along the way. If you know how, you can make it easier. Accidents and barriers belong to Safety-I. That is still needed, but accidents are rare.',
         },
       ],
       parts: [
@@ -2527,11 +2527,11 @@ export default {
       said: 'What safety leaders say: “Tell me how the job really goes. I’d rather know the gap than pretend it isn’t there.”',
       recall: [
         {
-          q: 'An auditor reads the procedure and sees the operator work differently. What is work-as-done then?',
-          hint: 'Translate the word done. Which of the two things the auditor looks at do you then think of?',
-          options: ['How the work is really done on the floor', 'How the procedure says the work should go', 'How the planner estimated the work in hours', 'How the auditor scored the work last year'],
-          answer: 'How the work is really done on the floor',
-          why: 'Work-as-done is the work as people actually do it. How it stands on paper is called work-as-imagined. If the two differ, first ask why. Often the procedure does not fit what the floor needs.',
+          q: 'An auditor reads the procedure, asks an operator how he works and then watches a night shift. He finds three different versions of the same work. Which of them is called work-as-done?',
+          hint: 'Look at the word done. Which source shows that without anyone having to explain it?',
+          options: ['The version he sees happening on the night shift', 'The version that the procedure describes', 'The version the operator tells in the conversation', 'The version that the three have in common'],
+          answer: 'The version he sees happening on the night shift',
+          why: 'Work-as-done is the work as it really goes, and you only see that by being there. The procedure is work-as-imagined: how people think it goes. What someone tells you often comes closer, but people easily leave out small detours. If the versions differ, first ask why.',
         },
         {
           q: 'A company does many audits and writes a thick safety report every month. Whether the work gets any safer from it, nobody knows. On which rung of Hudson’s ladder, five levels of safety culture, is this company?',
@@ -2542,16 +2542,16 @@ export default {
         {
           q: 'After an incident with damage, a plant wants to respond in a restorative way (restorative just culture). Which question belongs to that?',
           hint: 'Restorative comes from restoring. What would such a question be aimed at?',
-          options: ['Which rule was broken, and by whom?', 'What penalty fits the seriousness of the damage?', 'Which department pays for the damage?', 'Who was hurt, and what do they need?'],
+          options: ['Which rule was broken, and by whom?', 'Which barrier failed, and how did that happen?', 'Which instruction was missing in the incident, and for whom?', 'Who was hurt, and what do they need?'],
           answer: 'Who was hurt, and what do they need?',
-          why: 'First you look at the people who suffered from it and what has to be put right, and only then at what must change. Questions about blame, rule and penalty belong to the usual, punishing approach. That makes people go quiet.',
+          why: 'A restorative response starts with the people who suffered, including whoever made the mistake. The question about the rule and the culprit belongs to the retributive approach. Asking about a barrier or an instruction is useful in the investigation, but helps nobody yet.',
         },
         {
           q: 'A manager wants to drop a few barriers, measures that stop an accident. “Safety-II says people adapt anyway.” What is wrong with that?',
           hint: 'People who adapt catch a lot. Ask yourself what happens on the day they cannot.',
-          options: ['Safety-II comes on top, and barriers are still needed', 'Nothing: adapting people make barriers unnecessary', 'Safety-II is meant for aviation and hospitals', 'Barriers can be dropped after an ISO audit'],
-          answer: 'Safety-II comes on top, and barriers are still needed',
-          why: 'Hollnagel presents the two as complementary. Learning from what goes right is no reason to remove protection.',
+          options: ['Safety-II comes beside the barriers, not in place of them', 'Safety-II is about accidents, not about how people work', 'Safety-II sees adapting as a mistake, not as something good', 'Safety-II asks for better procedures first, then fewer barriers'],
+          answer: 'Safety-II comes beside the barriers, not in place of them',
+          why: 'Hollnagel sees learning from what goes right as an addition. People do often adapt well, the manager is right about that. But on the day it does not work, a barrier stops the accident. Take it away and someone can get hurt.',
         },
         {
           q: 'A plant has a certificate for safe working. Management says: “Stop when there is danger.” Yet it keeps praising the crew that carries on anyway. What do you say about the safety culture?',
