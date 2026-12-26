@@ -147,7 +147,7 @@ test('the end of the take turns the card: the front until it stands on its side,
   assert.deepEqual(w.screens(), ['round', 'feedback']);
   assert.equal(w.card(), card, 'the same card');
   assert.ok(card.querySelector('.fc-front') && !card.querySelector('.fc-back'), 'no back before the turn');
-  assert.ok(w.root.querySelector('main').classList.contains('turning'));
+  assert.equal(card.querySelector('.reel-row'), null, 'no arrow before the turn');
   assert.equal(mic.live, 0, 'the microphone is closed');
   await tick(TURN);
   const back = card.querySelector('.fc-back');
@@ -157,7 +157,7 @@ test('the end of the take turns the card: the front until it stands on its side,
   assert.equal(back.querySelectorAll('.transcript b').length, 0);
   assert.equal(back.querySelectorAll('.stats .stat').length, 4);
   assert.ok(back.querySelector('audio'), 'and his recording');
-  assert.ok(!w.root.querySelector('main').classList.contains('turning'));
+  assert.equal(card.querySelectorAll('.reel-row .reel-next').length, 1, 'the way to the next card');
   assert.equal(card.getAttribute('data-no-swipe'), null);
   assert.equal(w.root.querySelectorAll('.transcript').length, 1);
   w.leave();
@@ -171,7 +171,7 @@ test('reduced motion: the back at once, without a timer', async () => {
     w.press(t('done'));
     await tick(15);
     assert.ok(w.card().querySelector('.fc-back'));
-    assert.ok(!w.root.querySelector('main').classList.contains('turning'));
+    assert.ok(!w.card().classList.contains('card-turn-out'));
     w.leave();
   } finally { still = false; }
 });
@@ -332,7 +332,7 @@ test('no permission: he types on the same card, and the round counts as any othe
     assert.ok(w.card().textContent.includes(t('micDenied')));
     assert.equal(w.card().getAttribute('aria-label'), t('typeNow'));
     assert.equal(mic.live, 0);
-    assert.ok(!w.root.querySelector('main').classList.contains('turning'));
+    assert.ok(!w.card().classList.contains('card-turn-out'));
     w.root.querySelector('.type-input').value = EIGHT;
     w.press(t('done'));
     await tick(TURN);
@@ -415,6 +415,6 @@ test('feedback without the card of a round (the conversation): the back is there
   const w = world({ mode: 'type' });
   w.app.go('feedback', { prompt: PROMPT, transcript: EIGHT, durationS: 20, targetS: 60, mode: 'type', audio: null });
   assert.ok(w.card().querySelector('.fc-back .transcript'));
-  assert.equal(w.root.querySelector('.round-more'), null);
+  assert.ok(w.card().classList.contains('deck-top'));
   w.leave();
 });

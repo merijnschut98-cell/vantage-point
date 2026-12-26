@@ -68,5 +68,5 @@ test('the checklist after an interruption is only shown: no score, medal or stor
   const src = new URL('../src/', import.meta.url);
   const users = fs.readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js') && /pressureChecks/.test(fs.readFileSync(new URL(f, src), 'utf8')));
   assert.deepEqual(users.map((f) => f.replaceAll('\\', '/')).sort(), ['core/pressure.js', 'ui/feedback.js']);
-  assert.doesNotMatch(fs.readFileSync(new URL('ui/feedback.js', src), 'utf8').split('pressureChecks(')[1].split('})() : null')[0], /setState|xp|history/);
+  assert.doesNotMatch(fs.readFileSync(new URL('ui/feedback.js', src), 'utf8').split('pressureChecks(')[1].split("if (prompt.drill === 'followUp'")[0], /setState|xp|history/);
 });

@@ -5,6 +5,7 @@
 // finished; with the microphone refused the part finishes through "I said it out loud". The Speaking
 // home and the voice module at 320, 360 and 390 px: no horizontal scroll, coming modules not openable.
 // Run: node e2e/voice.mjs [outDir]
+import { goOn } from './deck.mjs';
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -388,7 +389,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
 // round counted, the recording kept once. A swipe during the take does nothing; too little said buzzes and does not turn.
 {
   const ctx = await fakeMic.newContext({ viewport: { width: 360, height: 640 }, serviceWorkers: 'block', permissions: ['microphone'], hasTouch: true, isMobile: true });
-  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true, swipeSeen: true }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
   await ctx.addInitScript(counting);
   await ctx.addInitScript(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = class {
@@ -429,7 +430,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
     const t0 = performance.now();
     const look = () => {
       const c = document.querySelector('.round-card');
-      if (c) window.__frames.push({ back: !!c.querySelector('.fc-back'), out: c.classList.contains('card-turn-out'), in: c.classList.contains('card-turn-in'), h: c.offsetHeight, top: c.offsetTop, seen: getComputedStyle(document.querySelector('main')).opacity, under: [...document.querySelectorAll('.feedback > .card')].some((e) => e.offsetHeight) });
+      if (c) window.__frames.push({ back: !!c.querySelector('.fc-back'), out: c.classList.contains('card-turn-out'), in: c.classList.contains('card-turn-in'), h: c.offsetHeight, top: c.offsetTop, seen: getComputedStyle(document.querySelector('main')).opacity, top: !!c && c.classList.contains('deck-top') });
       if (performance.now() - t0 < 1800) requestAnimationFrame(look);
     };
     requestAnimationFrame(look);
@@ -440,15 +441,15 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   const frames = await page.evaluate(() => window.__frames);
   const first = frames.findIndex((f) => f.back);
   check(first > 0 && frames[first - 1].out && frames[first].in, `turn: the back came without the turn (${JSON.stringify(frames.slice(Math.max(0, first - 1), first + 1))})`);
-  check(frames.slice(0, first).every((f) => !f.under), 'turn: something stood under the card before it had turned');
+  check(frames.filter((f) => f.back).every((f) => f.top), 'turn: the card that turned was not on top');
   check(new Set(frames.map((f) => `${f.h} ${f.top} ${f.seen}`)).size === 1, `turn: the card jumped or blinked: ${JSON.stringify([...new Set(frames.map((f) => `${f.h} ${f.top} ${f.seen}`))])}`);
   check(await place() === was, `turn: the card lies where it lay (${was} became ${await place()})`);
   check(await page.evaluate(() => document.activeElement.classList.contains('fc-title')), 'turn: the focus is on the heading of the back');
   check(await page.evaluate(() => window.__liveTracks) === 0, 'turn: the microphone is closed');
   await noOverflow(page, 'the back of a round');
   const kept = () => page.evaluate(async () => { const { recordings } = await import('/src/core/recordings.js'); return [window.__app.state.history.length, (await recordings().list()).length].join(); });
-  check(await kept() === '0,0', `turn: counted before he goes on (${await kept()})`);
-  await page.locator('.feedback > [data-back]').click();
+  check(await kept() === '0,1', `turn: counted before he goes on, or the recording not kept yet (${await kept()})`);
+  await goOn(page);
   await page.waitForTimeout(500);
   check(await kept() === '1,1', `turn: one round and one recording (${await kept()})`);
   await start();

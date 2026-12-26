@@ -34,12 +34,6 @@ export function startSayItDrill(app, lesson) {
   return true;
 }
 
-// The round is saved: the part is done, however the round is left after this.
-export function drillRoundSaved(app) {
-  const v = cleanVisit(app.state.ui && app.state.ui.drillVisit);
-  if (v && app.lessonRound && app.lessonRound.back && v.lessonId === app.lessonRound.lessonId) app.setState(setVisit(app.state, { ...v, done: true }));
-}
-
 // Where a lesson round goes when it ends or is left: the lesson it came from, else home.
 export function backToLesson(app, modules = MODULES) {
   const visit = cleanVisit(app.state.ui && app.state.ui.drillVisit);
