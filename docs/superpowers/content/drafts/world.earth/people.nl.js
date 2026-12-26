@@ -63,7 +63,7 @@ export default {
             'Elk land heeft ook eigen regels voor wat een stad is. Tel je volgens die regels, dan woont maar 58 procent van de mensen stedelijk. Met de meetlat van de VN is het 81 procent: stad en town samen.\n\nOok de ranglijst ziet er anders uit. In 2018 stond Tokio bovenaan, met 37 miljoen. In 2025 staat Jakarta bovenaan. Maar er is met een andere meetlat geteld, dus je kunt die twee lijsten niet zomaar vergelijken.',
           ],
           why: [
-            'Elk land heeft zijn eigen regels voor wat stedelijk is. Met één meetlat kun je landen eerlijk vergelijken.',
+            'Met één meetlat kun je landen eerlijk vergelijken, ook als ze hun gemeenten heel verschillend indelen.',
             'Veel plaatsen die bij de VN een town zijn, heten in het land zelf platteland. Zo ontstaat het verschil, terwijl er niemand verhuist.',
           ],
           simpler: [
@@ -136,12 +136,12 @@ export default {
           why: 'Eerst komen de vakjes, dan kijk je welke dicht genoeg bewoond zijn, dan plak je ze aan elkaar en tel je het totaal.',
         },
         {
-          q: 'Een klant zegt: “Bijna iedereen woont tegenwoordig in een grote stad.” Wat klopt volgens de meetlat van de Verenigde Naties (VN)? Kies alle juiste antwoorden.',
+          q: 'Een klant zegt: “Steden, dat zijn tegenwoordig vooral reuzen zoals Jakarta en Tokio.” Wat klopt volgens de tellingen van de Verenigde Naties (VN)? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Denk aan de drie soorten plekken en aan hoe de landen zelf tellen.',
-          options: ['De helft van de mensen woont op het platteland', 'In steden wonen meer mensen dan in towns', 'Landen tellen allemaal op dezelfde manier', 'Stad en town samen: ruim acht op de tien', 'Ongeveer een op de vijf woont op het platteland'],
-          answers: ['In steden wonen meer mensen dan in towns', 'Stad en town samen: ruim acht op de tien', 'Ongeveer een op de vijf woont op het platteland'],
-          why: '45 procent woont in een stad, 36 procent in een town en 19 procent op het platteland. Landen hebben elk hun eigen definitie.',
+          hint: 'Vergelijk hoeveel reuzen er zijn met hoeveel steden er in totaal zijn.',
+          options: ['De helft van alle stedelingen woont in een megastad', 'Op duizenden steden zijn er enkele tientallen megasteden', 'Vooral megasteden groeien, kleinere steden nauwelijks', 'De meeste stedelingen wonen in een kleine of middelgrote stad', 'Jakarta telt meer inwoners dan Tokio'],
+          answers: ['Op duizenden steden zijn er enkele tientallen megasteden', 'De meeste stedelingen wonen in een kleine of middelgrote stad', 'Jakarta telt meer inwoners dan Tokio'],
+          why: 'Van de ongeveer 12.000 steden zijn er 33 een megastad. De meeste stedelingen wonen ergens anders, in kleine en middelgrote steden, en juist veel daarvan groeien hard. Jakarta telt bijna 42 miljoen inwoners, Tokio 33 miljoen.',
           lintOk: 'offtopic: aannemelijke misvattingen in andere woorden dan de les',
         },
         {
@@ -157,9 +157,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'Bij de lunch zegt een collega: “Over de wereld: we worden met steeds meer mensen en de steden zijn allemaal gigantisch.”',
+        scene: 'Bij de lunch zegt een collega: “Er komen steeds meer mensen bij, en al die steden zijn gigantisch.”',
         ask: 'Hoe vul je haar in een paar zinnen aan, vriendelijk en eerlijk?',
-        model: 'De groei loopt nog door, maar de VN verwacht een top in de jaren 2080. Sommige grote landen krimpen al. En de meeste steden zijn klein: megasteden zijn de uitzondering.',
+        model: 'De groei loopt nog door, maar de VN verwachten een top in de jaren 2080. Sommige grote landen krimpen al. En de meeste steden zijn klein: megasteden zijn de uitzondering.',
         rubric: ['Noemt dat de groei niet eindeloos is', 'Noemt een verschil tussen landen', 'Zet de grote steden in verhouding'],
       },
       sayIt: 'In Jakarta wonen meer dan twee keer zoveel mensen als in heel Nederland.',
@@ -177,7 +177,7 @@ export default {
         {
           q: 'Raad eens: hoeveel kinderen krijgt een vrouw gemiddeld, als je de hele wereld samen neemt? Dat cijfer is van 2024.',
           hint: 'In 1990 lag het nog boven de drie.',
-          options: ['Ongeveer 1,4', 'Ongeveer 3,6', 'Ongeveer 2,25', 'Ongeveer 5,0'],
+          options: ['Ongeveer 1,45', 'Ongeveer 3,60', 'Ongeveer 2,25', 'Ongeveer 5,00'],
           answer: 'Ongeveer 2,25',
           why: 'Volgens de VN was het 2,25, tegenover 3,31 in 1990. Dat is gemiddeld een kind minder per vrouw.',
         },
@@ -373,7 +373,7 @@ export default {
           teach: [
             'In 2024 kwamen er 316.000 mensen naar Nederland en vertrokken er 209.000. Het verschil, afgerond 108.000, heet het migratiesaldo.\n\nHoe lang mensen blijven, verschilt. Van wie tussen 2005 en 2010 van buiten de Europese Unie kwam, was na vijf jaar 70 procent van de arbeidsmigranten weer weg. Bij gezin en asiel was dat ruim een kwart.\n\nWereldwijd woonde in 2024 ongeveer 3,7 procent van de mensen buiten het land waar ze geboren zijn.',
           ],
-          why: ['Aankomst, vertrek en saldo beantwoorden elk een andere vraag: hoeveel mensen zich melden, hoeveel er gaan en hoeveel er per saldo bij komen.'],
+          why: ['Aankomst, vertrek en saldo beantwoorden elk een andere vraag: hoeveel mensen zich inschrijven, hoeveel er gaan en hoeveel er per saldo bij komen.'],
           simpler: ['Een hotel telt wie er inchecken en wie er uitchecken. Voor het ontbijt wil je weten hoeveel gasten er zijn, voor de balie hoeveel er vandaag aankomen.'],
           ask: ['r3'],
         },
@@ -407,7 +407,7 @@ export default {
           id: 'views',
           title: 'Twee kanten, even sterk',
           teach: [
-            'Hoeveel migratie is goed voor Nederland? Daarover verschillen mensen. Dit zijn de twee kanten, elk op hun sterkst.\n\nWie minder migratie wil, wijst op het tekort aan woningen, op drukte in scholen en zorg en op de tijd die samenleven kost.\n\nWie ruimte wil houden, wijst op het tekort aan personeel, op kennis die bedrijven nodig hebben en op bescherming voor wie vlucht.\n\nVeel mensen herkennen iets in allebei. Wat het zwaarst weegt, is een politieke keuze.',
+            'Hoeveel migratie is goed voor Nederland? Daarover verschillen mensen. Dit zijn de twee kanten, elk op hun sterkst.\n\nWie minder migratie wil, wijst op het tekort aan woningen, op drukte in scholen en zorg en op de tijd die samenleven kost.\n\nWie ruimte voor migratie wil houden, wijst op het tekort aan personeel, op kennis die bedrijven nodig hebben en op bescherming voor wie vlucht.\n\nVeel mensen herkennen iets in allebei. Wat het zwaarst weegt, is een politieke keuze.',
           ],
           why: ['Cijfers laten zien wie komt en gaat. Hoe zwaar wonen, werk of bescherming wegen, staat er niet in.'],
           simpler: ['Een stel praat over een groter huis. De een denkt aan de kosten, de ander aan de ruimte. De cijfers zijn voor allebei gelijk, de keuze is dat niet.'],
@@ -428,7 +428,7 @@ export default {
         },
         {
           q: 'Een ingenieur in Spanje kan in Eindhoven meer verdienen en mag daar zonder vergunning werken. Toch blijft ze, want haar vader is ziek. Een collega snapt het niet: “Alles trekt toch?” Wat ziet hij over het hoofd?',
-          hint: 'Zet voor allebei de steden op een rij wat ervoor en ertegen pleit.',
+          hint: 'Zet voor allebei de plekken op een rij wat ervoor en ertegen pleit.',
           options: ['Dat ook de plek waar je nu woont aan je trekt', 'Dat er tussen twee landen ook hindernissen liggen', 'Dat loon vooral telt voor wie thuis geen werk heeft', 'Dat mensen pas gaan als er thuis iets misgaat'],
           answer: 'Dat ook de plek waar je nu woont aan je trekt',
           why: 'In het model van Everett Lee hebben allebei de plekken plussen en minnen. Haar vader is een plus van thuis blijven. Een hindernis ligt ertussen, zoals een vergunning, en die heeft ze niet nodig. Zo zie je waarom een goed aanbod alleen niet genoeg is.',
@@ -443,12 +443,12 @@ export default {
           lintOk: 'offtopic: aannemelijke misvattingen in andere woorden dan de les',
         },
         {
-          q: 'In 2024 kwamen er 316.000 mensen naar Nederland en vertrokken er 209.000. Een uitgever wil elke nieuwkomer die zich dat jaar inschreef een welkomstgids sturen. Wat is het beste aantal om mee te beginnen?',
+          q: 'In 2024 kwamen er 316.000 mensen naar Nederland en vertrokken er 209.000. Een uitgever wil elke nieuwkomer van dat jaar een welkomstgids geven. Wat is het beste aantal om mee te beginnen?',
           kind: 'best',
           hint: 'Krijgt iemand die in december weer vertrok de gids ook?',
-          options: ['108.000, want zoveel inwoners kwamen erbij', '209.000, want voor elke vertrekker komt iemand terug', '316.000, want zoveel mensen schreven zich in', '525.000, want zoveel mensen verhuisden er in totaal'],
-          answer: '316.000, want zoveel mensen schreven zich in',
-          close: '108.000, want zoveel inwoners kwamen erbij',
+          options: ['108.000, het verschil tussen komen en gaan', '209.000, het aantal mensen dat vertrok', '316.000, het aantal mensen dat aankwam', '525.000, het aantal verhuizingen samen'],
+          answer: '316.000, het aantal mensen dat aankwam',
+          close: '108.000, het verschil tussen komen en gaan',
           why: 'De gids gaat naar iedereen die aankomt, dus telt hij de aankomsten. Het saldo van 108.000 is het beste cijfer als je wilt weten hoeveel inwoners erbij kwamen, bijvoorbeeld voor woningen. Geen van de twee cijfers is eerlijker: ze beantwoorden een andere vraag.',
           lintOk: 'offtopic: aannemelijke misvattingen in andere woorden dan de les',
         },
@@ -637,8 +637,8 @@ export default {
         {
           q: 'Het CBS rekende twee uitersten door voor 2050. Met weinig migratie zijn er 43 AOW’ers per 100 mensen in de werkende leeftijd en 16,6 miljoen inwoners. Met veel migratie zijn het er 31, en 22,8 miljoen inwoners. Wat volgt er uit deze cijfers?',
           hint: 'Welke zin kun je opschrijven zonder te zeggen wat je er zelf van vindt?',
-          options: ['Veel migratie is de beste keuze, want dan zijn er meer werkenden per oudere', 'Weinig migratie is de beste keuze, want dan blijft het land minder vol', 'Meer migratie remt de vergrijzing tot 2050 en maakt het land voller', 'Migratie maakt geen verschil, want nieuwkomers worden zelf ook ouder'],
-          answer: 'Meer migratie remt de vergrijzing tot 2050 en maakt het land voller',
+          options: ['Nederland heeft veel migratie nodig, want dan betalen meer mensen mee', 'Nederland kan beter weinig migratie hebben, want dan is er meer ruimte', 'Meer migratie remt de vergrijzing tot 2050 en geeft meer inwoners', 'Migratie maakt geen verschil, want nieuwkomers worden zelf ook ouder'],
+          answer: 'Meer migratie remt de vergrijzing tot 2050 en geeft meer inwoners',
           why: 'De cijfers laten zien wat er gebeurt, op allebei de punten. Wat de beste keuze is, staat er niet in: dat hangt af van wat je belangrijker vindt. Dat nieuwkomers zelf ouder worden klopt, maar dat telt vooral na 2050.',
           lintOk: 'offtopic: aannemelijke misvattingen in andere woorden dan de les',
         },
