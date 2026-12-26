@@ -11,7 +11,7 @@ export default {
           q: 'Een planner kiest een transformator voor een oude straat met 100 huizen op gas. Elk huis kan op zijn hoogst 17 kW tegelijk gebruiken. Hoeveel moest zo’n transformator vroeger op het drukste moment leveren?',
           options: ['Zo’n 100 tot 150 kW', 'Zo’n 850 kW, de helft', 'Zo’n 1.700 kW, de huizen samen', 'Zo’n 17 kW, één huis tegelijk'],
           answer: 'Zo’n 100 tot 150 kW',
-          why: 'De een kookt, de ander is niet thuis, en bijna niemand gebruikt op hetzelfde moment alles wat hij kan. Over de hele straat blijft er dan maar 1 tot 1,5 kW per huis over. Met warmtepompen gaat dat niet meer op, want die draaien op een koude avond bijna allemaal samen.',
+          why: 'De een kookt, de ander is niet thuis, en bijna niemand gebruikt op hetzelfde moment alles wat hij kan. Planners noemen dat gelijktijdigheid. Over de hele straat blijft er maar 1 tot 1,5 kW per huis over. Met warmtepompen gaat dat niet meer op, want die draaien op een koude avond bijna allemaal samen.',
         },
       ],
       parts: [
@@ -130,10 +130,10 @@ export default {
           why: '100 gedeeld door 1.000 is 0,1. Boven de 1 kan niet: de groep kan nooit meer gebruiken dan alle huizen samen kunnen. En bij meer huizen daalt de factor juist, want hoe groter de groep, hoe meer de pieken over de avond verspreid raken.',
         },
         {
-          q: 'Een planner weet voor een oude wijk op gas hoeveel stroom er per huis op het drukste moment nodig is. Dat getal gebruikt hij ook voor een nieuwe wijk met warmtepompen. Wat kan een collega het beste zeggen?',
+          q: 'Een planner weet hoeveel stroom een huis in een oude wijk op gas op het drukste moment nodig heeft. Dat getal gebruikt hij ook voor een nieuwe wijk met warmtepompen. Wat kan een collega het beste zeggen?',
           options: ['“Laat dat getal staan, en tel er een kwart bij op voor de zekerheid”', '“Reken met minder huizen, zodat de uitkomst weer klopt”', '“Behandel de hele wijk in je som als één grote klant”', '“Reken apart uit wat de warmtepompen en laadpalen samen vragen”'],
           answer: '“Reken apart uit wat de warmtepompen en laadpalen samen vragen”',
-          why: 'Op gas kookt of doucht iedereen op zijn eigen moment. Warmtepompen draaien op een koude avond bijna allemaal samen, dus het oude getal is veel te laag. Een kwart erbij is een gok. Per soort apparaat rekenen laat zien waar de piek echt vandaan komt.',
+          why: 'Op gas kookt of wast iedereen op zijn eigen moment. Warmtepompen draaien op een koude avond bijna allemaal samen, dus het oude getal is veel te laag. Een kwart erbij is een gok. Per soort apparaat rekenen laat zien waar de piek echt vandaan komt.',
         },
       ],
       practice: [
@@ -263,7 +263,7 @@ export default {
           options: ['Hij kan minder stroom aan, want de grond eromheen wordt warmer', 'Er gaat meer stroom doorheen, want de buurkabels duwen die erin', 'Niets, want wat een kabel aankan ligt aan zijn dikte en de grondsoort', 'Niets, want de klanten aan die kabel vragen niet meer dan eerst'],
           answer: 'Hij kan minder stroom aan, want de grond eromheen wordt warmer',
           hint: 'Een kabel wordt warm van de stroom. Waar moet die warmte heen?',
-          why: 'Een kabel moet zijn warmte kwijt aan de grond. Is die grond al warm door de buren, dan lukt dat minder goed. Dezelfde stroom kan dan ineens te veel zijn. Daarom kijkt een planner ook naar wat er naast een kabel ligt.',
+          why: 'Een kabel moet zijn warmte kwijt aan de grond. Is die grond al warm door de buren, dan lukt dat minder goed. Dezelfde stroom kan dan ineens te veel zijn. Hoeveel een kabel aankan, heet de belastbaarheid. Die hangt dus ook af van wat ernaast ligt.',
         },
         {
           q: 'Een grote stroomkabel in de wijk kan 250 tot 300 ampère aan. Een nieuwe fabriek heeft er 173 nodig. Wat betekent dat voor de kabel?',
@@ -777,10 +777,10 @@ export default {
           why: 'De stroom heeft al een hele reis achter de rug: door het grote station, een lange kabel naar de wijk en een kleine transformator. Elk stuk gebruikt een beetje van de speelruimte. Neemt de straatkabel alles, dan komt het laatste huis onder de 207 volt.',
         },
         {
-          q: 'Van een groot station loopt een stroomkabel in een kring langs de kleine transformatorhuisjes in een wijk, en weer terug. Hoe staat zo’n kring in Nederland op een gewone dag meestal?',
+          q: 'Van een groot station loopt een stroomkabel in een ring langs de netstations (transformatorhuisjes) in een wijk, en weer terug. Hoe staat zo’n ring in Nederland op een gewone dag meestal?',
           options: ['Helemaal gesloten, zodat de stroom van twee kanten komt', 'In losse stukken, die niet aan elkaar kunnen worden gemaakt', 'Op één plek open, zodat elk huisje van één kant stroom krijgt', 'Dubbel uitgevoerd, met twee kabels naast elkaar naar elk huisje'],
           answer: 'Op één plek open, zodat elk huisje van één kant stroom krijgt',
-          why: 'Gaat er iets stuk, dan valt nu maar de helft van de kring uit. Daarna sluit de netbeheerder de open plek, en krijgen de meeste huisjes stroom van de andere kant. Zou de kring altijd dicht zijn, dan viel bij één fout alles tegelijk uit.',
+          why: 'Die open plek heet het normaal openpunt. Gaat er iets stuk, dan valt maar de helft van de ring uit. Daarna sluit de netbeheerder het openpunt, en krijgen de meeste huisjes stroom van de andere kant. Zou de ring altijd dicht zijn, dan viel bij één fout alles tegelijk uit.',
         },
         {
           q: 'Een lange laagspanningskabel wordt lang niet te warm, maar klanten aan het eind klagen over flikkerend licht en apparaten die uitvallen. Wat kijk je als eerste na?',
@@ -792,7 +792,7 @@ export default {
           q: 'Aan het eind van een lange, dunne straatkabel ontstaat kortsluiting. De zekering aan het begin hoort dan snel door te smelten, maar dat duurt hier gevaarlijk lang. Hoe komt dat?',
           options: ['Er loopt juist te veel stroom, en dan blijft een zekering heel', 'De spanning is daar te hoog, en dat houdt de zekering koel', 'De lange kabel houdt de stroom tegen, dus er loopt te weinig', 'De kabel is daar te dik, dus de warmte komt niet bij de zekering'],
           answer: 'De lange kabel houdt de stroom tegen, dus er loopt te weinig',
-          why: 'Een zekering smelt sneller als er meer stroom doorheen gaat. Een lange, dunne kabel remt de stroom, ook bij kortsluiting. Dan smelt de zekering traag, terwijl er al die tijd gevaar is. Daarom rekent een ontwerper dit na, ook als de kabel verder dik genoeg is.',
+          why: 'Een zekering smelt sneller als er meer stroom doorheen gaat. Een lange, dunne kabel remt ook de kortsluitstroom. Dan smelt de zekering traag, terwijl er al die tijd gevaar is. Daarom rekent een ontwerper dit na, ook als de kabel verder dik genoeg is.',
         },
         {
           q: 'Een ontwerper controleert een nieuwe kabel op vier punten. Welke vraag stelt hij bij elk punt?',
@@ -925,9 +925,9 @@ export default {
       said: 'Wat engineers zeggen: “Elke streng zit netjes onder de grens, maar samen kunnen ze elkaar niet meer opvangen. De reserve is opgegeten.”',
       recall: [
         {
-          q: 'Twee even dikke kabels voeden samen een wijk. Gaat er één stuk, dan moet de andere alles overnemen. Hoe vol mogen de twee samen op het drukste moment hooguit zijn?',
-          options: ['Half zo vol als één kabel aankan', 'Zo vol als beide kabels samen aankunnen', 'Net zo vol als één kabel aankan', 'Twee derde van wat beide samen aankunnen'],
-          answer: 'Net zo vol als één kabel aankan',
+          q: 'Twee even dikke kabels voeden samen een wijk. Gaat er één stuk, dan moet de andere alles overnemen. Hoeveel stroom mag er op het drukste moment hooguit door de twee samen lopen?',
+          options: ['De helft van wat één kabel aankan', 'Evenveel als beide kabels samen aankunnen', 'Evenveel als één kabel aankan', 'Twee derde van wat beide samen aankunnen'],
+          answer: 'Evenveel als één kabel aankan',
           why: 'Na een storing gaat alles door de kabel die over is, dus het totaal moet daarin passen. Verdeel je het eerlijk, dan zit elke kabel normaal maar voor de helft vol. Dat lijkt zonde, maar die lege helft is precies de reserve.',
         },
         {
@@ -943,17 +943,17 @@ export default {
           why: 'Verleg je het open punt, dan verhuizen er stations van de volle naar de rustige streng. Dat is een kwestie van schakelen, zonder graven. Een nieuwe streng of trafo kost veel meer.',
         },
         {
-          q: 'Een wijk krijgt stroom via een kring van kabels. Na een storing rijdt een monteur nu langs de kastjes om te schakelen. De netbeheerder maakt die schakelaars op afstand bedienbaar. Wat wordt daardoor beter?',
+          q: 'Een wijk krijgt stroom via een ring van kabels. Na een storing rijdt een monteur nu langs de netstations om daar te schakelen. De netbeheerder maakt die schakelaars op afstand bedienbaar. Wat wordt daardoor beter?',
           options: ['De kabels kunnen er meer stroom door aan', 'De reservekabel krijgt meer ruimte over', 'De kabels gaan minder vaak stuk', 'De stroom is sneller terug na een storing'],
           answer: 'De stroom is sneller terug na een storing',
           why: 'Rijden en zoeken kost uren, een druk op de knop een paar minuten. Verder blijven de kabels zoals ze waren: even dik en even kwetsbaar. Wil je minder storingen of meer ruimte, dan moet je dus iets anders doen.',
         },
         {
-          q: 'De transformatorhuisjes van een wijk liggen aan een kring van twee kabels. Op één plek staat die kring open. Wat klopt daarover? Kies alle juiste antwoorden.',
+          q: 'De netstations (transformatorhuisjes) van een wijk liggen aan een ring van twee kabels. Op één plek staat die ring open. Wat klopt daarover? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Bij de open plek kunnen de twee kabels aan elkaar worden gemaakt', 'Op een gewone dag loopt de stroom de hele kring rond', 'Na een storing krijgen de meeste huisjes stroom van de andere kant', 'Bij een storing is de hele wijk donker tot de kabel is gemaakt'],
+          options: ['Bij de open plek kunnen de twee kabels aan elkaar worden gemaakt', 'Op een gewone dag loopt de stroom de hele ring rond', 'Na een storing krijgen de meeste huisjes stroom van de andere kant', 'Bij een storing is de hele wijk donker tot de kabel is gemaakt'],
           answers: ['Bij de open plek kunnen de twee kabels aan elkaar worden gemaakt', 'Na een storing krijgen de meeste huisjes stroom van de andere kant'],
-          why: 'Door de open plek valt bij een storing maar één helft uit. Monteurs sluiten het kapotte stuk af en maken de open plek dicht. Dan neemt de andere kabel de gezonde huisjes over, en kan de reparatie rustig de volgende dag.',
+          why: 'Door de open plek, het normaal openpunt, valt bij een storing maar één helft uit. Monteurs sluiten het kapotte stuk af en zetten het openpunt dicht. Dan neemt de andere kabel de gezonde huisjes over, en kan de reparatie rustig de volgende dag.',
         },
         {
           q: 'Twee strengen voeden samen een ring; valt er één uit, dan neemt de andere over. Alle nieuwe klanten komen op dezelfde streng. Die blijft net onder zijn grens. Wat gebeurt er met de reserve?',
@@ -1001,7 +1001,7 @@ export default {
       title: 'N-1 en redundantie',
       pre: [
         {
-          q: 'Een groot station heeft twee even grote transformatoren. De wet eist dat het station blijft leveren als er één uitvalt. Hoeveel stroom mag de netbeheerder dan vast beloven aan klanten?',
+          q: 'Een groot station maakt van hoogspanning middenspanning en heeft twee even grote transformatoren. De wet eist dat het blijft leveren als er één uitvalt. Hoeveel stroom mag de netbeheerder dan vast beloven aan klanten?',
           options: ['Zoveel als de twee samen aankunnen', 'Driekwart van wat één transformator aankan', 'De helft van wat één ervan aankan', 'Zoveel als één ervan aankan'],
           answer: 'Zoveel als één ervan aankan',
           why: 'Valt er één uit, dan moet de andere alles dragen. De helft van het station staat dus klaar als reserve. Vaktaal voor deze eis is N-1: het werkt ook met één onderdeel minder. Beloof je meer, dan gaat bij een storing in de winter het licht uit.',
@@ -1097,9 +1097,9 @@ export default {
         },
         {
           q: 'Een station heeft twee transformatoren die elkaars reserve zijn. Eén ervan moet een week uit voor onderhoud. De netbeheerder kiest daarvoor een rustige week in het voorjaar. Waarom?',
-          options: ['Dan werken de monteurs sneller, omdat het buiten warmer is', 'Dan kan de andere het in zijn eentje aan, want er is die week geen reserve', 'Dan is reserve niet nodig, want die eis geldt voor de winter', 'Dan mag het van de wet, want in de winter is onderhoud verboden'],
-          answer: 'Dan kan de andere het in zijn eentje aan, want er is die week geen reserve',
-          why: 'Een week lang hangt alles aan één transformator. In de winter zou die het verbruik misschien niet alleen aankunnen. In een rustige week wel, en gaat er toch iets mis, dan zijn de gevolgen kleiner. Helemaal zonder risico is het nooit.',
+          options: ['Dan werken de monteurs sneller, omdat het buiten warmer is', 'Dan kan de andere het aan, want reserve is er die week niet', 'Dan is reserve niet nodig, want die eis geldt voor de winter', 'Dan mag het van de wet, want in de winter is onderhoud verboden'],
+          answer: 'Dan kan de andere het aan, want reserve is er die week niet',
+          why: 'Een week lang hangt alles aan één transformator: er is geen N-1 meer, zeggen vakmensen. In de winter zou die het misschien niet alleen aankunnen. In een rustige week wel, en gaat er toch iets mis, dan zijn de gevolgen kleiner. Helemaal zonder risico is het nooit.',
         },
         {
           q: 'Bij graafwerk is een kabel in een middenspanningsring kapotgetrokken. Klanten zitten zonder stroom. Hoe krijgen ze die vóór de reparatie meestal terug?',
@@ -1118,8 +1118,8 @@ export default {
           q: 'In het stroomnet gaat ergens een kabel stuk. Hoe snel is er weer stroom? Dat hangt af van welke kabel het is.',
           kind: 'match',
           pairs: [
-            ['Een hoogspanningslijn tussen steden', 'Bijna meteen: er is altijd een tweede weg, dat eist de wet'],
-            ['Een kabel in de kring langs de transformatorhuisjes van een wijk', 'Meestal binnen een paar uur: eerst moet er worden geschakeld'],
+            ['Een hoogspanningslijn tussen steden', 'Bijna meteen: er is een tweede weg, dat eist de wet'],
+            ['Een kabel in de ring langs de netstations (transformatorhuisjes) van een wijk', 'Meestal binnen een paar uur: eerst moet er worden geschakeld'],
             ['De kabel onder één straat', 'Pas als de kabel is gemaakt: er is geen tweede weg'],
           ],
           why: 'Hoe meer mensen er van een kabel afhangen, hoe meer reserve erbij hoort. Aan een hoogspanningslijn hangen steden, aan een straatkabel een paar tientallen huizen. Onder elke straat een tweede kabel leggen zou veel te duur zijn.',
@@ -1137,7 +1137,7 @@ export default {
           kind: 'all',
           options: ['Twee onderdelen gaan op dezelfde dag stuk', 'Eén van de transformatoren gaat stuk', 'Er gaat iets stuk terwijl een ander deel in onderhoud is', 'Eén van de kabels naar het station gaat stuk', 'Eén van de rails die de stroom in het station verdelen gaat stuk'],
           answers: ['Eén van de transformatoren gaat stuk', 'Eén van de kabels naar het station gaat stuk', 'Eén van de rails die de stroom in het station verdelen gaat stuk'],
-          why: 'Eén tegelijk vangt het station op, twee niet. Onderhoud telt ook mee: is er al een deel uit, dan is de reserve op, en kan er niets meer bij stukgaan. Daarom plant een netbeheerder onderhoud in een rustige tijd, zoals het voorjaar.',
+          why: 'Vakmensen noemen dit N-1: één tegelijk vangt het station op, twee niet. Onderhoud telt ook mee: is er al een deel uit, dan is de reserve op, en kan er niets meer bij stukgaan. Daarom plant een netbeheerder onderhoud in een rustige tijd, zoals het voorjaar.',
         },
       ],
       situation: {
@@ -1268,13 +1268,13 @@ export default {
           hint: 'Het is veel meer dan de prijs van de stroom zelf: denk aan wat een fabriek in een uur zonder stroom misloopt.',
           options: ['Zo’n € 69', 'Zo’n € 690', 'Zo’n € 69.000', 'Zo’n € 6,9 miljoen'],
           answer: 'Zo’n € 69.000',
-          why: 'Een megawattuur stroom kopen kost maar een fractie daarvan. Hem missen kost veel meer: machines staan stil en mensen kunnen niet werken. Het precieze getal uit 2022 is € 68.887. Netbeheerders gebruiken het om te bepalen of extra reserve zijn geld waard is.',
+          why: 'Een megawattuur stroom kopen kost maar een fractie daarvan. Hem missen kost veel meer: machines staan stil en mensen kunnen niet werken. Het precieze getal uit 2022 is € 68.887. Het heet de VOLL (value of lost load), en netbeheerders bepalen ermee of extra reserve zijn geld waard is.',
         },
         {
-          q: 'Een netbeheerder wil een groot station bouwen zonder reservetransformator. Uit zijn berekening blijkt dat het risico klein is, en het scheelt miljoenen. Waarom mag dat niet zomaar?',
+          q: 'Een netbeheerder wil een groot station op het hoogspanningsnet van 110 kilovolt bouwen zonder reservetransformator. Uit zijn berekening blijkt dat het risico klein is, en het scheelt miljoenen. Waarom mag dat niet zomaar?',
           options: ['Je mag een risico volgens de wet niet in euro’s uitdrukken', 'Een transformator is na een storing meestal binnen een dag vervangen', 'De landelijke netbeheerder ontwerpt deze stations zelf', 'De wet eist hier reserve, en een uitzondering moet je aanvragen'],
           answer: 'De wet eist hier reserve, en een uitzondering moet je aanvragen',
-          why: 'Van zo’n station hangt soms een hele stad af. Daarom laat de wet de keuze niet aan een rekensom van de netbeheerder over. Heeft hij een goede reden, dan kan hij de toezichthouder om een ontheffing vragen.',
+          why: 'Van zo’n station hangt soms een hele stad af. Daarom eist de wet hier N-1: valt er één onderdeel uit, dan mag de stroom hooguit even wegblijven. Een eigen rekensom verandert dat niet. Heeft de netbeheerder een goede reden, dan kan hij de toezichthouder om een ontheffing vragen.',
         },
         {
           q: 'Een netbeheerder wil weten of een reservekabel zijn geld waard is. Zet de stappen op volgorde.',
@@ -1289,14 +1289,14 @@ export default {
         {
           q: '“Reserve voor dit station kost € 300.000 per jaar en het risico is maar € 200.000 waard, dus weg ermee”, zegt een planner. Wat klopt er niet aan die redenering? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij had de wet mogen negeren, want het risico in euro’s is klein', 'Met een hoger bedrag per gemist uur stroom valt de uitkomst andersom uit', 'De kans op uitval is geschat, dus het bedrag lijkt zekerder dan het is', 'Een storing die zelden voorkomt, had hij helemaal niet mogen meetellen', 'Aan het station zit een ziekenhuis, en dat past niet in een bedrag'],
-          answers: ['Met een hoger bedrag per gemist uur stroom valt de uitkomst andersom uit', 'De kans op uitval is geschat, dus het bedrag lijkt zekerder dan het is', 'Aan het station zit een ziekenhuis, en dat past niet in een bedrag'],
+          options: ['Hij kijkt te veel naar de wet, want het risico in euro’s is klein', 'Met een hoger bedrag per gemiste megawattuur kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag lijkt zekerder dan het is', 'Een storing die zelden voorkomt, had hij helemaal niet mogen meetellen', 'Aan het station zit een ziekenhuis, en dat past niet in een bedrag'],
+          answers: ['Met een hoger bedrag per gemiste megawattuur kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag lijkt zekerder dan het is', 'Aan het station zit een ziekenhuis, en dat past niet in een bedrag'],
           why: 'Eén bedrag verbergt hoeveel gokwerk erin zit. Laat dus ook zien wat er uitkomt met een andere kans of een andere waarde. Een zeldzame, lange storing telt gewoon mee. En eist de wet reserve, dan helpt geen enkele rekensom.',
         },
       ],
       practice: [
         {
-          q: 'Een reservekabel is zijn geld waard als je rekent met het bedrag van de toezichthouder voor een uur zonder stroom. Met het lagere bedrag van de netbeheerder zelf is hij dat net niet. Wat zet je in het voorstel aan de directie?',
+          q: 'Een reservekabel is zijn geld waard als je rekent met het bedrag dat de toezichthouder noemt per megawattuur stroom die klanten missen. Met het lagere bedrag van de netbeheerder zelf net niet. Wat zet je in het voorstel aan de directie?',
           options: ['De uitkomst met het hoge bedrag, want dat is het veiligst', 'Beide uitkomsten, en welk bedrag bij welke uitkomst hoort', 'De uitkomst met het lage bedrag, want dat is het goedkoopst', 'De uitkomst met het gemiddelde van de twee bedragen'],
           answer: 'Beide uitkomsten, en welk bedrag bij welke uitkomst hoort',
           why: 'Hangt het besluit aan één aanname, dan moet de directie dat weten. Laat je maar één uitkomst zien, dan heb jij de keuze al voor ze gemaakt. Een gemiddelde lijkt eerlijk, maar verbergt juist dat het antwoord omslaat.',
@@ -1605,7 +1605,7 @@ export default {
           q: 'Het net in een gebied is vol en er staan vier projecten op de wachtlijst. Volgens de regels mag één soort project als allereerste. Welk?',
           options: ['Het project dat het langst op de lijst staat', 'Het project dat de meeste stroom vraagt', 'Het project dat er het meeste geld voor biedt', 'Het project dat ruimte maakt voor de anderen'],
           answer: 'Het project dat ruimte maakt voor de anderen',
-          why: 'Een batterij die op drukke uren stroom teruggeeft, maakt de hele rij korter. Daarom gaat zo’n project zelfs vóór politie en ziekenhuizen. Daarna komen veiligheid en basisbehoeften, en wie geen voorrang heeft, wacht op volgorde van aanvraag.',
+          why: 'Een batterij die op drukke uren stroom teruggeeft, maakt de hele rij korter. Zo’n klant heet een congestieverzachter en gaat zelfs vóór politie en ziekenhuizen. Daarna komen veiligheid en basisbehoeften, en wie geen voorrang heeft, wacht op volgorde van aanvraag.',
         },
         {
           q: 'Een planner wil weten hoeveel stroom een regio over tien jaar nodig heeft. Welke gegevens helpen hem daarbij? Kies alle juiste antwoorden.',
@@ -1927,11 +1927,11 @@ export default {
           q: 'Voordat een ploeg kan graven, maken werkvoorbereiders de klus klaar: tekening, vergunning, materiaal. Een team wil weten hoeveel klussen het per jaar aankan. Waar hangt dat van af?',
           options: ['Van hoeveel ploegen er buiten klaarstaan om te graven', 'Van hoeveel geld de netbeheerder dit jaar mag uitgeven', 'Van hoeveel mensen er zijn, en hoeveel ze over moeten doen', 'Van hoeveel klanten er op dit moment op stroom wachten'],
           answer: 'Van hoeveel mensen er zijn, en hoeveel ze over moeten doen',
-          why: 'Vijf mensen die elk drie klussen per week doen, halen er zo’n 700 per jaar. Komt een derde terug omdat er iets niet klopte, dan zijn dat er veel minder. Fouten voorkomen levert dus net zoveel op als extra mensen aannemen.',
+          why: 'Vijf mensen die elk drie klussen per week doen, halen er zo’n 700 per jaar. Komt een derde terug omdat er iets niet klopte, dan zijn dat er veel minder. Fouten voorkomen kan dus evenveel opleveren als extra mensen aannemen.',
         },
         {
           lintOk: 'Een wettelijke plicht is een geloofwaardige reden voor standaarden; hij verklaart alleen niet waarom het sneller gaat.',
-          q: 'Een netbeheerder bouwde elk transformatorhuisje anders. Nu gebruikt hij voor bijna alle huisjes hetzelfde ontwerp. Waarom gaat het bouwen daardoor sneller?',
+          q: 'Een netbeheerder bouwde elk netstation (transformatorhuisje) anders. Nu gebruikt hij voor bijna alle huisjes hetzelfde ontwerp. Waarom gaat het bouwen daardoor sneller?',
           options: ['De toezichthouder hoeft een vast ontwerp niet meer te keuren', 'Je tekent het één keer, koopt samen in en de ploeg kent het werk', 'Er is voor een vast ontwerp geen vergunning meer nodig', 'Een huisje met een vast ontwerp kan meer stroom aan'],
           answer: 'Je tekent het één keer, koopt samen in en de ploeg kent het werk',
           why: 'Het scheelt niet op één plek, maar op drie: tekenen, inkopen en bouwen. En is er bij de ene klus vertraging, dan kan het huisje naar een andere klus, want het past overal. Een vergunning blijft gewoon nodig.',
@@ -2134,8 +2134,8 @@ export default {
         {
           q: 'Een netbeheerder betaalt klanten om op drukke uren minder te gebruiken, zodat hij geen nieuwe kabel hoeft te leggen. Welke nadelen heeft dat? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij heeft daarna geen plannen voor kabels meer nodig', 'Het is meestal uitstel: de kabel moet er later toch komen', 'Iemand moet elke dag meten en controleren of klanten het doen', 'Zonneparken mogen hieraan meedoen, maar bedrijven niet', 'Het is onduidelijk wie betaalt als een klant zich er niet aan houdt'],
-          answers: ['Het is meestal uitstel: de kabel moet er later toch komen', 'Iemand moet elke dag meten en controleren of klanten het doen', 'Het is onduidelijk wie betaalt als een klant zich er niet aan houdt'],
+          options: ['Hij heeft daarna geen plannen voor kabels meer nodig', 'Het is meestal uitstel: de kabel moet er later toch komen', 'Iemand moet elke dag meten en controleren of klanten het doen', 'Zonneparken mogen hieraan meedoen, maar bedrijven niet', 'Er moet apart worden geregeld wie betaalt als een klant zich er niet aan houdt'],
+          answers: ['Het is meestal uitstel: de kabel moet er later toch komen', 'Iemand moet elke dag meten en controleren of klanten het doen', 'Er moet apart worden geregeld wie betaalt als een klant zich er niet aan houdt'],
           why: 'Een kabel ligt er gewoon, maar een afspraak moet je elke dag laten werken. Toch is uitstel veel waard: klanten hoeven niet jaren te wachten. Bedrijven kunnen gewoon meedoen, en plannen maken blijft nodig, want het verbruik groeit door.',
         },
       ],
@@ -2264,7 +2264,7 @@ export default {
       said: 'Wat engineers zeggen: “We kunnen ze morgen aansluiten als ze een tijdsafhankelijk contract tekenen en tussen vijf en acht van het net af blijven.”',
       recall: [
         {
-          q: 'Twee even grote zonneparken zitten aan één kabel. Park A mag altijd hooguit 70% leveren. Park B mag alles leveren, maar krijgt betaald om te minderen als de netbeheerder erom vraagt. Het is zonnig en de kabel heeft ruimte. Wat gebeurt er?',
+          q: 'Twee even grote zonneparken zitten aan één kabel. Park A mag nooit meer dan 70% leveren. Park B mag alles leveren, maar krijgt betaald om te minderen als de netbeheerder erom vraagt. Het is zonnig en de kabel heeft ruimte. Wat gebeurt er?',
           options: ['Beide leveren alles, want de kabel heeft toch ruimte', 'Beide leveren 70%, want zo is het afgesproken', 'A levert alles, en B wacht tot erom wordt gevraagd', 'B levert alles, en A blijft op 70% steken'],
           answer: 'B levert alles, en A blijft op 70% steken',
           hint: 'Bedenk wanneer elk van de twee regelingen effect heeft.',
@@ -2298,7 +2298,7 @@ export default {
             ['Capaciteitsbeperkingscontract (CBC)', 'Je krijgt geld om op verzoek onder een grens te blijven'],
             ['Capaciteitssturingscontract (CSC)', 'Je krijgt geld om op verzoek minder te gebruiken, of juist meer'],
           ],
-          why: 'Bij het eerste weet je vooraf welke uren het zijn. Bij de andere twee belt de netbeheerder als het nodig is. Het derde kan twee kanten op, en dat is handig bij veel zon: dan wil je dat iemand juist stroom gebruikt.',
+          why: 'Bij het eerste weet je vooraf welke uren het zijn. Bij de andere twee geeft de netbeheerder een seintje als het nodig is: de afroep. Het derde kan twee kanten op, en dat is handig bij veel zon: dan wil je dat iemand juist stroom gebruikt.',
         },
         {
           q: 'In één gebied is het stroomnet vanavond te vol. De netbeheerder lost dat op met een ruil tussen twee bedrijven. Wat hoort bij die ruil? Kies alle juiste antwoorden.',
@@ -2476,7 +2476,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een stationnetje in een wijk is op winteravonden te zwaar belast. Iemand stelt een buurtbatterij voor. Zet op volgorde hoe je uitzoekt of dat een goed idee is.',
+          q: 'Een netstation (transformatorhuisje) in een wijk is op winteravonden te zwaar belast. Iemand stelt een buurtbatterij voor. Zet op volgorde hoe je uitzoekt of dat een goed idee is.',
           kind: 'order',
           items: [
             'Meten hoeveel het te veel is, en hoeveel uur per avond',
@@ -2512,8 +2512,8 @@ export default {
       title: 'Flex of verzwaren: de waarde van uitstel',
       pre: [
         {
-          q: 'Een verzwaring van €6 miljoen kan met flexcontracten drie jaar later. Wat is de belangrijkste winst van dat uitstel?',
-          options: ['De verzwaring blijkt daarna niet meer nodig te zijn, ook niet op termijn', 'De ACM betaalt de flexkosten achteraf grotendeels aan je terug', 'Je hebt geen vangnet meer nodig voor als de flex niet komt', 'Het geld wordt later uitgegeven, en dat scheelt rente'],
+          q: 'Een kabelverzwaring van € 6 miljoen kan drie jaar wachten, als klanten tegen betaling op drukke uren minder gebruiken (flexcontracten). Wat is de belangrijkste winst van dat uitstel?',
+          options: ['De verzwaring blijkt daarna niet meer nodig te zijn, ook niet op termijn', 'De ACM betaalt de flexkosten achteraf grotendeels aan je terug', 'Je hoeft niets achter de hand te hebben als klanten niet minderen', 'Het geld wordt later uitgegeven, en dat scheelt rente'],
           answer: 'Het geld wordt later uitgegeven, en dat scheelt rente',
           why: 'Over € 6 miljoen betaal je elk jaar rente. Drie jaar later lenen scheelt dus drie jaar rente. De kabel komt er meestal wel, en intussen betaal je de klanten die minder gebruiken. Uitstel loont zolang die betalingen lager zijn dan de rente.',
         },
@@ -2610,12 +2610,12 @@ export default {
           pairs: [
             ['Beschikbaarheidsvergoeding', 'Een vast bedrag per jaar, om klaar te staan'],
             ['Activeringsvergoeding', 'Een bedrag voor elke keer dat het koelhuis echt mindert'],
-            ['Omslagjaar', 'Het jaar waarin betalen duurder wordt dan de kabel laten wachten'],
+            ['Omslagjaar', 'Het jaar waarin deze vergoedingen meer kosten dan het uitstel oplevert'],
           ],
           why: 'Het koelhuis krijgt dus ook geld als er een zachte winter komt en niemand belt. Wordt het elk jaar drukker, dan belt de netbeheerder vaker en loopt de tweede post op. Op een dag is de kabel dan goedkoper.',
         },
         {
-          q: 'Een netbeheerder stelt een kabelverzwaring uit en koopt in plaats daarvan flex in. Wanneer stopt het uitstellen met flex met lonen?',
+          q: 'Een netbeheerder stelt een kabelverzwaring uit. In plaats daarvan betaalt hij klanten om op drukke uren minder te gebruiken: hij koopt flex in. Wanneer loont dat uitstel niet meer?',
           options: ['Als de klant met flex een hoger tarief betaalt', 'Als de flex per jaar meer kost dan het uitstel', 'Na vijf jaar, volgens de Systeemcode', 'Als de kabel meer dan 80% belast is'],
           answer: 'Als de flex per jaar meer kost dan het uitstel',
           why: 'Uitstel bespaart ieder jaar evenveel rente, maar de betalingen aan klanten groeien mee met de drukte. Op een dag kosten die meer dan de rente die je spaart. Dan is de kabel goedkoper. Hoe vol de kabel nu is, zegt daar niets over.',

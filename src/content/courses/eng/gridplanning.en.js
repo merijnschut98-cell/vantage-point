@@ -10,7 +10,7 @@ export default {
           q: 'A planner chooses a transformer for an old street with 100 homes on gas. Each home can use at most 17 kW at a time. How much did such a transformer have to supply at the busiest moment in the past?',
           options: ['About 100 to 150 kW', 'About 850 kW, half', 'About 1,700 kW, the full sum', 'About 17 kW, one home'],
           answer: 'About 100 to 150 kW',
-          why: 'One is cooking, another is not at home, and hardly anyone uses all they can at the same moment. Over the whole street that leaves only 1 to 1.5 kW per home. With heat pumps this no longer holds, because on a cold evening almost all of them run together.',
+          why: 'One is cooking, another is not at home, and hardly anyone uses all they can at the same moment. Planners call that simultaneity. Over the whole street that leaves only 1 to 1.5 kW per home. With heat pumps this no longer holds, because on a cold evening almost all of them run together.',
         },
       ],
       parts: [
@@ -121,17 +121,17 @@ export default {
           why: 'A measurement tells what happened in that one winter. A cable lies there for decades, and one day a hard winter comes. Then the heat pumps run longer and more often together, just when nobody can do without heating.',
         },
         {
-          q: 'A hundred homes together can use 1,000 kW. At the busiest moment they use 100 kW together. A planner calls that a simultaneity factor of 0.1. What is right about such a factor? Choose all the right answers.',
+          q: 'A hundred homes together can use 1,000 kW. At the busiest moment they use 100 kW together. A planner calls that a simultaneity factor of 0.1. What is right about such a factor? Select all that apply.',
           kind: 'all',
           options: ['It is higher if there are more homes in the group', 'You divide the peak of the group by the separate peaks together', 'It can go above 1 when it is very cold', 'At 0.1, a tenth of everything is in use at the busiest moment'],
           answers: ['You divide the peak of the group by the separate peaks together', 'At 0.1, a tenth of everything is in use at the busiest moment'],
           why: '100 divided by 1,000 is 0.1. Above 1 is impossible: the group can never use more than all the homes together can. And with more homes the factor drops, because the bigger the group, the more the peaks are spread over the evening.',
         },
         {
-          q: 'For an old neighbourhood on gas a planner knows how much power each home needs at the busiest moment. He uses that number for a new neighbourhood with heat pumps too. What can a colleague best say?',
+          q: 'A planner knows how much power a home in an old neighbourhood on gas needs at the busiest moment. He uses that number for a new neighbourhood with heat pumps too. What is the best thing a colleague can say?',
           options: ['“Keep that number, and add a quarter to be on the safe side”', '“Calculate with fewer homes, so that the result is right again”', '“Treat the whole neighbourhood in your sum as one big customer”', '“Work out separately what the heat pumps and charge points need”'],
           answer: '“Work out separately what the heat pumps and charge points need”',
-          why: 'On gas everyone cooks or showers at their own moment. Heat pumps almost all run together on a cold evening, so the old number is much too low. Adding a quarter is a guess. Calculating per kind of device shows where the peak really comes from.',
+          why: 'In a neighbourhood on gas everyone cooks or does the washing at their own moment. Heat pumps almost all run together on a cold evening, so the old number is much too low. Adding a quarter is a guess. Calculating per kind of device shows where the peak really comes from.',
         },
       ],
       practice: [
@@ -261,13 +261,13 @@ export default {
           options: ['It can take less current, because the ground around it gets warmer', 'More current goes through it, because the neighbours push it in', 'Nothing, because what a cable can take depends on thickness and soil', 'Nothing, because the customers on that cable ask no more than before'],
           answer: 'It can take less current, because the ground around it gets warmer',
           hint: 'A cable gets warm from the current. Where does that heat have to go?',
-          why: 'A cable has to lose its heat to the ground. If that ground is already warm from the neighbours, that works less well. The same current can then suddenly be too much. That is why a planner also looks at what lies next to a cable.',
+          why: 'A cable has to lose its heat to the ground. If that ground is already warm from the neighbours, that works less well. The same current can then suddenly be too much. How much a cable can take is called its rating. So that also depends on what lies next to it.',
         },
         {
           q: 'A big power cable in the neighbourhood can take 250 to 300 amps. A new factory needs 173. What does that mean for the cable?',
           options: ['There is still plenty of room, because this is less than a quarter', 'This does not fit, because it is far more than the cable can take', 'This one customer already takes up more than half of the cable', 'This just does not fit, because it is slightly more than the cable takes'],
           answer: 'This one customer already takes up more than half of the cable',
-          why: '173 of the 300 is already 58%, and of the 250 even 69%. A lot of homes and shops hang on such a cable as well. So one big customer can decide whether a new cable is needed. The power here is 3 MVA, at 10,000 volts.',
+          why: '173 of the 300 is already 58%, and of the 250 even 69%. A lot of homes and shops are on such a cable as well. So one big customer can decide whether a new cable is needed. The power here is 3 MVA, at 10,000 volts.',
         },
         {
           q: 'In a new housing area every roof has solar panels. On sunny afternoons the inverters keep switching themselves off: the boxes that make solar power fit for the socket. What is the most likely cause?',
@@ -282,7 +282,7 @@ export default {
           why: 'The station supplies the sum of all cables at that moment. If one cable has a big factory and the others mainly homes, that one cable is full while the total is modest. So a bigger transformer does not solve this.',
         },
         {
-          q: 'A planner has a computer work out how the current flows through a neighbourhood. Such a calculation is called a load flow. What does the computer tell him afterwards? Choose all the right answers.',
+          q: 'A planner has a computer work out how the current flows through a neighbourhood. Such a calculation is called a load flow. What does the computer tell him afterwards? Select all that apply.',
           kind: 'all',
           options: ['How many customers are on a cable', 'How full a cable or transformer is', 'How big the chance is that a cable breaks', 'Whether the voltage at the customers stays right'],
           answers: ['How full a cable or transformer is', 'Whether the voltage at the customers stays right'],
@@ -343,7 +343,7 @@ export default {
       title: 'Forecast per station: from scenario to bottleneck',
       pre: [
         {
-          q: 'A transformer station supplied 36 MVA at the busiest moment last year and can handle 45. New customers have been promised 6 MVA but do not use it yet. What does a planner count with for the coming years?',
+          q: 'A transformer station supplied 36 MVA at the busiest moment last year and can handle 45. New customers have been promised 6 MVA but do not use it yet. What should a planner reckon with for the coming years?',
           options: ['With 36, plus part of the promised 6, plus growth at the old customers', 'With 36, because that is what was really measured', 'With 45 plus the promised 6, because together that is the maximum', 'With 36, plus the applications from the whole region, to be safe'],
           answer: 'With 36, plus part of the promised 6, plus growth at the old customers',
           why: 'The 36 is a good start, but it will not stay that way: the new customers will start running, and the old ones buy heat pumps and cars. If you leave that out, 9 MVA seems free that will soon be gone.',
@@ -430,7 +430,7 @@ export default {
       said: 'What engineers say: “In the high scenario it is full in 2028, in the low one in 2030. But if all those promises really come, it’s next year.”',
       recall: [
         {
-          q: 'A planner predicts how busy a station will be in ten years. He adds up three things: the measured peak of now, what has been promised to new customers, and the expected growth. What is right about that? Choose all the right answers.',
+          q: 'A planner predicts how busy a station will be in ten years. He adds up three things: the measured peak of now, what has been promised to new customers, and the expected growth. What is right about that? Select all that apply.',
           kind: 'all',
           options: ['“Growth” is about new customers who still have to be connected', 'The peak of now is measured, the growth remains an expectation', 'A promise counts only in part, because some use less', 'You add promise and growth together as one number, which is clearest', 'If you keep the three apart, you see what is certain and what is not', 'You first correct the measured peak for a mild or hard winter'],
           answers: ['The peak of now is measured, the growth remains an expectation', 'A promise counts only in part, because some use less', 'If you keep the three apart, you see what is certain and what is not', 'You first correct the measured peak for a mild or hard winter'],
@@ -464,7 +464,7 @@ export default {
       ],
       practice: [
         {
-          q: 'New customers have been promised 8 MVA together on a station. Nobody knows how much they will really use. A planner wants to predict in which year the station is full. How does he best count that 8?',
+          q: 'New customers have been promised 8 MVA together on a station. Nobody knows how much they will really use. A planner wants to predict in which year the station is full. What is the best way to count those 8 MVA?',
           kind: 'best',
           options: ['In full, so that he is at least not too late with building', 'Not yet, and he adjusts it once the customers are running', 'In part, and he also shows the year for a different part', 'Like the next station: customers there used half'],
           answer: 'In part, and he also shows the year for a different part',
@@ -600,7 +600,7 @@ export default {
           why: 'Put the 1,000 results in a row from low to high and walk to number 950. So in one in twenty winters the load does go above it. The planner takes that risk on purpose, because a cable for the very heaviest winter is much more expensive.',
         },
         {
-          q: 'A farmer wants solar panels on a big barn at the end of a long cable. A planner finds out how much solar power can still be added. What decides that? Choose all the right answers.',
+          q: 'A farmer wants solar panels on a big barn at the end of a long cable. A planner finds out how much solar power can still be added. What decides that? Select all that apply.',
           kind: 'all',
           options: ['How much the farmer pays for his connection', 'How much current the cable and the transformer can take', 'Whether the protection still works with current from two sides', 'Whether the voltage at the customers stays within the limits', 'How old the cable is according to the records'],
           answers: ['How much current the cable and the transformer can take', 'Whether the protection still works with current from two sides', 'Whether the voltage at the customers stays within the limits'],
@@ -630,7 +630,7 @@ export default {
           why: 'The first shows for how many hours it is too busy, the second how big the chance of that is. With the third you can answer a customer. And if you pick a mild winter for the weather, the result looks better than it is.',
         },
         {
-          q: 'A colleague has calculated a whole year for the cable in a street. “See, we don’t need to lay a thicker cable.” What do you best ask first?',
+          q: 'A colleague has calculated a whole year for the cable in a street. “See, we don’t need to lay a thicker cable.” What is the best question to ask first?',
           kind: 'best',
           options: ['How much a thicker cable would cost per metre, digging included', 'Which winter he assumed, and how heavy the busiest hour was then', 'How many homes in the street already have a heat pump, and since when', 'How good the data on the cables and homes in the street are, and how old'],
           answer: 'Which winter he assumed, and how heavy the busiest hour was then',
@@ -762,7 +762,7 @@ export default {
       said: 'What engineers say: “Thermally it copes easily, but at that length you won’t make the voltage at the end.”',
       recall: [
         {
-          q: 'At the end of a long street the light flickers in the evening: too much voltage is lost on the way through the cable. What makes that loss bigger? Choose all the right answers.',
+          q: 'At the end of a long street the light flickers in the evening: too much voltage is lost on the way through the cable. What makes that loss bigger? Select all that apply.',
           kind: 'all',
           options: ['A few homes in the street that stand empty', 'More charge points in the street, so more current', 'A thinner cable, which holds the current back more', 'A thicker cable, which holds the current back less'],
           answers: ['More charge points in the street, so more current', 'A thinner cable, which holds the current back more'],
@@ -775,10 +775,10 @@ export default {
           why: 'The current has already had a long journey: through the big station, a long cable to the neighbourhood and a small transformer. Each part uses a bit of the leeway. If the street cable takes it all, the last home drops below 207 volts.',
         },
         {
-          q: 'From a big station a power cable runs in a loop past the small transformer kiosks in a neighbourhood, and back again. How is such a loop in the Netherlands usually set on an ordinary day?',
+          q: 'From a big station a power cable runs in a ring past the distribution substations (transformer kiosks) in a neighbourhood, and back again. How is such a ring in the Netherlands usually switched on an ordinary day?',
           options: ['Fully closed, so that the power comes from two sides', 'In separate pieces, which cannot be joined together', 'Open in one place, so that each kiosk gets power from one side', 'Doubled, with two cables side by side to each kiosk'],
           answer: 'Open in one place, so that each kiosk gets power from one side',
-          why: 'If something breaks, only half of the loop goes dark. After that the grid operator closes the open spot, and most kiosks get power from the other side. If the loop were always closed, one fault would take everything out at once.',
+          why: 'That open spot is called the normally open point. If something breaks, only half of the ring goes dark. After that the grid operator closes the open point, and most kiosks get power from the other side. If the ring were always closed, one fault would take everything out at once.',
         },
         {
           q: 'A long low-voltage cable does not get anywhere near too hot, but customers at the end complain about flickering lights and appliances cutting out. What do you check first?',
@@ -790,7 +790,7 @@ export default {
           q: 'A short circuit occurs at the end of a long, thin street cable. The fuse at the start should then melt quickly, but here it takes dangerously long. Why?',
           options: ['Too much current flows, and then a fuse stays whole', 'The voltage is too high there, and that keeps the fuse cool', 'The long cable holds the current back, so too little flows', 'The cable is too thick there, so the heat does not reach the fuse'],
           answer: 'The long cable holds the current back, so too little flows',
-          why: 'A fuse melts faster when more current goes through it. A long, thin cable slows the current, even in a short circuit. Then the fuse melts slowly, while there is danger all that time. That is why a designer checks this, even if the cable is thick enough otherwise.',
+          why: 'A fuse melts faster when more current goes through it. A long, thin cable limits the short-circuit current too. Then the fuse melts slowly, while there is danger all that time. That is why a designer checks this, even if the cable is thick enough otherwise.',
         },
         {
           q: 'A designer checks a new cable on four points. Which question does he ask for each point?',
@@ -923,9 +923,9 @@ export default {
       said: 'What engineers say: “Each feeder is neatly below its limit, but together they can no longer back each other up. The reserve has been eaten.”',
       recall: [
         {
-          q: 'Two equally thick cables feed a neighbourhood together. If one breaks, the other has to take over everything. How full may the two together be at most at the busiest moment?',
-          options: ['Half as full as one cable can take', 'As full as both cables together can take', 'Just as full as one cable can take', 'Two thirds of what both together can take'],
-          answer: 'Just as full as one cable can take',
+          q: 'Two equally thick cables feed a neighbourhood together. If one breaks, the other has to take over everything. How much current may flow through the two together at most at the busiest moment?',
+          options: ['Half of what one cable can take', 'As much as both cables together can take', 'As much as one cable can take', 'Two thirds of what both together can take'],
+          answer: 'As much as one cable can take',
           why: 'After a fault everything goes through the cable that is left, so the total has to fit in it. If you divide it fairly, each cable is normally only half full. That seems a waste, but that empty half is the backup.',
         },
         {
@@ -941,17 +941,17 @@ export default {
           why: 'Move the open point and stations shift from the full feeder to the quiet one. That is a matter of switching, without digging. A new feeder or transformer costs far more.',
         },
         {
-          q: 'A neighbourhood gets power through a loop of cables. After a fault a technician now drives past the boxes to switch. The grid operator makes those switches remotely operated. What gets better?',
+          q: 'A neighbourhood gets power through a ring of cables. After a fault a technician now drives past the distribution substations to switch there. The grid operator makes those switches remotely operated. What gets better?',
           options: ['The cables can take more current', 'The backup cable has more room left', 'The cables break less often', 'The power is back sooner after a fault'],
           answer: 'The power is back sooner after a fault',
           why: 'Driving and searching takes hours, pressing a button a few minutes. Otherwise the cables stay as they were: just as thick and just as vulnerable. So if you want fewer faults or more room, you have to do something else.',
         },
         {
-          q: 'The transformer kiosks of a neighbourhood are on a loop of two cables. In one place that loop is open. What is right about it? Choose all the right answers.',
+          q: 'The distribution substations (transformer kiosks) of a neighbourhood are on a ring of two cables. In one place that ring is open. What is right about it? Select all that apply.',
           kind: 'all',
-          options: ['At the open spot the two cables can be joined together', 'On an ordinary day the current runs around the whole loop', 'After a fault most kiosks get power from the other side', 'In a fault the whole neighbourhood is dark until the cable is fixed'],
+          options: ['At the open spot the two cables can be joined together', 'On an ordinary day the current runs around the whole ring', 'After a fault most kiosks get power from the other side', 'In a fault the whole neighbourhood is dark until the cable is fixed'],
           answers: ['At the open spot the two cables can be joined together', 'After a fault most kiosks get power from the other side'],
-          why: 'Because of the open spot only one half goes dark in a fault. Technicians close off the broken part and close the open spot. Then the other cable takes over the healthy kiosks, and the repair can calmly wait until the next day.',
+          why: 'Because of the open spot, the normally open point, only one half goes dark in a fault. Technicians isolate the broken part and close the open point. Then the other cable takes over the healthy kiosks, and the repair can safely wait until the next day.',
         },
         {
           q: 'Two feeders supply a ring together; if one fails, the other takes over. All new customers land on the same feeder. It stays just below its limit. What happens to the reserve?',
@@ -999,7 +999,7 @@ export default {
       title: 'N-1 and redundancy',
       pre: [
         {
-          q: 'A big station has two transformers of the same size. The law demands that the station keeps supplying if one fails. How much power may the grid operator then firmly promise to customers?',
+          q: 'A big station turns high voltage into medium voltage and has two transformers of the same size. The law demands that it keeps supplying if one fails. How much power may the grid operator then firmly promise to customers?',
           options: ['As much as both can handle together', 'Three quarters of what one transformer can handle', 'Half of what one of them can handle', 'As much as one of them can handle'],
           answer: 'As much as one of them can handle',
           why: 'If one fails, the other has to carry everything. So half of the station stands ready as backup. The jargon for this demand is N-1: it also works with one part fewer. If you promise more, the lights go out in a winter fault.',
@@ -1095,9 +1095,9 @@ export default {
         },
         {
           q: 'A station has two transformers that are each other’s backup. One of them has to be off for a week for maintenance. The grid operator chooses a quiet week in spring. Why?',
-          options: ['Then the technicians work faster, because it is warmer outside', 'Then the other can manage on its own, because there is no backup that week', 'Then backup is not needed, because that demand applies to winter', 'Then the law allows it, because maintenance is forbidden in winter'],
-          answer: 'Then the other can manage on its own, because there is no backup that week',
-          why: 'For a week everything hangs on one transformer. In winter it might not manage the use alone. In a quiet week it can, and if something does go wrong, the consequences are smaller. It is never entirely without risk.',
+          options: ['Then the technicians work faster, because it is warmer outside', 'Then the other can cope, because there is no backup that week', 'Then backup is not needed, because that demand applies to winter', 'Then the law allows it, because maintenance is forbidden in winter'],
+          answer: 'Then the other can cope, because there is no backup that week',
+          why: 'For a week everything hangs on one transformer: there is no N-1 any more, engineers say. In winter it might not manage alone. In a quiet week it can, and if something does go wrong, the consequences are smaller. It is never entirely without risk.',
         },
         {
           q: 'During digging work a cable in a medium-voltage ring has been torn. Customers have no power. How do they usually get it back before the repair?',
@@ -1116,26 +1116,26 @@ export default {
           q: 'Somewhere in the power grid a cable breaks. How soon is the power back? That depends on which cable it is.',
           kind: 'match',
           pairs: [
-            ['A high-voltage line between cities', 'Almost at once: there is always a second way, the law demands it'],
-            ['A cable in the loop past the transformer kiosks of a neighbourhood', 'Usually within a few hours: first someone has to switch'],
+            ['A high-voltage line between cities', 'Almost at once: there is a second way, the law demands it'],
+            ['A cable in the ring past the distribution substations of a neighbourhood', 'Usually within a few hours: first someone has to switch'],
             ['The cable under one street', 'Only when the cable is fixed: there is no second way'],
           ],
           why: 'The more people depend on a cable, the more backup goes with it. Cities hang on a high-voltage line, a few dozen homes on a street cable. Laying a second cable under every street would be far too expensive.',
         },
         {
           q: 'A station has spare room for emergencies. It has now been sold to customers who promise to stop as soon as something fails. What must the planner arrange first?',
-          options: ['Find more such customers, so that the backup is well used', 'Drop the demand for backup for this station, now that it is sold', 'Make a list of these customers for the board', 'Try out whether those customers really stop within a few minutes'],
+          options: ['Find more such customers, so that the backup is well used', 'Drop the backup requirement for this station, now that it is sold', 'Make a list of these customers for the board', 'Try out whether those customers really stop within a few minutes'],
           answer: 'Try out whether those customers really stop within a few minutes',
           why: 'In a fault there is no time to call and wait. If the customers do not stop fast enough, the transformer that is left gets overloaded and everything goes dark. A promise on paper is a backup only once you have tested it.',
         },
       ],
       practice: [
         {
-          q: 'A station is built so that it keeps supplying if one part fails. So in which events do the customers keep power? Choose all the right answers.',
+          q: 'A station is built so that it keeps supplying if one part fails. So in which events do the customers keep power? Select all that apply.',
           kind: 'all',
-          options: ['Two parts break on the same day', 'One of the transformers breaks', 'Something breaks while another part is under maintenance', 'One of the cables to the station breaks', 'One of the rails that divide the power in the station breaks'],
-          answers: ['One of the transformers breaks', 'One of the cables to the station breaks', 'One of the rails that divide the power in the station breaks'],
-          why: 'The station can cope with one at a time, not two. Maintenance counts too: if a part is already off, the backup is used up, and nothing else may break. That is why a grid operator plans maintenance in a quiet period, such as spring.',
+          options: ['Two parts break on the same day', 'One of the transformers breaks', 'Something breaks while another part is under maintenance', 'One of the cables to the station breaks', 'One of the busbars that divide the power in the station breaks'],
+          answers: ['One of the transformers breaks', 'One of the cables to the station breaks', 'One of the busbars that divide the power in the station breaks'],
+          why: 'Engineers call this N-1: the station can cope with one at a time, not two. Maintenance counts too: if a part is already off, the backup is used up, and nothing else may break. That is why a grid operator plans maintenance in a quiet period, such as spring.',
         },
       ],
       situation: {
@@ -1253,11 +1253,11 @@ export default {
           q: 'Once in fifty years a station may fail for a few days. A planner wants to express that risk in euros per year. What does he multiply?',
           options: ['The power customers miss, the number of customers and the hours', 'The cost of the repair and the number of customers affected', 'The chance per year, the power customers miss and what it is worth', 'The cost of a solution and the number of years it lasts'],
           answer: 'The chance per year, the power customers miss and what it is worth',
-          why: 'Chance times damage, that is what it is about. Once in fifty years is a chance of 2% a year. If customers miss € 5 million worth of power, the risk is € 100,000 a year. Without the chance you know only how bad one time is.',
+          why: 'It comes down to chance times damage. Once in fifty years is a chance of 2% a year. If customers miss € 5 million worth of power, the risk is € 100,000 a year. Without the chance you know only how bad one time is.',
         },
         {
           q: 'A grid operator considers a second cable against outages. It costs the equivalent of € 100,000 a year. When is it worth that money?',
-          options: ['If it takes away more than € 100,000 of risk per year', 'If it lasts more than forty years without maintenance', 'If the chance of an outage now is smaller than 1% a year', 'If the regulator has approved the calculation'],
+          options: ['If it takes away more than € 100,000 of risk per year', 'If it lasts more than forty years without maintenance', 'If the chance of an outage now is smaller than 1% a year', 'If the regulator has approved the second cable'],
           answer: 'If it takes away more than € 100,000 of risk per year',
           why: 'If without the cable you would lose € 150,000 a year on average to outages and with it almost nothing, you earn it back. If it saves only € 40,000, look for something cheaper, such as customers who stop for a while in an outage.',
         },
@@ -1266,13 +1266,13 @@ export default {
           hint: 'It is much more than the price of the power itself: think of what a factory loses in an hour without power.',
           options: ['About € 69', 'About € 690', 'About € 69,000', 'About € 6.9 million'],
           answer: 'About € 69,000',
-          why: 'Buying a megawatt-hour of power costs only a fraction of that. Missing it costs much more: machines stand still and people cannot work. The exact figure from 2022 is € 68,887. Grid operators use it to decide whether extra backup is worth its money.',
+          why: 'Buying a megawatt-hour of power costs only a fraction of that. Missing it costs much more: machines stand still and people cannot work. The exact figure from 2022 is € 68,887. It is called the VOLL (value of lost load), and grid operators use it to decide whether extra backup is worth its money.',
         },
         {
-          q: 'A grid operator wants to build a large station without a spare transformer. His calculation shows the risk is small, and it saves millions. Why can he not simply do that?',
+          q: 'A grid operator wants to build a large station on the 110 kilovolt high-voltage grid without a spare transformer. Its calculation shows the risk is small, and it saves millions. Why can it not simply do that?',
           options: ['By law you may not express a risk in euros', 'A transformer is usually replaced within a day after a fault', 'The national grid operator designs these stations itself', 'The law demands backup here, and you must apply for an exception'],
           answer: 'The law demands backup here, and you must apply for an exception',
-          why: 'Sometimes a whole city depends on such a station. That is why the law does not leave the choice to a sum by the grid operator. If he has a good reason, he can ask the regulator for an exemption.',
+          why: 'Sometimes a whole city depends on such a station. That is why the law demands N-1 here: if one part fails, the power may be gone only briefly. A calculation of its own does not change that. If the operator has a good reason, it can ask the regulator for an exemption.',
         },
         {
           q: 'A grid operator wants to know whether a backup cable is worth its money. Put the steps in order.',
@@ -1285,16 +1285,16 @@ export default {
           why: 'You can compare euros per year only with euros per year. So the risk has to be converted first. Without the first estimate you have nothing to convert, and whoever starts with the cost often looks for a risk to match.',
         },
         {
-          q: '“Backup for this station costs € 300,000 a year and the risk is worth only € 200,000, so away with it”, says a planner. What is wrong with that reasoning? Choose all the right answers.',
+          q: '“Backup for this station costs € 300,000 a year and the risk is worth only € 200,000, so away with it”, says a planner. What is wrong with that reasoning? Select all that apply.',
           kind: 'all',
-          options: ['He could have ignored the law, because the risk in euros is small', 'With a higher amount per missed hour of power the result turns around', 'The chance of failure is an estimate, so the amount looks surer than it is', 'An outage that rarely happens should not have been counted', 'A hospital is on the station, and that does not fit in an amount'],
-          answers: ['With a higher amount per missed hour of power the result turns around', 'The chance of failure is an estimate, so the amount looks surer than it is', 'A hospital is on the station, and that does not fit in an amount'],
+          options: ['He looks too much at the law, because the risk in euros is small', 'With a higher amount per missed megawatt-hour the result can turn around', 'The chance of failure is an estimate, so the amount looks surer than it is', 'An outage that rarely happens should not have been counted', 'A hospital is on the station, and that does not fit in an amount'],
+          answers: ['With a higher amount per missed megawatt-hour the result can turn around', 'The chance of failure is an estimate, so the amount looks surer than it is', 'A hospital is on the station, and that does not fit in an amount'],
           why: 'One amount hides how much guesswork is in it. So also show the result with a different chance or a different value. A rare, long outage simply counts. And if the law demands backup, no sum will help.',
         },
       ],
       practice: [
         {
-          q: 'A backup cable is worth its money if you use the regulator’s amount for an hour without power. With the grid operator’s own lower amount it just is not. What do you put in the proposal to the board?',
+          q: 'A backup cable is worth its money if you use the regulator’s amount per megawatt-hour of power that customers miss. With the grid operator’s own lower amount it just is not. What do you put in the proposal to the board?',
           options: ['The result with the high amount, because that is safest', 'Both results, and which amount goes with which result', 'The result with the low amount, because that is cheapest', 'The result with the average of the two amounts'],
           answer: 'Both results, and which amount goes with which result',
           why: 'If the decision hangs on one assumption, the board has to know. If you show only one result, you have already made the choice for them. An average seems fair, but it hides that the answer flips.',
@@ -1603,10 +1603,10 @@ export default {
           q: 'The grid in an area is full and four projects are on the waiting list. Under the rules one kind of project may go first of all. Which one?',
           options: ['The project that has been on the list longest', 'The project that asks for the most power', 'The project that offers the most money for it', 'The project that makes room for the others'],
           answer: 'The project that makes room for the others',
-          why: 'A battery that gives power back at busy hours makes the whole queue shorter. That is why such a project goes even before police and hospitals. After that come safety and basic needs, and whoever has no priority waits in order of application.',
+          why: 'A battery that gives power back at busy hours makes the whole queue shorter. Such a customer is called a congestion reliever and goes even before police and hospitals. After that come safety and basic needs, and whoever has no priority waits in order of application.',
         },
         {
-          q: 'A planner wants to know how much power a region needs in ten years. Which information helps him? Choose all the right answers.',
+          q: 'A planner wants to know how much power a region needs in ten years. Which information helps him? Select all that apply.',
           kind: 'all',
           options: ['How many stations a contractor can build per year', 'Where the region wants wind turbines and solar farms', 'Which neighbourhoods the municipality takes off gas', 'How many new technicians are added per year', 'Which companies are already on the waiting list'],
           answers: ['Where the region wants wind turbines and solar farms', 'Which neighbourhoods the municipality takes off gas', 'Which companies are already on the waiting list'],
@@ -1626,7 +1626,7 @@ export default {
       ],
       practice: [
         {
-          q: 'If power use grows fast, a station is full around 2030. If it grows slowly, it is not. The grid operator already has land for a new station. Permits take years. What does it do best?',
+          q: 'If power use grows fast, a station is full around 2030. If it grows slowly, it is not. The grid operator already has land for a new station. Permits take years. What is the best thing to do?',
           kind: 'best',
           options: ['Build the station now, because it may go fast', 'Apply for the permit now, and decide about building later', 'Take the station out of the plan, because it may also go slowly', 'Wait until it is certain, and then apply for the permit'],
           answer: 'Apply for the permit now, and decide about building later',
@@ -1746,17 +1746,17 @@ export default {
       said: 'What engineers say: “Money we have. It’s about what we get most out of three team-years of substation engineering.”',
       recall: [
         {
-          q: 'Cable A yields € 1 million next year, cable B only in twenty years. A planner counts that million for B for much less. Why?',
+          q: 'Cable A yields € 1 million next year, cable B only in twenty years. In the calculation a planner gives B’s million a much lower value. Why?',
           options: ['Money you get later is worth less now', 'The regulator does not count later proceeds', 'Later proceeds often turn out lower in reality', 'Costs and proceeds have to fall in the same year'],
           answer: 'Money you get later is worth less now',
           why: 'With a million from next year you can do something else for twenty years, or you have to borrow less. That is why a planner converts everything back to today. Then you can put a fast and a slow solution side by side fairly.',
         },
         {
-          q: 'Two projects give power to equally many customers on the waiting list. One takes three years of work by a specialised engineer, the other one year. There is enough money, but not enough such engineers. On what do you best compare the projects?',
+          q: 'Two projects give power to equally many customers on the waiting list. One takes three years of work by a specialised engineer, the other one year. There is enough money, but not enough such engineers. What is the best way to compare the projects?',
           kind: 'best',
-          options: ['On what they cost in total in euros', 'On how much room they give per engineering year', 'On how old the station is that they belong to', 'On how many customers are on the waiting list'],
-          answer: 'On how much room they give per engineering year',
-          close: 'On what they cost in total in euros',
+          options: ['By what they cost in total in euros', 'By how much room they give per engineering year', 'By how old the station is that they belong to', 'By how many customers are on the waiting list'],
+          answer: 'By how much room they give per engineering year',
+          close: 'By what they cost in total in euros',
           why: 'Divide the result by what is scarcest. Here that is the engineers: with three years of work you could also do three of the other projects. The total cost is the best measure if the money has run out and there are enough people.',
         },
         {
@@ -1780,7 +1780,7 @@ export default {
           why: 'Digging once often saves more than the exact order, so a little later is fine. But the reinforcement ranks higher for a reason: waiting for years leaves the bottleneck in place. Combining with years of delay is right only when the bottleneck itself is also years away.',
         },
         {
-          q: 'A grid operator makes a ranking of projects, because there are too few people to do everything at once. What makes such a list stop working? Choose all the right answers.',
+          q: 'A grid operator makes a ranking of projects, because there are too few people to do everything at once. What makes such a list stop working? Select all that apply.',
           kind: 'all',
           options: ['A cable goes sooner because the municipality is opening the street anyway', 'Almost any project gets the label “urgent”', 'Nobody can explain where the points come from', 'Next to the points it also shows how many technicians a project takes', 'The order is overturned once in a few weeks'],
           answers: ['Almost any project gets the label “urgent”', 'Nobody can explain where the points come from', 'The order is overturned once in a few weeks'],
@@ -1789,7 +1789,7 @@ export default {
       ],
       practice: [
         {
-          q: 'There are too few engineers for everything. You can do project P: 20 MW of room for the waiting list. Or Q and R together: 6 MW of room, and an old station that is less likely to fail. What do you best ask first?',
+          q: 'There are too few engineers for everything. You can do project P: 20 MW of room for the waiting list. Or Q and R together: 6 MW of room, and an old station that becomes less likely to fail. What is the best question to ask first?',
           kind: 'best',
           options: ['Which of the three projects costs the least', 'Whether a contractor can prepare project Q', 'Whether people are in danger if that old station fails', 'How many customers are on the waiting list at Q'],
           answer: 'Whether people are in danger if that old station fails',
@@ -1924,13 +1924,13 @@ export default {
           q: 'Before a crew can dig, planners get the job ready: drawing, permit, materials. A team wants to know how many jobs it can handle per year. What does that depend on?',
           options: ['On how many crews stand ready outside to dig', 'On how much money the grid operator may spend this year', 'On how many people there are, and how much they must redo', 'On how many customers are waiting for power right now'],
           answer: 'On how many people there are, and how much they must redo',
-          why: 'Five people who each do three jobs a week reach about 700 a year. If a third comes back because something was wrong, it is far fewer. So preventing mistakes yields just as much as hiring extra people.',
+          why: 'Five people who each do three jobs a week reach about 700 a year. If a third comes back because something was wrong, it is far fewer. So preventing mistakes can yield as much as hiring extra people.',
         },
         {
-          q: 'A grid operator built each transformer kiosk differently. Now it uses the same design for almost all kiosks. Why does building go faster?',
+          q: 'A grid operator built each distribution substation (transformer kiosk) differently. Now it uses the same design for almost all kiosks. Why does building go faster?',
           options: ['The regulator no longer has to approve a fixed design', 'You draw it once, buy in bulk and the crew knows the work', 'A fixed design no longer needs a permit', 'A kiosk with a fixed design can handle more power'],
           answer: 'You draw it once, buy in bulk and the crew knows the work',
-          why: 'It saves not in one place but in three: drawing, buying and building. And if one job is delayed, the kiosk can go to another job, because it fits everywhere. A permit is still needed.',
+          why: 'It saves time not in one place but in three: drawing, buying and building. And if one job is delayed, the kiosk can go to another job, because it fits everywhere. A permit is still needed.',
         },
         {
           q: 'A grid operator works with contractors on a framework agreement. What do those contractors most need from the grid operator?',
@@ -1976,7 +1976,7 @@ export default {
             ['Rework', 'The drawing was wrong, so part has to be redone'],
             ['First time right', 'The crew comes once, and everything is right at once'],
           ],
-          why: 'The last is where you want to go: right the first time. That works only if the job is well prepared, and a fixed design helps with that. Redoing something costs time twice: first the planner’s and then the crew’s.',
+          why: 'The last is what you are aiming for: right the first time. That works only if the job is well prepared, and a fixed design helps with that. Redoing something costs time twice: first the planner’s and then the crew’s.',
         },
       ],
       situation: {
@@ -2120,7 +2120,7 @@ export default {
           why: 'The cable is too small only when both farms run at full power together, and that rarely happens: strong wind comes mainly in winter, bright sun in summer. In those few hours one of the two has to supply a bit less. Jargon: cable pooling.',
         },
         {
-          q: 'A cable in the countryside is getting too full. The grid operator thinks of a thicker one, but it will not be there for five years. What should it best ask first?',
+          q: 'A cable in the countryside is getting too full. The grid operator thinks of a thicker one, but it will not be there for five years. What is the best question to ask first?',
           kind: 'best',
           options: ['How long the digging takes, and what a kilometre of cable costs', 'How much room can be gained without a new cable', 'Whether the customers on the cable want to pay more', 'Whether the regulator approves the thicker cable'],
           answer: 'How much room can be gained without a new cable',
@@ -2128,10 +2128,10 @@ export default {
           why: 'Perhaps a solar farm can supply a bit less, or two companies can share a connection. Then there is room as soon as next year. What building costs and how long it takes is the best question once this turns out to yield too little.',
         },
         {
-          q: 'A grid operator pays customers to use less at busy hours, so that it does not have to lay a new cable. What drawbacks does that have? Choose all the right answers.',
+          q: 'A grid operator pays customers to use less at busy hours, so that it does not have to lay a new cable. What drawbacks does that have? Select all that apply.',
           kind: 'all',
-          options: ['After that it needs no more building plans', 'It is usually a delay: the cable has to come later anyway', 'Someone must measure and check daily whether customers do it', 'Solar farms may take part in this, but companies may not', 'It is unclear who pays if a customer does not stick to it'],
-          answers: ['It is usually a delay: the cable has to come later anyway', 'Someone must measure and check daily whether customers do it', 'It is unclear who pays if a customer does not stick to it'],
+          options: ['After that it needs no more building plans', 'It is usually a delay: the cable has to come later anyway', 'Someone must measure and check daily whether customers do it', 'Solar farms may take part in this, but companies may not', 'It has to be settled separately who pays if a customer does not stick to it'],
+          answers: ['It is usually a delay: the cable has to come later anyway', 'Someone must measure and check daily whether customers do it', 'It has to be settled separately who pays if a customer does not stick to it'],
           why: 'A cable is simply there, but an agreement has to be made to work day after day. Still, delay is worth a lot: customers do not have to wait for years. Companies can simply take part, and making plans is still needed, because use keeps growing.',
         },
       ],
@@ -2260,7 +2260,7 @@ export default {
       said: 'What engineers say: “We can connect them tomorrow if they sign a time-dependent contract and stay off the grid between five and eight.”',
       recall: [
         {
-          q: 'Two solar farms of the same size are on one cable. Farm A may always supply at most 70%. Farm B may supply everything, but gets paid to cut back when the grid operator asks. It is sunny and the cable has room. What happens?',
+          q: 'Two solar farms of the same size are on one cable. Farm A may never supply more than 70%. Farm B may supply everything, but gets paid to cut back when the grid operator asks. It is sunny and the cable has room. What happens?',
           options: ['Both supply everything, because the cable has room anyway', 'Both supply 70%, because that is the agreement', 'A supplies everything, and B waits until it is asked', 'B supplies everything, and A is stuck at 70%'],
           answer: 'B supplies everything, and A is stuck at 70%',
           hint: 'Think about when each of the two arrangements has an effect.',
@@ -2281,8 +2281,8 @@ export default {
         },
         {
           q: 'A grid operator does not lay a thicker cable, because a factory promises to use less power on busy evenings. What can most easily go wrong?',
-          options: ['The factory needs a heavier connection for the agreement', 'The factory does not cut back, just on the evening it is needed', 'The factory cuts back, and that upsets the national balance', 'The cable may no longer be replaced because of the agreement'],
-          answer: 'The factory does not cut back, just on the evening it is needed',
+          options: ['The factory needs a heavier connection for the agreement', 'The factory does not cut back, on the very evening it is needed', 'The factory cuts back, and that upsets the national balance', 'The cable may no longer be replaced because of the agreement'],
+          answer: 'The factory does not cut back, on the very evening it is needed',
           why: 'A cable always works; a promise has to be kept each time. If the factory has a rush order that evening, the cable gets overloaded after all. That is why the grid operator measures along, and has something in reserve for when it fails.',
         },
         {
@@ -2293,10 +2293,10 @@ export default {
             ['Capacity-limiting contract (CBC)', 'You get paid to stay under a limit on request'],
             ['Capacity steering contract (CSC)', 'You get paid to use less on request, or more'],
           ],
-          why: 'With the first you know beforehand which hours it is. With the other two the grid operator calls when needed. The third works both ways, which is handy with a lot of sun: then you want someone to use power.',
+          why: 'With the first you know beforehand which hours it is. With the other two the grid operator sends a message when needed: the call-off. The third works both ways, which is handy with a lot of sun: then you want someone to use power.',
         },
         {
-          q: 'In one area the power grid is too full tonight. The grid operator solves it with a swap between two companies. What belongs to that swap? Choose all the right answers.',
+          q: 'In one area the power grid is too full tonight. The grid operator solves it with a swap between two companies. What belongs to that swap? Select all that apply.',
           kind: 'all',
           options: ['The area is cut off from the rest for a few hours', 'A company in the area uses less power tonight', 'A company outside the area uses the same amount more', 'Across the Netherlands total use stays the same'],
           answers: ['A company in the area uses less power tonight', 'A company outside the area uses the same amount more', 'Across the Netherlands total use stays the same'],
@@ -2343,10 +2343,10 @@ export default {
       title: 'Batteries on the grid',
       pre: [
         {
-          q: 'In an area where the power grid is full, a big battery is coming. The owner buys power when it is cheap and sells when it is expensive. Does that make the grid there quieter?',
-          options: ['Yes, because a battery takes the rush away', 'Yes, as long as the battery is big enough', 'No, because batteries cannot help a grid', 'Not by itself: it may start charging at a busy hour'],
+          q: 'In an area where the power grid is full, a big battery is coming. The owner buys power when it is cheap and sells when it is expensive. Does that relieve the grid there?',
+          options: ['Yes, because a battery takes the load off', 'Yes, as long as the battery is big enough', 'No, because batteries cannot help a grid', 'Not by itself: it may start charging at a busy hour'],
           answer: 'Not by itself: it may start charging at a busy hour',
-          why: 'The price follows the whole of the Netherlands, the rush only this area. If power is cheap nationally while it is already full here, the battery makes it worse. With an agreement about the busy hours it can help.',
+          why: 'The price follows the whole of the Netherlands, the load on the grid only this area. If power is cheap nationally while the grid here is already full, the battery makes it worse. With an agreement about the busy hours it can help.',
         },
       ],
       parts: [
@@ -2447,7 +2447,7 @@ export default {
           q: 'Four batteries stand in an area where the power grid is full in the evening. Which one most easily makes it worse?',
           options: ['The battery that shares a cable with a solar farm', 'The battery that does what the grid operator asks', 'The battery that helps a factory to peak less', 'The battery that mainly watches the power price'],
           answer: 'The battery that mainly watches the power price',
-          why: 'The power price is national. It can be low because it is very windy at sea, while the grid here is already full. Then this battery starts charging and adds to the rush. The other three watch what happens on the cable here.',
+          why: 'The power price is national. It can be low because it is very windy at sea, while the grid here is already full. Then this battery starts charging and adds to the load. The other three watch what happens on the cable here.',
         },
         {
           q: 'The grid is full, but a battery owner may still connect. The contract says he is sure of power in 85% of the hours of the year. What does he give up?',
@@ -2456,7 +2456,7 @@ export default {
           why: 'In that 15% the grid operator may say: not now. It is about hours, not about a smaller battery. In return the owner does not have to wait years for a place, and can simply trade in all the other hours.',
         },
         {
-          q: 'A grid operator looks at when a battery really helps a full power grid. In which cases is that so? Choose all the right answers.',
+          q: 'A grid operator looks at when a battery really helps a full power grid. In which cases is that so? Select all that apply.',
           kind: 'all',
           options: ['It charges fully at seven in the evening, when everyone is cooking', 'It supplies a factory with power at the moment the factory peaks', 'It charges with solar power by day and gives it back in the evening', 'It charges and discharges when the national price is favourable', 'It helps a neighbourhood for a few years, until a bigger transformer comes'],
           answers: ['It supplies a factory with power at the moment the factory peaks', 'It charges with solar power by day and gives it back in the evening', 'It helps a neighbourhood for a few years, until a bigger transformer comes'],
@@ -2471,7 +2471,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A small station in a neighbourhood is overloaded on winter evenings. Someone suggests a neighbourhood battery. Put in order how you find out whether that is a good idea.',
+          q: 'A distribution substation (transformer kiosk) in a neighbourhood is overloaded on winter evenings. Someone suggests a neighbourhood battery. Put in order how you find out whether that is a good idea.',
           kind: 'order',
           items: [
             'Measure how much too much it is, and for how many hours per evening',
@@ -2507,8 +2507,8 @@ export default {
       title: 'Flex or build: the value of deferral',
       pre: [
         {
-          q: 'A €6 million reinforcement can be done three years later with flex contracts. What is the main gain from that deferral?',
-          options: ['The reinforcement turns out not to be needed afterwards, not even later', 'The ACM pays the flex costs back to you afterwards, largely', 'You no longer need a safety net for when the flex does not come', 'The money is spent later, and that saves interest'],
+          q: 'A €6 million cable reinforcement can wait three years, if customers use less at busy hours in return for payment (flex contracts). What is the main gain from that delay?',
+          options: ['The reinforcement turns out not to be needed afterwards, not even later', 'The ACM later pays most of the flex costs back to you', 'You need nothing in reserve for when customers do not cut back', 'The money is spent later, and that saves interest'],
           answer: 'The money is spent later, and that saves interest',
           why: 'On € 6 million you pay interest every year. So borrowing three years later saves three years of interest. The cable usually still comes, and meanwhile you pay the customers who use less. Delay pays as long as those payments are lower than the interest.',
         },
@@ -2605,15 +2605,15 @@ export default {
           pairs: [
             ['Availability payment', 'A fixed amount per year, for standing by'],
             ['Activation payment', 'An amount for each time the cold store really cuts back'],
-            ['Break-even year', 'The year in which paying gets dearer than letting the cable wait'],
+            ['Break-even year', 'The year in which these payments cost more than the delay yields'],
           ],
           why: 'So the cold store also gets money if a mild winter comes and nobody calls. If it gets busier each year, the grid operator calls more often and the second item goes up. One day the cable is then cheaper.',
         },
         {
-          q: 'A grid operator postpones a cable reinforcement and buys flex instead. When does deferring with flex stop paying off?',
+          q: 'A grid operator postpones a cable reinforcement. Instead it pays customers to use less at busy hours: it buys flex. When does that delay stop paying off?',
           options: ['When the customer with flex has to pay a higher tariff', 'When flex costs more per year than the deferral yields', 'After five years, according to the System Code rules', 'When the cable is more than 80% loaded at peak'],
           answer: 'When flex costs more per year than the deferral yields',
-          why: 'Delay saves the same interest each year, but the payments to customers grow with the rush. One day they cost more than the interest you save. Then the cable is cheaper. How full the cable is now says nothing about that.',
+          why: 'Delay saves the same interest each year, but the payments to customers grow as the grid gets busier. One day they cost more than the interest you save. Then the cable is cheaper. How full the cable is now says nothing about that.',
         },
         {
           q: 'A grid operator pays customers to use less power on busy evenings. More and more heat pumps are coming to the neighbourhood. Why does that paying get more expensive each year?',
