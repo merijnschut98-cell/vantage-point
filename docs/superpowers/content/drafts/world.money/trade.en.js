@@ -115,7 +115,7 @@ export default {
           q: 'A country scraps the tax on shoes from abroad. Millions of people pay a little less for their shoes. In one region three shoe factories close. What is true? Select all that apply.',
           kind: 'all',
           hint: 'Keep the country as a whole and the individual people apart.',
-          options: ['The country as a whole can be better off, even with those closures', 'If the country sells more than it buys, its people end up better off', 'The gain is spread thin, the loss sits in one place', 'If the gain is larger than the loss, those laid off get their share automatically'],
+          options: ['The country as a whole can be better off, even with those closures', 'If the country sells more than it buys, the whole population ends up better off', 'The gain is spread thin, the loss sits in one place', 'If the gain is larger than the loss, those laid off get their share automatically'],
           answers: ['The country as a whole can be better off, even with those closures', 'The gain is spread thin, the loss sits in one place'],
           why: 'All those small gains together can be more than the loss. Still, one region loses its jobs. The people who worked there get something back only when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
         },
