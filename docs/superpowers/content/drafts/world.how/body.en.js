@@ -206,6 +206,7 @@ export default {
         },
         {
           q: 'At the bar a clubmate suddenly speaks unclearly and one corner of his mouth droops. After five minutes it is completely gone. “I was just tired”, he says. What do you do?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Can something serious in the brain also pass by itself?',
           options: [
             'Call 112 and say what time it began',
@@ -464,6 +465,7 @@ export default {
         },
         {
           q: 'A teammate has had a blow to the head and is now sitting in the changing room. At first he just had a bit of a headache. An hour later it is much worse and he has to vomit. What do you do?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Is it getting better or worse, and what can that mean inside his head?',
           options: ['Call 112 and stay with him', 'Take him home to sleep', 'Give him paracetamol and water', 'Send him to the GP tomorrow'],
           answer: 'Call 112 and stay with him',
@@ -895,6 +897,7 @@ export default {
         {
           q: 'A bottle of sports drink says: “Scientifically proven: faster recovery”. You e-mail the maker. Which questions help you judge how strong that evidence is? Select all that apply.',
           kind: 'all',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Which answers are about the study, and which about the sales?',
           options: [
             'How many top athletes drink it?',

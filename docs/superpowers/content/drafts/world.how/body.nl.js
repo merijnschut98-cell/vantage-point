@@ -156,6 +156,7 @@ export default {
         },
         {
           q: 'Je had als kind mazelen. Twintig jaar later zit je een middag naast iemand met mazelen, en je wordt niet ziek. Waaraan dank je dat vooral?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Wat bleef er na de eerste keer in je lichaam achter?',
           options: [
             'Je huid en neus laten dit virus niet meer door',
@@ -382,6 +383,7 @@ export default {
       recall: [
         {
           q: 'Het is het laatste kwartier van een zware wedstrijd. Rustig lopen lukt je nog, maar sprinten niet meer: je benen voelen leeg. Welke voorraad in je lichaam is waarschijnlijk bijna op?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Een kleine voorraad die snel levert, is het eerst leeg.',
           options: [
             'Het vet dat onder je huid ligt',
@@ -468,6 +470,7 @@ export default {
         },
         {
           q: 'Een teamgenoot heeft een klap op zijn hoofd gehad en zit nu in de kleedkamer. Eerst had hij alleen wat hoofdpijn. Een uur later is die veel erger en moet hij overgeven. Wat doe je?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Wordt het beter of slechter, en wat kan dat in zijn hoofd betekenen?',
           options: [
             '112 bellen en bij hem blijven',
@@ -482,6 +485,7 @@ export default {
       practice: [
         {
           q: 'Operators draaien nu eerst een week nachtdiensten, dan een week avonddiensten en dan een week ochtenddiensten. Ze zijn vaak moe. Jij mag het rooster aanpassen, maar de nachtdienst moet blijven. Wat is volgens het RIVM meestal de beste keus?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'In welke richting schuift hun begintijd nu op, en is dat gunstig?',
           options: [
             'Dezelfde volgorde houden, maar per dag van dienst wisselen',
@@ -750,6 +754,7 @@ export default {
       pre: [
         {
           q: 'Raad eens. Stel: je leest dat een nieuwe neusspray tegen hooikoorts de kans op een bloedneus verdubbelt. Jij wilt weten hoe groot die kans voor jou wordt. Wat zoek je het eerst op?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Twee keer heel weinig is nog steeds weinig.',
           options: [
             'Hoeveel mensen de spray al hebben gebruikt',
@@ -891,6 +896,7 @@ export default {
         },
         {
           q: 'Stel: een teamgenoot stuurt een bericht met de kop “Sportspray halveert spierpijn, bewijst nieuw onderzoek”. Er deden 24 mensen mee, geloot in twee groepen. Wat wil je nu het liefst weten voordat je het gelooft?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Wat gebeurt er vaak met de uitkomst van één klein onderzoek?',
           options: [
             'Of het aan een bekende universiteit is gedaan',
@@ -904,6 +910,7 @@ export default {
         {
           q: 'Op een flesje sportdrank staat: “Wetenschappelijk bewezen: sneller herstel”. Je mailt de maker. Welke vragen helpen je om te beoordelen hoe sterk dat bewijs is? Kies alle juiste antwoorden.',
           kind: 'all',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Welke antwoorden gaan over het onderzoek, en welke over de verkoop?',
           options: [
             'Hoeveel topsporters drinken het?',
