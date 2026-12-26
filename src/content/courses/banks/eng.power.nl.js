@@ -71,11 +71,11 @@ export default {
       level: 3,
       source: { lesson: 'eng.power.reactive', quote: 'De gebruikelijke oplossing is een condensatorbank (capacitor bank): condensatoren die de blindstroom ter plekke leveren, zodat het net dat niet hoeft te doen.' },
       kind: 'best',
-      q: 'Tientallen kleine motoren gaan de hele dag aan en uit en vragen blindstroom: stroom die geen werk doet. Condensatoren leveren die, maar versterken soms de storing van frequentieregelaars. Die zijn er ook veel. Wat is de beste keuze?',
+      q: 'Tientallen kleine motoren gaan de hele dag aan en uit en vragen blindstroom: stroom die geen werk doet. Condensatoren kunnen die leveren, maar maken de storing van de vele frequentieregelaars soms erger. Wat is de beste keuze?',
       options: ['Condensatoren in stappen, met spoelen tegen storing', 'Vaste condensatoren, met spoelen tegen storing', 'Een condensator bij iedere motor, die meeschakelt', 'Een grotere transformator, die dit aankan'],
       answer: 'Condensatoren in stappen, met spoelen tegen storing',
       close: 'Een condensator bij iedere motor, die meeschakelt',
-      why: 'Condensatoren die in stappen schakelen, volgen de wisselende vraag. De spoelen (smoorspoelen) voorkomen dat ze de storing versterken. Vaste condensatoren leveren te veel zodra er motoren uitgaan. Een condensator per motor is goed bij één grote motor die veel draait; hier heb je er tientallen nodig, zonder die bescherming.',
+      why: 'Condensatoren die in stappen schakelen, volgen de wisselende vraag. De spoelen (smoorspoelen) voorkomen dat ze de storing versterken. Vaste condensatoren leveren te veel zodra er motoren uitgaan. Een condensator per motor is goed bij één grote motor; hier heb je er tientallen nodig, zonder die bescherming.',
     },
     {
       id: 'b8',

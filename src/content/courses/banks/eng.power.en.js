@@ -71,11 +71,11 @@ export default {
       level: 3,
       source: { lesson: 'eng.power.reactive', quote: 'The usual fix is a capacitor bank: capacitors that supply the reactive current locally, so the grid does not have to.' },
       kind: 'best',
-      q: 'Dozens of small motors switch on and off all day and need reactive current: current that does no work. Capacitors supply it, but can amplify the disturbance from variable-speed drives. There are many of those too. What is the best choice?',
+      q: 'Dozens of small motors switch on and off all day and need reactive current: current that does no work. Capacitors can supply it, but sometimes make the disturbance from the many variable-speed drives worse. What is the best choice?',
       options: ['Capacitors in steps, with coils against disturbance', 'Fixed capacitors, with coils against disturbance', 'A capacitor at the motors themselves, switching along', 'A larger transformer that can take this'],
       answer: 'Capacitors in steps, with coils against disturbance',
       close: 'A capacitor at the motors themselves, switching along',
-      why: 'Capacitors that switch in steps follow the changing demand. The coils (reactors) stop them amplifying the disturbance. Fixed capacitors supply too much as soon as motors go off. A capacitor per motor is good for one large motor that runs a lot; here you would need dozens, without that protection.',
+      why: 'Capacitors that switch in steps follow the changing demand. The coils (reactors) stop them amplifying the disturbance. Fixed capacitors supply too much as soon as motors go off. A capacitor per motor is good for one large motor; here you would need dozens, without that protection.',
     },
     {
       id: 'b8',
