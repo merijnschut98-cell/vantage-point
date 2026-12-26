@@ -3,6 +3,7 @@ export default {
   items: [
     {
       id: 'b1',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'offer',
       level: 1,
       source: {
@@ -10,31 +11,32 @@ export default {
         quote: 'Een offerte wint op de eerste pagina: begin met het probleem van de klant in zijn getallen'
       },
       kind: 'mc',
-      q: 'De verkoopdirecteur van een brouwerij vraagt je om een offerte. Haar bottellijn staat per ploeg zo’n 22 keer stil, telkens ongeveer 6 minuten. In oktober wil ze onder de 10 keer zitten. Met welke zin begin je pagina één het best?',
+      q: 'Een brouwerijdirecteur wil een offerte. Haar bottellijn stopt 22 keer per ploeg, ze wil onder de 10. Met welke zin open je?',
       options: [
-        'Al twintig jaar helpen wij brouwerijen en tappers in negen landen om hun bedrijfsvoering efficiënter en betrouwbaarder te laten draaien.',
-        'Uw bottellijn staat per ploeg ongeveer 22 keer stil, telkens zo’n 6 minuten. U wilt in oktober onder de 10 stops per ploeg zitten.',
-        'Brouwerijen staan onder druk op hun marges en operational excellence is vandaag een beslissende hefboom voor de hele sector geworden.',
-        'Deze offerte beschrijft onze aanpak in drie fasen, het team dat het werk gaat doen en de kosten per fase.'
+        'Wij maken al twintig jaar bottellijnen in negen landen betrouwbaarder.',
+        'Uw lijn stopt 22 keer per ploeg; u wilt onder de 10.',
+        'Met onze aanpak in drie fasen brengen wij uw stops omlaag.',
+        'Wij meten eerst vier weken uw bottellijn en kiezen dan samen.'
       ],
-      answer: 'Uw bottellijn staat per ploeg ongeveer 22 keer stil, telkens zo’n 6 minuten. U wilt in oktober onder de 10 stops per ploeg zitten.',
-      why: 'Op pagina één besluit de sponsor of je haar probleem begrepen hebt, dus daar hoort het in haar eigen getallen. Een trend in de sector, je staat van dienst en je methode doen er allemaal toe, maar komen later in het document.'
+      answer: 'Uw lijn stopt 22 keer per ploeg; u wilt onder de 10.',
+      why: 'Op pagina één kijkt de sponsor of je haar probleem begrepen hebt: dus haar eigen getallen en haar doel. Je ervaring, je aanpak en de meting tellen ook, maar komen later.'
     },
     {
       id: 'b2',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'offer',
       level: 1,
       source: { lesson: 'pm.consult.proposal', quote: 'Het niveau van de maatstaf vandaag, gemeten voordat het werk begint, zodat je het resultaat later kunt laten zien.' },
       kind: 'mc',
-      q: 'Je gaat een luchthaven helpen met verkeerd geleide bagage. De manager operations zegt: “We willen gewoon minder kwijte koffers.” Wat leg je vast voordat je een doel in de offerte zet?',
+      q: 'Een luchthavenmanager zegt: “We willen minder kwijte koffers.” Wat leg je vast voordat je een doel in de offerte zet?',
       options: [
-        'Dat fase 1 de maatstaf en het doel bepaalt, nadat het contract getekend is',
-        'Een doel om het aantal verkeerd geleide koffers te halveren, zodat de sponsor ziet dat je ambitieus bent',
-        'Het gemiddelde van de sector voor verkeerd geleide bagage, als niveau waar deze luchthaven vanaf verbetert',
-        'Wat als verkeerd geleid telt, hoeveel koffers per duizend dat nu zijn en welk niveau een succes is'
+        'Niets nog: fase 1 bepaalt de maatstaf, na tekenen',
+        'Een stevig doel: halveren, dat toont ambitie',
+        'Het sectorgemiddelde: dat is het startpunt',
+        'Wat ‘kwijt’ telt, het niveau nu en wat succes is'
       ],
-      answer: 'Wat als verkeerd geleid telt, hoeveel koffers per duizend dat nu zijn en welk niveau een succes is',
-      why: 'Een maatstaf werkt pas als beide kanten weten hoe hij geteld wordt, waar hij nu staat en welk niveau succes is. Stel je dat uit, dan wordt het “minder” van de sponsor aan het eind een discussie, en een sectorgemiddelde zegt niets over deze luchthaven.'
+      answer: 'Wat ‘kwijt’ telt, het niveau nu en wat succes is',
+      why: 'Een doel werkt pas als beide kanten weten hoe je telt, waar het nu staat en wat succes is. Stel je dat uit, dan wordt ‘minder’ achteraf een discussie. Het sectorgemiddelde zegt niets over deze luchthaven.'
     },
     {
       id: 'b3',
@@ -42,14 +44,14 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.pricing', quote: 'Prijs met dagtarief, waarde of vaste prijs, reken risico-opslag bij een vaste prijs, leg meerwerk schriftelijk vast' },
       kind: 'match',
-      q: 'Een eenmanskantoor krijgt vier verzoeken. Koppel elk verzoek aan de manier van prijzen of werken die het best past.',
+      q: 'Je werkt alleen en krijgt vier vragen van klanten. Koppel elke vraag aan de beste prijsvorm of afspraak.',
       pairs: [
-        [ 'Een IT-manager wil een consultant voor het komende kwartaal op locatie en kan nog niet zeggen wat het werk gaat worden', 'Dagtarief' ],
-        [ 'Een klant wil een duidelijk afgebakende audit van twee magazijnen met één schriftelijk rapport', 'Vaste prijs, met precies erin wat je levert' ],
-        [ 'Een distributeur die je goed kent wil lagere voorraadkosten; de controller kan de besparing meten, en die hangt vooral van jouw werk af', 'Prijs op basis van wat het de klant oplevert' ],
-        [ 'Halverwege een opdracht met vaste prijs vraagt de klant om een derde magazijn erbij', 'Meerwerk afspreken' ]
+        [ 'Een kwartaal op locatie, werk nog onbekend', 'Dagtarief' ],
+        [ 'Afgebakende audit van twee magazijnen, één rapport', 'Vaste prijs voor precies die levering' ],
+        [ 'Lagere voorraadkosten: meetbaar, vooral door jou', 'Prijs naar wat het oplevert' ],
+        [ 'Halverwege de vaste prijs: derde magazijn erbij', 'Meerwerk afspreken' ]
       ],
-      why: 'Weet niemand wat het werk wordt, dan is een vaste prijs een gok: reken per dag. Staat het werk precies vast, dan kan een vaste prijs wel. Is het voordeel meetbaar en komt het door jou, dan kun je een deel daarvan vragen. En wat erbij komt, spreek je apart af, met dagen en prijs.'
+      why: 'Onbekend werk reken je per dag. Staat het werk vast, dan kan een vaste prijs. Is het voordeel meetbaar en komt het door jou, dan vraag je een deel ervan. Wat erbij komt, spreek je apart af met dagen en prijs.'
     },
     {
       id: 'b4',
@@ -57,21 +59,21 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.pricing', quote: 'De opgeschreven lijst van wat je oplevert, en wat niet.' },
       kind: 'all',
-      q: 'In een offerte met vaste prijs voor een voedselfabriek staat deze scope: analyse van vullijn 1 en 2, 8 interviews met operators, één schriftelijk rapport en twee workshops van drie uur. Welke latere verzoeken vallen buiten de afgesproken scope? Selecteer alles wat past.',
+      q: 'Vaste prijs: analyse van vullijn 1 en 2, 8 operatorinterviews, één rapport, twee workshops. Welke latere verzoeken zijn meerwerk? Kies alle juiste.',
       lintOk: 'a new request that only refines the report already owed; the learner has to weigh it against the written scope',
       options: [
-        'Vullijn 3 aan de analyse toevoegen',
-        'De grafieklabels in het rapport duidelijker maken, omdat de sponsor ze lastig te lezen vond',
-        'Vier extra interviews met operators houden omdat de nachtploeg te laat begon',
-        'De samenvatting voor de directie inkorten tot één pagina',
-        'Een derde workshop houden, nu voor de onderhoudsafdeling'
+        'Vullijn 3 ook analyseren',
+        'Onleesbare grafieklabels in het rapport duidelijker maken',
+        'Vier interviews extra: de nachtploeg was te laat',
+        'De directiesamenvatting inkorten tot één pagina',
+        'Een derde workshop, voor de onderhoudsafdeling'
       ],
       answers: [
-        'Vullijn 3 aan de analyse toevoegen',
-        'Vier extra interviews met operators houden omdat de nachtploeg te laat begon',
-        'Een derde workshop houden, nu voor de onderhoudsafdeling'
+        'Vullijn 3 ook analyseren',
+        'Vier interviews extra: de nachtploeg was te laat',
+        'Een derde workshop, voor de onderhoudsafdeling'
       ],
-      why: 'De scope noemt lijn 1 en 2, acht interviews, één rapport en twee workshops. Een derde lijn, vier extra interviews en een derde workshop zijn extra werk, dus elk daarvan vraagt om meerwerk met dagen en prijs. Duidelijkere labels en een kortere samenvatting verfijnen alleen het rapport dat je al schuldig bent.'
+      why: 'Een derde lijn, extra interviews en een derde workshop staan niet in de afspraak: vraag daarvoor meerwerk met dagen en prijs. Betere labels en een kortere samenvatting horen bij het rapport dat je al schuldig bent.'
     },
     {
       id: 'b5',
@@ -79,14 +81,14 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.pricing', quote: 'Een extra 15 tot 25% op een vaste prijs voor wat je nog niet kunt weten.' },
       kind: 'order',
-      q: 'Je schat een opdracht op 20 dagen van €1.000. Het worden er 26, waarvan 3 doordat de klant zijn data te laat leverde. In de offerte stond dat je op tijdige data rekende. Zet deze vier manieren van betalen op volgorde, van het laagste bedrag naar het hoogste.',
+      q: 'Schatting 20 dagen à €1.000; het worden er 26, 3 door late klantdata. Zet de betaling van laag naar hoog.',
       items: [
-        'Vaste prijs zonder risico-opslag, achteraf niets toegevoegd',
-        'Vaste prijs met 20% risico-opslag, achteraf niets toegevoegd',
-        'Dagtarief voor alle 26 gewerkte dagen',
-        'Vaste prijs met 20% risico-opslag, plus meerwerk voor de 3 late dagen'
+        'Vaste prijs zonder risico-opslag',
+        'Vaste prijs met 20% opslag',
+        'Dagtarief over 26 dagen',
+        '20% opslag plus meerwerk voor 3 dagen'
       ],
-      why: 'Zonder opslag betaalt de vaste prijs €20.000 voor 26 dagen werk. Met 20% opslag is het €24.000. Bij een dagtarief declareer je alle 26 dagen, dus €26.000. Opslag plus meerwerk voor de 3 dagen die aan de kant van de klant lagen geeft €24.000 plus €3.000, dus €27.000.'
+      why: 'Zonder opslag krijg je €20.000, met 20% opslag €24.000, per dag €26.000. Opslag plus 3 dagen meerwerk is €27.000: die vertraging lag bij de klant, en in de offerte stond dat je op tijdige data rekende.'
     },
     {
       id: 'b6',
@@ -94,35 +96,36 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.valuefee', quote: 'Een mix van een vaste fee voor het werk en een variabel deel voor het resultaat.' },
       kind: 'all',
-      q: 'Je biedt een webwinkel een hybride fee aan om het retourpercentage omlaag te brengen: een vaste fee voor je werk plus een bonus voor het resultaat. Welke conceptclausules voor de bonus lopen waarschijnlijk uit op een geschil? Selecteer alles wat past.',
+      q: 'Voor een webwinkel wil je een vaste fee plus bonus voor minder retouren. Welke bonusafspraken geven waarschijnlijk ruzie? Kies alle juiste.',
       options: [
-        'De bonus wordt betaald als het retourpercentage nadat het werk klaar is “duidelijk lager dan eerder” is',
-        'Retouren worden per honderd bestellingen geteld, zodat een drukke uitverkoop het cijfer niet vertekent',
-        'De bonus volgt de totale omzetgroei van de webwinkel in het contractjaar, die jij mee hebt helpen verhogen',
-        'Het resultaat wordt genomen uit de ene beste week van de laatste maand van het contract',
-        'Een bescheiden bonus, betaald als het retourpercentage in het laatste kwartaal onder een afgesproken niveau blijft'
+        'Bonus als retouren “duidelijk lager dan eerder” zijn',
+        'Retouren tellen per honderd bestellingen',
+        'Bonus volgt de totale omzetgroei van de winkel',
+        'De beste week van de laatste maand telt',
+        'Bonus als het laatste kwartaal onder een afgesproken niveau blijft'
       ],
       answers: [
-        'De bonus wordt betaald als het retourpercentage nadat het werk klaar is “duidelijk lager dan eerder” is',
-        'De bonus volgt de totale omzetgroei van de webwinkel in het contractjaar, die jij mee hebt helpen verhogen',
-        'Het resultaat wordt genomen uit de ene beste week van de laatste maand van het contract'
+        'Bonus als retouren “duidelijk lager dan eerder” zijn',
+        'Bonus volgt de totale omzetgroei van de winkel',
+        'De beste week van de laatste maand telt'
       ],
-      why: 'Een bonus loopt pas zonder ruzie als beide kanten weten wat “lager” betekent. Een vage formulering laat het beginniveau open, één beste week verbergt de trend, en de totale omzetgroei wordt door veel meer bepaald dan door jouw werk. Tellen per honderd bestellingen en een afgesproken niveau over een heel kwartaal laten weinig om over te twisten.'
+      why: 'Vaag (‘duidelijk lager’), één beste week en totale omzet leiden tot ruzie: er is geen helder beginniveau, of het cijfer hangt niet van jouw werk af. Tellen per honderd bestellingen en een vast niveau over een kwartaal zijn helder.'
     },
     {
       id: 'b7',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'offer',
       level: 3,
       source: { lesson: 'pm.consult.valuefee', quote: 'Het deel van een fee dat afhangt van een gemeten resultaat.' },
-      q: 'Een adviseur stelt een fee voor waarvan 40% een succesfee is op besparingen die ze zelf helpt berekenen. Welke waarborg voor haar onafhankelijkheid is het beste?',
+      q: 'Van een adviseur haar fee is 40% succesfee over besparingen die ze zelf helpt berekenen. Wat beschermt haar onafhankelijkheid het best?',
       options: [
-        'Vooraf schriftelijk afspreken dat de controller van de klant de methode bepaalt en de berekening doet',
-        'Aan het eindrapport een zin toevoegen dat een deel van de fee afhangt van de besparing',
-        'Een collega uit haar eigen kantoor de berekening van de besparing laten nakijken voordat die gefactureerd wordt',
-        'Besparingsbedragen met een tiende naar beneden afronden, zodat de klant een voorzichtige claim ziet, hoe het project ook afloopt'
+        'De controller van de klant rekent, methode vooraf vast',
+        'In het eindrapport melden dat de fee eraan hangt',
+        'Een collega van haar kantoor laat de berekening nakijken',
+        'Besparingen 10% naar beneden afronden, als voorzichtige claim'
       ],
-      answer: 'Vooraf schriftelijk afspreken dat de controller van de klant de methode bepaalt en de berekening doet',
-      why: 'Het risico is dat je inkomen afhangt van een getal dat je zelf helpt meten. De schoonste waarborg haalt het meten uit je handen: de methode ligt vóór het werk vast en de controller van de klant doet de berekening. Melden aan het eind, nakijken door je eigen kantoor en zelf een korting inbouwen laten het getal allemaal bij jou.'
+      answer: 'De controller van de klant rekent, methode vooraf vast',
+      why: 'Het risico: haar inkomen hangt aan een getal dat ze zelf meet. Het schoonst is dat de klant meet, met een methode die vóór het werk vaststaat. Melden, intern nakijken en afronden laten het getal bij haar.'
     },
     {
       id: 'b8',
@@ -130,30 +133,31 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'De kans op een risico maal de extra dagen die het zou kosten.' },
       kind: 'mc',
-      q: 'Een klus kan uitlopen. In je vaste prijs reken je per klus het gemiddelde aantal extra dagen mee. Klus 1: 30% kans op 12 dagen. Klus 2: 25% kans op 8 dagen, 50% kans op 3 dagen en 10% kans op 15 dagen. Voor welke klus reken je meer dagen?',
+      q: 'Je rekent per klus het gemiddelde aantal extra dagen. Klus 1: 30% kans op 12. Klus 2: 25% op 8, 50% op 3, 10% op 15. Welke krijgt meer dagen?',
       options: [
-        'Klus 1, 3,6 dagen meer',
-        'Klus 2, 14 dagen meer',
-        'Klus 2, 1,4 dagen meer',
-        'Klus 1, 1,4 dagen meer'
+        'Klus 1: 3,6 dagen meer',
+        'Klus 2: 14 dagen meer',
+        'Klus 2: 1,4 dagen meer',
+        'Klus 1: 1,4 dagen meer'
       ],
-      answer: 'Klus 2, 1,4 dagen meer',
-      why: 'Vermenigvuldig elke kans met het aantal dagen. Klus 1: 0,3 × 12 = 3,6. Klus 2: 0,25 × 8 = 2, 0,5 × 3 = 1,5 en 0,1 × 15 = 1,5; samen 5. Dat is 1,4 meer. Tel je alle dagen op zonder de kans, dan reken je op tegenvallers die meestal niet allemaal komen.'
+      answer: 'Klus 2: 1,4 dagen meer',
+      why: 'Kans maal dagen. Klus 1: 0,3 × 12 = 3,6. Klus 2: 2 + 1,5 + 1,5 = 5. Dus klus 2, met 1,4 dagen meer. Tel je dagen op zonder kans, dan reken je tegenvallers die meestal niet allemaal komen.'
     },
     {
       id: 'b9',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'offer',
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'De laagste prijs die je accepteert; daaronder zeg je nee.' },
-      q: 'Voor december heb je al zeker werk: 16 dagen voor €1.300 per dag. Een nieuwe klant wil in dezelfde weken ook zo’n 16 dagen werk, voor een vaste prijs, en dat werk kan makkelijk uitlopen. Hoe bepaal je de laagste prijs waarvoor je ruilt?',
+      q: 'December: 16 zekere dagen à €1.300. Een nieuwe klant wil in die weken vaste-prijswerk dat kan uitlopen. Wat is je ondergrens?',
       options: [
-        'Op je gewone dagtarief maal 16 dagen, want een bod eronder schept een precedent voor latere gesprekken met deze klant',
-        'Op het budget dat de nieuwe klant noemt, min een klein beetje korting om het werk te winnen',
-        'Op de prijs van je laatste offerte met vaste prijs, want de markt heeft al laten zien dat die prijs wordt geaccepteerd',
-        'Op wat het zekere werk in die weken oplevert, plus een toeslag voor het risico van uitloop'
+        'Gewoon 16 × je dagtarief: lager schept een precedent',
+        'Het klantbudget min wat korting, om te winnen',
+        'Je laatste vaste-prijsofferte: die accepteerde de markt',
+        'Wat het zekere werk oplevert, plus uitloopopslag'
       ],
-      answer: 'Op wat het zekere werk in die weken oplevert, plus een toeslag voor het risico van uitloop',
-      why: 'Neem je het nieuwe werk aan, dan loop je 16 × €1.300 = €20.800 mis. Dat is dus het minste wat het moet opbrengen. Loopt het uit, dan werk je extra dagen voor niets, dus daar reken je iets voor. Wat de klant wil betalen of wat je vorige keer vroeg, zegt niet of de ruil loont.'
+      answer: 'Wat het zekere werk oplevert, plus uitloopopslag',
+      why: 'Neem je het nieuwe werk aan, dan loop je 16 × €1.300 = €20.800 mis: dat is het minimum, plus iets voor dagen die je gratis werkt bij uitloop. Klantbudget en oude offerte zeggen niet of de ruil loont.'
     },
     {
       id: 'b10',
@@ -161,16 +165,16 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'Werken tegen dagtarief met een maximum waarboven je stopt of opnieuw afspreekt.' },
       kind: 'best',
-      q: 'Een ziekenhuislaboratorium wil een studie naar zijn digitale pathologieproces. Niemand kan zeggen of het 20 of 55 dagen kost, maar de financieel directeur eist een budgetplafond. Welke contractvorm is het beste?',
+      q: 'Een ziekenhuislab wil een studie die 20 of 55 dagen kan kosten. De financieel directeur eist een plafond. Welk contract is het beste?',
       options: [
-        'Een vaste prijs voor een eerste fase van 10 dagen, daarna nacalculatie met een maximum dat je baseert op wat je vond',
-        'Een vaste prijs voor de volle 55 dagen van de bovengrens, zodat de klant een zekere rekening heeft en jij het onbekende draagt',
-        'Een vaste prijs voor 20 dagen, waarbij jij de uitloop zelf draagt als de schatting te laag blijkt',
-        'Een dagtarief zonder plafond, zodat de dagen die je werkt betaald worden'
+        'Eerst 10 dagen vast, dan per dag met maximum',
+        'Vaste prijs voor 55 dagen: zekerheid voor hen',
+        'Vaste prijs voor 20 dagen: uitloop draag jij',
+        'Dagtarief zonder plafond: gewerkte dagen betaald'
       ],
-      answer: 'Een vaste prijs voor een eerste fase van 10 dagen, daarna nacalculatie met een maximum dat je baseert op wat je vond',
-      close: 'Een vaste prijs voor de volle 55 dagen van de bovengrens, zodat de klant een zekere rekening heeft en jij het onbekende draagt',
-      why: 'Bij zo’n brede bandbreedte is een vaste prijs een gok. Een korte eerste fase met vaste prijs, daarna nacalculatie met een plafond op basis van wat je leerde, geeft de financieel directeur haar plafond zonder dat jij het hele onbekende draagt. Een prijs voor 55 dagen is duur, en wint alleen als zij zekerheid boven alles wil.'
+      answer: 'Eerst 10 dagen vast, dan per dag met maximum',
+      close: 'Vaste prijs voor 55 dagen: zekerheid voor hen',
+      why: 'Bij zo’n brede marge is één vaste prijs een gok. Na een korte vaste fase weet je genoeg voor een eerlijk maximum. De prijs voor 55 dagen is duur en wint alleen als zij zekerheid boven alles wil.'
     },
     {
       id: 'b11',
@@ -178,14 +182,14 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.trust', quote: 'Of je doet wat je zegt, op het moment dat je het zei.' },
       kind: 'match',
-      q: 'Na je eerste maand in een project geeft een manager je feedback in vier opmerkingen. Koppel elke opmerking aan het deel van de vertrouwensformule waar ze over gaat.',
+      q: 'Vertrouwen heeft vier delen. Koppel elke opmerking van je manager aan het juiste deel.',
       pairs: [
-        [ '“De drie interviews die je deze week beloofde zijn gedaan, en ik kreeg de notities aan het eind van elke dag, zoals je zei.”', 'Betrouwbaarheid' ],
-        [ '“Je legde uit waarom de prognose elke december afwijkt, en je antwoorden hielden stand toen mijn controller doorvroeg.”', 'Geloofwaardigheid' ],
-        [ '“Mag ik je iets vragen wat ik mijn eigen team niet durf te vragen: denk je dat ik de juiste persoon ben om dit te leiden?”', 'Nabijheid' ],
-        [ '“Toen ik op een gat in je analyse wees, besteedde je het overleg aan bewijzen dat je het zelf al had gezien.”', 'Eigenbelang' ]
+        [ '“Alle drie de interviews deed je, notities elke avond.”', 'Betrouwbaarheid' ],
+        [ '“Je antwoorden hielden stand toen de controller doorvroeg.”', 'Geloofwaardigheid' ],
+        [ '“Ben ik wel de juiste om dit te leiden?”', 'Nabijheid' ],
+        [ '“Je wilde vooral bewijzen dat je het al zag.”', 'Eigenbelang' ]
       ],
-      why: 'De manager merkt vier dingen. Je deed wat je beloofde: betrouwbaarheid. Je wist waar je het over had, ook bij lastige vragen: geloofwaardigheid. Ze durft jou iets te vragen wat ze aan haar team niet vraagt: nabijheid. En je was meer bezig met gelijk krijgen dan met luisteren: eigenbelang, en dat verlaagt het vertrouwen.'
+      why: 'Beloofd en gedaan: betrouwbaarheid. Weten waarover je praat: geloofwaardigheid. Iets durven vragen dat ze niemand anders vraagt: nabijheid. Met jezelf bezig zijn: eigenbelang, en dat verlaagt het vertrouwen.'
     },
     {
       id: 'b12',
@@ -196,11 +200,11 @@ export default {
         quote: 'Vertrouwen is geloofwaardigheid plus betrouwbaarheid plus nabijheid, gedeeld door eigenbelang'
       },
       kind: 'gap',
-      q: 'Vul het ontbrekende getal in.',
-      text: 'De vertrouwensformule schat hoeveel een klant een adviseur vertrouwt. Een adviseur scoort 5 op geloofwaardigheid, 4 op betrouwbaarheid, 3 op nabijheid en 2 op eigenbelang: haar score is 6. Als haar eigenbelang 4 wordt, is haar score ___ .',
+      q: 'Vul het getal in.',
+      text: 'Vertrouwen: geloofwaardigheid 5, betrouwbaarheid 4, nabijheid 3, eigenbelang 2 geeft 6. Wordt eigenbelang 4, dan is de score ___ .',
       accept: [ '3' ],
       choices: [ '3', '4', '6', '8' ],
-      why: 'Het vertrouwen is de som van de eerste drie scores, gedeeld door het eigenbelang. Eerst (5 + 4 + 3) / 2 = 6, daarna 12 / 4 = 3. Verdubbelt het eigenbelang, dan halveert het vertrouwen. Zo kan een klant die merkt dat je vooral aan jezelf denkt, je veel minder vertrouwen, hoe goed je ook bent.'
+      why: 'Vertrouwen is de eerste drie opgeteld, gedeeld door eigenbelang: 12 / 2 = 6, daarna 12 / 4 = 3. Merkt een klant dat je vooral aan jezelf denkt, dan telt goed zijn veel minder.'
     },
     {
       id: 'b13',
@@ -208,19 +212,19 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'Je lost het probleem samen op, klant en adviseur brengen elk in wat ze weten (Block).' },
       kind: 'match',
-      q: 'Drie klanten zeggen wat ze van je willen. Koppel elk verzoek aan de rol die de klant daarmee van je vraagt.',
+      q: 'Drie klanten vragen je iets. Koppel elk verzoek aan de rol die de klant van je vraagt.',
       pairs: [
         [
-          '“Onze planner is met verlof. Bouw jij het rooster voor de komende vier weken, de regels geven wij je wel.”',
+          '“Planner is met verlof: maak jij het rooster?”',
           'Extra handen'
         ],
-        [ '“De raad van bestuur wil van jou één advies over welke van twee vestigingen dicht moet. Dat volgen we op.”', 'Expertrol' ],
+        [ '“Welke vestiging moet dicht? Wij volgen je.”', 'Expertrol' ],
         [
-          '“Ik wil met mijn team uitzoeken waarom het aantal retouren blijft stijgen. Jij brengt de methode, wij de werkvloer.”',
+          '“Zoek met ons team uit waarom retouren stijgen.”',
           'Samenwerkingsrol'
         ]
       ],
-      why: 'Een verzoek om te bouwen volgens de regels van de klant is extra handen: capaciteit, met de klant aan het roer. Vragen om een advies dat ze opvolgen is de expertrol. Samen een probleem uitzoeken, met de methode van jou en de kennis van het bedrijf van hen, is de samenwerkingsrol.'
+      why: 'Bouwen volgens hun regels is capaciteit: extra handen. Een advies dat ze volgen: expert. Samen uitzoeken, jij met de methode en zij met de werkvloer: samenwerking.'
     },
     {
       id: 'b14',
@@ -228,116 +232,120 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'Als expert, extra handen of samenwerker help je anders, en elke rol heeft een prijs' },
       kind: 'best',
-      q: 'Het bestelsysteem van een bakkerijketen stuurt sinds een update verkeerde aantallen naar de ovens. Het moet vóór het weekend opgelost zijn. Bij de keten weet niemand hoe het systeem werkt; jij wel. Welke manier van adviseren is hier de beste?',
+      q: 'Een bakkerijketen stuurt sinds een update verkeerde aantallen naar de ovens. Vóór het weekend moet het goed; alleen jij snapt het systeem. Beste rol?',
       options: [
-        'Samenwerkingsrol: een werkgroep met filiaalmanagers en het IT-team opzetten en de oplossing in een paar weken samen bouwen',
-        'Procesadviseur: het IT-team laten beschrijven wat ze zien en ze helpen de oorzaak zelf te vinden',
-        'Expertrol: het probleem overnemen, de oorzaak vinden en de oplossing zelf opleveren, en achteraf uitleggen',
-        'Extra handen: de controles uitvoeren die de IT-manager opsomt en het denkwerk aan hem laten'
+        'Samenwerken: werkgroep met filiaalmanagers en IT',
+        'Procesadviseur: IT helpen zelf de oorzaak vinden',
+        'Expert: zelf oplossen en daarna uitleggen',
+        'Extra handen: controles van de IT-manager uitvoeren'
       ],
-      answer: 'Expertrol: het probleem overnemen, de oorzaak vinden en de oplossing zelf opleveren, en achteraf uitleggen',
-      close: 'Samenwerkingsrol: een werkgroep met filiaalmanagers en het IT-team opzetten en de oplossing in een paar weken samen bouwen',
-      why: 'Er is haast en alleen jij hebt de kennis. Dan is zelf oplossen het snelst, en leg je daarna uit wat er was, zodat de keten het zelf kan. Samen bouwen wint als er weken de tijd voor is: dan leren ze meer. Als extra handen doe je wat de IT-manager zegt, terwijl hij de oorzaak niet kent.'
+      answer: 'Expert: zelf oplossen en daarna uitleggen',
+      close: 'Samenwerken: werkgroep met filiaalmanagers en IT',
+      why: 'Er is haast en alleen jij hebt de kennis: zelf oplossen, daarna uitleggen. Samen bouwen wint als er weken zijn. Als extra handen volg je een IT-manager die de oorzaak niet kent.'
     },
     {
       id: 'b15',
       topic: 'advisor',
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'Een helper die de klant helpt zijn eigen probleem te zien en op te lossen (Schein).' },
-      q: 'De directeur van een ziekenhuis vraagt je te kijken waarom ontslag zo lang duurt. De verpleegkundigen en de artsen omschrijven het probleem heel verschillend. Welke volgende stap is de beste voor een procesadviseur, die de klant helpt het zelf op te lossen?',
+      q: 'Ontslag uit het ziekenhuis duurt lang; verpleegkundigen en artsen zien het heel anders. Je wilt dat zij het zelf oplossen. Volgende stap?',
       options: [
-        'Een week lang zelf de ontslagdata bestuderen en dan de directeur je diagnose presenteren van welke groep de vertraging veroorzaakt',
-        'De verpleegkundigen en de artsen elk de ontslagstappen laten tekenen zoals zij ze zien, en de tekeningen samen vergelijken',
-        'De directeur een benchmark sturen van ontslagtijden bij vergelijkbare ziekenhuizen',
-        'Aanbieden de ontslagplanning een maand over te nemen, zodat de afdelingen ongestoord met hun eigen werk door kunnen'
+        'Zelf een week data bestuderen en de oorzaak presenteren',
+        'Beide groepen hun stappen laten tekenen en vergelijken',
+        'De directeur cijfers van vergelijkbare ziekenhuizen geven',
+        'De ontslagplanning een maand zelf overnemen'
       ],
-      answer: 'De verpleegkundigen en de artsen elk de ontslagstappen laten tekenen zoals zij ze zien, en de tekeningen samen vergelijken',
-      why: 'Laat elke groep het zelf tekenen, dan zien ze waar hun beelden verschillen. Vaak zit daar het probleem, en een oplossing die ze zelf vinden voeren ze ook uit. Bij een eigen diagnose of een vergelijking met andere ziekenhuizen heb jij het antwoord en zij niet. De planning overnemen verplaatst het probleem een maand.'
+      answer: 'Beide groepen hun stappen laten tekenen en vergelijken',
+      why: 'Tekenen beide groepen het zelf, dan zien ze waar hun beelden verschillen; vaak zit daar het probleem. Wat ze zelf vinden voeren ze ook uit. Eigen diagnose of benchmark geeft jou het antwoord, niet hen.'
     },
     {
       id: 'b16',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'advisor',
       level: 3,
       source: { lesson: 'pm.consult.resistance', quote: 'Overal mee instemmen zonder ernaar te handelen; een vorm van weerstand die op steun lijkt.' },
-      q: 'Drie weken geleden zei een financieel directeur over jouw advies: “Uitstekend, we zijn het met alles eens, laten we beginnen.” Sindsdien is er niets veranderd en beantwoordt ze je mails kort. Wat is de beste volgende stap?',
+      q: 'Drie weken geleden zei de financieel directeur: “Helemaal eens, we beginnen.” Niets veranderde, haar mails zijn kort. Wat doe je?',
       options: [
-        'Haar een schriftelijke herinnering sturen met de actielijst, de eigenaren en de deadlines die in het overleg zijn afgesproken, met haar assistent in kopie',
-        'De voordelen nog eens presenteren, met meer data over wat wachten de ziekenhuisgroep kost',
-        'De CEO vragen de financieel directeur aan de afgesproken acties te herinneren',
-        'Een kort gesprek onder vier ogen vragen en zeggen: “We waren het eens, maar ik zie nog geen verandering. Wat maakt het moeilijk om te beginnen?”'
+        'De actielijst met deadlines mailen, assistent in cc',
+        'De voordelen opnieuw tonen, met wat wachten kost',
+        'De CEO vragen haar aan de acties te herinneren',
+        'Onder vier ogen vragen wat het starten moeilijk maakt'
       ],
-      answer: 'Een kort gesprek onder vier ogen vragen en zeggen: “We waren het eens, maar ik zie nog geen verandering. Wat maakt het moeilijk om te beginnen?”',
-      why: 'Overal mee instemmen en dan niets veranderen is jaknikken, een vorm van weerstand die op steun lijkt. Meer logica of meer druk maakt het meestal erger. Benoem in neutrale woorden wat je ziet, vraag wat het starten moeilijk maakt, en laat haar dan antwoorden.'
+      answer: 'Onder vier ogen vragen wat het starten moeilijk maakt',
+      why: 'Alles goedkeuren en niets doen is weerstand die op steun lijkt. Meer logica of druk maakt het erger. Benoem rustig wat je ziet, vraag wat het moeilijk maakt, en laat haar antwoorden.'
     },
     {
       id: 'b17',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'advisor',
       level: 3,
       source: { lesson: 'pm.consult.resistance', quote: 'Een werkelijke zorg die verdwijnt zodra je hem beantwoordt.' },
       kind: 'all',
-      q: 'Je presenteert een analyse van te late leveringen aan een logistiek directeur. Welke van deze reacties zijn eerder weerstand dan een echt bezwaar? Selecteer alles wat past.',
+      q: 'Je laat een logistiek directeur zien dat leveringen te laat zijn. Welke reacties zijn weerstand en geen echt bezwaar? Kies alle juiste.',
       options: [
-        'Een planner wijst erop dat de voorgestelde cut-off-tijd botst met de laatste veerboot naar het depot op het eiland, en hij heeft gelijk',
-        'De directeur vraagt dezelfde cijfers per weekdag, dan per klant, dan per chauffeur, terwijl de conclusie niet verandert',
-        'De controller zegt dat de besparing te hoog is, omdat je overwerk tegen het volle tarief rekende, en ze heeft gelijk',
-        'De directeur vraagt of de nieuwe regel ook geldt voor spoedorders van de grootste klant',
-        'Als hij de data ziet, zegt de directeur: “Dat is een kwestie van houding. Als iedereen het wilde, waren de leveringen op tijd.”'
+        '“Die cut-off mist de laatste veerboot naar het eiland.”',
+        '“Nu per weekdag. Nu per klant. Nu per chauffeur.”',
+        '“Overwerk staat tegen vol tarief: de besparing is te hoog.”',
+        '“Geldt de nieuwe regel ook voor spoedorders?”',
+        '“Het is houding: als ze wilden, was het op tijd.”'
       ],
       answers: [
-        'De directeur vraagt dezelfde cijfers per weekdag, dan per klant, dan per chauffeur, terwijl de conclusie niet verandert',
-        'Als hij de data ziet, zegt de directeur: “Dat is een kwestie van houding. Als iedereen het wilde, waren de leveringen op tijd.”'
+        '“Nu per weekdag. Nu per klant. Nu per chauffeur.”',
+        '“Het is houding: als ze wilden, was het op tijd.”'
       ],
-      why: 'Een echt bezwaar verdwijnt zodra je het beantwoordt, en deze komen met een feit dat je kunt nagaan: een veerbootdienst, een overwerktarief, een regel voor spoedorders. Steeds meer sneden van data vragen die de conclusie niet kunnen veranderen, en moraliseren over mensen, zijn vormen van weerstand. Ze keren terug in een andere vorm.'
+      why: 'Een echt bezwaar heeft een feit dat je kunt nagaan en verdwijnt als je het beantwoordt: veerboot, tarief, spoedorders. Eindeloos nieuwe doorsneden en moraliseren over mensen zijn weerstand: ze komen steeds terug.'
     },
     {
       id: 'b18',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'Een veranderend probleem met veel oorzaken en geen pasklare oplossing (Schein).' },
       kind: 'all',
-      q: 'Sommige klantproblemen zijn een puzzel: de vraag ligt vast en met onderzoek vind je het antwoord. Andere zijn een warboel: alles blijft schuiven en mensen zien het probleem verschillend. Welke van deze zijn een warboel? Selecteer alles wat past.',
+      q: 'Een puzzel heeft een vaste vraag en een vindbaar antwoord; een warboel blijft schuiven. Welke zijn een warboel? Kies alle juiste.',
       options: [
-        'Waarom één verpakkingsmachine op één lijn in de middaguren oververhit raakt, terwijl er sensorlogs zijn en één storing wordt vermoed',
-        'De klantenservices van twee nutsbedrijven samenvoegen, terwijl systemen, doelen en managers veranderen en niemand weet wat succes is',
-        'Een goedkeuringsketen van 12 stappen terugbrengen tot de stappen die de wet echt vereist, met de wettekst bij de hand',
-        'Een universiteit die “een betere studentervaring” wil, terwijl afdelingen, financieringsregels en verwachtingen van studenten blijven verschuiven',
-        'Of het prognosemodel de vraag in de winter onderschat, wat je kunt toetsen aan de data van de laatste vijf winters'
+        'Eén machine op een lijn oververhit ’s middags; er zijn sensorlogs',
+        'Twee klantenservices samenvoegen, doelen en managers wisselen',
+        'Twaalf goedkeuringsstappen terugbrengen tot wat de wet eist',
+        'Een universiteit wil “een betere studentervaring”',
+        'Toetsen of het model de wintervraag onderschat'
       ],
       answers: [
-        'De klantenservices van twee nutsbedrijven samenvoegen, terwijl systemen, doelen en managers veranderen en niemand weet wat succes is',
-        'Een universiteit die “een betere studentervaring” wil, terwijl afdelingen, financieringsregels en verwachtingen van studenten blijven verschuiven'
+        'Twee klantenservices samenvoegen, doelen en managers wisselen',
+        'Een universiteit wil “een betere studentervaring”'
       ],
-      why: 'Een puzzel heeft een afgebakende vraag en een antwoord dat je kunt toetsen: een vermoede storing, een wettelijk minimum, een model getoetst aan oude data. Een warboel blijft veranderen, heeft veel oorzaken en geen vaste definitie van succes, zoals bij het samenvoegen van twee servicedesks of een vage wens naar een betere studentervaring.'
+      why: 'Een puzzel kun je toetsen: een storing, een wettelijk minimum, een model tegen oude data. Een warboel heeft veel oorzaken en geen vaste maat voor succes: fuseren met wisselende doelen, of een vage wens.'
     },
     {
       id: 'b19',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'Een kleine stap die je samen zet, waarna je het effect bekijkt en de volgende kiest.' },
-      q: 'De operationeel directeur van een winkelketen vraagt je om een plan om “het moreel en de prestaties in de winkels te herstellen”. De resultaten verschillen per regio, managers wisselen steeds en niemand is het eens over wat het probleem eigenlijk is. Welk voorstel is het beste?',
+      q: 'Een winkeldirecteur wil “moreel en prestaties herstellen”. Regio’s verschillen, managers wisselen, niemand kent het probleem. Welk voorstel?',
       options: [
-        'Een programma van zes maanden in vier fasen, met het plan vooraf vastgelegd zodat de directeur het eindbeeld kan zien',
-        'Eerst een enquête onder de 4.000 medewerkers, zodat de diagnose rust op volledige en betrouwbare data uit de winkels voordat er iets verandert',
-        'Twee weken in drie heel verschillende winkels, daarna één kleine proef die jullie samen kiezen, en een evaluatie van wat die deed',
-        'Een leiderschapsworkshop om de gewenste cultuur af te spreken, gevolgd door een uitrol van de workshopresultaten in de hele keten'
+        'Zes maanden in vier fasen, plan vooraf vast',
+        'Eerst 4.000 medewerkers enquêteren voor betrouwbare data',
+        'Twee weken in drie winkels, dan samen één proef',
+        'Een workshop over de gewenste cultuur, daarna uitrol'
       ],
-      answer: 'Twee weken in drie heel verschillende winkels, daarna één kleine proef die jullie samen kiezen, en een evaluatie van wat die deed',
-      why: 'Niemand weet wat het probleem is en alles verandert steeds. Een groot plan is dan een gok. In drie winkels zie je wat er speelt, en één kleine proef laat zien wat helpt; daarna kies je de volgende stap. Een enquête onder duizenden mensen duurt lang en geeft vooral meningen, en een workshop slaat het zoeken over.'
+      answer: 'Twee weken in drie winkels, dan samen één proef',
+      why: 'Niemand kent het probleem en alles schuift: een groot plan is een gok. In drie heel verschillende winkels zie je wat speelt, en een kleine proef toont wat helpt. Een enquête duurt lang en geeft vooral meningen.'
     },
     {
       id: 'b20',
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'bouw een persoonlijke relatie op niveau 2, vraag nederig en zet kleine adaptieve stappen' },
-      q: 'Je hebt een warme, persoonlijke relatie opgebouwd met de CEO van een klant. Nu blijkt uit je analyse dat zijn belangrijkste project zijn doel ruim zal missen. Welke aanpak is het beste?',
+      q: 'Je hebt een warme band met een CEO. Je analyse zegt: zijn lievelingsproject mist het doel ruim. Beste aanpak?',
       options: [
-        'Het hem onder vier ogen en duidelijk vertellen, met de feiten, op het vertrouwen dat je hebt opgebouwd, en dan bespreken wat te doen',
-        'Het in het volgende rapport voor de stuurgroep zetten, met de volledige tabel met cijfers, en de cijfers in de vergadering voor zich laten spreken',
-        'Er eerst losjes op zinspelen in een gesprekje over zijn project, zodat hij zelf tot de conclusie kan komen en zijn gezicht kan redden',
-        'Een collega vragen de boodschap te brengen, omdat je te dicht bij hem staat om objectief te zijn'
+        'Onder vier ogen duidelijk zeggen en samen verder kijken',
+        'In de stuurgroep de cijfers laten spreken',
+        'Eerst losjes hinten, zodat hij het zelf ontdekt',
+        'Een collega laten vertellen: jij staat te dichtbij'
       ],
-      answer: 'Het hem onder vier ogen en duidelijk vertellen, met de feiten, op het vertrouwen dat je hebt opgebouwd, en dan bespreken wat te doen',
-      why: 'Juist omdat hij je vertrouwt, kan hij dit van jou horen. Onder vier ogen kan hij schrikken en vragen stellen. In de stuurgroep staat hij voor schut, en dan ben je het vertrouwen kwijt. Een hint begrijpt hij misschien niet, en een collega sturen voelt als weglopen op het moment dat hij je nodig heeft.'
+      answer: 'Onder vier ogen duidelijk zeggen en samen verder kijken',
+      why: 'Omdat hij je vertrouwt, kan hij dit van jou horen, en onder vier ogen kan hij schrikken en vragen. In de stuurgroep staat hij voor schut. Een hint mist hij, en een collega sturen voelt als weglopen.'
     },
     {
       id: 'b21',
@@ -345,20 +353,20 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'De klant vooraf en schriftelijk vertellen over elke band die je advies kan beïnvloeden.' },
       kind: 'all',
-      q: 'Je adviseert een fabrikant over welke van vier leveranciers hij kiest voor een nieuwe verpakkingslijn. Welke van deze dingen moet je vóór je advies schriftelijk aan de klant melden? Selecteer alles wat past.',
+      q: 'Je adviseert welke van vier leveranciers een verpakkingslijn levert. Wat meld je vooraf schriftelijk? Kies alle juiste.',
       options: [
-        'Je zus bezit 30% van een van de vier leveranciers',
-        'Tot twee jaar geleden was je in dienst bij een van de vier leveranciers',
-        'Je volgde een openbaar webinar van een van de vier leveranciers',
-        'Je kantoor bezit aandelen in het moederbedrijf van een van de vier leveranciers',
-        'Jij en de inkoopmanager van de klant hebben aan dezelfde universiteit gestudeerd'
+        'Je zus bezit 30% van een leverancier',
+        'Tot twee jaar geleden werkte je bij een leverancier',
+        'Je volgde een openbaar webinar van een leverancier',
+        'Je kantoor heeft aandelen in een moederbedrijf',
+        'De inkoopmanager van de klant studeerde aan jouw universiteit'
       ],
       answers: [
-        'Je zus bezit 30% van een van de vier leveranciers',
-        'Tot twee jaar geleden was je in dienst bij een van de vier leveranciers',
-        'Je kantoor bezit aandelen in het moederbedrijf van een van de vier leveranciers'
+        'Je zus bezit 30% van een leverancier',
+        'Tot twee jaar geleden werkte je bij een leverancier',
+        'Je kantoor heeft aandelen in een moederbedrijf'
       ],
-      why: 'Meld elke band die je advies kan buigen, of waarvan de klant het wil weten als hij je advies weegt: familiebezit, een vorige werkgever en de aandelen van je kantoor in het moederbedrijf van een leverancier. Een openbaar webinar of dezelfde universiteit geeft je geen belang bij het succes van een leverancier.'
+      why: 'Meld elke band die je advies kan buigen: familiebezit, een vorige werkgever, aandelen van je kantoor in het moederbedrijf. Een openbaar webinar of dezelfde universiteit geeft je geen belang bij een leverancier.'
     },
     {
       id: 'b22',
@@ -366,15 +374,15 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'Wat je bij de ene klant leert weghouden bij anderen: geen namen, getallen of documenten.' },
       kind: 'mc',
-      q: 'Je hebt een succesvol project bij een cementfabriek afgerond. Een manager van de enige andere cementfabriek van het land vraagt wat je daar deed. Wat doe je?',
+      q: 'Je rondde een project af bij een cementfabriek. De enige andere cementfabriek van het land vraagt wat je daar deed. Wat doe je?',
       options: [
-        'Vertellen wat meestal werkt en wat misgaat, zonder cijfers of details van die fabriek, en eerst de eerste klant vragen voordat je meer zegt',
-        'Het project beschrijven zonder de naam van de klant, maar met de precieze besparingscijfers en het jaar waarin het is uitgevoerd, want de naam is waar het om gaat',
-        'Het hem ronduit vertellen, want het project is afgerond en hij is niet jouw klant',
-        'Weigeren over enig eerder project te praten, ook in algemene termen'
+        'Algemene lessen delen; meer alleen na toestemming',
+        'Anoniem vertellen, wel met de precieze besparingscijfers',
+        'Alles vertellen: het project is af',
+        'Niets zeggen over welk eerder project ook'
       ],
-      answer: 'Vertellen wat meestal werkt en wat misgaat, zonder cijfers of details van die fabriek, en eerst de eerste klant vragen voordat je meer zegt',
-      why: 'Wat je bij de ene klant leert, blijft daar. Met maar twee cementfabrieken in het land is zelfs een naamloos project met cijfers makkelijk te herkennen. Algemene lessen mogen; alles wat verder gaat heeft de toestemming van de eerste klant nodig.'
+      answer: 'Algemene lessen delen; meer alleen na toestemming',
+      why: 'Wat je bij de ene klant leert, blijft daar. Met twee cementfabrieken is ook een naamloos verhaal met cijfers herkenbaar. Algemene lessen mogen; meer alleen met toestemming van de eerste klant.'
     },
     {
       id: 'b23',
@@ -382,54 +390,55 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'Alleen de data vragen en bewaren die je vraag nodig heeft.' },
       kind: 'all',
-      q: 'Een pakketbedrijf wil dat je uitzoekt waarom bezorgingen aan huis te laat zijn. Het biedt je twee jaar GPS-historie per chauffeur aan, met namen en privéadressen. Welke dataverzoeken passen bij de vraag? Selecteer alles wat past.',
+      q: 'Een pakketbedrijf vraagt waarom thuisbezorging te laat is en biedt alle data aan. Welke dataverzoeken passen bij de vraag? Kies alle juiste.',
       options: [
-        'Vertraging per dag en depot over de laatste zes maanden, uit het planningssysteem',
-        'De volledige GPS-historie van de chauffeurs, voor het geval er nog een vraag opkomt',
-        'Geplande en werkelijke aankomsttijd per route, met de chauffeurs vervangen door codes',
-        'De privéadressen van de chauffeurs, om te zien hoe ver ze naar het depot rijden',
-        'De namen van de chauffeurs met de meeste late stops, om hen aan te spreken'
+        'Vertraging per dag en depot, laatste halfjaar',
+        'De volledige GPS-historie, voor latere vragen',
+        'Geplande en echte aankomst per route, chauffeurs gecodeerd',
+        'Privéadressen, om de woon-werkafstand te zien',
+        'Namen van de traagste chauffeurs, om hen aan te spreken'
       ],
       answers: [
-        'Vertraging per dag en depot over de laatste zes maanden, uit het planningssysteem',
-        'Geplande en werkelijke aankomsttijd per route, met de chauffeurs vervangen door codes'
+        'Vertraging per dag en depot, laatste halfjaar',
+        'Geplande en echte aankomst per route, chauffeurs gecodeerd'
       ],
-      why: 'Vraag alleen wat je nodig hebt om de vraag te beantwoorden. Met vertraging per depot, of geplande en echte tijden per route, zie je waar en wanneer het misgaat. Daar zijn geen namen voor nodig. Privéadressen, namen en alles ‘voor het geval dat’ raken mensen in hun privacy en helpen je niet verder.'
+      why: 'Vraag alleen wat de vraag nodig heeft. Vertraging per depot en tijden per route tonen waar en wanneer het misgaat, zonder namen. Adressen, namen en ‘voor het geval dat’ raken privacy zonder te helpen.'
     },
     {
       id: 'b24',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'ethics',
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'De overeenkomst die de AVG eist als je persoonsgegevens in opdracht van de klant verwerkt.' },
       kind: 'all',
-      q: 'Voor welke van deze taken heb je een verwerkersovereenkomst met de klant nodig, omdat je in zijn opdracht persoonsgegevens verwerkt? Selecteer alles wat past.',
+      q: 'Een verwerkersovereenkomst is nodig als je voor de klant persoonsgegevens verwerkt. Bij welke taken dus? Kies alle juiste.',
       options: [
-        'Het ziekteverzuim per medewerker, met naam, van een winkelketen analyseren',
-        'De temperatuurlogs van een koelhuis lezen, zonder koppeling aan een persoon',
-        'Klachtenmails van klanten doorwerken waarin namen en telefoonnummers staan',
-        'Pallets per magazijnzone tellen uit het voorraadsysteem, zonder namen',
-        'Het gepubliceerde jaarverslag van een concurrent van de klant doornemen'
+        'Ziekteverzuim per medewerker, met naam, analyseren',
+        'Temperatuurdata van een koelhuis analyseren',
+        'Klachtenmails met namen en telefoonnummers doorwerken',
+        'Pallets per magazijnzone tellen, zonder namen',
+        'Het gepubliceerde jaarverslag van een concurrent lezen'
       ],
       answers: [
-        'Het ziekteverzuim per medewerker, met naam, van een winkelketen analyseren',
-        'Klachtenmails van klanten doorwerken waarin namen en telefoonnummers staan'
+        'Ziekteverzuim per medewerker, met naam, analyseren',
+        'Klachtenmails met namen en telefoonnummers doorwerken'
       ],
-      why: 'Een verwerkersovereenkomst is nodig als je in opdracht van de klant gegevens over herkenbare mensen verwerkt: verzuim per medewerker met naam, en namen en telefoonnummers van klanten in klachten. Temperatuurlogs, palletaantallen zonder namen en een gepubliceerd verslag bevatten geen persoonsgegevens.'
+      why: 'Het gaat om gegevens over herkenbare mensen: verzuim met naam en klachten met naam en nummer. Temperaturen, palletaantallen en een openbaar jaarverslag bevatten die niet.'
     },
     {
       id: 'b25',
       topic: 'ethics',
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'Namen vervangen door codes, zodat mensen niet direct herkenbaar zijn.' },
-      q: 'Je project is afgelopen. Op je laptop staan de stoplogs van de klant, gepseudonimiseerd met codes. De overeenkomst zegt dat je data aan het eind verwijdert, maar je wilt ze houden om een prognosemodel voor een andere klant te testen. Wat is de beste handelwijze?',
+      q: 'Project klaar. De overeenkomst zegt: data verwijderen. Je wilt de gecodeerde stoplogs houden om een model voor een andere klant te testen. Wat doe je?',
       options: [
-        'Ze verwijderen zoals afgesproken, en de klant schriftelijk vragen als je iets wilt houden',
-        'Ze houden, want gepseudonimiseerde data zijn geen persoonsgegevens meer',
-        'Ze bewaren in een versleutelde map in je eigen cloudopslag, waar jij zelf de sleutel van hebt',
-        'Ze zonder de codes doorgeven aan de andere klant, zodat die zijn eigen stops ermee kan vergelijken'
+        'Verwijderen; wil je iets houden, schriftelijk vragen',
+        'Houden: gecodeerde data zijn geen persoonsgegevens',
+        'Bewaren in je eigen versleutelde cloud',
+        'Zonder codes aan de andere klant geven'
       ],
-      answer: 'Ze verwijderen zoals afgesproken, en de klant schriftelijk vragen als je iets wilt houden',
-      why: 'De overeenkomst zegt waar data staan en wanneer ze weg gaan, en wat je bij de ene klant leert blijft daar. Gepseudonimiseerde data zijn nog altijd tot mensen te herleiden, en een privécloud is niet waar de overeenkomst de data laat staan. Wil je iets houden of hergebruiken, vraag dan eerst schriftelijk de klant.'
+      answer: 'Verwijderen; wil je iets houden, schriftelijk vragen',
+      why: 'De overeenkomst bepaalt wanneer data weg moeten, en klantkennis blijft bij die klant. Gecodeerde data zijn nog te herleiden, en je eigen cloud is niet afgesproken. Hergebruik vraag je eerst schriftelijk.'
     },
     {
       id: 'b26',
@@ -437,16 +446,16 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'Een keuze waarin twee legitieme waarden botsen, zodat geen optie schoon is.' },
       kind: 'best',
-      q: 'Een directeur vraagt je 30 planners te interviewen over hun werkdruk. In vertrouwen vertelt hij dat zijn plan tien banen schrapt. Tegen de planners moet je zeggen dat het gaat om “beter werken”. Welke reactie is het beste?',
+      q: 'Een directeur laat je 30 planners interviewen. In vertrouwen: zijn plan schrapt tien banen, maar jij moet zeggen “beter werken”. Beste reactie?',
       options: [
-        'De interviews uitvoeren zoals gevraagd en zijn formulering gebruiken, zodat je zijn vertrouwen niet schendt',
-        'De opdracht weigeren, omdat de planners niet mogen weten waarvoor de interviews echt zijn',
-        'Ze alleen uitvoeren als hij de planners vooraf zegt wat het plan voor banen kan betekenen, of de interviews uitstelt tot hij dat kan',
-        'De interviews uitvoeren met zijn formulering, maar een planner die je vertrouwt stilletjes vertellen wat het plan voor het team betekent'
+        'Doen met zijn formulering: zijn vertrouwen telt',
+        'Weigeren: de planners mogen het echte doel niet weten',
+        'Alleen doen als hij eerlijk is, anders wachten',
+        'Doen, en één planner stilletjes waarschuwen'
       ],
-      answer: 'Ze alleen uitvoeren als hij de planners vooraf zegt wat het plan voor banen kan betekenen, of de interviews uitstelt tot hij dat kan',
-      close: 'De opdracht weigeren, omdat de planners niet mogen weten waarvoor de interviews echt zijn',
-      why: 'Met zijn zin misleid je de planners over iets wat hun baan kan kosten. Vertel je het stiekem, dan breek je zijn vertrouwen. Daarom geef je hem de keuze: hij zegt het zelf, of de interviews wachten. Weigeren wint als hij geen van beide wil.'
+      answer: 'Alleen doen als hij eerlijk is, anders wachten',
+      close: 'Weigeren: de planners mogen het echte doel niet weten',
+      why: 'Met zijn zin misleid je mensen over hun baan; stiekem vertellen breekt zijn vertrouwen. Geef hem de keuze: hij zegt wat het kan betekenen, of de interviews wachten. Weigeren wint als hij geen van beide wil.'
     },
     {
       id: 'b27',
@@ -454,48 +463,50 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'Een keuze waarin twee legitieme waarden botsen, zodat geen optie schoon is.' },
       kind: 'all',
-      q: 'Soms botsen twee dingen die allebei goed zijn, soms is één keuze gewoon fout. In welke van deze situaties botsen twee goede waarden? Selecteer alles wat past.',
+      q: 'Soms botsen twee goede dingen, soms is iets gewoon fout. Waar botsen twee goede waarden? Kies alle juiste.',
       options: [
-        'De sponsor vraagt je de drie slechtst scorende afdelingen uit een grafiek te halen voordat die naar de raad van bestuur gaat, zodat de boodschap helder blijft',
-        'Een teamleider vertelt je in vertrouwen dat ze wil vertrekken, en later vraagt de sponsor je of er belangrijke mensen op het punt staan weg te gaan',
-        'Je wordt gevraagd vijf dagen te factureren die niet gewerkt zijn, zodat het werk binnen de budgetpost van de klant voor dit kwartaal blijft',
-        'Het rooster dat het meest bespaart botst met schooltijden voor 15 operators; een mildere variant bespaart een derde minder. De sponsor vraagt wat je aanraadt'
+        'Sponsor wil slechtste afdelingen uit de bestuursgrafiek',
+        'Teamleider wil vertrekken, geheim; sponsor vraagt naar vertrekkers',
+        'Voor het budget van de klant niet-gewerkte dagen factureren',
+        'Zuinigste rooster botst met schooltijden van 15 operators'
       ],
       answers: [
-        'Een teamleider vertelt je in vertrouwen dat ze wil vertrekken, en later vraagt de sponsor je of er belangrijke mensen op het punt staan weg te gaan',
-        'Het rooster dat het meest bespaart botst met schooltijden voor 15 operators; een mildere variant bespaart een derde minder. De sponsor vraagt wat je aanraadt'
+        'Teamleider wil vertrekken, geheim; sponsor vraagt naar vertrekkers',
+        'Zuinigste rooster botst met schooltijden van 15 operators'
       ],
-      why: 'Bij de teamleider wil je haar geheim bewaren én eerlijk zijn tegen de sponsor. Bij het rooster zijn geld en het gezin van operators allebei belangrijk. Daar moet je afwegen. De andere twee zijn geen afweging: slechte cijfers weglaten misleidt het bestuur, en dagen rekenen die niet gewerkt zijn is fraude.'
+      why: 'Haar geheim bewaren én eerlijk zijn tegen de sponsor; geld sparen én gezinnen ontzien: daar moet je wegen. Slechte cijfers weglaten misleidt, en niet-gewerkte dagen factureren is fraude.'
     },
     {
       id: 'b28',
       topic: 'ethics',
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Je deel in een opdracht beëindigen omdat je niet kunt instaan voor wat er gevraagd wordt.' },
-      q: 'Je eindrapport zegt dat een nieuw ploegenplan op drie van de vier proeflocaties het doel niet haalde. De sponsor vraagt om in de samenvatting “op de meeste locaties niet” te schrijven. De tabel per locatie blijft in het rapport. Wat is de beste reactie?',
+      q: 'Het plan haalde 3 van 4 proeflocaties niet. De sponsor wil in de samenvatting “de meeste niet”; de tabel blijft staan. Wat doe je?',
       options: [
-        'Je terugtrekken: zodra de sponsor aan je zinnen komt, is het je eigen rapport niet meer',
-        'Akkoord gaan: ook zo staat er dat het doel meestal niet is gehaald, en de tabel geeft de rest',
-        'Akkoord gaan en de tabel weghalen, zodat de samenvatting en de bijlage bij elkaar passen',
-        'Weigeren en zeggen dat je stopt met het rapport als “drie van de vier” er niet blijft staan'
+        'Terugtrekken: nu is het niet meer jouw rapport',
+        'Akkoord: het blijft waar, de tabel toont alles',
+        'Akkoord, en de tabel weg voor consistentie',
+        'Weigeren: zonder “drie van vier” stop je'
       ],
-      answer: 'Akkoord gaan: ook zo staat er dat het doel meestal niet is gehaald, en de tabel geeft de rest',
-      why: 'Drie van de vier ís de meeste. De slechte uitkomst staat er dus nog, en wie het precies wil weten kijkt in de tabel. Bewaar een ultimatum voor een wijziging die de lezer misleidt, zoals “op sommige locaties niet”. De tabel weghalen zou dat wel doen: dan is het precieze resultaat nergens meer te vinden.'
+      answer: 'Akkoord: het blijft waar, de tabel toont alles',
+      why: 'Drie van vier ís de meeste, en wie meer wil weten leest de tabel. Bewaar een ultimatum voor iets dat misleidt, zoals “op sommige locaties”. De tabel weghalen zou dat wel doen.'
     },
     {
       id: 'b29',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'ethics',
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Geen publieke ruzie, geen verhalen op de volgende netwerkbijeenkomst.' },
-      q: 'Je trad terug uit een opdracht na een meningsverschil over een rapport. Maanden later vraagt een journalist die over het adviesvak schrijft waarom je die opdracht verliet. Wat is het beste antwoord?',
+      q: 'Je stapte uit een opdracht na ruzie over een rapport. Maanden later vraagt een journalist waarom. Wat zeg je?',
       options: [
-        'Een korte versie van wat er gebeurde met de namen weggelaten, want een lezer kan toch niet weten over welke klant het ging',
-        'Dat je niet over zaken van een voormalige klant praat, en dat de opdracht uiteindelijk niet goed paste',
-        'Het hele verhaal, omdat je de opdracht hebt verlaten, er niet meer aan gebonden bent en de feiten aan jouw kant liggen',
-        'Het verhaal “off the record”, nadat hij heeft beloofd dat het niet wordt gedrukt'
+        'Vertellen zonder namen: de klant blijft onherkenbaar',
+        'Over een oud-klant praat je niet; het paste niet',
+        'Het hele verhaal: je bent weg en de feiten kloppen',
+        'Vertellen off the record, als hij belooft het niet te publiceren'
       ],
-      answer: 'Dat je niet over zaken van een voormalige klant praat, en dat de opdracht uiteindelijk niet goed paste',
-      why: 'Vertrouwelijkheid duurt voort nadat je weg bent. Ook zonder namen kunnen lezers vaak raden wie bedoeld wordt, en “off the record” beschermt niets zodra je het gezegd hebt. Een kort, neutraal antwoord houdt je naam en de informatie van de klant veilig.'
+      answer: 'Over een oud-klant praat je niet; het paste niet',
+      why: 'Vertrouwelijkheid stopt niet als je weg bent. Ook zonder namen raden lezers vaak wie het is, en ‘off the record’ beschermt niets zodra je het zei. Kort en neutraal houdt jou en de klant veilig.'
     },
     {
       id: 'b30',
@@ -503,16 +514,16 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Terugtreden is de laatste stap: breng het eerst onder vier ogen in, leg het vast, en draag het gedane werk over.' },
       kind: 'best',
-      q: 'Een sponsor wil jouw naam onder een groeiprognose voor een geldverstrekker. Volgens jouw data is de prognose zo’n 30% te hoog. Vandaag wil hij er niets aan veranderen. Wat is de beste volgende stap?',
+      q: 'Een sponsor wil jouw naam onder een prognose voor de bank. Volgens jouw data 30% te hoog; hij weigert vandaag. Beste volgende stap?',
       options: [
-        'Vandaag nog terugtreden met een korte brief, omdat je niet achter de prognose kunt staan en je naam er niet aan verbonden wilt zien',
-        'Zijn CFO vragen hem te overrulen, omdat er een geldverstrekker bij betrokken is',
-        'Hem onder vier ogen spreken, je data laten zien, een tekenbare versie aanbieden en je zorg kort schriftelijk vastleggen',
-        'Tekenen met een voetnoot dat je eigen schatting lager is, en het aan de geldverstrekker laten om die voetnoot te lezen'
+        'Vandaag terugtreden: je staat er niet achter',
+        'De CFO van de klant vragen de sponsor te overrulen',
+        'Onder vier ogen een tekenbare versie voorstellen',
+        'Tekenen met voetnoot dat jij lager schat'
       ],
-      answer: 'Hem onder vier ogen spreken, je data laten zien, een tekenbare versie aanbieden en je zorg kort schriftelijk vastleggen',
-      close: 'Vandaag nog terugtreden met een korte brief, omdat je niet achter de prognose kunt staan en je naam er niet aan verbonden wilt zien',
-      why: 'Laat je je naam eronder staan, dan vertrouwt de geldverstrekker op een getal waar jij niet achter staat. Praat eerst met de sponsor en geef hem een versie die je wel kunt tekenen. Wijst hij die af, dan is opstappen de beste stap. Een voetnoot wordt snel gemist, en zijn CFO inschakelen voelt als verraad.'
+      answer: 'Onder vier ogen een tekenbare versie voorstellen',
+      close: 'Vandaag terugtreden: je staat er niet achter',
+      why: 'Toon je data, bied een versie die je wel tekent en leg je zorg kort vast. Wijst hij die af, dan is opstappen de stap. Een voetnoot wordt gemist; de CFO erbij voelt als verraad.'
     },
     {
       id: 'b31',
@@ -520,79 +531,80 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.account', quote: 'Een probleem dicht bij wat je oploste, dat je zag terwijl je het werk deed.' },
       kind: 'all',
-      q: 'Tijdens een project om de omsteltijd bij een zuivelfabriek te verkorten, merk je dat de voorraadgegevens van het koelhuis vaak niet kloppen. Dat valt buiten je scope. Welke van deze manieren om het ter sprake te brengen zijn verstandig? Selecteer alles wat past.',
+      q: 'Bij een omstelproject in een zuivelfabriek zie je dat de koelhuisvoorraad niet klopt. Buiten je scope. Hoe breng je het slim ter sprake? Kies alle juiste.',
       options: [
-        'Bij de afsluiting, in twee zinnen met wat je zag, en vragen of ze erover willen praten',
-        'Halverwege het project bij de sponsor aandringen op een bredere scope, zodat jij het ook kunt oplossen',
-        'In je eindrapport, in een korte paragraaf met overige observaties en het bewijs erbij',
-        'Weekoverleg na weekoverleg opnieuw, tot de sponsor akkoord gaat met een tweede project',
-        'De gegevens zelf een paar avonden nakijken en de bevindingen als gratis extraatje overhandigen'
+        'Bij de afsluiting kort noemen en vragen of ze willen praten',
+        'Halverwege bij de sponsor aandringen op een bredere scope',
+        'In het eindrapport als korte observatie met bewijs',
+        'Weekoverleg na weekoverleg herhalen tot er een project komt',
+        'Zelf ’s avonds uitzoeken en gratis aanbieden'
       ],
       answers: [
-        'Bij de afsluiting, in twee zinnen met wat je zag, en vragen of ze erover willen praten',
-        'In je eindrapport, in een korte paragraaf met overige observaties en het bewijs erbij'
+        'Bij de afsluiting kort noemen en vragen of ze willen praten',
+        'In het eindrapport als korte observatie met bewijs'
       ],
-      why: 'Je zag het probleem tijdens je werk, dus het is eerlijk en nuttig om het te melden. Doe dat één keer, op een moment dat de klant vooruitkijkt, en laat hem kiezen. Blijf je erop terugkomen of wil je halverwege meer werk, dan lijkt het verkopen. Het gratis doen geeft je tijd weg zonder dat hij erom vroeg.'
+      why: 'Meld het één keer, als de klant vooruitkijkt, en laat hem kiezen. Herhalen of halverwege meer werk zoeken lijkt verkopen; gratis uitzoeken geeft je tijd weg zonder dat hij erom vroeg.'
     },
     {
       id: 'b32',
       topic: 'grow',
       level: 1,
       source: { lesson: 'pm.consult.account', quote: 'Onbetaald contact na een project om te checken of het resultaat standhoudt, zonder pitch.' },
-      q: 'Vier maanden nadat je een project afrondde, mailt de financieel controller van de klant: kun je “even snel” de besparingstracker voor twee nieuwe productielijnen opnieuw opbouwen? Je schat dat het vier dagen kost. Wat is de beste manier om hiermee om te gaan?',
+      q: 'Vier maanden na je project mailt de controller: kun je “even snel” de besparingstracker voor twee nieuwe lijnen bouwen? Zo’n vier dagen. Wat doe je?',
       options: [
-        'Het in een paar avonden bouwen en opsturen als bedankje voor een goede relatie',
-        'Haar een half uur tips per telefoon geven, en aanbieden het als korte betaalde klus goed te bouwen',
-        'Dezelfde dag een offerte van vier dagen tegen je gebruikelijke tarief sturen, zonder te vragen wat ze nodig heeft',
-        'Uitleggen dat je geen werk doet zodra een project is afgesloten'
+        'In een paar avonden gratis bouwen als relatiecadeau',
+        'Half uur tips bellen, bouwen als betaalde klus',
+        'Dezelfde dag een offerte van vier dagen sturen',
+        'Uitleggen dat het project is afgesloten en je klaar bent'
       ],
-      answer: 'Haar een half uur tips per telefoon geven, en aanbieden het als korte betaalde klus goed te bouwen',
-      why: 'Een half uur helpen kost weinig en houdt de relatie goed. Vier dagen gratis leert haar dat jouw tijd niets kost. Meteen een offerte sturen is te snel: misschien heeft ze maar een klein deel nodig, en dat weet je pas als je haar spreekt. Weigeren is niet nodig, want een nieuwe klus mag gewoon.'
+      answer: 'Half uur tips bellen, bouwen als betaalde klus',
+      why: 'Een half uur helpen houdt de relatie goed en je leert wat ze echt nodig heeft. Vier dagen gratis leert haar dat jouw tijd niets kost. Meteen een offerte is te vroeg; weigeren is onnodig.'
     },
     {
       id: 'b33',
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'De dagen die een klant betaalt, voor een zelfstandige meestal 120 tot 140 per jaar.' },
-      q: 'Je bent zelfstandig adviseur en wilt dit jaar €175.000 omzet, tegen €1.400 per dag. Je hebt ongeveer 210 werkdagen, maar 40% daarvan gaat op aan acquisitie, administratie en leren. Kun je dat doel halen?',
+      q: 'Je wilt €175.000 omzet à €1.400 per dag. Je hebt 210 werkdagen; 40% gaat naar acquisitie en admin. Haalbaar?',
       options: [
-        'Het is makkelijk: de 210 beschikbare dagen laten ruim plaats voor de 125 declarabele dagen die je nodig hebt',
-        'Het kan niet: er blijft maar 40% van de 210 dagen over om te declareren, en dat zijn 84 dagen, veel te weinig',
-        'Het kan niet: tegen €1.400 per dag heb je 175 declarabele dagen nodig, en zoveel heb je er niet',
-        'Het kan net, zonder speling: je hebt 125 declarabele dagen nodig en kunt er ongeveer 126 declareren'
+        'Ruim: 210 dagen is genoeg voor 125 declarabele',
+        'Nee: je declareert maar 40%, dus 84 dagen',
+        'Nee: je hebt 175 declarabele dagen nodig',
+        'Net: 125 dagen nodig, ongeveer 126 beschikbaar'
       ],
-      answer: 'Het kan net, zonder speling: je hebt 125 declarabele dagen nodig en kunt er ongeveer 126 declareren',
-      why: 'Bij 40% niet-declarabel blijft 60% van 210 dagen over: ongeveer 126 declarabele dagen. €175.000 gedeeld door €1.400 is 125 dagen, dat past net binnen je capaciteit, zonder ruimte voor ziekte, een late start of een rustige maand. Het plan vraagt dus om een hoger tarief, een lager doel of meer dagen.'
+      answer: 'Net: 125 dagen nodig, ongeveer 126 beschikbaar',
+      why: '40% gaat niet op de rekening, dus 60% van 210 = 126 dagen. €175.000 / €1.400 = 125. Het past net, zonder ruimte voor ziekte of een rustige maand: verhoog je tarief of verlaag het doel.'
     },
     {
       id: 'b34',
+      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'Een verhaal van één A4 over een project, met getallen ervoor en erna, gebruikt met toestemming.' },
-      q: 'Op je website wil je een korte case zetten over een eerder project in een magazijn, en de klant vindt dat goed. Welke tekst is het sterkst?',
+      q: 'Voor je website wil je een korte magazijncase; de klant vindt het goed. Welke tekst is het sterkst?',
       options: [
-        'Orderpicken in een magazijn met 250 mensen: van 4,8 naar 3,1 minuten per order in vijf maanden door andere pickzones; “het is blijven hangen”, zegt de directeur',
-        '14 workshops gegeven aan 120 medewerkers in een jaar en het managementteam een rapport van 60 pagina’s met 35 aanbevelingen overhandigd',
-        'De kosten van het magazijn bij een toonaangevende retailer met een dubbel cijfer verlaagd, tot grote tevredenheid van het managementteam',
-        'Orderpicken in een magazijn met 250 mensen kost nu 3,1 minuten per order, het beste van de groep, sinds we daar in het voorjaar onze eigen methode in vijf stappen invoerden'
+        'Orderpicken van 4,8 naar 3,1 minuten; “het blijft”, zegt de directeur',
+        '14 workshops gegeven en een rapport met 35 aanbevelingen',
+        'Magazijnkosten dubbelcijferig omlaag; het management was zeer tevreden',
+        'Orderpicken nu 3,1 minuten, beste van de groep, met onze methode'
       ],
-      answer: 'Orderpicken in een magazijn met 250 mensen: van 4,8 naar 3,1 minuten per order in vijf maanden door andere pickzones; “het is blijven hangen”, zegt de directeur',
-      why: 'Een sterke case geeft de situatie en het resultaat in getallen, ervoor en erna, wat je deed, en een zin van de klant. Activiteitscijfers zeggen wat je deed, niet wat er veranderde; een claim zonder beginpunt valt niet na te gaan; en een eindcijfer zonder voor-situatie of woord van de klant bewijst weinig.'
+      answer: 'Orderpicken van 4,8 naar 3,1 minuten; “het blijft”, zegt de directeur',
+      why: 'Sterk: een getal ervoor en erna, en een zin van de klant. Activiteiten zeggen wat je deed, niet wat veranderde. Zonder beginpunt kun je niets nagaan.'
     },
     {
       id: 'b35',
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'Het deel van je offertes dat werk oplevert, zoals één op de drie.' },
-      q: 'Je bent adviseur en hebt vier offertes uitstaan. Gemiddeld win je er één op de vier. Van offerte tot start duurt ongeveer drie maanden, en je hebt elke maand een nieuw project nodig. Wat doe je nu?',
+      q: 'Vier offertes staan uit; je wint er gemiddeld één op de vier, start duurt drie maanden. Je wilt elke maand een project. Wat nu?',
       options: [
-        'Niets extra: met vier offertes heb je werk voor de komende vier maanden',
-        'Eerst de vier antwoorden afwachten, en dan pas beslissen of je er meer schrijft',
-        'Meer offertes schrijven, want deze vier leveren samen ongeveer één project op',
-        'Je tarief in de vier offertes verhogen, zodat één project de lege maanden betaalt'
+        'Niets: vier offertes dekken vier maanden',
+        'Eerst de vier antwoorden afwachten',
+        'Meer offertes schrijven: deze leveren één project',
+        'Je tarief verhogen, zodat één project genoeg is'
       ],
-      answer: 'Meer offertes schrijven, want deze vier leveren samen ongeveer één project op',
-      why: 'Als je er één op de vier wint, leveren vier offertes ongeveer één project op, geen vier. Wat je nu niet schrijft, merk je over een maand of drie als lege maanden. Afwachten maakt dat gat groter, en met een hoger tarief win je nog minder.'
+      answer: 'Meer offertes schrijven: deze leveren één project',
+      why: 'Eén op de vier betekent dat deze vier samen ongeveer één project opleveren. Wat je nu niet schrijft, merk je over drie maanden als gat. Een hoger tarief verlaagt je winkans.'
     },
     {
       id: 'b36',
@@ -600,22 +612,22 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'Een bewering over een probleem waar mensen het oneens mee kunnen zijn.' },
       kind: 'all',
-      q: 'Je kiest titels voor artikelen. Welke daarvan geven een standpunt waar klanten het mee oneens kunnen zijn? Selecteer alles wat past.',
+      q: 'Welke artikeltitels geven een standpunt waar een klant het oneens mee kan zijn? Kies alle juiste.',
       lintOk: 'a title that sounds like an opinion and that nobody can disagree with, which is the mistake the lesson warns about',
       options: [
-        'Wachttijden dalen sneller als de ontslagplanner onder de afdeling valt in plaats van onder het bedbureau',
-        'Waarom operational excellence belangrijker is dan ooit in een sector onder druk',
-        'Vijf trends in magazijnautomatisering die een fabrieksdirecteur in 2027 zou moeten kennen',
-        'De meeste veiligheidsvoorraad dient om de politiek rond de prognose te dekken, niet om vraagschommelingen',
-        'Wat we leerden van twintig jaar verbeterprojecten in industrie en gezondheidszorg',
-        'Stop met rapporteren van de gemiddelde doorlooptijd: die verbergt de orders die je klant pijn doen'
+        'Wachttijden dalen sneller met de ontslagplanner onder de afdeling',
+        'Waarom operational excellence belangrijker is dan ooit',
+        'Vijf trends in magazijnautomatisering voor 2027',
+        'Veiligheidsvoorraad dekt vooral prognosepolitiek, niet vraagschommeling',
+        'Wat twintig jaar verbeterprojecten ons leerden',
+        'Stop met gemiddelde doorlooptijd: die verbergt pijnlijke orders'
       ],
       answers: [
-        'Wachttijden dalen sneller als de ontslagplanner onder de afdeling valt in plaats van onder het bedbureau',
-        'De meeste veiligheidsvoorraad dient om de politiek rond de prognose te dekken, niet om vraagschommelingen',
-        'Stop met rapporteren van de gemiddelde doorlooptijd: die verbergt de orders die je klant pijn doen'
+        'Wachttijden dalen sneller met de ontslagplanner onder de afdeling',
+        'Veiligheidsvoorraad dekt vooral prognosepolitiek, niet vraagschommeling',
+        'Stop met gemiddelde doorlooptijd: die verbergt pijnlijke orders'
       ],
-      why: 'Een standpunt zegt iets waar mensen het mee oneens kunnen zijn, en waarin je ongelijk kunt hebben. Een algemeen onderwerp, een lijst met trends en een samenvatting van je loopbaan geven lezers geen positie om te accepteren of te verwerpen.'
+      why: 'Een standpunt kun je betwisten, en je kunt erin ongelijk hebben. Een algemeen onderwerp, een trendlijst en een terugblik geven de lezer niets om te accepteren of te verwerpen.'
     },
     {
       id: 'b37',
@@ -623,36 +635,36 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'gebouwd op je eigen geanonimiseerde cases en begroot als tijd' },
       kind: 'all',
-      q: 'Je wilt een artikel schrijven over een project bij een regionaal busbedrijf, het enige in zijn provincie met een elektrische remise. Welke details in je concept maken de klant nog herkenbaar, ook als de naam weg is? Selecteer alles wat past.',
+      q: 'Je schrijft anoniem over een busbedrijf met als enige in de provincie een elektrische remise. Wat maakt de klant toch herkenbaar? Kies alle juiste.',
       lintOk: 'the cause feels like the most private detail, but it points to nobody; the break rosters belong to the case',
       options: [
-        'Dat het de enige vervoerder in zijn provincie is met een elektrische remise',
-        'Dat de vertrekvertragingen in vijf maanden met ongeveer een derde daalden',
-        'De naam van de plaats waar de remise staat',
-        'Dat de hoofdoorzaak lag in de manier waarop pauzerosters werden gemaakt',
-        'De exacte omvang van het wagenpark, 143 bussen, en de datum waarop de remise openging'
+        'De enige elektrische remise van de provincie',
+        'Vertrekvertragingen daalden ongeveer een derde',
+        'De plaatsnaam van de remise',
+        'De oorzaak lag in de pauzeroosters',
+        '143 bussen en de openingsdatum van de remise'
       ],
       answers: [
-        'Dat het de enige vervoerder in zijn provincie is met een elektrische remise',
-        'De naam van de plaats waar de remise staat',
-        'De exacte omvang van het wagenpark, 143 bussen, en de datum waarop de remise openging'
+        'De enige elektrische remise van de provincie',
+        'De plaatsnaam van de remise',
+        '143 bussen en de openingsdatum van de remise'
       ],
-      why: 'In een kleine groep maakt een detail als de enige elektrische remise, de plaats of een exacte omvang van het wagenpark een klant herkenbaar, ook zonder naam. Het patroon dat je vond en de grootte van het effect wijzen niemand aan. Haal weg wat de klant identificeert, en laat hem de tekst lezen voordat die verschijnt.'
+      why: 'In een kleine groep wijst een uniek kenmerk, een plaats of een exacte vloot de klant aan. Het patroon en de grootte van het effect niet. Haal weg wat identificeert en laat de klant het lezen.'
     },
     {
       id: 'b38',
       topic: 'grow',
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'Alles wat je weet gewoon publiceren, omdat klanten je toch inhuren om het toe te passen.' },
-      q: 'Een prospect zegt: “Waarom zou ik je betalen voor het beoordelingsmodel? Je geeft het gewoon weg in je artikel.” Wat is het beste antwoord?',
+      q: 'Een prospect: “Waarom betalen voor je beoordelingsmodel? Je geeft het gratis weg in je artikel.” Beste antwoord?',
       options: [
-        'Je hebt gelijk, ik haal het model uit het artikel en bied het aan klanten aan',
-        'Het model in het artikel is maar een vereenvoudigde versie; het volledige model hoort bij de betaalde methode die ik met klanten gebruik',
-        'Het artikel is marketing, en de echte waarde van mijn werk zit in methoden die ik niet publiceer',
-        'Het model is het makkelijke deel; het werk is het vullen met je eigen data en je mensen het resultaat laten gebruiken'
+        '“Klopt, ik haal het model uit het artikel.”',
+        '“Dat model is versimpeld; het echte krijgen klanten pas.”',
+        '“Het artikel is marketing; mijn beste methoden publiceer ik niet.”',
+        '“Het model is makkelijk; je data en mensen vullen is het werk.”'
       ],
-      answer: 'Het model is het makkelijke deel; het werk is het vullen met je eigen data en je mensen het resultaat laten gebruiken',
-      why: 'Een lezer kan het model gratis gebruiken, maar dan moet hij nog de goede cijfers vinden en zijn mensen meekrijgen. Daar betaalt hij je voor. Zeg dat eerlijk. Doe je alsof het echte model geheim is, dan maak je je eigen artikel ongeloofwaardig, en haal je het weg, dan ziet niemand meer wat je kunt.'
+      answer: '“Het model is makkelijk; je data en mensen vullen is het werk.”',
+      why: 'Het model mag gratis zijn: de goede cijfers vinden en mensen meekrijgen is wat hij betaalt. Doen alsof het echte model geheim is, maakt je artikel ongeloofwaardig; weghalen verbergt wat je kunt.'
     },
     {
       id: 'b39',
@@ -660,34 +672,34 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'Bekende, herhaalbare problemen waarbij de klant efficiëntie koopt (Maister).' },
       kind: 'match',
-      q: 'Drie klanten zoeken een adviseur. Wat voor soort werk koopt elke klant?',
+      q: 'Drie klanten zoeken een adviseur. Welk soort werk koopt elk?',
       pairs: [
         [
-          'Een nutsbedrijf moet voldoen aan nieuwe regels die nog niemand in de sector heeft toegepast, en wil dat iemand uitvindt hoe',
+          'Nutsbedrijf: nieuwe regels die niemand nog toepaste',
           'Denkwerk'
         ],
         [
-          'Een fabrikant wil een adviseur die drie vergelijkbare fabrieksverhuizingen leidde om de eigen verhuizing te begeleiden',
+          'Fabrikant: iemand die drie fabrieksverhuizingen leidde',
           'Ervaringswerk'
         ],
-        [ 'Een retailer wil een standaard voorraadtelling-audit tegen de laagst mogelijke kosten per winkel', 'Procedurewerk' ]
+        [ 'Retailer: standaard voorraadaudit, zo goedkoop mogelijk', 'Procedurewerk' ]
       ],
-      why: 'Een nieuw probleem waarvoor de klant betaalt voor vers denkwerk is denkwerk. Een probleem dat eerder speelde, waarbij je ervaring koopt, is ervaringswerk. Bekend, herhaalbaar werk waarbij de klant efficiëntie koopt is procedurewerk, en prijzen dalen meestal naarmate werk die kant op schuift.'
+      why: 'Nieuw probleem: je betaalt voor vers denkwerk. Eerder gezien: je koopt ervaring. Herhaalbaar werk: je koopt efficiëntie, en de prijs daalt meestal naarmate werk die kant op schuift.'
     },
     {
       id: 'b40',
       topic: 'grow',
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'Het deel van je omzet dat van je grootste klant komt.' },
-      q: 'Je bent zelfstandig adviseur en hebt een jaaromzet van €210.000. Je grootste klant betaalt daarvan €84.000 en je tweede klant €60.000. Wat is de beste conclusie over je afhankelijkheid van klanten?',
+      q: 'Van je €210.000 jaaromzet komt €84.000 van je grootste klant en €60.000 van de tweede. Beste conclusie?',
       options: [
-        'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
-        'De norm is dat twee klanten samen boven de helft van je omzet uitkomen, en hier doen ze dat, met 69%, dus je moet meteen bijsturen',
-        'Het is een juridisch probleem: boven 25% behandelt de Belastingdienst je als werknemer',
-        'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker'
+        'Prima: de grens is de helft, jij zit op 40%',
+        'Bijsturen: samen 69%, twee klanten mogen geen helft',
+        'Juridisch probleem: boven 25% ben je werknemer',
+        '40% is boven de vuistregel van een derde: afbouwen'
       ],
-      answer: 'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker',
-      why: 'Eén klant betaalt 84 van de 210, dus 40%. Valt die weg, dan ben je in één klap bijna de helft van je inkomen kwijt. Daardoor durf je hem minder snel tegen te spreken, en juist daarvoor huurt hij je in. De vuistregel van een derde kijkt naar je grootste klant, niet naar twee klanten samen, en is geen wet.'
+      answer: '40% is boven de vuistregel van een derde: afbouwen',
+      why: '84 van 210 is 40%. Valt die klant weg, dan ben je bijna half je inkomen kwijt, en dan durf je minder snel nee te zeggen. De vuistregel kijkt naar je grootste klant en is geen wet.'
     },
     {
       id: 'b41',
@@ -695,30 +707,30 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.proposal', quote: 'Vraag vroeg hoe de keuze gemaakt wordt, en door wie.' },
       kind: 'mc',
-      q: 'Het ziekenhuis laat via de inkoopafdeling drie bureaus een offerte uitbrengen voor een leanproject, met een prijstabel en een limiet van drie pagina’s. Voordat je schrijft: welke stap is het nuttigst?',
+      q: 'Inkoop vraagt drie bureaus om een offerte: prijstabel, maximaal drie pagina’s. Wat is vóór het schrijven het nuttigst?',
       options: [
-        'Vragen wat de twee andere bureaus per dag rekenen, zodat je er net onder kunt blijven en op prijs wint',
-        'Vragen wie de offertes beoordeelt en waarop, en of je de sponsor vooraf door je opzet mag leiden',
-        'De drie pagina’s gebruiken voor je methode en modellen, want inkoop kijkt eerst naar de aanpak',
-        'Vooraf korting aanbieden, zodat inkoop ziet dat je prijs al scherp is'
+        'Vragen wat de twee andere bureaus per dag rekenen',
+        'Vragen wie beoordeelt en waarop, en de sponsor spreken',
+        'Je methode en modellen op die pagina’s plannen',
+        'Vooraf korting aanbieden'
       ],
-      answer: 'Vragen wie de offertes beoordeelt en waarop, en of je de sponsor vooraf door je opzet mag leiden',
-      why: 'Inkoopafdelingen vergelijken offertes vaak alleen op prijs, dus zoek voordat je schrijft uit hoe de keuze wordt gemaakt en door wie. Dan kunnen de drie pagina’s antwoord geven op waar de beslissers naar kijken, en kan de sponsor je opzet de kamer in dragen. De tarieven van concurrenten, een methodezwaar document en vooraf korting doen daar niets aan.'
+      answer: 'Vragen wie beoordeelt en waarop, en de sponsor spreken',
+      why: 'Zoek eerst uit hoe en door wie gekozen wordt. Dan beantwoorden je drie pagina’s wat de beslissers willen zien, en kan de sponsor je opzet verdedigen. Tarieven van anderen, methode en korting helpen daar niet bij.'
     },
     {
       id: 'b42',
       topic: 'ethics',
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'Een situatie waarin je eigen voordeel het advies kan buigen.' },
-      q: 'Een klant vraagt of hij zijn contract met een IT-leverancier moet verlengen. Je eigen kantoor verdient een fee van diezelfde leverancier voor een ander project. Wat is de beste manier om hiermee om te gaan?',
+      q: 'Moet de klant zijn IT-contract verlengen? Je eigen kantoor verdient aan die leverancier op een ander project. Wat doe je?',
       options: [
-        'Het advies geven dat de data ondersteunen en niets melden, want het andere project heeft niets met deze vraag te maken',
-        'Adviseren niet te verlengen, zodat niemand kan zeggen dat je de leverancier bevoordeelt',
-        'De klant vóór je advies schriftelijk melden dat je kantoor een project voor de leverancier doet, en dan je advies met onderbouwing geven',
-        'Weigeren over de verlenging te adviseren, want je kantoor verdient aan de leverancier en de klant zou je motieven niet zeker kunnen weten'
+        'Adviseren op de data en niets melden',
+        'Niet verlengen adviseren, zodat niemand partijdigheid vermoedt',
+        'Vooraf schriftelijk melden, dan onderbouwd adviseren',
+        'Weigeren: de klant kan je motieven niet controleren'
       ],
-      answer: 'De klant vóór je advies schriftelijk melden dat je kantoor een project voor de leverancier doet, en dan je advies met onderbouwing geven',
-      why: 'Hoort de klant later dat je kantoor aan de leverancier verdient, dan gelooft hij je advies niet meer, ook als het klopte. Zeg het dus vooraf, dan kan hij het zelf meewegen. Expres tegen de leverancier adviseren is net zo goed gekleurd. Weigeren hoeft pas als de band zo groot is dat je niet eerlijk kunt oordelen.'
+      answer: 'Vooraf schriftelijk melden, dan onderbouwd adviseren',
+      why: 'Hoort de klant het later, dan gelooft hij je niet meer. Meld het vooraf, dan weegt hij zelf. Expres tegen adviseren is ook gekleurd. Weigeren past pas als je niet eerlijk kunt oordelen.'
     }
   ],
 };
