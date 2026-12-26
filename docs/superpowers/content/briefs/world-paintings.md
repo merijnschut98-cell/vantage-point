@@ -1,6 +1,12 @@
 # Paintings for World knowledge (Wereldkennis)
 
-Not sent to Merijn yet. Two pictures. Use a Gemini chat with the Primer of `gemini-image-kit.md` pasted first (no Ken in either picture). Nothing waits for them: the subject is not on screen yet.
+Not sent to Merijn yet. Two pictures here; the sixteen lesson paintings of the module Money are in `gemini-image-kit.md`, section world.money. There is no separate map painting: the subject map is drawn by the app.
+
+Order to ask in (the order he sees them, starting with the lesson he reads first): 1. Subject - world, 2. Scene - world, 3. Scene - world.money.burden, 4. Scene - world.money.money, 5. Scene - world.money.measure.
+
+Until they arrive the app shows the mountain painting for the header and the lessons, and a crop of its peak in `brand/subjects/world.webp` for the round picture.
+
+ Use a Gemini chat with the Primer of `gemini-image-kit.md` pasted first (no Ken in either picture). Nothing waits for them.
 
 First line in the chat, once:
 
@@ -24,4 +30,4 @@ Where it shows: the round picture of the subject on the start screen, about 64 p
 - Header: the top third is calm enough for text, in the light and the dark theme; the harbour is still in view when the left and right quarter are cut off.
 - Round picture: make it 64 px wide and cut it to a circle. It must still read as a globe at a glance, with colour up to the edge.
 
-After upload: convert as for the other scenes and subject pictures, keep the source under `docs/superpowers/specs/look-and-feel/scenes/`, add both to `SHELL`, and add a `world` line to `SUBJECT_PICTURES` and `SUBJECT_SCENES` in `src/core/scenes.js` (these tables come with the new start screen, branch home-b). `tests/worldsubject.test.js` refuses to open the subject without them.
+After upload: convert as for the other scenes and subject pictures, keep the source under `docs/superpowers/specs/look-and-feel/scenes/`, replace `brand/subjects/world.webp` with the round picture (same name, already in `SHELL`), add `brand/scenes/world.webp` to `SHELL` and point `SUBJECT_SCENES.world` in `src/core/scenes.js` at it (now `FALLBACK_SCENE`). In `tests/worldsubject.test.js`, the test for the missing paintings then changes too.

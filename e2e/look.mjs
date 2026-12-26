@@ -151,7 +151,7 @@ const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
   { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.subject-page .theme-grid').waitFor(); } },
   {
-    // Prestaties: one module open (perf.data) among seven still to come; and the four subject tabs, at every phone width and with larger text.
+    // Prestaties: one module open (perf.data) among seven still to come; and the five subject tabs, at every phone width and with larger text.
     name: 'course-perf',
     desktop: true,
     setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-perf .theme-grid').waitFor(); },
@@ -188,6 +188,27 @@ const SCREENS = [
       await page.setViewportSize(size);
       await page.evaluate(() => { document.documentElement.removeAttribute('style'); window.__app.setState({ ...window.__app.state, settings: { ...window.__app.state.settings, lang: 'nl' } }); window.__app.go('home'); });
       await page.waitForTimeout(400);
+    },
+  },
+  {
+    // Wereldkennis as it opened: Money is open among five still to come, and nothing of "Wereld nu" without a live pack.
+    name: 'course-world',
+    desktop: true,
+    setup: async (page) => { await seed(page, stateOf({ subject: 'world' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-world .theme-grid').waitFor(); },
+    extra: async (page, check) => {
+      const now = await page.locator('.now-home').evaluate((e) => ({ kids: e.childNodes.length, high: e.getBoundingClientRect().height }));
+      check(now.kids === 0 && now.high === 0, `"Wereld nu" takes a place without a pack (${JSON.stringify(now)})`);
+      let soon = 0; const open = [];
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor();
+        soon += await page.locator('div.theme-row.is-soon').count();
+        open.push(...await page.locator('button.theme-row').evaluateAll((els) => els.map((e) => e.dataset.module)));
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+      }
+      check(soon === 5 && open.join() === 'world.money', `Money is the one button, the five to come are rows (${soon}, ${open})`);
     },
   },
   { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.trail-go').click(); await page.locator('.teach-card').waitFor(); } },
@@ -604,6 +625,13 @@ async function modelCheck(page, check, shot) {
   const swipe = async (dx) => { const b = await page.locator('.reel').boundingBox(); const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(700); };
   await cardCheck(page, check, shot);
   check(await page.locator('.reel-card:not([aria-hidden]) .mc-tip').isVisible(), 'no "Tik om te draaien"');
+  const cut = await page.evaluate(() => { // text twice as large, as on a phone with large letters
+    const root = document.documentElement; const tip = document.querySelector('.reel-card:not([aria-hidden]) .mc-tip');
+    for (const [k, v] of [['xs', 12], ['sm', 14]]) root.style.setProperty(`--text-${k}`, `${v * 2}px`);
+    const over = tip.scrollWidth - tip.clientWidth; root.style.removeProperty('--text-xs'); root.style.removeProperty('--text-sm');
+    return over;
+  });
+  check(cut <= 0, `with text 200% the hint is cut off by ${cut}px`);
   await swipe(-30);
   check(await side() === 'front', 'a short drag turned the card or the page');
   await page.locator('.reel-card:not([aria-hidden]) .mc-pic').click();
@@ -831,7 +859,7 @@ async function subjectCheck(page, lang, check) {
     for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
       await page.setViewportSize({ width: w, height: 740 });
       await page.evaluate(() => { window.__app.subjectView = null; window.__app.go('home'); });
-      if (!(await page.locator('.subject-page').count())) { check(subject === 'world', `${subject}: no subject page`); continue; } // World knowledge is still hidden
+      if (!(await page.locator('.subject-page').count())) { check(false, `${subject}: no subject page`); continue; }
       if (k !== 1) await scaleText(page, k);
       const at = `${subject} ${w} px text ${k}`;
       for (const b of await look(at)) check(false, b);
@@ -850,7 +878,31 @@ async function subjectCheck(page, lang, check) {
   }
 }
 
+// The names of the subjects with text twice as large: whole on the subject page and on the start screen.
+async function bigNameCheck(page, lang, check) {
+  for (const subject of ['eng', 'pm', 'perf', 'world', 'speak']) for (const start of [false, true]) {
+    const id = { eng: 'eng.flow.takt', pm: 'pm.plan.wbs', perf: 'perf.data.record', world: 'world.money.money' }[subject];
+    if (start && !id) continue;
+    await seed(page, { onboarded: true, ui: { subject: start ? 'start' : subject }, settings: { lang }, courses: id ? { [subject]: { lessons: { [id]: { opened: 5 } } } } : {} });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.evaluate(() => { for (const [k, v] of [['xs', 12], ['sm', 14], ['base', 16], ['md', 18], ['lg', 22], ['xl', 28], ['2xl', 36], ['3xl', 48]]) document.documentElement.style.setProperty(`--text-${k}`, `${v * 2}px`); window.__app.go('home'); });
+    const name = page.locator(start ? '.start-subject' : '.subject-head h1');
+    await name.waitFor();
+    const got = await name.evaluate(async (e) => {
+      await document.fonts.ready;
+      const range = document.createRange(); range.selectNodeContents(e);
+      const text = [...range.getClientRects()];
+      return { right: Math.max(...text.map((r) => r.right)), wide: document.documentElement.scrollWidth, hyphens: getComputedStyle(e).hyphens };
+    });
+    const at = `${subject} on the ${start ? 'start screen' : 'subject page'}, text 2`;
+    check(got.right <= 344.5 && (subject !== 'world' || got.wide <= 360), `${at}: the name runs to ${Math.round(got.right)} px, the page is ${got.wide} px wide`);
+    check(got.hyphens === 'auto', `${at}: a name that does not fit is cut without a hyphen`);
+  }
+  await page.evaluate(() => document.documentElement.removeAttribute('style'));
+}
+
 const PHONE_CHECKS = [
+  { name: 'subject names at 200%', run: bigNameCheck },
   { name: 'subject pages fit, front and back', run: subjectCheck },
   { name: 'begin button on screen', run: beginCheck },
   { name: 'subject header fits', run: headerCheck },

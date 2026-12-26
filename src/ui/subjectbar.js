@@ -23,7 +23,7 @@ export function subjectBar(app, screen = 'home') {
     'aria-pressed': cur === id ? 'true' : 'false',
     onclick: () => { if (cur !== id) app.setSubject(id, screen); },
   }, ico(icon), h('span', {}, t(`subject_${id}`))));
-  // In pairs: where the four words do not fit one row (large text), the bar breaks into two rows of two.
+  // Two and three: the five words do not fit one row on a phone, so the bar breaks between the groups.
   return h('nav', { class: 'subject-bar', 'aria-label': t('subjectsLabel') },
     [tabs.slice(0, 2), tabs.slice(2)].map((pair) => h('div', { class: 'subject-pair' }, pair)));
 }

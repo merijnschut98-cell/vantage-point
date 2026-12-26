@@ -135,15 +135,15 @@ test('no step ever leads into a coming module', () => {
 });
 
 // F5. A node test cannot see pixels: e2e/look.mjs measures the tabs. Pinned here: the parts they are made of.
-test('the subject bar holds four tabs in two pairs, each with an icon and a label, the chosen one pressed', async () => {
+test('the subject bar holds five tabs in two pairs, each with an icon and a label, the chosen one pressed', async () => {
   const { subjectBar } = await import('../src/ui/subjectbar.js');
   const bar = subjectBar({ t: translator('nl'), subject: 'perf', setSubject() {} });
   const pairs = Array.from(bar.querySelectorAll('.subject-pair'));
-  assert.deepEqual(pairs.map((p) => p.querySelectorAll('.subject-tab').length), [2, 2]);
+  assert.deepEqual(pairs.map((p) => p.querySelectorAll('.subject-tab').length), [2, 3]);
   const tabs = Array.from(bar.querySelectorAll('.subject-tab'));
-  assert.deepEqual(tabs.map((x) => x.textContent), ['Spreken', 'Engineering', 'Projecten', 'Prestaties']);
+  assert.deepEqual(tabs.map((x) => x.textContent), ['Spreken', 'Engineering', 'Projecten', 'Prestaties', 'Wereldkennis']);
   for (const tab of tabs) assert.ok(tab.querySelector('span'));
-  assert.deepEqual(tabs.map((x) => x.getAttribute('aria-pressed')), ['false', 'false', 'false', 'true']);
+  assert.deepEqual(tabs.map((x) => x.getAttribute('aria-pressed')), ['false', 'false', 'false', 'true', 'false']);
 });
 
 test('every zone of the Prestaties map has a colour, on the map and on the tour', () => {

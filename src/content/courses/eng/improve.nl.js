@@ -34,6 +34,7 @@ export default {
             "Denk aan het kleine kind dat blijft vragen waarom. Na elk antwoord komt weer de vraag, tot er geen antwoorden meer komen en je weet wat er echt achter zit. Meer is dit gereedschap niet.",
             "Denk aan de verstopte gootsteen. Het water eruit scheppen laat het even goed lijken, maar de gootsteen loopt weer vol tot je de sifon eronder schoonmaakt.",
           ],
+          model: { id: "eng.improve.whys.chain", after: 1 },
           ask: ["r0"],
         },
         {
@@ -423,6 +424,7 @@ export default {
           simpler: [
             "Denk aan de zoekplaat waarop je verschillen zoekt. Je bestudeert niet elk plaatje apart, maar legt de plaatjes naast elkaar en ziet wat er anders is. Dat verschil, en het moment dat het ontstond, is je spoor.",
           ],
+          model: { id: "eng.improve.isisnot.distinction", after: 0 },
           ask: ["r3"],
         },
         {
@@ -1021,6 +1023,7 @@ export default {
             "Denk aan het huishoudboekje dat in de min eindigt. “We geven te veel uit” helpt niemand. Splits je het tekort per categorie, dan zie je dat het meeste in de energierekening zit.",
             "Denk aan het zoeken van je stoel in het grote stadion. “Ergens in het stadion” heeft geen zin. Je gaat van tribune naar rij naar stoel, en pas daar kijk je goed om je heen.",
           ],
+          model: { id: "eng.improve.breakdown.gap", after: 1 },
           ask: ["r1", "r0", "r4"],
         },
         {
@@ -1787,6 +1790,7 @@ export default {
             "Denk aan de instapkaart voor het vliegtuig. Links staat waar je vertrekt en hoe laat, rechts waar je naartoe gaat en welke stoel je krijgt. Alles wat je nodig hebt staat op die kaart.",
             "Denk aan het plan voor de bergwandeling: waarom je gaat, waar je nu staat, welke top je voor zonsondergang wilt halen en wat de weg blokkeert. Pas dan kies je de route.",
           ],
+          model: { id: "eng.improve.a3.sheet", after: 1 },
           ask: ["r1", "r4"],
         },
         {
@@ -1980,6 +1984,7 @@ export default {
             "Denk aan de spoedeisende hulp. De patiënt wordt stabiel gemaakt, het probleem wordt beschreven, de oorzaak wordt vastgesteld, de behandeling gekozen, en pas daarna gaat de patiënt naar huis. Stappen overslaan brengt de patiënt in gevaar.",
             "Denk aan de strandwacht. De zwemmer wordt meteen uit het water gehaald, en dat beschermt. Het verklaart niet waarom die zwemmer in de problemen kwam, en zonder dat gebeurt hetzelfde bij de volgende zwemmer.",
           ],
+          model: { id: "eng.improve.8d.steps", after: 1 },
           ask: ["r4", "r3", "r0"],
         },
         {
@@ -2078,16 +2083,16 @@ export default {
           why: "Jullie halen foute onderdelen eruit, maar het proces blijft ze maken. En wie met het oog controleert, ziet nooit alles. Dus glipt er af en toe een door naar de klant, hoe tevreden hij nu ook is. Controleren is een goede eerste stap, tot de oorzaak weg is.",
         },
         {
-          q: "Een klant heeft foute delen gekregen en jullie pakken dat aan in een 8D, een vaste reeks stappen. Zet deze stappen in de goede volgorde.",
+          q: "Een klant meldt dat er deksels scheef op jullie potten zitten. Jullie pakken dat aan met een 8D, een vaste reeks stappen. Zet wat er gebeurt in de goede volgorde.",
           kind: "order",
           items: [
-            "Het probleem beschrijven in cijfers",
-            "De beschreven foute delen bij de klant weghouden",
-            "Met de klant beschermd de oorzaak zoeken",
-            "Tegen die oorzaak een maatregel kiezen en bewijzen",
-            "Documenten en vergelijkbare processen daarop aanpassen",
+            "Vaststellen dat het om 60 potten gaat, allemaal van lijn 2",
+            "Alle potten van lijn 2 blokkeren, ook bij de klant",
+            "Ontdekken dat een versleten grijper het deksel scheef zet",
+            "Een nieuw type grijper kiezen en bewijzen dat het werkt",
+            "Dat type ook op de andere lijnen laten zetten",
           ],
-          why: "Zonder cijfers weet je niet welke delen je moet tegenhouden. Is de klant beschermd, dan heb je rust om de oorzaak te zoeken. Een maatregel kies je pas als je die oorzaak kent. En je legt hem pas vast, ook voor vergelijkbare processen, als hij bewezen werkt.",
+          why: "Eerst wil je weten hoe groot het is en om welke potten het gaat. Dan bescherm je de klant, want de oorzaak zoeken kost tijd. Een andere grijper kies je pas als je weet dat de oude het deed. De andere lijnen volgen als de oplossing bewezen is.",
         },
         {
           q: "Een klant kreeg foute delen. De oorzaak in het proces is gevonden en weggehaald. Hoe zorg je dat zoiets niet nog eens gebeurt? Kies alle juiste antwoorden.",
@@ -2390,6 +2395,7 @@ export default {
           simpler: [
             "Denk aan de repetitieweek van het toneelstuk. Vooraf ligt het stuk vast en hebben de spelers vrij. Tijdens de week wordt gelezen, worden scènes geprobeerd en wordt bijgeschaafd, en wat losraakt komt op briefjes voor de regisseur.",
           ],
+          model: { id: "eng.improve.kaizen.shape", after: 0 },
           ask: ["r0", "r4"],
         },
         {
@@ -2489,16 +2495,16 @@ export default {
           why: "Machines verplaats je niet tussendoor: veel mensen moeten tegelijk meedoen en de lijn ligt even stil. Een bout, een printer of een haak kan iemand in een gewone week aanpakken. Zo’n paar dagen samen heet een kaizen-event.",
         },
         {
-          q: "Een fabriek gaat in een paar dagen intensief één gebied verbeteren (een kaizen-event). Zet in volgorde wat er gebeurt.",
+          q: "In een magazijn duurt het inpakken te lang. Een team gaat dat in één week samen verbeteren, met een kaizen-event. Zet in volgorde wat er gebeurt.",
           kind: "order",
           items: [
-            "Het gebied kiezen en met data een doel stellen",
-            "Het team de methode leren en samen gaan kijken",
-            "Uitzoeken waarom het loopt zoals het team zag",
-            "Veranderingen tegen die oorzaken op de vloer uitproberen",
-            "Vastleggen wat werkte en dat presenteren",
+            "Van 80 pakketten meten hoe lang het inpakken duurt",
+            "Met die tijden erbij samen bij de inpaktafel gaan kijken",
+            "Uitzoeken waarom inpakkers zo vaak naar de dozen lopen",
+            "De dozen naast de tafel zetten en kijken of dat scheelt",
+            "De nieuwe plek van de dozen vastleggen als standaard",
           ],
-          why: "Zonder gekozen gebied en doel weet het team niet waar het op moet letten. Wat het ziet, moet je eerst begrijpen, anders pak je het verkeerde aan. En wat je vastlegt, is wat bij het uitproberen echt werkte.",
+          why: "Meten doe je in de weken vooraf, zodat het team op dag 1 met die tijden kan gaan kijken. Wat het ziet, moet je eerst begrijpen, anders verplaats je het verkeerde. En je legt pas iets vast als het bij het uitproberen echt sneller ging.",
         },
         {
           q: "Een fabriek gaat beginnen met kaizen-events, een paar dagen intensief verbeteren in één gebied. Wat betekent elke term die daarbij valt?",
@@ -3027,6 +3033,7 @@ export default {
           simpler: [
             "Denk aan de regels van het bordspel. Pionnen en bord kun je overal namaken, maar het spel werkt pas als iedereen zich aan dezelfde regels houdt.",
           ],
+          model: { id: "eng.improve.system.rules", after: 0 },
           ask: ["r1"],
         },
         {
