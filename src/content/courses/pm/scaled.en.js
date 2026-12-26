@@ -377,7 +377,7 @@ export default {
           why: '4 × 25 = 100 points, and 100 × 0.8 = 80. If you fill all 100, the first fault already knocks over something you promised. With 20 points of room you can handle a fault and still deliver.',
         },
         {
-          q: 'A team can handle 96 points of work, but plans goals of 110 together. So it does not promise one goal. A: 40 points, value 9. B: 14 points, value 8. C: 20 points, value 3. Which goal?',
+          q: 'A team can handle 96 points of work, but planned 110. Goal A costs 40 points and is worth 9, B costs 14 and is worth 8, C costs 20 and is worth 3. Which goal does the team not promise?',
           options: [
             'Goal A, because it costs the team the most work',
             'Goal B, because then the rest adds up to 96 points',
@@ -1564,7 +1564,7 @@ export default {
           why: 'Six of the nine plans will be left lying anyway, and by then the figures are out of date. With fewer at once each plan is researched sooner and you waste less work. Putting more people on it just makes the pile of researched plans higher.',
         },
         {
-          q: 'Customers of a grid operator want to see online whether power is free at their address. The data from the substations now contains errors. Management wants to show something soon. What do you take on first?',
+          q: 'Customers of a grid operator want to see online whether power is free at an address, before they buy land there. The substation data is full of errors. Management wants a quick result. What do you take on first?',
           options: [
             'The screen, with a warning that it contains errors',
             'The data, even though the customer sees nothing of that yet',
@@ -1572,7 +1572,7 @@ export default {
             'The screen and the data at once, so that no team waits',
           ],
           answer: 'The data, even though the customer sees nothing of that yet',
-          why: 'A customer may build a hall on such an answer. If it is wrong, he no longer believes the screen after that either, with or without a warning. If you start with both, the screen team still waits for good data. Such work on the base is called an enabler.',
+          why: 'A customer may buy land on such an answer, and with a warning he still does not know whether it is right. If it is wrong, he no longer believes the screen after that either. If you start with both, the screen team still waits for good data. Such work on the base is called an enabler.',
         },
         {
           q: 'A group gives two big plans points for what they yield and how much work they are. People estimate by feel. Plan X comes out at 5.5 and plan Y at 5.0. A director wants to choose X straight away. What is the wisest thing to do?',
@@ -3496,7 +3496,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'One team of specialists builds all the links with other systems. The other teams keep waiting for it. The leaders want to keep the specialists together, for quality. What is the best first step?',
+          q: 'One team of specialists builds all the links with other systems. Everyone can see that the other teams keep waiting for it. The leaders want to keep the specialists together, for quality. What is the best first step?',
           options: [
             'Let one of the other teams build its next link itself',
             'Show on a board which team is waiting for which link',
@@ -3505,7 +3505,7 @@ export default {
           ],
           answer: 'Let one of the other teams build its next link itself',
           close: 'Spread the specialists over the other teams already now',
-          why: 'That way you see for little money whether an ordinary team can do this and whether the quality stays good. Then the leaders have something to decide on. Spreading the specialists at once is better if you already know that it works. Extra specialists shorten the queue, but everything still passes through one team.',
+          why: 'That way you see for little money whether an ordinary team can do this and whether the quality stays good. Spreading the specialists at once is better if you already know that it works. With extra specialists everything still passes through one team, and a board shows what everyone already knows.',
         },
         {
           q: 'Three departments each build a part of one system and rarely talk to each other. Conway’s law says: a system comes to resemble how its makers consult each other. Where do you expect the most faults?',

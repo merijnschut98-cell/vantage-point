@@ -358,7 +358,7 @@ export default {
             'Van beide soorten evenveel, zodat je weinig over het hoofd ziet',
           ],
           answer: 'Veel tests van stukjes, en een paar van het hele systeem',
-          why: 'Met honderd korte tests weet je het binnen twee minuten, en je ziet meteen welk stukje stuk is. Een paar lange laten zien of de stukjes samen ook werken; zonder die merkt de klant het als eerste. Deze verdeling heet de testpiramide.',
+          why: 'Honderd korte tests duren samen nog geen twee minuten, en je ziet meteen welk stukje stuk is. Een paar lange laten daarna zien of de stukjes samen ook werken; zonder die merkt de klant het als eerste. Met vooral lange tests wacht je uren op een uitslag. Deze verdeling heet de testpiramide.',
         },
         {
           q: 'Een automatische test van je software geeft soms een foutmelding. Draai je hem nog eens, dan slaagt hij. Het team zegt: “Gewoon opnieuw starten, dat doen we al weken.” Wat is het grootste gevaar?',

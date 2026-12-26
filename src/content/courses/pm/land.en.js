@@ -1727,7 +1727,7 @@ export default {
       title: 'Leader standard work and the gemba walk',
       pre: [
         {
-          q: 'A department leader walks a fixed round of the floor every morning. Today he sees an operator working differently from what was agreed. What is the best thing to do?',
+          q: 'A department leader walks a fixed round of the floor every morning. An operator is again working differently from what was agreed, although the leader pointed it out yesterday too. What is the best thing for the leader to do?',
           options: [
             'Ask the operator to work as agreed again',
             'Note it down, and come back to it in the next talk',
@@ -1735,7 +1735,7 @@ export default {
             'Ask what gets in the way of working as agreed',
           ],
           answer: 'Ask what gets in the way of working as agreed',
-          why: 'Perhaps a tool is missing, or the agreement itself is wrong. You will not hear that unless you ask. If you say it must be done differently, it will be, until you are gone. The round is there to help the work, not to catch people.',
+          why: 'Perhaps a tool is missing, or the agreement itself is wrong. You will not hear that unless you ask. Pointing it out once more did not help yesterday either. The round is there to help the work, not to catch people.',
         },
       ],
       parts: [

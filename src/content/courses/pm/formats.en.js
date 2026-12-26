@@ -1471,15 +1471,15 @@ export default {
           why: 'Steps get one colour, problems and questions another. Beside its step the problem stays visible and the process itself stays readable. In a separate list the link with the step is lost; on top of it the step disappears.',
         },
         {
-          q: 'You want to draw on the wall with a group how a request moves through the company today. Seven jobs work on it. Whom do you invite?',
+          q: 'You want to draw on the wall with a group how a request moves through the company today. Seven roles work on it. Whom do you invite?',
           options: [
             'The team leaders, because they oversee the whole process',
             'Some twenty people, so that each opinion is heard',
             'A planner and a team leader, so there is something quickly',
-            'From each job someone who does the work themselves',
+            'From each role someone who does the work themselves',
           ],
-          answer: 'From each job someone who does the work themselves',
-          why: 'If you miss a job, that part of the drawing is missing too. Team leaders often know how it should go, but not how it really goes today. A group of six to twelve fits around the wall; with twenty, half stand at the back talking.',
+          answer: 'From each role someone who does the work themselves',
+          why: 'If you miss a role, that part of the drawing is missing too. Team leaders often know how it should go, but not how it really goes today. A group of six to twelve fits around the wall; with twenty, half stand at the back talking.',
         },
         {
           q: 'A group draws its work process on a large sheet of paper on the wall (brown paper). Match each word you use there with what it means.',

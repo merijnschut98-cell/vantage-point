@@ -1005,7 +1005,7 @@ export default {
       title: 'Controlling changes',
       pre: [
         {
-          q: 'A project manager may approve changes of up to two days of work alone. If more than five days are added to a project, the sponsor decides. This month he approved four changes of two days. Was that allowed?',
+          q: 'A project manager may approve changes of up to two days of work alone. If more than five days are added to a project, the sponsor decides. This month he approved four two-day changes in one project. Was that allowed?',
           options: ['Yes, because no change took more than two days', 'Yes, as long as the end date of the project stays put', 'No, because four changes in a month is too many', 'No, because together they cost the project eight days'],
           answer: 'No, because together they cost the project eight days',
           why: 'In fact he should have gone to the sponsor at the third: by then the counter stood at six. Small changes look innocent, but they add up. So you look at each change and at the total. A list of all changes shows that counter.',
@@ -1252,7 +1252,7 @@ export default {
           why: 'The second task can start while the first is still running. That wins time without extra money. If something still changes in the first task, you do have to redo work. Extra technicians cost money you do not have, and with a new plan the project is just as late.',
         },
         {
-          q: 'The reserve for known risks is used up. Now a problem nobody saw coming costs 10,000 euros. The management reserve, for surprises, still holds enough. What does the project manager do?',
+          q: 'The reserve for known risks is used up. Now a problem nobody saw coming costs 10,000 euros. The management reserve, a pot for surprises outside the project budget, still holds enough. What does the project manager do?',
           options: ['Ask the sponsor whether that reserve may be used', 'Pay it from that reserve and mention it in the report', 'Make a new plan, with a higher budget for risks', 'Take the amount from the budget of a later phase'],
           answer: 'Ask the sponsor whether that reserve may be used',
           why: 'The project manager decides on the project’s own reserve, for known risks. The management reserve sits outside that budget, because nobody could say beforehand what the money would be needed for. So the sponsor decides about it case by case. Reporting afterwards is too late, even if the money is there.',

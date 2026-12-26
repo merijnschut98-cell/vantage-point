@@ -362,7 +362,7 @@ export default {
           "why": "Dots measure what people think and who has influence in the room. Whether the idea is right you only know once you test it with data."
         },
         {
-          "q": "Today you discover that 40 quotes went out with a wrong tariff. No customer has called yet. What do you do first?",
+          "q": "Today you discover that 40 quotes went out with a wrong tariff. No customer has called yet. No new quotes will go out this week. What do you do first?",
           "hint": "Picture tomorrow morning under each option. Which trouble is still there?",
           "options": [
             "Work out with the team what made the tariff wrong",
@@ -371,7 +371,7 @@ export default {
             "Wait until a customer calls, and then send a new one"
           ],
           "answer": "Call the customers and withdraw the 40 quotes",
-          "why": "Tomorrow a customer may say yes to such a wrong price, and then you are stuck with it. So first take them back. That is called containment. Correcting the system has to be done too, but these 40 are then still out there. What caused it you work out calmly afterwards."
+          "why": "Tomorrow a customer may say yes to such a wrong price, and then you may be stuck with it. So first take them back. That is called containment. Correcting the system has to be done too, but these 40 are then still out there. What caused it you work out calmly afterwards."
         },
         {
           "q": "You have three weeks to find the cause of a problem. Your team scored 12 possible causes: 105, 95, 60, 45, 30 and the rest below 20. Which ones will you test with data?",

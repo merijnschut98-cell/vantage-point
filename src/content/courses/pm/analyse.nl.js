@@ -362,7 +362,7 @@ export default {
           "why": "Stippen meten wat mensen denken en wie invloed heeft in de zaal. Of het idee klopt, weet je pas als je het met data toetst."
         },
         {
-          "q": "Vandaag ontdek je dat 40 offertes met een verkeerd tarief de deur uit zijn. Er heeft nog geen klant gebeld. Wat doe je eerst?",
+          "q": "Vandaag ontdek je dat 40 offertes met een verkeerd tarief de deur uit zijn. Er heeft nog geen klant gebeld. Nieuwe offertes gaan er deze week niet meer uit. Wat doe je eerst?",
           "hint": "Stel je bij elke optie morgenochtend voor. Welke ellende is er dan nog?",
           "options": [
             "Met het team uitzoeken waardoor het tarief verkeerd was",
@@ -371,7 +371,7 @@ export default {
             "Wachten tot een klant belt, en die dan een nieuwe sturen"
           ],
           "answer": "De 40 klanten bellen en hun offerte weer intrekken",
-          "why": "Morgen kan een klant op zo’n verkeerde prijs ja zeggen, en dan zit je eraan vast. Haal ze dus eerst terug. Dat heet indammen. Het systeem verbeteren moet ook, maar daarmee zijn deze 40 nog niet weg. Waardoor het kwam, zoek je daarna rustig uit."
+          "why": "Morgen kan een klant op zo’n verkeerde prijs ja zeggen, en dan zit je er misschien aan vast. Haal ze dus eerst terug. Dat heet indammen. Het systeem verbeteren moet ook, maar daarmee zijn deze 40 nog niet weg. Waardoor het kwam, zoek je daarna rustig uit."
         },
         {
           "q": "Je hebt drie weken om de oorzaak van een probleem te vinden. Je team gaf 12 mogelijke oorzaken punten: 105, 95, 60, 45, 30 en de rest minder dan 20. Welke ga je met data toetsen?",

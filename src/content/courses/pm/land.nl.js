@@ -1743,7 +1743,7 @@ export default {
       title: 'Leiderstandaardwerk en de gembawalk',
       pre: [
         {
-          q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Vandaag ziet hij een operator die anders werkt dan afgesproken. Wat doet hij het best?',
+          q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Een operator werkt weer anders dan afgesproken, terwijl de leider hem daar gisteren ook al op wees. Wat doet de leider het best?',
           options: [
             'De operator vragen weer volgens de afspraak te werken',
             'Het noteren voor een later gesprek met de operator',
@@ -1751,7 +1751,7 @@ export default {
             'Vragen wat er in de weg zit om de afspraak te volgen',
           ],
           answer: 'Vragen wat er in de weg zit om de afspraak te volgen',
-          why: 'Misschien mist er gereedschap, of klopt de afspraak zelf niet. Dat hoor je alleen als je het vraagt. Zeg je dat hij het anders moet doen, dan doet hij dat tot jij weg bent. De ronde is er om het werk te helpen, niet om mensen te betrappen.',
+          why: 'Misschien mist er gereedschap, of klopt de afspraak zelf niet. Dat hoor je alleen als je het vraagt. Hem er nog eens op wijzen hielp gisteren ook niet. De ronde is er om het werk te helpen, niet om mensen te betrappen.',
         },
       ],
       parts: [
