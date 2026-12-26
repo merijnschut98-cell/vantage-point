@@ -154,8 +154,8 @@ test('every zone of the World map has a colour, on the map and on the tour', () 
 // While modules are still to come, the line under the name promises only what is open and says that more follows.
 test('the line of World knowledge on the welcome and the tour names what is open and says more is coming', () => {
   if (!world.some(isComing)) return;
-  assert.match(STRINGS.nl.welcomeSubject_world, /vuur.*weer.*lichaam.*chips.*geld.*kaart.*klimaat.*grondstoffen.*mensen.*Er komt meer/i);
-  assert.match(STRINGS.en.welcomeSubject_world, /fire.*weather.*body.*chips.*money.*map.*climate.*raw materials.*people.*More is coming/i);
+  assert.match(STRINGS.nl.welcomeSubject_world, /hoe dingen werken.*kaart.*klimaat.*geld.*Er komt meer/i);
+  assert.match(STRINGS.en.welcomeSubject_world, /how things work.*map.*climate.*money.*More is coming/i);
   for (const lang of ['nl', 'en']) assert.doesNotMatch(STRINGS[lang].welcomeSubject_world, /macht|power|plekken|places|geschiedenis|history/i);
 });
 
