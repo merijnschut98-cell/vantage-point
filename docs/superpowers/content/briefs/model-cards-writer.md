@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -55,6 +55,23 @@ Numbers are written with a comma in Dutch and a point in English by the shape it
 | `corner` | Two tolerances end to end, and as the sides of a right angle, on one scale | `sides` (2 numbers, the short one at least half of the long one), `digits`, `unit`; `worst`, `rss` L | `eng.quality.stackup.rss` |
 | `histos` | Three histograms between the same two limits | `panels` (3 of { `label` L, `bars` (counts above 0, at least 7, as many in each) }); `lsl`, `usl`, `x` L | `eng.quality.datatools.histogram` |
 | `zones` | Traffic light over the tolerance, with the stop rules | `red`, `yellow`, `green`, `lsl`, `usl`, `half`, `then` L; `stops` [{ `signs` red, yellow or green, `label` L }] | `eng.quality.spcpractice.precontrol` |
+
+## Data of the shapes in `modelplan.js`
+
+`L` is a pair `{ nl, en }`. What follows from other numbers is worked out by the shape. A step of the shared `stairs` may have a `sub` (L): a small line below its name.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `activity` | The box of one activity, float in the middle | `es`, `dur`, `lf` (numbers); `unit`, `esName`, `efName`, `lsName`, `lfName`, `durName`, `float`, `forward`, `backward` L | `pm.plan.network.backward` |
+| `crashfast` | Two tasks three times on one scale: planned, crashed, overlapped | `first`, `second` ({ `name` L, `weeks` }); `shorter`, `overlap` (weeks); `unit`, `earlier`, `planned`, `crash`, `fast`, `overlaps` L | `pm.plan.compress.two` |
+| `hill` | Leaning hill, top at the most likely, dashed line at the PERT average | `o`, `m`, `p` (numbers, rising); `unit`, `oName`, `mName`, `pName`, `mean` L | `pm.plan.estimate.range` |
+| `scurve` | Chance of being done by a date, with P50 and P80 | `mean`, `sd` (P80 must land on a whole number); `x`, `y` L | `pm.plan.spread.confidence` |
+| `pooled` | Margin per task above, one buffer at the end below | `tasks` [{ `with`, `without` }], `share` (0 to 1); `unit`, `before`, `after`, `task`, `margin`, `buffer` L | `pm.plan.chain.buffer` |
+| `fever` | Buffer used against chain done, three colours | `amber`, `red` ([border at 0%, at 100%]); `path` [[done, used]]; `x`, `y`, `green`, `orange`, `halt` L | `pm.plan.chain.fever` |
+| `raci` | Table of three people, one A a row | `people` (3 L); `rows` [{ `what` L, `letters` (3) }]; `legend` (4 L: R, A, C, I) | `pm.plan.raci.letters` |
+| `overload` | Hours a week, the part above the line in colour | `hours` (at most 5), `available`; `unit`, `week`, `line`, `over` L | `pm.plan.capacity.histogram` |
+| `horizon` | Four small packages near, two rough blocks far | `near`, `pack`, `moment`, `far`, `rough` L; `blocks` (2 L) | `pm.plan.control.rolling` |
+| `fivefold` | One risk, five boxes around it | `ways` (5 of { `name`, `does` L }, clockwise from the top) | `pm.plan.riskvalue.respons` |
 
 ## Data of the shapes in `modelproject.js`
 

@@ -20,7 +20,7 @@ export function activity(m, L) {
     ...text(50 + i * 100, y + 24, String(value), { cls: on ? 'mc-big mc-on' : 'mc-big' }),
     ...small(50 + i * 100, y + 55, L(name), { width: 94, cls: on ? 'mc-on' : '' })];
   const out = [...text(2, 13, `${L(m.forward)} →`, { width: 280, anchor: 'start', cls: 'mc-m' })];
-  out.push(...cell(0, 26, m.es, m.esName), ...cell(1, 26, m.dur, m.durName), ...cell(2, 26, ef, m.efName));
+  out.push(...cell(0, 26, m.es, m.esName, true), ...cell(1, 26, m.dur, m.durName), ...cell(2, 26, ef, m.efName));
   out.push(rect(2, 108, 296, 64, 'mc-ext-solid', 5), ...text(150, 128, L(m.float), { width: 280, cls: 'mc-b' }));
   out.push(...text(150, 152, `${ls} − ${m.es} = ${ls - m.es} ${L(m.unit)}`, { width: 280, cls: 'mc-big' }));
   out.push(...cell(0, 176, ls, m.lsName, true), ...cell(2, 176, m.lf, m.lfName));
@@ -40,11 +40,12 @@ export function crashfast(m, L) {
   [[m.planned, a, a, 0], [m.crash, a - m.shorter, a - m.shorter, m.shorter], [m.fast, a, a - m.overlap, m.overlap]].forEach(([title, len, start, gain], i) => {
     const y = 4 + i * 106;
     out.push(...text(2, y + 9, L(title), { width: 290, anchor: 'start', cls: 'mc-b' }));
-    if (start < len) out.push(rect(X(start), y + 22, (len - start) * unit, 54, 'mc-wait', 0), ...small(X(start) - 6, y + 62, L(m.risk), { width: 90, anchor: 'end', cls: 'mc-b' }));
-    [[0, len, m.first.name, y + 24, 'mc-node-on', 'mc-on'], [start, b, m.second.name, y + 50, 'mc-cell', '']].forEach(([from, w, name, ty, cls, on]) => {
-      out.push(rect(X(from), ty, w * unit, 24, `${cls} mc-bar`, 3), ...small(X(from) + (w * unit) / 2, ty + 12, L(name), { width: w * unit, cls: on }));
+    const both = len - start; // weeks in which the two run at once
+    [[0, len, m.first.name, y + 24, 'mc-node-on', 'mc-on', 0], [start, b, m.second.name, y + 50, 'mc-cold', '', both]].forEach(([from, w, name, ty, cls, on, skip]) => {
+      out.push(rect(X(from), ty, w * unit, 24, `${cls} mc-bar`, 3), ...small(X(from + (w + skip) / 2), ty + 12, L(name), { width: (w - skip) * unit, cls: on }));
     });
-    if (gain) out.push(line(end, y + 22, end, y + 76, 'mc-stop'), ...small(end, y + 88, `${gain} ${L(m.unit)} ${L(m.earlier)}`, { width: 170, anchor: 'end', cls: 'mc-b' }));
+    if (both) out.push(rect(X(start), y + 50, both * unit, 24, 'mc-wait mc-edge', 3), ...small(X(start) - 6, y + 62, L(m.overlaps), { width: 90, anchor: 'end', cls: 'mc-b' }));
+    out.push(line(end, y + 22, end, y + 76, 'mc-stop'), ...small(end, y + 88, gain ? `${gain} ${L(m.unit)} ${L(m.earlier)}` : `${a + b} ${L(m.unit)}`, { width: 170, anchor: 'end', cls: 'mc-b' }));
   });
   return [out, 314];
 }
@@ -121,30 +122,30 @@ export function pooled(m, L) {
   for (const t of m.tasks) { bar(x, 148, t.without * unit, 'mc-node-on'); x += t.without * unit; }
   bar(x, 148, buffer * unit, 'mc-go');
   out.push(line(298, 76, 298, 200, 'mc-lost'));
-  [['mc-node-on', m.task], ['mc-wait', m.margin], ['mc-go', m.buffer]].forEach(([cls, label], i) => {
+  [['mc-node-on', m.task, after], ['mc-wait', m.margin, before - after], ['mc-go', m.buffer, buffer]].forEach(([cls, label, weeks], i) => {
     const y = 222 + i * 30;
-    out.push(rect(2, y - 10, 26, 20, cls, 3), ...text(36, y, `${L(label)}${cls === 'mc-go' ? ` (${num(buffer, L)} ${L(m.unit)})` : ''}`, { width: 262, anchor: 'start' }));
+    out.push(rect(2, y - 10, 26, 20, cls, 3), ...text(36, y, `${L(label)} (${num(weeks, L)} ${L(m.unit)})`, { width: 262, anchor: 'start' }));
   });
   return [out, 300];
 }
 
 // Buffer used against critical chain done, in three colours. amber, red: where the border starts at 0% and ends at 100%.
 export function fever(m, L) {
-  need(m.red[0] > m.amber[0] && m.red[1] > m.amber[1] && m.amber[0] >= 0 && m.red[1] <= 100, 'red lies above orange, inside the chart');
+  need(m.red[0] > m.amber[0] && m.red[1] > m.amber[1] && m.amber[0] >= 0 && m.red[1] <= 100, 'red lies above amber, inside the chart');
   need(m.path.every((p, i) => !i || p[0] > m.path[i - 1][0]), 'every dot with more work done than the one before');
   const [x0, x1, base, top] = [34, 296, 236, 30];
   const X = (v) => x0 + ((x1 - x0) * v) / 100;
   const Y = (v) => base - ((base - top) * v) / 100;
   const [a, r] = [m.amber, m.red];
   const at = (pairs) => pairs.map(([x, y]) => [X(x), Y(y)]);
-  const out = [poly(at([[0, 0], [100, 0], [100, a[1]], [0, a[0]]]), 'mc-go'), poly(at([[0, a[0]], [100, a[1]], [100, r[1]], [0, r[0]]]), 'mc-wait'), poly(at([[0, r[0]], [100, r[1]], [100, 100], [0, 100]]), 'mc-halt')];
+  const out = [poly(at([[0, 0], [100, 0], [100, a[1]], [0, a[0]]]), 'mc-go'), poly(at([[0, a[0]], [100, a[1]], [100, r[1]], [0, r[0]]]), 'mc-amber'), poly(at([[0, r[0]], [100, r[1]], [100, 100], [0, 100]]), 'mc-halt')];
   out.push(line(x0, base, x1, base, 'mc-axis'), line(x0, base, x0, top, 'mc-axis'));
   out.push(path(pathOf(at(m.path)), 'mc-run'), ...at(m.path).map(([x, y]) => dot(x, y, 5, 'mc-dot-on')));
   out.push(...text(2, 13, `${L(m.y)} (%) ↑`, { width: 290, anchor: 'start', cls: 'mc-m' }));
   for (const v of [0, 100]) out.push(...small(X(v), base + 14, String(v), { width: 30, anchor: v ? 'end' : 'middle', cls: 'mc-m' }));
   out.push(...small(x0 - 6, top + 6, '100', { width: 30, anchor: 'end', cls: 'mc-m' }));
   out.push(...text(x1, base + 34, `${L(m.x)} (%) →`, { width: 280, anchor: 'end', cls: 'mc-m' }));
-  [['mc-go', m.green], ['mc-wait', m.orange], ['mc-halt', m.halt]].forEach(([cls, label], i) => {
+  [['mc-go', m.green], ['mc-amber', m.orange], ['mc-halt', m.halt]].forEach(([cls, label], i) => {
     const y = base + 62 + i * 26;
     out.push(rect(2, y - 10, 26, 20, cls, 3), ...text(36, y, L(label), { width: 262, anchor: 'start' }));
   });
@@ -222,14 +223,16 @@ export function horizon(m, L) {
 // One risk and five ways to answer it, around it. ways: { name, does }, clockwise from the top.
 export function fivefold(m, L) {
   need(m.ways.length === 5, 'five responses');
-  const C = [150, 200];
+  const C = [150, 211]; // midway between the boxes above and below
   const at = [[150, 38], [235, 124], [222, 298], [78, 298], [65, 124]];
   const out = at.flatMap(([x, y]) => {
     const [dx, dy] = [x - C[0], y - C[1]];
     const l = Math.hypot(dx, dy);
-    return [line(C[0] + (dx / l) * 34, C[1] + (dy / l) * 34, C[0] + (dx / l) * 46, C[1] + (dy / l) * 46, 'mc-arc'), arrow(C[0] + (dx / l) * 54, C[1] + (dy / l) * 54, dx, dy)];
+    const far = dx ? 54 : l - 46; // the way to the top box is longer: the arrow goes between the other two
+    const on = (d) => [C[0] + (dx / l) * d, C[1] + (dy / l) * d];
+    return [line(...on(34), ...on(far - 8), 'mc-arc'), arrow(...on(far), dx, dy)];
   });
-  out.push(poly([[126, 184], [146, 170], [170, 176], [182, 200], [168, 226], [138, 228], [118, 208]], 'mc-stone'), ...text(150, 200, '!', { cls: 'mc-big mc-on' }));
+  out.push(poly([[126, 195], [146, 181], [170, 187], [182, 211], [168, 237], [138, 239], [118, 219]], 'mc-stone'), ...text(150, 211, '!', { cls: 'mc-big mc-on' }));
   at.forEach(([x, y], i) => {
     out.push(rect(x - 63, y - 38, 126, 76, 'mc-cell', 8), ...text(x, y - 20, L(m.ways[i].name), { width: 120, cls: 'mc-b' }));
     out.push(...small(x, y + 12, L(m.ways[i].does), { width: 116 }));

@@ -193,7 +193,8 @@ function stairs(m, L) {
     const tx = x + (s.mark ? 38 : 12);
     out.push(rect(x, y, 298 - x, h - 3, s.on ? 'mc-cell-on' : 'mc-cell', 3));
     if (s.mark) out.push(...text(x + 20, y + h / 2 - 1.5, s.mark, { width: 30, cls: s.on ? 'mc-big mc-on' : 'mc-big' }));
-    out.push(...text(tx, y + h / 2 - 1.5, L(s.label), { width: 294 - tx, anchor: 'start', cls: s.on ? 'mc-b mc-on' : 'mc-b' }));
+    if (s.sub) out.push(...text(tx, y + h / 2 + 10, L(s.sub), { width: 294 - tx, anchor: 'start', font: 13, cls: 'mc-s' }));
+    out.push(...text(tx, y + h / 2 - (s.sub ? 11 : 1.5), L(s.label), { width: 294 - tx, anchor: 'start', cls: s.on ? 'mc-b mc-on' : 'mc-b' }));
   });
   if (m.note) {
     const end = 2 + (k - 1) * h;
