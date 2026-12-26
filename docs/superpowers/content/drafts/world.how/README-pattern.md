@@ -15,3 +15,8 @@
 13. A study result names what was measured: which weather, how long, where, compared with when. "The heatwave" was three days in June in De Bilt.
 14. In an attribution or cause question take a case from work (a machine that fails in the heat), never an official or a policy.
 15. Read what a shape's arrow points at before you write its note, and give a lesson one example only: the validator refuses a second.
+16. A safety question needs a card that teaches its answer: tired driving was asked and never taught. List each emergency's steps, then check that every step is on a card.
+17. Write nl and en side by side in one scratch file and split it by script: same facts, same right option, same place.
+18. Replace "what is the most complete advice" (the longest option wins) by "what convinces him", "what must they compare" or "which one question do you ask", with options you could say aloud and of equal length.
+19. A real study with its margin, also when it proves nothing, teaches more than an invented one. Open with "Stel:" when a headline or figure is made up.
+20. In a claim about medicines check the folk rule too ("always finish the course, or resistance grows"): the source may say something else.
