@@ -580,7 +580,6 @@ export default {
             'Two fields with the same soil but different farmers give different harvests. The soil counts, and so does the person who works it.',
             'Ask three people why a district is poor and you get three answers. Each looks at something else: the location, the rules or the story told about it.',
           ],
-          model: { id: 'world.earth.lens.limits', after: 1 },
           ask: ['r4', 'c0'],
         },
         {
@@ -597,6 +596,7 @@ export default {
             ask: 'Now you want to know whether it is really down to location. What kind of country do you compare it with?',
             reveal: 'With a country that has no coast either and does well. Watch the neighbours too. Switzerland is rich without a coast, but it lies among rich neighbours that buy its goods. So look for a country with similar neighbours. Then you see better whether it is down to location.',
           },
+          model: { id: 'world.earth.lens.use', after: 0 },
           ask: ['r5', 'c1', 'c2'],
         },
       ],

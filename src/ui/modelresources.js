@@ -19,7 +19,7 @@ export function reserve(m, L) {
   out.push(...text(73, 74, L(m.reserve), { width: 134, cls: 'mc-big mc-on' }), ...text(73, 118, L(m.pays), { width: 126, cls: 'mc-b mc-on' }));
   out.push(...text(221, 93, L(m.rest), { width: 130, cls: 'mc-b' }));
   out.push(line(144, 22, 144, 166, 'mc-dash'), line(116, 178, 172, 178, 'mc-arc'), arrow(108, 178, -1, 0, 'mc-head', 12), arrow(180, 178, 1, 0, 'mc-head', 12));
-  out.push(...text(150, 200, L(m.shift), { width: 280, cls: 'mc-b' }));
+  out.push(...text(144, 206, L(m.shift), { width: 150, cls: 'mc-b' })); // two lines, clear of the arrow at 40
   out.push(line(40, 160, 40, 238, 'mc-arc'), arrow(40, 252, 0, 1, 'mc-head', 14));
   out.push(rect(2, 256, 200, 40, 'mc-ext', 4), ...text(102, 276, L(m.output), { width: 194, cls: 'mc-b' }));
   out.push(...text(298, 314, L(m.note), { width: 200, anchor: 'end', cls: 'mc-m mc-s', ...S }));
@@ -54,11 +54,11 @@ export function chain(m, L) {
     const y = 28 + i * 82;
     out.push(rect(2, y, 296, 66, 'mc-cell'), ...text(12, y + 20, L(k.name), { width: 186, anchor: 'start', cls: 'mc-b' }));
     if (k.share === null) {
-      out.push(rect(12, y + 38, 200, 16, 'mc-ext', 0), ...text(216, y + 46, L(m.none), { width: 84, anchor: 'start', cls: 'mc-m mc-s', ...S }));
+      out.push(rect(12, y + 38, 190, 16, 'mc-ext', 0), ...text(212, y + 46, L(m.none), { width: 84, anchor: 'start', cls: 'mc-m mc-s', ...S }));
     } else {
       out.push(...text(288, y + 20, k.year, { width: 92, anchor: 'end', cls: 'mc-m mc-s', ...S }));
-      out.push(rect(12, y + 38, 200, 16, 'mc-gap', 0), rect(12, y + 38, k.share * 2, 16, 'mc-cell-on', 0));
-      out.push(...text(218, y + 46, `${k.pre ? `${L(k.pre)} ` : ''}${k.share}%`, { width: 80, anchor: 'start', cls: 'mc-b mc-s', ...S }));
+      out.push(rect(12, y + 38, 190, 16, 'mc-gap', 0), rect(12, y + 38, k.share * 1.9, 16, 'mc-cell-on', 0));
+      out.push(...text(212, y + 46, `${k.pre ? `${L(k.pre)} ` : ''}${k.share}%`, { width: 80, anchor: 'start', cls: 'mc-b mc-s', ...S }));
     }
     if (i) out.push(line(150, y - 16, 150, y - 9, 'mc-arc'), arrow(150, y - 1, 0, 1, 'mc-head', 9));
   });
@@ -70,22 +70,33 @@ export function chain(m, L) {
 export function faultcut(m, L) {
   has(m, 'before', 'after', 'other', 'salt', 'sand', 'depth', 'fault', 'less', 'note');
   const out = [];
-  const pores = (x0, x1, y0, r) => { for (let y = y0; y < y0 + 40; y += 16) for (let x = x0 + 12; x < x1 - 8; x += 20) out.push(dot(x, y, r, 'mc-gap')); };
-  const block = (x0, x1, top, bottom) => out.push(poly([[x0, top], [x1, top], [x1, bottom], [x0, bottom]], 'mc-warm'), line(x0, top, x1, top, 'mc-axis'), line(x0, bottom, x1, bottom, 'mc-axis'));
-  const cover = (x0, x1, drop) => out.push(rect(x0, 30 + drop / 2, x1 - x0, 74, 'mc-bank', 0), rect(x0, 104 + drop / 2, x1 - x0, 46 + drop / 2, 'mc-cold', 0));
-  // before: one flat layer
-  cover(2, 146, 0);
-  block(2, 146, 150, 250);
+  // the pores with gas; none on the fault itself
+  const pores = (x0, x1, y0, r) => {
+    for (let y = y0; y < y0 + 40; y += 16) for (let x = x0 + 12; x < x1 - 8; x += 20) if (x1 - x0 < 100 || Math.abs(x - at(x0, y)) > r + 4) out.push(dot(x, y, r, 'mc-gap'));
+  };
+  const area = (pts, cls) => out.push(poly(pts, cls));
+  // the fault leans: its place at a depth, from the left side of a drawing
+  const at = (x0, y) => x0 + 88 - (y - 150) * 0.28;
+  // sink: how far the layers above came down; left and right: the top of the sandstone on each side of the fault. The
+  // salt lies on both, so its lower edge follows the step.
+  const cut = (x0, sink, left, right) => {
+    const x1 = x0 + 144;
+    const [l, r] = [at(x0, left), at(x0, right)];
+    out.push(rect(x0, 30 + sink, 144, 74, 'mc-bank', 0));
+    area([[x0, 104 + sink], [x1, 104 + sink], [x1, right], [r, right], [l, left], [x0, left]], 'mc-cold');
+    if (left === right) area([[x0, left], [x1, right], [x1, 250], [x0, 250]], 'mc-warm');
+    else {
+      area([[x0, left], [l, left], [at(x0, 250), 250], [x0, 250]], 'mc-warm');
+      area([[r, right], [x1, right], [x1, 250], [at(x0, 250), 250]], 'mc-warm');
+    }
+    out.push(line(x0, left, l, left, 'mc-axis'), line(r, right, x1, right, 'mc-axis'), line(x0, 250, x1, 250, 'mc-axis'));
+  };
+  cut(2, 0, 150, 150);
   pores(2, 146, 200, 5);
-  out.push(line(90, 150, 62, 250, 'mc-stop'));
-  // after: thinner, and the two sides of the fault no longer meet
-  cover(154, 242, 8);
-  cover(242, 298, 16);
-  block(154, 242 - 1, 158, 250);
-  block(242 - 12, 298, 172, 250);
-  pores(154, 228, 204, 3);
-  pores(246, 298, 204, 3);
-  out.push(line(246, 156, 218, 250, 'mc-stop'));
+  cut(154, 6, 160, 178);
+  pores(154, 226, 210, 3);
+  pores(238, 298, 210, 3);
+  for (const [x0, top] of [[2, 150], [154, 160]]) out.push(line(at(x0, top), top, at(x0, 250), 250, 'mc-stop'));
   out.push(rect(2, 250, 144, 20, 'mc-zone', 0), rect(154, 250, 144, 20, 'mc-zone', 0));
   const t = (x, y, k, o = {}) => out.push(...text(x, y, L(m[k]), { cls: 'mc-b mc-s', width: 130, ...S, ...o }));
   t(74, 12, 'before');
@@ -94,7 +105,7 @@ export function faultcut(m, L) {
   t(74, 128, 'salt');
   t(40, 170, 'sand', { width: 76 });
   t(62, 261, 'fault', { width: 60 });
-  t(195, 186, 'less', { width: 72 });
+  t(192, 184, 'less', { width: 66 });
   t(2, 286, 'depth', { anchor: 'start', width: 150, cls: 'mc-s' });
   t(298, 286, 'note', { anchor: 'end', width: 140, cls: 'mc-m mc-s' });
   return [out, 296];

@@ -10,13 +10,13 @@ const dot = (cx, cy, r, cls) => el('circle', { class: cls, cx: r1(cx), cy: r1(cy
 const dec = (x, L, d = 1) => x.toFixed(d).replace('.', L({ nl: ',', en: '.' }));
 
 // A map of 8 by 6 cells of 1 km². S: a cell of the city, T: of the town, anything else: scattered houses. The people in a
-// cell must meet the rule of the UN: at least 1,500 a cell and 50,000 together for a city, 5,000 together for a town.
+// cell must meet the rule of the UN: at least 1,500 a cell and 50,000 together for a city, 300 a cell and 5,000 together for a town.
 export function grid(m, L) {
   has(m, 'city', 'town', 'rural', 'border', 'cell', 'cityN', 'townN');
   need(m.cells.length === 6 && m.cells.every((r) => r.length === 8), 'six rows of eight cells');
   const count = (c) => m.cells.join('').split(c).length - 1;
   need(m.cityPer >= 1500 && count('S') * m.cityPer >= 50000, 'a city: cells of 1,500 or more, 50,000 together');
-  need(count('T') * m.townPer >= 5000 && count('T') * m.townPer < 50000 && m.townPer < m.cityPer, 'a town: 5,000 to 50,000, less dense than the city');
+  need(m.townPer >= 300 && count('T') * m.townPer >= 5000 && count('T') * m.townPer < 50000 && m.townPer < m.cityPer, 'a town: 300 a cell or more, 5,000 to 50,000 together, less dense than the city');
   const [x0, y0, s] = [6, 6, 36];
   const out = [];
   m.cells.forEach((row, r) => [...row].forEach((c, i) => {
@@ -107,7 +107,7 @@ export function pushpull(m, L) {
 export function departed(m, L) {
   has(m, 'head', 'who');
   need(m.rows.length === 4 && m.rows.every((r) => r.name && r.pct >= 0 && r.pct <= 100), 'four groups, 0 to 100 percent');
-  const out = [...text(150, 12, L(m.head), { width: 290, cls: 'mc-b' }), ...text(150, 36, L(m.who), { width: 296, cls: 'mc-m mc-s', from: 'top', ...S })];
+  const out = [...text(150, 12, L(m.head), { width: 290, cls: 'mc-b' }), ...text(150, 34, L(m.who), { width: 190, cls: 'mc-m mc-s', from: 'top', ...S })];
   m.rows.forEach((r, i) => {
     const y = 70 + i * 58;
     out.push(...text(2, y + 8, L(r.name), { width: 200, anchor: 'start', cls: 'mc-b' }));
@@ -137,13 +137,16 @@ export function homes(m, L) {
   return [out, 250];
 }
 
-// The same calculation three times with another balance of migration: equal columns, no colour that says better or worse.
+// The same calculation three times with another balance of migration: equal columns with a name above each, no colour that
+// says better or worse.
 export function variants(m, L) {
   has(m, 'net', 'ratio', 'people');
+  need(m.heads?.length === 3 && m.heads.every(Boolean), 'a name above each of the three columns');
   need(m.cols.length === 3 && m.cols.every((c) => Number.isFinite(c.net) && c.ratio > 0 && c.people > 0), 'three columns with a balance, a ratio and a number of people');
   const num = (n) => `${n > 0 ? '+' : '−'}${String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g, L({ nl: '.', en: ',' }))}`;
   const out = [];
-  const rows = [[m.net, 2, (c) => num(c.net)], [m.ratio, 92, (c) => String(c.ratio)], [m.people, 224, (c) => dec(c.people, L)]];
+  m.heads.forEach((h, i) => out.push(...text(50 + i * 100, 10, L(h), { width: 98, cls: 'mc-m mc-s', ...S })));
+  const rows = [[m.net, 26, (c) => num(c.net)], [m.ratio, 116, (c) => String(c.ratio)], [m.people, 230, (c) => dec(c.people, L)]];
   rows.forEach(([head, y, value], r) => {
     out.push(...text(2, y + 14, L(head), { width: 296, anchor: 'start', cls: 'mc-b', from: 'top' }));
     m.cols.forEach((c, i) => {
@@ -152,13 +155,13 @@ export function variants(m, L) {
       out.push(rect(x, top, 96, 44, 'mc-cell'), ...text(x + 48, top + 22, value(c), { width: 92, cls: r ? 'mc-big' : 'mc-b' }));
     });
   });
-  return [out, 304];
+  return [out, 310];
 }
 
 // Counted and expected inhabitants, in millions, on an axis that starts at 14 (the break says so). ahead: rows of year,
 // middle, 67 percent low and high, 95 percent low and high; the first row is the last count.
 export function fan(m, L) {
-  has(m, 'unit', 'counted', 'expected', 'inner', 'outer');
+  has(m, 'unit', 'made', 'counted', 'expected', 'inner', 'outer');
   const [x0, x1, base, top] = [34, 254, 262, 52];
   const X = (year) => x0 + ((year - 1980) * (x1 - x0)) / 70;
   const Y = (mln) => base - ((mln - 14) * (base - top)) / 8;
@@ -166,9 +169,9 @@ export function fan(m, L) {
   need(ok && m.past.every((r) => r[1] >= 14 && r[1] <= 22) && m.ahead[0][0] === m.past[m.past.length - 1][0], 'the middle inside the bands, on the axis, from the last count on');
   const at = (k) => m.ahead.map((r) => [X(r[0]), Y(r[k])]);
   const way = (pts) => `M${pts.map((p) => p.map(r1).join(' ')).join('L')}`;
-  const out = [...text(2, 14, L(m.unit), { width: 280, anchor: 'start', cls: 'mc-m' })];
+  const out = [...text(2, 14, L(m.unit), { width: 180, anchor: 'start', cls: 'mc-m' }), ...text(298, 14, L(m.made), { width: 110, anchor: 'end', cls: 'mc-b' })];
   for (let v = 16; v <= 22; v += 2) out.push(line(x0, Y(v), 298, Y(v), 'mc-thin'), ...text(x0 - 6, Y(v), String(v), { width: 24, anchor: 'end', cls: 'mc-m mc-s', ...S }));
-  out.push(...text(x0 - 6, base, '14', { width: 24, anchor: 'end', cls: 'mc-m mc-s', ...S }), line(x0, top - 6, x0, base - 18, 'mc-axis'), path(`M${x0} ${base - 18}l-6 4l12 6l-6 4V${base}`, 'mc-frame'), line(x0, base, 298, base, 'mc-axis'));
+  out.push(...text(x0 - 6, base, '14', { width: 24, anchor: 'end', cls: 'mc-m mc-s', ...S }), line(x0, top - 6, x0, base - 28, 'mc-axis'), path(`M${x0} ${base - 28}l-5 3l10 5l-5 3V${base}`, 'mc-frame'), line(x0, base, 298, base, 'mc-axis'));
   out.push(poly([...at(5), ...at(4).reverse()], 'mc-band'), poly([...at(3), ...at(2).reverse()], 'mc-band-in'));
   out.push(path(way(m.past.map((r) => [X(r[0]), Y(r[1])])), 'mc-run'), path(way(at(1)), 'mc-dash'));
   for (const year of [1980, 2000, 2025, 2050]) out.push(line(X(year), base, X(year), base + 5, 'mc-axis'), ...text(X(year), base + 18, String(year), { width: 40, cls: 'mc-m mc-s', ...S }));

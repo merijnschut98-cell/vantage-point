@@ -580,7 +580,6 @@ export default {
             'Twee akkers met dezelfde grond en verschillende boeren geven verschillende oogsten. De grond telt mee, maar wie ermee werkt ook.',
             'Vraag drie mensen waarom een wijk arm is en je krijgt drie antwoorden. Ze kijken elk naar iets anders: de ligging, de regels of het verhaal dat je erover vertelt.',
           ],
-          model: { id: 'world.earth.lens.limits', after: 1 },
           ask: ['r4', 'c0'],
         },
         {
@@ -597,6 +596,7 @@ export default {
             ask: 'Je wilt nu weten of het echt aan de ligging ligt. Met wat voor land vergelijk je het?',
             reveal: 'Met een land dat ook geen kust heeft en het wel goed doet. Let daarbij op de buren. Zwitserland is rijk zonder kust, maar het ligt tussen rijke buren die alles kopen. Zoek dus een land met net zulke buren. Dan zie je beter of het aan de ligging ligt.',
           },
+          model: { id: 'world.earth.lens.use', after: 0 },
           ask: ['r5', 'c1', 'c2'],
         },
       ],
