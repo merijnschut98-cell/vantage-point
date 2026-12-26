@@ -481,11 +481,11 @@ export default {
           options: [
             '“Wat vind je zelf van het totaal dat onderaan staat?”',
             '“Loop je het totaal voor het versturen nog een keer na?”',
-            '“Stuur maar, dan bel ik de klant straks over het totaal.”',
+            '“Laat mij het totaal maar even doen, dan kan hij zo weg.”',
             '“Nog niet: het totaal klopt niet. Tel de regels nog eens op.”',
           ],
           answer: '“Nog niet: het totaal klopt niet. Tel de regels nog eens op.”',
-          why: 'Hij vraagt of het goed is, er is haast, en jij ziet de fout. Zeg dus wat er mis is; hij kan hem zelf herstellen. Vraag je wat hij vindt, of laat je hem het nog eens nalopen, dan moet hij raden wat jij al weet. Zulke vragen passen als er tijd is om te leren.',
+          why: 'Hij vraagt of het goed is, er is haast, en jij ziet de fout. Zeg dus wat er mis is; hij kan hem zelf herstellen. Vraag je wat hij vindt, dan moet hij raden wat jij al weet. Neem je het over, dan weet hij de volgende keer nog niet waar het misging. Een vraag past als er tijd is.',
         },
         {
           q: 'In welke situatie past een vraag het best, beter dan meteen zeggen wat jij vindt?',

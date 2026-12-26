@@ -2058,12 +2058,12 @@ export default {
           why: 'The economies are equally large, so distance decides. Transport costs more and takes longer, and language and rules often differ more. It is called the gravity model: large countries attract each other, and distance weakens that pull.',
         },
         {
-          q: 'Which statements about gains and losses from trade are correct? Choose all that apply.',
+          q: 'A country scraps the tax on shoes from abroad. Millions of people pay a little less for their shoes. In one region three shoe factories close. What is true? Select all that apply.',
           kind: 'all',
           hint: 'Keep the country as a whole and the individual people apart.',
-          options: ['A country can be better off as a whole and some people worse off', 'A trade surplus proves that everyone in the country gains', 'Loss of work can pile up in a few places', 'If the gain is larger than the loss, losers get their share by themselves'],
-          answers: ['A country can be better off as a whole and some people worse off', 'Loss of work can pile up in a few places'],
-          why: 'Buyers pay less, but people who worked in a factory that is hit lose their jobs. Often that happens in a few regions at once. Losers get something back when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
+          options: ['The country as a whole can be better off, even with those closures', 'If the country sells more than it buys, the whole population ends up better off', 'The gain is spread thin, the loss sits in one place', 'If the gain is larger than the loss, those laid off get their share automatically'],
+          answers: ['The country as a whole can be better off, even with those closures', 'The gain is spread thin, the loss sits in one place'],
+          why: 'All those small gains together can be more than the loss. Still, one region loses its jobs. The people who worked there get something back only when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
         },
         {
           q: 'A colleague says: “The Netherlands sells more goods than it buys, so trade is good for everyone here.” What is the best reply?',
@@ -2356,11 +2356,11 @@ export default {
       said: 'What you hear: “We have to bring everything back home, then this will not happen to us again.”',
       recall: [
         {
-          q: 'A factory has one more day of seals, parts of a few euros. The next load was due tomorrow, but the ship from Asia is stuck before a blocked canal. What happens first?',
+          q: 'Your factory makes pumps, each with a motor of € 900 and a special seal of € 2. The ship with the new load is stuck for three weeks. You still have motors for six weeks, and seals for one. What do you expect?',
           hint: 'Compare the stock with how much longer the part is on its way.',
-          options: ['The factory pays more, because seals get more expensive everywhere', 'The line stops, because without a seal nothing can be finished', 'The line keeps running, because the seal can go in later', 'The line keeps running, because another supplier soon steps in'],
-          answer: 'The line stops, because without a seal nothing can be finished',
-          why: 'Without stock the whole line waits for the smallest part. Another supplier sounds logical, but you have to find and approve one first, and that takes weeks. Higher prices often come too, but later. A few euros of extra stock would have made a big difference here.',
+          options: ['Production goes on, but the pumps get more expensive', 'The line stops after a week, because of the seals', 'The line runs for six weeks, as motors cost the most', 'The line keeps running, as a € 2 part is easy to buy'],
+          answer: 'The line stops after a week, because of the seals',
+          why: 'Without a seal no pump is finished, even with plenty of motors. What counts is not the price, but how long your stock lasts. Another company usually has no such special seal on the shelf, and you have to approve it first. A few weeks of extra seals would have made a big difference.',
         },
         {
           q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop. It looks at three measures. Which danger remains with each measure?',

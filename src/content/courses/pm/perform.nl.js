@@ -426,10 +426,10 @@ export default {
       title: 'Doelen waar mensen in geloven',
       pre: [
         {
-          q: 'Welk soort doel leidt volgens onderzoek naar doelen stellen meestal tot de beste prestaties?',
-          options: ['“Doe je best”, zodat niemand zich beperkt voelt door een getal', 'Een makkelijk doel, zodat iedereen het haalt en gemotiveerd blijft', 'Een specifiek, uitdagend doel dat mensen accepteren', 'Een doel zo hoog mogelijk, om mensen op te rekken'],
-          answer: 'Een specifiek, uitdagend doel dat mensen accepteren',
-          why: 'Bij “doe je best” weet niemand wanneer het goed genoeg is, en een makkelijk doel haal je zonder iets te veranderen. Is een doel onhaalbaar, dan geven mensen het op. Een duidelijk en lastig doel waar ze achter staan, laat ze echt beter hun best doen.',
+          q: 'Een team krijgt 78% van zijn klussen op tijd af. De teamleider wil dat het beter gaat en zoekt een doel. Welk doel werkt volgens onderzoek meestal het best?',
+          options: ['“Doe je best”, want een getal zet mensen onder druk', '79%, want dat halen ze zeker en dat geeft vertrouwen', '85%: lastig maar haalbaar, en het team staat erachter', '99%, want hoe hoger het doel, hoe harder mensen werken'],
+          answer: '85%: lastig maar haalbaar, en het team staat erachter',
+          why: 'Bij “doe je best” weet niemand wanneer het goed genoeg is, en 79% haal je zonder iets te veranderen. Bij 99% geven mensen het vaak op, want het voelt onhaalbaar. Een duidelijk en lastig doel waar het team achter staat, laat mensen zoeken naar wat er beter kan.',
         },
       ],
       teach: [
@@ -964,10 +964,10 @@ export default {
           why: 'Mensen durven iets te zeggen omdat ze niet bang zijn om uitgelachen of gestraft te worden. Zo komen problemen vroeg boven. Het betekent niet dat het makkelijk is: de eisen kunnen hoog zijn, en je mag elkaar aanspreken op resultaten.',
         },
         {
-          q: 'Wanneer geef je een plantmanager feedback op hoe hij het overleg leidde?',
-          options: ['Onder vier ogen en snel, over specifiek gedrag en het effect', 'In het overleg zelf, zodat iedereen ziet dat de lat hoog ligt', 'Aan het eind van het project, als hoofdstuk in het eindrapport', 'Pas als hij er zelf om vraagt, zodat het niet opdringerig is'],
-          answer: 'Onder vier ogen en snel, over specifiek gedrag en het effect',
-          why: 'Waar zijn team bij is, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. In een eindrapport heeft hij er niets meer aan.',
+          q: 'De plantmanager viel in het overleg drie keer een teamleider in de rede. Daarna zei niemand meer iets. Hij wil juist dat mensen problemen melden. Hoe vertel je hem wat je zag?',
+          options: ['Dezelfde dag onder vier ogen, met dit voorbeeld erbij', 'Direct na het overleg, waar de teamleiders bij zijn', 'Over twee weken, in jullie vaste gesprek over het project', 'Dezelfde dag per mail, met de teamleider in de cc'],
+          answer: 'Dezelfde dag onder vier ogen, met dit voorbeeld erbij',
+          why: 'Waar zijn mensen bij zijn of meelezen, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. Over twee weken is hij het kwijt, en zijn er weer overleggen geweest waarin niemand iets meldde.',
         },
         {
           q: 'Je helpt een plantmanager om bij een rood cijfer anders te beginnen, zodat mensen problemen blijven melden. Welke eerste vraag helpt daarbij?',
@@ -1095,9 +1095,9 @@ export default {
       title: 'Een overlegritme dat blijft',
       pre: [
         {
-          q: 'Wat is zes maanden nadat een consultant is vertrokken de meest voorkomende reden dat een nieuw prestatieoverleg doodbloedt?',
-          options: ['De KPI’s blijken de verkeerde te zijn zodra de consultant weg is', 'De licentie van de dashboardsoftware verloopt en niemand verlengt hem', 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert', 'De doelen waren te laag, dus het team verliest de interesse in het overleg'],
-          answer: 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert',
+          q: 'Een consultant zette bij een klant een wekelijks overleg over de cijfers op. Een half jaar na zijn vertrek komt niemand meer. Wat is de waarschijnlijkste oorzaak?',
+          options: ['De cijfers bleken de verkeerde te zijn toen hij weg was', 'De licentie van de dashboardsoftware verliep en niemand verlengde hem', 'Geen manager van de klant voelde zich eigenaar van het overleg', 'De doelen waren te laag, dus het team verloor zijn interesse'],
+          answer: 'Geen manager van de klant voelde zich eigenaar van het overleg',
           why: 'Liep het overleg op de consultant, dan is er daarna niemand die de mensen bij elkaar roept. Eerst valt het een keer uit, en dan steeds. Laat dus een manager uit de lijn het leiden terwijl je er nog bent.',
         },
       ],
@@ -1115,14 +1115,14 @@ export default {
       said: 'Wat je hoort in projecten: “Als dit overleg alleen doorgaat als de consultant er is, hebben we niks opgebouwd.”',
       recall: [
         {
-          q: 'Wie hoort een nieuw prestatieoverleg vanaf het begin voor te zitten?',
-          options: ['De consultant, tot het overleg vanzelf soepel loopt', 'Een lijnmanager die er eigenaar van blijft als de consultant weg is', 'De hoogste in rang die iedere week aanwezig kan zijn', 'Wie er in het team die week toevallig het meeste tijd heeft'],
-          answer: 'Een lijnmanager die er eigenaar van blijft als de consultant weg is',
+          q: 'Volgende week start bij je klant een nieuw overleg over de cijfers. Jij vertrekt over drie maanden. Wie laat je het vanaf de eerste keer voorzitten?',
+          options: ['Jijzelf, tot het overleg vanzelf soepel loopt', 'De manager van de afdeling, die het ook na jou blijft doen', 'De hoogste in rang die iedere week aanwezig kan zijn', 'Wie er in het team die week het meeste tijd heeft'],
+          answer: 'De manager van de afdeling, die het ook na jou blijft doen',
           why: 'Leidt de consultant het overleg, dan stopt het als hij weggaat. Een lijnmanager is er volgend jaar ook nog en kan beslissen over zijn eigen mensen. Laat hem dus vanaf week één zelf voorzitten, dan kun jij hem nog helpen zolang je er bent.',
         },
         {
-          q: 'Welk van deze cijfers past bij een maandoverleg in plaats van een dagelijks overleg?',
-          options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare ploegen voor het overleg van morgen'],
+          q: 'Een netbeheerder heeft een kort dagelijks overleg en een maandoverleg. De manager wil vier cijfers in het dagelijkse overleg. Welk cijfer verplaats je naar het maandoverleg?',
+          options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare mensen in de ploegen van morgen'],
           answer: 'Kosten per opgeleverde aansluiting',
           why: 'Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen.',
         },

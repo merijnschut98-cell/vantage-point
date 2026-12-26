@@ -49,7 +49,7 @@ export default {
           id: 'cities',
           title: 'De grootste steden',
           teach: [
-            'Jakarta telt volgens de VN bijna 42 miljoen mensen, Dhaka in Bangladesh 37 miljoen en Tokio 33 miljoen. Steden van 10 miljoen of meer heten megasteden. Er zijn er 33.\n\nMaar de meeste steden zijn klein. Van de ongeveer 12.000 steden op aarde heeft 96 procent minder dan 1 miljoen inwoners.',
+            'Jakarta telt volgens de VN bijna 42 miljoen mensen, Dhaka in Bangladesh 37 miljoen en Tokio 33 miljoen. Een stad van 10 miljoen mensen of meer heet een megastad. Er zijn er 33.\n\nMaar de meeste steden zijn klein. Van de ongeveer 12.000 steden op aarde heeft 96 procent minder dan 1 miljoen inwoners.',
           ],
           why: ['Een paar reuzen vallen op. De meeste stedelingen wonen juist in kleine en middelgrote steden, en veel daarvan groeien hard.'],
           simpler: ['In een straat vallen de twee grootste huizen op. Tel je de bewoners van de hele straat, dan wonen de meesten in gewone huizen.'],
@@ -231,7 +231,7 @@ export default {
           id: 'ageing',
           title: 'Een land wordt ouder',
           teach: [
-            'Een land vergrijst als het aandeel 65-plussers groeit. Dat komt door minder kinderen en door langer leven. In Nederland werd ook nog de grote groep oud die na de oorlog is geboren.\n\nIn 1980 waren er 4,4 miljoen mensen onder de 20 en 1,6 miljoen 65-plussers. Begin 2025 waren er voor het eerst meer 65-plussers (3,76 miljoen) dan mensen onder de 20 (3,72 miljoen).',
+            'Vergrijzing betekent dat het aandeel 65-plussers groeit. Dat komt door minder kinderen en door langer leven. In Nederland werd ook nog de grote groep oud die na de oorlog is geboren.\n\nIn 1980 waren er 4,4 miljoen mensen onder de 20 en 1,6 miljoen 65-plussers. Begin 2025 waren er voor het eerst meer 65-plussers (3,76 miljoen) dan mensen onder de 20 (3,72 miljoen).',
           ],
           why: ['Zie de bevolking als een stapel, met de jongsten onderaan. Minder kinderen maakt de onderkant smaller, langer leven maakt de bovenkant breder.'],
           simpler: ['Denk aan een vereniging waar bijna niemand weggaat en elk jaar minder jonge leden bij komen. De gemiddelde leeftijd loopt dan vanzelf op.'],
@@ -536,7 +536,7 @@ export default {
             'De meeste mensen die werken, zijn tussen de 20 en 65. Volgens het Centraal Bureau voor de Statistiek (CBS) blijft die groep tot 2040 ongeveer even groot: 10,6 miljoen. Het aantal 65-plussers stijgt in die tijd van 3,9 naar 4,8 miljoen.\n\nBegin 2027 zijn er per 65-plusser nog 2,7 mensen van 20 tot 65. In 2040 zijn dat er 2,2.\n\nWat een krappe arbeidsmarkt doet met loon en werk, staat in Geld en economie. Hier zie je een van de oorzaken.',
           ],
           why: ['Ouderen vragen gemiddeld meer zorg, en die zorg wordt gegeven door mensen uit een groep die nauwelijks groeit.'],
-          simpler: ['Stel een team dat even groot blijft terwijl het aantal klanten met hulpvragen elk jaar toeneemt. Dan moet het werk anders.'],
+          simpler: ['Stel je een team voor dat even groot blijft, terwijl het aantal klanten met hulpvragen elk jaar toeneemt. Dan moet het werk anders.'],
           ask: ['r0'],
         },
         {

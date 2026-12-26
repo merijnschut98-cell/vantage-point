@@ -11,6 +11,8 @@ import { analyseTake } from '../src/core/voicestats.js';
 import { cutWindows, replyTake } from '../src/core/voicelog.js';
 
 const { FakeElement } = installFakeDom();
+// Reduced motion: the card of the part turns at once (ui/voicepart.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 
 const SR = 16000;
 const tone = (x, from, to, amp = 0.3) => { for (let i = Math.round(from * SR); i < to * SR && i < x.length; i++) x[i] = amp * Math.sin(2 * Math.PI * 200 * (i / SR)); };
@@ -191,6 +193,25 @@ test('a whole exchange: one recording, the read line muted and cut out, delays s
   btn(vp, t('voiceAgain')).click();
   assert.deepEqual(shown(vp), [LINES[0]]);
   assert.ok(btn(vp, t('replyStart')));
+  vp.cleanup();
+});
+
+test('said aloud, the last line read out on the back, and "say it again": the voice stops and the first line is not taken for heard', async () => {
+  reset();
+  env.deny = true;
+  const vp = mk(mkApp(), LINES.slice(0, 2));
+  btn(vp, t('replyStart')).click();
+  await wait(TAPS);
+  btn(vp, t('replyNext')).click();
+  await wait(TAPS);
+  btn(vp, t('voiceSaidIt')).click();
+  btn(vp, t('replyHear')).click();
+  assert.equal(env.speaking, true);
+  btn(vp, t('voiceSayAgain')).click();
+  assert.equal(env.speaking, false);
+  await wait(ECHO_TAIL_MS + 100);
+  assert.deepEqual(shown(vp), [LINES[0]]);
+  assert.equal(btn(vp, t('replyHear')).getAttribute('aria-disabled'), null);
   vp.cleanup();
 });
 
@@ -664,7 +685,7 @@ test('after: shown with the take, before the self-check, and gone when he record
   assert.equal(vp.el.querySelector('.voice-after'), null);
   btn(vp, t('replyEnd')).click();
   await wait(40);
-  const kids = [...vp.el.children[0].children].map((c) => c.className || '');
+  const kids = [...vp.el.querySelector('.fc-face').children].map((c) => c.className || '');
   assert.ok(kids.findIndex((c) => c.includes('voice-after')) < kids.findIndex((c) => c.includes('voice-checks')));
   assert.ok(kids.some((c) => c.includes('voice-after')));
   assert.ok(!JSON.stringify(app.state).includes('Een feit'), 'nothing of it is stored');

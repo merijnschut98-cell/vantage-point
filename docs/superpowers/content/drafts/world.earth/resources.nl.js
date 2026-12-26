@@ -20,7 +20,7 @@ export default {
           id: 'oil',
           title: 'Olie en gas',
           teach: [
-            'Aardolie en aardgas zijn geen resten van dinosauriërs. Ze komen vooral van piepkleine plantjes en diertjes in oude zeeën. Die zakten naar de bodem en raakten bedekt onder modder, zand en later gesteente.\n\nIn miljoenen jaren maakten warmte en druk er olie en gas van. Daarom zoek je ze vooral op plekken waar ooit water stond. Wat je tankt, komt uit een raffinaderij: die fabriek maakt van olie onder meer benzine en diesel.',
+            'Aardolie en aardgas zijn geen resten van dinosauriërs. Ze komen vooral van piepkleine plantjes en diertjes in oude zeeën. Die zakten naar de bodem en raakten bedekt onder modder, zand en later gesteente.\n\nIn miljoenen jaren maakten warmte en druk er olie en gas van. Daarom zoek je ze vooral op plekken waar ooit zee was. Wat je tankt, komt uit een raffinaderij: die fabriek maakt van olie onder meer benzine en diesel.',
           ],
           why: ['Zonder die dikke laag erboven waren de resten gewoon weggerot en was het nooit warm genoeg geworden.'],
           simpler: ['Denk aan bladeren onder een dikke stapel tegels. Na heel lang drukken is het iets anders geworden. Bij olie duurt dat miljoenen jaren.'],
@@ -102,7 +102,7 @@ export default {
           hint: 'Vergelijk met tarwe: daarvan gaat ongeveer een kwart de grens over.',
           options: ['Ongeveer een tiende', 'Ongeveer een derde', 'Ongeveer de helft', 'Ongeveer negen tiende'],
           answer: 'Ongeveer een tiende',
-          why: 'Volgens de OESO en de FAO werd in 2023 ongeveer 10 procent van de rijst verhandeld. Het meeste wordt gegeten in het land zelf.',
+          why: 'Volgens de OESO en de voedselorganisatie van de VN (FAO) werd in 2023 ongeveer 10 procent van de rijst verhandeld. Het meeste wordt gegeten in het land zelf.',
           lintOk: 'offtopic: geschatte delen',
         },
         {
@@ -168,7 +168,7 @@ export default {
     },
     {
       id: 'world.earth.critical',
-      gist: 'Kritiek is wat je hard nodig hebt en onzeker geleverd wordt, en verwerken gebeurt vaak ergens anders dan graven.',
+      gist: 'Kritiek is wat je hard nodig hebt terwijl de aanvoer onzeker is, en verwerken gebeurt vaak ergens anders dan graven.',
       title: 'Kritieke grondstoffen',
       pre: [
         {
@@ -229,7 +229,7 @@ export default {
             'Rond 1985 gaf China bedrijven belasting terug als ze zeldzame aardmetalen uitvoerden. Lonen waren laag en milieuregels soepel, schrijft de Amerikaanse denktank CSIS. Producenten elders verplaatsten hun werk erheen. Zo groeiden daar de kennis en de grote fabrieken.\n\nChina vertelt er iets bij. In een rapport uit 2012 schreef de regering dat de prijs jarenlang te laag was en dat eigen water en landbouwgrond zwaar vervuild raakten. Met strengere regels en grenzen aan de productie wilde ze dat herstellen.',
             'Waarom bouwt een ander land dan niet snel zelf een fabriek? Zo’n fabriek is duur en moet jaren draaien om het geld terug te verdienen. Intussen kan de prijs hard zakken.\n\nLithium kostte in de VS in 2022 gemiddeld zo’n 64.000 dollar per ton. In 2025 was dat zo’n 9.000. Wie in 2022 rekende op de hoge prijs, zat drie jaar later met een heel andere som.',
           ],
-          why: ['Wie het langst en het meest verwerkt, leert het goedkoopst te werken. Nieuwe fabrieken moeten daar dan tegenop.', 'Een bank leent liever geld uit als de opbrengst voorspelbaar is. Bij een prijs die zo zwaait, wachten veel bedrijven af.'],
+          why: ['Wie al jaren veel verwerkt, heeft geleerd om dat goedkoop te doen. Nieuwe fabrieken moeten daar dan tegenop.', 'Een bank leent liever geld uit als de opbrengst voorspelbaar is. Bij een prijs die zo zwaait, wachten veel bedrijven af.'],
           simpler: ['Denk aan de ene fietsenmaker in het dorp die alles kan. Iedereen brengt zijn fiets daar, dus hij wordt steeds handiger. Een nieuwe begint met lege handen.', 'Stel dat je een ijssalon opent omdat een bolletje zeven euro kost. De verbouwing betaal je in tien jaar af. Na drie jaar kost een bolletje nog één euro.'],
           example: {
             kind: 'worked',
@@ -259,7 +259,7 @@ export default {
         {
           q: 'Een fabrikant stapt over van een Chinese naar een Duitse magnetenmaker. Hij zegt: “Nu ben ik niet meer van China afhankelijk.” Wat vraagt hij aan de Duitser om dat zeker te weten?',
           hint: 'De Duitser is de laatste in een rij. Wat kwam daarvoor?',
-          options: ['In welk land de magneten hun vorm krijgen', 'In welk land zijn grootste klanten zitten', 'In welk land het metaal erin is gezuiverd', 'In welk land zijn hoofdkantoor staat'],
+          options: ['In welk land hij zijn machines koopt', 'In welk land zijn grootste klanten zitten', 'In welk land het metaal erin is gezuiverd', 'In welk land zijn hoofdkantoor staat'],
           answer: 'In welk land het metaal erin is gezuiverd',
           why: 'De magneet kan Duits zijn en het metaal erin Chinees: China deed in 2024 87 procent van het verwerken. Valt die stap stil, dan heeft ook de Duitser niets om magneten van te maken.',
           lintOk: 'offtopic: andere vragen aan een leverancier',
@@ -373,7 +373,7 @@ export default {
           id: 'close',
           title: 'De kraan dicht',
           teach: [
-            'Vanaf 2014 ging de winning stap voor stap omlaag, en sinds oktober 2023 komt er geen gas meer uit het veld. Een wet verbiedt de winning sinds april 2024.\n\nVoor bewoners stopt daarmee de oorzaak van de bevingen, al kunnen er nog jaren bevingen nakomen. Voor het hele land heeft het een prijs. In 2015 kwam 70 procent van onze energie uit het buitenland, in 2025 was dat 77. Volgens het CBS komt dat vooral door Groningen.',
+            'Vanaf 2014 ging de winning stap voor stap omlaag, en sinds oktober 2023 komt er geen gas meer uit het veld. Een wet verbiedt de winning sinds april 2024.\n\nVoor bewoners stopt daarmee de oorzaak van de bevingen, al kunnen er nog jaren bevingen nakomen. Voor het hele land heeft het een prijs. In 2015 kwam 70 procent van onze energie uit het buitenland, in 2025 was dat 77. Volgens het Centraal Bureau voor de Statistiek (CBS) komt dat vooral door Groningen.',
             'Kan de kraan weer open? Er zit nog veel gas in. Maar eerst zou het parlement de wet moeten veranderen, en elk jaar worden er meer putten met cement gevuld.\n\nDe regering zegt dat het veld dicht blijft: dat is de Groningers beloofd en het gaat om hun veiligheid. Gasdeskundigen van onderzoeksinstituut TNO pleitten in 2026 voor een paar open putten, voor als er in een crisis te weinig gas is. De NAM raadt dat af, vanwege het risico op bevingen.',
           ],
           why: ['Wat niet meer uit eigen grond komt, moet ergens anders vandaan komen: uit een ander land, van zon en wind, of door minder te verbruiken.', 'Een put die met cement is gevuld, kun je niet zomaar weer gebruiken. Daarom is wachten hier ook een keuze.'],
@@ -384,7 +384,7 @@ export default {
           id: 'water',
           title: 'Waterstress',
           teach: [
-            'Elk jaar komt er in een streek nieuw zoet water bij, uit regen en rivieren. Een deel moet blijven voor de natuur. Waterstress is het percentage van de rest dat mensen er al uit halen. Hoe hoger, hoe krapper.\n\nLandbouw haalt wereldwijd ongeveer 72 procent van al het gebruikte zoete water uit de natuur. De waterstress is wereldwijd zo’n 18 procent, maar in West-Azië en Noord-Afrika veel hoger. Dat wereldcijfer zegt dus weinig over jouw streek.',
+            'Elk jaar komt er in een streek nieuw zoet water bij, uit regen en rivieren. Een deel daarvan moet blijven voor de natuur, de rest kunnen mensen gebruiken. Waterstress zegt hoeveel procent van die rest ze al gebruiken. Hoe hoger, hoe krapper.\n\nVan al het zoete water dat mensen uit de natuur halen, gaat wereldwijd ongeveer 72 procent naar de landbouw. De waterstress is wereldwijd zo’n 18 procent, maar in West-Azië en Noord-Afrika veel hoger. Dat wereldcijfer zegt dus weinig over jouw streek.',
           ],
           why: ['Water is zwaar en goedkoop, dus het loont zelden om het ver te vervoeren. Een tekort moet je daarom meestal in de streek zelf oplossen.'],
           simpler: ['Twee huizen krijgen elk een volle regenton per maand. Het ene gebruikt een paar emmers, het andere bijna alles. In een droge maand heeft alleen het tweede huis een probleem.'],
@@ -437,7 +437,7 @@ export default {
           lintOk: 'offtopic: misverstanden over het veld',
         },
         {
-          q: 'Waterstress laat zien hoe krap het water in een streek is. In streek A valt veel regen en mensen gebruiken driekwart van het nieuwe water. Streek B is droog en mensen gebruiken er een tiende. Waar is de waterstress het hoogst?',
+          q: 'Waterstress zegt hoe krap het water in een streek is. In natte streek A gebruiken mensen driekwart van het zoete water dat er elk jaar bij komt, in droge streek B een tiende. Waar is de waterstress het hoogst?',
           hint: 'Kijk per streek wat er overblijft, niet alleen wat er binnenkomt.',
           options: ['In A, want daar is het grootste deel al in gebruik', 'In A, want daar valt per jaar de meeste regen', 'In B, want daar valt per jaar de minste regen', 'In B, want daar is negen tiende nog niet gebruikt'],
           answer: 'In A, want daar is het grootste deel al in gebruik',
@@ -484,12 +484,12 @@ export default {
           why: 'Je ziet zo ook wat er helpt. Meer voedsel sturen helpt bij een mislukte oogst, maar niet als mensen te weinig geld of vies water hebben.',
         },
         {
-          q: 'Nederland sloot het gasveld in Groningen, terwijl er nog gas in zat. Wat waren gevolgen daarvan? Kies alle juiste antwoorden.',
+          q: 'Nederland sloot het gasveld in Groningen, terwijl er nog gas in zat. Welke gevolgen heeft dat? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Kijk naar de bewoners, naar de schatkist en naar waar onze energie vandaan komt.',
-          options: ['De bevingen hielden op de dag van de sluiting op', 'De staat liep inkomsten uit gas mis', 'Een groter deel van onze energie kwam uit het buitenland', 'Er kon geen nieuwe schade meer ontstaan', 'De oorzaak van de bevingen werd weggenomen'],
-          answers: ['De staat liep inkomsten uit gas mis', 'Een groter deel van onze energie kwam uit het buitenland', 'De oorzaak van de bevingen werd weggenomen'],
-          why: 'De winning veroorzaakte de bevingen, maar volgens de enquêtecommissie kunnen er nog jaren bevingen nakomen, dus ook schade. Het land als geheel ging meer energie invoeren en verdiende niets meer aan het gas.',
+          hint: 'Vraag bij elke zin hoe snel het gaat. Kijk naar de bewoners en naar het hele land.',
+          options: ['De bevingen stopten op de dag van de sluiting', 'De staat verdient niets meer aan dit gas', 'Een groter deel van onze energie komt uit het buitenland', 'Er kan geen nieuwe schade meer ontstaan', 'De kans op een zware beving wordt met de jaren kleiner'],
+          answers: ['De staat verdient niets meer aan dit gas', 'Een groter deel van onze energie komt uit het buitenland', 'De kans op een zware beving wordt met de jaren kleiner'],
+          why: 'De bevingen stoppen niet meteen. Volgens de toezichthouder op de mijnen (SodM) blijven bevingen en schade nog een tijd mogelijk, maar wordt de kans steeds kleiner. Het land als geheel voert meer energie in, en de schatkist mist het geld.',
           lintOk: 'offtopic: twee kanten van een besluit',
         },
       ],
@@ -535,11 +535,11 @@ export default {
           id: 'exits',
           title: 'Vier uitwegen en hun nadeel',
           teach: [
-            'Europa heeft vier uitwegen, elk met een nadeel. Eigen mijnen: die kosten in de EU meestal 10 tot 15 jaar. Ander materiaal: dat werkt vaak minder goed. Voorraad: die geeft je tijd, maar raakt op.\n\nEn recyclen? Van het lithium en gallium dat de EU gebruikt, komt volgens de Europese Rekenkamer 0 procent uit afgedankte spullen. Die cijfers gaan over 2016 tot 2020. Bij koper is het 55 procent, dus het kan wel.',
+            'Wil Europa minder van één land afhangen, dan heeft het vier uitwegen, elk met een nadeel. Eigen mijnen: die kosten in de EU meestal 10 tot 15 jaar. Ander materiaal: dat werkt vaak minder goed. Voorraad: die geeft je tijd, maar raakt op.\n\nEn recyclen? Van het lithium en gallium dat de EU gebruikt, komt volgens de Europese Rekenkamer 0 procent uit afgedankte spullen. Die cijfers gaan over 2016 tot 2020. Bij koper is het 55 procent, dus het kan wel.',
             'Soms gaat het snel. In 2021 kwam er 152 miljard kubieke meter gas uit Rusland de EU in, in 2025 nog 36. Dat is ongeveer een kwart.\n\nWaarom lukte dat bij gas wel? Andere landen hadden gas te koop, het kon per schip en via leidingen komen, en Europa verbruikte minder. Bij een metaal dat in één land wordt gezuiverd, ontbreekt zo’n tweede verkoper vaak nog.',
           ],
           why: ['Recyclen kan pas als er genoeg oude spullen terugkomen en iemand het metaal eruit kan halen. Bij koper is dat al jaren zo, bij lithium nog nauwelijks.', 'Uitwijken werkt snel als er al een andere verkoper bestaat. Moet die nog worden gebouwd, dan praat je over jaren.'],
-          simpler: ['Valt je auto uit, dan kun je er zelf een bouwen, een fiets pakken, op je benzineblik teren of onderdelen van de sloop halen. Alles helpt een beetje, niets helpt meteen helemaal.', 'Sluit je bakker, dan loop je naar de volgende. Was hij de enige in de wijde omtrek, dan moet eerst iemand leren bakken en een oven kopen.'],
+          simpler: ['Stel dat de winkel geen melk meer heeft. Zelf een koe nemen duurt lang. Havermelk smaakt anders. De pakken in je kast raken op. En uit lege pakken schud je nog een slok. Alles helpt een beetje, niets lost het meteen op.', 'Sluit je bakker, dan loop je naar de volgende. Was hij de enige in de wijde omtrek, dan moet eerst iemand leren bakken en een oven kopen.'],
           ask: ['r2', 'c2'],
         },
         {
@@ -603,9 +603,9 @@ export default {
         {
           q: 'Een directeur zegt: “Over twee jaar halen we in Europa ons lithium gewoon uit oude batterijen.” Wat is het sterkste bezwaar?',
           hint: 'Vergelijk waar we nu staan met wat hij over twee jaar verwacht.',
-          options: ['Lithium uit oude batterijen is te zwak voor nieuwe', 'Tot nu toe komt er vrijwel geen lithium uit afval terug', 'Recyclen kost energie, dus het levert niets op', 'Nieuwe batterijen bevatten geen lithium meer'],
+          options: ['Lithium uit oude batterijen werkt minder goed dan nieuw', 'Tot nu toe komt er vrijwel geen lithium uit afval terug', 'Recyclen kost energie, dus het levert niets op', 'Een eigen mijn openen gaat sneller dan recyclen opzetten'],
           answer: 'Tot nu toe komt er vrijwel geen lithium uit afval terug',
-          why: 'De Europese Rekenkamer noemt 0 procent, met cijfers over 2016 tot 2020. Nieuwe EU-regels eisen meer recycling, dus het zal groeien. Maar van bijna niets naar alles gaat niet in twee jaar.',
+          why: 'De Europese Rekenkamer noemt 0 procent, met cijfers over 2016 tot 2020. Nieuwe EU-regels eisen meer recycling, dus het zal groeien. Maar van bijna niets naar alles gaat niet in twee jaar. Een eigen mijn is geen snellere weg: die kost in de EU meestal 10 tot 15 jaar.',
           lintOk: 'offtopic: bezwaren die mensen noemen',
         },
         {

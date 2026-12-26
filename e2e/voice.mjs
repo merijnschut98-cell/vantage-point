@@ -94,8 +94,12 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   await page.waitForTimeout(4500);
   await page.getByRole('button', { name: 'Stop' }).click();
   await page.locator('.take-strip, .voice-part .notice').first().waitFor({ timeout: 10000 });
+  await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
   const drawn = await page.locator('.take-strip').count();
   check(drawn === 1, 'the take is drawn');
+  check(await page.locator('.voice-part .fc-back .take-strip').count() === 1 && await page.locator('.voice-part .btn-primary').count() === 0, 'the take turned the card; no filled button on the back');
+  const small = await page.locator('.voice-part .fc-back button').evaluateAll((els) => els.map((b) => Math.round(b.getBoundingClientRect().height)).filter((h) => h < 44));
+  check(!small.length, `tap areas on the back under 44 px: ${small}`);
   check(await page.evaluate(() => window.__liveTracks) === 0, 'the microphone is released after the take');
   await noOverflow(page, 'voice step with a take');
   await page.screenshot({ path: `${out}/voice-360-take.png`, fullPage: true });
@@ -112,14 +116,18 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
     check(await page.locator('.voice-part .notice').count() === 1, 'a quiet take says why the step cannot finish yet');
     await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   }
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
+  await page.waitForTimeout(600); // and takes a tap
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   const next = page.locator(`${CUR} .reel-next`);
   check(await yes.count() >= 1 && await next.isVisible(), 'the card can turn after the take and the self-check');
-  // leaving the step: the blob URL is revoked
+  // leaving the step while the take plays: the sound stops, the player lets it go, the blob URL is revoked
+  await page.evaluate(async () => { window.__player = document.querySelector('audio.voice-audio'); window.__player.loop = true; await window.__player.play(); });
   if (await next.isVisible()) await next.click(); else await page.evaluate(() => window.__app.go('home'));
   await page.waitForTimeout(300);
   const revoked = await page.evaluate(async (u) => { try { await fetch(u); return false; } catch { return true; } }, src);
+  check(await page.evaluate(() => window.__player.paused && !window.__player.getAttribute('src')), 'the take does not play on under the next card');
   check(revoked, 'the take is gone (its blob URL revoked) once the step is left');
   await page.unroute('**/*');
   const outside = requests.filter((u) => !u.startsWith('blob:'));
@@ -140,7 +148,10 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   await page.getByRole('button', { name: 'Opnemen' }).click();
   await page.getByRole('button', { name: 'Ik zei het hardop' }).waitFor();
   check(await page.locator('.voice-part .notice').count() === 1, 'denied: a notice says the mic is not available');
+  await page.waitForTimeout(600); // "I said it" came where Record was: no tap at once
   await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
+  await page.waitForTimeout(600); // and takes a tap
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   check(await page.locator(`${CUR} .reel-next`).isVisible(), 'denied: the card can turn');
@@ -227,11 +238,14 @@ for (const width of [320, 360, 390]) {
   await page.waitForTimeout(4500);
   await page.getByRole('button', { name: 'Stop' }).click();
   await page.locator('.take-strip, .voice-part .notice').first().waitFor({ timeout: 10000 });
+  await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
   check(await page.evaluate(() => window.__liveTracks) === 0, 'pitch: the microphone is released after the take');
   const log = await page.evaluate(() => window.__app.state.voiceLog);
   check(log.length === 1 && log[0].kind === 'hold' && log[0].partId === 'comfort' && log[0].lessonId === PITCH, `pitch: one hold take logged ${JSON.stringify(log.map((l) => [l.kind, l.partId]))}`);
   if (log.length) check(Object.values(log[0].stats).every((v) => v === null || typeof v === 'number'), 'pitch: numbers only in the voice log');
   if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
+  await page.waitForTimeout(600); // and takes a tap
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   check(await page.locator(`${CUR} .reel-next`).isVisible(), 'pitch: the hold card can turn');
@@ -301,16 +315,22 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
     await hide(page, 'hidden');
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: the microphone is released when the app is hidden`);
     await hide(page, 'visible');
+    await page.waitForTimeout(600); // Record is back where Stop was: no tap at once
     await page.getByRole('button', { name: 'Opnemen' }).click();
     await page.locator('.voice-timer').waitFor();
     await page.waitForTimeout(4500);
     await page.getByRole('button', { name: 'Stop' }).click();
     await page.locator('.take-strip').waitFor({ timeout: 10000 });
+    await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released after the take`);
     if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   } else {
+    await page.getByRole('button', { name: 'Ik zei het hardop' }).waitFor();
+    await page.waitForTimeout(600); // it came where Record was: no tap at once
     await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   }
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
+  await page.waitForTimeout(600); // and takes a tap
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   await page.locator('.spoken-rate').waitFor();
@@ -329,6 +349,8 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   if (look.mic) {
     // leaving while recording releases the microphone
     await page.getByRole('button', { name: 'Opnieuw opnemen' }).click();
+    await page.locator('.voice-part .fc-front').waitFor(); // turned back
+    await page.waitForTimeout(600); // and takes a tap
     check(await page.locator('.spoken-rate').isHidden(), `${look.name}: the rating goes with the take`);
     await page.getByRole('button', { name: 'Opnemen', exact: true }).click();
     await page.locator('.voice-timer').waitFor();

@@ -112,7 +112,7 @@ export default {
           why: 'The client doesn’t know you well yet and says yes more easily to something small. Meanwhile you see what his data and people are really like. After that you can estimate the rest better, and you can both stop without a fight if it doesn’t fit.',
         },
         {
-          q: 'You are writing a proposal for a grid operator. In the talk the manager mostly grumbled about jobs that fall through at the last moment. With which sentence do you begin?',
+          q: 'You are writing a proposal for a grid operator. In the talk the manager mostly grumbled about jobs that fall through at the last moment, and gave you the figures. With which sentence do you begin?',
           options: [
             '“We have helped grid operators with their planning for ten years.”',
             '“14% of your jobs fall through, each costing a crew day.”',
@@ -576,7 +576,7 @@ export default {
       title: 'Pricing the risk in a fixed bid',
       pre: [
         {
-          q: 'You give clients one fixed price. To cover setbacks you add 20% on every project; on average that is enough. The client sees just the total. What still goes wrong after a while?',
+          q: 'You give clients one fixed price. To cover setbacks you add 20% on every project; on average that is enough. The client sees just the total and compares it with other firms. What goes wrong after a while?',
           options: ['You have money left, as most projects go well', 'You run short, as most projects go badly', 'Clients cross out the 20% when reading the bid', 'You lose the easy jobs and win the risky ones'],
           answer: 'You lose the easy jobs and win the risky ones',
           why: 'For an easy job you are too expensive, so it goes to someone else. For a risky job you are in fact cheap, so you get that one, and there 20% is too little. The average then no longer holds. So estimate per project which setbacks may come and what they cost.',
@@ -752,10 +752,10 @@ export default {
       title: 'The trusted advisor',
       pre: [
         {
-          q: 'What builds a new client’s trust in you fastest in the first months?',
-          options: ['Showing your expertise in every meeting', 'Small promises kept, every time', 'Answering the client’s questions within an hour', 'A strong reference from another client'],
-          answer: 'Small promises kept, every time',
-          why: 'At the start the client doesn’t yet know whether you are good, but he does see whether you do what you say. Send something three times on the day you named, and he counts on you. Any consultant can show knowledge, and a reference is about another project.',
+          q: 'You start at a client you do not know yet. He cannot judge yet whether you are good at your job. What makes him trust you fastest in the first weeks?',
+          options: ['You show in the meeting how much you know', 'You deliver small things on the day you named', 'You answer within an hour, even while still finding out', 'You have a satisfied former client call him'],
+          answer: 'You deliver small things on the day you named',
+          why: 'Whether your advice is good, he only knows later. Whether you do what you say, he sees at once. Send something three times on the day you named, and he counts on you. Every adviser shows off knowledge, and a former client talks about another project.',
         },
       ],
       parts: [
@@ -1931,10 +1931,10 @@ export default {
           why: 'If you take the tickets, you may not want to disappoint the supplier, even if you don’t notice it yourself. And if the client hears about it, he no longer trusts your advice. If you explain why you decline, the supplier understands that it is not about him.',
         },
         {
-          q: 'Why talk to a peer before you decide on a dilemma?',
-          options: ['A peer can take the decision off your hands', 'Then the client can no longer challenge your decision later', 'Then the peer shares responsibility for your decision', 'Saying it aloud exposes your own blind spots'],
-          answer: 'Saying it aloud exposes your own blind spots',
-          why: 'In your head, your own story soon sounds good. When you have to explain it aloud, you hear where it doesn’t hold, and a peer asks about what you skipped. The decision and its consequences do stay yours. Tell it without names, because these are confidential matters.',
+          q: 'The director asks you in private which team leader could go. You feel like simply answering. Still, you first put the question to a fellow adviser, without names. What helps you most about that?',
+          options: ['Your colleague knows which rule applies in such cases', 'With two advisers you stand stronger against the director', 'Your colleague can give the director a more neutral answer', 'Your colleague asks about something you overlooked'],
+          answer: 'Your colleague asks about something you overlooked',
+          why: 'In your head, your own story soon sounds good. A peer asks about what you skipped, such as what the team leaders told you in confidence. Often there is no rule that says exactly what to do. So the answer to the director stays yours.',
         },
         {
           q: 'During a line study you see operators bypassing a machine guard. Is this a dilemma?',
@@ -1943,11 +1943,11 @@ export default {
           why: 'Someone can get hurt today. So you say at once that it has to stop and report it to the supervisor on the floor. There are no interests to weigh up, and waiting for the client takes too long.',
         },
         {
-          q: 'Which situations are a real dilemma, with two good values colliding? Select all that apply.',
+          q: 'Four things at a client keep you busy this week. In a real dilemma there is a good reason on both sides. For which ones is that so? Select all that apply.',
           kind: 'all',
-          options: ['Loyalty to the sponsor against honesty towards the team', 'Falsifying data to keep the sponsor happy', 'Helping fast against staying independent', 'Hiding a mistake in your own calculations'],
-          answers: ['Loyalty to the sponsor against honesty towards the team', 'Helping fast against staying independent'],
-          why: 'In a real dilemma there is something to be said for both sides: being loyal and being honest, helping fast and staying independent. There is no good reason for falsified data or a hidden mistake. That is only hard because doing the right thing costs you something.',
+          options: ['The team asks about a plan you promised the sponsor to keep quiet', 'The sponsor wants you to make a bad figure look better', 'You can help fast, but then you no longer judge independently', 'You find a mistake in your own calculations and want to keep quiet'],
+          answers: ['The team asks about a plan you promised the sponsor to keep quiet', 'You can help fast, but then you no longer judge independently'],
+          why: 'In the team’s question loyalty and honesty collide. In helping out, speed and independence collide. There is no good reason for a falsified figure or a hidden mistake. That is only hard because doing the right thing costs you something.',
         },
         {
           q: 'You face an ethical dilemma: two good things clash, and you want to reach a decision you can explain. Put the steps in the right order.',
@@ -2262,15 +2262,15 @@ export default {
           why: 'At close-out your result is there, so the client knows what you can do and it does not distract from the work. If you say nothing, he misses something useful. If you keep bringing it up, he thinks you are after a new assignment.',
         },
         {
-          q: 'Why do you call a client again 3 and 6 months after the end of a project?',
+          q: 'Your project at a client finished three months ago and the bill has been paid. You call the sponsor. What do you start with?',
           options: [
-            'To send an invoice for the extra support since then',
-            'To hear whether the result holds; a new question often follows',
-            'Because most consulting contracts prescribe it at that point',
-            'To remind the client of other projects you could do',
+            'A new project that would suit him well',
+            'The result: has it held or slipped back?',
+            'A recommendation from him for your next client',
+            'The hours you still helped after the project',
           ],
-          answer: 'To hear whether the result holds; a new question often follows',
-          why: 'An improvement often fades when nobody looks at it any more, and that is what you help the client with first. In that talk you also hear what is going on now. If you start about new projects yourself, your call feels like selling.',
+          answer: 'The result: has it held or slipped back?',
+          why: 'An improvement often fades when nobody looks at it any more, and that is where you can help him first. In such a talk he often tells you by himself what is going on now. If you start about a new project, your call feels like selling.',
         },
         {
           q: 'Your only contact at a client is the sponsor. What is the risk?',
@@ -2286,11 +2286,11 @@ export default {
           why: 'While you solved one problem, you saw the other with your own eyes. So you can say exactly where it is and what it costs. That makes it useful advice and not a sales pitch, even though a new assignment may come from it.',
         },
         {
-          q: 'Why is a second project at a known client more attractive than finding a new client? Select all that apply.',
+          q: 'As an adviser you are looking for a new assignment. You can call an old, satisfied client or a company you do not know. What speaks for the old client? Select all that apply.',
           kind: 'all',
-          options: ['A second project takes a few hours of talking', 'An existing client will not compare you with anyone else', 'The client already knows your work', 'A second project is usually bigger than the first', 'A new client takes months of conversations and proposals'],
-          answers: ['A second project takes a few hours of talking', 'The client already knows your work', 'A new client takes months of conversations and proposals'],
-          why: 'The client already knows how you work, so a few talks are often enough. A new client first has to get to know you and asks for a proposal. Still, an old client can also compare you with others, and a second project is not automatically bigger.',
+          options: ['A few talks can be enough to settle an assignment', 'He can no longer compare your proposal with others', 'He has seen how you work', 'A second assignment is usually bigger than the first', 'With an unknown company you are often busy for months'],
+          answers: ['A few talks can be enough to settle an assignment', 'He has seen how you work', 'With an unknown company you are often busy for months'],
+          why: 'An unknown company first has to learn who you are, and that takes talks and proposals. An old client already knows. He can still compare you with others, and a second assignment is not automatically bigger.',
         },
         {
           q: 'Last year you made line changeovers faster at a food plant. You also saw that machines often broke down unexpectedly. Your contact has just become plant director and you want to get back in touch. Put the steps in order.',
@@ -2845,11 +2845,11 @@ export default {
           why: 'If you say no and this client stops, you lose more than half your income. You know that too when you have to bring bad news or want to refuse a request. Your advice becomes more careful, while the client wants to buy an honest opinion.',
         },
         {
-          q: 'In false self-employment you are a business owner on paper, but you work as if you were employed. With which assignment is that risk biggest?',
+          q: 'In false self-employment you are a business owner on paper, but an employee in practice. With which assignment is that risk biggest?',
           hint: 'Think of what separates running a business from having a job.',
-          options: ['Two years as part of the team of one client', 'Two years for one client, with a price per result', 'Three clients at once, with fixed days at their offices', 'Half a year for one client, with your own people'],
-          answer: 'Two years as part of the team of one client',
-          why: 'Being part of a team usually means: their schedule, their manager, their way of working. If that lasts long, you really have a job. With a price per result or with your own people you decide how the work is done. The rules keep changing, so check with a tax adviser.',
+          options: ['One year at one client, where the team leader hands you your tasks', 'Two years for one client, with a price per result', 'Three clients at once, with fixed days at their offices', 'One year in the office of one client, with your own people'],
+          answer: 'One year at one client, where the team leader hands you your tasks',
+          why: 'If a team leader at the client hands you your tasks, that person is in fact your boss. Working long for one client is a signal too, but with a price per result or your own people you decide how the work is done. The rules keep changing, so check with a tax adviser.',
         },
         {
           q: 'David Maister separates brains work (new) from procedure work (routine). More and more firms offer the same analysis and clients know it well. What usually happens to that work and its price?',

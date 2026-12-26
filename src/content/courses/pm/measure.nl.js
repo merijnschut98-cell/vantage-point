@@ -144,10 +144,10 @@ export default {
       title: 'Een proceskaart met tijden',
       pre: [
         {
-          q: 'Een aanvraag gaat langs zeven mensen. Ieder is er minder dan twee uur mee bezig. Toch duurt het negen werkdagen voordat de klant antwoord heeft. Waar valt de meeste tijd te winnen?',
-          options: ['Bij de stap die het meeste werk kost', 'Bij de mensen die het langzaamst werken', 'Tussen de stappen, waar de aanvraag ligt', 'Bij de stappen die dubbel worden gedaan'],
-          answer: 'Tussen de stappen, waar de aanvraag ligt',
-          why: 'Zeven keer twee uur is nog geen twee werkdagen. De andere zeven dagen ligt de aanvraag ergens te wachten. Sneller werken of een controle schrappen raakt vooral die eerste twee dagen. Op een kaart met werktijd en wachttijd per stap zie je dat meteen.',
+          q: 'Een aanvraag gaat langs zeven mensen. Ieder is er minder dan twee uur mee bezig. Na negen werkdagen krijgt de klant antwoord, en dat moet sneller. Wat levert de meeste tijd op?',
+          options: ['Een extra collega op de stap die het meeste werk kost', 'De langzaamste collega’s leren om sneller te werken', 'Zorgen dat de volgende collega er eerder aan begint', 'Een formulier waarmee de stappen een half uur korter duren'],
+          answer: 'Zorgen dat de volgende collega er eerder aan begint',
+          why: 'Zeven keer twee uur is nog geen twee werkdagen. De andere zeven dagen ligt de aanvraag te wachten tot de volgende eraan begint. Sneller werken, een extra collega of een handig formulier raakt vooral die eerste twee dagen. Op een kaart met werktijd en wachttijd per stap zie je dat meteen.',
         },
       ],
       parts: [

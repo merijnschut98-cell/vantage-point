@@ -352,7 +352,7 @@ export default {
           why: 'The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch.',
         },
         {
-          q: 'After work Pieter is telling you about the catfish in his aquarium. Your bike is at the repair shop, which closes at five. What do you say?',
+          q: 'After work Pieter is telling you about the catfish in his aquarium. Your bike is at the repair shop, which closes at five. You want to be honest, and warm as well. What do you say?',
           hint: 'Hold each sentence against the two things you know.',
           options: [
             '“I have to go, I have still got loads to do. See you soon!”',

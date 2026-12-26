@@ -449,18 +449,18 @@ export default {
       said: 'What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”',
       recall: [
         {
-          q: 'You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late. Which first sentence is best?',
+          q: 'You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late, because the fitters’ hours come in late. Which first sentence is best?',
           kind: 'best',
           hint: 'Who is in front of you, and what bothers her?',
           options: [
             '“You spend each month waiting for the last few hours.”',
             '“The fitters find that paper job sheet very awkward.”',
-            '“I’d like to run a trial with a digital job sheet.”',
+            '“With a digital job sheet your month-end will be on time.”',
             '“A digital job sheet saves the company a lot of paper.”',
           ],
           answer: '“You spend each month waiting for the last few hours.”',
           close: '“The fitters find that paper job sheet very awkward.”',
-          why: 'She is stuck with that month-end, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader. Less paper sounds nice, but it doesn’t keep her awake at night. Ask for the trial once she has recognised her problem.',
+          why: 'She recognises her own month, so she listens. “Will be on time” sounds stronger, but then you are already selling a solution, and promising what the trial still has to show. The fitters’ trouble is a good first sentence for their team leader. Less paper doesn’t keep her awake at night.',
         },
         {
           q: 'Tom runs the packing department. You suggest sorting the boxes on his rack by size. Which sentence names a benefit for him?',

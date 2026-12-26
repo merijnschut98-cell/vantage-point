@@ -1280,10 +1280,13 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
     await look('before the start', 'start');
     if (denied) {
       await btn('Start en antwoord').click();
+      await btn('Volgende zin').waitFor();
+      await page.waitForTimeout(600); // the button came where Start was: no tap at once
       await btn('Volgende zin').click();
       await btn('Volgende zin').click();
       check(await page.locator('.reply-text').count() === 3, 'without a microphone all lines can be read');
       await btn('Ik zei het hardop').click();
+      await page.locator('.voice-part .fc-back').waitFor(); // the card has turned
       await look('without a microphone', 'nomic');
     } else {
       const requests = [];
@@ -1314,6 +1317,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await page.waitForTimeout(500); // sooner is the second tap of a double tap, which ends nothing
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
       check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'the microphone is off');
       check(await page.locator('.voice-facts li', { hasText: 'Antwoord 2' }).count() === 1, 'the seconds before each answer are shown');
       const log = await page.evaluate(() => window.__app.state.voiceLog);
@@ -1321,6 +1325,8 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await look('with the take', 'take');
       // hidden mid-take: the microphone stops and nothing is kept
       await btn('Opnieuw opnemen').click();
+      await page.locator('.voice-part .fc-front').waitFor(); // turned back
+      await page.waitForTimeout(600); // and takes a tap
       await btn('Start en antwoord').click();
       await page.locator('.reply-on').waitFor();
       await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
@@ -1399,13 +1405,17 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       await page.waitForTimeout(2500);
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
       // the beeps of the fake microphone may be less than three seconds of voice: then he says he said it aloud
       if (await btn('Ik zei het hardop').count()) { check(await page.locator('.voice-after').count() === 0, 'what was in it waits for a real answer'); await btn('Ik zei het hardop').click(); }
       await page.locator('.voice-after').waitFor({ timeout: 5000 });
       check((await shown()).length === lines.length, 'afterwards every line can be read');
       await page.locator('.voice-after').scrollIntoViewIfNeeded();
       await shot('after');
+      await page.waitForTimeout(600); // after "I said it" the card has new buttons: no tap at once
       await btn('Opnieuw opnemen').click();
+      await page.locator('.voice-part .fc-front').waitFor(); // turned back
+      await page.waitForTimeout(600); // and takes a tap
       await btn('Lees mee').click();
       check((await shown())[0] === lines[0] && await btn('Lees mee').count() === 0, '"Lees mee" shows the text at once');
     } else {

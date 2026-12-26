@@ -142,21 +142,21 @@ export default {
           "why": "With a name you only change the DNS record when a server moves. With a hard-coded address you have to visit every machine, and you always miss one."
         },
         {
-          "q": "Every device in a plant network has an IP address. The network is divided into smaller parts (subnets). Which statements are true? Select all that apply.",
+          "q": "A laptop in the plant cannot find the controller of a machine (PLC) on the network. You look into it with IT. Which remarks are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "A private address also works directly on the internet",
-            "The controller of a machine (PLC) usually has a fixed address",
-            "Two devices in the same network cabinet are therefore in the same subnet",
-            "A laptop usually gets an address automatically from a server",
-            "If IT has an overview of the subnets, that is a sign of good management"
+            "“With the address 10.20.5.17 you can also find the machine from home”",
+            "“The PLC usually has a fixed address, so that others can find it”",
+            "“They are in the same network cabinet, so in the same subnet”",
+            "“The laptop got its address automatically from a server”",
+            "“A list of the subnets helps: then you see what sits where”"
           ],
           "answers": [
-            "The controller of a machine (PLC) usually has a fixed address",
-            "A laptop usually gets an address automatically from a server",
-            "If IT has an overview of the subnets, that is a sign of good management"
+            "“The PLC usually has a fixed address, so that others can find it”",
+            "“The laptop got its address automatically from a server”",
+            "“A list of the subnets helps: then you see what sits where”"
           ],
-          "why": "Other devices must keep finding a PLC at the same address, so it is fixed. A laptop comes and goes and gets an address from a DHCP server. Without an overview of the subnets IT does not know what sits where. A private address does not work on the internet, and a cabinet says nothing about the subnet."
+          "why": "Addresses that start with 10 are private addresses: they do not work on the internet. A laptop comes and goes and gets an address from a DHCP server; a PLC keeps its own. One cabinet can hold cables of different subnets, so look at the address and not at the cabinet."
         }
       ],
       "practice": [
@@ -446,15 +446,15 @@ export default {
       "title": "Why the OT network stands apart",
       "pre": [
         {
-          "q": "In a plant, what usually matters most for the network the machines run on?",
+          "q": "In the office a stolen file is often the worst a hacker can do. In the plant, machines are connected to the network. What is usually the worst there?",
           "options": [
-            "That the data stays secret from competitors and hackers",
-            "That production keeps going and nobody gets hurt",
-            "That the office can easily get at the data of the machines",
-            "That the machines quickly get the newest software version"
+            "That a hacker passes the recipes to a competitor",
+            "That a machine stops or moves unexpectedly",
+            "That the office gets no figures from the line for a day",
+            "That the measurements of the plant disappear"
           ],
-          "answer": "That production keeps going and nobody gets hurt",
-          "why": "In the office confidentiality often comes first; on the floor availability and safety do: a stopped line or a machine that moves wrongly is worse than a leaked file."
+          "answer": "That a machine stops or moves unexpectedly",
+          "why": "If a machine moves unexpectedly, someone can get hurt. If the line stands still, that costs money by the hour. So on the floor safety and keeping going come first. Stolen recipes and lost measurements are damage too, but nobody gets hurt by them and the line can go on."
         }
       ],
       "parts": [
@@ -549,15 +549,15 @@ export default {
       "said": "What the OT engineer says: “The office may read in the DMZ, not in my PLCs. And that 4G modem from the machine builder comes out.”",
       "recall": [
         {
-          "q": "Why do the devices that control machines (OT) often not get security updates as quickly as office PCs?",
+          "q": "In the office the PCs get a security update every month. The computers that control the machines are months behind. Why does it usually go more slowly there?",
           "options": [
-            "The builder stops supplying updates for these devices after handover",
+            "An update for a machine takes a few days",
             "An update often needs a shutdown and can touch the warranty",
-            "IT departments are not allowed in plants by law",
-            "These devices need no security updates, because they aren’t on the internet"
+            "Suppliers do not make updates for such computers",
+            "These devices need no security updates, as they are not on the internet"
           ],
           "answer": "An update often needs a shutdown and can touch the warranty",
-          "why": "An office PC simply restarts in the evening, but a line has to stop for it. And if you install something the machine builder has not tested, the warranty may lapse. Because updates come late, you shield the machines with a network part of their own and a firewall."
+          "why": "An office PC simply restarts in the evening, but a line has to stop for it. There are updates, but if you install something the machine builder has not tested, the warranty may lapse. Because updates come late, you shield the machines with a network part of their own and a firewall."
         },
         {
           hint: 'Think of a serving hatch between a kitchen and a dining room. What is it for, and who stays on which side?',
@@ -594,20 +594,20 @@ export default {
           "why": "A firewall can only stop traffic that passes it. This modem makes its own connection to the outside, so you cannot see who comes in or what they do. A password does not change that. It is better if the machine builder comes in through one secured computer where you can watch along (a jump host)."
         },
         {
-          "q": "Which of these systems belong to OT (operational technology)? Select all that apply.",
+          "q": "IT makes a separate, shielded network for everything that controls machines (OT). The rest stays on the office network. What do you put on the new network? Select all that apply.",
           "kind": "all",
           "options": [
-            "The office ERP system",
+            "The ERP system, where the orders come from",
             "A PLC that controls a machine",
-            "The laptops in the office",
+            "The laptop on which the planner makes the weekly plan",
             "An operator screen (HMI) at a machine",
-            "The email server of the office"
+            "The server with the monthly downtime reports"
           ],
           "answers": [
             "A PLC that controls a machine",
             "An operator screen (HMI) at a machine"
           ],
-          "why": "Ask yourself: does something in the plant move when this system gives a command? With a PLC and the operating screen of a machine it does, so that is OT. The ERP, the laptops and email process data. If email fails that is a nuisance, but no machine will move differently because of it."
+          "why": "Ask yourself: does something in the plant move when this system gives a command? With a PLC and the operator screen of a machine it does, so that is OT. The ERP, the weekly plan and the reports are about production, but only process data. If such a report fails that is a nuisance, but no machine moves differently."
         }
       ],
       "practice": [
@@ -1047,32 +1047,32 @@ export default {
           "why": "Virtual is not duplicated: both VMs depend on the same physical server and stop together when it fails. Spare capacity needs a second physical server that can take over."
         },
         {
-          "q": "Why is the system that drives the line directly usually still on a server of the company’s own, and not in the cloud?",
+          "q": "Your reports are in the cloud, on a provider’s computers, and that works well. A colleague now wants to move the system that drives the line directly there too. What is the strongest objection?",
           "options": [
-            "The cloud is more expensive than an own server for this kind of system",
-            "The line must keep going if the internet drops",
-            "Cloud providers do not offer software for production control",
-            "On-prem servers are more reliable than cloud servers"
+            "The cloud costs more per month than a server of your own",
+            "If the internet drops, the production line stops",
+            "No cloud software is for sale that can drive a line",
+            "Your own server breaks down less often than one in the cloud"
           ],
-          "answer": "The line must keep going if the internet drops",
-          "why": "If the system is in the cloud, every command goes over the internet. One failure at the provider and the line stops. A server in your own building simply keeps working. For reports the cloud is handy: if a report comes an hour later, the line does not notice."
+          "answer": "If the internet drops, the production line stops",
+          "why": "In the cloud every command to the line goes over the internet. One failure at the provider and everything stops. A server in your own building then keeps working. With reports that matters less: if one comes an hour later, the line does not notice."
         },
         {
-          "q": "Which statements about how long a server and its software last are true? Select all that apply.",
+          "q": "A server that is six years old monitors and operates the machines (SCADA). It still works. You discuss whether it has to be replaced. Which remarks are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "Hardware is often replaced after about five years, because the warranty ends",
-            "The operating system lasts as long as the hardware",
-            "A server for operating machines (SCADA) often stays longer, because the supplier does not yet support the new version",
-            "Software has an end date for support of its own, apart from the hardware",
-            "Parts for old servers stay easy to get, so replacing after five years is pointless"
+            "“The warranty has probably ended already”",
+            "“As long as the computer works, updates for the operating system keep coming”",
+            "“First ask whether the SCADA supplier supports a new version”",
+            "“The software has an end date for support of its own”",
+            "“The hardware still works, so waiting until it breaks is cheapest”"
           ],
           "answers": [
-            "Hardware is often replaced after about five years, because the warranty ends",
-            "A server for operating machines (SCADA) often stays longer, because the supplier does not yet support the new version",
-            "Software has an end date for support of its own, apart from the hardware"
+            "“The warranty has probably ended already”",
+            "“First ask whether the SCADA supplier supports a new version”",
+            "“The software has an end date for support of its own”"
           ],
-          "why": "A server and its software age at their own moments. The computer often goes when the warranty stops, because parts are harder to get after that. Software ends on the date its maker chooses, even if the computer is still fine. And a SCADA server often waits for the supplier."
+          "why": "A server often goes after about five years: the warranty stops and parts become scarce. The maker of the software chooses an end date of its own, even if the computer is still fine. If you wait until it breaks, the machines stand still while you still have to find out what the supplier supports."
         }
       ],
       "practice": [
@@ -1286,20 +1286,20 @@ export default {
           "why": "Everyone runs the same version, so you usually cannot postpone an update. If it falls in your busiest week, a screen suddenly looks different or a connection stops working. So ask beforehand how often updates come and whether you can try them in a test environment first."
         },
         {
-          "q": "Which statements about software as a service (SaaS) are true? Select all that apply.",
+          "q": "From now on a factory rents its quality program as a service (SaaS) from a provider. The IT department asks what it still has to do. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "You use the software through the browser",
-            "You install the software yourself on the PCs",
+            "The inspectors open the program in their browser",
+            "IT puts the program on the inspectors’ PCs",
             "The provider takes care of the servers and the updates",
-            "You manage the operating system of the servers yourself",
-            "You buy the software outright and maintain it yourself from then on"
+            "IT updates the operating system of the servers",
+            "The factory buys the program once and then manages it itself"
           ],
           "answers": [
-            "You use the software through the browser",
+            "The inspectors open the program in their browser",
             "The provider takes care of the servers and the updates"
           ],
-          "why": "Compare it with webmail: you open the browser and log in. The computers, the operating system and the updates are the provider’s work. You do not buy the software either, you pay for using it. Installing and maintaining it yourself belongs to software that runs in your own building (on-premises)."
+          "why": "Compare it with webmail: you open the browser and log in. The computers, the operating system and the updates are the provider’s work, and you pay for using it. That saves work, but you also decide less yourself, for example when an update comes."
         }
       ],
       "practice": [
@@ -1496,15 +1496,15 @@ export default {
           "why": "The RTO is about how long the system may be down, and that was from 02:00 to 07:00: five hours. The team worked fast, but for the plant the whole standstill counts. So better monitoring helps more here than faster recovery. How much data may be lost is another agreement: the RPO."
         },
         {
-          "q": "A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?",
+          "q": "A plant keeps copies of its data on a disk next to the server. It also wants to be able to go on after a fire, or after ransomware that encrypts the whole network. Which agreement helps best with that?",
           "options": [
-            "3 copies, on 3 disks in the same server room, refreshed nightly",
-            "2 copies, on 1 kind of storage, 1 in a safe at the office",
-            "3 copies, on 1 kind of storage, kept outside the building",
-            "3 copies, on 2 kinds of storage, 1 outside the building"
+            "Three copies on two kinds of storage, in a cabinet in the server room",
+            "Two copies on the same kind of disk, in a safe at the office",
+            "Three copies on two kinds of storage, one in another town on the same network",
+            "Three copies on two kinds of storage, one elsewhere and off the network"
           ],
-          "answer": "3 copies, on 2 kinds of storage, 1 outside the building",
-          "why": "This is called the 3-2-1 rule. If one disk breaks, you still have copies. If the building burns down, there is one elsewhere. Against ransomware that copy helps only if it is disconnected from the network or cannot be changed; otherwise it is encrypted too."
+          "answer": "Three copies on two kinds of storage, one elsewhere and off the network",
+          "why": "This is the 3-2-1 rule, with one thing added. If a disk breaks, you still have copies. If the building burns down, there is one elsewhere. And ransomware encrypts everything it can reach, so that one copy has to be disconnected or impossible to change."
         },
         {
           "q": "IT says: “We have backups, so we’re safe.” What is the best follow-up question?",
@@ -1518,19 +1518,19 @@ export default {
           "why": "Only a restore test proves the backup works, and gives you the real recovery time. Until the first restore test it is Schrödinger’s backup: it both works and does not."
         },
         {
-          "q": "For each system you agree how much data you may lose (RPO) and how long recovery may take (RTO). Which statements about this are true? Select all that apply.",
+          "q": "You agree with IT how much data a system may lose (RPO) and how long recovery may take (RTO). Which agreements are sensible? Select all that apply.",
           "kind": "all",
           "options": [
-            "You reach an RPO of a quarter of an hour with a nightly backup",
-            "The production system (MES) needs stricter targets than an archive of old reports",
-            "The standard comes from the business: what do an hour of lost data and an hour of downtime cost?",
-            "A company-wide RPO and RTO keeps it simple and works well",
-            "You know the real recovery time after a restore test"
+            "A nightly backup, so we lose a quarter of an hour of data at most",
+            "Stricter targets for the production system than for an old archive",
+            "First find out what an hour of lost data and of downtime cost",
+            "The same RPO and RTO for the whole company, which is simple",
+            "Really restore once, to know the recovery time"
           ],
           "answers": [
-            "The production system (MES) needs stricter targets than an archive of old reports",
-            "The standard comes from the business: what do an hour of lost data and an hour of downtime cost?",
-            "You know the real recovery time after a restore test"
+            "Stricter targets for the production system than for an old archive",
+            "First find out what an hour of lost data and of downtime cost",
+            "Really restore once, to know the recovery time"
           ],
           "why": "The MES costs production at once and an archive does not, so the targets differ per system. The business sets the standard and a restore test gives the real recovery time. A nightly backup gives an RPO of a day."
         }
@@ -1740,11 +1740,11 @@ export default {
           "why": "An order goes from the screen through the network to the server, and then through an interface to the business system. If one of those steps falters, the order does not get through, even though the server runs fine. So measure whether the operator can work, not whether one computer is on."
         },
         {
-          "q": "What belongs to a good fallback procedure for when the production system goes down? Select all that apply.",
+          "q": "Last week the production system went down and the line stood still for four hours. You write a fallback procedure, so that next time the line can keep running. What do you put in it? Select all that apply.",
           "kind": "all",
           "options": [
             "Using orders on paper",
-            "Waiting until IT has fixed the failure",
+            "Running on without counting and estimating the numbers later",
             "Printing labels on a local printer",
             "Counts on a form that is entered later",
             "Practising the procedure with the people who use it"
@@ -1755,7 +1755,7 @@ export default {
             "Counts on a form that is entered later",
             "Practising the procedure with the people who use it"
           ],
-          "why": "If the system fails, the line has to go on with what is left: paper, a printer that does not depend on the network, and a form. Practising is part of it, because during a failure there is no time to find out how it works. Waiting until IT is done simply means downtime."
+          "why": "If the system fails, the line has to go on with what is left: paper, a printer that does not depend on the network, and a form. Practise it beforehand, because during a failure there is no time to find out how it works. If you estimate the numbers afterwards, your stock is no longer right."
         }
       ],
       "practice": [
@@ -1813,12 +1813,12 @@ export default {
           "q": "In the production system (MES) there is a stop of “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this confusion?",
           "options": [
             "A fixed list of names to choose from",
-            "An extra column with the length of the stop",
-            "A daily backup of the whole database",
-            "A number that belongs to one machine"
+            "A column with the start time of the stop",
+            "A check for typing errors in the name",
+            "A number of its own for each machine"
           ],
-          "answer": "A number that belongs to one machine",
-          "why": "From a fixed list you still choose “Press 3”, without knowing which. Names can occur twice and can change too. A unique number per machine, the primary key, always points to one. The length and a backup say nothing about which press it was."
+          "answer": "A number of its own for each machine",
+          "why": "From a fixed list you still choose “Press 3”, without knowing which. It was not a typing error either: both machines really have that name. A unique number per machine, the primary key, always points to one, even if a name changes. The start time does not say which hall it was."
         }
       ],
       "parts": [
@@ -1933,32 +1933,32 @@ export default {
           "why": "Each piece of data belongs in one place: the mobile number goes in the staff table, and the staff number in the stop row leads to it. Copied into many rows, it leaves old versions behind."
         },
         {
-          "q": "Why does a database refuse “about 10” in a column for minutes?",
+          "q": "In the field “minutes of downtime” the database accepts a number and refuses text. A shift leader wants operators to be able to enter “about 10” there too. What goes wrong then?",
           "options": [
-            "The database is broken or set up wrongly by IT",
-            "Each column has a fixed type of data it accepts",
-            "Text takes up too much space for the database",
-            "The administrator must approve text in a column first"
+            "Operators can then also leave the field empty",
+            "The minutes can no longer be added up later",
+            "The list of stops no longer fits on one screen",
+            "Text can then get into the other fields too"
           ],
-          "answer": "Each column has a fixed type of data it accepts",
-          "why": "The column is set to numbers, and “about 10” is text. If the database allowed it, you could no longer add up the minutes. So refusing is not a fault, but a protection of your report."
+          "answer": "The minutes can no longer be added up later",
+          "why": "A report cannot calculate with “about 10”, so the total per week is no longer right. In a database it is fixed per column what may go in. So refusing is not a fault, but a protection of your report. The rule holds per column, so other fields do not change with it."
         },
         {
-          "q": "A database keeps data in tables. Which statements about how that goes in practice are true? Select all that apply.",
+          "q": "You want to put downtime from the production system next to repairs from the maintenance system. A machine has a different number in each system. What helps you? Select all that apply.",
           "kind": "all",
           "options": [
-            "A data model is the same as a backup of the database",
-            "A data model is a drawing of the tables and how they hang together",
-            "If a machine has a different number in two systems, you need a translation",
-            "A machine name is a fine key for linking two systems",
-            "Odd column names occur because a supplier built the tables that way"
+            "A backup of the two databases, because it shows how the tables hang together",
+            "A data model: a drawing of the tables and how they hang together",
+            "A list of which number in one system goes with which number in the other",
+            "Linking the machines by name, because “Press 3” is the same everywhere",
+            "Asking the supplier what a column like ZZ_STOP_RSN_CD means"
           ],
           "answers": [
-            "A data model is a drawing of the tables and how they hang together",
-            "If a machine has a different number in two systems, you need a translation",
-            "Odd column names occur because a supplier built the tables that way"
+            "A data model: a drawing of the tables and how they hang together",
+            "A list of which number in one system goes with which number in the other",
+            "Asking the supplier what a column like ZZ_STOP_RSN_CD means"
           ],
-          "why": "A data model is a drawing of the tables. If a machine has a different number in two systems you need a translation, and column names are often the supplier’s doing. A name is not a good key, because it is not unique."
+          "why": "With the data model you find the right tables, with the list you translate the numbers. The supplier chose the odd column names, so he can explain them. A name is not a good key: there can be a “Press 3” in two halls. A backup is a copy of the data and explains nothing."
         }
       ],
       "practice": [
@@ -2166,31 +2166,31 @@ export default {
           "why": "For every stop, a plain JOIN looks for the machine with the same number. If that machine is not in the other table, the stop drops out without a message. With a LEFT JOIN such rows stay, with an empty field, and you can see what is missing."
         },
         {
-          "q": "Why do analysts often get read-only access to a copy, not to the MES production database?",
+          "q": "An analyst wants to query a whole year of stops from the production system (MES) that the line runs on. IT only gives her a copy of the database to read. What is the best reason for that?",
           "options": [
-            "Privacy law forbids analysts from seeing production data",
-            "A copy is refreshed faster than the production database",
-            "Heavy queries can slow the MES while the line runs on it",
-            "The MES production database is too complicated for analysts to read"
+            "Privacy law forbids her to see production data",
+            "A copy is more up to date than the database itself",
+            "A heavy question can slow the MES while the line runs",
+            "The real database is too complicated for her to read"
           ],
-          "answer": "Heavy queries can slow the MES while the line runs on it",
+          "answer": "A heavy question can slow the MES while the line runs",
           "why": "A question about a whole year of stops makes the database work hard. If you do that on the system the line runs on, operators have to wait at their screens. On a copy it bothers nobody, and with read-only access an analyst cannot change anything by accident either."
         },
         {
-          "q": "Reports often get their figures from a database with SQL. Which statements about SQL are true? Select all that apply.",
+          "q": "A report counts fewer stops than the crew saw. IT sends you the SQL query behind the report. You are startled, because you are not a programmer. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "SQL has been a standard since 1986",
-            "A query is a question to the database",
-            "You have to be able to write SQL to talk with IT",
-            "Being able to read a query shows what a report really counts",
-            "SQL has small dialect differences between database systems"
+            "SQL has been a standard since 1986, so many people can read it",
+            "The query is the question the report asks the database",
+            "You have to write SQL yourself to talk to IT about this",
+            "In the query you can read which stops were counted",
+            "In another database system the query can look slightly different"
           ],
           "answers": [
-            "SQL has been a standard since 1986",
-            "A query is a question to the database",
-            "Being able to read a query shows what a report really counts",
-            "SQL has small dialect differences between database systems"
+            "SQL has been a standard since 1986, so many people can read it",
+            "The query is the question the report asks the database",
+            "In the query you can read which stops were counted",
+            "In another database system the query can look slightly different"
           ],
           "why": "With a query you ask the database a question, for example: how many stops did line 2 have? If you can read that question, you see whether short stops were counted. You do not have to write it yourself. The language has been agreed since 1986, but every database system has a few words of its own."
         }
@@ -2384,32 +2384,32 @@ export default {
           "why": "What was made after 03:00 is already in the MES but not yet in the data warehouse. So both are right, each for its own moment. If you want to compare them, take yesterday’s figures: those are in both."
         },
         {
-          "q": "What is the best fix when production and finance each report their own “OEE” with a different formula?",
+          "q": "Production reports a machine score (OEE) of 78%, finance reports 64%. Each uses its own formula, and every meeting is about which figure is right. What is the best fix?",
           "options": [
-            "Make the report of the most senior boss in the meeting the leading one from now on",
+            "Use the finance figure from now on and drop the production one",
             "One leading definition per number; variants get a different name",
             "Scrap both reports and let people analyse the raw data themselves",
             "Build a second data warehouse so both departments have their own"
           ],
           "answer": "One leading definition per number; variants get a different name",
-          "why": "Both formulas can be sound, but under one name every meeting is about which figure is right. So agree what OEE means and give the other calculation a name of its own. A second data warehouse, or a boss who picks one, leaves the two meanings side by side."
+          "why": "Both formulas can be sound, but under one name every meeting is about which figure is right. So agree what OEE means and give the other calculation a name of its own. If you drop the production figure, the crew loses sight of its losses. A second data warehouse leaves the two meanings side by side."
         },
         {
-          "q": "Two reports about the same machine show different figures. Which statements about the cause of this are true? Select all that apply.",
+          "q": "Two reports give the same machine a different score over the same week. You find out how that happens. What are likely explanations? Select all that apply.",
           "kind": "all",
           "options": [
-            "Reports usually differ because a computer calculates wrongly",
-            "A different definition of downtime gives a different machine score (OEE)",
-            "A different period does not change the result",
-            "A different filter can leave stops out of view",
-            "A different refresh time gives numbers from a different moment"
+            "The computer added up wrongly in one report",
+            "The reports call different things downtime",
+            "One week holds more hours than the other",
+            "In one report the short stops are filtered out",
+            "The reports were refreshed at different times"
           ],
           "answers": [
-            "A different definition of downtime gives a different machine score (OEE)",
-            "A different filter can leave stops out of view",
-            "A different refresh time gives numbers from a different moment"
+            "The reports call different things downtime",
+            "In one report the short stops are filtered out",
+            "The reports were refreshed at different times"
           ],
-          "why": "Reports differ because they count something different: the definition, the period, the refresh time or the filter. A different period does change the result, and a computer rarely calculates wrongly."
+          "why": "Reports usually differ because they count something different: another definition, another filter, another refresh time or another period. The period is the same here, so it explains nothing. And a computer rarely calculates wrongly."
         }
       ],
       "practice": [
@@ -2624,20 +2624,20 @@ export default {
           "why": "Production knows what happens at a stop and steers by the figures, so the choice belongs there. Whoever carries that responsibility is called the data owner. IT can make the change in the system, but cannot judge whether ‘fault’ and ‘breakdown’ are the same thing on the floor."
         },
         {
-          "q": "You make a report from two tables, and there are errors in the data. Which statements are right? Select all that apply.",
+          "q": "You make a report on downtime from two tables. For half of the stops the duration is empty, and there are wrong machine names. What do you do? Select all that apply.",
           "kind": "all",
           "options": [
-            "Repairing errors in the source system takes longer, but then helps every report",
-            "If you repair them in your report, new reports are right too",
-            "A nice average can mislead when half the fields are empty",
-            "If joining the tables gives no error, the number of rows is right",
-            "The owner of the data does not need to know what they mean"
+            "Have the errors repaired in the source system, for every report after this",
+            "Correct the errors in your report, then the next one is right too",
+            "State next to the average that half is empty",
+            "Not count the rows, because there was no error message",
+            "Choose yourself what a field means, without the owner"
           ],
           "answers": [
-            "Repairing errors in the source system takes longer, but then helps every report",
-            "A nice average can mislead when half the fields are empty"
+            "Have the errors repaired in the source system, for every report after this",
+            "State next to the average that half is empty"
           ],
-          "why": "What you put right in one report is wrong again in the next. If you join tables, rows can count double without any warning: so compare the number of rows. And the owner decides what a field means, so the owner is the one who must know."
+          "why": "What you put right in one report is wrong again in the next. An average over half-empty fields misleads if you do not say so. When you join tables, rows can count double without an error message, so count them. And the owner of the data decides what a field means."
         }
       ],
       "practice": [
@@ -2857,21 +2857,21 @@ export default {
           "why": "If there is a wrong report in the system, all you see is ‘line2’. You cannot ask anyone what happened, and someone who leaves keeps access as long as the password stays the same. With an account per person you know who did what."
         },
         {
-          "q": "A program can run in the browser (web application) or sit on the PC as a separate program (thick client). Which statements are right? Select all that apply.",
+          "q": "A factory has 40 PCs. The old program sat on each PC itself (a thick client). You use the new program in the browser. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "You use a web application through the browser without installing anything",
-            "With a thick client an update on the server is enough",
-            "With a web application an update on the server reaches the users at once",
-            "A web application also works without a connection to the server",
-            "A thick client has to be installed on the PC"
+            "For the new program you need not install anything on the PC",
+            "For the old program one update on the server was enough",
+            "Update the new program on the server, and everyone has it at once",
+            "If the server fails, the new program simply keeps working",
+            "An update of the old program had to be done on 40 PCs"
           ],
           "answers": [
-            "You use a web application through the browser without installing anything",
-            "With a web application an update on the server reaches the users at once",
-            "A thick client has to be installed on the PC"
+            "For the new program you need not install anything on the PC",
+            "Update the new program on the server, and everyone has it at once",
+            "An update of the old program had to be done on 40 PCs"
           ],
-          "why": "With a web application the program is on the server and your browser is only the window onto it. So one update on the server is enough, but if the connection drops you see nothing any more. A thick client sits on each PC itself: you have to install and update it on every one."
+          "why": "The new program is a web application: it sits on the server and your browser is the window onto it. So you update it in one place. There is a price: without a connection to the server you can do nothing."
         },
         {
           "q": "Operators complain that the system is slow all day. What do you ask IT first?",
@@ -3099,21 +3099,21 @@ export default {
           "why": "With middleware each system has one interface, to the middleware. A new system then costs one interface instead of one per existing system."
         },
         {
-          "q": "Systems often exchange data over the web (REST over HTTP), with messages in JSON. Which statements about this are true? Select all that apply.",
+          "q": "A reporting program sends this request over the web: GET https://mes.fabriek.local/api/orders/50021. The production system answers: { \"order\": \"50021\", \"quantity\": 1200 }. What can you read from this? Select all that apply.",
           "kind": "all",
           "options": [
-            "With GET you ask for something",
-            "With POST you ask for something without changing anything",
-            "JSON is readable text with names and values",
-            "A REST request goes to an address, such as a web address",
-            "JSON is an encrypted form that you cannot read"
+            "With GET the program asks for something",
+            "The request changes the quantity to 1200",
+            "Order 50021 is for 1200 pieces",
+            "The request goes to an address, just as with a web page",
+            "The answer is encrypted, which is why it has brackets"
           ],
           "answers": [
-            "With GET you ask for something",
-            "JSON is readable text with names and values",
-            "A REST request goes to an address, such as a web address"
+            "With GET the program asks for something",
+            "Order 50021 is for 1200 pieces",
+            "The request goes to an address, just as with a web page"
           ],
-          "why": "GET asks for something and POST sends something new. JSON is readable text with names and values, and a request goes to an address. So JSON is not encrypted."
+          "why": "GET asks for something and changes nothing; with POST you send something new. The answer is JSON: readable text with a name and a value each time, between brackets. If you can read that, you see for yourself which data go back and forth between two systems."
         }
       ],
       "practice": [
@@ -3569,21 +3569,21 @@ export default {
           "why": "Count back from Monday 06:00: 2 hours of checking and 4 hours of restoring, 6 hours together. That brings you to 00:00, in the night from Sunday to Monday. If you wait until 02:00 you forget the checking and start with a version nobody knows is working."
         },
         {
-          "q": "Software is often set up in four separate environments: development, test, acceptance and production (together DTAP). Which statements about them are true? Select all that apply.",
+          "q": "A small update for the production system is coming. Your company has four separate environments: development, test, acceptance and production. What do you agree with IT? Select all that apply.",
           "kind": "all",
           "options": [
-            "In development the software is built",
-            "In test the line runs on the new version",
-            "In acceptance users check in an environment that resembles production",
-            "A small update goes straight to production",
-            "Production is what the line runs on"
+            "The builders make the update in the development environment",
+            "The line already runs on the new version in the test environment",
+            "Users check it in acceptance, which resembles production",
+            "After the test by IT it goes straight to production, as it is small",
+            "The line runs on the version that is in production"
           ],
           "answers": [
-            "In development the software is built",
-            "In acceptance users check in an environment that resembles production",
-            "Production is what the line runs on"
+            "The builders make the update in the development environment",
+            "Users check it in acceptance, which resembles production",
+            "The line runs on the version that is in production"
           ],
-          "why": "Development builds, test is for IT, acceptance is for users in an environment that resembles production, and production is what the line runs on. An update never goes straight to production."
+          "why": "In development they build, in test IT checks, in acceptance the users check, and the line runs on production. IT sees whether the program works; the users see whether it fits their work. A small update can stop the line too, so you do not skip that step."
         }
       ],
       "practice": [

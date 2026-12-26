@@ -8,11 +8,11 @@ export default {
       title: 'Programma of project',
       pre: [
         {
-          q: 'Wat maakt van een setje projecten een programma, en niet gewoon een lijstje projecten?',
-          hint: 'Vraag je af waarom een organisatie de moeite zou nemen ze als één geheel te sturen.',
-          options: ['Ze delen één budget, in één keer goedgekeurd door de directie', 'Ze hebben één sponsor die ze allemaal aftekent', 'Samen leveren ze een uitkomst die geen van hen alleen haalt', 'Ze lijken inhoudelijk op elkaar en gebruiken dezelfde methode'],
-          answer: 'Samen leveren ze een uitkomst die geen van hen alleen haalt',
-          why: 'Zo’n uitkomst is bijvoorbeeld dat 92% van de orders op tijd komt: daar is een nieuw systeem voor nodig én een andere manier van werken. Eén sponsor of één budget is makkelijk, maar dan kunnen het nog steeds losse projecten zijn.',
+          q: 'Bij een fabriek lopen vier projecten. De directeur wil ze voortaan sturen als één programma, met een eigen overleg. Wanneer is dat de moeite waard?',
+          hint: 'Samen sturen kost elke maand overleg. Wanneer krijg je daar iets voor terug?',
+          options: ['Als ze uit hetzelfde budget worden betaald', 'Als ze dezelfde sponsor hebben, die ze goedkeurt', 'Als ze samen iets bereiken wat los niet lukt', 'Als ze op elkaar lijken en dezelfde methode gebruiken'],
+          answer: 'Als ze samen iets bereiken wat los niet lukt',
+          why: 'Neem “92% van de orders op tijd”: daar is een nieuw systeem voor nodig én een andere manier van werken. Dan moet iemand de projecten op elkaar afstemmen. Delen ze een sponsor, een budget of een methode, dan is dat handig, maar kan elk project nog steeds los zijn werk doen.',
         },
       ],
       parts: [
@@ -842,15 +842,15 @@ export default {
           why: 'Een afdeling kan op papier genoeg mensen hebben, terwijl die ene engineer dubbel is ingepland. Dat zie je alleen als je per persoon kijkt. Reken met de dagen die hij echt over heeft, dus zonder vakantie en zijn gewone werk.',
         },
         {
-          q: 'Welke manier om een capaciteitsconflict op te lossen verstopt de echte kosten?',
+          q: 'Twee projecten hebben in dezelfde maand dezelfde expert nodig, en hij heeft te weinig tijd. Bij welke oplossing ziet de directie niet wat het echt kost?',
           options: ['De eigenaar twee opties met hun gevolgen laten zien', 'De start van een van de projecten uitstellen', 'De expert vragen ’s avonds door te werken', 'Een externe inhuren voor een deel van het werk'],
           answer: 'De expert vragen ’s avonds door te werken',
           why: 'Op papier klopt de planning, dus niemand grijpt in. Intussen raakt je beste mens moe, maakt hij fouten of vertrekt hij. Uitstellen, inhuren of twee opties laten zien kost ook iets, maar dan ziet iedereen het en kan iemand erover beslissen.',
         },
         {
-          q: 'Waarom draai je minder projecten tegelijk met dezelfde experts?',
-          options: ['Dan hoeven de experts minder reistijd tussen locaties te maken', 'De meeste managers vinden een korte lijst gewoon prettiger', 'Het scheelt vooral vergaderingen, en de doorlooptijd blijft hetzelfde', 'Minder schakelen en wachten, dus elk is eerder klaar'],
-          answer: 'Minder schakelen en wachten, dus elk is eerder klaar',
+          q: 'Dezelfde drie experts werken nu aan zes projecten tegelijk. Jij stelt voor om er twee tegelijk te doen en de rest later te starten. Wat is het beste argument daarvoor?',
+          options: ['Dan hoeven de experts minder reistijd tussen locaties te maken', 'Een korte lijst vinden de meeste managers prettiger', 'Het scheelt vergaderingen, al duren de projecten even lang', 'Minder schakelen en wachten, dus projecten zijn eerder klaar'],
+          answer: 'Minder schakelen en wachten, dus projecten zijn eerder klaar',
           why: 'Werkt een expert eerst project A af en dan pas B, dan is A veel eerder klaar, en B meestal niet later. Hij hoeft ook minder vaak opnieuw te bedenken waar hij was. Dat het minder vergaderingen scheelt, is prettig, maar niet de hoofdreden.',
         },
       ],
@@ -907,10 +907,10 @@ export default {
       pre: [
         {
           lintOk: 'Allebei tegelijk op halve snelheid is de gewone reflex van een portfolio; juist die kost bij deze vraag geld.',
-          q: 'Eén team moet twee projecten doen, elk drie maanden werk. Project A bespaart daarna € 40.000 per maand. Project B bespaart € 10.000 per maand en staat al een jaar op de lijst. Wat is de goedkoopste aanpak?',
-          options: ['Eerst B, want dat staat al veel langer op de lijst', 'Maakt niet uit, want straks besparen ze allebei', 'Eerst A, want daar kost elke maand later het meest', 'Allebei tegelijk, want dan hoeft geen van beide te wachten'],
+          q: 'Eén team moet twee projecten doen, elk drie maanden werk. Project A bespaart daarna € 40.000 per maand. Project B bespaart € 10.000 per maand, maar de sponsor wacht er al een jaar op. Wat is de goedkoopste aanpak?',
+          options: ['Eerst B, want daar wacht de sponsor al een jaar op', 'Maakt niet uit, want straks besparen ze allebei', 'Eerst A, want daar kost elke maand later het meest', 'Allebei tegelijk, want dan hoeft geen van beide te wachten'],
           answer: 'Eerst A, want daar kost elke maand later het meest',
-          why: 'Wacht A drie maanden, dan mis je € 120.000. Wacht B, dan mis je € 30.000. Hoelang iets al op de lijst staat, verandert daar niets aan. Doe je beide tegelijk met één team, dan is A ook later klaar. Dit heet kosten van vertraging.',
+          why: 'Wacht A drie maanden, dan mis je € 120.000. Wacht B, dan mis je € 30.000. Hoelang de sponsor al wacht, verandert daar niets aan. Doe je beide tegelijk met één team, dan is A ook later klaar. Dit heet kosten van vertraging.',
         },
       ],
       parts: [
@@ -1732,10 +1732,10 @@ export default {
           why: 'Wie aan het programma werkt, ziet het vaak te rooskleurig. Iemand van buiten kan zeggen dat het nog niet klaar is, terwijl er nog te kiezen valt. Het is geen beoordeling van de programmamanager: dan gaat hij problemen verstoppen.',
         },
         {
-          q: 'Waarom is de eigen groene status van een programmamanager niet genoeg zekerheid?',
-          options: ['Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst', 'Programmamanagers mogen zelf niet over de status rapporteren', 'Programmamanagers kennen de details niet goed genoeg om het programma te beoordelen', 'De directie wil de status in een vast format van het financeteam'],
-          answer: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst',
-          why: 'Zegt hij dat het slecht gaat, dan krijgt hij lastige vragen, dus hij hoopt nog even dat het goedkomt. Dat is menselijk en geen kwade wil. Laat daarom ook iemand kijken die er niets bij te winnen heeft. Zelf rapporteren mag hij gewoon blijven doen.',
+          q: 'Een programmamanager meldt al drie maanden dat alles op groen staat. De directie laat toch iemand van buiten het programma meekijken. Waarom is dat verstandig?',
+          options: ['Wie zijn eigen werk beoordeelt, heeft belang bij goed nieuws', 'Een programmamanager mag niet zelf over de status rapporteren', 'Drie maanden groen bewijst dat hij problemen verzwijgt', 'Iemand van buiten kent de inhoud beter dan hij'],
+          answer: 'Wie zijn eigen werk beoordeelt, heeft belang bij goed nieuws',
+          why: 'Zegt hij dat het slecht gaat, dan krijgt hij lastige vragen, dus hij hoopt nog even dat het goedkomt. Dat is menselijk en geen kwade wil. Groen bewijst dus niets, goed of slecht. Daarom kijkt er ook iemand die er niets bij te winnen heeft, al kent die de inhoud minder. Zelf rapporteren mag hij gewoon blijven doen.',
         },
         {
           q: 'Een test van de datamigratie controleert 8.000 klantrecords en er vallen er 1.100 door. Het criterium voor de livegang is hooguit 3% fout. Hoeveel records moeten er minimaal hersteld worden?',
@@ -1798,11 +1798,10 @@ export default {
       title: 'Van output naar baten',
       pre: [
         {
-          lintOk: 'Scopewijzigingen tijdens het ontwerp zijn een geloofwaardige verklaring voor verloren baten; de les wijst op het jaar na de afsluiting.',
-          q: 'Wanneer gaan de meeste baten van een project verloren?',
-          options: ['Tijdens het ontwerp, als de scope wordt aangepast', 'In het jaar nadat het project is afgesloten', 'Tijdens de pilot, als de eerste tegenvallers opduiken', 'Bij het schrijven van de businesscase (kosten en baten op papier)'],
-          answer: 'In het jaar nadat het project is afgesloten',
-          why: 'Het team is dan weg en niemand kijkt meer naar het cijfer. Mensen gaan langzaam terug naar hoe ze het gewend waren. Spreek daarom voor de afsluiting af wie blijft opletten, en wanneer je weer meet.',
+          q: 'Een project zorgt voor een betere planning en het overwerk daalt met een vijfde. Een jaar na de afsluiting is het overwerk bijna weer zo hoog als vroeger. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['Tijdens het ontwerp is de scope van het project te veel veranderd', 'Toen het team weg was, hield niemand het cijfer nog bij', 'De pilot was te klein om de baten te bewijzen', 'De winst was vooraf op papier al te hoog ingeschat'],
+          answer: 'Toen het team weg was, hield niemand het cijfer nog bij',
+          why: 'De daling was echt, dus ontwerp, proef en berekening waren het probleem niet. Maar toen het team weg was, vroeg niemand er meer naar en deden mensen het weer zoals ze gewend waren. Spreek daarom voor de afsluiting af wie blijft opletten, en wanneer je weer meet.',
         },
       ],
       parts: [

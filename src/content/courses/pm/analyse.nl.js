@@ -362,7 +362,7 @@ export default {
           "why": "Stippen meten wat mensen denken en wie invloed heeft in de zaal. Of het idee klopt, weet je pas als je het met data toetst."
         },
         {
-          "q": "Vandaag ontdek je dat 40 offertes met een verkeerd tarief de deur uit zijn. Er heeft nog geen klant gebeld. Wat doe je eerst?",
+          "q": "Vandaag ontdek je dat 40 offertes met een verkeerd tarief de deur uit zijn. Er heeft nog geen klant gebeld. Nieuwe offertes gaan er deze week niet meer uit. Wat doe je eerst?",
           "hint": "Stel je bij elke optie morgenochtend voor. Welke ellende is er dan nog?",
           "options": [
             "Met het team uitzoeken waardoor het tarief verkeerd was",
@@ -371,7 +371,7 @@ export default {
             "Wachten tot een klant belt, en die dan een nieuwe sturen"
           ],
           "answer": "De 40 klanten bellen en hun offerte weer intrekken",
-          "why": "Morgen kan een klant op zo’n verkeerde prijs ja zeggen, en dan zit je eraan vast. Haal ze dus eerst terug. Dat heet indammen. Het systeem verbeteren moet ook, maar daarmee zijn deze 40 nog niet weg. Waardoor het kwam, zoek je daarna rustig uit."
+          "why": "Morgen kan een klant op zo’n verkeerde prijs ja zeggen, en dan zit je er misschien aan vast. Haal ze dus eerst terug. Dat heet indammen. Het systeem verbeteren moet ook, maar daarmee zijn deze 40 nog niet weg. Waardoor het kwam, zoek je daarna rustig uit."
         },
         {
           "q": "Je hebt drie weken om de oorzaak van een probleem te vinden. Je team gaf 12 mogelijke oorzaken punten: 105, 95, 60, 45, 30 en de rest minder dan 20. Welke ga je met data toetsen?",
@@ -1514,19 +1514,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Je maakt voor de sponsor een grafiek van redenen voor vertraging. Je telt niet alleen hoe vaak een reden voorkomt, maar ook hoe zwaar hij weegt, bijvoorbeeld in dagen. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "De sponsor wil kortere levertijden. Je maakt een staafgrafiek van redenen voor vertraging, waarin een zware reden meer telt dan een lichte. Hoe doe je dat goed? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De volgorde van de staven blijft gelijk aan die bij gewoon tellen",
-            "De grootste staaf is vanzelf ook de staaf die je het eerst moet aanpakken",
-            "Een staaf is het aantal keren maal het gemiddelde gewicht per keer",
-            "Je weegt in de eenheid van je projectdoel, zoals dagen of euro’s",
-            "Je zegt erbij als het gemiddelde uit een steekproef komt"
+            "De volgorde aanhouden die je bij gewoon tellen kreeg",
+            "De grootste staaf als eerste aanpakken, wat de reden ook is",
+            "Per reden het aantal keren maal de gemiddelde vertraging nemen",
+            "Wegen in dagen, want het doel gaat over tijd",
+            "Erbij zeggen als het gemiddelde uit een steekproef komt"
           ],
           "answers": [
-            "Een staaf is het aantal keren maal het gemiddelde gewicht per keer",
-            "Je weegt in de eenheid van je projectdoel, zoals dagen of euro’s",
-            "Je zegt erbij als het gemiddelde uit een steekproef komt"
+            "Per reden het aantal keren maal de gemiddelde vertraging nemen",
+            "Wegen in dagen, want het doel gaat over tijd",
+            "Erbij zeggen als het gemiddelde uit een steekproef komt"
           ],
           "why": "Door te wegen kan een zeldzame maar dure reden vooraan komen te staan. De grootste staaf kan iets zijn waar je project niet over gaat, zoals een termijn van de gemeente. Dan kies je de grootste waar je wel iets aan kunt doen."
         },

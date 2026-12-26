@@ -356,7 +356,7 @@ export default {
           why: 'De scheidsrechter en de soep roepen vanzelf een vraag op. “En jij?” geeft de beurt terug zonder iets erbij, dus de ander begint weer van voren.',
         },
         {
-          q: 'Pieter vertelt je na het werk over de meervallen in zijn aquarium. Je fiets staat bij de fietsenmaker, en die sluit om vijf uur. Wat zeg je?',
+          q: 'Pieter vertelt je na het werk over de meervallen in zijn aquarium. Je fiets staat bij de fietsenmaker, en die sluit om vijf uur. Je wilt eerlijk zijn, en toch hartelijk. Wat zeg je?',
           hint: 'Leg elke zin naast de twee dingen die je weet.',
           options: [
             '“Ik moet gaan, ik heb nog een hoop te doen. Tot gauw weer!”',

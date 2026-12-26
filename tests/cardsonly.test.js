@@ -12,8 +12,6 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js'));
 
 // Screens and parts of screens that ask something outside a card that turns.
 const TODO = {
-  'voicepart.js': 8,
-  'drillround.js': 8,
   'situation.js': 9,
   'spokencheck.js': 9,
   'conversation.js': 10,
@@ -30,6 +28,8 @@ const CARDS = ['levelcheck.js', 'due.js', 'practicetest.js', 'apply.js', 'round.
 // through, each once; every other mark of a question still fails.
 const OWN_TURN = { 'apply.js': ["class: 'quiz-opts apply-opts'", "class: 'opt'"] }; // the plan card: did you use it?
 OWN_TURN['round.js'] = ['x.options.map']; // the frames drill: he picks a structure, the card turns to the right one
+// Parts that sit on a card of the lesson deck and turn it themselves (step 8).
+const ON_DECK = ['voicepart.js', 'drillround.js'];
 // Overviews, forms with his own data, a page for somebody else, moments after a deck (section 4 of the design).
 const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 'tour.js', 'friendrate.js', 'glossary.js', 'modulescreen.js', 'badges.js', 'caseloader.js'];
 // What the questions themselves are drawn with. quiz.js holds the old list and goes in step 13.
@@ -45,7 +45,7 @@ test('every screen of the app has its place: cards, still to do, or no questions
   const table = app.match(/const SCREENS = \{([\s\S]*?)\n\};/)[1];
   const made = [...table.matchAll(/^\s+\w+: (\w+),/gm)].map((m) => m[1]);
   assert.ok(made.length > 20, 'the table of screens was not read');
-  const placed = [...Object.keys(TODO), ...CARDS, ...NOT_QUESTIONS];
+  const placed = [...Object.keys(TODO), ...CARDS, ...ON_DECK, ...NOT_QUESTIONS];
   for (const fn of made) {
     const from = app.match(new RegExp(`import \\{[^}]*\\b${fn}\\b[^}]*\\} from '\\./ui/([\\w-]+\\.js)'`));
     assert.ok(from, `${fn}: not found among the imports`);
@@ -55,7 +55,7 @@ test('every screen of the app has its place: cards, still to do, or no questions
 });
 
 test('nothing outside the lists draws a question', () => {
-  const ok = [...Object.keys(TODO), ...CARDS, ...PARTS];
+  const ok = [...Object.keys(TODO), ...CARDS, ...ON_DECK, ...PARTS];
   assert.deepEqual(files.filter((f) => asks(f) && !ok.includes(f)), [], 'questions go in cards: ui/cardrun.js');
 });
 
@@ -77,8 +77,15 @@ test('a screen in cards uses the stack and draws no question of its own', () => 
   }
 });
 
+test('a part on the lesson deck turns its card and draws no question of its own', () => {
+  for (const f of ON_DECK) {
+    assert.match(read(f), /flipTo\(host, /, `${f}: it turns`);
+    assert.doesNotMatch(read(f), ASKS, f);
+  }
+});
+
 test('the list only shrinks: the old quiz has no new user, and what is gone leaves the list', () => {
   assert.deepEqual(files.filter((f) => f !== 'quiz.js' && /renderQuiz\(/.test(read(f))), ['lesson.js'], 'a converted screen goes out of this line, a new one never comes in');
-  assert.ok(Object.keys(TODO).length <= 12, 'TODO grew');
-  for (const f of [...Object.keys(TODO), ...CARDS, ...NOT_QUESTIONS, ...PARTS]) assert.ok(files.includes(f), `${f} is gone: take it out of the list`);
+  assert.ok(Object.keys(TODO).length <= 10, 'TODO grew');
+  for (const f of [...Object.keys(TODO), ...CARDS, ...ON_DECK, ...NOT_QUESTIONS, ...PARTS]) assert.ok(files.includes(f), `${f} is gone: take it out of the list`);
 });

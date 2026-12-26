@@ -20,7 +20,7 @@ export default {
           id: 'oil',
           title: 'Oil and gas',
           teach: [
-            'Oil and natural gas are not the remains of dinosaurs. They come mostly from tiny plants and animals in ancient seas. These sank to the bottom and were buried under mud, sand and later rock.\n\nOver millions of years heat and pressure turned them into oil and gas. So you mainly look for them in places that once lay under water. What you put in your car comes from a refinery: a plant that turns oil into petrol and diesel, among other things.',
+            'Oil and natural gas are not the remains of dinosaurs. They come mostly from tiny plants and animals in ancient seas. These sank to the bottom and were buried under mud, sand and later rock.\n\nOver millions of years heat and pressure turned them into oil and gas. So you mainly look for them in places that once lay under the sea. What you put in your car comes from a refinery: a plant that turns oil into petrol and diesel, among other things.',
           ],
           why: ['Without that thick layer on top the remains would simply have rotted away, and it would never have become warm enough.'],
           simpler: ['Think of leaves under a heavy stack of tiles. After a very long squeeze they are something else. With oil that takes millions of years.'],
@@ -102,7 +102,7 @@ export default {
           hint: 'Compare with wheat: about a quarter of it crosses a border.',
           options: ['About a tenth', 'About a third', 'About half', 'About nine tenths'],
           answer: 'About a tenth',
-          why: 'According to the OECD and the FAO about 10 percent of rice was traded in 2023. Most of it is eaten in the country that grows it.',
+          why: 'According to the OECD and the UN food organisation (FAO), about 10 percent of rice was traded in 2023. Most of it is eaten in the country that grows it.',
           lintOk: 'offtopic: estimated shares',
         },
         {
@@ -229,7 +229,7 @@ export default {
             'Around 1985 China gave firms tax back when they exported rare earths. Wages were low and environmental rules were loose, writes the American think tank CSIS. Producers elsewhere moved their work there. That is how the know-how and the big plants grew there.\n\nChina adds its own side. In a 2012 report the government wrote that the price had been too low for years, and that its own water and farmland were badly polluted. With stricter rules and limits on production it wanted to repair that.',
             'So why does another country not quickly build its own plant? Such a plant is expensive and has to run for years to earn the money back. Meanwhile the price can fall hard.\n\nIn the US, lithium averaged about 64,000 dollars a tonne in 2022. In 2025 it was about 9,000. Whoever counted on the high price in 2022 faced a very different sum three years later.',
           ],
-          why: ['Whoever processes the longest and the most learns to work the cheapest. New plants then have to compete with that.', 'A bank prefers to lend when income is predictable. With a price that swings like this, many firms wait.'],
+          why: ['Whoever has processed a lot for years has learned to do it cheaply. New plants then have to compete with that.', 'A bank prefers to lend when income is predictable. With a price that swings like this, many firms wait.'],
           simpler: ['Think of the one bike repairer in the village who can fix anything. Everybody brings their bike there, so he keeps getting better. A new one starts from nothing.', 'Say you open an ice cream shop because a scoop costs seven euros. You pay off the building work over ten years. After three years a scoop costs one euro.'],
           example: {
             kind: 'worked',
@@ -259,7 +259,7 @@ export default {
         {
           q: 'A manufacturer switches from a Chinese to a German magnet maker. He says: “Now I no longer depend on China.” What does he ask the German firm to be sure of that?',
           hint: 'The German firm is the last in a line. What came before it?',
-          options: ['In which country the magnets get their shape', 'In which country its biggest customers are', 'In which country the metal in them was refined', 'In which country its head office stands'],
+          options: ['In which country it buys its machines', 'In which country its biggest customers are', 'In which country the metal in them was refined', 'In which country its head office stands'],
           answer: 'In which country the metal in them was refined',
           why: 'The magnet can be German and the metal in it Chinese: China did 87 percent of the processing in 2024. If that step stops, the German firm has nothing to make magnets from either.',
           lintOk: 'offtopic: other questions to a supplier',
@@ -384,7 +384,7 @@ export default {
           id: 'water',
           title: 'Water stress',
           teach: [
-            'Every year a region gets new fresh water, from rain and rivers. Part of it has to stay for nature. Water stress is the percentage of the rest that people already take out. The higher it is, the tighter things are.\n\nWorldwide, farming takes about 72 percent of all the fresh water people withdraw. Water stress is about 18 percent worldwide, but much higher in Western Asia and Northern Africa. So that world figure says little about your region.',
+            'Every year a region gets new fresh water, from rain and rivers. Part of it has to stay for nature, and people can use the rest. Water stress says what percentage of that rest they already use. The higher it is, the tighter things are.\n\nOf all the fresh water people take from nature worldwide, about 72 percent goes to farming. Water stress is about 18 percent worldwide, but much higher in Western Asia and Northern Africa. So that world figure says little about your region.',
           ],
           why: ['Water is heavy and cheap, so it seldom pays to move it far. That is why a shortage usually has to be solved in the region itself.'],
           simpler: ['Two houses each get a full rain barrel a month. One uses a few buckets, the other nearly everything. In a dry month only the second house is in trouble.'],
@@ -437,7 +437,7 @@ export default {
           lintOk: 'offtopic: myths about the field',
         },
         {
-          q: 'Water stress shows how tight water is in a region. Region A gets a lot of rain and people use three quarters of the new water. Region B is dry and people use a tenth of it. Where is water stress highest?',
+          q: 'Water stress says how tight water is in a region. In rainy region A people use three quarters of the fresh water added each year, in dry region B a tenth. Where is water stress highest?',
           hint: 'For each region, look at what is left, not only at what comes in.',
           options: ['In A, because most of the water is already in use', 'In A, because it gets the most rain per year', 'In B, because it gets the least rain per year', 'In B, because nine tenths are not in use yet'],
           answer: 'In A, because most of the water is already in use',
@@ -484,12 +484,12 @@ export default {
           why: 'This also shows you what helps. Sending more food helps when a harvest fails, but not when people have too little money or dirty water.',
         },
         {
-          q: 'The Netherlands closed the Groningen gas field while there was still gas in it. What did that lead to? Select all that apply.',
+          q: 'The Netherlands closed the Groningen gas field while there was still gas in it. What are the effects of that? Select all that apply.',
           kind: 'all',
-          hint: 'Look at the residents, at the treasury and at where Dutch energy comes from.',
-          options: ['The quakes ended on the day of the closure', 'The state missed out on income from gas', 'A larger share of Dutch energy came from abroad', 'No new damage could happen any more', 'The cause of the quakes was taken away'],
-          answers: ['The state missed out on income from gas', 'A larger share of Dutch energy came from abroad', 'The cause of the quakes was taken away'],
-          why: 'Production caused the quakes, but according to the inquiry committee more can follow for years, and so can damage. The country as a whole imported more energy and no longer earned anything from the gas.',
+          hint: 'For each sentence, ask how fast it happens. Then look at residents and at the whole country.',
+          options: ['The quakes stopped on the day of the closure', 'The state no longer earns anything from this gas', 'A larger share of Dutch energy comes from abroad', 'No new damage can happen any more', 'The chance of a strong quake gets smaller over the years'],
+          answers: ['The state no longer earns anything from this gas', 'A larger share of Dutch energy comes from abroad', 'The chance of a strong quake gets smaller over the years'],
+          why: 'The quakes do not stop at once. According to the Dutch mining regulator (SodM), quakes and damage stay possible for some time, but the chance keeps shrinking. The country as a whole imports more energy, and the treasury misses the money.',
           lintOk: 'offtopic: two sides of a decision',
         },
       ],
@@ -535,11 +535,11 @@ export default {
           id: 'exits',
           title: 'Four ways out and their drawback',
           teach: [
-            'Europe has four ways out, each with a drawback. Its own mines: in the EU they usually take 10 to 15 years. Another material: it often works less well. Stock: it gives you time, but it runs out.\n\nAnd recycling? Of the lithium and gallium the EU uses, 0 percent comes from discarded products, according to the European Court of Auditors. Those figures cover 2016 to 2020. For copper it is 55 percent, so it can be done.',
+            'If Europe wants to depend less on one country, it has four ways out, each with a drawback. Its own mines: in the EU they usually take 10 to 15 years. Another material: it often works less well. Stock: it gives you time, but it runs out.\n\nAnd recycling? Of the lithium and gallium the EU uses, 0 percent comes from discarded products, according to the European Court of Auditors. Those figures cover 2016 to 2020. For copper it is 55 percent, so it can be done.',
             'Sometimes it goes fast. In 2021, 152 billion cubic metres of Russian gas came into the EU; in 2025 it was 36. That is about a quarter.\n\nWhy did it work for gas? Other countries had gas to sell, it could come by ship and by pipeline, and Europe used less. For a metal that is refined in one country, such a second seller is often still missing.',
           ],
           why: ['Recycling only works once enough old products come back and someone can get the metal out. For copper that has been so for years, for lithium hardly yet.', 'Switching goes fast when another seller already exists. If one still has to be built, you are talking about years.'],
-          simpler: ['If your car breaks down, you can build one yourself, take a bike, live off your spare can of petrol or get parts from the scrapyard. Everything helps a bit, nothing solves it at once.', 'If your baker closes, you walk to the next one. If he was the only one for miles around, someone first has to learn to bake and buy an oven.'],
+          simpler: ['Say the shop has run out of milk. Getting a cow of your own takes long. Oat milk tastes different. The cartons in your cupboard run out. And empty cartons give you one more sip. Everything helps a bit, nothing solves it at once.', 'If your baker closes, you walk to the next one. If he was the only one for miles around, someone first has to learn to bake and buy an oven.'],
           ask: ['r2', 'c2'],
         },
         {
@@ -603,9 +603,9 @@ export default {
         {
           q: 'A director says: “In two years we will simply get our lithium in Europe from old batteries.” What is the strongest objection?',
           hint: 'Compare where we are now with what he expects in two years.',
-          options: ['Lithium from old batteries is too weak for new ones', 'So far almost no lithium comes back from waste', 'Recycling takes energy, so it gains you nothing', 'New batteries no longer contain any lithium'],
+          options: ['Lithium from old batteries works less well than new', 'So far almost no lithium comes back from waste', 'Recycling takes energy, so it gains you nothing', 'Opening your own mine is faster than setting up recycling'],
           answer: 'So far almost no lithium comes back from waste',
-          why: 'The European Court of Auditors reports 0 percent, with figures for 2016 to 2020. New EU rules demand more recycling, so it will grow. But going from almost nothing to everything does not happen in two years.',
+          why: 'The European Court of Auditors reports 0 percent, with figures for 2016 to 2020. New EU rules demand more recycling, so it will grow. But going from almost nothing to everything does not happen in two years. A mine of your own is no faster: in the EU it usually takes 10 to 15 years.',
           lintOk: 'offtopic: objections people mention',
         },
         {

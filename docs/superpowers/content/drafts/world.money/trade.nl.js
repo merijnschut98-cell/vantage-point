@@ -112,12 +112,12 @@ export default {
           why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {
-          q: 'Welke uitspraken over winst en verlies door handel kloppen? Kies alle juiste.',
+          q: 'Een land haalt de belasting op schoenen uit het buitenland weg. Miljoenen mensen betalen iets minder voor hun schoenen. In één streek sluiten drie schoenfabrieken. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Houd het land als geheel en de afzonderlijke mensen uit elkaar.',
-          options: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Een overschot op de handelsbalans bewijst dat iedereen in het land wint', 'Verlies van werk kan zich op een paar plekken ophopen', 'Is de winst groter dan het verlies, dan krijgen verliezers vanzelf hun deel'],
-          answers: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Verlies van werk kan zich op een paar plekken ophopen'],
-          why: 'Kopers zijn goedkoper uit, maar wie in een getroffen fabriek werkte, raakt zijn baan kwijt. Vaak gebeurt dat in een paar streken tegelijk. Verliezers krijgen pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
+          options: ['Het land als geheel kan erop vooruitgaan, ook met die sluitingen', 'Verkoopt het land meer dan het koopt, dan gaan de mensen er allemaal op vooruit', 'De winst is dun verspreid, het verlies zit op één plek', 'Is de winst groter dan het verlies, dan krijgen ontslagen mensen vanzelf hun deel'],
+          answers: ['Het land als geheel kan erop vooruitgaan, ook met die sluitingen', 'De winst is dun verspreid, het verlies zit op één plek'],
+          why: 'Al die kleine voordelen samen kunnen meer zijn dan het verlies. Toch raakt één streek haar banen kwijt. Wie daar werkte, krijgt pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
         },
         {
           q: 'Een collega zegt: “Nederland verkoopt meer goederen dan het koopt, dus handel is voor iedereen hier goed.” Wat is de beste reactie?',
@@ -402,11 +402,11 @@ export default {
       said: 'Wat je hoort: “We moeten alles terughalen, dan gebeurt ons zoiets niet meer.”',
       recall: [
         {
-          q: 'Een fabriek heeft nog voor één dag afdichtingen, onderdelen van een paar euro. De volgende lading zou morgen komen, maar het schip uit Azië ligt vast voor een geblokkeerd kanaal. Wat gebeurt er het eerst?',
+          q: 'Je fabriek maakt pompen, elk met een motor van € 900 en een speciale afdichting van € 2. Het schip met de nieuwe lading ligt drie weken vast. Je hebt nog motoren voor zes weken, en afdichtingen voor één. Wat verwacht je?',
           hint: 'Vergelijk de voorraad met de tijd die het onderdeel langer onderweg is.',
-          options: ['De fabriek betaalt meer, want afdichtingen worden overal duurder', 'De lijn valt stil, want zonder afdichting is er niets af te maken', 'De lijn draait door, want de afdichting kan er later in', 'De lijn draait door, want een andere leverancier springt snel bij'],
-          answer: 'De lijn valt stil, want zonder afdichting is er niets af te maken',
-          why: 'Zonder voorraad wacht de hele lijn op het kleinste onderdeel. Een andere leverancier klinkt logisch, maar die moet je eerst vinden en goedkeuren, en dat kost weken. Hogere prijzen komen vaak ook, maar later. Een paar euro extra voorraad had hier veel gescheeld.',
+          options: ['De productie gaat door, maar de pompen worden flink duurder', 'De lijn valt over een week stil, door de afdichtingen', 'De lijn draait zes weken door, want motoren zijn het duurst', 'De lijn draait door, want iets van € 2 koop je zo ergens anders'],
+          answer: 'De lijn valt over een week stil, door de afdichtingen',
+          why: 'Zonder afdichting is geen pomp af, ook al liggen er motoren genoeg. Niet de prijs telt, maar hoelang je voorraad reikt. Een ander bedrijf heeft zo’n speciale afdichting meestal niet klaarliggen, en jij moet hem eerst goedkeuren. Een paar weken extra voorraad van iets van € 2 had hier veel gescheeld.',
         },
         {
           q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',

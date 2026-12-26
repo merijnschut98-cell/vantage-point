@@ -793,15 +793,15 @@ export default {
       title: 'Wat adoptie echt drijft',
       pre: [
         {
-          q: 'Wat voorspelt het best of operators een nieuwe werkwijze na het project blijven gebruiken?',
+          q: 'Operators hebben een training gehad en werken nu op een nieuwe manier. Volgende maand vertrekt het projectteam. Waarvan hangt het meest af of ze daarna zo blijven werken?',
           options: [
-            'Hoe helder en verzorgd de slides van de trainingssessie waren',
-            'Hoeveel mails en posters de verandering vooraf aankondigden',
-            'Of de directeur de verandering zelf op de vloer heeft aangekondigd',
-            'Of hun directe leidinggevende er steeds naar blijft vragen',
+            'Hoe duidelijk en leuk de training was',
+            'Hoe goed de verandering vooraf is aangekondigd',
+            'Of de directeur zelf op de vloer uitlegde waarom',
+            'Of hun ploegleider ernaar blijft vragen',
           ],
-          answer: 'Of hun directe leidinggevende er steeds naar blijft vragen',
-          why: 'Mensen doen waar hun directe baas dag in dag uit aandacht aan besteedt. Slides, mails en een mooie kick-off helpen het begin, maar houden het gebruik niet vast.',
+          answer: 'Of hun ploegleider ernaar blijft vragen',
+          why: 'Mensen doen waar hun directe baas dag in dag uit aandacht aan geeft. Een goede training en een directeur die het uitlegt, helpen bij het begin. Maar na een drukke week vallen mensen terug, en dan is de ploegleider er nog.',
         },
       ],
       parts: [
@@ -1006,14 +1006,14 @@ export default {
       title: 'Werken met weerstand',
       pre: [
         {
-          q: 'Welke vorm van weerstand is voor een consultant het makkelijkst om mee te werken?',
+          q: 'Je voert bij een klant een nieuwe planning in. Vier teamleiders zien er weinig in, en ieder laat dat anders merken. Met wie kun je het makkelijkst verder?',
           options: [
-            'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
-            'Verborgen weerstand: stiekem de oude spreadsheet blijven bijhouden',
-            'Stille instemming: knikken in het overleg en geen vragen stellen',
-            'Open weerstand: bezwaren die hardop en met argumenten worden gezegd',
+            'Hij zegt ja in het overleg en doet daarna niets',
+            'Hij houdt stiekem zijn oude spreadsheet bij',
+            'Hij knikt in het overleg en stelt geen vragen',
+            'Hij zegt hardop waarom het volgens hem niet werkt',
           ],
-          answer: 'Open weerstand: bezwaren die hardop en met argumenten worden gezegd',
+          answer: 'Hij zegt hardop waarom het volgens hem niet werkt',
           why: 'Open weerstand vertelt je wat er mis is. Passieve en verborgen weerstand moet je eerst vinden, en stille instemming verbergt problemen tot de livegang.',
         },
       ],
@@ -1743,7 +1743,7 @@ export default {
       title: 'Leiderstandaardwerk en de gembawalk',
       pre: [
         {
-          q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Vandaag ziet hij een operator die anders werkt dan afgesproken. Wat doet hij het best?',
+          q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Een operator werkt weer anders dan afgesproken, terwijl de leider hem daar gisteren ook al op wees. Wat doet de leider het best?',
           options: [
             'De operator vragen weer volgens de afspraak te werken',
             'Het noteren voor een later gesprek met de operator',
@@ -1751,7 +1751,7 @@ export default {
             'Vragen wat er in de weg zit om de afspraak te volgen',
           ],
           answer: 'Vragen wat er in de weg zit om de afspraak te volgen',
-          why: 'Misschien mist er gereedschap, of klopt de afspraak zelf niet. Dat hoor je alleen als je het vraagt. Zeg je dat hij het anders moet doen, dan doet hij dat tot jij weg bent. De ronde is er om het werk te helpen, niet om mensen te betrappen.',
+          why: 'Misschien mist er gereedschap, of klopt de afspraak zelf niet. Dat hoor je alleen als je het vraagt. Hem er nog eens op wijzen hielp gisteren ook niet. De ronde is er om het werk te helpen, niet om mensen te betrappen.',
         },
       ],
       parts: [

@@ -377,7 +377,7 @@ export default {
           why: '4 × 25 = 100 punten, en 100 × 0,8 = 80. Vul je alle 100, dan valt bij de eerste storing al iets om wat je beloofd had. Met 20 punten ruimte kun je een storing opvangen en toch leveren.',
         },
         {
-          q: 'Een team kan 96 punten werk aan, maar plant doelen van samen 110. Eén doel belooft het dus niet. A: 40 punten, waarde 9. B: 14 punten, waarde 8. C: 20 punten, waarde 3. Welk doel?',
+          q: 'Een team kan 96 punten werk aan, maar plande er 110. Doel A kost 40 punten en is 9 waard, B kost er 14 en is 8 waard, C kost er 20 en is 3 waard. Welk doel belooft het team niet?',
           options: [
             'Doel A, want dat kost het team het meeste werk',
             'Doel B, want dan komt de rest op 96 punten uit',
@@ -1564,7 +1564,7 @@ export default {
           why: 'Zes van de negen plannen blijven toch liggen, en tegen die tijd kloppen de cijfers niet meer. Met minder tegelijk is elk plan sneller uitgezocht en verspil je minder werk. Meer mensen erop zetten maakt de stapel uitgezochte plannen alleen hoger.',
         },
         {
-          q: 'Klanten van een netbeheerder willen online zien of er stroom vrij is op hun adres. De gegevens uit de stations zitten nu vol fouten. De directie wil snel iets laten zien. Wat pak je als eerste op?',
+          q: 'Klanten van een netbeheerder willen online zien of er stroom vrij is op een adres, voordat ze daar grond kopen. De gegevens uit de stations zitten vol fouten. De directie wil snel resultaat. Wat pak je als eerste op?',
           options: [
             'Het scherm, met een waarschuwing dat er fouten in zitten',
             'De gegevens, ook al ziet de klant daar nog niets van',
@@ -1572,7 +1572,7 @@ export default {
             'Allebei tegelijk, zodat geen team op een ander wacht',
           ],
           answer: 'De gegevens, ook al ziet de klant daar nog niets van',
-          why: 'Een klant bouwt misschien een hal op zo’n antwoord. Klopt het niet, dan gelooft hij het scherm daarna ook niet meer, met of zonder waarschuwing. Begin je met beide, dan wacht het schermteam alsnog op goede gegevens. Zulk werk aan de basis heet een enabler.',
+          why: 'Een klant koopt misschien grond op zo’n antwoord, en met een waarschuwing erbij weet hij nog steeds niet of het klopt. Zit het ernaast, dan gelooft hij het scherm daarna ook niet meer. Begin je met beide, dan wacht het schermteam alsnog op goede gegevens. Zulk werk aan de basis heet een enabler.',
         },
         {
           q: 'Een groep geeft twee grote plannen punten voor wat ze opleveren en hoeveel werk ze zijn. Iedereen schat op gevoel. Plan X komt uit op 5,5 en plan Y op 5,0. Een directeur wil X meteen kiezen. Wat is het verstandigst?',
@@ -2610,18 +2610,18 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je bouwt een elektriciteitsstation met nieuwe software. Je kunt de software testen in een computermodel van het station of in een echt proefstation. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Je bouwt een elektriciteitsstation met nieuwe software. Die kun je testen in een computermodel of in een echt proefstation. De directie wil op tests besparen. Wat vertel je haar? Kies alle juiste antwoorden.',
           options: [
-            'Een computermodel van het station maken kost ook weken werk',
-            'Met een goed computermodel heb je geen proefstation meer nodig',
-            'Hoe langer je wacht met samenvoegen, hoe later je fouten ziet',
-            'Voor een extra test in het echt moet je een station laten bouwen',
-            'Het goedkoopst is om aan het eind één keer de delen samen te voegen',
+            'Ook een computermodel maken kost weken werk',
+            'Met een goed computermodel is een proefstation overbodig',
+            'Hoe later je software en station samenbrengt, hoe later je fouten ziet',
+            'Iedere test in een echt proefstation kost opnieuw geld',
+            'Het goedkoopst is het hele systeem aan het eind samenbrengen',
           ],
           answers: [
-            'Een computermodel van het station maken kost ook weken werk',
-            'Hoe langer je wacht met samenvoegen, hoe later je fouten ziet',
-            'Voor een extra test in het echt moet je een station laten bouwen',
+            'Ook een computermodel maken kost weken werk',
+            'Hoe later je software en station samenbrengt, hoe later je fouten ziet',
+            'Iedere test in een echt proefstation kost opnieuw geld',
           ],
           why: 'Een model kost tijd om te maken, maar daarna test je zo vaak je wilt. Een proefstation kost elke keer geld, maar toont warmte en slijtage. Wacht je met samenvoegen, dan stapelen de fouten zich op en weet je niet meer waar ze vandaan komen.',
         },
@@ -3496,7 +3496,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Eén team van specialisten bouwt alle koppelingen met andere systemen. De andere teams wachten daar steeds op. De leiding wil de specialisten bij elkaar houden, voor de kwaliteit. Wat is de beste eerste stap?',
+          q: 'Eén team van specialisten bouwt alle koppelingen met andere systemen. Iedereen ziet dat de andere teams daar steeds op wachten. De leiding wil de specialisten bij elkaar houden, voor de kwaliteit. Wat is de beste eerste stap?',
           options: [
             'Eén ander team zijn volgende koppeling zelf laten bouwen',
             'Op een bord laten zien welk team op welke koppeling wacht',
@@ -3505,7 +3505,7 @@ export default {
           ],
           answer: 'Eén ander team zijn volgende koppeling zelf laten bouwen',
           close: 'De specialisten nu al over de andere teams verdelen',
-          why: 'Zo zie je voor weinig geld of een gewoon team dit kan en of de kwaliteit goed blijft. Dan heeft de leiding iets om op te beslissen. De specialisten meteen verdelen is beter als je al weet dat het werkt. Extra specialisten korten de rij in, maar alles loopt nog langs één team.',
+          why: 'Zo zie je voor weinig geld of een gewoon team dit kan en of de kwaliteit goed blijft. De specialisten meteen verdelen is beter als je al weet dat het werkt. Met extra specialisten loopt alles nog langs één team, en een bord laat zien wat iedereen al weet.',
         },
         {
           q: 'Drie afdelingen bouwen elk een deel van één systeem en praten zelden met elkaar. De wet van Conway zegt: een systeem gaat lijken op hoe de makers met elkaar overleggen. Waar verwacht je de meeste fouten?',

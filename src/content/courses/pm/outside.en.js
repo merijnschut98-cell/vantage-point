@@ -505,15 +505,15 @@ export default {
       "title": "Credible without the content",
       "pre": [
         {
-          "q": "Why do experts trust some project leaders who know little of their field?",
+          "q": "Two project leads do not know their experts’ field. The experts come to Sara with problems of their own accord, not to her colleague. What does Sara probably do differently?",
           "options": [
-            "Because they are senior and have led bigger projects before",
-            "Because they pick up the jargon fast and use it in meetings",
-            "Because they back the experts’ views in front of the sponsor",
-            "Because they deliver what they promise and put the project first"
+            "She reads up in the evening and uses the experts’ jargon",
+            "She keeps bad news from the sponsor, so that things stay calm",
+            "She trusts them and asks at the deadline how it is going",
+            "She does what she promises and does not worry about her own image"
           ],
-          "answer": "Because they deliver what they promise and put the project first",
-          "why": "Experts soon see that you do not know their field, and they usually do not mind. They watch whether you do what you say and whether you help their work. Parroting jargon is quickly seen through, and backing them with the sponsor does not yet show they can count on you."
+          "answer": "She does what she promises and does not worry about her own image",
+          "why": "Experts usually don’t mind that you do not know their field. They watch whether they can count on you and whether you care about the project. Half-understood jargon is quickly seen through. Hiding bad news or asking nothing does not help them when something is stuck."
         }
       ],
       "parts": [
@@ -1136,15 +1136,15 @@ export default {
           "why": "What you will deliver is usually neatly on paper. But the client often assumes something extra, such as the training or cleaning up old data, and doesn’t say so. If you write down what is not included, you notice at once, and not only at the end."
         },
         {
-          "q": "Why ask experts about risks one by one rather than in a group?",
+          "q": "You ask five experts together what could go wrong in the project. The most experienced man says: “It will be fine.” The rest nod. What is the best way to find out whether there are worries after all?",
           "options": [
-            "That way you learn who will own which risk",
-            "In a group the most senior voice sets the tone",
-            "In a group, experts name too many small risks",
-            "It keeps the risk register confidential"
+            "Ask who will take on the risk if it goes wrong",
+            "Talk to them one by one afterwards, without the others",
+            "Ask again and go round the table for an answer",
+            "Send round the risk list, so that they add to it together"
           ],
-          "answer": "In a group the most senior voice sets the tone",
-          "why": "Once the most senior colleague has said it will be fine, others don’t easily contradict him. In private they often do name their worry. Then put all the worries side by side."
+          "answer": "Talk to them one by one afterwards, without the others",
+          "why": "The most experienced voice has set the tone. Even if you go round the table or send round a list, the group sees who contradicts him. In private people often do name their worry. Then put all the worries side by side."
         },
         {
           "q": "On a project outside your field, work often stands still while the experts do nothing wrong. What usually causes this?",
@@ -1922,14 +1922,14 @@ export default {
           "why": "To a question like that, yes is the easiest answer, even if it is only half true. The sponsor then thinks all is well, and only hears about the risk when it goes wrong. So repeat exactly what you understood, and ask the expert what is wrong with it."
         },
         {
-          "q": "On a project with many specialists, when does jargon become a problem?",
+          "q": "You lead a project with many IT specialists. They speak jargon all day. At which moment do you have to ask them for plain words?",
           "options": [
-            "When experts use technical words among themselves",
-            "When a document holds more abbreviations than the sponsor knows",
-            "When decisions are made in it and outsiders do not understand them",
-            "When a supplier uses terms that are not in the contract"
+            "When two experts solve a technical problem together",
+            "When IT specialists put abbreviations in their own document",
+            "When the sponsor says yes to a proposal full of jargon",
+            "When a supplier uses jargon that is not in the contract"
           ],
-          "answer": "When decisions are made in it and outsiders do not understand them",
+          "answer": "When the sponsor says yes to a proposal full of jargon",
           "why": "Among themselves, experts talk faster and more precisely in jargon, so that is fine. But if someone has to take or carry out a decision he doesn’t understand, he agrees to something he doesn’t want, or does it wrong. At that moment, ask for plain words."
         }
       ],
@@ -3176,15 +3176,15 @@ export default {
           "hint": "What could still go wrong after each check has passed?"
         },
         {
-          "q": "Which of these is a good milestone for a cable-laying project?",
+          "q": "An installer is laying a cable for your project. You cannot judge yourself how far he is. Which milestone do you put in the schedule?",
           "options": [
-            "The installers have put in extra hours on the project",
-            "The cable has been tested and the signed test report exists",
-            "The cable work is about three quarters complete, says the installer",
-            "The installer feels good about how the cable work is going"
+            "“The installer has used 80% of his hours”",
+            "“The cable has been tested and the test report signed”",
+            "“The cable work is three quarters done”",
+            "“The installer has reported that he is on schedule”"
           ],
-          "answer": "The cable has been tested and the signed test report exists",
-          "why": "If there is a signed report, it is done. If there isn’t, it is not done yet. With “three quarters” or “it is going well” you can keep arguing about how far it really is."
+          "answer": "“The cable has been tested and the test report signed”",
+          "why": "A signed report exists or it doesn’t, so there is nothing to argue about. Hours used do not say how much is done. “Three quarters” and “on schedule” are a judgement, and that is just what you cannot check."
         }
       ],
       "practice": [
@@ -3212,15 +3212,15 @@ export default {
           "why": "Without an agreement beforehand, “finished” means something different to everyone. The acceptance criteria say when this one result is good, the definition of done says what holds for all work. At a milestone and a test you look whether it is really so."
         },
         {
-          "q": "Put these steps of a robot-cell project in order, from earliest to latest.",
+          "q": "A supplier is building a robot cell for your client. Four things still have to happen. In what order do you plan them?",
           "kind": "order",
           "items": [
-            "Acceptance criteria agreed with the user",
-            "Factory acceptance test at the supplier",
-            "Shipping to the client",
-            "Site acceptance test after installation"
+            "Agree with the user when the cell is good",
+            "Test the cell at the supplier against that agreement",
+            "Transport the tested cell to the client",
+            "Test the cell once more in its place at the client"
           ],
-          "why": "Without criteria you do not know at a test when it is good. You test at the supplier first, because a fault is easier to fix there than at the client. After transport and installation you test once more, because something can go wrong on the way or while connecting."
+          "why": "Without an agreement you do not know at a test when it is good. You test at the supplier first (the FAT), because a fault is easier to fix there. After transport and connecting you test again (the SAT), because something can go wrong on the way or during installation."
         }
       ],
       "situation": {

@@ -29,7 +29,7 @@ export default {
           id: 'continents',
           title: 'Werelddelen tellen',
           teach: [
-            'Meestal leer je zeven werelddelen: Afrika, Azië, Europa, Noord-Amerika, Zuid-Amerika, Oceanië en Antarctica. Maar je kunt ook anders tellen.\n\nEuropa en Azië liggen aan elkaar vast, dus sommigen noemen het samen Eurazië. En de vijf ringen van de Olympische Spelen staan voor vijf werelddelen: Amerika telt daar als één en Antarctica doet niet mee.',
+            'Meestal leer je zeven werelddelen: Afrika, Azië, Europa, Noord-Amerika, Zuid-Amerika, Oceanië en Antarctica. Maar je kunt ook anders tellen.\n\nEuropa en Azië liggen aan elkaar vast, dus sommigen noemen het samen Eurazië. En de vijf ringen van de Olympische Spelen staan voor vijf werelddelen: Amerika telt daar als één werelddeel en Antarctica doet niet mee.',
           ],
           why: ['Geografen letten op land, cultuur en geschiedenis tegelijk. Die wijzen niet altijd dezelfde grens aan, dus blijft er ruimte om anders te tellen.'],
           simpler: ['Het is als een taart die al in stukken ligt. Sommige mensen noemen twee stukken die aan elkaar vastzitten samen één stuk. Niemand heeft ongelijk, ze tellen anders.'],

@@ -1953,16 +1953,16 @@ export default {
           "why": "15 extra days on 60 planned days: 15 / 60 = 25% more work for the same price."
         },
         {
-          "q": "Why keep a change log during a project?",
-          "hint": "Suppose the hours add up at the end. What do you want to be able to show then?",
+          "q": "During your project a client keeps asking for small extras. You note them in a change log: the request, the hours and the decision. Later the project overruns. What use is that log then?",
+          "hint": "A month later people remember only half of it. What makes the talk easier then?",
           "options": [
-            "To bill the client for even the smallest request, hour by hour",
-            "So the talk is about facts: what was asked, how much work, what was decided",
-            "Because auditors and quality managers demand one on any project they review",
-            "To build a file that proves the client is difficult to work with"
+            "You can still bill the separate requests afterwards",
+            "You can see together where the extra time went",
+            "You no longer have to discuss new requests",
+            "You can show that the client is to blame"
           ],
-          "answer": "So the talk is about facts: what was asked, how much work, what was decided",
-          "why": "A request of one hour seems like nothing, but ten of them cost more than a day. In the log you see them together. Then you talk with the client about what was asked, not about who is being difficult."
+          "answer": "You can see together where the extra time went",
+          "why": "A request of one hour seems like nothing, but ten of them cost more than a day. In the log they stand together. Then you talk about facts, not about who is being difficult. Asking money afterwards for something you never named a price for leads to a row."
         },
         {
           "q": "A client asks for extra work in the same time and budget. What is the best response?",
@@ -3561,15 +3561,15 @@ export default {
           "why": "Change one point, for example, so he can say: “Now it is right.” He then changes his mind without his team thinking he lost. The image comes from William Ury. A bonus or a referee does not take away that embarrassment."
         },
         {
-          "q": "When do most experts accept going over someone’s head without telling them first?",
+          "q": "You want to take something about a manager to his boss. Normally you tell him first. In which case may you skip that?",
           "options": [
-            "When you are sure that your option is better",
-            "For safety, integrity or a legal breach",
-            "When the other person is more senior than you",
-            "When you have already tried twice to settle it with him"
+            "His decision costs the project money, and you can prove it",
+            "He signs off machine inspections that were never done",
+            "You talked twice without result, and time is short",
+            "He got angry the last time you criticised something"
           ],
-          "answer": "For safety, integrity or a legal breach",
-          "why": "If someone can get hurt or there is fraud, waiting costs too much. In other cases you tell the person first. If he hears later that you went behind his back, he no longer trusts you, even if you were right."
+          "answer": "He signs off machine inspections that were never done",
+          "why": "A machine that was not inspected can injure someone, and if you warn him first, he can wipe out traces. In the other cases it is a disagreement. Then you may go to his boss, but tell him first. If he hears later that you went behind his back, he no longer trusts you."
         }
       ],
       "practice": [

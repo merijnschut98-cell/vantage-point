@@ -1411,11 +1411,11 @@ export default {
       said: 'What engineers say: “There are 120 bottlenecks in the IP, but we manage nine a year. The plan now says so honestly.”',
       recall: [
         {
-          q: 'What is in a grid operator’s investment plan? Select all that apply.',
+          q: 'A port wants to use twice as much power in eight years. It reads the grid operator’s investment plan to see whether the grid can handle that by then. What does it find in there? Select all that apply.',
           kind: 'all',
-          options: ['The ACM’s annual report', 'The scenarios planned against', 'The bottlenecks in the coming years', 'The customers’ opinion of the plan', 'The measures and what they cost', 'What will not be done in time'],
-          answers: ['The scenarios planned against', 'The bottlenecks in the coming years', 'The measures and what they cost', 'What will not be done in time'],
-          why: 'The plan describes the scenarios, the bottlenecks, the measures, what they cost and what will not be done in time, at least ten years ahead. The ACM’s annual report and customers’ opinions do not belong in it.',
+          options: ['What the port will pay per month for power', 'How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'In which order the grid operator connects companies on the waiting list', 'What it is going to build and what that costs', 'What it will not finish in time'],
+          answers: ['How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'What it is going to build and what that costs', 'What it will not finish in time'],
+          why: 'The plan looks at least ten years ahead: scenarios, bottlenecks, measures, costs and what will not be done in time. So the port sees whether anything is built in its area. It is about the grid itself. What a customer pays and who goes first on the waiting list are not in it.',
         },
         {
           lintOk: 'Acting on complaints is how many people picture a regulator; the plans are reviewed in a fixed round.',
@@ -1766,8 +1766,8 @@ export default {
           why: 'When room comes free somewhere, the list decides who may use it. Which cable is laid first is up to the grid operator. And who uses less at busy hours is agreed separately, in return for payment.',
         },
         {
-          q: 'Why do grid operators increasingly rank their projects on the people they need rather than on the money?',
-          options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money counts after building'],
+          q: 'A grid operator used to rank its projects by cost. Now it first looks at how many designers and technicians each project needs. What is the best reason for that?',
+          options: ['People are now scarcer than budget', 'Projects with few people are also the cheapest', 'People are the largest cost item', 'With few people less goes wrong'],
           answer: 'People are now scarcer than budget',
           why: 'A lot of money has been added in recent years, but training a designer or technician takes years. If you choose the cheapest project and it takes the most people, more others are left undone.',
         },
@@ -2305,12 +2305,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of congestion management for a forecast peak in order.',
+          q: 'Tomorrow at six a power cable will probably get too full. Some companies are paid if they use less then. In what order does that go?',
           kind: 'order',
           items: [
             'The grid operator forecasts the peak a day ahead',
-            'It calls on the flexible customers',
-            'The customers limit their use or feed-in',
+            'It calls on the companies with such a contract',
+            'The companies limit their use or feed-in',
             'It checks with measurement data whether they delivered',
           ],
           why: 'You can only call customers when you know when it will be full, and they need time to shift their use. The measurement comes afterwards: without a check you do not know whether the cable will really be relieved next time.',

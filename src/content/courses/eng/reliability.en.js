@@ -3029,10 +3029,10 @@ export default {
           why: 'Without a spare a failure stops you until the new part arrives. If the chance of such a failure is 5% a year and the wait costs €400,000, that is €20,000 a year. Compare that with what keeping it costs per year.',
         },
         {
-          q: 'A spare part on the shelf costs money every year: interest, space, insurance and loss of value. How much is that together per year, by rule of thumb?',
-          options: ['About 2 to 5% of its value', 'About 5 to 10% of its value', 'About 50% of its value', 'About 15 to 25% of its value'],
-          answer: 'About 15 to 25% of its value',
-          why: 'Interest and space alone take a good part; ageing and insurance come on top. A gearbox of €80,000 costs you €12,000 to €20,000 a year that way. Put that next to the downtime it prevents.',
+          q: 'A factory wants to keep a gearbox of 80,000 euros on the shelf as a spare. Finance counts 3,000 euros of interest a year and nothing else. Which estimate of the yearly cost is the most complete?',
+          options: ['About 4,000 euros: interest and a place on the shelf', 'About 7,000 euros: interest, space and insurance', 'About 40,000 euros: after two years it is worth nothing', 'About 16,000 euros: the value it loses counts as well'],
+          answer: 'About 16,000 euros: the value it loses counts as well',
+          why: 'A part on the shelf costs interest, space and insurance. It also ages, and may no longer fit when the machine is replaced. Together people often count 15 to 25% of the value a year, a rule of thumb: here 12,000 to 20,000 euros. Put that next to the downtime the gearbox prevents.',
         },
         {
           q: 'A plant keeps an €80,000 spare gearbox, because a new one takes nine months to arrive. Which change lets it do without that spare?',
@@ -3057,10 +3057,10 @@ export default {
           why: 'Standing still, especially with vibration nearby, can damage bearings; turning spreads the grease and moves the load to a fresh spot.',
         },
         {
-          q: 'Motors and pumps that go to a workshop for overhaul and come back: which group of spares do they belong to?',
-          options: ['Consumables: you use them up and order them again', 'Repairables: you have them overhauled and use them again', 'Insurance spares: they lie ready for a rare disaster', 'Dead stock: it lies there without anyone needing it'],
-          answer: 'Repairables: you have them overhauled and use them again',
-          why: 'Overhauling a motor is much cheaper than buying a new one. So it keeps going round: from the machine to the workshop and back on the shelf. Make sure one is ready while the other is away.',
+          q: 'A factory sends worn motors to a workshop and then puts them back on the shelf. Which group of spares do they belong to?',
+          options: ['Consumables: you order new ones as soon as few are left', 'Repairables: one lies ready while the other is away', 'Insurance spares: you rarely need them, but then at once', 'Dead stock: the machine they belong to is gone'],
+          answer: 'Repairables: one lies ready while the other is away',
+          why: 'You have a worn motor overhauled, often cheaper than buying a new one. So it goes round: from the machine to the workshop and back on the shelf. A consumable, such as a filter, you throw away and order again. An insurance spare is mainly there for a rare, expensive breakdown.',
         },
         {
           q: 'A store often holds dead stock: parts that cost money and space and are no use to anyone any more. Which of these belong to it? Select all that apply.',

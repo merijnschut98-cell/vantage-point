@@ -321,10 +321,10 @@ export default {
       title: 'Asset data and digital twins',
       pre: [
         {
-          q: 'Which part of a grid operator’s network is least measured?',
-          options: ['The substations from high to medium voltage', 'The MV cables (medium voltage) from the substation', 'The connections of large companies', 'The low-voltage cables in the street'],
-          answer: 'The low-voltage cables in the street',
-          why: 'A substation has meters everywhere, because a fault there hits a whole town. In the street, measuring was not needed for a long time: the grid had room enough. With heat pumps and solar panels that has changed, and that is where you know least.',
+          q: 'A grid operator wants to see on a screen how busy its grid is right now. In one place there are so few meters that it mostly has to calculate it. Where is that, most likely?',
+          options: ['In the substations, because they are often decades old', 'On the medium-voltage cables, because they lie underground', 'At large companies, because they arrange their own meters', 'On the cables in the street, because for years there was room enough'],
+          answer: 'On the cables in the street, because for years there was room enough',
+          why: 'A substation is watched closely, even an old one, because a fault there hits a whole town. From large companies the grid operator gets readings. In the street, measuring was not needed for a long time. With heat pumps and solar panels that has changed, and that is just where it knows least.',
         },
       ],
       parts: [
@@ -2178,7 +2178,7 @@ export default {
           hint: 'The director looks at what is used today. Which moment does a grid operator have to look at as well?',
           options: ['“In the daytime there is room, but in the evening it is full.”', '“That room is promised to companies that still have to build.”', '“By law a station may be used for 60% at most.”', '“The meters in the station often run a year behind.”'],
           answer: '“That room is promised to companies that still have to build.”',
-          why: 'What is promised cannot be given away a second time. Once all those companies are running, no 40% is left. At the busiest hour it is 60% now, so it is not fuller in the evening. If you look at today’s meter, there seems to be room that is already taken.',
+          why: 'What is promised cannot be given away a second time. Once all those companies are running, that 40% is gone. On the high-voltage grid there must also be a reserve, for when a component fails. The station is not fuller in the evening: 60% is the busiest hour.',
         },
         {
           q: 'When the grid is full, the grid operator asks companies to use less at busy hours. Very large companies always have to take part, even where the grid still has room. From how much contracted power does that apply?',

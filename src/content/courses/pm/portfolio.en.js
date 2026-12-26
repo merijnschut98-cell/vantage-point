@@ -8,11 +8,11 @@ export default {
       title: 'Programme or project',
       pre: [
         {
-          q: 'What turns a set of projects into a programme, rather than just a list of projects?',
-          hint: 'Ask why an organisation would bother to manage them as one.',
-          options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
-          answer: 'Together they deliver an outcome none of them achieves alone',
-          why: 'Such an outcome is for example that 92% of orders arrive on time: that takes a new system and a different way of working. One sponsor or one budget is handy, but they can still be separate projects.',
+          q: 'Four projects are running at a plant. The director wants to steer them as one programme from now on, with a meeting of its own. When is that worth the trouble?',
+          hint: 'Steering together costs a meeting every month. When do you get something back for that?',
+          options: ['If they are paid from the same budget', 'If they have the same sponsor, who approves them', 'If together they achieve what they cannot separately', 'If they are similar and use the same method'],
+          answer: 'If together they achieve what they cannot separately',
+          why: 'Take “92% of orders on time”: that needs a new system and a different way of working. Then someone has to match the projects to each other. If they share a sponsor, a budget or a method, that is handy, but each project can still do its work separately.',
         },
       ],
       parts: [
@@ -841,15 +841,15 @@ export default {
           why: 'A department can have enough people on paper while that one engineer is booked twice. You see that when you look per person. Count the days he really has left, so without holidays and his normal work.',
         },
         {
-          q: 'Which way of solving a resource conflict hides the real cost?',
+          q: 'Two projects need the same expert in the same month, and he has too little time. With which solution does management not see what it really costs?',
           options: ['Showing the owner two options with their consequences', 'Delaying the start of one of the projects', 'Asking the expert to work evenings', 'Hiring a contractor for part of the work'],
           answer: 'Asking the expert to work evenings',
           why: 'On paper the planning is right, so nobody steps in. Meanwhile your best person gets tired, makes mistakes or leaves. Delaying, hiring or showing two options costs something too, but then everyone sees it and someone can decide about it.',
         },
         {
-          q: 'Why run fewer projects in parallel with the same experts?',
-          options: ['The experts spend less travel time between sites', 'Most managers simply prefer a shorter list', 'It mainly saves meetings, and lead times stay the same', 'Less switching and waiting, so each finishes sooner'],
-          answer: 'Less switching and waiting, so each finishes sooner',
+          q: 'The same three experts now work on six projects at once. You propose doing two at a time and starting the rest later. What is the best argument for that?',
+          options: ['The experts spend less travel time between sites', 'Most managers find a short list more pleasant', 'It saves meetings, though the projects take just as long', 'Less switching and waiting, so projects finish sooner'],
+          answer: 'Less switching and waiting, so projects finish sooner',
           why: 'If an expert finishes project A first and then B, A is ready much sooner, and B usually no later. He also has to work out less often where he was. That it saves some meetings is pleasant, but not the main reason.',
         },
       ],
@@ -905,10 +905,10 @@ export default {
       title: 'Cost of delay: what waiting costs',
       pre: [
         {
-          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month and has been waiting a year. What is the cheapest approach?',
-          options: ['B first, because it has been waiting much longer', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
+          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month, but the sponsor has been waiting for it for a year. What is the cheapest approach?',
+          options: ['B first, because the sponsor has waited a year for it', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
           answer: 'A first, because there each month later costs the most',
-          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long something has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
+          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long the sponsor has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
         },
       ],
       parts: [
@@ -1729,10 +1729,10 @@ export default {
           why: 'People who work on the programme often see it too brightly. Someone from outside can say that it is not ready yet, while there is still something to choose. It is not a rating of the programme manager: he would then start hiding problems.',
         },
         {
-          q: 'Why is a programme manager’s own green status not enough assurance?',
-          options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'Programme managers do not know the details well enough to judge the programme', 'The board wants the status in a fixed format from the finance team'],
-          answer: 'Whoever does the work and reports on it has a stake in the outcome',
-          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So also have someone look who has nothing to gain from it. He can simply keep reporting himself.',
+          q: 'A programme manager has reported for three months that everything is green. Still, the board has someone from outside the programme take a look. Why is that wise?',
+          options: ['Whoever judges their own work has a stake in good news', 'A programme manager may not report on status himself', 'Three months of green proves that he is hiding problems', 'Someone from outside knows the content better than he does'],
+          answer: 'Whoever judges their own work has a stake in good news',
+          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So green proves nothing, good or bad. That is why someone with nothing to gain also looks, even if they know the content less well. He can simply keep reporting.',
         },
         {
           q: 'A data-migration test checks 8,000 customer records and 1,100 of them fail. The go-live criterion is at most 3% failing. How many records, at minimum, must be fixed?',
@@ -1795,10 +1795,10 @@ export default {
       title: 'From output to benefit',
       pre: [
         {
-          q: 'When are most project benefits lost?',
-          options: ['During the design, when the scope is adjusted', 'In the year after the project closes', 'During the pilot, when the first setbacks appear', 'When the business case (costs and benefits on paper) is written'],
-          answer: 'In the year after the project closes',
-          why: 'By then the team is gone and nobody looks at the number any more. People slowly go back to what they were used to. So agree before the project closes who keeps an eye on it, and when you measure again.',
+          q: 'A project brings better planning and overtime drops by a fifth. A year after the project closed, overtime is almost as high as it used to be. What is the most likely cause?',
+          options: ['During the design the project’s scope was changed too much', 'Once the team was gone, nobody followed the figure any more', 'The pilot was too small to prove the benefits', 'The gain had been estimated too high on paper beforehand'],
+          answer: 'Once the team was gone, nobody followed the figure any more',
+          why: 'The drop was real, so the design, the trial and the sums were not the problem. But once the team was gone, nobody asked about it any more and people went back to what they were used to. So agree before the project closes who keeps watching, and when you measure again.',
         },
       ],
       parts: [

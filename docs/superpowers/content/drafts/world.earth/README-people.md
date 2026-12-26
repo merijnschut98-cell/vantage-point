@@ -164,3 +164,5 @@ Scratchscript met map en people samen in een verzonnen index: `validateModule` (
 Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord, 11 gaven zich weg, 3 hadden een tweede goed antwoord. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf.
 
 Laatste koude lezing (2026-12-26, lezer die ze niet kende, beide onderwerpen door elkaar): 40 vragen, 39 duidelijk, 1 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord, 2 gaven zich weg. Hersteld: migration r1 (citaat niet te volgen), population r4 en migration r2 (gaven zich weg), migration r3 (316 min 209 is geen 108: het verschil heet nu afgerond), demography r4 (verhouding tegenover totaal) en population c0 (stappen grijpen in elkaar). Tien zinnen in de kaarten herschreven. De eigen herstelde vragen zijn geschud en zonder sleutel herlezen.
+
+Daarna (2026-12-26): "Megastad"/"Megacity" en "Vergrijzing"/"Ageing" staan nu letterlijk in de lestekst van `population` en `ageing`; daarvoor waren die twee termen in beide talen niet aantikbaar.

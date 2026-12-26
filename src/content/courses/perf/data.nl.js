@@ -2535,12 +2535,12 @@ export default {
      "q": "Na een storing wil de directie weten hoe laat klanten weer stroom hadden. De meter in het net zegt 14:10. De werkorder is om 15:05 op “klaar” gezet. Welke tijd geef je door?",
      "options": [
       "15:05, want de werkorder is de officiële administratie",
-      "15:05, want met de laatste tijd zit je aan de veilige kant",
-      "Rond 14:40, want de juiste tijd ligt vast in het midden",
-      "14:10, want de monteur meldde de klus pas daarna af"
+      "15:05, want pas toen was de storing helemaal klaar",
+      "Allebei, met erbij dat de twee systemen elkaar tegenspreken",
+      "14:10, want die tijd is in het net zelf gemeten"
      ],
-     "answer": "14:10, want de monteur meldde de klus pas daarna af",
-     "why": "De monteur ruimde op, reed misschien al weg en vulde toen de werkorder in. Die zegt dus wanneer de klus is afgemeld, niet wanneer het licht aanging. Voor de rekening van de aannemer is de werkorder juist wel de goede bron. Een gemiddelde klopt voor geen van beide."
+     "answer": "14:10, want die tijd is in het net zelf gemeten",
+     "why": "De directie vraagt wanneer klanten weer stroom hadden, en dat zie je in het net. De monteur ruimde daarna misschien nog op en vulde toen pas de werkorder in. Die zegt dus wanneer de klus is afgemeld; voor de rekening van de aannemer is dat juist de goede bron. De systemen spreken elkaar niet tegen: ze meten iets anders."
     },
     {
      "q": "Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?",
@@ -2973,23 +2973,23 @@ export default {
       "Ongeveer 10 dagen, want dat lukt bij de helft van de reparaties"
      ],
      "answer": "Ongeveer 10 of ongeveer 30 dagen; ik zoek uit welke van de twee",
-     "why": "Geen van de acht duurde ongeveer 20 dagen: het gemiddelde valt in het gat tussen twee groepen. Er zijn blijkbaar twee soorten reparaties. Zoek uit bij welke soort die van de klant hoort. Met 10 of met iets meer dan 20 zit je er bij de helft weken naast."
+     "why": "Geen van de acht duurde ongeveer 20 dagen: het gemiddelde valt in het gat tussen twee groepen. Er zijn blijkbaar twee soorten reparaties. Zoek uit bij welke soort die van de klant hoort. Met 10 dagen zit je er bij de helft bijna drie weken naast, en iets meer dan 20 klopt bij niemand."
     },
     {
      "kind": "all",
-     "q": "Van een rij klussen ken je de duur. Je rekent het gemiddelde en de mediaan uit en vergelijkt die twee. Welke uitspraken over die cijfers kloppen? Kies alle juiste antwoorden.",
+     "q": "Je vergelijkt hoelang reparaties duren bij twee ploegen. Ploeg A: gemiddelde 20 dagen, mediaan 13. Ploeg B: gemiddelde en mediaan allebei 20. Wat kun je hieruit halen? Kies alle juiste antwoorden.",
      "options": [
-      "Liggen ze ver uit elkaar, dan zijn er vaak uitschieters",
-      "Zijn ze gelijk, dan liggen de gevallen dicht bij elkaar",
-      "Zijn ze gelijk, dan kunnen er toch twee groepen zijn",
-      "De mediaan is de waarde die het vaakst voorkomt",
-      "De mediaan ligt midden tussen de kortste en de langste"
+      "Bij ploeg A trekken een paar lange reparaties het gemiddelde waarschijnlijk omhoog",
+      "Bij ploeg B duurden de meeste reparaties ongeveer 20 dagen",
+      "Bij ploeg B kunnen er toch twee groepen zijn: korte en lange",
+      "Bij ploeg A komt een reparatie van 13 dagen het vaakst voor",
+      "Bij ploeg B ligt 20 midden tussen de kortste en de langste reparatie"
      ],
      "answers": [
-      "Liggen ze ver uit elkaar, dan zijn er vaak uitschieters",
-      "Zijn ze gelijk, dan kunnen er toch twee groepen zijn"
+      "Bij ploeg A trekken een paar lange reparaties het gemiddelde waarschijnlijk omhoog",
+      "Bij ploeg B kunnen er toch twee groepen zijn: korte en lange"
      ],
-     "why": "Een paar heel lange klussen trekken het gemiddelde omhoog. De mediaan niet: dat is de middelste als je alles op volgorde zet. Zijn ze gelijk, dan weet je nog weinig: vier klussen van 10 dagen en vier van 30 geven voor allebei 20."
+     "why": "De mediaan is de middelste als je alles op volgorde zet. Een paar heel lange klussen trekken het gemiddelde omhoog, maar de mediaan nauwelijks. Zijn ze gelijk, dan weet je nog weinig: vier klussen van 10 dagen en vier van 30 geven voor allebei 20. Kijk dus naar de gevallen zelf."
     },
     {
      "q": "Zes van je zeven offertes waren snel klaar, één duurde heel lang. Je rekent het gemiddelde uit, en de mediaan: de middelste als je ze op volgorde zet. Wat doet die ene lange offerte met die twee?",

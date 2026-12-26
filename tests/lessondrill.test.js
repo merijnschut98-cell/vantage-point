@@ -14,6 +14,8 @@ import en from '../src/content/prompts.en.js';
 import { drillModule, DRILL, DRILL_PART, LESSON_ID } from './fixtures/drill-sample.js';
 
 installFakeDom();
+// Reduced motion: the drill card turns at once (ui/drillround.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 const { renderLesson } = await import('../src/ui/lesson.js');
 const { backToLesson, stayHome, routeLeave, resumeAtBoot, startDrillPart } = await import('../src/ui/drillround.js');
 

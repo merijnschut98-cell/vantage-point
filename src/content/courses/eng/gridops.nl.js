@@ -321,10 +321,10 @@ export default {
       title: 'Netdata en digital twins',
       pre: [
         {
-          q: 'Welk deel van het net van een netbeheerder wordt het minst gemeten?',
-          options: ['De onderstations van hoog- naar middenspanning', 'De MS-kabels (middenspanning) uit het onderstation', 'De aansluitingen van grote bedrijven', 'De laagspanningskabels in de straat'],
-          answer: 'De laagspanningskabels in de straat',
-          why: 'In een onderstation zitten overal meters, want een storing daar raakt een hele stad. In de straat was meten lang niet nodig: het net had ruimte genoeg. Met warmtepompen en zonnepanelen is dat anders, en daar weet je dus het minst.',
+          q: 'Een netbeheerder wil op een scherm zien hoe druk het nu is op zijn net. Op één plek hangen zo weinig meters dat hij het grotendeels moet berekenen. Waar is dat waarschijnlijk?',
+          options: ['In de onderstations, want die zijn vaak tientallen jaren oud', 'Op de middenspanningskabels, want die liggen onder de grond', 'Bij grote bedrijven, want die regelen hun meters zelf', 'Op de kabels in de straat, want daar was lang ruimte genoeg'],
+          answer: 'Op de kabels in de straat, want daar was lang ruimte genoeg',
+          why: 'Een onderstation wordt goed bewaakt, ook als het oud is, want een storing daar raakt een hele stad. Van grote bedrijven krijgt de netbeheerder meetgegevens. In de straat was meten lang niet nodig. Met warmtepompen en zonnepanelen is dat veranderd, en juist daar weet hij dus het minst.',
         },
       ],
       parts: [
@@ -2178,7 +2178,7 @@ export default {
           hint: 'De directeur kijkt naar wat er vandaag wordt gebruikt. Naar welk moment moet een netbeheerder ook kijken?',
           options: ['“Overdag is er ruimte, maar ’s avonds zit het station vol.”', '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”', '“Volgens de wet mag een station voor hooguit 60% vol zitten.”', '“De meters in het station lopen vaak een jaar achter.”'],
           answer: '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”',
-          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is er geen 40% meer over. Op het drukste uur is het nu 60%, dus ’s avonds is het niet voller. Kijk je naar de meter van vandaag, dan lijkt er ruimte die al vergeven is.',
+          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is die 40% op. Op het hoogspanningsnet moet er bovendien reserve zijn, voor als er een onderdeel uitvalt. Het station is ’s avonds niet voller: 60% is het drukste uur.',
         },
         {
           q: 'Bij een vol net vraagt de netbeheerder bedrijven om op drukke uren minder te gebruiken. Heel grote bedrijven moeten daar altijd aan meedoen, ook waar het net nog ruimte heeft. Vanaf hoeveel vermogen in het contract geldt dat?',

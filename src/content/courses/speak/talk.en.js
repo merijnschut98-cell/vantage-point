@@ -605,7 +605,7 @@ export default {
      "why": "His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask."
     },
     {
-     "q": "You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that. What do you say?",
+     "q": "You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that, every Friday. What do you say?",
      "hint": "What do you hear here, apart from a question?",
      "options": [
       "“The planner. He goes through it every Friday.”",
@@ -1123,12 +1123,12 @@ export default {
      "hint": "Do you want a story or an answer?",
      "options": [
       "“What have you put on the truck, Bilal?”",
-      "“How did the loading go today, Bilal?”",
-      "“How do we make sure we forget nothing, Bilal?”",
+      "“How did it go with the chocks today, Bilal?”",
+      "“How do we make sure we don’t forget the chocks, Bilal?”",
       "“Are the chocks on the truck, Bilal?”"
      ],
      "answer": "“Are the chocks on the truck, Bilal?”",
-     "why": "You are checking something and there is a hurry, so a closed question is right. “What have you put on” gets you a list, and you have to hear for yourself whether the chocks are in it. “How do we make sure we forget nothing” is a good question for after it leaves, when there is time."
+     "why": "You are checking something and there is a hurry, so a closed question is right. “What have you put on” gets you a list, and you have to hear for yourself whether the chocks are in it. “How do we make sure we don’t forget them” is a good question for after it leaves, when there is time."
     },
     {
      "q": "You think the foreman gets the job sheet too late. You want to be honest about what you think, and find out how it is. What do you say?",
@@ -2324,7 +2324,7 @@ export default {
      "why": "The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch."
     },
     {
-     "q": "After work Pieter is telling you about the catfish in his aquarium. Your bike is at the repair shop, which closes at five. What do you say?",
+     "q": "After work Pieter is telling you about the catfish in his aquarium. Your bike is at the repair shop, which closes at five. You want to be honest, and warm as well. What do you say?",
      "hint": "Hold each sentence against the two things you know.",
      "options": [
       "“I have to go, I have still got loads to do. See you soon!”",

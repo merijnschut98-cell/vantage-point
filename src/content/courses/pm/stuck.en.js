@@ -132,15 +132,15 @@ export default {
           "why": "Without a goal you do not know which work is needed, and so not how many hours either. If the team gets more time now, it goes to work that may not be needed. Once the goal is clear, some work may drop out."
         },
         {
-          "q": "What is a useful early signal that you yourself are stuck?",
+          "q": "Your project is not getting anywhere and you wonder whether that is down to you. What tells you early that you yourself are stuck?",
           "options": [
-            "You’ve been “about to” do it for two weeks",
-            "Your calendar is full of meetings about the project",
-            "The team asks questions you can’t answer yet",
+            "For two weeks you’ve been “about to” call the sponsor",
+            "You spend whole days in meetings about the project",
+            "The team asks questions you cannot answer yet",
             "A team member disagrees with your approach"
           ],
-          "answer": "You’ve been “about to” do it for two weeks",
-          "why": "If you have been saying for two weeks that you are “about to” do it, something is holding you back: perhaps you dread the talk or don’t know how to start. A full diary or a team member who disagrees is just part of the job."
+          "answer": "For two weeks you’ve been “about to” call the sponsor",
+          "why": "If you keep putting off the same thing, something is holding you back: perhaps you dread the talk or don’t know how to start. See that early, and you can ask for help. Full days, open questions and a team member who sees it differently are part of the job."
         },
         {
           "q": "You ask the team to write the goal in one sentence and everyone writes the same. Then you ask for the next three steps and nobody can name them. What is your diagnosis?",
@@ -405,7 +405,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which sources do you put side by side to understand a stuck project? Tick all that apply.",
+          "q": "A project at a client has been at a standstill for weeks. Everyone has their own story about the cause. Which sources do you put side by side to see what is really going on? Select all that apply.",
           "kind": "all",
           "options": [
             "The action list with what is really done",
@@ -1230,15 +1230,15 @@ export default {
       "title": "Asking for help well",
       "pre": [
         {
-          "q": "When do senior consultants most want a junior to ask for help?",
+          "q": "A junior consultant is stuck on an analysis. His senior is busy, and he does not want to look weak. When would the senior most like him to ask for help?",
           "options": [
-            "Once the project is in serious trouble",
+            "Once the project really gets into trouble",
             "At the monthly review, with the facts in hand",
-            "Early, after trying one or two things",
-            "When you can no longer solve it yourself"
+            "Early, after one or two attempts of his own",
+            "When he is still stuck after a few weeks"
           ],
-          "answer": "Early, after trying one or two things",
-          "why": "In week 2 a question is often answered in ten minutes. If you wait until the project is in trouble, it costs everyone days. Do try it yourself first, because then you know exactly what to ask."
+          "answer": "Early, after one or two attempts of his own",
+          "why": "Early in the project a question is often answered in ten minutes. If you wait until the project is in trouble, it costs everyone days. Do try it yourself first, because then you know exactly what to ask."
         }
       ],
       "parts": [
@@ -1333,15 +1333,15 @@ export default {
       "said": "What you hear in projects: “Why didn’t you come to me two weeks ago? This was a ten-minute question.”",
       "recall": [
         {
-          "q": "Which request to a busy senior is easiest to answer?",
+          "q": "You have been stuck for three days on two figures that do not match. Your manager is very busy. What do you send him, so that he can help quickly?",
           "options": [
-            "A question whether there is ever time to look together",
-            "Context, what you tried, your question, your deadline",
-            "A long e-mail with the whole history of the project",
-            "A request to take the problem over for a while"
+            "The question whether he can look along for half an hour this week",
+            "Four lines: context, what you tried, your question, your deadline",
+            "The two files, asking whether he sees where it goes wrong",
+            "The request to take the whole problem over from you for a while"
           ],
-          "answer": "Context, what you tried, your question, your deadline",
-          "why": "Then the senior has nothing to work out and can see right away whether a short reply is enough."
+          "answer": "Four lines: context, what you tried, your question, your deadline",
+          "why": "Then your manager has nothing to work out and can see right away whether a short reply is enough. If you only send the files, he has to redo your three days. And if you only ask for half an hour, he doesn’t know what it is about or how urgent it is."
         },
         {
           "q": "You need to know how the client’s organisation really decides on budgets. Whom do you ask first?",
@@ -3003,15 +3003,15 @@ export default {
       "title": "What you need from your sponsor",
       "pre": [
         {
-          "q": "According to surveys by the consulting firm Prosci, which sponsor activity contributes most to a change succeeding?",
+          "q": "A plant is going to work in a new way. The director pays for the project and asks how he can help best. What makes the most difference, according to surveys?",
           "options": [
-            "Taking part actively and visibly",
-            "Approving the budget on time",
-            "Choosing the right project manager",
-            "Giving the final presentation in person"
+            "Showing up often and talking about the change",
+            "Approving the budget on time, without fuss",
+            "Picking an experienced project lead who decides himself",
+            "Giving the final presentation to the whole company"
           ],
-          "answer": "Taking part actively and visibly",
-          "why": "In the Prosci reports, active and visible sponsorship usually ranks first."
+          "answer": "Showing up often and talking about the change",
+          "why": "Consulting firm Prosci has asked people in change projects since 1998 what decides success. A sponsor who visibly takes part usually comes first. Staff then see that the boss means it. A budget and a good project lead are needed too, but nobody sees those on the floor."
         }
       ],
       "parts": [
@@ -3383,14 +3383,14 @@ export default {
           "why": "16 − 10 = 6 metres per reel; 6 × 25 = 150 metres a week."
         },
         {
-          "q": "When is a step well chosen to get a stuck team moving again?",
+          "q": "A team has been stuck for two months and no longer believes in the project. Together you choose a first step to get going again. Which step works best?",
           "options": [
-            "Big enough to impress the steering group",
-            "So easy that it certainly cannot fail",
-            "Small, quick, and important to the team",
-            "Chosen by the sponsor, not by the team"
+            "A big step that impresses the steering group",
+            "A very easy step that certainly cannot fail",
+            "A small step, soon done, that the team finds important",
+            "A step that the sponsor would like to see first"
           ],
-          "answer": "Small, quick, and important to the team",
+          "answer": "A small step, soon done, that the team finds important",
           "why": "Then the team notices within a few days that something is getting better, and that makes them want to take the next step. A step that only the sponsor likes doesn’t do that. If it is too easy, nobody feels progress."
         },
         {
@@ -3416,15 +3416,15 @@ export default {
           "why": "Energy comes from noticing the work moves forward. A plan only promises that, while a visible step shows it."
         },
         {
-          "q": "Which pitfall can undo a small win?",
+          "q": "A stuck team has finally simplified one form. You want this win to help the team forward. What had you better not do?",
           "options": [
-            "Making it bigger than it is, so people see through it",
-            "Showing it on the board for the whole team",
-            "Choosing it together with the people who actually do the work",
-            "Celebrating it and then setting the next step"
+            "Tell the steering group that the project is running again",
+            "Show it on the board for the whole team",
+            "Name the people who made the form",
+            "Celebrate it and then set the next step right away"
           ],
-          "answer": "Making it bigger than it is, so people see through it",
-          "why": "An inflated win is found out, and afterwards people believe even a real win less."
+          "answer": "Tell the steering group that the project is running again",
+          "why": "One form does not get the project running, and the team knows that too. An inflated win is found out, and afterwards people believe even a real win less. Just show it, name who did it and choose the next step."
         }
       ],
       "practice": [

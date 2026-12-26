@@ -315,7 +315,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which details are in a parts list on an assembly drawing? Select all that apply.',
+          q: 'A mechanic is going to put a pump together. He only has the assembly drawing with the parts list on it. What can he look up in that list? Select all that apply.',
           kind: 'all',
           options: [
             'The item number',
@@ -527,17 +527,17 @@ export default {
           why: 'The triangle looks like the cross-section of such a weld in a corner. The circle says that the weld runs all the way around the part. The a is the thickness of the weld. A flag matters for planning: you only make that weld on site.',
         },
         {
-          q: 'A weld is shown on a drawing as a slanted arrow attached to a horizontal line. Which statements are right? Select all that apply.',
+          q: 'On a European weld drawing an arrow points to the corner between two plates. The arrow is attached to a horizontal, solid line. On it are a small triangle and “a5”. What do you tell a new welder? Select all that apply.',
           kind: 'all',
           options: [
-            'The size of the weld is on the slanted arrow',
-            'The horizontal line means that you weld on site',
-            'The arrow points to the joint you have to weld',
-            'The arrow is decoration: the symbol marks the joint',
-            'The symbol and the size are at the horizontal line',
+            'The 5 is the length of the weld along the plate, the leg length',
+            'You weld this once the part stands on site',
+            'The weld goes on the side the arrow points to',
+            'The triangle says you first have to grind the edge at an angle',
+            'The weld goes in the corner and is 5 mm thick at its thinnest point',
           ],
-          answers: ['The arrow points to the joint you have to weld', 'The symbol and the size are at the horizontal line'],
-          why: 'The arrow says where, the horizontal line says what. That line is called the reference line: there you read which weld and how big. If you have to weld on site, there is a small flag.',
+          answers: ['The weld goes on the side the arrow points to', 'The weld goes in the corner and is 5 mm thick at its thinnest point'],
+          why: 'The arrow says where, the horizontal line says what. On the solid line means: on the arrow side. The triangle is a fillet weld and “a” is the thickness. For the leg length you write a z: mix those two up and the weld becomes too thin. Welding on site is shown by a small flag.',
         },
       ],
       situation: {
@@ -703,19 +703,19 @@ export default {
       ],
       practice: [
         {
-          q: 'A drawing has been changed. You measure the first product of the new version, to prove that it matches the drawing. Which statements are right? Select all that apply.',
+          q: 'The drawing of a part has changed: one hole is in a different place. You measure the first new product, as proof for the client. How do you go about it? Select all that apply.',
           kind: 'all',
           options: [
-            'You measure one part and that result holds for the whole series',
-            'Each demand gets a number on a copy of the drawing',
-            'You measure the dimensions with a tolerance under 0.1 mm, not the rest',
-            'You only have to measure again what may have changed',
+            'Measure one product and approve the whole batch with it',
+            'Give every requirement a number on a copy of the drawing',
+            'Measure the dimensions with a tolerance under 0.1 mm, not the rest',
+            'Measure again what may differ because of the change',
           ],
           answers: [
-            'Each demand gets a number on a copy of the drawing',
-            'You only have to measure again what may have changed',
+            'Give every requirement a number on a copy of the drawing',
+            'Measure again what may differ because of the change',
           ],
-          why: 'This is called a first article inspection. The numbers show that each demand has been measured. One product says nothing yet about the whole batch, and a wide dimension can be wrong too. What the change cannot have altered was proven before.',
+          why: 'This is called a first article inspection. The numbers show that each requirement has been measured. One product says nothing yet about the whole batch, and a dimension with a wide tolerance can be wrong too. What the change cannot have altered was proven before.',
         },
       ],
       situation: {
@@ -2033,7 +2033,7 @@ export default {
           why: 'The S is for switch and the M for motor. K and Q look alike: both do switching. K does the light work in the control circuit, Q carries the heavy current to the motor. That heavy one is called a contactor.',
         },
         {
-          q: 'A conveyor starts with a start button. After that the motor switch holds itself in, as long as it gets current. The motor is overloaded and the overload protection cuts that current. Which statements are right? Select all that apply.',
+          q: 'After a press on start, the motor switch of a conveyor holds itself in as long as it gets current. The motor is overloaded and a protection cuts that current. What happens now and afterwards? Select all that apply.',
           kind: 'all',
           options: [
             'The belt keeps running until someone presses stop',
