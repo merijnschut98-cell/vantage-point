@@ -121,12 +121,12 @@ export default {
           options: [
             '“No, I said roughly three back then. That is a different thing.”',
             '“I see. I’ll send you the figures for both weeks afterwards.”',
-            '“Right. That was a quiet week then, the month comes to four.”',
+            '“Right, three was a quiet week. The month is four. Now the costs.”',
             '“Right, three was a quiet week. The month is four. Does that help?”',
           ],
           answer: '“Right, three was a quiet week. The month is four. Does that help?”',
-          close: '“Right. That was a quiet week then, the month comes to four.”',
-          why: 'You say where the difference comes from, and hear at once whether she gets it now. Without that question the answer is good too, if you can see her nodding. But now she is frowning, and she may still have doubts while you are already moving on.',
+          close: '“Right, three was a quiet week. The month is four. Now the costs.”',
+          why: 'Both good answers explain the difference. But she is frowning: with “Does that help?” you hear whether her point is settled. If you go straight to the costs, she may still be stuck on those three days and cut in again. Moving on is fine if you can already see her nodding.',
         },
         {
           q: 'You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.',
@@ -545,16 +545,16 @@ export default {
           q: 'Your trial became more expensive, because you had to hire extra trolleys. The finance director asks sharply: “Why did that trial cost more than planned?” What do you say?',
           hint: 'Is what the question assumes true or not?',
           options: [
-            '“More than planned? That depends on what you count.”',
+            '“It cost more, but whether it cost too much, time will tell.”',
             '“True, but the trial will soon pay for itself.”',
-            '“True. I’ll look into it and come back to you next week.”',
+            '“True, and I’m sorry. I’ll do better sums next time.”',
             '“Because we hired extra trolleys. I had not counted those.”',
           ],
           answer: '“Because we hired extra trolleys. I had not counted those.”',
-          why: 'The tone is sharp, but the question is right, and you know the answer. So you just say it. “Will pay for itself” may be true, but the question was why. If you say you’ll look into it while you know, people wonder what you are hiding.',
+          why: 'The tone is sharp, but the question is right and you know the answer. There is nothing to put straight, so you give the reason. After “I’m sorry” or “will pay for itself” the director still doesn’t know why it cost more, and will ask again.',
         },
         {
-          q: 'Your new planning board has been up for a month. The day and evening shifts use it, the night shift doesn’t. The night team lead asks: “That board has flopped already, hasn’t it?” What do you say?',
+          q: 'Your new planning board has been up for a month. The day and evening shifts use it, nights don’t. The night team lead asks: “That board has flopped already, hasn’t it?” You want to be honest and still defend it. What do you say?',
           hint: 'Which part of “flopped” can you confirm?',
           options: [
             '“It hasn’t flopped. Two of the three shifts are using it.”',

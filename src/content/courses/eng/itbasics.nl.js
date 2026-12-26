@@ -1813,12 +1813,12 @@ export default {
           "q": "In het productiesysteem (MES) staat een stilstand van “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had deze verwarring voorkomen?",
           "options": [
             "Een vaste lijst met namen om uit te kiezen",
-            "Een extra kolom met de duur van de stilstand",
-            "Een dagelijkse back-up van de hele database",
-            "Een eigen nummer dat bij één machine hoort"
+            "Een kolom met de starttijd van de stilstand",
+            "Een controle op typefouten in de naam",
+            "Een eigen nummer voor elke machine"
           ],
-          "answer": "Een eigen nummer dat bij één machine hoort",
-          "why": "Uit een vaste lijst kies je nog steeds “Pers 3”, zonder te weten welke. Namen kunnen dubbel voorkomen en ook veranderen. Een uniek nummer per machine, de primaire sleutel, wijst er altijd één aan. De duur en een back-up zeggen niets over welke pers het was."
+          "answer": "Een eigen nummer voor elke machine",
+          "why": "Uit een vaste lijst kies je nog steeds “Pers 3”, zonder te weten welke. Een typefout was het ook niet: beide machines heten echt zo. Een uniek nummer per machine, de primaire sleutel, wijst er altijd één aan, ook als een naam verandert. De starttijd zegt niet in welke hal het was."
         }
       ],
       "parts": [

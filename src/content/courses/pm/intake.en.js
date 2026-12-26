@@ -2873,14 +2873,14 @@ export default {
           why: 'Making extra products also costs extra material. That is why you count what is left, the contribution margin, and not the revenue. That is 3 × €450 = €1,350 a week, and €59,400 over 44 weeks.',
         },
         {
-          q: 'A consultant and two operators work together on a machine for eight weeks. The business case counts the consultant, new tooling and a yearly licence. What has probably been forgotten?',
+          q: 'A consultant spends eight weeks improving a machine, together with two of your operators. The business case has the consultant, new tooling and a yearly licence. Which costs have probably been forgotten?',
           options: [
-            'Costs that come back yearly after the start',
+            'The licence in the years after the project',
             'The tooling that was already in the factory',
-            'The hours of the two operators themselves',
-            'The days on which the consultant works there',
+            'The hours your own people spend on it',
+            'The weeks that the consultant works there',
           ],
-          answer: 'The hours of the two operators themselves',
+          answer: 'The hours your own people spend on it',
           why: 'Hours spent on the project are not spent in production, so they cost money. They are on no bill, and that is why you easily forget them. The licence comes back each year and is already in there. Tooling that was already there costs the project nothing extra.',
         },
         {

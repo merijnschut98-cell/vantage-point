@@ -2937,11 +2937,11 @@ export default {
           why: 'Zeg je nee en stopt deze klant, dan ben je meer dan de helft van je inkomen kwijt. Dat weet je ook als je slecht nieuws moet brengen of een verzoek wilt weigeren. Je advies wordt dan voorzichtiger, terwijl de klant juist een eerlijk oordeel wil kopen.',
         },
         {
-          q: 'Bij schijnzelfstandigheid ben je op papier ondernemer, maar werk je alsof je in dienst bent. Bij welke opdracht is dat risico het grootst?',
+          q: 'Bij schijnzelfstandigheid ben je op papier ondernemer, maar in de praktijk een werknemer. Bij welke opdracht is dat risico het grootst?',
           hint: 'Denk aan wat ondernemen onderscheidt van een baan hebben.',
-          options: ['Twee jaar meedraaien in het team van één klant', 'Twee jaar voor één klant, met een prijs per resultaat', 'Drie klanten tegelijk, met vaste dagen op hun kantoor', 'Een half jaar voor één klant, met je eigen mensen'],
-          answer: 'Twee jaar meedraaien in het team van één klant',
-          why: 'Meedraaien in een team betekent meestal: hun rooster, hun manager, hun manier van werken. Duurt dat lang, dan heb je in feite een baan. Bij een prijs per resultaat of met eigen mensen bepaal je zelf hoe het werk gebeurt. De regels veranderen steeds, dus vraag het na bij een belastingadviseur.',
+          options: ['Een jaar bij één klant, waar de teamleider je taken verdeelt', 'Twee jaar voor één klant, met een prijs per resultaat', 'Drie klanten tegelijk, met vaste dagen op hun kantoor', 'Een jaar op kantoor bij één klant, met je eigen mensen'],
+          answer: 'Een jaar bij één klant, waar de teamleider je taken verdeelt',
+          why: 'Verdeelt een teamleider van de klant jouw taken, dan is hij in feite je baas. Lang voor één klant werken is ook een signaal, maar met een prijs per resultaat of eigen mensen bepaal je zelf hoe het werk gebeurt. De regels veranderen steeds, dus vraag het na bij een belastingadviseur.',
         },
         {
           q: 'David Maister onderscheidt denkwerk (nieuw) en procedurewerk (routine). Steeds meer bureaus bieden dezelfde analyse aan en klanten kennen haar goed. Wat gebeurt er meestal met dat werk en de prijs?',

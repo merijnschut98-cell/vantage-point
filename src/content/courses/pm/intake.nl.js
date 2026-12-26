@@ -2873,14 +2873,14 @@ export default {
           why: 'Extra producten maken kost ook extra materiaal. Daarom reken je met wat er overblijft, de dekkingsbijdrage, en niet met de omzet. Dat is 3 × €450 = €1.350 per week, en over 44 weken €59.400.',
         },
         {
-          q: 'Een consultant en twee operators werken acht weken samen aan een machine. De businesscase telt de consultant, nieuw gereedschap en een licentie per jaar. Wat is er waarschijnlijk vergeten?',
+          q: 'Een consultant verbetert acht weken lang een machine, samen met twee van jullie operators. In de businesscase staan de consultant, nieuw gereedschap en een licentie per jaar. Welke kosten zijn waarschijnlijk vergeten?',
           options: [
-            'Kosten die na de start jaarlijks terugkomen',
+            'De licentie in de jaren na het project',
             'Het gereedschap dat al in de fabriek lag',
-            'De uren van de twee eigen operators',
-            'De dagen waarop de consultant er werkt',
+            'De uren die eigen mensen eraan besteden',
+            'De weken dat de consultant er werkt',
           ],
-          answer: 'De uren van de twee eigen operators',
+          answer: 'De uren die eigen mensen eraan besteden',
           why: 'Uren aan het project draaien ze niet in productie, en die kosten dus geld. Ze staan op geen enkele rekening, en daarom vergeet je ze makkelijk. De licentie komt elk jaar terug en staat er al bij. Gereedschap dat er al lag, kost het project niets extra.',
         },
         {

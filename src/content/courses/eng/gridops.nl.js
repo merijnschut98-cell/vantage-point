@@ -2178,7 +2178,7 @@ export default {
           hint: 'De directeur kijkt naar wat er vandaag wordt gebruikt. Naar welk moment moet een netbeheerder ook kijken?',
           options: ['“Overdag is er ruimte, maar ’s avonds zit het station vol.”', '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”', '“Volgens de wet mag een station voor hooguit 60% vol zitten.”', '“De meters in het station lopen vaak een jaar achter.”'],
           answer: '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”',
-          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is er geen 40% meer over. Op het drukste uur is het nu 60%, dus ’s avonds is het niet voller. Kijk je naar de meter van vandaag, dan lijkt er ruimte die al vergeven is.',
+          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is die 40% op. Op het hoogspanningsnet moet er bovendien reserve zijn, voor als er een onderdeel uitvalt. Het station is ’s avonds niet voller: 60% is het drukste uur.',
         },
         {
           q: 'Bij een vol net vraagt de netbeheerder bedrijven om op drukke uren minder te gebruiken. Heel grote bedrijven moeten daar altijd aan meedoen, ook waar het net nog ruimte heeft. Vanaf hoeveel vermogen in het contract geldt dat?',

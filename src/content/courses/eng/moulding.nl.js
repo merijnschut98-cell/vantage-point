@@ -3461,9 +3461,9 @@ export default {
         },
         {
           q: 'Een klant is eigenaar van een dure matrijs, maar die draait in de fabriek van de spuitgieter. Waarover ontstaat het eerst ruzie als het niet in het contract staat?',
-          options: ['Over wie een kapot deel van de matrijs betaalt', 'Over op welke pers de matrijs het beste draait', 'Over wie de operators van de pers inroostert', 'Over hoeveel persen de fabriek nog erbij koopt'],
+          options: ['Over wie een kapot deel van de matrijs betaalt', 'Over wie het onderhoud van de pers betaalt', 'Over wie de operators van de pers opleidt', 'Over wie de stroom voor het spuitgieten betaalt'],
           answer: 'Over wie een kapot deel van de matrijs betaalt',
-          why: 'De een bezit de matrijs, de ander gebruikt hem elke dag, en hij slijt. Zonder afspraak wijzen ze naar elkaar zodra er iets breekt, en intussen ligt de productie stil. Over persen en operators beslist de spuitgieter zelf: die zijn van hem.',
+          why: 'De een bezit de matrijs, de ander gebruikt hem elke dag, en hij slijt. Zonder afspraak wijzen ze naar elkaar zodra er iets breekt, en intussen ligt de productie stil. De pers, de operators en de stroom horen bij de fabriek van de spuitgieter: daarover is weinig twijfel.',
         },
       ],
       practice: [

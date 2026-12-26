@@ -637,10 +637,10 @@ export default {
       pre: [
         {
           q: 'A block of steel has to be milled, drilled and tapped. A machining centre does that in one go, while the operator does something else. How is that possible?',
-          hint: 'Milling, drilling and tapping each need something else. Who takes care of that when the operator is away?',
-          options: ['One tool can do the milling, drilling and tapping', 'The machine keeps picking up another tool by itself', 'The block moves on to a next machine by itself', 'The table cuts the block, so no tool is needed'],
+          hint: 'Milling, drilling and tapping each need something else.',
+          options: ['One tool can do the milling, drilling and tapping', 'The machine keeps picking up another tool by itself', 'The block moves on to a next machine by itself', 'Three tools are turning in the block at the same time'],
           answer: 'The machine keeps picking up another tool by itself',
-          why: 'Milling, drilling and tapping need different tools. On a plain milling machine the operator changes them. A machining centre has a magazine full of tools and changes them in a few seconds, following the program. The block stays clamped all that time.',
+          why: 'Milling, drilling and tapping need different tools, and these take their turn one after another. On a plain milling machine the operator changes them. A machining centre has a magazine full of tools and changes them itself in a few seconds, following the program. The block stays clamped all that time.',
         },
       ],
       parts: [

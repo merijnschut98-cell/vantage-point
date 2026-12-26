@@ -3460,9 +3460,9 @@ export default {
         },
         {
           q: 'A customer owns an expensive mould, but it runs in the moulder’s factory. What will they argue about first if it is not in the contract?',
-          options: ['About who pays for a broken part of the mould', 'About which press the mould runs best on', 'About who puts the press operators on the rota', 'About how many more presses the factory buys'],
+          options: ['About who pays for a broken part of the mould', 'About who pays for maintaining the press', 'About who trains the operators of the press', 'About who pays for the power the press uses'],
           answer: 'About who pays for a broken part of the mould',
-          why: 'One company owns the mould, the other uses it daily, and it wears out. Without an agreement they point at each other as soon as something breaks, and meanwhile production stands still. Presses and operators are for the moulder to decide: they are his own.',
+          why: 'One company owns the mould, the other uses it daily, and it wears out. Without an agreement they point at each other as soon as something breaks, and meanwhile production stands still. The press, the operators and the power belong to the moulder’s factory: there is little doubt about those.',
         },
       ],
       practice: [

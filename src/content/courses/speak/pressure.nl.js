@@ -1981,12 +1981,12 @@ export default {
      "options": [
       "“Nee hoor, ik zei toen ongeveer drie. Dat is wel iets anders.”",
       "“Snap ik. Na afloop stuur ik je de cijfers van beide weken.”",
-      "“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”",
+      "“Klopt, drie was een rustige week. De maand is vier. Dan nu de kosten.”",
       "“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”"
      ],
      "answer": "“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”",
-     "close": "“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”",
-     "why": "Je zegt waar het verschil vandaan komt, en hoort meteen of ze het nu snapt. Zonder die vraag is het antwoord ook goed, als je haar al ziet knikken. Maar nu fronst ze, en dan twijfelt ze misschien nog terwijl jij al verdergaat."
+     "close": "“Klopt, drie was een rustige week. De maand is vier. Dan nu de kosten.”",
+     "why": "Beide goede antwoorden leggen het verschil uit. Maar ze fronst: met “Helpt dat?” hoor je of haar punt weg is. Ga je meteen naar de kosten, dan zit zij misschien nog bij die drie dagen en onderbreekt ze je weer. Doorgaan is prima als je haar al ziet knikken."
     },
     {
      "q": "Je stelt een tweede controletafel voor de retouren voor. Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” De tafel kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.",
@@ -2488,16 +2488,16 @@ export default {
      "q": "Jullie proef werd duurder, omdat je extra karren moest huren. De financieel directeur vraagt scherp: “Waarom kostte die proef meer dan gepland?” Wat zeg je?",
      "hint": "Is wat de vraag aanneemt waar of niet?",
      "options": [
-      "“Meer dan gepland? Dat hangt af van wat je meerekent.”",
+      "“Duurder was hij wel, maar of hij té duur was, zie je later pas.”",
       "“Dat klopt, maar de proef verdient zich straks snel terug.”",
-      "“Dat klopt. Ik zoek het uit en kom er volgende week op terug.”",
+      "“Dat klopt, en dat spijt me. De volgende keer reken ik beter.”",
       "“Door de huur van extra karren. Die had ik niet meegerekend.”"
      ],
      "answer": "“Door de huur van extra karren. Die had ik niet meegerekend.”",
-     "why": "De toon is scherp, maar de vraag klopt, en je weet het antwoord. Dus zeg je het gewoon. “Verdient zich terug” is misschien waar, maar hij vroeg waaróm. Zeg je dat je het uitzoekt terwijl je het weet, dan vraagt hij zich af wat je verbergt."
+     "why": "De toon is scherp, maar de vraag klopt en je weet het antwoord. Er valt niets recht te zetten, dus geef je de reden. Na “dat spijt me” of “verdient zich terug” weet hij nog steeds niet waaróm het duurder werd, en vraagt hij het nog een keer."
     },
     {
-     "q": "Jullie nieuwe planbord hangt er een maand. De dag- en de avondploeg gebruiken het, de nachtploeg niet. De teamleider van de nacht vraagt: “Dat bord is toch al mislukt?” Wat zeg je?",
+     "q": "Jullie nieuwe planbord hangt er een maand. De dag- en de avondploeg gebruiken het, de nachtploeg niet. De teamleider van de nacht vraagt: “Dat bord is toch al mislukt?” Je wilt eerlijk zijn én het bord verdedigen. Wat zeg je?",
      "hint": "Welk deel van “mislukt” kun je bevestigen?",
      "options": [
       "“Mislukt is het niet. Twee van de drie ploegen gebruiken het.”",

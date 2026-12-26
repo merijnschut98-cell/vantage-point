@@ -1843,9 +1843,9 @@ export default {
         {
           q: 'Today your team lead has to tell management whether your pilot works. Lead time has fallen, but you have only been measuring for four days. What do you say?',
           hint: 'Which parts of what you know are solid, and which are not?',
-          options: ['I think it’s maybe sort of working a bit, but it is early.', 'The pilot works: lead time has already fallen in four days.', 'I won’t know until the pilot is finished, then I’ll report back.', 'Lead time fell; after four days I can’t tell if that holds.'],
+          options: ['Lead time is going the right way, but don’t hold me to it.', 'The pilot works: lead time has already fallen in four days.', 'I won’t know until the pilot is finished, then I’ll report back.', 'Lead time fell; after four days I can’t tell if that holds.'],
           answer: 'Lead time fell; after four days I can’t tell if that holds.',
-          why: 'Your lead hears what is solid and what is still open, and can take that to management. “The pilot works” names a real figure, but turns it into a result too soon. Waiting for the end holds back four days of information that is needed now.',
+          why: 'Your lead hears what is solid, what is open and why. “Don’t hold me to it” shows doubt too, but not about what: that is no use in front of management. “The pilot works” turns four days into a result too soon. And waiting for the end holds back a fall in lead time that is needed today.',
         },
         {
           q: 'You have an idea for your department. You can put it firmly (“We are going to do it this way”) or openly (“What do you think?”). When is there most reason to be firm?',
@@ -2511,11 +2511,11 @@ export default {
           options: [
             '“What do you yourself think of the total at the bottom?”',
             '“Will you go through the total once more before sending?”',
-            '“Go ahead and send it, I’ll call the client about the total.”',
+            '“Let me do the total for you, then it can go out right away.”',
             '“Not yet: the total is wrong. Add up the lines once more.”',
           ],
           answer: '“Not yet: the total is wrong. Add up the lines once more.”',
-          why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks of it, or whether he will go through it again, he has to guess what you already know. Such questions fit when there is time to learn.',
+          why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks, he has to guess what you already know. If you take it over, he won’t know where it went wrong. A question fits when there is time.',
         },
         {
           q: 'In which situation does a question fit best, better than saying straight away what you think?',

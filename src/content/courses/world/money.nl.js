@@ -2357,11 +2357,11 @@ export default {
       said: 'Wat je hoort: “We moeten alles terughalen, dan gebeurt ons zoiets niet meer.”',
       recall: [
         {
-          q: 'Een fabriek heeft nog voor één dag afdichtingen, onderdelen van een paar euro. De volgende lading zou morgen komen, maar het schip uit Azië ligt vast voor een geblokkeerd kanaal. Wat gebeurt er het eerst?',
+          q: 'Je fabriek maakt pompen, elk met een motor van € 900 en een speciale afdichting van € 2. Het schip met de nieuwe lading ligt drie weken vast. Je hebt nog motoren voor zes weken, en afdichtingen voor één. Wat verwacht je?',
           hint: 'Vergelijk de voorraad met de tijd die het onderdeel langer onderweg is.',
-          options: ['De fabriek betaalt meer, want afdichtingen worden overal duurder', 'De lijn valt stil, want zonder afdichting is er niets af te maken', 'De lijn draait door, want de afdichting kan er later in', 'De lijn draait door, want een andere leverancier springt snel bij'],
-          answer: 'De lijn valt stil, want zonder afdichting is er niets af te maken',
-          why: 'Zonder voorraad wacht de hele lijn op het kleinste onderdeel. Een andere leverancier klinkt logisch, maar die moet je eerst vinden en goedkeuren, en dat kost weken. Hogere prijzen komen vaak ook, maar later. Een paar euro extra voorraad had hier veel gescheeld.',
+          options: ['De productie gaat door, maar de pompen worden flink duurder', 'De lijn valt over een week stil, door de afdichtingen', 'De lijn draait zes weken door, want motoren zijn het duurst', 'De lijn draait door, want iets van € 2 koop je zo ergens anders'],
+          answer: 'De lijn valt over een week stil, door de afdichtingen',
+          why: 'Zonder afdichting is geen pomp af, ook al liggen er motoren genoeg. Niet de prijs telt, maar hoelang je voorraad reikt. Een ander bedrijf heeft zo’n speciale afdichting meestal niet klaarliggen, en jij moet hem eerst goedkeuren. Een paar weken extra voorraad van iets van € 2 had hier veel gescheeld.',
         },
         {
           q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',
