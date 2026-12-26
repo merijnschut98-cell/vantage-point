@@ -740,7 +740,7 @@ export default {
           id: 'sea',
           title: 'De zee als buffer',
           teach: [
-            'Water warmt traag op en koelt traag af. De zee roert zijn warmte naar beneden en bewaart er veel meer van dan land.\n\nAan zee zijn de zomers daarom koeler en de winters zachter: een zeeklimaat. Diep in een groot werelddeel is het verschil veel groter: een landklimaat.\n\nNederland zit ongeveer halverwege. Het is hier gemiddeld pas eind juli, begin augustus het warmst, weken na de langste dag.',
+            'Water warmt traag op en koelt traag af. De zee roert zijn warmte naar beneden en bewaart er veel meer van dan land.\n\nAan zee zijn de zomers daarom koeler en de winters zachter: een zeeklimaat. Diep in een groot werelddeel is het verschil veel groter: een landklimaat.\n\nNederland heeft een zeeklimaat, al zitten we volgens het KNMI ongeveer halverwege tussen de twee uitersten. Het is hier gemiddeld pas eind juli, begin augustus het warmst, weken na de langste dag.',
           ],
           why: ['De zee geeft in de winter de warmte terug die ze in de zomer heeft opgenomen.'],
           simpler: [
@@ -1640,7 +1640,7 @@ export default {
     },
     {
       id: 'world.earth.sources',
-      gist: 'Olie en gas komen uit oude zeeresten, metalen uit gesteente, en het meeste eten blijft in het land waar het groeit.',
+      gist: 'Olie komt uit oude zeeresten, metalen uit gesteente, en het meeste eten blijft in het land waar het groeit.',
       title: 'Uit de grond en van het land',
       pre: [
         {
@@ -1657,7 +1657,7 @@ export default {
           id: 'oil',
           title: 'Olie en gas',
           teach: [
-            'Aardolie en aardgas zijn geen resten van dinosauriërs. Ze komen vooral van piepkleine plantjes en diertjes in oude zeeën. Die zakten naar de bodem en raakten bedekt onder modder, zand en later gesteente.\n\nIn miljoenen jaren maakten warmte en druk er olie en gas van. Daarom zoek je ze vooral op plekken waar ooit zee was. Wat je tankt, komt uit een raffinaderij: die fabriek maakt van olie onder meer benzine en diesel.',
+            'Aardolie en aardgas zijn geen resten van dinosauriërs. Ze komen vooral van piepkleine plantjes en diertjes in oude zeeën. Die zakten naar de bodem en raakten bedekt onder modder, zand en later gesteente.\n\nIn miljoenen jaren maakten warmte en druk er olie en gas van. Daarom zoek je ze vooral op plekken waar ooit zee was. Het gas onder Groningen is een uitzondering: dat kwam uit steenkool, dus uit oude moerasbossen. Wat je tankt, komt uit een raffinaderij: die fabriek maakt van olie onder meer benzine en diesel.',
           ],
           why: ['Zonder die dikke laag erboven waren de resten gewoon weggerot en was het nooit warm genoeg geworden.'],
           simpler: ['Denk aan bladeren onder een dikke stapel tegels. Na heel lang drukken is het iets anders geworden. Bij olie duurt dat miljoenen jaren.'],
@@ -1716,7 +1716,7 @@ export default {
           hint: 'Denk aan waar de dikke lagen zand en gesteente het konden afdekken.',
           options: ['Kleine planten en dieren uit de zee', 'Dinosauriërs die op het land rondliepen', 'Oude oerbossen die onder zand verdwenen', 'Gesmolten gesteente diep uit de aarde'],
           answer: 'Kleine planten en dieren uit de zee',
-          why: 'Vooral piepkleine zeebewoners zakten naar de bodem en werden in miljoenen jaren olie en gas. Oude bossen in moerassen werden steenkool, en gesmolten gesteente levert geen olie.',
+          why: 'Vooral piepkleine zeebewoners zakten naar de bodem en werden in miljoenen jaren olie. Oude bossen in moerassen werden steenkool en soms gas, en gesmolten gesteente levert geen olie.',
           lintOk: 'offtopic: bekende misverstanden over de herkomst van olie',
         },
         {
@@ -1981,7 +1981,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: hoeveel leverde het gasveld in Groningen de Nederlandse staat in zestig jaar ongeveer op, als je rekening houdt met inflatie?',
-          hint: 'Denk aan tientallen jaren winning uit een van de grootste velden van Europa.',
+          hint: 'Denk aan tientallen jaren winning uit het grootste gasveld van Europa.',
           options: ['Ongeveer 4 miljard euro', 'Ongeveer 40 miljard euro', 'Ongeveer 360 miljard euro', 'Ongeveer 3600 miljard euro'],
           answer: 'Ongeveer 360 miljard euro',
           why: 'De parlementaire enquêtecommissie noemt in 2023 ruim 363 miljard euro, volgens een berekening van Shell. Shell en ExxonMobil hielden er samen ongeveer 66 miljard winst aan over.',
@@ -2735,9 +2735,9 @@ export default {
         },
         {
           id: 'views',
-          title: 'Twee kanten, even sterk',
+          title: 'Twee kanten, elk op hun sterkst',
           teach: [
-            'Hoeveel migratie is goed voor Nederland? Daarover verschillen mensen. Dit zijn de twee kanten, elk op hun sterkst.\n\nWie minder migratie wil, wijst op het tekort aan woningen, op drukte in scholen en zorg en op de tijd die taal leren en inburgeren kost.\n\nWie ruimte voor migratie wil houden, wijst op het tekort aan personeel, op kennis die bedrijven nodig hebben en op bescherming voor wie vlucht.\n\nVeel mensen herkennen iets in allebei. Wat het zwaarst weegt, is een politieke keuze.',
+            'Hoeveel migratie is goed voor Nederland? Daarover verschillen mensen. Dit zijn de beste argumenten van twee kanten.\n\nWie minder migratie wil, wijst op het tekort aan woningen, op drukte in scholen en zorg en op de tijd die taal leren en inburgeren kost.\n\nWie ruimte voor migratie wil houden, wijst op het tekort aan personeel, op kennis die bedrijven nodig hebben en op bescherming voor wie vlucht.\n\nVeel mensen herkennen iets in allebei. Wat het zwaarst weegt, is een politieke keuze.',
           ],
           why: ['Cijfers laten zien wie komt en gaat. Hoe zwaar wonen, werk of bescherming wegen, staat er niet in.'],
           simpler: ['Een stel praat over een groter huis. De een denkt aan de kosten, de ander aan de ruimte. De cijfers zijn voor allebei gelijk, de keuze is dat niet.'],

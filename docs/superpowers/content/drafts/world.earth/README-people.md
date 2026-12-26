@@ -174,3 +174,7 @@ Daarna (2026-12-26): "Megastad"/"Megacity" en "Vergrijzing"/"Ageing" staan nu le
 - Vertrek na 5 en 13 jaar: https://www.cbs.nl/nl-nl/nieuws/2024/44/meeste-gezinsmigranten-blijven-in-nederland-wonen
 - Bevolking en prognose: CBS StatLine 37296ned, 03759ned en 86491NED (bijgewerkt 2026-12-18); huishoudens 86030NED. 2010 is 16,57 miljoen (niet 16,58).
 - Saldo -20.000 / 68.200 / 150.000 (2050): Staatscommissie Demografische Ontwikkelingen 2050, figuur 3.11, https://www.leiden-delft-erasmus.nl/uploads/default/attachments/rapport-sdo-2050.pdf
+
+## Eindreview, 26 december 2026 (de tekst in `src/` is leidend, dit concept is niet bijgewerkt)
+
+- `migration`, titel "Twee kanten, even sterk" was zelf een oordeel. Nu: "Twee kanten, elk op hun sterkst".

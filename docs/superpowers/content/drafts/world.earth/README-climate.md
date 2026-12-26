@@ -172,3 +172,8 @@ Kladkopie met `map` en `climate` samen als `world.earth` in `index.js`: `validat
 Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 9 gaven zich weg; alle 40 goed beantwoord. Herschreven: 23 vragen (zones 3, greenhouse 4, delta 7, outlook 9), en de uitleg bij p0 van delta. De herstelde vragen zijn geschud en zonder sleutel herlezen door de nakijker zelf; daarna zijn nog zes zinnen aangepast.
 
 Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met grondstoffen): 40 vragen, 39 duidelijk, 1 een tweede keer lezen, 0 vaag; 2 gaven zich weg; alle 40 goed beantwoord. Hersteld: delta c2 (meer rivierwater stond niet in de les en had geen bron, nu wat er met droog veen gebeurt), delta r4 en outlook r4 (gaven zich weg), outlook r0, r2 en c0 en zones r2. Zeven kaartteksten herschreven. De herstelde vragen zijn geschud en zonder sleutel herlezen.
+
+## Eindreview, 26 december 2026 (de tekst in `src/` is leidend, dit concept is niet bijgewerkt)
+
+- `zones`, de zee als buffer: "Nederland zit ongeveer halverwege" klonk alsof Nederland geen zeeklimaat heeft. Het KNMI zegt beide: een zeeklimaat, en ongeveer halverwege tussen het uiterste landklimaat en het uiterste zeeklimaat (KNMI-pagina hierboven, opnieuw geopend 2026-12-26).
+- `delta`, Engels: "move along" is nu "adapt".

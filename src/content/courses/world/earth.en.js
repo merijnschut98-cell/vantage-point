@@ -740,7 +740,7 @@ export default {
           id: 'sea',
           title: 'The sea as a buffer',
           teach: [
-            'Water warms slowly and cools slowly. The sea mixes its heat downwards and stores far more of it than land does.\n\nBy the sea, summers are therefore cooler and winters milder: a maritime climate. Deep inside a large continent the difference is much bigger: a continental climate.\n\nThe Netherlands sits about halfway. On average it is warmest here only in late July or early August, weeks after the longest day.',
+            'Water warms slowly and cools slowly. The sea mixes its heat downwards and stores far more of it than land does.\n\nBy the sea, summers are therefore cooler and winters milder: a maritime climate. Deep inside a large continent the difference is much bigger: a continental climate.\n\nThe Netherlands has a maritime climate, though the weather institute KNMI puts it about halfway between the two extremes. On average it is warmest here only in late July or early August, weeks after the longest day.',
           ],
           why: ['In winter the sea gives back the heat it took up in summer.'],
           simpler: [
@@ -1142,7 +1142,7 @@ export default {
     },
     {
       id: 'world.earth.delta',
-      gist: 'Ice, sea and rivers made the delta, drainage made it sink, and against a higher sea you can protect, move along or do both.',
+      gist: 'Ice, sea and rivers made the delta, drainage made it sink, and against a higher sea you can protect, adapt or do both.',
       title: 'A country on soft ground',
       pre: [
         {
@@ -1210,9 +1210,9 @@ export default {
         },
         {
           id: 'choose',
-          title: 'Protect or move along',
+          title: 'Protect or adapt',
           teach: [
-            'Two directions come up most. Protect: higher dikes, more sand, bigger pumps. Move along: build higher or floating, give water more room, or in time move to higher land.\n\nProtecting spares the cities that are already there but takes ever more space, money and upkeep. Moving along limits the damage if water does come, but asks people and firms to live and work differently. You can also combine them.',
+            'Two directions come up most. Protect: higher dikes, more sand, bigger pumps. Adapt: build higher or floating, give water more room, or in time move to higher land.\n\nProtecting spares the cities that are already there but takes ever more space, money and upkeep. Adapting limits the damage if water does come, but asks people and firms to live and work differently. You can also combine them.',
             'How long will the current approach hold? According to government research (2026), at least up to 3 metres of rise if we keep investing. And in principle up to 5, if the sea does not rise too fast.\n\nFresh water becomes tight sooner. Salt pushes further inland, and river water is used to flush it out. At half a metre, a dry summer takes twice as much of that as now.',
           ],
           why: [
@@ -1632,7 +1632,7 @@ export default {
     },
     {
       id: 'world.earth.sources',
-      gist: 'Oil and gas come from old sea life, metals from rock, and most food stays in the country that grows it.',
+      gist: 'Oil comes from old sea life, metals from rock, and most food stays in the country that grows it.',
       title: 'Out of the ground and off the land',
       pre: [
         {
@@ -1649,7 +1649,7 @@ export default {
           id: 'oil',
           title: 'Oil and gas',
           teach: [
-            'Oil and natural gas are not the remains of dinosaurs. They come mostly from tiny plants and animals in ancient seas. These sank to the bottom and were buried under mud, sand and later rock.\n\nOver millions of years heat and pressure turned them into oil and gas. So you mainly look for them in places that once lay under the sea. What you put in your car comes from a refinery: a plant that turns oil into petrol and diesel, among other things.',
+            'Oil and natural gas are not the remains of dinosaurs. They come mostly from tiny plants and animals in ancient seas. These sank to the bottom and were buried under mud, sand and later rock.\n\nOver millions of years heat and pressure turned them into oil and gas. So you mainly look for them in places that once lay under the sea. Groningen gas is an exception: it came from coal, from old swamp forests. Your fuel comes from a refinery: a plant that turns oil into petrol and diesel.',
           ],
           why: ['Without that thick layer on top the remains would simply have rotted away, and it would never have become warm enough.'],
           simpler: ['Think of leaves under a heavy stack of tiles. After a very long squeeze they are something else. With oil that takes millions of years.'],
@@ -1708,7 +1708,7 @@ export default {
           hint: 'Think about where thick layers of sand and rock could cover it.',
           options: ['Small plants and animals from the sea', 'Dinosaurs that walked around on land', 'Ancient forests that vanished under sand', 'Molten rock from deep in the earth'],
           answer: 'Small plants and animals from the sea',
-          why: 'Mostly tiny sea creatures sank to the bottom and became oil and gas over millions of years. Old swamp forests became coal, and molten rock does not give oil.',
+          why: 'Mostly tiny sea creatures sank to the bottom and became oil over millions of years. Old swamp forests became coal and sometimes gas, and molten rock does not give oil.',
           lintOk: 'offtopic: common myths about where oil comes from',
         },
         {
@@ -1973,7 +1973,7 @@ export default {
       pre: [
         {
           q: 'Take a guess: about how much did the Groningen gas field bring the Dutch state over sixty years, allowing for inflation?',
-          hint: 'Think of decades of production from one of the largest fields in Europe.',
+          hint: 'Think of decades of production from the largest gas field in Europe.',
           options: ['About 4 billion euros', 'About 40 billion euros', 'About 360 billion euros', 'About 3,600 billion euros'],
           answer: 'About 360 billion euros',
           why: 'In 2023 the parliamentary inquiry committee put it at over 363 billion euros, based on a calculation by Shell. Shell and ExxonMobil together made about 66 billion in profit.',
@@ -2727,9 +2727,9 @@ export default {
         },
         {
           id: 'views',
-          title: 'Two sides, equally strong',
+          title: 'Two sides, each at its strongest',
           teach: [
-            'How much migration is good for the Netherlands? People differ on that. These are the two sides, each at its strongest.\n\nThose who want less migration point to the shortage of homes, to pressure on schools and care and to the time it takes to learn the language and settle in.\n\nThose who want to keep room for migration point to the shortage of staff, to knowledge that firms need and to protection for people who flee.\n\nMany people recognise something in both. What weighs most is a political choice.',
+            'How much migration is good for the Netherlands? People differ on that. These are the best arguments of two sides.\n\nThose who want less migration point to the shortage of homes, to pressure on schools and care and to the time it takes to learn the language and settle in.\n\nThose who want to keep room for migration point to the shortage of staff, to knowledge that firms need and to protection for people who flee.\n\nMany people recognise something in both. What weighs most is a political choice.',
           ],
           why: ['Figures show who comes and goes. How heavily housing, work or protection weigh is not in them.'],
           simpler: ['A couple talks about a bigger house. One thinks of the cost, the other of the space. The figures are the same for both, the choice is not.'],

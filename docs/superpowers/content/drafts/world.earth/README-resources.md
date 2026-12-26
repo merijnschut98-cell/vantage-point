@@ -164,3 +164,8 @@ Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met klimaat):
 - Voedselzekerheid, vier kanten (1996): https://www.worldbank.org/en/topic/agriculture/brief/food-security-update/what-is-food-security
 - Grondstoffenvloek, 40/40/20: https://econpapers.repec.org/RePEc:eee:wdevel:v:88:y:2016:i:c:p:134-151
 - Hollandse ziekte: Corden en Neary 1982, https://doi.org/10.2307/2232670
+
+## Eindreview, 26 december 2026 (de tekst in `src/` is leidend, dit concept is niet bijgewerkt)
+
+- `sources`: olie komt uit zeeresten, maar het gas onder Groningen kwam uit steenkool, dus uit moerasbossen. Bronnen, geopend 2026-12-26: https://nl.wikipedia.org/wiki/Aardgasveld_van_Slochteren en https://scientias.nl/komt-gas-groningen-eigenlijk-vandaan/. De uitzondering staat nu in het deel over olie en gas; de kernzin gaat alleen nog over olie.
+- `scarcity` p0, hint: "het grootste gasveld van Europa", gelijk aan de les (CBS).
