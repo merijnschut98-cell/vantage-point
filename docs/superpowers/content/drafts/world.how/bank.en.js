@@ -10,7 +10,7 @@ export default {
       q: 'At a campfire your friend’s sleeve catches fire. The fire is out, but a piece of fabric has melted into his skin. You are about to cool his arm. What do you do with that piece?',
       options: ['Pull it off gently, so the water gets to it', 'Leave it and cut away the loose fabric around it', 'Leave it, with the rest of the sleeve over it', 'Soak it in ointment until it comes off by itself'],
       answer: 'Leave it and cut away the loose fabric around it',
-      why: 'If you pull, skin comes with it. The loose fabric around it gets in the way of cooling, so that does come off. Put nothing on the wound. Cool for 10 to 20 minutes and then call the GP, or 112 if the burn is very large.',
+      why: 'If you pull, skin comes with it. The loose fabric around it gets in the way of cooling, so that does come off. Put nothing on the wound. Cool for 10 to 20 minutes and call the GP. If the burn is very large, call 112 at once, also while cooling.',
     },
     {
       id: 'b2',
@@ -41,7 +41,7 @@ export default {
       source: { lesson: 'world.how.convert', quote: 'A kilowatt (kW) is a rate: how fast a device uses or delivers energy' },
       kind: 'mc',
       q: 'Two electric boilers each heat the same tank of water to the same temperature. One is 4 kW, the other 6 kW. Which one uses the most electricity?',
-      options: ['The 6 kW, because it uses more per second', 'About the same, the 6 kW is done sooner', 'The 4 kW, because it is on for longest', 'The 6 kW, roughly half as much again'],
+      options: ['The 6 kW, because it uses more per second', 'About the same, the 6 kW is done sooner', 'The 4 kW, because it uses electricity for longer', 'The 6 kW, roughly half as much again'],
       answer: 'About the same, the 6 kW is done sooner',
       why: 'The 6 kW uses more per second, but is also done sooner. That cancels out: heating the same water just as hot takes about the same number of kWh. So kW says how fast it goes, not how much you use in total.',
     },
@@ -52,8 +52,8 @@ export default {
       source: { lesson: 'world.how.convert', quote: 'Put conversions in a row and you lose again at every step' },
       kind: 'mc',
       q: 'You want to use daytime solar power in the evening. You can store it in a battery. Or you make hydrogen with it and turn that back into electricity in the evening. Why do you keep less with hydrogen?',
-      options: ['Hydrogen is so light that little energy fits in', 'A tank of hydrogen is half empty within a day', 'A battery tops itself up a little while waiting', 'At both steps a good share is lost as heat'],
-      answer: 'At both steps a good share is lost as heat',
+      options: ['Hydrogen is so light that little energy fits in', 'A tank of hydrogen is half empty within a day', 'A battery tops itself up a little while waiting', 'At both steps a lot of energy turns into heat'],
+      answer: 'At both steps a lot of energy turns into heat',
       why: 'From electricity to hydrogen you lose about a quarter, and on the way back another 40 percent or so. That leaves less than half. Hydrogen actually keeps well for a long time, and per kilo it holds a lot of energy.',
     },
     {

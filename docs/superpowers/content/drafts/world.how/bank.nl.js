@@ -10,7 +10,7 @@ export default {
       q: 'Bij een kampvuur vat de mouw van je vriend vlam. Het vuur is uit, maar een stuk stof is in zijn huid gesmolten. Jullie gaan zijn arm koelen. Wat doe je met dat stuk stof?',
       options: ['Voorzichtig lostrekken, dan komt het water erbij', 'Laten zitten en de losse stof eromheen wegknippen', 'Laten zitten, met de rest van de mouw eroverheen', 'Inweken met zalf tot de stof loslaat'],
       answer: 'Laten zitten en de losse stof eromheen wegknippen',
-      why: 'Trek je eraan, dan gaat er huid mee. De losse stof eromheen zit het koelen in de weg, dus die gaat wel weg. Smeer niets op de wond. Koel 10 tot 20 minuten en bel daarna de huisarts, of 112 als de wond heel groot is.',
+      why: 'Trek je eraan, dan gaat er huid mee. De losse stof eromheen zit het koelen in de weg, dus die gaat wel weg. Smeer niets op de wond. Koel 10 tot 20 minuten en bel de huisarts. Is de wond heel groot, bel dan meteen 112, ook tijdens het koelen.',
     },
     {
       id: 'b2',
@@ -41,7 +41,7 @@ export default {
       source: { lesson: 'world.how.convert', quote: 'Een kilowatt (kW) is een tempo: hoe snel een apparaat energie gebruikt of levert' },
       kind: 'mc',
       q: 'Twee elektrische boilers warmen elk eenzelfde vat water op, tot dezelfde temperatuur. De ene is 4 kW, de andere 6 kW. Welke gebruikt de meeste stroom?',
-      options: ['De 6 kW, want die gebruikt meer per seconde', 'Ongeveer evenveel, de 6 kW is eerder klaar', 'De 4 kW, want die staat het langste aan', 'De 6 kW, ongeveer anderhalf keer zoveel'],
+      options: ['De 6 kW, want die gebruikt meer per seconde', 'Ongeveer evenveel, de 6 kW is eerder klaar', 'De 4 kW, want die gebruikt langer stroom', 'De 6 kW, ongeveer anderhalf keer zoveel'],
       answer: 'Ongeveer evenveel, de 6 kW is eerder klaar',
       why: 'De 6 kW gebruikt per seconde meer, maar is ook eerder klaar. Dat heft elkaar op: hetzelfde water even warm maken kost ongeveer evenveel kWh. kW zegt dus hoe snel het gaat, niet hoeveel je in totaal gebruikt.',
     },
