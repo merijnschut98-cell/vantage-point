@@ -20,3 +20,8 @@
 18. Replace "what is the most complete advice" (the longest option wins) by "what convinces him", "what must they compare" or "which one question do you ask", with options you could say aloud and of equal length.
 19. A real study with its margin, also when it proves nothing, teaches more than an invented one. Open with "Stel:" when a headline or figure is made up.
 20. In a claim about medicines check the folk rule too ("always finish the course, or resistance grows"): the source may say something else.
+21. Two people disagree with your best answer? Then the scene lacks a fact that decides it (money comes later, no orders yet, nothing agreed). Add the fact, or take another case.
+22. Ask what someone does or says now ("he gets a fright and asks you what to do"), not "what is going on?": a label as the answer teaches little.
+23. A share or percentage question: let two correct figures differ and ask how that can be. Repeating what the headline left out gives the answer away.
+24. A rule that is under debate gets "stand" with the day, and a search for the last month: a rule can be in force, moved to another list and be challenged by a new law at once. Bills go to "Wereld nu", not into a lasting lesson.
+25. A site that refuses a page often has the same report in its own PDF store; look there before you quote second hand.
