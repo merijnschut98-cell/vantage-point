@@ -1566,7 +1566,7 @@ export default {
           q: 'For a transformer you have the oil tests and its age. From those you estimated the chance that it fails next year. Now you want to know the risk, to decide whether it goes first. What do you still find out?',
           hint: 'Risk has two parts. About which part do oil and age say nothing?',
           options: [
-            'How fast the oil got worse since the previous test',
+            'How fast the oil got worse since the previous oil test',
             'How often transformers of this type fail',
             'How many customers lose power when it fails',
             'How old the other transformers in the grid are',
@@ -2405,7 +2405,7 @@ export default {
             'Stop the work orders without a known goal, and see what goes wrong',
             'Check per kind of work whether it has a goal, and if not, drop it',
             'Introduce a procedure in which new work orders get a goal',
-            'Take a larger sample, so that the share is certain to be right',
+            'Sample more work orders, so that the share is certain to be right',
           ],
           answer: 'Check per kind of work whether it has a goal, and if not, drop it',
           why: 'Some of the work is needed, and some costs hours for nothing. You see that difference when you look per kind. Stopping at once is dangerous: such an order may be testing a safety device. A procedure for new orders is useful, but leaves the old work as it is.',

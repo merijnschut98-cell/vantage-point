@@ -1679,7 +1679,7 @@ export default {
           options: [
             "That is right: a stable process also drifts about that much",
             "That is an assumption: this process probably drifts less",
-            "That is an assumption: this process probably drifts more",
+            "That is too little: a control chart shows more drift than that",
             "That is wrong: a stable process does not drift",
           ],
           answer: "That is an assumption: this process probably drifts less",

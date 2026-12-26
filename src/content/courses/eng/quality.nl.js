@@ -1674,11 +1674,11 @@ export default {
           options: [
             "Dat klopt: ook een stabiel proces verloopt ongeveer zoveel",
             "Dat is een aanname: dit proces verloopt waarschijnlijk minder",
-            "Dat is een aanname: dit proces verloopt waarschijnlijk meer",
+            "Dat is te weinig: met een regelkaart zie je juist meer verloop",
             "Dat klopt niet: een stabiel proces verloopt niet",
           ],
           answer: "Dat is een aanname: dit proces verloopt waarschijnlijk minder",
-          why: "De 1,5 is een ervaringsgetal van Motorola, geen natuurwet. Een proces dat goed wordt bewaakt, verloopt mogelijk veel minder, en een proces dat niemand in de gaten houdt juist meer. Helemaal geen verloop is ook niet zeker. Kijk daarom liever naar wat je over langere tijd meet.",
+          why: "De 1,5 is een ervaringsgetal van Motorola, geen natuurwet. Een proces dat goed wordt bewaakt, verloopt mogelijk veel minder, en een proces dat niemand in de gaten houdt juist meer. Geen enkel verloop is ook niet zeker. Kijk daarom liever naar wat je over langere tijd meet.",
         },
         {
           q: "Drie montagestappen voor een pomp halen elk 90% in één keer goed. Herstelde pompen tellen bij de eindkeuring als goed, en die meldt 99% goed. Wat klopt? Kies alle juiste antwoorden.",

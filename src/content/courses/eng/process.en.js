@@ -2971,12 +2971,12 @@ export default {
         {
           q: 'The reactors were the bottleneck of a plant and have been made faster. Measurements confirm that they are 25 percent faster. Yet the plant makes only 5 percent more, while everything can be sold. What do you find out first?',
           options: [
-            'Which step or utility now sets the pace',
+            'Which step or utility now sets the pace of the plant',
             'Whether the reactors can work with a larger batch',
-            'Whether planning has released enough orders',
+            'Whether planning gives the plant enough orders',
             'How far the plant still is below its design capacity',
           ],
-          answer: 'Which step or utility now sets the pace',
+          answer: 'Which step or utility now sets the pace of the plant',
           why: 'If you remove one brake, the next one sets the pace: another step, or the cooling for example. Apparently that limit was only just higher. A larger batch fits if the reactors are still the bottleneck. Design capacity is what the plant was built for, and does not say what is holding it back now.',
         },
         {

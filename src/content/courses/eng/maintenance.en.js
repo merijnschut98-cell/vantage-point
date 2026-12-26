@@ -566,7 +566,7 @@ export default {
           options: [
             'Tracking the failures on those machines for a few months',
             'Having the tasks done half as often for the time being',
-            'Asking the machine builder to approve the removal after all',
+            'Asking the machine builder to approve the removal afterwards',
             'Moving the tasks into the round of the operators',
           ],
           answer: 'Tracking the failures on those machines for a few months',

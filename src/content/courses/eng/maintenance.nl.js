@@ -1152,7 +1152,7 @@ export default {
         },
         {
           q: 'TPM, een aanpak voor beter machineonderhoud, kende eerst zes verliezen, allemaal van machines. Later werden het er zestien, omdat een fabriek op meer plekken verliest. Welk verlies stond nog niet op de korte lijst?',
-          options: ['Een lijn die na het omstellen eerst langzaam draait', 'Operators die een uur per dienst zoeken en wachten', 'Een machine die telkens een halve minuut stilvalt', 'Een oven die bij het opstarten afgekeurde stukken maakt'],
+          options: ['Een lijn die na het omstellen eerst langzaam draait', 'Operators die een uur per dienst zoeken en wachten', 'Een machine die telkens een halve minuut stilvalt', 'Een machine die bij het opstarten afgekeurde stukken maakt'],
           answer: 'Operators die een uur per dienst zoeken en wachten',
           why: 'De eerste zes gaan over tijd en stuks die een machine verliest: storingen, omstellen, korte stops, te langzaam draaien en afkeur. Bij zoeken en wachten gaan mensuren verloren, ook als alle machines draaien. De lange lijst telt ook middelen zoals energie, materiaal en gereedschap mee.',
         },

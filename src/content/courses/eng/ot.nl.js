@@ -753,7 +753,7 @@ export default {
             "Kleppen en motoren aansturen als de cloud traag is",
             "Resultaten van de fabriek vergelijken met andere vestigingen",
             "Orders en tellingen vasthouden als internet wegvalt",
-            "Metingen jarenlang bewaren voor latere analyses"
+            "Metingen van de machines jarenlang bewaren voor analyses"
           ],
           "answer": "Orders en tellingen vasthouden als internet wegvalt",
           "why": "Valt internet weg, dan moet de lijn nog weten welke order ze maakt. Die staat op deze computer, de edge-laag, en de tellingen wachten er tot de cloud terug is. Kleppen en motoren blijven bij de PLC. Vergelijken en jarenlang bewaren kan juist goed in de cloud."
@@ -2448,7 +2448,7 @@ export default {
             "Dat kan, want er gaan geen bewaarde gegevens verloren",
             "Dat kan niet, want als hij uitvalt raakt dat alle acht",
             "Dat kan niet, want dan is de historie van de fabriek weg",
-            "Dat kan, want de machines draaien door op hun besturing"
+            "Dat kan, want de fabriek draait door op haar besturingen"
           ],
           "answer": "Dat kan niet, want als hij uitvalt raakt dat alle acht",
           "why": "De machines draaien misschien door, maar acht systemen zien dan niets meer. En wie er inbreekt, bereikt ze ook alle acht. Daarom krijgt een broker een reserve en strenge toegangsregels. De historie staat in een ander systeem, de historian, en is dus geen argument voor of tegen."
@@ -2483,7 +2483,7 @@ export default {
           "options": [
             "Een archief dat ook de oude gegevens bewaart",
             "Afspraken over namen, eenheden en wie wat stuurt",
-            "Een snellere server die meer berichten aankan",
+            "Een snellere server die meer gegevens aankan",
             "Een dashboard dat de waarden overzichtelijk toont"
           ],
           "answer": "Afspraken over namen, eenheden en wie wat stuurt",

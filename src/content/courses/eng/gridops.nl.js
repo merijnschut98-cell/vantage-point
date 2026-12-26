@@ -1201,7 +1201,7 @@ export default {
         },
         {
           q: 'Een regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn. Zo ziet ze hoeveel tijd er opgaat aan rijden, wachten en zoeken. De monteurs vrezen dat ze worden gecontroleerd. Hoe pak je het aan?',
-          options: ['Per monteur, zodat je ieder gericht kunt helpen', 'Onaangekondigd, zodat je een gewone dag ziet', 'Met de ploeg en zonder namen, gericht op obstakels', 'Eerst bij de traagste ploeg, met de meeste winst'],
+          options: ['Per monteur, zodat je ieder gericht kunt helpen', 'Onaangekondigd, zodat de monteurs gewoon doen', 'Met de ploeg en zonder namen, gericht op obstakels', 'Eerst bij de traagste ploeg, met de meeste winst'],
           answer: 'Met de ploeg en zonder namen, gericht op obstakels',
           why: 'Je wilt weten waar het werk op vastloopt, niet wie het langzaamst is. Meet je per persoon of stiekem, dan bevestig je hun vrees, gaan ze zich anders gedragen en klopt je meting niet. Beginnen bij de traagste ploeg voelt als straf. Los met het eerste resultaat iets op wat hen ergert.',
         },

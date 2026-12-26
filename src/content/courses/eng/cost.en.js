@@ -807,7 +807,7 @@ export default {
           q: "A supplier makes a mould for your part. It wants to spread the cost over the part price. In two years you may want to move to another supplier. Why do you ask for the mould as a separate line in the quote?",
           options: [
             "Then it is settled what the mould costs and who owns it",
-            "Then you pay for the mould once the parts are good",
+            "Then you pay for the mould once the part is good",
             "Then the part price stays the same if you buy fewer",
             "Then the supplier pays for the upkeep of the mould",
           ],
@@ -1740,12 +1740,12 @@ export default {
           q: "A customer buys a good product, but in small batches and with many rush orders. After all that extra work you hardly earn anything on him. He has never heard what his way of ordering costs. What is the best first step?",
           options: [
             "Agreeing on larger batches or a rush surcharge",
-            "Not renewing the contract at the end of its term",
+            "Not renewing the customer's contract when it ends",
             "Raising his prices by a fixed percentage",
             "Appointing a fixed employee for his rush orders",
           ],
           answer: "Agreeing on larger batches or a rush surcharge",
-          close: "Not renewing the contract at the end of its term",
+          close: "Not renewing the customer's contract when it ends",
           why: "The extra work comes from the small batches and the rush, so that is what you talk about. He knows nothing yet, so he may adapt right away. Not renewing fits if he does not want to change anything and you lose money on him. A general price rise also hits what goes well.",
         },
         {
@@ -2695,7 +2695,7 @@ export default {
             "“Is there a machine that is a bit cheaper still?”",
             "“Can the required return be lowered for this plan?”",
             "“Does it still pay if the saving falls short again?”",
-            "“Which supplier has the best references?”",
+            "“Which supplier has the best machine?”",
           ],
           answer: "“Does it still pay if the saving falls short again?”",
           why: "Management knows your earlier plans, so it doubts the saving. Show from which saving the plan just breaks even, work out a bad scenario and mention the earlier results yourself. Questions about price and supplier will come too, but they do not touch the biggest risk here.",
@@ -3542,8 +3542,8 @@ export default {
           options: [
             "Count it once, because the plant saves it once",
             "Count it twice, because both projects worked on it",
-            "Leave it out, because nobody knows which project did it",
-            "Count it once, and take project B off the list further",
+            "Leave it out, because it is unclear who achieved it",
+            "Count it once, and drop the rest of project B",
           ],
           answer: "Count it once, because the plant saves it once",
           why: "The wage bill drops by €15,000, not €30,000. That both projects worked on it does not make the amount larger. The rest of project B is real and stays. Who gets the saving to their name is for the projects to agree; for the total it makes no difference.",

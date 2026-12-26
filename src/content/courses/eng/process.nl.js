@@ -2974,12 +2974,12 @@ export default {
         {
           q: 'De reactoren waren de bottleneck van een fabriek en zijn sneller gemaakt. Metingen bevestigen dat ze 25 procent sneller zijn. Toch maakt de fabriek maar 5 procent meer, terwijl alles te verkopen is. Wat zoek je het eerst uit?',
           options: [
-            'Welke stap of voorziening nu het tempo bepaalt',
+            'Welke stap of voorziening nu het tempo van de fabriek bepaalt',
             'Of de reactoren met een grotere batch kunnen werken',
-            'Of de planning wel genoeg orders heeft vrijgegeven',
+            'Of de planning de fabriek wel genoeg orders geeft',
             'Hoe ver de fabriek nog onder haar ontwerpcapaciteit zit',
           ],
-          answer: 'Welke stap of voorziening nu het tempo bepaalt',
+          answer: 'Welke stap of voorziening nu het tempo van de fabriek bepaalt',
           why: 'Haal je één rem weg, dan bepaalt de volgende het tempo: een andere stap, of bijvoorbeeld de koeling. Die grens lag blijkbaar maar net hoger. Een grotere batch past als de reactoren nog steeds de bottleneck zijn. Ontwerpcapaciteit is waarvoor de fabriek gebouwd is, en zegt niet wat haar nu tegenhoudt.',
         },
         {

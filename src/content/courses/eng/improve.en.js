@@ -710,7 +710,7 @@ export default {
           q: "On machine 4 the cause of a defect has been removed: a wrongly set sensor. That has been proven. Machines 5 and 6 are of the same type, but make other parts. What do you do there?",
           hint: 'Machines 5 and 6 resemble machine 4, but are not the same. What do you not know yet about those two?',
           options: [
-            "Put the new setting on 5 and 6 as well",
+            "Set the sensor of 5 and 6 the same as on 4",
             "Make the inspection of parts from 5 and 6 stricter",
             "Check the sensor of 5 and 6, and adjust it if needed",
             "Start a new investigation into causes on 5 and 6",

@@ -710,10 +710,10 @@ export default {
           q: "Op machine 4 is de oorzaak van een defect weggehaald: een verkeerd afgestelde sensor. Dat is bewezen. Machine 5 en 6 zijn van hetzelfde type, maar maken andere delen. Wat doe je daar?",
           hint: 'Machine 5 en 6 lijken op machine 4, maar zijn niet dezelfde. Wat weet je nog niet over die twee?',
           options: [
-            "De nieuwe afstelling ook op 5 en 6 zetten",
+            "De sensor van 5 en 6 net zo afstellen als op 4",
             "De controle op delen van 5 en 6 strenger maken",
             "De sensor van 5 en 6 nakijken, en zo nodig bijstellen",
-            "Een nieuw onderzoek naar oorzaken op 5 en 6 beginnen",
+            "Een nieuw onderzoek naar de oorzaak op 5 en 6 beginnen",
           ],
           answer: "De sensor van 5 en 6 nakijken, en zo nodig bijstellen",
           why: "Hetzelfde type heeft vaak dezelfde zwakke plek, dus je begint niet bij nul. Maar 5 en 6 maken andere delen, en daar kan een andere afstelling juist goed zijn. Maakten ze precies hetzelfde als machine 4, dan lag overnemen meer voor de hand. Een strengere controle vangt het defect pas als het er al is.",

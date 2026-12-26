@@ -2077,7 +2077,7 @@ export default {
             '“No, after three years the sensor is worn out.”',
             '“No, then the level has been set wrongly.”',
             '“You cannot know: a stuck valve does not show now.”',
-            '“You will know once it has to step in for real.”',
+            '“You will know once the valve has to close for real.”',
           ],
           answer: '“You cannot know: a stuck valve does not show now.”',
           why: 'A safeguard waits in silence. If the valve is stuck or the sensor is dead, nobody notices until the tank overflows. So waiting for a real case is dangerous. A periodic proof test shows whether everything works. Whether something is broken now, you do not know without a test.',
@@ -2964,12 +2964,12 @@ export default {
         {
           q: 'A milk powder plant sells everything it makes. Dozens of automatic controllers work badly, and you have time for one. The dryer is the slowest machine in the plant. Which controller do you tackle first?',
           options: [
-            'The one for the moisture in the powder from the dryer',
-            'The one for the tank that gives the most messages',
-            'The one for the pump that has been in manual for a year',
-            'The one for the oven that can be tuned in an hour',
+            'The controller of the moisture in the powder from the dryer',
+            'The controller of the tank that gives the most messages',
+            'The controller of the pump that has been in manual for a year',
+            'The controller of the oven that can be tuned in an hour',
           ],
-          answer: 'The one for the moisture in the powder from the dryer',
+          answer: 'The controller of the moisture in the powder from the dryer',
           why: 'The dryer decides how much the plant makes, and the moisture decides whether the powder is good. Slightly steadier control brings in money there every day. A controller in manual or with many messages stands out more and gets its turn too, but that says nothing about what it brings.',
         },
         {

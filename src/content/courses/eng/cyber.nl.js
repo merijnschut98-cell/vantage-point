@@ -681,7 +681,7 @@ export default {
         {
           "q": "Een procesengineer leest zijn mail en beheert servers met hetzelfde persoonlijke account. Het wachtwoord is lang en niemand anders kent het. Je geeft hem een tweede account, voor het beheer. Wat wint de fabriek daar vooral mee?",
           "options": [
-            "Er komen minder valse mails in zijn mailbox terecht",
+            "Er komen minder valse mails bij de procesengineer binnen",
             "Zijn wachtwoord is voor een aanvaller lastiger te raden",
             "Je ziet beter dat híj iets aan een server heeft gewijzigd",
             "Een klik op een valse mail geeft geen beheerrechten meer"

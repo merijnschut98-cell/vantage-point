@@ -1570,7 +1570,7 @@ export default {
         {
           q: 'Van een transformator heb je de olietests en de leeftijd. Daaruit heb je de kans geschat dat hij volgend jaar uitvalt. Nu wil je het risico weten, om te bepalen of hij voorgaat. Wat zoek je nog uit?',
           hint: 'Risico bestaat uit twee delen. Over welk deel zeggen olie en leeftijd niets?',
-          options: ['Hoe snel de olie slechter werd sinds de vorige test', 'Hoe vaak transformatoren van dit type uitvallen', 'Hoeveel klanten zonder stroom komen als hij uitvalt', 'Hoe oud de andere transformatoren in het net zijn'],
+          options: ['Hoe snel de olie slechter werd sinds de vorige olietest', 'Hoe vaak transformatoren van dit type uitvallen', 'Hoeveel klanten zonder stroom komen als hij uitvalt', 'Hoe oud de andere transformatoren in het net zijn'],
           answer: 'Hoeveel klanten zonder stroom komen als hij uitvalt',
           why: 'Risico is kans maal gevolg, en de kans heb je al. Het gevolg ontbreekt: hoeveel klanten eraan hangen, hoelang, en of een andere het kan overnemen. De trend in de olie en de storingen van dit type maken alleen je schatting van de kans beter. Dat is nuttig als je aan die kans twijfelt.',
         },
@@ -2414,7 +2414,7 @@ export default {
             'De werkorders zonder bekend doel stoppen, en zien wat er misgaat',
             'Per soort werk nagaan of er een doel bij hoort, en anders schrappen',
             'Een procedure invoeren waarin nieuwe werkorders een doel krijgen',
-            'Een grotere steekproef nemen, zodat het aandeel zeker klopt',
+            'Meer werkorders nakijken, zodat het aandeel zeker klopt',
           ],
           answer: 'Per soort werk nagaan of er een doel bij hoort, en anders schrappen',
           why: 'Er zit werk tussen dat nodig is, en werk dat uren kost voor niets. Dat verschil zie je pas als je per soort kijkt. Meteen stoppen is gevaarlijk: misschien test zo’n order een beveiliging. Een procedure voor nieuwe orders is zinvol, maar laat het oude werk liggen.',

@@ -596,7 +596,7 @@ export default {
         },
         {
           q: 'The grid has room, but a grid operator\'s crews have too many jobs. It wants to do jobs in the same street together, even if one customer applied later than another. What must it stick to in that choice?',
-          options: ['The national priority: a hospital goes before a shop', 'Equal treatment: the same rule applies to all customers', 'The order of arrival: who applied first is helped first', 'The size: the connection with the most power goes first'],
+          options: ['The national priority: jobs at a hospital go before a shop', 'Equal treatment: the same rule applies to all customers', 'The order of arrival: who applied first is helped first', 'The size: the connection with the most power goes first'],
           answer: 'Equal treatment: the same rule applies to all customers',
           why: 'The national priority rules are for when the grid itself is full, and here it has room. If the crews are the bottleneck, it may combine jobs per street, as long as it applies that rule to everybody. Favouring one customer because he calls a lot or is large is not allowed.',
         },
@@ -1201,7 +1201,7 @@ export default {
         },
         {
           q: 'A region wants to note at random moments what technicians are doing. That shows how much time goes into driving, waiting and searching. The technicians fear that they are being checked on. How do you go about it?',
-          options: ['Per technician, so that you can give personal help', 'Unannounced, so that you see an ordinary day', 'With the crew and without names, looking at obstacles', 'First with the slowest crew, with the most to gain'],
+          options: ['Per technician, so that you can give personal help', 'Unannounced, so that the technicians act as usual', 'With the crew and without names, looking at obstacles', 'First with the slowest crew, with the most to gain'],
           answer: 'With the crew and without names, looking at obstacles',
           why: 'You want to know where the work gets stuck, not who is slowest. If you measure per person or in secret, you confirm their fear, they behave differently and your measurement is wrong. Starting with the slowest crew feels like punishment. Use the first result to solve something that annoys them.',
         },

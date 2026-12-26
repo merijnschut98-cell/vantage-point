@@ -752,7 +752,7 @@ export default {
             "Operating valves and motors when the cloud is slow",
             "Comparing the results of the plant with other sites",
             "Holding on to orders and counts when internet fails",
-            "Storing measurements for years for later analyses"
+            "Storing measurements of the machines for years for analyses"
           ],
           "answer": "Holding on to orders and counts when internet fails",
           "why": "If the internet fails, the line still has to know which order it is making. That is on this computer, the edge layer, and the counts wait there until the cloud is back. Valves and motors stay with the PLC. Comparing and storing for years is something the cloud does well."
@@ -2481,7 +2481,7 @@ export default {
           "options": [
             "An archive that also stores the old data",
             "Agreements on names, units and who sends what",
-            "A faster server that can handle more messages",
+            "A faster server that can handle more data",
             "A dashboard that shows the values clearly"
           ],
           "answer": "Agreements on names, units and who sends what",
