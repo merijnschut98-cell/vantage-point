@@ -610,9 +610,9 @@ export default {
       pre: [
         {
           q: 'A plant has 12 improvement projects and capacity for about 6. Nobody says no. What usually happens?',
-          options: ['The 6 best projects get done', 'All 12 move slowly and few finish', '9 get finished, because people work a bit harder', 'The 6 smallest are finished, the big ones are left'],
+          options: ['The 6 key projects get priority by themselves', 'All 12 move slowly and few finish', 'Most finish, but some months later', 'The 6 smallest are finished, the big ones are left'],
           answer: 'All 12 move slowly and few finish',
-          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other. They do not automatically pick the best six or the smallest, and working harder does not turn six places into twelve.',
+          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other, and that switching costs time too. So it is not just finished a bit later. And nobody gives priority to the most important or the smallest by itself.',
         },
       ],
       parts: [
@@ -686,9 +686,9 @@ export default {
         },
         {
           q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
-          options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, we will do it next to the projects already running.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
+          options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, as soon as one of the other projects is finished.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
           answer: '“We can; then project B slips three months. Which do you choose?”',
-          why: 'The CEO now sees what the new project costs: something else finishes later. That is the CEO’s choice to make. If you just say there is no room, the CEO looks for a way round. People from outside take time to train, from the same colleagues who are already busy.',
+          why: 'The CEO now sees what the new project costs: something else finishes later. That is the CEO’s choice to make. If you say there is no room or that it has to wait, you choose for the CEO, who then looks for a way round. People from outside have to be trained by the same colleagues who are already busy.',
         },
         {
           lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
@@ -1289,10 +1289,10 @@ export default {
           why: 'The steering group can still choose now, for example to cut something or give extra money. If he waits until it happens or until the meeting, the money has already been spent and he can only report that it went wrong.',
         },
         {
-          q: 'One steering group member never commits to anything, not even to proposals they like. What is the most likely reason?',
+          q: 'One steering group member never commits to anything, not even to proposals they like. They then say: “I will take it back to my department.” What is the most likely reason?',
           options: ['They have not read the papers and do not dare to say so', 'They want to see first what the other members think', 'They doubt whether the project will reach its goal', 'Their own boss does not allow them to commit'],
           answer: 'Their own boss does not allow them to commit',
-          why: 'He likes the proposal, so that is not the reason. Probably his boss does not allow him to commit to anything, and he does not want to say so aloud. Agree with that boss what he may decide, or ask for someone who can.',
+          why: 'They like the proposal, and still they take it back first. Probably their boss does not allow them to commit to anything, and they do not want to say so aloud. If they were waiting for the others, they would have said yes after them. Agree with that boss what they may decide.',
         },
       ],
       practice: [
@@ -1582,7 +1582,7 @@ export default {
           why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
-          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. Why do you do that?',
+          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. What is the main reason to do that?',
           options: ['Then they know the content, and the meeting is shorter', 'Then they promise you their vote, and the decision is certain', 'Then the board members notice you take them seriously', 'Then you hear their objections while you can still adapt'],
           answer: 'Then you hear their objections while you can still adapt',
           why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he simply says his objection, and you can still improve your proposal. So you do not ask for his vote, but for an honest conversation. A shorter meeting is a bonus.',

@@ -630,11 +630,11 @@ export default {
           "options": [
             "Bij iets wat iemand deze week anders kan doen",
             "Na vijf keer, want zo is de methode bedoeld",
-            "Bij de cultuur, want dieper dan die oorzaak kun je niet gaan",
-            "Zodra je weet op welke afdeling het misgaat"
+            "Bij iets waar het hele team het over eens is",
+            "Bij iets wat op meer plekken tegelijk misgaat"
           ],
           "answer": "Bij iets wat iemand deze week anders kan doen",
-          "why": "Bij “de manager tekent alleen op vrijdag” kun je stoppen: dat kan iemand morgen anders doen. “De cultuur” klinkt diep, maar die kan niemand volgende week veranderen. Een afdeling is een plek en nog geen oorzaak. En het getal vijf is maar een vuistregel."
+          "why": "Bij “de manager tekent alleen op vrijdag” kun je stoppen: dat kan iemand morgen anders doen. Een team is het ook snel eens over “de cultuur”, maar die verandert niemand volgende week. Gaat iets op meer plekken mis, dan weet je nog niet waardoor. En vijf is maar een vuistregel."
         },
         {
           "q": "Deming schatte dat ongeveer 94% van de problemen komt door hoe het werk is ingericht, en niet door de mensen. Je sponsor noemt dat getal graag. Hoe gebruik je het het best?",
@@ -1643,15 +1643,15 @@ export default {
           "why": "Als twee dingen tegelijk veranderen, kun je het effect niet meer aan één oorzaak toeschrijven, en dus ook niet beslissen welke je houdt."
         },
         {
-          "q": "Een team wil een kleine wijziging na de proef terugdraaien, maar dat blijkt lastig. Waarom is dat vaak zo?",
+          "q": "Een kleine wijziging deed in de proef niet wat jullie hoopten. Terugdraaien kost een uurtje, maar het team stelt het al drie weken uit. Wat is de meest waarschijnlijke reden?",
           "options": [
-            "Het terugdraaien kost meer werk dan de proef zelf",
+            "Het team heeft het te druk met het gewone werk",
             "Mensen zijn eraan gewend, en teruggaan voelt als verlies",
-            "De sponsor moet het terugdraaien eerst goedkeuren",
-            "Na een proef weet niemand meer hoe het eerst ging"
+            "Het team wacht tot de sponsor het terugdraaien goedkeurt",
+            "Het team weet niet goed meer hoe het eerst ging"
           ],
           "answer": "Mensen zijn eraan gewend, en teruggaan voelt als verlies",
-          "why": "Een nieuwe gewoonte wordt snel de norm. Wie die moet opgeven, heeft het gevoel iets kwijt te raken, ook al was het een proef. Dat kost je vertrouwen. Het werk zelf is bij een kleine wijziging meestal zo gedaan. Zeg daarom vooraf wanneer de proef stopt."
+          "why": "Een nieuwe gewoonte wordt snel de norm. Wie die moet opgeven, heeft het gevoel iets kwijt te raken, ook al was het een proef. Drukte klinkt logisch, maar in drie weken is er wel een uur te vinden. En wie de oude manier vergat of toestemming nodig had, had dat gevraagd. Zeg daarom vooraf wanneer een proef stopt."
         }
       ],
       "practice": [
@@ -2376,15 +2376,15 @@ export default {
           "why": "Meer risico of minder resultaat verandert wat er met de sponsor is afgesproken, dus mag die kiezen. Het team en jij leveren daarvoor de informatie. Beslissen jullie het zelf, dan kan de sponsor het later terugdraaien."
         },
         {
-          "q": "De klant dreigt je partner, de senior mede-eigenaar van je bureau, te bellen. Wat doe je?",
+          "q": "Een boze klant zegt: “Morgen bel ik je partner.” Je partner is mede-eigenaar van je bureau en weet nog van niets. Wat doe je vandaag als eerste?",
           "options": [
-            "Afwachten of hij echt belt, en dan jouw kant vertellen",
-            "Je partner eerst inlichten, met de feiten",
+            "De klant vragen wat hem het meest dwarszit",
+            "Je partner bellen en vertellen wat er speelt",
             "De klant op één punt tegemoetkomen, zodat hij niet belt",
-            "De klant vragen het eerst samen met jou op te lossen"
+            "De feiten opschrijven, voor als je partner ernaar vraagt"
           ],
-          "answer": "Je partner eerst inlichten, met de feiten",
-          "why": "Hoort je partner het eerst van een boze klant, dan kent hij alleen dat verhaal. Weet hij wat er speelt, dan kan hij rustig antwoorden. Daarna kun je met de klant verder praten. Geef je iets weg om het telefoontje te voorkomen, dan leert de klant dat dreigen werkt."
+          "answer": "Je partner bellen en vertellen wat er speelt",
+          "why": "Hoort je partner het eerst van een boze klant, dan kent hij alleen dat verhaal. Weet hij wat er speelt, dan kan hij morgen rustig antwoorden. Daarna praat je verder met de klant: dat blijft nodig, maar het haalt morgen misschien niet. Geef je iets weg om het telefoontje te voorkomen, dan leert hij dat dreigen werkt."
         },
         {
           "q": "Een klant wil maandag een volledige livegang. Welke aanpak past het best?",
@@ -2599,13 +2599,13 @@ export default {
           "q": "In een overleg zeggen vier managers je iets toe. Welke toezegging is specifiek genoeg om later te controleren?",
           "hint": "Denk aan een belofte die vaag bleef. Wat kon die persoon later nog zeggen?",
           "options": [
-            "“Ja, dat regel ik. Zet maar in de notulen.”",
-            "“Mijn afdeling pakt dit zo snel mogelijk op.”",
-            "“Karin en ik kijken er volgende week naar.”",
+            "“Dat regel ik deze week. Zet maar in de notulen.”",
+            "“Mijn afdeling stuurt je de lijst zo snel mogelijk.”",
+            "“Karin en ik kijken er donderdag samen naar.”",
             "“Karin stuurt je donderdag de ingevulde lijst.”"
           ],
           "answer": "“Karin stuurt je donderdag de ingevulde lijst.”",
-          "why": "Hier weet je wie het doet, wat er komt en wanneer, dus op donderdag kun je het nakijken. “Karin en ik kijken ernaar” heeft ook namen en een week, maar je weet niet wat er dan ligt. In de notulen zetten maakt een vage zin niet duidelijker."
+          "why": "Hier weet je wie het doet, wat er komt en wanneer, dus op donderdag kun je het nakijken. “Karin en ik kijken ernaar” heeft ook namen en een dag, maar je weet niet wat er dan ligt. “Dat regel ik” zegt niet wat, en “zo snel mogelijk” niet wanneer."
         },
         {
           "lintOk": "Vragen of iemand het eens is levert het ja op dat later een stil veto wordt; dat onderscheid test de vraag.",
@@ -2623,12 +2623,12 @@ export default {
           "q": "Een manager zegde iets toe, maar doet het niet, ook niet na een gesprek onder vier ogen. Je brengt het nu in de stuurgroep, de managers die het project sturen. Hoe doe je dat?",
           "options": [
             "Met zijn naam erbij, zodat de groep weet bij wie het vastzit",
-            "Je meldt het niet in de stuurgroep, en lost het met zijn collega’s op",
+            "Je vraagt de voorzitter om die manager erop aan te spreken",
             "Als feit met het gevolg, en de vraag of het besluit blijft",
             "Als algemeen punt: sommige managers doen niet wat ze toezegden"
           ],
           "answer": "Als feit met het gevolg, en de vraag of het besluit blijft",
-          "why": "“De lijst is er niet, dus de proef start later. Blijft het besluit staan?” Zo gaat het over het besluit en kan de stuurgroep kiezen. Noem je hem bij naam, dan gaat het over de schuld. Houd je het algemeen, dan weet niemand wat er moet gebeuren."
+          "why": "“De lijst is er niet, dus de proef start later. Blijft het besluit staan?” Zo gaat het over het besluit en kan de stuurgroep kiezen. Noem je hem bij naam, of laat je de voorzitter hem aanspreken, dan gaat het over de schuld. Houd je het algemeen, dan weet niemand wat er moet gebeuren."
         },
         {
           "q": "Een collega vindt elk gesprek achter de schermen over een besluit vies politiek spel. Welke regel trekt de grens tussen gewoon werk en vies spel?",
@@ -2642,15 +2642,15 @@ export default {
           "why": "Gesprekken vooraf zijn open werk; spelletjes achter iemands rug kosten je je geloofwaardigheid."
         },
         {
-          "q": "Een manager knikt in de stuurgroep en doet daarna niets. Wat is de nuttigste eerste gedachte?",
+          "q": "De directeur vraagt in de stuurgroep of iemand bezwaar heeft. Een manager kijkt naar de tafel en knikt. Daarna doet hij niets. Wat is de nuttigste eerste gedachte?",
           "options": [
-            "Hij wil het project tegenhouden, dus je schakelt de sponsor in",
+            "Misschien heeft hij te weinig mensen om het uit te voeren",
             "Misschien durft de ander in het openbaar geen nee te zeggen",
-            "Zijn afdeling vindt het besluit blijkbaar niet belangrijk",
-            "Deze manager is het vergeten, dus een herinnering is genoeg"
+            "Misschien weet hij niet dat zijn afdeling aan zet is",
+            "Misschien is hij het in een drukke week gewoon vergeten"
           ],
           "answer": "Misschien durft de ander in het openbaar geen nee te zeggen",
-          "why": "Ga je uit van tegenwerking, dan begin je een strijd. Denk je dat hij het vergat, dan knikt hij weer. Zoek je de reden waarom hij in de groep niets zei, dan vind je vaak een bezwaar waar je samen iets aan kunt doen. Vraag het onder vier ogen."
+          "why": "Hij keek weg toen om bezwaar werd gevraagd. Dat past bij iemand die iets op zijn lever heeft, maar het niet voor de groep zegt. Vergeten of te weinig mensen kan ook, maar dat had hij gewoon kunnen zeggen. Vraag onder vier ogen wat hem tegenhoudt."
         },
         {
           "q": "In de stuurgroep zei een manager ja. Daarna vermoed je dat hij het besluit toch stil gaat tegenhouden, zonder nee te zeggen. Welk signaal past daar het best bij?",
@@ -3673,7 +3673,7 @@ export default {
           "why": "Blijft het rapport groen terwijl het doel wegglijdt, dan heb je een watermeloen: groen van buiten, rood van binnen. Rood is eerlijker, maar zonder oorzaak weet niemand wat er moet gebeuren. En een nieuwe of ruimere datum verandert het rapport, niet het probleem."
         },
         {
-          "q": "Je project haalt zijn doel niet meer. Je moet de sponsor vertellen dat het anders moet, maar je schaamt je en stelt het gesprek uit. Wat is het sterkste argument om het nu te voeren?",
+          "q": "Je project haalt zijn doel niet meer. Je stelt het gesprek met de sponsor uit, omdat je je schaamt. Over twee weken bestelt hij de machines voor de volgende fase. Wat is het sterkste argument om nu te praten?",
           "options": [
             "Dan weet het team eerder waar het aan toe is",
             "Dan hoort de sponsor het van jou en niet van een ander",
@@ -3681,7 +3681,7 @@ export default {
             "Dan heb je het moeilijke gesprek maar gehad"
           ],
           "answer": "Dan heeft de sponsor nog de meeste keuzes over",
-          "why": "De andere redenen kloppen ook, maar ze veranderen niets aan het project. Tijd wel: nu kan de sponsor het nog kleiner maken of mensen vrijmaken. Over twee maanden kan hij misschien alleen nog stoppen. En dan vraagt hij ook waarom je zo lang wachtte."
+          "why": "De andere redenen kloppen ook, maar ze veranderen niets aan het project. Dit wel: vóór de bestelling kan de sponsor het nog kleiner maken, uitstellen of stoppen. Daarna zit hij aan de machines vast. Dat hij het van jou hoort is belangrijk voor het vertrouwen, maar het geeft hem geen keuze terug."
         }
       ],
       "practice": [

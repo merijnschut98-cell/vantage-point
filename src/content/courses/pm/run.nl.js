@@ -1432,9 +1432,9 @@ export default {
         },
         {
           q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor onder vier ogen?',
-          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Waar kan het project besparen, zodat het geld toch genoeg is?”'],
+          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Welk deel levert het snelst iets op, zodat we daarmee doorgaan?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
-          why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. Wie vraagt hoeveel er al op is, kijkt terug. Wie vraagt naar extra mensen of besparen, gaat er al van uit dat jullie doorgaan.',
+          why: 'Die vraag kijkt vooruit, zonder het gewicht van eerdere keuzes. Wie vraagt hoeveel er al op is, kijkt terug. Wie vraagt naar extra mensen of naar het deel dat het snelst iets oplevert, gaat er al van uit dat jullie doorgaan. Dat kan de volgende vraag zijn, als het antwoord ja is.',
         },
       ],
       practice: [
@@ -2475,9 +2475,9 @@ export default {
         },
         {
           q: 'Twee afdelingshoofden komen er niet uit over de volgorde van de lijnen en het besluit loopt vast. Jij gaat escaleren. Wat doe je?',
-          options: ['Met het hoofd dat volgens jou gelijk heeft naar de sponsor gaan', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Het op de agenda van de stuurgroep van volgende maand zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
+          options: ['De sponsor vragen om eerst zelf met de twee afdelingshoofden te gaan praten', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Het op de agenda van de stuurgroep van volgende maand zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
           answer: 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt',
-          why: 'Je legt het open besluit hoger neer, niet de personen. Neem je één hoofd mee, dan heb je partij gekozen. Gaan ze ieder naar hun eigen baas, dan zijn er straks vier mensen die het oneens zijn. En een maand wachten kost een maand.',
+          why: 'Je legt het open besluit hoger neer, niet de personen. Met opties en een advies kan de sponsor meteen kiezen. Laat je hem eerst met de hoofden praten, dan begint de discussie opnieuw. Gaan ze ieder naar hun eigen baas, dan zijn er straks vier mensen die het oneens zijn. En een maand wachten kost een maand.',
         },
         {
           q: 'Je zet in een besluitnotitie: “Als er op de 15e geen besluit is, gaan we door met optie A.” Waarvoor dient dit?',

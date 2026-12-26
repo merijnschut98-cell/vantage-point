@@ -628,11 +628,11 @@ export default {
           "options": [
             "At something someone can do differently this week",
             "After five times, as that is how the method is meant",
-            "At the culture, as you cannot find a deeper cause",
-            "As soon as you know in which department it goes wrong"
+            "At something the whole team agrees on",
+            "At something that goes wrong in several places at once"
           ],
           "answer": "At something someone can do differently this week",
-          "why": "At “the manager only signs on Fridays” you can stop: someone can change that tomorrow. “The culture” sounds deep, but nobody can change it next week. A department is a place and not yet a cause. And the number five is only a rule of thumb."
+          "why": "At “the manager only signs on Fridays” you can stop: someone can change that tomorrow. A team also quickly agrees on “the culture”, but nobody can change that next week. If something goes wrong in several places, you do not know yet what causes it. And five is only a rule of thumb."
         },
         {
           "q": "Deming estimated that about 94% of problems come from how the work is set up, and not from the people. Your sponsor likes to quote that figure. How do you best use it?",
@@ -1643,15 +1643,15 @@ export default {
           "why": "When two things change together, you cannot assign the effect to one cause, so you cannot decide which one to keep."
         },
         {
-          "q": "A team wants to undo a small change after the trial, but finds it hard. Why is that often so?",
+          "q": "In the trial a small change did not do what you had hoped. Undoing it takes an hour, but the team has been putting it off for three weeks. What is the most likely reason?",
           "options": [
-            "Undoing it takes more work than the trial itself",
+            "The team is too busy with the ordinary work",
             "People are used to it, and going back feels like a loss",
-            "The sponsor has to approve that change first",
-            "After a trial nobody remembers how it went before"
+            "The team is waiting for the sponsor to approve undoing it",
+            "The team no longer quite knows how it went before"
           ],
           "answer": "People are used to it, and going back feels like a loss",
-          "why": "A new habit quickly becomes the norm. Whoever has to give it up feels they are losing something, even though it was a trial. That costs you trust. With a small change the work itself is usually soon done. So say beforehand when the trial stops."
+          "why": "A new habit quickly becomes the norm. Whoever has to give it up feels they are losing something, even though it was a trial. Being busy sounds logical, but in three weeks you can find an hour. And someone who forgot the old way or needed permission would have asked. So say beforehand when a trial stops."
         }
       ],
       "practice": [
@@ -2373,15 +2373,15 @@ export default {
           "why": "More risk or less result changes what was agreed with the sponsor, so the sponsor gets to choose. The team and you supply the information for it. If you decide it yourselves, the sponsor can reverse it later."
         },
         {
-          "q": "The client threatens to call your partner, the senior co-owner of your firm. What do you do?",
+          "q": "An angry client says: “Tomorrow I am calling your partner.” Your partner is a co-owner of your firm and knows nothing about it yet. What do you do first today?",
           "options": [
-            "Wait to see whether they really call, and then tell your side",
-            "Tell your partner first, with the facts",
+            "Ask the client what bothers them most",
+            "Call your partner and tell them what is going on",
             "Give the client one point, so that they do not call",
-            "Ask the client to try to solve it with you first"
+            "Write down the facts, in case your partner asks for them"
           ],
-          "answer": "Tell your partner first, with the facts",
-          "why": "If your partner first hears it from an angry client, that is the only story he knows. If he knows what is going on, he can answer calmly. After that you can go on talking to the client. If you give something away to prevent the call, the client learns that threats work."
+          "answer": "Call your partner and tell them what is going on",
+          "why": "If your partner first hears it from an angry client, that is the only story they know. If they know what is going on, they can answer calmly tomorrow. After that you go on talking to the client: still needed, but it may not work before tomorrow. If you give something away to prevent the call, they learn threats work."
         },
         {
           "q": "A client wants a full go-live on Monday. Which approach fits best?",
@@ -2595,13 +2595,13 @@ export default {
           "q": "In a meeting four managers promise you something. Which commitment is specific enough to check later?",
           "hint": "Think of a promise that was left vague. What could the person still say later?",
           "options": [
-            "“Yes, I’ll sort that. Just put it in the minutes.”",
-            "“My department will pick this up as soon as possible.”",
-            "“Karin and I will look at it next week.”",
+            "“I’ll sort that this week. Just put it in the minutes.”",
+            "“My department will send you the list as soon as possible.”",
+            "“Karin and I will look at it together on Thursday.”",
             "“Karin will send you the completed list on Thursday.”"
           ],
           "answer": "“Karin will send you the completed list on Thursday.”",
-          "why": "Here you know who does it, what is coming and when, so on Thursday you can check it. “Karin and I will look at it” has names and a week too, but you do not know what will be there then. Putting it in the minutes does not make a vague sentence clearer."
+          "why": "Here you know who does it, what is coming and when, so on Thursday you can check it. “Karin and I will look at it” has names and a day too, but you do not know what will be there then. “I’ll sort that” does not say what, and “as soon as possible” does not say when."
         },
         {
           "lintOk": "Asking whether someone agrees produces the yes that later becomes a pocket veto; the question tests that difference.",
@@ -2619,12 +2619,12 @@ export default {
           "q": "A manager committed to something but does not do it, even after a one-on-one talk. You now bring it to the steering group, the managers who steer the project. How do you do that?",
           "options": [
             "With their name, so the group knows where it is stuck",
-            "You don’t raise it with the group, and solve it with their colleagues",
+            "You ask the chair to raise it with that manager in the group",
             "As a fact with its effect, asking whether the decision stands",
             "As a general point: some managers do not do what they committed to"
           ],
           "answer": "As a fact with its effect, asking whether the decision stands",
-          "why": "“The list is not there, so the trial starts later. Does the decision stand?” That way it is about the decision and the steering group can choose. If you name them, it is about blame. If you keep it general, nobody knows what has to happen."
+          "why": "“The list is not there, so the trial starts later. Does the decision stand?” That way it is about the decision and the steering group can choose. If you name them, or have the chair raise it with them, it is about blame. If you keep it general, nobody knows what has to happen."
         },
         {
           "q": "A colleague thinks every conversation behind the scenes about a decision is dirty politics. Which rule draws the line between ordinary work and a dirty game?",
@@ -2638,15 +2638,15 @@ export default {
           "why": "Conversations in advance are open work; games behind someone’s back cost you your credibility."
         },
         {
-          "q": "A manager nods in the steering group and then does nothing. What is the most useful first thought?",
+          "q": "The director asks the steering group whether anyone objects. One manager looks at the table and nods. After that they do nothing. What is the most useful first thought?",
           "options": [
-            "They want to stop the project, so you call in the sponsor",
+            "Perhaps they have too few people to carry it out",
             "Perhaps the other person dares not say no in public",
-            "Their department apparently finds the decision unimportant",
-            "The manager forgot about it, so a reminder is enough"
+            "Perhaps they do not know it is their department’s turn",
+            "Perhaps they simply forgot about it in a busy week"
           ],
           "answer": "Perhaps the other person dares not say no in public",
-          "why": "If you assume obstruction, you start a fight. If you think they forgot, they will nod again. If you look for the reason they said nothing in the group, you often find an objection that you can do something about together. Ask in private."
+          "why": "They looked away when objections were asked for. That fits someone who has something on their mind but will not say it in front of the group. Forgetting or too few people is possible too, but they could simply have said that. Ask in private what is holding them back."
         },
         {
           "q": "In the steering group a manager said yes. You then suspect they will quietly block the decision anyway, without saying no. Which signal fits that best?",
@@ -3650,7 +3650,7 @@ export default {
           "options": [
             "Stopping the project at once and handing over the work",
             "Making the project smaller and keeping what matters most",
-            "Asking the sponsor for more resources",
+            "Asking the sponsor for extra people and hours",
             "Working on as planned, and seeing whether it catches up"
           ],
           "answer": "Working on as planned, and seeing whether it catches up",
@@ -3668,7 +3668,7 @@ export default {
           "why": "If the report stays green while the goal slips away, you have a watermelon: green outside, red inside. Red is more honest, but without a cause nobody knows what has to be done. And a new or later date changes the report, not the problem."
         },
         {
-          "q": "Your project will no longer reach its goal. You have to tell the sponsor that things must change, but you are ashamed and put off the talk. What is the strongest argument to have it now?",
+          "q": "Your project will no longer reach its goal. You put off the talk with the sponsor, because you are ashamed. In two weeks they order the machines for the next phase. What is the strongest argument to talk now?",
           "options": [
             "Then the team knows sooner where it stands",
             "Then the sponsor hears it from you and not from someone else",
@@ -3676,7 +3676,7 @@ export default {
             "Then you have the difficult talk behind you"
           ],
           "answer": "Then the sponsor still has the most choices left",
-          "why": "The other reasons are true too, but they change nothing about the project. Time does: now the sponsor can still make it smaller or free up people. In two months stopping may be all that is left. They will then also ask why you waited so long."
+          "why": "The other reasons are true too, but they change nothing about the project. This does: before the order the sponsor can still make it smaller, postpone it or stop. After that they are tied to the machines. Hearing it from you matters for trust, but it does not give them a choice back."
         }
       ],
       "practice": [

@@ -15,7 +15,7 @@ export default {
             "Could one of the two move to another afternoon?"
           ],
           "answer": "What does each of them need the room for?",
-          "why": "Their needs may fit together: one may need a screen, the other only quiet. You only find that out by asking why."
+          "why": "Their needs may fit together: one may need a screen, the other a quiet place. You only find that out by asking why. If you ask straight away for another afternoon, one of the two has to give way when that may not be needed."
         }
       ],
       "parts": [
@@ -693,13 +693,13 @@ export default {
         {
           "q": "Your client is a large utility and your small firm needs the work. What usually gives you the most room?",
           "options": [
-            "Agreeing to their terms quickly, so that you are in",
+            "Offering a small first project, so they get to know you",
             "A lower price than the big firms, as buyers look at that",
-            "Saying that your team is free and can start tomorrow",
+            "Offering a fixed price, so that they run less risk",
             "Knowing what you can do that another firm cannot offer them"
           ],
           "answer": "Knowing what you can do that another firm cannot offer them",
-          "why": "Power depends on how much each side needs the deal. The big client has a problem too, and if you can do something special, you are hard to replace. A quick yes, a low price and an empty diary tell them that you badly need the job."
+          "why": "Power depends on how much each side needs the deal. The big client has a problem too, and if you can do something special, you are hard to replace. A low price, a fixed price or a small start may win them over, but any other firm can offer that as well."
         }
       ],
       "parts": [
@@ -789,10 +789,10 @@ export default {
             "What he gets from you and not from the other firm",
             "How many hours are in it and what an hour costs",
             "Which well-known clients you worked for before",
-            "How much discount he gets if he signs this week"
+            "Why such a low price gets you lower quality"
           ],
           "answer": "What he gets from you and not from the other firm",
-          "why": "The client now compares only the price. If you show, for example, that you already know his line, he compares more. With hours the talk stays on price. Well-known clients do not say what is in it for him, and with a discount you admit that you were too expensive."
+          "why": "The client now compares only the price. If you show, for example, that you already know his line, he compares more. With hours the talk stays on price. Well-known clients do not say what is in it for him. And if you run the competitor down, you have to prove something you do not know."
         },
         {
           "q": "You know the client has to show his board a proposal next week. How do you use that in an honest way to stand stronger?",
@@ -831,12 +831,12 @@ export default {
           "q": "You are talking to a buyer about a job. For the same days you already have a confirmed offer from another client. He asks whether you have other work. What is best to do?",
           "options": [
             "Say that you would rather not tell him about it",
-            "Mention it calmly, as information and not as a threat",
+            "Mention it calmly, and go on talking about this job",
             "Mention it, and give the client until tonight to decide",
             "Mention it, and ask a higher rate straight away"
           ],
-          "answer": "Mention it calmly, as information and not as a threat",
-          "why": "He then knows you have something else you can do, and that makes you stronger. If you will not talk about it, he may think you badly need this job. If you add a deadline or a higher rate, it becomes a threat and he will push back."
+          "answer": "Mention it calmly, and go on talking about this job",
+          "why": "He then knows you have something else you can do, and that makes you stronger. If you will not talk about it, he may think you badly need this job. If you add a deadline or a higher rate, information becomes a threat and he will push back."
         }
       ],
       "practice": [
@@ -2504,12 +2504,12 @@ export default {
           "q": "Halfway through a fixed-price project you foresee an overrun of 8 days, because the client’s data came three weeks late. What is best?",
           "options": [
             "Absorb the days, and ask for something in the next project",
-            "Bring it up now, with the facts and a few choices",
-            "Wait until the 8 days have been made, and then invoice them",
+            "Bring it up now, and put forward a few choices",
+            "Send an invoice for 8 days now, with the reason",
             "First see for a month how many days the team can make up"
           ],
-          "answer": "Bring it up now, with the facts and a few choices",
-          "why": "Early there are still choices: do less, finish later or pay more. On the invoice it becomes a dispute. Seeing whether you can make it up sounds proper, but costs a month in which the client could choose. If you absorb it, he learns that late data costs nothing."
+          "answer": "Bring it up now, and put forward a few choices",
+          "why": "Early there are still choices: do less, finish later or pay more. If you send an invoice, you choose for him and it becomes a dispute. Seeing whether you can make it up sounds proper, but costs a month in which he could choose. If you absorb it, he learns that late data costs nothing."
         }
       ],
       "parts": [
@@ -3529,13 +3529,13 @@ export default {
           "q": "The client presses for a discount for the third time and you have already explained why that is not possible. What does the broken record technique do here?",
           "hint": "The name is a picture of a sound. Check what each option does to your message.",
           "options": [
-            "You repeat your strongest argument a little louder the next time",
-            "You write down the objections so you can answer them later",
-            "You calmly repeat the same short sentence instead of new arguments",
-            "You keep asking him why that discount matters so much"
+            "You give your strongest argument again, with an example",
+            "You write down his objection and come back to it later",
+            "You calmly say the same short sentence once more",
+            "You calmly ask why that discount matters so much"
           ],
-          "answer": "You calmly repeat the same short sentence instead of new arguments",
-          "why": "For example: “I understand, and the price stays as it is.” If you bring a new argument, the client has something to push against again. If you get louder each time, it turns into a fight."
+          "answer": "You calmly say the same short sentence once more",
+          "why": "For example: “I understand, and the price stays as it is.” If you give a new example or argument, the client has something to push against again. Asking why is often good, but after three times it reopens the discussion. If you come back to it later, he keeps hoping for a discount."
         },
         {
           "q": "You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?",
@@ -3555,10 +3555,10 @@ export default {
             "By explaining your proposal to his whole team once more",
             "By asking his director to take the decision",
             "By giving him a few weeks to get used to your proposal",
-            "By changing one point, so he can say: “now it is right”"
+            "By changing one point of your proposal at his request"
           ],
-          "answer": "By changing one point, so he can say: “now it is right”",
-          "why": "He can then change his mind without his team thinking he lost. If you explain it to his team, or his director decides, he looks like the loser. With just more time he still has no reason to go back on his no. The image comes from William Ury."
+          "answer": "By changing one point of your proposal at his request",
+          "why": "He can then say: “Now it is right.” That way he changes his mind without his team thinking he lost. If you explain it to his team, or his director decides, he looks like the loser. With just more time he still has no reason to go back on his no. The image comes from William Ury."
         },
         {
           "q": "You want to take something about a manager to his boss. Normally you tell him first. In which case may you skip that?",

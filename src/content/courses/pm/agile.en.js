@@ -366,11 +366,11 @@ export default {
           options: [
             'Plan less work per sprint, so the pace can be kept up',
             'Make the rounds a week longer, so that more fits in',
-            'Divide the overtime fairly over the team',
+            'Bring someone in for the work that is left on Friday',
             'Discuss halfway through the sprint who is running behind',
           ],
           answer: 'Plan less work per sprint, so the pace can be kept up',
-          why: 'If it keeps taking overtime, there is too much work in the round. A longer round also gets more work, so that does not help. Dividing it is fairer, but it is still too much. Agile working asks for a sustainable pace (principle 8).',
+          why: 'If it only works with overtime, there is too much work in the round. A longer round also gets more work, so that does not help. An extra colleague first has to learn the work, and right now that costs the team time. Agile working asks for a sustainable pace (principle 8).',
         },
         {
           kind: 'all',
@@ -2445,12 +2445,12 @@ export default {
           hint: 'Ask yourself what a gap that large says about how each of the two sees the work.',
           options: [
             'You take the average of the numbers, so 8, and move on',
-            'You let the Product Owner choose, who knows the wish best',
+            'The team votes between 3 and 13, and the majority decides',
             'The highest estimate wins, because that keeps you safe',
             'Those two explain why, and then you estimate again',
           ],
           answer: 'Those two explain why, and then you estimate again',
-          why: 'A gap that big means one of the two knows something or has forgotten something. One may know of a tricky link, the other of an existing solution. If you take the average, you never hear it. After the explanation everyone estimates with the same knowledge.',
+          why: 'A gap that big means one of the two knows something or has forgotten something. One may know of a tricky link, the other of an existing solution. If you take the average or hold a vote, you never hear it. After the explanation everyone estimates with the same knowledge.',
         },
         {
           q: 'Teams give their jobs points for how big they are (story points). Team A makes 30 points a round, team B 50. So a manager wants to know why A is lagging behind. What do you say?',

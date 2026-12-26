@@ -834,10 +834,10 @@ export default {
             "De vergunning eerder aanvragen, terwijl er ander werk doorgaat",
             "De 12 dagen apart in het rapport zetten, los van jullie eigen tijd",
             "De gemeente vragen om jullie aanvragen met voorrang te behandelen",
-            "Pas aanvragen als al het andere werk klaar is, zodat het in één keer klopt"
+            "De klant bij de start vertellen dat de vergunning 12 dagen duurt"
           ],
           "answer": "De vergunning eerder aanvragen, terwijl er ander werk doorgaat",
-          "why": "De termijn ligt vast, maar het moment waarop je aanvraagt niet. Zo lopen de 12 dagen terwijl er ander werk gebeurt. Apart in het rapport zetten is eerlijk, maar de klant wacht even lang. Op voorrang van de gemeente kun je niet rekenen."
+          "why": "De termijn ligt vast, maar het moment waarop je aanvraagt niet. Zo lopen de 12 dagen terwijl er ander werk gebeurt. Vertel je het de klant of zet je de dagen apart in het rapport, dan ben je eerlijk, maar hij wacht even lang. Op voorrang van de gemeente kun je niet rekenen."
         }
       ],
       "practice": [

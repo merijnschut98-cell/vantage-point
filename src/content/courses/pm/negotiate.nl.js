@@ -15,7 +15,7 @@ export default {
             "Kan een van de twee ook op een andere middag?"
           ],
           "answer": "Waar heeft ieder van hen de ruimte voor nodig?",
-          "why": "Hun behoeften passen misschien gewoon naast elkaar: de een heeft een scherm nodig, de ander alleen rust. Dat weet je pas als je naar het waarom vraagt."
+          "why": "Hun behoeften passen misschien gewoon naast elkaar: de een heeft een scherm nodig, de ander een stille plek. Dat weet je pas als je naar het waarom vraagt. Vraag je meteen om een andere middag, dan moet een van de twee wijken terwijl dat misschien niet nodig is."
         }
       ],
       "parts": [
@@ -693,13 +693,13 @@ export default {
         {
           "q": "Je klant is een groot energiebedrijf en jouw kleine bureau heeft het werk nodig. Wat geeft je meestal de meeste ruimte?",
           "options": [
-            "Snel akkoord gaan met hun voorwaarden, zodat je binnen bent",
+            "Een klein eerste project aanbieden, zodat ze je leren kennen",
             "Een lagere prijs dan de grote bureaus, want daar let inkoop op",
-            "Zeggen dat je team vrij is en morgen kan beginnen",
+            "Een vaste prijs bieden, zodat zij minder risico lopen",
             "Weten wat jij kunt dat een ander bureau hun niet kan bieden"
           ],
           "answer": "Weten wat jij kunt dat een ander bureau hun niet kan bieden",
-          "why": "Macht hangt af van hoe hard elke kant de deal nodig heeft. Ook de grote klant heeft een probleem, en als jij iets bijzonders kunt, ben je moeilijk te vervangen. Snel ja zeggen, een lage prijs en een lege agenda vertellen hem juist dat jij de klus hard nodig hebt."
+          "why": "Macht hangt af van hoe hard elke kant de deal nodig heeft. Ook de grote klant heeft een probleem, en als jij iets bijzonders kunt, ben je moeilijk te vervangen. Een lage prijs, een vaste prijs of een klein begin kan hem overhalen, maar dat kan elk ander bureau ook bieden."
         }
       ],
       "parts": [
@@ -789,10 +789,10 @@ export default {
             "Wat hij van jou krijgt en van de ander niet",
             "Hoeveel uren erin zitten en wat een uur kost",
             "Voor welke bekende klanten je eerder werkte",
-            "Hoeveel korting je geeft als hij deze week tekent"
+            "Waarom je voor die lage prijs minder kwaliteit krijgt"
           ],
           "answer": "Wat hij van jou krijgt en van de ander niet",
-          "why": "De klant vergelijkt nu alleen de prijs. Laat je zien dat jij bijvoorbeeld zijn lijn al kent, dan vergelijkt hij meer. Met uren blijft het over de prijs gaan. Bekende klanten zeggen niet wat híj eraan heeft, en met korting geef je toe dat je te duur was."
+          "why": "De klant vergelijkt nu alleen de prijs. Laat je zien dat jij bijvoorbeeld zijn lijn al kent, dan vergelijkt hij meer. Met uren blijft het over de prijs gaan. Bekende klanten zeggen niet wat híj eraan heeft. En maak je de concurrent slecht, dan moet je iets bewijzen wat je niet weet."
         },
         {
           "q": "Je weet dat de klant volgende week een voorstel aan zijn directie moet laten zien. Hoe gebruik je dat op een eerlijke manier om sterker te staan?",
@@ -831,12 +831,12 @@ export default {
           "q": "Je praat met een inkoper over een klus. Voor dezelfde dagen heb je al een bevestigd aanbod van een andere klant. Hij vraagt of je nog ander werk hebt. Wat doe je het best?",
           "options": [
             "Zeggen dat je daar in dit gesprek liever niets over vertelt",
-            "Het rustig noemen, als informatie en niet als dreigement",
+            "Het rustig noemen, en verder praten over deze klus",
             "Het noemen, en de klant tot vanavond de tijd geven",
             "Het noemen, en meteen een hoger dagtarief vragen"
           ],
-          "answer": "Het rustig noemen, als informatie en niet als dreigement",
-          "why": "Hij weet dan dat je ook iets anders kunt doen, en dat maakt je sterker. Zeg je er niets over, dan denkt hij misschien dat je deze klus hard nodig hebt. Zet je er een deadline of hoger tarief bij, dan wordt het een dreigement en gaat hij terugduwen."
+          "answer": "Het rustig noemen, en verder praten over deze klus",
+          "why": "Hij weet dan dat je ook iets anders kunt doen, en dat maakt je sterker. Zeg je er niets over, dan denkt hij misschien dat je deze klus hard nodig hebt. Zet je er een deadline of hoger tarief bij, dan wordt informatie een dreigement en gaat hij terugduwen."
         }
       ],
       "practice": [
@@ -2504,12 +2504,12 @@ export default {
           "q": "Halverwege een project tegen vaste prijs zie je een overschrijding van 8 dagen aankomen, omdat de data van de klant drie weken te laat kwam. Wat is het best?",
           "options": [
             "De dagen zelf opvangen, en er bij het volgende project iets voor vragen",
-            "Er nu over beginnen, met de feiten en een paar keuzes",
-            "Wachten tot de 8 dagen gemaakt zijn, en ze dan factureren",
+            "Er nu over beginnen, en een paar keuzes voorleggen",
+            "Nu een rekening voor 8 dagen sturen, met de reden erbij",
             "Eerst een maand kijken hoeveel dagen het team kan inhalen"
           ],
-          "answer": "Er nu over beginnen, met de feiten en een paar keuzes",
-          "why": "Vroeg zijn er nog keuzes: minder doen, later klaar zijn of bijbetalen. Op de factuur wordt het ruzie. Kijken of je het inhaalt klinkt netjes, maar kost een maand waarin de klant kon kiezen. Vang je het zelf op, dan leert hij dat late data niets kost."
+          "answer": "Er nu over beginnen, en een paar keuzes voorleggen",
+          "why": "Vroeg zijn er nog keuzes: minder doen, later klaar zijn of bijbetalen. Stuur je een rekening, dan kies jij voor hem en wordt het ruzie. Kijken of je het inhaalt klinkt netjes, maar kost een maand waarin hij kon kiezen. Vang je het zelf op, dan leert hij dat late data niets kost."
         }
       ],
       "parts": [
@@ -3529,13 +3529,13 @@ export default {
           "q": "De klant dringt voor de derde keer aan op korting en je hebt al uitgelegd waarom dat niet kan. Wat doet de kapotte-plaattechniek hier?",
           "hint": "De naam is een beeld van een geluid. Kijk wat elke optie met je boodschap doet.",
           "options": [
-            "Je herhaalt je sterkste argument iedere keer iets harder",
-            "Je schrijft ieder bezwaar op zodat je het later kunt beantwoorden",
-            "Je herhaalt rustig dezelfde korte zin in plaats van nieuwe argumenten",
-            "Je vraagt hem telkens waarom die korting zo belangrijk is"
+            "Je geeft je sterkste argument nog eens, met een voorbeeld",
+            "Je schrijft zijn bezwaar op en komt er later op terug",
+            "Je zegt rustig nog een keer dezelfde korte zin",
+            "Je vraagt rustig waarom die korting zo belangrijk is"
           ],
-          "answer": "Je herhaalt rustig dezelfde korte zin in plaats van nieuwe argumenten",
-          "why": "Bijvoorbeeld: “Ik snap het, en de prijs blijft zoals hij is.” Kom je met een nieuw argument, dan heeft de klant weer iets om tegenin te gaan. Word je steeds harder, dan wordt het ruzie."
+          "answer": "Je zegt rustig nog een keer dezelfde korte zin",
+          "why": "Bijvoorbeeld: “Ik snap het, en de prijs blijft zoals hij is.” Geef je een nieuw voorbeeld of argument, dan heeft de klant weer iets om tegenin te gaan. Vragen waarom is vaak goed, maar na drie keer open je zo de discussie opnieuw. Kom je er later op terug, dan blijft er hoop op korting."
         },
         {
           "q": "Jij en de klantmanager komen er niet uit en het punt moet naar de sponsor. Hoe pak je een gezamenlijke escalatie aan?",
@@ -3555,10 +3555,10 @@ export default {
             "Door je voorstel nog eens aan zijn hele team uit te leggen",
             "Door zijn directeur te vragen het besluit te nemen",
             "Door hem een paar weken te geven om aan je voorstel te wennen",
-            "Door één punt aan te passen, zodat hij kan zeggen: “nu klopt het”"
+            "Door op zijn verzoek één punt van je voorstel aan te passen"
           ],
-          "answer": "Door één punt aan te passen, zodat hij kan zeggen: “nu klopt het”",
-          "why": "Hij kan dan van mening veranderen zonder dat zijn team denkt dat hij verloor. Leg jij het aan zijn team uit, of beslist zijn directeur, dan lijkt hij juist de verliezer. Met alleen tijd heeft hij nog steeds geen reden om terug te komen op zijn nee. Het beeld is van William Ury."
+          "answer": "Door op zijn verzoek één punt van je voorstel aan te passen",
+          "why": "Hij kan dan zeggen: “Nu klopt het.” Zo verandert hij van mening zonder dat zijn team denkt dat hij verloor. Leg jij het aan zijn team uit, of beslist zijn directeur, dan lijkt hij juist de verliezer. Met alleen tijd heeft hij nog steeds geen reden om terug te komen op zijn nee. Het beeld is van William Ury."
         },
         {
           "q": "Je wilt iets over een manager aan zijn baas voorleggen. Normaal zeg je dat eerst tegen hemzelf. In welk geval mag je dat overslaan?",

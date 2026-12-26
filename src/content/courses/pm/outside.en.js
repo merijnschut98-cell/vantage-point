@@ -383,10 +383,10 @@ export default {
           "options": [
             "First say that you are no engineer, and then ask your question",
             "Email your question afterwards to the engineer who made the choice",
-            "Say why you are asking, and what you need it for",
+            "Say what you need to know it for, and then ask",
             "Ask whether someone can explain the whole design again"
           ],
-          "answer": "Say why you are asking, and what you need it for",
+          "answer": "Say what you need to know it for, and then ask",
           "why": "Say, for example: “I want to understand the risk. What does this mean for the date?” The group then hears that you are thinking about the project. If you first say you are no engineer, you make yourself small. And if you email later, the decision may already be made."
         },
         {
@@ -403,13 +403,13 @@ export default {
         {
           "q": "In your first week an engineer shows the plant layout. You notice that two buildings are linked by a very long cable run, and you wonder why. What does a beginner’s mind do?",
           "options": [
-            "Assume that the engineers have a good reason for it",
-            "Put it with the risks, as a long cable is vulnerable",
-            "Ask why, however simple that question sounds",
-            "Write it down, and look it up in the drawings later"
+            "Ask for the drawings of the cable run",
+            "Put it with the risks, as long means vulnerable",
+            "Ask right away what that detour is needed for",
+            "Write it down, and first read more about cables"
           ],
-          "answer": "Ask why, however simple that question sounds",
-          "why": "People who have worked there for years no longer notice such a cable run. Your question brings the reason to light, or shows that nobody remembers it. There may be a good reason, but you know it once you ask. And a drawing shows how it runs, but not why."
+          "answer": "Ask right away what that detour is needed for",
+          "why": "People who have worked there for years no longer notice such a cable run. Your question brings the reason to light, or shows that nobody remembers it. A beginner may ask that, however simple it sounds. A drawing shows how the cable runs, but not why."
         }
       ],
       "practice": [
@@ -654,15 +654,15 @@ export default {
           "why": "Mentioning it yourself shows that you take it seriously. After that only what she sees counts: do you now do what you say? A long explanation sounds like an excuse, and a favour does not change whether she can count on you."
         },
         {
-          "q": "A team member tells you something is delayed. You want people to keep bringing you bad news because they feel safe with you. What do you do?",
+          "q": "Team member Sanne tells you something is delayed. You want people to keep bringing you bad news because they feel safe with you. What do you do?",
           "options": [
-            "First find out with her where the delay started and with whom",
+            "Thank her, and first find out who caused the delay",
             "Thank her, and ask what you can help with",
-            "Ask her to bring a solution as well next time",
-            "Say it does not matter, and adjust the plan yourself"
+            "Thank her, and ask for a solution next time",
+            "Thank her, and sort it out with the sponsor yourself"
           ],
           "answer": "Thank her, and ask what you can help with",
-          "why": "She brought bad news and got help, so next time she will come again. If you first look for who did it, or ask for a solution, she waits longer. “It does not matter” is kind, but perhaps it does, and then she misses your help."
+          "why": "She brought bad news and got help, so next time she will come again. If you look for who did it, or ask for a solution, she waits longer. If you take it over, you mean well, but you do not know yet what she needs and it goes over her head."
         }
       ],
       "practice": [
@@ -876,12 +876,12 @@ export default {
         {
           "q": "You make a table of who does what in your project, a RACI. For each task you also enter who is Accountable: who answers for it turning out right. How many people do you put there for one task?",
           "options": [
-            "One, even if five people work on it",
+            "One: the person you speak to about it",
             "Two: the person doing it and his manager",
             "Two: someone from the client and one of yours",
             "As many as there are working on the task"
           ],
-          "answer": "One, even if five people work on it",
+          "answer": "One: the person you speak to about it",
           "why": "With two names, each thinks the other is watching, and when there is a problem they point at each other. So client and supplier together does not work either. With one name you know whom to call. Those who do the task get a different letter in the table, the R."
         },
         {
@@ -2918,7 +2918,7 @@ export default {
           "options": [
             "Report it to the sponsor, before it gets bigger",
             "Note it, and pay extra attention at the next demo",
-            "Fix a new date for the demo in the contract",
+            "Ask the supplier for a new date for the demo",
             "Ask what does not work yet, and whether you can see it"
           ],
           "answer": "Ask what does not work yet, and whether you can see it",
@@ -2929,11 +2929,11 @@ export default {
           "options": [
             "Whether the team made its planned hours this month",
             "Whether someone says it is almost done week after week",
-            "Whether the technical drawings look neat",
+            "Whether this month’s milestones have been ticked off",
             "Whether the status on the weekly report is still green"
           ],
           "answer": "Whether someone says it is almost done week after week",
-          "why": "If someone says for three weeks that it is almost finished, he is probably stuck. Hours and neat drawings do not say whether it works, and the team fills in the green itself. Then ask: what exactly is not finished yet, and what can I see already?"
+          "why": "If someone says for three weeks that it is almost finished, he is probably stuck. Hours, ticks and green are filled in by the team itself, and they do not say whether it works. Then ask: what exactly is not finished yet, and what can I see already?"
         }
       ],
       "practice": [
@@ -3680,13 +3680,13 @@ export default {
         {
           "q": "A delay affects the factory director, the line operators and the supplier’s engineers. How do you tell them?",
           "options": [
-            "One technical report for the whole group, so the facts stay identical",
+            "One message for the whole group, so that everyone reads the same",
             "The same facts for each group, in its own terms",
-            "First to the director, who then tells the others",
-            "A different part for each group, so nobody worries needlessly"
+            "First the director, who decides what the others hear",
+            "Each group the part that affects it, and the rest if it asks"
           ],
           "answer": "The same facts for each group, in its own terms",
-          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. The story is the same, only the words differ. If each group gets a different part, they start comparing and no longer trust you."
+          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. One message is honest, but half of them will not understand it or finish it. If you leave a part out, the groups start comparing and no longer trust you."
         }
       ],
       "practice": [

@@ -109,7 +109,7 @@ export default {
           why: 'You learn a changeover with your hands. The operator first sees it, then does it himself, and you correct him at once if it goes wrong. From slides or an email he knows how it is done, but he can’t do it yet.',
         },
         {
-          q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. What does that point to most?',
+          q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. You ask about it. “Which step?” says one after another. What does that point to most?',
           options: [
             'That eight operators were not paying attention in the training',
             'That the instruction or the training must improve',
@@ -117,7 +117,7 @@ export default {
             'That eight operators must follow the training again',
           ],
           answer: 'That the instruction or the training must improve',
-          why: 'A mistake that many people share points to the instruction or the training. If you give the same training again, they skip the step again. The same on the hockey pitch: if eight players run the wrong way in the press, you do not bench eight people. You explain the press again.',
+          why: 'A mistake that many people share points to the training. If they found the step unnecessary, they would still know it. If you give the same training again, they miss it again. The same on the hockey pitch: if eight players run the wrong way, you do not bench eight people. You explain it again.',
         },
         {
           q: 'The new changeover checklist goes live in six weeks. When do you train the operators?',
@@ -717,12 +717,12 @@ export default {
           q: 'A standard on the line is three years old. In the past half year thirty operators sent in no proposal at all to improve it. Nine older proposals still hang on the ideas board, without an answer. What is the most likely explanation?',
           options: [
             'People have stopped proposing, because nothing is done with it',
-            'After three years the standard is so good that improving is hard',
+            'The operators do not know that they may propose something',
             'The operators are too busy to think about the way they work',
-            'The operators do not know the standard well enough to see things',
+            'The board hangs in a place where operators seldom come',
           ],
           answer: 'People have stopped proposing, because nothing is done with it',
-          why: 'The nine cards show that there were ideas, and that nobody responded. Then it stops by itself. “So good that improving is hard” is the pleasant explanation, but every process can be better. So first answer what is hanging there.',
+          why: 'The nine cards show that operators know the board and had ideas, and that nobody responded. Then it stops by itself. Being busy may play a part, but does not explain why nine still hang there without an answer. So first answer what is hanging there.',
         },
       ],
       practice: [
@@ -1299,11 +1299,11 @@ export default {
           options: [
             'Count how many planners opened or forwarded the email with the message',
             'Ask the team leaders whether they passed the message on',
-            'See how many questions and complaints came in during those weeks',
+            'Ask the planners by email whether the explanation was clear',
             'Ask a few planners what they remembered and understood of it',
           ],
           answer: 'Ask a few planners what they remembered and understood of it',
-          why: 'What people understood counts, not what you sent. The team leaders know whether they told it, but not whether it was understood. And few questions can also mean that nobody noticed it.',
+          why: 'What people understood counts, not what you sent. The team leaders know whether they told it, but not whether it landed. And if you ask whether it was clear, most say yes, even those who understood it differently. So let them tell it back in their own words.',
         },
       ],
       practice: [
@@ -1830,16 +1830,16 @@ export default {
           why: 'Perhaps the checklist is in an awkward place or takes too long. You hear that by asking. With a name next to the action something will happen as well. If you write down who does something wrong, people hide mistakes from you. And filling it in solves it for one day.',
         },
         {
-          q: 'Team leader Kees has a card with fifteen fixed things he has to check every day or week. Every Friday he ticks them all off in one go. What do you do?',
+          q: 'Team leader Kees has a card with fifteen fixed items he has to check every day. That takes two hours, which he does not have. Every Friday he ticks them all off in one go. What do you do?',
           hint: 'Think of what happens to the fixed round when all it produces is ticked boxes.',
           options: [
-            'Cut it back together to three or four items that he really does daily',
+            'Cut the card back together to three or four items',
             'Ask him to hand the card in to you from now on',
-            'Introduce a digital app that records the times of the checks',
-            'Explain to him again why the fifteen items are needed',
+            'Agree a fixed time of day with him for the items',
+            'Show him what goes wrong when he skips an item',
           ],
-          answer: 'Cut it back together to three or four items that he really does daily',
-          why: 'Fifteen items do not fit in his working day, so the card becomes paperwork. Three that really happen beat fifteen on paper. An app or handing it in every morning shows that he does not do it, but you know that already. And an explanation does not give him more time.',
+          answer: 'Cut the card back together to three or four items',
+          why: 'Fifteen items do not fit in his working day, so the card becomes paperwork. Three that really happen beat fifteen on paper. Fixed times or an explanation help someone who has the time but forgets. Here they add no time. And handing it in shows what you already know.',
         },
       ],
       practice: [

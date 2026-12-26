@@ -1052,12 +1052,12 @@ export default {
           q: 'A shift lead keeps not freeing up operators for the workshops. What is your first step?',
           options: [
             'Ask the sponsor to explain the importance to him',
-            'Hold the workshops with operators from another shift',
+            'Make the workshops shorter and move them to a quiet day',
             'Ask him when and how it would suit his shift',
-            'Show him the benefits of the project once more',
+            'Arrange with the planner that there are stand-ins for them',
           ],
           answer: 'Ask him when and how it would suit his shift',
-          why: 'There is often a reason: too few people, or a busy week. If you ask about it, you can look together for something that does fit. Explaining benefits does not help if he is simply short of people. The sponsor comes in when you really cannot work it out, and then you tell him first.',
+          why: 'There is often a reason, such as too few people or a busy week. Shorter workshops or stand-ins may be the solution, but you do not know yet whether that is the cause. Ask him, and you can look for something that fits together. The sponsor comes in when you cannot work it out, and then you tell him first.',
         },
         {
           q: 'You list the people who have influence on your project. It now holds only names from the org chart. You are still missing who may cause delay later. Which question to your client gets you those names fastest?',
@@ -2284,10 +2284,10 @@ export default {
             'Agree together on the first and the last step',
             'Draw the steps of both versions in detail',
             'Ask the sponsor which of the two versions is right',
-            'Start the pilot and settle the boundary later',
+            'Take the version that most team members prefer',
           ],
           answer: 'Agree together on the first and the last step',
-          why: 'Now they are talking about two different processes. Once the first and last step are fixed, you also know who supplies something and who waits for the result. Drawing can come after that, for one version. If the sponsor chooses alone, the team still disagrees. A SIPOC is a handy sheet for this.',
+          why: 'Now they are talking about two different processes. Once the first and last step are fixed, you also know who supplies something and who waits for the result. Drawing can come after that, for one version. If the sponsor or the majority chooses, some still disagree. A SIPOC is a handy sheet for this.',
         },
       ],
       parts: [

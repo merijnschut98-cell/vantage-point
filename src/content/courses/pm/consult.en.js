@@ -1004,7 +1004,7 @@ export default {
       recall: [
         {
           q: 'A client wants you to simply carry out what he has thought up, and he keeps control himself. What is the main risk if you take that role?',
-          options: ['You get the blame if the client’s plan costs too much', 'You do not get to know the client’s organisation well', 'You become extra capacity with little influence', 'You have no more work once his plan has been carried out'],
+          options: ['You get the blame if the client’s plan costs too much', 'You do not get to know the client’s organisation well', 'You become extra capacity with little influence', 'You have no more work as soon as the client has his plan'],
           answer: 'You become extra capacity with little influence',
           why: 'This is called the pair-of-hands role. The client keeps control and uses your time. If you see that his plan is wrong, your advice carries little weight. You do get to know the organisation this way. Sometimes this role fits, but then choose it on purpose.',
         },
@@ -1376,15 +1376,15 @@ export default {
       said: 'What you hear in projects: “I don’t need a chat. I need a plan.”',
       recall: [
         {
-          q: 'Schein advises treating a client as a person from the first contact, and showing something of yourself too. What is the biggest gain, according to him?',
+          q: 'Schein advises treating a client as a person from the very first talk, and showing something of yourself too. You do not know yet what his problem is. What does it bring you most at that moment?',
           options: [
-            'Clients then tell you sooner what is really going on',
+            'The client then tells you sooner what is really going on',
             'The client then chooses your firm sooner',
             'The client then takes your advice more quickly',
             'You then notice sooner whether the client suits you',
           ],
-          answer: 'Clients then tell you sooner what is really going on',
-          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. That he chooses or follows you sooner is a bonus. But without the real problem you solve the wrong one.',
+          answer: 'The client then tells you sooner what is really going on',
+          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. That he chooses or follows you sooner is a bonus, but you have no advice yet. Without the real problem you will solve the wrong one.',
         },
         {
           q: 'At a client the problems are so tangled that you cannot predict what a change will do. What is a good next move then?',
@@ -2082,9 +2082,9 @@ export default {
       recall: [
         {
           q: 'You are considering ending an assignment because the client keeps ignoring your advice. What usually comes first, before you withdraw?',
-          options: ['Giving notice, with the agreed notice period', 'Putting it to the sponsor’s boss', 'Winding the work down quietly, so the client gets used to it', 'Talking about it in private, and then writing it down'],
+          options: ['Giving notice, with the agreed notice period', 'Putting it to the sponsor’s boss', 'Sending your advice once more, with better support', 'Talking about it in private, and then writing it down'],
           answer: 'Talking about it in private, and then writing it down',
-          why: 'The client may not know how serious you think it is. If you say it in private, he can still change something, and after that it is on paper what you said. Giving proper notice comes later. If you go to his boss first, you go over his head.',
+          why: 'The client may not know how serious you think it is. If you say it in private, he can still change something, and after that it is on paper what you said. If you send your advice again, he does not hear that you want to stop. Giving notice comes later, and through his boss you go over his head.',
         },
         {
           q: 'A client claims that in the Netherlands you can’t simply call yourself a management consultant. Is it a protected title?',
@@ -2095,13 +2095,13 @@ export default {
         {
           q: 'You decide to end an assignment halfway. What protects the client most at that moment?',
           options: [
-            'Keeping your analysis until the client has found a new adviser',
+            'Recommending another adviser who can finish the work',
             'Handing over your analyses, files and agreements now',
             'A letter in which you explain why you are stopping',
             'Finishing the part of the assignment you are working on for free',
           ],
           answer: 'Handing over your analyses, files and agreements now',
-          why: 'The people at the client have to go on without you. If they get what you have, someone else doesn’t have to start again. If you hold something back until there is a successor, the work stops. One finished part helps little if the rest is still on your laptop.',
+          why: 'The people at the client have to go on without you. If they get what you have, someone else doesn’t have to start again. Recommending a successor is decent, but they need your work too. One finished part helps little if the rest is still on your laptop.',
         },
         {
           q: 'A client wants €200,000 from you, because there was an error in your analysis. Your general terms contain a liability cap. What does that usually mean for you?',
@@ -2274,9 +2274,9 @@ export default {
         },
         {
           q: 'Your only contact at a client is the sponsor. What is the biggest risk for the relationship with that client?',
-          options: ['She mainly tells you what goes well in the project', 'She wants a discount, because you know one another well', 'She has too little time to answer your questions', 'She gets another job, and nobody else knows you'],
-          answer: 'She gets another job, and nobody else knows you',
-          why: 'If she leaves, you start from zero again. That she is busy or paints too rosy a picture is awkward, but you can talk to her about that. So make sure you also know her boss and the people on the floor, and that they see what the project delivers.',
+          options: ['She mainly tells you what goes well in the project', 'She asks you more often to do something extra', 'She has too little time to answer your questions', 'She gets another job at a different company'],
+          answer: 'She gets another job at a different company',
+          why: 'If she leaves, nobody knows you and you start from zero again. That she is busy, asks for extra work or paints too rosy a picture is awkward, but you can talk to her about that. So make sure you also know her boss and the people on the floor, and that they see what the project delivers.',
         },
         {
           q: 'At the end of a project you want to point the client to an “adjacent problem”. What kind of problem is that?',

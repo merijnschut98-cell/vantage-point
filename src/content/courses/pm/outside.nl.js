@@ -383,10 +383,10 @@ export default {
           "options": [
             "Eerst zeggen dat je geen techneut bent, en dan je vraag stellen",
             "Je vraag na afloop mailen aan de engineer die de keuze maakte",
-            "Zeggen waarom je het vraagt, en wat je ermee wilt",
+            "Zeggen waarvoor je het moet weten, en dan je vraag stellen",
             "Vragen of iemand het hele ontwerp nog eens wil uitleggen"
           ],
-          "answer": "Zeggen waarom je het vraagt, en wat je ermee wilt",
+          "answer": "Zeggen waarvoor je het moet weten, en dan je vraag stellen",
           "why": "Zeg bijvoorbeeld: “Ik wil het risico snappen. Wat betekent dit voor de datum?” Dan hoort de groep dat je aan het project denkt. Zeg je eerst dat je geen techneut bent, dan maak je jezelf klein. En mail je het later, dan is het besluit misschien al genomen."
         },
         {
@@ -403,13 +403,13 @@ export default {
         {
           "q": "In je eerste week laat een engineer de plattegrond van de fabriek zien. Je ziet dat twee gebouwen met een heel lange kabelroute zijn verbonden en je vraagt je af waarom. Wat doet een beginnersgeest?",
           "options": [
-            "Aannemen dat de engineers er een goede reden voor hebben",
-            "Het bij de risico’s zetten, want een lange kabel is kwetsbaar",
-            "Vragen waarom, hoe simpel die vraag ook klinkt",
-            "Het opschrijven, en later in de tekeningen opzoeken"
+            "Om de tekeningen van de kabelroute vragen",
+            "Het bij de risico’s zetten, want lang is kwetsbaar",
+            "Meteen vragen waarvoor die omweg nodig is",
+            "Het opschrijven, en eerst meer over kabels lezen"
           ],
-          "answer": "Vragen waarom, hoe simpel die vraag ook klinkt",
-          "why": "Wie er al jaren werkt, ziet zo’n kabelroute niet meer. Jouw vraag haalt de reden boven tafel, of laat zien dat niemand hem nog weet. Misschien is er een goede reden, maar die ken je pas als je het vraagt. En in een tekening staat wel hoe het loopt, maar niet waarom."
+          "answer": "Meteen vragen waarvoor die omweg nodig is",
+          "why": "Wie er al jaren werkt, ziet zo’n kabelroute niet meer. Jouw vraag haalt de reden boven tafel, of laat zien dat niemand hem nog weet. Een beginner mag dat vragen, hoe simpel het ook klinkt. In een tekening staat wel hoe de kabel loopt, maar niet waarom."
         }
       ],
       "practice": [
@@ -655,15 +655,15 @@ export default {
           "why": "Dat je het zelf noemt, laat zien dat je het serieus neemt. Daarna telt alleen wat ze ziet: doe je nu wel wat je zegt? Een lange uitleg klinkt als een smoes, en een cadeautje verandert niets aan de vraag of ze op je kan rekenen."
         },
         {
-          "q": "Een teamlid vertelt je dat iets vertraging heeft. Je wilt dat mensen je slecht nieuws blijven brengen, omdat ze zich veilig bij je voelen. Wat doe je?",
+          "q": "Teamlid Sanne vertelt je dat iets vertraging heeft. Je wilt dat mensen je slecht nieuws blijven brengen, omdat ze zich veilig bij je voelen. Wat doe je?",
           "options": [
-            "Eerst met haar uitzoeken bij wie de vertraging ontstond",
-            "Haar bedanken, en vragen waarmee je kunt helpen",
-            "Vragen of ze de volgende keer ook een oplossing meebrengt",
-            "Zeggen dat het niet erg is, en zelf de planning aanpassen"
+            "Haar bedanken, en uitzoeken bij wie de vertraging ontstond",
+            "Haar bedanken, en vragen waarmee je haar kunt helpen",
+            "Haar bedanken, en de volgende keer om een oplossing vragen",
+            "Haar bedanken, en het zelf verder met de sponsor regelen"
           ],
-          "answer": "Haar bedanken, en vragen waarmee je kunt helpen",
-          "why": "Ze bracht slecht nieuws en kreeg hulp, dus de volgende keer komt ze weer. Zoek je eerst wie het deed, of vraag je om een oplossing, dan wacht ze langer. “Niet erg” is aardig, maar misschien is het wel erg, en dan mist zij jouw hulp."
+          "answer": "Haar bedanken, en vragen waarmee je haar kunt helpen",
+          "why": "Ze bracht slecht nieuws en kreeg hulp, dus de volgende keer komt ze weer. Zoek je wie het deed, of vraag je om een oplossing, dan wacht ze langer. Neem je het over, dan bedoel je het goed, maar je weet nog niet wat zij nodig heeft en het gaat over haar hoofd heen."
         }
       ],
       "practice": [
@@ -879,12 +879,12 @@ export default {
           "lintOk": "Twee of zoveel als nodig zijn de echte misverstanden over de A in RACI.",
           "q": "Je maakt een tabel met wie wat doet in je project, een RACI. Per taak zet je er ook in wie Accountable is: wie ervoor instaat dat het goed komt. Hoeveel mensen zet je daar bij één taak neer?",
           "options": [
-            "Eén, ook als er vijf mensen aan werken",
+            "Eén: degene die jij erop aanspreekt",
             "Twee: wie het uitvoert en zijn manager",
             "Twee: iemand van de klant en iemand van jou",
             "Zoveel als er aan de taak meewerken"
           ],
-          "answer": "Eén, ook als er vijf mensen aan werken",
+          "answer": "Eén: degene die jij erop aanspreekt",
           "why": "Staan er twee namen, dan denkt ieder dat de ander oplet, en bij een probleem wijzen ze naar elkaar. Ook klant en leverancier samen werkt dus niet. Met één naam weet je wie je belt. Wie de taak uitvoert, krijgt in de tabel een andere letter, de R."
         },
         {
@@ -2922,10 +2922,10 @@ export default {
           "options": [
             "Het melden bij de sponsor, voordat het groter wordt",
             "Het noteren, en bij de volgende demo extra goed opletten",
-            "Een nieuwe datum voor de demo vastleggen in het contract",
-            "Vragen wat er nog niet werkt, en vragen of je dat mag zien"
+            "De leverancier om een nieuwe datum voor de demo vragen",
+            "Vragen wat er nog niet werkt, en of je dat mag zien"
           ],
-          "answer": "Vragen wat er nog niet werkt, en vragen of je dat mag zien",
+          "answer": "Vragen wat er nog niet werkt, en of je dat mag zien",
           "why": "Misschien was iemand ziek. Dat hoor je als je vraagt wat er nog niet werkt. Ga je meteen naar de sponsor, dan maak je ruzie over iets wat niets hoeft te zijn. Wacht je op de volgende demo, dan ben je misschien te laat. En een nieuwe datum zegt nog niet wat er speelt."
         },
         {
@@ -2933,11 +2933,11 @@ export default {
           "options": [
             "Of het team zijn geplande uren deze maand heeft gemaakt",
             "Of iemand week na week meldt dat het bijna klaar is",
-            "Of de technische tekeningen er verzorgd uitzien",
+            "Of de mijlpalen van deze maand zijn afgevinkt",
             "Of de status op het weekrapport nog groen is"
           ],
           "answer": "Of iemand week na week meldt dat het bijna klaar is",
-          "why": "Zegt iemand drie weken lang dat het bijna klaar is, dan zit hij waarschijnlijk vast. Uren en nette tekeningen zeggen niet of het werkt, en groen vult het team zelf in. Vraag dan: wat is er precies nog niet af, en wat kan ik al zien?"
+          "why": "Zegt iemand drie weken lang dat het bijna klaar is, dan zit hij waarschijnlijk vast. Uren, vinkjes en groen vult het team zelf in, en die zeggen niet of het werkt. Vraag dan: wat is er precies nog niet af, en wat kan ik al zien?"
         }
       ],
       "practice": [
@@ -3683,13 +3683,13 @@ export default {
         {
           "q": "Een vertraging raakt de fabrieksdirecteur, de operators aan de lijn en de engineers van de leverancier. Hoe vertel je het hun?",
           "options": [
-            "Eén technisch rapport voor de hele groep, zodat de feiten gelijk blijven",
+            "Eén bericht voor de hele groep, zodat iedereen hetzelfde leest",
             "Dezelfde feiten voor elke groep, in de eigen termen",
-            "Eerst aan de directeur, die het daarna aan de rest vertelt",
-            "Elke groep een eigen deel, zodat niemand onnodig schrikt"
+            "Eerst de directeur, die daarna bepaalt wat de rest hoort",
+            "Elke groep het deel dat haar raakt, en de rest als ze ernaar vraagt"
           ],
           "answer": "Dezelfde feiten voor elke groep, in de eigen termen",
-          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Het verhaal is hetzelfde, alleen de woorden zijn anders. Krijgt elke groep een ander deel, dan gaan ze vergelijken en vertrouwen ze je niet meer."
+          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Eén bericht is eerlijk, maar de helft snapt het niet of leest het niet uit. Laat je een deel weg, dan gaan de groepen vergelijken en vertrouwen ze je niet meer."
         }
       ],
       "practice": [

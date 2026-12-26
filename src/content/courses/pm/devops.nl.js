@@ -2726,13 +2726,13 @@ export default {
         {
           q: 'In 2012 werkte handelsfirma Knight Capital acht computers bij, maar vergat er één. Een oude schakelaar in de software kreeg een nieuwe betekenis. In drie kwartier verloor de firma honderden miljoenen dollars. Wat ging er mis?',
           options: [
-            'Een hacker kwam via de schakelaar de computers in',
+            'De vergeten computer stond stil, dus orders bleven liggen',
             'Het netwerk viel uit, dus orders gingen dubbel de deur uit',
-            'De bijgewerkte computers raakten vol en stopten',
-            'Eén computer las de schakelaar nog op de vorige manier',
+            'De bijgewerkte computers lazen de schakelaar verkeerd',
+            'De vergeten computer las de schakelaar op de oude manier',
           ],
-          answer: 'Eén computer las de schakelaar nog op de vorige manier',
-          why: 'Op de vergeten computer zette de schakelaar oude code aan, en die begon uit zichzelf te handelen. Een storing in het netwerk was er niet voor nodig. Twee lessen: haal oude code weg in plaats van een schakelaar te hergebruiken, en controleer of iedere computer dezelfde versie heeft.',
+          answer: 'De vergeten computer las de schakelaar op de oude manier',
+          why: 'Op de vergeten computer zette de schakelaar oude code aan, en die begon uit zichzelf te handelen. Had hij stilgestaan, dan was de schade klein gebleven. De andere computers deden wat ze moesten doen. Twee lessen: haal oude code weg in plaats van een schakelaar te hergebruiken, en controleer of iedere computer dezelfde versie heeft.',
         },
         {
           q: 'Zaterdag krijgt een fabriek een nieuw systeem. Gaat het mis, dan moet het team terug naar het oude. Daar maakt het vooraf een plan voor. Wat moet er zeker in staan?',

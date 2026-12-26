@@ -1432,9 +1432,9 @@ export default {
         },
         {
           q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Where can the project save, so that the money will still do?”'],
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Which part pays off soonest, so that we go on with that?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
-          why: 'That question looks only at the future, without the weight of earlier choices. If you ask how much has been spent, you look back. If you ask about extra people or saving, you already assume that you will carry on.',
+          why: 'That question looks ahead, without the weight of earlier choices. If you ask how much has been spent, you look back. If you ask about extra people or the part that pays off soonest, you already assume that you will carry on. That can be the next question, if the answer is yes.',
         },
       ],
       practice: [
@@ -2475,9 +2475,9 @@ export default {
         },
         {
           q: 'Two department heads cannot agree on the order of the lines and the decision is stuck. You are going to escalate. What do you do?',
-          options: ['Go to the sponsor with the head you think is right', 'Let both department heads go to their own line manager', 'Put it on the agenda of next month’s steering group', 'Tell them you take the decision to the sponsor, with options and advice'],
+          options: ['Ask the sponsor to go and talk to the two department heads first', 'Let both department heads go to their own line manager', 'Put it on the agenda of next month’s steering group', 'Tell them you take the decision to the sponsor, with options and advice'],
           answer: 'Tell them you take the decision to the sponsor, with options and advice',
-          why: 'You take the open decision higher up, not the people. If you bring one head along, you have taken sides. If they go to their own bosses, there will soon be four people who disagree. And waiting a month costs a month.',
+          why: 'You take the open decision higher up, not the people. With options and advice the sponsor can choose at once. If you have them talk to the heads first, the discussion starts again. If the heads go to their own bosses, there will soon be four people who disagree. And waiting a month costs a month.',
         },
         {
           q: 'In a decision note you write: “If there is no decision on the 15th, we carry on with option A.” What is this for?',

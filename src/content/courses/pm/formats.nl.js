@@ -2057,7 +2057,7 @@ export default {
           options: [
             'Je stelt een gesloten vraag, dus je krijgt een ja of een nee',
             'Mensen gaan je napraten, want jij leidt de sessie',
-            'Je vergelijkt de drie opties niet op dezelfde punten',
+            'Je vergelijkt de opties niet op dezelfde punten',
             'Je vraagt om een besluit terwijl er nog ideeën komen',
           ],
           answer: 'Mensen gaan je napraten, want jij leidt de sessie',

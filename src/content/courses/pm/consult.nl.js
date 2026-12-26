@@ -1401,15 +1401,15 @@ export default {
       said: 'Wat je hoort in projecten: “Ik hoef geen praatje. Ik wil een plan.”',
       recall: [
         {
-          q: 'Schein raadt aan om een klant vanaf het eerste contact als mens te benaderen, en ook iets van jezelf te laten zien. Wat is volgens hem de grootste winst?',
+          q: 'Schein raadt aan om een klant al in het eerste gesprek als mens te benaderen, en ook iets van jezelf te laten zien. Je weet dan nog niet wat zijn probleem is. Wat levert het je op dat moment het meest op?',
           options: [
-            'Klanten vertellen je dan eerder wat er echt speelt',
+            'De klant vertelt dan eerder wat er echt speelt',
             'De klant kiest dan eerder voor jouw bureau',
             'De klant neemt je advies dan sneller over',
             'Je merkt dan sneller of de klant bij je past',
           ],
-          answer: 'Klanten vertellen je dan eerder wat er echt speelt',
-          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Dat hij je sneller kiest of volgt, is mooi meegenomen. Maar zonder het echte probleem los je het verkeerde op.',
+          answer: 'De klant vertelt dan eerder wat er echt speelt',
+          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Dat hij je sneller kiest of volgt, is mooi meegenomen, maar je hebt nog geen advies. Zonder het echte probleem los je straks het verkeerde op.',
         },
         {
           q: 'Bij een klant hangen de problemen zo door elkaar dat je niet kunt voorspellen wat een verandering doet. Wat is dan een goede volgende zet?',
@@ -2141,9 +2141,9 @@ export default {
       recall: [
         {
           q: 'Je overweegt een opdracht te beëindigen omdat de klant je advies blijft negeren. Wat komt er meestal eerst, voordat je terugtreedt?',
-          options: ['De opdracht opzeggen, met de afgesproken opzegtermijn', 'Het voorleggen aan de baas van de sponsor', 'Het werk vast rustig afbouwen, zodat de klant eraan went', 'Er onder vier ogen over praten, en het daarna opschrijven'],
+          options: ['De opdracht opzeggen, met de afgesproken opzegtermijn', 'Het voorleggen aan de baas van de sponsor', 'Je advies nog één keer sturen, met een betere onderbouwing', 'Er onder vier ogen over praten, en het daarna opschrijven'],
           answer: 'Er onder vier ogen over praten, en het daarna opschrijven',
-          why: 'Misschien weet de klant niet hoe ernstig jij het vindt. Zeg je het onder vier ogen, dan kan hij nog iets veranderen, en op papier staat daarna wat je zei. Netjes opzeggen komt pas daarna. Ga je eerst naar zijn baas, dan passeer je hem.',
+          why: 'Misschien weet de klant niet hoe ernstig jij het vindt. Zeg je het onder vier ogen, dan kan hij nog iets veranderen, en op papier staat daarna wat je zei. Stuur je je advies nog eens, dan hoort hij niet dat je wilt stoppen. Opzeggen komt pas later, en via zijn baas passeer je hem.',
         },
         {
           q: 'Een klant beweert dat je je in Nederland niet zomaar organisatieadviseur mag noemen. Is dat een beschermde titel?',
@@ -2159,13 +2159,13 @@ export default {
         {
           q: 'Je besluit een opdracht halverwege te beëindigen. Wat beschermt de klant op dat moment het meest?',
           options: [
-            'Je analyse bewaren tot de klant een nieuwe adviseur heeft gevonden',
+            'Een andere adviseur aanbevelen die het werk kan afmaken',
             'Je analyses, bestanden en afspraken nu overdragen',
             'Een brief waarin je uitlegt waarom je stopt',
             'Het deel van de opdracht waar je aan werkt nog gratis afmaken',
           ],
           answer: 'Je analyses, bestanden en afspraken nu overdragen',
-          why: 'De mensen bij de klant moeten verder zonder jou. Krijgen ze wat je hebt, dan hoeft een ander niet opnieuw te beginnen. Houd je iets achter tot er een opvolger is, dan ligt het werk stil. Eén af onderdeel helpt weinig als de rest nog op jouw laptop staat.',
+          why: 'De mensen bij de klant moeten verder zonder jou. Krijgen ze wat je hebt, dan hoeft een ander niet opnieuw te beginnen. Een opvolger aanbevelen is netjes, maar die heeft jouw werk ook nodig. Eén af onderdeel helpt weinig als de rest nog op jouw laptop staat.',
         },
         {
           q: 'Een klant wil €200.000 van je, omdat er een fout in je analyse zat. In je algemene voorwaarden staat een aansprakelijkheidsbeperking. Wat betekent die meestal voor jou?',
@@ -2338,9 +2338,9 @@ export default {
         },
         {
           q: 'Je enige contact bij een klant is de sponsor. Wat is het grootste risico voor de relatie met die klant?',
-          options: ['Zij vertelt je vooral wat goed gaat in het project', 'Zij wil korting, omdat jullie elkaar goed kennen', 'Zij heeft te weinig tijd om je vragen te beantwoorden', 'Zij krijgt een andere baan, en niemand anders kent je'],
-          answer: 'Zij krijgt een andere baan, en niemand anders kent je',
-          why: 'Vertrekt ze, dan begin je weer bij nul. Dat ze het druk heeft of een te mooi beeld geeft is lastig, maar daar kun je met haar over praten. Zorg dus dat je ook haar baas en de mensen op de werkvloer kent, en dat zij zien wat het project oplevert.',
+          options: ['Zij vertelt je vooral wat goed gaat in het project', 'Zij vraagt je vaker om er iets extra’s bij te doen', 'Zij heeft te weinig tijd om je vragen te beantwoorden', 'Zij krijgt een andere baan bij een ander bedrijf'],
+          answer: 'Zij krijgt een andere baan bij een ander bedrijf',
+          why: 'Vertrekt ze, dan kent niemand je en begin je weer bij nul. Dat ze het druk heeft, extra werk vraagt of een te mooi beeld geeft is lastig, maar daar kun je met haar over praten. Zorg dus dat je ook haar baas en de mensen op de werkvloer kent, en dat zij zien wat het project oplevert.',
         },
         {
           q: 'Aan het eind van een project wil je de klant wijzen op een “aangrenzend probleem”. Wat voor probleem is dat?',

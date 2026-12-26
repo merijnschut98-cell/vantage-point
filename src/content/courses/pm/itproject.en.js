@@ -1164,10 +1164,10 @@ export default {
             'By choosing a consultancy that introduced this package before',
             'By choosing one party that supplies software and advice',
             'By recording together beforehand, per task, who does it',
-            'By putting a fixed start date in the contract',
+            'By giving people a training before the start',
           ],
           answer: 'By recording together beforehand, per task, who does it',
-          why: 'Each thought another was doing it. With a table with a row per task you see an empty box before anything is signed. An experienced consultancy or one party may help, but then too nobody may have taken on the training.',
+          why: 'Each thought another was doing it. With a table with a row per task you see an empty box before anything is signed. A training before the start is good, but someone has to take that on too, and you do not see the next gap that way. The same goes for an experienced consultancy or one party.',
         },
       ],
       situation: {
@@ -3119,7 +3119,7 @@ export default {
           options: [
             'The test data was wrong, or someone did not know the screen yet',
             'The testers wrote down one fault six times',
-            'The system was changed once more after the test',
+            'The 6 problems are too rare to be worth repairing',
             'They are faults that the supplier does not want to solve',
           ],
           answer: 'The test data was wrong, or someone did not know the screen yet',

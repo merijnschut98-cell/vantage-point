@@ -834,10 +834,10 @@ export default {
             "Apply for the permit earlier, while other work goes on",
             "Show the 12 days apart in the report, separate from your own time",
             "Ask the municipality to give your applications priority",
-            "Apply when the other work is finished, so that it is right first time"
+            "Tell the customer at the start that the permit takes 12 days"
           ],
           "answer": "Apply for the permit earlier, while other work goes on",
-          "why": "The term is fixed, but the moment you apply is not. That way the 12 days run while other work is being done. Showing them apart in the report is honest, but the customer waits just as long. You cannot count on priority from the municipality."
+          "why": "The term is fixed, but the moment you apply is not. That way the 12 days run while other work is being done. If you tell the customer, or show the days apart in the report, you are honest, but they wait just as long. You cannot count on priority from the municipality."
         }
       ],
       "practice": [

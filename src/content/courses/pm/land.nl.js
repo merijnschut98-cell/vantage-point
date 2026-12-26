@@ -109,7 +109,7 @@ export default {
           why: 'Omstellen leer je met je handen. De operator ziet het eerst, doet het dan zelf en jij verbetert hem meteen als het misgaat. Van slides of een mail weet hij hoe het moet, maar kan hij het nog niet.',
         },
         {
-          q: 'Een week na de training kijk je bij de omstelling: acht van de twaalf operators slaan dezelfde stap over. Waar wijst dat het meest op?',
+          q: 'Een week na de training kijk je bij de omstelling: acht van de twaalf operators slaan dezelfde stap over. Je vraagt ernaar. “Welke stap?” zegt de een na de ander. Waar wijst dat het meest op?',
           options: [
             'Dat acht operators tijdens de training niet goed opletten',
             'Dat de instructie of de training beter moet',
@@ -117,7 +117,7 @@ export default {
             'Dat acht operators de training nog eens moeten volgen',
           ],
           answer: 'Dat de instructie of de training beter moet',
-          why: 'Een fout die veel mensen delen, wijst naar de instructie of de training. Geef je dezelfde training nog eens, dan slaan ze de stap weer over. Op het hockeyveld ook: rennen bij het druk zetten acht spelers de verkeerde kant op, dan zet je geen acht man op de bank. Je legt het drukzetten opnieuw uit.',
+          why: 'Een fout die veel mensen delen, wijst naar de training. Vonden ze de stap onnodig, dan kenden ze hem wel. Geef je dezelfde training nog eens, dan missen ze hem weer. Op het hockeyveld ook: rennen acht spelers de verkeerde kant op, dan zet je geen acht man op de bank. Je legt het opnieuw uit.',
         },
         {
           q: 'De nieuwe omstelchecklist gaat over zes weken live. Wanneer geef je de training aan de operators?',
@@ -723,12 +723,12 @@ export default {
           q: 'Een standaard op de lijn is drie jaar oud. Het afgelopen halfjaar kwam er van dertig operators geen enkel voorstel om hem te verbeteren. Op het ideeënbord hangen nog negen oudere voorstellen, zonder antwoord. Wat is de meest waarschijnlijke verklaring?',
           options: [
             'Mensen zijn gestopt met voorstellen, want er gebeurt niets mee',
-            'De standaard is na drie jaar zo goed dat verbeteren lastig wordt',
+            'De operators weten niet dat ze zelf iets mogen voorstellen',
             'De operators hebben het te druk om over het werk na te denken',
-            'De operators kennen de standaard niet goed genoeg om iets te zien',
+            'Het bord hangt op een plek waar operators weinig komen',
           ],
           answer: 'Mensen zijn gestopt met voorstellen, want er gebeurt niets mee',
-          why: 'De negen kaartjes laten zien dat er wel ideeën waren, en dat niemand erop reageerde. Dan houdt het vanzelf op. “Zo goed dat verbeteren lastig wordt” is de prettige verklaring, maar elk proces kan beter. Geef dus eerst antwoord op wat er hangt.',
+          why: 'De negen kaartjes laten zien dat operators het bord kennen en ideeën hadden, en dat niemand erop reageerde. Dan houdt het vanzelf op. Drukte kan meespelen, maar verklaart niet waarom er nog negen zonder antwoord hangen. Geef dus eerst antwoord op wat er hangt.',
         },
       ],
       practice: [
@@ -1301,11 +1301,11 @@ export default {
           options: [
             'Tellen hoeveel planners de mail met de boodschap hebben geopend of doorgestuurd',
             'De teamleiders vragen of ze de boodschap hebben doorgegeven',
-            'Kijken hoeveel vragen en klachten er in die weken zijn binnengekomen',
+            'De planners per mail vragen of de uitleg duidelijk was',
             'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
           ],
           answer: 'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
-          why: 'Het gaat erom wat mensen begrepen hebben, niet om wat jij verstuurd hebt. De teamleiders weten of ze het hebben verteld, maar niet of het is begrepen. En weinig vragen kan ook betekenen dat het niemand is opgevallen.',
+          why: 'Het gaat erom wat mensen begrepen hebben, niet om wat jij verstuurd hebt. De teamleiders weten of ze het hebben verteld, maar niet of het is aangekomen. En vraag je of het duidelijk was, dan zeggen de meesten ja, ook wie het anders begreep. Laat ze het dus zelf navertellen.',
         },
       ],
       practice: [
@@ -1846,16 +1846,16 @@ export default {
           why: 'Misschien ligt de checklist op een onhandige plek of duurt hij te lang. Dat hoor je door te vragen. Met een naam bij de actie gebeurt er ook iets. Schrijf je op wie iets fout doet, dan verstoppen mensen fouten voor je. En invullen lost het één dag op.',
         },
         {
-          q: 'Teamleider Kees heeft een kaart met vijftien vaste dingen die hij elke dag of week moet nalopen. Hij vinkt ze elke vrijdag allemaal in één keer af. Wat doe je?',
+          q: 'Teamleider Kees heeft een kaart met vijftien vaste punten die hij elke dag moet nalopen. Dat kost twee uur, en die heeft hij niet. Hij vinkt ze elke vrijdag allemaal in één keer af. Wat doe je?',
           hint: 'Denk aan wat er met de vaste ronde gebeurt als die alleen nog vakjes oplevert.',
           options: [
-            'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
+            'De kaart samen inkorten tot drie of vier punten',
             'Hem vragen de kaart voortaan bij jou in te leveren',
-            'Een digitale app invoeren die de tijdstippen van de checks vastlegt',
-            'Hem nog eens uitleggen waarom de vijftien punten nodig zijn',
+            'Met hem per punt een vaste tijd op de dag afspreken',
+            'Hem laten zien wat er misgaat als hij een punt overslaat',
           ],
-          answer: 'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
-          why: 'Vijftien punten passen niet in zijn werkdag, dus wordt de kaart papierwerk. Drie die echt gebeuren zijn beter dan vijftien op papier. Een app of elke ochtend inleveren laat zien dat hij het niet doet, maar dat weet je al. En uitleg geeft hem niet meer tijd.',
+          answer: 'De kaart samen inkorten tot drie of vier punten',
+          why: 'Vijftien punten passen niet in zijn werkdag, dus wordt de kaart papierwerk. Drie die echt gebeuren zijn beter dan vijftien op papier. Vaste tijden of uitleg helpen iemand die het kan maar vergeet. Hier komt er geen tijd bij. En inleveren laat zien wat je al weet.',
         },
       ],
       practice: [

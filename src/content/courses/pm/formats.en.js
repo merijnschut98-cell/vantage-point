@@ -2057,7 +2057,7 @@ export default {
           options: [
             'You ask a closed question, so you get a yes or a no',
             'People will echo you, because you lead the session',
-            'You do not compare the three options on the same points',
+            'You do not compare the options on the same points',
             'You ask the group for a decision while ideas are still coming',
           ],
           answer: 'People will echo you, because you lead the session',

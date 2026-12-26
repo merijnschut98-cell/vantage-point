@@ -1163,12 +1163,12 @@ export default {
           q: 'Een senior manager gaat tegen je feedback in: “Zo ging het niet.” Wat doe je?',
           options: [
             'De feiten nog eens noemen, met de tijd en de plaats erbij',
-            'Zeggen dat jullie het allebei anders zagen, en doorgaan',
+            'Zeggen wat het effect op jou was, los van wat er gebeurde',
             'Een collega erbij vragen die het ook gezien heeft',
             'Vragen wat hij zag, en naar zijn versie luisteren',
           ],
           answer: 'Vragen wat hij zag, en naar zijn versie luisteren',
-          why: 'Noem je de feiten nog eens, dan wordt het een wedstrijd en die win je niet. Met een getuige erbij wordt het een verhoor. Vraag je wat hij zag, dan hoor je misschien iets nieuws. Daarna kun je jouw waarneming er rustig naast leggen.',
+          why: 'Noem je de feiten nog eens, dan wordt het een wedstrijd en die win je niet. Met een getuige erbij wordt het een verhoor. Het effect noemen kan straks, maar nu hoort hij dat zijn versie er niet toe doet. Vraag je wat hij zag, dan kun je jouw waarneming er daarna rustig naast leggen.',
         },
         {
           kind: 'match',
@@ -1676,13 +1676,13 @@ export default {
         {
           q: 'Het gesprek met je klant over zijn ploegleider was lastig maar open. Hoe sluit je het goed af?',
           options: [
-            'Vragen of de klant nog iets kwijt wil',
+            'Vragen hoe de klant op het gesprek terugkijkt',
             'Afspreken dat jullie er volgende week op terugkomen',
             'Hardop herhalen wie wat doet, en wanneer',
             'Hem bedanken, en zeggen dat je het gesprek waardeert',
           ],
           answer: 'Hardop herhalen wie wat doet, en wanneer',
-          why: 'Zeg je niets hardop, dan denkt hij misschien dat jij het gesprek met de ploegleider voert, en jij dat hij het doet. “Jij praat donderdag met hem, ik bel je vrijdag” laat daar geen twijfel over.',
+          why: 'Zeg je niets hardop, dan denkt hij misschien dat jij het gesprek met de ploegleider voert, en jij dat hij het doet. “Jij praat donderdag met hem, ik bel je vrijdag” laat daar geen twijfel over. Bedanken of samen terugkijken is prettig, maar daarmee is dat nog niet afgesproken.',
         },
         {
           kind: 'all',
@@ -2731,16 +2731,16 @@ export default {
         },
         {
           kind: 'mc',
-          q: 'Iemand die voor het eerst zelf verbeterexperimenten bijhoudt, krijgt daarvoor een vast formulier (een starterkata). Waarom houdt hij zich daar eerst precies aan?',
+          q: 'Iemand die voor het eerst zelf verbeterexperimenten bijhoudt, krijgt daarvoor een vast formulier (een starterkata). Wat is de belangrijkste reden dat hij zich daar eerst precies aan houdt?',
           hint: 'Bedenk wat een beginner nog niet kan beoordelen.',
           options: [
             'Hij snapt de stappen dan voordat hij ze verandert',
-            'Zijn coach kan het dan met andere formulieren vergelijken',
+            'Zijn coach kan het dan met andere experimenten vergelijken',
             'Zijn experimenten mislukken dan minder vaak',
-            'Hij is dan sneller klaar met het formulier invullen',
+            'Hij vergeet dan geen stap als het een keer druk is',
           ],
           answer: 'Hij snapt de stappen dan voordat hij ze verandert',
-          why: 'Wie een stap overslaat zonder te weten waar die voor is, mist misschien net het belangrijkste. Heeft hij het een tijd precies zo gedaan, dan weet hij wat hij kan aanpassen en wat niet. Het formulier voorkomt geen mislukte experimenten: daar leert hij juist van.',
+          why: 'Wie een stap overslaat zonder te weten waar die voor is, mist misschien net het belangrijkste. Heeft hij het een tijd precies zo gedaan, dan weet hij wat hij kan aanpassen. Niets vergeten of kunnen vergelijken is handig, maar daarvan leert hij het niet. En van mislukte experimenten leert hij juist.',
         },
       ],
       practice: [
@@ -3189,11 +3189,11 @@ export default {
           options: [
             '“Ik weet het niet zeker, maar ik denk dat het wel klopt.”',
             '“Dat weet ik nog niet. Ik kom er donderdag bij je op terug.”',
-            '“Goede vraag. Daar komen we later in het project nog op terug.”',
-            '“Dat kun je het best aan mijn manager vragen, die weet dat wel.”',
+            '“Goede vraag. Ik zet hem op de lijst voor het volgende overleg.”',
+            '“Dat weet mijn manager beter. Ik vraag of die je belt.”',
           ],
           answer: '“Dat weet ik nog niet. Ik kom er donderdag bij je op terug.”',
-          why: 'Je geeft toe dat je het niet weet, en hij weet wanneer hij het wel hoort. Kom je donderdag echt terug, dan vertrouwt hij je juist meer. Een gok met een slag om de arm klinkt eerlijk, maar hij onthoudt het getal en niet de slag.',
+          why: 'Je geeft toe dat je het niet weet, en hij weet wanneer hij het wel hoort. Kom je donderdag echt terug, dan vertrouwt hij je juist meer. Een gok met een slag om de arm klinkt eerlijk, maar hij onthoudt de gok. Met een lijst of je manager weet hij nog niet wanneer er iets komt.',
         },
         {
           q: 'Je moet zo presenteren en voelt je zenuwen opkomen. Welk ademritme kan je hartslag helpen kalmeren?',
@@ -3271,12 +3271,12 @@ export default {
           q: 'Een senior zegt in het overleg dat je voorstel te vroeg komt, en jij vindt van niet. Wat is de beste reactie?',
           options: [
             '“Terecht punt. Dit laat de data zien. Hoe kijk jij daarnaar?”',
-            '“Terecht punt. Dan kom ik er volgende maand op terug.”',
-            '“De data is duidelijk. Ik loop de cijfers nog eens met je door.”',
+            '“Terecht punt. Wat moet er volgens jou eerst gebeuren?”',
+            '“Ik snap je zorg. De data laat zien dat het nu al kan.”',
             '“Laten we na het overleg samen kijken of het te vroeg is.”',
           ],
           answer: '“Terecht punt. Dit laat de data zien. Hoe kijk jij daarnaar?”',
-          why: 'Je erkent zijn punt, legt jouw feiten ernaast en vraagt hem mee te kijken. Uitstellen klinkt beleefd, maar dan geef je je voorstel weg terwijl jij erachter staat. En ga je de cijfers nog eens doorlopen, dan voelt hij zich niet gehoord.',
+          why: 'Je erkent zijn punt, legt jouw feiten ernaast en vraagt hem mee te kijken. Vraag je wat er eerst moet gebeuren, dan geef je al toe dat het te vroeg is, en dat vind je niet. Zeg je dat het nu al kan, dan staat jouw mening tegenover de zijne en is het gesprek klaar.',
         },
       ],
       situation: {

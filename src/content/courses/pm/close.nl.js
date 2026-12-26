@@ -1851,15 +1851,15 @@ export default {
       "title": "Registers en restrisico’s overdragen",
       "pre": [
         {
-          "q": "Bij de afsluiting van een lijnverhuizing staat er nog een open risico: de schoonmaakvalidatie na een allergenenwissel, de check dat er geen sporen van bijvoorbeeld noten achterblijven, is nog niet herhaald op de nieuwe plek. Wat doe je ermee?",
+          "q": "Een lijn is verhuisd en je sluit het project af. Eén risico staat nog open: op de nieuwe plek is nog niet gecheckt of na het schoonmaken geen sporen van noten achterblijven. Het lijnteam kan die check zelf doen. Wat doe je ermee?",
           "options": [
             "Afsluiten met het project, want het lijnteam weet dat de check nog moet",
             "In het eindrapport zetten, met een advies aan de sponsor",
             "Op de risicolijst van de lijn zetten, met een eigenaar en een datum",
-            "Het project openhouden tot de validatie op de nieuwe plek is herhaald"
+            "Het project openhouden tot de check op de nieuwe plek klaar is"
           ],
           "answer": "Op de risicolijst van de lijn zetten, met een eigenaar en een datum",
-          "why": "Een risico verdwijnt niet als het project stopt. Op de lijst van de lijn heeft het een eigenaar die er na jou nog is. Een advies in een eindrapport heeft geen eigenaar, en “het team weet het” is na een maand vergeten. Openhouden hoeft niet: de lijn kan de check zelf doen."
+          "why": "Een risico verdwijnt niet als het project stopt. Op de lijst van de lijn heeft het een eigenaar die er na jou nog is. Openhouden klinkt veilig, maar het lijnteam moet het toch doen. Zet erbij dat de lijn tot dan niet wisselt tussen producten met en zonder noten. Een advies in een rapport heeft geen eigenaar."
         }
       ],
       "parts": [
@@ -2958,15 +2958,15 @@ export default {
           "why": "Bij het opstarten kun je nog iets anders doen met wat een ander leerde: een andere planning, een extra controle. Gaat het al mis of is het project klaar, dan komt dezelfde les te laat. PRINCE2 maakt er daarom een vaste stap van bij de start."
         },
         {
-          "q": "Een bureau heeft een kennisbank met 300 lessen uit oude projecten. Iedere collega kent hem, maar bijna niemand zoekt erin. Het bureau wil nu een beter zoeksysteem kopen. Wat is waarschijnlijk de kern van het probleem?",
+          "q": "Een bureau heeft een kennisbank met 300 lessen uit oude projecten. Collega’s kennen hem, maar onder tijdsdruk opent bijna niemand hem. De nieuwste les luidt: “Communiceer beter.” Het bureau wil nu een beter zoeksysteem kopen. Wat is waarschijnlijk de kern van het probleem?",
           "options": [
             "Het zoeken gaat te traag, dus mensen haken onderweg af",
-            "Onder tijdsdruk zoekt niemand, en de lessen zijn vaag",
+            "De lessen zijn vaag, en niemand begint aan zoeken",
             "De lessen staan op projectnaam en niet op onderwerp",
             "Er staan te weinig lessen in om iets bruikbaars te vinden"
           ],
-          "answer": "Onder tijdsdruk zoekt niemand, en de lessen zijn vaag",
-          "why": "Mensen beginnen niet eens met zoeken, dus sneller zoeken of een betere indeling helpt weinig. Een les moet naar het werk komen. Zet haar daarom in het sjabloon of de checklist die mensen toch al gebruiken."
+          "answer": "De lessen zijn vaag, en niemand begint aan zoeken",
+          "why": "Mensen openen de kennisbank niet eens, dus sneller zoeken of een indeling op onderwerp helpt weinig. En wie “communiceer beter” vindt, weet nog niet wat hij moet doen. Een les moet concreet zijn en naar het werk komen. Zet haar daarom in het sjabloon of de checklist die mensen toch al gebruiken."
         },
         {
           "q": "Na een bouwproject heeft je team achttien lessen op post-its. Het bureau heeft een startsjabloon, een afsluitchecklist en een maandelijkse kennissessie. Wat is de beste aanpak?",
@@ -3419,12 +3419,12 @@ export default {
           "q": "Het project is afgesloten en je wilt op een natuurlijke manier in contact blijven met de klant. Wat doe je?",
           "options": [
             "Per kwartaal de nieuwsbrief van je bureau sturen",
-            "Iedere maand bellen of er nieuw werk is",
-            "Wachten tot de klant belt, want die heeft je nummer",
+            "Iedere maand bellen hoe het gaat en of er nieuw werk is",
+            "Na een halfjaar een afspraak voorstellen om bij te praten",
             "Af en toe iets sturen dat past bij hun probleem"
           ],
           "answer": "Af en toe iets sturen dat past bij hun probleem",
-          "why": "Stuur je een artikel over het probleem dat ze noemden, dan zijn ze blij dat je iets laat horen. Doe daarnaast wat je bij de afsluiting beloofde. Een nieuwsbrief gaat over jou, en elke maand vragen om werk wordt vervelend. En als je wacht, vergeten ze je."
+          "why": "Stuur je een artikel over het probleem dat ze noemden, dan zijn ze blij dat je iets laat horen. Doe daarnaast wat je bij de afsluiting beloofde. Een nieuwsbrief gaat over jou, en elke maand vragen om werk wordt vervelend. En hoor je een halfjaar niets van elkaar, dan voelt een afspraak als verkopen."
         },
         {
           "q": "Je sluit een project af en wilt weten waar het volgende project waarschijnlijk begint. Waar zoek je?",
@@ -3917,10 +3917,10 @@ export default {
             "De teamleider leidt het overleg anders dan jij het deed",
             "Op jouw vrije dag is het overleg niet doorgegaan",
             "De teamleider vraagt je na het overleg om tips",
-            "De sponsor wil je over drie maanden terugzien"
+            "Het overleg duurt langer als de teamleider het leidt"
           ],
           "answer": "Op jouw vrije dag is het overleg niet doorgegaan",
-          "why": "Het werk loopt pas zonder jou als het ook doorgaat op een dag dat jij er niet bent. Een eigen manier van leiden is juist een goed teken: de teamleider maakt het van zichzelf. Tips vragen en later terugkijken horen bij een gewone overdracht."
+          "why": "Het werk loopt pas zonder jou als het ook doorgaat op een dag dat jij er niet bent. Een eigen manier van leiden is juist een goed teken: de teamleider maakt het van zichzelf. Tips vragen en er in het begin langer over doen, horen bij leren."
         },
         {
           "q": "Je adviseert een vervolgproject dat jouw bureau zou uitvoeren. Hoe ga je om met het belangenconflict?",

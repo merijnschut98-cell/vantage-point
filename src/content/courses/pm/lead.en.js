@@ -1162,12 +1162,12 @@ export default {
           q: 'A senior manager pushes back on your feedback: “That’s not how it went.” What do you do?',
           options: [
             'Name the facts again, with the time and the place',
-            'Say that you both saw it differently, and move on',
+            'Say what the effect on you was, whatever happened',
             'Bring in a colleague who can confirm your feedback',
             'Ask what they saw, and listen to their version',
           ],
           answer: 'Ask what they saw, and listen to their version',
-          why: 'If you name the facts again, it becomes a contest, and you won’t win it. With a witness it becomes an interrogation. If you ask what they saw, you may hear something new. Then you can calmly put your own observation next to it.',
+          why: 'If you name the facts again, it becomes a contest, and you won’t win it. With a witness it becomes an interrogation. You can name the effect in a moment, but now they hear that their version does not count. If you ask what they saw, you can calmly put your own observation next to it afterwards.',
         },
         {
           kind: 'match',
@@ -1675,13 +1675,13 @@ export default {
         {
           q: 'The conversation with your client about their shift lead was hard but open. How do you close it well?',
           options: [
-            'Ask whether the client wants to add anything',
+            'Ask how the client looks back on the conversation',
             'Agree to come back to it next week',
             'Repeat out loud who does what, and by when',
             'Thank them, and say that you value the conversation',
           ],
           answer: 'Repeat out loud who does what, and by when',
-          why: 'If you say nothing out loud, he may think you will talk to the shift lead, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that.',
+          why: 'If you say nothing out loud, he may think you will talk to the shift lead, and you think he will. “You talk to him on Thursday, I will call you on Friday” leaves no doubt about that. Thanking him or looking back together is pleasant, but it does not settle this.',
         },
         {
           kind: 'all',
@@ -2731,16 +2731,16 @@ export default {
         },
         {
           kind: 'mc',
-          q: 'Someone who records improvement experiments for the first time gets a fixed form for it (a starter kata). Why do they stick to it exactly at first?',
+          q: 'Someone who records improvement experiments for the first time gets a fixed form for it (a starter kata). What is the main reason to stick to it exactly at first?',
           hint: 'Think about what a beginner cannot yet judge.',
           options: [
             'They learn what the steps do before changing them',
-            'Their coach can then compare it with other forms',
+            'Their coach can then compare it with other experiments',
             'Their experiments then fail less often',
-            'They then finish filling in the form faster',
+            'They then do not forget a step on a busy day',
           ],
           answer: 'They learn what the steps do before changing them',
-          why: 'If you skip a step without knowing what it is for, you may miss the most important part. After doing it exactly this way for a while, they know what they can adapt and what they cannot. The form does not prevent failed experiments: those are what they learn from.',
+          why: 'If you skip a step without knowing what it is for, you may miss the most important part. After doing it exactly this way for a while, they know what they can adapt. Forgetting nothing or being able to compare is handy, but it does not teach them the steps. And failed experiments are what they learn from.',
         },
       ],
       practice: [
@@ -3189,11 +3189,11 @@ export default {
           options: [
             '“I don’t know for sure, but I think that it is right.”',
             '“I don’t know yet. I’ll come back to you on Thursday.”',
-            '“Good question. We will come back to that later in the project.”',
-            '“You had better ask my manager about that, who will know.”',
+            '“Good question. I will put it on the list for the next meeting.”',
+            '“My manager knows that better. I will ask them to call you.”',
           ],
           answer: '“I don’t know yet. I’ll come back to you on Thursday.”',
-          why: 'You admit that you don’t know, and they know when they will hear it. If you really come back on Thursday, they trust you more. A guess with a warning sounds honest, but they remember the number and not the warning.',
+          why: 'You admit that you don’t know, and they know when they will hear it. If you really come back on Thursday, they trust you more. A guess with a warning sounds honest, but they remember the guess. With a list or your manager they still do not know when something will come.',
         },
         {
           q: 'You have to present in a moment and feel your nerves rising. Which breathing pattern can help calm your heart rate?',
@@ -3271,12 +3271,12 @@ export default {
           q: 'A senior says in the meeting that your proposal comes too early, and you disagree. What is the best reaction?',
           options: [
             '“Fair point. This is what the data shows. How do you see that?”',
-            '“Fair point. Then I will come back to it next month.”',
-            '“The data is clear. Let me go through the figures with you again.”',
+            '“Fair point. What do you think has to happen first?”',
+            '“I see your concern. The data shows it can be done now.”',
             '“Let’s look together after the meeting at whether it is too early.”',
           ],
           answer: '“Fair point. This is what the data shows. How do you see that?”',
-          why: 'You acknowledge their point, put your facts next to it and ask them to look along. Postponing sounds polite, but then you give away your proposal while you still believe in it. And if you go through the figures again, they do not feel heard.',
+          why: 'You acknowledge their point, put your facts next to it and ask them to look along. If you ask what has to happen first, you already admit that it is too early, which you do not think. If you say it can be done now, it is your opinion against theirs and the talk is over.',
         },
       ],
       situation: {

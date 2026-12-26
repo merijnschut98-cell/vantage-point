@@ -1047,12 +1047,12 @@ export default {
           q: 'Een ploegleider maakt steeds geen operators vrij voor de workshops. Wat is je eerste stap?',
           options: [
             'De sponsor vragen of die het belang aan hem wil uitleggen',
-            'De workshops houden met operators van een andere ploeg',
+            'De workshops korter maken en op een rustige dag zetten',
             'Hem vragen wanneer en hoe het voor zijn ploeg wel past',
-            'Hem de voordelen van het project nog eens laten zien',
+            'Met de planner regelen dat er vervangers voor hen zijn',
           ],
           answer: 'Hem vragen wanneer en hoe het voor zijn ploeg wel past',
-          why: 'Vaak is er een reden: te weinig mensen, of net een drukke week. Vraag je daarnaar, dan kun je samen iets zoeken wat wel past. Voordelen uitleggen helpt niet als hij gewoon mensen tekortkomt. De sponsor komt pas in beeld als jullie er echt niet uitkomen, en dan vertel je hem dat eerst.',
+          why: 'Vaak is er een reden, zoals te weinig mensen of een drukke week. Kortere workshops of vervangers kunnen de oplossing zijn, maar je weet nog niet of het daaraan ligt. Vraag het hem, dan zoek je samen iets wat past. De sponsor komt pas in beeld als jullie er niet uitkomen, en dat vertel je hem dan eerst.',
         },
         {
           q: 'Je maakt een lijst van mensen met invloed op je project. Er staan nu alleen namen uit het organogram op. Je mist nog wie straks voor vertraging kan zorgen. Welke vraag aan je klant levert die namen het snelst op?',
@@ -2281,10 +2281,10 @@ export default {
             'Samen de eerste en de laatste stap vastleggen',
             'De stappen van beide versies in detail uittekenen',
             'De sponsor vragen welke van de twee versies klopt',
-            'Met de pilot beginnen en de grens later bepalen',
+            'De versie nemen waar de meeste teamleden voor zijn',
           ],
           answer: 'Samen de eerste en de laatste stap vastleggen',
-          why: 'Nu praten ze over twee verschillende processen. Liggen de eerste en laatste stap vast, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Uittekenen kan daarna, voor één versie. Kiest de sponsor alleen, dan blijft het team het oneens. Een SIPOC is hier een handig blad voor.',
+          why: 'Nu praten ze over twee verschillende processen. Liggen de eerste en laatste stap vast, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Uittekenen kan daarna, voor één versie. Kiest de sponsor of de meerderheid, dan blijft een deel het oneens. Een SIPOC is hier een handig blad voor.',
         },
       ],
       parts: [

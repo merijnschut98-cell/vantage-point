@@ -116,11 +116,11 @@ export default {
           options: [
             'Een ruwe planning maken en die later bijstellen',
             'Met de sponsor één probleem kiezen om op te lossen',
-            'Per genoemd probleem een korte planning maken',
+            'De problemen op grootte sorteren en zo in de planning zetten',
             'Een week uitstel vragen om de planning uit te werken',
           ],
           answer: 'Met de sponsor één probleem kiezen om op te lossen',
-          why: 'Een plan is zo goed als het probleem waarop het is gebouwd. Stel dat je een jaar aan nieuwe software plant, terwijl het werk vastloopt op vergunningen: dan merk je pas na maanden dat er niets sneller gaat. Een ruwe planning voelt snel, maar je weet dan nog niet waarvoor.',
+          why: 'Een plan is zo goed als het probleem waarop het is gebouwd. Stel dat je een jaar aan nieuwe software plant, terwijl het werk vastloopt op vergunningen: dan gaat er na maanden nog niets sneller. Een ruwe planning voelt snel, en sorteren voelt netjes, maar je weet dan nog niet wat de sponsor wil oplossen.',
         },
         {
           q: 'Een netbeheerder verhuist zijn controlekamer. Je lost geen probleem op: de verhuizing moet gewoon goed gaan. Wat er op dag één moet werken, heb je al op een lijst staan. Nu komt de analysefase. Waar kijk je dan vooral naar?',
@@ -2588,10 +2588,10 @@ export default {
             'Niemand kreeg de taak om het bord bij te houden',
             'Het team kreeg te weinig training om het bord te gebruiken',
             'Het bord had te weinig functies voor het dagelijkse werk',
-            'Het team vond een ander soort bord toch prettiger',
+            'Het werk veranderde, en het bord paste er niet meer bij',
           ],
           answer: 'Niemand kreeg de taak om het bord bij te houden',
-          why: 'Een bord heeft iemand nodig die het bijhoudt. Dat het team er graag mee werkte, regelt dat niet: ieder dacht dat een ander het deed. Een training helpt pas als iemand zich verantwoordelijk voelt. Spreek dus voor je vertrek af wie het bord beheert, en ook wie het betaalt.',
+          why: 'Een bord heeft iemand nodig die het bijhoudt. Dat het team er graag mee werkte, regelt dat niet: ieder dacht dat een ander het deed. Verandert het werk, dan past zo iemand het bord aan. Spreek dus voor je vertrek af wie het bord beheert, en ook wie het betaalt.',
         },
         {
           q: 'Een teamlid stelt voor een AI-assistent in het projectbord de wekelijkse status te laten samenvatten. Veel kaarten zijn maanden niet bijgewerkt. Wat is het verstandigste gebruik?',

@@ -2726,13 +2726,13 @@ export default {
         {
           q: 'In 2012 trading firm Knight Capital updated eight computers, but forgot one. An old switch in the software was given a new meaning. In 45 minutes the firm lost hundreds of millions of dollars. What went wrong?',
           options: [
-            'A hacker got into the computers through the switch',
+            'The forgotten computer stood still, so orders were not sent',
             'The network failed, so orders were sent out twice',
-            'The updated computers filled up and stopped trading',
-            'One computer still read the switch the previous way',
+            'The updated computers read the switch the wrong way',
+            'The forgotten computer read the switch the old way',
           ],
-          answer: 'One computer still read the switch the previous way',
-          why: 'On the forgotten computer the switch turned on old code, and that started trading by itself. It took no network failure. Two lessons: remove old code instead of reusing a switch, and check whether the computers have the same version.',
+          answer: 'The forgotten computer read the switch the old way',
+          why: 'On the forgotten computer the switch turned on old code, and that started trading by itself. Had it stood still, the damage would have stayed small. The other computers did what they had to do. Two lessons: remove old code instead of reusing a switch, and check whether the computers have the same version.',
         },
         {
           q: 'On Saturday a factory gets a new system. If it goes wrong, the team has to go back to the old one. It makes a plan for that beforehand. What must certainly be in it?',

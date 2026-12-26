@@ -366,11 +366,11 @@ export default {
           options: [
             'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
             'De rondes een week langer maken, zodat er meer in past',
-            'Het overwerk eerlijk over het team verdelen',
+            'Iemand erbij halen voor het werk dat op vrijdag overblijft',
             'Halverwege de sprint bespreken wie er achterloopt',
           ],
           answer: 'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
-          why: 'Lukt het steeds alleen met overwerk, dan zit er te veel werk in de ronde. In een langere ronde komt er ook meer werk, dus dat helpt niet. Verdelen maakt het eerlijker, maar het blijft te veel. Agile werken vraagt om een duurzaam tempo (principe 8).',
+          why: 'Lukt het alleen met overwerk, dan zit er te veel werk in de ronde. In een langere ronde komt er ook meer werk, dus dat helpt niet. Een extra collega moet eerst ingewerkt worden, en dat kost het team nu juist tijd. Agile werken vraagt om een duurzaam tempo (principe 8).',
         },
         {
           kind: 'all',
@@ -2447,12 +2447,12 @@ export default {
           hint: 'Vraag je af wat zo’n groot verschil zegt over hoe elk van de twee het werk ziet.',
           options: [
             'Je neemt het gemiddelde van de getallen, dus 8, en gaat door',
-            'Je laat de Product Owner kiezen, want die kent de wens',
+            'Het team stemt tussen 3 en 13, en de meerderheid beslist',
             'De hoogste schatting wint, want dan zit je aan de veilige kant',
             'Die twee leggen uit waarom, en dan schatten jullie opnieuw',
           ],
           answer: 'Die twee leggen uit waarom, en dan schatten jullie opnieuw',
-          why: 'Zo’n groot verschil betekent dat een van de twee iets weet of iets vergeet. De een kent misschien een lastige koppeling, de ander een bestaande oplossing. Wie het gemiddelde neemt, hoort dat nooit. Na de uitleg schat iedereen met dezelfde kennis.',
+          why: 'Zo’n groot verschil betekent dat een van de twee iets weet of iets vergeet. De een kent misschien een lastige koppeling, de ander een bestaande oplossing. Wie het gemiddelde neemt of laat stemmen, hoort dat nooit. Na de uitleg schat iedereen met dezelfde kennis.',
         },
         {
           q: 'Teams geven hun klussen punten voor hoe groot ze zijn (story points). Team A haalt 30 punten per ronde, team B 50. Een manager wil daarom weten waarom A zo achterblijft. Wat zeg je?',

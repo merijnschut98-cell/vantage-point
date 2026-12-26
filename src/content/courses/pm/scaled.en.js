@@ -3521,10 +3521,10 @@ export default {
         {
           q: 'A client wants to organise its teams as in a 2012 article about Spotify, with the same names and groups. In 2020 former employee Jeremiah Lee wrote how it really went there. Which lesson do you draw from that for the client?',
           options: [
-            'It worked well there, but it is outdated by now',
-            'It worked well there, as the teams started together',
+            'It worked well there, but it has been outdated since 2012',
+            'It worked well there, as the whole company started at once',
             'There too it was more a wish than the daily practice',
-            'It worked well there, but the names were confusing',
+            'The groups worked well there, but the names were confusing',
           ],
           answer: 'There too it was more a wish than the daily practice',
           why: 'According to Lee, Spotify itself never quite worked that way, and the authors called their piece a snapshot. So it is not a good example that later went out of date. Better ask the client which problem they have, and look for something that fits.',

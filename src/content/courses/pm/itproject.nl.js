@@ -1167,10 +1167,10 @@ export default {
             'Door een bureau te kiezen dat dit pakket al vaker invoerde',
             'Door één partij te kiezen die software en advies levert',
             'Door vooraf samen per taak vast te leggen wie die doet',
-            'Door in het contract een vaste datum voor de start te zetten',
+            'Door de mensen al voor de start een training te geven',
           ],
           answer: 'Door vooraf samen per taak vast te leggen wie die doet',
-          why: 'Ieder dacht dat een ander het deed. Met een tabel met een rij per taak zie je een leeg vakje voordat er getekend is. Een ervaren bureau of één partij helpt misschien, maar ook dan kan niemand de training op zich hebben genomen.',
+          why: 'Ieder dacht dat een ander het deed. Met een tabel met een rij per taak zie je een leeg vakje voordat er getekend is. Een training voor de start is goed, maar ook die moet iemand op zich nemen, en het volgende gat zie je zo niet. Dat geldt ook met een ervaren bureau of één partij.',
         },
       ],
       situation: {
@@ -3122,7 +3122,7 @@ export default {
           options: [
             'De testgegevens klopten niet, of iemand kende het scherm niet',
             'De testers hebben één fout zes keer opgeschreven',
-            'Het systeem is na de test nog een keer aangepast',
+            'De 6 problemen komen te weinig voor om ze te laten herstellen',
             'Het zijn fouten die de leverancier niet wil oplossen',
           ],
           answer: 'De testgegevens klopten niet, of iemand kende het scherm niet',
