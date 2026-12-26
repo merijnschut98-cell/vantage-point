@@ -1965,7 +1965,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-work-title { margin: 0 0 4px; font: 600 var(--text-sm)/1.4 var(--font-read); letter-spacing: normal; }
 .mc-by { margin: 0; font-size: var(--text-sm); color: var(--muted); }
 /* the once-only hint between the arrows, in the place of the deck's own .swipe-tip */
-.reel-card > .reel-row .mc-tip { flex: 1; align-self: center; margin: 0; padding: 0 4px; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
+.reel-card > .reel-row .mc-tip { flex: 1; min-width: 0; align-self: center; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
 .reel-card > .reel-row .mc-tip[hidden] { display: none; }
 /* the drawings (src/ui/modelshapes.js) */
 .mc-t { font: 400 14px var(--font-read); fill: var(--ink); }
