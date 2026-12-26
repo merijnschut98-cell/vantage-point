@@ -2086,8 +2086,8 @@ export default {
           q: "Een klant meldt dat er deksels scheef op jullie potten zitten. Jullie pakken dat aan met een 8D, een vaste reeks stappen. Zet wat er gebeurt in de goede volgorde.",
           kind: "order",
           items: [
-            "Tellen: op 60 van de 800 potten zit het deksel scheef",
-            "Alle voorraad blokkeren en nakijken, ook bij de klant",
+            "Vaststellen dat het om 60 potten gaat, allemaal van lijn 2",
+            "Alle potten van lijn 2 blokkeren, ook bij de klant",
             "Ontdekken dat een versleten grijper het deksel scheef zet",
             "Een nieuw type grijper kiezen en bewijzen dat het werkt",
             "Dat type ook op de andere lijnen laten zetten",
@@ -2499,12 +2499,12 @@ export default {
           kind: "order",
           items: [
             "Van 80 pakketten meten hoe lang het inpakken duurt",
-            "Met het hele team bij de inpaktafel gaan kijken",
+            "Met die tijden erbij samen bij de inpaktafel gaan kijken",
             "Uitzoeken waarom inpakkers zo vaak naar de dozen lopen",
             "De dozen naast de tafel zetten en kijken of dat scheelt",
             "De nieuwe plek van de dozen vastleggen als standaard",
           ],
-          why: "Meten doe je in de weken vooraf, zodat het team op dag 1 meteen kan gaan kijken. Wat het ziet, moet je eerst begrijpen, anders verplaats je het verkeerde. En je legt pas iets vast als het bij het uitproberen echt sneller ging.",
+          why: "Meten doe je in de weken vooraf, zodat het team op dag 1 met die tijden kan gaan kijken. Wat het ziet, moet je eerst begrijpen, anders verplaats je het verkeerde. En je legt pas iets vast als het bij het uitproberen echt sneller ging.",
         },
         {
           q: "Een fabriek gaat beginnen met kaizen-events, een paar dagen intensief verbeteren in één gebied. Wat betekent elke term die daarbij valt?",

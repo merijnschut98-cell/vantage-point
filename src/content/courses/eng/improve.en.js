@@ -2083,8 +2083,8 @@ export default {
           q: "A customer reports that lids sit crooked on your jars. You handle it with an 8D, a fixed series of steps. Put what happens in the right order.",
           kind: "order",
           items: [
-            "Count: on 60 of the 800 jars the lid is crooked",
-            "Block and check all stock, at the customer too",
+            "Establish that it is 60 jars, all of them from line 2",
+            "Block all jars from line 2, at the customer too",
             "Discover that a worn gripper puts the lid on crooked",
             "Choose a new type of gripper and prove that it works",
             "Have that type fitted on the other lines as well",
@@ -2496,12 +2496,12 @@ export default {
           kind: "order",
           items: [
             "Time how long the packing of 80 parcels takes",
-            "Go and look at the packing table with the whole team",
+            "Go and look at the packing table together, with those times",
             "Work out why packers walk to the boxes so often",
             "Put the boxes beside the table and see if that helps",
             "Record the new place of the boxes as the standard",
           ],
-          why: "The timing is done in the weeks before, so that the team can go and look on day 1 right away. What it sees you must understand first, or you move the wrong thing. And you only record something when the trial really made it faster.",
+          why: "The timing is done in the weeks before, so that the team can go and look on day 1 with those times. What it sees you must understand first, or you move the wrong thing. And you only record something when the trial really made it faster.",
         },
         {
           q: "A plant is about to start kaizen events, a few days of intensive improvement in one area. What does each term that comes up mean?",

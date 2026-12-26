@@ -1136,7 +1136,7 @@ export default {
         {
           q: 'In een bakkerij kan alles sneller dan de oven. De bakker wil meer brood maken en pas geld uitgeven als het echt moet. Zet haar stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Zien dat er steeds deeg op de oven ligt te wachten', 'De oven ook tijdens de pauze laten bakken', 'Niet meer deeg maken dan de oven aankan', 'Een tweede oven kopen, want de eerste is echt vol', 'Merken dat nu het inpakken te traag is, en daar beginnen'],
+          items: ['Zien dat er steeds deeg op de oven ligt te wachten', 'De oven ook tijdens de pauze laten bakken', 'Niet meer deeg maken dan de oven zonder pauze aankan', 'Een tweede oven kopen, want de eerste is echt vol', 'Merken dat nu het inpakken te traag is, en daar beginnen'],
           why: 'Eerst haal je uit de oven wat er al in zit, dat kost niets. Dan stem je het deeg erop af, anders groeit alleen de stapel. Pas als dat niet genoeg is, koop je iets. Daarna is vaak een andere stap de langzaamste. Dit zijn de vijf focusstappen.',
         },
         {

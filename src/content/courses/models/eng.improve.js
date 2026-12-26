@@ -196,7 +196,7 @@ export default {
       [L('D4 tot D6', 'D4 to D6'), L('Bewijs de oorzaak, kies de blijvende maatregel en voer die in.', 'Prove the cause, choose the permanent action and implement it.')],
       [L('D7 en D8', 'D7 and D8'), L('Zorg dat het niet terugkomt, sluit af en bedank het team.', 'Make sure it does not come back, close and thank the team.')],
     ],
-    work: L('Klant meldt verkeerde etiketten. D2: 40 van 600 dozen. D3: voorraad blokkeren en nakijken, ook onderweg en bij de klant. Dan pas D4.', 'A customer reports wrong labels. D2: 40 of 600 boxes. D3: block and check stock, also in transit and at the customer. Then D4.'),
+    work: L('Klant meldt verkeerde etiketten. Vanaf D3 kijkt iemand elke doos met de hand na. Bij D6 komt er een camera die elk etiket leest. Werkt die, dan stopt het nakijken.', 'A customer reports wrong labels. From D3 someone checks every box by hand. At D6 a camera comes in that reads every label. Once it works, the checking stops.'),
   },
   // Before, during, after: https://blog.kainexus.com/improvement-disciplines/kaizen/kaizen-event/a-simple-kaizen-event-roadmap (26 December 2026); the days as the lesson has them.
   'eng.improve.kaizen.shape': {
@@ -242,7 +242,7 @@ export default {
     },
     parts: [
       [L('Werk', 'Work'), L('Inhoud, volgorde, tijd en uitkomst liggen vast.', 'Content, sequence, timing and outcome are specified.')],
-      [L('Overdracht', 'Handover'), L('Direct van mens tot mens, met een ja-of-nee antwoord.', 'Directly from person to person, with a yes-or-no response.')],
+      [L('Overdracht', 'Handover'), L('Direct van mens tot mens, met een ja-of-nee-antwoord.', 'Directly from person to person, with a yes-or-no response.')],
       [L('Route', 'Path'), L('Elk product volgt één eenvoudige, rechte weg.', 'Every product follows one simple, direct path.')],
       [L('Verbeteren', 'Improvement'), L('Als een experiment, met een leraar, zo dicht mogelijk bij het werk.', 'As an experiment, with a teacher, as close to the work as possible.')],
     ],

@@ -625,6 +625,13 @@ async function modelCheck(page, check, shot) {
   const swipe = async (dx) => { const b = await page.locator('.reel').boundingBox(); const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(700); };
   await cardCheck(page, check, shot);
   check(await page.locator('.reel-card:not([aria-hidden]) .mc-tip').isVisible(), 'no "Tik om te draaien"');
+  const cut = await page.evaluate(() => { // text twice as large, as on a phone with large letters
+    const root = document.documentElement; const tip = document.querySelector('.reel-card:not([aria-hidden]) .mc-tip');
+    for (const [k, v] of [['xs', 12], ['sm', 14]]) root.style.setProperty(`--text-${k}`, `${v * 2}px`);
+    const over = tip.scrollWidth - tip.clientWidth; root.style.removeProperty('--text-xs'); root.style.removeProperty('--text-sm');
+    return over;
+  });
+  check(cut <= 0, `with text 200% the hint is cut off by ${cut}px`);
   await swipe(-30);
   check(await side() === 'front', 'a short drag turned the card or the page');
   await page.locator('.reel-card:not([aria-hidden]) .mc-pic').click();

@@ -76,14 +76,14 @@ export default {
       [L('Goede productie', 'Good output'), L('Wat OEE overlaat: 70% van 120 is 84 uur.', 'What OEE leaves: 70% of 120 is 84 hours.')],
       [L('TEEP', 'TEEP'), L('OEE × kalenderbezetting: 84 van 168 uur, dus 50%.', 'OEE × calendar utilisation: 84 of 168 hours, so 50%.')],
     ],
-    work: L('Een lasrobot draait één ploeg: 40 van 168 uur, bij 75% OEE. TEEP is dan 18%. Vraag vóór je een tweede koopt of er een ploeg bij kan.', 'A welding robot runs one shift: 40 of 168 hours, at 75% OEE. TEEP is then 18%. Before buying a second, ask if a shift can be added.'),
+    work: L('Een lasrobot draait één ploeg: 40 van 168 uur, bij 75% OEE. TEEP is dan 18%. In zijn ploeg doet hij het goed, maar de meeste uren van de week staat hij stil.', 'A welding robot runs one shift: 40 of 168 hours, at 75% OEE. TEEP is then 18%. It does well in its shift, but stands still for most hours of the week.'),
   },
 
-  // Circle of the five steps and the book: https://www.leanproduction.com/theory-of-constraints/ (26 December 2026).
+  // Circle of the five steps: https://www.leanproduction.com/theory-of-constraints/; the two authors: https://en.wikipedia.org/wiki/The_Goal_(novel) (26 December 2026).
   'eng.flow.toc.steps': {
     shape: 'loop',
     name: L('De vijf focusstappen', 'The five focusing steps'),
-    by: L('Naar Eli Goldratt, The Goal, 1984', 'After Eli Goldratt, The Goal, 1984'),
+    by: L('Naar Eli Goldratt en Jeff Cox, The Goal, 1984', 'After Eli Goldratt and Jeff Cox, The Goal, 1984'),
     source: 'https://www.leanproduction.com/theory-of-constraints/',
     alt: L('Kring van vijf stappen: vind, benut, onderschik, verhoog en opnieuw, met een pijl terug naar de eerste.', 'Ring of five steps: identify, exploit, subordinate, elevate and start again, with an arrow back to the first.'),
     draw: { steps: [L('vind', 'identify'), L('benut', 'exploit'), L('onderschik', 'subordinate'), L('verhoog', 'elevate'), L('opnieuw', 'start again')] },
@@ -100,8 +100,8 @@ export default {
   'eng.flow.toc.subordinate': {
     shape: 'rope',
     name: L('Drum-buffer-rope', 'Drum-buffer-rope'),
-    by: L('Naar Eli Goldratt (Theory of Constraints)', 'After Eli Goldratt (Theory of Constraints)'),
-    source: 'https://www.leanproduction.com/theory-of-constraints/',
+    by: L('Naar Eli Goldratt en Robert Fox, The Race, 1986', 'After Eli Goldratt and Robert Fox, The Race, 1986'),
+    source: 'https://www.encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/theory-constraints',
     alt: L('Rij stappen met de bottleneck: een trommel erboven, een buffer ervoor en een touw terug naar het begin.', 'A row of steps with the bottleneck: a drum above it, a buffer before it and a rope back to the start.'),
     draw: { neck: L('bottleneck', 'bottleneck'), drum: L('drum', 'drum'), buffer: L('buffer', 'buffer'), rope: L('rope', 'rope'), release: L('nieuw werk', 'new work') },
     parts: [
@@ -150,10 +150,10 @@ export default {
     parts: [
       [L('Eén ronde', 'One turn'), L('Een vaste volgorde, steeds opnieuw. De tijd ervan is de EPEI.', 'A fixed sequence, over and over. Its time is the EPEI.')],
       [L('Hardloper', 'High runner'), L('Draait elke ronde. Hoe breder de punt, hoe langer de serie.', 'Runs every turn. The wider the slice, the longer the run.')],
-      [L('Langzaamloper', 'Slow mover'), L('D en E delen één plek: om de beurt, elke tweede ronde.', 'D and E share one place: they take turns, every second turn.')],
+      [L('Langzaamloper', 'Slow mover'), L('D en E delen één plek: elk om de ronde. Hun interval is dus twee rondes.', 'D and E share one place, each every second turn. So their interval is two turns.')],
       [L('Omstelling', 'Changeover'), L('Samen passen ze in het omsteltijdbudget.', 'Together they fit the changeover time budget.')],
     ],
-    work: L('Een extrusielijn draait elke week drie profielen in vaste volgorde. Het vierde verkoopt weinig: dat komt om de week, met wat extra voorraad.', 'An extrusion line runs three profiles every week in a fixed order. The fourth sells little: it comes every other week, with some extra stock.'),
+    work: L('Een extrusielijn draait vier profielen in vaste volgorde, één ronde per week. Op dinsdag weet iedereen al wat er donderdag draait, dus het gereedschap ligt klaar.', 'An extrusion line runs four profiles in a fixed order, one turn a week. On Tuesday everyone knows what runs on Thursday, so the tools are ready.'),
   },
 
   // A table from product to product with times: https://docs.infor.com/scp/20.x/en-us/map_as/user/c_as_about_changeover_matrices.html (26 December 2026).
@@ -163,16 +163,16 @@ export default {
     name: L('De omstelmatrix', 'The changeover matrix'),
     alt: L('Tabel van kleur naar kleur in minuten. Van licht naar donker is kort, van donker naar licht is lang.', 'Table from colour to colour in minutes. Light to dark is short, dark to light is long.'),
     draw: {
-      from: L('van', 'from'), to: L('naar', 'to'), round: L('korte route', 'short route'), long: 40,
-      names: [L('wit', 'white'), L('geel', 'yellow'), L('zwart', 'black')],
-      minutes: [[null, 10, 20], [40, null, 15], [60, 50, null]],
+      from: L('van', 'from'), to: L('naar', 'to'), round: L('korte route', 'short route'), long: 35,
+      names: [L('wit', 'white'), L('rood', 'red'), L('zwart', 'black')],
+      minutes: [[null, 5, 15], [45, null, 10], [50, 35, null]],
     },
     parts: [
       [L('Van en naar', 'From and to'), L('De rij is het oude product, de kolom het nieuwe.', 'The row is the old product, the column the new one.')],
-      [L('Kort en lang', 'Short and long'), L('Van wit naar zwart 20 minuten, van zwart naar wit 60: reinigen.', 'White to black 20 minutes, black to white 60: cleaning.')],
-      [L('Korte route', 'Short route'), L('Wit, geel, zwart en terug kost 85 minuten. De andere volgorde kost 110.', 'White, yellow, black and back takes 85 minutes. The other order takes 110.')],
+      [L('Kort en lang', 'Short and long'), L('Van wit naar zwart 15 minuten, van zwart naar wit 50: reinigen.', 'White to black 15 minutes, black to white 50: cleaning.')],
+      [L('Korte route', 'Short route'), L('Wit, rood, zwart en terug kost 65 minuten. De andere volgorde kost 95.', 'White, red, black and back takes 65 minutes. The other order takes 95.')],
     ],
-    work: L('Een afvullijn van sauzen: van notenvrij naar noten 15 minuten, terug 90. Dus draait de notensaus als laatste van de week.', 'A sauce filling line: nut-free to nuts 15 minutes, back again 90. So the nut sauce runs last in the week.'),
+    work: L('Een lijmfabriek: van dunne naar dikke lijm 15 minuten, terug 90. Dus draait de dikste lijm als laatste van de week.', 'A glue plant: thin to thick glue 15 minutes, back again 90. So the thickest glue runs last in the week.'),
   },
 
   // Tasks as nodes with their time, arrows for the order: https://home.zcu.cz/~preuss/UPPK/DS-install/HTMLfiles/BALANCE.HTM (26 December 2026).
@@ -181,7 +181,7 @@ export default {
     shape: 'network',
     own: true,
     name: L('Het volgordediagram', 'The precedence diagram'),
-    alt: L('Zes taken in hokjes met hun tijd. Pijlen lopen van taak 1 langs twee takken naar taak 6.', 'Six tasks in boxes with their times. Arrows run from task 1 along two branches to task 6.'),
+    alt: L('Zes taken in hokjes met hun tijd. Pijlen lopen van taak 1 naar taak 6. Taak 4 wacht op 2 én op 3.', 'Six tasks in boxes with their times. Arrows run from task 1 to task 6. Task 4 waits for 2 and for 3.'),
     draw: {
       unit: 's', task: L('werkelement', 'work element'), time: L('taaktijd', 'task time'), before: L('moet vóór', 'must come before'),
       tasks: [{ time: 30, at: [0, 1] }, { time: 15, at: [1, 0], after: [1] }, { time: 40, at: [1, 2], after: [1] }, { time: 20, at: [2, 0], after: [2, 3] }, { time: 10, at: [2, 2], after: [3] }, { time: 25, at: [3, 1], after: [4, 5] }],

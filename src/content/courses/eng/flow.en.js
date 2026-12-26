@@ -1136,7 +1136,7 @@ export default {
         {
           q: 'In a bakery everything is faster than the oven. The baker wants to make more bread and only spend money if she really has to. Put her steps in the right order.',
           kind: 'order',
-          items: ['See that dough is always waiting for the oven', 'Let the oven bake during the break as well', 'Make no more dough than the oven can handle', 'Buy a second oven, because the first is really full', 'Notice that packing is now too slow, and start there'],
+          items: ['See that dough is always waiting for the oven', 'Let the oven bake during the break as well', 'Make no more dough than the oven can bake without a break', 'Buy a second oven, because the first is really full', 'Notice that packing is now too slow, and start there'],
           why: 'First you get out of the oven what is already in it, which costs nothing. Then you match the dough to it, or only the pile grows. Only when that is not enough do you buy something. After that another step is often the slowest. These are the five focusing steps.',
         },
         {

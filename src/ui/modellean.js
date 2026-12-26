@@ -179,7 +179,7 @@ export function network(m, L) {
   });
   const y = 2 * py + h + 34;
   out.push(rect(2, y - 13, 30, 26, 'mc-node', 4), ...text(17, y, '1', { cls: 'mc-b' }), ...text(40, y, L(m.task), { width: 90, anchor: 'start' }));
-  out.push(...small(2, y + 28, `30 ${m.unit}`, { width: 40, anchor: 'start' }), ...text(40, y + 28, L(m.time), { width: 90, anchor: 'start' }));
+  out.push(...small(2, y + 28, `${m.tasks[0].time} ${m.unit}`, { width: 40, anchor: 'start' }), ...text(40, y + 28, L(m.time), { width: 90, anchor: 'start' }));
   out.push(line(142, y, 166, y, 'mc-arc'), arrow(174, y, 1, 0, 'mc-head', 11), ...text(184, y, L(m.before), { width: 114, anchor: 'start' }));
   return [out, y + 38];
 }
