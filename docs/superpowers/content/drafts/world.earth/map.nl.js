@@ -21,7 +21,7 @@ export default {
           teach: [
             'Ruim twee derde van de aarde is water, ongeveer 71 procent. Eigenlijk is het één grote oceaan, die je in vijf stukken verdeelt: de Stille, de Atlantische, de Indische, de Zuidelijke Oceaan en de Noordelijke IJszee.\n\nDe Stille Oceaan is veruit de grootste. Alle werelddelen zouden erin passen.',
           ],
-          why: ['De oceanen staan met elkaar in verbinding. Waar de ene ophoudt en de volgende begint, is daarom een afspraak en geen muur.'],
+          why: ['De oceanen staan met elkaar in verbinding. Waar de ene ophoudt en de volgende begint, hebben mensen dus afgesproken.'],
           simpler: ['Stel je een grote badkuip voor met een paar eilanden erin. Het water loopt overal door. Alleen geven mensen aan verschillende hoeken van de kuip een eigen naam.'],
           ask: ['r0'],
         },
@@ -192,7 +192,7 @@ export default {
           teach: [
             'In 1569 maakte de Vlaming Gerardus Mercator een kaart voor zeevaarders. Trek je er een rechte lijn op, dan heb je een vaste koers op het kompas. Handig op zee. De kortste weg is het meestal niet, die zie je beter op een wereldbol.\n\nDe prijs: hoe verder van de evenaar, hoe groter een gebied lijkt. Noord-Europa, Canada en Groenland zwellen op. Landen bij de evenaar lijken in verhouding klein.',
           ],
-          why: ['Om de richtingen goed te houden, moest Mercator de kaart naar de polen toe uitrekken. Beide tegelijk kan niet.'],
+          why: ['Om de richtingen goed te houden, moest Mercator de kaart naar de polen toe uitrekken. De richting en de grootte allebei goed houden kan niet.'],
           simpler: ['Stel je een tekening op een elastiek voor. Trek je de bovenkant uit, dan lijken de figuren daar groter, ook al zijn ze dat niet.'],
           ask: ['r1', 'c0'],
         },
@@ -282,8 +282,8 @@ export default {
         {
           q: 'Een vriend zegt: “In 1884 tekenden Europese landen in Berlijn met een liniaal alle grenzen van Afrika.” Wat klopt?',
           hint: 'Wat werd daar afgesproken, en wanneer kwamen de grenzen zelf?',
-          options: ['Daar kwamen regels; de meeste grenzen volgden later', 'Dat klopt, en de grenzen zijn sindsdien niet veranderd', 'Dat klopt, maar ze volgden rivieren in plaats van een liniaal', 'Afrikaanse leiders tekenden de grenzen daar zelf'],
-          answer: 'Daar kwamen regels; de meeste grenzen volgden later',
+          options: ['Ze maakten er regels om land op te eisen, de meeste grenzen kwamen later', 'Dat klopt, en de meeste van die grenzen zijn sindsdien niet veranderd', 'Dat klopt, maar ze volgden daarbij rivieren in plaats van een liniaal', 'Afrikaanse leiders zaten in Berlijn aan tafel en tekenden zelf mee'],
+          answer: 'Ze maakten er regels om land op te eisen, de meeste grenzen kwamen later',
           why: 'In Berlijn maakten Europese landen vooral regels om gebied op te eisen. De helft van de grenzen bestond in 1890 nog niet eens, en veel zijn later nog flink aangepast.',
         },
       ],
@@ -363,7 +363,7 @@ export default {
           ],
           why: [
             'Een kanaal scheelt duizenden kilometers. Valt het weg, dan is de omweg het eerste dat je merkt.',
-            'Bij elke schutting stroomt zoet water uit het meer weg. Zonder regen raakt dat water op, en dan mogen er minder schepen door.',
+            'Elke keer dat een schip wordt opgetild, stroomt er zoet water uit het meer weg. Zonder regen raakt dat water op, en dan mogen er minder schepen door.',
           ],
           simpler: [
             'Een sluiting van Suez is als een afgesloten tunnel. Je kunt er nog komen, maar met een grote omweg die tijd en benzine kost.',
@@ -407,7 +407,7 @@ export default {
             kind: 'faded',
             text: 'Jullie klant haalt onderdelen uit Zuid-China naar Rotterdam. Het nieuws: het Suezkanaal gaat voor weken dicht.\n\nStap 1: de gewone route valt weg.\nStap 2: schepen gaan om Afrika heen, dus de levering komt later.',
             ask: 'Wat verandert er behalve de levertijd, en wat vraag je de klant?',
-            reveal: 'Ook het vrachttarief stijgt, want de reis duurt langer en schepen zijn langer onderweg. Vraag hoeveel voorraad er ligt, hoe lang die reikt, en of er een leverancier dichterbij is. Pas daarna weet je of het echt een probleem is.',
+            reveal: 'Ook het vrachttarief stijgt, want elk schip is langer onderweg en maakt dus minder reizen. Vraag hoeveel voorraad er ligt, hoe lang die reikt, en of er een leverancier dichterbij is. Pas daarna weet je of het echt een probleem is.',
           },
           ask: ['r5', 'c1', 'c2'],
         },
@@ -431,12 +431,12 @@ export default {
           lintOk: 'offtopic: vier producten om te vergelijken',
         },
         {
-          q: 'In 2023 mochten er per dag minder schepen door het Panamakanaal. Het kanaal was niet beschadigd. Wat was het probleem?',
-          hint: 'Denk aan wat een sluis nodig heeft om te werken.',
-          options: ['De sluisdeuren waren aan vervanging toe', 'Er wilden te veel grote schepen tegelijk doorheen', 'Te weinig regen, dus te weinig water voor de sluizen', 'Het zeewater stond te laag bij de ingang'],
-          answer: 'Te weinig regen, dus te weinig water voor de sluizen',
-          why: 'De sluizen gebruiken zoet water uit een meer. Door droogte stond dat meer laag, dus moest het kanaal zuiniger zijn en minder schepen toelaten.',
-          lintOk: 'offtopic: andere oorzaken die aannemelijk klinken',
+          q: 'Bij lange droogte laat het Panamakanaal minder schepen per dag door. Het Suezkanaal heeft daar geen last van, terwijl het in de woestijn ligt. Waardoor komt dat?',
+          hint: 'Wat gebeurt er onderweg met een schip in elk van de twee kanalen?',
+          options: ['Suez vult zijn sluizen met water uit de Nijl', 'Suez is breder en heeft daardoor minder water nodig', 'Suez heeft geen sluizen die zoet water verbruiken', 'Suez laat kleinere schepen door, die minder diep liggen'],
+          answer: 'Suez heeft geen sluizen die zoet water verbruiken',
+          why: 'In Panama tillen sluizen elk schip op met zoet water uit een meer. Regent het te weinig, dan staat dat meer laag. Suez verbindt twee zeeën zonder sluizen, dus daar maakt regen niet uit. Een doorgang is zo kwetsbaar als datgene waar hij van afhangt.',
+          lintOk: 'offtopic: andere verschillen die aannemelijk klinken',
         },
         {
           q: 'Een klant koopt al zijn olie uit de Perzische Golf. Hij wil zijn fabriek beschermen tegen een lange sluiting van de Straat van Hormuz, de uitgang van die Golf. Wat is het beste eerste advies?',
@@ -527,7 +527,7 @@ export default {
           id: 'access',
           title: 'Zonder kust',
           teach: [
-            'Kijk je met de bril van ligging naar een land, vraag dan eerst: kan het bij de zee? De VN telt 32 ontwikkelingslanden zonder kust. Een container uitvoeren kostte hen in 2014 ruim twee keer zoveel als hun buren met een haven, volgens de Wereldbank.\n\nVanuit Oezbekistan moet je zelfs minstens twee grenzen over. Het zeerecht geeft landen zonder kust toegang tot de zee, maar de voorwaarden spreken ze af met het doorvoerland, het land ertussen.',
+            'Kijk je met de bril van ligging naar een land, vraag dan eerst: kan het bij de zee? De Verenigde Naties (VN) tellen 32 ontwikkelingslanden zonder kust. Een container uitvoeren kostte hen in 2014 ruim twee keer zoveel als hun buren met een haven, volgens de Wereldbank.\n\nVanuit Oezbekistan moet je zelfs minstens twee grenzen over. Het zeerecht geeft landen zonder kust toegang tot de zee, maar de voorwaarden spreken ze af met het doorvoerland, het land ertussen.',
           ],
           why: ['Over zee vervoeren is per ton goedkoop. Wie eerst door een ander land moet, betaalt extra voor vrachtwagens, grenzen en wachten.'],
           simpler: ['Stel je een huis zonder eigen oprit voor. Je mag over de oprit van de buren, maar je moet het wel eerst met ze afspreken.'],
@@ -548,7 +548,7 @@ export default {
           title: 'Ertussenin',
           teach: [
             'Een bufferzone is een land of gebied tussen twee grote machten, zodat ze niet aan elkaar grenzen.\n\nKijk op de kaart naar Afghanistan. In het noordoosten steekt een smalle strook uit, helemaal tot aan China: de Wakhan. Rusland en Groot-Brittannië legden die in 1895 vast. Zo raakten het Russische rijk en Brits-Indië elkaar nergens.',
-            'Is een buffer een goed idee? Er zijn twee kanten.\n\nDe ene: afstand voorkomt dat een ruzie tussen grootmachten meteen oorlog wordt. De andere: een land is geen kussen tussen anderen, het beslist zelf. Het Handvest van de VN noemt alle leden gelijkwaardig.\n\nIn 1828 speelde allebei. De Britten wilden Uruguay als buffer tussen Argentinië en Brazilië. Maar Uruguayanen vochten zelf al sinds 1825 tegen Brazilië.',
+            'Is een buffer een goed idee? Er zijn twee kanten.\n\nDe ene: afstand voorkomt dat een ruzie tussen grootmachten meteen oorlog wordt. De andere: een land is geen kussen tussen anderen, het beslist zelf. Het Handvest van de VN, het oprichtingsverdrag, noemt alle leden gelijkwaardig.\n\nIn 1828 telden beide kanten mee. De Britten wilden Uruguay als buffer tussen Argentinië en Brazilië. Maar Uruguayanen vochten zelf al sinds 1825 tegen Brazilië.',
           ],
           why: [
             'Twee machten die elkaar niet vertrouwen, willen liever geen directe grens. Een strook ertussen geeft ruimte en tijd.',
@@ -587,14 +587,14 @@ export default {
           simpler: ['Als een klant zegt dat zijn pand op een slechte plek zit, vraag je wat er precies lastig is en wat je kunt aanpassen.'],
           example: {
             kind: 'faded',
-            text: 'Een klant zegt: “Dat land is ingesloten, dus investeren we er niet.”\n\nStap 1: wat maakt de ligging duur? Vervoer door buurlanden.\nStap 2: weet je hoe groot dat probleem is? Vraag naar kosten en levertijd.',
+            text: 'Een klant zegt: “Dat land heeft geen kust, dus investeren we er niet.”\n\nStap 1: wat maakt de ligging duur? Vervoer door buurlanden.\nStap 2: weet je hoe groot dat probleem is? Vraag naar kosten en levertijd.',
             ask: 'Je wilt nu weten of het echt aan de ligging ligt. Met wat voor land vergelijk je het?',
             reveal: 'Met een land dat ook geen kust heeft en het wel goed doet. Let daarbij op de buren. Zwitserland is rijk zonder kust, maar het ligt tussen rijke buren die alles kopen. Zoek dus een land met net zulke buren. Dan zie je beter of het aan de ligging ligt.',
           },
           ask: ['r5', 'c1', 'c2'],
         },
       ],
-      said: 'Wat je hoort: “Geografie is noodlot.” Vriendelijk vragen: is dat zo?',
+      said: 'Wat je hoort: “Je ligging bepaalt je lot.” Vriendelijk vragen: is dat zo?',
       recall: [
         {
           q: 'Een klant bouwt een fabriek in een land zonder kust. Alle lading gaat over één spoorlijn naar een haven in het buurland. Wat is de beste manier om het risico van die ligging te verkleinen?',
@@ -627,8 +627,8 @@ export default {
         {
           q: 'Twee collega’s praten over een land tussen twee grootmachten. Sam: “Het moet neutraal blijven, dat is veiliger.” Noor: “Een land kiest zelf zijn bondgenoten.” Wat is de eerlijkste samenvatting van hun verschil?',
           hint: 'Van wie bekijkt elk van de twee het belang?',
-          options: ['Sam noemt feiten over de kaart, Noor geeft een mening', 'Noor noemt een feit over het recht, Sam geeft een mening', 'Sam wil een buffer, Noor wil dat het land partij kiest', 'Sam let op rust tussen de grootmachten, Noor op het land zelf'],
-          answer: 'Sam let op rust tussen de grootmachten, Noor op het land zelf',
+          options: ['Sam noemt feiten over de kaart, Noor geeft een mening', 'Noor noemt een feit over het recht, Sam geeft een mening', 'Sam wil rust, Noor wil dat het land voor een van de twee kiest', 'Sam let vooral op rust, Noor op de vrije keuze van het land'],
+          answer: 'Sam let vooral op rust, Noor op de vrije keuze van het land',
           why: 'Allebei zeggen ze wat zij het zwaarst vinden wegen: rust tussen de grote landen, of de vrijheid van het land ertussen. Noor zegt niet dat het partij moet kiezen, wel dat het dat zelf bepaalt. Zo vat je samen zonder zelf te kiezen.',
         },
         {
@@ -640,11 +640,11 @@ export default {
           lintOk: 'offtopic: aannemelijke misvattingen in andere woorden dan de les',
         },
         {
-          q: 'Een eiland werd rijk omdat stoomschepen er halverwege hun reis kolen kwamen laden. Nieuwe schepen varen zonder stop door en de haven loopt leeg. Wat laat dit zien over ligging?',
+          q: 'Een eiland werd rijk doordat stoomschepen er halverwege hun reis kolen laadden. Nieuwe schepen varen zonder stop door. De gouverneur wil de haven toch vergroten: “We liggen nog steeds halverwege.” Welke vraag toetst of dat argument nog telt?',
           hint: 'Wat is er aan het eiland veranderd, en wat eromheen?',
-          options: ['De plek was van begin af aan slecht gekozen', 'Ligging telt vooral voor landen die zelf kolen hebben', 'Een eiland heeft het moeilijker dan een kustland', 'Nieuwe techniek verandert wat een plek waard is'],
-          answer: 'Nieuwe techniek verandert wat een plek waard is',
-          why: 'Het eiland ligt nog op dezelfde plek, maar schepen hebben de stop niet meer nodig. Vraag bij “het ligt aan de ligging” dus ook: geldt dat nog, en blijft het zo?',
+          options: ['Hoeveel schepen legden hier in de beste jaren aan?', 'Ligt het eiland wel echt halverwege de route?', 'Wat kost een grotere haven op andere eilanden?', 'Waarom zou een schip van nu hier nog stoppen?'],
+          answer: 'Waarom zou een schip van nu hier nog stoppen?',
+          why: 'Het eiland ligt nog steeds halverwege, dat klopt. Alleen hoeft niemand er meer kolen te laden. Nieuwe techniek verandert dus wat een plek waard is. Aantallen van vroeger en bouwkosten zijn goed om te weten, maar zeggen niet of er straks schepen komen.',
           lintOk: 'offtopic: aannemelijke misvattingen in andere woorden dan de les',
         },
       ],
@@ -674,7 +674,7 @@ export default {
           q: 'Je wilt de uitspraak “dit land blijft arm door zijn ligging” netjes toetsen. Zet de stappen in een logische volgorde.',
           kind: 'order',
           hint: 'Welke stap heeft de vorige nodig?',
-          items: ['Schrijf de uitspraak precies op', 'Noem wat de ligging daar duur maakt', 'Zoek een land met dezelfde ligging dat wel rijk werd', 'Zoek op wat er nog meer verschilt tussen die twee landen'],
+          items: ['Schrijf de uitspraak precies op', 'Noem wat er door de ligging van dit land duur is', 'Zoek een land met datzelfde nadeel dat wel rijk werd', 'Zoek op wat er nog meer verschilt tussen die twee landen'],
           why: 'Eerst moet je weten wat er beweerd wordt. Dan wat de ligging duur maakt. Daarmee zoek je een land dat hetzelfde probleem had. Pas als je dat land hebt, kun je kijken waardoor het daar anders liep.',
         },
       ],

@@ -2,7 +2,7 @@
 
 Bestanden: `people.nl.js`, `people.en.js`, `people.openers.js`. Nog niet aangesloten in `src/`.
 
-Status: geschreven op 2026-12-26, nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijver.
+Status: geschreven op 2026-12-26, nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijver, daarna koud gelezen en hersteld door een derde lezer.
 
 ## Lessen
 
@@ -51,6 +51,7 @@ Alle leeftijdscijfers over de toekomst komen uit één uitgave, de CBS-prognose 
 
 - **Staatscommissie eruit.** Haar advies was de enige stem met een aanbeveling. Er zijn critici die geen groei willen (Kamerdebat 4 december 2024), maar voor een criticus uit de andere richting vond ik geen goede bron. In les en vraag staan nu twee uitersten van dezelfde CBS-berekening, met bij elk hetzelfde rijtje: AOW'ers per 100 en inwoners. De berekening staat in het rapport van de commissie; de les noemt het CBS, dat haar maakte.
 - **Recall r4 (Expert)** vraagt wat uit de cijfers volgt. "Veel" en "weinig" migratie staan er allebei als mening in, met een even goede reden, en geen van beide is het antwoord.
+- **Laatste lezing:** in `views` stond "de tijd die samenleven kost", vaag naast de concrete punten van de andere kant; nu "de tijd die taal leren en inburgeren kost". In vraag r5 (migratie) staat het personeelstekort nu eerst, omdat de kaart met de woningen begint. In r4 (Expert) stond "remt de vergrijzing" in het goede antwoord; nu alleen wat de cijfers zeggen: naar verhouding minder AOW’ers en meer inwoners. Bij `measure` is "stilletjes" weg over wie niet ingeschreven staat.
 - **Beide kanten in één kaart** (`views`): elk drie punten, even lang, zonder partij. De kaart eindigt met de keuze, niet met een van de kanten.
 - **Rijker land, meer of minder vertrek** is omstreden. De eerste versie gaf het als feit; nu staan beide uitkomsten er, met namen en jaar. "Dan kunnen ze de reis betalen" is weg: Clemens twijfelt juist aan die verklaring.
 - **Aantallen van 2024 tellen op.** Vier redenen, Oekraïne en Nederlanders zijn samen 279.000. De rest van 37.000 staat er nu bij, zodat niemand denkt dat er iets verzwegen wordt.
@@ -91,7 +92,7 @@ Alle leeftijdscijfers over de toekomst komen uit één uitgave, de CBS-prognose 
 | AOW-financiering | https://www.cbs.nl/nl-nl/nieuws/2025/29/aow-voor-het-eerst-meer-dan-de-helft-bekostigd-uit-belastinggeld |
 | AOW-leeftijd | https://www.rijksoverheid.nl/onderwerpen/algemene-ouderdomswet-aow/aow-leeftijd |
 
-Eigen redenering (geen bron): de beelden bij "simpler"; de verhoudingen 20-65 per 65-plusser (8,044/1,615 = 5,0; 10,569/3,756 = 2,8; 10,59/3,92 = 2,7; 10,56/4,76 = 2,2); de rest van circa 37.000 aankomsten; "een woning per huishouden"; het stadje van 40.000 naast de grote stad; de klantsituaties in de vragen.
+Eigen redenering (geen bron): de beelden bij "simpler"; de verhoudingen 20-65 per 65-plusser (8,044/1,615 = 5,0; 10,569/3,756 = 2,8; 10,59/3,92 = 2,7; 10,56/4,76 = 2,2); de rest van circa 37.000 aankomsten; "een woning per huishouden"; het stadje van 40.000 naast de grote stad; de twee tellingen van 3 en 14 miljoen (verzonnen); de klantsituaties in de vragen.
 
 ## Termen per niveau
 
@@ -160,4 +161,6 @@ Nakijken voor het uploaden: geen leesbare tekst, ook niet op het plan of op bord
 
 Scratchscript met map en people samen in een verzonnen index: `validateModule` (0 fouten), `checkOpeners`, `selectAllOrderFindings` en `lintModule` nl en en op de people-lessen (niets open), kaartlengtes, vraaglengte (hooguit 45 woorden), feedback hooguit 60, sleutellengte (binnen 15 procent) en de getallen van nl naast en: schoon. Enige verschil: "miljoenenstad" heeft geen Engels woord, dus daar staat een andere afleider. Sleutelpositie over de mc- en best-vragen 7/6/7/7.
 
-Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord, 11 gaven zich weg, 3 hadden een tweede goed antwoord. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf; een lezing door iemand die ze niet kent staat nog open.
+Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord, 11 gaven zich weg, 3 hadden een tweede goed antwoord. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf.
+
+Laatste koude lezing (2026-12-26, lezer die ze niet kende, beide onderwerpen door elkaar): 40 vragen, 39 duidelijk, 1 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord, 2 gaven zich weg. Hersteld: migration r1 (citaat niet te volgen), population r4 en migration r2 (gaven zich weg), migration r3 (316 min 209 is geen 108: het verschil heet nu afgerond), demography r4 (verhouding tegenover totaal) en population c0 (stappen grijpen in elkaar). Tien zinnen in de kaarten herschreven. De eigen herstelde vragen zijn geschud en zonder sleutel herlezen.

@@ -2,7 +2,7 @@
 
 Bestanden: `map.nl.js`, `map.en.js`, `map.openers.js`. Nog niet aangesloten in `src/`.
 
-Status: nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijver.
+Status: nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijver, daarna koud gelezen en hersteld door een derde lezer.
 
 ## Lessen
 
@@ -62,7 +62,7 @@ Status: nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijv
 | Palen tot een kwart mijl (400 meter) ernaast | https://clui.org/projects/united-divide/49th-parallel |
 | Doorgangen, oliestromen, Turkse zeestraten onder een halve zeemijl, Suez-omweg circa 15 dagen, Rode Zee 2024 | https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/ |
 | Ruim 80 procent goederen over zee | https://news.un.org/en/story/2025/09/1165939 (UNCTAD, 2025) |
-| Suezkanaal 1869, 120 mijl (193 km), geen sluizen | https://www.history.com/articles/suez-canal (de site van de kanaalautoriteit weigert, 403) |
+| Suezkanaal 1869, 120 mijl (193 km), geen sluizen (de twee zeeën staan even hoog; ook voor vraag r2) | https://www.history.com/articles/suez-canal (de site van de kanaalautoriteit weigert, 403) |
 | Suez dicht 1967-1975 | https://archive.aramcoworld.com/issue/197505/suez-the.reopening.htm (1975) , https://www.nber.org/papers/w15557 (Feyrer) |
 | Suez geblokkeerd in maart 2021 (UNCTAD: zeven dagen; 23 tot 29 maart, dus "bijna een week") | https://resilientmaritimelogistics.unctad.org/es/node/298 |
 | Container Shanghai naar Rotterdam | https://cyprusshippingnews.com/2023/12/19/world-container-index-up-by-4-according-to-drewry/ , https://www.hellenicshippingnews.com/drewry-world-container-index-stable-last-week-4/ |
@@ -84,7 +84,7 @@ Status: nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijv
 | Mozambique heeft een containerhaven | https://api.worldbank.org/v2/country/MOZ/indicator/IS.SHP.GOOD.TU |
 | Zwitserland tussen rijke markten | de VN-pagina over landen zonder kust hierboven |
 
-Eigen redenering (geen bron): 15 graden per uur (360/24), het sinaasappelbeeld, de keten omweg -> minder reizen -> hoger tarief -> doorberekening, wat Mercator opblaast per breedte (Indonesie, Spanje, Noorwegen, Groenland), het rekenvoorbeeld met 10.000 T-shirts ((4.855 - 1.442) / 10.000 = 0,34 dollar), de vier producten in vraag r1 en de vier sluitingen in r5 van Gevorderd (verzonnen), het koleneiland (verzonnen), de vragen om de bril mee te toetsen.
+Eigen redenering (geen bron): 15 graden per uur (360/24), het sinaasappelbeeld, de keten omweg -> minder reizen -> hoger tarief -> doorberekening, wat Mercator opblaast per breedte (Indonesie, Spanje, Noorwegen, Groenland), het rekenvoorbeeld met 10.000 T-shirts ((4.855 - 1.442) / 10.000 = 0,34 dollar), de vier producten in vraag r1 en de vier sluitingen in r5 van Gevorderd (verzonnen), het koleneiland en zijn gouverneur (verzonnen), de vragen om de bril mee te toetsen.
 
 ## Termen per niveau
 
@@ -129,4 +129,6 @@ Nakijken voor het uploaden: geen leesbare tekst, ook niet op containers, kaart o
 
 ## Controles
 
-Scratchscript met een verzonnen index voor dit ene onderwerp: `validateModule` (alleen "needs 2-8 topics"), `checkOpeners`, `selectAllOrderFindings`, `lintModule` nl en en (niets open), kaartlengtes, vraaglengte (hooguit 45 woorden), sleutellengte (binnen 15 procent) en de getallen van nl naast en: schoon. Sleutelpositie 5/7/8/7. Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 13 gaven zich weg. Herschreven: 19 vragen helemaal (projection 4, chokepoints 6, lens 9), 4 deels; bij 2 andere alleen de hint. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf; een lezing door iemand die ze niet kent staat nog open.
+Scratchscript met een verzonnen index voor dit ene onderwerp: `validateModule` (alleen "needs 2-8 topics"), `checkOpeners`, `selectAllOrderFindings`, `lintModule` nl en en (niets open), kaartlengtes, vraaglengte (hooguit 45 woorden), sleutellengte (binnen 15 procent) en de getallen van nl naast en: schoon. Sleutelpositie 5/7/8/7. Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 13 gaven zich weg. Herschreven: 19 vragen helemaal (projection 4, chokepoints 6, lens 9), 4 deels; bij 2 andere alleen de hint. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf.
+
+Laatste koude lezing (2026-12-26, lezer die ze niet kende, beide onderwerpen door elkaar): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord. Hersteld: projection r5, lens r3 en c2 (niet in één keer duidelijk), chokepoints r2 (nu Panama naast Suez: waar hangt een doorgang van af?) en lens r5 (nu een plan toetsen), die te makkelijk waren voor hun niveau. Negen zinnen in de kaarten herschreven. De eigen herstelde vragen zijn geschud en zonder sleutel herlezen.
