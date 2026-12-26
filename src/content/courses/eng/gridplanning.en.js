@@ -1216,7 +1216,7 @@ export default {
           id: 'limits',
           title: 'Where the law says no',
           teach: [
-            'Limits. Where the Energy Act requires N-1, at 110 kV and above including the HV/MV transformers, a grid operator cannot drop it on its own calculation: that needs an exemption from the ACM. The ACM granted such exemptions to TenneT and to Liander, for example.\n\nOn MV and LV there is more room for the operator’s own trade-offs. And some consequences you don’t trade for money: a hospital or a safety risk weighs in beyond the euros, as with ALARP.',
+            'Limits. Where the Energy Act requires N-1, at 110 kV and above including the HV/MV transformers, a grid operator cannot drop it on its own calculation: that needs an exemption from the ACM. The ACM granted such exemptions to TenneT and to Liander, for example. Ten-minute interruptions up to 100 MW are allowed (110–220 kV).\n\nOn MV and LV there is more room for the operator’s own trade-offs. And some consequences you don’t trade for money: a hospital or a safety risk weighs in beyond the euros, as with ALARP.',
           ],
           why: [
             'A law has no price: N-1 at high voltage is a requirement, not a calculation result. Whoever wants out needs permission. Some consequences, such as a hospital going dark, also do not fit in euros and weigh extra.',
