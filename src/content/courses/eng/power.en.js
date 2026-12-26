@@ -259,10 +259,10 @@ export default {
         },
         {
           q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
-          options: ['Agree: a lower total means it works more efficiently', 'You ask how much was made that month', 'Agree: using less is saving', 'You ask how high the peak power was that month'],
+          options: ['Agree, if the working days were the same', 'You ask how much was made that month', 'You ask what power cost that month', 'You ask how high the peak power was'],
           answer: 'You ask how much was made that month',
           hint: 'Think about what a total depends on besides efficiency.',
-          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
+          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure. Even with the same number of working days, less may have been made. The price and the peak answer another question.',
         },
         {
           q: 'A Dutch plant wants to install a large electric boiler. In its region the power grid is full (grid congestion). What do you ask first?',

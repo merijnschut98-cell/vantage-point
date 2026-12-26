@@ -321,9 +321,9 @@ export default {
       level: 4,
       source: { lesson: 'eng.switchgear.studies', quote: 'In de praktijk hoort bij een aansluitaanvraag voor een park een beveiligingsstudie; instellingen veranderen; relais worden vervangen door richtingsgevoelige.' },
       q: 'Een windpark wil aansluiten op een station. Bij kortsluiting levert het park straks ook stroom, van een kant waar de oude beveiliging niet op rekent. De contracten liggen klaar. Wat kan de netbeheerder het beste doen?',
-      options: ['Eerst laten uitrekenen wat het park per jaar levert, dan tekenen', 'Eerst laten uitrekenen wat het park verandert, dan tekenen', 'De beveiliging in het station vernieuwen, dan tekenen', 'Tekenen, als het park bij een storing meteen uitschakelt'],
+      options: ['Beginnen met een paar molens en kijken of het goed gaat', 'Eerst laten uitrekenen wat het park verandert, dan tekenen', 'Eerst de beveiliging in het station vernieuwen, dan tekenen', 'Tekenen, als het park bij een storing meteen uitschakelt'],
       answer: 'Eerst laten uitrekenen wat het park verandert, dan tekenen',
-      why: 'Door stroom vanaf een andere kant kan een gezonde kabel uitvallen, of een fout onopgemerkt blijven. Een berekening laat zien waar. Zonder die berekening staat ook nieuwe beveiliging misschien verkeerd. Een park dat bij storing stopt, laat het net juist in de steek.',
+      why: 'Door stroom vanaf een andere kant kan een gezonde kabel uitvallen, of een fout onopgemerkt blijven. Een berekening laat zien waar. Zonder die berekening staat ook nieuwe beveiliging misschien verkeerd. Een proef met een paar molens is gevaarlijk: je merkt de fout pas bij een echte kortsluiting. Een park dat bij storing stopt, laat het net in de steek.',
     },
 
     // ---- switching: Veilig schakelen ----

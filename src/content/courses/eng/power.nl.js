@@ -261,10 +261,10 @@ export default {
         },
         {
           q: 'Een fabriek verbruikte deze maand duidelijk minder elektriciteit dan vorige maand en een collega noemt dat een besparing. Hoe reageer je?',
-          options: ['Mee eens: een lager totaal betekent dat ze zuiniger werkt', 'Je vraagt hoeveel er die maand gemaakt is', 'Mee eens: minder verbruiken is besparen', 'Je vraagt hoe hoog het piekvermogen die maand was'],
+          options: ['Mee eens, als er evenveel werkdagen waren', 'Je vraagt hoeveel er die maand gemaakt is', 'Je vraagt wat stroom die maand kostte', 'Je vraagt hoe hoog de vermogenspiek was'],
           answer: 'Je vraagt hoeveel er die maand gemaakt is',
           hint: 'Bedenk waar een totaal van afhangt, behalve van het rendement.',
-          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal voordat je het een besparing noemt. De piek beantwoordt een andere vraag.',
+          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal. Ook met evenveel werkdagen kan er minder gemaakt zijn. De prijs en de piek beantwoorden een andere vraag.',
         },
         {
           q: 'Een Nederlandse fabriek wil een grote elektrische ketel plaatsen. In haar regio zit het stroomnet vol (netcongestie). Wat vraag je als eerste?',

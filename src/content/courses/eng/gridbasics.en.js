@@ -388,13 +388,13 @@ export default {
           kind: 'best',
           options: [
             'Choose a high value, as an overloaded grid is worse',
-            'Look up the source, and test a high and a low value',
-            'Use the old figure of 1.5 kVA per home',
-            'Use the average over the whole year',
+            'Test a high and a low value, and look up the source',
+            'Use the value that another grid operator works with',
+            'Choose a low value, as the pumps seldom run at the same time',
           ],
-          answer: 'Look up the source, and test a high and a low value',
+          answer: 'Test a high and a low value, and look up the source',
           close: 'Choose a high value, as an overloaded grid is worse',
-          why: 'Experts do not agree on this number, so ask for the source and see whether the plan holds at a high and a low value. One high value can open up streets years too early. It is a good choice, though, when the street is already open now.',
+          why: 'Experts do not agree on this number. See whether the plan holds at a high and a low value, and where the number comes from. One high value can open up streets years too early; though it is a good choice when the street is already open now. With too low a value the street must be opened again later.',
         },
         {
           q: 'A neighbourhood goes off gas. Which of these push its evening peak up? Select all that apply.',
@@ -2617,7 +2617,7 @@ export default {
         {
           q: 'A transformer station is overloaded for about 120 hours a year. A cold store signs a contract to lower its use in busy hours. Why can that already be enough?',
           options: [
-            'The cold store then leaves the grid for the whole year',
+            'The cold store then uses much less over the year',
             'The station may then pass more power than before',
             'Use drops just in the hours when it is too much',
             'The grid operator then quickly builds a second station',

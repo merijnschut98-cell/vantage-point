@@ -321,9 +321,9 @@ export default {
       level: 4,
       source: { lesson: 'eng.switchgear.studies', quote: 'In practice a connection request for a park includes a protection study; settings change; relays get replaced by directional ones.' },
       q: 'A wind farm wants to connect to a station. In a short circuit it will deliver current too, from a side the old protection does not expect. The contracts are ready. What is best for the grid operator to do?',
-      options: ['Have the yearly output of the farm calculated first, then sign', 'Have the effect of the wind farm calculated first, then sign', 'Replace the protection in the station, then sign', 'Sign, if the farm switches off at once in any fault'],
+      options: ['Start with a few turbines and see whether it goes well', 'Have the effect of the wind farm calculated first, then sign', 'Replace the protection in the station first, then sign', 'Sign, if the farm switches off at once in any fault'],
       answer: 'Have the effect of the wind farm calculated first, then sign',
-      why: 'Current from another side can make a healthy cable go off, or leave a fault unnoticed. A calculation shows where. Without it, new protection may be set wrongly too. A farm that stops in a fault lets the grid down.',
+      why: 'Current from another side can make a healthy cable go off, or leave a fault unnoticed. A calculation shows where. Without it, new protection may be set wrongly too. A trial with a few turbines is dangerous: you notice the mistake only in a real short circuit. A farm that stops in a fault lets the grid down.',
     },
 
     // ---- switching: Switching safely ----

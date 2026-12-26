@@ -486,9 +486,9 @@ export default {
       practice: [
         {
           q: 'A buyer compares transformers that last for decades. He includes what their energy loss costs. Energy happens to be cheap this year, so he wants to calculate with that low price. What do you say?',
-          options: ['Leave the energy loss out, because the price swings anyway', 'Good idea, because loss costs little now', 'Calculate with an expected, a high and a low price', 'Calculate with the highest price of recent years'],
+          options: ['Calculate with the average price of recent years', 'Fine: this is the one price you know for certain', 'Calculate with an expected, a high and a low price', 'Calculate with the highest price of recent years'],
           answer: 'Calculate with an expected, a high and a low price',
-          why: 'He is not buying for this year, but for decades. With a price that is too low a wasteful transformer looks cheap, and you pay later. Nobody knows the future price. If the same transformer wins at a high and a low price, you are fine.',
+          why: 'He is buying for decades, and nobody knows the future price. With a price that is too low a wasteful transformer looks cheap, and you pay later. One price, even an average or a high one, does not show whether his choice would flip. If the same transformer wins at a high and a low price, you are fine.',
         },
       ],
       situation: {

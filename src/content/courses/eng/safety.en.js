@@ -744,9 +744,9 @@ export default {
         },
         {
           q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
-          options: ['Cut the lock off, because the crew has to run', 'Hang your own lock beside it and start', 'Follow the procedure: call them, check the machine, the supervisor decides', 'Find the spare key and open the lock'],
-          answer: 'Follow the procedure: call them, check the machine, the supervisor decides',
-          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide.',
+          options: ['Cut the lock off, after a colleague has looked inside the machine', 'Hang your own lock beside it, check the machine and then start', 'The fixed procedure: call them, check, the supervisor decides', 'Get the spare key from the supervisor and open the lock'],
+          answer: 'The fixed procedure: call them, check, the supervisor decides',
+          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide. Cutting, a spare key or starting with their lock still on is life-threatening.',
         },
         {
           q: 'A technician locks the main switch of an extruder with their own lock, but leaves the compressed air valve open: “that has nothing to do with the motor”. What is wrong here?',
@@ -1554,11 +1554,11 @@ export default {
             'Check again: the press now takes longer to stop',
             'It is still right: the brake has not changed',
             'Check again: the light curtain now reacts more slowly',
-            'Check again: your hand now moves faster to the press',
+            'It is still right: your hand does not get there faster',
           ],
           answer: 'Check again: the press now takes longer to stop',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. The curtain still reacts just as quickly, and your hand does not move faster because the press does.',
+          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. Then your hand is there before the press has stopped. So working on because the brake or your hand is the same is dangerous. The curtain still reacts as quickly.',
         },
         {
           q: 'A light curtain on a press has to sit far enough away for the press to stop before a hand arrives. Why measure the stopping time of this press, rather than take it from the catalogue?',
@@ -2354,16 +2354,16 @@ export default {
       said: 'What safety managers say: “LTIF tells me how last year went. I want to know what’s about to go wrong.”',
       recall: [
         {
-          q: 'A report shows a large plant and a small workshop, with their number of accidents that kept someone at home. The large plant has more. How do you compare the two fairly?',
+          q: 'A large plant had more accidents that kept someone at home than a small workshop. In the workshop most people work part-time. How do you compare the two fairly?',
           options: [
             'Per hour worked, as that is how long people were at risk',
             'Per opening hour, as longer hours give more chance',
-            'Per euro of turnover, as both work for that',
-            'Per company, as a number is a hard fact',
+            'Per employee, as the plant has many more people',
+            'Per product made, as that shows how busy the plant is',
           ],
           answer: 'Per hour worked, as that is how long people were at risk',
           hint: 'Think about what differs between the two sites besides the injuries.',
-          why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and turnover do not measure how long people were exposed.',
+          why: 'A rate sets the injuries against the hours people worked. Per employee seems fair, but someone who works part-time is at risk for fewer hours and still counts just as much. Opening hours and products do not measure how long people were exposed.',
         },
         {
           q: 'TRIR and LTIF are two figures for injuries per hour worked. What does the TRIR count differently from the LTIF?',

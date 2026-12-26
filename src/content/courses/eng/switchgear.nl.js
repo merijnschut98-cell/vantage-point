@@ -268,9 +268,9 @@ export default {
       recall: [
         {
           q: 'Een schakelkast kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. De allereerste piek is nog hoger dan de stroom daarna. Welke piek moet de kast volgens de norm aankunnen, in een net van 50 Hz?',
-          options: ['Ook 25 kA: een kortsluiting blijft even groot', 'Zo’n 12 kA: een piek duurt maar kort', 'Zo’n 250 kA: de eerste piek is tien keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
+          options: ['Ook 25 kA: daar is de kast een seconde lang op getest', 'Zo’n 35 kA: de top van wisselstroom is 1,4 keer zo hoog', 'Zo’n 50 kA: de eerste piek is twee keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
           answer: 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog',
-          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63.',
+          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63. De 1,4 geldt voor gewone wisselstroom, zonder die uitschieter.',
         },
         {
           q: 'Op de typeplaat van een schakelinstallatie (schakelkast) staat “toegekende stroom 630 A”. Een collega denkt dat dit de stroom is die de kast bij kortsluiting aankan. Wat zegt het getal echt?',
@@ -1922,9 +1922,9 @@ export default {
         {
           q: 'Voor een groot zonnepark gelden twee regels. Zakt de spanning even, dan moet het aanblijven. Is de verbinding met het net helemaal weg, dan moet het uit. Waarom zijn die regels tegengesteld?',
           hint: 'Wat gebeurt er als alle parken bij een korte dip tegelijk stoppen? En als een los stuk net blijft doordraaien?',
-          options: ['De ene regel is voor zonneparken, de andere voor windparken', 'De ene regel is ouder en nog niet aangepast', 'Het park verdient anders te weinig bij een korte dip', 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk'],
+          options: ['Bij een dip blijft het park heel, zonder net gaat het kapot', 'Bij een dip is er vraag naar stroom, op een los stuk net niet', 'Het park verdient anders te weinig bij een korte dip', 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk'],
           answer: 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk',
-          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is. In de eerste tel lijken die twee op elkaar, dus de instelling luistert nauw.',
+          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is, terwijl het park hem onder spanning houdt. De regels beschermen dus het net en de mensen, niet het park zelf.',
         },
         {
           q: 'Een zonnepark wordt aangesloten op een stroomkabel. Een engineer onderzoekt wat er bij een storing kan misgaan. Welke uitleg hoort bij welk woord?',

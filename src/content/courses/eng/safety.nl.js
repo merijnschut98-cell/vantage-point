@@ -746,13 +746,13 @@ export default {
         {
           q: 'Een monteur is om 14.00 uur naar huis gegaan, met zijn slot nog op de machine. De ploeg wil weer draaien. Wat is de juiste route?',
           options: [
-            'Het slot doorknippen, want de ploeg moet draaien',
-            'Een eigen slot ernaast hangen en beginnen',
-            'De procedure volgen: hem bellen, de machine controleren, de leidinggevende beslist',
-            'De reservesleutel zoeken en het slot openen',
+            'Het slot doorknippen, nadat een collega in de machine heeft gekeken',
+            'Een eigen slot ernaast hangen, de machine controleren en dan starten',
+            'De vaste procedure: hem bellen, controleren, leidinggevende beslist',
+            'De reservesleutel halen bij de leidinggevende en het slot openen',
           ],
-          answer: 'De procedure volgen: hem bellen, de machine controleren, de leidinggevende beslist',
-          why: 'Dat slot betekent: er kan iemand in de machine zijn. Misschien is hij terug, of ligt zijn werk half open. Alleen de eigenaar haalt zijn slot weg. Lukt dat niet, dan geldt een strenge procedure: hem bereiken, de machine controleren, en de leidinggevende laten beslissen.',
+          answer: 'De vaste procedure: hem bellen, controleren, leidinggevende beslist',
+          why: 'Dat slot betekent: er kan iemand in de machine zijn. Misschien is hij terug, of ligt zijn werk half open. Alleen de eigenaar haalt zijn slot weg. Lukt dat niet, dan geldt een strenge procedure: hem bereiken, de machine controleren, en de leidinggevende laten beslissen. Knippen, een reservesleutel of starten met zijn slot er nog op is levensgevaarlijk.',
         },
         {
           q: 'Een monteur vergrendelt de hoofdschakelaar van een extruder met zijn eigen slot, maar laat de persluchtkraan open: “die heeft niks met de motor te maken”. Wat klopt hier niet?',
@@ -1564,14 +1564,14 @@ export default {
         {
           q: 'Een lichtscherm staat zo ver van een pers dat die stilstaat voordat je hand er is. Nu krijgt de pers een zwaardere matrijs en gaat ze sneller. De rem blijft hetzelfde. Klopt de afstand nog?',
           options: [
-            'Controleer opnieuw: de pers heeft nu langer nodig om te stoppen',
+            'Controleer opnieuw: de pers staat nu later stil',
             'Die klopt nog: aan de rem is niets veranderd',
             'Controleer opnieuw: het lichtscherm reageert nu trager',
-            'Controleer opnieuw: je hand beweegt nu sneller naar de pers',
+            'Die klopt nog: je hand gaat niet sneller naar de pers',
           ],
-          answer: 'Controleer opnieuw: de pers heeft nu langer nodig om te stoppen',
+          answer: 'Controleer opnieuw: de pers staat nu later stil',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
-          why: 'Denk aan een volle vrachtwagen: met dezelfde remmen staat die later stil dan een lege. Zo ook de pers, dus de oude afstand kan te kort zijn. Het scherm reageert nog even snel, en je hand beweegt niet sneller omdat de pers dat doet.',
+          why: 'Denk aan een volle vrachtwagen: met dezelfde remmen staat die later stil dan een lege. Zo ook de pers, dus de oude afstand kan te kort zijn. Dan is je hand er voordat de pers stilstaat. Doorwerken omdat de rem of je hand hetzelfde is, is dus gevaarlijk. Het scherm zelf reageert nog even snel.',
         },
         {
           q: 'Een lichtscherm bij een pers moet zo ver staan dat de pers stilstaat voordat een hand erbij is. Waarom meet je de stoptijd van de pers zelf, en neem je die niet uit de catalogus?',
@@ -2375,16 +2375,16 @@ export default {
       said: 'Wat veiligheidsmanagers zeggen: “De LTIF vertelt me hoe vorig jaar ging. Ik wil weten wat er straks misgaat.”',
       recall: [
         {
-          q: 'In een rapport staan een grote fabriek en een kleine werkplaats, met hun aantal ongevallen waardoor iemand thuisbleef. De grote fabriek heeft er meer. Hoe vergelijk je de twee eerlijk?',
+          q: 'Een grote fabriek had meer ongevallen waardoor iemand thuisbleef dan een kleine werkplaats. In de werkplaats werken de meeste mensen parttime. Hoe vergelijk je de twee eerlijk?',
           options: [
             'Per gewerkt uur, want zo lang liepen mensen risico',
             'Per uur dat de fabriek open is, want langer geeft meer kans',
-            'Per euro omzet, want daar werken ze allebei voor',
-            'Per bedrijf, want een aantal is een hard feit',
+            'Per werknemer, want dan telt de grootte van de ploeg mee',
+            'Per gemaakt product, want dat zegt hoe druk de fabriek is',
           ],
           answer: 'Per gewerkt uur, want zo lang liepen mensen risico',
           hint: 'Bedenk wat de twee bedrijven verschilt, behalve het letsel.',
-          why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten, zodat een grote en een kleine ploeg te vergelijken zijn. De ruwe telling zegt meer over de grootte van de ploeg dan over hoe veilig het werk is. Openingsuren en omzet meten niet hoe lang mensen aan het gevaar bloot stonden.',
+          why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten. Per werknemer lijkt eerlijk, maar iemand die parttime werkt, loopt minder uren risico en telt dan toch even zwaar. Openingsuren en producten meten niet hoe lang mensen aan het gevaar bloot stonden.',
         },
         {
           q: 'TRIR en LTIF zijn twee cijfers over letsel per gewerkt uur. Wat telt de TRIR anders dan de LTIF?',

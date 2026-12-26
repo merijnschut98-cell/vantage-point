@@ -388,13 +388,13 @@ export default {
           kind: 'best',
           options: [
             'Kies een hoge waarde, want een overbelast net is erger',
-            'Zoek de bron op, en reken met een hoge en een lage waarde',
-            'Neem het oude cijfer van 1,5 kVA per woning',
-            'Neem het gemiddelde over het hele jaar',
+            'Reken met een hoge en een lage waarde, en zoek de bron op',
+            'Neem de waarde waar een andere netbeheerder mee rekent',
+            'Kies een lage waarde, want de pompen draaien zelden tegelijk',
           ],
-          answer: 'Zoek de bron op, en reken met een hoge en een lage waarde',
+          answer: 'Reken met een hoge en een lage waarde, en zoek de bron op',
           close: 'Kies een hoge waarde, want een overbelast net is erger',
-          why: 'Experts zijn het niet eens over dit getal, dus vraag naar de bron en kijk of het plan bij een hoge en een lage waarde standhoudt. Eén hoge waarde kan straten jaren te vroeg openleggen. Die keuze is wel goed als de straat nu toch al open ligt.',
+          why: 'Experts zijn het niet eens over dit getal. Kijk dus of het plan bij een hoge en een lage waarde standhoudt, en waar het getal vandaan komt. Eén hoge waarde kan straten jaren te vroeg openleggen; die keuze is wel goed als de straat nu toch al open ligt. Bij een te lage waarde moet de straat later opnieuw open.',
         },
         {
           q: 'Een wijk gaat van het gas af. Welke dingen duwen de avondpiek omhoog? Kies alle juiste antwoorden.',
@@ -2622,7 +2622,7 @@ export default {
         {
           q: 'Een transformatorstation is ongeveer 120 uur per jaar te zwaar belast. Een koelhuis tekent een contract om zijn verbruik op drukke uren te verlagen. Waarom kan dat al genoeg zijn?',
           options: [
-            'Het koelhuis gaat dan het hele jaar van het net af',
+            'Het koelhuis verbruikt dan over het hele jaar veel minder',
             'Het station mag dan meer stroom doorlaten dan eerst',
             'Het verbruik daalt net in de uren dat het te veel is',
             'De netbeheerder bouwt dan snel een tweede station',

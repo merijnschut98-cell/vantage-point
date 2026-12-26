@@ -487,9 +487,9 @@ export default {
       practice: [
         {
           q: 'Een inkoper vergelijkt transformatoren die tientallen jaren meegaan. Hij telt mee wat hun energieverlies kost. Energie is dit jaar even goedkoop, dus wil hij met die lage prijs rekenen. Wat zeg je?',
-          options: ['Laat het energieverlies weg, want de prijs schommelt toch', 'Goed idee, want verlies kost nu weinig', 'Reken met een verwachte, een hoge en een lage prijs', 'Reken met de hoogste prijs van de laatste jaren'],
+          options: ['Reken met de gemiddelde prijs van de laatste jaren', 'Goed: dit is de enige prijs die je zeker weet', 'Reken met een verwachte, een hoge en een lage prijs', 'Reken met de hoogste prijs van de laatste jaren'],
           answer: 'Reken met een verwachte, een hoge en een lage prijs',
-          why: 'Hij koopt niet voor dit jaar, maar voor tientallen jaren. Met een te lage prijs lijkt een onzuinige transformator goedkoop, en betaal je later. Niemand kent de prijs van straks. Wint dezelfde transformator bij een hoge én een lage prijs, dan zit je goed.',
+          why: 'Hij koopt voor tientallen jaren, en niemand kent de prijs van straks. Met een te lage prijs lijkt een onzuinige transformator goedkoop, en betaal je later. Eén prijs, ook een gemiddelde of een hoge, laat niet zien of zijn keuze omslaat. Wint dezelfde transformator bij een hoge én een lage prijs, dan zit je goed.',
         },
       ],
       situation: {

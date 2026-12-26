@@ -268,9 +268,9 @@ export default {
       recall: [
         {
           q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. The very first peak is higher than that. Which peak must the panel withstand by the standard, in a 50 Hz grid?',
-          options: ['25 kA as well: the current stays the same size', 'About 12 kA: a peak lasts very briefly', 'About 250 kA: the first peak is ten times as high', 'About 63 kA: the first peak is 2.5 times as high'],
+          options: ['25 kA as well: the panel is tested at that for a second', 'About 35 kA: the top of AC current is 1.4 times as high', 'About 50 kA: the first peak is twice as high', 'About 63 kA: the first peak is 2.5 times as high'],
           answer: 'About 63 kA: the first peak is 2.5 times as high',
-          why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63.',
+          why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63. The 1.4 holds for ordinary alternating current, without that spike.',
         },
         {
           q: 'The rating plate on a switchgear panel says “rated current 630 A”. A colleague thinks this is the current the panel can take in a short circuit. What does the figure really say?',
@@ -1916,9 +1916,9 @@ export default {
         {
           q: 'Two rules apply to a large solar farm. If the voltage dips for a moment, it must stay on. If the link with the grid is gone altogether, it must switch off. Why are those rules opposite?',
           hint: 'What happens if all farms stop at once in a short dip? And if a cut-off piece of grid keeps running?',
-          options: ['One rule is for solar farms, the other for wind farms', 'One of the two rules is older and not updated yet', 'Otherwise the farm earns too little in a short dip', 'In a dip the farm helps, on a cut-off piece of grid it is dangerous'],
+          options: ['In a dip the farm stays intact, without a grid it breaks down', 'In a dip power is needed, on a cut-off piece of grid it is not', 'Otherwise the farm earns too little in a short dip', 'In a dip the farm helps, on a cut-off piece of grid it is dangerous'],
           answer: 'In a dip the farm helps, on a cut-off piece of grid it is dangerous',
-          why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead. In the first instant the two look alike, so the setting has to tell them apart well.',
+          why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead, while the farm keeps it live. So the rules protect the grid and the people, not the farm itself.',
         },
         {
           q: 'A solar farm is connected to a power cable. An engineer looks into what can go wrong in a fault. Which explanation goes with which term?',
