@@ -663,10 +663,10 @@ export default {
             '“Hij heeft hier jarenlang voor iedereen klaargestaan.”',
             '“Ik ken hem niet zo goed, maar ik doe mijn best.”',
             '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-            '“Van zijn ploegchef hoor ik dat hij stipt op tijd was.”',
+            '“Ik hoorde dat hij een heel fijne collega was. Proost!”',
           ],
           answer: '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen.',
+          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. En “een fijne collega” kun je van iedereen zeggen, dus dat gaat niet echt over hem. Je best doen is aardig, maar je hebt niets om te vertellen.',
         },
         {
           q: 'Je collega Wim neemt afscheid en jij zegt iets over hem. Je wilt vertellen over een moment dat je zelf met hem meemaakte. Welke zinnen doen dat? Kies alle juiste antwoorden.',

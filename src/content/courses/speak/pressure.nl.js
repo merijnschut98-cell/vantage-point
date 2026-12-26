@@ -593,15 +593,15 @@ export default {
      "why": "Nu kunnen ze kiezen, ook al misten ze een stuk van je verhaal. Opzoeken waar je was is prima als er tijd is, maar hier gaat je laatste minuut dan op aan bladeren. En met het begin van het verhaal weten ze nog niet wat je vraagt."
     },
     {
-     "q": "De financieel directeur vraagt hoeveel kasten er per week twee keer door de lakspuiterij gaan. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?",
+     "q": "De financieel directeur vraagt hoeveel kasten er per week twee keer door de lakspuiterij gaan. Vanochtend wist je het nog. Het staat ergens in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?",
      "hint": "Wat schrijft ze op, en klopt dat straks nog?",
      "options": [
       "“Ik dacht een stuk of veertig. Het kan er een paar schelen.”",
       "“Dat mail ik je vanmiddag. Dan weet je zeker dat het klopt.”",
-      "“Dat zoek ik even op. Het staat hier in mijn map.”",
+      "“Een momentje, dan geef ik je zo meteen het goede getal.”",
       "“Het gaat me nu vooral om de oorzaak, niet om het aantal.”"
      ],
-     "answer": "“Dat zoek ik even op. Het staat hier in mijn map.”",
+     "answer": "“Een momentje, dan geef ik je zo meteen het goede getal.”",
      "why": "Tien tellen bladeren, en ze heeft het goede getal. Mailen is zorgvuldig, maar waarom wachten op iets wat voor je ligt? “Een stuk of veertig” klinkt voorzichtig, en toch schrijft ze 40 op."
     },
     {
@@ -1752,10 +1752,10 @@ export default {
       "“Hij heeft hier jarenlang voor iedereen klaargestaan.”",
       "“Ik ken hem niet zo goed, maar ik doe mijn best.”",
       "“Jij bent zijn ploegchef, jij kent hem. Begin jij?”",
-      "“Van zijn ploegchef hoor ik dat hij stipt op tijd was.”"
+      "“Ik hoorde dat hij een heel fijne collega was. Proost!”"
      ],
      "answer": "“Jij bent zijn ploegchef, jij kent hem. Begin jij?”",
-     "why": "De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen."
+     "why": "De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. En “een fijne collega” kun je van iedereen zeggen, dus dat gaat niet echt over hem. Je best doen is aardig, maar je hebt niets om te vertellen."
     },
     {
      "q": "Je collega Wim neemt afscheid en jij zegt iets over hem. Je wilt vertellen over een moment dat je zelf met hem meemaakte. Welke zinnen doen dat? Kies alle juiste antwoorden.",

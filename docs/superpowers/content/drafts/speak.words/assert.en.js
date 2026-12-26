@@ -497,12 +497,12 @@ export default {
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
             '“The data is already there, I didn’t know. Then I’ll do it.”',
-            '“Go on then, because it’s you. But this is the last time.”',
-            '“Okay, you win. Sorry I made such a fuss about it.”',
-            '“Fine, I’ll do it. You asked so often, so it must matter.”',
+            '“I’ve given it some more thought. Fine, I’ll do it.”',
+            '“Okay, you were right. Sorry I said no at first.”',
+            '“Fine, I’ll do it. But this really is the last time.”',
           ],
           answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
-          why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
+          why: 'He hears that a fact changed your answer. Say that you gave it more thought, and it looks as if his asking helped. With “the last time” you also gave in without a reason. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
           q: 'Your manager wants you to take on an extra client. You said no, because your week is full. He says: “But I promised that client someone would come by on Monday.” What does that change about your no?',

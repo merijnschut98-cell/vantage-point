@@ -514,15 +514,15 @@ export default {
           why: 'Now they can choose, even if they missed part of your story. Looking up where you were is fine when there is time, but here your last minute goes on turning pages. And with the start of the story they still don’t know what you are asking.',
         },
         {
-          q: 'The finance director asks how many cupboards a week go through the paint shop twice. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?',
+          q: 'The finance director asks how many cupboards a week go through the paint shop twice. This morning you knew. It’s somewhere in the folder in front of you. She is taking notes and needs it now. What do you say?',
           hint: 'What does she write down, and will it still be right later?',
           options: [
             '“About forty, I think. It might be a few more or fewer.”',
             '“I’ll email it this afternoon. Then you know it’s right.”',
-            '“Let me look that up. It’s here in my folder.”',
+            '“One moment, and I’ll give you the right figure.”',
             '“What matters to me now is the cause, not the number.”',
           ],
-          answer: '“Let me look that up. It’s here in my folder.”',
+          answer: '“One moment, and I’ll give you the right figure.”',
           why: 'Ten seconds of turning pages, and she has the right figure. Emailing it is careful, but why wait for something that is in front of you? “About forty” sounds cautious, and still she writes down 40.',
         },
         {

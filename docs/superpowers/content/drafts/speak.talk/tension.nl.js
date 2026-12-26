@@ -810,10 +810,10 @@ export default {
             '“Goed, laten we dan maar weer verder gaan met zijn allen.”',
             '“Zijn er nog andere punten die iemand kwijt wil?”',
             '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-            '“Dan was dat het wel zo’n beetje, denk ik, of niet?”',
+            '“En dat andere punt, is dat zo voor iedereen goed geregeld?”',
           ],
           answer: '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen, en nog andere punten opent een nieuw zijspoor.',
+          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen. Vraag je naar het andere punt, of naar nog meer punten, dan ben je weer weg van de kisten.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
         {

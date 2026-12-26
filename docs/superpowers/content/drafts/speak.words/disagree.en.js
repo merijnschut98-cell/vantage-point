@@ -492,7 +492,7 @@ export default {
           hint: 'Where does the other person know more than you, with room left to think?',
           options: [
             'A team leader knows the breakdowns on his line better than you',
-            'A trainee thinks he can measure here, but it is the wrong place',
+            'A trainee thinks he can measure here today, but it is the wrong place',
             'Your manager asks which of two plans you would choose',
             'You see a wrong figure, and the presentation starts in ten minutes',
           ],

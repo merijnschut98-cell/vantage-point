@@ -811,10 +811,10 @@ export default {
             '“Right, then let’s just carry on with it again.”',
             '“Are there any other points someone wants to raise?”',
             '“Evelien, which crate has to leave first, and why?”',
-            '“Well, that was about it, I think, or wasn’t it?”',
+            '“And that other point, is everyone happy with how we left it?”',
           ],
           answer: '“Evelien, which crate has to leave first, and why?”',
-          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to, and asking for other points opens a new side track.',
+          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to. Ask about the other point, or for more points, and you are away from the crates again.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {

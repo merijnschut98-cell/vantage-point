@@ -392,9 +392,9 @@ export default {
       source: {"lesson":"speak.voice.finish","quote":"De app kan niet horen of woorden helder zijn."},
       kind: "mc",
       q: "Een collega oefent met tongbrekers en neemt zich op met een app. Hij zegt: “De app vertelt me wel of ik duidelijk praatte.” Wat is het beste antwoord?",
-      options: ["“Nee, die ziet je tempo. Luister zelf of elke letter er was.”","“Nee, daarvoor moet je de zinnen eerst uit je hoofd leren.”","“Ja, want hij laat zien welke letters je slecht uitspreekt.”","“Ja, want hoe harder je klinkt, hoe duidelijker je bent.”"],
+      options: ["“Nee, die ziet je tempo. Luister zelf of elke letter er was.”","“Nee, daarvoor moet je het filmpje aan een ander laten horen.”","“Ja, want hij laat zien bij welk woord je te snel ging.”","“Ja, want hij merkt het als je een letter inslikt.”"],
       answer: "“Nee, die ziet je tempo. Luister zelf of elke letter er was.”",
-      why: "De app meet hoe snel hij praat, en niet of de woorden goed te verstaan zijn. Dat hoort hij zelf bij het terugluisteren. Uit het hoofd leren verandert daar niets aan. En hard is niet hetzelfde als duidelijk: ook gemompel kan hard klinken.",
+      why: "De app meet hoe snel hij praat, en niet of de woorden goed te verstaan zijn. Een ingeslikte letter merkt hij dus niet. En snel is niet hetzelfde als onduidelijk. Een ander laten luisteren kan, maar het hoeft niet: bij het terugluisteren hoort hij het zelf.",
     },
     {
       id: "b37",

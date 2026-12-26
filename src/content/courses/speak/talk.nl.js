@@ -633,14 +633,14 @@ export default {
      "kind": "best",
      "hint": "Op welk woord van jou werd hij stil?",
      "options": [
-      "Dat de labels straks loslaten en niemand ze nog bijhoudt",
+      "Dat de invaller onderdelen straks op de verkeerde plek legt",
       "Dat wat zij in twintig jaar leerden straks niet meer telt",
       "Dat het werk straks langer duurt, omdat iedereen moet wennen",
-      "Dat hij na twintig jaar liever ergens anders werkt"
+      "Dat jij vindt dat zijn mensen nu te lang moeten zoeken"
      ],
      "answer": "Dat wat zij in twintig jaar leerden straks niet meer telt",
      "close": "Dat het werk straks langer duurt, omdat iedereen moet wennen",
-     "why": "Eerst de invaller, toen de stilte, toen “twintig jaar”. Dat iedereen moet wennen is een echte zorg bij labels, maar dan was hij niet stil geworden bij die invaller. Het blijft een vermoeden. Vraag dus: “Speelt het mee dat iedereen het straks kan?”"
+     "why": "Eerst de invaller, toen de stilte, toen “twintig jaar”. Is hij bang voor rommel of voor het wennen, dan hoeft hij niet over die twintig jaar te beginnen. En over zoeken zei jij niets. Het blijft een vermoeden. Vraag dus: “Speelt het mee dat iedereen het straks kan?”"
     },
     {
      "q": "Overleg met zes mensen. Je vraagt een collega naar haar deel van het plan. “Ik heb thuis even andere dingen aan mijn hoofd.” Ze kijkt naar haar handen. Haar deel kan tot morgen wachten. Je wilt haar niet in verlegenheid brengen. Wat zeg je?",
@@ -855,13 +855,13 @@ export default {
      "q": "Loes vraagt of de nieuwe karren bevallen. Vijf mensen zeggen ja. Een orderpicker die anders als eerste praat, zegt niets en rolt zijn kar heen en weer. Jij wilt weten wat hij ervan vindt. Wat doe je?",
      "hint": "Wat is er bij hem anders dan anders?",
      "options": [
-      "Je zegt tegen Loes dat hij de nieuwe karren niet ziet zitten",
-      "Je laat het zo, want hij zegt het wel als er iets is",
+      "Je vraagt hem in de groep waarom hij vandaag zo stil is",
+      "Je wacht tot hij er zelf over begint, want hij praat graag",
       "Je loopt langs en vraagt hem hoe die kar rijdt als hij vol is",
-      "Je vraagt in de groep wie er toch nog een klacht over heeft"
+      "Je vraagt de hele groep of er toch nog klachten over de karren zijn"
      ],
      "answer": "Je loopt langs en vraagt hem hoe die kar rijdt als hij vol is",
-     "why": "Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft."
+     "why": "Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet. In de groep moet hij het zeggen waar iedereen bij is, en als enige die niet ja zei. Wachten werkt niet: Loes vroeg het net, en hij zei niets. Los van de groep, bij zijn kar, praat hij makkelijker."
     },
     {
      "q": "Een projectgroep praat een half uur over nieuwe stellingen in het magazijn. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?",
@@ -3831,10 +3831,10 @@ export default {
       "“Goed, laten we dan maar weer verder gaan met zijn allen.”",
       "“Zijn er nog andere punten die iemand kwijt wil?”",
       "“Evelien, welke kist moet er als eerste uit, en waarom?”",
-      "“Dan was dat het wel zo’n beetje, denk ik, of niet?”"
+      "“En dat andere punt, is dat zo voor iedereen goed geregeld?”"
      ],
      "answer": "“Evelien, welke kist moet er als eerste uit, en waarom?”",
-     "why": "De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen, en nog andere punten opent een nieuw zijspoor.",
+     "why": "De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen. Vraag je naar het andere punt, of naar nog meer punten, dan ben je weer weg van de kisten.",
      "lintOk": "een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les"
     },
     {

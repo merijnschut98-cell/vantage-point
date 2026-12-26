@@ -663,10 +663,10 @@ export default {
             '“For years he was there for everyone who works here.”',
             '“I don’t know him that well, but I’ll do my best.”',
             '“You’re his shift leader, you know him. Will you start?”',
-            '“His shift leader tells me that he was very punctual.”',
+            '“I hear he was a really nice colleague. Cheers!”',
           ],
           answer: '“You’re his shift leader, you know him. Will you start?”',
-          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell.',
+          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. And “a nice colleague” is something you can say of anyone, so it is not really about him. Doing your best is kind, but you have nothing to tell.',
         },
         {
           q: 'Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Select all that apply.',

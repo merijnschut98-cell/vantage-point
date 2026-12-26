@@ -328,7 +328,7 @@ export default {
           hint: 'His dad is about to say something. What should he hear last?',
           options: [
             '“And around eleven it’s just starting to be fun there.”',
-            '“So I really don’t want to cycle that far by myself again.”',
+            '“So I really don’t want to cycle back on my own again.”',
             '“So can I stay till one? Then I’ll ride with the others.”',
             '“So what do you think is a normal time, Dad?”',
           ],
@@ -661,13 +661,13 @@ export default {
           hint: 'What have they been waiting for all month?',
           options: [
             '“Last month you asked me to compare two places for the archive.”',
-            '“North is cheaper and south is closer, so there’s a choice to make.”',
+            '“Of the two places north is the cheaper, and that counts for me.”',
             '“I advise the north site, and I need your approval for that today.”',
-            '“I’ll briefly take you through how I compared the two places.”',
+            '“After a month, which of the two places do you prefer?”',
           ],
           answer: '“I advise the north site, and I need your approval for that today.”',
           close: '“Last month you asked me to compare two places for the archive.”',
-          why: 'They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper and closer are your reasons, for afterwards.',
+          why: 'They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper is a reason, and that comes after your advice. Ask what they prefer, and the comparing starts all over again.',
         },
         {
           q: 'In September the management team approved a trial: a dedicated mechanic at night. Since then they have heard nothing about it. You want them to extend the trial today, and you have two minutes. Which sentences do you keep? Select all that apply.',

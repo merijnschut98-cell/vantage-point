@@ -1236,12 +1236,12 @@ export default {
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
             '“The data is already there, I didn’t know. Then I’ll do it.”',
-            '“Go on then, because it’s you. But this is the last time.”',
-            '“Okay, you win. Sorry I made such a fuss about it.”',
-            '“Fine, I’ll do it. You asked so often, so it must matter.”',
+            '“I’ve given it some more thought. Fine, I’ll do it.”',
+            '“Okay, you were right. Sorry I said no at first.”',
+            '“Fine, I’ll do it. But this really is the last time.”',
           ],
           answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
-          why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
+          why: 'He hears that a fact changed your answer. Say that you gave it more thought, and it looks as if his asking helped. With “the last time” you also gave in without a reason. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
           q: 'Your manager wants you to take on an extra client. You said no, because your week is full. He says: “But I promised that client someone would come by on Monday.” What does that change about your no?',
@@ -1874,10 +1874,10 @@ export default {
           q: 'An operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
-          options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
+          options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Good idea. Shall we have a look at supply as well?'],
           answer: 'My data points to supply. Can you help me see what I’m missing?',
           close: 'That doesn’t tackle the waiting, the data points to supply.',
-          why: 'Your judgement stays and there is room for what they know and you do not. The flat no is clear and may suit a rush, but it shuts their knowledge out. Just trying it sounds kind, but hides your measurement.',
+          why: 'Your judgement stays and there is room for what he knows and you do not. The flat no is clear and may suit a rush, but it shuts his knowledge out. “Good idea” or just trying it sounds kind, but hides your measurement.',
         },
       ],
       situation: {
@@ -2522,7 +2522,7 @@ export default {
           hint: 'Where does the other person know more than you, with room left to think?',
           options: [
             'A team leader knows the breakdowns on his line better than you',
-            'A trainee thinks he can measure here, but it is the wrong place',
+            'A trainee thinks he can measure here today, but it is the wrong place',
             'Your manager asks which of two plans you would choose',
             'You see a wrong figure, and the presentation starts in ten minutes',
           ],

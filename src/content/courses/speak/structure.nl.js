@@ -774,13 +774,13 @@ export default {
      "hint": "Waar hebben ze een maand op gewacht?",
      "options": [
       "“Jullie vroegen me vorige maand om twee plekken te vergelijken.”",
-      "“Noord is goedkoper en Zuid ligt dichterbij, dus er valt te kiezen.”",
+      "“Van de twee plekken is Noord het goedkoopst, en dat telt voor mij.”",
       "“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”",
-      "“Ik neem jullie kort mee in hoe ik de twee plekken heb vergeleken.”"
+      "“Welke van de twee plekken heeft na een maand jullie voorkeur?”"
      ],
      "answer": "“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”",
      "close": "“Jullie vroegen me vorige maand om twee plekken te vergelijken.”",
-     "why": "Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper en dichterbij zijn je redenen voor daarna."
+     "why": "Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper is een reden, en die komt na je advies. Vraag je naar hun voorkeur, dan begint het vergelijken opnieuw."
     },
     {
      "q": "In september keurde het MT een proef goed: ’s nachts een eigen monteur. Sindsdien hoorde het er niets meer over. Jij wilt dat ze de proef vandaag verlengen en je hebt twee minuten. Welke zinnen houd je? Kies alle juiste antwoorden.",

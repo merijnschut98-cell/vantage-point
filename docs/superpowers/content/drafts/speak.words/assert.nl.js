@@ -497,12 +497,12 @@ export default {
           hint: 'Wat leert hij van jouw zin voor de volgende keer dat jij nee zegt?',
           options: [
             '“De data is er al, dat wist ik niet. Dan doe ik het.”',
-            '“Vooruit dan, omdat jij het bent. Maar dit is de laatste keer.”',
-            '“Oké, je hebt gewonnen. Sorry dat ik eerst nee zei.”',
-            '“Goed, ik doe het. Je vroeg het zo vaak, dus het is nodig.”',
+            '“Ik heb er nog eens over nagedacht. Goed, ik doe het.”',
+            '“Oké, je had gelijk. Sorry dat ik eerst nee zei.”',
+            '“Goed, ik doe het. Maar dit is echt de laatste keer.”',
           ],
           answer: '“De data is er al, dat wist ik niet. Dan doe ik het.”',
-          why: 'Hij hoort dat een feit je antwoord veranderde. Zeg je dat hij het vaak genoeg vroeg, dan leert hij dat aandringen bij jou werkt. En sorry hoeft niet: je eerste nee klopte met wat je toen wist.',
+          why: 'Hij hoort dat een feit je antwoord veranderde. Zeg je dat je er nog eens over nadacht, dan lijkt het of zijn vragen hielp. Ook met “de laatste keer” gaf je toe zonder reden. En sorry hoeft niet: je eerste nee klopte met wat je toen wist.',
         },
         {
           q: 'Je manager wil dat je een extra klant aanneemt. Je zei nee, want je week zit vol. Hij zegt: “Maar ik heb die klant beloofd dat er maandag iemand langskomt.” Wat verandert dat aan je nee?',

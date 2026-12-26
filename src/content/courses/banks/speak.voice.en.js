@@ -392,9 +392,9 @@ export default {
       source: {"lesson":"speak.voice.finish","quote":"The app cannot hear whether words are clear."},
       kind: "mc",
       q: "A colleague practises tongue twisters and records himself with an app. He says: “The app will tell me if I spoke clearly.” What is the best answer?",
-      options: ["“No, it sees your pace. Listen if each letter was there.”","“No, for that you must learn the sentences by heart first.”","“Yes, because it shows which letters you pronounce badly.”","“Yes, because the louder you sound, the clearer you are.”"],
+      options: ["“No, it sees your pace. Listen if each letter was there.”","“No, for that you must let someone else hear it first.”","“Yes, because it shows at which word you went too fast.”","“Yes, because it notices when you swallow a letter.”"],
       answer: "“No, it sees your pace. Listen if each letter was there.”",
-      why: "The app measures how fast he talks, and not whether the words are easy to understand. He hears that himself when he listens back. Learning by heart changes nothing about that. And loud isn’t the same as clear: mumbling can be loud too.",
+      why: "The app measures how fast he talks, and not whether the words are easy to understand. So it does not notice a swallowed letter. And fast isn’t the same as unclear. Letting someone else listen is possible, but not needed: he hears it himself when he listens back.",
     },
     {
       id: "b37",

@@ -383,10 +383,10 @@ export default {
           q: 'Een operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt. Je wilt eerlijk zijn, en hem met je mee laten blijven denken. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Je wilt je meting overeind houden en ook horen wat hij weet.',
-          options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Sorry, misschien klopt mijn meting niet, ik wil niet lastig zijn.'],
+          options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Goed idee. Zullen we ook eens naar de aanvoer kijken?'],
           answer: 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?',
           close: 'Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.',
-          why: 'Je oordeel blijft staan en er is ruimte voor wat hij weet en jij niet. De kale afwijzing is duidelijk en kan passen bij haast, maar sluit zijn kennis buiten. Gewoon proberen klinkt aardig, maar verzwijgt je meting.',
+          why: 'Je oordeel blijft staan en er is ruimte voor wat hij weet en jij niet. De kale afwijzing is duidelijk en kan passen bij haast, maar sluit zijn kennis buiten. “Goed idee” of gewoon proberen klinkt aardig, maar verzwijgt je meting.',
         },
       ],
       situation: {
