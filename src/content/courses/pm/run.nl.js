@@ -1005,7 +1005,7 @@ export default {
       title: 'Wijzigingen beheersen',
       pre: [
         {
-          q: 'Een projectleider mag wijzigingen tot twee dagen werk zelf goedkeuren. Komt er bij een project meer dan vijf dagen bij, dan beslist de sponsor. Deze maand keurde hij vier wijzigingen van twee dagen goed. Mocht dat?',
+          q: 'Een projectleider mag wijzigingen tot twee dagen werk zelf goedkeuren. Komt er bij een project meer dan vijf dagen bij, dan beslist de sponsor. Deze maand keurde hij in één project vier wijzigingen van twee dagen goed. Mocht dat?',
           options: ['Ja, want geen wijziging kostte meer dan twee dagen', 'Ja, zolang de einddatum van het project niet verschuift', 'Nee, want vier wijzigingen in een maand is te veel', 'Nee, want samen kosten ze het project acht dagen'],
           answer: 'Nee, want samen kosten ze het project acht dagen',
           why: 'Eigenlijk had hij bij de derde al naar de sponsor gemoeten: toen stond de teller op zes. Kleine wijzigingen lijken onschuldig, maar tellen op. Daarom kijk je per wijziging én naar het totaal. Een lijst met alle wijzigingen laat die teller zien.',
@@ -1252,7 +1252,7 @@ export default {
           why: 'De tweede taak kan al beginnen terwijl de eerste nog loopt. Dat wint tijd zonder extra geld. Verandert er nog iets in de eerste taak, dan moet je wel werk overdoen. Extra monteurs kosten geld dat er niet is, en met een nieuw plan is het project nog even laat.',
         },
         {
-          q: 'De reserve voor bekende risico’s is op. Nu kost een probleem dat niemand zag aankomen 10.000 euro. In de managementreserve, voor verrassingen, zit nog genoeg. Wat doet de projectleider?',
+          q: 'De reserve voor bekende risico’s is op. Nu kost een probleem dat niemand zag aankomen 10.000 euro. In de managementreserve, een pot voor verrassingen buiten het projectbudget, zit nog genoeg. Wat doet de projectleider?',
           options: ['Aan de sponsor vragen of hij die reserve mag gebruiken', 'Het uit die reserve betalen en het in het rapport melden', 'Een nieuw plan maken, met een hoger budget voor risico’s', 'Het bedrag uit het budget van een latere fase halen'],
           answer: 'Aan de sponsor vragen of hij die reserve mag gebruiken',
           why: 'Over de eigen reserve, voor bekende risico’s, beslist de projectleider zelf. De managementreserve valt buiten zijn budget, omdat niemand vooraf kon zeggen waar het geld voor nodig is. Daarom beslist de sponsor er per keer over. Achteraf melden is dus te laat, ook als het geld er is.',

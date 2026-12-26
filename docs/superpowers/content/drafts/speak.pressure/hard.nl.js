@@ -554,16 +554,16 @@ export default {
           why: 'De toon is scherp, maar de vraag klopt, en je weet het antwoord. Dus zeg je het gewoon. “Verdient zich terug” is misschien waar, maar hij vroeg waaróm. Zeg je dat je het uitzoekt terwijl je het weet, dan vraagt hij zich af wat je verbergt.',
         },
         {
-          q: 'Jullie nieuwe planbord hangt er een maand. De dag- en de avondploeg gebruiken het, de nachtploeg niet. Een teamleider vraagt: “Dat bord is toch al mislukt?” Wat zeg je?',
+          q: 'Jullie nieuwe planbord hangt er een maand. De dag- en de avondploeg gebruiken het, de nachtploeg niet. De teamleider van de nacht vraagt: “Dat bord is toch al mislukt?” Wat zeg je?',
           hint: 'Welk deel van “mislukt” kun je bevestigen?',
           options: [
             '“Mislukt is het niet. Twee van de drie ploegen gebruiken het.”',
-            '“In de nacht wel, dat klopt. De andere ploegen gebruiken het gewoon.”',
+            '“In de nacht loopt het nog niet, dat klopt. De andere ploegen gebruiken het.”',
             '“Zoiets heeft tijd nodig. De nacht gaat het vanzelf ook gebruiken.”',
             '“Tja, het loopt niet. We kijken of we er beter mee kunnen stoppen.”',
           ],
-          answer: '“In de nacht wel, dat klopt. De andere ploegen gebruiken het gewoon.”',
-          why: 'Je geeft toe wat klopt, en zet daarna het beeld recht met een feit. “Twee van de drie” is ook een feit, maar je verzwijgt de nacht, en die kent hij al. Dan gelooft hij de rest ook minder. Stoppen geeft meer toe dan waar is.',
+          answer: '“In de nacht loopt het nog niet, dat klopt. De andere ploegen gebruiken het.”',
+          why: 'Je geeft toe wat klopt, en zet daarna het beeld recht met een feit. “Twee van de drie” is ook een feit, maar je verzwijgt zijn eigen ploeg. Dan gelooft hij de rest ook minder. Stoppen geeft meer toe dan waar is.',
         },
         {
           q: 'Ronald vraagt voor zijn ploeg: “Jij bent toch 28? Wat weet jij nou van bloemen?” Je komt meten hoe lang de karren wachten. Je wilt dat ze straks met je meewerken. Wat antwoord je?',

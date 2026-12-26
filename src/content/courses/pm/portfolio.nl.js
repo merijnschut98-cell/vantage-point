@@ -907,10 +907,10 @@ export default {
       pre: [
         {
           lintOk: 'Allebei tegelijk op halve snelheid is de gewone reflex van een portfolio; juist die kost bij deze vraag geld.',
-          q: 'Eén team moet twee projecten doen, elk drie maanden werk. Project A bespaart daarna € 40.000 per maand. Project B bespaart € 10.000 per maand en staat al een jaar op de lijst. Wat is de goedkoopste aanpak?',
-          options: ['Eerst B, want dat staat al veel langer op de lijst', 'Maakt niet uit, want straks besparen ze allebei', 'Eerst A, want daar kost elke maand later het meest', 'Allebei tegelijk, want dan hoeft geen van beide te wachten'],
+          q: 'Eén team moet twee projecten doen, elk drie maanden werk. Project A bespaart daarna € 40.000 per maand. Project B bespaart € 10.000 per maand, maar de sponsor wacht er al een jaar op. Wat is de goedkoopste aanpak?',
+          options: ['Eerst B, want daar wacht de sponsor al een jaar op', 'Maakt niet uit, want straks besparen ze allebei', 'Eerst A, want daar kost elke maand later het meest', 'Allebei tegelijk, want dan hoeft geen van beide te wachten'],
           answer: 'Eerst A, want daar kost elke maand later het meest',
-          why: 'Wacht A drie maanden, dan mis je € 120.000. Wacht B, dan mis je € 30.000. Hoelang iets al op de lijst staat, verandert daar niets aan. Doe je beide tegelijk met één team, dan is A ook later klaar. Dit heet kosten van vertraging.',
+          why: 'Wacht A drie maanden, dan mis je € 120.000. Wacht B, dan mis je € 30.000. Hoelang de sponsor al wacht, verandert daar niets aan. Doe je beide tegelijk met één team, dan is A ook later klaar. Dit heet kosten van vertraging.',
         },
       ],
       parts: [

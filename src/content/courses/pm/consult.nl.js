@@ -112,7 +112,7 @@ export default {
           why: 'De klant kent je nog niet goed en zegt makkelijker ja tegen iets kleins. Jij ziet intussen hoe zijn data en zijn mensen echt zijn. Daarna kun je de rest beter schatten, en kunnen jullie allebei zonder ruzie stoppen als het niet past.',
         },
         {
-          q: 'Je schrijft een offerte voor een netbeheerder. In het gesprek mopperde de manager vooral over klussen die op het laatste moment niet doorgaan. Met welke zin begin je?',
+          q: 'Je schrijft een offerte voor een netbeheerder. In het gesprek mopperde de manager vooral over klussen die op het laatste moment niet doorgaan, en hij gaf je de cijfers. Met welke zin begin je?',
           options: [
             '“Wij helpen al tien jaar netbeheerders met hun planning.”',
             '“14% van uw klussen valt uit, en dat kost steeds een ploegdag.”',
@@ -579,7 +579,7 @@ export default {
       title: 'Het risico prijzen in een vaste prijsofferte',
       pre: [
         {
-          q: 'Je geeft klanten één vaste prijs. Voor tegenvallers tel je er bij ieder project 20% bij op; gemiddeld is dat genoeg. De klant ziet alleen het totaal. Wat gaat er na een tijd toch mis?',
+          q: 'Je geeft klanten één vaste prijs. Voor tegenvallers tel je er bij ieder project 20% bij op; gemiddeld is dat genoeg. De klant ziet alleen het totaal en vergelijkt het met andere bureaus. Wat gaat er na een tijd mis?',
           options: ['Je houdt geld over, want de meeste projecten vallen mee', 'Je komt geld tekort, want de meeste projecten vallen tegen', 'Klanten strepen die 20% weg zodra ze de offerte lezen', 'Je verliest makkelijke klussen en wint de riskante'],
           answer: 'Je verliest makkelijke klussen en wint de riskante',
           why: 'Voor een makkelijke klus ben je te duur, dus die gaat naar een ander. Voor een riskante klus ben je juist goedkoop, dus die krijg jij, en daar is 20% te weinig. Het gemiddelde klopt dan niet meer. Schat dus per project welke tegenvallers er kunnen komen en wat die kosten.',

@@ -112,7 +112,7 @@ export default {
           why: 'The client doesn’t know you well yet and says yes more easily to something small. Meanwhile you see what his data and people are really like. After that you can estimate the rest better, and you can both stop without a fight if it doesn’t fit.',
         },
         {
-          q: 'You are writing a proposal for a grid operator. In the talk the manager mostly grumbled about jobs that fall through at the last moment. With which sentence do you begin?',
+          q: 'You are writing a proposal for a grid operator. In the talk the manager mostly grumbled about jobs that fall through at the last moment, and gave you the figures. With which sentence do you begin?',
           options: [
             '“We have helped grid operators with their planning for ten years.”',
             '“14% of your jobs fall through, each costing a crew day.”',
@@ -576,7 +576,7 @@ export default {
       title: 'Pricing the risk in a fixed bid',
       pre: [
         {
-          q: 'You give clients one fixed price. To cover setbacks you add 20% on every project; on average that is enough. The client sees just the total. What still goes wrong after a while?',
+          q: 'You give clients one fixed price. To cover setbacks you add 20% on every project; on average that is enough. The client sees just the total and compares it with other firms. What goes wrong after a while?',
           options: ['You have money left, as most projects go well', 'You run short, as most projects go badly', 'Clients cross out the 20% when reading the bid', 'You lose the easy jobs and win the risky ones'],
           answer: 'You lose the easy jobs and win the risky ones',
           why: 'For an easy job you are too expensive, so it goes to someone else. For a risky job you are in fact cheap, so you get that one, and there 20% is too little. The average then no longer holds. So estimate per project which setbacks may come and what they cost.',

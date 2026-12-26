@@ -372,7 +372,7 @@ export default {
             'Make a new schedule for the project with the team',
           ],
           answer: 'Ask the sponsor what has to be there at the end',
-          why: 'Without a charter you do not know whether the tasks in the schedule are the right ones. The sponsor pays and later decides whether the result is good, so start there. Choosing one goal with the team sounds logical, but the sponsor may want something quite different.',
+          why: 'Without a clear goal you do not know whether the tasks in the schedule are the right ones. The sponsor pays and later decides whether the result is good, so start there. Choosing one goal with the team sounds logical, but the sponsor may want something quite different.',
         },
         {
           kind: 'all',
@@ -3445,7 +3445,7 @@ export default {
       said: 'What you hear in projects: “IT will sort out that link, you need not worry about it.”',
       recall: [
         {
-          q: 'At your client “done” is counted differently in three systems. Nobody argues about it, and your project is going well. What is the best thing to do?',
+          q: 'At your client “done” is counted differently in three systems. Nobody argues about it. In three months management will judge your project on the number of requests that are done. What is the best thing to do now?',
           options: [
             'Leave the systems alone until someone really has trouble',
             'Choose one meaning yourself and use it in your reports',
@@ -3453,7 +3453,7 @@ export default {
             'Ask the IT department to make the three systems count alike',
           ],
           answer: 'Find out who decides on that meaning, and have it written down',
-          why: 'Now such an agreement is quickly made. Once your project is red, one person wants a loose meaning of “done” and the other a strict one. If you choose a meaning yourself, anyone can reject it later. IT is in charge of the system, but not of what a figure means.',
+          why: 'Now such an agreement is quickly made. If the number disappoints later, one person wants a loose meaning of “done” and the other a strict one. If you choose a meaning yourself, anyone can reject it later. IT is in charge of the system, but not of what a figure means.',
         },
         {
           q: 'Your 26-week project uses a scheduling tool the supplier will retire in four months. What do you do?',

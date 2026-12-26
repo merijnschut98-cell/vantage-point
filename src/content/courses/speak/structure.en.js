@@ -1169,7 +1169,7 @@ export default {
      "why": "He wants to know what he has to do himself, and now he can start with the next bag. The aim comes when he asks why. “Keep a close eye” sounds like a task too, but then he doesn’t know what to write down."
     },
     {
-     "q": "From Monday the planner gets the orders a day earlier. On the line the work stays the same. Wouter, who works there, has heard something and asks: “Will I have to do anything differently?” What do you say?",
+     "q": "From Monday the planner gets the orders a day earlier. On the line the work stays the same, later on too. Wouter, who works there, has heard something and asks: “Will I have to do anything differently?” What do you say?",
      "hint": "After your sentence, what does he want to know: do I have to do anything?",
      "options": [
       "“No, but do keep an eye on the orders in the next few weeks.”",
@@ -3127,7 +3127,7 @@ export default {
    "said": "What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”",
    "recall": [
     {
-     "q": "You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late. Which first sentence is best?",
+     "q": "You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late, because the fitters’ hours come in late. Which first sentence is best?",
      "kind": "best",
      "hint": "Who is in front of you, and what bothers her?",
      "options": [

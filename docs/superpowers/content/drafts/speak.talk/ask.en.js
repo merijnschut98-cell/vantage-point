@@ -127,12 +127,12 @@ export default {
           hint: 'Do you want a story or an answer?',
           options: [
             '“What have you put on the truck, Bilal?”',
-            '“How did the loading go today, Bilal?”',
-            '“How do we make sure we forget nothing, Bilal?”',
+            '“How did it go with the chocks today, Bilal?”',
+            '“How do we make sure we don’t forget the chocks, Bilal?”',
             '“Are the chocks on the truck, Bilal?”',
           ],
           answer: '“Are the chocks on the truck, Bilal?”',
-          why: 'You are checking something and there is a hurry, so a closed question is right. “What have you put on” gets you a list, and you have to hear for yourself whether the chocks are in it. “How do we make sure we forget nothing” is a good question for after it leaves, when there is time.',
+          why: 'You are checking something and there is a hurry, so a closed question is right. “What have you put on” gets you a list, and you have to hear for yourself whether the chocks are in it. “How do we make sure we don’t forget them” is a good question for after it leaves, when there is time.',
         },
         {
           q: 'You think the foreman gets the job sheet too late. You want to be honest about what you think, and find out how it is. What do you say?',

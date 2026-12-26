@@ -449,7 +449,7 @@ export default {
       said: 'Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”',
       recall: [
         {
-          q: 'Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit. Wat is de beste eerste zin?',
+          q: 'Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Wie staat er tegenover je, en waar heeft zij last van?',
           options: [

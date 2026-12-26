@@ -822,7 +822,7 @@ export default {
           why: 'Weet je nog niet precies wat gebruikers nodig hebben, dan laat je iets kleins zien en pas je het aan. Zo ontdek je een fout na twee weken. Weet je alles al, dan kost al dat overleg alleen tijd.',
         },
         {
-          q: 'Een team werkt in rondes van twee weken, met een bord en elke ochtend een kort overleg. Na elke ronde ziet de directie slides. Het plan van januari is in december nog precies hetzelfde. Wat zegt dat?',
+          q: 'Een team werkt in rondes van twee weken, met een bord en elke ochtend een kort overleg. Na elke ronde ziet de directie slides. In december is ze trots: het plan van januari staat er nog precies zo. Wat zegt dat?',
           options: [
             'Het team werkt agile in vorm, maar stuurt nergens op bij',
             'Het team plande goed, want het plan bleef een jaar kloppen',

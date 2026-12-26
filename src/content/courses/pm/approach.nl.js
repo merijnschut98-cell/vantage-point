@@ -376,7 +376,7 @@ export default {
             'Met het team een nieuwe planning voor het project maken',
           ],
           answer: 'De sponsor vragen wat er aan het eind moet liggen',
-          why: 'Zonder opdracht weet je niet of de taken in de planning de juiste zijn. De sponsor betaalt en beslist straks of het resultaat goed is, dus begin bij hem. Eén doel kiezen met het team klinkt logisch, maar misschien wil de sponsor iets heel anders.',
+          why: 'Zonder duidelijk doel weet je niet of de taken in de planning de juiste zijn. De sponsor betaalt en beslist straks of het resultaat goed is, dus begin bij hem. Eén doel kiezen met het team klinkt logisch, maar misschien wil de sponsor iets heel anders.',
         },
         {
           kind: 'all',
@@ -3454,7 +3454,7 @@ export default {
       said: 'Wat je hoort in projecten: “Die koppeling regelt IT wel, daar hoef jij je niet druk over te maken.”',
       recall: [
         {
-          q: 'Bij je klant telt “klaar” in drie systemen anders. Niemand maakt daar ruzie over, en je project loopt goed. Wat doe je het best?',
+          q: 'Bij je klant telt “klaar” in drie systemen anders. Niemand maakt daar ruzie over. Over drie maanden beoordeelt de directie je project op het aantal aanvragen dat klaar is. Wat doe je nu het best?',
           options: [
             'Het laten rusten tot iemand er echt last van heeft',
             'Zelf één betekenis kiezen en die in je rapporten gebruiken',
@@ -3462,7 +3462,7 @@ export default {
             'De IT-afdeling vragen de drie systemen gelijk te laten tellen',
           ],
           answer: 'Uitzoeken wie over die betekenis gaat, en die laten vastleggen',
-          why: 'Nu is zo’n afspraak snel gemaakt. Staat je project straks op rood, dan wil de een “klaar” ruim uitleggen en de ander streng. Kies je zelf een betekenis, dan kan iedereen die later afwijzen. IT gaat over het systeem, maar niet over wat een cijfer betekent.',
+          why: 'Nu is zo’n afspraak snel gemaakt. Valt het aantal straks tegen, dan wil de een “klaar” ruim uitleggen en de ander streng. Kies je zelf een betekenis, dan kan iedereen die later afwijzen. IT gaat over het systeem, maar niet over wat een cijfer betekent.',
         },
         {
           q: 'Je project van 26 weken gebruikt een planningstool die de leverancier over vier maanden gaat uitfaseren. Wat doe je?',

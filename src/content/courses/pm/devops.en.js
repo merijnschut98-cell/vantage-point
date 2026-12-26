@@ -358,7 +358,7 @@ export default {
             'As many of both kinds, so that you overlook little',
           ],
           answer: 'Many tests of pieces, and a few of the whole system',
-          why: 'With a hundred short tests you know within two minutes, and you see at once which piece is broken. A few long ones show whether the pieces work together too; without those the customer is the first to notice. This mix is called the test pyramid.',
+          why: 'A hundred short tests take less than two minutes together, and you see at once which piece is broken. After that a few long ones show whether the pieces work together too; without those the customer is the first to notice. With mostly long tests you wait hours for a result. This mix is called the test pyramid.',
         },
         {
           q: 'An automatic test of your software sometimes reports a fault. If you run it again, it passes. The team says: “Just restart it, we have been doing that for weeks.” What is the biggest danger?',
