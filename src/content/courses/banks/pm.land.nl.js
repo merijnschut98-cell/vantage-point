@@ -211,7 +211,7 @@ export default {
       source: { lesson: 'pm.land.handover', quote: 'Kan de eigenaar dat niet krijgen, dan is de overdracht nog niet realistisch, en moet de sponsor dat weten.' },
       kind: 'best',
       q: 'Over negen weken vertrek je en neemt planningsmanager Sanne het weekoverleg over. Ze zegt dat ze dat niet kan zonder iemand die de cijfers maakt, en die heeft ze niet. Wat is de beste reactie?',
-      options: ['Haar een checklist geven en een map met uitleg over de KPI', 'De sponsor vertellen dat het zo niet lukt en hulp vragen', 'Het overleg zelf blijven leiden tot je laatste week', 'Haar volgende week laten beginnen, want oefenen helpt'],
+      options: ['Haar een checklist geven en een map om zelf door te nemen', 'De sponsor vertellen dat het zo niet lukt en hulp vragen', 'Het overleg zelf blijven leiden tot je laatste week', 'Haar volgende week al laten beginnen: zij is nu de eigenaar'],
       answer: 'De sponsor vertellen dat het zo niet lukt en hulp vragen',
       close: 'Het overleg zelf blijven leiden tot je laatste week',
       why: 'Sanne mist iemand, geen uitleg. Een map of oefening lost dat dus niet op. Alleen de sponsor kan iemand vrijmaken, en in negen weken kan dat nog. Zelf doorgaan wint als korte brug terwijl de sponsor beslist. Zonder die vraag stopt het overleg op de dag dat jij weggaat.',
