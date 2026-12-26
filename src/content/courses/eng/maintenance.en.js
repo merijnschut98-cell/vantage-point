@@ -1766,7 +1766,7 @@ export default {
         {
           q: 'The job list for a planned shutdown is closed. Still, more jobs come in, and a few of them are really needed. The reserve hours are meant for damage that only shows when machines are opened. What do you do with the late jobs?',
           hint: 'The list is closed, yet a job may really be needed. How do you let it in without everything slipping through?',
-          options: ['Pay for them from the reserve hours as long as there are any', 'Have them judged one by one and signed off as a change', 'Let them in if they take less than half a day of work', 'Move them to the next planned shutdown'],
+          options: ['Pay for them from the reserve hours as long as there are any', 'Have them judged one by one and signed off as a change', 'Let them in if they take less than half a day of work', 'Move them along to the next planned shutdown'],
           answer: 'Have them judged one by one and signed off as a change',
           why: 'One by one you weigh whether the job really has to be done now, and whether parts, permits and people can still be arranged. Letting small jobs in unseen seems innocent, but that is just how the list grows. If the reserve is used up, you have nothing left when a machine turns out to be broken inside.',
         },

@@ -846,7 +846,7 @@ export default {
           "why": "For total downtime you only need start and end, and those are nearly always there. For the split you need the reason, and that is missing in more than a third. An average score hides that difference. Rejecting the whole report would be right if the times were missing too."
         },
         {
-          "q": "Every Monday an analyst repairs the wrong stop reasons in Power BI for the weekly report. He knows exactly which ones are wrong. The operators were given an explanation last month, but the errors stayed. A second report uses the same data. What do you do now?",
+          "q": "Every Monday an analyst repairs the wrong stop reasons in Power BI for the weekly report. He knows exactly which are wrong. The operators got an explanation last month, but the errors stayed. A second report uses the same data. What do you do now?",
           "options": [
             "Let the repair in Power BI run automatically",
             "Explain to the operators again which reason fits what",
@@ -2689,7 +2689,7 @@ export default {
       "said": "What engineers say: “The sensors are the cheap part. The expensive part is getting people to act on the data every day.”",
       "recall": [
         {
-          "q": "A platform costs sensors, once, and a licence per machine per month. In year one the licence is a third of the sensors. Management wants to know what five years of use will cost. A colleague wants to leave the licence out. What do you say?",
+          "q": "A platform needs sensors, once, and a monthly licence per machine. In year one the licence is a third of the sensors. Management wants to know what five years of use will cost. A colleague wants to leave the licence out. What do you say?",
           "why": "You pay for the sensors once and for the licence again each year. After three years as much has been paid for the licence as for the sensors. That the item sits in an IT budget makes no difference to the company: the money is spent anyway. Looking at year one makes you underestimate it.",
           "options": [
             "That is fine, because management now decides on the purchase",

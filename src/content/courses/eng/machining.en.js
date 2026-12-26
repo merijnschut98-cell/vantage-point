@@ -1171,7 +1171,7 @@ export default {
           why: 'If you clamp a part again, it never lies quite as it did before. One side is then slightly shifted against the other. If the part stays put, the machine works on both sides from the same point.',
         },
         {
-          q: 'A company has an expensive milling machine that can move five axes at once. Usually it clamps a part at an angle and then mills with three axes. Milling time is the same as on an ordinary machine. What do you find out to know whether it pays?',
+          q: 'A company has an expensive milling machine that can move five axes at once. Usually it clamps a part at an angle and then mills with three axes. Milling time equals that of an ordinary machine. What tells you whether it pays?',
           options: ['How much re-clamping it saves and how often five axes are needed', 'How often five axes move and how you can raise that share', 'How many more parts per hour it mills than an ordinary machine', 'How much the machine costs now and what another supplier asks'],
           answer: 'How much re-clamping it saves and how often five axes are needed',
           why: 'Clamping at an angle earns money back too: you re-clamp less and the holes match better. You pay for five axes at once, so check whether your work really needs that. Raising the share is no goal in itself: for a block with angled holes it only makes programming more expensive.',

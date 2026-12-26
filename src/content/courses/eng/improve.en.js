@@ -2162,7 +2162,7 @@ export default {
       title: "Reviewing an A3: mentoring with questions",
       pre: [
         {
-          q: "A team leader puts her problem, cause and plan on one sheet (an A3). She writes down a cause without evidence. You suspect a different one. There are still two weeks, and you want her to be able to do this herself later. What do you do?",
+          q: "A team leader puts her problem, cause and plan on one sheet (an A3). She writes down a cause without evidence. You suspect a different one. There are two weeks left, and you want her to manage this herself later. What do you do?",
           options: [
             "Tell her which cause you suspect yourself",
             "Ask her how she can tell that this is it",
@@ -2277,7 +2277,7 @@ export default {
           why: "The halving may be due to all nine, or to one. Perhaps you keep up eight measures that do nothing. Better introduce them one after another and see at each step what changes. Whether the second line has the same causes needs checking too, but that does not tell you which three helped.",
         },
         {
-          q: "A department head wants 20 percent less scrap. The team shows with figures that 12 percent is feasible, but does not know that a customer demands at least 15 percent. They work with catchball: a proposal goes back and forth. What does the head do now?",
+          q: "A department head wants 20 percent less scrap. The team shows with figures that 12 percent is feasible, but does not know that a customer demands at least 15 percent. They use catchball: a proposal goes back and forth. What does the head do?",
           options: [
             "Add the customer's demand and send back a new proposal",
             "Adopt the target of 12 percent, because the team knows the floor",

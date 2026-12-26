@@ -683,13 +683,13 @@ export default {
         {
           q: 'A pharma factory makes the same medicine day and night, with a fixed flow per hour and no tanks in between. The batch must be laid down in advance and be traceable later. What may a batch be according to the guideline ICH Q13?',
           options: [
-            'The quantity that would fit in one large tank',
-            'The quantity that is in the installation at one moment',
+            'The quantity that a customer orders at a time',
+            'The quantity that is in the installation at a stop',
             'The quantity that is made between two breakdowns',
             'The quantity that is made in a fixed number of hours',
           ],
           answer: 'The quantity that is made in a fixed number of hours',
-          why: 'With a fixed flow, a number of hours corresponds to a known number of kilos. So you draw the line yourself, even without a tank. You do not know in advance when a breakdown will come. You do use what is in the installation, but to work out after a breakdown which product to hold back.',
+          why: 'With a fixed flow, a number of hours corresponds to a known number of kilos. So you draw the line yourself. You do not know in advance when a breakdown comes or what a customer orders. You do use what is in the installation, but to work out after a breakdown which product to hold back.',
         },
         {
           q: 'A plant is considering a new continuous line. For which of these products would you build one rather than a batch line?',

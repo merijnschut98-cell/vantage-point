@@ -683,13 +683,13 @@ export default {
         {
           q: 'Een farmafabriek maakt dag en nacht hetzelfde middel, met een vaste stroom per uur en zonder tanks ertussen. De batch moet vooraf zijn vastgelegd en later terug te vinden zijn. Wat mag volgens de richtlijn ICH Q13 een batch zijn?',
           options: [
-            'De hoeveelheid die in één grote tank zou passen',
-            'De hoeveelheid die op één moment in de installatie zit',
+            'De hoeveelheid die een klant per keer bestelt',
+            'De hoeveelheid die bij een stop in de installatie zit',
             'De hoeveelheid die tussen twee storingen wordt gemaakt',
             'De hoeveelheid die in een vast aantal uren wordt gemaakt',
           ],
           answer: 'De hoeveelheid die in een vast aantal uren wordt gemaakt',
-          why: 'Bij een vaste stroom hoort bij een aantal uren een bekend aantal kilo’s. Je trekt dus zelf een streep, ook zonder tank. Wanneer er een storing komt, weet je niet vooraf. Wat er in de installatie zit, gebruik je wel, maar dan om na een storing uit te rekenen welk product je moet tegenhouden.',
+          why: 'Bij een vaste stroom hoort bij een aantal uren een bekend aantal kilo’s. Je trekt dus zelf een streep. Wanneer een storing komt of wat een klant bestelt, weet je niet vooraf. Wat er in de installatie zit, gebruik je wel, maar dan om na een storing uit te rekenen welk product je moet tegenhouden.',
         },
         {
           q: 'Een fabriek overweegt een nieuwe continue lijn. Voor welk van deze producten zou je die eerder bouwen dan een batchlijn?',

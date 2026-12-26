@@ -3560,7 +3560,7 @@ export default {
           "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
-          "q": "In 2017 the malware NotPetya brought down the food company Mondelez. Insurer Zurich did not want to pay: it called the attack an act of war, and the policy did not cover that. The dispute took years. So what do you do for your own company?",
+          "q": "In 2017 the malware NotPetya brought down the food company Mondelez. Insurer Zurich did not want to pay: it called the attack an act of war, and the policy did not cover that. The dispute took years. What do you do for your own company?",
           "options": [
             "Look for a policy that also covers ransom you pay",
             "Make a playbook to record the damage quickly",

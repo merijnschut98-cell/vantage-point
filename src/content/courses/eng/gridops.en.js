@@ -2505,7 +2505,7 @@ export default {
           why: 'Congestion management is a bridge, not a destination. If it becomes an excuse to postpone the reinforcement, the flexibility no longer covers the peak on a heavy winter evening and customers wait after all.',
         },
         {
-          q: 'In January the grid is too full for hours every evening, in summer sometimes for one hour. At night there is always room. The grid operator wants to solve both with batteries and factories that wait a while. Why does that work less well in January?',
+          q: 'In January the grid is too full for hours every evening, in summer sometimes for one hour. At night there is always room. The grid operator wants to solve both with batteries and factories that pause. Why does that work less well in January?',
           options: ['A battery runs empty, and a factory cannot wait the whole evening', 'A battery gets too little solar power in January to charge', 'Customers ask more money per time in January than in summer', 'Customers use less in January, so there is little to shift'],
           answer: 'A battery runs empty, and a factory cannot wait the whole evening',
           why: 'Most batteries supply power for a few hours, and a cold store can switch off its cooling for a while, but not a whole evening. And tomorrow it starts again. Charging can be done from the grid at night, so the sun is not the problem. For long winter evenings you need a heavier grid in the end.',
