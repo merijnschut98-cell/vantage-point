@@ -2061,6 +2061,24 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-pith { fill: var(--green-100); }
 .mc-flesh { fill: var(--danger-500); }
 .mc-seed { fill: var(--green-900); }
+/* world.how (modelworld.js): warm and cold air, a plume, blood, dots. What a colour says is also said by a word or a dashed line. */
+.mc-cold { fill: color-mix(in srgb, var(--accent) 30%, var(--card)); }
+.mc-warm { fill: color-mix(in srgb, var(--ok-text) 20%, var(--card)); }
+.mc-flame { fill: color-mix(in srgb, var(--ok-text) 38%, var(--card)); }
+.mc-cloud { fill: color-mix(in srgb, var(--bone) 72%, var(--card)); stroke: var(--muted); stroke-width: 1.5; stroke-linejoin: round; }
+.mc-veil { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.mc-rain { stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.mc-drizzle { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
+.mc-band { fill: color-mix(in srgb, var(--accent) 24%, var(--card)); }
+.mc-band-in { fill: color-mix(in srgb, var(--accent) 60%, var(--card)); }
+.mc-poor { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 8 5; }
+.mc-rich { fill: none; stroke: var(--bad); stroke-width: 4; }
+.mc-rich-fill { fill: color-mix(in srgb, var(--bad) 30%, var(--card)); }
+.mc-head-rich { fill: var(--bad); }
+.mc-dots { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: 2.8; stroke-linecap: round; }
+.mc-dots-on { fill: none; stroke: var(--accent); stroke-width: 5.2; stroke-linecap: round; }
+.mc-range { fill: none; stroke: var(--accent); stroke-width: 2; }
+.mc-ghost { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
 /* Charts (src/ui/chart.js). Every colour is a token; looks also differ in fill, dash or shape. */
 .chart-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
 .ch-text { fill: var(--ink); font-size: 14px; font-family: inherit; }

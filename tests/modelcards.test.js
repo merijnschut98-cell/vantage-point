@@ -75,7 +75,7 @@ test('the cards are each in one lesson, nl and en; every other lesson has the ca
 
 test('every card file is in the shell, and draws only safe attributes', async () => {
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js', 'src/ui/modelcharts.js']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js', 'src/ui/modelcharts.js', 'src/ui/modelworld.js']) assert.ok(sw.includes(`'${f}'`), f);
   for (const [mod, cards] of Object.entries(await allModels(fs))) {
     assert.ok(sw.includes(`'src/content/courses/models/${mod}.js'`), mod);
     for (const [id, m] of Object.entries(cards)) for (const lang of ['nl', 'en']) {
@@ -264,7 +264,7 @@ test('a model card has no perspective of its own: Chrome painted the back askew 
 });
 
 test('the drawing files stay small', () => {
-  for (const f of ['modelshapes', 'modelscenes', 'modelcharts']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
+  for (const f of ['modelshapes', 'modelscenes', 'modelcharts', 'modelworld']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
 });
 
 // ---- in the lesson
