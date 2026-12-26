@@ -2813,21 +2813,21 @@ export default {
           "why": "Wie een kaart gebruikt, schrijft erbij wat hij zag en deed. Een hele dienst punten zonder één woord betekent vaak dat niemand keek, of dat de kaart achteraf is ingevuld. Oude grenzen zijn geen teken: die mogen blijven zolang het proces gelijk blijft."
         },
         {
-          "q": "Voor een regelkaart meet je steeds een groepje stuks (een subgroep) en zet je het gemiddelde uit. Welke uitspraken over zo’n groepje kloppen? Selecteer alles wat past.",
+          "q": "Een operator meet elk uur vijf stuks en zet het gemiddelde op een regelkaart. Zo wil hij zien of de machine verloopt. Collega’s geven tips. Welke kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Grotere groepjes laten kleinere verschuivingen zien",
-            "Je mengt er stuks van meerdere machines in",
-            "Grotere groepjes kosten meer meettijd",
-            "Je verspreidt de stuks over een hele dienst",
-            "Je neemt stuks van één machine, vlak na elkaar"
+            "“Meet er tien per keer, dan zie je ook een kleinere verschuiving”",
+            "“Pak ze van drie machines door elkaar, dan heb je een eerlijk beeld”",
+            "“Meet je er tien, dan ben je wel langer bezig”",
+            "“Verspreid de vijf over het hele uur, dan mis je niets”",
+            "“Pak er vijf die vlak na elkaar van één machine komen”"
           ],
           "answers": [
-            "Grotere groepjes laten kleinere verschuivingen zien",
-            "Grotere groepjes kosten meer meettijd",
-            "Je neemt stuks van één machine, vlak na elkaar"
+            "“Meet er tien per keer, dan zie je ook een kleinere verschuiving”",
+            "“Meet je er tien, dan ben je wel langer bezig”",
+            "“Pak er vijf die vlak na elkaar van één machine komen”"
           ],
-          "why": "Neem 3 tot 5 stuks vlak na elkaar van één machine. Dan verschillen ze alleen door toeval, en valt een echte verandering tussen twee groepjes op. Meng je machines of een hele dienst, dan zit die verandering al ín het groepje."
+          "why": "Stuks die vlak na elkaar van één machine komen, verschillen door toeval. Verandert er iets, dan zie je dat tussen het ene uur en het volgende. Meng je machines of een heel uur, dan zit die verandering al ín het groepje en valt ze niet meer op."
         }
       ],
       "practice": [

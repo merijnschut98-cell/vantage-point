@@ -263,11 +263,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Which of these parts mostly wear with age, so that their age helps to predict when they fail? Select all that apply.',
+          q: 'You are making a maintenance plan. Some parts you want to replace after a fixed number of hours, just before they are worn out. For which parts does that make sense? Select all that apply.',
           kind: 'all',
-          options: ['A brake pad', 'An electronic control board', 'A cutting tool', 'A drive belt'],
-          answers: ['A brake pad', 'A cutting tool', 'A drive belt'],
-          why: 'What rubs or cuts loses material at a steady pace, so age predicts the end. Electronics mostly fail at random.',
+          options: ['The brake pads of a forklift', 'The electronics in a controller', 'The cutting tools of a lathe', 'The drive belt of a fan'],
+          answers: ['The brake pads of a forklift', 'The cutting tools of a lathe', 'The drive belt of a fan'],
+          why: 'What rubs or cuts wears a little per hour, so its age tells you when it is worn out. A circuit board usually fails at a random moment, old or new. If you replace it on schedule, you swap a good one for a new one that may just as well fail tomorrow.',
         },
       ],
       situation: {
@@ -623,10 +623,10 @@ export default {
       title: 'TPM and autonomous maintenance',
       pre: [
         {
-          q: 'In TPM (Total Productive Maintenance, a Japanese approach to equipment care), who does the daily cleaning, inspection, lubrication and tightening of a machine?',
-          options: ['The operator', 'The technician', 'A dedicated lubrication crew', 'The team leader'],
-          answer: 'The operator',
-          why: 'The operator is at the machine all day and is the first to notice a leak, a noise or a loose bolt. This is called autonomous maintenance. The technician teaches the operator and keeps time for harder work.',
+          q: 'A machine has to be cleaned, checked and lubricated daily. A plant chooses TPM, a Japanese approach to prevent breakdowns. Who does that approach give this work to?',
+          options: ['The operator, who stands beside it all day long', 'The technician, who repairs the machine when it breaks', 'A fixed lubrication crew, who go round the machines', 'The team leader, who is responsible for the machines'],
+          answer: 'The operator, who stands beside it all day long',
+          why: 'The operator is the first to notice a leak, a strange noise or a loose bolt. The technician teaches the operator how to check and lubricate, and keeps time for harder work. This is called autonomous maintenance. The operator cleans and lubricates when the machine stands still and cannot start unexpectedly.',
         },
       ],
       parts: [

@@ -167,24 +167,24 @@ export default {
           why: 'If it produces nothing in four weeks, probably nobody will miss it. If people only want to know how things are going, a message is enough. Half an hour without a result is still half an hour of everyone’s time.',
         },
         {
-          q: 'Match each meeting with what it is for.',
+          q: 'Four things come up in your project. For each you want to use the meeting that is meant for it. Which meeting goes with what?',
           kind: 'match',
           pairs: [
             [
               'Kick-off',
-              'The project starts, with goal, roles and first steps',
+              'The project starts tomorrow; people have to know their goal and role',
             ],
             [
               'Stand-up',
-              'A short daily check at the board',
+              'Hearing briefly each day who is stuck and what happens today',
             ],
             [
               'Steering group',
-              'The sponsor takes decisions the team cannot take',
+              'More money is needed, and the team may not decide that itself',
             ],
             [
               'Retrospective',
-              'Looking at the way of working',
+              'People in the team work past each other and want to change that',
             ],
           ],
           why: 'Each meeting answers a different question: what are we going to do, what do you do today, is this allowed, and how do we work together? If you put it all in one meeting, the daily work wins and the way of working never comes up.',
@@ -1505,21 +1505,21 @@ export default {
           why: 'With a row per role you see at once where work passes from one to the other. That is often where it gets stuck, so you write the waiting time next to it. If you draw how it should go instead of how it goes now, that waiting disappears from view.',
         },
         {
-          q: 'In a brown paper session a group draws its own work process on a large sheet on the wall. Which statements about it are right? Select all that apply.',
+          q: 'You guide a group that sticks its own work process on a long sheet on the wall: a brown paper. The manager makes five suggestions. Which do you take on? Select all that apply.',
           kind: 'all',
           options: [
-            'You draw how it goes now first, the desired situation follows later',
-            'You start with the ideal situation, so the group is motivated',
-            'There is no fixed standard for this way of working',
-            'The group draws the process from left to right',
-            'The facilitator sticks the steps to keep the pace high',
+            '“First how it goes now, only then how it should be”',
+            '“Start with the ideal, then the group is motivated”',
+            '“Adapt the approach if that suits this group better”',
+            '“Stick the steps from left to right”',
+            '“You stick the steps, that keeps up the pace”',
           ],
           answers: [
-            'You draw how it goes now first, the desired situation follows later',
-            'There is no fixed standard for this way of working',
-            'The group draws the process from left to right',
+            '“First how it goes now, only then how it should be”',
+            '“Adapt the approach if that suits this group better”',
+            '“Stick the steps from left to right”',
           ],
-          why: 'If you first draw how it goes now, the group sees for itself where it falters. If you start with the ideal, you skip that. From left to right you follow the work through time. The group sticks the steps itself, because that way people correct each other. There is no official standard, so you may adapt the approach.',
+          why: 'If the group first sticks how it goes now, it sees for itself where it falters. From left to right you follow the work through time. Let the group do the sticking, because then people correct each other. There is no official standard, so you may adapt it.',
         },
         {
           q: 'A group draws on the wall how a request moves. After an hour there is work from Sales and from Purchasing too, and the drawing is still growing. What would have been the best thing to do differently?',

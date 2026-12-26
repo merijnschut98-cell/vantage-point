@@ -2813,21 +2813,21 @@ export default {
           "why": "People who use a chart write down what they saw and did. A whole shift of points without a single word often means nobody looked, or the chart was filled in afterwards. Old limits are no sign: they may stay as long as the process stays the same."
         },
         {
-          "q": "For a control chart you measure a small group of parts each time (a subgroup) and plot the average. Which statements about such a group are right? Select all that apply.",
+          "q": "An operator measures five parts an hour and puts the average on a control chart. That way he wants to see whether the machine drifts. Colleagues give tips. Which are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "Bigger groups show smaller shifts",
-            "You mix parts from several machines in it",
-            "Bigger groups cost more measuring time",
-            "You spread the parts over a whole shift",
-            "You take parts from one machine, made in a row"
+            "“Measure ten at a time, then you also see a smaller shift”",
+            "“Take them from three machines mixed, then you have a fair picture”",
+            "“If you measure ten, it does take you longer”",
+            "“Spread the five over the whole hour, then you miss nothing”",
+            "“Take five that come from one machine in a row”"
           ],
           "answers": [
-            "Bigger groups show smaller shifts",
-            "Bigger groups cost more measuring time",
-            "You take parts from one machine, made in a row"
+            "“Measure ten at a time, then you also see a smaller shift”",
+            "“If you measure ten, it does take you longer”",
+            "“Take five that come from one machine in a row”"
           ],
-          "why": "Take 3 to 5 parts in a row from one machine. Then they differ only by chance, and a real change between two groups stands out. If you mix machines or a whole shift, that change is already inside the group."
+          "why": "Parts that come from one machine in a row differ by chance. If something changes, you see it between one hour and the next. If you mix machines or a whole hour, that change is already inside the group and no longer stands out."
         }
       ],
       "practice": [

@@ -2058,12 +2058,12 @@ export default {
           why: 'The economies are equally large, so distance decides. Transport costs more and takes longer, and language and rules often differ more. It is called the gravity model: large countries attract each other, and distance weakens that pull.',
         },
         {
-          q: 'Which statements about gains and losses from trade are correct? Choose all that apply.',
+          q: 'A country scraps the tax on shoes from abroad. Millions of people pay a little less for their shoes. In one region three shoe factories close. What is true? Select all that apply.',
           kind: 'all',
           hint: 'Keep the country as a whole and the individual people apart.',
-          options: ['A country can be better off as a whole and some people worse off', 'A trade surplus proves that everyone in the country gains', 'Loss of work can pile up in a few places', 'If the gain is larger than the loss, losers get their share by themselves'],
-          answers: ['A country can be better off as a whole and some people worse off', 'Loss of work can pile up in a few places'],
-          why: 'Buyers pay less, but people who worked in a factory that is hit lose their jobs. Often that happens in a few regions at once. Losers get something back when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
+          options: ['The country as a whole can be better off, even with those closures', 'If the country sells more than it buys, the whole population ends up better off', 'The gain is spread thin, the loss sits in one place', 'If the gain is larger than the loss, those laid off get their share automatically'],
+          answers: ['The country as a whole can be better off, even with those closures', 'The gain is spread thin, the loss sits in one place'],
+          why: 'All those small gains together can be more than the loss. Still, one region loses its jobs. The people who worked there get something back only when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
         },
         {
           q: 'A colleague says: “The Netherlands sells more goods than it buys, so trade is good for everyone here.” What is the best reply?',

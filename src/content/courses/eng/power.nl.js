@@ -1876,10 +1876,10 @@ export default {
       title: 'Perslucht: de dure utility',
       pre: [
         {
-          q: 'Welk deel van de elektrische energie die een compressor opneemt, komt ruwweg als nuttig werk terecht bij het persluchtgereedschap en de cilinders?',
-          options: ['Zo’n 10%', 'Zo’n 50%', 'Zo’n 90%', 'Het grootste deel'],
-          answer: 'Zo’n 10%',
-          why: 'Het meeste wordt warmte in de compressor; lekken en drukverliezen nemen nog meer weg.',
+          q: 'Een compressor gebruikt voor 100 euro stroom. Hij maakt perslucht voor gereedschap en cilinders. Voor hoeveel euro nuttig werk komt daar ongeveer uit?',
+          options: ['Zo’n 10 euro', 'Zo’n 40 euro', 'Zo’n 70 euro', 'Zo’n 90 euro'],
+          answer: 'Zo’n 10 euro',
+          why: 'Lucht wordt heet als je hem samenperst, net als in een fietspomp, en die warmte raak je meestal kwijt. Onderweg gaat nog meer verloren door lekken en drukverlies. Een lek of een open blaaspijpje is dus duur: je blaast lucht weg waarvoor je tien keer zoveel stroom betaalde.',
         },
       ],
       parts: [

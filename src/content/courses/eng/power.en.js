@@ -1874,10 +1874,10 @@ export default {
       title: 'Compressed air: the expensive utility',
       pre: [
         {
-          q: 'Of the electrical energy a compressor takes in, roughly how much ends up as useful work at the air tools and cylinders?',
-          options: ['About 10%', 'About 50%', 'About 90%', 'The larger part of it'],
-          answer: 'About 10%',
-          why: 'Most of the input becomes heat in the compressor; leaks and pressure drops take more.',
+          q: 'A compressor uses 100 euros of electricity. It makes compressed air for tools and cylinders. How many euros of useful work come out of that, roughly?',
+          options: ['About 10 euros', 'About 40 euros', 'About 70 euros', 'About 90 euros'],
+          answer: 'About 10 euros',
+          why: 'Air gets hot when you compress it, as in a bicycle pump, and you usually lose that heat. On the way more is lost through leaks and pressure drops. So a leak or an open blow gun is expensive: you blow away air that you paid ten times as much electricity for.',
         },
       ],
       parts: [

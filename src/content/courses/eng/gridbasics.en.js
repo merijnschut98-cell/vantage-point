@@ -1081,11 +1081,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Between the tall pylons and the cable in your street there is another grid: the medium-voltage grid. A colleague tells you about it. Which statements are true? Select all that apply.',
+          q: 'An old cable of 10,000 volts fails underground. It belongs to the medium-voltage grid, between the tall pylons and the cable in your street. Part of the town loses power. What is true? Select all that apply.',
           kind: 'all',
-          options: ['Homes connect to it directly', 'It feeds the distribution substations', 'Factories and greenhouses can sit on it directly', 'TenneT runs it', 'The regional grid operators run it'],
-          answers: ['It feeds the distribution substations', 'Factories and greenhouses can sit on it directly', 'The regional grid operators run it'],
-          why: 'Medium voltage (10 to 20 kilovolts) brings power into the neighbourhood. For a home that is far too high: that is why the distribution substation (transformer kiosk) first turns it into 230 and 400 volts. A factory has its own transformer and can sit on it. TenneT stops one layer higher, at 110 kilovolts.',
+          options: ['The homes were connected directly to this cable', 'The transformer kiosks in the neighbourhood no longer get power', 'A factory can also be connected directly to this cable', 'TenneT has to repair the cable', 'The regional grid operator has to repair the cable'],
+          answers: ['The transformer kiosks in the neighbourhood no longer get power', 'A factory can also be connected directly to this cable', 'The regional grid operator has to repair the cable'],
+          why: 'For a home 10,000 volts is far too high. A transformer kiosk (distribution substation) first turns it into 230 and 400 volts. A factory often has its own transformer. TenneT runs the high voltage, from 110,000 volts up. Stay well away from a damaged cable: it can kill you.',
         },
       ],
       situation: {
@@ -3021,11 +3021,11 @@ export default {
           why: 'Starting one after another cuts off the highest peak, without changing anything on the grid. That is called peak shaving. Starting everything at once on Sunday evening gives the same 1,000 kW, just on another day. A heavier fuse gives no right to more power, and waiting solves nothing now.',
         },
         {
-          q: 'Three companies on one estate are considering a group transport agreement with the operator. Which statements about it are true? Select all that apply.',
+          q: 'A bakery runs at night, a cold store by day and a charging station in the evening. Together they want to sign a group transport agreement with the grid operator. What goes with that? Select all that apply.',
           kind: 'all',
-          options: ['The companies keep separate contracts of their own with the operator', 'They sign one transport contract with the grid operator together', 'The group is given as much capacity as the three separate applications', 'From 1 January 2027 grid operators must offer it', 'They share the contracted capacity among themselves'],
-          answers: ['They sign one transport contract with the grid operator together', 'From 1 January 2027 grid operators must offer it', 'They share the contracted capacity among themselves'],
-          why: 'A group transport agreement is one contract that the group shares among itself, and operators must offer it from 1 January 2027. Because the peaks do not coincide, the group needs less than the sum of the separate applications, and the companies do not keep separate contracts of their own.',
+          options: ['The companies also keep their own transport contracts', 'The group signs one transport contract together', 'The group gets the sum of the three separate applications', 'From 1 January 2027 the grid operator must offer it', 'The three agree among themselves who uses how much'],
+          answers: ['The group signs one transport contract together', 'From 1 January 2027 the grid operator must offer it', 'The three agree among themselves who uses how much'],
+          why: 'There is one contract with one maximum, and the companies share that among themselves. Their busiest hours fall at different moments, so together they need less than the three separate applications added up. That leaves room on a full grid. That is why the regulator, the ACM, obliges grid operators to offer it from 2027.',
         },
         {
           q: 'A developer plans a new solar park and wants to share one connection through cable pooling. Which partner loads the cable least at its busiest moment?',

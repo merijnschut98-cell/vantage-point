@@ -752,10 +752,10 @@ export default {
       title: 'The trusted advisor',
       pre: [
         {
-          q: 'What builds a new client’s trust in you fastest in the first months?',
-          options: ['Showing your expertise in every meeting', 'Small promises kept, every time', 'Answering the client’s questions within an hour', 'A strong reference from another client'],
-          answer: 'Small promises kept, every time',
-          why: 'At the start the client doesn’t yet know whether you are good, but he does see whether you do what you say. Send something three times on the day you named, and he counts on you. Any consultant can show knowledge, and a reference is about another project.',
+          q: 'You start at a client you do not know yet. He cannot judge yet whether you are good at your job. What makes him trust you fastest in the first weeks?',
+          options: ['You show in the meeting how much you know', 'You deliver small things on the day you named', 'You answer within an hour, even while still finding out', 'You have a satisfied former client call him'],
+          answer: 'You deliver small things on the day you named',
+          why: 'Whether your advice is good, he only knows later. Whether you do what you say, he sees at once. Send something three times on the day you named, and he counts on you. Every adviser shows off knowledge, and a former client talks about another project.',
         },
       ],
       parts: [
@@ -1931,10 +1931,10 @@ export default {
           why: 'If you take the tickets, you may not want to disappoint the supplier, even if you don’t notice it yourself. And if the client hears about it, he no longer trusts your advice. If you explain why you decline, the supplier understands that it is not about him.',
         },
         {
-          q: 'A client asks for something you feel uncomfortable about. Before you decide, you put it to a fellow adviser, without names. What does that give you?',
-          options: ['She can take the decision off your hands', 'The client can no longer challenge your decision', 'She shares the responsibility for your decision', 'Explaining it aloud, you notice what you skipped'],
-          answer: 'Explaining it aloud, you notice what you skipped',
-          why: 'In your head, your own story soon sounds good. When you have to explain it aloud, you hear where it doesn’t hold, and a peer asks about what you skipped. The decision and its consequences do stay yours. Tell it without names, because these are confidential matters.',
+          q: 'The director asks you in private which team leader could go. You feel like simply answering. Still, you first put the question to a fellow adviser, without names. What helps you most about that?',
+          options: ['Your colleague knows which rule applies in such cases', 'With two advisers you stand stronger against the director', 'Your colleague can give the director a more neutral answer', 'Your colleague asks about something you overlooked'],
+          answer: 'Your colleague asks about something you overlooked',
+          why: 'In your head, your own story soon sounds good. A peer asks about what you skipped, such as what the team leaders told you in confidence. Often there is no rule that says exactly what to do. So the answer to the director stays yours.',
         },
         {
           q: 'During a line study you see operators bypassing a machine guard. Is this a dilemma?',
@@ -2262,15 +2262,15 @@ export default {
           why: 'At close-out your result is there, so the client knows what you can do and it does not distract from the work. If you say nothing, he misses something useful. If you keep bringing it up, he thinks you are after a new assignment.',
         },
         {
-          q: 'Why do you call a client again 3 and 6 months after the end of a project?',
+          q: 'Your project at a client finished three months ago and the bill has been paid. You call the sponsor. What do you start with?',
           options: [
-            'To send an invoice for the extra support since then',
-            'To hear whether the result holds; a new question often follows',
-            'Because most consulting contracts prescribe it at that point',
-            'To remind the client of other projects you could do',
+            'A new project that would suit him well',
+            'The result: has it held or slipped back?',
+            'A recommendation from him for your next client',
+            'The hours you still helped after the project',
           ],
-          answer: 'To hear whether the result holds; a new question often follows',
-          why: 'An improvement often fades when nobody looks at it any more, and that is what you help the client with first. In that talk you also hear what is going on now. If you start about new projects yourself, your call feels like selling.',
+          answer: 'The result: has it held or slipped back?',
+          why: 'An improvement often fades when nobody looks at it any more, and that is where you can help him first. In such a talk he often tells you by himself what is going on now. If you start about a new project, your call feels like selling.',
         },
         {
           q: 'Your only contact at a client is the sponsor. What is the risk?',
@@ -2286,11 +2286,11 @@ export default {
           why: 'While you solved one problem, you saw the other with your own eyes. So you can say exactly where it is and what it costs. That makes it useful advice and not a sales pitch, even though a new assignment may come from it.',
         },
         {
-          q: 'Why is a second project at a known client more attractive than finding a new client? Select all that apply.',
+          q: 'As an adviser you are looking for a new assignment. You can call an old, satisfied client or a company you do not know. What speaks for the old client? Select all that apply.',
           kind: 'all',
-          options: ['A second project takes a few hours of talking', 'An existing client will not compare you with anyone else', 'The client already knows your work', 'A second project is usually bigger than the first', 'A new client takes months of conversations and proposals'],
-          answers: ['A second project takes a few hours of talking', 'The client already knows your work', 'A new client takes months of conversations and proposals'],
-          why: 'The client already knows how you work, so a few talks are often enough. A new client first has to get to know you and asks for a proposal. Still, an old client can also compare you with others, and a second project is not automatically bigger.',
+          options: ['A few talks can be enough to settle an assignment', 'He can no longer compare your proposal with others', 'He has seen how you work', 'A second assignment is usually bigger than the first', 'With an unknown company you are often busy for months'],
+          answers: ['A few talks can be enough to settle an assignment', 'He has seen how you work', 'With an unknown company you are often busy for months'],
+          why: 'An unknown company first has to learn who you are, and that takes talks and proposals. An old client already knows. He can still compare you with others, and a second assignment is not automatically bigger.',
         },
         {
           q: 'Last year you made line changeovers faster at a food plant. You also saw that machines often broke down unexpectedly. Your contact has just become plant director and you want to get back in touch. Put the steps in order.',

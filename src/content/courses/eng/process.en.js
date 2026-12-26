@@ -705,17 +705,17 @@ export default {
       ],
       practice: [
         {
-          q: 'A plant chooses between batch and continuous. Which of these favour continuous? Select all that apply.',
+          q: 'A plant now makes its product in batches: vessel full, process, empty. A supplier wants to sell a line that runs day and night. Which facts speak for that continuous line? Select all that apply.',
           kind: 'all',
           options: [
-            'Strict traceability per lot',
-            'A large volume of one product',
-            'Many different recipes in small volumes',
-            'Few product changes',
-            'Starting and stopping often',
+            'Clients want you to be able to recall one batch separately',
+            'Three quarters of production is one product',
+            'More and more recipes are added, in small orders',
+            'The plant changes product a few times a year',
+            'At the weekend the plant stands still',
           ],
-          answers: ['A large volume of one product', 'Few product changes'],
-          why: 'Continuous pays at high volume and few changes. Many recipes and strict lot traceability favour batch, and starting and stopping often is exactly what a continuous plant pays most for.',
+          answers: ['Three quarters of production is one product', 'The plant changes product a few times a year'],
+          why: 'A continuous line pays back with a lot of the same. At starts, stops and changes the line is full of product that is often not good. If the plant stops at weekends, you pay for that on Mondays. And in batches a lot is easier to trace.',
         },
         {
           q: 'A continuous line makes juice and powder. What does each of these events lead to?',

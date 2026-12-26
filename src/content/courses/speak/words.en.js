@@ -89,10 +89,10 @@ export default {
           hint: 'For each sentence, check what the team leader can do with it tomorrow.',
         },
         {
-          q: 'Which of these sentences are a message rather than just a topic? Choose all that apply.',
+          q: 'In the weekly meeting people briefly name their point. After one sentence you want to know what is going on. Which sentences are a message, and not just a topic? Select all that apply.',
           kind: 'all',
           options: [
-            'The changeovers around next month’s maintenance stop',
+            'The changeover times around the maintenance stop',
             'The stop will not fit into one weekend, so an order moves',
             'Something about the complaints of the past weeks',
             'The complaints come mostly from one department',

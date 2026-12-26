@@ -1081,11 +1081,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Tussen de hoge masten en de kabel in je straat zit nog een net: het middenspanningsnet. Een collega vertelt erover. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Onder de grond gaat een oude kabel van 10.000 volt stuk. Hij hoort bij het middenspanningsnet, tussen de hoge masten en de kabel in je straat. Een stadsdeel heeft geen stroom. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Woningen zitten er rechtstreeks op', 'Het voedt de netstations in de wijk', 'Fabrieken en kassen kunnen er rechtstreeks op', 'TenneT beheert het', 'De regionale netbeheerders beheren het'],
-          answers: ['Het voedt de netstations in de wijk', 'Fabrieken en kassen kunnen er rechtstreeks op', 'De regionale netbeheerders beheren het'],
-          why: 'Middenspanning (10 tot 20 kilovolt) brengt stroom de wijk in. Voor een woning is dat veel te hoog: daarom maakt het netstation (transformatorhuisje) er eerst 230 en 400 volt van. Een fabriek heeft een eigen transformator en kan er wel op. TenneT stopt een laag hoger, bij 110 kilovolt.',
+          options: ['De huizen zaten rechtstreeks op deze kabel', 'De transformatorhuisjes in de wijk krijgen geen stroom meer', 'Een fabriek kan ook rechtstreeks op deze kabel zitten', 'TenneT moet de kabel repareren', 'De regionale netbeheerder moet de kabel repareren'],
+          answers: ['De transformatorhuisjes in de wijk krijgen geen stroom meer', 'Een fabriek kan ook rechtstreeks op deze kabel zitten', 'De regionale netbeheerder moet de kabel repareren'],
+          why: 'Voor een woning is 10.000 volt veel te hoog. Een transformatorhuisje (netstation) maakt er eerst 230 en 400 volt van. Een fabriek heeft vaak een eigen transformator. TenneT beheert de hoogspanning, vanaf 110.000 volt. Blijf ver weg van een beschadigde kabel: dat is levensgevaarlijk.',
         },
       ],
       situation: {
@@ -3026,11 +3026,11 @@ export default {
           why: 'Na elkaar starten knipt de hoogste piek af, zonder iets aan het net te veranderen. Dat heet peak shaving. Op zondagavond alles tegelijk opstarten geeft dezelfde 1.000 kW, alleen op een andere dag. Een zwaardere zekering geeft geen recht op meer vermogen, en wachten lost nu niets op.',
         },
         {
-          q: 'Drie bedrijven op één terrein overwegen een groepstransportovereenkomst met de netbeheerder. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Een bakkerij draait ’s nachts, een koelhuis overdag en een laadplein ’s avonds. Ze willen samen een groepstransportovereenkomst sluiten met de netbeheerder. Wat hoort daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De bedrijven houden ieder een eigen contract met de netbeheerder', 'Ze sluiten samen één transportcontract met de netbeheerder', 'De groep krijgt evenveel vermogen als de drie losse aanvragen samen', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden', 'Ze verdelen het gecontracteerde vermogen onderling'],
-          answers: ['Ze sluiten samen één transportcontract met de netbeheerder', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden', 'Ze verdelen het gecontracteerde vermogen onderling'],
-          why: 'Een groepstransportovereenkomst is één contract dat de groep onderling verdeelt, en netbeheerders moeten het vanaf 1 januari 2027 aanbieden. Omdat de pieken niet samenvallen, heeft de groep minder nodig dan de som van de losse aanvragen, en houden de bedrijven niet ieder een eigen contract.',
+          options: ['De bedrijven houden daarnaast hun eigen transportcontract', 'De groep sluit samen één transportcontract', 'De groep krijgt de som van de drie losse aanvragen', 'Vanaf 1 januari 2027 moet de netbeheerder het aanbieden', 'De drie spreken zelf af wie hoeveel gebruikt'],
+          answers: ['De groep sluit samen één transportcontract', 'Vanaf 1 januari 2027 moet de netbeheerder het aanbieden', 'De drie spreken zelf af wie hoeveel gebruikt'],
+          why: 'Er is één contract met één maximum, en de bedrijven verdelen dat onderling. Hun drukste uren vallen op verschillende momenten, dus samen hebben ze minder nodig dan de drie losse aanvragen bij elkaar. Zo blijft er op een vol net ruimte over. Daarom verplicht de toezichthouder, de ACM, netbeheerders vanaf 2027 om het aan te bieden.',
         },
         {
           q: 'Een ontwikkelaar plant een nieuw zonnepark en wil één aansluiting delen via cable pooling. Welke partner belast de kabel op het drukste moment het minst?',

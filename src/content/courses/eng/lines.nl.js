@@ -114,10 +114,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet deze stations op volgorde, van de minste naar de meeste automatisering.',
+          q: 'Een fabriek wil een station waar deksels worden vastgeschroefd stap voor stap automatiseren. Zet de drie vormen op volgorde, van de minste naar de meeste automatisering.',
           kind: 'order',
-          items: ['Een mens doet het werk met handgereedschap', 'Een mens legt in, een machine doet het werk', 'Een robot of machine doet alles'],
-          why: 'Kijk wie het werk doet en wie inlegt. Met handgereedschap doet de mens allebei. Halfautomatisch doet de machine het werk, maar wacht ze op een mens. Volledig automatisch gaat ook het inleggen vanzelf.',
+          items: ['Een mens legt het deksel neer en schroeft met de hand', 'Een mens legt het deksel neer, een machine schroeft', 'Een robot legt het deksel neer, een machine schroeft'],
+          why: 'Kijk wie het deel neerlegt en wie het werk doet. Met de hand doet de mens allebei. Halfautomatisch wacht de machine nog op een mens. Volautomatisch gaat ook het neerleggen vanzelf, en kan het station doordraaien als er even niemand bij staat.',
         },
         {
           q: 'Je loopt met een engineer langs een assemblagelijn. Wat betekenen de woorden die hij gebruikt?',
@@ -812,10 +812,10 @@ export default {
           why: 'De arm zelf kan alleen bewegen. Zet je er een lastoorts op, dan last hij; met een grijper pakt hij onderdelen. Daarom is de vraag “wat zit er op de pols?” nuttiger dan “welk merk robot is het?”',
         },
         {
-          q: 'Waar zitten de computer en de aandrijvingen die een robotarm laten bewegen?',
-          options: ['In de grijper op de pols', 'In de teach pendant aan de lange kabel', 'In het hek rond de cel', 'In de besturingskast naast de arm'],
-          answer: 'In de besturingskast naast de arm',
-          why: 'In de kast zitten de computer, die het programma uitvoert, en de aandrijvingen, die de motoren in de arm stroom geven. De handtablet aan de kabel (teach pendant) is er alleen om de robot te bedienen en posities in te leren.',
+          q: 'Een robotarm staat stil. Op het scherm staat dat een aandrijving stuk is: het deel dat een motor in de arm stroom geeft. Waar moet de monteur zijn?',
+          options: ['Bij de grijper, aan de pols van de arm', 'Bij de handtablet, aan de lange kabel', 'Bij het hek, in de schakelaar die de robot stopt', 'Bij de besturingskast, naast de arm'],
+          answer: 'Bij de besturingskast, naast de arm',
+          why: 'In de kast zitten de aandrijvingen en de computer die het programma uitvoert. De motoren zelf zitten in de arm. Voordat de monteur iets aanraakt, zet hij de stroom uit en vergrendelt hij de schakelaar. Dan wacht hij zo lang als de handleiding zegt, want er blijft even gevaarlijke spanning staan, en meet hij of die weg is.',
         },
         {
           q: 'Een robot botst en zijn gereedschap raakt verbogen. Sindsdien zit elke ingeleerde positie er een beetje naast. Wat kijkt de insteller na?',
@@ -1476,10 +1476,10 @@ export default {
       said: 'Wat engineers zeggen: “Niet opnieuw trainen, poka-yoke het. Als het fout kán gaan, gaat het vroeg of laat fout.”',
       recall: [
         {
-          q: 'Waarom telt een kleine kans op een vergissing toch mee op een lijn die steeds hetzelfde doet?',
-          options: ['Operators worden slordiger naarmate de dienst vordert', 'Kleine fouten zijn onzichtbaar voor inspecteurs', 'De kans op een vergissing groeit bij iedere herhaling van dezelfde handeling', 'Honderden herhalingen per dag tellen op tot wekelijks foute producten'],
-          answer: 'Honderden herhalingen per dag tellen op tot wekelijks foute producten',
-          why: 'Stel dat het één op de duizend keer misgaat. Doet een operator dezelfde handeling 400 keer per dag, dan zijn dat gemiddeld twee foute producten per werkweek. De kans per keer groeit niet; het aantal keren doet het werk.',
+          q: 'Een ervaren operator plaatst 400 keer per dag een beugel. Eén op de duizend keer gaat het mis. De teamleider vindt dat te weinig om iets aan te doen. Wat antwoord je?',
+          options: ['“Klopt, met zijn ervaring wordt die kans vanzelf nul”', '“Operators worden slordig aan het eind van de dienst, let dan op”', '“Hoe meer beugels, hoe groter de kans per beugel wordt”', '“Dat zijn samen zo’n twee foute producten per week”'],
+          answer: '“Dat zijn samen zo’n twee foute producten per week”',
+          why: 'In een werkweek plaatst hij 2.000 beugels. De kans per keer groeit niet; het aantal keren doet het werk. Beter opletten of meer ervaring maakt de kans nooit nul. Verander dus iets aan het station, zodat de beugel er niet verkeerd in past.',
         },
         {
           hint: 'Denk aan iemand die de verkeerde schroef pakt, en aan de pomp die daarna van de lijn komt. Welk woord past bij wat?',
@@ -2245,16 +2245,16 @@ export default {
           why: 'Je wisselt minder vaak, dus dat scheelt tijd. Maar van elke versie maak je nu genoeg tot de volgende beurt, en dat ligt zolang te wachten. Een klant die net een andere versie wil, wacht langer.',
         },
         {
-          q: 'Wat bepaalt hoeveel output een lijn in een dienst aan omstellen verliest?',
-          options: ['Hoe vaak producten wisselen en hoe lang elke wissel duurt', 'Uit hoeveel varianten de klant kan kiezen', 'De takt van de lijn en het aantal operators', 'De grootte van de buffers tussen de stations in de lijn zelf'],
-          answer: 'Hoe vaak producten wisselen en hoe lang elke wissel duurt',
-          why: 'Vier keer een kwartier omstellen kost evenveel als twee keer een halfuur. Je kunt dus twee dingen doen: minder vaak wisselen, of het wisselen korter maken. Hoeveel versies er in de folder staan, maakt pas uit als je ze ook echt afwisselt.',
+          q: 'Een lijn maakt vier versies van een product en stelt per dienst vier keer om, telkens een kwartier. Dat kost samen een uur. Welk plan maakt dat verlies kleiner?',
+          options: ['Orders van dezelfde versie na elkaar maken', 'De lijn tussen het omstellen door sneller laten lopen', 'Een extra operator zetten op het langzaamste station', 'Grotere buffers maken tussen de stations'],
+          answer: 'Orders van dezelfde versie na elkaar maken',
+          why: 'Het verlies is hoe vaak je omstelt, keer hoelang het duurt. Zet je dezelfde versies na elkaar, dan stel je minder vaak om. Het omstellen zelf korter maken kan ook. Sneller draaien haalt misschien output in, maar het omstellen kost nog steeds een uur.',
         },
         {
-          q: 'Waarom bouw je alle varianten op één lijn in plaats van een lijn per variant?',
-          options: ['Het maakt omstellen overbodig', 'Het scheelt vloeroppervlak en investering', 'Het verlaagt het aantal onderdelen aan de lijn', 'Het maakt de takt korter'],
-          answer: 'Het scheelt vloeroppervlak en investering',
-          why: 'Een gedeelde lijn bespaart vloeroppervlak en investering, maar elk verschil moet ergens op de lijn worden opgevangen.',
+          q: 'Een fabriek maakt een pomp in vier uitvoeringen. Ze kan vier lijnen neerzetten, of één lijn waar de uitvoeringen om de beurt overheen gaan. Wat is het grootste voordeel van één lijn?',
+          options: ['Omstellen tussen de varianten is niet meer nodig', 'Er zijn minder ruimte en minder machines nodig', 'Er liggen minder soorten onderdelen langs de lijn', 'De lijn mag langer over een pomp doen'],
+          answer: 'Er zijn minder ruimte en minder machines nodig',
+          why: 'Vier lijnen vragen vier keer vloer en vier keer machines, en ze staan vaak stil. Eén lijn deelt dat. Daar staat iets tegenover: je moet omstellen, er liggen juist meer soorten onderdelen langs de lijn, en de kans dat iemand de verkeerde pakt wordt groter.',
         },
         {
           q: 'Je loopt langs een lijn. Bij elk station staat op een scherm welke versie er zo aankomt, en de bakken met onderdelen hebben elk een eigen kleur. Wat zegt dat over de lijn?',
@@ -3138,10 +3138,10 @@ export default {
           why: 'Het gaat om de dag waarop de machine op de markt komt, niet om de dag van bestellen. De richtlijn (2006/42/EG) geldt tot die datum, daarna verordening 2023/1230. Zet de juiste regels dus in het contract, anders krijg je een machine met de verkeerde papieren.',
         },
         {
-          q: 'Waarom is een noodstop alleen nooit genoeg?',
-          options: ['Een noodstop kost te veel om te plaatsen', 'Iemand moet de noodstop op tijd bereiken', 'Een noodstop zit op robots, niet op persen', 'Een noodstop werkt niet zonder PLC'],
-          answer: 'Iemand moet de noodstop op tijd bereiken',
-          why: 'Het is een extra maatregel voor als het misgaat; afscherming voorkomt het gevaar zelf.',
+          q: 'Bij een pers kun je met je hand tussen de bewegende delen komen. De chef zegt: “Er zit een noodstop op, dus het is veilig.” Waarom klopt dat niet?',
+          options: ['Een noodstop mag pas na een jaarlijkse keuring worden gebruikt', 'Tegen de tijd dat iemand drukt, kan de hand al bekneld zijn', 'Een noodstop hoort op een robot, bij een pers werkt hij te traag', 'Na een noodstop kan de pers vanzelf weer starten'],
+          answer: 'Tegen de tijd dat iemand drukt, kan de hand al bekneld zijn',
+          why: 'Een noodstop helpt pas als er al iets misgaat en iemand op tijd bij de knop komt. Vertrouwen op de knop is dus gevaarlijk. Eerst zorg je met een afscherming dat er geen hand bij kan. De noodstop komt erbij, en mag na het resetten niets laten starten.',
         },
         {
           q: 'ISO 13849-1 bepaalt met een beslisboom (de risicograaf) hoe betrouwbaar een veiligheidsfunctie moet zijn. Welke vragen loop je in die boom af?',
@@ -3217,10 +3217,10 @@ export default {
       title: 'OEE op geautomatiseerde lijnen',
       pre: [
         {
-          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'Een automatische lijn haalt iedere dienst minder dan gepland. De ploeg schrijft op waardoor er tijd verloren gaat, maar een groot deel blijft onverklaard. Welk verlies missen ze waarschijnlijk?',
-          options: ['Microstops van seconden tot een paar minuten', 'Gepland onderhoud', 'Lange storingen', 'Omstellen naar een ander product op dezelfde lijn'],
-          answer: 'Microstops van seconden tot een paar minuten',
-          why: 'Korte vastlopers worden snel gereset en zelden opgeschreven, maar samen zijn ze een groot deel van de verloren tijd.',
+          q: 'Een automatische lijn maakt minder dan gepland. De ploeg noteert storingen vanaf vijf minuten, het onderhoud en het omstellen. Toch blijft er per dienst een uur onverklaard. Waar zit dat uur waarschijnlijk?',
+          options: ['In vastlopers van een halve minuut, die snel verholpen zijn', 'In gepland onderhoud dat langer duurde dan was bedacht', 'In een paar lange storingen, die iemand niet goed begreep', 'In het omstellen, dat bij het ene product langer duurt'],
+          answer: 'In vastlopers van een halve minuut, die snel verholpen zijn',
+          why: 'Onderhoud, omstellen en lange storingen staan op de lijst, ook als ze uitlopen. Een product dat even klemt, tikt de operator los en schrijft hij niet op. Kost dat een halve minuut en gebeurt het 120 keer per dienst, dan ben je een uur kwijt. Zulke korte stops heten microstops.',
         },
       ],
       parts: [
@@ -3576,10 +3576,10 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automatiseren of niet: arbeid, volume, variatie en kwaliteit',
       pre: [
-        { q: 'Welke taak is de beste eerste kandidaat voor een robot?',
-          options: ['Een zware klus die één keer per week voorkomt', 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag', 'Fijn montagewerk met 40 varianten in kleine series', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
-          answer: 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag',
-          why: 'Het is repeterend, hoog in volume en altijd hetzelfde product. Zwaar werk dat zelden voorkomt, veel varianten of werk dat een oordeel vraagt, maken een eerste robot lastig.',
+        { q: 'Vier afdelingen vragen om een robot, maar er is geld voor één. Het wordt de eerste robot van de fabriek. Welke klus kiest ze het best?',
+          options: ['Een zware machine verplaatsen, één keer per week', 'Dezelfde fles in een doos zetten, de hele dag door', 'Kleine series monteren, met 40 varianten', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
+          answer: 'Dezelfde fles in een doos zetten, de hele dag door',
+          why: 'Een robot is goed in steeds dezelfde beweging, heel vaak. Een klus van één keer per week verdient hem niet terug. Bij 40 uitvoeringen heb je steeds een ander programma nodig. En waar mensen het niet eens zijn, weet een robot het ook niet.',
         },
       ],
       parts: [
@@ -3659,10 +3659,10 @@ export default {
           why: 'Vermenigvuldig die drie en je hebt het aantal per jaar. Dat getal zegt of er genoeg werk is voor een machine. De cyclustijd alleen is niet genoeg: dan weet je nog niet hoeveel uren de lijn draait.',
         },
         {
-          q: 'Wat maakt een taak het lastigst om te automatiseren?',
-          options: ['Veel varianten en slappe, buigzame onderdelen', 'Een hoog productievolume', 'Een zware maar repeterende taak in één vaste stand', 'Draaien in twee diensten'],
-          answer: 'Veel varianten en slappe, buigzame onderdelen',
-          why: 'Een robot herhaalt een vaste beweging. Een slap onderdeel, zoals een slang of een rubberen ring, ligt elke keer net anders, dus hij grijpt mis. Veel varianten vragen steeds een ander programma of een andere grijper. Zwaar, veel en altijd hetzelfde is juist geschikt.',
+          q: 'Een leverancier bekijkt vier klussen die een robot zou kunnen doen. Welke klus wordt het lastigst?',
+          options: ['Rubberen slangen in 30 maten op een pomp schuiven', 'Twee miljoen gelijke doppen per jaar op flessen draaien', 'Zware onderdelen oppakken die op een vaste plek liggen', 'Gelijke kratten op een band zetten, ook ’s avonds en ’s nachts'],
+          answer: 'Rubberen slangen in 30 maten op een pomp schuiven',
+          why: 'Een robot herhaalt een vaste beweging. Een slappe slang ligt steeds net anders, dus hij grijpt mis. En 30 maten vragen steeds een ander programma of een andere grijper. Zwaar, heel vaak of ’s nachts is voor een robot juist geen probleem.',
         },
         {
           hint: 'Een robotfabrikant levert alleen de arm. Wat moet er allemaal nog gebeuren voordat er een werkende cel staat, en wie doet dat?',
@@ -3874,10 +3874,10 @@ export default {
       title: 'De businesscase voor automatisering',
       pre: [
         {
-          q: 'Een directeur wil een robotcel. Hij kent de prijs van de robot en denkt dat hij er dan bijna is. Er komen nog een grijper, een hek en transportbanden bij. Welk deel van het totaal is de robot meestal?',
-          options: ['Vaak ruim minder dan de helft, soms een kwart', 'Zo’n 90%', 'Zo’n driekwart', 'Een klein vast bedrag, want robots worden geleaset'],
-          answer: 'Vaak ruim minder dan de helft, soms een kwart',
-          why: 'Grijpers, afscherming, integratie, engineering en programmeren kosten meestal meer dan de robot.',
+          q: 'Een directeur wil een robotcel. De robot zelf kost 60.000 euro. Daar komen een grijper, een hek, transportbanden, ontwerp en programmeren bij. Hoeveel kost dat andere meestal, bij elkaar?',
+          options: ['Meer dan de robot, soms drie keer zoveel', 'Ongeveer een tiende van de prijs van de robot', 'Ongeveer een kwart van de prijs van de robot', 'Ongeveer de helft van de prijs van de robot'],
+          answer: 'Meer dan de robot, soms drie keer zoveel',
+          why: 'De robot is vaak ruim minder dan de helft van de hele cel, soms maar een kwart. Een robot koop je kant-en-klaar, maar de rest wordt voor jouw product ontworpen, gebouwd en getest. Vraag dus een prijs voor de hele cel, niet voor de arm.',
         },
       ],
       parts: [
@@ -4043,10 +4043,10 @@ export default {
       title: 'Risico en waarde: NPV, opstartverlies en waarom automatiseringsprojecten mislukken',
       pre: [
         {
-          lintOk: 'A slower cobot is a real worry about the cell, but its output is already in the payback time; the why says so.', q: 'Een fabriek koopt een robotcel voor één product. De cel verdient zich in drie jaar terug, dus de directeur noemt het een veilige keuze. Wat kan hem alsnog geld kosten?',
-          options: ['De cel draait in drie diensten in plaats van één', 'De cel moet in één keer worden betaald', 'De klant stopt na twee jaar met het product', 'De robot in de cel werkt langzamer dan een ander type'],
-          answer: 'De klant stopt na twee jaar met het product',
-          why: 'De drie jaar kloppen alleen als het product zo lang blijft lopen. Stopt het eerder, dan stopt ook de besparing en blijft een deel van de cel onbetaald. De prijs en de snelheid van de robot zitten al in die drie jaar.',
+          q: 'Een robotcel wordt gebouwd voor één product. Volgens het plan is hij in drie jaar terugverdiend. De directeur noemt dat veilig. Welke vraag raakt het zwakste punt van het plan?',
+          options: ['“Hoeveel producten maakt de cel als hij ook ’s nachts draait?”', '“Kunnen we de investering voor de cel in delen betalen?”', '“Hoelang wil de klant dit product nog hebben?”', '“Is er een robot die het product nog sneller maakt?”'],
+          answer: '“Hoelang wil de klant dit product nog hebben?”',
+          why: 'Drie jaar terugverdienen lukt pas als het product ook drie jaar blijft lopen. Stopt de klant na twee jaar, dan stopt de besparing en is een deel van de cel niet betaald. De andere vragen kunnen de uitkomst beter maken, maar halen dat gevaar niet weg.',
         },
       ],
       parts: [
@@ -4165,11 +4165,11 @@ export default {
           why: 'De NPV is de uitkomst. Opstartverlies maakt hem lager en restwaarde hoger. De gevoeligheidsanalyse laat zien welke van die schattingen de uitkomst het hardst beweegt, en dus welke je het best moet uitzoeken.',
         },
         {
-          q: 'Welke redenen kunnen een automatiseringsproject laten mislukken? Kies alles wat past.',
+          q: 'Voordat jullie een robotcel bestellen, praat je met de leverancier en de fabriek. Welke antwoorden zijn een waarschuwing dat het project kan mislukken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De cyclustijd werd getest voordat de cel werd gebouwd', 'Het proces was niet stabiel', 'De onderdelen varieerden meer dan aangenomen', 'De cyclustijd kwam uit een datasheet in plaats van een test', 'Niemand in huis kan de programma’s onderhouden', 'De cel kon worden hergebruikt voor het volgende product'],
-          answers: ['Het proces was niet stabiel', 'De onderdelen varieerden meer dan aangenomen', 'De cyclustijd kwam uit een datasheet in plaats van een test', 'Niemand in huis kan de programma’s onderhouden'],
-          why: 'Een machine doet elke keer hetzelfde. Wisselen de onderdelen of het proces, dan gaat het dus mis. Een datasheet belooft meer dan je haalt, en zonder iemand die het programma kent, blijft een kleine storing liggen. Vooraf testen en hergebruik maken een project juist veiliger.',
+          options: ['“De cyclustijd hebben we gemeten met jullie eigen onderdelen”', '“Dat station heeft nu nog iedere week een ander probleem”', '“De gaten in de platen zitten niet steeds op dezelfde plek”', '“De cyclustijd komt uit de datasheet van de robot”', '“Een ander programma maken, dat kan bij ons niemand”', '“Het volgende product kan ook in de cel, met een nieuwe grijper”'],
+          answers: ['“Dat station heeft nu nog iedere week een ander probleem”', '“De gaten in de platen zitten niet steeds op dezelfde plek”', '“De cyclustijd komt uit de datasheet van de robot”', '“Een ander programma maken, dat kan bij ons niemand”'],
+          why: 'Een robot doet steeds hetzelfde, dus een onrustig proces of wisselende onderdelen geven stops. Een datasheet belooft vaak meer dan je haalt. Kan niemand het programma aanpassen, dan wacht je bij een kleine storing op de leverancier. Vooraf meten en een cel die je kunt hergebruiken, verkleinen het risico.',
         },
       ],
       situation: {

@@ -1255,21 +1255,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Een klant wil weten wat één spuitgietproduct van kunststof kost. Je telt vier posten bij elkaar op. Hoe reken je elke post uit?',
+          q: 'De prijs van een spuitgietproduct bestaat uit vier posten. Bij de leverancier veranderen vier dingen, en elk maakt één post per stuk duurder. Welke post hoort bij welke verandering?',
           kind: 'match',
           pairs: [
-            ['Materiaal', 'Gewicht per stuk keer prijs per kg, plus afkeur'],
-            ['Machine', 'Uurtarief gedeeld door goede stuks per uur'],
-            ['Matrijs', 'Prijs verdeeld over de stuks die hij maakt'],
-            ['Overig', 'Verpakking, nabewerking en transport optellen'],
+            ['Materiaal', 'Elk product wordt een paar gram zwaarder, in dezelfde tijd'],
+            ['Machine', 'Elk product moet langer afkoelen in de pers'],
+            ['Matrijs', 'De klant stopt na de helft van het afgesproken aantal'],
+            ['Overig', 'Elk product gaat voortaan apart in een zakje'],
           ],
-          why: 'Kunststof betaal je per kilo, dus daar telt het gewicht. De pers betaal je per uur, dus daar telt hoeveel goede stuks er in een uur uitkomen. De matrijs koop je één keer en verdeel je over alles wat hij ooit maakt.',
+          why: 'Kunststof betaal je per kilo. De pers betaal je per uur, dus langer koelen geeft minder stuks per uur en maakt elk stuk duurder. De matrijs koop je één keer: verdeel je die over minder stuks, dan draagt elk stuk meer. Zo zie je met welke post een leverancier een hogere prijs moet uitleggen.',
         },
         {
-          q: 'Een spuitgietpers maakt bij elke slag (een shot) meerdere producten tegelijk. De planner wil weten hoeveel goede stuks hij per uur krijgt. In welke volgorde reken je dat uit?',
+          q: 'Een klant bestelt 200.000 doppen. Een pers maakt met iedere slag (een shot) meerdere doppen tegelijk. De planner wil weten hoeveel uur dat duurt. In welke volgorde rekent hij?',
           kind: 'order',
-          items: ['De cyclustijd in seconden nemen', '3.600 delen door die tijd: de shots per uur', 'Die shots keer het aantal holtes: de stuks per uur', 'Van die stuks alleen het goede deel overhouden'],
-          why: 'De cyclustijd bepaalt hoe vaak de pers per uur een shot maakt. Elk shot geeft een product per holte, dus daarna reken je met de holtes. Afkeur trek je pas af als je weet hoeveel stuks er zijn.',
+          items: ['3.600 delen door de cyclustijd: de shots per uur', 'De shots per uur keer de holtes in de matrijs: de doppen per uur', 'Storingen en afkeur eraf: de goede doppen per uur', 'De bestelling delen door de goede doppen per uur'],
+          why: 'De cyclustijd zegt hoe vaak de pers per uur een shot maakt, en elke holte geeft per shot één dop. Dat is de uitkomst op papier. Storingen en afkeur gaan daar nog af. Vergeet de planner dat, dan belooft hij een datum die de pers niet haalt.',
         },
       ],
       situation: {
@@ -1430,15 +1430,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke kunststof aan een typisch product.',
+          q: 'Een ontwerper zoekt voor vier producten een kunststof. Hij kan kiezen uit PP, ABS, PA (nylon) en PC. Welke past waarbij?',
           kind: 'match',
           pairs: [
-            ['PP', 'Doppen en kratten'],
-            ['ABS', 'Behuizingen met een mooi oppervlak'],
-            ['PA', 'Delen onder de motorkap'],
-            ['PC', 'Lenzen en kappen'],
+            ['PP', 'Een krat: goedkoop, en hij moet tegen een stootje kunnen'],
+            ['ABS', 'De buitenkant van een stofzuiger: stijf en mooi glad'],
+            ['PA', 'Een deel naast de motor: sterk, en bestand tegen hitte'],
+            ['PC', 'Een kap over een lamp: helder en bijna onbreekbaar'],
           ],
-          why: 'PP is goedkoop en taai, ABS heeft een mooi oppervlak, PA is sterk en hittebestendig en PC is helder en bijna onbreekbaar.',
+          why: 'PP is goedkoop en taai. ABS geeft een mooi oppervlak. PA, vaak met glasvezel erin, blijft sterk bij hitte. PC is doorzichtig en breekt bijna niet. Je kiest dus op wat het product moet kunnen, en neemt dan de goedkoopste die dat haalt.',
         },
         {
           q: 'Sommige kunststofkorrels nemen water op uit de lucht. Dat geeft slechte producten, dus die korrels gaan eerst in een droger. Voor welke soorten geldt dat? Kies alle juiste antwoorden.',
@@ -2096,21 +2096,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke typische oorzaak hoort bij welke fout in een spuitgietproduct?',
+          q: 'Een pers spuit hete kunststof in een matrijs, een stalen vorm van twee helften. Vier producten worden afgekeurd. Wat probeert de insteller bij elke fout?',
           kind: 'match',
           pairs: [
-            ['Short shot (niet vol)', 'Kunststof die te koud is en te vroeg stolt'],
-            ['Braam (vliesje aan de rand)', 'Te weinig sluitkracht of een versleten matrijs'],
-            ['Inzakplek (deukje)', 'Te weinig nadruk boven een dik deel'],
-            ['Brandplek', 'Lucht die nergens heen kan'],
+            ['Het product is niet helemaal vol: de kunststof stolde te vroeg', 'De kunststof of de matrijs warmer maken'],
+            ['Er zit een dun vliesje aan de rand', 'De matrijs met meer kracht dichthouden'],
+            ['Er zit een deukje boven een dik deel', 'Langer kunststof blijven bijpersen'],
+            ['Er zit een zwart schroeiplekje op', 'De sleufjes schoonmaken waar lucht door weg kan'],
           ],
-          why: 'Stolt de kunststof te vroeg, dan raakt de vorm niet vol. Staan de helften een kiertje open, dan loopt er kunststof tussen. Een dik deel krimpt van binnen en trekt de buitenkant mee. En lucht die niet weg kan, wordt zo heet dat het schroeit.',
+          why: 'Warme kunststof stroomt verder voordat hij stolt. Het vliesje (braam) loopt door een kier naar buiten. Het deukje (inzakplek) ontstaat doordat de kern krimpt; bijpersen vult dat aan. En lucht die niet weg kan, wordt zo heet dat de kunststof schroeit. Verander één ding tegelijk, dan zie je wat hielp.',
         },
         {
-          q: 'Zet in de goede volgorde hoe een inzakplek ontstaat.',
+          q: 'Een kunststof bak heeft deukjes, precies boven de dikke stukken. De klant wil weten hoe die ontstaan. Zet in de goede volgorde wat er in de matrijs, de stalen vorm, gebeurt.',
           kind: 'order',
           items: ['De buitenkant stolt tegen de koude matrijs', 'Binnen die vaste huid krimpt de hete kern', 'De krimpende kern trekt de huid naar binnen', 'Boven het dikke deel blijft een deukje zichtbaar'],
-          why: 'De buitenkant raakt het koude staal en is het eerst hard. Binnen is het dan nog heet, en wat afkoelt wordt kleiner. De harde huid zit aan die kern vast en wordt mee naar binnen getrokken. Daarom zie je deukjes vooral boven dikke delen.',
+          why: 'De buitenkant raakt het koude staal en is het eerst hard. Binnen is het dan nog heet, en wat afkoelt wordt kleiner. De harde huid zit aan die kern vast en wordt mee naar binnen getrokken. Een dun stuk koelt overal bijna even snel af, dus daar zie je het niet.',
         },
       ],
       situation: {
@@ -2654,10 +2654,10 @@ export default {
       title: 'De vijf instellingen',
       pre: [
         {
-          q: 'Welke instelling bepaalt wanneer de machine stopt met vullen en gaat nadrukken om de krimp op te vangen?',
-          options: ['De koeltijd', 'Het omschakelpunt', 'De inspuitsnelheid', 'De nadruktijd'],
-          answer: 'Het omschakelpunt',
-          why: 'Op het omschakelpunt stopt de machine met vullen op snelheid en schakelt ze over naar nadruk. De inspuitsnelheid zegt hoe snel ze vult, de nadruktijd hoe lang ze daarna nadrukt.',
+          q: 'Een pers spuit hete kunststof in een vorm en drukt daarna rustig na. Nu blijft hij te lang op volle snelheid duwen: de vorm raakt te vol en er komt een vliesje aan de rand. Welke instelling verander je?',
+          options: ['De koeltijd: hoelang de vorm dicht blijft', 'Het omschakelpunt: waar het nadrukken begint', 'De inspuitsnelheid: hoe snel de vorm volloopt', 'De nadruktijd: hoelang de pers nadrukt'],
+          answer: 'Het omschakelpunt: waar het nadrukken begint',
+          why: 'Op het omschakelpunt stopt de pers met vullen en begint ze met nadrukken, om de krimp op te vangen. Te laat omschakelen geeft een overvolle vorm en een vliesje aan de rand (braam). De snelheid zegt hoe vlug ze vult, en de nadruktijd begint pas daarna.',
         },
       ],
       parts: [
@@ -3792,11 +3792,11 @@ export default {
           why: 'De teller zegt wanneer de matrijs toe is aan onderhoud, en dan kun je het aan het eind van een order plannen. Het laatste shot gaat mee, want daaraan zie je wat er versleten is. Pas dan weet je welke delen je vervangt.',
         },
         {
-          lintOk: 'Disconnecting the cooling water is real changeover work, only not work that can be done while the press runs.', q: 'Door het wisselen van een matrijs staat een pers twee uur stil. Je wilt zo veel mogelijk doen terwijl hij nog aan de vorige order werkt. Welke taken kunnen dan al? Kies alle juiste antwoorden.',
+          q: 'Door het wisselen van een matrijs staat een pers twee uur stil. Je wilt zo veel mogelijk al doen terwijl hij nog aan de vorige order werkt. Welke taken kunnen dan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De volgende matrijs voorwarmen', 'De oude matrijs losnemen', 'Slangen klaarleggen', 'Het materiaal drogen', 'Het koelwater loskoppelen'],
-          answers: ['De volgende matrijs voorwarmen', 'Slangen klaarleggen', 'Het materiaal drogen'],
-          why: 'Voorwarmen, klaarleggen en drogen kan naast de draaiende pers. Dat heet extern omstellen. De oude matrijs en zijn koelwater zijn dan nog in gebruik, dus losmaken kan pas bij stilstand. Hoe meer je vooraf doet, hoe korter de pers stilstaat.',
+          options: ['De volgende matrijs voorwarmen, naast de pers', 'De klemmen van de oude matrijs alvast losser draaien', 'Slangen en gereedschap klaarleggen', 'De kunststof voor de volgende order drogen', 'Het koelwater van de oude matrijs alvast afsluiten'],
+          answers: ['De volgende matrijs voorwarmen, naast de pers', 'Slangen en gereedschap klaarleggen', 'De kunststof voor de volgende order drogen'],
+          why: 'Wat naast de pers gebeurt, kan vooraf: dat heet extern omstellen. De oude matrijs is nog in gebruik. Draai je zijn klemmen losser terwijl de pers beweegt, dan kan hij loskomen, en dat is levensgevaarlijk. Sluit je zijn koelwater af, dan worden de laatste producten slecht.',
         },
       ],
       situation: {

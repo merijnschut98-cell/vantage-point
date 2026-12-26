@@ -139,11 +139,11 @@ export default {
           why: 'Zonder ladder kan niemand eraf vallen: het gevaar is weg. Andere verf is er nog wel, maar doet minder kwaad. Een kap dempt het geluid voor iedereen. Gehoorbescherming helpt alleen wie haar draagt, dus dat is de zwakste soort.',
         },
         {
-          q: 'Veel bedrijven geven een risico een score volgens Fine en Kinney: kans × blootstelling × effect. Mensen schatten die drie getallen zelf. Welke uitspraken over de score kloppen? Kies alle juiste antwoorden.',
+          q: 'Twee collega’s geven dezelfde klus een risicoscore: kans × blootstelling × effect (Fine en Kinney). De een komt op 60 uit, de ander op 240. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een lage score bewijst dat de taak veilig is', 'Hij zet risico’s op volgorde, zodat je met de zwaarste kunt beginnen', 'De grens tussen een laag en een hoog risico ligt in ieder bedrijf gelijk', 'Twee mensen kunnen dezelfde taak ver uit elkaar scoren', 'Hij vervangt de verplichte risicobeoordeling (RI&E)'],
-          answers: ['Hij zet risico’s op volgorde, zodat je met de zwaarste kunt beginnen', 'Twee mensen kunnen dezelfde taak ver uit elkaar scoren'],
-          why: 'De getallen zijn schattingen, dus twee mensen kunnen heel anders uitkomen en een lage score bewijst niets. Wel zie je welk risico eerst aandacht vraagt. Bedrijven leggen de grens tussen laag en hoog zelf. De score helpt bij de verplichte RI&E, maar vervangt die niet.',
+          options: ['Volgens de laagste score is bewezen dat de klus veilig is', 'De score helpt kiezen welk risico je het eerst aanpakt', 'Een van de twee heeft vast een rekenfout gemaakt', 'Zulke verschillen komen vaker voor, want het zijn schattingen', 'Met deze score is de verplichte RI&E niet meer nodig'],
+          answers: ['De score helpt kiezen welk risico je het eerst aanpakt', 'Zulke verschillen komen vaker voor, want het zijn schattingen'],
+          why: 'Ieder schat kans, blootstelling en effect zelf in, en dan lopen de uitkomsten snel uiteen. Praat dus over het verschil: wat zag de ander? Een lage score als bewijs van veiligheid gebruiken is gevaarlijk. En de RI&E, de verplichte risicobeoordeling, blijft gewoon nodig.',
         },
       ],
       situation: {

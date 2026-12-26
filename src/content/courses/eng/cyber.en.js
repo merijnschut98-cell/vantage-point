@@ -1969,20 +1969,20 @@ export default {
           "why": "You can only sign up once you know that you fall under the act. After that someone must be responsible, otherwise nobody checks what is missing. And you practise the reporting route only when you know what you already have, or you would be practising a plan that still has gaps."
         },
         {
-          "q": "What does the Cybersecurity Act require of the organisations it covers? Select all that apply.",
+          "q": "A machine factory hears that it falls under the Dutch Cybersecurity Act. The director asks you what he is now obliged to arrange. What do you say? Select all that apply.",
           "kind": "all",
           "options": [
-            "A duty of care: appropriate measures",
-            "A duty to certify the OT components of the organisation",
-            "Registration with the NCSC",
-            "Reporting of serious incidents"
+            "Take appropriate measures to secure the systems",
+            "Get the control systems of the machines certified",
+            "Register the factory with the NCSC, the national cyber centre",
+            "Report serious incidents quickly"
           ],
           "answers": [
-            "A duty of care: appropriate measures",
-            "Registration with the NCSC",
-            "Reporting of serious incidents"
+            "Take appropriate measures to secure the systems",
+            "Register the factory with the NCSC, the national cyber centre",
+            "Report serious incidents quickly"
           ],
-          "why": "The three duties follow logically. Through registration the government knows you exist. Through the duty of care you prevent as much as you can. And if it still goes seriously wrong, you report it. The supervisor checks this. How you arrange it is up to you: the act demands no certificates for components."
+          "why": "These are the duty to register, the duty of care and the duty to report. That way the government knows you exist, you prevent as much as you can and it hears when things still go seriously wrong. A supervisor checks this. How you arrange security is up to you: the act does not demand a certificate for your controls."
         }
       ],
       "situation": {
@@ -3318,15 +3318,15 @@ export default {
           "why": "Without the first step you do not know which flaw or account to close. That is why many companies keep logs for at least several months."
         },
         {
-          "q": "A factory has been hacked. The backups are good and the director wants to restore them tonight. The IT manager first wants to know how the hacker got in. Why is she right?",
+          "q": "A hacker got into a factory with the password of a maintenance company. The infected PCs have now been wiped and the backups are clean. What do you do first, before you restore the backups?",
           "options": [
-            "Otherwise the restored systems get infected again",
-            "Otherwise restoring the backups takes much longer",
-            "Otherwise the insurer does not pay for the damage",
-            "Otherwise the factory breaks the reporting obligation"
+            "Changing that password and closing that access",
+            "Updating the virus scanner on the wiped PCs",
+            "Keeping the backups in a second place as well",
+            "Starting the factory by hand in order to save time"
           ],
-          "answer": "Otherwise the restored systems get infected again",
-          "why": "Restoring without closing the hole is mopping with the tap running. The attacker still has the leak or the stolen password and walks straight back in, now into your fresh systems. So first find out how they came in, close it, and change the passwords. Only then comes the backup."
+          "answer": "Changing that password and closing that access",
+          "why": "Wiping PCs removes the malware, but not the way in. With the same password the hacker walks straight back in, now into your clean systems. A virus scanner often does not see someone with a valid password. A second copy is sensible, but it does not close the door."
         },
         {
           "q": "In 2017 the NotPetya malware made computers unusable at many companies. The screen showed a ransom message. One company considered paying to get its data back. Why was there no point?",
@@ -3549,15 +3549,15 @@ export default {
           "why": "During an attack you earn less and spend more: on investigators and on overtime to catch up. What the insurance pays out makes the loss smaller. The meter does not stop at the restart either, because a customer may still walk away later."
         },
         {
-          "q": "After a cyber attack the servers are clean again and the line can start. Still, the engineer first compares every machine program with a version from before the attack. Why does she do that?",
+          "q": "After a cyber attack the servers are clean again and the line shows no error. The production manager wants to start. The engineer first wants to compare the machine programs with a version from before the attack. Who is right?",
           "options": [
-            "Machines can lose their program after a stop",
-            "The attacker may have changed settings or recipes",
-            "The machine builder demands it in the contract at a restart",
-            "Otherwise the program no longer fits the clean servers"
+            "The production manager: from a clean server the line is safe",
+            "The engineer: a changed setting does not give an error",
+            "The production manager: scrap soon shows you a wrong recipe",
+            "The engineer: after a stop, machines have often lost their program"
           ],
-          "answer": "The attacker may have changed settings or recipes",
-          "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The line then simply runs, but makes scrap or becomes dangerous. You cannot see that on the screen. If you compare with a version from before the attack, every difference stands out."
+          "answer": "The engineer: a changed setting does not give an error",
+          "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
           "q": "In 2017 the NotPetya malware took down the systems of food company Mondelez. The insurer, Zurich, did not want to pay: the policy excluded acts of war. Mondelez went to court. What is the lesson for your own insurance?",

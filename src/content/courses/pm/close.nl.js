@@ -1126,15 +1126,15 @@ export default {
       "title": "Formele acceptatie",
       "pre": [
         {
-          "q": "Wanneer spreek je acceptatiecriteria af, de meetbare voorwaarden die zeggen dat het project klaar is?",
+          "q": "Je begint aan een project dat het aantal afgezegde klussen moet verlagen. Wanneer spreek je met de klant af bij welk cijfer het project geslaagd is?",
           "options": [
-            "Aan het eind van het project, als je weet wat er bereikt is",
-            "Aan het begin van het project, vastgelegd in de projectopdracht",
-            "Halverwege, zodra het team de details van de oplevering kent",
-            "Bij de ondertekening, samen met de sponsor in het afsluitende overleg"
+            "Aan het eind, als duidelijk is wat er haalbaar was",
+            "Aan het begin, en je zet het in de schriftelijke opdracht",
+            "Halverwege, zodra de eerste resultaten binnen zijn",
+            "In het laatste gesprek, vlak voordat de klant tekent"
           ],
-          "answer": "Aan het begin van het project, vastgelegd in de projectopdracht",
-          "why": "Criteria die je aan het eind afspreekt worden een onderhandeling; aan het begin zijn ze een doel. De projectopdracht is de korte schriftelijke afspraak over doel, scope en rollen."
+          "answer": "Aan het begin, en je zet het in de schriftelijke opdracht",
+          "why": "Spreek je het pas later af, dan wordt het een onderhandeling: jij noemt een cijfer dat je al hebt gehaald, de klant wil meer. Aan het begin is het een doel waar jullie samen naartoe werken. Zulke afspraken heten acceptatiecriteria."
         }
       ],
       "parts": [
@@ -2099,15 +2099,15 @@ export default {
       "title": "Een terugblik waar mensen van leren",
       "pre": [
         {
-          "q": "Wat gebeurt er in de praktijk met de meeste “lessons learned”-documenten, de verslagen van wat een project je leerde?",
+          "q": "Aan het eind van een project schrijft het team op wat het heeft geleerd. Het verslag gaat in een gedeelde map. Een jaar later start een nieuw project. Wat is er waarschijnlijk met die lessen gebeurd?",
           "options": [
-            "Ze worden bij de start van het volgende project opgehaald en gebruikt",
-            "Ze worden na het project nauwelijks meer gelezen en veranderen niets",
-            "Ze worden door het bestuur samengevat tot beleid voor volgende projecten",
-            "Ze worden door de lijn omgezet in acties met een eigenaar"
+            "Het nieuwe team heeft ze bij de start doorgenomen",
+            "Er heeft bijna niemand meer naar gekeken",
+            "De directie heeft er regels van gemaakt",
+            "De afdelingen hebben er zelf acties van gemaakt"
           ],
-          "answer": "Ze worden na het project nauwelijks meer gelezen en veranderen niets",
-          "why": "Lessen veranderen alleen iets als ze acties worden waar iemand eigenaar van is. Een verslag zonder eigenaar belandt in de la."
+          "answer": "Er heeft bijna niemand meer naar gekeken",
+          "why": "Een verslag in een map vraagt niemand om iets te doen, dus wordt het vergeten. Een les werkt pas als iemand er een taak aan heeft: deze persoon doet dit, op dat moment."
         }
       ],
       "parts": [
@@ -2199,15 +2199,15 @@ export default {
       "said": "Wat je hoort in projecten: “Lessons learned? Die hebben we vorige keer ook opgeschreven. Er gebeurt nooit iets mee.”",
       "recall": [
         {
-          "q": "Welke van deze lessen uit een terugblik is een actie geworden?",
+          "q": "Na een terugblik staan er vier lessen op het bord. Morgen gaat iedereen weer aan zijn gewone werk. Van welke les komt waarschijnlijk iets terecht?",
           "options": [
-            "“De communicatie tussen de ploegen kan de volgende keer beter.”",
-            "“We moeten de volgende keer bij zo’n project meer tijd voor IT plannen, dat duurt vaak langer.”",
-            "“De testomgeving wordt bij de volgende uitrol in week 1 geboekt; eigenaar: de teamleider test.”",
-            "“De planners moeten de volgende keer eerder bij het ontwerp betrokken worden.”"
+            "“De ploegen moeten beter met elkaar praten; daar letten we samen op.”",
+            "“Volgende keer plannen we meer tijd voor IT, want dat loopt vaak uit.”",
+            "“De teamleider test boekt de testruimte in week 1 van de volgende uitrol.”",
+            "“Bij het volgende ontwerp halen we de planners er eerder bij.”"
           ],
-          "answer": "“De testomgeving wordt bij de volgende uitrol in week 1 geboekt; eigenaar: de teamleider test.”",
-          "why": "Hier weet iemand wat hij moet doen en wanneer. Bij de andere drie knikt iedereen, maar niemand voelt zich aangesproken. Over een half jaar gaat het dan weer net zo."
+          "answer": "“De teamleider test boekt de testruimte in week 1 van de volgende uitrol.”",
+          "why": "Hier weet één persoon wat hij moet doen en wanneer. Bij de andere drie knikt iedereen, maar niemand voelt zich aangesproken. “We” is geen naam, en “volgende keer” is geen datum."
         },
         {
           "q": "Je leidt een terugblik met het team van de klant. Je merkt dat niemand durft te vertellen wat hij zelf fout deed. Wat kun je als leider van het gesprek het best doen?",
@@ -2256,15 +2256,15 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet de onderdelen van een terugblik in de juiste volgorde.",
+          "q": "Je project is klaar. Je kijkt met het team terug, zodat het volgende project beter loopt. In welke volgorde doe je dit?",
           "kind": "order",
           "items": [
-            "Een tijdlijn van het project tekenen en hoogte- en dieptepunten laten aangeven",
-            "De drie vragen stellen: wat ging goed, wat niet, wat doen we anders",
-            "De lessen omzetten in twee of drie acties, met eigenaar en moment",
-            "Later nagaan of de acties zijn gebruikt"
+            "Samen op een tijdlijn zetten wat er wanneer gebeurde",
+            "Bij die momenten vragen wat goed ging en wat niet",
+            "Van de belangrijkste lessen een paar acties maken, elk met een eigenaar",
+            "Nagaan of de eigenaren hun actie ook hebben uitgevoerd"
           ],
-          "why": "Zonder de tijdlijn praat iedereen over zijn eigen herinnering. De drie vragen halen er lessen uit. Een les zonder eigenaar en moment blijft een mooie zin, daarom maak je er acties van. En pas als er acties zijn, valt er later iets na te gaan."
+          "why": "Zonder tijdlijn praat iedereen over zijn eigen herinnering. De vragen halen er lessen uit. Een les zonder eigenaar blijft een mooie zin, daarom maak je er twee of drie acties van. En pas als er acties zijn, valt er later iets na te gaan."
         },
         {
           "q": "Na een terugblik staan er vijf acties op het bord. Je wilt dat ze in het volgende project ook echt gebeuren. Welke zijn daar goed genoeg voor opgeschreven? Kies alle juiste antwoorden.",
@@ -3077,15 +3077,15 @@ export default {
       "title": "Eindrapport en eindpresentatie",
       "pre": [
         {
-          "q": "Wat komt als eerste in een eindpresentatie voor het managementteam, de groep senior managers die het bedrijf leidt?",
+          "q": "Je hebt een half jaar aan een project gewerkt. Vandaag vertel je de directie hoe het is afgelopen. Waarmee begin je?",
           "options": [
-            "De achtergrond van het project en de gekozen aanpak",
-            "Een bedankje aan iedereen die aan het project meedeed",
-            "De planning van het project, fase voor fase",
-            "Het resultaat tegen het afgesproken doel, in één zin"
+            "Met de reden waarom dit project er destijds kwam",
+            "Met een bedankje aan de mensen die meewerkten",
+            "Met je aanpak, zodat ze de cijfers straks vertrouwen",
+            "Met het resultaat, naast het doel van het begin"
           ],
-          "answer": "Het resultaat tegen het afgesproken doel, in één zin",
-          "why": "Zij willen weten of het gelukt is. Hebben ze dat gehoord, dan luisteren ze rustig naar hoe je het deed. Begin je met de achtergrond of een bedankje, dan zitten ze te wachten op het antwoord."
+          "answer": "Met het resultaat, naast het doel van het begin",
+          "why": "De directie wil weten of het gelukt is. Hoort ze dat meteen, dan luistert ze daarna rustig naar hoe je het deed. Begin je met de aanleiding of de aanpak, dan zit iedereen op het antwoord te wachten."
         }
       ],
       "parts": [
@@ -3242,20 +3242,20 @@ export default {
           "why": "Een drukke directeur leest soms alleen het begin. Staat je boodschap bovenaan, dan heeft hij het belangrijkste al. Twijfelt hij, dan leest hij de punten eronder, en wil hij het nakijken, dan vindt hij onderaan het bewijs."
         },
         {
-          "q": "Wat hoort op het A4 van het eindrapport? Kies alle juiste antwoorden.",
+          "q": "Je project is klaar. De directeur van de klant leest één A4 van je eindrapport; voor de rest heeft hij geen tijd. Wat zet je op dat A4? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De analyses en ruwe data van het project",
-            "Het doel zoals afgesproken en het resultaat daartegen in cijfers",
-            "Een verslag van het project, week voor week",
-            "Wat er nog openstaat met eigenaren, en de volgende stap",
-            "De slides van de presentatie in het klein"
+            "De analyses met de ruwe cijfers, zodat hij ze kan nakijken",
+            "Wat het doel was en welk cijfer jullie hebben gehaald",
+            "Wat het team in welke maand heeft gedaan",
+            "Wat nog openstaat, wie dat afmaakt en wat je nu aanraadt",
+            "Hoe de methode van het project werkt, in het kort"
           ],
           "answers": [
-            "Het doel zoals afgesproken en het resultaat daartegen in cijfers",
-            "Wat er nog openstaat met eigenaren, en de volgende stap"
+            "Wat het doel was en welk cijfer jullie hebben gehaald",
+            "Wat nog openstaat, wie dat afmaakt en wat je nu aanraadt"
           ],
-          "why": "Het A4 geeft wie alleen dit leest genoeg om te weten wat het project opleverde. Analyses en data horen in een bijlage."
+          "why": "Na dit A4 moet hij weten of het gelukt is en wat hij nog moet doen. Hoe jullie werkten en waar de cijfers vandaan komen, is voor wie het wil nakijken. Dat zet je in een bijlage."
         }
       ],
       "situation": {

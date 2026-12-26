@@ -715,11 +715,11 @@ export default {
           why: 'A round cutter cannot fit into an inside corner, but on an outline it goes around the outside of the corner. Both straight sides are cut right to the end, so they meet in a sharp edge.',
         },
         {
-          q: 'Which tool do you use to make the large top face of a block flat in a few passes?',
+          q: 'A rough steel block of 20 by 20 centimetres has to be made flat on top, in a few passes. Which tool does the machinist put in the machine?',
           hint: 'For each tool, think what shape it leaves on a part.',
-          options: ['A reamer', 'A face mill', 'A tap', 'A lathe tool'],
-          answer: 'A face mill',
-          why: 'A face mill is a wide disc with inserts all around, made for milling flat faces.',
+          options: ['A reamer: it brings a hole in a block to size', 'A face mill: a wide disc with inserts all around', 'A tap: it cuts a screw thread in a hole', 'An end mill: a narrow rod for slots and sides'],
+          answer: 'A face mill: a wide disc with inserts all around',
+          why: 'A face mill takes a wide strip, so after a few passes the face is done. An end mill can do it too, but it is narrow: then you need many more passes and you see the ridges in between. A reamer and a tap work in a hole.',
         },
         {
           q: 'A milling machine with an upright spindle moves along three axes. X and Y usually shift the table: left-right and front-back. What does Z do?',
@@ -1343,10 +1343,10 @@ export default {
           why: 'A twist drill has no sharp edge in the middle of its point, so on a smooth face it slides sideways first. That is walking. A short, stiff centre drill makes a dimple beforehand, and there the cone point finds its grip.',
         },
         {
-          q: 'Put the steps for making an ordinary bolt hole in order.',
+          q: 'A steel plate needs a hole for a pin that fits tightly. The hole may be off by one hundredth of a millimetre at most. In what order do you make it?',
           kind: 'order',
-          items: ['Make a starting dimple with a spot drill', 'Drill the hole with the twist drill', 'If needed, make the hole accurate with a second tool'],
-          why: 'First the dimple so the drill does not walk, then drilling, and only if the drawing asks for a tight tolerance does a second tool follow.',
+          items: ['Make a dimple in the right place with a short, stiff drill', 'Drill a slightly undersized hole in that dimple with a twist drill', 'Bring that hole to the right size with a reamer'],
+          why: 'Without a dimple the twist drill walks away over the smooth steel. A drilled hole is soon off by a few hundredths, and that is too coarse for this pin. The reamer takes off one more thin layer. It follows the hole that is there, so it does not straighten a crooked one.',
         },
       ],
       situation: {
@@ -1540,10 +1540,10 @@ export default {
       title: 'Deep-hole drilling: getting the chips out',
       pre: [
         {
-          q: 'A workshop drills holes 20 mm deep. With a drill 20 mm thick that goes well. A drill 2 mm thick keeps breaking. What is the most likely cause?',
-          options: ['Thin drills are made of softer steel', 'The coolant is too thin for a narrow hole', 'The metal is harder at the bottom of a narrow hole', 'The narrow hole is deep for its width, chips get stuck'],
-          answer: 'The narrow hole is deep for its width, chips get stuck',
-          why: 'The thin hole is 20 / 2 = 10 times as deep as wide, the thick one just once. In a narrow, deep shaft the grooves of the drill fill up with chips. Then it gets hot and breaks. So the depth in millimetres says little.',
+          q: 'A drill 20 mm thick makes a hole 20 mm deep without trouble. A drill 2 mm thick, at the right speed, keeps breaking at the same depth. What probably helps most?',
+          options: ['Pushing harder, so the drill is in the hole for less time', 'Taking a drill of harder steel, which wears less quickly', 'Using thicker coolant, which sticks better', 'Pulling the drill back now and then, so the metal curls come out'],
+          answer: 'Pulling the drill back now and then, so the metal curls come out',
+          why: 'The thin hole is ten times as deep as it is wide, the thick one just once. In such a narrow shaft the grooves of the drill fill up with chips (metal curls). It jams and breaks. Pushing harder makes more chips, and harder steel breaks sooner.',
         },
       ],
       parts: [
@@ -1813,11 +1813,11 @@ export default {
           why: 'The distance follows from the deviation sideways and upwards together, so measure first. That distance is a radius, but the tolerance on the drawing is a diameter. That is why you double it, or you accept too much.',
         },
         {
-          q: 'An inspector measures a batch of steel plates. The holes sit a little away from the place on the drawing. Where do you look for the cause? Select all that apply.',
+          q: 'In a batch of steel plates the holes have the right size, but they sit a little off their place. Which causes do you check? Select all that apply.',
           kind: 'all',
-          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A tolerance on the drawing that is too tight', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
-          answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
-          why: 'A drill can slide sideways at the start, a tool that sticks out far bends, a wrong zero point shifts everything, and in a poor fixture the part lies askew. A tight tolerance moves nothing. It just leaves less room for these mistakes.',
+          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A blunt reamer, which brings the drilled hole to size', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
+          answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
+          why: 'A drill can slide away at the start, a long tool bends sideways, a wrong zero point shifts everything and in a poor fixture the plate lies askew. A reamer follows the hole that is already there. If it is blunt, the size or the wall gets worse, but the place stays the same.',
         },
       ],
       situation: {
@@ -1975,10 +1975,10 @@ export default {
           why: 'It is mainly G00 and G01 that you must keep apart. G01 cuts calmly, G00 goes at full speed and is meant for air. If G00 slips in where there is metal, the tool crashes.',
         },
         {
-          q: 'Put in the right order what a careful setter does after a changeover.',
+          q: 'A setter has changed the milling machine over for an order of 200 parts. He wants no crash and no 200 bad parts. In what order does he work?',
           kind: 'order',
-          items: ['Measure and enter the zero point and the tool lengths', 'Let the program run slowly, line by line', 'Measure the first part in full', 'Start the series'],
-          why: 'With wrong zero points the tool crashes on its first move, so those come before the trial run. Only then is there a part to measure. And only when that part is good do you know that the rest of the batch can be good too.',
+          items: ['Enter the zero point and the lengths of the tools', 'Let the program make the first part, line by line', 'Measure that first part in full', 'Let the machine make the other 199 parts'],
+          why: 'With a wrong zero point the tool crashes on its first move, so that comes first. Line by line he can still stop in time. Only then is there a part to measure. And only when that is good may the rest of the batch follow.',
         },
       ],
       situation: {
@@ -2447,10 +2447,10 @@ export default {
       ],
       practice: [
         {
-          q: 'A programmer gets the drawing of a new product. The milling machine has to make it, and a crash costs an expensive spindle. In what order does he work?',
+          q: 'A programmer gets the drawing of a new product for the milling machine. A crash on the machine costs an expensive spindle. In what order does he work?',
           kind: 'order',
-          items: ['Create the path of the cutter in CAM software', 'Translate the path into the machine’s G-code', 'Check that G-code on a digital model', 'Trial run on the real machine'],
-          why: 'Without a path there is nothing to translate. You simulate only after translating, because then you check the code the machine really gets. And the trial run comes last: a crash on the screen is free, on the machine it is not.',
+          items: ['Choose in CAM software which path the cutter follows', 'Let a postprocessor translate that path into code for this machine', 'Simulate the translated code, with the clamps in view', 'Trial run the checked code line by line on the machine'],
+          why: 'You simulate only after translating, because then you check the code the machine really gets; something can go wrong in translation too. The trial run comes last. A crash on the screen is free, on the machine it is not. If the clamp is wrong in the model, the simulation misses it.',
         },
         {
           q: 'You often make a program for a CNC machine on the computer, with CAM software. You come across these words there. What does each mean?',
@@ -2490,10 +2490,10 @@ export default {
       title: 'Cutting tools: materials, inserts and holders',
       pre: [
         {
-          q: 'Why do most CNC shops cut with carbide tools rather than tool steel (HSS)?',
-          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts at least three to four times faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
-          answer: 'Carbide stays hard when hot, so it cuts at least three to four times faster',
-          why: 'Fast cutting makes heat. HSS then goes soft and is soon blunt, carbide does not. In plain steel an HSS drill runs at about 20 to 30 metres per minute, a carbide one at about 80 to 120. That saves machine time, which costs more than the tool.',
+          q: 'A carbide drill is much more expensive than a drill of tool steel (HSS). Still, most CNC shops work with carbide. What is the main reason?',
+          options: ['It takes knocks better, so it breaks less quickly', 'It stays hard when it gets hot, so it cuts much faster', 'It is easier to sharpen on the shop floor', 'It is needed because tool steel is too soft for steel'],
+          answer: 'It stays hard when it gets hot, so it cuts much faster',
+          why: 'Fast cutting makes heat. HSS then goes soft and blunt, carbide does not. In plain steel a carbide drill may run three to four times as fast. That saves machine time, which costs more than the drill. Carbide takes knocks worse, in fact: it is brittle.',
         },
       ],
       parts: [

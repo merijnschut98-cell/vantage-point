@@ -715,11 +715,11 @@ export default {
           why: 'Een ronde frees past niet helemaal in een binnenhoek, maar bij een buitenomtrek gaat hij buitenom de hoek. Beide rechte kanten worden tot het einde doorgesneden en komen dus scherp samen.',
         },
         {
-          q: 'Welk gereedschap gebruik je om de grote bovenkant van een blok in een paar banen vlak te maken?',
+          q: 'De bovenkant van een ruw blok staal, 20 bij 20 centimeter, moet in een paar banen recht en glad worden. Welk gereedschap zet de frezer in de machine?',
           hint: 'Bedenk bij elk gereedschap welke vorm het achterlaat op een werkstuk.',
-          options: ['Een ruimer', 'Een vlakfrees', 'Een tap', 'Een draaibeitel'],
-          answer: 'Een vlakfrees',
-          why: 'Een vlakfrees is een brede schijf met wisselplaten rondom, gemaakt om vlakken te frezen.',
+          options: ['Een ruimer: die maakt een gat in een blok op maat', 'Een vlakfrees: een brede schijf met snijplaatjes rondom', 'Een tap: die snijdt schroefdraad in een gat', 'Een vingerfrees: een smalle staaf voor sleuven en zijkanten'],
+          answer: 'Een vlakfrees: een brede schijf met snijplaatjes rondom',
+          why: 'Een vlakfrees neemt een brede strook mee, dus na een paar banen is het vlak klaar. Een vingerfrees kan het ook, maar is smal: dan heb je veel meer banen nodig en zie je de randjes ertussen. Een ruimer en een tap werken in een gat.',
         },
         {
           q: 'Een freesmachine met een staande spil beweegt langs drie assen. X en Y verschuiven meestal de tafel: links-rechts en voor-achter. Wat doet Z?',
@@ -1343,10 +1343,10 @@ export default {
           why: 'Een spiraalboor heeft in het midden van de punt geen scherpe snijkant, dus op een glad vlak glijdt hij eerst opzij. Dat is weglopen. Een korte, stijve centreerboor maakt vooraf een kuiltje, en daarin vindt de kegelpunt houvast.',
         },
         {
-          q: 'Zet de stappen om een gewoon boutgat te maken in volgorde.',
+          q: 'In een stalen plaat moet een gat komen voor een pen die er strak in past. Het gat mag hooguit een honderdste millimeter afwijken. In welke volgorde maak je het?',
           kind: 'order',
-          items: ['Zet een startkuiltje met een aanboorder', 'Boor het gat met de spiraalboor', 'Maak het gat zo nodig nauwkeurig met een tweede gereedschap'],
-          why: 'Eerst het kuiltje zodat de boor niet wegloopt, dan boren, en alleen als de tekening een nauwe tolerantie vraagt komt er een tweede gereedschap achteraan.',
+          items: ['Met een korte, stijve boor een kuiltje op de juiste plek maken', 'Met een spiraalboor in dat kuiltje een iets te klein gat boren', 'Dat gat met een ruimer op de juiste maat brengen'],
+          why: 'Zonder kuiltje loopt de spiraalboor over het gladde staal weg. Een geboord gat wijkt al snel een paar honderdsten af, en dat is te grof voor deze pen. De ruimer haalt er nog een dun laagje af. Hij volgt het gat dat er al is, dus een scheef gat maakt hij niet recht.',
         },
       ],
       situation: {
@@ -1540,10 +1540,10 @@ export default {
       title: 'Diep boren: spanen eruit krijgen',
       pre: [
         {
-          q: 'Een werkplaats boort gaten van 20 mm diep. Met een boor van 20 mm dik gaat dat goed. Een boor van 2 mm dik breekt steeds. Wat is de waarschijnlijkste oorzaak?',
-          options: ['Dunne boren worden van zachter staal gemaakt', 'De koelvloeistof is te dun voor een smal gat', 'Het metaal is onder in zo’n smal gat een stuk harder', 'Het smalle gat is relatief diep, de spanen lopen vast'],
-          answer: 'Het smalle gat is relatief diep, de spanen lopen vast',
-          why: 'Het dunne gat is 20 / 2 = 10 keer zo diep als breed, het dikke maar één keer. In een smalle, diepe schacht lopen de groeven van de boor vol met spanen. Dan wordt hij heet en breekt hij. De diepte in millimeters zegt dus weinig.',
+          q: 'Een boor van 20 mm dik maakt zonder moeite een gat van 20 mm diep. Een boor van 2 mm dik, op de goede snelheid, breekt bij dezelfde diepte steeds. Wat helpt waarschijnlijk het meest?',
+          options: ['Harder doordrukken, zodat de boor korter in het gat zit', 'Een boor van harder staal nemen, die minder snel slijt', 'Dikkere koelvloeistof gebruiken, die beter blijft plakken', 'De boor af en toe terugtrekken, zodat de krullen eruit komen'],
+          answer: 'De boor af en toe terugtrekken, zodat de krullen eruit komen',
+          why: 'Het dunne gat is tien keer zo diep als breed, het dikke maar één keer. In zo’n smalle schacht raken de groeven van de boor vol met spanen (metaalkrullen). Hij loopt vast en breekt. Harder drukken maakt meer spanen, en harder staal breekt juist sneller.',
         },
       ],
       parts: [
@@ -1812,11 +1812,11 @@ export default {
           why: 'De afstand volgt uit de afwijking naar rechts en naar boven samen, dus eerst meten. Die afstand is een straal, maar de tolerantie op de tekening is een diameter. Daarom verdubbel je hem, anders keur je te ruim goed.',
         },
         {
-          q: 'Een controleur meet een serie stalen platen. De gaten zitten een stukje naast de plek op de tekening. Waar zoek je de oorzaak? Kies alle juiste antwoorden.',
+          q: 'Bij een serie stalen platen hebben de gaten de goede maat, maar ze zitten een stukje naast hun plek. Welke oorzaken ga je na? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een te krappe eis op de tekening', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin het stuk niet goed ligt'],
-          answers: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin het stuk niet goed ligt'],
-          why: 'Een boor kan opzij glijden bij het begin, een lang uitstekend gereedschap buigt, een fout nulpunt verschuift alles, en in een slechte mal ligt het stuk scheef. Een krappe eis verschuift niets. Die laat alleen minder ruimte voor deze fouten.',
+          options: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een botte ruimer, die het geboorde gat op maat brengt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin de plaat niet goed ligt'],
+          answers: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin de plaat niet goed ligt'],
+          why: 'Een boor kan bij het begin wegglijden, een lang gereedschap buigt opzij, een fout nulpunt verschuift alles en in een slechte mal ligt de plaat scheef. Een ruimer volgt het gat dat er al is. Is hij bot, dan worden de maat of de wand slechter, maar de plek blijft gelijk.',
         },
       ],
       situation: {
@@ -1974,10 +1974,10 @@ export default {
           why: 'Vooral G00 en G01 moet je uit elkaar houden. G01 snijdt rustig, G00 gaat op volle snelheid en is bedoeld voor lucht. Staat er per ongeluk G00 waar metaal zit, dan botst het gereedschap.',
         },
         {
-          q: 'Zet in de goede volgorde wat een zorgvuldige insteller na een omstelling doet.',
+          q: 'Een insteller heeft de freesmachine omgebouwd voor een order van 200 stuks. Hij wil geen botsing en geen 200 foute stukken. In welke volgorde werkt hij?',
           kind: 'order',
-          items: ['Nulpunt en lengte van het gereedschap meten en invoeren', 'Het programma regel voor regel en langzaam laten lopen', 'Het eerste stuk volledig meten', 'De serie starten'],
-          why: 'Met foute nulpunten botst het gereedschap al bij de eerste beweging, dus die komen voor het proefdraaien. Pas daarna is er een stuk om te meten. En pas als dat stuk goed is, weet je dat de rest van de serie ook goed kan worden.',
+          items: ['Het nulpunt en de lengte van de gereedschappen invoeren', 'Het programma regel voor regel het eerste stuk laten maken', 'Dat eerste stuk helemaal meten', 'De andere 199 stuks laten maken'],
+          why: 'Met een fout nulpunt botst het gereedschap al bij de eerste beweging, dus dat komt voorop. Regel voor regel kan hij nog op tijd stoppen. Pas daarna is er een stuk om te meten. En pas als dat goed is, mag de rest van de serie erachteraan.',
         },
       ],
       situation: {
@@ -2446,10 +2446,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Een programmeur krijgt de tekening van een nieuw product. De freesmachine moet het gaan maken, en een botsing kost een dure spil. In welke volgorde werkt hij?',
+          q: 'Een programmeur krijgt de tekening van een nieuw product voor de freesmachine. Een botsing op de machine kost een dure spil. In welke volgorde werkt hij?',
           kind: 'order',
-          items: ['De baan van de frees maken in CAM-software', 'De baan omzetten naar de G-code van de machine', 'Die G-code controleren op een digitaal model', 'Proefdraaien op de echte machine'],
-          why: 'Zonder baan is er niets om te vertalen. Je simuleert pas na het vertalen, omdat je dan de code controleert die de machine echt krijgt. En proefdraaien is het laatst: een botsing op het scherm is gratis, op de machine niet.',
+          items: ['In CAM-software kiezen langs welke baan de frees gaat', 'Een postprocessor die baan laten vertalen naar code voor deze machine', 'De vertaalde code simuleren, met de klemmen in beeld', 'De gecontroleerde code regel voor regel proefdraaien op de machine'],
+          why: 'Je simuleert pas na het vertalen, want dan controleer je de code die de machine echt krijgt; bij het vertalen kan ook iets misgaan. Proefdraaien komt het laatst. Een botsing op het scherm is gratis, op de machine niet. Klopt de klem in het model niet, dan mist de simulatie hem.',
         },
         {
           q: 'Een programma voor een CNC-machine maak je vaak op de computer, met CAM-software. Deze woorden kom je daarbij tegen. Wat betekent elk?',
@@ -2489,10 +2489,10 @@ export default {
       title: 'Snijgereedschap: materialen, wisselplaten en houders',
       pre: [
         {
-          q: 'Waarom verspanen de meeste CNC-bedrijven met hardmetaal en niet met gereedschapsstaal (HSS)?',
-          options: ['Hardmetaal is goedkoper in aanschaf en blijft goed in het magazijn', 'Hardmetaal blijft hard bij hitte, dus het snijdt minstens drie tot vier keer sneller', 'Hardmetaal is op de werkvloer makkelijker te slijpen', 'HSS is te zacht om welk staal dan ook te snijden'],
-          answer: 'Hardmetaal blijft hard bij hitte, dus het snijdt minstens drie tot vier keer sneller',
-          why: 'Snel snijden geeft hitte. HSS wordt dan zacht en is snel bot, hardmetaal niet. In gewoon staal draait een boor van HSS zo’n 20 tot 30 meter per minuut, een van hardmetaal zo’n 80 tot 120. Dat scheelt machinetijd, en die is duurder dan het gereedschap.',
+          q: 'Een boor van hardmetaal is veel duurder dan een boor van gereedschapsstaal (HSS). Toch werken de meeste CNC-bedrijven met hardmetaal. Wat is de belangrijkste reden?',
+          options: ['Hij kan beter tegen stoten, dus hij breekt minder snel', 'Hij blijft hard als hij heet wordt, dus hij snijdt veel sneller', 'Hij is op de werkvloer makkelijker te slijpen', 'Hij is nodig omdat gereedschapsstaal te zacht is voor staal'],
+          answer: 'Hij blijft hard als hij heet wordt, dus hij snijdt veel sneller',
+          why: 'Snel snijden geeft hitte. HSS wordt dan zacht en bot, hardmetaal niet. In gewoon staal mag een boor van hardmetaal drie tot vier keer zo snel. Dat scheelt machinetijd, en die is duurder dan de boor. Tegen stoten kan hardmetaal juist slechter: het is bros.',
         },
       ],
       parts: [

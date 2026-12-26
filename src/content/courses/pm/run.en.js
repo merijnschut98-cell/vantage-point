@@ -525,20 +525,20 @@ export default {
           why: 'For both, 1 means: as planned. With an SPI of 1.1 more is done than planned. With a CPI of 0.8 each euro spent delivered just 80 cents of budgeted work. So it is going fast, but it is expensive.',
         },
         {
-          q: 'A project is nearly finished, but months late. The SPI compares the work that is done with the work that should have been done, and stands at 1.0. Someone says all is well. Which statements are correct? Select all that apply.',
+          q: 'A project is almost finished, two months late. The SPI (work done, divided by work that should be done by now) stands at 1.0. A manager says: “So we are on schedule.” What do you answer? Select all that apply.',
           kind: 'all',
           options: [
-            'At the end of a project the SPI goes to 1, even with months of delay',
-            'An SPI of 1 at the end proves the project was finished on time',
-            'You also have to look at the end date, besides the SPI',
-            'The SPI measures how much of the planned work is done, not when it was finished',
+            '“At the end the SPI comes to 1, even for a late project”',
+            '“True, an SPI of 1.0 means the project has caught up”',
+            '“Besides the SPI, look at the end date too”',
+            '“The SPI counts how much is done, not when it was finished”',
           ],
           answers: [
-            'At the end of a project the SPI goes to 1, even with months of delay',
-            'You also have to look at the end date, besides the SPI',
-            'The SPI measures how much of the planned work is done, not when it was finished',
+            '“At the end the SPI comes to 1, even for a late project”',
+            '“Besides the SPI, look at the end date too”',
+            '“The SPI counts how much is done, not when it was finished”',
           ],
-          why: 'At the end all the planned work is done. You then divide two equal numbers, so the SPI is 1, however late it was finished. Whether the project is on time shows in the date.',
+          why: 'At the end almost all the planned work is done. You then divide two nearly equal numbers, so the SPI comes to 1, however late it was finished. The delay is still there. You see it in the date.',
         },
         {
           q: 'You want to measure honestly whether a project is on pace. You compare the value of the work that is done (EV) with that of the work that should have been done (PV). The result is called SPI. Put the steps in order.',
@@ -1502,10 +1502,10 @@ export default {
       title: 'A meeting rhythm that works',
       pre: [
         {
-          q: 'Which steering group agenda item, the meeting where the sponsor takes the big decisions, is most likely to produce a decision?',
-          options: ['“Pilot in region North: how are progress and schedule going?”', '“Pilot: what results do we have so far and what do we make of them?”', '“Pilot: extend to region North from week 12, yes or no?”', '“What does the pilot mean for the next phase of the project?”'],
-          answer: '“Pilot: extend to region North from week 12, yes or no?”',
-          why: 'Only an item that asks for a yes or no produces a decision; an open question about progress, results or the next phase produces a conversation.',
+          q: 'Next week the sponsor and his steering group talk about your pilot in one region. You need a decision before you can go on. Which agenda item helps most with that?',
+          options: ['“Pilot: how are the progress and the schedule going?”', '“Pilot: what do we make of the results so far?”', '“Pilot: also in region North from week 12, yes or no?”', '“Pilot: what does this mean for the rest of the project?”'],
+          answer: '“Pilot: also in region North from week 12, yes or no?”',
+          why: 'With a yes-or-no question someone has to choose. With an open question about progress, results or the future, people say what they think of it. That is a useful talk, but afterwards you still don’t know whether you may go on.',
         },
       ],
       parts: [

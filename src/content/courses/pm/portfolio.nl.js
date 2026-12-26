@@ -8,11 +8,11 @@ export default {
       title: 'Programma of project',
       pre: [
         {
-          q: 'Wat maakt van een setje projecten een programma, en niet gewoon een lijstje projecten?',
-          hint: 'Vraag je af waarom een organisatie de moeite zou nemen ze als één geheel te sturen.',
-          options: ['Ze delen één budget, in één keer goedgekeurd door de directie', 'Ze hebben één sponsor die ze allemaal aftekent', 'Samen leveren ze een uitkomst die geen van hen alleen haalt', 'Ze lijken inhoudelijk op elkaar en gebruiken dezelfde methode'],
-          answer: 'Samen leveren ze een uitkomst die geen van hen alleen haalt',
-          why: 'Zo’n uitkomst is bijvoorbeeld dat 92% van de orders op tijd komt: daar is een nieuw systeem voor nodig én een andere manier van werken. Eén sponsor of één budget is makkelijk, maar dan kunnen het nog steeds losse projecten zijn.',
+          q: 'Bij een fabriek lopen vier projecten. De directeur wil ze voortaan sturen als één programma, met een eigen overleg. Wanneer is dat de moeite waard?',
+          hint: 'Samen sturen kost elke maand overleg. Wanneer krijg je daar iets voor terug?',
+          options: ['Als ze uit hetzelfde budget worden betaald', 'Als ze dezelfde sponsor hebben, die ze goedkeurt', 'Als ze samen iets bereiken wat los niet lukt', 'Als ze op elkaar lijken en dezelfde methode gebruiken'],
+          answer: 'Als ze samen iets bereiken wat los niet lukt',
+          why: 'Neem “92% van de orders op tijd”: daar is een nieuw systeem voor nodig én een andere manier van werken. Dan moet iemand de projecten op elkaar afstemmen. Delen ze een sponsor, een budget of een methode, dan is dat handig, maar kan elk project nog steeds los zijn werk doen.',
         },
       ],
       parts: [
@@ -1798,11 +1798,10 @@ export default {
       title: 'Van output naar baten',
       pre: [
         {
-          lintOk: 'Scopewijzigingen tijdens het ontwerp zijn een geloofwaardige verklaring voor verloren baten; de les wijst op het jaar na de afsluiting.',
-          q: 'Wanneer gaan de meeste baten van een project verloren?',
-          options: ['Tijdens het ontwerp, als de scope wordt aangepast', 'In het jaar nadat het project is afgesloten', 'Tijdens de pilot, als de eerste tegenvallers opduiken', 'Bij het schrijven van de businesscase (kosten en baten op papier)'],
-          answer: 'In het jaar nadat het project is afgesloten',
-          why: 'Het team is dan weg en niemand kijkt meer naar het cijfer. Mensen gaan langzaam terug naar hoe ze het gewend waren. Spreek daarom voor de afsluiting af wie blijft opletten, en wanneer je weer meet.',
+          q: 'Een project zorgt voor een betere planning en het overwerk daalt met een vijfde. Een jaar na de afsluiting is het overwerk bijna weer zo hoog als vroeger. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['Tijdens het ontwerp is de scope van het project te veel veranderd', 'Toen het team weg was, hield niemand het cijfer nog bij', 'De pilot was te klein om de baten te bewijzen', 'De winst was vooraf op papier al te hoog ingeschat'],
+          answer: 'Toen het team weg was, hield niemand het cijfer nog bij',
+          why: 'De daling was echt, dus ontwerp, proef en berekening waren het probleem niet. Maar toen het team weg was, vroeg niemand er meer naar en deden mensen het weer zoals ze gewend waren. Spreek daarom voor de afsluiting af wie blijft opletten, en wanneer je weer meet.',
         },
       ],
       parts: [

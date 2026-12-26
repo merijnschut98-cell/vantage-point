@@ -268,12 +268,11 @@ export default {
       ],
       practice: [
         {
-          lintOk: 'Veel mensen denken dat elektronica ook met de jaren slijt; de les zegt dat die meestal willekeurig faalt.',
-          q: 'Welke van deze onderdelen slijten meestal met de leeftijd, zodat de leeftijd helpt voorspellen wanneer ze falen? Kies alle juiste antwoorden.',
+          q: 'Je maakt een onderhoudsplan. Sommige onderdelen wil je na een vast aantal uren vervangen, vlak voordat ze op zijn. Bij welke onderdelen heeft dat zin? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een remblok', 'Een elektronische besturingskaart', 'Een snijgereedschap', 'Een aandrijfriem'],
-          answers: ['Een remblok', 'Een snijgereedschap', 'Een aandrijfriem'],
-          why: 'Wat schuurt of snijdt verliest gelijkmatig materiaal, dus de leeftijd voorspelt het einde. Elektronica faalt meestal willekeurig.',
+          options: ['Remblokken van een heftruck', 'De elektronica in een besturing', 'Snijgereedschap van een draaibank', 'De aandrijfriem van een ventilator'],
+          answers: ['Remblokken van een heftruck', 'Snijgereedschap van een draaibank', 'De aandrijfriem van een ventilator'],
+          why: 'Wat schuurt of snijdt, slijt een beetje per uur, dus de leeftijd zegt wanneer het op is. Een printplaat gaat meestal op een willekeurig moment stuk, oud of nieuw. Vervang je die op tijd, dan ruil je een goede voor een nieuwe die net zo goed morgen kan uitvallen.',
         },
       ],
       situation: {
@@ -631,11 +630,10 @@ export default {
       title: 'TPM en autonoom onderhoud',
       pre: [
         {
-          lintOk: 'Fabrieken hebben vaak iemand die alle smeerpunten doet, dus het lijkt logisch; TPM legt het bij de operator.',
-          q: 'Wie doet bij TPM (Total Productive Maintenance, een Japanse aanpak voor machinezorg) het dagelijkse schoonmaken, inspecteren, smeren en aandraaien van een machine?',
-          options: ['De operator', 'De monteur', 'Een vaste smeerploeg', 'De teamleider'],
-          answer: 'De operator',
-          why: 'De operator staat de hele dag bij de machine en merkt een lek, geluid of losse bout als eerste. Dit heet autonoom onderhoud. De monteur leert het de operator en houdt zelf tijd over voor lastiger werk.',
+          q: 'Een machine moet dagelijks worden schoongemaakt, nagekeken en gesmeerd. Een fabriek kiest voor TPM, een Japanse aanpak om storingen te voorkomen. Bij wie legt die aanpak dit werk?',
+          options: ['Bij de operator, die er de hele dag naast staat', 'Bij de monteur, die de machine repareert als hij stukgaat', 'Bij een vaste smeerploeg, die langs de machines gaat', 'Bij de teamleider, die voor de machines verantwoordelijk is'],
+          answer: 'Bij de operator, die er de hele dag naast staat',
+          why: 'De operator merkt een lek, een vreemd geluid of een losse bout als eerste. De monteur leert hem hoe hij controleert en smeert, en houdt zelf tijd over voor lastiger werk. Dit heet autonoom onderhoud. Schoonmaken en smeren doet de operator als de machine stilstaat en niet onverwacht kan starten.',
         },
       ],
       parts: [
