@@ -1448,7 +1448,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .round-head .part-seg, .round-head .part-jump { min-height: 12px; }
 .round-head .part-jump::before { inset: 0 0 -12px; }
 .screen.lesson.reel-on.room { padding-top: 0; padding-bottom: 0; }
-.room .reel { height: calc(100vh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); height: calc(100dvh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); }
+.room .reel { overflow: clip; height: calc(100vh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); height: calc(100dvh - var(--reel-offset, 64px) - env(safe-area-inset-bottom)); } /* clip, not hidden: that box can still scroll, and a focused field pushed the card 12 px up under the header */
 .room .reel-x .deck-sheet { inset: 8px 12px 12px; transform: rotate(1.5deg); }
 .room .reel-x .reel-card { top: 8px; bottom: 12px; padding: 12px 16px 0; gap: 8px; }
 .room .reel-x .reel-card > .reel-row { margin-left: -16px; margin-right: -16px; padding: 0 8px; } /* edge to edge: a figure or table passing under it does not show beside it */

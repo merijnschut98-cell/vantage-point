@@ -108,6 +108,10 @@ test('the keyboard ring goes around the card, where the bottom row cannot cover 
   assert.match(css, /\.room \.reel-x \.reel-card:not\(\.film-card\):focus-visible \{ outline-offset: 0; \}/);
 });
 
+test('the box around the card never scrolls: a focused field once pushed the card up under the header, and it stayed there', () => {
+  assert.match(css, /\n\.room \.reel \{ overflow: clip;/);
+});
+
 test('on a wide window the header is as wide as the card under it', () => {
   const wide = css.slice(css.indexOf('@media (min-width: 1024px) {'));
   assert.match(wide, /\n {2}\.screen \{[^}]*max-width: 720px/);

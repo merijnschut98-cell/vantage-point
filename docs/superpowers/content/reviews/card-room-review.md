@@ -45,3 +45,7 @@ At its head f85daf31b the branch merges without a conflict (`git merge-tree`), a
 
 - A real phone: the Samsung keyboard, the gesture bar and the installed app. The insets were simulated.
 - iPhone and Samsung Internet.
+
+## Second review, 26 December (variant A as the card)
+
+Repaired: the box around the card could scroll 12 px, so a focused field pushed the card under the header and it stayed there (`overflow: clip`); on a laptop the header was wider than the card; the keyboard ring was covered by the bottom row; Ken lay over the card's edge when no painting could load. The practice test, Ophalen, the level check and the speaking round keep their old header and card size.
