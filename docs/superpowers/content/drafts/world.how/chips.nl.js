@@ -176,6 +176,7 @@ export default {
           why: ['De klok in je telefoon is veel minder precies dan die in een satelliet. Een heel kleine tijdfout is al een grote fout in de afstand.'],
           simpler: ['Zo tel je ook bij onweer. Hoe langer het duurt tussen de flits en de donder, hoe verder weg de bui is.'],
           ask: ['r1', 'c0'],
+          model: { id: 'world.how.gps.distances', after: 0 },
         },
         {
           id: 'blocked',
@@ -222,12 +223,11 @@ export default {
           why: 'De satellieten krijgen niets van haar telefoon. Een app met toestemming kan de berekende plek wel via internet doorsturen. Wil ze dat niet, dan kijkt ze welke apps haar locatie mogen gebruiken. Het mobiele netwerk weet ook met locatie uit bij welke mast ze is.',
         },
         {
-          q: 'In een smalle straat ontvangt je telefoon het signaal van maar twee navigatiesatellieten. Dat is te weinig om je plek te vinden. Waarom?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
-          hint: 'Elke satelliet geeft je een afstand. Wat weet je met weinig afstanden nog niet?',
-          options: ['Het signaal van twee satellieten is samen te zwak', 'De een stuurt de tijd en de ander de kaart, je plek ontbreekt', 'Er moet er één uit het noorden en één uit het zuiden komen', 'Met twee afstanden blijven er nog veel plekken mogelijk'],
-          answer: 'Met twee afstanden blijven er nog veel plekken mogelijk',
-          why: 'Elke afstand sluit plekken uit. Met twee zijn er nog heel veel over, en de fout van de klok in je telefoon is ook onbekend. Daarom zijn er minstens vier nodig. Er hoeft er niet één uit elke windrichting te komen.',
+          q: 'Buiten ontvangt je telefoon acht navigatiesatellieten. Je loopt langs een hoge flat, en die houdt het signaal van twee satellieten tegen. Wat gebeurt er met je plek op de kaart?',
+          hint: 'Hoeveel satellieten heeft je telefoon minstens nodig om te kunnen rekenen?',
+          options: ['Je plek verdwijnt tot je er weer acht ontvangt', 'Je telefoon vraagt die twee om harder te zenden', 'Je plek blijft stilstaan tot je de flat voorbij bent', 'Je plek blijft redelijk kloppen, want zes is genoeg'],
+          answer: 'Je plek blijft redelijk kloppen, want zes is genoeg',
+          why: 'Vier is het minimum: drie voor je plek, met hoogte, en een om de klok van je telefoon te corrigeren. Extra satellieten maken de plek preciezer, dus met zes is hij hooguit iets minder precies. Vragen kan je telefoon niets, want hij luistert alleen.',
         },
         {
           q: 'Je staat stil op een plein tussen hoge kantoren. De stip op je kaart springt een paar huizen heen en weer. Wat is de waarschijnlijkste oorzaak?',
