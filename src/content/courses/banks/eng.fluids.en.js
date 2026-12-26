@@ -29,15 +29,10 @@ export default {
         lesson: 'eng.fluids.flow',
         quote: 'In practice every bend, valve and filter adds its own pressure drop; engineers count each as a length of straight pipe that loses the same.'
       },
-      q: 'A new pipe is just 15 metres long, but has 9 bends, 3 valves and a filter. An engineer says: “It is so short that it hardly loses pressure.” What is the best answer?',
-      options: [
-        '“Count the bends, the valves and the filter as well.”',
-        '“True: the length of the pipe decides the pressure loss.”',
-        '“True, as long as the flow in the pipe is turbulent.”',
-        '“First ask the supplier for a stronger pump.”'
-      ],
-      answer: '“Count the bends, the valves and the filter as well.”',
-      why: 'Any bend, valve or filter costs pressure, just like a length of straight pipe. In this pipe they can cost more together than the 15 metres themselves. Turbulent flow does not remove that loss. Choose the pump only when the total loss is known.'
+      q: 'Two pipes are equally wide and carry the same flow of water. Pipe A is 15 metres long, with nine bends, three valves and a filter. Pipe B is 30 metres long and straight. Which loses the most pressure?',
+      options: ['Probably A: each part counts as extra pipe', 'B: twice the length is twice the loss', 'Both the same: width and flow are equal', 'B: water flows faster through a straight pipe'],
+      answer: 'Probably A: each part counts as extra pipe',
+      why: 'Any bend, valve or filter costs pressure, just like a length of straight pipe. Together they can cost more than the 15 metres that pipe A is shorter. So length counts, but not on its own. The water flows equally fast in both, because the width and the flow are the same.'
     },
     {
       id: 'b3',
@@ -70,15 +65,10 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'In laminar flow it is simply 64 / Reynolds number.'
       },
-      q: 'A pipe with heavy oil is no longer heated in winter. Now the pump trips on high pressure, while just as much oil passes through. Why?',
-      options: [
-        'The cold oil starts to flow turbulently',
-        'The cold pipe shrinks and becomes much narrower',
-        'The pump motor gives less force in the cold',
-        'The cold oil is thicker and gives more friction'
-      ],
-      answer: 'The cold oil is thicker and gives more friction',
-      why: 'Heavy oil flows calmly, in layers. Then the friction rises in line with the thickness of the oil, and cold oil can be many times thicker. The pipe does shrink, but almost unmeasurably. Turn the heating back on, or pump less oil per hour.'
+      q: 'A pump pushes heavy oil through a long pipe. The oil flows calmly, in layers. In winter the pump trips on high pressure, at the same flow. What helps most?',
+      options: ['Make the inside of the pipe smoother', 'Raise the pressure at which the pump trips', 'Put a stronger motor on the pump', 'Heat the pipe with the oil in it'],
+      answer: 'Heat the pipe with the oil in it',
+      why: 'Cold oil can be many times thicker. When oil flows in layers, the friction rises in line with that thickness. Warm oil is thinner, so the pressure drops. With such a calm flow a smooth wall makes almost no difference. A stronger motor or a higher limit loads the pipe even more.'
     },
     {
       id: 'b5',
@@ -88,11 +78,11 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Roughness is the height of the bumps on the inside wall.'
       },
-      q: 'A new stainless steel pipe does not reach its flow. The welds are rough on the inside. What does a rough weld do to the flow?',
-      options: ['It makes the liquid at the wall thicker', 'It gives more friction, and that costs pressure', 'It costs pressure, but that comes back later in the pipe', 'It mainly slows a calm, laminar flow'],
-      answer: 'It gives more friction, and that costs pressure',
-      why: 'Water flows over a rough wall with more friction. The same flow then needs more pressure than the pump has, so less water comes through. Pressure lost to friction does not come back. Roughness counts in turbulent flow; in laminar flow it makes almost no difference.',
-      hint: 'Think about what the pump has to overcome and what that depends on.'
+      q: 'Two stainless steel pipes have rough welds on the inside. Fast water full of eddies flows through one, thick syrup through the other, calmly in layers. Where do the welds cost the most pressure?',
+      options: ['The syrup pipe: it sticks to the welds', 'The water pipe: eddies hit the rough wall', 'Both the same: the welds are equally rough', 'Neither: the pressure comes back later on'],
+      answer: 'The water pipe: eddies hit the rough wall',
+      why: 'Fast water swirls right up to the wall, so any unevenness gives extra friction. The same flow then needs more pressure. Syrup that flows in layers slides past the wall in a very slow layer; there roughness makes almost no difference. Pressure lost to friction does not come back.',
+      hint: 'How fast does each liquid move right beside the wall?'
     },
     {
       id: 'b6',
@@ -104,20 +94,7 @@ export default {
       },
       kind: 'match',
       q: 'Three pipes deliver less water than expected. What is the most likely cause for each pipe?',
-      pairs: [
-        [
-          'The flow has been falling slowly for years',
-          'Rust and scale make the pipe rougher and narrower'
-        ],
-        [
-          'A short pipe with many bends loses a lot of pressure',
-          'The bends and valves themselves cost much pressure'
-        ],
-        [
-          'The flow has been low since yesterday’s maintenance',
-          'A filter was put back wrongly or is clogged'
-        ]
-      ],
+      pairs: [['The flow has been falling slowly for years', 'Rust and scale make the pipe rougher and narrower'], ['A short, new pipe has never reached its flow', 'The bends and valves themselves cost much pressure'], ['The flow has been low since yesterday’s maintenance', 'A filter was put back wrongly or is clogged']],
       why: 'Look at the moment. A slow fall fits rust and scale, which grow a little each year. A sudden fall after maintenance points to the part that was worked on. If the loss was there from the start, look at the design: bends and valves count as extra metres of pipe.'
     },
     {
@@ -128,15 +105,10 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Against surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines.'
       },
-      q: 'A valve at the end of a long water pipe used to close in 30 seconds. A new motor closes it in 2 seconds. Since then the pipe shakes at each stop. Why?',
-      options: [
-        'The valve lets more water through while closing',
-        'The water hits the valve and gives a pressure wave',
-        'The valve no longer closes completely',
-        'The supports of the pipe were loose already'
-      ],
-      answer: 'The water hits the valve and gives a pressure wave',
-      why: 'A long pipe full of flowing water has a lot of momentum. If that water stops in 2 seconds, a pressure wave runs back through the pipe: water hammer. If you close slowly, that wave dies away. So let the valve close more slowly, or fit a pressure vessel that absorbs the shock.'
+      q: 'At the end of a long water pipe a valve closes in 2 seconds. Each time it closes the pipe shakes, and one support has already come loose. What do you tackle first?',
+      options: ['Make the supports of the pipe heavier', 'Let the valve close much more slowly', 'Take a thinner pipe, with less water in it', 'Replace the valve: it no longer closes well'],
+      answer: 'Let the valve close much more slowly',
+      why: 'A long pipe full of flowing water has a lot of momentum. If that water stops in 2 seconds, a pressure wave runs back: water hammer. If the valve closes slowly, that wave stays small. Heavier supports hold the pipe, but the pressure shock remains. In a thinner pipe the water flows faster, and that makes the blow bigger.'
     },
     {
       id: 'b8',
@@ -164,15 +136,10 @@ export default {
         lesson: 'eng.fluids.sizing',
         quote: 'They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.'
       },
-      q: 'A designer chooses a pipe and a pump for paint. He uses the rules of thumb for water. The paint is thick, and gets thinner when it flows faster. What do you ask him?',
-      options: [
-        '“Can the pipe be rougher, so the paint mixes better?”',
-        '“Have you measured how this paint flows?”',
-        '“How heavy is this paint per litre?”',
-        '“Can the pump be smaller, as paint loses less pressure?”'
-      ],
-      answer: '“Have you measured how this paint flows?”',
-      why: 'The rules for water assume a thin liquid that swirls. Paint flows calmly in layers, and its thickness changes with the speed. So without a measurement you do not know the pressure loss. The weight says little about the friction, and a thick liquid loses more pressure.'
+      q: 'A designer chooses a pipe and a pump for paint, with the rules of thumb for water. Paint is thick, but gets thinner when it flows faster. What do you ask him?',
+      options: ['“How thick is this paint in the tin, standing still?”', '“Was its thickness measured at our speed?”', '“How heavy is a litre of this paint?”', '“Can the pump be smaller, as flowing paint is thinner?”'],
+      answer: '“Was its thickness measured at our speed?”',
+      why: 'The rules for water assume a thin liquid that swirls. Paint flows calmly in layers, and its thickness changes with the speed. So the thickness in the tin says too little; you need a measurement at the speed in the pipe. Without it, a smaller pump is a gamble too.'
     },
     {
       id: 'b10',
@@ -230,12 +197,7 @@ export default {
         quote: 'A positive displacement pump (gear, lobe, screw, piston, diaphragm) pushes a fixed volume per turn, so its flow barely changes with pressure.'
       },
       q: 'A reactor needs exactly 40 litres of additive per hour. The pressure in the reactor varies between 6 and 10 bar. Which pump fits best?',
-      options: [
-        'A large centrifugal pump with a valve behind it',
-        'A centrifugal pump with a smaller impeller',
-        'A diaphragm pump, with a fixed volume per stroke',
-        'Two small centrifugal pumps side by side'
-      ],
+      options: ['A large centrifugal pump with a valve behind it', 'A centrifugal pump that gives 40 litres at 10 bar', 'A diaphragm pump, with a fixed volume per stroke', 'Two small centrifugal pumps side by side'],
       answer: 'A diaphragm pump, with a fixed volume per stroke',
       why: 'With a centrifugal pump the flow depends on the back pressure. If that varies from 6 to 10 bar, the dose varies too, whatever the valve or impeller. A diaphragm pump pushes the same amount per stroke, almost regardless of the pressure. It does need a relief valve, in case the pipe gets blocked.'
     },
@@ -330,15 +292,10 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'Running above design flow raises NPSHr.'
       },
-      q: 'A pump has just enough pressure at its inlet to prevent vapour bubbles. Production wants 30% more water through the same pump. What do you ask the engineer first?',
-      options: [
-        'Whether the pipe after the pump is wide enough',
-        'Whether the motor has enough power to spare',
-        'How much more electricity the pump will use',
-        'Whether the inlet pressure is still enough then'
-      ],
-      answer: 'Whether the inlet pressure is still enough then',
-      why: 'With more flow two bad things happen: the pump needs more inlet pressure, and the suction pipe leaves less of it. The tight margin can then be gone, and vapour bubbles damage the impeller (cavitation). Check the motor and the discharge pipe too, but they do not cause vapour bubbles.'
+      q: 'A pump sometimes makes a crackling noise, as if there were gravel in it. Production wants 30% more water through the same pump. What do you have checked first?',
+      options: ['Whether the pipe after the pump is wide enough', 'Whether the motor has enough power to spare', 'Whether the bearings of the pump are worn', 'Whether the pressure at the inlet is high enough'],
+      answer: 'Whether the pressure at the inlet is high enough',
+      why: 'The noise comes from vapour bubbles that collapse in the pump (cavitation): the inlet pressure is too tight. With more flow the pump needs more inlet pressure, while the suction pipe leaves less of it. The bubbles then damage the impeller. The motor, the pipe after it and the bearings you check next.'
     },
     {
       id: 'b18',
@@ -407,14 +364,9 @@ export default {
         quote: 'Insulation works because it traps still air in fibres or foam.'
       },
       q: 'A steam pipe is insulated with wool. Because there is little space, a mechanic presses the wool flat. After that the outside gets much hotter. Why?',
-      options: [
-        'Flat wool holds far less still air',
-        'Flat wool holds more insulating material',
-        'The steam in the pipe has got hotter',
-        'The wool is too dry to insulate well'
-      ],
+      options: ['Flat wool holds far less still air', 'Flat wool holds more insulating material', 'The steam in the pipe has got hotter', 'Flat wool lies tighter against the hot pipe'],
       answer: 'Flat wool holds far less still air',
-      why: 'It is not the wool that holds the heat back, but the air standing still between the fibres. Press that air out and the heat passes much more easily. Wet wool insulates badly too. If there is little space, choose a thinner material that insulates better.'
+      why: 'It is not the wool that holds the heat back, but the air standing still between the fibres. Press that air out and the heat passes much more easily. How tight the wool lies matters little. If there is little space, choose a thinner material that insulates better.'
     },
     {
       id: 'b22',
@@ -466,15 +418,10 @@ export default {
         lesson: 'eng.fluids.heat',
         quote: 'It follows from either stream: Q = m × cp × ΔT (mass flow × specific heat × temperature change).'
       },
-      q: 'A report works out how much steam is needed to heat oil. It uses 1,000 kilos per cubic metre, as for water. In reality less steam is needed. Why?',
-      options: [
-        'The steam gives off more heat than thought',
-        'The heater is too large for this oil',
-        'The oil weighs less per litre than water',
-        'The oil comes in colder than water'
-      ],
+      q: 'A report works out how much steam is needed to heat oil. For a cubic metre the engineer took 1,000 kilos, as for water. In reality less steam is needed. Why?',
+      options: ['The steam gives off more heat than thought', 'The oil needs more heat per kilo', 'The oil weighs less per litre than water', 'The oil comes in colder than water'],
       answer: 'The oil weighs less per litre than water',
-      why: 'How much heat you need depends on the number of kilos. A cubic metre of this oil weighs about 850 kilos, not 1,000. So on paper the report heats kilos that are not there. With water you do not notice such a mistake, because the figure is right there.'
+      why: 'How much heat you need depends on the number of kilos. A cubic metre of this oil weighs about 850 kilos, not 1,000. So on paper the report heats kilos that are not there. If oil needed more heat per kilo, there would be too little steam instead.'
     },
     {
       id: 'b25',
@@ -534,15 +481,10 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'A tight approach shrinks the LMTD, so the area must grow.'
       },
-      q: 'A heat exchanger comes in three sizes. The step from small to medium pays back in 2 years, the one from medium to large in 10 years. The limit is 5 years. What do you choose?',
-      options: [
-        'Small: it costs the least',
-        'Large: it recovers the most heat',
-        'Medium: the next step takes too long',
-        'No exchanger: together the steps take too long'
-      ],
+      q: 'A heat exchanger comes in three sizes. From small to medium pays back in 2 years, from medium to large in 10. In one go from small to large takes 4. The limit is 5 years. What do you choose?',
+      options: ['Small: it costs the least', 'Large: 4 years is under the limit', 'Medium: the next step takes too long', 'Small: 2 and 10 years together is too long'],
       answer: 'Medium: the next step takes too long',
-      why: 'Judge each step separately. The first step easily meets the limit, so whoever chooses small leaves a good investment behind. The second step does not meet it. Each extra plate recovers less heat than the one before, and that is why the largest model is rarely the best buy.'
+      why: 'Judge each step separately. The first step easily meets the limit, so whoever chooses small leaves a good investment behind. Those 4 years for large look good, but come from the strong first step: the extra money for the second comes back only after 10 years.'
     },
     {
       id: 'b29',
@@ -562,15 +504,10 @@ export default {
         lesson: 'eng.fluids.recovery',
         quote: 'When one stops, the other must still run on steam or cooling water.'
       },
-      q: 'A heat exchanger gives 160 of the 200 kW a product needs. A small steam heater does the last 40 kW. The exchanger sometimes has to be off for cleaning. What do you advise?',
-      options: [
-        'Make the heater large enough for the full 200 kW',
-        'Leave the heater as it is and run slower then',
-        'Leave the heater as it is and clean at the weekend',
-        'Make the heater larger: 100 kW, half of it'
-      ],
-      answer: 'Make the heater large enough for the full 200 kW',
-      why: 'Without the exchanger, 160 kW is missing. With a heater of 40 or 100 kW the product then does not get hot enough. Cleaning at the weekend sounds smart, but an exchanger can also spring a leak unexpectedly. Also lay a pipe around the exchanger, so that production can go on.'
+      q: 'A heat exchanger gives 160 of the 200 kW a product needs. A small steam heater does the rest. Production runs day and night, but the exchanger sometimes has to be off for cleaning. What do you advise?',
+      options: ['Replace the heater with one of 200 kW', 'Replace it with one of 160 kW, equal to the exchanger', 'Change nothing, and clean at the weekend', 'Change nothing, and give the exchanger hotter water'],
+      answer: 'Replace the heater with one of 200 kW',
+      why: 'With the exchanger off, the heater has to do it all alone: 200 kW. With 160 kW you are 40 kW short, because the old heater has then been replaced. At the weekend production runs too. Hotter water does not help when the exchanger is off. Also lay a pipe around the exchanger.'
     },
     // ---- utilities: Steam and utilities ----
     {
@@ -608,12 +545,7 @@ export default {
         quote: 'Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.'
       },
       q: 'A product has to reach 95 °C. Steam does that now. A project wants to use free waste heat: water at 90 °C. What is the problem?',
-      options: [
-        'The water carries too much heat per kilo',
-        'The water needs a steam trap as well',
-        'The water is too hard to control',
-        'The water is itself colder than 95 °C'
-      ],
+      options: ['The water gives off its heat too slowly', 'The water needs a steam trap as well', 'The water is too hard to control', 'The water is itself colder than 95 °C'],
       answer: 'The water is itself colder than 95 °C',
       why: 'Heat goes from warm to cold, so a product never gets warmer than the water beside it. You do not have to drop the idea: let the hot water preheat and let steam do the last degrees. A steam trap belongs with steam, not with hot water.'
     },
@@ -702,15 +634,10 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.'
       },
-      q: 'An electric boiler reaches 99% efficiency, a gas boiler 88%. The supplier says: “So electric is cheaper.” What is the best answer?',
-      options: [
-        '“Electric does not get the water hot enough for steam.”',
-        '“What does the steam cost, at power and gas prices?”',
-        '“True: whoever wastes less makes cheaper steam.”',
-        '“True, if it lasts as long as the gas boiler.”'
-      ],
-      answer: '“What does the steam cost, at power and gas prices?”',
-      why: 'Efficiency says how much energy you lose, not what that energy costs. Electricity is usually far dearer per kWh than gas, and 11 points less loss does not make up for that. An electric boiler can make steam perfectly well. It pays mainly in hours with cheap power, or when gas gets dearer.'
+      q: 'An electric boiler reaches 99% efficiency, a gas boiler 88%. Per kWh, electricity usually costs far more than gas. In which use is the electric boiler still the cheapest?',
+      options: ['Day and night: then 99% efficiency counts most', 'In hours when power is very cheap', 'In winter: then the most steam is needed', 'At low pressure: then the water is less hot'],
+      answer: 'In hours when power is very cheap',
+      why: 'Efficiency says how much energy you lose, not what that energy costs. As long as electricity is far dearer, 11 points less loss does not make up for it. Running day and night only widens the gap. In hours with very cheap power it turns round. That is why it often makes sense to keep the gas boiler beside it.'
     },
     {
       id: 'b38',
@@ -720,15 +647,10 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'A boiler that cycles on and off at low load wastes too: each restart purges the hot furnace with cold air, and casing losses stay the same at any load.'
       },
-      q: 'In summer a plant needs little steam. Yet its two boilers both run, at a low setting. “That way neither works too hard,” say the operators. What do you think of that?',
-      options: [
-        'Good: fuel use is the same with one boiler',
-        'Good: a boiler is most efficient at a low setting',
-        'Good: together they have to start less often',
-        'Not good: one boiler uses less than two'
-      ],
-      answer: 'Not good: one boiler uses less than two',
-      why: 'A hot boiler loses heat through its wall, even when it does almost nothing. With two boilers you lose that twice. At a low setting they also keep switching on and off, and at each start cold air blows through the hot boiler. Run one, keep the other as a standby and swap them.'
+      q: 'In summer a plant needs so little steam that one boiler is enough. Yet two are running, at a low setting. “That way neither works too hard,” say the operators. What do you advise?',
+      options: ['Leave it: a boiler is most efficient at a low setting', 'Leave it: otherwise the plant has no standby', 'Swap daily which boiler works hardest', 'Run one, with the other as a standby'],
+      answer: 'Run one, with the other as a standby',
+      why: 'A hot boiler loses heat through its wall, even when it does almost nothing. With two boilers you lose that twice. At a low setting they also keep switching on and off, and at each start cold air blows through the hot boiler. A standby does not have to run along: it has to be able to start.'
     },
     {
       id: 'b39',
