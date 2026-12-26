@@ -36,7 +36,7 @@ Besluiten over de overlap (nagekeken naast `world.how.sky`, `.forecast`, `.chaos
 - `index.js`, world.earth: samen met `map` (de validator wil minstens 2 onderwerpen). `topics: [{ id: 'climate', title: { en: 'Climate', nl: 'Klimaat' }, levels: [de vier ids] }]`, `questions: 6` per les, `parts` uit de bestanden.
 - Openers in `openers.world.js`; `SHELL`, `tests/fixtures/micro-parts-pins.json`, `SIMPLER_MODULES`.
 - Voorstel `checkBy: '2027-10-01'` voor de module (nieuwe WMO-cijfers eind oktober).
-- Geen practice-testbank.
+- De practice-testbank voor alle vier de onderwerpen staat in `bank.{nl,en,blueprint}.js`; zie `README-bank.md`.
 
 ## Gedateerde cijfers
 

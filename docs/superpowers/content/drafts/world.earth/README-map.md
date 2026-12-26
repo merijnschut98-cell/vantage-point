@@ -18,7 +18,7 @@ Status: nagekeken en hersteld op 2026-12-26 door een andere lezer dan de schrijv
 - `index.js`, world.earth: `coming` eraf, `topics: [{ id: 'map', title: { en: 'The map', nl: 'De kaart' }, levels: [...4 ids] }]`, `lessons`, `questions: 6` per les, `parts` uit de bestanden. De validator eist minstens 2 onderwerpen per module: klimaat (of een ander) moet tegelijk live, of de module blijft `coming`.
 - Openers in `openers.world.js`; `SHELL`, `tests/fixtures/micro-parts-pins.json`, `SIMPLER_MODULES`.
 - Voorstel `checkBy: '2027-12-01'` (inwonertallen, aantal landen zonder kust).
-- Geen practice-testbank: die is nog niet geschreven.
+- De practice-testbank voor alle vier de onderwerpen staat in `bank.{nl,en,blueprint}.js`; zie `README-bank.md`.
 
 ## Gedateerde cijfers
 
