@@ -36,6 +36,8 @@ export function giveaway(q) {
 export const render = ({ id, q }) => [`${id}  ${q.q}`, ...q.options.map((o) => `   - ${o}`)].join('\n');
 
 export async function find({ names = [], lang = 'nl', levels = null } = {}) {
+  const unknown = names.filter((n) => !MODULES.some((m) => n === m.id || n === m.subject));
+  if (unknown.length) throw new Error(`no module or subject ${unknown.join(', ')}`);
   const out = [];
   for (const meta of MODULES) {
     if (isComing(meta) || (names.length && !names.some((n) => n === meta.id || n === meta.subject))) continue;
@@ -50,6 +52,7 @@ export async function find({ names = [], lang = 'nl', levels = null } = {}) {
 export async function main(argv) {
   const opt = { names: [] };
   for (let i = 0; i < argv.length; i++) {
+    if (['--lang', '--level'].includes(argv[i]) && !argv[i + 1]) throw new Error(`${argv[i]} needs a value`);
     if (argv[i] === '--lang') opt.lang = argv[++i];
     else if (argv[i] === '--level') opt.levels = argv[++i].split(',').map(Number);
     else if (['--count', '--reasons'].includes(argv[i])) opt[argv[i].slice(2)] = true;

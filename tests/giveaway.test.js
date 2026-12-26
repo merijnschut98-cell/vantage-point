@@ -41,3 +41,7 @@ test('it finds questions in an open module, with their level', async () => {
   const list = await find({ names: ['pm.run'] });
   assert.ok(list.every((x) => x.module === 'pm.run' && x.level >= 1 && x.signs.length));
 });
+
+test('a mistyped module is an error, not an empty list', async () => {
+  await assert.rejects(find({ names: ['pm.rum'] }), /no module or subject pm\.rum/);
+});
