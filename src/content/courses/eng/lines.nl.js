@@ -2048,7 +2048,7 @@ export default {
           why: 'Maak je 100 foute producten en mist de controle er 10, dan krijgt de klant er 10. Het aantal gevonden fouten zegt alleen iets als je ook weet hoeveel er waren. Hoe ernstig een fout is, bepaalt welke je het eerst aanpakt, niet hoeveel er doorglippen. Zulke fouten heten escapes.',
         },
         {
-          q: 'Aan het eind van een dienst keurt een controle een expres fout deel (red rabbit) goed. Niemand weet sinds wanneer hij faalt. De fout is met een meting nog te vinden. Wat doe je met de delen sinds de laatste goede test?',
+          q: 'Een controle keurt aan het eind van de dienst een expres fout deel (red rabbit) goed. Niemand weet sinds wanneer hij faalt. De fout is nog te meten. Wat doe je met de delen sinds de laatste goede test?',
           options: ['Een steekproef meten en de rest vrijgeven als die goed is', 'De delen van het laatste uur apart zetten en opnieuw meten', 'Ze afkeuren en als schroot afvoeren, want ze zijn verdacht', 'Ze apart zetten en stuk voor stuk opnieuw laten meten'],
           answer: 'Ze apart zetten en stuk voor stuk opnieuw laten meten',
           why: 'De controle kan al sinds de vorige test stuk zijn, dus die delen zijn niet echt gecontroleerd. Alleen het laatste uur meten is genoeg als je weet wanneer hij uitviel. Een steekproef kan een zeldzame fout missen, en schroot is pas nodig als je de fout niet meer kunt vinden.',

@@ -849,7 +849,7 @@ export default {
           why: 'Sorting shows how many hours the load was above the limit, and by how much. When it happened is exactly what the sorting removes.',
         },
         {
-          q: 'Last year a neighbouring station was broken for a week, and yours supplied its customers too. You now work out the load in a normal year. Later you want to know what your station can take if the neighbour fails. What do you do with that week?',
+          q: 'Last year a neighbouring station failed for a week and yours took its customers. You now work out the load in a normal year. Later you study whether it can take that again. What do you do with that week?',
           options: [
             'Let it count, because these values were really measured',
             'Keep it apart, and write down what happened that week',

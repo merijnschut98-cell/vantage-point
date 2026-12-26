@@ -783,15 +783,15 @@ export default {
           why: 'De vloeigrens is gemeten door aan een staafje te trekken, in één richting. Von Mises vertaalt spanningen uit alle richtingen naar zo’n enkele trek. Dan kun je ze met de vloeigrens vergelijken. Gewoon optellen klopt niet, want ze werken niet dezelfde kant op.',
         },
         {
-          q: 'Een computermodel geeft midden in een rechte balk een spanning van 520 MPa. Ook met een fijner rekenrooster blijft dat zo. Jij rekent dezelfde plek met de hand na en komt op 120 MPa. Wat doe je eerst?',
+          q: 'Een computermodel geeft midden in een rechte balk een spanning van 520 MPa, ook met een fijner rekenrooster. Jij rekent dezelfde plek met de hand na en komt op 120 MPa. Wat doe je eerst?',
           options: [
             'Ik reken voor de zekerheid verder met 520 MPa',
             'Ik laat een ander programma het model narekenen',
-            'Ik maak het rekenrooster daar nog een keer fijner',
+            'Ik laat de scherpe hoek in het model afronden',
             'Ik loop in allebei de lasten en eenheden na',
           ],
           answer: 'Ik loop in allebei de lasten en eenheden na',
-          why: 'Ruim vier keer zoveel komt niet door afronden: in een van de twee zit een fout. Vaak is een last te groot ingevoerd of een eenheid verwisseld. Een ander programma neemt die fout gewoon over. Een fijner rooster helpt bij een scherpe hoek, maar hier veranderde er niets door.',
+          why: 'Ruim vier keer zoveel komt niet door afronden: in een van de twee zit een fout. Vaak is een last te groot ingevoerd of een eenheid verwisseld. Een ander programma neemt die fout gewoon over. Een ronding tekenen helpt als de spanning in een scherpe hoek blijft stijgen, maar deze plek heeft geen hoek.',
         },
         {
           q: 'Een computermodel berekent de spanning in een scherpe binnenhoek. Met een fijner rekenrooster stijgt de uitkomst telkens verder: 280, 410, 590 MPa. Op andere plekken klopt het model met een handberekening. Wat is er aan de hand?',
@@ -1659,7 +1659,7 @@ export default {
           why: 'Elke meting valt net iets anders uit, zelfs bij twee staafjes uit dezelfde partij. Een machine die verkeerd wijst, maakt alle getallen te hoog of te laag, maar niet gelijk. Drie keer precies hetzelfde lijkt dus overgeschreven.',
         },
         {
-          q: 'Een klant wil meetwaarden van de partij staal die hij zelf krijgt. De keurder van de staalfabriek mag tekenen, als hij maar los staat van de productie. Een keurder van buiten is niet nodig. Welk document uit de norm EN 10204 vraagt hij?',
+          q: 'Een klant wil meetwaarden van zijn eigen partij staal. De keurder van de staalfabriek mag tekenen, als hij losstaat van de productie; een keurder van buiten hoeft niet. Welk document uit de norm EN 10204 vraagt hij?',
           options: [
             'Een certificaat 3.1',
             'Een testrapport 2.2',
@@ -2596,15 +2596,15 @@ export default {
           why: 'Een scheur moet ergens beginnen, en een las geeft hem drie voordelen: een scherpe rand, foutjes in het metaal en trek die de scheur openhoudt. Die trek ontstaat doordat de hete las bij het afkoelen krimpt.',
         },
         {
-          q: 'In de norm staat per soort las hoe lang hij trillen volhoudt. Jouw las heeft zo’n bijzondere vorm dat er geen soort in de norm op lijkt. Hoe schat je de levensduur toch?',
+          q: 'Een las in een trillend frame heeft een vorm die in geen enkele norm staat. Een engineer schat met een computermodel hoe lang die las meegaat. Op welke plek moet hij de spanning aflezen?',
           options: [
-            'Met de hoogste spanning uit het model, en de lijn voor een gladde las',
-            'Met de gemiddelde spanning in de las, en de lijn voor een zwakke las',
-            'Met de spanning midden in de plaat, en de lijn voor plaat zonder las',
-            'Met de spanning vlak naast de las, en de lijn die daarbij hoort',
+            'Op de plek waar het model de hoogste spanning geeft',
+            'Midden in de las, waar het lasmetaal het dikst is',
+            'Midden in de plaat, ver genoeg van de las vandaan',
+            'Vlak naast de las, op een vast afgesproken manier',
           ],
-          answer: 'Met de spanning vlak naast de las, en de lijn die daarbij hoort',
-          why: 'Vlak naast de las lees je de spanning op een vaste manier af, bij elke vorm. Voor die waarde bestaat een eigen lijn: de hot-spotmethode. De hoogste spanning uit het model lijkt veilig, maar in een scherpe hoek klopt dat getal niet. Een lijn uit de norm past als jouw las op die soort lijkt.',
+          answer: 'Vlak naast de las, op een vast afgesproken manier',
+          why: 'Naast de las begint de scheur. Lees je daar steeds op dezelfde manier af, dan kun je de uitkomst vergelijken met proeven op andere lassen: de hot-spotmethode. De hoogste waarde lijkt veilig, maar klopt in een scherpe hoek niet. De spanning in de plaat gebruik je als de las wel op een type uit de norm lijkt.',
         },
       ],
       practice: [
@@ -3407,7 +3407,7 @@ export default {
           why: 'Kunststof kan onder een constante last langzaam vervormen, en warmte versterkt dat. Kan de strip zijn taak niet aan, dan is de lage prijs een dure fout. Besparing en levering tellen pas daarna. Een sterktecijfer bij kamertemperatuur zegt te weinig over een warme zone.',
         },
         {
-          q: 'Een stalen plaat wordt vervangen door aluminium: drie keer zo licht, maar ook drie keer zo slap. De plaat mag niet verder doorbuigen dan nu. Dikte helpt daarbij veel: twee keer zo dik is acht keer zo stijf. Wat krijg je?',
+          q: 'Een stalen plaat wordt van aluminium gemaakt: drie keer zo licht, maar ook drie keer zo slap. Hij mag niet verder doorbuigen dan nu. Twee keer zo dik maakt een plaat acht keer zo stijf. Wat krijg je?',
           options: [
             'Een plaat die iets dikker is, en ongeveer half zo zwaar',
             'Een plaat die drie keer zo dik is, en ongeveer even zwaar',
@@ -3431,7 +3431,7 @@ export default {
         {
           lintOk: 'Matching hardness as proof of equivalence is a real shortcut in material substitution.', q: 'Een as draait dag en nacht en mag niet breken. Inkoop vindt in een tabel een goedkopere staalsoort uit een ander land, die “gelijkwaardig” heet. Wat moet er gebeuren voordat de as van dat staal gemaakt wordt?',
           options: [
-            'Inkoop vraagt van de nieuwe soort een certificaat op en legt dat vast',
+            'De leverancier levert een certificaat, en een engineer legt dat vast',
             'De productie maakt een proefserie van de as en meet de maten na',
             'Een engineer vergelijkt de eigenschappen, laat testen en tekent af',
             'De keuring meet de hardheid van beide soorten en geeft de as vrij',

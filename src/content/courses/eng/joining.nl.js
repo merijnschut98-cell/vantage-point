@@ -2394,7 +2394,7 @@ export default {
           why: 'De fout volgt één robot en niet de ploeg of het materiaal, dus de oorzaak zit in die robot. Gas, gasmondstuk en mal zijn de eerste verdachten bij porositeit.',
         },
         {
-          q: 'Een gelast frame is recht en ligt al weken stil. Dan freest iemand er aan één kant een laag af, en los uit de machine is het frame krom. Er zat nog spanning in van het lassen. Wat voorkomt dit de volgende keer?',
+          q: 'Een gelast frame is recht en ligt al weken stil. Iemand freest er aan één kant een laag af, en daarna is het krom. Er zat nog spanning in van het lassen. Wat voorkomt dit de volgende keer?',
           options: [
             'Het frame voor het frezen in een oven langzaam verwarmen',
             'Het frame voor het frezen een paar weken laten rusten',

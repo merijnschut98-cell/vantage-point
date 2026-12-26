@@ -2383,7 +2383,7 @@ export default {
           why: 'The defect follows one robot and not the shift or the material, so the cause is in that robot. Gas, nozzle and fixture are the first suspects with porosity.',
         },
         {
-          q: 'A welded frame is straight and has been lying still for weeks. Then someone mills a layer off one side. When the frame comes loose from the machine, it is crooked. It still held stress from the welding. What prevents this next time?',
+          q: 'A welded frame is straight and has been lying still for weeks. Someone mills a layer off one side, and then it is crooked. It still held stress from the welding. What prevents this next time?',
           options: [
             'Heating the frame slowly in an oven before milling',
             'Letting the frame rest for a few weeks before milling',
@@ -4088,7 +4088,7 @@ export default {
       said: 'What engineers say: “Steel on aluminium with no adhesive layer between them? Then after a few winters there’s corrosion in the floor. And only use screws where you can reach just one side.”',
       recall: [
         {
-          q: 'A designer picks rivets of a few cents. Hundreds go into one product, and you make tens of thousands of products a year. The robot is already there and the rivets are checked by sample. Which cost does he underestimate most easily?',
+          q: 'A designer picks rivets of a few cents. Hundreds go into one product, and tens of thousands of products are made yearly. The robot is already there and rivets are checked by sample. Which cost does he underestimate most easily?',
           options: [
             'The rivets themselves, counted over a year',
             'The robot, spread over the rivets',

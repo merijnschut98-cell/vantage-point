@@ -849,7 +849,7 @@ export default {
           why: 'Door te sorteren zie je hoeveel uur de belasting boven de grens zat, en met hoeveel. Wanneer het gebeurde, verdwijnt juist door het sorteren.',
         },
         {
-          q: 'Vorig jaar was een buurstation een week kapot, en jouw station gaf die klanten zolang ook stroom. Je bepaalt nu de belasting in een gewoon jaar. Later wil je weten wat je station aankan als de buur uitvalt. Wat doe je met die week?',
+          q: 'Vorig jaar viel een buurstation een week uit en nam jouw station die klanten over. Je bepaalt nu de belasting in een gewoon jaar. Later onderzoek je of het zo’n uitval weer aankan. Wat doe je met die week?',
           options: [
             'Laten meetellen, want deze waarden zijn echt gemeten',
             'Apart houden, en erbij schrijven wat er die week was',
@@ -3234,7 +3234,7 @@ export default {
           why: 'Een piek van twee uur kun je met schuiven opvangen. Maar op een koude avond hebben de huizen urenlang warmte nodig, dus de piek duurt de hele avond. Dan is er geen rustig uur om het verbruik naartoe te schuiven.',
         },
         {
-          q: 'Een ontwikkelaar plant 800 woningen, maar zegt niet wanneer de bouw start. In de buurt vraagt niemand anders om meer stroom, en er zijn genoeg monteurs vrij. Wat is het grootste risico als de netbeheerder het net daar nu al verzwaart?',
+          q: 'Een ontwikkelaar plant 800 woningen, maar zegt niet wanneer de bouw start. In de buurt vraagt niemand anders om meer stroom, en er zijn genoeg monteurs. Wat is het grootste risico als de netbeheerder het net daar nu al verzwaart?',
           options: [
             'Dat klanten in andere wijken daardoor langer moeten wachten',
             'Dat de kabels verouderd zijn tegen de tijd dat er wordt gebouwd',

@@ -1223,7 +1223,7 @@ export default {
           why: 'Het tarief dekt alles wat doorloopt zolang de pers draait, welk product er ook op ligt. Kunststof, matrijs en verpakking horen bij dit ene product. Die staan daarom apart in de offerte.',
         },
         {
-          q: 'Een spuitgieter betaalde een matrijs zelf en rekent per product een vast deel van die kosten door. Dat deel is berekend op een afgesproken aantal. De klant neemt veel minder af en hoeft niets bij te betalen. Wat gebeurt er met de matrijskosten?',
+          q: 'Een spuitgieter betaalde een matrijs zelf en rekent per product een vast deel van die kosten door, berekend op een afgesproken aantal. De klant neemt veel minder af en betaalt niets bij. Wat gebeurt er met de matrijskosten?',
           options: ['Die verdient hij terug, maar met minder winst per product', 'Die verdient hij voor een deel niet meer terug', 'Die dalen mee, want de matrijs slijt nu veel minder', 'Die schuiven door naar het uurtarief van de pers'],
           answer: 'Die verdient hij voor een deel niet meer terug',
           why: 'Elk verkocht product betaalt een stukje van de matrijs. Worden het er minder, dan blijft er een stuk onbetaald, en minder slijtage geeft dat geld niet terug. Betaalt de klant de matrijs vooraf apart, dan loopt de spuitgieter dit risico niet.',

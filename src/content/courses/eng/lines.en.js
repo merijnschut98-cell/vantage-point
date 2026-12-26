@@ -2048,7 +2048,7 @@ export default {
           why: 'If you make 100 faulty products and the check misses 10, the customer gets 10. The number of errors found only means something if you also know how many there were. How serious an error is decides which you tackle first, not how many slip through. Such errors are called escapes.',
         },
         {
-          q: 'At the end of a shift a check passes a deliberately bad part (red rabbit). Nobody knows since when it has been failing. The fault can still be found by measuring. What do you do with the parts since the last good test?',
+          q: 'At the end of a shift a check passes a deliberately bad part (red rabbit). Nobody knows how long it has been failing. The fault can still be measured. What do you do with parts since the last good test?',
           options: ['Measure a sample and release the rest if it is good', 'Set aside the parts of the last hour and measure them again', 'Reject them and scrap them, because they are suspect', 'Set them aside and have them measured again one by one'],
           answer: 'Set them aside and have them measured again one by one',
           why: 'The check may have been broken since the last test, so those parts were not really checked. Measuring the last hour is enough if you know when it failed. A sample can miss a rare fault, and scrapping is only needed if the fault can no longer be found.',

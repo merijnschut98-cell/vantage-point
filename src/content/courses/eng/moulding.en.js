@@ -591,7 +591,7 @@ export default {
         },
         {
           q: 'A moulder wants to propose a more expensive all-electric press to the management. The press will run few hours. Now much is thrown away because every shot weighs slightly differently. Which question gives the strongest argument?',
-          options: ['What do we save on power per year?', 'What do we save on repairs per year?', 'What do we save on scrap per year?', 'What do we save on set-ups per year?'],
+          options: ['What do we save on power per year?', 'What do we save on maintenance per year?', 'What do we save on scrap per year?', 'What do we save on set-ups per year?'],
           answer: 'What do we save on scrap per year?',
           why: 'An electric press repeats its movements more precisely, so the weight varies less and less is rejected. That is the big loss here, and you can measure it yourself. Electricity is the strongest argument for a press that runs many hours.',
         },
@@ -1222,7 +1222,7 @@ export default {
           why: 'The rate covers everything that goes on as long as the press runs, whichever product is on it. Plastic, mould and packaging belong to this one product. So they are separate in the quote.',
         },
         {
-          q: 'A moulder paid for a mould himself and charges a fixed share of that cost per part. The share is based on an agreed number. The customer takes far fewer and does not have to pay extra. What happens to the mould cost?',
+          q: 'A moulder paid for a mould himself and charges a fixed share of that cost per part, based on an agreed number. The customer takes far fewer and pays nothing extra. What happens to the mould cost?',
           options: ['He earns it back, at less profit per part', 'He can no longer earn all of it back', 'It falls too, as the mould wears less', 'It moves to the hourly rate of the press'],
           answer: 'He can no longer earn all of it back',
           why: 'Each part sold pays a small piece of the mould. If there are fewer, a piece stays unpaid, and less wear does not bring that money back. If the customer pays for the mould separately beforehand, the moulder does not run this risk.',
@@ -2569,7 +2569,7 @@ export default {
       said: 'What engineers say: “The DOE says it’s hold time, not pressure. And the sensor at end of fill will tell us before the customer does.”',
       recall: [
         {
-          q: 'An engineer wants to know what holding pressure and melt temperature do to sink marks. He can test them separately, one at a time. He can also change them together, to a plan, in a designed experiment (DOE). What does only the DOE show him?',
+          q: 'An engineer wants to know what holding pressure and melt temperature do to sink marks. He can test them one at a time, or change them together in a designed experiment (DOE). What does only the DOE show him?',
           options: ['Whether the effect of pressure depends on temperature', 'Whether a higher pressure gives fewer sink marks', 'Whether a higher temperature gives more sink marks', 'Whether the same setting gives the same result twice'],
           answer: 'Whether the effect of pressure depends on temperature',
           why: 'Perhaps more pressure helps a lot with cool plastic and hardly at all with hot. You only see such an interaction if you change both together. The effect of one setting, or the difference between two equal runs, you also find when testing one at a time.',

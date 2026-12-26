@@ -778,15 +778,15 @@ export default {
           why: 'The yield strength was measured by pulling on a bar, in one direction. Von Mises translates stresses from all directions into such a single pull. Then you can compare them with the yield strength. Simply adding is wrong, as they do not act the same way.',
         },
         {
-          q: 'A computer model gives a stress of 520 MPa in the middle of a straight beam. With a finer calculation grid it stays the same. You check the same spot by hand and arrive at 120 MPa. What do you do first?',
+          q: 'A computer model gives a stress of 520 MPa in the middle of a straight beam, also with a finer calculation grid. You check the same spot by hand and get 120 MPa. What do you do first?',
           options: [
             'I carry on with a stress of 520 MPa, to be safe',
             'I have another program recalculate the model',
-            'I make the calculation grid there even finer',
+            'I have the sharp corner in the model rounded off',
             'I go through the loads and units in both',
           ],
           answer: 'I go through the loads and units in both',
-          why: 'More than four times as much is not a matter of rounding: one of the two contains a mistake. Often a load was entered too large or a unit was mixed up. Another program simply copies that mistake. A finer grid helps at a sharp corner, but here it changed nothing.',
+          why: 'More than four times as much is not a matter of rounding: one of the two contains a mistake. Often a load was entered too large or a unit was mixed up. Another program simply copies that mistake. Drawing a radius helps if the stress in a sharp corner keeps rising, but this spot has no corner.',
         },
         {
           q: 'A computer model calculates the stress in a sharp inside corner. With a finer calculation grid the result keeps rising: 280, 410, 590 MPa. In other places the model agrees with a hand calculation. What is going on?',
@@ -1654,7 +1654,7 @@ export default {
           why: 'Each measurement comes out slightly different, even for two bars from the same batch. A machine that reads wrong makes all numbers too high or too low, but not equal. Three times exactly the same looks like copying.',
         },
         {
-          q: 'A customer wants measured values of the batch of steel he receives himself. The steel mill’s inspector may sign, as long as he is independent of production. An outside inspector is not needed. Which document from the standard EN 10204 does he ask for?',
+          q: 'A customer wants measured values of his own batch of steel. The mill’s inspector may sign if he is independent of production; an outside inspector is not needed. Which document from the standard EN 10204 does he ask for?',
           options: [
             'A 3.1 certificate',
             'A 2.2 test report',
@@ -2591,15 +2591,15 @@ export default {
           why: 'A crack has to start somewhere, and a weld gives it three advantages: a sharp edge, flaws in the metal and tension that holds the crack open. That tension arises because the hot weld shrinks as it cools.',
         },
         {
-          q: 'The standard says for each type of weld how long it stands vibration. Your weld has such a special shape that no type in the standard resembles it. How do you still estimate its life?',
+          q: 'A weld in a vibrating frame has a shape that is in no standard. An engineer uses a computer model to estimate how long it will last. In which place should he read the stress?',
           options: [
-            'With the highest stress in the model, and the line for a smooth weld',
-            'With the average stress in the weld, and the line for a weak weld',
-            'With the stress in mid-plate, and the line for plate without a weld',
-            'With the stress just beside the weld, and the line that goes with it',
+            'At the place where the model gives the highest stress',
+            'In the middle of the weld, where the metal is thickest',
+            'In the middle of the plate, well away from the weld',
+            'Just beside the weld, in a fixed and agreed way',
           ],
-          answer: 'With the stress just beside the weld, and the line that goes with it',
-          why: 'Just beside the weld you read the stress in a fixed way, whatever the shape. For that value there is a line of its own: the hot-spot method. The highest stress in the model seems safe, but in a sharp corner that number is not real. A line from the standard fits if your weld resembles that type.',
+          answer: 'Just beside the weld, in a fixed and agreed way',
+          why: 'The crack starts beside the weld. If you always read the stress there in the same way, you can compare it with tests on other welds: the hot-spot method. The highest value seems safe, but in a sharp corner it is not real. The stress in the plate is right if the weld does resemble a type in the standard.',
         },
       ],
       practice: [
@@ -3399,10 +3399,10 @@ export default {
             'Whether a second supplier can deliver the strip',
           ],
           answer: 'Whether it keeps its shape under that load and heat',
-          why: 'Plastic can slowly deform under a constant load, and heat makes that stronger. If the strip cannot do its job, the low price is an expensive mistake. Saving and supply only count after that. A strength figure at room temperature says too little about a warm zone.',
+          why: 'Plastic can slowly deform under a constant load, and heat speeds that up. If the strip cannot do its job, the low price is an expensive mistake. Saving and supply only count after that. A strength figure at room temperature says too little about a warm zone.',
         },
         {
-          q: 'A steel plate is replaced by aluminium: a third of the weight, but also a third as stiff. The plate may not bend further than now. Thickness helps a lot: twice as thick is eight times as stiff. What do you get?',
+          q: 'A steel plate is remade in aluminium: a third of the weight, but also a third as stiff. It may not bend further than now. Twice as thick makes a plate eight times as stiff. What do you get?',
           options: [
             'A plate that is somewhat thicker, and about half as heavy',
             'A plate that is three times as thick, and about as heavy',
@@ -3426,7 +3426,7 @@ export default {
         {
           q: 'A shaft runs day and night and must not break. Purchasing finds a cheaper steel grade from another country in a table, which is called “equivalent”. What has to happen before the shaft is made of that steel?',
           options: [
-            'Purchasing requests a certificate of the new grade and files it',
+            'The supplier provides a certificate, and an engineer files it',
             'Production makes a trial series of the shaft and measures the sizes',
             'An engineer compares the properties, has tests done and signs off',
             'Inspection measures the hardness of both and releases the shaft',
