@@ -112,15 +112,15 @@ export default {
           why: 'The client doesn’t know you well yet and says yes more easily to something small. Meanwhile you see what his data and people are really like. After that you can estimate the rest better, and you can both stop without a fight if it doesn’t fit.',
         },
         {
-          q: 'You write the first paragraph of a proposal for a grid operator with many cancelled jobs. Which opening fits best?',
+          q: 'You are writing a proposal for a grid operator. In the talk the manager mostly grumbled about jobs that fall through at the last moment. With which sentence do you begin?',
           options: [
-            '“Vantage has been helping organisations improve their performance for years.”',
-            '“14% of your jobs are cancelled, and each one costs you a crew day.”',
-            '“We work with a proven model in five phases.”',
-            '“Our references are three grid operators and two manufacturers.”',
+            '“We have helped grid operators with their planning for ten years.”',
+            '“14% of your jobs fall through, each costing a crew day.”',
+            '“With our five-phase approach you get a grip on your planning.”',
+            '“Thank you very much for the pleasant conversation last week.”',
           ],
-          answer: '“14% of your jobs are cancelled, and each one costs you a crew day.”',
-          why: 'The client reads his own problem, with his own number, and wants to know how it goes on. The other three sentences are about you. Who you are and how you work only interests him once he sees that you understand his problem.',
+          answer: '“14% of your jobs fall through, each costing a crew day.”',
+          why: 'The manager reads his own problem, with his own number, and wants to know how it goes on. A thank-you is polite, but fits better in the mail that goes with it. Who you are and how you work only interests him once he sees that you understand his problem.',
         },
         {
           q: 'You write a proposal for a client whose deliveries are often late. In which order do you put the parts in it?',
@@ -392,10 +392,10 @@ export default {
       title: 'Value pricing and its critics',
       pre: [
         {
-          q: 'A client asks what your project costs. You don’t want to charge a day rate but a value-based fee: a price that does not depend on your days. What do you need to know first?',
-          options: ['How many days you expect to work on the project', 'What your competitors charge for this kind of work', 'How much money the result brings the client', 'How high your own costs are, with a margin on top'],
-          answer: 'How much money the result brings the client',
-          why: 'If your work saves the client €300,000 a year, that is where the talk about your price starts, even if it takes you only 15 days. Your costs and days only tell you whether it pays for you. So agree on the value before you name a price.',
+          q: 'A client asks what your project costs. You don’t want to charge a day rate, but a price that fits the value of your work. What do you need to know from him first?',
+          options: ['How many days a week he thinks he needs you', 'How much he paid the last adviser for such work', 'How much it saves him a year if the project succeeds', 'How much budget he has set aside for this project'],
+          answer: 'How much it saves him a year if the project succeeds',
+          why: 'If it saves him € 300,000 a year, that is where the talk about your price starts, even if it takes you just 15 days. His budget and the last bill tell you what he is used to paying, not what the result is worth.',
         },
       ],
       parts: [
@@ -491,10 +491,10 @@ export default {
           why: 'The machines and the roster change the same figure as his work does. In the end he and the client argue about who made the savings. With a day rate that argument does not arise, because the work is what counts.',
         },
         {
-          q: 'Part of your fee depends on the savings measured at the client. Why can that strain your independence?',
-          options: ['Your income then depends on a number you help measure', 'The client then may no longer check the result themselves', 'The client then pays far more than the work is really worth', 'It makes the proposal too long and complex for purchasing'],
-          answer: 'Your income then depends on a number you help measure',
-          why: 'If a higher saving comes out, you earn more. You then look less strictly at a number that suits you, even if you don’t notice it yourself. So let the client’s controller do the measuring.',
+          q: 'You get a bonus if your project saves the client more than € 100,000. You calculate the saving and arrive at € 101,000. According to you that is right. What is the best thing to do with that number?',
+          options: ['Have the client’s controller determine the saving himself', 'Send your calculation along, so that the client can look at it', 'Go through the calculation once more, and then send it', 'Round it to € 100,000, and let the bonus go'],
+          answer: 'Have the client’s controller determine the saving himself',
+          why: 'You earn from this number, so you look at it less strictly, even if you don’t notice it yourself. Checking your own sums again does not help against that. Sending them along is decent, but who then checks them? Someone with no interest in the bonus does. Rounding turns a measurement into an invented number.',
         },
         {
           q: 'You want to ask a price that fits what your work brings the client. So you have a value conversation before you name an amount. What do you agree with the client in it?',
@@ -576,10 +576,10 @@ export default {
       title: 'Pricing the risk in a fixed bid',
       pre: [
         {
-          q: 'You often give clients one fixed price. To cover setbacks you add 20% to it on every project. What is the weakness of that?',
-          options: ['It is usually too high for purchasing to accept', 'Clients can see it straight away in the price table', 'It is not allowed in a fixed bid', 'It does not look at the risks of this one project'],
-          answer: 'It does not look at the risks of this one project',
-          why: 'On a job without surprises you ask too much, and the work may go to someone else. On a risky job 20% is too little and you pay the rest yourself. So estimate per project which setbacks may come and what they cost.',
+          q: 'You give clients one fixed price. To cover setbacks you add 20% on every project; on average that is enough. The client sees just the total. What still goes wrong after a while?',
+          options: ['You have money left, as most projects go well', 'You run short, as most projects go badly', 'Clients cross out the 20% when reading the bid', 'You lose the easy jobs and win the risky ones'],
+          answer: 'You lose the easy jobs and win the risky ones',
+          why: 'For an easy job you are too expensive, so it goes to someone else. For a risky job you are in fact cheap, so you get that one, and there 20% is too little. The average then no longer holds. So estimate per project which setbacks may come and what they cost.',
         },
       ],
       parts: [
@@ -2845,11 +2845,11 @@ export default {
           why: 'If you say no and this client stops, you lose more than half your income. You know that too when you have to bring bad news or want to refuse a request. Your advice becomes more careful, while the client wants to buy an honest opinion.',
         },
         {
-          q: 'In false self-employment you are a business owner on paper, but you work as if you were employed. Which way of working makes that risk bigger?',
+          q: 'In false self-employment you are a business owner on paper, but you work as if you were employed. With which assignment is that risk biggest?',
           hint: 'Think of what separates running a business from having a job.',
-          options: ['Working long for one client, led by its manager', 'Working for three clients at once in different sectors', 'Pricing a project at a fixed fee', 'Using your own laptop and your own methods'],
-          answer: 'Working long for one client, led by its manager',
-          why: 'A business owner decides how he works and has more clients. If you spend years at one client doing what the manager says, you really have a job. A fixed price per project and your own equipment point to running a business.',
+          options: ['Two years as part of the team of one client', 'Two years for one client, with a price per result', 'Three clients at once, with fixed days at their offices', 'Half a year for one client, with your own people'],
+          answer: 'Two years as part of the team of one client',
+          why: 'Being part of a team usually means: their schedule, their manager, their way of working. If that lasts long, you really have a job. With a price per result or with your own people you decide how the work is done. The rules keep changing, so check with a tax adviser.',
         },
         {
           q: 'David Maister separates brains work (new) from procedure work (routine). More and more firms offer the same analysis and clients know it well. What usually happens to that work and its price?',

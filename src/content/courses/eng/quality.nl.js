@@ -1465,15 +1465,15 @@ export default {
           why: "In een paar dagen wisselen ploeg, materiaal en temperatuur vanzelf. Zo zie je of de maten dan nog goed blijven. Meet je alles achter elkaar, dan zie je alleen wat de machine op haar best kan. De eerste heet een processtudie, de tweede een machinestudie.",
         },
         {
-          q: "Een machine maakt veel afkeur. Je meet vijftig delen die direct na elkaar zijn gemaakt, zonder iets te wisselen: de spreiding is al te groot. Over een week gemeten is ze ook te groot. Waar zoek je de oorzaak eerst?",
+          q: "Vijftig delen die direct na elkaar van een machine komen, verschillen al te veel van elkaar. Over een hele week gemeten is het verschil ook te groot. Waar zoek je de oorzaak eerst?",
           options: [
             "Bij de machine, of bij hoe het deel vastzit",
-            "Bij het wisselen van ploegen en batches",
-            "Bij de manier waarop je de week hebt gemeten",
-            "Bij de opleiding van de operator",
+            "Bij de ploegen, die de machine anders instellen",
+            "Bij het materiaal, dat per batch wat verschilt",
+            "Bij het gereedschap, dat in een week flink slijt",
           ],
           answer: "Bij de machine, of bij hoe het deel vastzit",
-          why: "In die vijftig delen wisselde er niets: zelfde ploeg, zelfde materiaal. De spreiding zit dus al in de machine of de opspanning. Was alleen de week slecht geweest, dan zocht je bij de wisselingen. Een machinestudie en een processtudie vergelijken wijst zo de plek aan.",
+          why: "In die vijftig delen wisselde er niets: zelfde ploeg, zelfde batch, en het gereedschap sleet nauwelijks. Toch was het verschil al te groot, dus zit het in de machine of de opspanning. Was alleen de week slecht geweest, dan zocht je bij de ploegen, de batches of de slijtage.",
         },
         {
           q: "Een leverancier meet 50 delen die direct na elkaar van een nieuwe pers komen. De Cmk, die zegt hoe ruim de pers zelf binnen de tolerantie past, is 1,9. Dat is goed. Wat laat deze machinestudie nog niet zien?",
@@ -2997,16 +2997,16 @@ export default {
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
-          q: "In een risicoanalyse van een montage krijgt elke fout een detectiescore van 1 tot 10. Een ontbrekende sluitring valt alleen op als een operator hem toevallig ziet; een controle is er niet. Welke score past?",
+          q: "In een risicoanalyse (FMEA) krijgt elke fout een score van 1 tot 10 voor detectie. Een vergeten sluitring wordt nergens gecontroleerd; heel soms ziet een operator het toevallig. Welke score past?",
           options: [
-            "Laag, rond 2: er staat een operator op het station, dus iemand merkt het wel",
-            "Laag, rond 1: een ontbrekende sluitring heeft een klein effect, dus scoort het laag",
-            "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
-            "Gemiddeld, rond 5: soms ziet iemand het wel en soms niet, dus de kans is fifty-fifty",
+            "Rond 2, want de kans dat iemand het ziet is klein",
+            "Rond 1, want een vergeten ring heeft weinig gevolgen",
+            "Rond 8, want de kans dat iemand het ziet is klein",
+            "Rond 5, want soms ziet iemand het en soms niet",
           ],
-          answer: "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
+          answer: "Rond 8, want de kans dat iemand het ziet is klein",
           hint: "Detectie scoort de controles die er nu zijn. Hoe betrouwbaar is een toevallige blik, en welke kant loopt de schaal op?",
-          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de huidige controles. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
+          why: "Bij detectie loopt de schaal andersom dan je denkt: hoe kleiner de kans dat we de fout vinden, hoe hoger het getal. Zo telt een fout die je niet ziet aankomen zwaarder mee in het risico. Hoe erg de gevolgen zijn, hoort bij een andere score: de ernst.",
         },
         {
           q: "In een FMEA, een risicoanalyse, krijgt elke fout een detectiescore van 1 tot 10. Wat betekent een score van 1?",
@@ -3139,16 +3139,16 @@ export default {
       title: "Control plan, meten en PPAP",
       pre: [
         {
-          q: "Een gauge R&R-studie (een test van hoeveel een meetmiddel zelf spreidt) laat zien dat het meetsysteem 45% van de tolerantie gebruikt. Wat betekent dat?",
-          hint: 'Twee metingen van hetzelfde deel zouden gelijk moeten zijn. Waar komt een verschil dan vandaan, en hoe groot is dat hier?',
+          q: "Met een proef bepaal je hoeveel een meetmiddel zelf spreidt (gauge R&R). De uitkomst is 45% van de tolerantie. Een deel meet net binnen de grens. Wat weet je nu over dat deel?",
+          hint: 'Hoe ver kan één meting ernaast zitten, vergeleken met de ruimte die het deel heeft?',
           options: [
-            "Het meetmiddel is prima geschikt voor dit kenmerk",
-            "45% van de gemeten delen wordt afgekeurd",
-            "Bijna de helft van de tolerantie is meetruis",
-            "Het proces is voor 45% capabel volgens de studie",
+            "Het is goed, want de gemeten maat ligt binnen de grens",
+            "Het is goed, zodra een tweede operator het ook goedkeurt",
+            "Het kan in werkelijkheid ook buiten de grens liggen",
+            "Het is fout, want bij 45% moet je strenger keuren",
           ],
-          answer: "Bijna de helft van de tolerantie is meetruis",
-          why: "Meet je hetzelfde deel twee keer, dan kunnen de uitkomsten flink verschillen. Vlak bij een grens weet je dan niet of een deel goed of fout is. Boven de 30% geldt een meetmiddel als niet geschikt. Verbeter dus eerst de meting, en kijk dan pas naar het proces.",
+          answer: "Het kan in werkelijkheid ook buiten de grens liggen",
+          why: "Meet je hetzelfde deel nog eens, dan kan de uitkomst flink anders zijn. Vlak bij een grens weet je dus niet of het goed of fout is. Een tweede operator meet met dezelfde spreiding. Boven de 30% geldt een meetmiddel als niet geschikt. Verbeter dus eerst de meting.",
         },
       ],
       parts: [

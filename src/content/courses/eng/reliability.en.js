@@ -499,15 +499,15 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump fails for the third time this year: €6,000 in costs, 3 hours down, no bottleneck, nobody hurt. The plant investigates the root cause (RCFA) for a safety event, over €10,000, a bottleneck stop over four hours or a repeat failure. What applies?',
+          q: 'A pump fails for the third time this year, with the same damage. Each failure costs € 2,000 and an hour; the line keeps running. The maintenance manager wants another repair. When do you investigate the root cause?',
           options: [
-            'An RCFA is needed: a repeat failure is a trigger in itself',
-            'No RCFA: it costs less than €10,000',
-            'No RCFA: it did not stop a bottleneck for more than four hours',
-            'Wait for a fourth failure: the trigger asks for four in a year',
+            'Now, because the repair clearly does not remove the cause',
+            'Later, when a single failure costs the plant real money',
+            'Later, when the pump brings the whole line to a stop',
+            'Later, when it fails again and chance has been ruled out',
           ],
-          answer: 'An RCFA is needed: a repeat failure is a trigger in itself',
-          why: 'The same failure three times means the repair does not remove the cause. So the fourth is on its way. That is why a repeat failure is on the list by itself: one of the conditions is enough, even if cost and downtime stay below their limits.',
+          answer: 'Now, because the repair clearly does not remove the cause',
+          why: 'Three times the same damage is no longer chance: the fourth is coming too. That is why a repeat failure is on the list of reasons to investigate by itself, next to safety, high cost and long downtime. One of those reasons is enough, even if each failure on its own is small.',
         },
         {
           q: 'PROACT, a method for finding causes, has three kinds of causes. A fitter fits a new seal but does not flush the line, and debris then scores the seal. What kind of cause is the skipped flush?',
@@ -2198,15 +2198,15 @@ export default {
           why: 'If you plan more work beforehand, you see it in this figure at once. Less downtime and lower costs follow only months later. That way you can adjust before it is too late. A figure that runs ahead of the result is called a leading indicator.',
         },
         {
-          q: 'You worked out which failure each maintenance task should prevent. For one check there is none to be found, and it is not compulsory either. What do you do with it?',
+          q: 'Every month a technician opens a gearbox to look inside. It is not compulsory, and you find no failure that he prevents with it. He says: “An extra check does no harm.” What do you do?',
           options: [
-            'Leave it in, because an extra check does no harm',
-            'Delete it, or swap it for a task that prevents something',
-            'Have it done twice as often, to be on the safe side',
-            'Have the operators do it from now on',
+            'Leave the check in, because he knows this machine best',
+            'Drop it, and spend the hours on another failure',
+            'Have it done once a quarter, as a safe middle way',
+            'Give it to the operators, so it costs no technician',
           ],
-          answer: 'Delete it, or swap it for a task that prevents something',
-          why: 'The check costs time on every round and brings nothing. It can even do harm: a cover that is opened often lets dirt in. Those hours are better spent on a failure that does occur.',
+          answer: 'Drop it, and spend the hours on another failure',
+          why: 'It can do harm: each time it is opened, dirt gets into the gearbox. And the hours bring nothing. Once a quarter or by an operator, it is still a task without a purpose. You keep a task if you can say which failure it prevents.',
         },
         {
           q: 'A plant looks for the deeper cause only with a repeat failure, because studying every failure takes too much time. For which pump does it do that?',
@@ -2811,16 +2811,16 @@ export default {
       said: 'What engineers say: “The repair took an hour. The other four were the walk to the store and the search for the key.”',
       recall: [
         {
-          q: 'You want to know what share of the time a machine can really run, counting all the waiting after a failure. That is called operational availability. Which two things do you need for it?',
+          q: 'You want to know what share of the time a machine can really run, counting the waiting after a failure too (operational availability). Which two pieces of data do you need?',
           hint: 'Draw a week as a timeline with blocks of running and blocks of standstill. What changes the look of that line?',
           options: [
-            'The purchase price of the machine and how old it is',
-            'The number of operators of the machine and their shifts',
-            'The interval between inspections and how long each one takes',
-            'The time between failures and how long each stop lasts',
+            'The time between failures, and how long the repair work takes',
+            'The cost per failure, and how often there is a failure',
+            'The running hours per week, and the number of good products',
+            'The time between failures, and how long each stop lasts',
           ],
-          answer: 'The time between failures and how long each stop lasts',
-          why: 'If a machine keeps running for 90 hours and then stands still for 10, it can run 90% of the time. So you improve it in two ways: fewer failures, or shorter stops. The price and the number of operators do not change those hours.',
+          answer: 'The time between failures, and how long each stop lasts',
+          why: 'If a machine keeps running for 90 hours and then stands still for 10, it can run 90% of the time. If you count only the repair work, you forget the waiting for a technician or a part, and it looks better than it is. So you improve it with fewer failures and with shorter stops.',
         },
         {
           q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
@@ -2834,15 +2834,15 @@ export default {
           why: 'The line behind it can make up the lost hour later, so no sales are lost. You do pay extra hours to catch up. With a bottleneck that is different: what you miss there you cannot make up anywhere, and then the full margin counts.',
         },
         {
-          q: 'A machine stood still for 24 hours: 4 hours of repair and 20 hours of waiting. Inherent availability shows what the machine itself can do, operational availability what the plant really notices. What counts in the operational figure but not in the inherent one?',
+          q: 'A machine stood still for 24 hours: 4 hours of repair work, and 20 hours of waiting for a part. The director says: “This design is no good, we will buy another one.” What do you suggest?',
           options: [
-            'The stop that was planned for maintenance beforehand',
-            'The 4 hours that the technician was really working',
-            'The 20 hours of waiting for people and parts',
-            'The hours in which the machine was simply running',
+            'Agree, because a day of standstill comes from the design',
+            'First train the technicians, so that they repair faster',
+            'First put the part in stock, as that saves the most time',
+            'First plan more maintenance, as then the stop does not count',
           ],
-          answer: 'The 20 hours of waiting for people and parts',
-          why: 'Waiting is down to the organisation and not to the machine. So the gap between the two figures shows what you can gain with planning and stock. Here that is 20 of the 24 hours, far more than with faster repairs.',
+          answer: 'First put the part in stock, as that saves the most time',
+          why: '20 of the 24 hours are down to the organisation, not to the machine. Faster repair work can save 4 hours at most. Two figures show this: inherent availability counts only the repair work, operational availability the waiting too. A big gap between them you solve with stock and planning.',
         },
         {
           q: 'Two assets both reach 99% availability over the year. One stopped once for a long time, the other many times for a short time. What is true?',

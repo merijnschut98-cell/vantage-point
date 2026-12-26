@@ -390,15 +390,15 @@ export default {
           "why": "A shift is six or more points in a row on one side of the median. Five falling points are a trend, one striking point is an outlier and a lower average can be noise."
         },
         {
-          "q": "A chart shows downtime per week, with a line at the old middle value. Six or more points in a row on one side suggest a real change. You see five weeks below it, one week exactly on the line and two more below. What do you conclude?",
+          "q": "A chart shows downtime per week, with a line at the old middle value. After your improvement five weeks lie below the line, then one exactly on it, and then two more below. What do you conclude?",
           "options": [
-            "There is nothing to see: the point on the line breaks the run, so you start counting again",
-            "It is too early: you need at least ten points below the line before you can say anything",
-            "There is a downward trend, because the points are low and they stay low as well",
-            "Something has really changed: you skip the point on the line, so it is seven in a row"
+            "Nothing yet, because the run stops after five weeks",
+            "Nothing yet, because you need ten weeks below the line",
+            "A downward trend, because the weeks stay low",
+            "A real change, because there are seven in a row"
           ],
-          "answer": "Something has really changed: you skip the point on the line, so it is seven in a row",
-          "why": "A point exactly on the line picks no side. It does not count and it does not break the run either. Five and two make seven, more than six. Such a run is called a shift. A trend is different: each point is then lower than the one before."
+          "answer": "A real change, because there are seven in a row",
+          "why": "The week on the line picks no side: you skip it, so five and two make seven in a row. From six on, chance is unlikely. Such a run is called a shift. In a trend each point is lower than the one before, and you don’t see that here."
         },
         {
           "q": "Three months after your project you look at weekly downtime in a chart. For the last five weeks each point has been slightly higher than the one before. All points are still below the middle value from before the project (the median). What do you do?",
@@ -759,15 +759,15 @@ export default {
           "why": "The method needs the same course before the project. A different course calls for another line, the same course gives confidence, and a difference in level is no objection."
         },
         {
-          "q": "A maintenance project that also reduces downtime ran on your line at the same time. Downtime fell. What is the fairest thing to do?",
+          "q": "Downtime on a line fell by 20 hours a month. Your project ran there, and at the same time a maintenance project with the same goal. What do you put in your final report?",
           "options": [
-            "Claim the whole effect, because your project reported it first",
-            "Claim nothing, because the effect cannot be separated cleanly",
-            "Claim the effect together, or split it with a justification, such as a measurement per measure",
-            "Give half to the one and half to the other, because that is easy to explain"
+            "“Our project has saved 20 hours of downtime a month.”",
+            "“It is impossible to say what our project saved.”",
+            "“Together with maintenance we saved 20 hours.”",
+            "“Both projects saved 10 hours a month.”"
           ],
-          "answer": "Claim the effect together, or split it with a justification, such as a measurement per measure",
-          "why": "Two measures give one measured result. Claiming together or splitting with a justification can be defended; a split by feeling cannot, and claiming nothing leaves a gain on the table."
+          "answer": "“Together with maintenance we saved 20 hours.”",
+          "why": "This is what you really know: two projects, one result. Half for each sounds fair, but nobody measured those 10 hours. If you want to split it, you need a justification, such as a measurement per measure. Claiming nothing sells your own work short."
         }
       ],
       "situation": {
@@ -1724,16 +1724,16 @@ export default {
           "why": "Template: 14,000 − 8,000 = 6,000. Order screen: 7,000 − 2,000 = 5,000. The rack loses 3,000, so you leave it, whatever is already in it. 8,000 finishes the rack too, 21,000 leaves out the costs and 27,000 adds up every return."
         },
         {
-          "q": "You stop a project in the middle of a changeover of four lines, after the steering group has decided so. Which end state of that changeover is a safe stopping point?",
+          "q": "The steering group stops your project halfway. Two of the four lines already work the new way, and the operators often switch lines. You have two weeks left. How do you best leave the lines behind?",
           "hint": "Picture the first shift after you have gone. What could confuse them in each state?",
           "options": [
-            "Two lines on the new standard and two on the old one, with a plan for later",
-            "The state at the last invoiced milestone, even if the lines differ from one another because of it",
-            "The state in which the budget has run out and the stop decision is official",
-            "A recorded state in which the lines run on one way of working, without the project"
+            "As they are now, with a plan for the other two",
+            "As they are now, with a clear explanation at each line",
+            "Each crew chooses for itself which way it goes on with",
+            "All four on one way, if need be the old one again"
           ],
-          "answer": "A recorded state in which the lines run on one way of working, without the project",
-          "why": "A safe stopping point is a stable, recorded state in which the line can run without you. Two ways of working side by side confuse the line as soon as you are gone."
+          "answer": "All four on one way, if need be the old one again",
+          "why": "Without you the work has to carry on by itself. Someone who switches lines mixes up two ways, even with a good explanation. Going back to the old way feels like a loss, but everybody knows it. And nobody carries out a plan without a project. This is called a safe stopping point."
         },
         {
           "q": "The client wants to finish the half-built cell “because half is already paid for”. The steering group has stopped the project. What do you say?",
@@ -2003,15 +2003,15 @@ export default {
           "why": "A risk lapses when it can no longer happen. The crane has left, so it cannot fail during the lift any more. An application that is in, a contract still running or a healthy year so far leaves the risk possible."
         },
         {
-          "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the client may cut the aftercare budget next year” go?",
+          "q": "You are handing a project over to the client. The controller says: “Management will talk about the aftercare budget next month. It may be scrapped.” On which list do you put that?",
           "options": [
-            "In the issue log, because it is a problem with the budget",
-            "In the risk register, because it may still happen",
-            "In the decision log, because someone decided to set the budget",
-            "In the closing report, because it does not belong on a list"
+            "On the issue log, because people are already talking about it",
+            "On the risk register, because for now the money is still there",
+            "On the decision log, because management will decide on it",
+            "On no list, because your project will be over by then"
           ],
-          "answer": "In the risk register, because it may still happen",
-          "why": "A risk may still happen; an issue is already happening. Cutting the budget is a possibility, so it is a risk, and the list with owner and measure is the register."
+          "answer": "On the risk register, because for now the money is still there",
+          "why": "An issue is a problem that is already there; a risk may still come. Talking about money is not the same as losing it, and nothing has been decided yet. If you leave it out because you are going, nobody watches it any more. Add an owner who keeps an eye on it."
         }
       ],
       "practice": [

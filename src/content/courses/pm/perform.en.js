@@ -792,10 +792,10 @@ export default {
           why: 'Real results are spread out: sometimes well above the limit, sometimes below. If a striking number of people only just make it, they may be moving work to the next week or rounding up. It is not proof, so first look at how the counting is done.',
         },
         {
-          q: 'A team cleverly works around a KPI: the number looks good, but the real work suffers. Which response addresses the cause?',
-          options: ['Warn the team in writing that this will be punished from now on', 'Change the number, and also measure what now gets worse', 'Give a second bonus to those who report the number honestly', 'Stop using this number for now, until the team behaves'],
-          answer: 'Change the number, and also measure what now gets worse',
-          why: 'People do what the number rewards, so the number has to improve. In Hanoi in 1902 you got money per rat tail, and soon rats without tails were running around. Punishment only makes them hide it better, and without a number you know nothing.',
+          q: 'Technicians get a bonus per completed job. The number of jobs is rising, but the difficult jobs are left longer and longer. What addresses the cause?',
+          options: ['Speaking to the technicians about the jobs that are left', 'Letting a difficult job count for more than an easy one', 'Raising the bonus, so that more jobs get done', 'Having the planner put the difficult jobs first'],
+          answer: 'Letting a difficult job count for more than an easy one',
+          why: 'The technicians do just what the bonus rewards. Speaking to them or a list helps for a while, but an easy job still brings in more. In Hanoi in 1902 you got money per rat tail, and soon rats without tails were running around. So change what you count, and track what is left behind.',
         },
         {
           q: 'Before a bonus was linked to restoration time, 6 of every 100 restored outages came back at the same address within 30 days. After the bonus, 14 of every 100 did. By how many percentage points did this repeat rate rise?',
@@ -1127,10 +1127,10 @@ export default {
           why: 'One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it.',
         },
         {
-          q: 'In a weekly meeting about the numbers, the team keeps agreeing on new actions, but hardly anyone carries them out. What do you start the next meeting with?',
-          options: ['The actions agreed last time', 'The new numbers of this week', 'The news from management', 'A round on how the team is'],
-          answer: 'The actions agreed last time',
-          why: 'If people know you ask about them first, they do them more often. And you hear whether an action helped before you look at the new numbers. If you start with those numbers, time often runs out and you agree on new actions again.',
+          q: 'A team discusses the numbers each week and comes up with new actions. After two months there are thirty actions on the list, and the numbers are still the same. What do you start the next meeting with?',
+          options: ['With the actions from last time: have they been done?', 'With the new numbers: are they better than last week?', 'With the worst number: what causes it?', 'With a round: who has an idea for a new action?'],
+          answer: 'With the actions from last time: have they been done?',
+          why: 'Thirty actions and no change: probably they are not being carried out. If people know you ask about them first, they do them more often. If you start with the numbers, the team adds a few more actions and time runs out.',
         },
         {
           q: 'A team holds a 15-minute review every working day, 5 days a week. All 8 team members attend every meeting. How many person-hours per week does the review take?',

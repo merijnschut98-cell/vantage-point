@@ -402,11 +402,11 @@ export default {
       said: 'What you hear: “We have to bring everything back home, then this will not happen to us again.”',
       recall: [
         {
-          q: 'Your client holds one day of stock of a seal that comes from Asia by sea. The route is now blocked. What happens first?',
+          q: 'A factory has one more day of seals, parts of a few euros. The next load was due tomorrow, but the ship from Asia is stuck before a blocked canal. What happens first?',
           hint: 'Compare the stock with how much longer the part is on its way.',
-          options: ['The supplier in Asia raises its price at once', 'The line stops as soon as the day of stock is gone', 'The client sources the part nearby the same day', 'The other parts start arriving faster on their own'],
-          answer: 'The line stops as soon as the day of stock is gone',
-          why: 'Without a buffer and a second address the whole line waits for the smallest part. Approving a new supplier takes time.',
+          options: ['The factory pays more, because seals get more expensive everywhere', 'The line stops, because without a seal nothing can be finished', 'The line keeps running, because the seal can go in later', 'The line keeps running, because another supplier soon steps in'],
+          answer: 'The line stops, because without a seal nothing can be finished',
+          why: 'Without stock the whole line waits for the smallest part. Another supplier sounds logical, but you have to find and approve one first, and that takes weeks. Higher prices often come too, but later. A few euros of extra stock would have made a big difference here.',
         },
         {
           q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop one day. It looks at three measures. Match each measure to what it brings.',

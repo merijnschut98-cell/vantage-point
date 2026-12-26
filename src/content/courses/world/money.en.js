@@ -243,11 +243,11 @@ export default {
       said: 'What you hear: “Inflation is only 3 percent? It feels like a lot more to me.”',
       recall: [
         {
-          q: 'Petrol goes up 10 percent this year and so does a haircut. Households spend far more on petrol than on haircuts. What does that do to the CPI, the figure for inflation?',
+          q: 'Petrol gets 10 percent more expensive this year, and so does a haircut. What does that do to the CPI, the figure for inflation?',
           hint: 'Look at what you need besides the price rise to work out the average.',
-          options: ['Petrol and haircuts count equally, as the rise is equal', 'The hairdresser weighs more, because it is labour', 'Petrol pushes the average up harder than haircuts do', 'Neither counts, because single prices carry no weight'],
-          answer: 'Petrol pushes the average up harder than haircuts do',
-          why: 'The CPI is an average in which an item weighs more if households spend more money on it. So at the same rise, petrol pulls the figure up harder than haircuts do.',
+          options: ['They push the CPI up equally, because 10 percent is 10 percent', 'The haircut pushes harder, because wages weigh more than goods', 'Petrol pushes harder, because households spend more money on it', 'The CPI does not change, because it does not follow single prices'],
+          answer: 'Petrol pushes harder, because households spend more money on it',
+          why: 'The CPI is an average in which an item weighs more if households spend more money on it. Most of them spend far more a year at the pump than at the hairdresser. So with petrol the same rise pulls the figure up harder.',
         },
         {
           q: 'Mortgage rates rise sharply, but rents and house prices stay the same. The CPI measures inflation. For an owned home it counts an amount of rent, the imputed rent. What does the higher rate do to the CPI directly?',
@@ -2356,11 +2356,11 @@ export default {
       said: 'What you hear: “We have to bring everything back home, then this will not happen to us again.”',
       recall: [
         {
-          q: 'Your client holds one day of stock of a seal that comes from Asia by sea. The route is now blocked. What happens first?',
+          q: 'A factory has one more day of seals, parts of a few euros. The next load was due tomorrow, but the ship from Asia is stuck before a blocked canal. What happens first?',
           hint: 'Compare the stock with how much longer the part is on its way.',
-          options: ['The supplier in Asia raises its price at once', 'The line stops as soon as the day of stock is gone', 'The client sources the part nearby the same day', 'The other parts start arriving faster on their own'],
-          answer: 'The line stops as soon as the day of stock is gone',
-          why: 'Without a buffer and a second address the whole line waits for the smallest part. Approving a new supplier takes time.',
+          options: ['The factory pays more, because seals get more expensive everywhere', 'The line stops, because without a seal nothing can be finished', 'The line keeps running, because the seal can go in later', 'The line keeps running, because another supplier soon steps in'],
+          answer: 'The line stops, because without a seal nothing can be finished',
+          why: 'Without stock the whole line waits for the smallest part. Another supplier sounds logical, but you have to find and approve one first, and that takes weeks. Higher prices often come too, but later. A few euros of extra stock would have made a big difference here.',
         },
         {
           q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop. It looks at three measures. Which danger remains with each measure?',

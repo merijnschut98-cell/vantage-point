@@ -2158,15 +2158,15 @@ export default {
           "why": "Medical devices, machinery and electrical equipment are listed. A painting company and an architecture company make none of those products, although they may supply a customer that is covered."
         },
         {
-          "q": "The Cybersecurity Act has two lists of sectors. A large company on the first list, such as energy or drinking water, is as a rule ‘essential’; one on the second list ‘important’. Food is on the second. What is a food plant with 500 employees as a rule?",
+          "q": "The Cybersecurity Act has two lists of sectors. Energy is on the first, food on the second. A food plant with 500 employees asks: “Will the supervisor come and check us without a reason?” What do you answer?",
           "options": [
-            "An essential entity, because with 500 employees it is large",
-            "Neither, because a plant does not provide a service to citizens",
-            "An essential entity, because food is vital to everyone",
-            "An important entity, because the second list outweighs its size"
+            "“Yes, because with 500 employees you are a large company.”",
+            "“No, because a food plant does not fall under this act.”",
+            "“Yes, because food is of vital importance to everyone.”",
+            "“Usually not, that happens mainly after an incident.”"
           ],
-          "answer": "An important entity, because the second list outweighs its size",
-          "why": "Being large does not as a rule make a company on the second list (Annex II) essential. The duties are largely the same, but the supervision differs: an important entity is mainly checked after an incident or a signal, an essential one also without a reason."
+          "answer": "“Usually not, that happens mainly after an incident.”",
+          "why": "Large companies on the first list are as a rule essential: those are also checked without a reason. On the second list you are important, even if you are large. Then the supervisor usually comes after an incident or a signal. The duties are largely the same, though."
         },
         {
           "q": "The finance director says: “Our Dutch subsidiary has 48 employees, so the Cybersecurity Act does not cover us.” It belongs to a German group with 600 employees. What do you say?",
@@ -2379,16 +2379,16 @@ export default {
           "why": "Proportionality is in the law: a mid-sized plant does not have to do what a bank does, but must manage its own risks."
         },
         {
-          "q": "For your kind of company the cyber act names two limits for the highest fine for poor security: €7 million, and 1.4% of worldwide annual turnover. A director says: “Our turnover is modest, so our maximum is low.” Is that right?",
+          "q": "For poor security the cyber act names two amounts as the highest fine for your kind of company: € 7 million, or 1.4% of annual turnover. Your turnover is € 100 million. A director says: “So € 1.4 million.” Right?",
           "options": [
-            "Yes: the percentage counts, and 1.4% of a modest turnover is not much",
-            "Yes: the €7 million is meant for large companies, not for yours",
-            "No: the higher of the two counts, so for you that is €7 million",
-            "No: the two are added, so it is €7 million plus the percentage"
+            "Yes, because a percentage fits the size of a company",
+            "Yes, because the € 7 million is for much larger companies",
+            "No, because the higher of the two applies, so € 7 million",
+            "No, because together it is € 8.4 million for you"
           ],
-          "answer": "No: the higher of the two counts, so for you that is €7 million",
+          "answer": "No, because the higher of the two applies, so € 7 million",
           "hint": "Think about why a fixed figure stands next to the percentage.",
-          "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a very large turnover does 1.4% rise above €7 million. It remains a maximum: how high a fine really is depends on what was wrong."
+          "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a turnover above € 500 million does 1.4% rise above € 7 million. It remains a maximum: how high a fine really is depends on what was wrong."
         },
         {
           "q": "A board member asks what the Cybersecurity Act demands of the board itself, besides the work of the IT department. What do you say?",

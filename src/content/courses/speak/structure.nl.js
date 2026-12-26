@@ -1169,16 +1169,16 @@ export default {
      "why": "Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven."
     },
     {
-     "q": "De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Hij heeft al gehoord dat er iets verandert, en vraagt wat hij moet doen. Wat zeg je tegen hem?",
+     "q": "Vanaf maandag krijgt de planner de orders een dag eerder. Aan de lijn blijft het werk hetzelfde. Wouter, die daar werkt, heeft iets gehoord en vraagt: “Moet ik straks iets anders doen?” Wat zeg je?",
      "hint": "Wat wil hij na jouw zin weten: moet ik iets doen?",
      "options": [
-      "“Dit raakt straks de hele keten, dus houd de planning een beetje in de gaten.”",
-      "“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”",
-      "“Vanaf maandag komen de orders een dag eerder binnen. Dan weet je dat alvast.”",
-      "“Voor jou verandert er voorlopig weinig. Je hoort het als dat anders wordt.”"
+      "“Nee, maar houd de orders de komende weken wel een beetje in de gaten.”",
+      "“Nee, voor jou blijft alles gelijk. De planner krijgt de orders eerder.”",
+      "“Vanaf maandag komen de orders een dag eerder binnen, dan weet je dat.”",
+      "“Nee, voorlopig niet. Je hoort het van mij als dat straks verandert.”"
      ],
-     "answer": "“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”",
-     "why": "Nu weet hij dat hij gewoon kan doorwerken. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig weinig” wacht hij op iets wat niet komt."
+     "answer": "“Nee, voor jou blijft alles gelijk. De planner krijgt de orders eerder.”",
+     "why": "Nu weet hij dat hij gewoon kan doorwerken, en wat er dan wel verandert. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig niet” wacht hij op iets wat niet komt."
     },
     {
      "q": "Je wilt een operator filmen terwijl hij zijn machine ombouwt voor een ander product. In een minuut leg je uit wat omstellen is en wat er gaat gebeuren. Welke zinnen houd je? Kies alle juiste antwoorden.",
@@ -2039,18 +2039,18 @@ export default {
      "why": "Dit is wat van jou werd gevraagd. Dat het archief leeg moest, is de situatie: dat gold voor het hele bedrijf. Dat niemand zonder dossiers zat, lijkt er sterk op, maar dan ben je al bij het resultaat."
     },
     {
-     "q": "In een beoordelingsgesprek vertel je over een nieuw schoonmaakschema. Jij schreef de eerste versie, de ploeg heeft hem verbeterd. Je wilt laten zien wat jij kunt, en het moet kloppen. Wat zeg je het beste?",
+     "q": "In je beoordelingsgesprek komt een nieuw schoonmaakschema ter sprake. Jij schreef de eerste versie, de ploeg schrapte er vier regels uit. Je leidinggevende vraagt hoe het tot stand kwam. Wat zeg je het beste?",
      "kind": "best",
      "hint": "In welke zin kan ze jouw werk en dat van de ploeg uit elkaar houden?",
      "options": [
-      "“We hebben met z’n allen een nieuw schema gemaakt en dat verbeterd.”",
-      "“Ik heb een nieuw schema gemaakt, dat nu aan de lijn gebruikt wordt.”",
-      "“Ik heb de eerste versie geschreven; de ploeg haalde er vier regels uit.”",
-      "“De ploeg heeft het schema goed gemaakt; ik heb daar wat bij geholpen.”"
+      "“We hebben met z’n allen een schema gemaakt dat nu goed werkt.”",
+      "“Ik heb een nieuw schema gemaakt, en dat hangt nu aan de lijn.”",
+      "“Ik schreef de eerste versie; de ploeg haalde er vier regels uit.”",
+      "“De ploeg heeft het goed gemaakt; ik heb daar wat bij geholpen.”"
      ],
-     "answer": "“Ik heb de eerste versie geschreven; de ploeg haalde er vier regels uit.”",
-     "close": "“We hebben met z’n allen een nieuw schema gemaakt en dat verbeterd.”",
-     "why": "Ze weet nu wat jij deed en wat de ploeg deed. “We” is een goed antwoord als iemand naar het project vraagt, maar hier gaat het gesprek over jou. “Wat bij geholpen” klinkt aardig, maar dan is jouw eerste versie verdwenen."
+     "answer": "“Ik schreef de eerste versie; de ploeg haalde er vier regels uit.”",
+     "close": "“We hebben met z’n allen een schema gemaakt dat nu goed werkt.”",
+     "why": "Ze weet nu wat jij deed en wat de ploeg deed. “We” is een goed antwoord als iemand naar het project vraagt, maar hier gaat het gesprek over jou. Zeg je alleen “ik”, dan verzwijg je de ploeg, en dat komt een keer uit."
     },
     {
      "q": "Je hielp een team met het magazijn voor reserveonderdelen. Welke zinnen zijn een resultaat? Kies alle juiste antwoorden.",
@@ -2309,16 +2309,16 @@ export default {
      "why": "Het briefje en de plek van de handleiding dragen het punt. Dat hij in mei is vernieuwd, gaat ook over de handleiding, maar niet over waar hij ligt. Haal je dat weg, samen met de lunch en de vervoerder, dan valt er niets om. Die lunch was vast goed, alleen doet hij niets voor je punt."
     },
     {
-     "q": "Je vertelde de plantmanager over een nacht waarin een machine vier uur stilstond. Hij vraagt: “Is dat nou een keer of gebeurt dat vaker?” Je hebt vier meldingen sinds september geteld. Wat zeg je?",
+     "q": "Je vertelt de plantmanager over een nacht waarin een machine vier uur stilstond. Hij vraagt: “Gebeurt dat vaker?” In het logboek vond je sinds september vier zulke storingen, waarvan drie in de nacht. Wat zeg je?",
      "hint": "Wat moet hij kunnen vergelijken met zijn andere problemen?",
      "options": [
-      "“Vaker, en deze keer duurde het zelfs vier uur.”",
-      "“In november ook een keer. Toen ging het zo.”",
-      "“Vier keer sinds september. Drie daarvan in de nacht.”",
-      "“Vaak genoeg om er nu echt iets aan te gaan doen.”"
+      "“Ja. In november stond hij ook al zo lang stil, en toen…”",
+      "“Ja, best vaak. En het gebeurt vooral als het rustig is.”",
+      "“Vier keer sinds september, waarvan drie keer in de nacht.”",
+      "“Vaak genoeg om er iets aan te doen, als je het mij vraagt.”"
      ],
-     "answer": "“Vier keer sinds september. Drie daarvan in de nacht.”",
-     "why": "Hij vraagt hoe vaak, dus daar hoort een telling. “Vaker” is een antwoord, maar je weet meer dan dat. Met het verhaal van november erbij heeft hij twee verhalen en kan hij het nog steeds niet vergelijken."
+     "answer": "“Vier keer sinds september, waarvan drie keer in de nacht.”",
+     "why": "Hij vraagt hoe vaak, en met een telling kan hij dit naast zijn andere problemen leggen. Een tweede verhaal is boeiend, maar daarmee weet hij nog steeds niet of het er twee zijn of twintig. “Best vaak” en “vaak genoeg” zijn jouw oordeel, en hij wil het zijne vormen."
     },
     {
      "q": "Je wilt dat er een bord bij de ingang komt. Daarom vertel je over een bezoeker die in de regen liep te zoeken. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?",
@@ -2742,16 +2742,16 @@ export default {
      "why": "Eerst wat ze krijgen, dan het punt, dan ruimte voor vragen en als laatste je vraag. Zo is de zin die blijft hangen de jouwe."
     },
     {
-     "q": "Je oefent een praatje voor monteurs. Je wilt dat ze vanaf maandag iets anders doen. In je opname hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Hoe eindig je de tweede keer?",
+     "q": "Je oefent een praatje voor monteurs over een nieuwe checklist. In je opname hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Hoe eindig je de tweede keer het best?",
      "hint": "Waar gaan de monteurs straks mee naar buiten?",
      "options": [
-      "Met je verzoek: wie doet wat, en vanaf wanneer",
-      "Met je drie punten, samengevat in één korte zin",
-      "Met hun vragen, want dan is het besproken",
-      "Met een bedankje, want na drie punten willen ze weg"
+      "Met je verzoek: gebruik de lijst vanaf maandag",
+      "Met je drie punten, kort samengevat in één zin",
+      "Met hun vragen, want dan is het goed besproken",
+      "Met een bedankje aan de monteurs, voor hun aandacht"
      ],
-     "answer": "Met je verzoek: wie doet wat, en vanaf wanneer",
-     "why": "Wat ze het laatst horen, nemen ze mee. Dat moet dus je verzoek zijn. Een samenvatting helpt onthouden, maar zegt niet wat ze maandag doen. Vragen beantwoord je vlak vóór je slot, anders onthouden ze die vragen en niet je verzoek."
+     "answer": "Met je verzoek: gebruik de lijst vanaf maandag",
+     "why": "Wat ze het laatst horen, nemen ze mee. Een samenvatting helpt onthouden, maar zegt niet wat ze maandag moeten doen. Vragen beantwoord je vlak vóór je slot, anders onthouden ze die laatste vraag en niet je verzoek."
     }
    ],
    "practice": [
@@ -3127,18 +3127,18 @@ export default {
    "said": "Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”",
    "recall": [
     {
-     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Je praat met het hoofd administratie, die elke maand te laat de uren binnen heeft. Wat is de beste eerste zin?",
+     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit. Wat is de beste eerste zin?",
      "kind": "best",
      "hint": "Wie staat er tegenover je, en waar heeft zij last van?",
      "options": [
-      "“Jij wacht elke maand op de uren van de monteurs.”",
+      "“Jij zit elke maand op de laatste uren te wachten.”",
       "“De monteurs vinden die papieren bon erg onhandig.”",
       "“Ik wil graag een proef doen met een digitale bon.”",
-      "“De planning hoort nu pas laat welke klus klaar is.”"
+      "“Een digitale bon scheelt het hele bedrijf veel papier.”"
      ],
-     "answer": "“Jij wacht elke maand op de uren van de monteurs.”",
+     "answer": "“Jij zit elke maand op de laatste uren te wachten.”",
      "close": "“De monteurs vinden die papieren bon erg onhandig.”",
-     "why": "Zij zit met de late uren, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider, en de late klussen tegen de planner. De proef vraag je als ze haar probleem heeft herkend."
+     "why": "Zij zit met die afsluiting, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider. Minder papier klinkt mooi, maar daar ligt zij niet wakker van. De proef vraag je als ze haar probleem heeft herkend."
     },
     {
      "q": "Tom leidt de inpakafdeling. Je stelt hem voor om de dozen in het rek op maat te zetten. Welke zin noemt een voordeel voor hem?",

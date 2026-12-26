@@ -333,18 +333,18 @@ export default {
           why: 'Hij was er vroeg bij, dus dat mag je zeggen. “Ik had het heel graag gedaan” klinkt warm, maar het is niet waar, en dan vraagt hij het je weer. Dat rondleidingen niets voor je zijn is eerlijk, maar het is een tweede reden en er zit niets vriendelijks bij.',
         },
         {
-          q: 'Jij maakt als captain de opstelling. Een speler wil een maand niet trainen, maar wel elke wedstrijd spelen. Dat sta je niet toe, maar je wilt hem wel bij het team houden. Wat is het beste antwoord in één zin?',
+          q: 'Jij maakt als captain de opstelling. Een speler wil een maand niet trainen, maar wel elke wedstrijd spelen. Dat kan bij jullie niet. Wat is het beste antwoord in één zin?',
           kind: 'best',
           hint: 'Stel dat hij jouw zin vanavond aan een teamgenoot navertelt. Wat zegt hij dan?',
           options: [
-            '“Lastig, kun je anders om de week komen, dan kijken we het even aan?”',
-            '“Ik snap het wel, maar de anderen zullen het niet eerlijk vinden, denk ik.”',
-            '“Ik wil je er graag bij hebben, maar wie een maand niet traint, stel ik niet op.”',
+            '“Lastig, kom je anders om de week, dan kijken we het even aan?”',
+            '“Ik snap het wel, maar de anderen vinden dat niet eerlijk, denk ik.”',
+            '“Ik heb je er graag bij, maar wie een maand niet traint, stel ik niet op.”',
             '“Nee, dat gaat niet, want wie niet meetraint, speelt bij ons ook niet mee.”',
           ],
-          answer: '“Ik wil je er graag bij hebben, maar wie een maand niet traint, stel ik niet op.”',
+          answer: '“Ik heb je er graag bij, maar wie een maand niet traint, stel ik niet op.”',
           close: '“Nee, dat gaat niet, want wie niet meetraint, speelt bij ons ook niet mee.”',
-          why: 'Twee antwoorden zijn een duidelijk nee. In het beste hoort hij ook dat je hem erbij wilt hebben, en dat was je doel. Het korte nee past als hij blijft aandringen. Met “de anderen vinden” schuif je jouw besluit af op het team.',
+          why: 'Twee antwoorden zijn een duidelijk nee. In het beste hoort hij ook dat je hem erbij wilt hebben, dus de kans is groter dat hij blijft. Het korte nee past als hij blijft aandringen. Met “de anderen vinden” schuif je jouw besluit af op het team.',
         },
       ],
       practice: [
@@ -723,16 +723,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je snauwde tegen een teamgenoot die de shirts was vergeten te wassen. Je wilt dat goedmaken, maar de shirts moeten zondag wel schoon zijn en dat blijft zijn taak. Wat zeg je?',
+          q: 'Je snauwde tegen een teamgenoot, omdat hij de shirts was vergeten te wassen. Ze zijn zondag wel nodig, en wassen is zijn taak. Je spreekt hem erover aan. Wat zeg je?',
           hint: 'Je hebt twee dingen te regelen: hoe je deed en wat er zondag nodig is. Kijk of ze allebei heel blijven.',
           options: [
-            '“Sorry dat ik zo deed, maar je was ze wel vergeten. Zondag moeten ze schoon zijn.”',
-            '“Sorry, laat die shirts maar zitten. Ik was ze zondagochtend zelf wel even snel.”',
-            '“Vervelend als je dat zo hebt ervaren. Ik reken erop dat ze zondag schoon zijn.”',
-            '“Sorry, ik snauwde tegen je, en dat was niet oké. Zorg jij dat ze zondag schoon zijn?”',
+            '“Sorry dat ik snauwde, maar je was ze wel vergeten. Was je ze voor zondag?”',
+            '“Sorry dat ik snauwde. Laat die shirts maar, ik was ze zondag zelf wel.”',
+            '“Sorry als het hard overkwam. Zorg je dat de shirts zondag schoon zijn?”',
+            '“Sorry, ik snauwde, en dat was niet oké. Was je de shirts voor zondag?”',
           ],
-          answer: '“Sorry, ik snauwde tegen je, en dat was niet oké. Zorg jij dat ze zondag schoon zijn?”',
-          why: 'Je zegt sorry voor wat je deed, zonder ‘maar’, en je vraag blijft overeind. Met “maar je was ze vergeten” hoort hij je sorry niet meer. “Als je dat zo hebt ervaren” maakt het zijn probleem.',
+          answer: '“Sorry, ik snauwde, en dat was niet oké. Was je de shirts voor zondag?”',
+          why: 'Je zegt sorry voor wat je deed, en je vraag blijft overeind. Met “maar je was ze vergeten” hoort hij je sorry niet meer. “Als het hard overkwam” legt het bij hem neer. En neem je de was over uit spijt, dan geef je ook je vraag weg.',
         },
       ],
       situation: {

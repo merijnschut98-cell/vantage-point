@@ -2102,13 +2102,13 @@ export default {
         {
           "q": "De regelkaart van een maat geeft meerdere signalen: er verandert steeds iets in het proces. De klant vraagt om een Cpk, een cijfer voor hoe goed het proces binnen de eisen past. Wat doe je eerst?",
           "options": [
-            "Nu de Cpk geven, want daar vraagt de klant om",
-            "De oorzaken van de signalen zoeken en wegnemen",
-            "De signaalpunten weglaten en dan de Cpk berekenen",
-            "Een cijfer over de hele maand geven, want dat telt meer data"
+            "De Cpk geven, en erbij schrijven dat de kaart signalen gaf",
+            "Uitzoeken wat er steeds verandert, en dat wegnemen",
+            "De signalen uit de kaart halen, en dan de Cpk uitrekenen",
+            "Een maand langer meten, zodat de signalen uitmiddelen"
           ],
-          "answer": "De oorzaken van de signalen zoeken en wegnemen",
-          "why": "Een Cpk voorspelt alleen iets als het proces morgen hetzelfde doet als vandaag. Dat is hier niet zo. Signaalpunten weglaten maakt het cijfer mooier, maar de oorzaak komt terug. Vertel de klant dat je eerst stabiliseert."
+          "answer": "Uitzoeken wat er steeds verandert, en dat wegnemen",
+          "why": "Een Cpk voorspelt pas iets als het proces morgen hetzelfde doet als vandaag. Een opmerking erbij is eerlijk, maar het cijfer blijft waardeloos. Zonder de signaalpunten lijkt het mooier, terwijl de oorzaak terugkomt. Langer meten geeft meer wisselingen. Vertel de klant dat je het proces eerst rustig maakt."
         },
         {
           "q": "Cpk zegt hoe ruim een proces binnen de eisen past. Bij Cpk 1 vallen zo’n 2.700 stuks per miljoen erbuiten. Met Cpk 1,33 krijgt elke kant één standaardafwijking extra ruimte. Wat doet dat met het aantal foute stuks?",
@@ -2580,15 +2580,15 @@ export default {
           "why": "“Five sigma” klinkt ruim, maar geldt voor de korte termijn. Na de verschuiving blijft er 3,5σ over, en dat is te weinig. In een Ppk uitgedrukt: zo’n 1,2 waar 1,33 nodig is. Vraag dus of een slogan voor de korte of de lange termijn geldt."
         },
         {
-          "q": "Een gereedschap maakt gaten en slijt volgens plan. De maat verloopt daardoor langzaam, tot het na 500 stuks wordt gewisseld. Iemand meet 30 stuks achter elkaar en berekent daaruit hoe goed het proces binnen de eisen past. Waarom misleidt dat?",
+          "q": "Een gereedschap maakt gaten en slijt volgens plan; na 500 stuks wordt het gewisseld. Een leverancier meet 30 stuks achter elkaar, en ze passen ruim binnen de eisen. Wat is het grootste bezwaar tegen dat resultaat?",
           "options": [
-            "Dertig stuks achter elkaar overdrijven de spreiding",
-            "Door de slijtage gaat het meetmiddel te hoog lezen",
-            "Zo’n berekening kun je voor gaten niet gebruiken",
-            "Je ziet maar een klein stukje van het verloop"
+            "Dertig is te weinig; vijftig stuks op een rij was genoeg",
+            "Bij een slijtend gereedschap zegt meten van de maat niets",
+            "Stuks die achter elkaar komen, verschillen juist extra veel",
+            "Vlak voor de wissel kan de maat al veel anders zijn"
           ],
-          "answer": "Je ziet maar een klein stukje van het verloop",
-          "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze sterk op elkaar en komt er een mooi cijfer uit. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
+          "answer": "Vlak voor de wissel kan de maat al veel anders zijn",
+          "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze op elkaar en is het resultaat mooi. Met vijftig op een rij is dat nog zo. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
         },
         {
           "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim het proces binnen de eisen past. De leverancier mag het zelf aantonen. Wat moet er zeker nog bij staan?",
@@ -3119,15 +3119,15 @@ export default {
       "title": "Patronen lezen en de oorzaak vinden",
       "pre": [
         {
-          "q": "Op een regelkaart van gemiddelden ligt wekenlang bijna elk punt vlak bij de middellijn. De grenzen zijn berekend uit de verschillen binnen elk groepje stuks. Wat is de meest waarschijnlijke verklaring?",
+          "q": "Op een regelkaart van gemiddelden ligt wekenlang bijna elk punt vlak bij het midden. De grenzen zijn net opnieuw berekend uit de verschillen binnen elk groepje gemeten stuks. Wat is de meest waarschijnlijke verklaring?",
           "options": [
-            "Het proces is veel beter geworden, dus de punten liggen dichter bijeen",
-            "De operators stellen de machine na elk groepje heel handig bij",
-            "Elk groepje mengt stuks van twee machines, dus de grenzen zijn te ruim",
-            "Het meetmiddel is veel preciezer dan nodig"
+            "Het proces is rustiger dan toen de grenzen werden bepaald",
+            "De operators stellen de machine na elk groepje een beetje bij",
+            "Elk groepje bestaat uit stuks van twee verschillende machines",
+            "Elk groepje bestaat uit stuks die vlak na elkaar zijn gemaakt"
           ],
-          "answer": "Elk groepje mengt stuks van twee machines, dus de grenzen zijn te ruim",
-          "why": "Gewone punten vullen de ruimte tussen de grenzen. Doen ze dat niet, dan liggen de grenzen te ver weg. Dat komt doordat elk groepje het vaste verschil tussen de machines bevat. Zo’n kaart ziet er mooi uit, maar mist een echte verschuiving."
+          "answer": "Elk groepje bestaat uit stuks van twee verschillende machines",
+          "why": "Maken twee machines net een andere maat, dan zit dat vaste verschil in elk groepje. Daardoor komen de grenzen te ver weg te liggen, en lijken alle punten rustig. Is het proces zelf rustiger, dan zijn nieuwe grenzen ook smaller. Zo’n kaart ziet er mooi uit, maar mist een echte verschuiving."
         }
       ],
       "parts": [

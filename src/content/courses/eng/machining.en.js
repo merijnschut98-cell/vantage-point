@@ -479,10 +479,10 @@ export default {
       title: 'Turn-mill centres: everything in one setup',
       pre: [
         {
-          q: 'A flange is turned on a lathe today, and then gets its bolt holes on a milling machine. What is the biggest gain if one machine does both?',
-          options: ['A lower hour rate, because one simpler machine does both jobs', 'One setup: less waiting, and the holes sit true to the part', 'No CNC program is needed for the second operation', 'The tools last longer when they stay in one machine'],
-          answer: 'One setup: less waiting, and the holes sit true to the part',
-          why: 'Every time a part is clamped again it costs time and shifts a little. In one setup everything stays on the same reference.',
+          q: 'A flange is turned on a lathe and then gets its bolt holes on a milling machine. There is a machine that can do both, but it costs more per hour. Why can it still pay off?',
+          options: ['Drilling the holes goes much faster on such a machine', 'The flange is clamped once and does not have to wait', 'You no longer have to program the place of the holes', 'The tools wear less, because they stay in one machine'],
+          answer: 'The flange is clamped once and does not have to wait',
+          why: 'Every time a part is clamped again it costs time and shifts a little. It also often sits waiting for the next machine. Clamped once, the holes sit true to the turned faces. The drilling itself takes just as long, and programming is still needed.',
         },
       ],
       parts: [
@@ -636,11 +636,11 @@ export default {
       title: 'Milling: the machining centre',
       pre: [
         {
-          q: 'A block of steel has to be milled, drilled and tapped. On the plain milling machine the operator changes the tool every time. A machining centre does it all in one go. How is that possible?',
-          hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
-          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and changes its own tools', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
-          answer: 'It is CNC-controlled and changes its own tools',
-          why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
+          q: 'A block of steel has to be milled, drilled and tapped. A machining centre does that in one go, while the operator does something else. How is that possible?',
+          hint: 'Milling, drilling and tapping each need something else. Who takes care of that when the operator is away?',
+          options: ['One tool can do the milling, drilling and tapping', 'The machine keeps picking up another tool by itself', 'The block moves on to a next machine by itself', 'The table cuts the block, so no tool is needed'],
+          answer: 'The machine keeps picking up another tool by itself',
+          why: 'Milling, drilling and tapping need different tools. On a plain milling machine the operator changes them. A machining centre has a magazine full of tools and changes them in a few seconds, following the program. The block stays clamped all that time.',
         },
       ],
       parts: [
@@ -2433,10 +2433,10 @@ export default {
           why: 'The file in CAM is the original, and the mistake is still in there. For a new order the company makes code from it again. So always pass a fix at the machine on to the programmer.',
         },
         {
-          q: 'Each new program first runs slowly on the machine as a trial. A company sees that this takes hours for most programs. What does that point to most?',
-          options: ['That mistakes in the programs are found too late', 'That the machine cannot run fast enough after programming', 'That a faster operator is needed for the trial run', 'That the tools in the machine do not last long enough'],
-          answer: 'That mistakes in the programs are found too late',
-          why: 'If you trust a program, you let it run smoothly. Hours of step by step mean that mistakes are only found at the expensive machine. Better simulation and fixed templates move that work to the computer.',
+          q: 'Each new program first runs step by step on the milling machine as a trial. That takes hours, while the machine makes nothing. The operators are experienced, but keep finding mistakes in it. Where is the most time to be won?',
+          options: ['On the computer: simulate the program and the whole machine', 'At the machine: teach the operators to fix mistakes faster', 'In the trial run: go straight to full speed the first time', 'In the planning: do the trial runs of new programs at night'],
+          answer: 'On the computer: simulate the program and the whole machine',
+          why: 'The mistakes are already in the program, but only show at the expensive machine. A simulation finds them earlier, while the machine keeps working. Fixing faster shortens the search, but the mistakes keep coming. Trial runs at night just move the hours. Going straight to full speed is dangerous: a mistake then becomes a crash.',
         },
         {
           q: 'A workshop mostly makes small batches, with new parts all the time. For each one somebody has to make a program and carefully try it out. What makes that cheapest per program?',

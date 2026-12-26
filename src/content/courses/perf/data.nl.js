@@ -1338,15 +1338,15 @@ export default {
      "why": "De telefoonlijst ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was."
     },
     {
-     "q": "Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?",
+     "q": "Je vergelijkt een ochtend lang wat je ziet met het bord. Vier korte stops staan er niet op, en één stop staat er dubbel op. Wat meld je het beste aan de teamleider?",
      "options": [
-      "De stilstand op het bord is vooral te laag, door gemiste korte stops",
-      "Het cijfer op het bord klopt niet, dus daar sturen we niet op",
-      "Vier stops te weinig en één dubbel, dus per saldo valt het wel mee",
-      "Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken"
+      "De stilstand is waarschijnlijk hoger dan het bord laat zien",
+      "Het bord klopt niet, dus we kunnen het voorlopig niet gebruiken",
+      "Er staan er vier te weinig en één te veel op, dus het valt mee",
+      "De operators voeren stops slordig in, dus daar moeten we iets van zeggen"
      ],
-     "answer": "De stilstand op het bord is vooral te laag, door gemiste korte stops",
-     "why": "De teamleider moet weten welke kant het cijfer op wijkt, en waardoor. Dan kan hij er iets mee: korte stops makkelijker laten invoeren. Streep je de dubbele tegen een gemiste weg, dan lijkt het mee te vallen en blijft het probleem bestaan."
+     "answer": "De stilstand is waarschijnlijk hoger dan het bord laat zien",
+     "why": "Er missen vier stops en er is er maar één te veel, dus het bord is te gunstig. Weet hij welke kant het op wijkt, dan kan hij het bord nog steeds gebruiken en korte stops makkelijker laten invoeren. Verwijten maken levert alleen minder meldingen op."
     },
     {
      "q": "In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?",
@@ -2532,15 +2532,15 @@ export default {
      "why": "Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien."
     },
     {
-     "q": "De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?",
+     "q": "Na een storing wil de directie weten hoe laat klanten weer stroom hadden. De meter in het net zegt 14:10. De werkorder is om 15:05 op “klaar” gezet. Welke tijd geef je door?",
      "options": [
-      "De werkorder, want dat is de officiële administratie",
-      "De bron met de vroegste tijd, want dan was de klant het eerst geholpen",
-      "Het gemiddelde van de twee, want dan krijgt geen van beide ploegen gelijk",
-      "De meting in het net, want die legt vast waar de vraag over gaat"
+      "15:05, want de werkorder is de officiële administratie",
+      "15:05, want met de laatste tijd zit je aan de veilige kant",
+      "Rond 14:40, want de juiste tijd ligt vast in het midden",
+      "14:10, want de monteur meldde de klus pas daarna af"
      ],
-     "answer": "De meting in het net, want die legt vast waar de vraag over gaat",
-     "why": "De vraag gaat over stroom bij de klant. De werkorder zegt wanneer de klus is afgemeld."
+     "answer": "14:10, want de monteur meldde de klus pas daarna af",
+     "why": "De monteur ruimde op, reed misschien al weg en vulde toen de werkorder in. Die zegt dus wanneer de klus is afgemeld, niet wanneer het licht aanging. Voor de rekening van de aannemer is de werkorder juist wel de goede bron. Een gemiddelde klopt voor geen van beide."
     },
     {
      "q": "Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?",
@@ -2965,15 +2965,15 @@ export default {
      "why": "Het gemiddelde vat de gevallen samen. Uitschieters kunnen erin verstopt zitten; je ziet ze alleen bij de losse gevallen. Een gemiddelde kan zelfs niemand beschrijven: van 4.063 man vliegend personeel van de Amerikaanse luchtmacht (1952) zat niet één bij alle tien lichaamsmaten rond het gemiddelde."
     },
     {
-     "q": "Een ploeg doet vier reparaties in ongeveer 10 dagen en vier in ongeveer 30. Het gemiddelde is 20. Wat vertel je een klant?",
+     "q": "Een ploeg deed acht reparaties. Ze duurden 9, 10, 10, 11, 29, 30, 30 en 31 dagen; gemiddeld is dat 20. Een nieuwe klant vraagt hoelang zijn reparatie gaat duren. Wat zeg je?",
      "options": [
-      "Dat het ongeveer 10 of ongeveer 30 dagen gaat duren",
-      "Dat het waarschijnlijk rond de 20 dagen klaar zal zijn",
-      "Dat het hooguit een paar dagen langer duurt dan 20",
-      "Dat de ploeg trager is geworden, van 10 naar 30"
+      "Ongeveer 10 of ongeveer 30 dagen; ik zoek uit welke van de twee",
+      "Ongeveer 20 dagen, want dat is het gemiddelde van de reparaties",
+      "Iets meer dan 20 dagen, dan zit ik aan de veilige kant",
+      "Ongeveer 10 dagen, want dat lukt bij de helft van de reparaties"
      ],
-     "answer": "Dat het ongeveer 10 of ongeveer 30 dagen gaat duren",
-     "why": "Bij twee groepen valt het gemiddelde in het gat ertussen. Geen van deze acht reparaties duurde ongeveer 20 dagen. In welke volgorde ze kwamen, weet je niet."
+     "answer": "Ongeveer 10 of ongeveer 30 dagen; ik zoek uit welke van de twee",
+     "why": "Geen van de acht duurde ongeveer 20 dagen: het gemiddelde valt in het gat tussen twee groepen. Er zijn blijkbaar twee soorten reparaties. Zoek uit bij welke soort die van de klant hoort. Met 10 of met iets meer dan 20 zit je er bij de helft weken naast."
     },
     {
      "kind": "all",
@@ -3199,15 +3199,15 @@ export default {
      "why": "Alleen geleverde orders tellen kan de late open orders verbergen. Dat verandert het antwoord meteen; de andere vragen niet."
     },
     {
-     "q": "Een order staat al 31 dagen open en de belofte was 20 dagen. Hoe tel je die order mee?",
+     "q": "Aan het eind van de maand tel je hoeveel orders op tijd waren. Beloofd is 20 dagen. Eén order staat al 31 dagen open. De planner zegt: “Die is nog niet geleverd.” Wat doe je met die order?",
      "options": [
-      "Als te laat, want hij is de belofte al voorbij",
-      "Niet: een order telt pas mee na de levering",
-      "Als op tijd, tot de klant er zelf over klaagt",
-      "Als onbekend, want niemand weet hoe lang hij duurt"
+      "Meetellen als te laat, want de 20 dagen zijn voorbij",
+      "Weglaten, en meetellen in de maand van levering",
+      "Weglaten, want de levertijd is nog niet bekend",
+      "Apart zetten als onbekend, en het percentage zo laten"
      ],
-     "answer": "Als te laat, want hij is de belofte al voorbij",
-     "why": "Wat de uiteindelijke duur wordt, weet niemand, maar de belofte is al gebroken. Weglaten maakt het cijfer te mooi."
+     "answer": "Meetellen als te laat, want de 20 dagen zijn voorbij",
+     "why": "Hoe lang hij uiteindelijk duurt, weet niemand, maar de belofte is al gebroken. Laat je hem weg tot de levering, dan ziet deze maand er te mooi uit, en juist de traagste orders verdwijnen dan het langst uit beeld."
     },
     {
      "kind": "all",
@@ -3669,15 +3669,15 @@ export default {
      "why": "Een gemiddelde of percentage gaat over alle gevallen samen. Eén storing van een hele dag tussen duizend korte verandert dat getal bijna niet. Het rapport klopt dus, en toch lees je er niets over. Daarom zoek je de ergste gevallen apart op."
     },
     {
-     "q": "Je maakt voor de directie een rapport over stroomstoringen. Het deel dat op tijd is verholpen, is goed. Een monteur noemt je een klant die in één maand vier keer zonder stroom zat. Wat doe je?",
+     "q": "In je rapport voor de directie staat dat 96% van de stroomstoringen op tijd is verholpen. Een monteur vertelt je over een klant die in één maand vier keer zonder stroom zat. Wat doe je met je rapport?",
      "options": [
-      "Je neemt de klant op bij de ergste gevallen in het rapport",
-      "Je wacht tot het percentage zakt en het vanzelf opvalt",
-      "Je past het percentage aan zodat deze klant erin meetelt",
-      "Je zegt dat een goed percentage deze klant ruimschoots dekt"
+      "Deze klant erin noemen, naast het percentage",
+      "Niets, want de vier storingen zitten al in het percentage",
+      "Het percentage voortaan per klant uitrekenen",
+      "Niets, maar wel zelf de klant bellen met excuses"
      ],
-     "answer": "Je neemt de klant op bij de ergste gevallen in het rapport",
-     "why": "Het percentage telt elke storing apart, dus je ziet er niet aan dat één klant er vier had. Daarom zet je dit geval ernaast. Reken je het percentage anders uit, dan verdwijnt de klant weer tussen alle andere. En wachten helpt hem niet."
+     "answer": "Deze klant erin noemen, naast het percentage",
+     "why": "Elke storing werd misschien netjes op tijd verholpen, en toch zat deze klant vier keer in het donker. Dat zie je aan geen enkel percentage, ook niet aan een ander. Zet daarom de ergste gevallen ernaast. Bellen is aardig, maar dan weet de directie het nog niet."
     },
     {
      "q": "Op het bord stond steeds de gemiddelde doorlooptijd. Vanaf juli staat er de mediaan: de middelste als je alle klussen op volgorde zet. Het getal zakt van 14 naar 9 dagen. Wat zeg je?",

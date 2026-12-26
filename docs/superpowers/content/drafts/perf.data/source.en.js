@@ -411,10 +411,10 @@ export default {
           why: 'A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause.',
         },
         {
-          q: 'Senior management asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?',
-          options: ['The work order, as it is the technicians’ official record', 'The source with the earliest time, since then the customer was helped first', 'The average of both sources, so neither crew is put in the right', 'The grid measurement, since it records what the question is about'],
-          answer: 'The grid measurement, since it records what the question is about',
-          why: 'The question is about power at the customer. The work order says when the job was closed.',
+          q: 'After a power cut senior management wants to know what time customers had power again. The meter in the grid says 14:10. The work order was set to “done” at 15:05. Which time do you pass on?',
+          options: ['15:05, because the work order is the official record', '15:05, because with the later time you are on the safe side', 'Around 14:40, because the right time surely lies in between', '14:10, because the technician did not close the job until later'],
+          answer: '14:10, because the technician did not close the job until later',
+          why: 'The technician cleared up, perhaps drove off already and then filled in the work order. So it says when the job was closed, not when the lights came on. For the contractor’s invoice the work order is the right source. An average is right for neither.',
         },
         {
           q: 'A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?',

@@ -602,10 +602,10 @@ export default {
       title: 'Sturen op uitzondering',
       pre: [
         {
-          q: 'De stuurgroep vindt het goed dat het project hooguit 10% duurder wordt dan begroot. Je zit nu 4% boven het budget, maar je verwacht aan het eind op 12% uit te komen. Wanneer meld je dit?',
-          options: ['Pas als de uitgaven echt meer dan 10% boven het budget liggen', 'Nu, want de verwachte 12% valt buiten wat is afgesproken', 'In het eerstvolgende voortgangsrapport, want 4% valt binnen de afspraak', 'Aan het eind, als je weet of de prognose uitkomt'],
-          answer: 'Nu, want de verwachte 12% valt buiten wat is afgesproken',
-          why: 'Nu kan de stuurgroep nog kiezen: bijsturen, meer geld geven of minder doen. Wacht je tot het geld echt is uitgegeven, dan zijn die keuzes grotendeels weg. Daarom telt wat je verwacht, en niet alleen wat je al kwijt bent.',
+          q: 'De stuurgroep vindt het goed dat je project hooguit 10% duurder wordt dan begroot. Je zit nu op 4%, maar volgens je eigen berekening eindig je op 12%. Wanneer vertel je dat?',
+          options: ['Zodra de uitgaven echt boven de 10% komen', 'Meteen, ook al zit je nu nog onder de grens', 'In het volgende maandrapport, met een plan erbij', 'Zodra je zeker weet dat je berekening klopt'],
+          answer: 'Meteen, ook al zit je nu nog onder de grens',
+          why: 'Nu kan de stuurgroep nog kiezen: bijsturen, meer geld geven of minder doen. Elke week die je wacht, maakt die keuze kleiner. Eerst zekerheid zoeken klinkt netjes, maar zeker weet je het pas als het geld op is. Een plan is welkom, maar het nieuws hoeft er niet op te wachten.',
         },
       ],
       parts: [
@@ -1005,10 +1005,10 @@ export default {
       title: 'Wijzigingen beheersen',
       pre: [
         {
-          q: 'De projectleider mag wijzigingen tot twee dagen zelf goedkeuren; boven vijf dagen in totaal beslist de sponsor. In een maand keurt hij vier wijzigingen van twee dagen goed. Waar let je op?',
-          options: ['Op niets, want zijn mandaat van twee dagen is niet overschreden', 'Op de einddatum: pas als die verschuift is een besluit van de sponsor nodig', 'Op de wijzigingslog, of de vier wijzigingen met nummer en datum zijn opgeschreven', 'Op het totaal: acht dagen ligt boven de grens van de sponsor'],
-          answer: 'Op het totaal: acht dagen ligt boven de grens van de sponsor',
-          why: 'Kleine wijzigingen tellen op. Wat afzonderlijk binnen het mandaat valt, kan samen een besluit van de sponsor vragen.',
+          q: 'Een projectleider mag wijzigingen tot twee dagen werk zelf goedkeuren. Komt er bij een project meer dan vijf dagen bij, dan beslist de sponsor. Deze maand keurde hij vier wijzigingen van twee dagen goed. Mocht dat?',
+          options: ['Ja, want geen wijziging kostte meer dan twee dagen', 'Ja, zolang de einddatum van het project niet verschuift', 'Nee, want vier wijzigingen in een maand is te veel', 'Nee, want samen kosten ze het project acht dagen'],
+          answer: 'Nee, want samen kosten ze het project acht dagen',
+          why: 'Eigenlijk had hij bij de derde al naar de sponsor gemoeten: toen stond de teller op zes. Kleine wijzigingen lijken onschuldig, maar tellen op. Daarom kijk je per wijziging én naar het totaal. Een lijst met alle wijzigingen laat die teller zien.',
         },
       ],
       parts: [
@@ -1252,10 +1252,10 @@ export default {
           why: 'De tweede taak kan al beginnen terwijl de eerste nog loopt. Dat wint tijd zonder extra geld. Verandert er nog iets in de eerste taak, dan moet je wel werk overdoen. Extra monteurs kosten geld dat er niet is, en met een nieuw plan is het project nog even laat.',
         },
         {
-          q: 'Een project heeft een risicoreserve voor bekende risico’s en een managementreserve voor wat niemand zag aankomen. De risicoreserve is helemaal gebruikt. Nu kost een onverwacht probleem 10 duizend euro. Wie besluit of dat uit de managementreserve komt?',
-          options: ['De sponsor, want de managementreserve valt buiten het budget van de projectleider', 'De projectleider, omdat hij de risicoreserve beheert en dit onder zijn budget valt', 'De stuurgroep, maar pas nadat er een nieuw basisplan is goedgekeurd', 'De leverancier, via een claim voor de late leveringen'],
-          answer: 'De sponsor, want de managementreserve valt buiten het budget van de projectleider',
-          why: 'De projectleider gaat over zijn eigen budget, en daar zit de risicoreserve in. De managementreserve staat daarbuiten, omdat niemand vooraf kon zeggen waar het geld voor nodig is. Daarom beslist de sponsor er per keer over.',
+          q: 'De reserve voor bekende risico’s is op. Nu kost een probleem dat niemand zag aankomen 10.000 euro. In de managementreserve, voor verrassingen, zit nog genoeg. Wat doet de projectleider?',
+          options: ['Aan de sponsor vragen of hij die reserve mag gebruiken', 'Het uit die reserve betalen en het in het rapport melden', 'Een nieuw plan maken, met een hoger budget voor risico’s', 'Het bedrag uit het budget van een latere fase halen'],
+          answer: 'Aan de sponsor vragen of hij die reserve mag gebruiken',
+          why: 'Over de eigen reserve, voor bekende risico’s, beslist de projectleider zelf. De managementreserve valt buiten zijn budget, omdat niemand vooraf kon zeggen waar het geld voor nodig is. Daarom beslist de sponsor er per keer over. Achteraf melden is dus te laat, ook als het geld er is.',
         },
         {
           q: 'Een project blijft twee weken achterlopen en de stuurgroep kiest daarom een andere aanpak. Je vergelijkt de voortgang nog met het basisplan, het plan dat bij de start is goedgekeurd. Wat doe je met dat basisplan?',
@@ -2641,10 +2641,10 @@ export default {
           why: 'Wat ontbreekt is een escalatieregel: hoe lang een probleem op een laag mag blijven voor het omhoog gaat. Een termijn om het op te lossen houdt het bij het team, een vaste dag per week kan per laag een week toevoegen en een sponsor bij de stand-up slaat de lagen over.',
         },
         {
-          q: 'Problemen gaan eerst naar de dagelijkse stand-up van een team (tier 1) en dan naar de projectleider met de werkstroomleiders (tier 2). Tier 2 bespreekt opnieuw de punten uit de stand-ups en loopt uit. Wat is de oplossing?',
-          options: ['Tier 2 beperken tot wat tier 1 niet kon oplossen', 'Tier 1 laten vervallen en de punten direct in tier 2 bespreken', 'Tier 2 verlengen met een half uur, zodat ook de details aan bod komen', 'Tier 2 vaker houden, zodat de punten kleiner blijven'],
-          answer: 'Tier 2 beperken tot wat tier 1 niet kon oplossen',
-          why: 'Anders wordt tier 2 een tweede tier 1 en kost het alleen tijd. Alleen wat de laag eronder niet kon oplossen gaat omhoog.',
+          q: 'Elk team heeft ’s ochtends een korte stand-up. Daarna overleggen de teamleiders met de projectleider. Dat tweede overleg duurt nu een uur, want ze lopen alle punten uit de stand-ups langs. Wat verander je het eerst?',
+          options: ['Teamleiders nemen mee waar hun eigen team niet uitkwam', 'Teamleiders krijgen vijf minuten de tijd voor hun punten', 'De stand-ups vervallen, en het tweede overleg blijft', 'Het tweede overleg wordt een mail met de punten per team'],
+          answer: 'Teamleiders nemen mee waar hun eigen team niet uitkwam',
+          why: 'Dan gaat het over de problemen waar de projectleider nodig is. Met vijf minuten per team is het sneller klaar, maar je bespreekt nog steeds wat al opgelost is, en voor het lastige punt is dan te weinig tijd. In een mail lost niemand samen iets op.',
         },
         {
           q: 'Een planner meldde een probleem in de stand-up van zijn team, met een voorstel erbij. Het ging omhoog tot aan de stuurgroep, en die zei nee. Waarom moet de planner dat “nee” toch te horen krijgen?',

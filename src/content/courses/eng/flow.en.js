@@ -282,10 +282,10 @@ export default {
           why: 'Once the cover is on, nobody can reach the screws. Some tasks simply have to come before others. That is why you first draw which task waits for which, and only then move work around.',
         },
         {
-          q: 'A line is balanced on task times that were set three years ago. On the floor the work now seems to take longer. What is the best first step?',
-          options: ['Put an extra operator at the busiest-looking station', 'Measure how long the tasks really take on the floor', 'Lengthen takt a little until the line feels feasible', 'Redraw the precedence diagram with the shift lead'],
-          answer: 'Measure how long the tasks really take on the floor',
-          why: 'A balance is only as good as its task times. First find out what the tasks really take, and only then move work or add people.',
+          q: 'The work on a line was divided using task times from three years ago. Now work piles up at station 3. The shift lead asks for an extra operator there. What is the best first step?',
+          options: ['Give the extra operator, so the line keeps running today', 'Time how long the tasks at the stations take now', 'Move one task from station 3 to station 4', 'Lengthen the takt, so that station 3 can keep up again'],
+          answer: 'Time how long the tasks at the stations take now',
+          why: 'The old times may no longer be right. As long as you do not know the real times, you cannot tell what is too much at station 3, or whether station 4 has room. An extra operator may ease the pressure, but costs money and hides the cause. A longer takt means fewer products.',
         },
       ],
       practice: [
@@ -443,16 +443,16 @@ export default {
           why: 'The weight counts the work waiting on the task. Place such a task late, and all that work can only go late too.',
         },
         {
-          q: 'You divide all the work for one product by the time you plan per station. The result is 5.6. How many stations do you need at least?',
-          options: ['5 stations: round 5.6 down, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned time per station', '7 stations: a calculated minimum needs a safety station on top'],
-          answer: '6 stations: with 5 the work does not fit in the planned time per station',
-          why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned time. In practice a line may still need one more, because tasks do not divide neatly.',
+          q: 'You plan slightly less work per station than there is time, to leave room for small stops. All the work for one product, divided by that planned time, is 5.6. How many stations do you need at least?',
+          options: ['5, because the room for small stops absorbs that 0.6', '5, if the operators divide the work cleverly between them', '6, because with 5 each station gets more work than planned', '7, because in real life tasks do not divide neatly'],
+          answer: '6, because with 5 each station gets more work than planned',
+          why: 'You round a minimum up. The extra room is there for small stops; fill it with work and the line jams at every hitch. Dividing cleverly does not make the work less. A seventh station may turn out to be needed later, because tasks do not always fit, but that is not the minimum.',
         },
         {
-          q: 'According to the balance a station runs at 44 seconds against a planned cycle time of 48. The operator walks 6 metres to a rack per product, and that walking is not in the task times. What do you do first?',
-          options: ['Measure walking and reaching time and add it to the balance', 'Nothing: 4 seconds of margin will easily absorb that bit of walking', 'Lengthen the takt of the whole line', 'Ask for a quote for a robot on this station'],
-          answer: 'Measure walking and reaching time and add it to the balance',
-          why: '6 metres there and back easily costs more than 4 seconds. First the real time, then decide.',
+          q: 'On paper a station has 44 seconds of work, and 48 is the limit. Yet the operator keeps running short of time. He takes his parts from a rack 6 metres away. What do you check first?',
+          options: ['What is and is not counted in those 44 seconds', 'Whether he works as fast as the operators beside him', 'Whether the limit of 48 seconds was not set too tight', 'Whether a task can move to a neighbouring station'],
+          answer: 'What is and is not counted in those 44 seconds',
+          why: 'A balance on paper often forgets the walking and reaching. 6 metres there and 6 metres back easily costs more than the 4 seconds that are left. So measure the real time first. Moving a task may be needed afterwards, but for now you do not know how much has to go.',
         },
         {
           q: 'On an assembly line a cable and a fan must go in before the cover is closed. In the precedence diagram no arrow links the cable and the fan, not even through other tasks. The station that does both has too much work. What may you do?',
@@ -1585,10 +1585,10 @@ export default {
       said: 'What engineers say: “Nobody logs those jams, but the counter doesn’t lie: we’re missing an hour’s worth of parts every shift.”',
       recall: [
         {
-          q: 'A machine stood still because of changeovers (6 times, 300 minutes in total), breakdowns (20 times, 240 minutes) and waiting for material (4 times, 120 minutes). You want to tackle first what costs the most production. What is that?',
-          options: ['Breakdowns, because they happen most often', 'Changeovers, because they cost the most minutes', 'Waiting, because it is the easiest to solve', 'It makes no difference, because they are three kinds of loss'],
-          answer: 'Changeovers, because they cost the most minutes',
-          why: 'In a lost minute you make nothing, however often it happens. Twenty short breakdowns cost less here than six changeovers. In a Pareto chart, with bars from large to small, changeovers therefore stand on the left.',
+          q: 'A machine stood still this week: 6 times 50 minutes for changeovers, 20 times 12 minutes for breakdowns and 4 times 30 minutes waiting for material. What cost the most production?',
+          options: ['The breakdowns, because the machine stopped most often', 'The changeovers, because together they took longest', 'The waiting, because the operators stand still as well', 'The breakdowns, because they come as a surprise'],
+          answer: 'The changeovers, because together they took longest',
+          why: 'In a lost minute you make nothing, however often it happens. Changeovers cost 300 minutes, breakdowns 240 and waiting 120. In a Pareto chart, with bars from large to small, changeovers therefore stand on the left. That breakdowns come unexpectedly is annoying, but costs no extra minutes.',
         },
         {
           q: 'A Pareto chart puts causes in order from large to small. You want to see which cause of downtime costs the most production. What do you sort by?',
@@ -1616,11 +1616,11 @@ export default {
           why: 'With a fixed code and the duration you can add up the minutes per cause. In free text everyone writes something else, and then there is nothing to add up. The operator’s name says nothing about the cause.',
         },
         {
-          q: 'Next to a line hangs a board that the crew fills in every hour. The aim: to step in today when things go wrong. What has to be on that board?',
+          q: 'A crew fills in a board every hour. From nine to ten it says: plan 100, made 60. The team leader wants to be able to step in today. What does he miss most on that board?',
           hint: 'You walk past the board and have ten seconds. What must you see to still be able to do something today?',
-          options: ['The score of the line over the whole month', 'The plan, the actual number and why it is behind', 'The name of whoever made too little that hour', 'The maintenance of the line planned for this year'],
-          answer: 'The plan, the actual number and why it is behind',
-          why: 'If you see at ten o’clock that you are 40 parts short because of a jamming belt, you can still fix it. A monthly figure comes too late. Names make people afraid, and then the board soon stops being true. Such a board is called an hourly board.',
+          options: ['The score of the line over this month', 'What made them 40 short in that hour', 'Who was working on the line that hour', 'How many were made in that hour yesterday'],
+          answer: 'What made them 40 short in that hour',
+          why: 'If it says “belt jams”, you can still fix that at ten o’clock. A monthly figure comes too late, and yesterday does not tell you what is going wrong now. Names make people afraid, and then the board soon stops being true. Such a board is called an hourly board.',
         },
       ],
       practice: [
@@ -1667,10 +1667,10 @@ export default {
       title: 'Defining OEE honestly, and TEEP',
       pre: [
         {
-          q: 'Two plants have the same machine. One reports a score of 78%, the other 62%. The score, the OEE, says how much good output a machine makes in its planned time. What do you find out first?',
-          options: ['Whether they both measure in the same way', 'Which plant has the best operators', 'Which machine is the newest', 'Whether 78% is a good score for this machine'],
-          answer: 'Whether they both measure in the same way',
-          why: 'Perhaps one plant leaves out changeovers and the other does not. Then the difference says nothing about the people or the machine. Only when they measure the same way does it make sense to look at who does better.',
+          q: 'Two plants have the same machine. The OEE shows how much good output it makes in planned time: 78% in plant A, 62% in plant B. The director wants B to learn from A. What do you check first?',
+          options: ['What each of them counts as planned time', 'Which stops in plant B cost the most time', 'What the operators in plant A do differently', 'Whether 78% is within reach for plant B'],
+          answer: 'What each of them counts as planned time',
+          why: 'Perhaps plant A leaves changeovers out of the planned time and B counts them. Then A looks better, while the machines run equally well. So first compare the way of counting. After that it makes sense to look at stops and operators.',
         },
       ],
       parts: [

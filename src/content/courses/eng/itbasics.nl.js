@@ -108,16 +108,16 @@ export default {
           "why": "Adressen die met 192.168 beginnen zijn privé: ze werken binnen het bedrijfsnetwerk, niet op internet. Veel bedrijven gebruiken dezelfde nummers, dus een bezoeker van buiten heeft een andere, beveiligde ingang nodig."
         },
         {
-          hint: 'Denk aan de contacten in je telefoon: je tikt op een persoon, niet op cijfers. Welke taak in een netwerk lijkt daarop?',
-          "q": "Jij opent een programma via de naam van de server, maar computers vinden elkaar met een nummer, het IP-adres. Daar komt DNS bij kijken. Wat doet dat?",
+          hint: 'Met het nummer lukt het wel. Wat werkt er dus al, en welke stap blijft er over?',
+          "q": "Een programma opent als je het nummer van de server intikt, zijn IP-adres. Met de naam van de server lukt het niet. Waar zoek je de fout het eerst?",
           "options": [
-            "Het zoekt bij de naam van een server het juiste IP-adres",
-            "Het geeft een laptop automatisch een vrij IP-adres",
-            "Het houdt verkeer tussen twee delen van het netwerk tegen",
-            "Het verbindt de computers van twee gebouwen met een kabel"
+            "Bij DNS, het adresboek van het netwerk",
+            "Bij DHCP, dat nummers uitdeelt in het netwerk",
+            "Bij de firewall, die verkeer kan tegenhouden",
+            "Bij de server, die misschien is uitgevallen"
           ],
-          "answer": "Het zoekt bij de naam van een server het juiste IP-adres",
-          "why": "DNS is het telefoonboek van het netwerk: naam erin, nummer eruit. Krijgt de server een nieuw adres, dan pas je dat op één plek aan en blijft de naam werken. Een vrij adres uitdelen aan een laptop is het werk van een ander systeem, DHCP."
+          "answer": "Bij DNS, het adresboek van het netwerk",
+          "why": "Met het nummer werkt het, dus de server staat aan en het verkeer komt erdoor. Alleen de stap van naam naar nummer gaat mis. Die doet DNS, net als de contacten in je telefoon. Krijgt een server een nieuw nummer, dan pas je dat daar aan. DHCP geeft nummers aan apparaten, maar zoekt geen namen op."
         },
         {
           "q": "Een apparaat heeft adres 10.20.5.17/24, een ander 10.20.6.10/24. De /24 betekent dat de eerste drie getallen aangeven in welk deelnetwerk een apparaat zit. Wat is nodig om de twee met elkaar te laten praten?",
@@ -1485,15 +1485,15 @@ export default {
           "why": "De RPO kijkt terug: hoeveel werk mag er weg zijn? Bij een RPO van een uur moet je dus minstens elk uur een kopie maken. De RTO kijkt vooruit: hoe lang mag het duren voor alles weer draait? Een systeem kan snel terug zijn en toch een dag aan gegevens missen."
         },
         {
-          "q": "Het MES crasht om 02:00. De storingsdienst krijgt pas om 03:30 de melding, terugzetten duurt daarna 2,5 uur en testen een uur. Vanaf welk moment telt de hersteltijd (RTO) van dit MES?",
+          "q": "Het productiesysteem crasht om 02:00, maar de storingsdienst krijgt pas om 03:30 een melding. Om 07:00 draait alles weer. De afgesproken hersteltijd (RTO) is hooguit 4 uur. De dienst zegt: “Wij deden er 3,5 uur over.” Is de afspraak gehaald?",
           "options": [
-            "Vanaf de crash om 02:00: de tijd tot iemand het merkt telt mee",
-            "Vanaf de melding om 03:30, want dan weet IT ervan",
-            "Vanaf het begin van het terugzetten, want dan begint het echte herstel",
-            "Vanaf het testen, want pas dan komt het systeem terug"
+            "Nee, want de anderhalf uur zonder melding telt ook mee",
+            "Ja, want herstellen kan pas als er een melding is",
+            "Ja, want ’s nachts lag de productie toch al stil",
+            "Dat weet je pas als je weet hoeveel gegevens er weg zijn"
           ],
-          "answer": "Vanaf de crash om 02:00: de tijd tot iemand het merkt telt mee",
-          "why": "De klok loopt vanaf de storing: het MES ligt vanaf 02:00 plat, ook als niemand het weet. De verloren tijd zit hier in het opmerken, niet in het terugzetten."
+          "answer": "Nee, want de anderhalf uur zonder melding telt ook mee",
+          "why": "De RTO gaat over hoe lang het systeem plat mag liggen, en dat was van 02:00 tot 07:00: vijf uur. De dienst werkte snel, maar voor de fabriek telt de hele stilstand. Betere bewaking helpt hier dus meer dan sneller herstellen. Hoeveel gegevens er weg mogen zijn, is een andere afspraak: de RPO."
         },
         {
           "q": "Een fabriek wil dat een back-up een brand, een kapotte schijf en ransomware overleeft. Welke vuistregel past daarbij?",
@@ -1810,15 +1810,15 @@ export default {
       "title": "Tabellen, rijen en sleutels",
       "pre": [
         {
-          "q": "In het MES (het productiesysteem) staat een stilstand met alleen de machinenaam “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had dat voorkomen?",
+          "q": "In het productiesysteem (MES) staat een stilstand van “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had deze verwarring voorkomen?",
           "options": [
-            "Een snellere database op een nieuwe server",
-            "Meer kolommen in de tabel met stilstanden",
+            "Een vaste lijst met namen om uit te kiezen",
+            "Een extra kolom met de duur van de stilstand",
             "Een dagelijkse back-up van de hele database",
-            "Een eigen, uniek nummer voor elke machine"
+            "Een eigen nummer dat bij één machine hoort"
           ],
-          "answer": "Een eigen, uniek nummer voor elke machine",
-          "why": "Namen kunnen dubbel voorkomen en veranderen. Een uniek nummer, de primaire sleutel, wijst altijd precies één machine aan."
+          "answer": "Een eigen nummer dat bij één machine hoort",
+          "why": "Uit een vaste lijst kies je nog steeds “Pers 3”, zonder te weten welke. Namen kunnen dubbel voorkomen en ook veranderen. Een uniek nummer per machine, de primaire sleutel, wijst er altijd één aan. De duur en een back-up zeggen niets over welke pers het was."
         }
       ],
       "parts": [
@@ -2709,15 +2709,15 @@ export default {
       "title": "Client, server en de lagen van een applicatie",
       "pre": [
         {
-          "q": "Een operator ziet op de terminal “Verbinding met server verbroken”. De terminal zelf werkt nog. Waar zit het probleem waarschijnlijk?",
+          "q": "Op de terminals langs de lijn staat ineens allemaal “Geen verbinding”. De terminals zelf staan aan en reageren, en de machines draaien door. Waar zit het probleem waarschijnlijk?",
           "options": [
-            "Tussen de terminal en de server, of in de server zelf",
-            "In het scherm of de grafische kaart van de terminal",
-            "In de PLC (de besturing) van de machine waar de terminal naast staat op de lijn",
-            "In het toetsenbord of de scanner van de operator"
+            "In de server, of in het netwerk ernaartoe",
+            "In de terminals, die een update missen",
+            "In de besturing van een van de machines",
+            "In het wachtwoord van de operators"
           ],
-          "answer": "Tussen de terminal en de server, of in de server zelf",
-          "why": "De terminal is alleen het venster. Het echte werk gebeurt op de server, en die is niet bereikbaar."
+          "answer": "In de server, of in het netwerk ernaartoe",
+          "why": "Een terminal is een venster: het echte werk gebeurt op één server. Is die niet bereikbaar, dan merken alle terminals dat op hetzelfde moment. Een oude terminal of een fout wachtwoord raakt er meestal één. En met een kapotte besturing zou een machine stilstaan."
         }
       ],
       "parts": [
@@ -3535,15 +3535,15 @@ export default {
           "why": "Alleen het laatste getal verandert, en dat staat voor foutherstel (een patch). Nieuwe functies zie je aan het middelste getal en wijzigingen die iets kunnen breken aan het eerste. Deze afspraak heet semantische versienummering; lees toch de lijst met wijzigingen, want niet elke leverancier houdt zich eraan."
         },
         {
-          "q": "Bij versie 4.8.0 van jullie productiesysteem (MES) staat in de lijst met wijzigingen: “Het veld qty_good heet voortaan quantity_good.” De koppeling met het bedrijfssysteem (ERP) leest dat veld. Wat doe je vóór de update?",
+          "q": "Jullie productiesysteem (MES) gaat naar versie 4.8.0. In de lijst met wijzigingen staat dat het veld qty_good voortaan quantity_good heet. Het ERP leest dat veld uit het MES. Wat doe je?",
           "options": [
-            "Niets: bij een nieuw middelste getal gaat er niets stuk",
-            "De leverancier vragen het veld voor jouw fabriek terug te hernoemen",
-            "De koppeling laten aanpassen aan de nieuwe naam en in acceptatie testen",
-            "De update installeren en kijken of het ERP de gereedmeldingen nog binnenkrijgt"
+            "Installeren: een nieuw middelste getal maakt niets bestaands stuk",
+            "De leverancier vragen de oude naam voor jullie te houden",
+            "De koppeling laten aanpassen en die samen met de update testen",
+            "Installeren, en de eerste dag kijken of het veld goed aankomt"
           ],
-          "answer": "De koppeling laten aanpassen aan de nieuwe naam en in acceptatie testen",
-          "why": "Een nieuw middelste getal hoort niets bestaands kapot te maken, maar de release notes zeggen hier iets anders, en die winnen. Afwachten in productie betekent gereedmeldingen die het ERP nooit bereiken."
+          "answer": "De koppeling laten aanpassen en die samen met de update testen",
+          "why": "Zoekt het ERP naar een veld dat niet meer bestaat, dan komt er niets binnen. Een nieuw middelste getal hoort niets stuk te maken, maar de lijst zegt hier iets anders, en die wint. De eerste dag opletten is te laat: dan mis je al meldingen. Een eigen versie geeft bij elke update weer werk."
         },
         {
           "q": "De pc die een machine bestuurt draait Windows 10, een gewone versie zonder gratis updates meer. De machinesoftware draait niet op Windows 11 en de machine wordt in de zomer van 2028 vervangen. Wat is het verstandigste plan?",

@@ -476,16 +476,16 @@ export default {
       said: 'What learners say: “I’d rather hear what you think than have to guess it from your questions.”',
       recall: [
         {
-          q: 'A new colleague shows you a quote and asks: “Shall I send this to the client like this?” You see that the total is wrong. The client is waiting for it, so he wants to send it now. What do you say?',
+          q: 'A new colleague shows you a quote: “Shall I send it like this? The client is waiting for it.” You see that the total is wrong. What do you say?',
           hint: 'What do you already know, and what is he asking you for?',
           options: [
-            '“What do you yourself think of the amounts that are in it?”',
-            '“Could you read through it calmly once more before sending?”',
-            '“Looks tidy for the client, I’ll fix any details myself.”',
-            '“Not yet: the total at the bottom isn’t the sum of the lines.”',
+            '“What do you yourself think of the total at the bottom?”',
+            '“Will you go through the total once more before sending?”',
+            '“Go ahead and send it, I’ll call the client about the total.”',
+            '“Not yet: the total is wrong. Add up the lines once more.”',
           ],
-          answer: '“Not yet: the total at the bottom isn’t the sum of the lines.”',
-          why: 'He asks if it is right, and you see an error that will soon be with the client. So say what is wrong. If you ask what he thinks of it himself, he has to guess what you already know.',
+          answer: '“Not yet: the total is wrong. Add up the lines once more.”',
+          why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks of it, or whether he will go through it again, he has to guess what you already know. Such questions fit when there is time to learn.',
         },
         {
           q: 'In which situation does a question fit best, better than saying straight away what you think?',
@@ -500,16 +500,16 @@ export default {
           why: 'He has knowledge you lack and has to take it further himself. In the other three you know something that is needed now, or you are asked for your view.',
         },
         {
-          q: 'A colleague wants to bring in a new walking route tomorrow. You think the operators should look at it first, and that hasn’t happened. You want him to know at once what you think. What do you say?',
+          q: 'A colleague wants to bring in a new walking route tomorrow. The operators have not seen it yet, and you think that has to come first. What do you say?',
           hint: 'Imagine you are that colleague. After which sentence don’t you have to guess what is meant?',
           options: [
             '“Don’t you think the operators will have views on this?”',
-            '“Did you actually get the operators involved in this?”',
-            '“I’d let the operators look first, because they walk it.”',
-            '“How do you think the operators will react tomorrow?”',
+            '“Fine, though I would have asked the operators first myself.”',
+            '“Show it to the operators first, because they walk it.”',
+            '“How do you think the operators will react to it tomorrow?”',
           ],
-          answer: '“I’d let the operators look first, because they walk it.”',
-          why: 'You already have a view, so say it with your reason. The three questions tell him something is wrong and leave him guessing what you want.',
+          answer: '“Show it to the operators first, because they walk it.”',
+          why: 'You have a view, so say it, with your reason. The two questions tell him something is wrong and leave him guessing what. With “fine, though I would have…” he mostly hears fine, and the route simply starts tomorrow.',
         },
         {
           q: 'You told Wouter: “I think your schedule is too tight.” He has been explaining for two minutes why it all adds up, and you are getting nowhere. You want him to look at the schedule again instead of at you. What do you say?',

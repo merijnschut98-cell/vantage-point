@@ -846,15 +846,15 @@ export default {
           "why": "Staat er dat maar 82% van de stops een reden heeft, dan weet de manager dat hij voorzichtig moet zijn met de grafiek van stopredenen, terwijl de totale stilstand misschien wel klopt. Hoe vaak een rapport vernieuwd of geopend is, zegt niets over de vraag of de cijfers kloppen."
         },
         {
-          "q": "Waarom schiet slechte data opschonen in het rapport, in plaats van bij de bron, op de lange duur tekort?",
+          "q": "In een weekrapport staan steeds foute stopredenen. Een analist herstelt ze elke maandag in Power BI, in een kwartier. Daarna klopt het rapport. Wat helpt op de lange duur het meest?",
           "options": [
-            "Power BI kan opgeschoonde waarden niet in zijn model bewaren",
-            "ISO 8000 verbiedt opschonen binnen een rapportagetool",
-            "De oorzaak blijft; elk rapport moet het opnieuw doen",
-            "Opgeschoonde data laden altijd trager dan de ruwe data"
+            "Het herstel automatisch laten lopen, dan kost het geen tijd meer",
+            "De operators een bericht sturen over het kiezen van de reden",
+            "Uitzoeken waarom iemand aan de machine de foute reden kiest",
+            "Het herstelde rapport delen, zodat iedereen dezelfde cijfers heeft"
           ],
-          "answer": "De oorzaak blijft; elk rapport moet het opnieuw doen",
-          "why": "Herstel je een fout getal in het rapport, dan staat het in de bron nog steeds fout. Morgen komt er weer zo een bij, en een collega met een ander rapport ziet de oude fout. Zoek dus uit waar het getal verkeerd wordt ingevoerd, en los het daar één keer op."
+          "answer": "Uitzoeken waarom iemand aan de machine de foute reden kiest",
+          "why": "In de bron blijven de redenen fout, en een ander rapport laat ze gewoon weer zien. Automatisch herstellen verstopt dat alleen beter. Misschien past de lijst niet, of staat het scherm te ver weg. Los je dat één keer op, dan kloppen alle rapporten. Een bericht om op te letten helpt vaak maar even."
         },
         {
           "q": "Een temperatuursensor bevriest en blijft 72,0 °C sturen, wat binnen het geldige bereik valt. Welke controle vangt dat?",
@@ -1994,15 +1994,15 @@ export default {
           "why": "De machine telt elke beweging, ook als er een slecht stuk uitkomt of helemaal niets. In het bedrijfssysteem staan de stuks die geboekt zijn, meestal de goede. Allebei kunnen dus kloppen. Voor snelheid gebruik je het eerste getal, voor voorraad het tweede."
         },
         {
-          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar worden zulke metingen meestal bewaard?",
+          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar vind je dat dan meestal?",
           "options": [
-            "In een historian, een archief van metingen",
-            "In het ERP, bij de voorraad en de kosten",
-            "In de PLC, de besturing van de oven zelf",
-            "In het MES, bij de gegevens van de order"
+            "In de historian, die zijn waarden van de machines krijgt",
+            "In het ERP, waar ook de kosten van de oven staan",
+            "In de PLC, de besturing die de temperatuur zelf leest",
+            "In het MES, waar ook de order van dat moment staat"
           ],
-          "answer": "In een historian, een archief van metingen",
-          "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian is gemaakt om zulke reeksen klein op te slaan en snel terug te zoeken. De PLC heeft er te weinig geheugen voor, en het MES en ERP bewaren gegevens per order, niet per seconde."
+          "answer": "In de historian, die zijn waarden van de machines krijgt",
+          "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian slaat zulke reeksen klein op en zoekt ze snel terug. De PLC leest de temperatuur wel, maar heeft te weinig geheugen voor een jaar. MES en ERP bewaren gegevens per order, niet per seconde."
         },
         {
           "q": "Besturingssystemen van machines (OT) krijgen veel minder vaak updates dan kantoorcomputers (IT). Waarom?",
@@ -2506,15 +2506,15 @@ export default {
           "why": "De afdeling die data maakt, kent ze het best en kan fouten het snelst herstellen. Dat idee kun je overal gebruiken. Het volledige model vraagt per afdeling mensen, afspraken en techniek: dat loont eerder bij een groot concern dan bij één fabriek."
         },
         {
-          "q": "In het productiesysteem is een nieuwe soort stop toegevoegd. Financiën telt die als geplande tijd, productie als verlies. Wie hoort te beslissen wat de nieuwe soort betekent?",
+          "q": "In het productiesysteem staat een nieuwe soort stop. Financiën telt hem als geplande tijd, productie als verlies. Ze praten er al weken over, en de rapporten verschillen nog steeds. Wie hoort te beslissen wat de nieuwe soort betekent?",
           "options": [
-            "IT, die de servers en de database beheert",
-            "De leverancier, die de nieuwe soort heeft toegevoegd",
-            "De manager in productie die over de stopgegevens gaat",
-            "De afdeling financiën, die ziet wat het kost"
+            "IT, want die beheert het systeem waarin de stop staat",
+            "Financiën en productie samen, want beide gebruiken hem",
+            "Productie, want die weet wat er bij zo’n stop gebeurt",
+            "Financiën, want die rekent uit wat zo’n stop kost"
           ],
-          "answer": "De manager in productie die over de stopgegevens gaat",
-          "why": "Productie gebruikt het gegeven elke dag en weet wat er op de lijn gebeurt. Daarom is iemand daar eigenaar van de stopgegevens. Die beslist, na overleg met financiën, en daarna rekent iedereen hetzelfde. IT houdt het systeem in de lucht, maar gaat niet over de betekenis."
+          "answer": "Productie, want die weet wat er bij zo’n stop gebeurt",
+          "why": "De betekenis hoort bij wie het gegeven maakt en elke dag gebruikt. Een manager in productie is daarom eigenaar van de stopgegevens. Hij vraagt financiën om advies, maar hakt zelf de knoop door. Samen beslissen klinkt eerlijk, alleen beslist er dan niemand zolang ze het oneens zijn."
         }
       ],
       "practice": [

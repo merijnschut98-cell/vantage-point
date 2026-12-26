@@ -85,10 +85,10 @@ export default {
           why: 'De monteur kan het zelf, maar niemand heeft het hem gevraagd. Zo betaalt het bedrijf twee keer voor dezelfde kennis. Er wordt niets te veel of te mooi gemaakt, en niemand loopt er meer door. Vraag mensen dus wat ze nog meer kunnen.',
         },
         {
-          q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',
-          options: ['Dat klopt: wat de klant niet betaalt, gaat eruit', 'Hij blijft staan als het team hem zelf goed vindt', 'Hij blijft staan tot de operator zelf zegt dat hij overbodig is', 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist'],
-          answer: 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist',
-          why: 'Zonder die controle mag de fabriek het product niet leveren, en kan er iemand gewond raken. Wel kun je kijken of hij sneller of op een beter moment kan. Zo spaar je tijd zonder de wet te overtreden.',
+          q: 'Voordat een product de fabriek uit mag, moet volgens de wet iemand controleren of het veilig is. Een collega wil die stap schrappen: “De klant betaalt er niet voor.” Wat zeg je?',
+          options: ['“Goed, dan gaat die tijd voortaan naar het echte werk.”', '“Vraag eerst aan het team of zij de controle nuttig vinden.”', '“Goed idee, maar houd één steekproef per week.”', '“Die blijft. We kunnen wel kijken of het sneller kan.”'],
+          answer: '“Die blijft. We kunnen wel kijken of het sneller kan.”',
+          why: 'Zonder die controle kan er iemand gewond raken, en mag de fabriek niet leveren. Schrappen of af en toe controleren is dus gevaarlijk, wat het team er ook van vindt. Je collega heeft wel gelijk dat de stap niets aan het product toevoegt. Maak hem daarom zo kort en handig mogelijk.',
         },
       ],
       practice: [
@@ -144,10 +144,10 @@ export default {
       title: 'Een proceskaart met tijden',
       pre: [
         {
-          q: 'In een proces met zeven stappen kost elke stap minder dan twee uur werk, maar een aanvraag heeft van begin tot eind negen werkdagen nodig. Wat laat een kaart met tijden per stap je als eerste zien?',
-          options: ['Welke medewerker het langzaamst is bij zijn stap', 'Dat de stappen naast elkaar uitgevoerd moeten worden om de wachttijd te verkorten', 'Dat het grootste deel van de negen dagen wachten tussen de stappen is', 'Welke stap de meeste mensen nodig heeft'],
-          answer: 'Dat het grootste deel van de negen dagen wachten tussen de stappen is',
-          why: 'Als elke stap minder dan twee uur kost, kunnen zeven stappen geen negen dagen werk zijn. De rest is wachten tussen de stappen. Wie langzaam is of welke stap de meeste mensen heeft zegt daar niets over.',
+          q: 'Een aanvraag gaat langs zeven mensen. Ieder is er minder dan twee uur mee bezig. Toch duurt het negen werkdagen voordat de klant antwoord heeft. Waar valt de meeste tijd te winnen?',
+          options: ['Bij de stap die het meeste werk kost', 'Bij de mensen die het langzaamst werken', 'Tussen de stappen, waar de aanvraag ligt', 'Bij de stappen die dubbel worden gedaan'],
+          answer: 'Tussen de stappen, waar de aanvraag ligt',
+          why: 'Zeven keer twee uur is nog geen twee werkdagen. De andere zeven dagen ligt de aanvraag ergens te wachten. Sneller werken of een controle schrappen raakt vooral die eerste twee dagen. Op een kaart met werktijd en wachttijd per stap zie je dat meteen.',
         },
       ],
       parts: [
@@ -833,10 +833,10 @@ export default {
           why: 'Met vier dagen en een harde einddatum haal je een paar cijfers uit het oude systeem, controleer je ze en laat je ze vóór de overstap aftekenen. Naast elkaar draaien is de beste tweede: kies dat als beide systemen tegelijk live kunnen en op dezelfde manier tellen.',
         },
         {
-          q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners naast het oude systeem een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Niemand had dat genoemd. Wat doe je?',
-          options: ['De spreadsheet naar de leverancier sturen, zodat die hem in het nieuwe systeem nabouwt', 'De spreadsheet laten vervallen bij de overgang, zodat het team in het nieuwe systeem werkt en er één bron van waarheid is', 'De systeemgetallen gebruiken en de spreadsheet laten liggen, omdat die niet door de proceseigenaar is goedgekeurd', 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen'],
-          answer: 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen',
-          why: 'Misschien laat die spreadsheet zien welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk vast op de eerste dag. Weet je waarvoor ze hem gebruiken, dan kun je beslissen wat er echt in moet.',
+          q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners al jaren een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Die staat niet in de eisen. Wat doe je het eerst?',
+          options: ['De leverancier vragen de spreadsheet in het systeem na te bouwen', 'De planners vertellen dat de spreadsheet straks vervalt', 'De proceseigenaar vragen of de spreadsheet mag blijven', 'De planners laten zien waar ze de spreadsheet voor nodig hebben'],
+          answer: 'De planners laten zien waar ze de spreadsheet voor nodig hebben',
+          why: 'Misschien zien ze daarin welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk op de eerste dag vast. Weet je dat, dan maak je er een eis van. Nabouwen kan daarna nog, maar zonder te kijken bouw je ook na wat niemand gebruikt.',
         },
       ],
       practice: [

@@ -476,16 +476,16 @@ export default {
       said: 'Wat leerlingen zeggen: “Ik hoor liever wat je denkt dan dat ik het moet raden uit je vragen.”',
       recall: [
         {
-          q: 'Een nieuwe collega laat je een offerte zien en vraagt: “Zal ik dit zo naar de klant sturen?” Je ziet dat het totaal niet klopt. De klant wacht erop, dus hij wil hem nu versturen. Wat zeg je?',
+          q: 'Een nieuwe collega laat je een offerte zien: “Zal ik hem zo versturen? De klant wacht erop.” Jij ziet dat het totaal niet klopt. Wat zeg je?',
           hint: 'Wat weet jij al, en wat vraagt hij van je?',
           options: [
-            '“Wat vind je zelf van de bedragen die erin staan?”',
-            '“Kun je het voor het sturen nog eens rustig doorlezen?”',
-            '“Ziet er netjes uit, ik kijk straks zelf de puntjes na.”',
-            '“Nog niet: het totaal onderaan is niet de som van de regels.”',
+            '“Wat vind je zelf van het totaal dat onderaan staat?”',
+            '“Loop je het totaal voor het versturen nog een keer na?”',
+            '“Stuur maar, dan bel ik de klant straks over het totaal.”',
+            '“Nog niet: het totaal klopt niet. Tel de regels nog eens op.”',
           ],
-          answer: '“Nog niet: het totaal onderaan is niet de som van de regels.”',
-          why: 'Hij vraagt of het goed is, en jij ziet een fout die straks bij de klant ligt. Zeg dus wat er mis is. Vraag je wat hij er zelf van vindt, dan moet hij raden wat jij al weet.',
+          answer: '“Nog niet: het totaal klopt niet. Tel de regels nog eens op.”',
+          why: 'Hij vraagt of het goed is, er is haast, en jij ziet de fout. Zeg dus wat er mis is; hij kan hem zelf herstellen. Vraag je wat hij vindt, of laat je hem het nog eens nalopen, dan moet hij raden wat jij al weet. Zulke vragen passen als er tijd is om te leren.',
         },
         {
           q: 'In welke situatie past een vraag het best, beter dan meteen zeggen wat jij vindt?',
@@ -500,16 +500,16 @@ export default {
           why: 'Hij heeft kennis die jij mist en hij moet er zelf mee verder. In de andere drie weet jij iets wat nu nodig is, of er wordt om je mening gevraagd.',
         },
         {
-          q: 'Een collega wil morgen een nieuwe looproute invoeren. Jij vindt dat de operators er eerst naar moeten kijken, en dat is niet gebeurd. Je wilt dat hij meteen weet wat jij vindt. Wat zeg je?',
+          q: 'Een collega wil morgen een nieuwe looproute invoeren. De operators hebben hem nog niet gezien, en jij vindt dat dat eerst moet. Wat zeg je?',
           hint: 'Stel dat jij die collega bent. Na welke zin hoef je niet te raden wat er bedoeld wordt?',
           options: [
             '“Denk je niet dat de operators hier iets van gaan vinden?”',
-            '“Heb je de operators er eigenlijk wel bij betrokken?”',
-            '“Ik zou eerst de operators laten kijken, want zij lopen hem.”',
-            '“Hoe denk je dat de operators morgen gaan reageren?”',
+            '“Prima, al had ik het zelf eerst aan de operators gevraagd.”',
+            '“Laat hem eerst aan de operators zien, want zij lopen hem.”',
+            '“Hoe denk je dat de operators er morgen op reageren?”',
           ],
-          answer: '“Ik zou eerst de operators laten kijken, want zij lopen hem.”',
-          why: 'Je hebt al een mening, dus zeg die met je reden. In de drie vragen hoort hij dat er iets mis is, en moet hij raden wat jij wilt.',
+          answer: '“Laat hem eerst aan de operators zien, want zij lopen hem.”',
+          why: 'Je hebt een mening, dus zeg die, met je reden. In de twee vragen hoort hij dat er iets mis is, en moet hij raden wat. Bij “prima, al had ik…” hoort hij vooral prima, en gaat de route morgen gewoon in.',
         },
         {
           q: 'Je zei tegen Wouter: “Ik vind je planning te krap.” Hij legt nu al twee minuten uit waarom alles klopt, en jullie komen niet verder. Je wilt dat hij weer naar de planning kijkt in plaats van naar jou. Wat zeg je?',

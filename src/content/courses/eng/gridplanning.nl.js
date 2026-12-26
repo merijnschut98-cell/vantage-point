@@ -130,10 +130,10 @@ export default {
           why: '100 gedeeld door 1.000 is 0,1. Boven de 1 kan niet: de groep kan nooit meer gebruiken dan alle huizen samen kunnen. En bij meer huizen daalt de factor juist, want hoe groter de groep, hoe meer de pieken over de avond verspreid raken.',
         },
         {
-          q: 'Een planner weet hoeveel stroom een huis in een oude wijk op gas op het drukste moment nodig heeft. Dat getal gebruikt hij ook voor een nieuwe wijk met warmtepompen. Wat kan een collega het beste zeggen?',
-          options: ['“Laat dat getal staan, en tel er een kwart bij op voor de zekerheid”', '“Reken met minder huizen, zodat de uitkomst weer klopt”', '“Behandel de hele wijk in je som als één grote klant”', '“Reken apart uit wat de warmtepompen en laadpalen samen vragen”'],
-          answer: '“Reken apart uit wat de warmtepompen en laadpalen samen vragen”',
-          why: 'Op gas kookt of wast iedereen op zijn eigen moment. Warmtepompen draaien op een koude avond bijna allemaal samen, dus het oude getal is veel te laag. Een kwart erbij is een gok. Per soort apparaat rekenen laat zien waar de piek echt vandaan komt.',
+          q: 'Een planner weet hoeveel stroom een huis in een oude wijk op het drukste moment vraagt. Dat getal wil hij ook gebruiken voor een nieuwe wijk zonder gas. Wat kan een collega het beste zeggen?',
+          options: ['“Goed, maar tel een kwart op bij dat getal, voor de zekerheid.”', '“Goed, want nieuwe huizen zijn juist zuiniger met stroom.”', '“Neem liever het gemiddelde van een paar oude wijken.”', '“Reken apart uit wat de warmtepompen samen vragen.”'],
+          answer: '“Reken apart uit wat de warmtepompen samen vragen.”',
+          why: 'Zonder gas verwarmt iedereen met stroom. Koken en wassen doet elk huis op zijn eigen moment, maar op een koude avond draaien bijna alle warmtepompen samen. Een oud getal is dan veel te laag, en een kwart erbij is een gok. Per soort apparaat rekenen laat zien waar de piek vandaan komt.',
         },
       ],
       practice: [
@@ -943,10 +943,10 @@ export default {
           why: 'Verleg je het open punt, dan verhuizen er stations van de volle naar de rustige streng. Dat is een kwestie van schakelen, zonder graven. Een nieuwe streng of trafo kost veel meer.',
         },
         {
-          q: 'Een wijk krijgt stroom via een ring van kabels. Na een storing rijdt een monteur nu langs de netstations om daar te schakelen. De netbeheerder maakt die schakelaars op afstand bedienbaar. Wat wordt daardoor beter?',
-          options: ['De kabels kunnen er meer stroom door aan', 'De reservekabel krijgt meer ruimte over', 'De kabels gaan minder vaak stuk', 'De stroom is sneller terug na een storing'],
-          answer: 'De stroom is sneller terug na een storing',
-          why: 'Rijden en zoeken kost uren, een druk op de knop een paar minuten. Verder blijven de kabels zoals ze waren: even dik en even kwetsbaar. Wil je minder storingen of meer ruimte, dan moet je dus iets anders doen.',
+          q: 'In een wijk valt de stroom ongeveer één keer per jaar uit. Een monteur rijdt dan langs de stations om de stroom om te leiden. De netbeheerder maakt die schakelaars op afstand bedienbaar. Wat merkt de wijk?',
+          options: ['De stroom valt minder vaak uit, want de kabels gaan langer mee', 'De stroom valt niet meer uit, want er is een reservekabel', 'Niets, want de kapotte kabel moet toch gerepareerd worden', 'De stroom valt even vaak uit, maar is veel eerder terug'],
+          answer: 'De stroom valt even vaak uit, maar is veel eerder terug',
+          why: 'Rijden en zoeken kost een uur of meer, op een knop drukken een paar minuten. De klanten krijgen dan stroom via een andere weg, en de kapotte kabel kan later gerepareerd worden. De kabels zelf blijven even kwetsbaar. Wil je minder storingen, dan moet je dus iets anders doen.',
         },
         {
           q: 'De netstations (transformatorhuisjes) van een wijk liggen aan een ring van twee kabels. Op één plek staat die ring open. Wat klopt daarover? Kies alle juiste antwoorden.',
@@ -1595,11 +1595,11 @@ export default {
         },
         {
           lintOk: 'Geen spijt wordt vaak gelezen als weinig geld kwijt; de les bedoelt nuttig in elk scenario.',
-          q: 'Een netbeheerder weet niet hoe snel het stroomverbruik groeit. Toch koopt hij nu alvast een stuk grond voor een station. Hij noemt dat “no regret”: geen spijt. Waarom krijgt hij daar geen spijt van?',
+          q: 'Een netbeheerder weet zeker dat er ooit een station bij moet, maar niet of dat over vijf of vijftien jaar is. Hij zoekt een stap waar hij nu geen spijt van krijgt. Welke past?',
           hint: 'Hij kent de toekomst niet. Bij welke uitgave maakt dat niet uit?',
-          options: ['Omdat de buurt er op dit moment geen bezwaar tegen maakt', 'Omdat het de goedkoopste keuze is die hij nu heeft', 'Omdat hij die grond bij snelle én bij trage groei nodig heeft', 'Omdat hij er geen vergunning voor hoeft aan te vragen'],
-          answer: 'Omdat hij die grond bij snelle én bij trage groei nodig heeft',
-          why: 'Het station komt er toch, alleen het jaar is onzeker. Grond zoeken duurt lang, dus wie nu koopt wint later jaren. Groeit het verbruik langzaam, dan ligt de grond gewoon wat langer klaar. Een heel station bouwen is wél iets waar je spijt van kunt krijgen.',
+          options: ['Het station nu bouwen, want bouwen duurt toch al jaren', 'Wachten tot de groei duidelijk is, want dat kost niets', 'De grond nu kopen, want geschikte grond is lastig te vinden', 'Plannen op de snelste groei, want dan zit je altijd goed'],
+          answer: 'De grond nu kopen, want geschikte grond is lastig te vinden',
+          why: 'De grond is hoe dan ook nodig. Komt de groei langzaam, dan ligt hij wat langer klaar. Een station dat tien jaar leeg staat, is wél spijt. Wachten lijkt gratis, maar grond en vergunningen kosten jaren, en die heb je bij snelle groei niet. Zo’n stap heet no-regret.',
         },
         {
           q: 'Het net in een gebied is vol en er staan vier projecten op de wachtlijst. Volgens de regels mag één soort project als allereerste. Welk?',
@@ -1792,12 +1792,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Er zijn te weinig ingenieurs voor alles. Je kunt project P doen: 20 MW ruimte voor de wachtlijst. Of Q en R samen: 6 MW ruimte, en een oud station dat minder kans heeft om uit te vallen. Wat vraag je het beste als eerste?',
+          q: 'Er zijn te weinig ingenieurs. Project P geeft 20 MW ruimte voor de wachtlijst. In dezelfde tijd kun je ook Q en R doen: 6 MW ruimte, en een oud station wordt betrouwbaarder. Wat is de beste eerste vraag?',
           kind: 'best',
-          options: ['Welke van de drie projecten het minst kost', 'Of een aannemer project Q kan voorbereiden', 'Of er mensen gevaar lopen als dat oude station uitvalt', 'Hoeveel klanten er op de wachtlijst staan bij Q'],
-          answer: 'Of er mensen gevaar lopen als dat oude station uitvalt',
+          options: ['Hoeveel uren van ingenieurs er per MW nodig zijn', 'Of een aannemer project Q kan voorbereiden', 'Wat er kan gebeuren als het oude station uitvalt', 'Hoeveel klanten er op de wachtlijst staan bij Q'],
+          answer: 'Wat er kan gebeuren als het oude station uitvalt',
           close: 'Of een aannemer project Q kan voorbereiden',
-          why: 'Lopen er mensen gevaar, dan gaat het oude station voor, hoeveel ruimte P ook geeft. Dat ene antwoord kan de hele keuze omdraaien. Is er geen gevaar, dan is de aannemer de beste volgende vraag: die maakt ingenieurs vrij om meer te doen.',
+          why: 'Kan er iemand gewond raken als het station uitvalt, dan gaat dat voor, hoeveel ruimte P ook geeft. Dat ene antwoord kan de keuze omdraaien. Uren per MW zegt alleen iets over ruimte, en daar wint P toch al. Is er geen gevaar, dan is de aannemer de beste volgende vraag: die maakt ingenieurs vrij.',
         },
         {
           q: 'Een netbeheerder kiest welke knelpunten het eerst worden aangepakt. Welke vraag stelt elk criterium?',
@@ -2615,10 +2615,10 @@ export default {
           why: 'Het koelhuis krijgt dus ook geld als er een zachte winter komt en niemand belt. Wordt het elk jaar drukker, dan belt de netbeheerder vaker en loopt de tweede post op. Op een dag is de kabel dan goedkoper.',
         },
         {
-          q: 'Een netbeheerder stelt een kabelverzwaring uit. In plaats daarvan betaalt hij klanten om op drukke uren minder te gebruiken: hij koopt flex in. Wanneer loont dat uitstel niet meer?',
-          options: ['Als de klant met flex een hoger tarief betaalt', 'Als de flex per jaar meer kost dan het uitstel', 'Na vijf jaar, volgens de Systeemcode', 'Als de kabel meer dan 80% belast is'],
-          answer: 'Als de flex per jaar meer kost dan het uitstel',
-          why: 'Uitstel bespaart ieder jaar evenveel rente, maar de betalingen aan klanten groeien mee met de drukte. Op een dag kosten die meer dan de rente die je spaart. Dan is de kabel goedkoper. Hoe vol de kabel nu is, zegt daar niets over.',
+          q: 'Een netbeheerder stelt een zwaardere kabel uit. Dat bespaart € 50.000 per jaar. Wel betaalt hij klanten om bij drukte minder te gebruiken: € 20.000 dit jaar, daarna € 35.000 en € 55.000. Wat is je conclusie?',
+          options: ['Over drie jaar samen is er meer bespaard dan betaald: ga door', 'In jaar drie is de kabel goedkoper: start de bouw ruim ervoor', 'Zolang genoeg klanten meedoen, blijft betalen goedkoper dan bouwen', 'Wacht tot de kabel vol zit: dan pas is bouwen goedkoper'],
+          answer: 'In jaar drie is de kabel goedkoper: start de bouw ruim ervoor',
+          why: 'In het derde jaar kost uitstel meer dan het bespaart. Dat je in de eerste jaren iets overhield, verandert daar niets aan: elk jaar langer wachten kost dan geld. Bouwen duurt jaren, dus begin op tijd. Hoe vol de kabel is, zegt niets over wat goedkoper is.',
         },
         {
           q: 'Een netbeheerder betaalt klanten om op drukke avonden minder stroom te gebruiken. In de wijk komen steeds meer warmtepompen. Waarom wordt dat betalen ieder jaar duurder?',

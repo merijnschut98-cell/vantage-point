@@ -1280,10 +1280,10 @@ export default {
       title: 'Balance and frequency',
       pre: [
         {
-          q: 'All over Europe the current goes back and forth 50 times a second: the frequency. Then a large power plant fails somewhere in Europe. What do you notice first, in the Netherlands too?',
-          options: ['The voltage in your socket briefly doubles', 'The frequency dips a little below 50', 'The transformer kiosks in the Netherlands switch off', 'The power price on your bill goes up at once'],
-          answer: 'The frequency dips a little below 50',
-          why: 'Suddenly more power is used than made. The other plants have to absorb that for a moment and turn a fraction slower, like a cyclist going up a hill. All generators in Europe are tied together, so you see it everywhere at once. After that, reserves step in.',
+          q: 'Somewhere in Europe a large power plant fails. More power is then used than made. What happens in the Netherlands in the first seconds?',
+          options: ['Nothing, because the plant is in another country', 'The running power plants turn a fraction slower', 'Some of the homes lose power for a few moments', 'Extra wind turbines start up to cover the shortage'],
+          answer: 'The running power plants turn a fraction slower',
+          why: 'The other plants absorb the shortage for a moment and slow down, like a cyclist going up a hill. All generators in Europe are tied together, so you see it everywhere: the frequency dips a little below 50 hertz. Only after that do reserves step in. Cutting off homes is the last emergency step.',
         },
       ],
       parts: [
@@ -1800,10 +1800,10 @@ export default {
           why: 'A regional operator is a regulated monopoly, so customers cannot switch. The ACM sets how much income it may earn through tariffs. Your supplier only sells energy.',
         },
         {
-          q: 'A street is without power for an hour. The wiring inside the houses is fine. Where does the cause most likely lie?',
-          options: ['At the power plants that generate it', 'In TenneT’s 380 kV grid', 'In the wiring of one of the houses itself', 'In the cables of the area or the street'],
-          answer: 'In the cables of the area or the street',
-          why: 'Cable damage, failing joints and blown fuses in the cables of the area and the street cause most outages. The national grid and the power plants are much less often the cause.',
+          q: 'In one street the power fails, for an hour. A few streets away the lights are simply on. What is the most likely cause?',
+          options: ['A power plant somewhere that has failed', 'A fault in TenneT’s national grid', 'Too much power use in the rest of the country', 'A broken cable or fuse in the area'],
+          answer: 'A broken cable or fuse in the area',
+          why: 'If something fails nationally, many more people notice than one street. Most outages start close by: a digger hits a cable, an old joint gives up or a fuse blows. The national grid and the power plants are much less often the cause.',
         },
         {
           q: 'A private fund wants to buy a regional grid operator. Who owns it today, and can the owners sell it?',
@@ -2855,15 +2855,15 @@ export default {
           why: 'Municipalities can apply up to ten years ahead for housing and schools. That creates no extra room at the station, but secures a timely place in the queue.',
         },
         {
-          q: 'Three years ago property developers were promised 20 megawatts, but they still use nothing. So the station counts as full, and other companies are on a waiting list. What helps those companies most?',
+          q: 'Three years ago property developers were promised 20 megawatts, and they still use nothing. So the station counts as full, and other companies are waiting. What gives those companies room fastest, without overloading the station later?',
           options: [
-            'Stop counting the promises, so that the station no longer looks full',
-            'Raise the station’s limit on paper, so that the promises fit',
-            'Ask back promised room that stays unused, and give it to others',
-            'Make the map green again, until the developers really start building',
+            'Asking the developers in which year they will build',
+            'Having the station reinforced, so that everyone fits',
+            'Agreeing that unused room goes back to the grid',
+            'Not counting the 20 megawatts as long as nothing is built',
           ],
-          answer: 'Ask back promised room that stays unused, and give it to others',
-          why: 'Promised room has to be there on the day the customer wants to use it, so it counts. Once someone gives it back, another can have it. The other three change something on paper: if the developers do build, the station gets overloaded.',
+          answer: 'Agreeing that unused room goes back to the grid',
+          why: 'Another customer can have the room only once it is given back. Knowing when they will build frees nothing, and reinforcing takes years. Not counting the promises looks fastest, but is dangerous: if the developers do build, the station gets overloaded. In the Netherlands this rule is called GOTORK.',
         },
       ],
       practice: [

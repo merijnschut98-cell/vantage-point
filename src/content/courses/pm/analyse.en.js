@@ -362,16 +362,16 @@ export default {
           "why": "Dots measure what people think and who has influence in the room. Whether the idea is right you only know once you test it with data."
         },
         {
-          "q": "A batch of 40 quotes went out with the wrong tariff and customers are calling in anger. The root cause is still unclear. What do you do first?",
+          "q": "Today you discover that 40 quotes went out with a wrong tariff. No customer has called yet. What do you do first?",
           "hint": "Picture tomorrow morning under each option. Which trouble is still there?",
           "options": [
-            "Hold a fishbone session, so that the fix is right the first time",
-            "Recall the 40 quotes, call the customers and then look for the cause",
-            "Change the tariff table and measure for a month whether the complaints fall",
-            "First give the possible causes points and test the best three"
+            "Work out with the team what made the tariff wrong",
+            "Call the customers and withdraw the 40 quotes",
+            "Correct the tariff in the system, for the next quotes",
+            "Wait until a customer calls, and then send a new one"
           ],
-          "answer": "Recall the 40 quotes, call the customers and then look for the cause",
-          "why": "There are clients with a wrong price now, and every day that gets worse. So first recall the quotes. That is called containment. What caused it you work out calmly afterwards, or it happens again next month."
+          "answer": "Call the customers and withdraw the 40 quotes",
+          "why": "Tomorrow a customer may say yes to such a wrong price, and then you are stuck with it. So first take them back. That is called containment. Correcting the system has to be done too, but these 40 are then still out there. What caused it you work out calmly afterwards."
         },
         {
           "q": "You have three weeks to find the cause of a problem. Your team scored 12 possible causes: 105, 95, 60, 45, 30 and the rest below 20. Which ones will you test with data?",
@@ -1148,15 +1148,15 @@ export default {
       "title": "Building a pareto and stratifying",
       "pre": [
         {
-          "q": "In a list of 200 late requests, colleagues wrote down the reason in their own words. You want a chart with one bar per kind of reason. What do you do first?",
+          "q": "In a list of 200 late requests each request has a reason, such as “drawing missing”, “no drawing attached” or “customer not reached”. You want a chart with the biggest reasons. What do you do first?",
           "options": [
-            "Sort the list by text and take the text that occurs most as the first bar",
-            "Fix a list of kinds of reasons and put each request under one kind",
-            "Work out a percentage per written reason and add those up",
-            "Split the requests by region and see which region scores worst"
+            "Count which literal text occurs most often in the list",
+            "Choose a few kinds of reasons, and put each request in one",
+            "Give all these reasons their own bar, from high to low",
+            "Count per region how many requests were late"
           ],
-          "answer": "Fix a list of kinds of reasons and put each request under one kind",
-          "why": "“Drawing missing” and “no drawing with request” are the same reason, but a computer counts them as two. Once each request belongs to one kind, you can count and sort. Looking per region is a good next step."
+          "answer": "Choose a few kinds of reasons, and put each request in one",
+          "why": "“Drawing missing” and “no drawing attached” are the same reason, but as text they are two. If you count literally, the biggest reason looks small. Once each request belongs to one kind, you can count and sort. Looking per region is a good next step."
         }
       ],
       "parts": [
@@ -1816,15 +1816,15 @@ export default {
       "title": "A cause is a hypothesis",
       "pre": [
         {
-          "q": "At a grid operator, requests are often late. A planner says: “That is because paper forms arrive incomplete.” Nobody has counted that yet. What is his statement at this moment?",
+          "q": "At a grid operator, requests are often late. An experienced planner says: “That is because of the paper forms, something is always missing.” What do you do with that statement?",
           "options": [
-            "A fact, because the planner works with the forms daily and sees it happen himself",
-            "The root cause, because he names one concrete reason",
-            "A hypothesis: a statement that you can confirm or refute with data",
-            "An open question, because nobody has measured it yet"
+            "Take it as the cause, because he sees it happen daily",
+            "Leave it out, because one person’s opinion says nothing",
+            "Count whether paper requests are late more often than others",
+            "Replace the paper forms with digital ones right away"
           ],
-          "answer": "A hypothesis: a statement that you can confirm or refute with data",
-          "why": "He names a concrete cause, but nobody has checked it: that is a hypothesis. His experience makes it more likely, not a fact. It is not a question either, because he claims something."
+          "answer": "Count whether paper requests are late more often than others",
+          "why": "His experience is a good tip, but experienced people too mostly remember what stood out. Count it, and you know whether it is right before you spend money on new forms. Such a statement that you can check is called a hypothesis."
         }
       ],
       "parts": [
@@ -2040,15 +2040,15 @@ export default {
       "title": "Simple evidence",
       "pre": [
         {
-          "q": "You suspect that requests on paper are late more often than online requests. For each request of the last quarter you know whether it came on paper or online, and whether it was late. What is the simplest way to test your suspicion?",
+          "q": "You suspect that requests on paper are late more often than online requests. Many more requests come in online than on paper. What is the simplest way to test your suspicion?",
           "options": [
-            "Compare the best week with the worst week",
-            "Work out how many requests were late per week on average",
-            "Plot the number of late requests per week in a line chart",
+            "Check whether more requests are late in busy weeks",
+            "Read through the last ten late requests one by one",
+            "Count how many paper and online requests were late",
             "Work out for paper and for online what share was late"
           ],
           "answer": "Work out for paper and for online what share was late",
-          "why": "Your suspicion is about two groups, so you compare those two groups. The other three lump paper and online together: they show how much is late, or when, but not whether paper is worse."
+          "why": "Suppose 40 of the 180 online requests are late, and 30 of the 60 on paper. If you just count, online looks worse. As a share it is 22% against 50%, and then paper is clearly worse. Why that is so, you find out afterwards."
         }
       ],
       "parts": [
@@ -2154,26 +2154,26 @@ export default {
           "hint": "Ask which group the share belongs to."
         },
         {
-          "q": "In a chart, each dot is a week. To the right: how many requests lie at design, from 20 to 65. Upwards: how long they wait, from 1.5 to 6.4 days. The dots slope upwards, close to a line. What do you see here?",
+          "q": "In a chart, each dot is a week. To the right: how many requests lie at design. Upwards: how long they wait. The dots slope upwards, close to a line. What do you know now?",
           "options": [
-            "A weak relation: the dots lie too far apart to see anything in them",
-            "A strong relation: the more requests lie there, the longer they wait",
-            "A strong relation: the more requests lie there, the shorter they wait",
-            "No relation: with equally many requests the wait changes from week to week"
+            "The crowding at design is the cause of the waiting",
+            "In weeks with more requests the waiting is longer",
+            "The waiting gets longer week after week",
+            "The waiting goes up and down, whatever the number of requests"
           ],
-          "answer": "A strong relation: the more requests lie there, the longer they wait",
-          "why": "Dots that rise together mean that both go up. If they lie close to a line, the relation is strong. A wide cloud is a weak relation. What causes it, the chart does not say."
+          "answer": "In weeks with more requests the waiting is longer",
+          "why": "The dots show that the two rise together, and close to a line means: strongly. Whether the crowding is the cause, the chart does not say; perhaps people were ill in those weeks too. And to the right is the number of requests, not the time."
         },
         {
-          "q": "Normally 8 requests per week are late: the median, the middle number. After an improvement there are 6, 5, 7, 8, 5, 6 and 4. The rule is: six weeks in a row below the median is a real change. A week exactly on the median does not count. How do you read these seven weeks?",
+          "q": "Normally 8 requests a week are late; that is the median. After an improvement there are 6, 5, 7, 8, 5, 6 and 4. Six weeks in a row below the median suggests a real change. Is there one?",
           "options": [
-            "No: the week with 8 breaks the run, so at most three weeks in a row remain",
-            "No: seven weeks is too short, you need at least ten",
-            "Not yet: the numbers have to be at least two below the 8",
-            "Yes: you skip the week with 8, and then six weeks in a row are below the median"
+            "No, because the week with 8 breaks the run",
+            "No, because the week with 7 is too close to 8",
+            "Yes, because the average is now below 8",
+            "Yes, because the week with 8 does not count"
           ],
-          "answer": "Yes: you skip the week with 8, and then six weeks in a row are below the median",
-          "why": "You skip the 8 and keep 6, 5, 7, 5, 6 and 4: six in a row. That rarely happens by chance, so something has probably really changed. How far a week lies below the median does not count in this rule."
+          "answer": "Yes, because the week with 8 does not count",
+          "why": "A week exactly on the median picks no side: you skip it, and the run goes on. Then 6, 5, 7, 5, 6 and 4 are left: six in a row. That rarely happens by chance. A lower average can also come from one good week."
         },
         {
           "q": "For twelve weeks you counted how many requests were late: 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7. What is the median, so the middle number when you put them in order?",

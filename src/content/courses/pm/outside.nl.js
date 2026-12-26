@@ -1906,16 +1906,16 @@ export default {
           "why": "De sponsor beslist over geld, tijd en risico. Hoor je wat het daarvoor betekent, dan kun je het doorgeven zonder de techniek te begrijpen. Doorvragen naar de oorzaak is nuttig voor de expert zelf, maar jij weet daarna nog steeds niet wat het project ervan merkt."
         },
         {
-          "q": "Je wilt zeker weten dat je een expert goed begrepen hebt voordat je het aan de sponsor vertelt. Wat doe je bij terugvertellen?",
-          "hint": "Kijk naar de twee woorden: wat gaat er terug, en naar wie?",
+          "q": "Een expert heeft je een lastig technisch punt uitgelegd. Morgen vertel je het aan de sponsor. Hoe kom je er vandaag het best achter of je het goed begrepen hebt?",
+          "hint": "Wie laat bij elke optie iets zien: de expert of jij?",
           "options": [
-            "Het verslag van het overleg ter controle en goedkeuring naar de expert sturen",
-            "De expert de basis van projectmanagement uitleggen",
-            "Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren",
-            "De expert de wijziging aan de operators laten uitleggen"
+            "De expert vragen je verslag van het gesprek na te kijken",
+            "De expert vragen het nog eens uit te leggen, maar simpeler",
+            "Het punt aan de expert vertellen, en hem laten verbeteren",
+            "De expert vragen morgen mee te gaan naar de sponsor"
           ],
-          "answer": "Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren",
-          "why": "Klopt er iets niet, dan verbetert hij het meteen, en niet pas als de sponsor het verkeerd heeft gehoord. En je hebt dan een gewone zin waar hij achter staat. Een verslag laten nakijken kan ook, maar dan test je niet of jij het snapt."
+          "answer": "Het punt aan de expert vertellen, en hem laten verbeteren",
+          "why": "Als jij het vertelt zoals je het morgen doet, hoort hij meteen waar het misgaat. En je houdt er een gewone zin aan over waar hij achter staat. Een verslag nakijken lijkt erop, maar daarin kun je zijn woorden overschrijven zonder ze te snappen. Dit heet terugvertellen, en het komt uit de zorg."
         },
         {
           "q": "Je vertaalt het jargon van een expert voor de sponsor. Wat is daarbij een klassieke fout?",
@@ -2176,15 +2176,15 @@ export default {
           "why": "Weet iedereen vanaf dag één dat er iemand meekijkt, dan hoort het gewoon bij het werk. Begin je er pas mee nadat er iets misging, dan denkt de expert dat je hem niet meer vertrouwt."
         },
         {
-          "q": "Een expert klaagt: “We hebben geen tijd voor papierwerk.” Welk antwoord houdt de nuttige controles over en toont respect?",
+          "q": "Een expert in je project klaagt: “Al die formulieren en controles, daar heb ik geen tijd voor.” Wat zeg je het best?",
           "options": [
-            "“Papierwerk hoort bij het project, dus de controles blijven zoals ze zijn.”",
-            "“Welke controles vangen volgens jou echt problemen? Die houden we.”",
-            "“Prima, dan vervallen de controles en ben jij verantwoordelijk.”",
-            "“Ik vraag de sponsor de controles verplicht te stellen.”"
+            "“Ik snap het, maar ze horen nu eenmaal bij het project.”",
+            "“Welke controle heeft bij jou weleens een fout gevonden?”",
+            "“Goed, jij bent de expert. Dan slaan we de controles over.”",
+            "“Ik zoek iemand die de formulieren voor je invult.”"
           ],
-          "answer": "“Welke controles vangen volgens jou echt problemen? Die houden we.”",
-          "why": "Hij heeft misschien gelijk dat een deel van de formulieren niets oplevert. Hij weet zelf het best welke controle echt fouten vindt. Laat je alles vallen, dan verdwijnt ook die ene nuttige."
+          "answer": "“Welke controle heeft bij jou weleens een fout gevonden?”",
+          "why": "Misschien heeft hij gelijk dat een deel van de formulieren niets oplevert, en hij weet dat zelf het best. Wat fouten vindt, houd je; de rest mag weg. Sla je alles over, dan verdwijnt ook die ene nuttige. Laat je een ander invullen, dan kijkt er niemand meer echt naar."
         }
       ],
       "practice": [

@@ -367,15 +367,15 @@ export default {
           "why": "If you really have another job lined up, you can calmly say no to a bad offer. If you bluff, the client only has to ask one more question and he no longer believes you."
         },
         {
-          "q": "A buyer threatens: “Then we’ll simply switch to the competitor.” What do you look at to see how strong that alternative really is?",
+          "q": "You supply parts for machines. A client’s buyer threatens: “Then we’ll switch to the competitor next month.” What says most about how strong that threat is?",
           "options": [
-            "How often the buyer raises their voice in the meeting",
-            "How many people on the client side take part in the decision",
-            "What it costs them in time and testing to actually switch",
-            "How long your firm has been working for this client"
+            "Whether the competitor has already offered a lower price",
+            "Whether the buyer has threatened to switch before",
+            "Whether the client has to test new parts for months first",
+            "Whether the buyer may decide on the switch himself"
           ],
-          "answer": "What it costs them in time and testing to actually switch",
-          "why": "An alternative is only strong if the switch is doable. High switching costs make the threat weaker, however tough it sounds."
+          "answer": "Whether the client has to test new parts for months first",
+          "why": "A lower price sounds strong, but if switching takes months of testing and approving, it will not work next month. Those switching costs make his alternative weaker, however tough it sounds. So ask about it calmly: “How long does such an approval take at your company?”"
         }
       ],
       "practice": [
@@ -1158,15 +1158,15 @@ export default {
       "title": "Concessions: give little, get something",
       "pre": [
         {
-          "q": "A client asks you to lower your fee. Which reply trades rather than gives?",
+          "q": "A client asks for a 5% discount on your quote. You are willing to give him something. Which answer is the strongest?",
           "options": [
-            "“If you confirm the start date this week, I can look at the fee.”",
-            "“Fine, I’ll take 5% off the total so we can move on.”",
-            "“I’ll see what I can do and get back to you.”",
-            "“Sorry, we don’t lower our rates, not even for regular clients.”"
+            "“That is possible, if you confirm the start date this week.”",
+            "“That is possible, but then this really is my last offer.”",
+            "“That is possible, because we enjoy working with you.”",
+            "“5% won’t work, but I am willing to take 3% off.”"
           ],
-          "answer": "“If you confirm the start date this week, I can look at the fee.”",
-          "why": "Asking them to confirm the start date ties your step to one of theirs. “5% off” gives for nothing, “I’ll see what I can do” is heard as yes, and “we don’t lower our rates” closes the talk."
+          "answer": "“That is possible, if you confirm the start date this week.”",
+          "why": "You give something and get something in return. With the other three you give away money without a trade. At 3% the client thinks: so there is more to be had. And a last offer sounds firm, but by then you have already given in."
         }
       ],
       "parts": [
@@ -3084,15 +3084,15 @@ export default {
           "why": "People who mainly stand up for themselves fight. People who mainly look to the other give in. If you do both, you search on together. The model calls those two things assertiveness and cooperativeness. Hurry and power can play a part, but the model does not sort the styles by them."
         },
         {
-          "q": "A client has sent you data, but part is still missing. Which line thanks him without making yourself small and asks for what you need?",
+          "q": "A client has sent you data, but the last two weeks are missing. You want to be friendly and clear, as equals. Which line do you send?",
           "options": [
-            "“Sorry to take up your time; I know you’re far busier than me.”",
-            "“You probably know best, but maybe we could look at it once more together?”",
-            "“No need to thank you; delivering the data was your job anyway.”",
-            "“Thanks for the data. I need the last two weeks too, by Wednesday.”"
+            "“Sorry to bother you again, but I am missing two weeks.”",
+            "“Thanks! Could you perhaps have another look at the data?”",
+            "“Two weeks are missing. They have to be here on Wednesday.”",
+            "“Thanks! Could you send the last two weeks on Wednesday?”"
           ],
-          "answer": "“Thanks for the data. I need the last two weeks too, by Wednesday.”",
-          "why": "It thanks for real work and then asks clearly, as an equal. “Sorry to take up your time” and “you probably know best” defer; “no need to thank you” withholds appreciation."
+          "answer": "“Thanks! Could you send the last two weeks on Wednesday?”",
+          "why": "You thank him for the work, and he knows just what you need and when. No need to say sorry: asking for what is missing is ordinary work. “Another look” is friendly, but he has to guess what is missing. Without thanks it sounds like an order."
         },
         {
           "q": "In a court study two witnesses tell the same story: one with “sort of” and “I guess”, the other without. Who did participants find more credible?",

@@ -108,16 +108,16 @@ export default {
           "why": "Addresses that start with 192.168 are private: they work inside the company network, not on the internet. Many companies use the same numbers, so a visitor from outside needs another, secured way in."
         },
         {
-          hint: 'Think of the contacts in your phone: you tap a person, not digits. Which job in a network is like that?',
-          "q": "You open a program through the name of the server, but computers find each other with a number, the IP address. That is where DNS comes in. What does it do?",
+          hint: 'With the number it does work. So what is already fine, and which step is left?',
+          "q": "A program opens if you type in the number of the server, its IP address. With the name of the server it does not work. Where do you look for the fault first?",
           "options": [
-            "It looks up the right IP address for a server name",
-            "It gives a laptop a free IP address automatically",
-            "It stops traffic between two parts of the network",
-            "It connects the computers of two buildings with a cable"
+            "At DNS, the address book of the network",
+            "At DHCP, which hands out numbers in the network",
+            "At the firewall, which can hold back traffic",
+            "At the server, which may have gone down"
           ],
-          "answer": "It looks up the right IP address for a server name",
-          "why": "DNS is the phone book of the network: name in, number out. If the server gets a new address, you change it in one place and the name keeps working. Handing a free address to a laptop is the work of another system, DHCP."
+          "answer": "At DNS, the address book of the network",
+          "why": "With the number it works, so the server is on and the traffic gets through. Just the step from name to number goes wrong. DNS does that step, like the contacts in your phone. If a server gets a new number, you change it there. DHCP gives devices a number, but does not look up names."
         },
         {
           "q": "One device has address 10.20.5.17/24, another 10.20.6.10/24. The /24 means that the first three numbers show which part of the network a device is in. What is needed to let the two talk to each other?",
@@ -1485,15 +1485,15 @@ export default {
           "why": "The RPO looks back: how much work may be gone? With an RPO of an hour you must therefore make a copy at least once an hour. The RTO looks forward: how long may it take before everything runs again? A system can be back quickly and still miss a day of data."
         },
         {
-          "q": "The MES crashes at 02:00. The on-call engineer only gets the alert at 03:30, restoring then takes 2.5 hours and testing an hour. From which moment does the recovery time (RTO) of this MES count?",
+          "q": "The production system crashes at 02:00, but the on-call team is only alerted at 03:30. At 07:00 everything runs again. The agreed recovery time (RTO) is 4 hours at most. The team says: “It took us 3.5 hours.” Was the agreement met?",
           "options": [
-            "From the crash at 02:00: the time until someone notices counts too",
-            "From the alert at 03:30, because that is when IT knows",
-            "From the start of the restore, because that is when real recovery begins",
-            "From the testing, because that is when the system comes back"
+            "No, because the hour and a half without an alert counts too",
+            "Yes, because recovery cannot start before there is an alert",
+            "Yes, because production was at a standstill at night anyway",
+            "You cannot tell until you know how much data was lost"
           ],
-          "answer": "From the crash at 02:00: the time until someone notices counts too",
-          "why": "The clock runs from the failure: the MES is down from 02:00, even if nobody knows. The lost time here is in noticing, not in restoring."
+          "answer": "No, because the hour and a half without an alert counts too",
+          "why": "The RTO is about how long the system may be down, and that was from 02:00 to 07:00: five hours. The team worked fast, but for the plant the whole standstill counts. So better monitoring helps more here than faster recovery. How much data may be lost is another agreement: the RPO."
         },
         {
           "q": "A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?",
@@ -1810,15 +1810,15 @@ export default {
       "title": "Tables, rows and keys",
       "pre": [
         {
-          "q": "In the MES (the production system) a downtime record carries only the machine name “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this?",
+          "q": "In the production system (MES) there is a stop of “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this confusion?",
           "options": [
-            "A faster database on a new server",
-            "More columns in the downtime table",
+            "A fixed list of names to choose from",
+            "An extra column with the length of the stop",
             "A daily backup of the whole database",
-            "A unique number for each machine"
+            "A number that belongs to one machine"
           ],
-          "answer": "A unique number for each machine",
-          "why": "Names can repeat and change. A unique number, the primary key, always points to exactly one machine."
+          "answer": "A number that belongs to one machine",
+          "why": "From a fixed list you still choose “Press 3”, without knowing which. Names can occur twice and can change too. A unique number per machine, the primary key, always points to one. The length and a backup say nothing about which press it was."
         }
       ],
       "parts": [
@@ -2709,15 +2709,15 @@ export default {
       "title": "Client, server and the layers of an application",
       "pre": [
         {
-          "q": "An operator sees “Connection to server lost” on the terminal. The terminal itself still works. Where is the problem most likely?",
+          "q": "The terminals along the line suddenly all say “No connection”. The terminals themselves are on and respond, and the machines keep running. Where is the problem most likely?",
           "options": [
-            "Between the terminal and the server, or in the server itself",
-            "In the screen or graphics card of the terminal",
-            "In the PLC (the controller) of the machine the terminal stands next to on the line",
-            "In the operator’s keyboard or scanner"
+            "In the server, or in the network leading to it",
+            "In the terminals, which are missing an update",
+            "In the controller of one of the machines",
+            "In the password of the operators"
           ],
-          "answer": "Between the terminal and the server, or in the server itself",
-          "why": "The terminal is only the window. The real work happens on the server, and that can’t be reached."
+          "answer": "In the server, or in the network leading to it",
+          "why": "A terminal is a window: the real work happens on one server. If that cannot be reached, all terminals notice at the same moment. An old terminal or a wrong password usually affects one. And with a broken controller a machine would stand still."
         }
       ],
       "parts": [
@@ -3535,15 +3535,15 @@ export default {
           "why": "Only the last number changes, and that stands for bug fixes (a patch). New features show in the middle number, and changes that can break something in the first. This convention is called semantic versioning; still read the list of changes, because not every supplier sticks to it."
         },
         {
-          "q": "For version 4.8.0 of your production system (MES) the list of changes says: “The field qty_good is now called quantity_good.” The interface to the business system (ERP) reads that field. What do you do before the update?",
+          "q": "Your production system (MES) is going to version 4.8.0. The list of changes says that the field qty_good is now called quantity_good. The ERP reads that field from the MES. What do you do?",
           "options": [
-            "Nothing: a new middle number does not break anything",
-            "Ask the supplier to rename the field back for your plant",
-            "Have the interface adapted to the new name and test it in acceptance",
-            "Install it and watch whether the ERP still gets its completion reports"
+            "Install it: a new middle number does not break anything",
+            "Ask the supplier to keep the old name for your company",
+            "Have the interface adapted, and test it together with the update",
+            "Install it, and watch on day one whether the field comes through"
           ],
-          "answer": "Have the interface adapted to the new name and test it in acceptance",
-          "why": "A new middle number should not break anything that exists, but the release notes say otherwise here, and they win. Waiting to see in production means completion reports that never reach the ERP."
+          "answer": "Have the interface adapted, and test it together with the update",
+          "why": "If the ERP looks for a field that no longer exists, nothing comes in. A new middle number should not break anything, but the list says otherwise here, and it wins. Watching on day one is too late: you are already missing reports. A version of your own means work again at every update."
         },
         {
           "q": "The PC that controls a machine runs Windows 10, an ordinary edition that gets no more free updates. The machine software doesn’t run on Windows 11 and the machine will be replaced in summer 2028. What is the soundest plan?",

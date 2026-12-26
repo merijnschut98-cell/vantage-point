@@ -907,10 +907,10 @@ export default {
       pre: [
         {
           lintOk: 'Allebei tegelijk op halve snelheid is de gewone reflex van een portfolio; juist die kost bij deze vraag geld.',
-          q: 'Twee capexprojecten hebben elk 3 maanden van hetzelfde engineeringteam nodig. Project A bespaart € 40k per maand zodra het live is, project B € 10k per maand. Welke volgorde kost het minst?',
-          options: ['B eerst, omdat dat het kleinere en veiligere project is', 'Maakt niet uit, want de totale besparing is uiteindelijk gelijk', 'A eerst, want wachten kost bij A het meest per maand', 'Allebei op halve snelheid, zodat ze allebei eerder verdienen'],
-          answer: 'A eerst, want wachten kost bij A het meest per maand',
-          why: 'Wat wacht, mist 3 maanden zijn maandbesparing: B laten wachten kost € 30k, A laten wachten € 120k.',
+          q: 'Eén team moet twee projecten doen, elk drie maanden werk. Project A bespaart daarna € 40.000 per maand. Project B bespaart € 10.000 per maand en staat al een jaar op de lijst. Wat is de goedkoopste aanpak?',
+          options: ['Eerst B, want dat staat al veel langer op de lijst', 'Maakt niet uit, want straks besparen ze allebei', 'Eerst A, want daar kost elke maand later het meest', 'Allebei tegelijk, want dan hoeft geen van beide te wachten'],
+          answer: 'Eerst A, want daar kost elke maand later het meest',
+          why: 'Wacht A drie maanden, dan mis je € 120.000. Wacht B, dan mis je € 30.000. Hoelang iets al op de lijst staat, verandert daar niets aan. Doe je beide tegelijk met één team, dan is A ook later klaar. Dit heet kosten van vertraging.',
         },
       ],
       parts: [
@@ -1867,10 +1867,10 @@ export default {
       recall: [
         {
           lintOk: 'De consultant die het bedacht als eigenaar zien is een echte vergissing, zeker voor een consultant; de les legt het bij de lijn.',
-          q: 'Door een nieuwe planningstool moet een fabriek minder overwerk krijgen. Iemand moet er ook na het project op letten dat dat echt gebeurt. Wie kan dat het best doen?',
-          options: ['De projectleider die de tool heeft ingevoerd', 'De consultant die de oplossing heeft bedacht', 'De manager die het overwerk uit zijn budget betaalt', 'De afdeling finance, die de kosten iedere maand boekt'],
-          answer: 'De manager die het overwerk uit zijn budget betaalt',
-          why: 'De projectleider vertrekt als het project klaar is, en de besparing moet dan nog komen. De lijnmanager is er nog wel en kan ervoor zorgen dat mensen anders blijven werken. Finance kan het geld tellen, maar kan het werk niet veranderen.',
+          q: 'Een nieuwe planningstool moet een fabriek minder overwerk opleveren. Over een maand is het project klaar. Wie kan er daarna het best voor zorgen dat het overwerk echt daalt?',
+          options: ['De projectleider, want die kent de tool en het plan het best', 'De planner, want die werkt er iedere dag mee', 'De productiemanager, want die betaalt het overwerk', 'De afdeling finance, want die ziet de kosten per maand'],
+          answer: 'De productiemanager, want die betaalt het overwerk',
+          why: 'Hij merkt het in zijn eigen budget en kan het werk anders verdelen. De projectleider is over een maand weg. De planner gebruikt de tool, maar beslist niet over overwerk. Finance kan het geld tellen, maar niets aan het werk veranderen. Zo iemand heet de batenhouder.',
         },
         {
           q: 'Een gereedheidscheck brengt de verspilde ploegdagen terug van 130 naar 80 per maand. Een ploegdag kost € 650. Wat is de baat per jaar?',

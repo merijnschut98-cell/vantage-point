@@ -1868,16 +1868,16 @@ export default {
           why: 'The vaccine itself need not be there any more. What stays are antibodies and memory cells for this one disease. The intruder can still get in, but usually you are ahead of it. Against other diseases this shot does not help.',
         },
         {
-          q: 'Three days after the flu shot a colleague gets a cold. “That is from the shot”, he says. Suppose researchers want to know whether the shot really causes colds. What must they compare?',
-          hint: 'You sometimes catch a cold without a shot too.',
+          q: 'Three days after the flu shot a colleague gets a cold: “That is from the shot.” Researchers want to know whether such a shot really causes colds. What must they compare?',
+          hint: 'In which season do people get the flu shot?',
           options: [
-            'How ill people feel before and after their flu shot',
-            'How many people think after the shot that it is the cause',
-            'How soon a cold begins in the young and in the old',
+            'How often people have a cold before and after their shot',
+            'How many people say that the shot gave them a cold',
+            'How soon people catch a cold after their shot',
             'How often people with and without the shot catch a cold',
           ],
           answer: 'How often people with and without the shot catch a cold',
-          why: 'The flu shot is given in autumn, when many people have a cold anyway. Only next to people without the shot can you see whether anything is added. Before and after does not work: the season changes too. And what people think is no measurement.',
+          why: 'The flu shot is given in autumn, when many people have a cold anyway. Comparing before and after seems logical, but then you mostly see the autumn. Next to people without the shot, in the same weeks, you see whether anything is added. What people say is no measurement.',
         },
         {
           q: 'A colleague has a weak immune system and cannot have a certain shot. Nearly all his colleagues have had it. What does he gain from that?',

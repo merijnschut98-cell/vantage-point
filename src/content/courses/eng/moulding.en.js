@@ -120,10 +120,10 @@ export default {
           why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut. At first there was only a plunger, as in a syringe (patented by the Hyatt brothers, 1872). The screw that both melts and injects only arrived around the 1950s.',
         },
         {
-          q: 'A mould is released for press 4 only, and more and more orders want to run there. What do you expect?',
-          options: ['Other presses take the mould over without a release', 'The mould wears less, because one press is enough', 'Press 4 becomes a bottleneck that orders wait for', 'Press 4 gets more clamp force on its own'],
-          answer: 'Press 4 becomes a bottleneck that orders wait for',
-          why: 'Everything that only fits press 4 has to queue for that press, even when other presses stand still.',
+          q: 'A moulder has six presses. One mould is approved on press 4 and not on the others. Many more orders are coming in for that product. The planner says: “With six presses we will manage.” What do you answer?',
+          options: ['“True, another press can take over when it is busy.”', '“True, the orders spread over the presses by themselves.”', '“No, these orders will queue up for press 4.”', '“No, we have to buy a seventh press as well.”'],
+          answer: '“No, these orders will queue up for press 4.”',
+          why: 'A mould may only run on a press on which it is approved. So the other five can stand still while press 4 overflows: that is the bottleneck. So have the mould approved on a second press in good time. That is much cheaper than a new press.',
         },
         {
           q: 'How much clamp force a part needs depends on its “projected area”: its shadow when you shine a light along the direction the mould opens. A 15 × 20 cm tray becomes 5 mm taller, in that direction. What happens to that area?',
@@ -282,10 +282,10 @@ export default {
           why: 'The screw rubs and kneads the granules against the wall, and that makes them hot. The heater bands mainly hold the barrel at temperature. So if you only turn the bands down, the plastic can still get too hot.',
         },
         {
-          q: 'The data sheet says a plastic may sit in the hot barrel for 5 minutes at most. With the press running, you calculate 3 minutes. But every afternoon the press stands still for an hour, with a hot barrel. What do you look at?',
-          options: ['The standstill: the plastic then sits hot for much longer', 'The calculation: 3 minutes stays well under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
-          answer: 'The standstill: the plastic then sits hot for much longer',
-          why: 'The calculation assumes a running press. During a stop the plastic sits hot and waits, so the real residence time is much longer.',
+          q: 'A plastic may sit in the hot barrel of a press for 5 minutes at most, or it starts to break down. A colleague calculates 3, with the press running. He is satisfied. What do you ask him?',
+          options: ['“How long does the press sometimes stand still?”', '“Can it be done in 2 minutes, to be safe?”', '“Would a bigger barrel fit on this press?”', '“Is that 5 minutes really such a hard limit?”'],
+          answer: '“How long does the press sometimes stand still?”',
+          why: 'In a stop of an hour the plastic sits in the heat for an hour, whatever the calculation says. The 3 minutes apply to a running press. In a bigger barrel the plastic stays even longer. So agree on what happens in a stop, such as emptying the barrel or setting it cooler.',
         },
       ],
       practice: [
@@ -1077,10 +1077,10 @@ export default {
           why: 'In a small order each part carries a lot of the expensive mould; in a large order the shorter press time wins. Only the cost per part counts both. Choosing on price or on speed shows you half the picture.',
         },
         {
-          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'A mould makes eight parts at a time. One cavity keeps getting overfilled, another does not fill enough. What is the likely cause?',
-          options: ['The plastic went into the press too wet', 'The parts cool for too long in the mould', 'The plastic does not reach all cavities at once', 'The screw leaks and gives too little each shot'],
-          answer: 'The plastic does not reach all cavities at once',
-          why: 'The cavity that fills first then gets too much pressure. The last one gets too little. This is called poor fill balance. Wet material or a leaking screw affects all cavities in the same way.',
+          q: 'A mould makes eight parts at a time. Part 1 keeps getting a thin extra edge, part 8 is not completely full. What is the likely cause?',
+          options: ['The pressure on the plastic is set too high', 'The plastic went into the press too wet', 'Cavity 1 fills up earlier than cavity 8', 'Too little plastic goes in per cycle'],
+          answer: 'Cavity 1 fills up earlier than cavity 8',
+          why: 'The cavity that fills first then gets too much pressure; the last one gets too little. This is called poor fill balance. Too much pressure explains only the edge, too little plastic only the part that is not full. Wet material affects all parts in the same way.',
         },
         {
           q: 'A mould has a hot runner: the plastic stays liquid up to the cavities. A valve gate is added to it. What does that add?',
@@ -1089,10 +1089,10 @@ export default {
           why: 'The needle gives a clean gate mark and lets the setter control when each cavity fills.',
         },
         {
-          q: 'An eight-cavity mould fills all of them from one system of channels. It has yet to be ordered. Which question do you ask the toolmaker?',
-          options: ['Can the cooling time be set longer to be safe?', 'Will all eight cavities fill at the same moment?', 'Which press in the plant has the lowest hourly rate?', 'How many cavities could be added later?'],
-          answer: 'Will all eight cavities fill at the same moment?',
-          why: 'With many cavities the flow path decides whether they fill together. An unbalanced runner gives flash in one cavity and short parts in another.',
+          q: 'You are having a mould with eight cavities made. On the drawing one straight channel runs past the cavities: the first is close to it, the last far away. Which question to the toolmaker matters most?',
+          options: ['Is there room for extra cavities along this channel?', 'Is the last cavity full as quickly as the first?', 'Can the channel be shorter, so there is less waste?', 'Can the cooling time be longer, so the parts stay flat?'],
+          answer: 'Is the last cavity full as quickly as the first?',
+          why: 'If the first cavity fills much earlier, it gets an extra edge and the last one stays short. That is hard to fix once the mould is built. So the channel often gets a shape in which the way to each cavity is equally long. More cavities only make this problem bigger.',
         },
       ],
       practice: [
@@ -2081,10 +2081,10 @@ export default {
           why: 'The shrinking core leaves room. If you pack in plastic while the entrance is still open, that room fills up and the outside is not pulled in. The packing is called holding pressure, the dent a sink mark.',
         },
         {
-          q: 'When a mould fills, the air has to get out through narrow slits in the steel. Last month the parts filled up; now a bit is always missing at the far end. What is a likely cause?',
-          options: ['The plastic has become too hot and too thin', 'The mould is being held shut too weakly', 'The slits have clogged up over the month', 'The press packs for too long after filling'],
-          answer: 'The slits have clogged up over the month',
-          why: 'Deposits from the plastic slowly close the slits. The air cannot escape and holds the plastic back, mostly at the end. A part that is not full is called a short shot. Hotter, thinner plastic fills the cavity better, not worse.',
+          q: 'Last month the parts came out of a mould nicely filled. Now a bit is always missing, at the far end of the shape. The settings have not changed. What is a likely cause?',
+          options: ['The plastic has become too hot and too thin', 'The mould is being held shut too weakly', 'The air can no longer get out of the mould well', 'The part cools down in the mould for too long'],
+          answer: 'The air can no longer get out of the mould well',
+          why: 'When the plastic comes in, the air has to get out, through very narrow slits in the steel. Those slowly clog up. The air then holds the plastic back, mostly at the end. A part that is not full is called a short shot. Hotter, thinner plastic fills the shape better, not worse.',
         },
         {
           q: 'Behind a hole in a part the plastic flows round both sides and meets again. What does that leave?',
@@ -2139,10 +2139,10 @@ export default {
       title: 'Finding the cause of a defect',
       pre: [
         {
-          q: 'A mould makes four parts per shot. Only the part from cavity 3 keeps coming out not quite full. Where do you look first?',
-          options: ['At the dryer of the material', 'At the screw and check ring', 'At what only cavity 3 has', 'At the melt temperature setting'],
-          answer: 'At what only cavity 3 has',
-          why: 'The material, the screw and the melt temperature are the same for all four cavities. A defect in one cavity points at that cavity.',
+          q: 'A mould makes four parts at a time, each in its own cavity. Of today’s 400 parts, 100 are not completely full. What do you find out first?',
+          options: ['Whether the material was really dry enough', 'Whether the screw feeds enough plastic', 'Whether those 100 come from the same cavity', 'Whether the plastic was really hot enough'],
+          answer: 'Whether those 100 come from the same cavity',
+          why: 'If they keep coming from one cavity, the cause is in the mould, at that cavity. The material, the screw and the temperature are the same for all four; they only come into play if the fault is in all cavities. So one question beforehand saves a lot of searching.',
         },
       ],
       parts: [
@@ -2241,10 +2241,10 @@ export default {
           why: 'A bad shot contains only one bad part. The share of all parts is therefore a fraction of the share of shots.',
         },
         {
-          q: 'This morning a new batch of plastic went into the dryer. Since then not one cavity of the mould fills completely. Where do you look first?',
-          options: ['At the air vents of one cavity', 'At the moisture and type of that batch', 'At the force that holds the mould shut', 'At the pins that push the part out'],
-          answer: 'At the moisture and type of that batch',
-          why: 'All cavities suffer at the same time, so the cause is something they share. Since this morning that is the new batch. A blocked vent would affect one cavity, and the mould itself has not changed.',
+          q: 'Since eight this morning not one cavity of the mould fills completely. The logbook says: Monday mould cleaned, today seven o’clock a new bag of plastic into the dryer. What do you look at first?',
+          options: ['The air vents of the cavities, which may be blocked now', 'The moisture and the type of the plastic', 'The force with which the mould is held shut', 'The pins that push the part out of the mould'],
+          answer: 'The moisture and the type of the plastic',
+          why: 'All cavities suffer at the same time, and it began shortly after the new bag. After the cleaning things went well for days, and a blocked vent usually affects one cavity. So put the moment of a fault next to the logbook: what changed just before it?',
         },
         {
           q: 'The setter raises the mould temperature by 10 °C. When can the setter judge the effect?',
@@ -2397,10 +2397,10 @@ export default {
       said: 'What engineers say: “Don’t cut steel on this morning’s parts. Condition them, measure them on the fixture, and then we correct once.”',
       recall: [
         {
-          q: 'In a plate of glass-fibre plastic nearly all the fibres lie lengthwise. The plate shrinks much more in width than in length, and it warps. What is behind that?',
-          options: ['The fibres hold back the shrinkage lengthwise', 'The plate is thicker at the edges than in the middle', 'One half of the mould is warmer than the other', 'The plate takes up moisture from the air after moulding'],
-          answer: 'The fibres hold back the shrinkage lengthwise',
-          why: 'Glass hardly shrinks and holds the plastic along the fibre. Across it there is nothing to hold it back. The fibres lie the way the plastic flows, so with another entrance in the mould you also change how the plate warps.',
+          q: 'A plate of glass-fibre plastic warps: it shrinks much more in width than in length. The plate has the same thickness everywhere, and both mould halves are equally warm. What is probably behind it?',
+          options: ['Most of the fibres lie along the length of the plate', 'Most of the fibres lie across the width of the plate', 'The plate comes out of the mould while still too warm', 'The plate takes up moisture from the air after moulding'],
+          answer: 'Most of the fibres lie along the length of the plate',
+          why: 'Glass hardly shrinks and holds the plastic along the fibre. Across it nothing holds the shrinkage back. A plate that is too warm shrinks more, but in both directions. The fibres lie the way the plastic flows, so with another entrance in the mould you also change how the plate warps.',
         },
         {
           q: 'A moulded box was designed with straight walls. After ejection the walls lean inwards at the corners. What is the most likely cause?',
@@ -3459,10 +3459,10 @@ export default {
           why: 'A first trial shows what is still wrong. Corrections and new trials (T2, T3) follow until the parts are good.',
         },
         {
-          q: 'The customer owns the mould, but it runs in the moulder’s factory and wears out there. What must the contract therefore say?',
-          options: ['Who pays when a part of the mould wears out or breaks', 'What colour the mould gets when the customer takes it', 'How many presses the customer has in its own factory', 'Which operator at the moulder runs the mould'],
-          answer: 'Who pays when a part of the mould wears out or breaks',
-          why: 'One company owns the mould, the other uses it. Without an agreement they point at each other as soon as something wears out, and meanwhile production stands still. Who runs the press is up to the moulder.',
+          q: 'A customer owns an expensive mould, but it runs in the moulder’s factory. What will they argue about first if it is not in the contract?',
+          options: ['About who pays for a broken part of the mould', 'About which press the mould runs best on', 'About who puts the press operators on the rota', 'About how many more presses the factory buys'],
+          answer: 'About who pays for a broken part of the mould',
+          why: 'One company owns the mould, the other uses it daily, and it wears out. Without an agreement they point at each other as soon as something breaks, and meanwhile production stands still. Presses and operators are for the moulder to decide: they are his own.',
         },
       ],
       practice: [

@@ -120,10 +120,10 @@ export default {
           why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht. Eerst was er alleen een zuiger, als in een injectiespuit (patent van de broers Hyatt, 1872). De schroef die smelt én inspuit, kwam pas rond de jaren vijftig.',
         },
         {
-          q: 'Een matrijs is alleen vrijgegeven op pers 4, en steeds meer orders willen daar draaien. Wat verwacht je?',
-          options: ['De andere persen nemen de matrijs zonder vrijgave over', 'De matrijs slijt minder, want één pers is genoeg', 'Pers 4 wordt een knelpunt waar orders op wachten', 'Pers 4 krijgt vanzelf een grotere sluitkracht'],
-          answer: 'Pers 4 wordt een knelpunt waar orders op wachten',
-          why: 'Alles wat alleen op pers 4 kan, moet in de rij voor die pers, ook als andere persen stilstaan.',
+          q: 'Een spuitgieterij heeft zes persen. Eén matrijs is op pers 4 goedgekeurd en op de andere niet. Er komen veel meer orders voor dat product. De planner zegt: “Met zes persen lukt dat wel.” Wat antwoord je?',
+          options: ['“Klopt, bij drukte kan een andere pers het overnemen.”', '“Klopt, de orders verdelen zich vanzelf over de persen.”', '“Nee, deze orders komen in de rij voor pers 4.”', '“Nee, we moeten er een zevende pers bij kopen.”'],
+          answer: '“Nee, deze orders komen in de rij voor pers 4.”',
+          why: 'Een matrijs mag alleen draaien op een pers waarop hij is goedgekeurd. De andere vijf kunnen dus stilstaan terwijl pers 4 overloopt: die is het knelpunt. Laat de matrijs daarom op tijd ook op een tweede pers goedkeuren. Dat is veel goedkoper dan een nieuwe pers.',
         },
         {
           q: 'Hoeveel sluitkracht een product vraagt, hangt af van zijn “geprojecteerd oppervlak”: de schaduw als je er vanuit de openingsrichting van de matrijs op schijnt. Een bak van 15 × 20 cm wordt 5 mm hoger, in die richting. Wat gebeurt er met dat oppervlak?',
@@ -282,10 +282,10 @@ export default {
           why: 'De schroef wrijft en kneedt de korrels tegen de wand, en daar worden ze heet van. De verwarmingsbanden houden de cilinder vooral op temperatuur. Zet je dus alleen de banden lager, dan kan de kunststof toch te heet worden.',
         },
         {
-          q: 'Volgens het datablad mag een kunststof hooguit 5 minuten in de hete cilinder zitten. Bij een draaiende pers is dat volgens je berekening 3 minuten. Maar elke middag staat de pers een uur stil, met een hete cilinder. Waar let je op?',
-          options: ['Op de stilstand: de kunststof zit veel langer heet', 'Op de berekening: 3 minuten blijft onder de grens', 'Op de cilinder: die moet groter worden voor de pers', 'Op de temperatuur van de pers bij het opstarten'],
-          answer: 'Op de stilstand: de kunststof zit veel langer heet',
-          why: 'De berekening gaat uit van een draaiende pers. Tijdens een stop zit de kunststof heet te wachten, dus de echte verblijftijd is veel langer.',
+          q: 'Een kunststof mag hooguit 5 minuten in de hete cilinder van de pers zitten, anders gaat hij achteruit. Een collega rekent uit dat het er 3 zijn, zolang de pers draait. Hij is tevreden. Wat vraag je hem?',
+          options: ['“Hoelang staat de pers overdag weleens stil?”', '“Kan het voor de zekerheid ook in 2 minuten?”', '“Kan er een grotere cilinder op deze pers?”', '“Is die 5 minuten wel echt een harde grens?”'],
+          answer: '“Hoelang staat de pers overdag weleens stil?”',
+          why: 'Bij een stop van een uur zit de kunststof een uur in de hitte, wat de berekening ook zegt. De 3 minuten gelden bij een draaiende pers. In een grotere cilinder blijft de kunststof juist langer zitten. Spreek dus af wat er bij een stop gebeurt, zoals de cilinder leegspuiten of koeler zetten.',
         },
       ],
       practice: [
@@ -1078,10 +1078,10 @@ export default {
           why: 'Bij een kleine order betaal je per product veel aan de dure matrijs, bij een grote order wint de kortere perstijd. Alleen de kosten per product tellen beide mee. Wie op prijs of op snelheid kiest, ziet de helft.',
         },
         {
-          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'Een matrijs maakt acht producten tegelijk. Eén holte raakt steeds te vol, een andere niet vol genoeg. Wat is de waarschijnlijke oorzaak?',
-          options: ['De kunststof is te nat de pers in gegaan', 'De producten koelen te lang in de matrijs', 'De kunststof bereikt niet alle holtes tegelijk', 'De schroef lekt en geeft elk shot te weinig'],
-          answer: 'De kunststof bereikt niet alle holtes tegelijk',
-          why: 'De holte die het eerst vol is, krijgt daarna te veel druk. De laatste krijgt te weinig. Dat heet een slechte vulbalans. Nat materiaal of een lekkende schroef raakt alle holtes op dezelfde manier.',
+          q: 'Een matrijs maakt acht producten tegelijk. Product 1 heeft steeds een dun randje te veel, product 8 is niet helemaal vol. Wat is de waarschijnlijke oorzaak?',
+          options: ['De druk op de kunststof staat te hoog', 'De kunststof is te nat de pers in gegaan', 'Holte 1 loopt eerder vol dan holte 8', 'Er gaat per keer te weinig kunststof in'],
+          answer: 'Holte 1 loopt eerder vol dan holte 8',
+          why: 'De holte die het eerst vol is, krijgt daarna te veel druk; de laatste krijgt te weinig. Dat heet een slechte vulbalans. Te hoge druk verklaart alleen het randje, te weinig kunststof alleen het onvolle product. Nat materiaal raakt alle producten op dezelfde manier.',
         },
         {
           q: 'Een matrijs heeft een heetkanaal: de kunststof blijft vloeibaar tot bij de holtes. Daar komt een naaldsluiting bij. Wat voegt die toe?',
@@ -1090,10 +1090,10 @@ export default {
           why: 'De naald geeft een strak aanspuitpunt en laat de insteller bepalen wanneer elke holte vult.',
         },
         {
-          q: 'Een matrijs met acht holtes vult ze allemaal vanuit hetzelfde stelsel van kanalen. Hij moet nog besteld worden. Welke vraag stel je de matrijzenmaker?',
-          options: ['Kan de koeltijd langer voor de zekerheid?', 'Vullen alle acht de holtes op hetzelfde moment?', 'Welke pers in de fabriek heeft het laagste uurtarief?', 'Hoeveel holtes kunnen er later nog bij?'],
-          answer: 'Vullen alle acht de holtes op hetzelfde moment?',
-          why: 'Bij veel holtes bepaalt de vloeiweg of ze samen vullen. Een onbalans in het kanaalsysteem geeft braam in de ene holte en onvolle producten in de andere.',
+          q: 'Je laat een matrijs met acht holtes maken. Op de tekening loopt één recht kanaal langs de holtes: de eerste zit er vlakbij, de laatste ver weg. Welke vraag aan de matrijzenmaker is het belangrijkst?',
+          options: ['Passen er langs dit kanaal ook nog extra holtes?', 'Is de laatste holte even snel vol als de eerste?', 'Kan het kanaal korter, zodat er minder afval is?', 'Kan de koeltijd langer, zodat de producten vlak blijven?'],
+          answer: 'Is de laatste holte even snel vol als de eerste?',
+          why: 'Loopt de eerste holte veel eerder vol, dan krijgt die een randje te veel en blijft de laatste onvol. Dat los je na de bouw moeilijk op. Vaak krijgt het kanaal daarom een vorm waarbij de weg naar elke holte even lang is. Meer holtes maken dit probleem juist groter.',
         },
       ],
       practice: [
@@ -2082,10 +2082,10 @@ export default {
           why: 'De krimpende kern laat ruimte over. Pers je kunststof bij zolang de ingang nog open is, dan vult die ruimte zich en trekt de buitenkant niet naar binnen. Dat bijpersen heet nadruk, het deukje een inzakplek.',
         },
         {
-          q: 'Bij het vullen van een matrijs moet de lucht eruit, door smalle sleufjes in het staal. Vorige maand raakten de producten vol, nu ontbreekt steeds een stukje aan het eind. Wat is een waarschijnlijke oorzaak?',
-          options: ['De kunststof is te heet en te dun geworden', 'De matrijs wordt te zwak dichtgehouden', 'De sleufjes zijn in een maand dichtgeslibd', 'De pers perst na het vullen te lang bij'],
-          answer: 'De sleufjes zijn in een maand dichtgeslibd',
-          why: 'Aanslag van de kunststof maakt de sleufjes langzaam dicht. De lucht kan dan niet weg en houdt de kunststof tegen, vooral aan het eind. Zo’n onvol product heet een short shot. Hetere, dunnere kunststof vult de holte juist beter.',
+          q: 'Vorige maand kwamen de producten goed vol uit een matrijs. Nu ontbreekt er steeds een stukje, aan het eind van de vorm. Aan de instellingen is niets veranderd. Wat is een waarschijnlijke oorzaak?',
+          options: ['De kunststof is te heet en te dun geworden', 'De matrijs wordt te zwak dichtgehouden', 'De lucht kan niet meer goed uit de matrijs', 'Het product koelt te lang in de matrijs af'],
+          answer: 'De lucht kan niet meer goed uit de matrijs',
+          why: 'Als de kunststof binnenkomt, moet de lucht eruit, door heel smalle sleufjes in het staal. Die slibben langzaam dicht. De lucht houdt de kunststof dan tegen, vooral aan het eind. Zo’n onvol product heet een short shot. Hetere, dunnere kunststof vult de vorm juist beter.',
         },
         {
           q: 'Achter een gat in een product stroomt de kunststof aan twee kanten omheen en komt weer samen. Wat laat dat achter?',
@@ -2140,10 +2140,10 @@ export default {
       title: 'De oorzaak van een fout vinden',
       pre: [
         {
-          q: 'Een matrijs maakt vier producten per shot. Alleen het product uit holte 3 is steeds niet helemaal vol. Waar kijk je eerst?',
-          options: ['Naar de droger van het materiaal', 'Naar de schroef en de terugslagring', 'Naar wat alleen holte 3 heeft', 'Naar de instelling van de smelttemperatuur'],
-          answer: 'Naar wat alleen holte 3 heeft',
-          why: 'Het materiaal, de schroef en de smelttemperatuur zijn voor alle vier de holtes gelijk. Een fout in één holte wijst naar die holte.',
+          q: 'Een matrijs maakt steeds vier producten tegelijk, elk in een eigen holte. Van de 400 producten van vandaag zijn er 100 niet helemaal vol. Wat zoek je als eerste uit?',
+          options: ['Of het materiaal wel droog genoeg was', 'Of de schroef wel genoeg kunststof toevoert', 'Of die 100 uit dezelfde holte komen', 'Of de kunststof wel heet genoeg was'],
+          answer: 'Of die 100 uit dezelfde holte komen',
+          why: 'Komt het steeds uit één holte, dan zit de oorzaak in de matrijs, bij die holte. Het materiaal, de schroef en de temperatuur zijn voor alle vier gelijk; die gaan pas meetellen als de fout in alle holtes zit. Eén vraag vooraf bespaart dus veel zoeken.',
         },
       ],
       parts: [
@@ -2242,10 +2242,10 @@ export default {
           why: 'Een slecht shot bevat maar één slecht product. Het deel van alle producten is dus een fractie van het deel van de shots.',
         },
         {
-          q: 'Vanochtend ging er een nieuwe partij kunststof in de droger. Sindsdien raakt geen enkele holte van de matrijs meer helemaal vol. Waar kijk je eerst?',
-          options: ['Naar de luchtafvoer van één holte', 'Naar het vocht en de soort van die partij', 'Naar de kracht die de matrijs dichthoudt', 'Naar de pennen die het product uitduwen'],
-          answer: 'Naar het vocht en de soort van die partij',
-          why: 'Alle holtes hebben tegelijk last, dus de oorzaak is iets wat ze delen. Sinds vanochtend is dat de nieuwe partij. Een verstopte luchtafvoer zou één holte raken, en de matrijs zelf is niet veranderd.',
+          q: 'Sinds vanochtend acht uur raakt geen enkele holte van de matrijs meer helemaal vol. In het logboek staat: maandag matrijs schoongemaakt, vandaag zeven uur een nieuwe zak kunststof in de droger. Waar kijk je eerst naar?',
+          options: ['Naar de luchtafvoer van de holtes, die nu dicht kan zitten', 'Naar het vocht en de soort van de kunststof', 'Naar de kracht waarmee de matrijs wordt dichtgehouden', 'Naar de pennen die het product eruit duwen'],
+          answer: 'Naar het vocht en de soort van de kunststof',
+          why: 'Alle holtes hebben tegelijk last, en het begon vlak na de nieuwe zak. Na het schoonmaken ging het dagen goed, en een verstopte luchtafvoer raakt meestal één holte. Leg het moment van een fout dus naast het logboek: wat veranderde er vlak daarvoor?',
         },
         {
           q: 'De insteller zet de matrijstemperatuur 10 °C hoger. Wanneer kan de insteller het effect beoordelen?',
@@ -2398,10 +2398,10 @@ export default {
       said: 'Wat engineers zeggen: “Geen staal wegnemen op de producten van vanochtend. Eerst conditioneren, op de mal meten, en dan corrigeren we één keer.”',
       recall: [
         {
-          q: 'In een plaat van kunststof met glasvezels liggen de vezels bijna allemaal in de lengte. In de breedte krimpt de plaat veel meer dan in de lengte, en hij trekt krom. Wat zit daarachter?',
-          options: ['De vezels houden de krimp in de lengte tegen', 'De plaat is aan de randen dikker dan in het midden', 'De ene helft van de matrijs is warmer dan de andere', 'De plaat neemt na het spuiten vocht op uit de lucht'],
-          answer: 'De vezels houden de krimp in de lengte tegen',
-          why: 'Glas krimpt bijna niet en houdt de kunststof langs de vezel vast. Dwars erop is er niets dat tegenhoudt. De vezels gaan liggen zoals de kunststof stroomt, dus met een andere ingang in de matrijs verander je ook hoe de plaat trekt.',
+          q: 'Een plaat van kunststof met glasvezels trekt krom: hij krimpt veel meer in de breedte dan in de lengte. De plaat is overal even dik, en beide matrijshelften zijn even warm. Wat zit er waarschijnlijk achter?',
+          options: ['De meeste vezels liggen in de lengte van de plaat', 'De meeste vezels liggen in de breedte van de plaat', 'De plaat komt nog te warm uit de matrijs', 'De plaat neemt na het spuiten vocht op uit de lucht'],
+          answer: 'De meeste vezels liggen in de lengte van de plaat',
+          why: 'Glas krimpt bijna niet en houdt de kunststof langs de vezel vast. Dwars erop houdt niets de krimp tegen. Een te warme plaat krimpt meer, maar dan in beide richtingen. De vezels gaan liggen zoals de kunststof stroomt, dus met een andere ingang in de matrijs verander je ook hoe de plaat trekt.',
         },
         {
           q: 'Een spuitgegoten bak is ontworpen met rechte wanden. Na het uitwerpen hellen de wanden bij de hoeken naar binnen. Wat is de waarschijnlijkste oorzaak?',
@@ -3460,10 +3460,10 @@ export default {
           why: 'Een eerste proef laat zien wat er nog niet klopt. Correcties en nieuwe proeven (T2, T3) volgen tot de producten goed zijn.',
         },
         {
-          q: 'De klant is eigenaar van de matrijs, maar die draait in de fabriek van de spuitgieter en slijt daar. Wat moet daarom in het contract staan?',
-          options: ['Wie betaalt als een onderdeel van de matrijs slijt of breekt', 'Welke kleur de matrijs krijgt als de klant hem meeneemt', 'Hoeveel persen de klant zelf in zijn fabriek heeft', 'Welke operator bij de spuitgieter de matrijs bedient'],
-          answer: 'Wie betaalt als een onderdeel van de matrijs slijt of breekt',
-          why: 'De een bezit de matrijs, de ander gebruikt hem. Zonder afspraak wijzen ze naar elkaar zodra er iets slijt, en intussen ligt de productie stil. Wie de pers bedient, regelt de spuitgieter zelf.',
+          q: 'Een klant is eigenaar van een dure matrijs, maar die draait in de fabriek van de spuitgieter. Waarover ontstaat het eerst ruzie als het niet in het contract staat?',
+          options: ['Over wie een kapot deel van de matrijs betaalt', 'Over op welke pers de matrijs het beste draait', 'Over wie de operators van de pers inroostert', 'Over hoeveel persen de fabriek nog erbij koopt'],
+          answer: 'Over wie een kapot deel van de matrijs betaalt',
+          why: 'De een bezit de matrijs, de ander gebruikt hem elke dag, en hij slijt. Zonder afspraak wijzen ze naar elkaar zodra er iets breekt, en intussen ligt de productie stil. Over persen en operators beslist de spuitgieter zelf: die zijn van hem.',
         },
       ],
       practice: [

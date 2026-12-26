@@ -241,10 +241,10 @@ export default {
           why: 'Latere onderzoeken bij marine en industrie vonden een vergelijkbaar beeld, dus het resultaat uit de luchtvaart kun je niet zomaar afdoen of overnemen. De eigen uitvalleeftijden van de fabriek beslissen het.',
         },
         {
-          q: 'Uit storingsgegevens kun je één getal halen: de vormfactor. Bij 1 is de kans op een storing op elke leeftijd gelijk. Is het hoger, dan stijgt die kans met de jaren. Een onderdeel heeft 3,5. Welke aanpak past?',
-          options: ['Het beter monteren, want het gaat vroeg stuk', 'Wachten tot het stukgaat, want leeftijd zegt niets', 'Het op tijd vervangen, want het slijt met de jaren', 'Nog niets, want uit één getal kun je niets halen'],
-          answer: 'Het op tijd vervangen, want het slijt met de jaren',
-          why: 'Met 3,5 worden storingen duidelijk vaker naarmate het onderdeel ouder is. Dan heeft het zin om het vóór die leeftijd te vervangen. Onder de 1 gaan juist de nieuwe stuk, vaak door montagefouten. Deze berekening heet een Weibull-analyse.',
+          q: 'Lagers gaan bij jullie gemiddeld na 8.000 uur stuk. Uit de storingsgegevens komt een vormfactor van 3,5; boven de 1 betekent dat de kans op uitval stijgt met de leeftijd. Welke aanpak past?',
+          options: ['Beter monteren, want de meeste lagers gaan jong stuk', 'Laten draaien tot ze stukgaan, want leeftijd zegt niets', 'Na zo’n 5.000 uur vervangen, voordat de meeste stukgaan', 'Na 8.000 uur vervangen, want dan gaan ze gemiddeld stuk'],
+          answer: 'Na zo’n 5.000 uur vervangen, voordat de meeste stukgaan',
+          why: 'Bij 3,5 is het duidelijk slijtage, dus op tijd vervangen heeft zin. Wacht je tot het gemiddelde, dan is ongeveer de helft al uitgevallen. Hoeveel eerder precies, haal je uit de gegevens. Onder de 1 gaan juist de nieuwe stuk, vaak door montagefouten. Deze berekening heet een Weibull-analyse.',
         },
         {
           q: 'Een machine liep goed. Ze is volgens plan opengemaakt en heeft een nieuw lager gekregen. Twee dagen later valt ze stil. Wat is de meest waarschijnlijke oorzaak?',
@@ -993,10 +993,10 @@ export default {
       said: 'Wat een TPM-coördinator zegt: “In stap 1 maakten ze prachtig schoon. Toen kwamen de lekken terug, want niemand had de afdichtingen vervangen.”',
       recall: [
         {
-          q: 'Operators hangen bij elk gebrek aan hun machine een kaartje (label). Het bord meldt dat 90% van de labels gesloten is, maar het oudste open label hangt er al 14 weken. Wat laat dat zien?',
-          options: ['Het labelsysteem is stuk en moet door een nieuw systeem vervangen worden', 'Operators sluiten labels te snel om te kunnen controleren', 'Het percentage verbergt oude labels; kijk ook naar het oudste open label', 'Het percentage moet per ploeg opnieuw worden berekend om te kloppen'],
-          answer: 'Het percentage verbergt oude labels; kijk ook naar het oudste open label',
-          why: 'Een percentage telt hoeveel labels gesloten zijn, niet hoe lang de open labels wachten. De leeftijd van het oudste open label laat zien welke beloftes worden ontweken.',
+          q: 'Operators hangen bij elk gebrek een kaartje aan de machine. Op het bord staat: 90% gesloten, doel gehaald. Toch zegt een operator: “Ik hang er geen meer op, het heeft geen zin.” Wat zoek je eerst uit?',
+          options: ['Of hij wel weet hoe je zo’n kaartje goed invult', 'Of het bord wel vaak genoeg wordt bijgewerkt', 'Hoe lang de kaartjes die nog open zijn al hangen', 'Of het doel van 90% niet te laag is gekozen'],
+          answer: 'Hoe lang de kaartjes die nog open zijn al hangen',
+          why: 'Een percentage telt hoeveel kaartjes gesloten zijn, niet hoe lang de rest wacht. Hangt het oudste er al veertien weken, dan snap je waarom hij stopt. Hoe je een kaartje invult, weet hij al. Een hoger doel zegt nog steeds niets over de wachttijd. Zet dus ook het oudste open kaartje op het bord.',
         },
         {
           q: 'Operators zorgen sinds een paar maanden zelf voor hun machine. In het begin kostte schoonmaken veel tijd per ploeg, nu veel minder, en de machine blijft net zo schoon. Wat laat dat zien?',
@@ -1958,10 +1958,10 @@ export default {
         },
         {
           lintOk: 'Vaker vervangen verlaagt het aantal storingen, dus de MTBF; het verwarren met de MTTR is wat deze vraag test.',
-          q: 'Een belangrijke machine staat bij een storing gemiddeld vier uur stil. Drie daarvan wacht de monteur op een onderdeel uit een ander gebouw. Wat maakt de stilstand per storing het meest korter?',
-          options: ['Een langere garantie van de machinebouwer', 'De machine rustiger laten draaien', 'De belangrijkste onderdelen naast de machine leggen', 'De onderdelen die slijten vaker vervangen'],
-          answer: 'De belangrijkste onderdelen naast de machine leggen',
-          why: 'Het wachten verdwijnt, dus van vier uur blijft er ongeveer één over. Rustiger draaien of vaker vervangen kan zorgen dat er minder storingen komen, maar elke storing duurt dan nog even lang. De gemiddelde duur heet de MTTR.',
+          q: 'Een storing aan een machine duurt gemiddeld vier uur: een kwartier voordat de monteur er is, drie uur om het onderdeel te halen en drie kwartier repareren. Wat maakt de stilstand per storing het meest korter?',
+          options: ['De monteurs trainen, zodat ze sneller repareren', 'De machine rustiger laten draaien, dan slijt ze minder', 'Onderdelen die vaak stukgaan bij de machine leggen', 'Onderdelen die slijten vaker vervangen, op vaste tijden'],
+          answer: 'Onderdelen die vaak stukgaan bij de machine leggen',
+          why: 'Het halen verdwijnt bijna, dus van vier uur blijft er ongeveer één over. Sneller repareren kan hooguit drie kwartier schelen. Rustiger draaien of vaker vervangen kan zorgen dat er minder storingen komen, maar elke storing duurt dan nog even lang. De gemiddelde duur heet de MTTR.',
         },
         {
           q: 'Een leverancier zegt over zijn lagers: “gemiddeld 10.000 draaiuren tussen twee storingen”. Vier collega’s trekken daar een conclusie uit. Wie heeft het mis?',
@@ -2120,10 +2120,10 @@ export default {
           why: 'Zo’n meting (multimomentopname) moet laten zien hoeveel tijd opgaat aan wachten op onderdelen, vergunningen en lopen. Angst voor een oordeel verandert gedrag en kost vertrouwen.',
         },
         {
-          q: 'Een preventieve klus uit het plan wordt gestart zonder dat vooraf de stappen en onderdelen zijn klaargezet. Telt die als gepland of ongepland werk?',
-          options: ['Als gepland werk, want de klus staat in het onderhoudsplan', 'Als ongepland werk, want niemand heeft de klus voorbereid', 'Als gepland werk, want preventief is vooraf bekend', 'Als geen van beide, want dat geldt voor storingen'],
-          answer: 'Als ongepland werk, want niemand heeft de klus voorbereid',
-          why: 'Gepland werk is voor de start voorbereid, met een werkpakket en onderdelen. Een preventieve klus zonder voorbereiding is preventief, maar niet gepland.',
+          q: 'In het onderhoudsplan staat voor dinsdag: lagers smeren. De monteur begint op tijd, maar moet eerst uitzoeken welk vet erin hoort en het dan nog halen. Telt deze klus als gepland werk?',
+          options: ['Ja, want de klus stond op tijd in het plan', 'Nee, want vooraf lag er niets voor klaar', 'Ja, want smeren voorkomt een storing', 'Nee, want de klus duurt nu langer dan bedacht'],
+          answer: 'Nee, want vooraf lag er niets voor klaar',
+          why: 'Gepland werk is meer dan een datum: de stappen zijn uitgezocht en de onderdelen liggen klaar voordat het begint. Deze klus is preventief, want hij voorkomt een storing, maar niet gepland. Andersom kan een reparatie die is voorbereid wel gepland werk zijn.',
         },
         {
           q: 'Een machine valt uit en wordt met spoed gerepareerd. In het systeem boekt iemand de uren als “gepland onderhoud”. De manager kijkt aan de cijfers of zijn team vooral brandjes blust. Wat ziet hij nu?',

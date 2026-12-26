@@ -102,9 +102,9 @@ export default {
         {
           q: 'In a switchgear panel sits a disconnector: a switch you must not open while current is flowing. What is it there for, then?',
           hint: 'This switch cannot put out an arc. So what must already have happened before you open it?',
-          options: ['To make a reliable safe gap once the current is already off', 'To stop the current when there is a short circuit', 'To switch homes on and off while they are using power', 'To melt when the current gets too large'],
-          answer: 'To make a reliable safe gap once the current is already off',
-          why: 'Pull a disconnector open while current flows and an arc (a spark that keeps burning) forms between the contacts. A disconnector cannot put it out, which is deadly. So another switch stops the current first; the disconnector then keeps the part safely apart.',
+          options: ['To keep a part safely apart where someone is going to work', 'To break the current quickly when there is a short circuit', 'To switch homes off when too much current is flowing', 'To melt when a cable threatens to get too hot'],
+          answer: 'To keep a part safely apart where someone is going to work',
+          why: 'Another switch stops the current first. Then the disconnector opens and makes a reliable gap. Open it while current flows and an arc forms, a spark that keeps burning, which it cannot put out. That is deadly. After that, always test that there is really no voltage.',
         },
         {
           q: 'In a secondary substation (transformer kiosk) a fuse has stopped a short circuit. The cause has been found and fixed. What has to happen to the fuse before the power can go back on?',
@@ -1442,10 +1442,10 @@ export default {
           why: 'At 280 or 300 amps the neighbourhood can go dark on a busy day, with nothing broken. At 1,000 amps the relay does not see the weakest short circuit. So you have to be in between. This is called overcurrent protection.',
         },
         {
-          q: 'A power cable has three phases (wires). When all is well, the three currents cancel out: together they are zero. Because of damage, current now leaks into the ground. How does the protection notice?',
-          options: ['The voltage between two of the phases is zero', 'The current in the busiest wire is too high', 'The three currents together are no longer zero', 'The resistance of the ground has changed'],
-          answer: 'The three currents together are no longer zero',
-          why: 'What leaks into the ground does not come back through the other phases. So the sum no longer adds up. That way this earth fault protection also sees a small leak, too small to stand out as “too much current”.',
+          q: 'A power cable with three wires is damaged and leaks a little current into the ground. The current in each wire stays far below the limit. How can the protection still notice the leak?',
+          options: ['It measures whether there is still voltage between two wires', 'It measures how warm the cable gets on the outside', 'It adds up the three currents and does not get zero', 'It measures the resistance of the ground around the cable'],
+          answer: 'It adds up the three currents and does not get zero',
+          why: 'When all is well, the three currents cancel out: together they are zero. What leaks into the ground does not come back through the other wires, so the sum no longer adds up. That way this earth fault protection also finds a leak too small to stand out as too much current.',
         },
         {
           q: 'For years a power cable has been fed from one side, the substation. The protection is set for that. Now a solar farm is connected halfway. What has to happen to the protection?',
@@ -1587,11 +1587,11 @@ export default {
           why: 'In a short circuit at the front, just the front device sees it, and that one is set to be slow. So cables and panels there get the heaviest current and the longest time. That is the price of this way of setting, time grading.',
         },
         {
-          q: 'Along a power cable several protection devices sit one after another. In a short circuit as little as possible should go dark. So you set them with time grading. What does that mean?',
-          hint: 'If the protection at the front switches off, the whole cable goes dark. So which one do you want to go first?',
-          options: ['They switch off at the same moment, so the grid is safe quickly', 'After a short circuit they switch over to another cable by themselves', 'They measure how far away the short circuit is and pass that on', 'The one closest to the fault switches off first, the next waits a little longer'],
-          answer: 'The one closest to the fault switches off first, the next waits a little longer',
-          why: 'If the fault is already gone, the next one has nothing to do and the homes there keep their power. If the first one refuses, the next one still switches off a moment later. That wait, the time step, is usually 0.3 to 0.4 seconds.',
+          q: 'At the start of a power cable there is a protection device, and halfway along another one. A short circuit happens beyond the second. How do you set them, so that as few homes as possible lose power?',
+          hint: 'Follow the current from the start to the fault. Who loses power if you switch off at each place?',
+          options: ['Both at once, because then the danger is gone fastest', 'The one at the start at once, the one halfway a bit later', 'Both a bit later, because the fault often clears by itself', 'The one halfway at once, the one at the start a bit later'],
+          answer: 'The one halfway at once, the one at the start a bit later',
+          why: 'If the device halfway switches off, the homes before it keep their power. If it refuses, the one at the start still switches off a moment later; usually that is 0.3 to 0.4 seconds. If both go at once, the whole cable goes dark. Waiting is dangerous: a short circuit can cause fire. This is time grading.',
         },
         {
           q: 'In a secondary substation (transformer kiosk) the same fuse keeps blowing. A technician wants to fit a larger one, then the hassle is over. Why is that risky?',
@@ -1895,10 +1895,10 @@ export default {
       said: 'What engineers say: “It’s not a fault on that feeder, it’s sympathetic tripping. That relay needs to be directional now the park’s on it.”',
       recall: [
         {
-          q: 'A cable is switched off in the substation because something is broken. But a solar farm hangs on that cable, and it keeps supplying power. What is the danger, and what prevents it?',
-          options: ['The protection in the substation sees too little current; a more sensitive setting prevents that', 'The farm goes off too early; a rule that it must stay on prevents that', 'There is still voltage on the cable when technicians come; making the farm switch off prevents that', 'The farm draws too much current from the grid; a larger fuse prevents that'],
-          answer: 'There is still voltage on the cable when technicians come; making the farm switch off prevents that',
-          why: 'Such a piece of grid that keeps running on its own is called an island (islanding). Deadly for anyone who thinks the cable is dead. Loss-of-mains protection in the farm notices that the link to the grid is gone and stops within seconds. Testing for voltage is still always required before anyone works on it.',
+          q: 'A broken cable is switched off in the substation. Houses are connected to it, and also a solar farm. The owner of the farm says: “Let us stay on, then the houses keep their power.” What do you answer?',
+          options: ['“Fine, as long as the houses need no more than you supply.”', '“Fine, if we tell the technicians that the farm is on.”', '“No, technicians count on such a cable having no voltage.”', '“No, too much current would flow back to the substation.”'],
+          answer: '“No, technicians count on such a cable having no voltage.”',
+          why: 'Such a piece of grid that keeps running on its own is called an island, and it is deadly for anyone who touches the cable. A message to the technicians is not enough. So the protection in the farm switches it off within seconds. Testing for voltage is still always required. Nothing can flow back: the cable is disconnected there.',
         },
         {
           q: 'Halfway along a long cable stands a solar farm. At the far end a short circuit occurs. The protection in the substation does not switch off, although it did before the farm came. How can that be?',
@@ -2398,10 +2398,10 @@ export default {
           why: 'When racking it out you are close to live parts. If that goes wrong, you are standing next to an arc (a spark that keeps burning). Reading and looking change nothing. Note: under the BEI rules, grid operators require an authorisation for remote switching too. And you may enter the station only with someone who is authorised there.',
         },
         {
-          q: 'A cable has been made safe. The person responsible for the installation (IV) now hands the workplace over on paper to the person in charge of the work (WV). What must certainly be on that paper?',
-          options: ['Who repairs the cable and what time the crew wants to be done', 'What is off, where the locks and earths are and how far it is safe', 'Which switches there are in the whole grid and what the last inspection found', 'How many volts the control room now measures on the other cables'],
-          answer: 'What is off, where the locks and earths are and how far it is safe',
-          why: 'The crew must know exactly what is safe and where that ends: one panel further on there may still be voltage. With such a handover on paper you can read it back. After a phone call everyone remembers something slightly different.',
+          q: 'A cable has been switched off, locked and earthed. The person responsible for the installation phones the crew leader: “Everything is off, you can start work.” What does the crew leader do?',
+          options: ['Start, because the person responsible decides about this', 'Wait until it is on paper what is off and where it is safe', 'Check the locks himself, and start if they are closed', 'Test the cable himself, and start if there is no voltage'],
+          answer: 'Wait until it is on paper what is off and where it is safe',
+          why: 'One panel further on there may still be voltage. On paper it says what is off, where locks and earths are and where the safe area ends. After a phone call everyone remembers something slightly different. Checking locks or testing is needed too, but starting on that alone is dangerous: you do not know the limit yet.',
         },
         {
           q: 'At a grid operator one person, the IV, is responsible for the safety of an installation. Someone suggests splitting that task between four people. The standard says: do so only where it is really needed. Why?',

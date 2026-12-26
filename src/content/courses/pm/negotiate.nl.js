@@ -367,15 +367,15 @@ export default {
           "why": "Heb je echt een andere klus achter de hand, dan kun je rustig nee zeggen tegen een slecht bod. Bluf je, dan hoeft de klant maar één keer door te vragen en hij gelooft je niet meer."
         },
         {
-          "q": "Een inkoper dreigt: “Dan stappen we gewoon over naar de concurrent.” Waar kijk je naar om te zien hoe sterk dat alternatief echt is?",
+          "q": "Je levert onderdelen voor machines. De inkoper van een klant dreigt: “Dan stappen we volgende maand over naar de concurrent.” Wat zegt het meest over hoe sterk dat dreigement is?",
           "options": [
-            "Hoe vaak de inkoper in het gesprek zijn stem verheft",
-            "Hoeveel mensen bij de klant over de deal meebeslissen",
-            "Wat het hen kost aan tijd en testen om echt over te stappen",
-            "Hoe lang jouw bureau al voor deze klant werkt"
+            "Of de concurrent een lagere prijs heeft geboden",
+            "Of de inkoper al eerder met overstappen heeft gedreigd",
+            "Of de klant nieuwe onderdelen eerst maandenlang moet testen",
+            "Of de inkoper zelf over de overstap mag beslissen"
           ],
-          "answer": "Wat het hen kost aan tijd en testen om echt over te stappen",
-          "why": "Een alternatief is alleen sterk als de overstap haalbaar is. Hoge overstapkosten maken het dreigement zwakker, ook al klinkt het stoer."
+          "answer": "Of de klant nieuwe onderdelen eerst maandenlang moet testen",
+          "why": "Een lagere prijs klinkt sterk, maar kost overstappen maanden testen en goedkeuren, dan lukt het volgende maand niet. Die overstapkosten maken zijn alternatief zwakker, hoe stoer het ook klinkt. Vraag er dus rustig naar: “Hoelang duurt zo’n goedkeuring bij jullie?”"
         }
       ],
       "practice": [
@@ -1158,15 +1158,15 @@ export default {
       "title": "Concessies: geef weinig, krijg iets terug",
       "pre": [
         {
-          "q": "Een klant vraagt je je tarief te verlagen. Welk antwoord ruilt in plaats van weggeeft?",
+          "q": "Een klant vraagt 5% korting op je offerte. Je wilt hem wel iets geven. Welk antwoord is het sterkst?",
           "options": [
-            "“Als je deze week de startdatum bevestigt, kan ik naar het tarief kijken.”",
-            "“Goed, ik haal 5% van het totaal af, dan komen we verder.”",
-            "“Ik zal kijken wat ik kan doen en kom er bij je op terug.”",
-            "“Helaas verlagen wij onze tarieven niet, ook niet voor vaste klanten.”"
+            "“Dat kan, als je deze week de startdatum bevestigt.”",
+            "“Dat kan, maar dan is dit echt mijn laatste bod.”",
+            "“Dat kan, omdat we graag met jullie werken.”",
+            "“5% lukt niet, maar 3% wil ik er wel af doen.”"
           ],
-          "answer": "“Als je deze week de startdatum bevestigt, kan ik naar het tarief kijken.”",
-          "why": "De startdatum laten bevestigen koppelt jouw stap aan een stap van hen. 5% van het totaal afhalen geeft weg zonder iets terug te krijgen, “ik zal kijken wat ik kan doen” wordt als ja gehoord, en “helaas verlagen wij onze tarieven niet” sluit het gesprek af."
+          "answer": "“Dat kan, als je deze week de startdatum bevestigt.”",
+          "why": "Jij geeft iets en krijgt er iets voor terug. Bij de andere drie geef je geld weg zonder ruil. Bij 3% denkt de klant: er kan dus nog meer af. En een laatste bod klinkt stevig, maar je hebt dan al toegegeven."
         }
       ],
       "parts": [
@@ -3084,15 +3084,15 @@ export default {
           "why": "Wie vooral voor zichzelf opkomt, vecht. Wie vooral op de ander let, geeft toe. Doe je allebei, dan zoek je samen verder. In het model heten die twee dingen assertiviteit en coöperativiteit. Haast en macht kunnen meespelen, maar het model deelt de stijlen daar niet op in."
         },
         {
-          "q": "Een klant heeft je data gestuurd, maar je mist nog een deel. Welke zin bedankt hem zonder jezelf klein te maken en vraagt wat je nodig hebt?",
+          "q": "Een klant heeft je data gestuurd, maar de laatste twee weken ontbreken. Je wilt vriendelijk en duidelijk zijn, als gelijken. Welke zin stuur je?",
           "options": [
-            "“Sorry dat ik je tijd neem; ik weet dat jij het veel drukker hebt dan ik.”",
-            "“Jij weet het vast beter, maar misschien kunnen we er samen nog eens naar kijken?”",
-            "“Bedanken hoeft niet; de data aanleveren was toch al jouw werk.”",
-            "“Dank voor de data. Ik heb ook de laatste twee weken nodig, uiterlijk woensdag.”"
+            "“Sorry dat ik weer stoor, maar ik mis nog twee weken.”",
+            "“Dank je! Kun je misschien nog eens naar de data kijken?”",
+            "“Er ontbreken twee weken. Die moeten er woensdag zijn.”",
+            "“Dank je! Kun je woensdag de laatste twee weken sturen?”"
           ],
-          "answer": "“Dank voor de data. Ik heb ook de laatste twee weken nodig, uiterlijk woensdag.”",
-          "why": "Die bedankt voor echt werk en vraagt dan helder, als gelijke. “Sorry dat ik je tijd neem” en “jij weet het vast beter” buigen; “bedanken hoeft niet” houdt waardering achter."
+          "answer": "“Dank je! Kun je woensdag de laatste twee weken sturen?”",
+          "why": "Je bedankt voor het werk, en hij weet precies wat je nodig hebt en wanneer. Sorry zeggen hoeft niet: vragen om wat ontbreekt is gewoon werk. “Nog eens kijken” is vriendelijk, maar hij moet raden wat er mist. Zonder dank klinkt het als een bevel."
         },
         {
           "q": "In een onderzoek in de rechtszaal vertellen twee getuigen hetzelfde verhaal: de een met “zeg maar” en “ik denk”, de ander zonder. Wie vonden proefpersonen geloofwaardiger?",

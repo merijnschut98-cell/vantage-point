@@ -85,10 +85,10 @@ export default {
           why: 'The mechanic can do it himself, but nobody has asked him. So the company pays twice for the same knowledge. Nothing is made too much or too well, and nobody walks further because of it. So ask people what else they can do.',
         },
         {
-          q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',
-          options: ['Right: what the customer does not pay for goes', 'It stays if the team itself thinks it is good', 'It stays until the operator says it is unnecessary', 'It adds nothing, but has to stay as the law requires it'],
-          answer: 'It adds nothing, but has to stay as the law requires it',
-          why: 'Without that check the factory may not deliver the product, and someone could get hurt. You can see whether it can be done faster or at a better moment. That way you save time without breaking the law.',
+          q: 'Before a product may leave the factory, the law says someone must check that it is safe. A colleague wants to drop that step: “The customer does not pay for it.” What do you say?',
+          options: ['“Fine, then from now on that time goes to the real work.”', '“First ask the team whether they find the check useful.”', '“Good idea, but keep one sample a week.”', '“It stays. We can see whether it can be done faster, though.”'],
+          answer: '“It stays. We can see whether it can be done faster, though.”',
+          why: 'Without that check someone can get hurt, and the factory may not deliver. So dropping it or checking now and then is dangerous, whatever the team thinks. Your colleague is right that the step adds nothing to the product. So make it as short and handy as possible.',
         },
       ],
       practice: [
@@ -144,10 +144,10 @@ export default {
       title: 'A process map with times',
       pre: [
         {
-          q: 'In a seven-step process every step takes under two hours of work, yet a request needs nine working days from start to end. What does a map with times per step show you first?',
-          options: ['Which employee is the slowest at their step', 'That the steps should be done in parallel to cut the waiting', 'That most of the nine days is waiting between steps', 'Which step needs the most people'],
-          answer: 'That most of the nine days is waiting between steps',
-          why: 'If each step takes under two hours, seven steps cannot make nine days of work. The rest is waiting between steps. Who is slow or which step has most people says nothing about that.',
+          q: 'A request passes seven people. Each works on it for less than two hours. Still it takes nine working days before the customer has an answer. Where is the most time to be gained?',
+          options: ['At the step that takes the most work', 'With the people who work most slowly', 'Between the steps, where the request lies', 'At the steps that are being done twice'],
+          answer: 'Between the steps, where the request lies',
+          why: 'Seven times two hours is less than two working days. The other seven days the request lies waiting somewhere. Working faster or dropping a check mostly touches those first two days. On a map with work time and waiting time per step you see that at once.',
         },
       ],
       parts: [
@@ -833,10 +833,10 @@ export default {
           why: 'With four days and a hard end date, you take a few figures from the old system, check them and have them signed off before the switch. Side by side is the runner-up: choose it when both systems can be live at once and count the same way.',
         },
         {
-          q: 'A new system will replace the old one. You discover that next to the old system the planners keep a spreadsheet of their own with queues per type of request. Nobody had mentioned it. What do you do?',
-          options: ['Send the spreadsheet to the supplier, so that they rebuild it in the new system', 'Let the spreadsheet lapse at the cut-over, so that the team works in the new system and there is one source of truth', 'Use the system numbers and leave the spreadsheet, because it was not approved by the process owner', 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery'],
-          answer: 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery',
-          why: 'Perhaps that spreadsheet shows which request is urgent, and the new system can’t. Then the work gets stuck on the first day. If you know what they use it for, you can decide what really has to go in.',
+          q: 'A new system will replace the old one. You discover that for years the planners have kept their own spreadsheet with queues per type of request. It is not in the requirements. What do you do first?',
+          options: ['Ask the supplier to rebuild the spreadsheet in the system', 'Tell the planners that the spreadsheet will soon lapse', 'Ask the process owner whether the spreadsheet may stay', 'Have the planners show you what they need the spreadsheet for'],
+          answer: 'Have the planners show you what they need the spreadsheet for',
+          why: 'Perhaps it shows them which request is urgent, and the new system can’t. Then the work gets stuck on the first day. Once you know that, you make it a requirement. Rebuilding can still come after that, but without looking you also rebuild what nobody uses.',
         },
       ],
       practice: [

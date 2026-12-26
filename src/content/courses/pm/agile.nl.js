@@ -822,15 +822,15 @@ export default {
           why: 'Weet je nog niet precies wat gebruikers nodig hebben, dan laat je iets kleins zien en pas je het aan. Zo ontdek je een fout na twee weken. Weet je alles al, dan kost al dat overleg alleen tijd.',
         },
         {
-          q: 'Een team werkt in vaste rondes van twee weken, heeft een bord en overlegt elke ochtend staand. Gebruikers krijgen pas na een jaar iets te zien. Wat is hier aan de hand?',
+          q: 'Een team werkt in rondes van twee weken, met een bord en elke ochtend een kort overleg. Na elke ronde ziet de directie slides. Het plan van januari is in december nog precies hetzelfde. Wat zegt dat?',
           options: [
-            'Agile theater: het ziet er agile uit, maar het werkt niet zo',
-            'Een hybride aanpak: een vast plan met agile stukken erin',
-            'Stage-gate: per fase beslist iemand of het project doorgaat',
-            'Kaizen: het team verbetert zijn werk in kleine stappen',
+            'Het team werkt agile in vorm, maar stuurt nergens op bij',
+            'Het team plande goed, want het plan bleef een jaar kloppen',
+            'De rondes zijn te lang om op tijd iets te veranderen',
+            'Het team mist slides voor de gebruikers, naast de directie',
           ],
-          answer: 'Agile theater: het ziet er agile uit, maar het werkt niet zo',
-          why: 'Agile werken draait om vroeg horen wat gebruikers ervan vinden en dan bijsturen. Dat gebeurt hier een jaar lang niet. De vergaderingen en het bord zijn er wel, maar ze veranderen niets aan het product.',
+          answer: 'Het team werkt agile in vorm, maar stuurt nergens op bij',
+          why: 'Agile werk je om te leren en dan het plan te veranderen. Een plan dat een jaar gelijk blijft, betekent hier bijna zeker dat niemand iets nieuws hoorde: slides laten geen werkend product zien. Kortere rondes of meer slides helpen daar niet bij. Dit heet agile theater.',
         },
         {
           q: 'Een fabrikant ontwikkelt nieuwe machines volgens een stage-gate-proces. Er komt nu ook software in, die een team in korte rondes bouwt. De directie houdt haar eigen proces. Hoe werkt een stage-gate-proces?',
@@ -2088,15 +2088,15 @@ export default {
       pre: [
         {
           lintOk: 'Knippen in database, logica en scherm is precies de horizontale fout die de les noemt.',
-          q: 'Een softwareteam werkt in rondes van twee weken. Eén wens van de fabriek is zo groot dat het team er acht weken aan zou bouwen. Wat doet het team er het best mee?',
+          q: 'Een fabriek wil storingen kunnen melden, ze verdelen over monteurs en er een rapport van zien. Een softwareteam bouwt daar acht weken aan, in rondes van twee weken. Waarmee begint het team het best?',
           options: [
-            'Hem zo laten en er vier rondes voor uittrekken',
-            'Hem door de meest ervaren programmeur laten bouwen',
-            'Hem opdelen: eerst de database, dan de regels, dan het scherm',
-            'Hem knippen in kleine stukken die de fabriek elk al kan gebruiken',
+            'Met een volledig ontwerp, zodat het straks in elkaar past',
+            'Met de database, want daar bouwt de rest op voort',
+            'Met de schermen, zodat de fabriek ziet hoe het wordt',
+            'Met het melden van een storing, zodat dat echt werkt',
           ],
-          answer: 'Hem knippen in kleine stukken die de fabriek elk al kan gebruiken',
-          why: 'Met kleine stukken die al werken kan de fabriek na twee weken iets proberen, en het team hoort op tijd wat anders moet. Met alleen een database kan niemand iets. En laat je de wens heel, dan is er acht weken lang niets te zien.',
+          answer: 'Met het melden van een storing, zodat dat echt werkt',
+          why: 'Na twee weken kan de fabriek dan al storingen melden, en het team hoort op tijd wat anders moet. Op een database of een scherm zonder werking kan de fabriek niets doen. Zo’n stuk dat van scherm tot database werkt, is een plakje van de taart in plaats van een laag.',
         },
       ],
       parts: [

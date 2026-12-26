@@ -2158,15 +2158,15 @@ export default {
           "why": "Medische hulpmiddelen, machines en elektrische apparatuur staan op de lijst. Een schildersbedrijf en een architectenbureau maken geen van die producten, al kunnen ze wel leverancier zijn van een klant onder de wet."
         },
         {
-          "q": "De Cyberbeveiligingswet heeft twee lijsten met sectoren. Een groot bedrijf op de eerste lijst, zoals energie of drinkwater, is in de regel ‘essentieel’; wie op de tweede lijst staat ‘belangrijk’. Levensmiddelen staan op de tweede. Wat is een voedingsfabriek met 500 medewerkers in de regel?",
+          "q": "De Cyberbeveiligingswet heeft twee lijsten met sectoren. Energie staat op de eerste, voeding op de tweede. Een voedingsfabriek met 500 medewerkers vraagt: “Komt de toezichthouder ons uit zichzelf controleren?” Wat antwoord je?",
           "options": [
-            "Een essentiële entiteit, want met 500 medewerkers is ze groot",
-            "Geen van beide, want een fabriek levert geen dienst aan burgers",
-            "Een essentiële entiteit, want voedsel is voor iedereen van levensbelang",
-            "Een belangrijke entiteit, want de tweede lijst telt zwaarder dan de omvang"
+            "“Ja, want met 500 medewerkers zijn jullie een groot bedrijf.”",
+            "“Nee, want een voedingsfabriek valt niet onder deze wet.”",
+            "“Ja, want voeding is voor iedereen van levensbelang.”",
+            "“Meestal niet, dat doet hij vooral na een incident.”"
           ],
-          "answer": "Een belangrijke entiteit, want de tweede lijst telt zwaarder dan de omvang",
-          "why": "Groot zijn maakt een bedrijf van de tweede lijst (bijlage II) in de regel niet essentieel. De plichten zijn grotendeels hetzelfde, maar het toezicht verschilt: een belangrijke entiteit wordt vooral gecontroleerd na een incident of signaal, een essentiële ook zonder aanleiding."
+          "answer": "“Meestal niet, dat doet hij vooral na een incident.”",
+          "why": "Grote bedrijven op de eerste lijst zijn in de regel essentieel: die worden ook zonder aanleiding gecontroleerd. Op de tweede lijst ben je belangrijk, ook als je groot bent. Dan komt de toezichthouder meestal pas na een incident of een signaal. De plichten zijn wel grotendeels hetzelfde."
         },
         {
           "q": "De financieel directeur zegt: “Onze Nederlandse BV heeft 48 medewerkers, dus de Cyberbeveiligingswet geldt niet voor ons.” De BV hoort bij een Duits concern met 600 medewerkers. Wat zeg je?",
@@ -2379,16 +2379,16 @@ export default {
           "why": "Proportionaliteit staat in de wet: een middelgrote fabriek hoeft niet te doen wat een bank doet, maar moet zijn eigen risico’s wel beheersen."
         },
         {
-          "q": "Voor jullie soort bedrijf noemt de cyberwet twee grenzen voor de hoogste boete op slechte beveiliging: €7 miljoen, en 1,4% van de wereldwijde jaaromzet. Een bestuurder zegt: “Onze omzet is bescheiden, dus ons maximum is laag.” Klopt dat?",
+          "q": "Bij slechte beveiliging noemt de cyberwet voor jullie soort bedrijf twee bedragen als hoogste boete: € 7 miljoen, of 1,4% van de jaaromzet. Jullie omzet is € 100 miljoen. Een bestuurder zegt: “Dus € 1,4 miljoen.” Klopt dat?",
           "options": [
-            "Ja: het percentage telt, en 1,4% van een bescheiden omzet is niet veel",
-            "Ja: de €7 miljoen is bedoeld voor grote bedrijven, niet voor jullie",
-            "Nee: de hoogste van de twee telt, dus voor jullie is dat €7 miljoen",
-            "Nee: de twee worden opgeteld, dus het is €7 miljoen plus het percentage"
+            "Ja, want een percentage past bij de grootte van een bedrijf",
+            "Ja, want de € 7 miljoen is er voor veel grotere bedrijven",
+            "Nee, want het hoogste van de twee geldt, dus € 7 miljoen",
+            "Nee, want samen is het voor jullie € 8,4 miljoen"
           ],
-          "answer": "Nee: de hoogste van de twee telt, dus voor jullie is dat €7 miljoen",
+          "answer": "Nee, want het hoogste van de twee geldt, dus € 7 miljoen",
           "hint": "Bedenk waarom er een vast bedrag naast het percentage staat.",
-          "why": "De wet neemt het hoogste van de twee, zodat ook een kleiner bedrijf een serieuze boete kan krijgen. Pas bij een heel grote omzet komt 1,4% boven €7 miljoen uit. Het blijft een maximum: hoe hoog een boete echt wordt, hangt af van wat er mis was."
+          "why": "De wet neemt het hoogste van de twee, zodat ook een kleiner bedrijf een serieuze boete kan krijgen. Pas bij een omzet boven € 500 miljoen komt 1,4% boven de € 7 miljoen uit. Het blijft een maximum: hoe hoog een boete echt wordt, hangt af van wat er mis was."
         },
         {
           "q": "Een bestuurder vraagt wat de Cyberbeveiligingswet van het bestuur zelf vraagt, naast het werk van de IT-afdeling. Wat zeg je?",

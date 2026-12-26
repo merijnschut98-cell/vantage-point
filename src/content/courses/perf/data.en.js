@@ -1338,15 +1338,15 @@ export default {
      "why": "The call list arises outside the system, so it also shows the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry."
     },
     {
-     "q": "After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?",
+     "q": "For a morning you compare what you see with the board. Four short stops are not on it, and one stop is on it twice. What do you best report to the team leader?",
      "options": [
-      "The downtime on the board is mainly too low, from missed short stops",
-      "The number on the board is wrong, so we do not steer by it",
-      "Four stops short and one double, so on balance it is not so bad",
-      "The entering is sloppy, so we will have to take it up with the operators"
+      "The downtime is probably higher than the board shows",
+      "The board is wrong, so for now we cannot use it",
+      "There are four too few and one too many on it, so it is not so bad",
+      "The operators enter stops sloppily, so we have to say something about it"
      ],
-     "answer": "The downtime on the board is mainly too low, from missed short stops",
-     "why": "The team leader needs to know which way the number leans, and why. Then he can act: make short stops easier to enter. If you cancel the double one against a missed one, it seems not so bad and the problem stays."
+     "answer": "The downtime is probably higher than the board shows",
+     "why": "Four stops are missing and there is just one too many, so the board looks too good. If he knows which way it leans, he can still use the board, and make short stops easier to enter. Blaming people just gets you fewer reports."
     },
     {
      "q": "In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?",
@@ -2532,15 +2532,15 @@ export default {
      "why": "A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause."
     },
     {
-     "q": "Senior management asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?",
+     "q": "After a power cut senior management wants to know what time customers had power again. The meter in the grid says 14:10. The work order was set to “done” at 15:05. Which time do you pass on?",
      "options": [
-      "The work order, as it is the technicians’ official record",
-      "The source with the earliest time, since then the customer was helped first",
-      "The average of both sources, so neither crew is put in the right",
-      "The grid measurement, since it records what the question is about"
+      "15:05, because the work order is the official record",
+      "15:05, because with the later time you are on the safe side",
+      "Around 14:40, because the right time surely lies in between",
+      "14:10, because the technician did not close the job until later"
      ],
-     "answer": "The grid measurement, since it records what the question is about",
-     "why": "The question is about power at the customer. The work order says when the job was closed."
+     "answer": "14:10, because the technician did not close the job until later",
+     "why": "The technician cleared up, perhaps drove off already and then filled in the work order. So it says when the job was closed, not when the lights came on. For the contractor’s invoice the work order is the right source. An average is right for neither."
     },
     {
      "q": "A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?",
@@ -2965,15 +2965,15 @@ export default {
      "why": "The average sums the cases up. Outliers can be hidden in it; you see them only in the single cases. An average can even describe nobody: of 4,063 US Air Force flying personnel (1952), not one was around average on all ten body measurements."
     },
     {
-     "q": "A crew does four repairs in about 10 days and four in about 30. The average is 20. What do you tell a customer?",
+     "q": "A crew did eight repairs. They took 9, 10, 10, 11, 29, 30, 30 and 31 days; on average that is 20. A new customer asks how long his repair will take. What do you say?",
      "options": [
-      "That it will take about 10 days or about 30 days",
-      "That it will probably be finished around day 20",
-      "That it will take 20 days, or a few days longer at most",
-      "That the crew has slowed down, from 10 to 30"
+      "About 10 or about 30 days; I will find out which of the two",
+      "About 20 days, because that is the average of the repairs",
+      "A bit more than 20 days, then I am on the safe side",
+      "About 10 days, because half of the repairs manage that"
      ],
-     "answer": "That it will take about 10 days or about 30 days",
-     "why": "With two groups the average falls in the gap between them. None of these eight repairs took about 20 days. You do not know in which order they came."
+     "answer": "About 10 or about 30 days; I will find out which of the two",
+     "why": "None of the eight took about 20 days: the average falls in the gap between two groups. Apparently there are two kinds of repair. Find out which kind the customer’s belongs to. With 10 or with a bit more than 20 you are weeks out in half of the cases."
     },
     {
      "kind": "all",
@@ -3199,15 +3199,15 @@ export default {
      "why": "Counting only delivered orders can hide late open ones. That changes the answer at once; the other questions do not."
     },
     {
-     "q": "An order has been open for 31 days and the promise was 20 days. How do you count it?",
+     "q": "At the end of the month you count how many orders were on time. The promise is 20 days. One order has been open for 31 days. “Not delivered yet,” says the planner. What do you do with it?",
      "options": [
-      "As late, because it is already past the promise",
-      "Not yet, because it counts after delivery",
-      "As on time, until the customer complains about it",
-      "As unknown, since its final delivery time is not known"
+      "Count it as late, because the 20 days are over",
+      "Leave it out, and count it in the month of delivery",
+      "Leave it out, because the delivery time is not known yet",
+      "Set it apart as unknown, and leave the percentage as it is"
      ],
-     "answer": "As late, because it is already past the promise",
-     "why": "Nobody knows the final length, but the promise is already broken. Leaving it out makes the number too good."
+     "answer": "Count it as late, because the 20 days are over",
+     "why": "Nobody knows how long it will take in the end, but the promise is already broken. If you leave it out until delivery, this month looks too good, and the slowest orders are then the ones that stay out of sight longest."
     },
     {
      "kind": "all",
@@ -3669,15 +3669,15 @@ export default {
      "why": "An average or percentage covers all cases together. One fault of a whole day among a thousand short ones hardly changes that number. So the report is correct, and still you read nothing about it. That is why you look up the worst cases separately."
     },
     {
-     "q": "You are writing a report on power cuts for senior management. The share fixed on time is good. A technician tells you about a customer who lost power four times in one month. What do you do?",
+     "q": "Your report for senior management says that 96% of the power cuts were fixed on time. A technician tells you about a customer who lost power four times in one month. What do you do with your report?",
      "options": [
-      "You list the customer among the worst cases in the report",
-      "You wait until the percentage falls and it shows by itself",
-      "You adjust the percentage so this customer counts in it",
-      "You say a good percentage covers this customer easily"
+      "Mention this customer in it, next to the percentage",
+      "Nothing, because the four power cuts are already in the percentage",
+      "From now on, work out the percentage per customer",
+      "Nothing, but do call the customer yourself to apologise"
      ],
-     "answer": "You list the customer among the worst cases in the report",
-     "why": "The percentage counts each power cut separately, so it does not show that one customer had four. That is why you put this case next to it. If you work out the percentage differently, the customer disappears among all the others again. And waiting does not help them."
+     "answer": "Mention this customer in it, next to the percentage",
+     "why": "Each power cut may have been fixed neatly on time, and still this customer was in the dark four times. No percentage shows you that, not even a different one. So put the worst cases next to it. Calling is kind, but then management still doesn’t know."
     },
     {
      "q": "The board always showed the average lead time. From July it shows the median: the middle one when you put all jobs in order. The number drops from 14 to 9 days. What do you say?",

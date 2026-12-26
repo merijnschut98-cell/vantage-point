@@ -605,16 +605,16 @@ export default {
      "why": "His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask."
     },
     {
-     "q": "You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. Otherwise he just sounds curious. What do you say?",
+     "q": "You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that. What do you say?",
      "hint": "What do you hear here, apart from a question?",
      "options": [
       "“The planner. He goes through it every Friday.”",
-      "“You’re afraid that it will land on your plate.”",
-      "“Good question. What is it that makes you ask?”",
-      "“We’ll come to that later. First the idea itself.”"
+      "“Are you afraid that it will end up with you?”",
+      "“Good question. What worries you about a schedule?”",
+      "“I’ll come to that. First more on the schedule itself.”"
      ],
      "answer": "“The planner. He goes through it every Friday.”",
-     "why": "He wants to know something and takes a pen for it. Give him the answer. Asking what makes him ask sounds interested, but it turns an ordinary question into an investigation. If something new keeps coming after that, you can still do it."
+     "why": "He wants to know something and takes a pen for it: give him the answer. Asking about his worry sounds interested, but it turns an ordinary question into an investigation. If a new objection follows each answer, there probably is something underneath, and you can still ask."
     },
     {
      "q": "A team leader thinks your trial is a good idea. Yet he puts off the start for the third time: first a holiday, then an audit, now moving a cupboard. It is just the two of you. Which sentence gets you furthest?",
@@ -1119,16 +1119,16 @@ export default {
      "why": "“Did”, “were” and “was” start with a verb: yes or no is enough. “What did they look at” and “How did the workshop react” ask for a story."
     },
     {
-     "q": "Bilal and you are holding the delivery note. The truck leaves in ten minutes. You need to know whether the chocks are on it. What do you say?",
+     "q": "The truck leaves in ten minutes. It may not go without chocks, and Bilal has loaded it. What do you ask him?",
      "hint": "Do you want a story or an answer?",
      "options": [
-      "“How have things been going with the chocks lately?”",
-      "“What do you think of the way we load?”",
-      "“How do we make sure we don’t forget the chocks?”",
+      "“What have you put on the truck, Bilal?”",
+      "“How did the loading go today, Bilal?”",
+      "“How do we make sure we forget nothing, Bilal?”",
       "“Are the chocks on the truck, Bilal?”"
      ],
      "answer": "“Are the chocks on the truck, Bilal?”",
-     "why": "You are checking something and have ten minutes, so a closed question is right. “How do we make sure we don’t forget the chocks” is a good question for after it leaves, when there is time to think."
+     "why": "You are checking something and there is a hurry, so a closed question is right. “What have you put on” gets you a list, and you have to hear for yourself whether the chocks are in it. “How do we make sure we forget nothing” is a good question for after it leaves, when there is time."
     },
     {
      "q": "You think the foreman gets the job sheet too late. You want to be honest about what you think, and find out how it is. What do you say?",
@@ -1365,16 +1365,16 @@ export default {
      "why": "“Still” points to a history, and if she has stopped, she did say something before. “Yesterday”, “six” and “the customer” are facts you can ask later."
     },
     {
-     "q": "A colleague says: “I’ve done the whole course and actually I don’t know yet whether I’ll use it.” You want to follow up on the word with the most behind it. Which question do you ask?",
+     "q": "A colleague says: “I’ve done the whole course, and actually I don’t know yet whether I’ll use it.” You want to know what is behind that. Which question gets you furthest?",
      "hint": "Which word announces something that hasn’t been said yet?",
      "options": [
-      "“How long did that course take altogether?”",
-      "“Actually, you said. What is holding you back?”",
-      "“Who signed you up for that course?”",
-      "“Are you going to explain it to someone at work?”"
+      "“The whole course, you said. How many days was that?”",
+      "“Actually, you said. What is still holding you back?”",
+      "“Use it, you said. Shall I help you with that?”",
+      "“Not yet, you said. Was the course no good?”"
      ],
-     "answer": "“Actually, you said. What is holding you back?”",
-     "why": "“Actually, I don’t know” is the part that is still open. The length and the sign-up are facts, and explaining it to someone is your plan."
+     "answer": "“Actually, you said. What is still holding you back?”",
+     "why": "At “actually” you hear that he has doubts, and with an open question he can tell you why. “Was the course no good?” is about the doubt too, but it already fills in the answer. You can offer help later, once you know what it is."
     },
     {
      "q": "Vera is telling you about a problem in her sewing workshop. You want to follow up on one word that stands out. Put your steps in the right order.",
@@ -2150,16 +2150,16 @@ export default {
    "title": "Keep talking, stop nicely",
    "pre": [
     {
-     "q": "You have been talking to someone at a drinks do for ten minutes. Your train leaves in a quarter of an hour. You want to say goodbye properly. What do you do?",
+     "q": "At a drinks do you have been talking to someone for ten minutes. Your train leaves in a quarter of an hour. How do you best round off the conversation?",
      "hint": "After you have done it, what does he know about why you left?",
      "options": [
-      "You wait for a silence and then quietly drift away",
+      "You wait for a silence and then calmly move on",
       "You say you still need a quick word with a colleague",
-      "You say you have a train to catch and that you enjoyed it",
-      "You look at your phone a few times, so he gets the idea"
+      "You say your train is leaving, and that you enjoyed it",
+      "You say: “Well, I’d better be going then”"
      ],
-     "answer": "You say you have a train to catch and that you enjoyed it",
-     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. The colleague sounds polite too, but then he sees you walk out with your coat on a moment later. If you keep looking at your phone, he has to guess what is wrong."
+     "answer": "You say your train is leaving, and that you enjoyed it",
+     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. “I’d better be going” is polite, but he may think you found him boring. And the colleague is an excuse: a moment later he sees you walk out with your coat on."
     }
    ],
    "parts": [
@@ -2293,18 +2293,18 @@ export default {
      "why": "Doing a round of the room is allowed, that is what drinks are for. The drink and the waving colleague are made up, and he can see that. With “nearly six” he has to guess what you mean."
     },
     {
-     "q": "In the corridor your client is telling you about her building work. Your meeting starts in three minutes, and she does not know that. You want to be on time, and she should not feel brushed off. What is best?",
+     "q": "In the corridor your client is telling you with enthusiasm about her new kitchen. Your meeting starts in three minutes. What is the best thing to do?",
      "kind": "best",
      "hint": "What does she know after your sentence, and what doesn’t she?",
      "options": [
-      "You listen until she has finished, because cutting someone off is rude",
-      "You say “I have to run, sorry” and head down the corridor",
-      "You walk backwards, nodding, towards the meeting room",
-      "You say: “My meeting starts at two. Good luck with the building.”"
+      "You listen until she has finished, then hurry to your meeting",
+      "You say: “I have to run, sorry!” and walk on",
+      "You say: “Lovely! We must talk about this another time.”",
+      "You say: “My meeting is about to start. Enjoy the kitchen!”"
      ],
-     "answer": "You say: “My meeting starts at two. Good luck with the building.”",
-     "close": "You say “I have to run, sorry” and head down the corridor",
-     "why": "She hears why you are going and that you listened, and you do have three minutes. “Sorry, got to run” is honest, and enough if you are already late. But nothing shows you heard her. Nodding backwards says the same, only more vaguely."
+     "answer": "You say: “My meeting is about to start. Enjoy the kitchen!”",
+     "close": "You say: “I have to run, sorry!” and walk on",
+     "why": "She hears why you are going and that you listened. “Sorry, got to run” is honest, and enough if you are already late, but then she doesn’t know whether you heard her story. “Another time” sounds warm, but it is a promise, and she doesn’t know you have to go."
     },
     {
      "q": "Someone asks: “Done anything fun?” Which answers give him something to carry on with? Choose all the correct answers.",
@@ -2324,16 +2324,16 @@ export default {
      "why": "The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch."
     },
     {
-     "q": "At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in a friendly way, and he shouldn’t think you are making up an excuse. What do you say?",
+     "q": "After work Pieter is telling you about the catfish in his aquarium. Your bike is at the repair shop, which closes at five. What do you say?",
      "hint": "Hold each sentence against the two things you know.",
      "options": [
       "“I have to go, I have still got loads to do. See you soon!”",
       "“The bike shop shuts at five. Give the catfish my regards.”",
-      "“Nice, that aquarium of yours. I need to ring someone, back in a minute.”",
-      "“That was fascinating. Next time I want the whole story!”"
+      "“Nice, that aquarium! I need to make a call, back in a minute.”",
+      "“I have to go to the bike shop. Sorry for interrupting you.”"
      ],
      "answer": "“The bike shop shuts at five. Give the catfish my regards.”",
-     "why": "The real reason and something of his, in two short sentences. “Loads to do” sounds like an excuse, “back in a minute” is one, and “the whole story” is a promise you may not mean."
+     "why": "You give the real reason, and something of his: that way he knows you listened. “Sorry for interrupting you” is honest too, but turns an ordinary goodbye into something awkward. “Loads to do” sounds like an excuse, and “back in a minute” is one."
     }
    ],
    "practice": [
@@ -3069,16 +3069,16 @@ export default {
      "why": "That step up is one thing added, and it is still his staircase. Tuesday, outside, coffee: now it has become your plan. “Great idea” adds nothing, and the phone is a brake with “yes, and” in front."
     },
     {
-     "q": "A fitter wants to take the guard off the filling machine, so that cleaning goes faster. Then someone can get a hand in the machine. What do you say?",
+     "q": "A fitter suggests: “Let’s leave the guard off the filling machine, then we finish cleaning half an hour earlier each day.” What do you say?",
      "hint": "What can happen if this idea grows?",
      "options": [
       "“Yes, and then we hang a clear warning sign beside it.”",
-      "“Yes, and we try it without the guard on one line first.”",
-      "“Interesting. Let’s calmly come back to that one day.”",
-      "“No, the guard stays. How do we get cleaning faster?”"
+      "“Yes, and then we try it on one line for a week first.”",
+      "“Good point, that half hour. I’ll take it to the meeting.”",
+      "“No, the guard stays. How else can we gain that half hour?”"
      ],
-     "answer": "“No, the guard stays. How do we get cleaning faster?”",
-     "why": "If someone can get hurt, you say no, at once. His goal, faster cleaning, you do take along. A sign or a trial week still leaves the hand near the machine.",
+     "answer": "“No, the guard stays. How else can we gain that half hour?”",
+     "why": "Without the guard someone can get a hand in the machine. That is dangerous, so you say no, at once. A sign or a trial week does not stop a hand. With “I’ll take it to the meeting” someone may have the guard off by tomorrow. His goal, faster cleaning, you do take along.",
      "lintOk": "a natural wrong answer from real life; it happens to share no word with the lesson"
     }
    ],
@@ -3281,17 +3281,17 @@ export default {
      "why": "The problem is on the table and he gets to think along. “Are you quite sure” is a verdict with a question mark. Solving it yourself turns his idea into your job."
     },
     {
-     "q": "A member of staff wants a fire pit at every field. The council has banned open fires on campsites this summer. You want to be honest, and he should keep coming with ideas. What do you say?",
+     "q": "You work at a campsite. A member of staff wants a fire pit at every field, for the atmosphere. The council has banned open fires this summer. What do you say?",
      "hint": "What can he do with each of these answers?",
      "options": [
-      "“Nice idea, I’ll put it to head office and we’ll see.”",
-      "“Can’t be done, the council wants no open fire. Shame.”",
-      "“The council bans fires this summer. What did you have in mind?”",
-      "“We’ll call it a barbecue spot, then the ban won’t count.”"
+      "“Nice idea. I’ll put it to head office, and we’ll hear.”",
+      "“Can’t be done, the council has banned open fires. Shame.”",
+      "“The council bans fires. How else can we get that atmosphere?”",
+      "“Great! We’ll call it a barbecue spot, that’s surely allowed.”"
      ],
-     "answer": "“The council bans fires this summer. What did you have in mind?”",
+     "answer": "“The council bans fires. How else can we get that atmosphere?”",
      "lintOk": "a natural wrong answer from real life; it happens to share no word with the lesson",
-     "why": "He knows why, and his wish stays on the table. “Can’t be done, shame” is honest, but the talk ends there. “I’ll put it to head office” leaves him waiting for something that won’t come, and a new name does not make the fire less open."
+     "why": "He knows why it can’t be done, and his wish stays on the table. “Can’t be done, shame” is honest, but the talk ends there. “I’ll put it to head office” leaves him waiting for something that won’t come. And a new name does not make the fire less dangerous."
     },
     {
      "q": "Someone wants to put a gas heater in the camp shop tent against the cold. It can give off carbon monoxide and make people ill. What do you do first?",

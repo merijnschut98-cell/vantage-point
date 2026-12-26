@@ -1280,10 +1280,10 @@ export default {
       title: 'Balans en frequentie',
       pre: [
         {
-          q: 'In heel Europa gaat de stroom 50 keer per seconde heen en weer: de frequentie. Dan valt ergens in Europa een grote centrale uit. Wat merk je het eerst, ook in Nederland?',
-          options: ['De spanning in je stopcontact verdubbelt heel even', 'De frequentie zakt een klein beetje onder de 50', 'De transformatorhuisjes in Nederland schakelen uit', 'De stroomprijs op je rekening gaat meteen omhoog'],
-          answer: 'De frequentie zakt een klein beetje onder de 50',
-          why: 'Er wordt ineens meer stroom gebruikt dan gemaakt. De andere centrales moeten dat even opvangen en gaan een fractie langzamer draaien, zoals een fietser die een heuvel op gaat. Alle generatoren in Europa zitten aan elkaar vast, dus je ziet het overal tegelijk. Daarna springen reserves bij.',
+          q: 'Ergens in Europa valt een grote elektriciteitscentrale uit. Er wordt dan meer stroom gebruikt dan gemaakt. Wat gebeurt er in Nederland in de eerste seconden?',
+          options: ['Niets, want de centrale staat in een ander land', 'De draaiende centrales gaan een fractie langzamer draaien', 'Een deel van de huizen zit een paar tellen zonder stroom', 'Extra windmolens gaan aan om het tekort op te vangen'],
+          answer: 'De draaiende centrales gaan een fractie langzamer draaien',
+          why: 'De andere centrales vangen het tekort even op en vertragen, zoals een fietser die een heuvel op gaat. Alle generatoren in Europa zitten aan elkaar vast, dus je ziet het overal: de frequentie zakt iets onder de 50 hertz. Pas daarna springen reserves bij. Huizen afschakelen is de laatste noodstap.',
         },
       ],
       parts: [
@@ -1800,10 +1800,10 @@ export default {
           why: 'Een regionale netbeheerder is een gereguleerd monopolie, dus klanten kunnen niet overstappen. De ACM bepaalt hoeveel inkomsten hij via de tarieven mag halen. Je leverancier verkoopt alleen energie.',
         },
         {
-          q: 'Een straat zit een uur zonder stroom. De bedrading in de huizen is in orde. Waar ligt de oorzaak het waarschijnlijkst?',
-          options: ['Bij de centrales die de stroom opwekken', 'In het 380 kV-net van TenneT', 'In de bedrading van een van de huizen zelf', 'In de kabels van de wijk of de straat'],
-          answer: 'In de kabels van de wijk of de straat',
-          why: 'Kabelschade, kapotte moffen en doorgeslagen zekeringen in de kabels van de wijk en de straat veroorzaken de meeste storingen. Het landelijke net en de centrales zijn veel minder vaak de oorzaak.',
+          q: 'In één straat valt de stroom uit, een uur lang. Een paar straten verder brandt het licht gewoon. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['Een centrale die geen stroom meer maakt', 'Een storing in het landelijke net van TenneT', 'Te veel stroomgebruik in de rest van het land', 'Een kapotte kabel of zekering in de buurt'],
+          answer: 'Een kapotte kabel of zekering in de buurt',
+          why: 'Valt er landelijk iets uit, dan merken veel meer mensen het dan één straat. De meeste storingen ontstaan dichtbij: een graafmachine raakt een kabel, een oude verbinding begeeft het of een zekering slaat door. Het landelijke net en de centrales zijn veel minder vaak de oorzaak.',
         },
         {
           q: 'Een particulier fonds wil een regionale netbeheerder kopen. Wie is nu eigenaar, en mogen die verkopen?',
@@ -2860,15 +2860,15 @@ export default {
           why: 'Gemeenten kunnen voor woningbouw en scholen tot tien jaar vooruit aanvragen. Dat maakt geen extra ruimte op het station, maar zekert wel een tijdige plek in de rij.',
         },
         {
-          q: 'Projectontwikkelaars kregen drie jaar geleden 20 megawatt beloofd, maar gebruiken nog niets. Het station geldt daardoor als vol, en andere bedrijven staan op een wachtlijst. Wat helpt die bedrijven het meest?',
+          q: 'Projectontwikkelaars kregen drie jaar geleden 20 megawatt beloofd en gebruiken nog niets. Daardoor geldt het station als vol, en andere bedrijven wachten. Wat geeft die bedrijven het snelst plek, zonder dat het station later te zwaar belast raakt?',
           options: [
-            'De beloften niet meer meetellen, zodat het station niet meer vol lijkt',
-            'De grens van het station op papier verhogen, zodat de beloften passen',
-            'Beloofde ruimte die ongebruikt blijft terugvragen, en aan anderen geven',
-            'De kaart weer groen maken, tot de ontwikkelaars echt gaan bouwen',
+            'De ontwikkelaars vragen in welk jaar ze gaan bouwen',
+            'Het station laten verzwaren, zodat iedereen erop past',
+            'Afspreken dat ongebruikte ruimte teruggaat naar het net',
+            'De 20 megawatt niet meetellen zolang er niets staat',
           ],
-          answer: 'Beloofde ruimte die ongebruikt blijft terugvragen, en aan anderen geven',
-          why: 'Beloofde ruimte moet er zijn op de dag dat de klant hem wil gebruiken, dus telt hij mee. Pas als iemand hem teruggeeft, kan een ander hem krijgen. De andere drie veranderen alleen iets op papier: bouwen de ontwikkelaars dan toch, dan raakt het station te zwaar belast.',
+          answer: 'Afspreken dat ongebruikte ruimte teruggaat naar het net',
+          why: 'Pas als de ruimte is teruggegeven, kan een ander hem krijgen. Weten wanneer er gebouwd wordt, maakt geen plek vrij, en verzwaren duurt jaren. Beloften niet meetellen lijkt het snelst, maar is gevaarlijk: bouwen de ontwikkelaars dan toch, dan raakt het station te zwaar belast. Deze regel heet GOTORK.',
         },
       ],
       practice: [
