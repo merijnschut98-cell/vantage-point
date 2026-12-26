@@ -55,7 +55,7 @@ export default {
           title: 'When you leave',
           teach: [
             'You may put out a small fire that has just started yourself, but only if you can get away without danger and have the right means. For an electrical appliance that is a fire extinguisher, not water.\n\nNo safe means, or in doubt? Then leave, close the door and call 112.',
-            'Often you have only three minutes to get out safely, and smoke is the biggest danger. Warn the people you live with, take the shortest way and stay low near the floor if there is smoke.\n\nKeep windows shut, close doors behind you and call 112 as soon as you are safe. Do not go back for things.',
+            'Often you have only three minutes to get out safely, and smoke is the biggest danger. Warn the people you live with, take the shortest way and stay low near the floor if there is smoke.\n\nKeep windows shut, close doors behind you and call 112 as soon as you are safe. Do not go back for things. Cannot get out? Go to a room with a window or balcony, close the door and call 112 there.',
           ],
           why: ['Without an extinguisher there is nothing you can safely use on a burning power strip. That is why leaving is the rule here, even though the fire service sometimes allows putting a fire out yourself.', 'Smoke is poisonous and you cannot see in it. A closed door holds back smoke and fire for a while, and an open window gives the fire air.'],
           simpler: ['Compare it with water in the house. A dripping tap you turn off yourself. If the water is already in the hallway, you leave and call for help.', 'Picture a staircase full of black smoke. That is no place to look for your laptop. Low down the air is still the best.'],
@@ -66,7 +66,7 @@ export default {
           title: 'Barbecue and burns',
           teach: [
             'Barbecue outside, never indoors, in a shed or on a balcony. The smoke contains carbon monoxide: a poisonous gas that you cannot see or smell.\n\nLight it with firelighters, never with methylated spirits or petrol. Do not pour anything flammable on a barbecue that is already lit either.',
-            'Burned? Cool it at once for 10 to 20 minutes with lukewarm, gently running water. Take clothes and jewellery off the spot and put nothing on it.\n\nThen call the GP if the wound is bigger than half your hand, or if you get blisters on your face, hands or feet. Call 112 for a very large burn (ten times your hand), or if someone is short of breath or drowsy.',
+            'Burned? Cool it at once for 10 to 20 minutes with lukewarm, gently running water. Take clothes and jewellery off the spot, but cut around clothing that has melted onto the skin. Do not smear anything on it.\n\nThen call the GP if the wound is bigger than half your hand, or if you get blisters on your face, hands or feet. Call 112 for a very large burn (ten times your hand), or if someone is short of breath or drowsy.',
           ],
           why: ['Spirits evaporate fast. The vapour can catch fire in one go, and the flame can shoot back to the bottle in your hand.', 'Your skin stays hot after the fire is gone. Cooling stops that, but very cold water or ice can chill your body too much.'],
           simpler: ['A barbecue that will not get going needs air and patience. Spirits are the quickest route to a burned arm and a ruined party.', 'Think of an egg you take out of the pan: inside it goes on cooking for a while. Your skin does something similar, until you cool it long enough.'],
@@ -102,7 +102,7 @@ export default {
           hint: 'Where is the air still best, and what holds smoke back?',
           options: ['First grab your things, such as your laptop and passport', 'Go out low, near the floor', 'Open the windows so the smoke can clear', 'Close the doors behind you', 'Call 112 as soon as you are safe'],
           answers: ['Go out low, near the floor', 'Close the doors behind you', 'Call 112 as soon as you are safe'],
-          why: 'Often you have only three minutes, so you leave your things. An open window gives the fire air. Can you not get out? Go to the balcony or a room on the street side, put a cloth against the gap under the door and call for help.',
+          why: 'Often you have only three minutes, so you leave your things. An open window gives the fire air, a closed door holds back smoke. Get out first, then call. Only if you cannot get out do you call indoors: in a room with a window or balcony, with the door closed.',
         },
         {
           q: 'In a forest fire the fire service clears a wide strip of trees and bushes. At that bare strip the fire stops. Which part of the fire triangle is missing there?',
@@ -267,11 +267,11 @@ export default {
           why: '11 kW for two hours is 22 kWh. The kW on a charging point tells you how fast it goes, the kWh on your bill tells you how much you got.',
         },
         {
-          q: 'Your neighbour is proud of his heat pump: “1 kWh of electricity goes in and 4 kWh of heat comes out. So it makes energy!” Where do the other 3 kWh come from?',
-          hint: 'Why do such houses often have a box with a fan in the garden?',
-          options: ['From the outdoor air or the ground', 'From the electricity, which the pump boosts', 'From the heat the radiators already had', 'From the air inside the house'],
-          answer: 'From the outdoor air or the ground',
-          why: 'The pump takes heat from outside and brings it in. The electricity does the moving. So your neighbour gets a lot of heat for little electricity, but no energy is added.',
+          q: 'A fridge takes heat from inside and gives it off at the back. On a hot day, in a closed kitchen, you leave the fridge door open to cool the kitchen. What do you notice after a few hours?',
+          hint: 'Follow the heat and the electricity. Do they leave the kitchen, or stay in it?',
+          options: ['The kitchen is warmer, as electricity becomes heat too', 'The kitchen is cooler, as cold keeps flowing out', 'The kitchen is just as warm, as the heat goes round', 'The kitchen is cooler, as the fridge takes up heat'],
+          answer: 'The kitchen is warmer, as electricity becomes heat too',
+          why: 'The heat the fridge takes up inside comes out at the back, into the same kitchen. The electricity for the motor becomes heat too, so heat is added. A heat pump moves heat in the same way, but takes it from outside. That is why it warms your house.',
         },
         {
           q: 'A supplier says: “This electric motor has an efficiency of 90 percent.” What does that mean? Select all that apply.',
@@ -365,7 +365,7 @@ export default {
           id: 'fit',
           title: 'What fits where',
           teach: [
-            'There is no single best carrier. For a phone or a city car a battery works well. A plane or a seagoing ship has to go far without charging, and there liquid fuel is hard to replace now. Hydrogen can be kept for a long time. That can help to store summer electricity until winter, and in industry.\n\nYou always trade: weight, space, loss, price and charging time.',
+            'There is no single best carrier. For a phone or a city car a battery works well. A plane or a seagoing ship has to go far without charging, and there liquid fuel is hard to replace now. Hydrogen can be kept for a long time. That can help to keep summer electricity until winter, and industry can run cleaner on it.\n\nYou always trade: weight, space, loss, price and charging time.',
           ],
           why: ['The purpose decides which drawback you can bear. A heavy battery is awkward in a car, but keeps a large plane on the ground.'],
           simpler: ['Think of shoes: running, hiking in the hills and a day at the office ask for different pairs. Nobody says there is one shoe that wins everywhere.'],
@@ -427,9 +427,9 @@ export default {
           q: 'Per kilo hydrogen holds almost three times as much energy as petrol. So a colleague wants to run everything on it. Which drawbacks do you mention? Select all that apply.',
           kind: 'all',
           hint: 'Follow the hydrogen from making it to the tank.',
-          options: ['A car that runs on hydrogen gives off CO2', 'It takes up a lot of space', 'Squeezing or cooling it costs energy', 'In storage it loses its energy within a few weeks', 'Energy is lost when it is made'],
+          options: ['A car that runs on hydrogen gives off CO2', 'It takes up a lot of space', 'Squeezing or cooling it costs energy', 'A full pressure tank empties by itself in a few weeks', 'Energy is lost when it is made'],
           answers: ['It takes up a lot of space', 'Squeezing or cooling it costs energy', 'Energy is lost when it is made'],
-          why: 'Water comes out of the exhaust of a hydrogen car, not CO2. Making it can release CO2, if that is done with natural gas. Keeping it for a long time is actually a strong point of hydrogen.',
+          why: 'Water comes out of the exhaust of a hydrogen car, not CO2. Making it can release CO2, if that is done with natural gas. A pressure tank does not empty by itself: keeping it long is actually a strong point.',
         },
         {
           q: 'Which way of carrying or keeping energy fits which use best today?',

@@ -32,6 +32,8 @@ Household use 2,430 kWh and 1,040 m3 gas (Milieucentraal, page read 2026-12-25; 
 | Cannot get out: balcony or room on the street side, cloth against the gap under the door, call for help; the same booklet names the lid before the knob | burn | https://www.brandweer.nl/wp-content/uploads/2021/06/brandveilig-wonen-2020-los.pdf |
 | Fire in an electrical appliance: never water, better an extinguisher | burn | https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/ |
 | Burn: cool 10 to 20 minutes with lukewarm running water, clothes and jewellery off, nothing on it, call after cooling; GP above half a hand or blisters on face, hands, feet; 112 above ten hands, short of breath, drowsy | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand |
+| Clothing melted onto the skin stays; cut around it (opened 2026-12-26) | burn | https://www.rodekruis.nl/ehbo/brandwond |
+| Cannot get out: a room with a window or balcony, call 112 (opened 2026-12-26) | burn | https://www.brandweer.nl/onderwerpen/studenten/ |
 | Fire triangle: fuel, oxygen, temperature | burn | https://nipv.nl/wp-content/uploads/2023/03/20230123-NIPV-Handboek-Gebouwbrandbestrijding.pdf |
 | Swollen or smoking lithium-ion battery: leave, call 112, do not put out or move; toxic smoke; charging advice | density | https://www.brandweer.nl/onderwerpen/opladers-batterijen-en-accus/ |
 | Energy changes form, is not created; human body usually under 5% efficient | convert | https://www.eia.gov/energyexplained/what-is-energy/laws-of-energy.php |
@@ -64,13 +66,15 @@ Swollen battery: the same Brandweer page also says to put a dropped or damaged d
 
 ## Terms per level
 
-Basis: branddriehoek, brandstof, koolstofmonoxide. Werkkennis: rendement, kilowattuur, warmtepomp. Gevorderd: energiedichtheid, energiedrager, seizoensopslag. Expert: vermogen, opbrengst, capaciteitsfactor.
+Basis: branddriehoek, brandstof, koolmonoxide. Werkkennis: rendement, kilowattuur, warmtepomp. Gevorderd: energiedichtheid, energiedrager, seizoensopslag. Expert: vermogen, opbrengst, capaciteitsfactor.
 
 ## Model cards
 
 `world.how.burn.triangle` (shape `blocks` with `under`, which is on branch next-814), `world.how.convert.chain` (shape `shrink`), `world.how.claim.ladder` (shape `steps`), all `own: true`. A real triangle is better; until it exists `blocks` is right in meaning.
 
 Triangle shape to build (`shape: 'triangle'`, `draw: { inside, sides: [3 labels] }`): an equal-sided triangle, about 220 wide and 190 high, in the 300 wide drawing. Three thick sides of the same colour and weight, small gaps at the corners, so that each side reads as a part you can take away. No arrows and no numbers. `inside` in the middle ("Vuur"). The labels stand outside: the first left of the left side, the second right of the right side, both level with the middle and wrapped at 70 wide, the third centred under the base. Exactly three sides. The card changes to it by replacing `draw`; the back stays.
+
+Fridge with the door open (convert r4): own reasoning from the heat pump card and conservation of energy; no source page.
 
 ## Checks
 

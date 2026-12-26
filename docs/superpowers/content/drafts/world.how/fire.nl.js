@@ -40,7 +40,7 @@ export default {
           id: 'pan',
           title: 'Vlam in de pan',
           teach: [
-            'De Brandweer noemt vijf stappen: blijf rustig, draai de warmtebron uit, dek de pan af, zet de afzuigkap uit en laat de pan afgedekt tot ze is afgekoeld. Afdekken kan met een deksel, een bakplaat of een stevig dienblad.\n\nLoop niet met de pan en gebruik geen blusdeken. Til het deksel niet vroeg op: door nieuwe zuurstof kan het hete vet weer ontvlammen.',
+            'De Brandweer noemt vijf stappen: blijf rustig, draai de warmtebron uit, dek de pan af, zet de afzuigkap uit en laat de pan afgedekt tot hij is afgekoeld. Afdekken kan met een deksel, een bakplaat of een stevig dienblad.\n\nLoop niet met de pan en gebruik geen blusdeken. Til het deksel niet vroeg op: door nieuwe zuurstof kan het hete vet weer ontvlammen.',
           ],
           why: ['De olie is nog heel heet als de vlammen weg zijn. Komt er lucht bij, dan heeft het vuur weer alle drie de dingen.'],
           simpler: ['Zie het als een slapende hond. De vlammen zijn weg, maar maak hem niet wakker door meteen onder het deksel te kijken.'],
@@ -55,7 +55,7 @@ export default {
           title: 'Wanneer je weggaat',
           teach: [
             'Een klein, beginnend brandje mag je zelf blussen, maar alleen als je zonder gevaar weg kunt en het juiste middel hebt. Bij een elektrisch apparaat is dat een brandblusser, geen water.\n\nHeb je geen veilig middel, of twijfel je? Ga dan weg, doe de deur dicht en bel 112.',
-            'Vaak heb je maar drie minuten om veilig buiten te komen, en rook is het grootste gevaar. Waarschuw je huisgenoten, neem de kortste weg en blijf bij rook laag bij de vloer.\n\nHoud ramen dicht, sluit deuren achter je en bel 112 zodra je veilig bent. Ga niet terug voor spullen.',
+            'Vaak heb je maar drie minuten om veilig buiten te komen, en rook is het grootste gevaar. Waarschuw je huisgenoten, neem de kortste weg en blijf bij rook laag bij de vloer.\n\nHoud ramen dicht, sluit deuren achter je en bel 112 zodra je veilig bent. Ga niet terug voor spullen. Kun je er niet uit? Ga naar een kamer met een raam of balkon, doe de deur dicht en bel daar 112.',
           ],
           why: ['Zonder blusser is er bij een brandende stekkerdoos niets waarmee je veilig kunt blussen. Daarom is weggaan hier de regel, ook al laat de Brandweer blussen soms toe.', 'Rook is giftig en je ziet er niets in. Een dichte deur houdt rook en vuur een tijd tegen, en een open raam geeft het vuur juist lucht.'],
           simpler: ['Vergelijk het met water in huis. Een druppelende kraan draai je zelf dicht. Staat het water al in de gang, dan ga je weg en bel je hulp.', 'Stel je een trap vol zwarte rook voor. Daar wil je niet zoeken naar je laptop. Laag bij de grond is de lucht nog het best.'],
@@ -65,11 +65,11 @@ export default {
           id: 'outside',
           title: 'Barbecue en brandwond',
           teach: [
-            'Barbecue buiten, nooit binnen, in een schuur of op een balkon. De rook bevat koolstofmonoxide: een giftig gas dat je niet ziet of ruikt.\n\nSteek hem aan met aanmaakblokjes, nooit met spiritus of benzine. Giet ook niets brandbaars op een barbecue die al aan is.',
-            'Verbrand? Koel meteen 10 tot 20 minuten met lauw, zacht stromend water. Haal kleren en sieraden van de plek en smeer er niets op.\n\nBel daarna de huisarts als de wond groter is dan de helft van je hand, of als er blaren op je gezicht, handen of voeten komen. Bel 112 bij een heel grote brandwond (tien keer je hand), of als iemand benauwd of suf is.',
+            'Barbecue buiten, nooit binnen, in een schuur of op een balkon. De rook bevat koolmonoxide: een giftig gas dat je niet ziet of ruikt.\n\nSteek hem aan met aanmaakblokjes, nooit met spiritus of benzine. Giet ook niets brandbaars op een barbecue die al aan is.',
+            'Verbrand? Koel meteen 10 tot 20 minuten met lauw, zacht stromend water. Haal kleren en sieraden van de plek, maar knip om kleding heen die aan de huid is vastgesmolten. Smeer er niets op.\n\nBel daarna de huisarts als de wond groter is dan de helft van je hand, of als er blaren op je gezicht, handen of voeten komen. Bel 112 bij een heel grote brandwond (tien keer je hand), of als iemand benauwd of suf is.',
           ],
           why: ['Spiritus verdampt snel. De damp kan in één klap vlam vatten, en de vlam kan terugslaan naar de fles in je hand.', 'De huid blijft nog warm als het vuur al weg is. Koelen stopt dat, maar heel koud water of ijs kan je lichaam te veel afkoelen.'],
-          simpler: ['Een barbecue die niet wil, heeft lucht en geduld nodig. Spiritus is de snelste route naar een verbrande arm en een verpest feest.', 'Denk aan een ei dat je uit de pan haalt: van binnen gaart het nog even door. Je huid doet iets dergelijks, tot je haar lang genoeg koelt.'],
+          simpler: ['Een barbecue die niet wil, heeft lucht en geduld nodig. Spiritus is de snelste route naar een verbrande arm en een verpest feest.', 'Denk aan een ei dat je uit de pan haalt: van binnen gaart het nog even door. Je huid doet iets dergelijks, tot je lang genoeg hebt gekoeld.'],
           ask: ['r5', 'c3'],
         },
       ],
@@ -102,7 +102,7 @@ export default {
           hint: 'Waar is de lucht nog het best, en wat houdt rook tegen?',
           options: ['Eerst je spullen pakken, zoals je laptop en paspoort', 'Laag bij de vloer naar buiten gaan', 'De ramen openzetten, zodat de rook weg kan', 'De deuren achter je dichtdoen', '112 bellen zodra je veilig bent'],
           answers: ['Laag bij de vloer naar buiten gaan', 'De deuren achter je dichtdoen', '112 bellen zodra je veilig bent'],
-          why: 'Vaak heb je maar drie minuten, dus spullen laat je liggen. Een open raam geeft het vuur lucht. Kun je er niet uit? Ga naar het balkon of een kamer aan de straat, leg een doek voor de kier onder de deur en roep om hulp.',
+          why: 'Vaak heb je maar drie minuten, dus spullen laat je liggen. Een open raam geeft het vuur lucht, een dichte deur houdt rook tegen. Eerst naar buiten, dan bellen. Alleen als je er niet uit kunt, bel je binnen: in een kamer met een raam of balkon, met de deur dicht.',
         },
         {
           q: 'Bij een bosbrand haalt de brandweer een brede strook bomen en struiken weg. Bij die kale strook stopt het vuur. Welk deel van de branddriehoek ontbreekt daar?',
@@ -118,7 +118,7 @@ export default {
           hint: 'Welk deel van de branddriehoek kun je veilig meer geven?',
           options: ['Giet kleine scheutjes, dan blijft de vlam laag', 'Giet van een afstand, dan raakt de vlam je niet', 'Zet hem in de schuur, daar waait het minder', 'Laat de fles dicht en geef de kolen lucht en tijd'],
           answer: 'Laat de fles dicht en geef de kolen lucht en tijd',
-          why: 'Kolen gloeien op als er zuurstof bij komt. Ook een klein scheutje spiritus kan in één klap ontbranden, en de vlam kan terugslaan naar de fles, ook van een afstand. In een schuur hoopt giftig koolstofmonoxide zich op.',
+          why: 'Kolen gloeien op als er zuurstof bij komt. Ook een klein scheutje spiritus kan in één klap ontbranden, en de vlam kan terugslaan naar de fles, ook van een afstand. In een schuur hoopt giftig koolmonoxide zich op.',
         },
       ],
       practice: [
@@ -161,7 +161,7 @@ export default {
       terms: [
         { term: 'Branddriehoek', def: 'Model met de drie dingen die vuur nodig heeft: brandstof, zuurstof en warmte.' },
         { term: 'Brandstof', def: 'De stof die verbrandt, zoals hout, gas, vet of papier.' },
-        { term: 'Koolstofmonoxide', def: 'Giftig gas uit onvolledige verbranding dat je niet ziet of ruikt.' },
+        { term: 'Koolmonoxide', def: 'Giftig gas uit onvolledige verbranding dat je niet ziet of ruikt.' },
       ],
     },
     {
@@ -227,10 +227,10 @@ export default {
           id: 'pump',
           title: 'De warmtepomp',
           teach: [
-            'Een elektrische kachel maakt van 1 kWh stroom ongeveer 1 kWh warmte. Een warmtepomp maakt geen warmte, maar verplaatst haar: uit de buitenlucht of de bodem naar binnen. Zo krijg je van 1 kWh stroom 3 tot 5 kWh warmte in huis (Kenniscentrum Duurzaam Leven).\n\nEr ontstaat dus geen energie: de extra warmte was buiten al.',
+            'Een elektrische kachel maakt van 1 kWh stroom ongeveer 1 kWh warmte. Een warmtepomp maakt geen warmte, maar verplaatst die: uit de buitenlucht of de bodem naar binnen. Zo krijg je van 1 kWh stroom 3 tot 5 kWh warmte in huis (Kenniscentrum Duurzaam Leven).\n\nEr ontstaat dus geen energie: de extra warmte was buiten al.',
           ],
           why: ['De stroom is nodig om de warmte te verplaatsen en op een hogere temperatuur te brengen. Ook koude buitenlucht bevat nog warmte.'],
-          simpler: ['Voel aan de achterkant van je koelkast: die is warm. De koelkast haalt warmte uit de binnenkant en zet haar buiten. Een warmtepomp doet dat voor je huis.'],
+          simpler: ['Voel aan de achterkant van je koelkast: die is warm. De koelkast haalt warmte uit de binnenkant en zet die buiten. Een warmtepomp doet dat voor je huis.'],
           ask: ['r4'],
         },
       ],
@@ -267,11 +267,11 @@ export default {
           why: '11 kW, twee uur lang, is 22 kWh. De kW op een laadpaal zegt hoe snel het gaat, de kWh op je rekening zegt hoeveel je kreeg.',
         },
         {
-          q: 'Je buurman is trots op zijn warmtepomp: “Er gaat 1 kWh stroom in en er komt 4 kWh warmte uit. Hij maakt dus energie!” Waar komt de andere 3 kWh vandaan?',
-          hint: 'Waarom staat er bij zo’n huis vaak een kast met een ventilator in de tuin?',
-          options: ['Uit de buitenlucht of de bodem', 'Uit de stroom, die de pomp versterkt', 'Uit de warmte die de radiatoren al hadden', 'Uit de lucht binnen in het huis'],
-          answer: 'Uit de buitenlucht of de bodem',
-          why: 'De pomp haalt warmte van buiten en brengt haar naar binnen. De stroom doet het verhuiswerk. Je buurman krijgt dus veel warmte voor weinig stroom, maar er komt geen energie bij.',
+          q: 'Een koelkast haalt warmte uit de binnenkant en geeft die aan de achterkant af. Op een hete dag zet je in een dichte keuken de koelkastdeur open om de keuken te koelen. Wat merk je na een paar uur?',
+          hint: 'Volg de warmte en de stroom. Gaan ze de keuken uit, of blijven ze erin?',
+          options: ['De keuken is warmer, want de stroom wordt ook warmte', 'De keuken is koeler, want er stroomt steeds kou uit', 'De keuken is even warm, want de warmte gaat rond', 'De keuken is koeler, want de koelkast neemt warmte op'],
+          answer: 'De keuken is warmer, want de stroom wordt ook warmte',
+          why: 'De warmte die de koelkast binnen opneemt, komt er achter weer uit, in dezelfde keuken. De stroom voor de motor wordt ook warmte, dus er komt warmte bij. Een warmtepomp verplaatst warmte op dezelfde manier, maar haalt die van buiten. Daarom wordt je huis er warm van.',
         },
         {
           q: 'Een leverancier zegt: “Deze elektromotor heeft een rendement van 90 procent.” Wat betekent dat? Kies alle juiste antwoorden.',
@@ -301,7 +301,7 @@ export default {
       situation: {
         scene: 'Een klant zegt in een overleg: “Onze nieuwe machine gebruikt 10 kW, dus 10 kWh.”',
         ask: 'Wat vraag je zonder betweterig te klinken?',
-        model: 'Ik vraag: hoe lang draait ze per dag? 10 kW is een tempo. Draait ze 8 uur, dan is het ongeveer 80 kWh per dag. Daarna weten we wat het kost en waar het verlies zit.',
+        model: 'Ik vraag: hoe lang draait hij per dag? 10 kW is een tempo. Draait hij 8 uur, dan is het ongeveer 80 kWh per dag. Daarna weten we wat het kost en waar het verlies zit.',
         rubric: ['Vraagt naar de tijd', 'Houdt kW en kWh uit elkaar', 'Blijft vriendelijk en nieuwsgierig'],
       },
       sayIt: 'Kilowatt is het tempo, kilowattuur is de hoeveelheid.',
@@ -365,7 +365,7 @@ export default {
           id: 'fit',
           title: 'Wat past waar',
           teach: [
-            'Er is niet één beste drager. Voor een telefoon of een stadsauto werkt een accu goed. Een vliegtuig of zeeschip moet ver zonder bijladen, en daar is vloeibare brandstof nu lastig te vervangen. Waterstof kun je lang bewaren. Dat kan helpen om zomerstroom tot de winter op te slaan, en in de industrie.\n\nJe ruilt steeds: gewicht, ruimte, verlies, prijs en laadtijd.',
+            'Er is niet één beste drager. Voor een telefoon of een stadsauto werkt een accu goed. Een vliegtuig of zeeschip moet ver zonder bijladen, en daar is vloeibare brandstof nu lastig te vervangen. Waterstof kun je lang bewaren. Dat kan helpen om zomerstroom tot de winter te bewaren, en de industrie kan er schoner mee werken.\n\nJe ruilt steeds: gewicht, ruimte, verlies, prijs en laadtijd.',
           ],
           why: ['Het doel bepaalt welk nadeel je kunt verdragen. Een zware accu is in een auto lastig, maar houdt een groot vliegtuig aan de grond.'],
           simpler: ['Denk aan schoenen: hardlopen, bergwandelen en een dag op kantoor vragen andere paren. Niemand zegt dat er één schoen is die overal wint.'],
@@ -427,9 +427,9 @@ export default {
           q: 'Per kilo bevat waterstof bijna drie keer zoveel energie als benzine. Een collega wil er daarom alles op laten rijden. Welke nadelen noem je? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Volg de waterstof van het maken tot de tank.',
-          options: ['Er komt CO2 vrij als je het in een auto gebruikt', 'Het neemt veel ruimte in', 'Het persen of koelen kost energie', 'Het verliest in opslag binnen enkele weken zijn energie', 'Bij het maken ervan gaat energie verloren'],
+          options: ['Er komt CO2 vrij als je het in een auto gebruikt', 'Het neemt veel ruimte in', 'Het persen of koelen kost energie', 'Een gevuld drukvat is na een paar weken vanzelf leeg', 'Bij het maken ervan gaat energie verloren'],
           answers: ['Het neemt veel ruimte in', 'Het persen of koelen kost energie', 'Bij het maken ervan gaat energie verloren'],
-          why: 'Uit de uitlaat van een waterstofauto komt water, geen CO2. Bij het maken kan wel CO2 vrijkomen, als dat met aardgas gebeurt. Lang bewaren is juist een sterk punt van waterstof.',
+          why: 'Uit de uitlaat van een waterstofauto komt water, geen CO2. Bij het maken kan wel CO2 vrijkomen, als dat met aardgas gebeurt. Een drukvat loopt niet vanzelf leeg: lang bewaren is juist een sterk punt.',
         },
         {
           q: 'Welke manier om energie mee te nemen of te bewaren past nu het best bij welk gebruik?',
@@ -500,7 +500,7 @@ export default {
           id: 'whole',
           title: 'Hele keten',
           teach: [
-            'Vraag waar de meting begint en eindigt. “90 procent van de stroom uit de accu gaat naar de wielen” slaat de opwekking en het laden over. “Waterstof geeft alleen water” zegt niets over de stroom die nodig was om haar te maken.\n\nEen eerlijke vergelijking telt voor beide kanten hetzelfde begin en einde.',
+            'Vraag waar de meting begint en eindigt. “90 procent van de stroom uit de accu gaat naar de wielen” slaat de opwekking en het laden over. “Waterstof geeft alleen water” zegt niets over de stroom die nodig was om die te maken.\n\nEen eerlijke vergelijking telt voor beide kanten hetzelfde begin en einde.',
           ],
           why: ['Een verlies dat buiten de meting valt, bestaat nog steeds. Wie het begin verschuift, kan elk plan mooier maken.'],
           simpler: ['Een pakketje dat “gratis bezorgd” is, is betaald in de prijs. Kijk dus naar de hele rekening, niet naar dat ene regeltje dat er leuk uitziet.'],
