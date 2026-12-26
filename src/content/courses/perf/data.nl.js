@@ -884,12 +884,12 @@ export default {
     {
      "q": "Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?",
      "options": [
-      "Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken",
-      "Beloven dat niemand ooit op deze cijfers zal worden aangesproken",
-      "Uitleggen dat de tijden voor het bedrijf zijn en dat ze zich geen zorgen hoeven te maken",
-      "De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen"
+      "Uitzoeken wie de tijden ziet en waarvoor, en dat bespreken",
+      "Beloven dat niemand op deze cijfers wordt aangesproken",
+      "Uitleggen dat ze zich geen zorgen hoeven te maken",
+      "De reistijd voortaan uit de gps van de busjes halen"
      ],
-     "answer": "Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken",
+     "answer": "Uitzoeken wie de tijden ziet en waarvoor, en dat bespreken",
      "why": "Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad."
     },
     {
@@ -2279,15 +2279,15 @@ export default {
    "recall": [
     {
      "kind": "best",
-     "q": "Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald. Welke vraag aan de planner is het beste?",
+     "q": "Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald, en dat ook kunnen narekenen. Welke vraag aan de planner is het beste?",
      "options": [
-      "Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb",
-      "Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status",
-      "Een uitdraai van mei met per week het percentage niet gehaalde afspraken",
-      "De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet"
+      "Alles over de afspraken in mei, met alle kolommen",
+      "Alle afspraken in mei: geplande datum, echte datum, status",
+      "Het percentage gemiste aansluitafspraken in mei, per week",
+      "De lijst met gemiste aansluitafspraken van het maandoverleg"
      ],
-     "answer": "Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status",
-     "close": "Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb",
+     "answer": "Alle afspraken in mei: geplande datum, echte datum, status",
+     "close": "Alles over de afspraken in mei, met alle kolommen",
      "why": "Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten."
     },
     {
@@ -3299,13 +3299,13 @@ export default {
     {
      "q": "Kleine klussen gingen van 90 naar 95 procent op tijd, grote van 50 naar 55. Kan het totaal toch dalen?",
      "options": [
-      "Nee, tenzij er ergens een fout in de telling van de klussen is",
-      "Nee, want een stijging in de groepen tilt het totaal mee omhoog",
-      "Ja, als er veel meer van de moeilijke klussen bij zijn gekomen",
-      "Nee, tenzij de klanten in die maand strengere eisen zijn gaan stellen"
+      "Nee, tenzij er klussen verkeerd geteld zijn",
+      "Nee, want beide groepen trekken het totaal omhoog",
+      "Ja, als er veel meer grote klussen bij zijn gekomen",
+      "Ja, als er veel meer kleine klussen bij zijn gekomen"
      ],
-     "answer": "Ja, als er veel meer van de moeilijke klussen bij zijn gekomen",
-     "why": "Het totaal hangt ook af van hoeveel werk elke groep levert. Meer van het lastige werk trekt het naar beneden."
+     "answer": "Ja, als er veel meer grote klussen bij zijn gekomen",
+     "why": "Het totaal hangt ook af van hoeveel werk elke groep levert. Meer grote klussen, met 55 procent op tijd, trekken het naar beneden. Meer kleine klussen trekken het juist omhoog."
     }
    ],
    "parts": [
@@ -3413,7 +3413,7 @@ export default {
      "q": "Een ploeg doet makkelijke en moeilijke klussen. Bij allebei ging het percentage op tijd omhoog, maar het percentage over alle klussen samen ging omlaag. Wat is de meest waarschijnlijke verklaring om na te kijken?",
      "options": [
       "Het aandeel van het moeilijke werk is flink toegenomen",
-      "De beide soorten zijn stiekem allebei slechter geworden",
+      "Er zijn in totaal minder klussen gedaan dan daarvoor",
       "De meting is met een andere definitie gedaan",
       "Het percentage van een van de groepen is afgerond"
      ],

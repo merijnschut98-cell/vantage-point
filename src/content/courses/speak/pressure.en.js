@@ -593,7 +593,7 @@ export default {
      "why": "Now they can choose, even if they missed part of your story. Looking up where you were is fine when there is time, but here your last minute goes on turning pages. And with the start of the story they still don’t know what you are asking."
     },
     {
-     "q": "In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?",
+     "q": "The finance director asks how many cupboards a week go through the paint shop twice. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?",
      "hint": "What does she write down, and will it still be right later?",
      "options": [
       "“About forty, I think. It might be a few more or fewer.”",
@@ -878,15 +878,15 @@ export default {
      "why": "Your first sentence and your request will certainly come, and there you don’t want to search. You don’t know if or how he will ask about the price, so just remember the figure. Your explanation depends on what he wants to know. And a joke read out isn’t funny."
     },
     {
-     "q": "The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. It keeps going through your head, and you want your attention on the client. What do you do?",
+     "q": "In eight minutes you have a client. Before five you must send the director a figure that takes half an hour to work out. It stays on your mind, but soon the client needs your attention. What do you do?",
      "hint": "What fits in eight minutes, and what gets it out of your head?",
      "options": [
       "You start working it out, so there is less to do later on",
       "You ask the client to start half an hour later than agreed",
       "You keep it in mind and read through your first sentence",
-      "You write down that you’ll do it at three, and where to start"
+      "You write down that you will work it out at three"
      ],
-     "answer": "You write down that you’ll do it at three, and where to start",
+     "answer": "You write down that you will work it out at three",
      "why": "With a time and a starting point on paper you no longer have to hold on to it, and you’ll easily make five o’clock. Starting now feels useful, but you’d walk in to the client halfway through a sum. And keeping it in mind is what your head has been doing all along."
     },
     {
@@ -1745,14 +1745,14 @@ export default {
    "said": "What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”",
    "recall": [
     {
-     "q": "At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader, next to you, hasn’t spoken yet. The fitter should hear something that is really about him. What do you say?",
+     "q": "At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. He should hear something that is really about him. What do you say?",
      "lintOk": "absolute: spoken praise, the exaggeration is what people say at drinks",
      "hint": "Who has something to tell here?",
      "options": [
       "“For years he was there for everyone who works here.”",
       "“I don’t know him that well, but I’ll do my best.”",
       "“You’re his shift leader, you know him. Will you start?”",
-      "“His shift leader says that he was never once late.”"
+      "“His shift leader tells me that he was very punctual.”"
      ],
      "answer": "“You’re his shift leader, you know him. Will you start?”",
      "why": "The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell."

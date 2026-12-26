@@ -111,7 +111,7 @@ export default {
       level: 3,
       source: { lesson: "eng.cyber.mfa", quote: "Bij credential stuffing proberen aanvallers automatisch gelekte combinaties van gebruikersnaam en wachtwoord van andere sites." },
       kind: "all",
-      q: "Een operator gebruikt hetzelfde wachtwoord voor een webshop en voor het MES. De webshop wordt gehackt. Een maand later logt een vreemde in op het MES, in één keer goed. Wat had dat voorkomen? Kies alle juiste antwoorden.",
+      q: "Een operator gebruikt hetzelfde wachtwoord voor een webshop en voor het productiesysteem (MES). De webshop wordt gehackt. Een maand later logt een vreemde in op het MES, in één keer goed. Wat had dat voorkomen? Kies alle juiste antwoorden.",
       options: [
         "Een ander wachtwoord voor het MES dan voor de webshop",
         "Bij het inloggen ook een code op de telefoon (MFA)",

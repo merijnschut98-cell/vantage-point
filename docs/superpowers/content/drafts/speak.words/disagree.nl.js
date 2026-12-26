@@ -329,16 +329,16 @@ export default {
           why: 'Dit is gebeurd en jij was erbij. “Iedereen” kun je niet waarmaken, en over de sfeer of een klant die misschien weggaat kan hij met je in discussie.',
         },
         {
-          q: 'Je hoort jezelf terug: “Je tekende de vrachtbrief zonder te tellen. We kwamen vanmorgen zes dozen tekort. Dat gaat bij jou eigenlijk al maanden zo. Tel je de lading van vanmiddag voordat je tekent?” Je wilt dat hij luistert en niet in de verdediging schiet. Welke zin haal je eruit?',
+          q: 'Je wilt tegen een collega zeggen: “Je tekende zonder te tellen. We kwamen zes dozen tekort. Dat gaat bij jou al maanden zo. Tel je vanmiddag voordat je tekent?” Hij moet zich niet gaan verdedigen. Welke zin haal je eruit?',
           hint: 'Over welke zin gaat hij waarschijnlijk met je in discussie?',
           options: [
-            '“Je tekende de vrachtbrief zonder te tellen.”',
-            '“We kwamen vanmorgen zes dozen tekort.”',
-            '“Dat gaat bij jou eigenlijk al maanden zo.”',
-            '“Tel je de lading van vanmiddag voordat je tekent?”',
+            '“Je tekende zonder te tellen.”',
+            '“We kwamen zes dozen tekort.”',
+            '“Dat gaat bij jou al maanden zo.”',
+            '“Tel je vanmiddag voordat je tekent?”',
           ],
-          answer: '“Dat gaat bij jou eigenlijk al maanden zo.”',
-          why: 'Met deze zin gaat het opeens over maanden, en daar gaat hij zich tegen verdedigen. De andere zinnen zeggen wat hij gisteren deed, wat dat vanmorgen gaf en wat je van hem vraagt. Daar kan hij vanmiddag iets mee.',
+          answer: '“Dat gaat bij jou al maanden zo.”',
+          why: 'Met deze zin gaat het opeens over maanden, en daar gaat hij zich tegen verdedigen. De andere zinnen zeggen wat hij deed, wat dat gaf en wat je van hem vraagt. Daar kan hij vanmiddag iets mee.',
         },
         {
           q: 'Een collega laat je zijn verbeterplan op één vel (een A3) zien. Je zegt: “Je tekende een nieuwe gereedschapskar, maar er staat niet bij waarom monteurs nu zoveel lopen. Daardoor kon ik die stap niet volgen.” Met welk verzoek sluit je af?',
@@ -488,16 +488,16 @@ export default {
           why: 'Hij vraagt of het goed is, er is haast, en jij ziet de fout. Zeg dus wat er mis is; hij kan hem zelf herstellen. Vraag je wat hij vindt, dan moet hij raden wat jij al weet. Neem je het over, dan weet hij de volgende keer nog niet waar het misging. Een vraag past als er tijd is.',
         },
         {
-          q: 'In welke situatie past een vraag het best, beter dan meteen zeggen wat jij vindt?',
+          q: 'Soms kun je beter iets vragen dan meteen zeggen wat jij vindt. In welke situatie past een vraag het best?',
           hint: 'Waar weet de ander meer dan jij, en is er nog ruimte om na te denken?',
           options: [
-            'Een teamleider kent de storingen van zijn lijn beter dan jij en moet het plan straks dragen',
-            'Een stagiair staat op het punt een hele dag op de verkeerde locatie te gaan meten',
-            'Je manager vraagt welke van twee opzetten jij zelf zou kiezen voor het project',
-            'Over tien minuten begint de presentatie en op de tweede slide staat een verkeerd getal',
+            'Een teamleider kent de storingen op zijn lijn beter dan jij',
+            'Een stagiair gaat zo een dag lang op de verkeerde plek meten',
+            'Je manager vraagt welke van twee plannen jij zou kiezen',
+            'Je ziet een fout getal, en over tien minuten begint de presentatie',
           ],
-          answer: 'Een teamleider kent de storingen van zijn lijn beter dan jij en moet het plan straks dragen',
-          why: 'Hij heeft kennis die jij mist en hij moet er zelf mee verder. In de andere drie weet jij iets wat nu nodig is, of er wordt om je mening gevraagd.',
+          answer: 'Een teamleider kent de storingen op zijn lijn beter dan jij',
+          why: 'Hij heeft kennis die jij mist, dus vraag ernaar. In de andere drie weet jij iets wat nu nodig is, of er wordt om je mening gevraagd. Dan zeg je het gewoon.',
         },
         {
           q: 'Een collega wil morgen een nieuwe looproute invoeren. De operators hebben hem nog niet gezien, en jij vindt dat dat eerst moet. Wat zeg je?',
@@ -701,7 +701,7 @@ export default {
           why: 'Een contract, een genoemde datum en een afgewezen voorstel raken de persoon zelf. Bij de losse afscherming kan iemand gewond raken: zeg het direct. Een planning die een dag later hangt is lastig, maar gaat niet over hem.',
         },
         {
-          q: 'Je vertelde Ilse net dat haar heftafel zes weken later komt. Je kunt nog veel uitleggen, over de oorzaak en over haar planning. Je bent even stil, en zij zegt ook niets. Je wilt dat ze nu hoort wat voor haar het belangrijkst is. Wat zeg je?',
+          q: 'Je vertelde Ilse net dat haar heftafel zes weken later komt. Je kunt nog veel uitleggen. Je bent even stil, en zij zegt ook niets. Je wilt nu vertellen wat voor haar het belangrijkst is. Wat zeg je?',
           hint: 'Wie weet op dit moment het best wat zij nodig heeft?',
           options: [
             '“De maker van je heftafel wacht op een onderdeel.”',

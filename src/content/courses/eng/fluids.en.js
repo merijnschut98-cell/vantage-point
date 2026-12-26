@@ -100,11 +100,11 @@ export default {
           why: 'In turbulent flow the drop grows roughly with the flow squared: one and a half times the flow gives about 2.25 times the drop, so about 1.1 bar.',
         },
         {
-          q: 'A pump sends water through a long line with a filter and a heat exchanger into an open tank. Gauges sit at the pump inlet, at the pump outlet, after the filter and at the tank inlet. Where is the pressure highest?',
-          options: ['At the tank inlet, because the water piles up where the line comes to an end', 'At the same level on the four gauges, because water barely compresses along a line', 'At the outlet of the pump, because every part after it takes some of the push away', 'At the inlet of the pump, because the water there has not lost any pressure yet'],
-          answer: 'At the outlet of the pump, because every part after it takes some of the push away',
+          q: 'A pump pushes water through a long pipe with a filter into an open tank. There are pressure gauges at the inlet and outlet of the pump, after the filter and at the tank. Where is the pressure highest?',
+          options: ['At the tank, because the water piles up there', 'The same everywhere, because water does not compress', 'At the pump outlet, because pressure is lost after that', 'At the pump inlet, because the pipe starts there'],
+          answer: 'At the pump outlet, because pressure is lost after that',
           hint: 'Follow the water from the pump to the tank and ask what each part does to the pressure.',
-          why: 'The pump builds the pressure at its outlet. From there the pipe, the filter and the heat exchanger take it away bit by bit, so it falls along the line until the water runs into the open tank.',
+          why: 'The pump builds the pressure at its outlet. From there the pipe and the filter take it away bit by bit, until the water runs into the open tank.',
         },
         {
           q: 'The same centrifugal pump, at the same flow and speed, now pumps a thin liquid with a density of 1,200 kg/m³ instead of water (1,000 kg/m³). What changes?',
@@ -620,10 +620,10 @@ export default {
         {
           q: 'There are two plans for a new cooling water pipe. The thin pipe is cheaper, but the pump has to work harder for it. The thick one is dearer. What is the best question for choosing?',
           kind: 'best',
-          options: ['What does each pipe cost over all the years, with the power for the pump added?', 'Which pipe is cheapest to buy and install?', 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?', 'Which pipe is lightest and needs the fewest supports?'],
-          answer: 'What does each pipe cost over all the years, with the power for the pump added?',
-          close: 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?',
-          why: 'The thin one wins on purchase, the thick one on power. Only the cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
+          options: ['What do purchase and power cost together, over all the years?', 'What does each pipe cost to buy and install?', 'Does the water flow at a normal speed of 1 to 3 m/s?', 'How many supports does each pipe need?'],
+          answer: 'What do purchase and power cost together, over all the years?',
+          close: 'Does the water flow at a normal speed of 1 to 3 m/s?',
+          why: 'The thin one wins on purchase, the thick one on power. The cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
         },
       ],
       practice: [
@@ -1089,11 +1089,11 @@ export default {
           why: 'What the installation offers is called NPSHa (available), what the pump needs NPSHr (required). Exactly equal is not enough: at the stated value bubbles are already forming. Hence the margin. A narrow suction pipe adds friction, and then less pressure is left.',
         },
         {
-          q: 'The level in a pump’s suction tank goes up, at the same flow and speed. What happens to the NPSHa, which the installation offers, and the NPSHr, which the pump needs?',
-          options: ['NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself', 'NPSHa rises and NPSHr falls, because the pump asks for less with more liquid above it', 'NPSHa stays and NPSHr falls, because the need of the pump follows the level in the tank', 'NPSHa and NPSHr both stay, because the pump pulls in its liquid at whatever level'],
-          answer: 'NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself',
+          q: 'A pump needs pressure at its inlet, or vapour bubbles form. NPSHr is what the pump needs, NPSHa what the installation gives. The water in the suction tank rises; the flow stays the same. What happens?',
+          options: ['NPSHa rises, and NPSHr stays the same', 'NPSHa rises, and NPSHr falls', 'NPSHa stays the same, and NPSHr falls', 'NPSHa and NPSHr both stay the same'],
+          answer: 'NPSHa rises, and NPSHr stays the same',
           hint: 'Compare what the level changes with what the pump itself decides.',
-          why: 'NPSHa is built from the installation, and a higher level adds liquid height above the inlet. NPSHr is set by the pump at its flow, so it stays the same until the flow or the speed changes.',
+          why: 'More water above the inlet pushes harder, so the installation gives more. What the pump needs depends on the pump itself and on the flow. Nothing has changed there. So the margin gets bigger.',
         },
         {
           q: 'A pump delivers too much water. So an operator closes the suction valve, the valve before the pump, halfway. What is the result?',
@@ -1476,8 +1476,8 @@ export default {
       pre: [
         {
           q: 'In a heat exchanger hot and cold water flow past each other in opposite directions, with a metal wall between them. The hot water cools from 80 to 40 degrees. Can the cold water come out at 60 degrees?',
-          options: ['No, because the cold water stays below the 40 degrees at which the hot water leaves', 'No, because for that the two have to flow in the same direction', 'No, because for that you have to heat the cold water with steam', 'Yes, because the cold water leaves where the hot water of 80 degrees comes in'],
-          answer: 'Yes, because the cold water leaves where the hot water of 80 degrees comes in',
+          options: ['No, because the cold water stays below 40 degrees', 'No, because then they have to flow the same way', 'Yes, because the metal wall makes heat of its own', 'Yes, because it leaves where the hot water comes in'],
+          answer: 'Yes, because it leaves where the hot water comes in',
           why: 'Over the last metres the cold water flows past water of almost 80 degrees, so there it can still warm up a lot. If they flow the same way, they move towards one temperature together and the cold water stays below 40 degrees. That is why plants usually choose counterflow.',
         },
       ],

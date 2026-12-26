@@ -230,10 +230,10 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'You want to know how many connection appointments in May were missed. Which request to the planner is best?',
-          options: ['All May appointments with every column the system has, and then I will work out myself what I need', 'All appointments planned in May, cancelled ones too: number, planned and actual date and status', 'An overview of May with the share of missed appointments per week', 'The list of missed appointments for May, the way you prepare it for the meeting every month'],
-          answer: 'All appointments planned in May, cancelled ones too: number, planned and actual date and status',
-          close: 'All May appointments with every column the system has, and then I will work out myself what I need',
+          q: 'You want to know how many connection appointments in May were missed, and be able to check the sum. Which request to the planner is best?',
+          options: ['Everything about the May appointments, with every column', 'All May appointments: planned date, actual date and status', 'The percentage of missed appointments in May, per week', 'The list of missed appointments from the monthly meeting'],
+          answer: 'All May appointments: planned date, actual date and status',
+          close: 'Everything about the May appointments, with every column',
           why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
         },
         {

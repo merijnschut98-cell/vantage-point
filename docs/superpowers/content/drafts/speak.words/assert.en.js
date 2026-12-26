@@ -493,15 +493,15 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now the data turns out to exist, so you do want to do it. But he should not learn that pushing works with you. What do you say?',
+          q: 'You said no to an extra analysis, because collecting the data takes two days. Your colleague kept asking. Now the data turns out to exist, so you will do it. He should not think pushing works. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
-            '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-            '“Go on then, because it’s you. But this really is the last time I’m doing it this way.”',
-            '“Okay, you win. I shouldn’t have made such a fuss about it in the first place, sorry.”',
-            '“Fine, I’ll do the analysis. You’ve asked a few times now, so it must be important.”',
+            '“The data is already there, I didn’t know. Then I’ll do it.”',
+            '“Go on then, because it’s you. But this is the last time.”',
+            '“Okay, you win. Sorry I made such a fuss about it.”',
+            '“Fine, I’ll do it. You asked so often, so it must matter.”',
           ],
-          answer: '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
+          answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
           why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {

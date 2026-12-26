@@ -309,16 +309,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je vertelt een operator wat snel omstellen is, waar de methode vandaan komt, hoe het op lijn 4 ging en hoe lang hij zelf met zijn matrijs bezig is. De minuut is om, en wat hij vandaag doet, heb je nog niet gezegd. Wat haal je eruit?',
+          q: 'Je hebt één minuut om een operator uit te leggen wat snel omstellen is en wat hij vandaag doet. Je verhaal is te lang. Welke twee stukken haal je eruit?',
           hint: 'Welke stukken gaan over zijn eigen machine of heeft hij nodig om die te begrijpen?',
           options: [
-            'Wat snel omstellen is, en hoe het op lijn 4 ging',
-            'De herkomst van de methode, en zijn tijd met de matrijs',
-            'De herkomst van de methode, en hoe het op lijn 4 ging',
-            'Wat snel omstellen is, en zijn tijd met de matrijs',
+            'Wat het is, en hoe het op lijn 4 ging',
+            'Waar het vandaan komt, en zijn eigen omsteltijd nu',
+            'Waar het vandaan komt, en hoe het op lijn 4 ging',
+            'Wat het is, en zijn eigen omsteltijd nu',
           ],
-          answer: 'De herkomst van de methode, en hoe het op lijn 4 ging',
-          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. De tijd met zijn eigen matrijs houd je juist: daaraan ziet hij waarom het over hem gaat.',
+          answer: 'Waar het vandaan komt, en hoe het op lijn 4 ging',
+          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. Zijn eigen omsteltijd houd je juist: daaraan ziet hij waarom het over hem gaat.',
         },
       ],
       situation: {
@@ -476,7 +476,7 @@ export default {
           why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. Op “heb je hier genoeg aan” is een beleefd ja genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
         },
         {
-          q: 'Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?',
+          q: 'Je legde Fatma een grafiek uit, met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik de partij af.” Je wilt dat ze hardop blijft meedenken. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?',
           options: [

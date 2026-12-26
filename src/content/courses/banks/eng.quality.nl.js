@@ -235,7 +235,7 @@ export default {
       source: { lesson: "eng.quality.datatools", quote: "En tel op kosten als dat kan: veel kleine krasjes kosten soms minder dan één klantklacht." },
       kind: "best",
       q: "Een spuitgieter telt zijn afkeur: 120 delen niet vol, 40 met een scherp randje en 5 gescheurd. Bij elk gescheurd deel laat de klant de hele levering nakijken, en jullie betalen. Wat is de beste volgende stap?",
-      options: ["Beginnen met de 120, want dat is de grootste groep", "Uitrekenen wat elke soort fout in totaal kost", "Nagaan in welke ploeg de 120 delen ontstaan", "De drie soorten tegelijk aanpakken met kleine teams"],
+      options: ["Beginnen met de 120, want dat is de grootste groep", "Uitrekenen wat elke soort fout in totaal kost", "Nagaan in welke ploeg de 120 delen ontstaan", "Uitrekenen hoeveel procent van de productie afkeur is"],
       answer: "Uitrekenen wat elke soort fout in totaal kost",
       close: "Nagaan in welke ploeg de 120 delen ontstaan",
       why: "Vijf lijkt weinig, maar elke keer betaal je het nakijken van een hele levering. Dat kan meer zijn dan 120 delen die je zelf weggooit. Zet ze dus eerst in euro’s naast elkaar. Nagaan in welke ploeg het misgaat, is de goede stap als blijkt dat de 120 het meeste geld kosten.",

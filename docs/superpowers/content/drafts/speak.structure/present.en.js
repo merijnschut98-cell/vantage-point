@@ -449,7 +449,7 @@ export default {
       said: 'What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”',
       recall: [
         {
-          q: 'You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late, because the fitters’ hours come in late. Which first sentence is best?',
+          q: 'You want to try a digital job sheet at a grid operator. The head of admin’s month-end often runs late, because the fitters’ hours come in late. Which first sentence is best for getting her to listen?',
           kind: 'best',
           hint: 'Who is in front of you, and what bothers her?',
           options: [

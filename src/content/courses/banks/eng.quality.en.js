@@ -235,7 +235,7 @@ export default {
       source: { lesson: "eng.quality.datatools", quote: "And count by cost if you can: lots of small scratches sometimes cost less than one customer complaint." },
       kind: "best",
       q: "An injection moulder counts his rejects: 120 parts not full, 40 with a sharp edge and 5 cracked. For each cracked part the customer has the whole delivery checked, and you pay. What is the best next step?",
-      options: ["Start with the 120, because that is the biggest group", "Work out what each kind of fault costs in total", "Check in which shift the 120 parts come about", "Tackle the three kinds at once with small teams"],
+      options: ["Start with the 120, because that is the biggest group", "Work out what each kind of fault costs in total", "Check in which shift the 120 parts come about", "Work out what percentage of production is rejected"],
       answer: "Work out what each kind of fault costs in total",
       close: "Check in which shift the 120 parts come about",
       why: "Five seems few, but each time you pay for checking a whole delivery. That can be more than 120 parts that you throw away yourself. So first put them side by side in euros. Checking in which shift it goes wrong is the right step if the 120 turn out to cost the most money.",

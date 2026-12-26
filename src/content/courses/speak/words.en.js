@@ -705,7 +705,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour a day. Asked whether it worked, you want to say: “Partly. It’s faster. Evenings must get used to it, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',
@@ -1232,15 +1232,15 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now the data turns out to exist, so you do want to do it. But he should not learn that pushing works with you. What do you say?',
+          q: 'You said no to an extra analysis, because collecting the data takes two days. Your colleague kept asking. Now the data turns out to exist, so you will do it. He should not think pushing works. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
-            '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-            '“Go on then, because it’s you. But this really is the last time I’m doing it this way.”',
-            '“Okay, you win. I shouldn’t have made such a fuss about it in the first place, sorry.”',
-            '“Fine, I’ll do the analysis. You’ve asked a few times now, so it must be important.”',
+            '“The data is already there, I didn’t know. Then I’ll do it.”',
+            '“Go on then, because it’s you. But this is the last time.”',
+            '“Okay, you win. Sorry I made such a fuss about it.”',
+            '“Fine, I’ll do it. You asked so often, so it must matter.”',
           ],
-          answer: '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
+          answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
           why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
@@ -1871,7 +1871,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
+          q: 'An operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
           options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
@@ -2359,16 +2359,16 @@ export default {
           why: 'This happened and you were there. You can’t back up “everyone”, and he can argue with you about the mood or a client who might leave.',
         },
         {
-          q: 'You play yourself back: “You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” He should listen, not get defensive. Which sentence do you take out?',
+          q: 'You want to tell a colleague: “You signed without counting. We were six boxes short. It has been like this for months. Will you count before you sign this afternoon?” He should not get defensive. Which sentence goes?',
           hint: 'Which sentence is he likely to argue with you about?',
           options: [
-            '“You signed the delivery note without counting.”',
-            '“This morning we were six boxes short.”',
-            '“It has been like this with you for months.”',
-            '“Will you count this afternoon’s load before you sign?”',
+            '“You signed without counting.”',
+            '“We were six boxes short.”',
+            '“It has been like this for months.”',
+            '“Will you count before you sign this afternoon?”',
           ],
-          answer: '“It has been like this with you for months.”',
-          why: 'With this sentence it is suddenly about months, and he will start defending himself. The other sentences say what he did yesterday, what came of it this morning and what you ask of him. He can use those this afternoon.',
+          answer: '“It has been like this for months.”',
+          why: 'With this sentence it is suddenly about months, and he will start defending himself. The other sentences say what he did, what came of it and what you ask of him. He can use those this afternoon.',
         },
         {
           q: 'A colleague shows you his improvement plan on one sheet (an A3). You say: “You drew a new tool cart, but it doesn’t say why fitters walk so much now. Because of that I couldn’t follow the step.” Which request do you end with?',
@@ -2518,16 +2518,16 @@ export default {
           why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks, he has to guess what you already know. If you take it over, he won’t know where it went wrong. A question fits when there is time.',
         },
         {
-          q: 'In which situation does a question fit best, better than saying straight away what you think?',
+          q: 'Sometimes asking works better than saying at once what you think. In which situation does a question fit best?',
           hint: 'Where does the other person know more than you, with room left to think?',
           options: [
-            'A team leader knows the breakdowns on his line better than you and will have to carry the plan',
-            'A trainee is about to spend a whole day measuring at the wrong location',
-            'Your manager asks which of two set-ups you would choose for the project',
-            'The presentation starts in ten minutes and there is a wrong figure on the second slide',
+            'A team leader knows the breakdowns on his line better than you',
+            'A trainee thinks he can measure here, but it is the wrong place',
+            'Your manager asks which of two plans you would choose',
+            'You see a wrong figure, and the presentation starts in ten minutes',
           ],
-          answer: 'A team leader knows the breakdowns on his line better than you and will have to carry the plan',
-          why: 'He has knowledge you lack and has to take it further himself. In the other three you know something that is needed now, or you are asked for your view.',
+          answer: 'A team leader knows the breakdowns on his line better than you',
+          why: 'He has knowledge you lack, so ask for it. In the other three you know something that is needed now, or you are asked for your view. Then you just say it.',
         },
         {
           q: 'A colleague wants to bring in a new walking route tomorrow. The operators have not seen it yet, and you think that has to come first. What do you say?',
@@ -2731,7 +2731,7 @@ export default {
           why: 'A contract, an announced date and a rejected proposal touch the person. With the loose guard someone can get hurt: say it directly. A schedule that goes up a day late is a nuisance, but it isn’t about him.',
         },
         {
-          q: 'You have just told Ilse that her lifting table arrives six weeks late. You could still explain a lot, about the cause and about her planning. You pause, and she says nothing either. You want her to hear now what matters most to her. What do you say?',
+          q: 'You have just told Ilse that her lifting table arrives six weeks late. You could still explain a lot. You pause, and she says nothing either. You want to say what matters most to her now. What do you say?',
           hint: 'Who knows best at this moment what she needs?',
           options: [
             '“The maker of the table is still waiting for a part.”',

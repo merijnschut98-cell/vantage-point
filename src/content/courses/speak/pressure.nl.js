@@ -593,7 +593,7 @@ export default {
      "why": "Nu kunnen ze kiezen, ook al misten ze een stuk van je verhaal. Opzoeken waar je was is prima als er tijd is, maar hier gaat je laatste minuut dan op aan bladeren. En met het begin van het verhaal weten ze nog niet wat je vraagt."
     },
     {
-     "q": "In een meubelfabriek gaat een deel van de kasten twee keer door de lakspuiterij. De financieel directeur vraagt hoeveel dat er per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?",
+     "q": "De financieel directeur vraagt hoeveel kasten er per week twee keer door de lakspuiterij gaan. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?",
      "hint": "Wat schrijft ze op, en klopt dat straks nog?",
      "options": [
       "“Ik dacht een stuk of veertig. Het kan er een paar schelen.”",
@@ -878,15 +878,15 @@ export default {
      "why": "Je eerste zin en je vraag komen er zeker, en juist daar wil je niet zoeken. Of en hoe hij naar de prijs vraagt weet je niet, dus onthoud alleen het bedrag. Je uitleg hangt af van wat hij wil weten. En een grap die je opleest, is niet leuk meer."
     },
     {
-     "q": "Het MT liep uit. Over acht minuten heb je de klant. Je moet de directeur nog een getal sturen vóór vijf uur, en uitzoeken kost een half uur. Dat blijft maar door je hoofd gaan, en je wilt je aandacht straks bij de klant hebben. Wat doe je?",
+     "q": "Over acht minuten heb je een klant. Vóór vijf uur moet je de directeur een getal sturen. Dat uitzoeken kost een half uur. Het blijft door je hoofd gaan, maar straks heeft de klant je aandacht nodig. Wat doe je?",
      "hint": "Wat past er in acht minuten, en wat raakt je hoofd kwijt?",
      "options": [
       "Je begint vast met uitzoeken, dan is het straks minder werk",
       "Je vraagt de klant om een half uur later te beginnen",
       "Je onthoudt het goed en leest alvast je eerste zin door",
-      "Je schrijft op wat je om drie uur uitzoekt, en waar je begint"
+      "Je schrijft op dat je het om drie uur uitzoekt"
      ],
-     "answer": "Je schrijft op wat je om drie uur uitzoekt, en waar je begint",
+     "answer": "Je schrijft op dat je het om drie uur uitzoekt",
      "why": "Met een tijd en een begin op papier hoef je het niet meer vast te houden, en je haalt vijf uur ruim. Vast beginnen voelt nuttig, maar dan loop je halverwege een som bij de klant naar binnen. Onthouden is juist wat je hoofd al de hele tijd doet."
     },
     {
@@ -1745,14 +1745,14 @@ export default {
    "said": "Wat iemand na een toost kan zeggen: “Dat van die regen wist ik niet. Mooi dat je dat onthield.”",
    "recall": [
     {
-     "q": "Op een borrel gaat het over een monteur die weggaat. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je en heeft nog niets gezegd. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?",
+     "q": "Op een borrel neemt een monteur afscheid. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?",
      "lintOk": "absolute: spoken praise, the exaggeration is what people say at drinks",
      "hint": "Wie heeft hier iets te vertellen?",
      "options": [
       "“Hij heeft hier jarenlang voor iedereen klaargestaan.”",
       "“Ik ken hem niet zo goed, maar ik doe mijn best.”",
       "“Jij bent zijn ploegchef, jij kent hem. Begin jij?”",
-      "“Zijn ploegchef zegt dat hij nooit te laat kwam.”"
+      "“Van zijn ploegchef hoor ik dat hij stipt op tijd was.”"
      ],
      "answer": "“Jij bent zijn ploegchef, jij kent hem. Begin jij?”",
      "why": "De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen."

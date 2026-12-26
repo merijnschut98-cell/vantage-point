@@ -267,7 +267,7 @@ export default {
       said: 'What engineers say: “It’s a 16 kA board on a 14 kA spot. Fine today, but one more transformer and we’re over.”',
       recall: [
         {
-          q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. But the first peak, in a fraction of a second, is higher than the current after it. Which peak must it withstand by the standard in a 50 Hz grid?',
+          q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. The very first peak is higher than that. Which peak must the panel withstand by the standard, in a 50 Hz grid?',
           options: ['25 kA as well: the current stays the same size', 'About 12 kA: a peak lasts very briefly', 'About 250 kA: the first peak is ten times as high', 'About 63 kA: the first peak is 2.5 times as high'],
           answer: 'About 63 kA: the first peak is 2.5 times as high',
           why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63.',
@@ -922,10 +922,10 @@ export default {
           why: 'Remote switching works only in secondary substations (transformer kiosks) with a motor on the switch. In the others a technician has to do it by hand. And as long as the cable is broken, there is no reserve if something else goes wrong.',
         },
         {
-          q: 'A cable has a short circuit. It feeds ten secondary substations (transformer kiosks). Each kiosk has a fault indicator: a lamp that lights up after a very large current. In kiosks 1 to 5 it is lit, in 6 to 10 it is not. Where do you look?',
+          q: 'A cable with ten transformer kiosks has a short circuit. A lamp in a kiosk lights up if a huge current has passed. In kiosks 1 to 5 it is lit, in 6 to 10 not. Where do you look?',
           options: ['In kiosk 1, where the first lamp is lit', 'In kiosk 10, at the end of the cable', 'In the cable between kiosk 5 and kiosk 6', 'In the cable between kiosk 1 and kiosk 5'],
           answer: 'In the cable between kiosk 5 and kiosk 6',
-          why: 'The large current runs from the substation to the short circuit and no further. It passed up to kiosk 5, but not kiosk 6. So the technician does not have to check every kiosk.',
+          why: 'The large current runs from the substation to the short circuit and no further. It passed up to kiosk 5, but not kiosk 6. So the technician does not have to check every kiosk. Such a lamp is called a fault indicator, and such a kiosk a secondary substation.',
         },
         {
           q: 'Twenty secondary substations (transformer kiosks) hang on one power cable. The grid operator makes just three of them suitable for remote switching. Why not all twenty?',
@@ -1097,9 +1097,9 @@ export default {
           why: 'On the battery is whatever must work in a fault: the relays (measuring boxes) that see the short circuit, the trip coils that open the circuit breaker, and the link with the control room. The transformer and the computers need far too much power or have their own supply.',
         },
         {
-          q: 'In a short circuit a relay (a small measuring box) in a substation has to open a circuit breaker through a wire. A tiny current always runs through that wire. One day the alarm goes off, although there is no short circuit. What is going on?',
+          q: 'In a short circuit a measuring box (relay) has to open a large breaker through a wire. A tiny current runs through it day and night. One day an alarm goes off, without a short circuit. What is going on?',
           hint: 'The tiny current no longer flows. What could then be wrong with the wire?',
-          options: ['The homes use too much power, so the breaker is about to open', 'The breaker has been used too often and must be replaced', 'A short circuit is coming, and the relay senses it beforehand', 'The wire is loose somewhere, so the breaker would not open'],
+          options: ['The homes use too much power for the breaker', 'The breaker has been used too often and must be replaced', 'A short circuit is coming, and the relay senses it beforehand', 'The wire is loose somewhere, so the breaker would not open'],
           answer: 'The wire is loose somewhere, so the breaker would not open',
           why: 'Otherwise you notice a loose wire when things go wrong: in a short circuit the breaker then stays closed. The tiny current no longer flows, and that sets off the alarm. So you can fix the wire in time. This is called trip circuit supervision.',
         },
@@ -1916,8 +1916,8 @@ export default {
         {
           q: 'Two rules apply to a large solar farm. If the voltage dips for a moment, it must stay on. If the link with the grid is gone altogether, it must switch off. Why are those rules opposite?',
           hint: 'What happens if all farms stop at once in a short dip? And if a cut-off piece of grid keeps running?',
-          options: ['Because one rule is for solar farms and the other for wind farms', 'Because one rule is older and has not been updated for solar farms yet', 'Because otherwise the farm earns too little money in a dip', 'Because the grid needs it in a dip, but a cut-off piece of grid is dangerous'],
-          answer: 'Because the grid needs it in a dip, but a cut-off piece of grid is dangerous',
+          options: ['One rule is for solar farms, the other for wind farms', 'One of the two rules is older and not updated yet', 'Otherwise the farm earns too little in a short dip', 'In a dip the farm helps, on a cut-off piece of grid it is dangerous'],
+          answer: 'In a dip the farm helps, on a cut-off piece of grid it is dangerous',
           why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead. In the first instant the two look alike, so the setting has to tell them apart well.',
         },
         {

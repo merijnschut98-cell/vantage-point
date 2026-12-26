@@ -683,7 +683,7 @@ export default {
           options: [
             'Yes, once one colleague has looked at the drawing',
             'Yes, as whatever is in the system is valid',
-            'Yes, as long as it is a small change',
+            'No, production waits until the customer has seen it',
             'No, production waits until it has been released',
           ],
           answer: 'No, production waits until it has been released',

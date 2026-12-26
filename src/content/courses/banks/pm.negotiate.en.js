@@ -353,7 +353,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.negotiate.assert', quote: 'Confident framing: put your position first.' },
       kind: 'all',
-      q: 'Your report will come on Thursday instead of Tuesday. The client was quick to look at your draft. You mail him: “Sorry, maybe Thursday, because Kim is ill, the data came late and my laptop broke down.” How do you improve the mail? Select all that apply.',
+      q: 'Your report will come on Thursday, not Tuesday. The client quickly read your draft. You mail: “Sorry, maybe Thursday, because Kim is ill, the data was late and my laptop broke.” How do you improve it? Select all that apply.',
       options: ['Start with: “The report will be ready on Thursday.”', 'Leave in “maybe”, because that sounds less harsh', 'Give one reason and leave out the other two', 'Say sorry once more at the end of the mail', 'Thank him for looking at your draft so quickly'],
       answers: ['Start with: “The report will be ready on Thursday.”', 'Give one reason and leave out the other two', 'Thank him for looking at your draft so quickly'],
       why: 'The client mainly wants to know when it comes, and Thursday is certain. “Maybe” makes him unsure. With three reasons he starts looking for the one that is an excuse. Thank him for something he really did. Another sorry makes two days bigger than they are.',

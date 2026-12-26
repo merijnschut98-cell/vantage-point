@@ -105,10 +105,10 @@ export default {
           why: 'In de 4 uur voor één analyse had Priya 4 offertes kunnen schrijven. Tom doet 5 uur over een analyse en schrijft in die tijd nog geen 2 offertes. Doet Tom de analyses, dan blijft er dus minder werk liggen, ook al is hij trager. Dit heet comparatief voordeel.',
         },
         {
-          q: 'Een model voorspelt hoeveel landen met elkaar handelen. Het kijkt naar de grootte van hun economieën en naar de afstand. Twee landen zijn even groot: het ene grenst aan Nederland, het andere ligt aan de andere kant van de wereld. Hoeveel handelt Nederland met die twee, volgens het model?',
+          q: 'Een model voorspelt de handel tussen landen uit de grootte van hun economie en de afstand. Twee landen zijn even groot: één is een buurland, het andere ligt heel ver weg. Met welk land handelt Nederland volgens het model meer?',
           hint: 'Twee dingen tellen in het model. Eén is hier gelijk.',
-          options: ['Met beide landen evenveel, want hun economieën zijn even groot', 'Met het verre land meer, want daar is minder aanbod uit de buurt', 'Met het buurland meer, want de afstand remt de handel af', 'Met beide weinig, want het model geldt niet voor kleine landen'],
-          answer: 'Met het buurland meer, want de afstand remt de handel af',
+          options: ['Met beide evenveel, want ze zijn even groot', 'Met het verre land, want daar is minder aanbod in de buurt', 'Met het buurland, want afstand remt de handel af', 'Met geen van beide veel, want ze zijn te klein'],
+          answer: 'Met het buurland, want afstand remt de handel af',
           why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {

@@ -1025,7 +1025,7 @@ export default {
           why: "If €5 is left per unit and you sell 1,000 units, you have €5,000. If the line’s fixed people and machines cost €8,000, there is a loss. What is left per unit is called the contribution margin.",
         },
         {
-          q: "After material and other costs per unit, an amount is left from each unit sold. It pays a factory’s fixed costs, such as the rent. Now the price goes up and the costs per unit stay the same. How many units must the factory sell to break even?",
+          q: "After the costs per unit, an amount is left from each unit sold. It pays a factory’s fixed costs, such as rent. Now just the price goes up. How many units must it sell to break even?",
           options: [
             "More, as a higher price comes with higher fixed costs",
             "The same, as nothing has changed in the fixed costs",
@@ -1036,15 +1036,15 @@ export default {
           why: "The rent stays the same, but each unit now pays a bigger share of it. So you get there sooner. What is left per unit is the contribution margin, and the number at which you break even is the break-even volume.",
         },
         {
-          q: "A bottleneck is fully booked, and demand for both products exceeds what the bottleneck can make. Product A earns a lot per unit but occupies the bottleneck for a long time. Product B earns less per unit and occupies it briefly. What do you rank on to decide which gets priority?",
+          q: "One machine holds back the whole plant and is full. Customers want more of A and B than it can make. A earns a lot but takes long; B earns less and is quick. How do you choose between them?",
           options: [
-            "Contribution per unit, as the customer pays per unit and not per minute",
-            "Contribution per bottleneck minute, as the minute is what is scarce",
-            "Lowest cost price per unit, as making things cheaply is sensible",
-            "The product that occupies the bottleneck shortest, as that gives the most units",
+            "What is left per unit after the costs per unit",
+            "What is left per minute on that machine",
+            "Which product has the lowest costs per unit",
+            "Which product takes up the machine for less time",
           ],
-          answer: "Contribution per bottleneck minute, as the minute is what is scarce",
-          why: "On a full bottleneck the minute there is the scarce thing. So rank on contribution per bottleneck minute: what a minute there earns, not what a unit earns.",
+          answer: "What is left per minute on that machine",
+          why: "Time on that full machine, the bottleneck, is scarce. So look at what each minute there earns: the contribution per bottleneck minute. A unit that earns a lot but takes long can then lose. And the quickest product may earn just a little per minute.",
         },
         {
           hint: 'Suppose the order does not happen. Which spending would then not occur, and which would you have anyway?',
@@ -1480,12 +1480,12 @@ export default {
         {
           q: "Sales says: “We want a 25% margin, so we add 25% to the cost price.” What is wrong with that?",
           options: [
-            "Nothing is wrong, as 25% on top of the cost is a 25% margin",
-            "That is a mark-up on cost; the margin on the price comes out below 25%",
-            "The quote is too high, as margin is counted on cost and not on price",
-            "It is a 25% margin on cost, so the margin on price is even higher",
+            "Nothing, as a 25% margin is 25% of the cost price",
+            "The margin on the price is then below 25%",
+            "The quote gets too high, as margin is about cost",
+            "The margin on the price is then above 25%",
           ],
-          answer: "That is a mark-up on cost; the margin on the price comes out below 25%",
+          answer: "The margin on the price is then below 25%",
           why: "Take a cost price of €100. With 25% added you ask €125, and the profit is €25. That is 25 out of 125, so 20% of the price. So always say what a percentage is of: of the cost or of the price.",
         },
         {
@@ -2387,7 +2387,7 @@ export default {
       said: "What engineers say: “Forty-one percent looks great on a slide, but the robot cell adds four times the value. Pick on NPV, then test the robot’s saving hard.”",
       recall: [
         {
-          q: "A machine costs €400,000 and saves €100,000 a year for 8 years. Later money counts for less: €1 a year for 8 years is worth €5.75 today in total. How do you work out what the machine is worth to the company today?",
+          q: "A machine costs €400,000 and saves €100,000 a year for 8 years. Later money counts for less: €1 a year for 8 years is worth €5.75 today. How do you work out what the machine brings in, in today’s money?",
           options: [
             "€100,000 times 8 years, and take off €400,000",
             "€400,000 divided by €100,000 a year",
@@ -2409,11 +2409,11 @@ export default {
           why: "With money you have now, you can earn something for two years. For later money you have to wait. At 10% a year the two amounts together are worth about €86,000 today. Counting back like this is called discounting.",
         },
         {
-          q: "You can choose only one project. Project A gives a 35% return and brings in €80,000, in today’s money, on top of the investment. Project B gives 18% and brings in €250,000. The company requires 8% and has the money. Which project is best for the company?",
+          q: "You can choose one project. A gives a 35% return and brings in €80,000 extra in today’s money. B gives 18% and brings in €250,000. The company requires 8% and has the money. Which project is best?",
           options: [
             "B, as it brings the company more money",
             "A, as it gives more return per euro",
-            "Neither, as the investment is not paid back in time",
+            "Neither project, as the percentages are too far apart",
             "They are equally good, as they both meet the required 8%",
           ],
           answer: "B, as it brings the company more money",
@@ -3314,7 +3314,7 @@ export default {
       said: "What controllers say: “Your stock cut is real cash. It also takes three hundred thousand out of this year’s profit. Let’s tell the board now.”",
       recall: [
         {
-          q: "A factory adds €30 to each unit for fixed costs, such as rent. For units in stock it only counts that €30 as a cost in the year of sale. This year it makes 4,000 units more than it sells. What happens to this year’s profit?",
+          q: "A factory counts €30 of rent in each unit. For units in stock that €30 becomes a cost in the year of sale. This year it makes 4,000 units more than it sells. What happens to this year’s profit?",
           options: [
             "It looks higher, as part of the rent moves to a later year",
             "It looks lower, as the extra units are booked as a loss",
@@ -3325,7 +3325,7 @@ export default {
           why: "That puts 4,000 times €30, so €120,000 of rent, into the stock instead of into this year’s costs. The profit looks better, while not one extra euro came in. Counting this way is called absorption costing.",
         },
         {
-          q: "The steps for a product family, together a value stream, cost €180,000 a week. 4,500 units are shipped, so €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit?",
+          q: "A production line costs €180,000 a week and ships 4,500 units: €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit shipped?",
           options: [
             "It falls to €36, as the line can now make more",
             "It rises, as the extra capacity costs money too",
@@ -3333,7 +3333,7 @@ export default {
             "It stays €40, as no more units are shipped",
           ],
           answer: "It stays €40, as no more units are shipped",
-          why: "Average cost per unit is the cost of the value stream divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
+          why: "The average cost is the cost of the line (the value stream) divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
         },
         {
           q: "In many factories part of the rent counts in the value of the stock. That rent only lowers the profit when the units are sold. Why does a Lean accountant criticise this?",

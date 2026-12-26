@@ -1363,15 +1363,15 @@ export default {
           why: 'De N staat voor alle onderdelen van het net, de 1 voor het ene dat uitvalt. Een kabel kan altijd stukgaan, dus moet er een andere weg voor de stroom zijn. Zo kun je ook een onderdeel uitzetten voor onderhoud.',
         },
         {
-          q: 'Een installatie heeft vier gelijkrichters, waarvan er drie nodig zijn voor de volle belasting. Wat voor opzet is dat?',
+          q: 'Vier gelijkrichters maken samen gelijkstroom voor een installatie. Voor de volle belasting zijn er drie nodig. Wat voor opzet is dat?',
           options: [
-            'Een 3-uit-4-opzet: een gelijkrichter mag uitvallen',
+            'Een 3-uit-4-opzet: er mag er één uitvallen',
             'Een seriesysteem: de vier moeten tegelijk werken',
-            'Een 1-uit-2-opzet met extra reserve',
-            'Een opzet zonder redundantie, want drie zijn nodig',
+            'Een 1-uit-2-opzet: er mogen er twee uitvallen',
+            'Een opzet zonder reserve: drie zijn er nodig',
           ],
-          answer: 'Een 3-uit-4-opzet: een gelijkrichter mag uitvallen',
-          why: 'Bij k-uit-n zijn er n units en zijn er k nodig. Bij drie van vier mag er één uitvallen, dus er is redundantie.',
+          answer: 'Een 3-uit-4-opzet: er mag er één uitvallen',
+          why: 'Bij k-uit-n heb je n apparaten en zijn er k nodig. Hier heb je er vier en zijn er drie nodig, dus er mag er één uitvallen. Zo’n ingebouwde reserve heet redundantie. Vallen er twee uit, dan is er te weinig stroom.',
         },
         {
           q: 'Twee pompen krijgen stroom uit dezelfde kast en worden op dezelfde dag door dezelfde monteur onderhouden. Welke vraag legt de gedeelde oorzaken het scherpst bloot?',

@@ -377,7 +377,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Your sixteen-year-old nephew wants to stay at a party until one. He says: “I want to stay until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?",
+     "q": "Your nephew tells his dad: “I want to stay at the party until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?",
      "hint": "His dad is about to say something. What should he hear last?",
      "options": [
       "“And around eleven it’s just starting to be fun there.”",
@@ -548,7 +548,7 @@ export default {
      "why": "First what is happening, then what it means, then what you do and what he can do. Start with the request, and he will ask at once: why?"
     },
     {
-     "q": "You spent a day with the cleaners. At the midday round the bins are still empty, and you think that round can go. The head of facilities asks: “So, should I change anything in the rota?” What is the best first sentence?",
+     "q": "At the cleaners’ midday round the bins are still empty. You think that round can go. The head of facilities asks: “Should I change the rota?” Which first sentence gives him the best answer?",
      "kind": "best",
      "hint": "What kind of question is this: what you saw, or what you make of it?",
      "options": [
@@ -769,7 +769,7 @@ export default {
      "why": "Who, how much and from when: that is something they can decide on. With just a date or just a name, the rest still has to be arranged. Three days is a fine goal, but after their yes no one knows what to do."
     },
     {
-     "q": "Last month the management team asked you to compare two places for the archive. Today you’re back, with the same people at the table. What is the best first sentence?",
+     "q": "Last month the management team asked you to compare two places for the archive. Today you’re back, with the same people at the table. Which first sentence best helps them reach a decision?",
      "kind": "best",
      "hint": "What have they been waiting for all month?",
      "options": [
@@ -1212,16 +1212,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "You tell an operator what quick changeover is, where the method comes from, how it went on line 4 and how long he spends with his own mould. The minute is up, and you haven’t said what he does today. What do you take out?",
+     "q": "You have one minute to explain to an operator what quick changeover is and what he does today. Your story is too long. Which two pieces do you take out?",
      "hint": "Which pieces are about his own machine, or does he need to understand it?",
      "options": [
-      "What quick changeover is, and how it went on line 4",
-      "Where the method comes from, and his time with the mould",
-      "Where the method comes from, and how it went on line 4",
-      "What quick changeover is, and his time with the mould"
+      "What it is, and how it went on line 4",
+      "Where it comes from, and his own changeover time now",
+      "Where it comes from, and how it went on line 4",
+      "What quick changeover is, and how long his own takes now"
      ],
-     "answer": "Where the method comes from, and how it went on line 4",
-     "why": "He needs to know what it is, what he notices of it himself and what he does today. Line 4 looks like good proof, but he doesn’t work there. The time with his own mould is what you keep: it shows him why this is about him."
+     "answer": "Where it comes from, and how it went on line 4",
+     "why": "He needs to know what it is, what he notices of it himself and what he does today. Line 4 looks like good proof, but he doesn’t work there. His own changeover time is what you keep: it shows him why this is about him."
     }
    ],
    "situation": {
@@ -1404,7 +1404,7 @@ export default {
      "why": "These two can only be answered by using your explanation. For “is this enough” a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it."
     },
     {
-     "q": "You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?",
+     "q": "You explained a graph to Fatma, with limit lines that come from the process itself. She says: “So with a point above the line I reject the batch.” You want her to keep thinking aloud. What is the best answer?",
      "kind": "best",
      "hint": "Whose slip is it that she thinks this now, and what does she need?",
      "options": [
@@ -2277,7 +2277,7 @@ export default {
      "why": "The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer."
     },
     {
-     "q": "In a cheese warehouse the work ran late this morning. You have found out why. The plant manager asks about it and has one minute. What is the best first sentence?",
+     "q": "In a cheese warehouse the work ran late this morning. The plant manager asks you how that happened. He has one minute. Which first sentence gives him the best answer?",
      "kind": "best",
      "hint": "Which detail answers his question, and which one is about the fix?",
      "options": [
@@ -3127,7 +3127,7 @@ export default {
    "said": "What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”",
    "recall": [
     {
-     "q": "You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late, because the fitters’ hours come in late. Which first sentence is best?",
+     "q": "You want to try a digital job sheet at a grid operator. The head of admin’s month-end often runs late, because the fitters’ hours come in late. Which first sentence is best for getting her to listen?",
      "kind": "best",
      "hint": "Who is in front of you, and what bothers her?",
      "options": [

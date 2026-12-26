@@ -318,7 +318,7 @@ export default {
       level: 4,
       source: { lesson: 'eng.transformers.rating', quote: 'A cable also heats and cools slowly, like a transformer, so short peaks are fine.' },
       q: 'By the table a cable may carry 300 amps nonstop, in ground of 15 °C. On ten winter evenings it will be 330 amps for three hours, in wet ground of 8 °C. A new cable is expensive. What do you do first?',
-      options: ['Replace the cable, because 330 is more than the table allows', 'Allow the 330 amps, because a table has a margin', 'Ask customers to move their use to the summer', 'Calculate how hot the cable gets on such an evening'],
+      options: ['Replace the cable, because 330 is more than the table allows', 'Allow the 330 amps, because a table has a margin', 'Calculate what a thicker cable in the ground costs', 'Calculate how hot the cable gets on such an evening'],
       answer: 'Calculate how hot the cable gets on such an evening',
       why: 'The table assumes warmer ground and current without a break. In cold, wet ground a cable loses its heat better, and in three hours it does not heat up fully. So it may well be possible. But know it before you allow it: if it gets too hot, the insulation is damaged for good.',
     },

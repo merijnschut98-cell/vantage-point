@@ -555,7 +555,7 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt nu precies weten wat er bij de vogels misgaat. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een dierverzorger vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt precies weten wat er bij de vogels misgaat. Welke vragen helpen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat weet je nog niet precies over de vogels?',
           options: [

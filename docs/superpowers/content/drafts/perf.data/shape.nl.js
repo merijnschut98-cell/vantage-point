@@ -330,13 +330,13 @@ export default {
         {
           q: 'Kleine klussen gingen van 90 naar 95 procent op tijd, grote van 50 naar 55. Kan het totaal toch dalen?',
           options: [
-            'Nee, tenzij er ergens een fout in de telling van de klussen is',
-            'Nee, want een stijging in de groepen tilt het totaal mee omhoog',
-            'Ja, als er veel meer van de moeilijke klussen bij zijn gekomen',
-            'Nee, tenzij de klanten in die maand strengere eisen zijn gaan stellen',
+            'Nee, tenzij er klussen verkeerd geteld zijn',
+            'Nee, want beide groepen trekken het totaal omhoog',
+            'Ja, als er veel meer grote klussen bij zijn gekomen',
+            'Ja, als er veel meer kleine klussen bij zijn gekomen',
           ],
-          answer: 'Ja, als er veel meer van de moeilijke klussen bij zijn gekomen',
-          why: 'Het totaal hangt ook af van hoeveel werk elke groep levert. Meer van het lastige werk trekt het naar beneden.',
+          answer: 'Ja, als er veel meer grote klussen bij zijn gekomen',
+          why: 'Het totaal hangt ook af van hoeveel werk elke groep levert. Meer grote klussen, met 55 procent op tijd, trekken het naar beneden. Meer kleine klussen trekken het juist omhoog.',
         },
       ],
       parts: [
@@ -415,7 +415,7 @@ export default {
           q: 'Een ploeg doet makkelijke en moeilijke klussen. Bij allebei ging het percentage op tijd omhoog, maar het percentage over alle klussen samen ging omlaag. Wat is de meest waarschijnlijke verklaring om na te kijken?',
           options: [
             'Het aandeel van het moeilijke werk is flink toegenomen',
-            'De beide soorten zijn stiekem allebei slechter geworden',
+            'Er zijn in totaal minder klussen gedaan dan daarvoor',
             'De meting is met een andere definitie gedaan',
             'Het percentage van een van de groepen is afgerond',
           ],

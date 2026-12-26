@@ -10,12 +10,12 @@ export default {
           q: "A shaft is drawn as Ø20 ±0.05 mm: 20 mm thick, and 0.05 mm more or less is allowed. It measures 20.06 mm. What is your verdict?",
           options: [
             "Good: it is just 0.06 mm off",
-            "Bad: scrap it or ask the customer",
+            "Bad: it is 0.01 mm thicker than allowed",
             "Good: the tolerance is 0.1 mm in total",
-            "Good, as long as the next part is in",
+            "Bad: a 20 mm shaft has to be 20 mm",
           ],
-          answer: "Bad: scrap it or ask the customer",
-          why: "The largest size allowed is 20.05 mm. This shaft is thicker, however small the difference, and may not fit. The 0.1 mm is the room between the smallest and largest size, not what you may add on one side.",
+          answer: "Bad: it is 0.01 mm thicker than allowed",
+          why: "The largest size allowed is 20.05 mm. This shaft is thicker, however small the difference. You reject it, or ask the customer for permission. The 0.1 mm is the room between the smallest and largest size, not what you may add on one side.",
         },
       ],
       parts: [
@@ -229,15 +229,15 @@ export default {
       title: "Gauges: caliper, micrometer and calibration",
       pre: [
         {
-          q: "A digital caliper (a measuring rule with a sliding jaw) reads to 0.01 mm. You have to check a shaft of Ø10 ±0.01 mm, so a tolerance band 0.02 mm wide. Is that gauge good enough?",
+          q: "A shaft must be Ø10 ±0.01 mm: there is 0.02 mm of room between the smallest and largest size. Your digital caliper (a measuring rule with a sliding jaw) shows steps of 0.01 mm. Is it good enough?",
           options: [
-            "Yes, the reading step fits inside the tolerance",
-            "No, one reading step is already half of the tolerance band",
-            "Yes, if you measure the part three times and take the average",
-            "Yes, as long as the caliper was calibrated this month",
+            "Yes, one step fits inside that room",
+            "No, one step is already half of that room",
+            "Yes, if you measure three times and average",
+            "No, a caliper is not meant for round parts",
           ],
-          answer: "No, one reading step is already half of the tolerance band",
-          why: "Rule of ten: the smallest reading step is at most a tenth of the tolerance band, here 0.002 mm. A 0.01 mm caliper cannot see the difference between good and bad. Measuring three times or calibrating does not make the steps smaller.",
+          answer: "No, one step is already half of that room",
+          why: "Rule of ten: the smallest step is at most a tenth of the room, here 0.002 mm. A caliper with steps of 0.01 mm cannot see the difference between good and bad. Measuring three times does not make the steps smaller. Round parts are fine for a caliper, when there is more room.",
         },
       ],
       parts: [
@@ -2242,8 +2242,8 @@ export default {
           options: [
             "Attribute data: each panel is only good or bad",
             "Variables data, because the result is a number",
-            "Variables data, once more than 100 panels are checked",
-            "No data at all, until someone calculates a percentage",
+            "Variables data, because a number is added each day",
+            "Attribute data, because the paint is always the same",
           ],
           answer: "Attribute data: each panel is only good or bad",
           why: "Judging good or bad and counting gives attribute data. Variables data are readings on a scale, such as millimetres or degrees; they say more per piece.",

@@ -324,7 +324,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your sixteen-year-old nephew wants to stay at a party until one. He says: “I want to stay until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?',
+          q: 'Your nephew tells his dad: “I want to stay at the party until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?',
           hint: 'His dad is about to say something. What should he hear last?',
           options: [
             '“And around eleven it’s just starting to be fun there.”',
@@ -463,7 +463,7 @@ export default {
           why: 'First what is happening, then what it means, then what you do and what he can do. Start with the request, and he will ask at once: why?',
         },
         {
-          q: 'You spent a day with the cleaners. At the midday round the bins are still empty, and you think that round can go. The head of facilities asks: “So, should I change anything in the rota?” What is the best first sentence?',
+          q: 'At the cleaners’ midday round the bins are still empty. You think that round can go. The head of facilities asks: “Should I change the rota?” Which first sentence gives him the best answer?',
           kind: 'best',
           hint: 'What kind of question is this: what you saw, or what you make of it?',
           options: [
@@ -656,7 +656,7 @@ export default {
           why: 'Who, how much and from when: that is something they can decide on. With just a date or just a name, the rest still has to be arranged. Three days is a fine goal, but after their yes no one knows what to do.',
         },
         {
-          q: 'Last month the management team asked you to compare two places for the archive. Today you’re back, with the same people at the table. What is the best first sentence?',
+          q: 'Last month the management team asked you to compare two places for the archive. Today you’re back, with the same people at the table. Which first sentence best helps them reach a decision?',
           kind: 'best',
           hint: 'What have they been waiting for all month?',
           options: [

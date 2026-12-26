@@ -353,7 +353,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.negotiate.assert', quote: 'Zeker formuleren: zet je standpunt voorop.' },
       kind: 'all',
-      q: 'Je rapport komt donderdag in plaats van dinsdag. De klant keek al snel naar je concept. Je mailt hem: “Sorry, misschien donderdag, want Kim is ziek, de data kwam laat en mijn laptop deed het niet.” Hoe maak je de mail beter? Kies alle juiste antwoorden.',
+      q: 'Je rapport komt donderdag, niet dinsdag. De klant las al snel je concept. Je mailt: “Sorry, misschien donderdag, want Kim is ziek, de data kwam laat en mijn laptop hapert.” Hoe verbeter je de mail? Kies alle juiste antwoorden.',
       options: ['Beginnen met: “Het rapport is donderdag klaar.”', '“Misschien” laten staan, want dat klinkt minder hard', 'Eén reden geven en de andere twee weglaten', 'Aan het eind van de mail nog een keer sorry zeggen', 'Hem bedanken omdat hij zo snel naar je concept keek'],
       answers: ['Beginnen met: “Het rapport is donderdag klaar.”', 'Eén reden geven en de andere twee weglaten', 'Hem bedanken omdat hij zo snel naar je concept keek'],
       why: 'De klant wil vooral weten wanneer het komt, en donderdag staat vast. Van “misschien” wordt hij onzeker. Bij drie redenen gaat hij zoeken welke een smoes is. Bedank hem voor iets wat hij echt deed. Nog eens sorry maakt twee dagen groter dan ze zijn.',

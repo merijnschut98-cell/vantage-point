@@ -230,10 +230,10 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald. Welke vraag aan de planner is het beste?',
-          options: ['Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb', 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status', 'Een uitdraai van mei met per week het percentage niet gehaalde afspraken', 'De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet'],
-          answer: 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status',
-          close: 'Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb',
+          q: 'Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald, en dat ook kunnen narekenen. Welke vraag aan de planner is het beste?',
+          options: ['Alles over de afspraken in mei, met alle kolommen', 'Alle afspraken in mei: geplande datum, echte datum, status', 'Het percentage gemiste aansluitafspraken in mei, per week', 'De lijst met gemiste aansluitafspraken van het maandoverleg'],
+          answer: 'Alle afspraken in mei: geplande datum, echte datum, status',
+          close: 'Alles over de afspraken in mei, met alle kolommen',
           why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
         },
         {

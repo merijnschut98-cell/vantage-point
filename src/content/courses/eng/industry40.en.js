@@ -353,7 +353,7 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
+          "q": "A system measures how long a machine stands still. Only after five minutes does it ask the operator why. This week it stood still 20 hours, 12 with a reason. A manager suspects a measuring error. What do you say?",
           "options": [
             "You are right: the sensors missed the stops without a reason",
             "You are right: a stop without a reason also loses its length",

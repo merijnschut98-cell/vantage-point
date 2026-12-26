@@ -380,7 +380,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Je wilt eerlijk zijn, maar hij moet ook met je mee blijven denken. Wat is de beste reactie?',
+          q: 'Een operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt. Je wilt eerlijk zijn, en hem met je mee laten blijven denken. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Je wilt je meting overeind houden en ook horen wat hij weet.',
           options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Sorry, misschien klopt mijn meting niet, ik wil niet lastig zijn.'],

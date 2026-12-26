@@ -407,7 +407,7 @@ export default {
      "why": "A shaking voice is more than “a bit of a shame”. After a disaster he has to calm you down. And the poster surely looks great, but then you act as if you did not hear that voice."
     },
     {
-     "q": "A forklift driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think the screen is a good idea. Which sentences show that you understand him, without pretending you agree? Select all that apply.",
+     "q": "A driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think that screen is a good idea. Which sentences show understanding and are honest too? Select all that apply.",
      "kind": "all",
      "hint": "Which sentences can you mean, while still liking that screen?",
      "options": [
@@ -424,7 +424,7 @@ export default {
      "why": "Both sentences look from his seat, and you say nothing about the screen. “You’re right” you would not mean. That it is handy for new drivers is true, but then you defend the screen before he has finished."
     },
     {
-     "q": "A colleague: “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” She throws her bag on the table. You have no say over the rota. You want her to notice that you take in what she says. What is the best first sentence?",
+     "q": "A colleague throws down her bag. “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” You don’t make the rota. Which first sentence best shows her that you understand?",
      "kind": "best",
      "hint": "One sentence says what happened. Which one also says why that bag landed so hard?",
      "options": [
@@ -593,15 +593,15 @@ export default {
    "said": "What you may hear when you asked well: “Well, if you put it like that…”",
    "recall": [
     {
-     "q": "A mechanic always jokes about everything. Today all he says is “okay” and “good”. His arms are crossed, as they are every day. What do you notice, and what do you do with it?",
+     "q": "A mechanic always jokes about everything. Today all he says is “okay” and “good”. His arms are crossed, as they are every day. What do you do?",
      "hint": "What is different today from yesterday?",
      "options": [
-      "His arms: he is shutting himself off from you, so you keep it short today",
-      "His “okay”: he agrees with you, so you can carry on with the plan",
-      "His short sentences: he is angry about your plan, so you say sorry",
-      "That the jokes are gone: you say you notice it and ask if something is up"
+      "You keep it short, because his arms are crossed",
+      "You carry on with the plan, because he says “okay”",
+      "You say sorry, because the mechanic is angry with you",
+      "You ask if something is up, because the jokes are gone"
      ],
-     "answer": "That the jokes are gone: you say you notice it and ask if something is up",
+     "answer": "You ask if something is up, because the jokes are gone",
      "why": "His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask."
     },
     {
@@ -629,7 +629,7 @@ export default {
      "why": "Three reasons in three weeks: the date is probably not the point. Fixing a week sounds decisive, and in a week you hear reason four. “You don’t dare” may be true, but then he will explain that he certainly does."
     },
     {
-     "q": "In a warehouse every part gets a fixed place with a label. The boss: “My people can find everything blindfolded.” You say that soon a stand-in can find it too. He goes quiet and then says: “Well. Twenty years.” Which explanation fits best with what you saw?",
+     "q": "In a warehouse every part gets a fixed place. “My people can find everything blindfolded,” says the boss. You say that soon a stand-in can find it too. He goes quiet. “Well. Twenty years.” Which explanation fits that best?",
      "kind": "best",
      "hint": "At which word of yours did he go quiet?",
      "options": [
@@ -655,7 +655,7 @@ export default {
      "why": "She can carry on without explaining anything, and later she chooses what she tells. “Do you want to tell us what’s going on?” is kindly meant, but now five others are waiting for the answer. Then it is quite hard to say no."
     },
     {
-     "q": "You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. Which sentences take his worry seriously and stay honest? Select all that apply.",
+     "q": "You want mechanics to write down their mistakes. One mechanic says: “Then everyone will know it was me.” Who may read them is not up to you. Which sentences take him seriously and stay honest? Select all that apply.",
      "kind": "all",
      "hint": "First cross out what you cannot live up to.",
      "options": [
@@ -699,7 +699,7 @@ export default {
      "why": "First see what it is, and then answer. Most misunderstandings here are the wrong way round: an explanation for someone who is angry, and a deep talk for someone who just wanted to know about spare engines."
     },
     {
-     "q": "It is 28 degrees, and your friend won’t come to the beach. First it was too far, but you are driving. Then he had no towel, but you have two. “And where do we park?” You want to know what is really behind it. What do you say?",
+     "q": "Your friend won’t come to the beach. It was too far, but you are driving. He had no towel, but you have two. “And where do we park?” You want to know what is behind it. What do you say?",
      "hint": "How many more towels do you have to buy?",
      "options": [
       "“I know a street there with plenty of space.”",
@@ -852,11 +852,11 @@ export default {
    "said": "What you may hear afterwards, over coffee: “What I didn’t say just now…”",
    "recall": [
     {
-     "q": "Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first rolls his trolley back and forth a little and says nothing. You have ten minutes on the floor later. You want to know what he thinks of the trolley. What do you do?",
+     "q": "Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first says nothing and rolls his trolley back and forth. You want to know what he thinks of it. What do you do?",
      "hint": "What is different about him from other days?",
      "options": [
       "You tell Loes that he doesn’t think much of the new trolleys",
-      "You leave it, because he talks enough and will say if there is something",
+      "You leave it, because he will say if there is something",
       "You drop by and ask him how that trolley runs when it is full",
       "You ask in the group who does have a complaint about it"
      ],
@@ -1631,7 +1631,7 @@ export default {
      "why": "Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there."
     },
     {
-     "q": "Stefan prepares the feed in a zoo. He tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.",
+     "q": "A zookeeper tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.",
      "kind": "all",
      "hint": "What do you not know exactly yet about the birds?",
      "options": [
@@ -3574,7 +3574,7 @@ export default {
      "why": "This is a threat, and then calming is no longer your job. After a ten-minute break the other one is still in the same car park."
     },
     {
-     "q": "Two planners are quarrelling over the rota. Then Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. What is your best sentence?",
+     "q": "Two planners are quarrelling over the rota. Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. Which sentence is best for getting to a rota that works for both?",
      "kind": "best",
      "hint": "Has Ruben solved something, or has he stopped?",
      "options": [
@@ -3821,7 +3821,7 @@ export default {
      "why": "It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out."
     },
     {
-     "q": "Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?",
+     "q": "Your meeting is about which crates have to leave first. Someone brought up something else, and you said when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?",
      "hint": "Who speaks if you say nothing now?",
      "options": [
       "“Right, then let’s just carry on with it again.”",
@@ -3846,7 +3846,7 @@ export default {
      "why": "He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn."
     },
     {
-     "q": "Your meeting is about the keys. You have just parked the broken printer: you will raise it with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard, but the keys must be settled today. What is the best reaction?",
+     "q": "Your meeting is about the keys. You just said you will discuss the broken printer on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard. What is the best reaction?",
      "kind": "best",
      "hint": "What is new in his second sentence?",
      "options": [

@@ -458,7 +458,7 @@ export default {
           why: 'The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer.',
         },
         {
-          q: 'In a cheese warehouse the work ran late this morning. You have found out why. The plant manager asks about it and has one minute. What is the best first sentence?',
+          q: 'In a cheese warehouse the work ran late this morning. The plant manager asks you how that happened. He has one minute. Which first sentence gives him the best answer?',
           kind: 'best',
           hint: 'Which detail answers his question, and which one is about the fix?',
           options: [

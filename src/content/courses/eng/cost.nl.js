@@ -1025,7 +1025,7 @@ export default {
           why: "Blijft er € 5 per stuk over en verkoop je 1.000 stuks, dan heb je € 5.000. Kosten de vaste mensen en machines van de lijn € 8.000, dan is er verlies. Wat er per stuk overblijft, heet de dekkingsbijdrage.",
         },
         {
-          q: "Van elk verkocht stuk blijft na materiaal en andere kosten per stuk een bedrag over. Daarmee betaalt een fabriek haar vaste kosten, zoals de huur. Nu gaat de prijs omhoog en blijven de kosten per stuk gelijk. Hoeveel stuks moet ze verkopen om quitte te spelen?",
+          q: "Van elk verkocht stuk blijft na de kosten per stuk een bedrag over. Daarmee betaalt een fabriek haar vaste kosten, zoals de huur. Nu gaat alleen de prijs omhoog. Hoeveel stuks moet ze verkopen om quitte te spelen?",
           options: [
             "Meer, want bij een hogere prijs horen hogere vaste kosten",
             "Evenveel, want aan de vaste kosten is niets veranderd",
@@ -1036,15 +1036,15 @@ export default {
           why: "De huur blijft even hoog, maar elk stuk betaalt er nu een groter deel van. Je bent dus eerder rond. Wat er per stuk overblijft, heet de dekkingsbijdrage, en het aantal waarbij je quitte speelt het break-evenvolume.",
         },
         {
-          q: "Een bottleneck zit helemaal vol, en de vraag naar beide producten is groter dan de bottleneck kan maken. Product A levert veel per stuk maar bezet de bottleneck lang. Product B levert minder per stuk en bezet de bottleneck kort. Waarop bepaal je welk product voorrang krijgt?",
+          q: "Eén machine remt de hele fabriek en zit vol. Klanten willen meer van A en B dan hij kan maken. A levert veel op, maar duurt lang. B levert minder op en gaat snel. Waarnaar kijk je om te kiezen?",
           options: [
-            "Op dekkingsbijdrage per stuk, want de klant betaalt per stuk en niet per minuut",
-            "Op dekkingsbijdrage per bottleneckminuut, want de minuut is wat schaars is",
-            "Op de laagste kostprijs per stuk, want goedkoop maken is verstandig",
-            "Op het product dat de bottleneck het kortst bezet, want dat levert de meeste stuks",
+            "Wat er per stuk overblijft na de kosten per stuk",
+            "Wat er per minuut op die machine overblijft",
+            "Welk product de laagste kosten per stuk heeft",
+            "Welk product de machine het kortst bezet",
           ],
-          answer: "Op dekkingsbijdrage per bottleneckminuut, want de minuut is wat schaars is",
-          why: "Bij een volle bottleneck is de minuut daar het schaarse. Rangschik dus op dekkingsbijdrage per bottleneckminuut: wat een minuut daar oplevert, niet wat een stuk oplevert.",
+          answer: "Wat er per minuut op die machine overblijft",
+          why: "De tijd op die volle machine, de bottleneck, is schaars. Kijk dus wat elke minuut daar oplevert: de dekkingsbijdrage per bottleneckminuut. Een stuk dat veel oplevert maar lang duurt, kan dan verliezen. En het snelste product levert misschien per minuut maar weinig op.",
         },
         {
           hint: 'Stel dat de order niet doorgaat. Welke uitgaven blijven dan weg, en welke heb je toch?',
@@ -1480,12 +1480,12 @@ export default {
         {
           q: "Verkoop zegt: “We willen 25% marge, dus we tellen 25% bij de kostprijs op.” Wat is daar mis mee?",
           options: [
-            "Niets, want 25% bovenop de kostprijs is hetzelfde als 25% marge",
-            "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
-            "De offerte is te hoog, want marge wordt over de kostprijs gerekend en niet over de prijs",
-            "Het is 25% marge op de kostprijs, dus de marge op de prijs is nog hoger",
+            "Niets, want 25% marge is 25% van de kostprijs",
+            "De marge op de prijs wordt dan minder dan 25%",
+            "De offerte wordt te hoog, want marge gaat over de kosten",
+            "De marge op de prijs wordt dan meer dan 25%",
           ],
-          answer: "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
+          answer: "De marge op de prijs wordt dan minder dan 25%",
           why: "Neem een kostprijs van €100. Met 25% erbij vraag je €125, en de winst is €25. Dat is 25 van de 125, dus 20% van de prijs. Zeg daarom altijd waarover je een percentage rekent: over de kosten of over de prijs.",
         },
         {
@@ -2387,7 +2387,7 @@ export default {
       said: "Wat engineers zeggen: “Eenenveertig procent staat mooi op een slide, maar de robotcel voegt vier keer zoveel waarde toe. Kies op NCW, en toets dan de besparing van de robot keihard.”",
       recall: [
         {
-          q: "Een machine kost € 400.000 en bespaart 8 jaar lang € 100.000 per jaar. Geld van later telt minder mee: € 1 per jaar, 8 jaar lang, is vandaag samen € 5,75 waard. Hoe reken je uit wat de machine vandaag waard is voor het bedrijf?",
+          q: "Een machine kost € 400.000 en bespaart 8 jaar lang € 100.000 per jaar. Geld van later telt minder: 8 jaar lang € 1 is vandaag samen € 5,75 waard. Hoe reken je uit wat de machine het bedrijf vandaag oplevert?",
           options: [
             "€ 100.000 maal 8 jaar, en daar € 400.000 van aftrekken",
             "€ 400.000 gedeeld door € 100.000 per jaar",
@@ -2409,7 +2409,7 @@ export default {
           why: "Met geld dat je nu hebt, kun je twee jaar lang iets verdienen. Op geld van later moet je wachten. Bij 10% per jaar zijn de twee bedragen samen vandaag zo’n € 86.000 waard. Dat terugrekenen heet verdisconteren.",
         },
         {
-          q: "Je kunt maar één project kiezen. Project A geeft 35% rendement en levert, in geld van vandaag, € 80.000 op bovenop de investering. Project B geeft 18% en levert € 250.000 op. Het bedrijf eist 8% rendement en heeft het geld. Welk project is het beste voor het bedrijf?",
+          q: "Je kunt één project kiezen. A geeft 35% rendement en levert in geld van vandaag €80.000 extra op. B geeft 18% en levert €250.000 op. Het bedrijf eist 8% en heeft het geld. Welk project is het beste?",
           options: [
             "B, want dat levert het bedrijf meer geld op",
             "A, want dat geeft per euro meer rendement",
@@ -3314,7 +3314,7 @@ export default {
       said: "Wat controllers zeggen: “Je voorraaddaling is echt geld. Ze haalt ook driehonderdduizend uit de winst van dit jaar. Laten we de directie nu inlichten.”",
       recall: [
         {
-          q: "Een fabriek rekent per stuk € 30 mee voor vaste kosten, zoals huur. Bij stuks op voorraad telt die € 30 pas mee in het jaar van verkoop. Dit jaar maakt ze 4.000 stuks meer dan ze verkoopt. Wat gebeurt er met de winst van dit jaar?",
+          q: "Een fabriek rekent €30 huur mee in elk stuk. Bij voorraad telt die €30 pas als kosten in het jaar van verkoop. Dit jaar maakt ze 4.000 stuks meer dan ze verkoopt. Wat gebeurt er met de winst?",
           options: [
             "Die lijkt hoger, want een deel van de huur schuift door naar later",
             "Die lijkt lager, want de extra stuks staan in de boeken als verlies",
@@ -3325,7 +3325,7 @@ export default {
           why: "Er zit 4.000 keer € 30, dus € 120.000 huur, in de voorraad in plaats van in de kosten van dit jaar. De winst ziet er beter uit, terwijl er geen euro extra binnenkwam. Zo rekenen heet integrale kostprijsberekening.",
         },
         {
-          q: "De stappen voor een productfamilie, samen een waardestroom, kosten €180.000 per week. Er gaan 4.500 stuks de deur uit, dus €40 per stuk. Nu kunnen dezelfde mensen er 5.000 maken, maar klanten bestellen er nog steeds 4.500. Wat gebeurt er met de gemiddelde kosten per stuk?",
+          q: "Een productielijn kost € 180.000 per week en verstuurt 4.500 stuks: € 40 per stuk. Nu kunnen dezelfde mensen er 5.000 maken, maar klanten bestellen er nog steeds 4.500. Wat gebeurt er met de gemiddelde kosten per verstuurd stuk?",
           options: [
             "Ze dalen naar €36, want de lijn kan nu meer maken",
             "Ze stijgen, want de extra capaciteit kost ook geld",
@@ -3333,7 +3333,7 @@ export default {
             "Ze blijven €40, want er wordt niet meer verzonden",
           ],
           answer: "Ze blijven €40, want er wordt niet meer verzonden",
-          why: "Gemiddelde kosten per stuk zijn de kosten van de waardestroom gedeeld door de verzonden stuks. Beide blijven gelijk, dus het blijft €40. Pas als er 5.000 worden verzonden, daalt het naar €36. Maken voor de voorraad helpt niet: die stuks zijn niet verzonden.",
+          why: "De gemiddelde kosten zijn de kosten van de lijn (de waardestroom) gedeeld door de verzonden stuks. Beide blijven gelijk, dus het blijft €40. Pas als er 5.000 worden verzonden, daalt het naar €36. Maken voor de voorraad helpt niet: die stuks zijn niet verzonden.",
         },
         {
           q: "In veel fabrieken telt een deel van de huur mee in de waarde van de voorraad. Die huur drukt de winst pas als de stuks worden verkocht. Waarom heeft een Lean-accountant daar kritiek op?",

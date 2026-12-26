@@ -340,15 +340,15 @@ export default {
           "why": "Every open port is an entrance an intruder can use too, so you open only what the server really needs. “Everything open for now” sounds fair during start-up, but afterwards nobody feels responsible for closing it, so it often stays that way for years."
         },
         {
-          "q": "Someone wants the firewall opened to the quality database, a Microsoft SQL Server, on port 4840. Your port list shows 1433 for SQL Server and 4840 for OPC UA, a language machines use to exchange data. The owner is filled in as ‘quality’. What do you do?",
+          "q": "Someone asks you to open port 4840 in the firewall to a database. In your list 1433 belongs to that database, and 4840 to exchanging data with machines (OPC UA). What do you do?",
           "options": [
-            "Approve it: the address, the port and the owner are filled in neatly",
-            "Ask what they want to reach: the database or a machine, because port and target do not match",
-            "Suggest opening a whole range of ports, so that the connection is sure to work",
-            "Reject it: a database should not be reachable through a firewall, even with a rule"
+            "Open the port, because the request is neatly filled in",
+            "Ask whether they need the database or a machine",
+            "Open a range of ports, so that it is sure to work",
+            "Reject it, because a database does not belong behind a firewall"
           ],
-          "answer": "Ask what they want to reach: the database or a machine, because port and target do not match",
-          "why": "The database listens on 1433, so on 4840 the requester gets no answer. If you approve it anyway, their connection does not work and an entrance stays open that nobody needs. That every field is filled in does not mean the fields fit together."
+          "answer": "Ask whether they need the database or a machine",
+          "why": "The database listens on 1433, so on 4840 they get no answer. If you approve it anyway, their connection does not work and an entrance stays open that nobody needs. A request can be neatly filled in and still be wrong."
         },
         {
           "q": "Office and production have been put in separate virtual networks (VLANs). The rule on the firewall between them lets everything go from anywhere to anywhere. What does that mean?",
@@ -1035,16 +1035,16 @@ export default {
           "why": "The virtual machines know nothing of each other, so something must settle who gets how much memory, computing power and disk. The hypervisor does that; VMware ESXi and Hyper-V are examples. Backups and security are needed too, but other programs take care of those."
         },
         {
-          "q": "A plant has one physical server, running the production system (MES) as a virtual machine (VM). IT wants to put an identical second VM on the same server as a standby. Does that protect the line if the mainboard dies?",
+          "q": "A plant’s production system runs as a virtual machine (a computer in software) on one server. IT puts a copy beside it, on the same server. Does that help if the mainboard of that server breaks?",
           "options": [
-            "Yes: the standby has its own operating system, so it stays up when the first one drops",
-            "No: a VM is tied to the server it was made on, so a copy of it would not start up",
-            "No: the two copies run on the same computer, so that single failure stops them both",
-            "Yes: the hypervisor moves the work over to the standby when a part gives out"
+            "Yes: the copy has an operating system of its own",
+            "No: a copy of a virtual machine does not start up",
+            "No: they both stop, because the server is gone",
+            "Yes: the work moves over to the copy by itself"
           ],
-          "answer": "No: the two copies run on the same computer, so that single failure stops them both",
+          "answer": "No: they both stop, because the server is gone",
           "hint": "Ask yourself where the standby actually runs.",
-          "why": "Virtual is not duplicated: both VMs depend on the same physical server and stop together when it fails. Spare capacity needs a second physical server that can take over."
+          "why": "Virtual is not duplicated: both depend on the same server and stop together when it fails. For real spare capacity you need a second server that can take over. A copy normally does start up."
         },
         {
           "q": "Your reports are in the cloud, on a provider’s computers, and that works well. A colleague now wants to move the system that drives the line directly there too. What is the strongest objection?",
@@ -1266,12 +1266,12 @@ export default {
         {
           "q": "An office screen fetches new report figures from the cloud every five seconds. The delay to the cloud (latency) is 40 milliseconds. What do you conclude?",
           "options": [
-            "The report must move to a computer in the plant, because 40 ms is too slow for a screen",
-            "The line to the cloud is faulty, because latency should be under 1 ms",
-            "That is no problem: for a report 40 ms makes no difference",
-            "Reports cannot be in the cloud, because the latency is then too high"
+            "The report must move to a computer in the plant",
+            "The line to the cloud is probably faulty",
+            "That is fine: for a report 40 ms makes no difference",
+            "The screen must fetch new figures less often"
           ],
-          "answer": "That is no problem: for a report 40 ms makes no difference",
+          "answer": "That is fine: for a report 40 ms makes no difference",
           "why": "Latency of 10 to 50 ms is normal for the cloud. For a report that refreshes every few seconds it makes no difference. Only work that must react within a few milliseconds belongs on a computer close to the machine (edge)."
         },
         {
@@ -1695,16 +1695,16 @@ export default {
       "said": "What IT says: “The SLA is 99.9% per month, excluding planned maintenance. That says nothing yet about your lines on Monday morning.”",
       "recall": [
         {
-          "q": "An operator needs the cloud MES (99.95% available) and the plant’s internet line (99.0% available) to work. They fail independently of each other. How available is that chain, roughly?",
+          "q": "An operator needs two things to work: the production system in the cloud (99.95% available) and the plant’s internet line (99.0%). They fail independently of each other. How available are they together, roughly?",
           "options": [
-            "About 99.95%: the best link sets the chain",
-            "A little lower than the worst link, so just under 99.0%",
-            "Equal to 99.0%: the worst link sets the chain",
-            "About 99.5%: the average of the two links in the chain"
+            "About 99.95%: the better of the two counts",
+            "Just under 99.0%: a little below the worst",
+            "Equal to 99.0%: the worse of the two counts",
+            "About 99.5%: the average of the two"
           ],
-          "answer": "A little lower than the worst link, so just under 99.0%",
+          "answer": "Just under 99.0%: a little below the worst",
           "hint": "Picture a year with outages of both. When can the operator not work?",
-          "why": "You multiply the availabilities: 0.9995 × 0.99 is a little over 0.989. That is slightly below the worst link, because every link can stop the chain."
+          "why": "You multiply the availabilities: 0.9995 × 0.99 is a little over 0.989. That is slightly below the worse of the two, because either one can stop the work."
         },
         {
           "q": "A short network outage stops a sensor from sending its readings to the server. The sensor uses store-and-forward. What happens to those readings?",
@@ -2477,14 +2477,14 @@ export default {
       "title": "Double counting, empty fields and the data model",
       "pre": [
         {
-          "q": "Three operators worked on an order and there were 4 stops. An analyst puts operators and stops together in one table, linked only by the order number. The database then makes a row for every combination. He adds up the downtime minutes. What happens?",
+          "q": "Three operators worked on an order, and there were 4 stops. An analyst puts both in one table, linked only by the order number. The database makes a row for every combination. He adds up the downtime minutes. What happens?",
           "options": [
-            "The minutes are right, because each stop appears in it once",
-            "The stops disappear, because no operator belongs to them",
-            "The minutes are three times too high, because each stop counts 3 times",
-            "The database gives an error, because there are more stops than operators"
+            "The minutes are right, because there really were 4 stops",
+            "The stops drop out, because no operator belongs to them",
+            "The minutes come out three times as high as they are",
+            "The database gives an error, because 3 and 4 differ"
           ],
-          "answer": "The minutes are three times too high, because each stop counts 3 times",
+          "answer": "The minutes come out three times as high as they are",
           "why": "The database does not know which operator belongs to which stop, so it puts each stop next to all three operators: 12 rows instead of 4. Add up the minutes and you count them three times. There is no error message, because to the database this is an ordinary request."
         }
       ],
@@ -3557,7 +3557,7 @@ export default {
           "why": "Paid Extended Security Updates run to October 2028, so they cover the PC until the machine goes. Shielding limits the damage if something gets through anyway. An upgrade the machine software doesn’t support can stop the line."
         },
         {
-          "q": "An MES update starts on Saturday. On Monday at 06:00 the lines must run again. Restoring the old version takes 4 hours, checking it afterwards 2 hours. Until when can you still decide to go back (rollback)?",
+          "q": "An update of the production system (MES) starts on Saturday. On Monday at 06:00 the lines must run. Restoring the old version takes 4 hours, checking it afterwards 2 hours. Until when can you still decide to go back?",
           "options": [
             "Until Monday 00:00",
             "Until Monday 02:00",

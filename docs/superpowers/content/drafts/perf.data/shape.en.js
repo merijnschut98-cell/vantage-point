@@ -330,13 +330,13 @@ export default {
         {
           q: 'Small jobs went from 90 to 95 percent on time, large from 50 to 55. Can the total still fall?',
           options: [
-            'No, unless someone miscounted the jobs',
-            'No, a rise in the groups lifts the total up with it',
-            'Yes, if far more of the hard jobs have come in',
-            'No, unless customers set stricter demands for the jobs',
+            'No, unless some jobs were counted wrongly',
+            'No, as both groups pull the total up',
+            'Yes, if far more large jobs have come in',
+            'Yes, if far more small jobs have come in',
           ],
-          answer: 'Yes, if far more of the hard jobs have come in',
-          why: 'The total also depends on how much work each group brings. More of the hard work pulls it down.',
+          answer: 'Yes, if far more large jobs have come in',
+          why: 'The total also depends on how much work each group brings. More large jobs, with 55 percent on time, pull it down. More small jobs pull it up instead.',
         },
       ],
       parts: [
@@ -406,7 +406,7 @@ export default {
           q: 'A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?',
           options: [
             'The share of the hard work has gone up a great deal',
-            'Both kinds have in fact quietly become worse in the end',
+            'Fewer jobs were done in total than in the period before',
             'The measuring was done with a different definition',
             'The percentage of one of the groups was rounded',
           ],

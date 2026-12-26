@@ -377,7 +377,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt tegen zijn vader: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?",
+     "q": "Je neefje zegt tegen zijn vader: “Ik wil tot één uur op het feest blijven. Dan kan ik met de rest terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke slotzin maakt zijn verhaal af?",
      "hint": "Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?",
      "options": [
       "“En om elf uur wordt het daar net een beetje leuk.”",
@@ -548,7 +548,7 @@ export default {
      "why": "Eerst wat er is, dan wat het betekent, dan wat jij doet en wat hij kan doen. Begin je met de vraag, dan vraagt hij meteen: hoezo?"
     },
     {
-     "q": "Je liep een dag mee met de schoonmaak. Bij de middagronde zijn de bakken nog leeg, en jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?",
+     "q": "Bij de middagronde van de schoonmaak zijn de bakken nog leeg. Jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “Moet ik iets aan het rooster doen?” Welke eerste zin geeft hem het beste antwoord?",
      "kind": "best",
      "hint": "Welk soort vraag stelt hij: wat je zag, of wat je ervan vindt?",
      "options": [
@@ -769,7 +769,7 @@ export default {
      "why": "Wie, hoeveel en vanaf wanneer: daar kunnen ze over beslissen. Met een datum of een naam alleen moet de rest nog geregeld worden. Binnen drie dagen is een mooi doel, maar na hun ja weet nog niemand wat hij moet doen."
     },
     {
-     "q": "Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Wat is de beste eerste zin?",
+     "q": "Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Je wilt dat ze een besluit nemen. Wat is de beste eerste zin?",
      "kind": "best",
      "hint": "Waar hebben ze een maand op gewacht?",
      "options": [
@@ -1212,16 +1212,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je vertelt een operator wat snel omstellen is, waar de methode vandaan komt, hoe het op lijn 4 ging en hoe lang hij zelf met zijn matrijs bezig is. De minuut is om, en wat hij vandaag doet, heb je nog niet gezegd. Wat haal je eruit?",
+     "q": "Je hebt één minuut om een operator uit te leggen wat snel omstellen is en wat hij vandaag doet. Je verhaal is te lang. Welke twee stukken haal je eruit?",
      "hint": "Welke stukken gaan over zijn eigen machine of heeft hij nodig om die te begrijpen?",
      "options": [
-      "Wat snel omstellen is, en hoe het op lijn 4 ging",
-      "De herkomst van de methode, en zijn tijd met de matrijs",
-      "De herkomst van de methode, en hoe het op lijn 4 ging",
-      "Wat snel omstellen is, en zijn tijd met de matrijs"
+      "Wat het is, en hoe het op lijn 4 ging",
+      "Waar het vandaan komt, en zijn eigen omsteltijd nu",
+      "Waar het vandaan komt, en hoe het op lijn 4 ging",
+      "Wat het is, en zijn eigen omsteltijd nu"
      ],
-     "answer": "De herkomst van de methode, en hoe het op lijn 4 ging",
-     "why": "Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. De tijd met zijn eigen matrijs houd je juist: daaraan ziet hij waarom het over hem gaat."
+     "answer": "Waar het vandaan komt, en hoe het op lijn 4 ging",
+     "why": "Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. Zijn eigen omsteltijd houd je juist: daaraan ziet hij waarom het over hem gaat."
     }
    ],
    "situation": {
@@ -1404,7 +1404,7 @@ export default {
      "why": "Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. Op “heb je hier genoeg aan” is een beleefd ja genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan."
     },
     {
-     "q": "Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?",
+     "q": "Je legde Fatma een grafiek uit, met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik de partij af.” Je wilt dat ze hardop blijft meedenken. Wat is het beste antwoord?",
      "kind": "best",
      "hint": "Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?",
      "options": [
@@ -2277,7 +2277,7 @@ export default {
      "why": "De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant."
     },
     {
-     "q": "In een kaaspakhuis liep het werk vanochtend uit. Jij hebt uitgezocht hoe dat kwam. De plantmanager vraagt ernaar en heeft één minuut. Wat is de beste eerste zin?",
+     "q": "In een kaaspakhuis liep het werk vanochtend uit. De plantmanager vraagt jou hoe dat kwam. Hij heeft één minuut. Welke eerste zin geeft hem het beste antwoord?",
      "kind": "best",
      "hint": "Welk detail raakt zijn vraag, en welk detail raakt de oplossing?",
      "options": [
@@ -3127,7 +3127,7 @@ export default {
    "said": "Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”",
    "recall": [
     {
-     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin?",
+     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Bij het hoofd administratie loopt de maandafsluiting vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin om haar te laten luisteren?",
      "kind": "best",
      "hint": "Wie staat er tegenover je, en waar heeft zij last van?",
      "options": [

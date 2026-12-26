@@ -381,7 +381,7 @@ export default {
       source: { lesson: "eng.reliability.spares", quote: "Lead time, from ordering a part until it is on site, is the big lever." },
       kind: "best",
       q: "A plant has a spare motor worth €150,000. A sister plant can lend the same motor within a day. Finance wants to sell the plant’s own motor. What is the best way to decide?",
-      options: ["Keep it: the sister plant may need the motor itself then", "Work out what a day of waiting costs, and if lending works", "Sell it: borrowing is cheaper than storing one", "Sell it, and halve the other spare parts too"],
+      options: ["Keep it: the sister plant may need the motor itself then", "Work out what a day of waiting costs, and if lending works", "Sell it: borrowing is cheaper than storing one", "Work out what the motor brings in when it is sold"],
       answer: "Work out what a day of waiting costs, and if lending works",
       close: "Keep it: the sister plant may need the motor itself then",
       why: "You keep a spare when missing it costs more than storing it. Being able to borrow changes that sum, so work it out again, and check that the motor fits and can be transported. Keeping it is the right outcome if one day of downtime is too expensive, or if both motors may be needed at once.",

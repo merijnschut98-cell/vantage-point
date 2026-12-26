@@ -656,14 +656,14 @@ export default {
       said: 'What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”',
       recall: [
         {
-          q: 'At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader, next to you, hasn’t spoken yet. The fitter should hear something that is really about him. What do you say?',
+          q: 'At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. He should hear something that is really about him. What do you say?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Who has something to tell here?',
           options: [
             '“For years he was there for everyone who works here.”',
             '“I don’t know him that well, but I’ll do my best.”',
             '“You’re his shift leader, you know him. Will you start?”',
-            '“His shift leader says that he was never once late.”',
+            '“His shift leader tells me that he was very punctual.”',
           ],
           answer: '“You’re his shift leader, you know him. Will you start?”',
           why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell.',

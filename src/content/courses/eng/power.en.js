@@ -95,11 +95,11 @@ export default {
       said: 'What engineers say: “It’s a fifteen kW motor, but it’s only drawing nine. That’s nine kW, not fifteen, and it’s running at a lousy power factor.”',
       recall: [
         {
-          q: 'A press draws a lot of power in short bursts and very little while it waits between them. How do you find the energy it used in one shift?',
-          options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that reading shows the typical load', 'Use the power of each period for its own duration, because the load rises and falls during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
-          answer: 'Use the power of each period for its own duration, because the load rises and falls during the shift',
+          q: 'A press draws a lot of power when it strikes, and little when it waits. How do you work out how much energy it used in one shift?',
+          options: ['The highest power times the whole shift', 'The power at one moment times the whole shift', 'The power per period times its duration, added up', 'The power of the connection times the whole shift'],
+          answer: 'The power per period times its duration, added up',
           hint: 'Think about what the power does during the shift.',
-          why: 'Energy is power over time, so a changing load is counted part by part: the bursts use a lot briefly, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or a wait, and the contracted power is the size of the connection, not what flowed through it.',
+          why: 'Energy is power times time, so you count a changing load part by part. The highest power gives too much, and one reading may just fall on a strike. The connection says what the press may draw, not what it drew.',
         },
         {
           q: 'You put a clamp meter around the cable of a three-phase motor and read 50 A. The voltage is 400 V. You want to know how many kW the motor takes in. Which figure are you still missing?',
@@ -259,8 +259,8 @@ export default {
         },
         {
           q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
-          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask how much was produced, because a month of low output uses less without saving anything', 'Agree, because less electricity used is by definition a saving for the plant', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
-          answer: 'Ask how much was produced, because a month of low output uses less without saving anything',
+          options: ['Agree: a lower total means it works more efficiently', 'You ask how much was made that month', 'Agree: using less is saving', 'You ask how high the peak power was that month'],
+          answer: 'You ask how much was made that month',
           hint: 'Think about what a total depends on besides efficiency.',
           why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
         },
@@ -1334,11 +1334,11 @@ export default {
       said: 'What engineers say: “Every time that crusher starts DOL the whole hall dips. Soft starter won’t pull it loaded; it needs a drive.”',
       recall: [
         {
-          q: 'A conveyor motor on a stiff supply is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
-          options: ['The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The motor overshoots its running speed at first, so the belts are pulled too far and stretch'],
-          answer: 'The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock',
+          q: 'The motor of a conveyor is switched straight onto the mains, with no control in between. The belt and the couplings wear out quickly. How can the start explain that?',
+          options: ['The motor puts its full force on the belt at once', 'The motor runs slower than the mains, so the belt slips', 'The motor has little force at the start, so the belt scrubs', 'The motor runs too fast at first, so the belt stretches'],
+          answer: 'The motor puts its full force on the belt at once',
           hint: 'Think about what the motor does to the machine in the first second.',
-          why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The motor does not overshoot: its rotor stays just below the speed of the field. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
+          why: 'Without control the belt gets the whole starting torque (the turning force at the start) in one blow. The motor does not overshoot: it stays just below its top speed. And the force at the start is high, not low.',
         },
         {
           q: 'A motor drives a mixer. For one recipe it has to turn slowly for hours, for another fast. Which device do you put between the grid and the motor?',
@@ -1510,10 +1510,10 @@ export default {
           why: 'A drive only saves when it makes the pump run slower. Sometimes it is left at full speed after fitting and the old valve simply keeps controlling. Then the pump uses just as much, and the loss of the drive comes on top. Look at the speed over the last few weeks.',
         },
         {
-          q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a variable speed drive?',
+          q: 'For half the year a fan has to deliver just 70% of its air. That can be done with a damper in the duct or a variable-speed drive on the motor. Why does the damper cost much more power?',
           hint: 'Both give the same 70% flow. Ask how each one gets there, and what the motor is doing meanwhile.',
-          options: ['The damper leaves the motor at full speed and holds back pressure; the drive lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A variable speed drive has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the drive the flow but not the resistance'],
-          answer: 'The damper leaves the motor at full speed and holds back pressure; the drive lowers the speed',
+          options: ['With the damper the motor runs on at full speed', 'The damper makes the motor run heavier than normal', 'The drive uses no power itself, the damper does', 'The damper lets less air through than the drive'],
+          answer: 'With the damper the motor runs on at full speed',
           why: 'With a damper the motor simply runs on at full speed, and the extra pressure is lost in the damper. A drive does not even make that pressure: it lets the fan run slower. The power then falls with the cube: at 70% speed about a third is left.',
         },
         {

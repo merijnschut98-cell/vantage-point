@@ -650,9 +650,9 @@ export default {
       pre: [
         {
           q: 'Een verpakkingsmachine staat stil en de noodstop (de rode paddenstoelknop) is ingedrukt. Kan een monteur nu veilig naar binnen grijpen om een opstopping weg te halen?',
-          options: ['Ja: de noodstop haalt de energie van de machine', 'Ja, zolang een collega de hele tijd bij de knop blijft staan', 'Nee: stoppen is geen scheiden; eerst vergrendelen en meten', 'Ja, als de machine eerst is afgekoeld'],
-          answer: 'Nee: stoppen is geen scheiden; eerst vergrendelen en meten',
-          why: 'Een noodstop kan door iemand anders worden teruggezet of falen, en hij haalt opgeslagen energie zoals luchtdruk of een opgeheven last er niet af.',
+          options: ['Ja: de noodstop haalt de energie van de machine', 'Ja: zolang een collega bij de knop blijft staan', 'Nee: eerst de energie eraf, op slot en nameten', 'Nee: hij moet wachten tot de machine is afgekoeld'],
+          answer: 'Nee: eerst de energie eraf, op slot en nameten',
+          why: 'Een noodstop kan falen of door iemand anders worden teruggezet. Hij haalt ook opgeslagen energie er niet af, zoals luchtdruk of een opgeheven last. Afkoelen alleen helpt daar niet tegen. Stoppen is dus nog geen veilig scheiden van de energie.',
         },
       ],
       parts: [
@@ -746,12 +746,12 @@ export default {
         {
           q: 'Een monteur is om 14.00 uur naar huis gegaan, met zijn slot nog op de machine. De ploeg wil weer draaien. Wat is de juiste route?',
           options: [
-            'Het slot meteen doorknippen, want de leidinggevende is verantwoordelijk voor de machine en de ploeg',
-            'Een collega hangt een eigen slot over het slot heen en begint dan met het werk aan de machine',
-            'De schriftelijke procedure: de monteur proberen te bereiken, de machine controleren, de leidinggevende beslist',
-            'De machine weer aanzetten zodra iemand de reservesleutel van dat slot heeft gevonden en het slot opent',
+            'Het slot doorknippen, want de ploeg moet draaien',
+            'Een eigen slot ernaast hangen en beginnen',
+            'De procedure volgen: hem bellen, de machine controleren, de leidinggevende beslist',
+            'De reservesleutel zoeken en het slot openen',
           ],
-          answer: 'De schriftelijke procedure: de monteur proberen te bereiken, de machine controleren, de leidinggevende beslist',
+          answer: 'De procedure volgen: hem bellen, de machine controleren, de leidinggevende beslist',
           why: 'Dat slot betekent: er kan iemand in de machine zijn. Misschien is hij terug, of ligt zijn werk half open. Alleen de eigenaar haalt zijn slot weg. Lukt dat niet, dan geldt een strenge procedure: hem bereiken, de machine controleren, en de leidinggevende laten beslissen.',
         },
         {
@@ -1562,14 +1562,14 @@ export default {
           why: 'Geen machine is helemaal zonder risico. Een mes moet scherp blijven, ook achter een kap. De gebruiker moet weten wat er nog kan gebeuren, zodat hij er zelf rekening mee houdt. Daarom staat het in de gebruiksaanwijzing.',
         },
         {
-          q: 'Een lichtscherm staat zo ver van een pers dat die stilstaat voordat je hand er is. Nu krijgt de pers een zwaardere matrijs en gaat ze sneller. De rem blijft hetzelfde. Wat betekent dat voor de afstand van het scherm?',
+          q: 'Een lichtscherm staat zo ver van een pers dat die stilstaat voordat je hand er is. Nu krijgt de pers een zwaardere matrijs en gaat ze sneller. De rem blijft hetzelfde. Klopt de afstand nog?',
           options: [
-            'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
-            'De afstand blijft geldig, want een rem waar niets aan is gedaan stopt de pers in dezelfde tijd',
-            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere matrijs laat het lichtscherm trager reageren',
-            'De afstand moet opnieuw worden gecontroleerd, want de hand nadert nu sneller dan de norm veronderstelt',
+            'Controleer opnieuw: de pers heeft nu langer nodig om te stoppen',
+            'Die klopt nog: aan de rem is niets veranderd',
+            'Controleer opnieuw: het lichtscherm reageert nu trager',
+            'Controleer opnieuw: je hand beweegt nu sneller naar de pers',
           ],
-          answer: 'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
+          answer: 'Controleer opnieuw: de pers heeft nu langer nodig om te stoppen',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
           why: 'Denk aan een volle vrachtwagen: met dezelfde remmen staat die later stil dan een lege. Zo ook de pers, dus de oude afstand kan te kort zijn. Het scherm reageert nog even snel, en je hand beweegt niet sneller omdat de pers dat doet.',
         },
@@ -2375,14 +2375,14 @@ export default {
       said: 'Wat veiligheidsmanagers zeggen: “De LTIF vertelt me hoe vorig jaar ging. Ik wil weten wat er straks misgaat.”',
       recall: [
         {
-          q: 'In een groepsrapport staan twee fabrieken op volgorde van hun aantal verzuimongevallen. De grote fabriek scoort slechter dan een kleine werkplaats. Hoe vergelijk je de twee eerlijk?',
+          q: 'In een rapport staan een grote fabriek en een kleine werkplaats, met hun aantal ongevallen waardoor iemand thuisbleef. De grote fabriek heeft er meer. Hoe vergelijk je de twee eerlijk?',
           options: [
-            'Per gewerkt uur, want dat laat zien hoe lang mensen aan risico bloot stonden',
-            'Per openingsuur, want een bedrijf dat langer open is heeft meer kans op letsel',
-            'Per euro omzet, want inkomsten zijn het doel waarvoor beide fabrieken werken',
-            'Per fabriek, want een telling van echt letsel is een feit en een frequentie is een schatting',
+            'Per gewerkt uur, want zo lang liepen mensen risico',
+            'Per uur dat de fabriek open is, want langer geeft meer kans',
+            'Per euro omzet, want daar werken ze allebei voor',
+            'Per bedrijf, want een aantal is een hard feit',
           ],
-          answer: 'Per gewerkt uur, want dat laat zien hoe lang mensen aan risico bloot stonden',
+          answer: 'Per gewerkt uur, want zo lang liepen mensen risico',
           hint: 'Bedenk wat de twee bedrijven verschilt, behalve het letsel.',
           why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten, zodat een grote en een kleine ploeg te vergelijken zijn. De ruwe telling zegt meer over de grootte van de ploeg dan over hoe veilig het werk is. Openingsuren en omzet meten niet hoe lang mensen aan het gevaar bloot stonden.',
         },

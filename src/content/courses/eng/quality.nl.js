@@ -10,12 +10,12 @@ export default {
           q: "Een as staat op tekening als Ø20 ±0,05 mm: 20 mm dik, en 0,05 mm meer of minder mag. Hij meet 20,06 mm. Wat is je oordeel?",
           options: [
             "Goed: hij zit er maar 0,06 mm naast",
-            "Fout: afkeuren, of de klant om toestemming vragen",
+            "Fout: hij is 0,01 mm dikker dan mag",
             "Goed: de tolerantie is in totaal 0,1 mm",
-            "Goed, zolang het volgende deel er wel in zit",
+            "Fout: een as van 20 mm moet 20 mm zijn",
           ],
-          answer: "Fout: afkeuren, of de klant om toestemming vragen",
-          why: "De grootste maat die nog mag, is 20,05 mm. Deze as is dikker, hoe klein het verschil ook is, en past misschien niet. De 0,1 mm is de ruimte tussen de kleinste en grootste maat, niet wat je er aan één kant bij mag doen.",
+          answer: "Fout: hij is 0,01 mm dikker dan mag",
+          why: "De grootste maat die nog mag, is 20,05 mm. Deze as is dikker, hoe klein het verschil ook is. Je keurt hem af, of vraagt de klant om toestemming. De 0,1 mm is de ruimte tussen de kleinste en grootste maat, niet wat je er aan één kant bij mag doen.",
         },
       ],
       parts: [
@@ -229,15 +229,15 @@ export default {
       title: "Meetmiddelen: schuifmaat, micrometer en kalibratie",
       pre: [
         {
-          q: "Een digitale schuifmaat (een meetlat met een schuivende bek) leest af op 0,01 mm. Je moet een as controleren van Ø10 ±0,01 mm, dus een tolerantieveld van 0,02 mm breed. Is dat meetmiddel goed genoeg?",
+          q: "Een as moet Ø10 ±0,01 mm zijn: tussen de kleinste en de grootste maat zit 0,02 mm ruimte. Jouw digitale schuifmaat (een meetlat met een schuivende bek) toont stappen van 0,01 mm. Is die goed genoeg?",
           options: [
-            "Ja, de afleesstap past binnen de tolerantie",
-            "Nee, één afleesstap is al de helft van het tolerantieveld",
-            "Ja, als je het deel drie keer meet en het gemiddelde neemt",
-            "Ja, zolang de schuifmaat deze maand gekalibreerd is",
+            "Ja, een stap past binnen die ruimte",
+            "Nee, een stap is al de helft van die ruimte",
+            "Ja, als je drie keer meet en het gemiddelde neemt",
+            "Nee, een schuifmaat is niet voor ronde delen",
           ],
-          answer: "Nee, één afleesstap is al de helft van het tolerantieveld",
-          why: "Vuistregel van tien: de kleinste afleesstap is hoogstens een tiende van het tolerantieveld, hier 0,002 mm. Een schuifmaat van 0,01 mm kan het verschil tussen goed en fout niet zien. Drie keer meten of kalibreren maakt de stappen niet kleiner.",
+          answer: "Nee, een stap is al de helft van die ruimte",
+          why: "Vuistregel van tien: de kleinste stap is hooguit een tiende van de ruimte, hier 0,002 mm. Een schuifmaat met stappen van 0,01 mm kan het verschil tussen goed en fout niet zien. Drie keer meten maakt de stappen niet kleiner. Ronde delen meet je er gewoon mee, als er meer ruimte is.",
         },
       ],
       parts: [
@@ -2237,8 +2237,8 @@ export default {
           options: [
             "Attributieve data: elk paneel is alleen goed of fout",
             "Continue data, want de uitkomst is een getal",
-            "Continue data, zodra er meer dan 100 panelen gecontroleerd zijn",
-            "Helemaal geen data, tot iemand een percentage uitrekent",
+            "Continue data, want er komt elke dag een getal bij",
+            "Attributieve data, want het is steeds dezelfde lak",
           ],
           answer: "Attributieve data: elk paneel is alleen goed of fout",
           why: "Goed of fout beoordelen en tellen geeft attributieve data. Continue data zijn meetwaarden op een schaal, zoals millimeters of graden; die zeggen meer per stuk.",

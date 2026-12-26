@@ -988,16 +988,16 @@ export default {
       said: 'Wat engineers zeggen: “Het gaat er niet om of hij breekt. Bij die belasting gaat hij vloeien, en dan is hij hoe dan ook afgekeurd.”',
       recall: [
         {
-          q: 'Een leverancier schrijft dat een hijsframe een veiligheidsfactor van 2 heeft en noemt het daarom veilig. Welke vraag stel je als eerste?',
+          q: 'Een leverancier schrijft: “Ons hijsframe heeft een veiligheidsfactor van 2 en is dus veilig.” Het frame is twee keer zo sterk als nodig, bedoelt hij. Welke vraag stel je als eerste?',
           options: [
-            'Of de staalsoort op de tekening vermeld staat, en bij welke leverancier het staal is ingekocht',
-            'Of hij gerekend is vanaf het begin van blijvend buigen of vanaf het breken, en bij welke last',
-            'Of de plaat wel dik genoeg is gekozen, en of de lasnaden na het lassen glad zijn geslepen',
-            'Of hij hoger ligt dan de waarden die in de branche gangbaar zijn, en met welke marge',
+            'Van welke staalsoort is het frame gemaakt?',
+            'Geldt die 2 tot buigen of tot breken, en bij welke last?',
+            'Hoe dik is de plaat, en zijn de lassen glad geslepen?',
+            'Welke factor gebruiken andere leveranciers voor zo’n frame?',
           ],
-          answer: 'Of hij gerekend is vanaf het begin van blijvend buigen of vanaf het breken, en bij welke last',
+          answer: 'Geldt die 2 tot buigen of tot breken, en bij welke last?',
           hint: 'Een getal zegt weinig: wat moet erbij?',
-          why: 'Een factor zegt weinig zolang je niet weet waartegen hij gemeten is (het begin van blijvend buigen of het breken) en bij welke last (het statische gewicht of de dynamische last).',
+          why: 'Een factor zegt weinig zolang je niet weet waartegen hij gemeten is: het begin van blijvend buigen, of het breken. Ook de last telt: een last die schokt, trekt harder dan een last die stilhangt. De staalsoort en de plaatdikte zitten al in de berekening.',
         },
         {
           q: 'Een monteur vervangt een bout van klasse 10.9 door een bout van klasse 8.8, “want die lag in de la”. Wat gaat daarmee omlaag?',
@@ -3418,15 +3418,15 @@ export default {
           why: 'De plaat moet drie keer zo stijf worden. Twee keer zo dik zou al ruim te veel zijn, dus je blijft daaronder: ongeveer anderhalf keer. Aluminium is per laag drie keer zo licht, dus de plaat weegt dan nog maar ongeveer de helft.',
         },
         {
-          q: 'Om sneller te verspanen stelt iemand rvs 303 voor in plaats van 316, voor delen in een natte reinigingszone die aan het frame gelast worden. Wat is het antwoord?',
+          q: 'Voor een machine die elke dag nat wordt schoongespoten, maak je delen van roestvast staal 316. Ze worden aan het frame gelast. Iemand stelt soort 303 voor, want die is sneller te verspanen (in vorm te snijden). Wat antwoord je?',
           options: [
-            'Ja: 303 is hetzelfde staal, net goedkoper',
-            'Ja, als ze gepolijst worden',
-            'Ja, als de lassen geverfd worden',
-            'Nee: 303 corrodeert eerder en last slecht',
+            'Ja, want 303 is ook roestvast en dus net zo goed',
+            'Ja, want sneller verspanen maakt de delen goedkoper',
+            'Nee, want 303 is te zacht voor een frame',
+            'Nee, want 303 roest eerder en is slecht te lassen',
           ],
-          answer: 'Nee: 303 corrodeert eerder en last slecht',
-          why: 'Het toegevoegde zwavel waardoor 303 goed snijdt, verlaagt de corrosiebestendigheid en de lasbaarheid.',
+          answer: 'Nee, want 303 roest eerder en is slecht te lassen',
+          why: 'In 303 zit extra zwavel. Daardoor laat het zich makkelijk snijden, maar het roest ook eerder en is slecht te lassen. De winst bij het verspanen ben je zo weer kwijt. Voor een droog deel dat niet gelast wordt, kan 303 wel een goede keuze zijn.',
         },
         {
           lintOk: 'Matching hardness as proof of equivalence is a real shortcut in material substitution.', q: 'Een as is van een bepaalde staalsoort. Inkoop vindt in een tabel een goedkopere soort uit een ander land, die “gelijkwaardig” heet. Wat moet er gebeuren voordat de as van dat staal gemaakt wordt?',

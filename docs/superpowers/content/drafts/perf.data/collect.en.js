@@ -624,8 +624,8 @@ export default {
         },
         {
           q: 'Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?',
-          options: ['Find out who sees the times and why, and then discuss that with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
-          answer: 'Find out who sees the times and why, and then discuss that with them',
+          options: ['Find out who sees the times and why, and discuss that', 'Promise that nobody will be blamed for these figures', 'Explain that there is no need to worry about the travel times', 'Take the travel time from the vans’ gps from now on'],
+          answer: 'Find out who sees the times and why, and discuss that',
           why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first.',
         },
         {

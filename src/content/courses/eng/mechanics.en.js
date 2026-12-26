@@ -983,16 +983,16 @@ export default {
       said: 'What engineers say: “It’s not about whether it breaks. At that load it yields, and then it’s scrap anyway.”',
       recall: [
         {
-          q: 'A supplier writes that a hoist frame has a safety factor of 2 and calls it safe on that basis. Which question do you ask first?',
+          q: 'A supplier writes: “Our hoist frame has a safety factor of 2, so it is safe.” The frame is twice as strong as needed, he means. Which question do you ask first?',
           options: [
-            'Whether the steel grade is named on the drawing, and which mill supplied the steel',
-            'Whether it counts from the start of lasting bend or from breaking, and on which load',
-            'Whether the plate is thick enough, and whether the welds have been ground smooth',
-            'Whether it lies above the values usual in the trade, and by what margin',
+            'What steel grade is the frame made of?',
+            'Is that 2 up to bending or breaking, and at which load?',
+            'How thick is the plate, and are the welds ground smooth?',
+            'Which factor do other suppliers use for a frame like this?',
           ],
-          answer: 'Whether it counts from the start of lasting bend or from breaking, and on which load',
+          answer: 'Is that 2 up to bending or breaking, and at which load?',
           hint: 'A number alone says little: what has to go with it?',
-          why: 'A factor means little until you know what it is measured against (the start of permanent bending or the break) and on which load (the static weight or the dynamic load).',
+          why: 'A factor says little until you know what it is measured against: the start of permanent bending, or breaking. The load counts too: a load that jerks pulls harder than one that hangs still. The steel grade and the plate thickness are already in the calculation.',
         },
         {
           q: 'A fitter replaces a class 10.9 bolt with a class 8.8 bolt, “because it was in the drawer”. What goes down?',
@@ -3413,15 +3413,15 @@ export default {
           why: 'The plate has to become three times as stiff. Twice as thick would be more than enough, so you stay below that: about one and a half times. For the same thickness aluminium weighs a third, so the plate then weighs only about half.',
         },
         {
-          q: 'To speed up machining, someone proposes 303 stainless instead of 316 for parts in a washdown zone that are welded to the frame. What is the answer?',
+          q: 'For a machine that is washed down wet every day you make parts of stainless steel 316. They are welded to the frame. Someone suggests grade 303, because it is faster to machine (cut into shape). What do you answer?',
           options: [
-            'Yes: 303 is the same steel, just cheaper',
-            'Yes, if the parts are polished',
-            'Yes, if the welds get painted',
-            'No: 303 corrodes faster and welds poorly',
+            'Yes, because 303 is stainless too, so just as good',
+            'Yes, because faster machining makes the parts cheaper',
+            'No, because 303 is too soft for a frame',
+            'No, because 303 rusts sooner and welds poorly',
           ],
-          answer: 'No: 303 corrodes faster and welds poorly',
-          why: 'The added sulphur that makes 303 cut well lowers its corrosion resistance and weldability.',
+          answer: 'No, because 303 rusts sooner and welds poorly',
+          why: '303 contains extra sulphur. That makes it easy to cut, but it also rusts sooner and welds poorly. What you gain in machining you soon lose again. For a dry part that is not welded, 303 can be a good choice.',
         },
         {
           q: 'A shaft is made of a certain steel grade. Purchasing finds a cheaper grade from another country in a table, which is called “equivalent”. What has to happen before the shaft is made of that steel?',

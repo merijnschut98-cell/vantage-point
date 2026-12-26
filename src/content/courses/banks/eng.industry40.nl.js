@@ -295,9 +295,9 @@ export default {
         quote: "IT-fundamenten (eng.itbasics) legt het stermodel uit en waarom slordige koppelingen dubbel tellen."
       },
       kind: "mc",
-      q: "Een analist koppelt in een rapport elke stop aan de orders die toen liepen. Soms waren dat er twee of drie. Sindsdien toont het rapport bijna twee keer zoveel stilstand als het MES. Wat is er waarschijnlijk aan de hand?",
+      q: "Een analist koppelt in een rapport elke stop aan de orders die toen liepen. Soms waren dat er drie. Sindsdien toont het rapport bijna twee keer zoveel stilstand als het productiesysteem zelf. Wat is er waarschijnlijk aan de hand?",
       options: [
-        "Het MES mist de korte stops, en het rapport telt ze wel",
+        "Het productiesysteem mist korte stops, en het rapport niet",
         "Oude en nieuwe gegevens staan in het rapport door elkaar",
         "Een stop telt mee voor elke order die toen liep",
         "Het rapport telt de geplande pauzes mee als stilstand",

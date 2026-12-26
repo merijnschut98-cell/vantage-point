@@ -105,10 +105,10 @@ export default {
           why: 'In the 4 hours for one analysis Priya could have written 4 quotes. Tom takes 5 hours for an analysis and writes fewer than 2 quotes in that time. So if Tom does the analyses, less work is left undone, even though he is slower. This is called comparative advantage.',
         },
         {
-          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are the same size: one borders the Netherlands, the other is on the far side of the world. How much does the Netherlands trade with those two, says the model?',
+          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are equally large: one is a neighbour, the other is very far away. Which one does the Netherlands trade with more?',
           hint: 'Two things count in the model. One of them is equal here.',
-          options: ['The same with both, as their economies are equally big', 'More with the far one, as there is less on offer nearby', 'More with the neighbour, as distance holds trade back', 'Little with both, as the model fails for small countries'],
-          answer: 'More with the neighbour, as distance holds trade back',
+          options: ['The same with both, as they are equally large', 'The far one, as there is less on offer near it', 'The neighbour, as distance holds trade back', 'Not much with either country, as they are too small'],
+          answer: 'The neighbour, as distance holds trade back',
           why: 'The economies are equally large, so distance decides. Transport costs more and takes longer, and language and rules often differ more. It is called the gravity model: large countries attract each other, and distance weakens that pull.',
         },
         {

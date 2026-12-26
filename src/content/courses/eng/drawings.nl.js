@@ -684,7 +684,7 @@ export default {
           options: [
             'Ja, zodra één collega de tekening bekeken heeft',
             'Ja, want wat in het systeem staat, is geldig',
-            'Ja, als het maar een kleine wijziging is',
+            'Nee, de productie wacht tot de klant hem heeft gezien',
             'Nee, de productie wacht tot hij is vrijgegeven',
           ],
           answer: 'Nee, de productie wacht tot hij is vrijgegeven',

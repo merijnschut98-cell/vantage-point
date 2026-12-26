@@ -2735,7 +2735,7 @@ export default {
       recall: [
         {
           q: 'A CNC machine counts how many minutes a tool has been cutting. The workshop has set a limit. What does the machine do when that limit is reached?',
-          options: ['Carry on until the tool breaks', 'Take a spare tool or stop for a change', 'Count from zero again, without changing anything', 'Go on cutting more slowly with the same tool'],
+          options: ['Cut deeper, so that the part is finished sooner', 'Take a spare tool or stop for a change', 'Reset the counter and carry on with the same tool', 'Go on cutting more slowly with the same tool'],
           answer: 'Take a spare tool or stop for a change',
           why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. If a spare tool is ready, the machine simply runs on.',
         },

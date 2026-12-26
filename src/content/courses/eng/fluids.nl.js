@@ -100,11 +100,11 @@ export default {
           why: 'Bij turbulente stroming groeit de drukval ongeveer met het debiet in het kwadraat: anderhalf keer zoveel debiet geeft ongeveer 2,25 keer zoveel drukval, dus zo’n 1,1 bar.',
         },
         {
-          q: 'Een pomp stuwt water door een lange leiding met een filter en een warmtewisselaar naar een open tank. Manometers zitten bij de pompingang, de pompuitgang, na het filter en bij de tankinlaat. Waar is de druk het hoogst?',
-          options: ['Bij de tankinlaat, want het water stapelt zich daar op waar de leiding ophoudt', 'Op de vier manometers even hoog, want water laat zich in leidingen amper samendrukken', 'Bij de uitgang van de pomp, want ieder onderdeel erna haalt wat van de druk weg', 'Bij de ingang van de pomp, want het water heeft daar nog niets van zijn druk verloren'],
-          answer: 'Bij de uitgang van de pomp, want ieder onderdeel erna haalt wat van de druk weg',
+          q: 'Een pomp stuwt water door een lange leiding met een filter naar een open tank. Er zitten drukmeters bij de ingang en de uitgang van de pomp, na het filter en bij de tank. Waar is de druk het hoogst?',
+          options: ['Bij de tank, want daar hoopt het water zich op', 'Overal gelijk, want water laat zich niet samendrukken', 'Bij de uitgang van de pomp, want daarna gaat er druk verloren', 'Bij de ingang van de pomp, want daar begint de leiding'],
+          answer: 'Bij de uitgang van de pomp, want daarna gaat er druk verloren',
           hint: 'Volg het water van de pomp naar de tank en vraag je bij elk onderdeel af wat het met de druk doet.',
-          why: 'De pomp bouwt de druk op bij zijn uitgang. Vanaf daar nemen de leiding, het filter en de warmtewisselaar hem stukje bij beetje af, tot het water de open tank instroomt.',
+          why: 'De pomp bouwt de druk op bij zijn uitgang. Vanaf daar nemen de leiding en het filter hem stukje bij beetje af, tot het water de open tank instroomt.',
         },
         {
           q: 'Dezelfde centrifugaalpomp, bij hetzelfde debiet en toerental, pompt nu een dunne vloeistof met een dichtheid van 1.200 kg/m³ in plaats van water (1.000 kg/m³). Wat verandert er?',
@@ -620,10 +620,10 @@ export default {
         {
           q: 'Voor een nieuwe koelwaterleiding zijn er twee plannen. De dunne leiding is goedkoper, maar de pomp moet er harder voor werken. De dikke is duurder. Wat is de beste vraag om te kiezen?',
           kind: 'best',
-          options: ['Wat kost elke leiding in alle jaren samen, met de stroom voor de pomp erbij?', 'Welke leiding is het goedkoopst om te kopen en te plaatsen?', 'Bij welke leiding stroomt het water met een gewone snelheid van 1 tot 3 meter per seconde?', 'Welke leiding is het lichtst en heeft de minste ophangpunten nodig?'],
-          answer: 'Wat kost elke leiding in alle jaren samen, met de stroom voor de pomp erbij?',
-          close: 'Bij welke leiding stroomt het water met een gewone snelheid van 1 tot 3 meter per seconde?',
-          why: 'De dunne wint bij aanschaf, de dikke bij stroom. Alleen de kosten over alle jaren tellen die twee op. De snelheid van 1 tot 3 meter per seconde is een goede vuistregel voor een eerste maat, maar beide leidingen kunnen eraan voldoen.',
+          options: ['Wat kosten aanschaf en stroom samen, over alle jaren?', 'Wat kost elke leiding om te kopen en te plaatsen?', 'Stroomt het water met een gewone snelheid van 1 tot 3 m/s?', 'Hoeveel ophangpunten heeft elke leiding nodig?'],
+          answer: 'Wat kosten aanschaf en stroom samen, over alle jaren?',
+          close: 'Stroomt het water met een gewone snelheid van 1 tot 3 m/s?',
+          why: 'De dunne wint bij aanschaf, de dikke bij stroom. De kosten over alle jaren tellen die twee op. Een snelheid van 1 tot 3 meter per seconde is een goede vuistregel voor een eerste maat, maar beide leidingen kunnen eraan voldoen.',
         },
       ],
       practice: [
@@ -1089,11 +1089,11 @@ export default {
           why: 'Wat de installatie biedt heet NPSHa (available), wat de pomp nodig heeft NPSHr (required). Precies gelijk is niet genoeg: bij de opgegeven waarde vormen zich al bellen. Vandaar de marge. Een nauwe zuigleiding geeft juist extra wrijving, en dan blijft er minder druk over.',
         },
         {
-          q: 'Het niveau in de zuigtank van een pomp gaat omhoog, bij hetzelfde debiet en toerental. Wat gebeurt er met de NPSHa, die de installatie biedt, en de NPSHr, die de pomp nodig heeft?',
-          options: ['NPSHa stijgt en NPSHr blijft, want de tank is veranderd en de pomp zelf niet', 'NPSHa stijgt en NPSHr daalt, want de pomp vraagt minder met meer vloeistof erboven', 'NPSHa blijft en NPSHr daalt, want de eis van de pomp volgt het niveau in de tank', 'NPSHa en NPSHr blijven allebei, want de pomp zuigt zijn vloeistof op welk niveau dan ook aan'],
-          answer: 'NPSHa stijgt en NPSHr blijft, want de tank is veranderd en de pomp zelf niet',
+          q: 'Aan de ingang van een pomp is druk nodig, anders ontstaan er dampbellen. NPSHr is wat de pomp nodig heeft, NPSHa wat de installatie geeft. Het water in de zuigtank stijgt; het debiet blijft gelijk. Wat gebeurt er?',
+          options: ['NPSHa stijgt, en NPSHr blijft gelijk', 'NPSHa stijgt, en NPSHr daalt', 'NPSHa blijft gelijk, en NPSHr daalt', 'NPSHa en NPSHr blijven allebei gelijk'],
+          answer: 'NPSHa stijgt, en NPSHr blijft gelijk',
           hint: 'Vergelijk wat het niveau verandert met wat de pomp zelf bepaalt.',
-          why: 'NPSHa komt uit de installatie, en een hoger niveau voegt vloeistofhoogte boven de ingang toe. NPSHr wordt bepaald door de pomp bij zijn debiet, dus die blijft gelijk zolang debiet of toerental niet veranderen.',
+          why: 'Meer water boven de ingang duwt harder, dus de installatie geeft meer. Wat de pomp nodig heeft, hangt af van de pomp zelf en van het debiet. Daaraan is niets veranderd. De marge wordt dus groter.',
         },
         {
           q: 'Een pomp levert te veel water. Een operator draait daarom de zuigafsluiter, de kraan vóór de pomp, half dicht. Wat is het gevolg?',
@@ -1475,9 +1475,9 @@ export default {
       title: 'Warmtewisselaars',
       pre: [
         {
-          q: 'In een warmtewisselaar stromen heet en koud water in tegengestelde richting langs elkaar, met een metalen wand ertussen. Het hete water koelt af van 80 naar 40 graden. Kan het koude water er met 60 graden uitkomen?',
-          options: ['Nee, want het koude water blijft onder de 40 graden waarmee het hete water weggaat', 'Nee, want daarvoor moeten de twee juist dezelfde kant op stromen', 'Nee, want daarvoor moet je het koude water met stoom verwarmen', 'Ja, want het koude water gaat eruit waar het hete water van 80 graden binnenkomt'],
-          answer: 'Ja, want het koude water gaat eruit waar het hete water van 80 graden binnenkomt',
+          q: 'In een warmtewisselaar stromen heet en koud water langs elkaar, in tegengestelde richting, met een metalen wand ertussen. Het hete water koelt af van 80 naar 40 graden. Kan het koude water er met 60 graden uitkomen?',
+          options: ['Nee, want het koude water blijft onder de 40 graden', 'Nee, want dan moeten ze dezelfde kant op stromen', 'Ja, want de metalen wand maakt zelf ook warmte', 'Ja, want het gaat eruit waar het hete water binnenkomt'],
+          answer: 'Ja, want het gaat eruit waar het hete water binnenkomt',
           why: 'Op de laatste meters stroomt het koude water langs water van bijna 80 graden, dus daar kan het nog flink opwarmen. Stromen ze dezelfde kant op, dan lopen ze samen naar één temperatuur toe en blijft het koude water onder de 40 graden. Daarom kiezen fabrieken meestal voor tegenstroom.',
         },
       ],

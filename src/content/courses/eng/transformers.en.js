@@ -486,8 +486,8 @@ export default {
       practice: [
         {
           q: 'A buyer compares transformers that last for decades. He includes what their energy loss costs. Energy happens to be cheap this year, so he wants to calculate with that low price. What do you say?',
-          options: ['Leave the energy loss out, because the price goes up and down anyway', 'Good idea: loss costs little now, so that saves money', 'Use the price you expect over those years, and try a high and a low one', 'Count loss in the core and in the copper equally, then it evens out'],
-          answer: 'Use the price you expect over those years, and try a high and a low one',
+          options: ['Leave the energy loss out, because the price swings anyway', 'Good idea, because loss costs little now', 'Calculate with an expected, a high and a low price', 'Calculate with the highest price of recent years'],
+          answer: 'Calculate with an expected, a high and a low price',
           why: 'He is not buying for this year, but for decades. With a price that is too low a wasteful transformer looks cheap, and you pay later. Nobody knows the future price. If the same transformer wins at a high and a low price, you are fine.',
         },
       ],
@@ -655,7 +655,7 @@ export default {
         {
           q: 'In a street full of solar panels the voltage gets too high. Panels can lower it with “reactive power”. On long medium-voltage lines that works well. A colleague wants it in this street too. What is the best response?',
           kind: 'best',
-          options: ['First have someone work out how much it does on this cable', 'Switch it on, and see after one summer whether it was enough', 'Switch it on, because it works even better on a short cable', 'Rather set the transformer lower, for the whole year'],
+          options: ['First have someone work out how much it does on this cable', 'Switch it on, and see after one summer whether it was enough', 'First have someone work out how much power the panels supply', 'Rather set the transformer lower, for the whole year'],
           answer: 'First have someone work out how much it does on this cable',
           close: 'Switch it on, and see after one summer whether it was enough',
           why: 'A street cable mainly has resistance, and then reactive power does much less than on a long line. So calculate first, or the voltage may still be too high. Switching it on at once is right if the voltage is just slightly too high. Set the transformer lower all year, and the voltage is too low in winter.',

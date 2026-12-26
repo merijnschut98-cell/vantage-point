@@ -1399,7 +1399,7 @@ export default {
           "why": "Een handshake werkt als een ontvangstbewijs. De besturing laat de gegevens staan tot het MES zegt: ik heb ze. Pas dan komen de volgende. Zonder dat antwoord overschrijft ze de gegevens terwijl het MES nog bezig is, en mis je een stuk in je cijfers."
         },
         {
-          "q": "Een waarde komt bij het MES aan met de kwaliteitsvlag “slecht”. Wat moet het MES doen?",
+          "q": "Een sensor stuurt een waarde naar het productiesysteem (MES). Er zit een merkje bij: “slecht”, dus de waarde is niet te vertrouwen. Wat moet het systeem ermee doen?",
           "options": [
             "Hem bewaren, maar niet meenemen in de berekeningen",
             "Hem weggooien, zodat hij de cijfers niet vervuilt",
@@ -1407,7 +1407,7 @@ export default {
             "De lijn stilzetten tot iemand de sensor heeft gecontroleerd"
           ],
           "answer": "Hem bewaren, maar niet meenemen in de berekeningen",
-          "why": "Een kwaliteitsvlag zegt of je een waarde kunt vertrouwen. Een slechte waarde mag niet in productie- of OEE-cijfers terechtkomen. Gooi je hem weg, dan zie je later niet meer dat er iets met de sensor was."
+          "why": "Zo’n merkje heet een kwaliteitsvlag: het zegt of je een waarde kunt vertrouwen. Een slechte waarde mag niet meetellen in de productiecijfers. Gooi je hem weg, dan zie je later niet meer dat er iets met de sensor was."
         }
       ],
       "practice": [
@@ -1610,10 +1610,10 @@ export default {
         },
         {
           "lintOk": "Eigenaar klinkt als degene die wensen verzamelt; dat is de producteigenaar, niet de bewaker van de koppeling.",
-          "q": "Een koppeling tussen MES en ERP heeft een eigenaar. Wat is de belangrijkste taak van die interface-eigenaar?",
+          "q": "Het productiesysteem (MES) en het bestelsysteem (ERP) wisselen berichten uit via een koppeling. Die koppeling heeft een eigenaar. Wat is zijn belangrijkste taak?",
           "options": [
             "De software van de koppeling zelf schrijven en testen",
-            "De wensen van de gebruikers voor het MES verzamelen",
+            "De wensen van gebruikers voor het productiesysteem verzamelen",
             "Bewaken dat de koppeling werkt en fouten oppakken",
             "Bepalen welke producten de fabriek gaat maken"
           ],
@@ -3036,15 +3036,15 @@ export default {
       "title": "Wijzigingsbeheer op de fabrieksvloer",
       "pre": [
         {
-          "q": "Een monteur past ’s nachts een timer in de PLC aan om een storing op te lossen, terwijl de machine draait. Wat is het grootste risico?",
+          "q": "Een monteur past ’s nachts een wachttijd aan in de besturing van een machine (de PLC), om een storing op te lossen. Hij schrijft het nergens op. Wat is het grootste risico?",
           "options": [
-            "De PLC raakt oververhit door de wijziging tijdens bedrijf",
-            "De licentie van de PLC-software verloopt daardoor meteen",
-            "De machine gaat daardoor structureel meer stroom verbruiken",
-            "Niemand weet ervan, en het raakt misschien kwaliteit"
+            "De besturing wordt trager doordat er iets is veranderd",
+            "De leverancier moet de besturing daarna opnieuw instellen",
+            "De machine maakt die nacht wat minder producten",
+            "Het raakt de kwaliteit, en niemand weet waardoor"
           ],
-          "answer": "Niemand weet ervan, en het raakt misschien kwaliteit",
-          "why": "Een ongedocumenteerde wijziging kan een product of een beveiliging raken, en de volgende monteur zoekt zich suf naar het verschil."
+          "answer": "Het raakt de kwaliteit, en niemand weet waardoor",
+          "why": "Een wijziging die nergens staat, kan een product of een beveiliging raken. De volgende monteur zoekt zich dan suf naar het verschil. Wat minder productie in één nacht is vervelend, maar dat zie je meteen."
         }
       ],
       "parts": [
@@ -3122,27 +3122,27 @@ export default {
       "said": "Wat het hoofd automatisering zegt: “Online wijzigen mag bij een storing. Maar als het niet in het logboek staat, is het niet gebeurd, en morgen zoekt iedereen zich suf.”",
       "recall": [
         {
-          "q": "Vier fabrieken beschrijven hoe ze wijzigingen aan hun machinebesturingen (PLC’s) beheren. Welke beschrijving laat het best zien dat het echt werkt?",
+          "q": "Vier fabrieken vertellen hoe ze wijzigingen in hun machinebesturingen (PLC’s) bijhouden. Bij welke fabriek zie je het best wat er echt gewijzigd is?",
           "options": [
-            "Een formulier van één kantje, en iemand die wekelijks nakijkt wat er in de PLC’s veranderd is",
-            "Een uitgebreide procedure, en de handtekening van de directie onder de laatste versie",
-            "Een dik formulier, en een tool die de PLC-verschillen ’s nachts in een map opslaat",
-            "Een formulier van één kantje, en een back-up van de PLC’s, gemaakt bij de oplevering"
+            "Iemand kijkt wekelijks na wat er in de PLC’s veranderd is",
+            "Er is een uitgebreide procedure, getekend door de directie",
+            "Een tool bewaart verschillen, maar niemand bekijkt ze",
+            "Er is een back-up van de dag dat de lijn startte"
           ],
-          "answer": "Een formulier van één kantje, en iemand die wekelijks nakijkt wat er in de PLC’s veranderd is",
+          "answer": "Iemand kijkt wekelijks na wat er in de PLC’s veranderd is",
           "hint": "Bedenk hoe je erachter komt wat er vandaag in een PLC staat.",
-          "why": "Papier laat zien wat er zou moeten gebeuren. Wie regelmatig nakijkt waar de PLC’s afwijken, ziet wat er echt gebeurd is, met een kort of een lang formulier."
+          "why": "Papier laat zien wat er zou moeten gebeuren. Wie regelmatig nakijkt waar de PLC’s afwijken, ziet wat er echt gebeurd is. Een map met verschillen helpt pas als iemand erin kijkt, en een oude back-up laat niet zien wat er later wijzigde."
         },
         {
-          "q": "Een team wil na een storing zien wat er in een PLC-programma is veranderd. Wat is de referentieversie waarmee ze vergelijken?",
+          "q": "Na een storing wil een team zien wat er is veranderd in het programma van een machinebesturing (PLC). Met welke versie vergelijken ze het?",
           "options": [
             "De laatst goedgekeurde versie in het archief",
-            "De allereerste versie die de machinebouwer ooit leverde",
-            "De versie die de operator op het HMI-scherm te zien krijgt",
-            "De versie die het minst geheugen gebruikt"
+            "De allereerste versie van de machinebouwer",
+            "De versie die de operator op zijn scherm ziet",
+            "De versie die op de laptop van de monteur staat"
           ],
           "answer": "De laatst goedgekeurde versie in het archief",
-          "why": "Je wilt weten wat er veranderd is sinds iedereen het ermee eens was. Dat is de laatst goedgekeurde versie. Is het programma in de PLC anders, dan heeft iemand iets gewijzigd zonder het vast te leggen. De allereerste versie van de bouwer mist alle wijzigingen die daarna wél goedgekeurd zijn."
+          "why": "Je wilt weten wat er veranderd is sinds iedereen het ermee eens was. Dat is de laatst goedgekeurde versie, de referentieversie. Is het programma in de besturing anders, dan heeft iemand iets gewijzigd zonder het vast te leggen. De eerste versie van de bouwer mist alle wijzigingen die daarna wél goedgekeurd zijn."
         },
         {
           "q": "Een programmeur heeft het programma van een machine aangepast, ook het stuk voor het lichtscherm dat hem moet stoppen. De ploeg wil weer starten. Wat moet eerst gebeuren?",
@@ -3156,15 +3156,15 @@ export default {
           "why": "Een lichtscherm dat niet meer stopt, is levensgevaarlijk, en in een gewone proefronde zie je dat niet. Daarom wordt een veiligheidsfunctie na een wijziging opnieuw getest: valideren. Een reservekopie is ook nodig, maar beschermt niemand. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine."
         },
         {
-          "q": "Een storing dwingt tot een snelle aanpassing van een PLC-programma. Wat is het verschil tussen zo’n spoedwijziging en een gewone wijziging?",
+          "q": "Door een storing moet het programma van een machinebesturing (PLC) snel worden aangepast. Voor zo’n spoedwijziging gelden andere regels dan voor een gewone. Wat is het verschil?",
           "options": [
-            "Een spoedwijziging komt pas bij de volgende audit in het logboek",
-            "Beoordeling en vastlegging volgen achteraf, binnen een termijn",
+            "Een spoedwijziging hoef je niet meer vast te leggen",
+            "Je beoordeelt en noteert hem achteraf, binnen een termijn",
             "Een spoedwijziging moet de machinebouwer zelf uitvoeren",
-            "Een spoedwijziging is een online wijziging aan de PLC"
+            "Een spoedwijziging draai je na de storing weer terug"
           ],
-          "answer": "Beoordeling en vastlegging volgen achteraf, binnen een termijn",
-          "why": "De wijziging mag meteen met akkoord van een bevoegd persoon, maar wordt daarna alsnog beoordeeld en vastgelegd."
+          "answer": "Je beoordeelt en noteert hem achteraf, binnen een termijn",
+          "why": "Een bevoegd persoon geeft akkoord, en dan mag het meteen. Daarna wordt de wijziging alsnog beoordeeld en vastgelegd. Anders weet niemand bij de volgende storing wat er in het programma is veranderd."
         },
         {
           "q": "Een fabriek heeft op papier een prima wijzigingsprocedure, maar monteurs omzeilen die steeds. Wat is de meest waarschijnlijke oorzaak?",

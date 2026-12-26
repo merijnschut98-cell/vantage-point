@@ -884,12 +884,12 @@ export default {
     {
      "q": "Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?",
      "options": [
-      "Find out who sees the times and why, and then discuss that with them",
-      "Promise that nobody will ever be taken to task over these figures",
-      "Explain that the times are for the company and that they need not worry",
-      "Take the travel time from the vans’ gps from now on, so nobody can steer it"
+      "Find out who sees the times and why, and discuss that",
+      "Promise that nobody will be blamed for these figures",
+      "Explain that there is no need to worry about the travel times",
+      "Take the travel time from the vans’ gps from now on"
      ],
-     "answer": "Find out who sees the times and why, and then discuss that with them",
+     "answer": "Find out who sees the times and why, and discuss that",
      "why": "An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
     },
     {
@@ -2279,15 +2279,15 @@ export default {
    "recall": [
     {
      "kind": "best",
-     "q": "You want to know how many connection appointments in May were missed. Which request to the planner is best?",
+     "q": "You want to know how many connection appointments in May were missed, and be able to check the sum. Which request to the planner is best?",
      "options": [
-      "All May appointments with every column the system has, and then I will work out myself what I need",
-      "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
-      "An overview of May with the share of missed appointments per week",
-      "The list of missed appointments for May, the way you prepare it for the meeting every month"
+      "Everything about the May appointments, with every column",
+      "All May appointments: planned date, actual date and status",
+      "The percentage of missed appointments in May, per week",
+      "The list of missed appointments from the monthly meeting"
      ],
-     "answer": "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
-     "close": "All May appointments with every column the system has, and then I will work out myself what I need",
+     "answer": "All May appointments: planned date, actual date and status",
+     "close": "Everything about the May appointments, with every column",
      "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out."
     },
     {
@@ -3299,13 +3299,13 @@ export default {
     {
      "q": "Small jobs went from 90 to 95 percent on time, large from 50 to 55. Can the total still fall?",
      "options": [
-      "No, unless someone miscounted the jobs",
-      "No, a rise in the groups lifts the total up with it",
-      "Yes, if far more of the hard jobs have come in",
-      "No, unless customers set stricter demands for the jobs"
+      "No, unless some jobs were counted wrongly",
+      "No, as both groups pull the total up",
+      "Yes, if far more large jobs have come in",
+      "Yes, if far more small jobs have come in"
      ],
-     "answer": "Yes, if far more of the hard jobs have come in",
-     "why": "The total also depends on how much work each group brings. More of the hard work pulls it down."
+     "answer": "Yes, if far more large jobs have come in",
+     "why": "The total also depends on how much work each group brings. More large jobs, with 55 percent on time, pull it down. More small jobs pull it up instead."
     }
    ],
    "parts": [
@@ -3413,7 +3413,7 @@ export default {
      "q": "A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?",
      "options": [
       "The share of the hard work has gone up a great deal",
-      "Both kinds have in fact quietly become worse in the end",
+      "Fewer jobs were done in total than in the period before",
       "The measuring was done with a different definition",
       "The percentage of one of the groups was rounded"
      ],
