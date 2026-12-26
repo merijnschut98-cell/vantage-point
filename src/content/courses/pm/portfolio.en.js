@@ -905,10 +905,10 @@ export default {
       title: 'Cost of delay: what waiting costs',
       pre: [
         {
-          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month and has been waiting a year. What is the cheapest approach?',
-          options: ['B first, because it has been waiting much longer', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
+          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month, but the sponsor has been waiting for it for a year. What is the cheapest approach?',
+          options: ['B first, because the sponsor has waited a year for it', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
           answer: 'A first, because there each month later costs the most',
-          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long something has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
+          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long the sponsor has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
         },
       ],
       parts: [

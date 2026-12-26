@@ -822,7 +822,7 @@ export default {
           why: 'If you don’t know exactly yet what users need, you show something small and adjust it. That way you discover a mistake after two weeks. If you know everything already, all those meetings only cost time.',
         },
         {
-          q: 'A team works in rounds of two weeks, with a board and a short meeting every morning. After each round management sees slides. In December the plan of January is still just the same. What does that tell you?',
+          q: 'A team works in rounds of two weeks, with a board and a short meeting every morning. After each round management sees slides. In December they are proud: the plan of January is still just the same. What does that tell you?',
           options: [
             'The team works agile in form, but adjusts nothing',
             'The team planned well, because the plan held for a year',
