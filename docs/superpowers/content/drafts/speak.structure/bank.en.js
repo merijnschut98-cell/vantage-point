@@ -120,11 +120,11 @@ export default {
       level: 4,
       source: {"lesson":"speak.structure.mt","quote":"When in doubt, the decision goes first: anyone who misses the build-up will ask for it."},
       kind: "best",
-      q: "At a waste company you ask the directors for a second person on the weighbridge. You get two minutes. A few directors already know about the long queue there. About the rest you aren’t sure. What is the best opening?",
+      q: "At a waste company you ask the directors for a second person on the weighbridge. After two minutes they decide. A few directors already know about the long queue there. About the rest you aren’t sure. What is the best opening?",
       options: ["“Last year you waited ten minutes. Now the queue is on the road.”","“Has everyone heard about the queue, or shall I explain it first?”","“I’m asking for a second person. The queue is now on the road.”","“First I’ll tell you what we saw. After that comes my request.”"],
       answer: "“I’m asking for a second person. The queue is now on the road.”",
       close: "“Last year you waited ten minutes. Now the queue is on the road.”",
-      why: "When in doubt, your decision goes first, with the reason behind it. Anyone who doesn’t know about the queue will ask. Starting with how it was and what changed is best when you are sure nobody knows. Asking round the table costs you the time you need for the decision.",
+      why: "They decide after just two minutes, so your request goes first, with the reason behind it. Anyone who doesn’t know about the queue will ask. Starting with how it was and what changed is best when you are sure nobody knows. Asking round the table costs you the time you need for the decision.",
       hint: "What costs more: a build-up too many, or a question from someone?",
     },
     {

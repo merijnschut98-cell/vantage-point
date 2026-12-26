@@ -302,7 +302,7 @@ export default {
       options: ["“Ik maak mijn zin even af, Dirk. Dan ben jij.”","“Nee, het ligt niet aan jullie, Dirk. Integendeel.”","“Dit raakt je, zie ik. Zullen we er straks over praten?”","“Ga maar, Dirk. Ik pak mijn verhaal straks weer op.”"],
       answer: "“Ga maar, Dirk. Ik pak mijn verhaal straks weer op.”",
       close: "“Ik maak mijn zin even af, Dirk. Dan ben jij.”",
-      why: "Dirk is te boos om je goede nieuws te horen, en er speelt iets wat jij niet kent. Laat hem dus eerst vertellen. Je zin afmaken is het beste als iemand rustig iets wil aanvullen. Met “het ligt niet aan jullie” spreek je hem tegen voordat je weet wat er is. En met “straks” blijft hij boos aan tafel zitten.",
+      why: "Dirk is te boos om je goede nieuws te horen, en er speelt iets wat jij niet kent. Laat hem dus eerst vertellen. Je zin afmaken is het beste als iemand rustig iets aanvult. Met “het ligt niet aan jullie” spreek je hem tegen voordat je weet wat er is. En praat je er later over, dan blijft hij boos zitten.",
       hint: "Wat kan Dirk op dit moment horen?",
     },
     {
@@ -398,8 +398,8 @@ export default {
       source: {"lesson":"speak.pressure.both","quote":"Welk stuk staat het minst stevig: je bewering, je reden of je bewijs?"},
       kind: "mc",
       q: "Je zegt: “Zet de kasten dichter bij de lijn. Dan lopen mensen minder, en maakt de lijn meer koekjes.” De lijn stond de afgelopen maand alleen stil door storingen. Wat klopt er niet aan je verhaal?",
-      options: ["Je zegt niet hoeveel de mensen nu lopen","Je zegt niet hoe dicht de kasten moeten staan","Lopen hoort bij het werk, dus dat verander je niet","Minder lopen levert op deze lijn niets extra op"],
-      answer: "Minder lopen levert op deze lijn niets extra op",
+      options: ["Je zegt niet hoeveel de mensen nu lopen","Je zegt niet hoe dicht de kasten moeten staan","Lopen hoort bij het werk, dus dat verander je niet","Minder lopen levert op deze lijn niets extra’s op"],
+      answer: "Minder lopen levert op deze lijn niets extra’s op",
       why: "Je conclusie volgt niet uit je reden. De lijn stopte alleen bij storingen en wacht dus niet op wie loopt. Dan komen er geen koekjes bij. Hoeveel mensen lopen en hoe dicht de kasten moeten staan, zijn goede vragen voor later. Minder lopen is nog steeds fijn voor de mensen, maar noem dan dát als reden.",
       hint: "Stel dat je telling klopt. Volgt de rest er dan uit?",
     },
@@ -413,7 +413,7 @@ export default {
       options: ["“Mijn mensen willen het ’s avonds al weten.”","“Het systeem is ’s ochtends soms een kwartier traag.”","“’s Nachts komt er bijna nooit een spoedklus binnen.”","“Een dag vooraf werkt hier al jaren goed.”"],
       answer: "“’s Nachts komt er bijna nooit een spoedklus binnen.”",
       close: "“Het systeem is ’s ochtends soms een kwartier traag.”",
-      why: "De spoedklussen zijn de reden voor je plan. Zijn die er bijna nooit, dan levert het niets op. Op het trage systeem bereid je je het beste voor als de route echt niet later mag komen. Nu los je dat op met een kwartier. Dat mensen het eerder willen weten, hoor je vast het vaakst.",
+      why: "De spoedklussen zijn de reden voor je plan. Zijn die er bijna nooit, dan levert het niets op. Op het trage systeem bereid je je het beste voor als de route echt niet later mag komen. Nu los je dat op door hem een kwartier later te sturen. Dat mensen het eerder willen weten, hoor je vast het vaakst.",
       hint: "Stel dat elk bezwaar waar is. Wat blijft er van je plan over?",
     },
     {
