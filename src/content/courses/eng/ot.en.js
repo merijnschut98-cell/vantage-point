@@ -1566,21 +1566,21 @@ export default {
       "said": "What the SAP consultant says: “The ERP calculates with what is confirmed. If the MES sends nothing, I can book nothing.”",
       "recall": [
         {
-          "q": "The production system (MES), the business system (ERP) or the interface between them can fail. What belongs in a plan for that? Select all that apply.",
+          "q": "In a plant the production system (MES) reports to the business system (ERP) what has been made. Either system can fail, and messages can get stuck. What belongs in a plan for that? Select all that apply.",
           "kind": "all",
           "options": [
-            "Parts are sent to the ERP one by one",
-            "The MES keeps confirmations when the ERP is down and sends them later",
-            "The MES may rewrite the master data in the interface if it differs",
-            "A paper or local fallback when the MES is down",
-            "An error queue that someone checks daily"
+            "The MES sends the parts it makes to the ERP one by one",
+            "If the ERP is down, the MES keeps the messages for later",
+            "If items in the ERP differ, the MES changes them there",
+            "If the MES is down, the floor carries on with paper",
+            "Someone checks daily which messages have got stuck"
           ],
           "answers": [
-            "The MES keeps confirmations when the ERP is down and sends them later",
-            "A paper or local fallback when the MES is down",
-            "An error queue that someone checks daily"
+            "If the ERP is down, the MES keeps the messages for later",
+            "If the MES is down, the floor carries on with paper",
+            "Someone checks daily which messages have got stuck"
           ],
-          "why": "A good plan keeps messages while a system is down, gives the floor a fallback and puts stuck messages where someone looks. Sending every part or letting both systems change master data makes things worse."
+          "why": "That way nothing gets lost and the floor can keep working. The list of stuck messages is called an error queue: if nobody looks at it, the systems drift apart unnoticed. Reporting every part separately gives many more messages that can get stuck. You change item data in one system, usually the ERP. Otherwise nobody knows which are right."
         },
         {
           "q": "The bill of materials (which materials) and the routing (which operations) of a product are stored in more than one system. In which system should you usually make a change, so that the rest follows?",

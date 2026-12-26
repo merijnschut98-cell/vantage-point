@@ -622,9 +622,9 @@ export default {
           q: 'Een regering denkt erover de uitvoer van een machine naar een bepaald land te verbieden. Welke vragen helpen om te wegen of dat verstandig is? Kies alle juiste.',
           kind: 'all',
           hint: 'Denk aan werking, tegenzetten en kosten.',
-          options: ['Kan de ander zelf een alternatief bouwen', 'Staat de machine op de prijslijst van de fabrikant', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
-          answers: ['Kan de ander zelf een alternatief bouwen', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
-          why: 'Kan de ander de machine zelf bouwen of haar bij een bondgenoot kopen, dan houdt het verbod weinig tegen. Slaat hij terug, bijvoorbeeld met grondstoffen, dan kost het je eigen land geld. Een prijslijst laat zien wat de machine kost, niet wat het verbod doet.',
+          options: ['Kan dat land zelf zo’n machine bouwen?', 'Wie heeft de machine ooit uitgevonden?', 'Kan dat land met iets anders terugslaan?', 'Doen bondgenoten mee met het verbod?'],
+          answers: ['Kan dat land zelf zo’n machine bouwen?', 'Kan dat land met iets anders terugslaan?', 'Doen bondgenoten mee met het verbod?'],
+          why: 'Kan dat land de machine zelf bouwen of bij een bondgenoot kopen, dan houdt het verbod weinig tegen. Slaat het terug, bijvoorbeeld met grondstoffen, dan kost het je eigen land geld. Wie de machine ooit uitvond, zegt niets over wat het verbod nu doet.',
         },
       ],
       situation: {

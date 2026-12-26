@@ -201,19 +201,19 @@ export default {
         "quote": "Fix at the source, not in the report."
       },
       "kind": "all",
-      "q": "Every pallet needs a lot number. On line 2 the share with one fell from 99% to 91% in three weeks. You look for the cause and want to prevent harm meanwhile. What do you do? Select all that apply.",
+      "q": "Every pallet needs a lot number. On line 2 the share with a number fell from 99% to 91% in three weeks. You must find the cause and prevent harm meanwhile. What do you do? Select all that apply.",
       "options": [
         "Leaving the pallets without a lot number out of the report",
         "Finding out what changed on line 2 three weeks ago",
         "Lowering the requirement to 90%, so that the line meets it again",
         "Checking whether numbers are mainly missing in one shift or product",
         "Having the missing numbers estimated and filled in afterwards",
-        "Warning those who work with the numbers: more are missing"
+        "Warning the people who use the numbers that more are missing"
       ],
       "answers": [
         "Finding out what changed on line 2 three weeks ago",
         "Checking whether numbers are mainly missing in one shift or product",
-        "Warning those who work with the numbers: more are missing"
+        "Warning the people who use the numbers that more are missing"
       ],
       "why": "Look at when and where it goes wrong, and you find the cause. Until that is gone, others must know that numbers are missing. Otherwise they miss pallets when a lot has to come back. Leaving out and lowering the requirement only make the figure look better. An estimated number is worse: it can point to the wrong pallet."
     },

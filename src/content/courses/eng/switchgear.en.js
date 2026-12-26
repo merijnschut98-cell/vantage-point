@@ -2055,7 +2055,7 @@ export default {
       said: 'What engineers say: “It’s switched off, locked and earthed both sides. You can start, but measure first yourself.”',
       recall: [
         {
-          q: 'For working safely on electricity in the Netherlands, NEN 3140 applies up to 1,000 volts AC and NEN 3840 above that. On Monday a technician works on a 400 V street cable, on Tuesday on a 10 kV cable. Which standard applies when?',
+          q: 'For safe electrical work the Netherlands uses NEN 3140 up to 1,000 volts AC and NEN 3840 above that. On Monday a technician works on a 400 V street cable, on Tuesday on a 10 kV cable. Which standard applies when?',
           options: ['NEN 3140 on both days', 'NEN 3140 on Monday, NEN 3840 on Tuesday', 'NEN 3840 on Monday, NEN 3140 on Tuesday', 'NEN 3840 on both days'],
           answer: 'NEN 3140 on Monday, NEN 3840 on Tuesday',
           why: '400 volts is below the limit of 1,000 volts. On Tuesday, watch the k: it means a thousand, so 10 kV is 10,000 volts, far above the limit. Above 1,000 volts a mistake is more dangerous and the work more complex, so there is a separate standard. The five safety steps are the same in both.',

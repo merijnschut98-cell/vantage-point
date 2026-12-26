@@ -990,7 +990,7 @@ export default {
           q: 'A management team complains about too many meetings. You find out what all those meetings cost and what the team would miss if some of them went. Which questions help with that? Select all that apply.',
           kind: 'all',
           options: [
-            'Which room is big enough for the meeting?',
+            'How happy is the team with the person in the chair?',
             'Who attends without contributing anything?',
             'What goes wrong if the meeting stops for four weeks?',
             'Who talked the longest in the last meeting?',
@@ -1001,7 +1001,7 @@ export default {
             'What goes wrong if the meeting stops for four weeks?',
             'How many hours a week does the team spend in meetings?',
           ],
-          why: 'Such a study is called a meeting audit. The hours show what the meetings cost, and someone who attends without a role can use that time better. If a meeting stops for four weeks and nobody misses anything, it can go. The room or the speaking time does not say whether the meeting is needed.',
+          why: 'Such a study is called a meeting audit. The hours show what the meetings cost, and someone who attends without a role can use that time better. If a meeting stops for four weeks and nobody misses anything, it can go. A good chair or a long talker does not tell you whether the meeting is needed.',
         },
       ],
       practice: [

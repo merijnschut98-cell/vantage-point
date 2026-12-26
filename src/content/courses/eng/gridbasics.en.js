@@ -1817,11 +1817,11 @@ export default {
           why: 'The regional operators are publicly owned and by law cannot be privatised. TenneT is itself owned by the state and does not decide on the regional operators.',
         },
         {
-          q: 'A resident calls a regional grid operator with five requests. Which of them are the operator’s job? Tick all that apply.',
+          q: 'A resident calls a regional grid operator with five requests. Which of them are the operator’s job? Select all that apply.',
           kind: 'all',
           options: ['A new house needs a connection', 'The resident wants a cheaper price per kWh', 'A street lost power after a digger hit a cable', 'An old cable in the street is due for replacement before it fails', 'The resident wants a fixed-price contract for two years'],
           answers: ['A new house needs a connection', 'A street lost power after a digger hit a cable', 'An old cable in the street is due for replacement before it fails'],
-          why: 'The grid operator looks after the cables: it lays them, maintains them and repairs them. It does not sell power. So for a lower price or a fixed contract the resident needs an energy supplier. That one she can choose herself, the grid operator she cannot: there is just one grid in the street.',
+          why: 'The grid operator looks after the cables: it lays them, maintains them and repairs them. It does not sell power. So for a lower price or a fixed contract the resident needs an energy supplier. She can choose a supplier, but not a grid operator: there is just one grid in the street.',
         },
         {
           q: 'Connecting a new house now takes an operator 12 weeks, up from 8, and technicians are scarce. You are given the job of improving this. What is the best first question?',

@@ -1285,7 +1285,7 @@ export default {
           why: 'You can compare euros per year only with euros per year. So the risk has to be converted first. Without the first estimate you have nothing to convert, and whoever starts with the cost often looks for a risk to match.',
         },
         {
-          q: 'A second cable to a hospital and a residential area costs €300,000 a year. A planner estimates the damage from outages at €200,000 a year: chance times consequence. “So we don’t do it”, he says. What is wrong with that reasoning? Select all that apply.',
+          q: 'A second cable to a hospital and a residential area costs €300,000 a year. A planner estimates outage damage at €200,000 a year: chance times consequence. “So don’t do it”, he says. What is wrong with that? Select all that apply.',
           kind: 'all',
           options: ['He looks too much at the law and too little at money', 'If you estimate the damage per outage higher, the result can flip', 'The chance of an outage is an estimate, so the amount is not certain', 'He should not have counted an outage that rarely happens', 'What an outage means for the hospital does not fit in an amount'],
           answers: ['If you estimate the damage per outage higher, the result can flip', 'The chance of an outage is an estimate, so the amount is not certain', 'What an outage means for the hospital does not fit in an amount'],
@@ -2137,7 +2137,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A cable can take 12 MW of power and already carries 4 MW. A 10 MW solar farm and a 6 MW wind farm want to join it too. How do you find a solution that fits? Put the steps in order.',
+          q: 'A cable can take 12 MW and already carries 4 MW. A 10 MW solar farm and a 6 MW wind farm want to join it too. How do you find a solution that fits? Put the steps in order.',
           kind: 'order',
           items: [
             'Add everything up: 4 + 10 + 6 = 20 MW, that is too much',

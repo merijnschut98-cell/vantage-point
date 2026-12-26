@@ -157,11 +157,11 @@ export default {
       topic: 'portfolio',
       level: 2,
       source: { lesson: 'pm.scaled.wsjf', quote: 'De kosten van uitstel zijn waarde + tijdkritiek + risico of kans.' },
-      q: 'WSJF bepaalt welk werk eerst komt: tel de punten voor waarde, haast en risico op, deel door de grootte. Een koppeling krijgt 8, 5 en 3 punten, met grootte 3. Er is al € 150.000 uitgegeven. Wat is de WSJF?',
+      q: 'Een WSJF-score zegt welk werk voorgaat: tel waarde, haast en risico op en deel door de grootte. Een klus krijgt daarvoor 8, 5 en 3 punten, en grootte 3. Er is al € 150.000 uitgegeven. Wat is de score?',
       options: ['0,19', '4,3', '5,3', '16,0'],
       answer: '5,3',
       hint: 'Welk getal hoort niet in de som?',
-      why: '8 + 5 + 3 is 16, en gedeeld door 3 is dat 5,3. Vergeet je het risico, dan kom je op 4,3. De € 150.000 doet niet mee: dat geld is weg, wat je ook kiest. Het gaat erom wat wachten vanaf nu kost en hoe groot het werk is.',
+      why: '8 + 5 + 3 is 16, en gedeeld door 3 is dat 5,3. Hoe hoger de score, hoe eerder de klus aan de beurt is. Vergeet je het risico, dan kom je op 4,3. De € 150.000 doet niet mee: dat geld is weg, wat je ook kiest.',
     },
     {
       id: 'b16',

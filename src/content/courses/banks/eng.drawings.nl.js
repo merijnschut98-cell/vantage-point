@@ -116,7 +116,7 @@ export default {
       q: "Op een tekening staan twee lengtes: 35 ±0,1 en 65 ±0,1. De totale lengte staat tussen haakjes: (100). De inspecteur wil ook die 100 keuren, met een grens van ±0,1. Wat zeg je tegen hem?",
       options: ["Niet doen: de 100 volgt uit de twee andere maten","Goed idee: ook een getal tussen haakjes moet je keuren","Niet doen: haakjes betekenen dat de maat is vervallen","Goed idee: de langste maat is de belangrijkste"],
       answer: "Niet doen: de 100 volgt uit de twee andere maten",
-      why: "Een maat tussen haakjes is er alleen ter informatie. Wijken de 35 en de 65 allebei 0,1 af, dan is dat goed, maar het totaal zit er dan 0,2 naast. De inspecteur zou dus een goed onderdeel afkeuren. De maat is niet vervallen: hij klopt, maar je keurt er niet op.",
+      why: "Een maat tussen haakjes is er alleen ter informatie. Zijn de 35 en de 65 allebei 0,1 langer, dan is dat goed, maar het totaal zit er dan 0,2 naast. De inspecteur zou dus een goed onderdeel afkeuren. De maat is niet vervallen: hij klopt, maar je keurt er niet op.",
     },
     {
       id: "b12",

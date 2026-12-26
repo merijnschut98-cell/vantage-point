@@ -93,7 +93,7 @@ export default {
       level: 3,
       source: {"lesson":"speak.talk.worry","quote":"Compare her with how she usually is, not with a list from a book."},
       kind: "all",
-      q: "You explain a proposal at a tea factory. Some people have an objection that they do not say out loud. With whom do you see a sign of that? Select all that apply.",
+      q: "You explain a proposal at a tea factory. Sometimes something bothers people that they do not say out loud. With whom do you see a sign of that? Select all that apply.",
       options: ["An operator asks what time the trial starts and writes it down","A planner gets two good answers and then comes up with a third objection","A mechanic you have never met before looks out of the window throughout","A buyer says she has no time right now and runs for her train","A manager who normally wants every detail says “fine” today and goes quiet"],
       answers: ["A planner gets two good answers and then comes up with a third objection","A manager who normally wants every detail says “fine” today and goes quiet"],
       why: "The planner keeps finding something new, and the manager is not her usual self. The mechanic is the tempting one: looking out of the window seems a sign, but perhaps he always does that. The operator just wants to know a time. And someone running for a train really has no time.",

@@ -116,7 +116,7 @@ export default {
       q: "A drawing gives two lengths: 35 ±0.1 and 65 ±0.1. The overall length is in brackets: (100). The inspector wants to check that 100 too, with a limit of ±0.1. What do you tell him?",
       options: ["Do not: the 100 follows from the other two dimensions","Good idea: a number in brackets must be checked too","Do not: brackets mean that the dimension has been dropped","Good idea: the longest dimension matters most"],
       answer: "Do not: the 100 follows from the other two dimensions",
-      why: "A dimension in brackets is for information only. If the 35 and the 65 are both 0.1 off, that is fine, but the total is then 0.2 off. So the inspector would reject a good part. The dimension has not been dropped: it is correct, but you do not reject parts on it.",
+      why: "A dimension in brackets is for information only. If the 35 and the 65 are both 0.1 longer, that is fine, but the total is then 0.2 off. So the inspector would reject a good part. The dimension has not been dropped: it is correct, but you do not reject parts on it.",
     },
     {
       id: "b12",

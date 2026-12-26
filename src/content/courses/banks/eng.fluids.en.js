@@ -625,7 +625,7 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'That makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature.'
       },
-      q: 'You heat fruit puree with steam, through a metal wall that gets as hot as the steam. Above 125 °C the puree burns onto the wall. You want to heat fast, without burning. Which steam do you choose?',
+      q: 'You heat fruit puree with steam, through a metal wall as hot as the steam. Above 125 °C the puree burns onto the wall. You want to heat as fast as possible without burning. Which steam do you choose?',
       options: [
         'Steam at 111 °C: that keeps you well below it',
         'Steam at 120 °C: that keeps you just below it',

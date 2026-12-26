@@ -3743,9 +3743,9 @@ export default {
         },
         {
           q: 'On a machine the spread is the same in the morning and the afternoon, but the Cpk (how safely the sizes stay within tolerance) is lower in the afternoon. What helps most?',
-          options: ['Buy a more accurate machine that has much less scatter', 'Keep the mean in place: warm up, measure in-machine', 'Make the tolerance of the dimension tighter', 'Reduce the scatter of the process even more'],
-          answer: 'Keep the mean in place: warm up, measure in-machine',
-          why: 'In the afternoon the sizes are just as close together, but all a little nearer to one limit. That is because the machine warms up and the tool wears. Warming up, and measuring and adjusting along the way, puts the middle back. A machine with less scatter drifts just as much, and a tighter tolerance only makes the room smaller.',
+          options: ['Buy a more accurate machine with a smaller spread', 'Keep the mean in place: warm up and measure', 'Make the tolerance of the dimension tighter', 'Make the spread of the process smaller still'],
+          answer: 'Keep the mean in place: warm up and measure',
+          why: 'In the afternoon the sizes are just as close together, but all a little nearer to one limit. That is because the machine warms up and the tool wears. Warming up, and measuring and adjusting along the way, puts the middle back. A machine with less spread drifts just as much, and a tighter tolerance only makes the room smaller.',
         },
       ],
       practice: [

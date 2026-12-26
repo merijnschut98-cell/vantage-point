@@ -990,7 +990,7 @@ export default {
           q: 'Een managementteam klaagt over te veel overleg. Jij zoekt uit wat al dat overleg kost en wat het team zou missen als er iets van wegvalt. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Welke zaal is groot genoeg voor het overleg?',
+            'Hoe tevreden is het team over de voorzitter?',
             'Wie zit erbij zonder dat hij iets bijdraagt?',
             'Wat gaat er mis als het overleg vier weken stopt?',
             'Wie was in het laatste overleg het langst aan het woord?',
@@ -1001,7 +1001,7 @@ export default {
             'Wat gaat er mis als het overleg vier weken stopt?',
             'Hoeveel uur per week zit het team in overleg?',
           ],
-          why: 'Zo’n onderzoek heet een overlegaudit. De uren laten zien wat het overleg kost, en wie er zonder rol bij zit, kan die tijd beter gebruiken. Stopt een overleg vier weken en mist niemand iets, dan kan het weg. De zaal of de spreektijd zegt niet of het overleg nodig is.',
+          why: 'Zo’n onderzoek heet een overlegaudit. De uren laten zien wat het overleg kost, en wie er zonder rol bij zit, kan die tijd beter gebruiken. Stopt een overleg vier weken en mist niemand iets, dan kan het weg. Een goede voorzitter of een lange spreker zegt niet of het overleg nodig is.',
         },
       ],
       practice: [

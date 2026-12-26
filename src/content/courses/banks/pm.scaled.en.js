@@ -157,11 +157,11 @@ export default {
       topic: 'portfolio',
       level: 2,
       source: { lesson: 'pm.scaled.wsjf', quote: 'The cost of delay is value + time criticality + risk or opportunity.' },
-      q: 'WSJF decides which work comes first: add the points for value, urgency and risk, then divide by size. An interface gets 8, 5 and 3 points, with size 3. €150,000 has already been spent. What is the WSJF?',
+      q: 'A WSJF score says which work goes first: add up value, urgency and risk, and divide by size. A job gets 8, 5 and 3 points for these, and size 3. €150,000 has already been spent. What is the score?',
       options: ['0.19', '4.3', '5.3', '16.0'],
       answer: '5.3',
       hint: 'Which number does not belong in the sum?',
-      why: '8 + 5 + 3 is 16, and divided by 3 that is 5.3. If you forget the risk, you get 4.3. The €150,000 does not count: that money is gone, whatever you choose. What matters is what waiting costs from now on and how big the work is.',
+      why: '8 + 5 + 3 is 16, and divided by 3 that is 5.3. The higher the score, the sooner it is the job’s turn. If you forget the risk, you get 4.3. The €150,000 does not count: that money is gone, whatever you choose.',
     },
     {
       id: 'b16',

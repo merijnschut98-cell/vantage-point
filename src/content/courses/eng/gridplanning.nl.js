@@ -1287,7 +1287,7 @@ export default {
           why: 'Euro’s per jaar kun je alleen vergelijken met euro’s per jaar. Daarom moet eerst het risico worden omgerekend. Zonder de eerste schatting heb je niets om om te rekenen, en wie met de kosten begint, zoekt vaak een risico dat erbij past.',
         },
         {
-          q: 'Een tweede kabel naar een ziekenhuis en een woonwijk kost € 300.000 per jaar. Een planner schat de schade door uitval op € 200.000 per jaar: kans maal gevolg. “Dus niet doen”, zegt hij. Wat klopt er niet aan die redenering? Kies alle juiste antwoorden.',
+          q: 'Een tweede kabel naar een ziekenhuis en een woonwijk kost € 300.000 per jaar. Een planner schat de schade door uitval op € 200.000 per jaar: kans maal gevolg. “Dus niet doen”, zegt hij. Wat klopt daar niet aan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Hij kijkt te veel naar de wet en te weinig naar geld', 'Schat je de schade per uitval hoger, dan kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag is niet zeker', 'Een storing die zelden voorkomt, had hij niet mogen meetellen', 'Wat uitval voor het ziekenhuis betekent, past niet in een bedrag'],
           answers: ['Schat je de schade per uitval hoger, dan kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag is niet zeker', 'Wat uitval voor het ziekenhuis betekent, past niet in een bedrag'],

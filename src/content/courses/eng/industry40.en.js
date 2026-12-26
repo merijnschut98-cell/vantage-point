@@ -618,7 +618,7 @@ export default {
           "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real time per part with an ideal time, which you have to fill in. Where do you get that ideal time?",
           "options": [
             "From the nameplate, or the best speed the machine has proven",
-            "From the cost price, because finance already works with it",
+            "From the cost price, because finance already works with that time",
             "From last year’s average, because that was really measured",
             "From the planner, who agreed it with the line leader"
           ],

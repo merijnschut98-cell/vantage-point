@@ -409,7 +409,7 @@ export default {
       options: ["“Klopt, dan kunnen we beter stoppen met plannen.”","“Dat zie je pas later. Daalt het spoedwerk al?”","“Geef het nog een kwartaal, dan zien we het vanzelf.”","“Dan moeten we nog veel meer vooruit plannen.”"],
       answer: "“Dat zie je pas later. Daalt het spoedwerk al?”",
       close: "“Geef het nog een kwartaal, dan zien we het vanzelf.”",
-      why: "Beter onderhoud zie je pas na maanden terug in minder storingen. Spoedwerk daalt eerder, dus daaraan zie je nu al of het de goede kant op gaat. Nog een kwartaal wachten is goed als het spoedwerk al daalt. Daalt het niet, dan verlies je drie maanden waarin je iets had kunnen verbeteren.",
+      why: "Minder storingen zie je pas na maanden. Spoedwerk daalt eerder, omdat meer gebreken op tijd worden gevonden en ingepland. Daaraan zie je nu al of het de goede kant op gaat. Nog een kwartaal wachten is goed als het spoedwerk al daalt. Daalt het niet, dan verlies je drie maanden waarin je iets had kunnen verbeteren.",
     },
     {
       id: "b39",

@@ -63,10 +63,10 @@ export default {
       level: 3,
       source: { lesson: "eng.cyber.mfa", quote: "says length counts more than odd characters, and only force a change after signs of a leak" },
       kind: "mc",
-      q: "In a plant people choose a new password after 180 days. There is no sign that anything has leaked. A manager wants 30 days, because that seems safer. What does the American institute NIST advise?",
-      options: ["Stay at 180 days: a new password is then often enough","Go to 30 days: a thief can then use it less long","Change after a leak: changing often gives weak choices","Go to 90 days, and also require a digit and punctuation mark"],
+      q: "In a plant everyone chooses a new password every 180 days. There is no sign that anything has leaked. A manager wants 30 days, because that seems safer. What does the American institute NIST advise?",
+      options: ["Stay at 180 days: that is often enough","Go to 30 days: a thief then has less time to use it","Change after a leak: changing often gives weak choices","Go to 90 days, and also require a digit and punctuation mark"],
       answer: "Change after a leak: changing often gives weak choices",
-      close: "Go to 30 days: a thief can then use it less long",
+      close: "Go to 30 days: a thief then has less time to use it",
       why: "People who have to change often simply turn Summer1 into Summer2, and a thief guesses that easily. So NIST wants no fixed date for changing. If there is a sign of a leak, the password must change at once. A long password helps more, says NIST, than digits and punctuation marks.",
     },
     {

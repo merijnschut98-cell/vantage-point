@@ -57,7 +57,7 @@ export default {
       source: { lesson: 'pm.approach.takeover', quote: 'Fill in what is missing, in the order of the route: not everything at once and not by starting over.' },
       kind: 'order',
       q: 'On Tuesday you take over an improvement project that has been running for months. In what order do you tackle your first days?',
-      items: ['Read the charter: what should the project have delivered?', 'Count how much of that work is done and how much late', 'With that count, find for each phase which result is missing', 'Make what is missing after all, starting with the first phase'],
+      items: ['Read the charter: what should the project have delivered?', 'Count how much of that work is done and how much late', 'With that count, find for each phase which result is missing', 'Supply what is missing, starting with the first phase'],
       why: 'Without the charter you do not know which work to count. The count shows where the project really stands, even if everyone says it is going well. Then you see for each phase what is missing. Fill that in from the first phase on, because the later phases build on it.',
     },
     {

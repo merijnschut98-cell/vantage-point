@@ -653,7 +653,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a street full of solar panels the voltage gets too high. The panels can lower it themselves with “reactive power”, a setting that works better on one cable than on another. A colleague wants to switch it on here. What is the best response?',
+          q: 'In a street full of solar panels the voltage gets too high. The panels can lower it with “reactive power”, which works better on some cables. A colleague wants to switch it on here. What is the best response?',
           kind: 'best',
           options: ['First work out whether it helps enough in this street', 'Switch it on at once, and see after one summer if it helped', 'Do not do it, because panels may not control the voltage', 'Rather set the transformer lower, for the whole year'],
           answer: 'First work out whether it helps enough in this street',
@@ -2058,7 +2058,7 @@ export default {
       pre: [
         {
           q: 'A company asks for a new power connection and waits for months. Which part of the work usually takes longest?',
-          options: ['Opening the street and laying the cable', 'Reading the company’s application and its papers', 'Arranging the permits and the materials', 'Installing the meter, testing and switching on'],
+          options: ['Opening the street and laying the cable', 'Checking the customer’s application and its papers', 'Arranging the permits and the materials', 'Installing the meter, testing and switching on'],
           answer: 'Arranging the permits and the materials',
           why: 'The crew in the street is often done after a few days. But before it may start, municipality, supplier and planning have to be settled, and they wait for each other. So whoever wants to connect faster should not start with the shovel.',
         },

@@ -324,7 +324,7 @@ export default {
       topic: "decide",
       level: 1,
       source: { lesson: "eng.reliability.mtbf", quote: "Valkuilen: een MTBF uit drie storingen, wat nauwelijks meer is dan een gok; kalenderuren en draaiuren door elkaar; en MTBF’s middelen in plaats van faalkansen optellen." },
-      q: "Pomp A valt gemiddeld één keer per jaar uit, maar draait maar 2.000 uur per jaar. Pomp B valt één keer per 3.000 draaiuren uit. Een manager zegt: “Een jaar is 8.760 uur, dus A is beter.” Wat antwoord je?",
+      q: "Pomp A valt gemiddeld één keer per jaar uit en draait 2.000 uur per jaar. Pomp B valt één keer per 3.000 draaiuren uit. Een manager zegt: “Een jaar is 8.760 uur, dus A is beter.” Wat antwoord je?",
       options: ["Klopt: A draait 8.760 uur per storing, B maar 3.000","Klopt: A valt maar één keer in een heel jaar uit","Klopt niet: A haalt 2.000 draaiuren per storing","Klopt niet: je kunt deze twee pompen niet vergelijken"],
       answer: "Klopt niet: A haalt 2.000 draaiuren per storing",
       why: "A draait 2.000 uur in een jaar en valt dan één keer uit. B houdt het 3.000 draaiuren vol, dus B is beter. De manager telt ook de uren mee waarin A stilstond. Vergelijken kan prima, als je bij beide pompen dezelfde soort uren telt.",

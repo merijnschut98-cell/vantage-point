@@ -151,7 +151,7 @@ export default {
       q: 'Voor 80 klussen moet de stroom eraf. Dat doet een speciaal bevoegde monteur, en die heeft dit kwartaal tijd voor 60 keer. Een aannemer biedt drie extra graafploegen aan. Wat levert dat op?',
       options: ['Veel: met meer ploegen kan de stroom er vaker af', 'Bijna niets: ook die ploegen wachten op de monteur', 'Veel, als de nieuwe ploegen maar voorrang krijgen', 'Veel: die ploegen halen de stroom er zelf af'],
       answer: 'Bijna niets: ook die ploegen wachten op de monteur',
-      why: 'Er waren genoeg graafploegen. Te weinig is er van de monteur die de stroom eraf haalt. Extra ploegen staan dus ook te wachten, en voorrang schuift het wachten naar een ander. Zelf schakelen mogen ze niet. Wat wel helpt: twee klussen aan dezelfde kabel in één keer doen.',
+      why: 'De stroom kan maar 60 keer eraf, hoeveel graafploegen er ook zijn. Extra ploegen staan dus ook te wachten, en voorrang schuift het wachten naar een ander. Zelf schakelen mogen ze niet: daarvoor moet je schriftelijk zijn aangewezen. Wat wel helpt: twee klussen aan dezelfde kabel in één keer doen.',
     },
     {
       id: 'b15',

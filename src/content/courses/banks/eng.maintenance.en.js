@@ -406,10 +406,10 @@ export default {
       source: { lesson: "eng.maintenance.kpiset", quote: "Expect a time lag: PM compliance can rise this quarter while MTBF only follows months later, as the failures the PMs prevent stop coming." },
       kind: "best",
       q: "For a quarter now a plant has planned much more maintenance ahead. The machines still fail just as often. The director says: “So planning does not help.” What is the best reply?",
-      options: ["“True, then we had better stop planning.”","“That shows later. Is rush work falling yet?”","“Give it another quarter, then we will see by itself.”","“Then we have to plan much more ahead still.”"],
+      options: ["“True, then we had better stop planning.”","“That shows later. Is rush work falling yet?”","“Give it another quarter, then it will show.”","“Then we have to plan much more ahead still.”"],
       answer: "“That shows later. Is rush work falling yet?”",
-      close: "“Give it another quarter, then we will see by itself.”",
-      why: "Better maintenance shows up as fewer failures only after months. Rush work falls sooner, so it tells you now whether things are going the right way. Waiting another quarter is fine if rush work is already falling. If it is not, you lose three months in which you could have improved something.",
+      close: "“Give it another quarter, then it will show.”",
+      why: "Fewer failures show up only after months. Rush work falls sooner, because more defects are found and planned in time. That tells you now whether things are going the right way. Waiting another quarter is fine if rush work is already falling. If it is not, you lose three months in which you could have improved something.",
     },
     {
       id: "b39",

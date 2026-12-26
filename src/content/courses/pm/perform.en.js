@@ -1047,8 +1047,8 @@ export default {
         },
         {
           q: 'On a team’s board eight days were red this month: the target was missed then. The box “cause and action” stayed empty. The team leader now wants to lower the target. What do you advise him first?',
-          options: ['Wait a month, because the team will make up for a bad one', 'Lower the target, because eight red days discourage people', 'Have the figures checked, because so much red cannot be right', 'Write down at red what went wrong and who will act on it'],
-          answer: 'Write down at red what went wrong and who will act on it',
+          options: ['Wait a month, because the team will make up for a bad one', 'Lower the target, because eight red days discourage people', 'Have the figures checked, because so much red cannot be right', 'Write down for each red day what went wrong and who acts on it'],
+          answer: 'Write down for each red day what went wrong and who acts on it',
           why: 'Red means that something went wrong. If nobody asks what, it comes back tomorrow and the board is just paperwork. Whether the target really is too high, you know only once you know the causes. Lower it now, and the board turns green while nothing changes on the floor.',
         },
         {

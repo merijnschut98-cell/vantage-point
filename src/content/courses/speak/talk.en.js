@@ -124,7 +124,7 @@ export default {
       "You tell her who deals with varnish, so she can call them",
       "You ask how many boats have been done with that varnish",
       "You look at her and wait until she has found what it is",
-      "You sum up: “The varnish has been rejected. Is that it?”"
+      "You sum up: “The varnish has been rejected. Is that right?”"
      ],
      "answer": "You look at her and wait until she has found what it is",
      "why": "She is still looking for something, so her story isn’t finished. If you talk now, you may never hear what she wanted to show you. Asking how many boats and summing up are good for later. With a name to call, you solve something you only half know."

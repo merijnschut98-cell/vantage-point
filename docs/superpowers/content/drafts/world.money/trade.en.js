@@ -623,9 +623,9 @@ export default {
           q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Choose all that apply.',
           kind: 'all',
           hint: 'Think about effect, counter-moves and costs.',
-          options: ['Can the other side build an alternative itself', 'Is the machine on the maker’s price list', 'Can the other side hit back with something else', 'Do allies join the ban'],
-          answers: ['Can the other side build an alternative itself', 'Can the other side hit back with something else', 'Do allies join the ban'],
-          why: 'If the other side can build the machine itself or buy it from an ally, the ban stops little. If it hits back, for example with raw materials, it costs your own country money. A price list shows what the machine costs, not what the ban does.',
+          options: ['Can that country build such a machine itself?', 'Who once invented the machine?', 'Can that country hit back with something else?', 'Do allies join the ban?'],
+          answers: ['Can that country build such a machine itself?', 'Can that country hit back with something else?', 'Do allies join the ban?'],
+          why: 'If that country can build the machine itself or buy it from an ally, the ban stops little. If it hits back, for example with raw materials, it costs your own country money. Who once invented the machine says nothing about what the ban does now.',
         },
       ],
       situation: {

@@ -890,10 +890,10 @@ export default {
           why: 'Each time the power goes off costs the scarce technician half a day, and the customers have no power. Switching off once for more jobs saves both. The plan and the notice to customers are still needed.',
         },
         {
-          q: 'A crew is working on a power cable in the street. One person leads the work there and is responsible for the safety of the crew. Who is that?',
-          options: ['The operator who watches the whole grid in the control centre', 'The manager who decides which cables in the region get replaced', 'The installer who works behind the meter for the customer', 'The supervisor who is with the crew at the workplace'],
-          answer: 'The supervisor who is with the crew at the workplace',
-          why: 'The safety of the crew belongs with someone who sees what happens and can stop the work. That is the person in control of the work (WV). Work may start only once the person in control of the installation (IV), who is in charge of this part of the grid, gives permission.',
+          q: 'A crew is working on a power cable in the street. Several people have something to do with that work. Who is responsible for the safety of the crew during the work?',
+          options: ['The operator who watches the whole grid in the control centre', 'The person in control of the installation, who permits the work', 'The installer who works behind the meter for the customer', 'The person in control of the work, who leads this job in the street'],
+          answer: 'The person in control of the work, who leads this job in the street',
+          why: 'The person in control of the work (WV) leads the job on site. He sees what happens and can stop the work, so the crew’s safety belongs with him. The person in control of the installation (IV) is in charge of this part of the grid. Without his permission work does not start, but he does not lead the job.',
         },
         {
           q: 'A technician is going to switch off part of the power grid step by step. It is all on paper beforehand in a switching plan. What must be there for each step? Select all that apply.',
@@ -1369,10 +1369,10 @@ export default {
           why: 'How often it went wrong did not change, only how long it lasted. Multiply the two and you have the total per customer: that went up by a quarter. In jargon: SAIFI (how often) stayed the same, CAIDI (how long) rose, and so SAIDI (the total) rose too.',
         },
         {
-          q: 'A cable supplies forty transformer kiosks and can get power from both ends. It is broken in the middle. A technician disconnects a short section there and switches the power back on from both ends. Who still has no power then?',
+          q: 'A cable supplies forty transformer kiosks and can get power from both ends. It is broken in the middle. A technician disconnects a short section there and switches the power back on from both ends. Who still has no power?',
           options: ['Everyone on the cable, until it is repaired', 'Everyone beyond the broken spot', 'Nobody any more, because the power is back on', 'The customers on the disconnected section'],
           answer: 'The customers on the disconnected section',
-          why: 'The kiosks before the broken spot get power from one end, those after it from the other. The loose section has no power, and that is how it should be: a crew is going to work on it. So only a few customers are still waiting for the repair.',
+          why: 'The kiosks before the broken spot get power from one end, those after it from the other. The loose section stays off, because a crew is going to work on it once it has been tested and earthed. So only a few customers are still waiting for the repair.',
         },
         {
           q: 'An excavator hits a big power cable and a village goes dark. Put in order what happens in the first seconds.',

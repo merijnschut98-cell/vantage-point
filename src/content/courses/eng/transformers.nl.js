@@ -654,7 +654,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In een straat vol zonnepanelen wordt de spanning te hoog. De panelen kunnen die zelf verlagen met “blindvermogen”, een instelling die op de ene kabel beter werkt dan op de andere. Een collega wil het hier aanzetten. Wat is de beste reactie?',
+          q: 'In een straat vol zonnepanelen wordt de spanning te hoog. De panelen kunnen die verlagen met “blindvermogen”, maar dat werkt op de ene kabel beter dan op de andere. Een collega wil het hier aanzetten. Wat is de beste reactie?',
           kind: 'best',
           options: ['Reken eerst uit of het in deze straat genoeg helpt', 'Zet het meteen aan, en kijk na één zomer of het hielp', 'Doe het niet, want panelen mogen de spanning niet regelen', 'Zet liever de transformator lager, voor het hele jaar'],
           answer: 'Reken eerst uit of het in deze straat genoeg helpt',

@@ -151,7 +151,7 @@ export default {
       q: 'For 80 jobs the power has to go off. A specially authorised technician does that, and has time for 60 times this quarter. A contractor offers three extra digging crews. What does that gain?',
       options: ['A lot: with more crews the power can go off more often', 'Hardly anything: those crews wait for the technician too', 'A lot, as long as the new crews are given priority', 'A lot: those crews switch the power off themselves'],
       answer: 'Hardly anything: those crews wait for the technician too',
-      why: 'There were enough digging crews. What is short is the technician who switches the power off. So extra crews stand waiting too, and priority shifts the waiting to someone else. They may not switch themselves. What does help: doing two jobs on the same cable in one go.',
+      why: 'The power can go off just 60 times, however many digging crews there are. So extra crews stand waiting too, and priority shifts the waiting to someone else. They may not switch themselves: for that you must be authorised in writing. What does help: doing two jobs on the same cable in one go.',
     },
     {
       id: 'b15',

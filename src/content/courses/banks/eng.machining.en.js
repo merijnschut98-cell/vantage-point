@@ -148,7 +148,7 @@ export default {
       level: 3,
       source: { lesson: "eng.machining.millstrategy", quote: "So you use the whole cutting edge instead of just the tip, with a much higher table feed and longer tool life." },
       q: "In trochoidal milling the cutter moves in small loops and takes a narrow bite each time. That keeps it cool and lets it cut with its whole length, not only the tip. Which job gains the most from that?",
-      options: ["A deep slot in stainless steel","A narrow, shallow pocket in soft aluminium","A last, very thin layer off a wall","The flat top of a block of steel"],
+      options: ["A deep slot in stainless steel","A shallow pocket in soft aluminium","A last, very thin layer off a wall","The flat top of a block of steel"],
       answer: "A deep slot in stainless steel",
       why: "In a deep slot the cutter normally sits in metal all around, and in stainless steel it then heats up fast. Narrow bites solve that, and the depth uses its whole length. The pocket and the flat top are too shallow for that. The last thin layer already takes the cutter little effort.",
     },

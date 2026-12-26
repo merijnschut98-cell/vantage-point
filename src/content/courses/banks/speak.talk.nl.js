@@ -93,7 +93,7 @@ export default {
       level: 3,
       source: {"lesson":"speak.talk.worry","quote":"Vergelijk haar met hoe ze anders is, niet met een lijstje uit een boek."},
       kind: "all",
-      q: "Je legt bij een theefabriek een voorstel uit. Sommige mensen hebben een bezwaar dat ze niet hardop zeggen. Bij wie zie je daar een teken van? Kies alle juiste antwoorden.",
+      q: "Je legt bij een theefabriek een voorstel uit. Soms zit iemand iets dwars wat hij niet hardop zegt. Bij wie zie je daar een teken van? Kies alle juiste antwoorden.",
       options: ["Een operator vraagt hoe laat de proef begint en schrijft het op","Een planner komt na twee goede antwoorden met een derde bezwaar","Een monteur, die je nooit eerder zag, kijkt de hele tijd naar buiten","Een inkoper zegt dat ze nu geen tijd heeft en rent naar haar trein","Een chef die anders elk detail wil weten, zegt vandaag “prima” en zwijgt"],
       answers: ["Een planner komt na twee goede antwoorden met een derde bezwaar","Een chef die anders elk detail wil weten, zegt vandaag “prima” en zwijgt"],
       why: "De planner heeft steeds iets nieuws, en de chef is anders dan anders. De monteur is de verleider: naar buiten kijken lijkt een teken, maar misschien doet hij dat altijd. De operator wil gewoon een tijd weten. En wie rent voor een trein, heeft echt even geen tijd.",

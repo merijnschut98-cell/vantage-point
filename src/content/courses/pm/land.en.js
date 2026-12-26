@@ -944,7 +944,7 @@ export default {
           why: 'Each reason needs its own fix: hearing the news from the boss, understanding the loss, explanation and practice at the workplace. The ADKAR model calls these steps awareness, desire, knowledge and ability.',
         },
         {
-          q: 'Operators have to enter downtime on a new screen. They have been trained and know how it works, but half of them still take the old paper form. What helps to get everyone to use the screen? Select all that apply.',
+          q: 'Operators have to enter downtime on a new screen, thirty metres away. They are trained and know how it works, but half still take the paper form. What helps to get everyone to use the screen? Select all that apply.',
           kind: 'all',
           options: [
             'Move the screen closer to the line',

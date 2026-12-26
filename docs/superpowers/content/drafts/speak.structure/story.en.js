@@ -528,7 +528,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your friend is telling about his holiday, starting with the alarm clock on day one. His point is one thing: at a petrol station he had the best meal of the trip. You help him shorten the story. Which three things does he keep in?',
+          q: 'Your friend talks about his holiday, starting with the alarm on day one. His point is that the best meal was at a petrol station. You help him shorten the story. Which three things does he keep in?',
           hint: 'There are nine more days of holiday on the way. Save yourself.',
           options: [
             'The traffic jams, the hunger and the price of petrol there',

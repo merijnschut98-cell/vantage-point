@@ -208,12 +208,12 @@ export default {
         "De eis verlagen naar 90%, zodat de lijn er weer aan voldoet",
         "Kijken of nummers vooral bij één dienst of product ontbreken",
         "De ontbrekende nummers achteraf laten schatten en invullen",
-        "Waarschuwen wie met de nummers werkt: er ontbreken er meer"
+        "Mensen die de nummers gebruiken waarschuwen dat er meer ontbreken"
       ],
       "answers": [
         "Uitzoeken wat er drie weken geleden op lijn 2 veranderde",
         "Kijken of nummers vooral bij één dienst of product ontbreken",
-        "Waarschuwen wie met de nummers werkt: er ontbreken er meer"
+        "Mensen die de nummers gebruiken waarschuwen dat er meer ontbreken"
       ],
       "why": "Kijk wanneer en waar het misgaat, dan vind je de oorzaak. Tot die weg is, moeten anderen weten dat er nummers ontbreken. Anders missen ze pallets als een partij terug moet. Weglaten en de eis verlagen maken alleen het cijfer mooier. Een geschat nummer is erger: dat kan de verkeerde pallet aanwijzen."
     },

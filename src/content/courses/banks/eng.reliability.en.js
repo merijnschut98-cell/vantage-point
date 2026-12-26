@@ -324,7 +324,7 @@ export default {
       topic: "decide",
       level: 1,
       source: { lesson: "eng.reliability.mtbf", quote: "Pitfalls: an MTBF from three failures, which is barely more than a guess; mixing calendar hours and running hours; and averaging MTBFs instead of adding failure rates." },
-      q: "Pump A fails once a year on average, but runs only 2,000 hours a year. Pump B fails once per 3,000 running hours. A manager says: “A year is 8,760 hours, so A is better.” What do you answer?",
+      q: "Pump A fails once a year on average and runs 2,000 hours a year. Pump B fails once per 3,000 running hours. A manager says: “A year is 8,760 hours, so A is better.” What do you answer?",
       options: ["True: A runs 8,760 hours per failure, B just 3,000","True: A fails just once in a whole year","Not true: A gets 2,000 running hours per failure","Not true: pump A and pump B cannot be compared"],
       answer: "Not true: A gets 2,000 running hours per failure",
       why: "A runs 2,000 hours in a year and then fails once. B lasts 3,000 running hours, so B is better. The manager also counts the hours in which A stood still. Comparing is fine, as long as you count the same kind of hours for both pumps.",

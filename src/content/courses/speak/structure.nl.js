@@ -2347,7 +2347,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je vriend vertelt over zijn vakantie en begint bij de wekker op dag één. Het gaat hem om één ding: bij een tankstation at hij het lekkerst van de hele reis. Je helpt hem het verhaal korter te maken. Welke drie dingen houdt hij erin?",
+     "q": "Je vriend vertelt over zijn vakantie en begint bij de wekker op dag één. Zijn punt is dat hij het lekkerst at bij een tankstation. Je helpt hem het verhaal korter te maken. Welke drie dingen houdt hij erin?",
      "hint": "Er zijn nog negen vakantiedagen onderweg. Red jezelf.",
      "options": [
       "De files, de honger en de prijs van de benzine daar",

@@ -950,7 +950,7 @@ export default {
           why: 'Elke reden vraagt een eigen oplossing: het nieuws horen van de baas, het verlies begrijpen, uitleg en oefenen op de werkplek. Deze stappen heten in het model ADKAR bewustzijn, wil, kennis en kunnen.',
         },
         {
-          q: 'Operators moeten stilstand invoeren op een nieuw scherm. Ze zijn getraind en weten hoe het werkt, maar de helft pakt nog het oude papieren formulier. Wat helpt om iedereen het scherm te laten gebruiken? Kies alle juiste antwoorden.',
+          q: 'Operators moeten stilstand invoeren op een nieuw scherm, dertig meter verderop. Ze zijn getraind en weten hoe het werkt, maar de helft pakt nog het papieren formulier. Wat helpt om iedereen het scherm te laten gebruiken? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Het scherm dichter bij de lijn zetten',
