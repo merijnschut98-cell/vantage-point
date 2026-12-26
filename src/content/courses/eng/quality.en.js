@@ -3060,17 +3060,17 @@ export default {
           why: "The three questions “how does it go wrong, what is the effect, what do we do about it” are the core of an FMEA. Here it goes per process step, so it is a process FMEA. The other three work with measurements; here a team thinks ahead, before anything goes wrong.",
         },
         {
-          q: "In a risk analysis (FMEA) two faults get the same risk number (RPN): 40. With one, someone can get hurt; the other gives a scratch. The team wonders what comes first. What is true? Select all that apply.",
+          q: "A team multiplies severity, occurrence and detection into a risk number (RPN). A fault that can injure someone and a scratch both get 40. A colleague wants to use Action Priority (AP). What is true? Select all that apply.",
           kind: "all",
           options: [
-            "The RPN is severity × occurrence × detection, so this can happen",
-            "With Action Priority (AP) the same number comes out again",
+            "A rare injury and a scratch that is common can score the same",
+            "With AP the two faults get the same number again",
             "AP gives high, medium or low instead of a number",
             "AP looks at severity first, so the injury weighs more",
-            "An RPN of 40 is low, so the two may be left as they are",
+            "A score of 40 is low, so both faults may stay",
           ],
           answers: [
-            "The RPN is severity × occurrence × detection, so this can happen",
+            "A rare injury and a scratch that is common can score the same",
             "AP gives high, medium or low instead of a number",
             "AP looks at severity first, so the injury weighs more",
           ],

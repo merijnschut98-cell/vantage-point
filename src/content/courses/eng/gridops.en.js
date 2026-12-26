@@ -322,8 +322,8 @@ export default {
       pre: [
         {
           q: 'A grid operator wants to see on a screen how busy its grid is right now. In one place there are so few meters that it mostly has to calculate it. Where is that, most likely?',
-          options: ['In the substations, because they are often decades old', 'On the medium-voltage cables, because they lie underground', 'At large companies, because they arrange their own meters', 'On the cables in the street, because there was long enough room'],
-          answer: 'On the cables in the street, because there was long enough room',
+          options: ['In the substations, because they are often decades old', 'On the medium-voltage cables, because they lie underground', 'At large companies, because they arrange their own meters', 'On the cables in the street, because for years there was room enough'],
+          answer: 'On the cables in the street, because for years there was room enough',
           why: 'A substation is watched closely, even an old one, because a fault there hits a whole town. From large companies the grid operator gets readings. In the street, measuring was not needed for a long time. With heat pumps and solar panels that has changed, and that is just where it knows least.',
         },
       ],

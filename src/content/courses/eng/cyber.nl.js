@@ -3318,15 +3318,15 @@ export default {
           "why": "Zonder de eerste stap weet je niet welk lek of account je moet dichten. Daarom bewaren veel bedrijven logs minstens enkele maanden."
         },
         {
-          "q": "Een fabriek is gehackt. De back-ups zijn van vóór de aanval en schoon. De directeur wil ze vanavond terugzetten, want stilstand kost geld. Hoe de hacker binnenkwam, is nog niet bekend. Wat raad je aan?",
+          "q": "Een hacker kwam een fabriek binnen met het wachtwoord van een onderhoudsbedrijf. De besmette pc’s zijn nu gewist en de back-ups zijn schoon. Wat doe je eerst, voordat je de back-ups terugzet?",
           "options": [
-            "Eerst het lek dichten en de wachtwoorden wijzigen, dan terugzetten",
-            "Vanavond terugzetten en morgen uitzoeken waar het lek zit",
-            "Vanavond terugzetten en de virusscanner laten meekijken",
-            "Eerst de besmette pc’s wissen en daarna meteen terugzetten"
+            "Dat wachtwoord wijzigen en die toegang dichtzetten",
+            "De virusscanner op de gewiste pc’s vernieuwen",
+            "De back-ups ook nog op een tweede plek bewaren",
+            "De lijn met de hand opstarten om tijd te winnen"
           ],
-          "answer": "Eerst het lek dichten en de wachtwoorden wijzigen, dan terugzetten",
-          "why": "Terugzetten zonder het gat te dichten is dweilen met de kraan open. De aanvaller heeft het lek of het gestolen wachtwoord nog en loopt zo weer naar binnen, nu in je verse systemen. Pc’s wissen haalt de malware weg, maar niet dat gat. En een scanner ziet iemand met een geldig wachtwoord vaak niet."
+          "answer": "Dat wachtwoord wijzigen en die toegang dichtzetten",
+          "why": "Pc’s wissen haalt de malware weg, maar niet de ingang. Met hetzelfde wachtwoord loopt de hacker zo weer naar binnen, nu in je schone systemen. Een virusscanner ziet iemand met een geldig wachtwoord vaak niet. Een tweede kopie is verstandig, maar sluit de deur niet."
         },
         {
           "q": "In 2017 maakte de malware NotPetya bij veel bedrijven de computers onbruikbaar. Op het scherm stond een losgeldbericht. Een bedrijf overwoog te betalen om zijn data terug te krijgen. Waarom had dat geen zin?",

@@ -3044,10 +3044,10 @@ export default {
           why: 'Zonder reserve sta je bij een storing stil tot het nieuwe deel er is. Is de kans op zo’n storing 5% per jaar en kost het wachten €400.000, dan is dat €20.000 per jaar. Vergelijk dat met wat bewaren per jaar kost.',
         },
         {
-          q: 'Een fabriek wil een tandwielkast van 80.000 euro als reserve kopen. Finance rekent met rente: 3.000 euro per jaar. Jij vindt dat te laag. Welk bedrag per jaar past bij de vuistregel?',
-          options: ['Zo’n 4.000 euro: rente plus een plek op de plank', 'Zo’n 7.000 euro: rente, ruimte en verzekering', 'Zo’n 40.000 euro: na twee jaar is hij niets meer waard', 'Zo’n 16.000 euro: hij wordt ook steeds minder waard'],
-          answer: 'Zo’n 16.000 euro: hij wordt ook steeds minder waard',
-          why: 'De vuistregel is 15 tot 25% van de waarde per jaar, hier 12.000 tot 20.000 euro. Rente, ruimte en verzekering zijn maar een deel. Het deel veroudert ook, en past misschien niet meer als de machine wordt vervangen. Zet het bedrag naast de stilstand die de kast voorkomt.',
+          q: 'Een fabriek wil een tandwielkast van 80.000 euro als reserve op de plank leggen. Finance rekent met 3.000 euro rente per jaar en verder niets. Welke schatting van de kosten per jaar is het meest compleet?',
+          options: ['Zo’n 4.000 euro: rente en een plek op de plank', 'Zo’n 7.000 euro: rente, ruimte en verzekering', 'Zo’n 40.000 euro: na twee jaar is hij niets meer waard', 'Zo’n 16.000 euro: ook de waarde die hij verliest telt mee'],
+          answer: 'Zo’n 16.000 euro: ook de waarde die hij verliest telt mee',
+          why: 'Een deel op de plank kost rente, ruimte en verzekering. Het veroudert ook, en past misschien niet meer als de machine wordt vervangen. Samen rekent men vaak 15 tot 25% van de waarde per jaar, een vuistregel: hier 12.000 tot 20.000 euro. Zet dat naast de stilstand die de kast voorkomt.',
         },
         {
           q: 'Een fabriek heeft voor €80.000 een reservereductor liggen, omdat een nieuwe negen maanden levertijd heeft. Door welke verandering kan ze zonder die reserve?',

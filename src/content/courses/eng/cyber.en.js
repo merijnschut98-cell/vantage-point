@@ -3318,15 +3318,15 @@ export default {
           "why": "Without the first step you do not know which flaw or account to close. That is why many companies keep logs for at least several months."
         },
         {
-          "q": "A factory has been hacked. The backups date from before the attack and are clean. The director wants to restore them tonight, because downtime costs money. How the hacker got in is not known yet. What do you advise?",
+          "q": "A hacker got into a factory with the password of a maintenance company. The infected PCs have now been wiped and the backups are clean. What do you do first, before you restore the backups?",
           "options": [
-            "First close the hole and change the passwords, then restore",
-            "Restore tonight and find out tomorrow where the hole is",
-            "Restore tonight and let the virus scanner keep watch",
-            "First wipe the infected PCs and then restore at once"
+            "Changing that password and closing that access",
+            "Updating the virus scanner on the wiped PCs",
+            "Keeping the backups in a second place as well",
+            "Starting the factory by hand in order to save time"
           ],
-          "answer": "First close the hole and change the passwords, then restore",
-          "why": "Restoring without closing the hole is mopping with the tap running. The attacker still has the hole or the stolen password and walks straight back in, now into your fresh systems. Wiping PCs removes the malware, but not that hole. And a scanner often does not see someone with a valid password."
+          "answer": "Changing that password and closing that access",
+          "why": "Wiping PCs removes the malware, but not the way in. With the same password the hacker walks straight back in, now into your clean systems. A virus scanner often does not see someone with a valid password. A second copy is sensible, but it does not close the door."
         },
         {
           "q": "In 2017 the NotPetya malware made computers unusable at many companies. The screen showed a ransom message. One company considered paying to get its data back. Why was there no point?",

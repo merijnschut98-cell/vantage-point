@@ -1411,11 +1411,11 @@ export default {
       said: 'What engineers say: “There are 120 bottlenecks in the IP, but we manage nine a year. The plan now says so honestly.”',
       recall: [
         {
-          q: 'A municipality wants to build a new housing estate in eight years. It takes the grid operator’s investment plan to see whether there will be enough power then. What does it find in there? Select all that apply.',
+          q: 'A port wants to use twice as much power in eight years. It reads the grid operator’s investment plan to see whether the grid can handle that by then. What does it find in there? Select all that apply.',
           kind: 'all',
-          options: ['What a home on that estate will pay per month for power', 'How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'In which order the grid operator connects companies on the waiting list', 'What it is going to build and what that costs', 'What it will not finish in time'],
+          options: ['What the port will pay per month for power', 'How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'In which order the grid operator connects companies on the waiting list', 'What it is going to build and what that costs', 'What it will not finish in time'],
           answers: ['How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'What it is going to build and what that costs', 'What it will not finish in time'],
-          why: 'The plan looks at least ten years ahead: scenarios, bottlenecks, measures, costs and what will not be done in time. So the municipality sees whether its estate is on the map. It is about the grid itself. What a customer pays and who goes first on the waiting list are not in it.',
+          why: 'The plan looks at least ten years ahead: scenarios, bottlenecks, measures, costs and what will not be done in time. So the port sees whether anything is built in its area. It is about the grid itself. What a customer pays and who goes first on the waiting list are not in it.',
         },
         {
           lintOk: 'Acting on complaints is how many people picture a regulator; the plans are reviewed in a fixed round.',

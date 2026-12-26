@@ -2287,9 +2287,9 @@ export default {
       pre: [
         {
           q: 'A factory makes steam with a gas boiler and the gas bill is high. Four colleagues each point to a spot where heat gets away. Which spot usually costs the most?',
-          options: ['The stack: hot exhaust smoke goes out there', 'The casing: it is very warm beside the boiler', 'The water inlet: cooler water goes in there', 'The blowdown: boiling boiler water runs off there'],
-          answer: 'The stack: hot exhaust smoke goes out there',
-          why: 'The flame heats the water, but the burnt air goes up the stack hot. The hotter the smoke, the more gas you burn for nothing. The casing is insulated and only a little water goes out through the blowdown. So look at the flue gas temperature first.',
+          options: ['The stack: the burnt gases leave there', 'The casing: it gives off heat day and night', 'The water inlet: cooler water goes in there', 'The blowdown: boiling boiler water runs off there'],
+          answer: 'The stack: the burnt gases leave there',
+          why: 'The flame heats the water, but the burnt gases go up the stack hot. The hotter that flue gas, the more gas you burn for nothing. The casing is insulated and only a little water goes out through the blowdown. So look at the flue gas temperature first.',
         },
       ],
       parts: [

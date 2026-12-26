@@ -1257,12 +1257,12 @@ export default {
           q: 'The price of a moulded part is made up of four items. Four things change at the supplier, and each makes one item dearer per part. Which item goes with which change?',
           kind: 'match',
           pairs: [
-            ['Material', 'The price of the plastic pellets goes up'],
-            ['Machine', 'The press stands still more often and makes fewer parts an hour'],
-            ['Mould', 'The client orders far fewer parts than was agreed'],
-            ['Other', 'A step is added after moulding: printing'],
+            ['Material', 'Each part gets a few grams heavier, in the same time'],
+            ['Machine', 'Each part has to cool longer in the press'],
+            ['Mould', 'The client stops after half of the agreed number'],
+            ['Other', 'Each part now goes into a bag of its own'],
           ],
-          why: 'You pay for plastic by the kilo. You pay for the press by the hour, so fewer good parts an hour make each part dearer. You buy the mould once: spread it over fewer parts, and each part carries more. That way you see with which item a supplier has to explain a higher price.',
+          why: 'You pay for plastic by the kilo. You pay for the press by the hour, so longer cooling gives fewer parts an hour and makes each part dearer. You buy the mould once: spread it over fewer parts, and each part carries more. That way you see with which item a supplier has to explain a higher price.',
         },
         {
           q: 'A client orders 200,000 caps. With each stroke (a shot) a press makes several caps at once. The planner wants to know how many hours that takes. In what order does he work it out?',
@@ -2095,15 +2095,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A moulding press pushes hot plastic into a mould, a steel form of two halves. Four parts are rejected. What probably went wrong with each?',
+          q: 'A press injects hot plastic into a mould, a steel form of two halves. Four parts are rejected. What does the setter try for each defect?',
           kind: 'match',
           pairs: [
-            ['The part is not completely full', 'The plastic was too cold and froze too early'],
-            ['There is a thin film along the edge', 'The two halves of the mould opened by a tiny gap'],
-            ['There is a dent above a thick area', 'The press held pressure too briefly, while the core still shrank'],
-            ['There is a small black scorch mark', 'Air was trapped and became extremely hot'],
+            ['The part is not completely full: the plastic froze too early', 'Making the plastic or the mould warmer'],
+            ['There is a thin film along the edge', 'Holding the mould shut with more force'],
+            ['There is a dent above a thick area', 'Packing in plastic for longer'],
+            ['There is a small black scorch mark', 'Cleaning the slits that let air out'],
           ],
-          why: 'These are a short shot, flash, a sink mark and a burn mark. If the plastic freezes too early, the mould does not fill. Plastic runs out through a gap. A thick part shrinks inside and pulls the outside along. And trapped air gets so hot that it scorches the plastic.',
+          why: 'Warm plastic flows further before it freezes. The thin film (flash) runs out through a gap. The dent (sink mark) forms because the core shrinks; packing in plastic makes up for that. And air that cannot get out becomes so hot that it scorches the plastic. Change one thing at a time, then you see what helped.',
         },
         {
           q: 'A plastic tray has dents, right above the thick areas. The client wants to know how they form. Put in the right order what happens in the mould, the steel form.',
@@ -2652,9 +2652,9 @@ export default {
       figure: 'eng.moulding.window',
       title: 'The five settings',
       pre: [
-        { q: 'A press quickly fills a mould with hot plastic. Just before it is full, the press has to switch to gentle holding pressure, or the mould gets too full. Which setting controls that moment?',
-          options: ['The cooling time: how long the mould stays shut', 'The switchover point: where the filling stops', 'The injection speed: how fast the mould fills', 'The holding time: how long the press keeps pushing'],
-          answer: 'The switchover point: where the filling stops',
+        { q: 'A press injects hot plastic into a mould and then holds gentle pressure. Now it keeps pushing at full speed for too long: the mould gets too full and a thin film appears at the edge. Which setting do you change?',
+          options: ['The cooling time: how long the mould stays shut', 'The switchover point: where the holding starts', 'The injection speed: how fast the mould fills', 'The holding time: how long the press keeps pushing'],
+          answer: 'The switchover point: where the holding starts',
           why: 'At the switchover point the press stops filling and starts holding pressure, to make up for shrinkage. Switching too late gives an overfilled mould and a thin film at the edge (flash). The speed says how fast it fills, and the holding time only starts after that.',
         },
       ],

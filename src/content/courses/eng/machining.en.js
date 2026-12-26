@@ -1343,10 +1343,10 @@ export default {
           why: 'A twist drill has no sharp edge in the middle of its point, so on a smooth face it slides sideways first. That is walking. A short, stiff centre drill makes a dimple beforehand, and there the cone point finds its grip.',
         },
         {
-          q: 'A steel plate needs a hole for a pin that fits tightly. The hole may be off by a few hundredths of a millimetre at most. In what order do you make it?',
+          q: 'A steel plate needs a hole for a pin that fits tightly. The hole may be off by one hundredth of a millimetre at most. In what order do you make it?',
           kind: 'order',
           items: ['Make a dimple in the right place with a short, stiff drill', 'Drill a slightly undersized hole in that dimple with a twist drill', 'Bring that hole to the right size with a reamer'],
-          why: 'Without a dimple the twist drill walks away over the smooth steel. A drilled hole is a few hundredths too big or too small, and that is too coarse for a pin. The reamer takes off one more thin layer. It follows the hole that is there, so it does not straighten a crooked one.',
+          why: 'Without a dimple the twist drill walks away over the smooth steel. A drilled hole is soon off by a few hundredths, and that is too coarse for this pin. The reamer takes off one more thin layer. It follows the hole that is there, so it does not straighten a crooked one.',
         },
       ],
       situation: {
@@ -1815,9 +1815,9 @@ export default {
         {
           q: 'In a batch of steel plates the holes have the right size, but they sit a little off their place. Which causes do you check? Select all that apply.',
           kind: 'all',
-          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A reamer that is worn and makes the hole too tight', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
+          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A blunt reamer, which brings the drilled hole to size', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
           answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
-          why: 'A drill can slide away at the start, a long tool bends sideways, a wrong zero point shifts everything and in a poor fixture the plate lies askew. A worn reamer changes the size of the hole, but not its place: it follows the hole that is already there.',
+          why: 'A drill can slide away at the start, a long tool bends sideways, a wrong zero point shifts everything and in a poor fixture the plate lies askew. A reamer follows the hole that is already there. If it is blunt, the size or the wall gets worse, but the place stays the same.',
         },
       ],
       situation: {

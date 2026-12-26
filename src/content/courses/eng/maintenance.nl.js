@@ -633,7 +633,7 @@ export default {
           q: 'Een machine moet dagelijks worden schoongemaakt, nagekeken en gesmeerd. Een fabriek kiest voor TPM, een Japanse aanpak om storingen te voorkomen. Bij wie legt die aanpak dit werk?',
           options: ['Bij de operator, die er de hele dag naast staat', 'Bij de monteur, die de machine repareert als hij stukgaat', 'Bij een vaste smeerploeg, die langs de machines gaat', 'Bij de teamleider, die voor de machines verantwoordelijk is'],
           answer: 'Bij de operator, die er de hele dag naast staat',
-          why: 'De operator merkt een lek, een vreemd geluid of een losse bout als eerste. De monteur leert hem hoe hij controleert en smeert, en houdt zelf tijd over voor lastiger werk. In TPM heet dit autonoom onderhoud.',
+          why: 'De operator merkt een lek, een vreemd geluid of een losse bout als eerste. De monteur leert hem hoe hij controleert en smeert, en houdt zelf tijd over voor lastiger werk. Dit heet autonoom onderhoud. Schoonmaken en smeren doet de operator als de machine stilstaat en niet onverwacht kan starten.',
         },
       ],
       parts: [

@@ -3508,15 +3508,15 @@ export default {
           why: 'Een scheur begint op een plek met een piek in de spanning. Verdeelt de lijm de kracht over het vlak, dan zijn die pieken kleiner en duurt het veel langer voor er een scheur groeit.',
         },
         {
-          q: 'Een fabriek maakt ventilatiekanalen van dunne, gelakte plaat. Ze zet de delen vast door ze te clinchen: een stempel drukt de twee platen in een mal in elkaar. Wat klopt? Kies alle juiste antwoorden.',
+          q: 'Een fabriek maakt ventilatiekanalen van dunne, verzinkte plaat. Ze zet de delen vast door ze te clinchen: een stempel drukt de twee platen in een mal in elkaar. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Zo’n verbinding is sterker dan een laspunt',
             'Er zijn geen schroeven of klinknagels nodig',
             'Eerst boort iemand een gat door de platen',
-            'De lak verbrandt niet, want er komt geen hitte bij',
+            'De zinklaag verbrandt niet, want er komt geen hitte bij',
           ],
-          answers: ['Er zijn geen schroeven of klinknagels nodig', 'De lak verbrandt niet, want er komt geen hitte bij'],
+          answers: ['Er zijn geen schroeven of klinknagels nodig', 'De zinklaag verbrandt niet, want er komt geen hitte bij'],
           why: 'De platen haken in elkaar, zoals twee papieren bekertjes die je in elkaar drukt. Dat is goedkoop en snel. Meestal is het wel zwakker dan een laspunt. Voor een ventilatiekanaal is dat genoeg, voor een deel dat veel moet dragen vaak niet.',
         },
         {

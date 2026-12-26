@@ -815,7 +815,7 @@ export default {
           q: 'A robot arm stands still. The screen says that a drive has failed: the part that feeds power to a motor in the arm. Where does the technician have to be?',
           options: ['At the gripper, on the wrist of the arm', 'At the hand tablet, on the long cable', 'At the fence, in the switch that stops the robot', 'At the controller cabinet, next to the arm'],
           answer: 'At the controller cabinet, next to the arm',
-          why: 'The cabinet holds the drives and the computer that runs the program. The motors themselves are in the arm. With the hand tablet (teach pendant) you operate the robot and teach it positions. Before touching anything, the technician switches the power off, locks the switch and measures that the voltage is gone.',
+          why: 'The cabinet holds the drives and the computer that runs the program. The motors themselves are in the arm. Before touching anything, the technician switches the power off and locks the switch. Then he waits as long as the manual says, because dangerous voltage remains for a while, and measures that it is gone.',
         },
         {
           q: 'A robot crashes and its tool gets bent. Since then every taught position is slightly off. What does the setter check?',
@@ -2246,9 +2246,9 @@ export default {
         },
         {
           q: 'A line makes four versions of a product and changes over four times a shift, fifteen minutes each time. Together that costs an hour. Which plan makes that loss smaller?',
-          options: ['Making orders of the same version one after another', 'Dropping a version from the brochure that hardly anyone buys', 'Putting an extra operator at the slowest station', 'Making bigger buffers between the stations'],
+          options: ['Making orders of the same version one after another', 'Running the line faster in between the changeovers', 'Putting an extra operator at the slowest station', 'Making bigger buffers between the stations'],
           answer: 'Making orders of the same version one after another',
-          why: 'The loss is how often you change over, times how long it takes. If you put the same versions one after another, you change over less often. Making the changeover itself shorter works too. A version you hardly ever make costs little changeover time, so dropping it hardly helps.',
+          why: 'The loss is how often you change over, times how long it takes. If you put the same versions one after another, you change over less often. Making the changeover itself shorter works too. Running faster may win back output, but the changeovers still cost an hour.',
         },
         {
           q: 'A factory makes a pump in four versions. It can set up four lines, or one line that the versions go over in turn. What is the biggest advantage of one line?',
@@ -3219,9 +3219,9 @@ export default {
       pre: [
         {
           q: 'An automatic line makes less than planned. The crew writes down breakdowns from five minutes, maintenance and changeovers. Still, an hour per shift stays unexplained. Where is that hour, most likely?',
-          options: ['In jams of a few seconds, which are quickly cleared', 'In planned maintenance that took longer than expected', 'In a few long breakdowns that someone did not understand well', 'In changeovers, which take longer for one product than another'],
-          answer: 'In jams of a few seconds, which are quickly cleared',
-          why: 'Maintenance, changeovers and long breakdowns are on the list, even when they overrun. A product that sticks for a moment, the operator taps loose and does not write down. If that happens a hundred times a shift, an hour is soon gone. Such short stops are called micro-stops.',
+          options: ['In jams of half a minute, which are quickly cleared', 'In planned maintenance that took longer than expected', 'In a few long breakdowns that someone did not understand well', 'In changeovers, which take longer for one product than another'],
+          answer: 'In jams of half a minute, which are quickly cleared',
+          why: 'Maintenance, changeovers and long breakdowns are on the list, even when they overrun. A product that sticks for a moment, the operator taps loose and does not write down. If that costs half a minute and happens 120 times a shift, an hour is gone. Such short stops are called micro-stops.',
         },
       ],
       parts: [
@@ -3577,9 +3577,9 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automate or not: labour, volume, variation and quality',
       pre: [
-        { q: 'A plant wants to buy its first robot. Four departments put forward a job. Which job is best to start with?',
-          options: ['Moving a heavy machine, once a week', 'Putting the same metal blank into a press, all day', 'Assembling small batches, with 40 variants', 'Judging scratches that operators often disagree about'],
-          answer: 'Putting the same metal blank into a press, all day',
+        { q: 'Four departments ask for a robot, but there is money for one. It will be the plant’s first robot. Which job does it best choose?',
+          options: ['Moving a heavy machine, once a week', 'Putting the same bottle into a box, all day long', 'Assembling small batches, with 40 variants', 'Judging scratches that operators often disagree about'],
+          answer: 'Putting the same bottle into a box, all day long',
           why: 'A robot is good at the same movement, very often. A job of once a week does not pay it back. With 40 versions you keep needing another program. And where people do not agree, a robot does not know either.',
         },
       ],
@@ -3661,7 +3661,7 @@ export default {
         },
         {
           q: 'A supplier looks at four jobs a robot could do. Which job will be the hardest?',
-          options: ['Pushing rubber hoses in 30 sizes onto a pump', 'Screwing two million identical caps a year onto bottles', 'Picking up heavy parts that lie in a fixed place', 'Stacking boxes, also in the evening and at night'],
+          options: ['Pushing rubber hoses in 30 sizes onto a pump', 'Screwing two million identical caps a year onto bottles', 'Picking up heavy parts that lie in a fixed place', 'Putting identical crates on a belt, also in the evening and at night'],
           answer: 'Pushing rubber hoses in 30 sizes onto a pump',
           why: 'A robot repeats a fixed movement. A floppy hose lies slightly differently each time, so it misses. And 30 sizes keep asking for another program or another gripper. Heavy, very often or at night is no problem for a robot.',
         },
@@ -3876,8 +3876,8 @@ export default {
       pre: [
         {
           q: 'A director wants a robot cell. The robot itself costs 60,000 euros. A gripper, a fence, conveyors, design and programming come on top. How much does all that usually cost together?',
-          options: ['More than the robot, up to three times as much', 'Roughly a tenth of the price of the robot', 'Roughly a quarter of the price of the robot', 'Roughly half of the price of the robot'],
-          answer: 'More than the robot, up to three times as much',
+          options: ['More than the robot, sometimes triple the price', 'Roughly a tenth of the price of the robot', 'Roughly a quarter of the price of the robot', 'Roughly half of the price of the robot'],
+          answer: 'More than the robot, sometimes triple the price',
           why: 'The robot is often well under half of the whole cell, sometimes just a quarter. You buy a robot ready-made, but the rest is designed, built and tested for your product. So ask for a price for the whole cell, not for the arm.',
         },
       ],

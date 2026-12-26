@@ -1258,12 +1258,12 @@ export default {
           q: 'De prijs van een spuitgietproduct bestaat uit vier posten. Bij de leverancier veranderen vier dingen, en elk maakt één post per stuk duurder. Welke post hoort bij welke verandering?',
           kind: 'match',
           pairs: [
-            ['Materiaal', 'De prijs van de kunststofkorrels gaat omhoog'],
-            ['Machine', 'De pers staat vaker stil en maakt minder stuks per uur'],
-            ['Matrijs', 'De klant bestelt veel minder stuks dan was afgesproken'],
-            ['Overig', 'Er komt na het spuiten een stap bij: bedrukken'],
+            ['Materiaal', 'Elk product wordt een paar gram zwaarder, in dezelfde tijd'],
+            ['Machine', 'Elk product moet langer afkoelen in de pers'],
+            ['Matrijs', 'De klant stopt na de helft van het afgesproken aantal'],
+            ['Overig', 'Elk product gaat voortaan apart in een zakje'],
           ],
-          why: 'Kunststof betaal je per kilo. De pers betaal je per uur, dus minder goede stuks per uur maakt elk stuk duurder. De matrijs koop je één keer: verdeel je die over minder stuks, dan draagt elk stuk meer. Zo zie je met welke post een leverancier een hogere prijs moet uitleggen.',
+          why: 'Kunststof betaal je per kilo. De pers betaal je per uur, dus langer koelen geeft minder stuks per uur en maakt elk stuk duurder. De matrijs koop je één keer: verdeel je die over minder stuks, dan draagt elk stuk meer. Zo zie je met welke post een leverancier een hogere prijs moet uitleggen.',
         },
         {
           q: 'Een klant bestelt 200.000 doppen. Een pers maakt met iedere slag (een shot) meerdere doppen tegelijk. De planner wil weten hoeveel uur dat duurt. In welke volgorde rekent hij?',
@@ -2096,15 +2096,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een spuitgietpers perst hete kunststof in een matrijs, een stalen vorm van twee helften. Vier producten worden afgekeurd. Wat ging er bij elk waarschijnlijk mis?',
+          q: 'Een pers spuit hete kunststof in een matrijs, een stalen vorm van twee helften. Vier producten worden afgekeurd. Wat probeert de insteller bij elke fout?',
           kind: 'match',
           pairs: [
-            ['Het product is niet helemaal vol', 'De kunststof was te koud en stolde te vroeg'],
-            ['Er zit een dun vliesje aan de rand', 'De twee helften van de matrijs weken een kiertje uiteen'],
-            ['Er zit een deukje boven een dik deel', 'De pers drukte te kort na, terwijl de kern nog kromp'],
-            ['Er zit een zwart schroeiplekje op', 'Lucht zat opgesloten en werd gloeiend heet'],
+            ['Het product is niet helemaal vol: de kunststof stolde te vroeg', 'De kunststof of de matrijs warmer maken'],
+            ['Er zit een dun vliesje aan de rand', 'De matrijs met meer kracht dichthouden'],
+            ['Er zit een deukje boven een dik deel', 'Langer kunststof blijven bijpersen'],
+            ['Er zit een zwart schroeiplekje op', 'De sleufjes schoonmaken waar lucht door weg kan'],
           ],
-          why: 'Dit zijn een short shot, braam, een inzakplek en een brandplek. Stolt de kunststof te vroeg, dan raakt de vorm niet vol. Door een kier loopt kunststof naar buiten. Een dik deel krimpt van binnen en trekt de buitenkant mee. En opgesloten lucht wordt zo heet dat hij de kunststof schroeit.',
+          why: 'Warme kunststof stroomt verder voordat hij stolt. Het vliesje (braam) loopt door een kier naar buiten. Het deukje (inzakplek) ontstaat doordat de kern krimpt; bijpersen vult dat aan. En lucht die niet weg kan, wordt zo heet dat de kunststof schroeit. Verander één ding tegelijk, dan zie je wat hielp.',
         },
         {
           q: 'Een kunststof bak heeft deukjes, precies boven de dikke stukken. De klant wil weten hoe die ontstaan. Zet in de goede volgorde wat er in de matrijs, de stalen vorm, gebeurt.',
@@ -2654,9 +2654,9 @@ export default {
       title: 'De vijf instellingen',
       pre: [
         {
-          q: 'Een pers spuit een vorm snel vol met hete kunststof. Net voor hij vol is, moet de pers overgaan op rustig nadrukken, anders raakt de vorm te vol. Welke instelling regelt dat moment?',
-          options: ['De koeltijd: hoelang de vorm dicht blijft', 'Het omschakelpunt: waar het vullen stopt', 'De inspuitsnelheid: hoe snel de vorm volloopt', 'De nadruktijd: hoelang de pers nadrukt'],
-          answer: 'Het omschakelpunt: waar het vullen stopt',
+          q: 'Een pers spuit hete kunststof in een vorm en drukt daarna rustig na. Nu blijft hij te lang op volle snelheid duwen: de vorm raakt te vol en er komt een vliesje aan de rand. Welke instelling verander je?',
+          options: ['De koeltijd: hoelang de vorm dicht blijft', 'Het omschakelpunt: waar het nadrukken begint', 'De inspuitsnelheid: hoe snel de vorm volloopt', 'De nadruktijd: hoelang de pers nadrukt'],
+          answer: 'Het omschakelpunt: waar het nadrukken begint',
           why: 'Op het omschakelpunt stopt de pers met vullen en begint ze met nadrukken, om de krimp op te vangen. Te laat omschakelen geeft een overvolle vorm en een vliesje aan de rand (braam). De snelheid zegt hoe vlug ze vult, en de nadruktijd begint pas daarna.',
         },
       ],

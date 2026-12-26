@@ -3497,15 +3497,15 @@ export default {
           why: 'A crack starts where the stress peaks. If the adhesive spreads the force over the area, those peaks are smaller and it takes much longer for a crack to grow.',
         },
         {
-          q: 'A factory makes ventilation ducts from thin, painted sheet. It joins the parts by clinching: a punch presses the two sheets into each other in a die. What is true? Select all that apply.',
+          q: 'A factory makes ventilation ducts from thin, galvanised sheet. It joins the parts by clinching: a punch presses the two sheets into each other in a die. What is true? Select all that apply.',
           kind: 'all',
           options: [
             'Such a joint is stronger than a spot weld',
             'No screws or rivets are needed',
             'First someone drills a hole through the sheets',
-            'The paint does not burn, because no heat is involved',
+            'The zinc layer does not burn off, because no heat is involved',
           ],
-          answers: ['No screws or rivets are needed', 'The paint does not burn, because no heat is involved'],
+          answers: ['No screws or rivets are needed', 'The zinc layer does not burn off, because no heat is involved'],
           why: 'The sheets hook into each other, like two paper cups you press together. That is cheap and fast. It is usually weaker than a spot weld, though. For a ventilation duct that is enough, for a part that has to carry a lot it often is not.',
         },
         {
@@ -4351,7 +4351,7 @@ export default {
           q: 'At a welding robot the operator loads parts on one side while the robot welds on the other. What protects him from the moving arm? Select all that apply.',
           kind: 'all',
           options: [
-            'A colleague who stands ready to stop the robot',
+            'A colleague who stays beside the robot’s emergency stop',
             'A fence with doors that stop the robot when they open',
             'A curtain against the bright light of the welding',
             'A light curtain that stops the movement when someone reaches through',

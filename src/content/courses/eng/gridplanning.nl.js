@@ -1414,11 +1414,11 @@ export default {
       said: 'Wat engineers zeggen: “In het IP staan 120 knelpunten, maar we halen er negen per jaar. Dat staat er nu ook eerlijk in.”',
       recall: [
         {
-          q: 'Een gemeente wil over acht jaar een nieuwe woonwijk bouwen. Ze pakt het investeringsplan van de netbeheerder erbij om te zien of er dan genoeg stroom is. Wat vindt ze daarin? Kies alle juiste antwoorden.',
+          q: 'Een haven wil over acht jaar twee keer zoveel stroom gebruiken. Ze leest het investeringsplan van de netbeheerder om te zien of het net dat dan aankan. Wat vindt ze daarin? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Wat een huis in die wijk straks per maand voor stroom betaalt', 'Hoe de vraag naar stroom volgens de netbeheerder kan groeien', 'Waar het net de komende jaren te vol wordt', 'In welke volgorde de netbeheerder bedrijven op de wachtlijst aansluit', 'Wat hij gaat bouwen en wat dat kost', 'Wat hij niet op tijd klaar krijgt'],
+          options: ['Wat de haven straks per maand voor stroom betaalt', 'Hoe de vraag naar stroom volgens de netbeheerder kan groeien', 'Waar het net de komende jaren te vol wordt', 'In welke volgorde de netbeheerder bedrijven op de wachtlijst aansluit', 'Wat hij gaat bouwen en wat dat kost', 'Wat hij niet op tijd klaar krijgt'],
           answers: ['Hoe de vraag naar stroom volgens de netbeheerder kan groeien', 'Waar het net de komende jaren te vol wordt', 'Wat hij gaat bouwen en wat dat kost', 'Wat hij niet op tijd klaar krijgt'],
-          why: 'Het plan kijkt minstens tien jaar vooruit: scenario’s, knelpunten, maatregelen, kosten en wat niet op tijd lukt. Zo ziet de gemeente of haar wijk op de kaart staat. Het gaat over het net zelf. Wat een klant betaalt en wie op de wachtlijst voorgaat, staat er niet in.',
+          why: 'Het plan kijkt minstens tien jaar vooruit: scenario’s, knelpunten, maatregelen, kosten en wat niet op tijd lukt. Zo ziet de haven of er op haar plek gebouwd wordt. Het gaat over het net zelf. Wat een klant betaalt en wie op de wachtlijst voorgaat, staat er niet in.',
         },
         {
           q: 'Een netbeheerder maakt een plan met alle kabels en stations die hij gaat bouwen. De toezichthouder, de ACM, keurt dat. Hoe vaak komt er zo’n nieuw plan om te keuren?',

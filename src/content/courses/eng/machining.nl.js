@@ -715,7 +715,7 @@ export default {
           why: 'Een ronde frees past niet helemaal in een binnenhoek, maar bij een buitenomtrek gaat hij buitenom de hoek. Beide rechte kanten worden tot het einde doorgesneden en komen dus scherp samen.',
         },
         {
-          q: 'Een ruw blok staal van 20 bij 20 centimeter moet aan de bovenkant vlak worden, in een paar banen. Welk gereedschap zet de frezer in de machine?',
+          q: 'De bovenkant van een ruw blok staal, 20 bij 20 centimeter, moet in een paar banen recht en glad worden. Welk gereedschap zet de frezer in de machine?',
           hint: 'Bedenk bij elk gereedschap welke vorm het achterlaat op een werkstuk.',
           options: ['Een ruimer: die maakt een gat in een blok op maat', 'Een vlakfrees: een brede schijf met snijplaatjes rondom', 'Een tap: die snijdt schroefdraad in een gat', 'Een vingerfrees: een smalle staaf voor sleuven en zijkanten'],
           answer: 'Een vlakfrees: een brede schijf met snijplaatjes rondom',
@@ -1343,10 +1343,10 @@ export default {
           why: 'Een spiraalboor heeft in het midden van de punt geen scherpe snijkant, dus op een glad vlak glijdt hij eerst opzij. Dat is weglopen. Een korte, stijve centreerboor maakt vooraf een kuiltje, en daarin vindt de kegelpunt houvast.',
         },
         {
-          q: 'In een stalen plaat moet een gat komen voor een pen die er strak in past. Het gat mag maar een paar honderdsten van een millimeter afwijken. In welke volgorde maak je het?',
+          q: 'In een stalen plaat moet een gat komen voor een pen die er strak in past. Het gat mag hooguit een honderdste millimeter afwijken. In welke volgorde maak je het?',
           kind: 'order',
           items: ['Met een korte, stijve boor een kuiltje op de juiste plek maken', 'Met een spiraalboor in dat kuiltje een iets te klein gat boren', 'Dat gat met een ruimer op de juiste maat brengen'],
-          why: 'Zonder kuiltje loopt de spiraalboor over het gladde staal weg. Een geboord gat is een paar honderdsten te groot of te klein, en dat is te grof voor een pen. De ruimer haalt er nog een dun laagje af. Hij volgt het gat dat er al is, dus een scheef gat maakt hij niet recht.',
+          why: 'Zonder kuiltje loopt de spiraalboor over het gladde staal weg. Een geboord gat wijkt al snel een paar honderdsten af, en dat is te grof voor deze pen. De ruimer haalt er nog een dun laagje af. Hij volgt het gat dat er al is, dus een scheef gat maakt hij niet recht.',
         },
       ],
       situation: {
@@ -1814,9 +1814,9 @@ export default {
         {
           q: 'Bij een serie stalen platen hebben de gaten de goede maat, maar ze zitten een stukje naast hun plek. Welke oorzaken ga je na? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een versleten ruimer die de gaten te krap maakt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin de plaat niet goed ligt'],
+          options: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een botte ruimer, die het geboorde gat op maat brengt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin de plaat niet goed ligt'],
           answers: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin de plaat niet goed ligt'],
-          why: 'Een boor kan bij het begin wegglijden, een lang gereedschap buigt opzij, een fout nulpunt verschuift alles en in een slechte mal ligt de plaat scheef. Een versleten ruimer verandert de maat van het gat, maar niet de plek: hij volgt het gat dat er al is.',
+          why: 'Een boor kan bij het begin wegglijden, een lang gereedschap buigt opzij, een fout nulpunt verschuift alles en in een slechte mal ligt de plaat scheef. Een ruimer volgt het gat dat er al is. Is hij bot, dan worden de maat of de wand slechter, maar de plek blijft gelijk.',
         },
       ],
       situation: {

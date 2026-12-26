@@ -1832,7 +1832,7 @@ export default {
             "De buitentemperatuur, omdat die in de loop van de dag verandert"
           ],
           "answer": "De druk in een leiding waar een klep ineens dichtslaat",
-          "why": "Kies het interval op hoe snel iets verandert, niet op hoe belangrijk het is. Een drukpiek duurt milliseconden: lees je een keer per minuut, dan zie je hem niet. Een oven en een volle tank veranderen langzaam, dus daar mis je met een paar metingen per minuut niets."
+          "why": "Kies het interval op hoe snel iets verandert, niet op hoe belangrijk het is. Een drukpiek duurt milliseconden: lees je een keer per minuut, dan zie je hem niet. Een oven en een grote tank veranderen langzaam, dus daar mis je met een paar metingen per minuut niets."
         }
       ],
       "practice": [
@@ -3361,7 +3361,7 @@ export default {
             "De overheid, want die controleert of de regels kloppen"
           ],
           "answer": "De fabriek, want zij bezit en gebruikt de installatie",
-          "why": "De norm noemt de fabriek de asseteigenaar. Zij heeft de schade als het misgaat, dus zij kiest welk risico ze accepteert. De fabrikant moet het lek melden en een update maken, en de integrator helpt die plaatsen. Kan er iemand gewond raken, dan is doordraaien geen keuze: dan stop je."
+          "why": "De norm noemt de fabriek de asseteigenaar. Zij heeft de schade als het misgaat, dus zij kiest welk risico ze accepteert. De fabrikant levert een update en de integrator helpt die plaatsen, maar zij beslissen niet voor de fabriek. Kan er iemand gewond raken, dan is doordraaien geen keuze: dan stop je."
         },
         {
           hint: 'Een stuurgroep stuurt. Welke van deze vier is sturen en niet zelf uitvoeren?',

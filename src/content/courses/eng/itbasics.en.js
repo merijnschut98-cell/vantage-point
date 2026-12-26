@@ -448,13 +448,13 @@ export default {
         {
           "q": "In the office a stolen file is often the worst a hacker can do. In the plant, machines are connected to the network. What is usually the worst there?",
           "options": [
-            "That a competitor can read the production figures",
+            "That a hacker passes the recipes to a competitor",
             "That a machine stops or moves unexpectedly",
             "That the office gets no figures from the line for a day",
-            "That a screen at the line runs an old version"
+            "That the measurements of the plant disappear"
           ],
           "answer": "That a machine stops or moves unexpectedly",
-          "why": "If a machine moves unexpectedly, someone can get hurt. If the line stands still, that costs money by the hour. So on the floor safety and keeping going come first, and secrecy usually comes after that. An update sometimes waits for a shutdown, and until then you shield the machine."
+          "why": "If a machine moves unexpectedly, someone can get hurt. If the line stands still, that costs money by the hour. So on the floor safety and keeping going come first. Stolen recipes and lost measurements are damage too, but nobody gets hurt by them and the line can go on."
         }
       ],
       "parts": [
@@ -1498,9 +1498,9 @@ export default {
         {
           "q": "A plant keeps copies of its data on a disk next to the server. It also wants to be able to go on after a fire, or after ransomware that encrypts the whole network. Which agreement helps best with that?",
           "options": [
-            "Three copies on three separate disks, in a cabinet in the server room",
+            "Three copies on two kinds of storage, in a cabinet in the server room",
             "Two copies on the same kind of disk, in a safe at the office",
-            "Three copies on disks elsewhere, on the network day and night",
+            "Three copies on two kinds of storage, one in another town on the same network",
             "Three copies on two kinds of storage, one elsewhere and off the network"
           ],
           "answer": "Three copies on two kinds of storage, one elsewhere and off the network",
@@ -1933,15 +1933,15 @@ export default {
           "why": "Each piece of data belongs in one place: the mobile number goes in the staff table, and the staff number in the stop row leads to it. Copied into many rows, it leaves old versions behind."
         },
         {
-          "q": "In the field “minutes of downtime” an operator enters: about 10. The program refuses it, because the database behind it does not accept it. Why not?",
+          "q": "In the field “minutes of downtime” the database accepts a number and refuses text. A shift leader wants operators to be able to enter “about 10” there too. What goes wrong then?",
           "options": [
-            "IT has locked the field for operators",
-            "This field takes a number, and this is text",
-            "The text is longer than fits in this field",
-            "The database first wants to see an order or a reason"
+            "Operators can then also leave the field empty",
+            "The minutes can no longer be added up later",
+            "The list of stops no longer fits on one screen",
+            "Text can then get into the other fields too"
           ],
-          "answer": "This field takes a number, and this is text",
-          "why": "In a database it is fixed per column what may go in, here a number. If “about 10” were in it, you could no longer add up the minutes later. So refusing is not a fault, but a protection of your report. With 10 it does work."
+          "answer": "The minutes can no longer be added up later",
+          "why": "A report cannot calculate with “about 10”, so the total per week is no longer right. In a database it is fixed per column what may go in. So refusing is not a fault, but a protection of your report. The rule holds per column, so other fields do not change with it."
         },
         {
           "q": "You want to put downtime from the production system next to repairs from the maintenance system. A machine has a different number in each system. What helps you? Select all that apply.",

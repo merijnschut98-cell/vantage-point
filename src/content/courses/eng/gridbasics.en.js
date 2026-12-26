@@ -1081,11 +1081,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A digger hits a cable of 10,000 volts: the medium-voltage grid, between the tall pylons and the cable in your street. Part of the town loses power. What is true? Select all that apply.',
+          q: 'An old cable of 10,000 volts fails underground. It belongs to the medium-voltage grid, between the tall pylons and the cable in your street. Part of the town loses power. What is true? Select all that apply.',
           kind: 'all',
           options: ['The homes were connected directly to this cable', 'The transformer kiosks in the neighbourhood no longer get power', 'A factory can also be connected directly to this cable', 'TenneT has to repair the cable', 'The regional grid operator has to repair the cable'],
           answers: ['The transformer kiosks in the neighbourhood no longer get power', 'A factory can also be connected directly to this cable', 'The regional grid operator has to repair the cable'],
-          why: 'For a home 10,000 volts is far too high. A transformer kiosk (distribution substation) first turns it into 230 and 400 volts. A factory often has its own transformer. TenneT runs the high voltage, from 110,000 volts up. Stay well away from a cable that has been hit: it can kill you.',
+          why: 'For a home 10,000 volts is far too high. A transformer kiosk (distribution substation) first turns it into 230 and 400 volts. A factory often has its own transformer. TenneT runs the high voltage, from 110,000 volts up. Stay well away from a damaged cable: it can kill you.',
         },
       ],
       situation: {
@@ -3025,7 +3025,7 @@ export default {
           kind: 'all',
           options: ['The companies also keep their own transport contracts', 'The group signs one transport contract together', 'The group gets the sum of the three separate applications', 'From 1 January 2027 the grid operator must offer it', 'The three agree among themselves who uses how much'],
           answers: ['The group signs one transport contract together', 'From 1 January 2027 the grid operator must offer it', 'The three agree among themselves who uses how much'],
-          why: 'There is one contract with one maximum, and the companies share that among themselves. Their busiest hours fall at different moments, so together they need less than the three separate applications added up. That leaves room for someone else on a full grid.',
+          why: 'There is one contract with one maximum, and the companies share that among themselves. Their busiest hours fall at different moments, so together they need less than the three separate applications added up. That leaves room on a full grid. That is why the regulator, the ACM, obliges grid operators to offer it from 2027.',
         },
         {
           q: 'A developer plans a new solar park and wants to share one connection through cable pooling. Which partner loads the cable least at its busiest moment?',

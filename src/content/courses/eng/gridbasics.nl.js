@@ -1081,11 +1081,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Een graafmachine raakt een kabel van 10.000 volt: het middenspanningsnet, tussen de hoge masten en de kabel in je straat. In een deel van de stad valt de stroom uit. Wat klopt? Kies alle juiste antwoorden.',
+          q: 'Onder de grond gaat een oude kabel van 10.000 volt stuk. Hij hoort bij het middenspanningsnet, tussen de hoge masten en de kabel in je straat. Een stadsdeel heeft geen stroom. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De huizen zaten rechtstreeks op deze kabel', 'De transformatorhuisjes in de wijk krijgen geen stroom meer', 'Een fabriek kan ook rechtstreeks op deze kabel zitten', 'TenneT moet de kabel repareren', 'De regionale netbeheerder moet de kabel repareren'],
           answers: ['De transformatorhuisjes in de wijk krijgen geen stroom meer', 'Een fabriek kan ook rechtstreeks op deze kabel zitten', 'De regionale netbeheerder moet de kabel repareren'],
-          why: 'Voor een woning is 10.000 volt veel te hoog. Een transformatorhuisje (netstation) maakt er eerst 230 en 400 volt van. Een fabriek heeft vaak een eigen transformator. TenneT beheert de hoogspanning, vanaf 110.000 volt. Blijf ver weg van een geraakte kabel: dat is levensgevaarlijk.',
+          why: 'Voor een woning is 10.000 volt veel te hoog. Een transformatorhuisje (netstation) maakt er eerst 230 en 400 volt van. Een fabriek heeft vaak een eigen transformator. TenneT beheert de hoogspanning, vanaf 110.000 volt. Blijf ver weg van een beschadigde kabel: dat is levensgevaarlijk.',
         },
       ],
       situation: {
@@ -3030,7 +3030,7 @@ export default {
           kind: 'all',
           options: ['De bedrijven houden daarnaast hun eigen transportcontract', 'De groep sluit samen één transportcontract', 'De groep krijgt de som van de drie losse aanvragen', 'Vanaf 1 januari 2027 moet de netbeheerder het aanbieden', 'De drie spreken zelf af wie hoeveel gebruikt'],
           answers: ['De groep sluit samen één transportcontract', 'Vanaf 1 januari 2027 moet de netbeheerder het aanbieden', 'De drie spreken zelf af wie hoeveel gebruikt'],
-          why: 'Er is één contract met één maximum, en de bedrijven verdelen dat onderling. Hun drukste uren vallen op verschillende momenten, dus samen hebben ze minder nodig dan de drie losse aanvragen bij elkaar. Zo blijft er op een vol net ruimte over voor een ander.',
+          why: 'Er is één contract met één maximum, en de bedrijven verdelen dat onderling. Hun drukste uren vallen op verschillende momenten, dus samen hebben ze minder nodig dan de drie losse aanvragen bij elkaar. Zo blijft er op een vol net ruimte over. Daarom verplicht de toezichthouder, de ACM, netbeheerders vanaf 2027 om het aan te bieden.',
         },
         {
           q: 'Een ontwikkelaar plant een nieuw zonnepark en wil één aansluiting delen via cable pooling. Welke partner belast de kabel op het drukste moment het minst?',

@@ -3356,7 +3356,7 @@ export default {
             "The government, because it checks whether rules are followed"
           ],
           "answer": "The plant, because it owns and uses the installation",
-          "why": "The standard calls the plant the asset owner. It bears the damage when things go wrong, so it chooses which risk it accepts. The maker has to report the hole and make an update, and the integrator helps install it. If someone could get hurt, running on is not a choice: then you stop."
+          "why": "The standard calls the plant the asset owner. It bears the damage when things go wrong, so it chooses which risk it accepts. The maker supplies an update and the integrator helps install it, but they do not decide for the plant. If someone could get hurt, running on is not a choice: then you stop."
         },
         {
           hint: 'A steering group steers. Which of these four is steering, not doing the work itself?',

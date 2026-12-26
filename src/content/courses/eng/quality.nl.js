@@ -3055,17 +3055,17 @@ export default {
           why: "De drie vragen “hoe gaat het mis, wat is het gevolg, wat doen we eraan” zijn de kern van een FMEA. Hier gaat het per processtap, dus het is een proces-FMEA. De andere drie werken met metingen; hier denkt een team vooruit, voordat er iets misgaat.",
         },
         {
-          q: "In een risicoanalyse (FMEA) krijgen twee fouten hetzelfde risicogetal (RPN): 40. Bij de ene kan iemand gewond raken, de andere geeft een krasje. Het team twijfelt wat eerst moet. Wat klopt? Kies alle juiste antwoorden.",
+          q: "Een team vermenigvuldigt ernst, kans en detectie tot een risicogetal (RPN). Een fout die iemand kan verwonden en een krasje krijgen allebei 40. Een collega wil Action Priority (AP) gebruiken. Wat klopt? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
-            "De RPN is ernst × kans × detectie, dus dit kan gebeuren",
-            "Met Action Priority (AP) komt er weer hetzelfde getal uit",
+            "Zeldzaam letsel en een krasje dat vaak komt, kunnen gelijk scoren",
+            "Met AP krijgen de twee fouten weer hetzelfde getal",
             "AP geeft hoog, midden of laag in plaats van een getal",
             "AP kijkt eerst naar de ernst, dus het letsel weegt zwaarder",
-            "Een RPN van 40 is laag, dus de twee mogen blijven liggen",
+            "Een score van 40 is laag, dus beide fouten mogen blijven",
           ],
           answers: [
-            "De RPN is ernst × kans × detectie, dus dit kan gebeuren",
+            "Zeldzaam letsel en een krasje dat vaak komt, kunnen gelijk scoren",
             "AP geeft hoog, midden of laag in plaats van een getal",
             "AP kijkt eerst naar de ernst, dus het letsel weegt zwaarder",
           ],

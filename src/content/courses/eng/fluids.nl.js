@@ -2287,8 +2287,8 @@ export default {
       pre: [
         {
           q: 'Een fabriek maakt stoom met een gasketel en de gasrekening is hoog. Vier collega’s wijzen een plek aan waar warmte weggaat. Welke plek kost meestal het meest?',
-          options: ['De schoorsteen: daar gaat hete rook uit', 'De mantel: naast de ketel is het erg warm', 'De waterinlaat: daar gaat koeler water in', 'De spui: daar loopt kokend ketelwater weg'],
-          answer: 'De schoorsteen: daar gaat hete rook uit',
+          options: ['De schoorsteen: daar gaan de verbrande gassen weg', 'De mantel: die geeft dag en nacht warmte af', 'De waterinlaat: daar gaat koeler water in', 'De spui: daar loopt kokend ketelwater weg'],
+          answer: 'De schoorsteen: daar gaan de verbrande gassen weg',
           why: 'De vlam verwarmt het water, maar de verbrande lucht gaat heet de schoorsteen uit. Hoe heter de rook, hoe meer gas je voor niets verbrandt. De mantel is geïsoleerd en via de spui gaat maar weinig water weg. Kijk dus eerst naar de temperatuur van het rookgas.',
         },
       ],

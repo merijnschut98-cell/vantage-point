@@ -448,13 +448,13 @@ export default {
         {
           "q": "Op kantoor is een gestolen bestand vaak het ergste wat een hacker kan aanrichten. In de fabriek hangen machines aan het netwerk. Wat is daar meestal het ergste?",
           "options": [
-            "Dat een concurrent de productiecijfers kan lezen",
+            "Dat een hacker de recepten aan een concurrent geeft",
             "Dat een machine stilvalt of onverwacht beweegt",
             "Dat kantoor een dag geen cijfers van de lijn krijgt",
-            "Dat een scherm bij de lijn een oude versie heeft"
+            "Dat de meetgegevens van de fabriek verdwijnen"
           ],
           "answer": "Dat een machine stilvalt of onverwacht beweegt",
-          "why": "Beweegt een machine onverwacht, dan kan iemand gewond raken. Staat de lijn stil, dan kost dat elk uur geld. Daarom gaan op de vloer veiligheid en doordraaien voor, en komt geheimhouding meestal daarna. Een update wacht er soms op een stilstand, en dan scherm je de machine zolang af."
+          "why": "Beweegt een machine onverwacht, dan kan iemand gewond raken. Staat de lijn stil, dan kost dat elk uur geld. Daarom gaan op de vloer veiligheid en doordraaien voor. Gestolen recepten en verdwenen metingen zijn ook schade, maar daar raakt niemand door gewond en de lijn kan door."
         }
       ],
       "parts": [
@@ -1498,9 +1498,9 @@ export default {
         {
           "q": "Een fabriek bewaart kopieën van haar data op een schijf naast de server. Ze wil ook verder kunnen na een brand, of na ransomware die het hele netwerk versleutelt. Welke afspraak helpt daarbij het best?",
           "options": [
-            "Drie kopieën op drie losse schijven, in een kast in de serverruimte",
+            "Drie kopieën op twee soorten opslag, in een kast in de serverruimte",
             "Twee kopieën op dezelfde soort schijf, in een kluis op kantoor",
-            "Drie kopieën op schijven elders, die dag en nacht aan het netwerk hangen",
+            "Drie kopieën op twee soorten opslag, één in een andere stad op hetzelfde netwerk",
             "Drie kopieën op twee soorten opslag, één elders en los van het netwerk"
           ],
           "answer": "Drie kopieën op twee soorten opslag, één elders en los van het netwerk",
@@ -1933,15 +1933,15 @@ export default {
           "why": "Elk gegeven hoort op één plek: het mobiele nummer staat in de personeelstabel, en het personeelsnummer in de stilstandrij verwijst ernaar. Gekopieerd naar veel rijen blijven er oude versies achter."
         },
         {
-          "q": "Een operator vult in het vak “minuten stilstand” in: ongeveer 10. Het programma weigert dat, want de database erachter neemt het niet aan. Waarom niet?",
+          "q": "In het vak “minuten stilstand” neemt de database een getal aan en weigert ze tekst. Een ploegleider wil dat operators er ook “ongeveer 10” kunnen invullen. Wat gaat er dan mis?",
           "options": [
-            "Het vak is door IT voor operators op slot gezet",
-            "In dit vak hoort een getal, en dit is tekst",
-            "De tekst is langer dan er in dit vak past",
-            "De database wil eerst een order of een reden zien"
+            "Operators kunnen het vak dan ook leeg laten",
+            "De minuten zijn later niet meer op te tellen",
+            "De lijst met stilstanden past niet meer op één scherm",
+            "In de andere vakken kan dan ook tekst komen"
           ],
-          "answer": "In dit vak hoort een getal, en dit is tekst",
-          "why": "In een database ligt per kolom vast wat erin mag, hier een getal. Zou “ongeveer 10” erin staan, dan kun je de minuten later niet meer optellen. Weigeren is dus geen storing, maar een bescherming van je rapport. Met 10 lukt het wel."
+          "answer": "De minuten zijn later niet meer op te tellen",
+          "why": "Met “ongeveer 10” kan een rapport niet rekenen, dus het totaal per week klopt niet meer. In een database ligt per kolom vast wat erin mag. Weigeren is dus geen storing, maar een bescherming van je rapport. De regel geldt per kolom, dus andere vakken veranderen niet mee."
         },
         {
           "q": "Je wilt stilstand uit het productiesysteem naast reparaties uit het onderhoudssysteem leggen. Een machine heeft in elk systeem een ander nummer. Wat helpt je? Kies alle juiste antwoorden.",

@@ -624,9 +624,9 @@ export default {
       pre: [
         {
           q: 'A machine has to be cleaned, checked and lubricated daily. A plant chooses TPM, a Japanese approach to prevent breakdowns. Who does that approach give this work to?',
-          options: ['The operator, who stands beside it all day', 'The technician, who repairs the machine', 'A fixed lubrication crew, on a round', 'The team leader, who runs the shift'],
-          answer: 'The operator, who stands beside it all day',
-          why: 'The operator is the first to notice a leak, a strange noise or a loose bolt. The technician teaches the operator how to check and lubricate, and keeps time for harder work. In TPM this is called autonomous maintenance.',
+          options: ['The operator, who stands beside it all day long', 'The technician, who repairs the machine when it breaks', 'A fixed lubrication crew, who go round the machines', 'The team leader, who is responsible for the machines'],
+          answer: 'The operator, who stands beside it all day long',
+          why: 'The operator is the first to notice a leak, a strange noise or a loose bolt. The technician teaches the operator how to check and lubricate, and keeps time for harder work. This is called autonomous maintenance. The operator cleans and lubricates when the machine stands still and cannot start unexpectedly.',
         },
       ],
       parts: [

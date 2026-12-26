@@ -3029,10 +3029,10 @@ export default {
           why: 'Without a spare a failure stops you until the new part arrives. If the chance of such a failure is 5% a year and the wait costs €400,000, that is €20,000 a year. Compare that with what keeping it costs per year.',
         },
         {
-          q: 'A plant wants to buy a gearbox of 80,000 euros as a spare. Finance counts interest: 3,000 euros a year. You think that is too low. Which amount per year fits the rule of thumb?',
-          options: ['About 4,000 euros: interest plus a place on the shelf', 'About 7,000 euros: interest, space and insurance', 'About 40,000 euros: after two years it is worth nothing', 'About 16,000 euros: it also keeps losing value'],
-          answer: 'About 16,000 euros: it also keeps losing value',
-          why: 'The rule of thumb is 15 to 25% of the value per year, here 12,000 to 20,000 euros. Interest, space and insurance are just a part. The gearbox also ages, and may no longer fit when the machine is replaced. Put the amount next to the downtime it prevents.',
+          q: 'A factory wants to keep a gearbox of 80,000 euros on the shelf as a spare. Finance counts 3,000 euros of interest a year and nothing else. Which estimate of the yearly cost is the most complete?',
+          options: ['About 4,000 euros: interest and a place on the shelf', 'About 7,000 euros: interest, space and insurance', 'About 40,000 euros: after two years it is worth nothing', 'About 16,000 euros: the value it loses counts as well'],
+          answer: 'About 16,000 euros: the value it loses counts as well',
+          why: 'A part on the shelf costs interest, space and insurance. It also ages, and may no longer fit when the machine is replaced. Together people often count 15 to 25% of the value a year, a rule of thumb: here 12,000 to 20,000 euros. Put that next to the downtime the gearbox prevents.',
         },
         {
           q: 'A plant keeps an €80,000 spare gearbox, because a new one takes nine months to arrive. Which change lets it do without that spare?',

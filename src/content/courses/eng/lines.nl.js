@@ -815,7 +815,7 @@ export default {
           q: 'Een robotarm staat stil. Op het scherm staat dat een aandrijving stuk is: het deel dat een motor in de arm stroom geeft. Waar moet de monteur zijn?',
           options: ['Bij de grijper, aan de pols van de arm', 'Bij de handtablet, aan de lange kabel', 'Bij het hek, in de schakelaar die de robot stopt', 'Bij de besturingskast, naast de arm'],
           answer: 'Bij de besturingskast, naast de arm',
-          why: 'In de kast zitten de aandrijvingen en de computer die het programma uitvoert. De motoren zelf zitten in de arm. Met de handtablet (teach pendant) bedien je de robot en leer je hem posities. Voordat de monteur iets aanraakt, zet hij de stroom uit, vergrendelt hij de schakelaar en meet hij of de spanning weg is.',
+          why: 'In de kast zitten de aandrijvingen en de computer die het programma uitvoert. De motoren zelf zitten in de arm. Voordat de monteur iets aanraakt, zet hij de stroom uit en vergrendelt hij de schakelaar. Dan wacht hij zo lang als de handleiding zegt, want er blijft even gevaarlijke spanning staan, en meet hij of die weg is.',
         },
         {
           q: 'Een robot botst en zijn gereedschap raakt verbogen. Sindsdien zit elke ingeleerde positie er een beetje naast. Wat kijkt de insteller na?',
@@ -2246,9 +2246,9 @@ export default {
         },
         {
           q: 'Een lijn maakt vier versies van een product en stelt per dienst vier keer om, telkens een kwartier. Dat kost samen een uur. Welk plan maakt dat verlies kleiner?',
-          options: ['Orders van dezelfde versie na elkaar maken', 'Eén versie uit de folder halen die nauwelijks verkoopt', 'Een extra operator zetten op het langzaamste station', 'Grotere buffers maken tussen de stations'],
+          options: ['Orders van dezelfde versie na elkaar maken', 'De lijn tussen het omstellen door sneller laten lopen', 'Een extra operator zetten op het langzaamste station', 'Grotere buffers maken tussen de stations'],
           answer: 'Orders van dezelfde versie na elkaar maken',
-          why: 'Het verlies is hoe vaak je omstelt, keer hoelang het duurt. Zet je dezelfde versies na elkaar, dan stel je minder vaak om. Het omstellen zelf korter maken kan ook. Een versie die je toch bijna nooit maakt, kost weinig omsteltijd, dus schrappen helpt nauwelijks.',
+          why: 'Het verlies is hoe vaak je omstelt, keer hoelang het duurt. Zet je dezelfde versies na elkaar, dan stel je minder vaak om. Het omstellen zelf korter maken kan ook. Sneller draaien haalt misschien output in, maar het omstellen kost nog steeds een uur.',
         },
         {
           q: 'Een fabriek maakt een pomp in vier uitvoeringen. Ze kan vier lijnen neerzetten, of één lijn waar de uitvoeringen om de beurt overheen gaan. Wat is het grootste voordeel van één lijn?',
@@ -3218,9 +3218,9 @@ export default {
       pre: [
         {
           q: 'Een automatische lijn maakt minder dan gepland. De ploeg noteert storingen vanaf vijf minuten, het onderhoud en het omstellen. Toch blijft er per dienst een uur onverklaard. Waar zit dat uur waarschijnlijk?',
-          options: ['In vastlopers van een paar seconden, die snel verholpen zijn', 'In gepland onderhoud dat langer duurde dan was bedacht', 'In een paar lange storingen, die iemand niet goed begreep', 'In het omstellen, dat bij het ene product langer duurt'],
-          answer: 'In vastlopers van een paar seconden, die snel verholpen zijn',
-          why: 'Onderhoud, omstellen en lange storingen staan op de lijst, ook als ze uitlopen. Een product dat even klemt, tikt de operator los en schrijft hij niet op. Gebeurt dat honderd keer per dienst, dan ben je zo een uur kwijt. Zulke korte stops heten microstops.',
+          options: ['In vastlopers van een halve minuut, die snel verholpen zijn', 'In gepland onderhoud dat langer duurde dan was bedacht', 'In een paar lange storingen, die iemand niet goed begreep', 'In het omstellen, dat bij het ene product langer duurt'],
+          answer: 'In vastlopers van een halve minuut, die snel verholpen zijn',
+          why: 'Onderhoud, omstellen en lange storingen staan op de lijst, ook als ze uitlopen. Een product dat even klemt, tikt de operator los en schrijft hij niet op. Kost dat een halve minuut en gebeurt het 120 keer per dienst, dan ben je een uur kwijt. Zulke korte stops heten microstops.',
         },
       ],
       parts: [
@@ -3576,9 +3576,9 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automatiseren of niet: arbeid, volume, variatie en kwaliteit',
       pre: [
-        { q: 'Een fabriek wil haar eerste robot kopen. Vier afdelingen melden een klus aan. Met welke klus kun je het best beginnen?',
-          options: ['Een zware machine verplaatsen, één keer per week', 'Hetzelfde metalen plaatje in een pers leggen, de hele dag', 'Kleine series monteren, met 40 varianten', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
-          answer: 'Hetzelfde metalen plaatje in een pers leggen, de hele dag',
+        { q: 'Vier afdelingen vragen om een robot, maar er is geld voor één. Het wordt de eerste robot van de fabriek. Welke klus kiest ze het best?',
+          options: ['Een zware machine verplaatsen, één keer per week', 'Dezelfde fles in een doos zetten, de hele dag door', 'Kleine series monteren, met 40 varianten', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
+          answer: 'Dezelfde fles in een doos zetten, de hele dag door',
           why: 'Een robot is goed in steeds dezelfde beweging, heel vaak. Een klus van één keer per week verdient hem niet terug. Bij 40 uitvoeringen heb je steeds een ander programma nodig. En waar mensen het niet eens zijn, weet een robot het ook niet.',
         },
       ],
@@ -3660,7 +3660,7 @@ export default {
         },
         {
           q: 'Een leverancier bekijkt vier klussen die een robot zou kunnen doen. Welke klus wordt het lastigst?',
-          options: ['Rubberen slangen in 30 maten op een pomp schuiven', 'Twee miljoen gelijke doppen per jaar op flessen draaien', 'Zware onderdelen oppakken die op een vaste plek liggen', 'Dozen stapelen, ook in de avond en de nacht'],
+          options: ['Rubberen slangen in 30 maten op een pomp schuiven', 'Twee miljoen gelijke doppen per jaar op flessen draaien', 'Zware onderdelen oppakken die op een vaste plek liggen', 'Gelijke kratten op een band zetten, ook ’s avonds en ’s nachts'],
           answer: 'Rubberen slangen in 30 maten op een pomp schuiven',
           why: 'Een robot herhaalt een vaste beweging. Een slappe slang ligt steeds net anders, dus hij grijpt mis. En 30 maten vragen steeds een ander programma of een andere grijper. Zwaar, heel vaak of ’s nachts is voor een robot juist geen probleem.',
         },
