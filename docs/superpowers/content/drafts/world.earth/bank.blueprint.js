@@ -126,12 +126,12 @@ export default {
     },
     "traps": {
      "nl": [
-      "Duur of giftig verwarren met kritiek",
+      "Eén leverancier genoeg vinden om een stof kritiek te noemen",
       "Denken dat een lage prijs alleen maar goed nieuws is",
       "Denken dat het land met de mijn ook het metaal maakt"
      ],
      "en": [
-      "Confusing expensive or toxic with critical",
+      "Calling a material critical just because it has one supplier",
       "Thinking a low price is good news only",
       "Thinking the country with the mine also makes the metal"
      ]
@@ -342,20 +342,20 @@ export default {
    "4": {
     "aims": {
      "nl": [
-      "Gebied, kans en keuze achter een klimaatuitspraak uit elkaar houden, ook in een gesprek."
+      "Periode, kans en keuze achter een klimaatuitspraak uit elkaar houden, ook in een gesprek."
      ],
      "en": [
-      "Keep area, chance and choice apart behind a climate statement, in conversation too."
+      "Keep period, chance and choice apart behind a climate statement, in conversation too."
      ]
     },
     "traps": {
      "nl": [
-      "Een landcijfer naast het wereldgemiddelde leggen",
+      "Uit één koeler jaar een trend aflezen",
       "Van onderzoek een antwoord op een keuze verwachten",
       "Een kleine kans lezen als een verwachting"
      ],
      "en": [
-      "Setting one country beside the world average",
+      "Reading a trend from one cooler year",
       "Expecting research to settle a choice",
       "Reading a small chance as a forecast"
      ]

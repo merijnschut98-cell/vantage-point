@@ -18,7 +18,7 @@ Status: geschreven op 2026-12-26, nagekeken en hersteld op 2026-12-26 door een a
 - `index.js`, world.earth: topic `{ id: 'people', title: { en: 'People and cities', nl: 'Mensen en steden' }, levels: ['world.earth.population', 'world.earth.ageing', 'world.earth.migration', 'world.earth.demography'] }`, `questions: 6` per les, `parts` uit de bestanden. Met map erbij heeft de module twee onderwerpen.
 - Openers in `openers.world.js`; `SHELL`, `tests/fixtures/micro-parts-pins.json`, `SIMPLER_MODULES`.
 - Voorstel `checkBy: '2027-07-01'` voor de module (eerste cijfer dat verloopt: CBS-migratiemotieven over 2025).
-- Geen practice-testbank: die is nog niet geschreven.
+- De practice-testbank voor alle vier de onderwerpen staat in `bank.{nl,en,blueprint}.js`; zie `README-bank.md`.
 - Niet herhaald, wel verwezen: krapte op de arbeidsmarkt (world.money.wages) en het eigen pensioen (Wtp) staan in Geld en economie; de AOW stond daar niet en staat nu hier. India en China bovenaan stond al in map; hier alleen als opstap.
 
 ## Gedateerde cijfers
