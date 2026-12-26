@@ -558,11 +558,11 @@ export default {
       said: 'What engineers say: “On hour rate it always loses. You buy it for the nights on the bar feeder, and because the holes finally line up with the turned diameter.”',
       recall: [
         {
-          q: 'On a plain lathe the part spins and the tool stands still. What can a turn-mill centre do on top of that?',
+          q: 'A company wants to drill holes straight through the centre of a shaft, without taking the shaft to a milling machine. Its lathe can already stop the spindle at any angle you want. What does the machine still lack?',
           hint: 'Think of a hole drilled across the side. A turning tool cannot make it: what does a plain lathe lack?',
-          options: ['It makes the tool spin around a shaft that stands still', 'It makes the main spindle turn much faster', 'It also has tools with their own motor, such as cutters', 'It has a second holder that changes tools faster'],
-          answer: 'It also has tools with their own motor, such as cutters',
-          why: 'A milling cutter or drill has to spin itself in order to cut. With its own motor in the tool holder it can, while the part stays in the spindle. So you get round shapes, flats and holes without moving the part to another machine.',
+          options: ['A second spindle that takes over the shaft from the first', 'A feeder that pushes the bar further forward each time', 'A holder in which drills and cutters turn by themselves', 'An extra axis that lets the tool work beside the centre'],
+          answer: 'A holder in which drills and cutters turn by themselves',
+          why: 'A drill has to turn to cut, and for a cross hole the shaft stands still. That is what driven tools are for, with their own motor. You need an extra axis (the Y-axis) to work beside the centre, and a second spindle when the back has to be finished too.',
         },
         {
           q: 'A lathe also has a drill with its own motor. It has to make a hole in the side of a round shaft, at one fixed place. What does the C-axis of the machine do for that?',
@@ -577,10 +577,10 @@ export default {
           why: 'At night nobody can feed in a bar or notice a blunt edge. The machine has to do that itself. The metal chips must stay short too, or they jam. Cutting faster makes tools go blunt sooner.',
         },
         {
-          q: 'A company turns a part on one machine and then mills it on another. One machine that can do both costs much more per hour. Which question helps most in deciding?',
-          options: ['What does moving the part cost now in waiting and scrap?', 'Which machine has the nicest control?', 'How many tools fit in the turret?', 'What does the supplier’s cheapest machine cost per hour?'],
-          answer: 'What does moving the part cost now in waiting and scrap?',
-          why: 'The new machine saves the move: waiting, clamping again and parts that sit crooked because of it. Only when you know what that costs now can you see whether the higher hourly rate pays. The control and the number of tools say nothing about that.',
+          q: 'Flanges are now turned on one machine and milled on another. One machine that does both costs much more per hour and does not cut faster. Running at night without an operator is not possible with these flanges. Which question decides whether it pays?',
+          options: ['What does the transfer now cost in waiting and scrap?', 'How many unmanned hours will it run per week?', 'How many minutes of cutting time does it save per flange?', 'How many tools fit in the holder of the machine?'],
+          answer: 'What does the transfer now cost in waiting and scrap?',
+          why: 'The dearer machine can earn its money back in one place here: the transfer disappears, with the waiting and the parts that are clamped slightly off. Unmanned hours are often a strong reason, but are not possible here. Cutting time stays the same, and room for tools brings in nothing by itself.',
         },
         {
           q: 'A part must also be machined on its back side, without anyone turning it round by hand. What does the machine need?',
@@ -1171,10 +1171,10 @@ export default {
           why: 'If you clamp a part again, it never lies quite as it did before. One side is then slightly shifted against the other. If the part stays put, the machine works on both sides from the same point.',
         },
         {
-          q: 'A company bought an expensive machine that can move five axes at once. Mostly it tilts a part, fixes it there and then mills with three axes. Is the machine worth its money? Which question helps most with that?',
-          options: ['How much re-clamping does it save, and how often are five axes needed?', 'Why do we not simply let the five axes move at once more often?', 'Which supplier now has the cheapest machine with five axes?', 'Which operator makes the most complicated parts on the machine?'],
-          answer: 'How much re-clamping does it save, and how often are five axes needed?',
-          why: 'Fixing a part at an angle earns money back too, because you re-clamp less often. Moving five axes at once is included in the price, so look at how often you really use it. The other questions say nothing about what the machine brings in.',
+          q: 'A company has an expensive milling machine that can move five axes at once. Usually it clamps a part at an angle and then mills with three axes. Milling time is the same as on an ordinary machine. What do you find out to know whether it pays?',
+          options: ['How much re-clamping it saves and how often five axes are needed', 'How often five axes move and how you can raise that share', 'How many more parts per hour it mills than an ordinary machine', 'How much the machine costs now and what another supplier asks'],
+          answer: 'How much re-clamping it saves and how often five axes are needed',
+          why: 'Clamping at an angle earns money back too: you re-clamp less and the holes match better. You pay for five axes at once, so check whether your work really needs that. Raising the share is no goal in itself: for a block with angled holes it only makes programming more expensive.',
         },
       ],
       practice: [
@@ -1768,17 +1768,17 @@ export default {
       said: 'What engineers say: “Size is fine, position isn’t. In the afternoon they all drift two hundredths to the right; that’s the machine warming up.”',
       recall: [
         {
-          q: 'For the position of a hole you measure how far its centre is from the exact place. Why do you double that distance before comparing it with the position tolerance?',
-          options: ['The distance is a radius, while the tolerance is a diameter', 'The CMM measures half of the hole itself', 'A double measurement is safer for the position of the hole', 'A drill wanders off on two sides, so the position builds up double'],
-          answer: 'The distance is a radius, while the tolerance is a diameter',
-          why: 'The measured distance runs from the centre to the axis of the hole, a radius. Position is given as a diameter, so 2 × the distance.',
+          q: 'A measuring machine finds the centre of a hole 0.04 mm away from the exact spot. The report says position 0.08. A colleague thinks the report is wrong. What do you explain?',
+          options: ['The distance is a radius, while the position is a diameter', 'The distance is sideways, the position adds the upward part', 'The distance is the reading, the position adds measuring error', 'The distance holds at the top, the position also at the bottom'],
+          answer: 'The distance is a radius, while the position is a diameter',
+          why: 'The drawing gives a diameter for the position: the centre may lie anywhere in a round area. From the middle, 0.04 mm is a radius, so you compare twice that distance with the drawing. Sideways and upward have already been combined in that single distance of 0.04 mm.',
         },
         {
-          q: 'A drawing gives a hole a position tolerance of Ø0.1. What does that mean for where the hole sits?',
-          hint: 'Notice the Ø sign before 0.1. Which shape goes with it, and what has to stay inside?',
-          options: ['The hole may be 0.1 mm larger than its nominal size on the drawing', 'The hole may be 0.1 mm deeper than the drawing says it should be', 'The axis of the hole must lie in a Ø0.1 cylinder at the exact place', 'The hole may shift 0.1 mm in any direction'],
-          answer: 'The axis of the hole must lie in a Ø0.1 cylinder at the exact place',
-          why: 'The tolerance is a diameter: the centre may lie at most 0.05 mm from the exact place, in any direction.',
+          q: 'On a drawing, a hole through a thick plate has a position tolerance of Ø0.1. What does that mean for the centre line of the hole?',
+          hint: 'Look at the Ø sign before 0.1, and at the thickness of the plate.',
+          options: ['It may lie 0.1 mm from the exact spot, in whichever direction', 'It may be off by 0.05 mm sideways and also 0.05 mm upwards', 'It must stay within a cylinder of Ø0.1 over the whole depth', 'It must lie within a circle of Ø0.1 at the top surface'],
+          answer: 'It must stay within a cylinder of Ø0.1 over the whole depth',
+          why: 'The tolerance is a diameter, so the centre may be at most 0.05 mm from the exact spot. If it is off by 0.05 mm both sideways and upwards, it lies further away measured diagonally, and so outside. And a hole that is right at the top but runs at an angle still leaves the cylinder at the bottom.',
         },
         {
           q: 'Holes on a machining centre slowly all shift the same way over the day. What is the most likely cause?',
@@ -1793,10 +1793,10 @@ export default {
           why: 'Ø0.1 is a circle 0.1 mm wide around the right place. From its middle to its edge is just 0.05 mm. The centre is 0.07 mm away, so outside the circle. Expressed as a diameter: 2 × 0.07 = 0.14.',
         },
         {
-          q: 'A hole is just too far from the place the drawing gives. A manager wants to keep it from happening again. With which question does he find the cause fastest?',
-          options: ['Who last sharpened the drill, and on which machine?', 'Can the limit on the drawing be made wider?', 'Should we measure more holes per order from now on?', 'How close to the limit are we usually, and does heat matter?'],
-          answer: 'How close to the limit are we usually, and does heat matter?',
-          why: 'If the holes are usually close to the limit already, this is no accident but a tight process. And heat shifts a machine in the course of the day. Finding a culprit, loosening the demand or measuring more does not remove the cause.',
+          q: 'In a batch of plates, one hole is just too far from its spot. It is the first time this year. The manager wants to know whether this was chance or whether it will happen more often. Which question should he ask?',
+          options: ['With which drill and in which fixture was this hole made?', 'How much wider can the requirement on the drawing be?', 'How many holes per order do we measure at the moment?', 'How close to the limit are the holes that were approved?'],
+          answer: 'How close to the limit are the holes that were approved?',
+          why: 'If the good holes are close to the limit as well, the process is tight and more will fall outside, for example when the machine warms up. If they are well inside, this was an exception. Drill and fixture help to explain this one hole, not to predict the next.',
         },
         {
           q: 'A new supplier sends measuring reports on holes. For every hole the figure is exactly half of what you yourself measure as position. What is the most likely explanation?',
@@ -2408,10 +2408,10 @@ export default {
       said: 'What engineers say: “The post was fine, the fixture model wasn’t. Simulation said clean, and we hit the clamp on the second operation.”',
       recall: [
         {
-          q: 'A setter first runs a new program line by line, and also slows down the fast moves. Why?',
-          options: ['To run the tool in gently on the machine', 'To replace the simulation of the path', 'Because the control will not start a new program otherwise', 'To stop an error before the tool touches the material'],
-          answer: 'To stop an error before the tool touches the material',
-          why: 'A new program has never really run before. With slow steps the setter has time to press stop if a movement is wrong.',
+          q: 'A setter runs a new program line by line, with slow movements in between. In the simulation it went well. A colleague finds this a waste of time. What is the setter\'s main argument?',
+          options: ['This way the machine warms up gently for the batch', 'This way I see how many minutes the program takes per part', 'This way I can measure at once if the first part is to size', 'This way I can stop if a clamp is not where it was drawn'],
+          answer: 'This way I can stop if a clamp is not where it was drawn',
+          why: 'A simulation is as good as its model. If a clamp is really 10 mm higher than drawn, the simulation is clean and there is still a collision. Line by line there is time to stop. Measuring the first part belongs to it too, but comes afterwards.',
         },
         {
           q: 'A programmer switches to another machine and has to pick a different post-processor in CAM. What does a post-processor do?',
@@ -2433,16 +2433,16 @@ export default {
           why: 'The file in CAM is the original, and the mistake is still in there. For a new order the company makes code from it again. So always pass a fix at the machine on to the programmer.',
         },
         {
-          q: 'Each new program first runs step by step on the milling machine as a trial. That takes hours, while the machine makes nothing. The operators are experienced, but keep finding mistakes in it. Where is the most time to be won?',
-          options: ['On the computer: simulate the program and the whole machine', 'At the machine: teach the operators to fix mistakes faster', 'In the trial run: go straight to full speed the first time', 'In the planning: do the trial runs of new programs at night'],
-          answer: 'On the computer: simulate the program and the whole machine',
-          why: 'The mistakes are already in the program, but only show at the expensive machine. A simulation finds them earlier, while the machine keeps working. Fixing faster shortens the search, but the mistakes keep coming. Trial runs at night just move the hours. Going straight to full speed is dangerous: a mistake then becomes a crash.',
+          q: 'New programs run on trial for hours on a milling machine that is needed day and night. Operators then keep finding errors that were already in the program. Nearly every order is new. Where can most machine time be gained?',
+          options: ['On the computer: first running the program on a model', 'With the operators: learning to repair program errors fast', 'In the archive: putting the operators\' corrections back neatly', 'In the planning: moving the trial runs to the night shift'],
+          answer: 'On the computer: first running the program on a model',
+          why: 'The errors are already in the program, so a simulation of the whole machine finds them while the real one keeps working. Putting corrections back is worth gold when orders return, but that hardly happens here. Moving to the night does not help, because the machine is needed then too.',
         },
         {
-          q: 'A workshop mostly makes small batches, with new parts all the time. For each one somebody has to make a program and carefully try it out. What makes that cheapest per program?',
-          options: ['Make the operators run the program faster on the machine', 'Let the spindle turn faster while milling', 'Use fixed examples for shapes that often come back', 'Switch off the simulation for the small programs'],
-          answer: 'Use fixed examples for shapes that often come back',
-          why: 'With small batches the programming and trial running cost more than the milling itself. What has already run well once need not be thought up and tested again. Running faster or skipping the simulation makes a crash more likely instead.',
+          q: 'A workshop mills small batches of ever new parts, mostly with the same kinds of pockets and holes. Programming takes more hours than milling. Programs are already simulated. What lowers the cost per part the most?',
+          options: ['Buying faster cutters for pockets and holes', 'A probe that measures the first part itself', 'Making templates for shapes that come back', 'Combining batches into larger orders'],
+          answer: 'Making templates for shapes that come back',
+          why: 'The money here is in the programming. What has already run well once does not have to be thought out and tested again. Faster cutters pay when milling is the biggest item. Larger orders would spread the hours over more pieces, but here every part is new, so there is nothing to combine.',
         },
       ],
       practice: [
@@ -2969,10 +2969,10 @@ export default {
       title: 'Tool cost per part: the economic cutting speed',
       pre: [
         {
-          lintOk: '"3 % is too small to bother about" is exactly the reasoning the question puts to the test.', q: 'Cutting tools are often only about 3 % of a machined part’s cost. Does that mean tool choice hardly matters for cost?',
-          options: ['Yes, 3 % is too small to bother about', 'No: tools set speed and stops, which drive machine time', 'Yes, unless a tool breaks during the job', 'No, because tools are really 30 % of the total cost here'],
-          answer: 'No: tools set speed and stops, which drive machine time',
-          why: 'The cutting edge itself is cheap, but it sets how fast the machine can cut and how often it stands still for a change. Machine time is a much bigger share of the price. So a dearer edge that works faster can make the part cheaper.',
+          lintOk: '"3 % is too small to bother about" is exactly the reasoning the question puts to the test.', q: 'Cutting tools are about 3 percent of the cost price of a milled part. A new cutting edge costs twice as much, but in a trial it mills a quarter faster and lasts for as many pieces. What do you advise?',
+          options: ['Do not switch, because the tool cost per piece doubles', 'Switch, because machine time per piece is a bigger item', 'Switch, because on such a small share it is not noticed', 'Do not switch, because expensive tools should run slower'],
+          answer: 'Switch, because machine time per piece is a bigger item',
+          why: 'The cutting edge is cheap, but it decides how long the expensive machine is busy. There is more to gain there than the edge costs extra. Expensive tools are often run more gently to make them last, but here they last as long. “It is not noticed” is no reason to buy something.',
         },
       ],
       parts: [
@@ -3060,17 +3060,17 @@ export default {
           why: 'A costly edge is only worth its price if it cuts for longer, so the cheapest tool life gets longer.',
         },
         {
-          q: 'In a workshop each machine has its own kinds of tools. From now on they use the same ones as much as possible. What does that mainly bring?',
+          q: 'In a workshop each machine has its own kinds of tools. The cutting speeds are already well chosen everywhere. From now on all machines use the same kinds as much as possible. What does that mainly bring?',
           hint: 'Picture the tool cabinet once everyone uses the same choice. What is different for whoever prepares the next job?',
-          options: ['Higher cutting speeds for the whole shop', 'Less stock, fewer changeovers and familiar settings', 'Longer tool life for an edge in the cut', 'No more need for presetting the tools'],
-          answer: 'Less stock, fewer changeovers and familiar settings',
-          why: 'With fewer kinds you have less to buy and to store. Between two orders tools can stay in place, and everybody knows the settings that work well. The cutting edge itself does not get faster or last longer because of it.',
+          options: ['Cutting edges that last longer at the same speed', 'Less stock and less changing between two orders', 'Higher cutting speeds with the same wear', 'Parts that stay within tolerance better'],
+          answer: 'Less stock and less changing between two orders',
+          why: 'With fewer kinds you have less to store, and tools can stay in the machine between two orders. A cutting edge does not get stronger from it: speed and tool life were already well chosen. That would be different if some machines were now working with badly chosen tools.',
         },
         {
-          q: 'The cheapest cutting speed has been worked out at 200 metres per minute. To be safe the planner runs 190. What does that do to the total cost per part?',
-          options: ['Hardly at all: the cost curve is flat near the minimum', 'By about 5 %, in proportion to the speed', 'Sharply, because tool life depends so strongly on speed', 'It falls, since a slower speed saves tooling'],
-          answer: 'Hardly at all: the cost curve is flat near the minimum',
-          why: 'Near the lowest point the total cost changes very little with speed, so a slightly safer speed costs almost nothing.',
+          q: 'At 200 metres per minute the total cost per piece is lowest: machine time, changes and cutting edges together. To be safe, the planner chooses 190. What happens to the total cost per piece?',
+          options: ['It stays nearly the same, because the curve is flat near the lowest point', 'It rises by about 5 percent, because the machine cuts that much slower', 'It rises sharply, because tool life reacts strongly to the speed', 'It falls slightly, because the cutting edges now last longer'],
+          answer: 'It stays nearly the same, because the curve is flat near the lowest point',
+          why: 'There are two effects at once: the machine is busy a little longer, but you wear out fewer cutting edges. Close to the lowest point they nearly cancel out. You cannot get below the lowest point, so it cannot fall. Running far too slowly does cost real money.',
         },
       ],
       practice: [
@@ -3633,10 +3633,10 @@ export default {
       title: 'A capable machining process',
       pre: [
         {
-          q: 'A CNC mill makes good parts all afternoon, but the first parts on Monday morning are 0.02 mm off. What is the most likely cause?',
-          options: ['The operator on Monday', 'The machine is still cold and grows as it warms up', 'The material batch of Monday', 'The program version of Monday'],
-          answer: 'The machine is still cold and grows as it warms up',
-          why: 'Spindle, screws and frame expand as they warm up; positions move until the machine is at a stable temperature.',
+          q: 'On a milling machine, the first parts on Monday morning are 0.02 mm off size. After an hour they are right, without anybody changing anything. Operator, program and material are the same as on Friday. What is the most likely cause?',
+          options: ['The cutting edges became blunt on Friday', 'The machine is cold and expands as it warms up', 'The zero point was entered wrongly after the weekend', 'The clamp bends the part during the milling'],
+          answer: 'The machine is cold and expands as it warms up',
+          why: 'The error goes away by itself, so look for something that changes by itself in that hour: the temperature. Spindle and frame expand until the machine is warm. A blunt edge, a wrong zero point or a bent clamping also give size errors, but those remain until somebody steps in.',
         },
       ],
       parts: [

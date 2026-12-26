@@ -719,15 +719,15 @@ export default {
       "title": "Managing data quality: rules, root causes and ISO 8000",
       "pre": [
         {
-          "q": "The production system (MES) of a plant delivers wrong data every month. Analysts correct them in Excel, for two days, before the monthly report. What is the main weakness of this approach?",
+          "q": "Every month, analysts correct wrong data from a plant's production system in Excel. A colleague checks everything and the monthly report is ready on time. Now the planning department wants to use these data too. What is the weakness of this approach?",
           "options": [
-            "Excel cannot handle the data volumes that an MES produces",
-            "The analysts are not allowed to change data from the MES",
-            "The monthly report then reaches the managers two days later than before",
-            "The same errors return because nothing changes at the source"
+            "The report comes too late to still act on it",
+            "New errors slip in through the work in Excel",
+            "The analysts lack knowledge of the production system",
+            "Planning receives the same wrong data all over again"
           ],
-          "answer": "The same errors return because nothing changes at the source",
-          "why": "The correction sits in that one Excel file. In the production system things keep going wrong, for example because a choice in the list is unclear. Next month the same errors are back, and every other report has them too. So find out where the error arises."
+          "answer": "Planning receives the same wrong data all over again",
+          "why": "The correction sits in that one Excel file. Nothing changes in the production system, so any other use starts with the wrong data again. Errors from retyping in Excel are a real danger, but here a colleague checks everything. So find out where the error arises."
         }
       ],
       "parts": [
@@ -834,27 +834,27 @@ export default {
           "why": "Each check takes out a few more. If they let through 96%, 94% and 90%, then 0.96 × 0.94 × 0.90 is left: about 81%. That is less than the 90% of the weakest. Three shares that look good one by one still give a report with gaps."
         },
         {
-          hint: 'He looks at a figure in the report and hesitates. What would he want to know about the data behind it?',
-          "q": "A manager doubts whether he can trust a Power BI report. Next to it is a data quality scorecard. What does he see on it?",
+          hint: 'For each figure in the report, look at which data it needs.',
+          "q": "Next to a report on downtime is a data quality scorecard. Of the stops, 99 percent have a start and end time, and 62 percent have a reason. A manager asks which figures in the report he can use. What do you say?",
           "options": [
-            "What share of the records passes each check rule",
-            "The number of support tickets raised about the MES this month",
-            "A list of the Power BI reports and who has opened them",
-            "How often the report was refreshed in the past month"
+            "Total downtime can be used, the split by reason not yet",
+            "The split by reason can be used, total downtime not yet",
+            "Both can be used, because on average the data score well enough",
+            "Neither can be used yet, because one of the two checks scores low"
           ],
-          "answer": "What share of the records passes each check rule",
-          "why": "If it says that only 82% of the stops have a reason, the manager knows to be careful with the chart of stop reasons, while total downtime may well be right. How often a report is refreshed or opened says nothing about whether the figures are right."
+          "answer": "Total downtime can be used, the split by reason not yet",
+          "why": "For total downtime you only need start and end, and those are nearly always there. For the split you need the reason, and that is missing in more than a third. An average score hides that difference. Rejecting the whole report would be right if the times were missing too."
         },
         {
-          "q": "A weekly report always contains wrong stop reasons. An analyst repairs them every Monday in Power BI, in a quarter of an hour. After that the report is right. What helps most in the long run?",
+          "q": "Every Monday an analyst repairs the wrong stop reasons in Power BI for the weekly report. He knows exactly which ones are wrong. The operators were given an explanation last month, but the errors stayed. A second report uses the same data. What do you do now?",
           "options": [
-            "Automating the repair, so that it no longer costs any time",
-            "Sending the operators a message about choosing the reason",
-            "Finding out why someone at the machine picks the wrong reason",
-            "Sharing the repaired report, so everyone has the same figures"
+            "Let the repair in Power BI run automatically",
+            "Explain to the operators again which reason fits what",
+            "Look at the machine why the wrong reason is chosen",
+            "Create a check rule that reports wrong reasons at once"
           ],
-          "answer": "Finding out why someone at the machine picks the wrong reason",
-          "why": "In the source the reasons stay wrong, and another report simply shows them again. Automating the repair only hides that better. Maybe the list does not fit, or the screen is too far away. Solve that once, and all reports are right. A message to pay attention often helps only briefly."
+          "answer": "Look at the machine why the wrong reason is chosen",
+          "why": "The wrong reasons are known and explaining did not help, so the cause lies elsewhere: perhaps the list does not fit or the screen is too far away. You see that at the machine. A check rule helps when you do not yet know what goes wrong. Automatic repair leaves the second report wrong."
         },
         {
           "q": "A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?",
@@ -868,15 +868,15 @@ export default {
           "why": "72.0 °C is a neat value: a number, within the limits, and not a duplicate. So one reading tells you nothing. Only when you look at time does it stand out: a real temperature always moves a little. If it stays exactly the same for an hour, the sensor is suspect."
         },
         {
-          "q": "You buy a file with data about parts: name, size, material. The supplier says it follows ISO 8000, a standard for the quality of data. What does the plant mainly gain from that?",
+          "q": "A plant buys a file with parts. The supplier follows ISO 8000, a standard for data quality. The file can be read in right away, but later the size of a bolt turns out to be wrong. What could the plant expect from the standard?",
           "options": [
-            "The promise that there are no more errors in the file",
-            "A certificate that the plant needs by law",
-            "Data in a fixed form that its own system can read in",
-            "A program that repairs wrong data in reports"
+            "That the sizes were compared with the real parts beforehand",
+            "That the supplier repairs a wrong size within a fixed time",
+            "That data are described so that another system understands them",
+            "That the file has been approved by an independent party"
           ],
-          "answer": "Data in a fixed form that its own system can read in",
-          "why": "If one party writes “stainless steel” and another “SS 304”, a system does not see that they are the same. The standard lays down how you describe and exchange such things. Whether the size that was filled in is right, you still have to check yourself."
+          "answer": "That data are described so that another system understands them",
+          "why": "The standard lays down how you describe and exchange parts. Without such an agreement one party writes “stainless steel” and another “SS 304”, and a system does not see that they are the same. Whether a size is right, you still have to check yourself. Repair times are agreed in the contract."
         },
         {
           "q": "A scorecard shows how good a plant’s data are. What makes sure people really get something out of it? Select all that apply.",
@@ -1664,15 +1664,15 @@ export default {
       "title": "Alerts without alert fatigue",
       "pre": [
         {
-          "q": "A maintenance team receives about 300 automatic e-mail alerts a week from the data platform. After a month, what usually happens?",
+          "q": "A maintenance team gets 300 automatic alert emails a week. Most of them need no action. In the first week the team opened them all, after a month just a few. Which risk is now the biggest?",
           "options": [
-            "The alerts are handled within the hour",
-            "The team asks for more types of alerts to be added",
-            "People filter them into a folder and stop reading",
-            "The number of breakdowns in the plant drops sharply"
+            "The team spends too many hours on reading",
+            "The team steps in where that is not needed",
+            "The team misses the email that is urgent",
+            "The team asks for even more kinds of alerts"
           ],
-          "answer": "People filter them into a folder and stop reading",
-          "why": "Three hundred a week is about sixty per working day. For most of them nobody has to do anything, so the team learns that you can skip them. Then you also miss the one that does matter. Fewer alerts, each with a clear action, helps more than adding another colour."
+          "answer": "The team misses the email that is urgent",
+          "why": "The team has learned that the emails can be skipped, and so also skips the one that counts. Lost time and needless action are the risk while people still read everything. Fewer alerts, each with a clear action, help more than a call to read better."
         }
       ],
       "parts": [
@@ -1767,26 +1767,26 @@ export default {
       "said": "What the maintenance lead says: “When everything’s an alert, nothing is. Give me three a day I can’t ignore.”",
       "recall": [
         {
-          "q": "A data platform sends 1,260 alerts in a week, to a plant that runs three shifts a day, seven days a week. What does that volume do to the people receiving them?",
-          "why": "Spread over the shifts, the alerts come to about sixty a shift, far more than anyone reads. People filter them out, and the one real alert is lost among the rest.",
+          "q": "A plant gets 1,260 alerts a week by email, mostly about figures below their target. A cooling failure was left for a whole shift, although the alert went to thirty people on time. What was the main cause?",
+          "why": "With 1,260 emails a week everybody learns to skip them, including the one that counts. A limit that is too wide would explain it if the alert came late, but it was on time. More recipients do not help either: with thirty people, each one thinks somebody else will deal with it.",
           "options": [
-            "People read them, because more alerts keep them attentive",
-            "Nobody can read that many per shift, so the important one drowns",
-            "The volume matters less than the colour of the e-mails",
-            "The count is fine, as long as the e-mails go to one big mailing list"
+            "The limit was so wide that the alert went off too late",
+            "The alert no longer stood out among all the other emails",
+            "The alert reached too few people who could do something",
+            "The alert was on a screen that nobody walked past"
           ],
-          "answer": "Nobody can read that many per shift, so the important one drowns"
+          "answer": "The alert no longer stood out among all the other emails"
         },
         {
-          "q": "A system can send the maintenance team an alert: a message that interrupts people in their work. When is that justified?",
+          "q": "An alert interrupts people in their work. The maintenance team wants to set up one kind of alert for the cooling pumps; the rest goes into the daily report. Which situation deserves the alert?",
           "options": [
-            "When as many people as possible get it at once",
-            "When the message is red and sounds loud",
-            "When it shows a KPI next to its target",
-            "When someone can and must act on it now"
+            "A pump is just missing its energy target this hour",
+            "A pump has vibrated a bit more than the pump next to it for a year",
+            "A pump vibrated outside its normal limit for an hour last month",
+            "A pump has been vibrating outside its normal limit for an hour"
           ],
-          "answer": "When someone can and must act on it now",
-          "why": "Ask of each message: what does someone have to do now? If there is no answer, it is information and belongs on a dashboard, where you look when it suits you. Red or loud does not make a message more important, and more recipients makes everyone think someone else will pick it up."
+          "answer": "A pump has been vibrating outside its normal limit for an hour",
+          "why": "Something has changed here now, and somebody can and must act now. Vibration from last month is over: you look into that calmly. A fixed difference with the pump next to it is normal for this pump. A missed target says where you want to be, not that something is failing."
         },
         {
           "q": "The team is setting the threshold for a new alert. Where should that value usually come from?",
@@ -2689,48 +2689,48 @@ export default {
       "said": "What engineers say: “The sensors are the cheap part. The expensive part is getting people to act on the data every day.”",
       "recall": [
         {
-          "q": "A platform licence is paid per machine per month, while the sensors are bought once. Why must the licence be in the business case from the start?",
-          "why": "A licence of €120 per machine per month is €36,000 a year for 25 machines, every year. Over three to five years it can add up to more than the sensors.",
+          "q": "A platform costs sensors, once, and a licence per machine per month. In year one the licence is a third of the sensors. Management wants to know what five years of use will cost. A colleague wants to leave the licence out. What do you say?",
+          "why": "You pay for the sensors once and for the licence again each year. After three years as much has been paid for the licence as for the sensors. That the item sits in an IT budget makes no difference to the company: the money is spent anyway. Looking at year one makes you underestimate it.",
           "options": [
-            "It is a one-off cost like the sensors, so a yearly line is not needed",
-            "It returns yearly, so over several years it can exceed the hardware",
-            "It is paid from the IT budget, so it falls outside the project",
-            "It drops in price as years pass, so it can be left out at the start"
+            "That is fine, because management now decides on the purchase",
+            "That is not fine: after five years the licence is the biggest item",
+            "That is fine, because the licence belongs to IT's running costs",
+            "That is not fine: the first year is the most expensive for a project"
           ],
-          "answer": "It returns yearly, so over several years it can exceed the hardware"
+          "answer": "That is not fine: after five years the licence is the biggest item"
         },
         {
-          "q": "A project saves 300 running hours a year on a machine that already has hours to spare. The machine does not hold up the line. The business case must say what that brings in money. What do you count?",
+          "q": "A project saves 300 running hours a year on a machine that does not slow down the line. The operator stays employed, but no longer has to work overtime on Saturdays. What do you count as a benefit in the business case?",
           "options": [
-            "300 hours times the profit the whole line makes per hour",
-            "Only costs that really go away, or parts you sell extra",
-            "Nothing, because hours simply cannot be expressed in money",
-            "300 hours times what the machine cost per hour to buy"
+            "The profit the line makes in 300 hours",
+            "The overtime that is no longer paid",
+            "The operator's wages for 300 hours",
+            "The cost of the machine for 300 hours"
           ],
-          "answer": "Only costs that really go away, or parts you sell extra",
-          "why": "The line does not make a single part more, because another machine sets the pace. Wage costs stay the same too, unless overtime falls away, for example. Only when a bill really gets lower or you sell more is it money. On the machine that sets the pace it would have been different."
+          "answer": "The overtime that is no longer paid",
+          "why": "A benefit counts when money really comes in or a bill disappears. Here the overtime disappears. The profit of the line would count if this machine set the pace and you sold the extra pieces. The normal wages and the machine still cost as much as before."
         },
         {
-          "q": "After three months management must decide whether a pilot is scaled up. What makes the pilot usable for that?",
+          "q": "A pilot on the slowest machine of the line stopped after three months, as planned. Downtime is now 8 percent and the operators are happy. Still, management cannot decide about scaling up. What was missing beforehand?",
           "options": [
-            "Choosing the easiest machine so the pilot surely succeeds",
-            "Leaving the end date open so the pilot can grow",
-            "A baseline and success criteria agreed up front",
-            "Using a separate test network that won’t be used later"
+            "A machine that matters for the whole line",
+            "A fixed date on which the pilot would end",
+            "A baseline and an agreement on what drop is enough",
+            "A plan to involve the operators in the pilot"
           ],
-          "answer": "A baseline and success criteria agreed up front",
-          "why": "Say downtime is 8% after three months. Is that good? You only know if you have the figure from before the pilot and agreed beforehand what drop is enough. Otherwise anyone can call the result a success, and nobody decides. The easiest machine says little about the others."
+          "answer": "A baseline and an agreement on what drop is enough",
+          "why": "Is 8 percent good? You know that when you know the level before the pilot and agreed beforehand what drop is enough. The other three also belong to a good pilot, but they were there: it ran on the slowest machine, stopped on time and the operators took part."
         },
         {
-          "q": "A project wants to send data from the machine controllers (PLCs) to the cloud. Nobody outside must be able to reach the machines because of it. How do you make that connection?",
+          "q": "A project wants to send data from the machine controllers to the cloud. There must be no direct path from the internet to the machines, not even if a laptop in the office gets infected. Which connection do you choose?",
           "options": [
-            "Through an in-between network that passes the data on, with a firewall on both sides",
-            "Through a separate 4G router for the controllers (PLCs), apart from the office network",
-            "Through the office network, with the controllers on it for IT to manage",
-            "Directly, without passwords on the controllers so that connecting is easy"
+            "A buffer network with a firewall on both sides",
+            "A secure tunnel from the cloud to each controller",
+            "A connection to the office network behind the firewall",
+            "A separate 4G router per controller, apart from the office"
           ],
-          "answer": "Through an in-between network that passes the data on, with a firewall on both sides",
-          "why": "The machines put their data in the in-between network (a DMZ) and the cloud collects them there. So there is no direct route from the internet to a controller. A 4G router creates just such a route, and on the office network one infected laptop can already reach the machines."
+          "answer": "A buffer network with a firewall on both sides",
+          "why": "The machines put their data in the buffer network (a DMZ) and the cloud picks them up there. A tunnel to the controller and a 4G router do create a direct path, however well encrypted: whoever gets in there can make a machine move. Through the office, one infected laptop can already reach the controllers."
         },
         {
           "q": "A plant is going to work with machine data on the floor. What helps to make that succeed? Select all that apply.",
@@ -3668,38 +3668,38 @@ export default {
         },
         {
           hint: 'A spreadsheet works with averages. When does reality behave very differently from the average?',
-          "q": "You want to know how much a new line will make. A spreadsheet works with averages. A simulation acts out the line, part by part, with breakdowns and queues. When is that simulation most worth its extra work?",
+          "q": "A spreadsheet works with averages. A simulation plays a line piece by piece, with failures and queues. That takes weeks of extra work. There are good data on these four lines. For which one is the simulation most worth that work?",
           "options": [
-            "When the line consists of one machine with a fixed speed",
-            "When the board wants to see a nice picture of the line",
-            "When machines wait for each other and often stop briefly",
-            "When there are no data yet on speed and breakdowns"
+            "One machine with a fixed speed that often stops",
+            "Four machines with so much stock between them that they never wait",
+            "Four machines with little space between them that often stop",
+            "Four machines with little space between them that rarely stop"
           ],
-          "answer": "When machines wait for each other and often stop briefly",
-          "why": "If machine 2 stops, the space before it fills up and machine 1 has to stop too. Such a chain reaction disappears in an average, so the spreadsheet promises too much. With one machine at a fixed speed the spreadsheet is fine. Without data a simulation has nothing to act out either."
+          "answer": "Four machines with little space between them that often stop",
+          "why": "If one machine stops here, the space before it fills up and the previous one stops too. Such a chain reaction disappears in an average. With one machine, large stocks or rare failures the spreadsheet comes close enough. So failures alone are not enough: they have to affect each other."
         },
         {
-          "q": "A team has rebuilt your line in a simulation. It wants to use it to predict what an extra machine will bring. How do you first check whether you can trust the model?",
+          "q": "A team rebuilt your line in a simulation, to predict what an extra machine will bring. The assumptions have already been gone through with the operators. What do you do before you believe the prediction?",
           "options": [
-            "You let it act out the current line and compare with real production",
-            "You see whether the 3D animation resembles the machines on the line",
-            "You check whether it was built in a well-known simulation package",
-            "You ask whether the supplier has already used it at other plants"
+            "Have it replay the current line and compare with real production",
+            "Have it run the new line thirty times and look at the spread",
+            "Have the new line recalculated with averages in a spreadsheet",
+            "Ask the makers for which other lines their model predicted well"
           ],
-          "answer": "You let it act out the current line and compare with real production",
-          "why": "For the current line you already know the outcome. If the model gets there within a few percent, you may ask it something new. If it is far off, its prediction about the extra machine is worthless too, however real the animation looks."
+          "answer": "Have it replay the current line and compare with real production",
+          "why": "For the current line you already know the outcome. If the model gets within a few percent of it, you may ask it something new. Many runs are needed too, but they show the spread of the model, not whether it resembles your line. Another model says nothing about this one either."
         },
         {
-          hint: 'Virtual means without the real thing yet. What has to be tested at commissioning?',
-          "q": "A new line is still being built, but the control program is already finished. The builder uses virtual commissioning. What does he do then?",
+          hint: 'What is already finished, and what is the customer afraid of?',
+          "q": "A new line will be in the hall in two months. The control program is already finished. The customer fears that the machines will move in the wrong order at start-up. Which use of a computer model helps most now?",
           "options": [
-            "Have the customer sign for the line by video",
-            "Work out beforehand how much power the line will use",
-            "Let operators practise the control program with VR glasses",
-            "Try out the program on an imitated version of the line"
+            "Playing out production with failures and stocks in between",
+            "Putting live sensor readings next to the model",
+            "Placing the machines in the hall in 3D to measure the space",
+            "Having the controls operate a simulated line in advance"
           ],
-          "answer": "Try out the program on an imitated version of the line",
-          "why": "The program first controls a line that exists only in the computer. If it forgets to close a valve, for example, you notice on the screen and not through a crash in the hall. Start-up in the plant goes faster because of it, but testing on the real line is still needed."
+          "answer": "Having the controls operate a simulated line in advance",
+          "why": "This is called virtual commissioning: if something moves too early, you see it on the screen and not as a collision in the hall. Testing on the real line is still needed. Playing out production fits the question how much the line will make. Live readings are there once the line runs."
         },
         {
           "q": "You let the computer imitate a new line, with breakdowns at random moments. Management wants to know how many pieces the line will make per day. What is right? Select all that apply.",

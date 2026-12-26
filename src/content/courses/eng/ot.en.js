@@ -626,15 +626,15 @@ export default {
       "title": "Where the pyramid creaks: cloud, edge and IIoT",
       "pre": [
         {
-          "q": "A supplier says: “With our cloud platform the automation pyramid, the layered build-up of plant systems, is dead.” What is the best response?",
+          "q": "A supplier wants to put all plant software in its cloud, including the system that starts orders. The internet line failed twice last year, for half a day. Security and price have already been discussed. Which question do you ask first now?",
           "options": [
-            "Agree: the ISA-95 levels are no longer needed with the cloud",
-            "Refuse: a plant may not send any data to the cloud",
-            "Agree, provided the cloud is in a European data centre",
-            "Ask which tasks stay local if the internet line goes down"
+            "Which of our old systems does the platform replace?",
+            "How often per hour are the reports refreshed?",
+            "How long does the switch take per production line?",
+            "Which tasks carry on if the internet fails?"
           ],
-          "answer": "Ask which tasks stay local if the internet line goes down",
-          "why": "The tasks of the levels remain, even when the software moves. The question is which tasks the site must be able to do without the internet."
+          "answer": "Which tasks carry on if the internet fails?",
+          "why": "If starting orders depends on the internet, the line stops at every failure. That risk is real here, so that answer decides whether the design is sound. Which systems disappear and how long the switch takes, you ask afterwards: those questions only count once the design works."
         }
       ],
       "parts": [
@@ -712,27 +712,27 @@ export default {
       "said": "What the production manager says: “Cloud is fine by me. But if the provider goes down, I still want to pack.”",
       "recall": [
         {
-          "q": "Wireless sensors on a dairy plant’s motors send their readings straight to a supplier’s cloud, which raises an alarm when a motor runs hot. What has to be arranged before this helps the night shift?",
+          "q": "Sensors on motors send their temperature to a supplier's cloud. It raises an alarm when a motor gets too warm, hours before it fails. Last night's alarm went off on time, but nobody stepped in. What do you arrange?",
           "options": [
-            "A route from that alarm to someone on the floor who has to act on it",
-            "A faster internet line, so the alarm is raised within a few milliseconds",
-            "A copy of the readings in the ERP, so the alarm lands on the running order",
-            "A weekly list for the maintenance planner of motors that ran hot"
+            "That the alarm reaches someone on the night shift",
+            "That the internet line gets faster and the alarm comes earlier",
+            "That the alarm is shown in the ERP with the current order",
+            "That the limit is set lower, so that more time is left"
           ],
-          "answer": "A route from that alarm to someone on the floor who has to act on it",
-          "hint": "Follow the alarm from where it is raised.",
-          "why": "These readings skip SCADA, so an alarm in the supplier’s cloud does not show up on the floor by itself. Someone has to receive it and know it is theirs to act on."
+          "answer": "That the alarm reaches someone on the night shift",
+          "hint": "Follow the alarm from the place where it arises.",
+          "why": "The measurement and the alarm worked, but the night shift sees nothing in the supplier's cloud. Somebody on the floor must receive it and know what to do then. A lower limit or a faster line helps when there is too little time, and here there were hours."
         },
         {
-          "q": "A plant moves much of its software to the cloud. One task must respond within a few milliseconds: closing a valve when a sensor sees something. Where does that task belong?",
+          "q": "A valve must close within a few milliseconds when a sensor measures too much pressure. That must also work if the network in the plant fails. Where do you let that task run?",
           "options": [
-            "In the cloud, where most computing power is",
-            "In the controller (PLC), close to the machine",
-            "In the business system (ERP), with the orders",
-            "On a server in the office network"
+            "In the cloud, with a second internet line as a backup",
+            "In the controller (PLC) that is wired to the sensor",
+            "On a computer in the hall that works without internet",
+            "On the server on which operators follow the installation"
           ],
-          "answer": "In the controller (PLC), close to the machine",
-          "why": "A message to the cloud and back easily takes tens of milliseconds, and sometimes the connection drops. Then the valve is too late. The PLC is wired to the sensor and the valve, and looks many times per second. For reports the cloud is fine."
+          "answer": "In the controller (PLC) that is wired to the sensor",
+          "why": "The PLC is wired to sensor and valve and looks many times a second. A computer in the hall is a good place for orders and counts, but reaches the valve through the network. If that fails, the valve stays open while the pressure rises, and that is dangerous."
         },
         {
           hint: 'The plant now leans on one cloud. What new risk does that bring, and how would you put a figure on it?',
@@ -747,15 +747,15 @@ export default {
           "why": "If the connection drops, the line must not stop at once. Those eight hours decide which systems you need in the plant itself, such as a place where orders and recipes are ready. How fast the cloud is repaired is another agreement, with the provider."
         },
         {
-          "q": "A plant puts its production system in the cloud. In the plant itself one computer stays, between the machines and the cloud: the edge layer. What is it mainly for?",
+          "q": "A plant puts the system for orders and counts in the cloud. The controllers (PLCs) keep running the machines. Still, an extra computer is placed in the hall between the machines and the cloud. What is it mainly for?",
           "options": [
-            "Replacing the controllers (PLCs) of the machines",
-            "Preparing the data for the year-end close",
-            "Working on and keeping data when the internet drops",
-            "Making the internet line faster and cheaper"
+            "Operating valves and motors when the cloud is slow",
+            "Comparing the results of all sites with each other",
+            "Holding on to orders and counts when internet fails",
+            "Storing measurements for years for later analyses"
           ],
-          "answer": "Working on and keeping data when the internet drops",
-          "why": "If the internet drops, the line must still know which order it is making. That is on the computer in the plant. The counts also stay there until the cloud can be reached again. The PLCs are still needed: they control the machines."
+          "answer": "Holding on to orders and counts when internet fails",
+          "why": "If the internet fails, the line still has to know which order it is making. That is on this computer, the edge layer, and the counts wait there until the cloud is back. Valves and motors stay with the PLC. Comparing and storing for years is something the cloud does well."
         },
         {
           "q": "A supplier demonstrates a production system in the cloud (cloud MES) with fine dashboards. What do you ask for to test the design best?",
@@ -2355,15 +2355,15 @@ export default {
       "title": "Unified namespace: promise and limits",
       "pre": [
         {
-          "q": "A supplier says: “With a unified namespace, a central hub for plant data, you no longer need interfaces.” How much of that is true?",
+          "q": "Eight systems in a plant are linked to each other separately. A supplier offers one central hub: “Then all the links disappear.” Orders from the business system (ERP) must not get lost or arrive twice. What is true about this promise?",
           "options": [
-            "Completely: interfaces disappear once there is a broker",
-            "Nothing: a unified namespace is another name for ERP",
-            "Part of it: fewer interfaces, but not everything fits",
-            "Completely, provided the systems support Sparkplug"
+            "All of it, because every system will read from the hub",
+            "None of it, because the hub is added to the old links",
+            "Part of it, because orders still need a link of their own",
+            "Part of it, because old systems cannot connect to it"
           ],
-          "answer": "Part of it: fewer interfaces, but not everything fits",
-          "why": "A central hub replaces many separate interfaces, but transactions such as orders still need acknowledgement and their own logic."
+          "answer": "Part of it, because orders still need a link of their own",
+          "why": "For data that many systems want to read, such as whether a machine is running, the hub replaces separate links. An order must arrive exactly once, with a confirmation. A link of its own is better for that. So there will be fewer left, not zero."
         }
       ],
       "parts": [
@@ -2441,15 +2441,15 @@ export default {
       "said": "What the architect says: “The UNS shows how things are now. What has to happen, like an order, still goes through an interface with acknowledgement.”",
       "recall": [
         {
-          "q": "All plant data now flows through one central relay for messages, the MQTT broker. What does that mean for the broker?",
+          "q": "Eight plant systems get their data from one broker, a server that passes on messages and stores nothing itself. IT wants to manage it like an ordinary test server, without a backup machine. What do you say?",
           "options": [
-            "An extra broker that can be added later in the project",
-            "A critical system that needs backup and strict access rules",
-            "A database that replaces the historian in the plant",
-            "An interface that can be left unmanaged for years"
+            "That is fine, because if it breaks no history is lost",
+            "That is not fine, because if it fails all eight are hit",
+            "That is not fine, because then the plant's history is gone",
+            "That is fine, because the machines run on their controllers"
           ],
-          "answer": "A critical system that needs backup and strict access rules",
-          "why": "When everything goes through one place, a failure or a break-in hits everything, so the broker needs redundancy and tight access rules."
+          "answer": "That is not fine, because if it fails all eight are hit",
+          "why": "The machines may keep running, but eight systems no longer see anything. And whoever breaks in there reaches all eight too. That is why a broker gets a backup machine and strict access rules. The history is in another system, the historian, and so is no argument for or against."
         },
         {
           hint: 'Ask yourself: which body would have laid this down, with a number and a text? Do you know one?',
@@ -2466,37 +2466,37 @@ export default {
         {
           hint: 'Think of what a scoreboard is for, and what you would rather look up in an archive or a mailbox.',
           "lintOk": "Fast raw values seem to fit the place where all data meets; the lesson keeps them out of the namespace.",
-          "q": "A plant sets up a unified namespace: a central place where systems share data. Which data fits it best?",
+          "q": "A plant sets up a unified namespace: a central place where systems share data with each other. Which data fit in there best?",
           "options": [
-            "The current state, such as a machine status",
-            "Orders that must reach the MES without duplicates",
-            "Ten years of trend data for the temperatures",
-            "Raw sensor values that change a thousand times per second"
+            "Whether press 2 is running right now, and on which order",
+            "A new order that the production system has to confirm",
+            "The temperature of the oven over the past ten years",
+            "A delivery that has to be booked one time"
           ],
-          "answer": "The current state, such as a machine status",
-          "why": "Such a central place works like a scoreboard: everyone sees how things stand now. Last year’s score you look up in an archive, the historian. An order must not get lost or arrive twice, so for that you want an interface that asks for confirmation."
+          "answer": "Whether press 2 is running right now, and on which order",
+          "why": "Such a central place shows how things are now, to anyone who wants to know. If someone misses a message, the next one follows by itself. An order or a booking must not get lost or arrive twice and needs a link with confirmation. Ten years of temperature you look up in an archive, the historian."
         },
         {
-          "q": "A plant builds a unified namespace, a central place where systems share data. What usually turns out to be the hardest part in practice?",
+          "q": "All systems in a plant send their data to one central place. After half a year hardly anybody uses that place: the planner finds three speeds for line 3 and does not know which is right. What is mainly missing?",
           "options": [
-            "Installing an MQTT broker on its own server in the plant",
-            "Data governance: agreements on names and ownership",
-            "Getting the PLC data sent to the broker",
-            "Building a dashboard that shows the status values"
+            "An archive that also stores the old values",
+            "Agreements on names, units and who sends what",
+            "A faster server that can handle more messages",
+            "A dashboard that shows the values clearly"
           ],
-          "answer": "Data governance: agreements on names and ownership",
-          "why": "The technology is up in a day. Without agreements and someone guarding them, it becomes a junk attic."
+          "answer": "Agreements on names, units and who sends what",
+          "why": "The technology works: the data arrive. But nobody agreed which system sends the speed, under which name and in which unit, and nobody watches over that. This is called data governance, and in practice it is the hard part. A dashboard would neatly put the same three speeds side by side."
         },
         {
-          "q": "A manager wants to bring all plant data together in one central place, a unified namespace. What should happen first?",
+          "q": "A manager wants all plant data in one central place, a unified namespace. There are quotes from three suppliers. When you ask what he will use it for, he says: “We will see about that later.” What do you start with?",
           "options": [
-            "Buying the largest broker on the market",
-            "Naming the problem and the systems to start with",
-            "Moving the history of the historian to the broker",
-            "Asking the suppliers for their own topic layouts"
+            "With a trial to choose the fastest server",
+            "With one problem and the systems it involves",
+            "With a list of all the data that exist",
+            "With agreements on the names of all data"
           ],
-          "answer": "Naming the problem and the systems to start with",
-          "why": "“Everything in one place” is never finished, and nobody can say whether it worked. “The planner sees within a minute that line 3 has stopped” can be ticked off. Start with such a problem and two or three systems. Which broker you buy for it follows from that."
+          "answer": "With one problem and the systems it involves",
+          "why": "“Everything in one place” is never finished. “The planner sees within a minute that line 3 has stopped” can be ticked off. Agreements on names are badly needed, but make them for those first few systems. If you make them for everything at once, you are busy for months without anyone benefiting."
         }
       ],
       "practice": [
@@ -3250,15 +3250,15 @@ export default {
       "title": "Organising IT/OT convergence",
       "pre": [
         {
-          "q": "A group with three plants is unsure whether the technology on the shop floor (OT) should sit under the IT director or under engineering. What is the best starting point?",
+          "q": "A group with three plants wonders whether the computers and controllers on the floor belong under IT or under engineering. At two other companies it went wrong in both models: nobody knew who decided on updates. What do you advise?",
           "options": [
-            "OT belongs under IT, because that is the standard",
-            "OT belongs under engineering, because it is pure technology",
-            "It does not matter which model, as long as the machines run",
-            "Agreements on tasks and standards matter more than who is the boss"
+            "Choose IT, because then one security policy applies",
+            "Choose engineering, because it knows production best",
+            "Choose per plant, because each plant has its own people",
+            "First lay down who decides what, whichever model it is"
           ],
-          "answer": "Agreements on tasks and standards matter more than who is the boss",
-          "why": "No single model works everywhere. What is needed everywhere: who decides, which standards apply and who holds the budget."
+          "answer": "First lay down who decides what, whichever model it is",
+          "why": "The advantages of IT and of engineering are both real, and professionals truly differ about the best model. But at the other companies the model was not the problem. What you need everywhere is agreement on who decides, which standards apply and who holds the budget."
         }
       ],
       "parts": [
@@ -3348,15 +3348,15 @@ export default {
           "why": "OT under IT gives one network and security policy. The risk is that the people deciding have too little feel for production."
         },
         {
-          "q": "An integrator built the control system of your plant. Now it turns out to have a security hole, and closing it costs a day of downtime. Under IEC 62443, who decides whether you keep running with that risk?",
+          "q": "There is a security hole in the controls of your plant. Closing it costs a day of downtime. The hole can stop production, but nobody can get hurt by it. According to the standard IEC 62443, who decides whether you wait another month?",
           "options": [
-            "The maker of the PLCs, because the hole is in its product",
-            "The integrator, because he designed the system",
-            "The plant, because it owns and uses the installation",
-            "The government, because it checks whether rules are followed"
+            "The manufacturer, because the hole is in its product",
+            "The integrator, because it built the system",
+            "The plant, because it owns the installation",
+            "The government, because it sets the rules"
           ],
-          "answer": "The plant, because it owns and uses the installation",
-          "why": "The standard calls the plant the asset owner. It bears the damage when things go wrong, so it chooses which risk it accepts. The maker supplies an update and the integrator helps install it, but they do not decide for the plant. If someone could get hurt, running on is not a choice: then you stop."
+          "answer": "The plant, because it owns the installation",
+          "why": "The standard calls the plant the asset owner: it bears the damage if things go wrong, so it chooses which risk to take. The manufacturer supplies an update and the integrator helps install it, but they do not decide for the plant. If somebody can get hurt, waiting is not an option: then you stop."
         },
         {
           hint: 'A steering group steers. Which of these four is steering, not doing the work itself?',
@@ -3382,15 +3382,15 @@ export default {
           "why": "These systems last long, so for years they cost nothing and then suddenly a lot. If that happens during a failure, you also pay rush charges and downtime. With a yearly amount, a lifecycle budget, you choose the moment yourself. A fixed ten years is not needed: one system wears out sooner than another."
         },
         {
-          "q": "A steering group wants to know whether the agreements between IT and plant technology (OT) are kept. Which figure shows that?",
+          "q": "A steering group agreed that every controller (PLC) in the plant has a recent backup of its program. Half a year later the group wants to see whether that is happening. Which figure do you ask for?",
           "options": [
-            "The percentage of PLCs with a recent backup",
-            "The number of meetings that the group held",
-            "The number of dashboards on the wall of the control room",
-            "The number of PLCs that the plant bought last year"
+            "The percentage of PLCs with a backup from this month",
+            "The number of backups made in this half year",
+            "The percentage of technicians who had the instruction",
+            "The number of PLCs for which the software was bought"
           ],
-          "answer": "The percentage of PLCs with a recent backup",
-          "why": "A good measure shows whether an agreement is kept. The share of PLCs with a recent backup shows that directly, while meetings, dashboards and purchases only show activity."
+          "answer": "The percentage of PLCs with a backup from this month",
+          "why": "The agreement is about every PLC, so you want to know what share meets it. A large number of backups can come from the same few PLCs over and over. Instruction and software are needed to start, but show activity and not the result. It is the PLC without a backup that gives you long downtime after a failure."
         }
       ],
       "practice": [

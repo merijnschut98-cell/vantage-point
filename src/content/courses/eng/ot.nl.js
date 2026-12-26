@@ -627,15 +627,15 @@ export default {
       "title": "Waar de piramide wringt: cloud, edge en IIoT",
       "pre": [
         {
-          "q": "Een leverancier zegt: “Met ons cloudplatform is de automatiseringspiramide, de opbouw van fabriekssystemen in lagen, dood.” Wat is de beste reactie?",
+          "q": "Een leverancier wil alle fabriekssoftware in zijn cloud zetten, ook het systeem dat orders start. De internetlijn viel vorig jaar twee keer een halve dag uit. Beveiliging en prijs zijn al besproken. Welke vraag stel je nu het eerst?",
           "options": [
-            "Akkoord: de niveaus van ISA-95 zijn met cloud niet meer nodig",
-            "Weigeren: een fabriek mag geen gegevens naar de cloud sturen",
-            "Akkoord, mits de cloud in een Europees datacenter staat",
-            "Vragen welke taken lokaal blijven als de internetlijn uitvalt"
+            "Welke van onze oude systemen vervangt het platform?",
+            "Hoe vaak per uur worden de rapporten ververst?",
+            "Hoe lang duurt de overstap per productielijn?",
+            "Welke taken gaan door als internet wegvalt?"
           ],
-          "answer": "Vragen welke taken lokaal blijven als de internetlijn uitvalt",
-          "why": "De taken van de niveaus blijven bestaan, ook als de software verhuist. De vraag is welke taken de site zonder internet moet kunnen doen."
+          "answer": "Welke taken gaan door als internet wegvalt?",
+          "why": "Hangt het starten van orders aan internet, dan staat de lijn bij elke storing stil. Dat risico is hier echt, dus dat antwoord bepaalt of het ontwerp deugt. Welke systemen vervallen en hoe lang de overstap duurt, vraag je daarna: die vragen tellen pas als het ontwerp werkt."
         }
       ],
       "parts": [
@@ -713,27 +713,27 @@ export default {
       "said": "Wat de productieleider zegt: “Cloud vind ik best. Maar als de provider eruit ligt, wil ik gewoon kunnen inpakken.”",
       "recall": [
         {
-          "q": "Draadloze sensoren op de motoren van een zuivelfabriek sturen hun metingen rechtstreeks naar de cloud van een leverancier, die alarm geeft als een motor te warm wordt. Wat moet er geregeld zijn voor de nachtdienst hier iets aan heeft?",
+          "q": "Sensoren op motoren sturen hun temperatuur naar de cloud van een leverancier. Die alarmeert als een motor te warm wordt, uren voordat hij uitvalt. Het alarm van vannacht ging op tijd af, maar niemand greep in. Wat regel je?",
           "options": [
-            "Een weg van dat alarm naar iemand op de vloer die er iets mee moet doen",
-            "Een snellere internetlijn, zodat het alarm binnen milliseconden afgaat",
-            "Een kopie van de metingen in het ERP, zodat het alarm bij de order staat",
-            "Een weeklijst voor de onderhoudsplanner met motoren die te warm werden"
+            "Dat het alarm bij iemand van de nachtdienst binnenkomt",
+            "Dat de internetlijn sneller wordt en het alarm eerder komt",
+            "Dat het alarm in het ERP bij de lopende order komt te staan",
+            "Dat de grens lager ligt, zodat er meer tijd overblijft"
           ],
-          "answer": "Een weg van dat alarm naar iemand op de vloer die er iets mee moet doen",
+          "answer": "Dat het alarm bij iemand van de nachtdienst binnenkomt",
           "hint": "Volg het alarm vanaf de plek waar het ontstaat.",
-          "why": "Deze metingen gaan buiten SCADA om, dus een alarm in de cloud van de leverancier komt niet vanzelf op de vloer. Iemand moet het ontvangen en weten dat hij erop moet handelen."
+          "why": "De meting en het alarm werkten, maar in de cloud van de leverancier ziet de nachtdienst niets. Iemand op de vloer moet het krijgen en weten wat hij dan doet. Een lagere grens of snellere lijn helpt als er te weinig tijd is, en hier waren er uren."
         },
         {
-          "q": "Een fabriek verhuist veel software naar de cloud. Eén taak moet binnen enkele milliseconden reageren: een klep dichtdoen als een sensor iets ziet. Waar hoort die taak?",
+          "q": "Een klep moet binnen enkele milliseconden dicht als een sensor te veel druk meet. Dat moet ook werken als het netwerk in de fabriek uitvalt. Waar laat je die taak draaien?",
           "options": [
-            "In de cloud, waar de meeste rekenkracht is",
-            "In de besturing (PLC), vlak bij de machine",
-            "In het bedrijfssysteem (ERP), bij de orders",
-            "Op een server in het kantoornetwerk"
+            "In de cloud, met een tweede internetlijn als reserve",
+            "In de besturing (PLC) die met de sensor is verbonden",
+            "Op een computer in de hal die zonder internet werkt",
+            "Op de server waarop operators de installatie volgen"
           ],
-          "answer": "In de besturing (PLC), vlak bij de machine",
-          "why": "Een bericht naar de cloud en terug duurt al gauw tientallen milliseconden, en soms valt de verbinding weg. Dan is de klep te laat. De PLC zit met een draad aan de sensor en de klep, en kijkt vele keren per seconde. Voor rapporten is de cloud juist prima."
+          "answer": "In de besturing (PLC) die met de sensor is verbonden",
+          "why": "De PLC zit met een draad aan sensor en klep en kijkt vele keren per seconde. Een computer in de hal is een goede plek voor orders en tellingen, maar bereikt de klep via het netwerk. Valt dat uit, dan blijft de klep open terwijl de druk stijgt, en dat is gevaarlijk."
         },
         {
           hint: 'De fabriek leunt nu voor veel werk op één cloud. Welk nieuw risico geeft dat, en hoe zou je daar een getal op zetten?',
@@ -748,15 +748,15 @@ export default {
           "why": "Valt de verbinding weg, dan mag de lijn niet meteen stilstaan. Die acht uur bepaalt welke systemen je in de fabriek zelf moet hebben, zoals een plek waar orders en recepten klaarstaan. Hoe snel de cloud wordt hersteld is een andere afspraak, met de aanbieder."
         },
         {
-          "q": "Een fabriek zet haar productiesysteem in de cloud. In de fabriek zelf blijft één computer staan, tussen de machines en de cloud: de edge-laag. Waarvoor is die vooral?",
+          "q": "Een fabriek zet het systeem voor orders en tellingen in de cloud. De besturingen (PLC’s) blijven de machines aansturen. Toch komt er in de hal een extra computer tussen de machines en de cloud. Waarvoor is die vooral?",
           "options": [
-            "De besturingen (PLC’s) van de machines vervangen",
-            "De gegevens van de lijn klaarzetten voor de jaarafsluiting",
-            "Doorwerken en gegevens bewaren als internet wegvalt",
-            "De internetlijn sneller en goedkoper maken"
+            "Kleppen en motoren aansturen als de cloud traag is",
+            "Resultaten van alle vestigingen met elkaar vergelijken",
+            "Orders en tellingen vasthouden als internet wegvalt",
+            "Metingen jarenlang bewaren voor latere analyses"
           ],
-          "answer": "Doorwerken en gegevens bewaren als internet wegvalt",
-          "why": "Valt internet weg, dan moet de lijn nog weten welke order ze maakt. Die staat op de computer in de fabriek. Ook de tellingen blijven daar staan tot de cloud weer bereikbaar is. De PLC’s blijven gewoon nodig: die sturen de machines."
+          "answer": "Orders en tellingen vasthouden als internet wegvalt",
+          "why": "Valt internet weg, dan moet de lijn nog weten welke order ze maakt. Die staat op deze computer, de edge-laag, en de tellingen wachten er tot de cloud terug is. Kleppen en motoren blijven bij de PLC. Vergelijken en jarenlang bewaren kan juist goed in de cloud."
         },
         {
           "q": "Een leverancier laat een productiesysteem in de cloud (cloud-MES) zien, met mooie dashboards. Wat vraag je om het ontwerp het best te toetsen?",
@@ -2357,15 +2357,15 @@ export default {
       "title": "Unified namespace: belofte en grenzen",
       "pre": [
         {
-          "q": "Een leverancier zegt: “Met een unified namespace, een centraal knooppunt voor fabrieksgegevens, heb je geen koppelingen meer nodig.” Wat klopt daarvan?",
+          "q": "Acht systemen in een fabriek zijn los met elkaar gekoppeld. Een leverancier biedt één centraal knooppunt aan: “Dan vervallen alle koppelingen.” Orders van het bedrijfssysteem (ERP) mogen niet kwijtraken of dubbel aankomen. Wat klopt er van zijn belofte?",
           "options": [
-            "Volledig: koppelingen verdwijnen zodra er een broker staat",
-            "Niets: een unified namespace is een andere naam voor ERP",
-            "Een deel: minder koppelingen, maar niet alles past",
-            "Volledig, mits de systemen Sparkplug ondersteunen"
+            "Alles, want elk systeem leest straks uit het knooppunt",
+            "Niets, want het knooppunt komt naast de oude koppelingen",
+            "Een deel, want voor orders blijft een eigen koppeling nodig",
+            "Een deel, want oude systemen kunnen er niet op aansluiten"
           ],
-          "answer": "Een deel: minder koppelingen, maar niet alles past",
-          "why": "Een centrale hub vervangt veel losse koppelingen, maar transacties zoals orders vragen nog steeds bevestiging en eigen logica."
+          "answer": "Een deel, want voor orders blijft een eigen koppeling nodig",
+          "why": "Voor gegevens die veel systemen willen lezen, zoals of een machine draait, vervangt het knooppunt losse koppelingen. Een order moet precies één keer aankomen, met een bevestiging. Daar is een eigen koppeling beter voor. Er blijven er dus minder over, niet nul."
         }
       ],
       "parts": [
@@ -2443,15 +2443,15 @@ export default {
       "said": "Wat de architect zegt: “De UNS laat zien hoe het nu is. Wat er moet gebeuren, zoals een order, gaat nog steeds via een koppeling met bevestiging.”",
       "recall": [
         {
-          "q": "Alle fabrieksdata loopt nu via één centraal doorgeefpunt voor berichten, de MQTT-broker. Wat betekent dat voor die broker?",
+          "q": "Acht fabriekssystemen halen hun gegevens uit één broker, een server die berichten doorgeeft en zelf niets bewaart. IT wil hem beheren als een gewone testserver, zonder reserve. Wat zeg je?",
           "options": [
-            "Een extra broker die later in het project kan worden toegevoegd",
-            "Een cruciaal systeem dat back-up en strenge toegang nodig heeft",
-            "Een database die de historian in de fabriek vervangt",
-            "Een koppeling die jarenlang onbeheerd kan blijven"
+            "Dat kan, want als hij stukgaat is er geen historie weg",
+            "Dat kan niet, want als hij uitvalt raakt dat alle acht",
+            "Dat kan niet, want dan is de historie van de fabriek weg",
+            "Dat kan, want de machines draaien door op hun besturing"
           ],
-          "answer": "Een cruciaal systeem dat back-up en strenge toegang nodig heeft",
-          "why": "Als alles via één plek loopt, raakt een uitval of inbraak alles, dus de broker heeft redundantie en strakke toegangsregels nodig."
+          "answer": "Dat kan niet, want als hij uitvalt raakt dat alle acht",
+          "why": "De machines draaien misschien door, maar acht systemen zien dan niets meer. En wie er inbreekt, bereikt ze ook alle acht. Daarom krijgt een broker een reserve en strenge toegangsregels. De historie staat in een ander systeem, de historian, en is dus geen argument voor of tegen."
         },
         {
           hint: 'Vraag jezelf af: welke organisatie zou dit hebben vastgelegd, met een nummer en een tekst? Ken je die?',
@@ -2468,37 +2468,37 @@ export default {
         {
           hint: 'Denk aan waar een scoreboard voor is, en wat je juist in een archief of een brievenbus zou zoeken.',
           "lintOk": "Trenddata lijkt thuis te horen op de plek waar alle data samenkomt; de les geeft die aan de historian.",
-          "q": "Een fabriek zet een unified namespace op: een centrale plek waar systemen gegevens delen. Welke gegevens passen daar het best in?",
+          "q": "Een fabriek zet een unified namespace op: een centrale plek waar systemen gegevens met elkaar delen. Welke gegevens passen daar het best in?",
           "options": [
-            "De huidige toestand, zoals een machinestatus",
-            "Orders die zonder dubbelen bij het MES moeten aankomen",
-            "Tien jaar trenddata van de temperaturen",
-            "De ruwe sensorwaarden die duizend keer per seconde veranderen"
+            "Of pers 2 op dit moment draait, en aan welke order",
+            "Een nieuwe order die het productiesysteem moet bevestigen",
+            "De temperatuur van de oven over de afgelopen tien jaar",
+            "Een levering die één keer geboekt moet worden"
           ],
-          "answer": "De huidige toestand, zoals een machinestatus",
-          "why": "Zo’n centrale plek werkt als een scorebord: iedereen ziet hoe het nu staat. De stand van vorig jaar zoek je in een archief, de historian. Een order mag niet kwijtraken of dubbel komen, dus daarvoor wil je een koppeling die om bevestiging vraagt."
+          "answer": "Of pers 2 op dit moment draait, en aan welke order",
+          "why": "Zo’n centrale plek laat zien hoe het nu is, voor iedereen die het wil weten. Mist iemand een bericht, dan volgt vanzelf het volgende. Een order of een boeking mag niet kwijtraken of dubbel komen en vraagt om een koppeling met bevestiging. Tien jaar temperatuur zoek je in een archief, de historian."
         },
         {
-          "q": "Een fabriek bouwt een unified namespace, een centrale plek waar systemen gegevens delen. Wat blijkt in de praktijk meestal het moeilijkste deel?",
+          "q": "Alle systemen van een fabriek sturen hun gegevens naar één centrale plek. Na een half jaar gebruikt bijna niemand die plek: de planner vindt drie snelheden voor lijn 3 en weet niet welke klopt. Wat ontbreekt er vooral?",
           "options": [
-            "Een MQTT-broker installeren op een eigen server in de fabriek",
-            "Datagovernance: afspraken over namen en eigenaarschap",
-            "De gegevens van de PLC’s naar de broker laten sturen",
-            "Een dashboard bouwen dat de statuswaarden toont"
+            "Een archief dat ook de oude waarden bewaart",
+            "Afspraken over namen, eenheden en wie wat stuurt",
+            "Een snellere server die meer berichten aankan",
+            "Een dashboard dat de waarden overzichtelijk toont"
           ],
-          "answer": "Datagovernance: afspraken over namen en eigenaarschap",
-          "why": "De techniek staat in een dag. Zonder afspraken en iemand die ze bewaakt, wordt het een rommelzolder."
+          "answer": "Afspraken over namen, eenheden en wie wat stuurt",
+          "why": "De techniek werkt: de gegevens komen aan. Maar niemand sprak af welk systeem de snelheid stuurt, onder welke naam en in welke eenheid, en niemand bewaakt dat. Dat heet datagovernance, en in de praktijk is dat het moeilijke deel. Een dashboard zou dezelfde drie snelheden netjes naast elkaar zetten."
         },
         {
-          "q": "Een manager wil alle fabrieksgegevens op één centrale plek samenbrengen, een unified namespace. Wat moet er het eerst gebeuren?",
+          "q": "Een manager wil alle fabrieksgegevens op één centrale plek, een unified namespace. Er liggen offertes van drie leveranciers. Als je vraagt waarvoor hij het gaat gebruiken, zegt hij: “Dat zien we dan wel.” Waarmee begin je?",
           "options": [
-            "De grootste broker op de markt voor de groep kopen",
-            "Het probleem benoemen en de systemen om mee te beginnen",
-            "De historie van de historian naar de nieuwe broker verhuizen",
-            "De leveranciers vragen om een eigen topic-opbouw"
+            "Met een proef om de snelste server te kiezen",
+            "Met één probleem en de systemen die daarbij horen",
+            "Met een lijst van alle gegevens die er zijn",
+            "Met afspraken over de namen van alle gegevens"
           ],
-          "answer": "Het probleem benoemen en de systemen om mee te beginnen",
-          "why": "“Alles op één plek” is nooit af, en niemand kan zeggen of het gelukt is. “De planner ziet binnen een minuut dat lijn 3 stilstaat” is wel af te vinken. Begin met zo’n probleem en twee of drie systemen. Welke broker je daarvoor koopt, volgt daaruit."
+          "answer": "Met één probleem en de systemen die daarbij horen",
+          "why": "“Alles op één plek” is nooit af. “De planner ziet binnen een minuut dat lijn 3 stilstaat” is wel af te vinken. Afspraken over namen zijn hard nodig, maar maak ze voor die eerste paar systemen. Wie ze voor alles tegelijk maakt, is maanden bezig zonder dat iemand er iets aan heeft."
         }
       ],
       "practice": [
@@ -3255,15 +3255,15 @@ export default {
       "title": "IT/OT-convergentie organiseren",
       "pre": [
         {
-          "q": "Een groep met drie fabrieken twijfelt of de techniek op de vloer (OT) onder de IT-directeur of onder engineering moet vallen. Wat is het beste uitgangspunt?",
+          "q": "Een groep met drie fabrieken twijfelt of de computers en besturingen op de vloer onder IT of onder engineering horen. Bij twee andere bedrijven ging het in beide modellen mis: niemand wist wie over updates besliste. Wat adviseer je?",
           "options": [
-            "OT hoort onder IT te vallen, want dat is de norm",
-            "OT hoort onder engineering te vallen, want het is pure techniek",
-            "Het maakt niet uit welk model, zolang de machines draaien",
-            "Afspraken over taken en standaarden wegen zwaarder dan wie de baas is"
+            "Kies IT, want dan geldt er één beleid voor beveiliging",
+            "Kies engineering, want die kent de productie het best",
+            "Kies per fabriek, want elke fabriek heeft eigen mensen",
+            "Leg eerst vast wie wat beslist, welk model het ook wordt"
           ],
-          "answer": "Afspraken over taken en standaarden wegen zwaarder dan wie de baas is",
-          "why": "Er is geen enkel model dat overal werkt. Wat wel overal nodig is: wie beslist, welke standaarden gelden en wie het budget heeft."
+          "answer": "Leg eerst vast wie wat beslist, welk model het ook wordt",
+          "why": "De voordelen van IT en van engineering kloppen allebei, en vakmensen verschillen echt van mening over het beste model. Maar bij de andere bedrijven lag het niet aan het model. Overal nodig zijn afspraken over wie beslist, welke standaarden gelden en wie het budget heeft."
         }
       ],
       "parts": [
@@ -3353,15 +3353,15 @@ export default {
           "why": "OT onder IT geeft één netwerk- en securitybeleid. Het risico is dat de mensen die beslissen te weinig gevoel voor de productie hebben."
         },
         {
-          "q": "Een integrator bouwde de besturing van jullie fabriek. Nu blijkt er een beveiligingslek in te zitten, en dichten kost een dag stilstand. Wie beslist volgens de norm IEC 62443 of jullie met dat risico doordraaien?",
+          "q": "In de besturing van jullie fabriek zit een beveiligingslek. Dichten kost een dag stilstand. Het lek kan de productie stilleggen, maar niemand kan er gewond door raken. Wie beslist volgens de norm IEC 62443 of jullie nog een maand wachten?",
           "options": [
-            "De fabrikant van de PLC’s, want het lek zit in zijn product",
-            "De integrator, want hij heeft het systeem ontworpen",
-            "De fabriek, want zij bezit en gebruikt de installatie",
-            "De overheid, want die controleert of de regels kloppen"
+            "De fabrikant, want het lek zit in zijn product",
+            "De integrator, want hij bouwde het systeem",
+            "De fabriek, want zij bezit de installatie",
+            "De overheid, want zij stelt de regels vast"
           ],
-          "answer": "De fabriek, want zij bezit en gebruikt de installatie",
-          "why": "De norm noemt de fabriek de asseteigenaar. Zij heeft de schade als het misgaat, dus zij kiest welk risico ze accepteert. De fabrikant levert een update en de integrator helpt die plaatsen, maar zij beslissen niet voor de fabriek. Kan er iemand gewond raken, dan is doordraaien geen keuze: dan stop je."
+          "answer": "De fabriek, want zij bezit de installatie",
+          "why": "De norm noemt de fabriek de asseteigenaar: zij heeft de schade als het misgaat, dus zij kiest welk risico ze neemt. De fabrikant levert een update en de integrator helpt die plaatsen, maar zij beslissen niet voor de fabriek. Kan er iemand gewond raken, dan is wachten geen keuze: dan stop je."
         },
         {
           hint: 'Een stuurgroep stuurt. Welke van deze vier is sturen en niet zelf uitvoeren?',
@@ -3387,15 +3387,15 @@ export default {
           "why": "Deze systemen gaan lang mee, dus jaren kost het niets en dan ineens veel. Komt dat bij een storing, dan betaal je ook spoedkosten en stilstand. Met een jaarlijks bedrag, een levenscyclusbudget, kies je zelf het moment. Vast na tien jaar vervangen hoeft niet: het ene systeem slijt sneller dan het andere."
         },
         {
-          "q": "Een stuurgroep wil weten of de afspraken tussen IT en de fabriekstechniek (OT) worden nagekomen. Welk cijfer laat dat zien?",
+          "q": "Een stuurgroep sprak af dat elke besturing (PLC) in de fabriek een recente reservekopie van haar programma heeft. Een half jaar later wil de groep zien of dat gebeurt. Welk cijfer vraag je op?",
           "options": [
-            "Het percentage PLC’s met een recente back-up",
-            "Het aantal vergaderingen dat de groep hield in een jaar",
-            "Het aantal dashboards aan de muur",
-            "Het aantal PLC’s dat vorig jaar is gekocht"
+            "Het percentage PLC’s met een kopie van deze maand",
+            "Het aantal kopieën dat dit half jaar is gemaakt",
+            "Het percentage technici dat de instructie heeft gehad",
+            "Het aantal PLC’s waarvoor de software is gekocht"
           ],
-          "answer": "Het percentage PLC’s met een recente back-up",
-          "why": "Een goed meetpunt laat zien of een afspraak wordt nagekomen. Het aandeel PLC’s met een recente back-up laat dat direct zien, terwijl vergaderingen, dashboards en aankopen alleen activiteit tonen."
+          "answer": "Het percentage PLC’s met een kopie van deze maand",
+          "why": "De afspraak gaat over elke PLC, dus je wilt weten welk deel eraan voldoet. Een groot aantal kopieën kan van steeds dezelfde paar PLC’s komen. Instructie en software zijn nodig om te beginnen, maar tonen activiteit en niet het resultaat. Juist de PLC zonder kopie bezorgt je na een storing lange stilstand."
         }
       ],
       "practice": [
