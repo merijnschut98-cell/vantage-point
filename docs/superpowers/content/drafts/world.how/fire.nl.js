@@ -269,7 +269,7 @@ export default {
         {
           q: 'Een koelkast haalt warmte uit de binnenkant en geeft die aan de achterkant af. Op een hete dag zet je in een dichte keuken de koelkastdeur open om de keuken te koelen. Wat merk je na een paar uur?',
           hint: 'Volg de warmte en de stroom. Gaan ze de keuken uit, of blijven ze erin?',
-          options: ['De keuken is warmer, want de stroom wordt ook warmte', 'De keuken is koeler, want er stroomt steeds kou uit', 'De keuken is even warm, want de warmte gaat rond', 'De keuken is koeler, want de koelkast neemt warmte op'],
+          options: ['De keuken is warmer, want de stroom wordt ook warmte', 'De keuken is koeler, want er stroomt kou uit de koelkast', 'De keuken is even warm, want de warmte gaat rond', 'De keuken is koeler, want de koelkast neemt warmte op'],
           answer: 'De keuken is warmer, want de stroom wordt ook warmte',
           why: 'De warmte die de koelkast binnen opneemt, komt er achter weer uit, in dezelfde keuken. De stroom voor de motor wordt ook warmte, dus er komt warmte bij. Een warmtepomp verplaatst warmte op dezelfde manier, maar haalt die van buiten. Daarom wordt je huis er warm van.',
         },
@@ -427,7 +427,7 @@ export default {
           q: 'Per kilo bevat waterstof bijna drie keer zoveel energie als benzine. Een collega wil er daarom alles op laten rijden. Welke nadelen noem je? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Volg de waterstof van het maken tot de tank.',
-          options: ['Er komt CO2 vrij als je het in een auto gebruikt', 'Het neemt veel ruimte in', 'Het persen of koelen kost energie', 'Een gevuld drukvat is na een paar weken vanzelf leeg', 'Bij het maken ervan gaat energie verloren'],
+          options: ['Er komt CO2 vrij als je het in een auto gebruikt', 'Het neemt veel ruimte in', 'Het persen of koelen kost energie', 'Een drukvat met waterstof is na een paar weken leeg', 'Bij het maken ervan gaat energie verloren'],
           answers: ['Het neemt veel ruimte in', 'Het persen of koelen kost energie', 'Bij het maken ervan gaat energie verloren'],
           why: 'Uit de uitlaat van een waterstofauto komt water, geen CO2. Bij het maken kan wel CO2 vrijkomen, als dat met aardgas gebeurt. Een drukvat loopt niet vanzelf leeg: lang bewaren is juist een sterk punt.',
         },

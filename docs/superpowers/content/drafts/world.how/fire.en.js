@@ -269,7 +269,7 @@ export default {
         {
           q: 'A fridge takes heat from inside and gives it off at the back. On a hot day, in a closed kitchen, you leave the fridge door open to cool the kitchen. What do you notice after a few hours?',
           hint: 'Follow the heat and the electricity. Do they leave the kitchen, or stay in it?',
-          options: ['The kitchen is warmer, as electricity becomes heat too', 'The kitchen is cooler, as cold keeps flowing out', 'The kitchen is just as warm, as the heat goes round', 'The kitchen is cooler, as the fridge takes up heat'],
+          options: ['The kitchen is warmer, as electricity becomes heat too', 'The kitchen is cooler, as cold flows out of the fridge', 'The kitchen is just as warm, as the heat goes round', 'The kitchen is cooler, as the fridge takes up heat'],
           answer: 'The kitchen is warmer, as electricity becomes heat too',
           why: 'The heat the fridge takes up inside comes out at the back, into the same kitchen. The electricity for the motor becomes heat too, so heat is added. A heat pump moves heat in the same way, but takes it from outside. That is why it warms your house.',
         },
