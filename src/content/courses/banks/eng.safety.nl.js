@@ -71,9 +71,9 @@ export default {
       source: { lesson: "eng.safety.bowtie", quote: "Alles wat voorkomt dat een gevaar tot schade leidt, of de schade beperkt; hoort specifiek, onafhankelijk en testbaar te zijn." },
       kind: "all",
       q: "Tegen te hoge druk in een reactor heb je twee beveiligingen nodig die niet samen uitvallen. Bij welke paren kan één oorzaak ze allebei uitschakelen? Kies alle juiste antwoorden.",
-      options: ["Twee kleppen die op dezelfde persluchtleiding werken","Een alarm, en een klep die door een veer opengaat","Een klep met een veer, en een plaatje dat bij hoge druk breekt","Twee drukmeters die met dezelfde verkeerde meter zijn afgesteld","Een alarm, en een operator die op vaste tijden een aparte drukmeter afleest"],
+      options: ["Twee kleppen die op dezelfde persluchtleiding werken","Een alarm, en een klep die door een veer opengaat","Een klep met een veer, en een plaatje dat bij hoge druk breekt","Twee drukmeters die met dezelfde verkeerde meter zijn afgesteld","Een klep die op perslucht werkt, en een klep die door een veer opengaat"],
       answers: ["Twee kleppen die op dezelfde persluchtleiding werken","Twee drukmeters die met dezelfde verkeerde meter zijn afgesteld"],
-      why: "Valt de perslucht weg, dan doen beide kleppen niets meer. En twee drukmeters met dezelfde fout wijzen allebei te weinig aan. In de andere paren werkt elke beveiliging op een eigen manier: een veer of een breekplaatje heeft geen stroom, lucht of alarm nodig, en de aparte drukmeter staat los van het alarm.",
+      why: "Valt de perslucht weg, dan doen beide kleppen niets meer. En twee drukmeters met dezelfde fout kunnen allebei te weinig aanwijzen: dan lijkt het veilig. In de andere paren werkt elke beveiliging op een eigen manier. Valt het alarm of de perslucht uit, dan gaat de klep met de veer nog open. Doet die het niet, dan breekt het plaatje.",
     },
     {
       id: "b8",

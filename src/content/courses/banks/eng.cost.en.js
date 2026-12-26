@@ -61,7 +61,7 @@ export default {
       source: { lesson: "eng.cost.abc", quote: "Pick a cost driver per pool, the event that causes the work: the number of setups, orders or inspections." },
       kind: "match",
       q: "Four products bring in the same amount of money, but do not cause work in the same department. Which product gives which department the most work?",
-      pairs: [["Goods receipt","Sixty parts, which arrive separately"],["Planning","A small order every day"],["The returns desk","One in ten clients is not satisfied"],["The tool store","Needs another tool at each step"]],
+      pairs: [["Goods receipt","One order a month, with sixty parts from sixty suppliers"],["Planning","Three parts, and a different small order every day"],["The returns desk","One order a month, and one in ten pieces reaches the client broken"],["The tool store","Three parts, and a different drill or jig at each step"]],
       why: "A product with many small deliveries and orders gives much work, even if it is cheap. Count per department what causes the work, such as deliveries or orders: that is called a cost driver. Then you see what a product really costs. If you divide the costs by turnover, simple products pay for the difficult ones.",
     },
     {

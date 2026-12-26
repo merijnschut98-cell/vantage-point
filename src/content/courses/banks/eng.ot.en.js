@@ -577,7 +577,7 @@ export default {
       level: 2,
       source: { lesson: "eng.ot.patching", quote: "Critical holes do not always wait for the window" },
       kind: "all",
-      q: "There is a serious security hole in the PC of a line. The next planned stop for installing updates is five weeks away. Which questions help you decide what to do until then? Select all that apply.",
+      q: "There is a serious security hole in the PC of a line. The next planned stop for updates is five weeks away. You can wait, or stop the line sooner for the update. Which questions help you choose? Select all that apply.",
       options: [
         "Are attackers already using this hole?",
         "Which supplier delivered the PC?",
@@ -590,7 +590,7 @@ export default {
         "Can someone reach the PC from the office or from outside?",
         "Has the machine builder approved the update yet?",
       ],
-      why: "The danger is greater if attackers already use the hole and if they can reach the PC. Whether you can update sooner depends on the builder: has the update been tested, or is there a temporary solution? How many accounts there are and who supplied the PC matter little for this hole.",
+      why: "The danger is greater if attackers already use the hole and if they can reach the PC. Whether you can update sooner depends on the builder: an update they have not tested can upset their software. How many accounts there are and who supplied the PC matter little for this hole.",
     },
     {
       id: "b35",

@@ -685,7 +685,7 @@ export default {
         "To preparation, because you arrange them beforehand",
         "To the review, because they were thought up after the attack",
         "To detection, because this way you notice an attack sooner",
-        "To containment, because this way you stop an attack faster",
+        "To containment, because this way you stop a cyber attack",
       ],
       answer: "To preparation, because you arrange them beforehand",
       why: "In the review you think of what can be better, but after that someone has to arrange it. Practice, a call list and an emergency procedure help only if they are ready before the next attack. So it is a cycle: what you learn from one incident prepares you for the next.",

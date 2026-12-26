@@ -577,7 +577,7 @@ export default {
       level: 2,
       source: { lesson: "eng.ot.patching", quote: "Kritieke lekken wachten niet altijd op het venster" },
       kind: "all",
-      q: "In de pc van een lijn zit een ernstig beveiligingslek. De volgende geplande stop om updates te installeren is pas over vijf weken. Welke vragen helpen je beslissen wat je tot die tijd doet? Kies alle juiste antwoorden.",
+      q: "In de pc van een lijn zit een ernstig beveiligingslek. De volgende geplande stop voor updates is pas over vijf weken. Je kunt wachten, of de lijn eerder stilleggen voor de update. Welke vragen helpen je kiezen? Kies alle juiste antwoorden.",
       options: [
         "Gebruiken aanvallers dit lek al?",
         "Welke leverancier heeft de pc geleverd?",
@@ -590,7 +590,7 @@ export default {
         "Kan iemand vanaf kantoor of van buiten bij de pc?",
         "Heeft de machinebouwer de update al goedgekeurd?",
       ],
-      why: "Het gevaar is groter als aanvallers het lek al gebruiken en als ze bij de pc kunnen komen. Of je eerder kunt bijwerken, hangt af van de bouwer: is de update getest, of is er een tijdelijke oplossing? Hoeveel accounts er zijn en wie de pc leverde, maakt voor dit lek weinig uit.",
+      why: "Het gevaar is groter als aanvallers het lek al gebruiken en als ze bij de pc kunnen komen. Of je eerder kunt bijwerken, hangt af van de bouwer: een update die hij niet heeft getest, kan zijn software verstoren. Hoeveel accounts er zijn en wie de pc leverde, maakt voor dit lek weinig uit.",
     },
     {
       id: "b35",
