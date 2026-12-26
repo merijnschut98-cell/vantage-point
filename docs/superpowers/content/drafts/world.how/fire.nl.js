@@ -66,7 +66,7 @@ export default {
           title: 'Barbecue en brandwond',
           teach: [
             'Barbecue buiten, nooit binnen, in een schuur of op een balkon. De rook bevat koolmonoxide: een giftig gas dat je niet ziet of ruikt.\n\nSteek hem aan met aanmaakblokjes, nooit met spiritus of benzine. Giet ook niets brandbaars op een barbecue die al aan is.',
-            'Verbrand? Koel meteen 10 tot 20 minuten met lauw, zacht stromend water. Haal kleren en sieraden van de plek, maar knip om kleding heen die aan de huid is vastgesmolten. Smeer er niets op.\n\nBel daarna de huisarts als de wond groter is dan de helft van je hand, of als er blaren op je gezicht, handen of voeten komen. Bel 112 bij een heel grote brandwond (tien keer je hand), of als iemand benauwd of suf is.',
+            'Verbrand? Koel meteen 10 tot 20 minuten met lauw, zacht stromend water. Haal kleren en sieraden weg, maar knip om vastgesmolten kleding heen. Smeer er niets op. Dek blaren of een open wond na het koelen af met huishoudfolie of een schone doek.\n\nBel daarna de huisarts als de wond groter is dan de helft van je hand, of als er blaren komen op je gezicht, handen, voeten of bij een gewricht. Bel 112 bij een heel grote brandwond (tien keer je hand), of als iemand benauwd of suf is.',
           ],
           why: ['Spiritus verdampt snel. De damp kan in één klap vlam vatten, en de vlam kan terugslaan naar de fles in je hand.', 'De huid blijft nog warm als het vuur al weg is. Koelen stopt dat, maar heel koud water of ijs kan je lichaam te veel afkoelen.'],
           simpler: ['Een barbecue die niet wil, heeft lucht en geduld nodig. Spiritus is de snelste route naar een verbrande arm en een verpest feest.', 'Denk aan een ei dat je uit de pan haalt: van binnen gaart het nog even door. Je huid doet iets dergelijks, tot je lang genoeg hebt gekoeld.'],
@@ -146,7 +146,7 @@ export default {
         {
           q: 'Je raakt een hete bakplaat aan. Je hand is rood en er komt een blaar op. Wat doe je het eerst?',
           hint: 'Je huid is nu nog heet. Wat helpt daartegen zonder nieuwe schade?',
-          options: ['Een zak ijs op de blaar leggen', 'Brandzalf op de rode plek smeren', 'Je hand 10 tot 20 minuten onder lauw water houden', 'De huisarts bellen en vragen wat je moet doen'],
+          options: ['Een zak ijs op de blaar leggen', 'Zalf op de brandwond smeren', 'Je hand 10 tot 20 minuten onder lauw water houden', 'De huisarts bellen en vragen wat je moet doen'],
           answer: 'Je hand 10 tot 20 minuten onder lauw water houden',
           why: 'Eerst koelen, met zacht stromend water. IJs is te koud en zalf houdt je van het koelen af. Bel de huisarts daarna: bij blaren op je hand wil die het weten.',
         },
@@ -462,7 +462,7 @@ export default {
       ],
     },
     {
-      id: 'world.how.claim',
+      id: 'world.how.heatclaim',
       gist: 'Een energieclaim beoordeel je met de eenheid, de orde van grootte, de hele keten en wat er weggelaten is.',
       title: 'Een energieclaim beoordelen',
       pre: [
@@ -494,7 +494,7 @@ export default {
           why: ['Zonder ladder klinkt elk groot getal indrukwekkend. Met een anker zie je of het iets kleins of iets landelijks is.'],
           simpler: ['Als iemand zegt: we besparen een miljoen kWh, dan is dat 1 GWh, ongeveer het jaarverbruik van 400 huishoudens. Dat is groot voor een bedrijf, klein voor het land.'],
           ask: ['r1', 'c0'],
-          model: { id: 'world.how.claim.ladder', after: 0 },
+          model: { id: 'world.how.heatclaim.ladder', after: 0 },
         },
         {
           id: 'whole',

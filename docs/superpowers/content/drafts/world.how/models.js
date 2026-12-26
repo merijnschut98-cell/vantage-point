@@ -42,7 +42,7 @@ export default {
     ],
     work: L('Wil je in de winter 45 kWh stroom terug, dan stop je er in de zomer 100 kWh in. Wie stroom voor later bewaart, rekent dus vooraf met verlies.', 'If you want 45 kWh of electricity back in winter, you put in 100 kWh in summer. So whoever keeps electricity for later counts on loss beforehand.'),
   },
-  'world.how.claim.ladder': {
+  'world.how.heatclaim.ladder': {
     shape: 'steps',
     name: L('Ladder van kWh tot TWh', 'Ladder from kWh to TWh'),
     own: true,

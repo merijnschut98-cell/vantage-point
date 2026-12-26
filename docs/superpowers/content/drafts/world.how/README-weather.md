@@ -1,6 +1,6 @@
 # world.how, topic "Weer" / "Weather" (draft)
 
-Status: written 2026-12-25, reviewed and repaired the same day. Not wired into the app, no question bank yet.
+Status: written 2026-12-25, reviewed and repaired the same day. Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
 
 Files: `weather.nl.js`, `weather.en.js`, `weather.openers.js`, the cards `world.how.forecast.codes` and `world.how.climate.worlds` in `models.js` (two more wait for a drawing, see "Model cards").
 
@@ -62,6 +62,10 @@ Index entry to add at wiring: `{ id: 'weather', title: { en: 'Weather', nl: 'Wee
 | Vietnam 2020, rain over 15 days: no significant change, an effect not ruled out | climate | https://www.knmi.nl/over-het-knmi/nieuws/langdurige-overstromingen-vietnam-niet-te-wijten-aan-klimaatverandering |
 
 Not opened: rodekruis.nl and knvb.nl on thunderstorms (404, KNVB in maintenance), redcross.org.uk (403). The KNHB rules of the game pdf did not load; its weather protocol did. SWOV has no driving advice on aquaplaning that we could find.
+
+Amount of rain: the KNMI gives an average for the whole country and the amount does not depend on the chance; locally much more can fall (page read again 2026-12-26). Bank b16 says so.
+
+Fishing rods and umbrellas are on the Met Office list of things that can conduct or attract lightning (opened 2026-12-26; bank b14, b15).
 
 Differences between the sources, and our choice: the KNHB lets umpires stop below ten seconds, the Met Office and the US weather service say you are in range as soon as you hear thunder. The lesson takes the stricter one and gives the reason; the feedback names the KNHB rule. Only the US weather service gives a waiting time (30 minutes). The two pages of the US weather service that we opened say no place outside is safe and do not mention crouching; the Met Office, the Rode Kruis and Weerplaza do advise it, so the lesson calls it a last resort. No sea breeze in this topic: the coast is about showers.
 

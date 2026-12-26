@@ -333,7 +333,7 @@ export default {
           id: 'firms',
           title: 'Who does what',
           teach: [
-            'ASML makes machines, not chips. According to its annual report for 2025, nobody else makes EUV machines. For the mirrors it relies on one supplier, Zeiss.\n\nMany chip designers have no factory. They order from a foundry: a chip factory that works for others, such as TSMC from Taiwan. In 2025 TSMC by its own account had 40 percent of the revenue in making, packaging and testing chips, memory chips not included.',
+            'ASML makes machines, not chips. According to its annual report for 2025, nobody else makes EUV machines. For the mirrors it relies on one supplier, Zeiss.\n\nMany chip designers have no factory. They order from a foundry: a chip factory that works for others, such as TSMC from Taiwan. A design is made for the methods of one factory and does not simply fit another. In 2025 TSMC by its own account had 40 percent of the revenue in making, packaging and testing chips, memory chips not included.',
           ],
           why: ['A design is tuned to the recipe of one particular factory. So moving to another takes new design and testing work.'],
           simpler: ['Think of a house. The architect draws it, the builder builds it and another company supplies the crane. None can do without the others.'],

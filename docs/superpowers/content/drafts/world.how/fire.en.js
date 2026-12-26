@@ -66,7 +66,7 @@ export default {
           title: 'Barbecue and burns',
           teach: [
             'Barbecue outside, never indoors, in a shed or on a balcony. The smoke contains carbon monoxide: a poisonous gas that you cannot see or smell.\n\nLight it with firelighters, never with methylated spirits or petrol. Do not pour anything flammable on a barbecue that is already lit either.',
-            'Burned? Cool it at once for 10 to 20 minutes with lukewarm, gently running water. Take clothes and jewellery off the spot, but cut around clothing that has melted onto the skin. Do not smear anything on it.\n\nThen call the GP if the wound is bigger than half your hand, or if you get blisters on your face, hands or feet. Call 112 for a very large burn (ten times your hand), or if someone is short of breath or drowsy.',
+            'Burned? Cool at once, 10 to 20 minutes, with lukewarm, gently running water. Take off clothes and jewellery, but cut around clothing melted onto the skin. Smear nothing on it. After cooling, cover blisters or an open wound with cling film or a clean cloth.\n\nThen call the GP if the wound is bigger than half your hand, or blisters appear on your face, hands, feet or near a joint. Call 112 for a very large burn (ten times your hand), or if someone is short of breath or drowsy.',
           ],
           why: ['Spirits evaporate fast. The vapour can catch fire in one go, and the flame can shoot back to the bottle in your hand.', 'Your skin stays hot after the fire is gone. Cooling stops that, but very cold water or ice can chill your body too much.'],
           simpler: ['A barbecue that will not get going needs air and patience. Spirits are the quickest route to a burned arm and a ruined party.', 'Think of an egg you take out of the pan: inside it goes on cooking for a while. Your skin does something similar, until you cool it long enough.'],
@@ -462,7 +462,7 @@ export default {
       ],
     },
     {
-      id: 'world.how.claim',
+      id: 'world.how.heatclaim',
       gist: 'You judge an energy claim by its unit, its order of magnitude, the whole chain and what was left out.',
       title: 'Judging an energy claim',
       pre: [
@@ -494,7 +494,7 @@ export default {
           why: ['Without a ladder every big number sounds impressive. With an anchor you see whether it is something small or national.'],
           simpler: ['If someone says: we save a million kWh, that is 1 GWh, about the yearly use of 400 households. That is big for a company, small for the country.'],
           ask: ['r1', 'c0'],
-          model: { id: 'world.how.claim.ladder', after: 0 },
+          model: { id: 'world.how.heatclaim.ladder', after: 0 },
         },
         {
           id: 'whole',
