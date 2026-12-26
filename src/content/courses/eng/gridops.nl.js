@@ -262,11 +262,11 @@ export default {
           why: 'Ontbreekt er één ding, dan rijdt de ploeg voor niets en gaat er een dag verloren. Ook een aangekondigde onderbreking gaat dan niet door. Wat nog niet klaar is, los je dus op voordat de ploeg op pad gaat.',
         },
         {
-          q: 'Na een klus tekent de ploeg in het kaartsysteem (GIS) in hoe de kabel echt ligt: de revisie. Een ploeg slaat dat over. Welk probleem geeft dat later?',
-          hint: 'Revisie legt vast wat er echt is gebouwd. Wie vertrouwt daar later op?',
-          options: ['De klant krijgt geen rekening voor de aansluiting', 'De beveiligingsinstellingen raken kwijt uit het relais', 'De volgende klus begint met een kaart die niet klopt', 'De ploeg krijgt de gewerkte uren niet betaald'],
-          answer: 'De volgende klus begint met een kaart die niet klopt',
-          why: 'De volgende ontwerper en grondwerker vertrouwen op die kaart. Ligt de kabel ergens anders dan getekend, dan klopt het ontwerp niet of raakt een graafmachine hem.',
+          q: 'Een ploeg legt een stroomkabel een meter verder dan op de tekening. In het kaartsysteem (GIS) past niemand dat aan. De klant heeft stroom en iedereen is tevreden. Wie krijgt hier later het meeste last van?',
+          hint: 'Wie kijkt er over een paar jaar op die kaart?',
+          options: ['De klant, want zijn rekening klopt niet', 'De controlekamer, want de beveiliging van de kabel valt uit', 'De ploeg die daar later weer moet graven', 'De ploeg die de kabel legde, want ze krijgt niet betaald'],
+          answer: 'De ploeg die daar later weer moet graven',
+          why: 'De volgende ploeg graaft volgens de kaart. Ligt de kabel ergens anders, dan klopt het ontwerp niet of raakt de graafmachine hem. Daarom hoort bij elke klus de revisie: intekenen hoe het echt ligt. De stroom, de beveiliging en de rekening werken ook met een foute kaart, dus niemand merkt het meteen.',
         },
         {
           q: 'Je wilt weten waarom aansluitorders zo lang duren en volgt er tien door alle stappen. Wat noteer je bij elke stap?',
@@ -1369,10 +1369,10 @@ export default {
           why: 'Hoe vaak het misging veranderde niet, alleen hoe lang het duurde. Keer die twee en je hebt het totaal per klant: dat ging met een kwart omhoog. Vaktaal: SAIFI (hoe vaak) bleef gelijk, CAIDI (hoe lang) steeg, en dus steeg SAIDI (het totaal) ook.',
         },
         {
-          q: 'Een kabel met veertig netstations (transformatorhuisjes) is op één plek kapot. Een monteur sluit het kapotte stuk aan beide kanten af. De rest van de kabel krijgt weer stroom, elk van zijn eigen kant. Wie zit er nu nog in het donker?',
-          options: ['Iedereen aan deze kabel, tot de reparatie klaar is', 'De klanten van de buurkabel, die nu moet bijspringen', 'Niemand meer, want het schakelen is klaar', 'De klanten aan het afgesloten stuk zelf'],
-          answer: 'De klanten aan het afgesloten stuk zelf',
-          why: 'Het afgesloten stuk krijgt van geen van beide kanten meer stroom, en dat moet ook: daar gaat een ploeg aan werken. De huisjes ervoor en erna hebben wel weer stroom. Zo wachten er nog maar een paar op de reparatie in plaats van alle veertig.',
+          q: 'Een kabel voedt veertig transformatorhuisjes en kan van twee kanten stroom krijgen. In het midden is hij kapot. Een monteur maakt daar een klein stuk los en zet de stroom er van beide kanten weer op. Wie heeft er dan nog geen stroom?',
+          options: ['Iedereen aan de kabel, tot hij gemaakt is', 'Iedereen voorbij de kapotte plek', 'Niemand meer, want de stroom staat er weer op', 'De klanten aan het losgemaakte stuk'],
+          answer: 'De klanten aan het losgemaakte stuk',
+          why: 'De huisjes vóór de kapotte plek krijgen stroom van de ene kant, de huisjes erachter van de andere. Op het losse stuk staat geen stroom, en dat moet ook: daar gaat een ploeg aan werken. Zo wachten er nog maar een paar klanten op de reparatie.',
         },
         {
           q: 'Een graafmachine raakt een grote stroomkabel en een dorp valt uit. Zet op volgorde wat er in de eerste seconden gebeurt.',

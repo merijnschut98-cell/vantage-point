@@ -1442,11 +1442,11 @@ export default {
           why: 'Large generators keep turning when a plant fails, like a heavy flywheel. That gives the reserves a few seconds to step in. A solar panel has nothing that turns. Inverters can imitate that braking, but then they have to be built and set up for it.',
         },
         {
-          q: 'On a sunny Sunday solar panels make more power than expected. There is too much across the whole country. The power price turns negative: whoever takes power gets paid. Which statements are true? Select all that apply.',
+          q: 'On a sunny Sunday more power is made than used across the Netherlands. Whoever uses power even gets paid. What helps against the surplus at that moment? Select all that apply.',
           kind: 'all',
-          options: ['TenneT uses reserves to have less power made', 'That price makes it pay to use more or make less', 'The frequency of the European grid falls sharply', 'A battery charging now beside a solar park relieves the full cable there', 'A battery that waits until 18:00 to charge in a busy district relieves the grid there'],
-          answers: ['TenneT uses reserves to have less power made', 'That price makes it pay to use more or make less', 'A battery charging now beside a solar park relieves the full cable there'],
-          why: 'There is too much power, so anything that uses more or makes less helps. With a surplus the frequency goes up, not down, and only a little, because all of Europe absorbs it together. For the cables the moment counts: at 18:00 the panels are done and a residential area is already busy.',
+          options: ['TenneT has power plants make less power', 'A factory switches on its big ovens right now', 'A solar farm supplies as much as it can, because the sun shines', 'A battery starts charging now', 'A battery waits until the evening to charge'],
+          answers: ['TenneT has power plants make less power', 'A factory switches on its big ovens right now', 'A battery starts charging now'],
+          why: 'Power has to be used at once. So with a surplus anything helps that uses more now or makes less: the ovens, the charging battery and the plants that turn down. A solar farm at full power makes the surplus bigger. And in the evening the sun is gone, so then the battery comes too late.',
         },
       ],
       practice: [
@@ -1821,7 +1821,7 @@ export default {
           kind: 'all',
           options: ['A new house needs a connection', 'The resident wants a cheaper price per kWh', 'A street lost power after a digger hit a cable', 'An old cable in the street is due for replacement before it fails', 'The resident wants a fixed-price contract for two years'],
           answers: ['A new house needs a connection', 'A street lost power after a digger hit a cable', 'An old cable in the street is due for replacement before it fails'],
-          why: 'Connecting customers, restoring outages and maintaining the grid are operator tasks. The price per kWh and the contract are for the energy supplier, which sells the energy and which you choose yourself.',
+          why: 'The grid operator looks after the cables: it lays them, maintains them and repairs them. It does not sell power. So for a lower price or a fixed contract the resident needs an energy supplier. That one she can choose herself, the grid operator she cannot: there is just one grid in the street.',
         },
         {
           q: 'Connecting a new house now takes an operator 12 weeks, up from 8, and technicians are scarce. You are given the job of improving this. What is the best first question?',

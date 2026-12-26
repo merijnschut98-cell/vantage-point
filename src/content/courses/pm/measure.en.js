@@ -523,10 +523,10 @@ export default {
       title: 'What a baseline is',
       pre: [
         {
-          q: 'Your charter says the time to a connection quote must fall to a target value. A colleague wants to start the changes in week 1 and “measure how much better it got” at the end. What is the problem?',
-          options: ['Without a baseline measured first, there is nothing to compare the end result with', 'The metric should be chosen after the changes, once you know what has improved most', 'A baseline is needed when the sponsor asks for one', 'The changes must wait until Analyse has found the causes'],
-          answer: 'Without a baseline measured first, there is nothing to compare the end result with',
-          why: 'The result is the difference between before and after, so the before must be measured first, in the same way. Choosing the metric afterwards invites picking whatever looks best, and the causes belong to Analyse, not to the start of the baseline.',
+          q: 'Making a quote takes too long. The causes are known, and a colleague starts on the solutions on Monday. He will not measure how long a quote takes until the end. What goes wrong?',
+          options: ['He will not know how much faster it has become', 'He picks too early what to measure: more may improve', 'He may not measure yet: the sponsor did not ask', 'He measures quotes too late: halfway is the fairest'],
+          answer: 'He will not know how much faster it has become',
+          why: 'An improvement is the difference between before and after, and he will have just the figure from after. So measure before you start: the baseline. Halfway the work has already changed, so the gain looks smaller. If you choose afterwards what to measure, you soon pick the nicest figure.',
         },
       ],
       parts: [

@@ -262,11 +262,11 @@ export default {
           why: 'If one thing is missing, the crew drives for nothing and a day is lost. An announced interruption is then called off too. So you solve what is not ready before the crew sets off.',
         },
         {
-          q: 'After a job the crew draws in the map system (GIS) how the cable really lies: the as-built record. One crew skips that. Which problem does it cause later?',
-          hint: 'As-built means recording what was really done. Who relies on that record later?',
-          options: ['The customer is not billed for the connection', 'The protection settings are lost from the relay', 'The next job starts with a map that is wrong', 'The crew is not paid for the hours worked'],
-          answer: 'The next job starts with a map that is wrong',
-          why: 'The next designer and digging crew trust that map. If the cable lies somewhere else than drawn, the design is wrong or an excavator hits it.',
+          q: 'A crew lays a power cable one metre away from where the drawing had it. Nobody changes that in the map system (GIS). The customer has power and everyone is happy. Who gets the most trouble from this later?',
+          hint: 'Who will look at that map in a few years?',
+          options: ['The customer, because the bill is wrong', 'The control room, because the cable’s protection stops working', 'The crew that has to dig there again later', 'The crew that laid the cable, because it is not paid'],
+          answer: 'The crew that has to dig there again later',
+          why: 'The next crew digs by the map. If the cable lies somewhere else, the design is wrong or the excavator hits it. That is why every job ends with the as-built record: drawing in how it really lies. Power, protection and bill work with a wrong map too, so nobody notices at once.',
         },
         {
           q: 'You want to know why connection orders take so long, and you follow ten of them through every step. What do you note at each step?',
@@ -891,9 +891,9 @@ export default {
         },
         {
           q: 'A crew is working on a power cable in the street. One person leads the work there and is responsible for the safety of the crew. Who is that?',
-          options: ['The operator who watches the whole grid in the control centre', 'The manager who decides which cables in the region get replaced', 'The installer who works behind the meter for the customer', 'The person in control of the work, who is with the crew on site'],
-          answer: 'The person in control of the work, who is with the crew on site',
-          why: 'The safety of the crew belongs with someone who sees what happens and can stop the work. That is the person in control of the work (WV in Dutch). Work may start only once the person in control of the installation (IV), who is in charge of this part of the grid, gives permission.',
+          options: ['The operator who watches the whole grid in the control centre', 'The manager who decides which cables in the region get replaced', 'The installer who works behind the meter for the customer', 'The supervisor who is with the crew at the workplace'],
+          answer: 'The supervisor who is with the crew at the workplace',
+          why: 'The safety of the crew belongs with someone who sees what happens and can stop the work. That is the person in control of the work (WV). Work may start only once the person in control of the installation (IV), who is in charge of this part of the grid, gives permission.',
         },
         {
           q: 'A technician is going to switch off part of the power grid step by step. It is all on paper beforehand in a switching plan. What must be there for each step? Select all that apply.',
@@ -1369,10 +1369,10 @@ export default {
           why: 'How often it went wrong did not change, only how long it lasted. Multiply the two and you have the total per customer: that went up by a quarter. In jargon: SAIFI (how often) stayed the same, CAIDI (how long) rose, and so SAIDI (the total) rose too.',
         },
         {
-          q: 'A cable with forty distribution substations (transformer kiosks) is broken in one place. A technician isolates the broken part on both sides. The rest of the cable gets power again, each part from its own side. Who is still in the dark?',
-          options: ['Everyone on this cable, until the repair is done', 'The customers of the neighbouring cable, which now has to help out', 'Nobody any more, because the switching is done', 'The customers on the isolated part itself'],
-          answer: 'The customers on the isolated part itself',
-          why: 'The isolated part gets no power from either side, and that is how it should be: a crew is going to work on it. The kiosks before and after it do have power again. So only a few are waiting for the repair instead of all forty.',
+          q: 'A cable supplies forty transformer kiosks and can get power from both ends. It is broken in the middle. A technician disconnects a short section there and switches the power back on from both ends. Who still has no power then?',
+          options: ['Everyone on the cable, until it is repaired', 'Everyone beyond the broken spot', 'Nobody any more, because the power is back on', 'The customers on the disconnected section'],
+          answer: 'The customers on the disconnected section',
+          why: 'The kiosks before the broken spot get power from one end, those after it from the other. The loose section has no power, and that is how it should be: a crew is going to work on it. So only a few customers are still waiting for the repair.',
         },
         {
           q: 'An excavator hits a big power cable and a village goes dark. Put in order what happens in the first seconds.',

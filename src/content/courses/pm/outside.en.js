@@ -3906,15 +3906,15 @@ export default {
           "why": "With one line you can look it up quickly during a meeting. The example shows how the word turns up in your project. A definition from a standard is precise, but often so long and technical that it helps little when you do not yet know the field."
         },
         {
-          "q": "Why ask an expert to correct your drawing of the system?",
+          "q": "You are new on a project and draw how you think the system works. An expert goes through your drawing with a red pen. Why does that teach you more than his explanation?",
           "options": [
-            "To show the expert you did your homework",
-            "To get the drawing signed off as an official project document",
-            "Because experts enjoy explaining their field",
-            "Because his corrections show what you misunderstood"
+            "The expert sees your effort and tells you more",
+            "Afterwards you have an official drawing of the system",
+            "You no longer need to read the documents after that",
+            "You see at once what you had misunderstood"
           ],
-          "answer": "Because his corrections show what you misunderstood",
-          "why": "You draw what you think happens. If the expert crosses something out, you see at once where you were wrong. It costs him a few minutes. If you ask him to explain, you may nod and not notice that you have misunderstood something."
+          "answer": "You see at once what you had misunderstood",
+          "why": "You draw what you think happens. If the expert crosses something out, you see where you were wrong. If you only listen to his explanation, you may nod and not notice that you have misunderstood something. And checking a drawing costs him just a few minutes."
         },
         {
           "q": "You start a project in a field you don’t know. Which is a typical failure when learning it?",

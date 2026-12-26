@@ -1571,7 +1571,7 @@ export default {
           "options": [
             "Parts are sent to the ERP one by one",
             "The MES keeps confirmations when the ERP is down and sends them later",
-            "The MES may rewrite master data that differs",
+            "The MES may rewrite the master data in the interface if it differs",
             "A paper or local fallback when the MES is down",
             "An error queue that someone checks daily"
           ],

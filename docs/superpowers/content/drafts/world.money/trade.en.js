@@ -625,7 +625,7 @@ export default {
           hint: 'Think about effect, counter-moves and costs.',
           options: ['Can the other side build an alternative itself', 'Is the machine on the maker’s price list', 'Can the other side hit back with something else', 'Do allies join the ban'],
           answers: ['Can the other side build an alternative itself', 'Can the other side hit back with something else', 'Do allies join the ban'],
-          why: 'The questions about alternatives, counter-moves and allies decide whether the ban works and what it costs. The price list says little about it.',
+          why: 'If the other side can build the machine itself or buy it from an ally, the ban stops little. If it hits back, for example with raw materials, it costs your own country money. A price list shows what the machine costs, not what the ban does.',
         },
       ],
       situation: {

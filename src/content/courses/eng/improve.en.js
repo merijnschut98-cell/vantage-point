@@ -2064,15 +2064,15 @@ export default {
           why: "Everyone makes a mistake sometimes. Retrain or replace the operator and the next one can make the same mistake. So look for what in the process made the error possible, and why no check found it. That is something you can change.",
         },
         {
-          q: "After the complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?",
+          q: "A customer received bad parts. Since then you check every part by hand and take out the bad ones. The customer wants you to keep doing that. Why does that not solve the problem?",
           options: [
-            "Customers in automotive do not accept sorting as a measure",
-            "It misses some defects and leaves the cause in place",
-            "Sorting is too expensive to keep up for long",
-            "It needs its own separate 8D report to be approved",
+            "The customer then has to check the parts as well",
+            "You always miss a few, and the cause is still there",
+            "It costs too much to keep it up for long",
+            "There must first be a report the customer approves",
           ],
-          answer: "It misses some defects and leaves the cause in place",
-          why: "Sorting holds back bad parts, but the process keeps making them. And people who sort never see everything. It is a good first step to protect the customer, until the cause is gone.",
+          answer: "You always miss a few, and the cause is still there",
+          why: "You take out bad parts, but the process keeps making them. And people who check by eye never see everything. It is expensive too, but even if it were free, bad parts would still reach the customer. It is a good first step, until the cause is gone.",
         },
         {
           q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",

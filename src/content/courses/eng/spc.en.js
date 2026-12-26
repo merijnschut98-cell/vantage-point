@@ -2602,21 +2602,21 @@ export default {
           "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33. So record how many parts he measures, over what period, and what happens if he misses it. Otherwise you get a fine figure that says nothing about your deliveries."
         },
         {
-          "q": "You make a part only a few hundred times a year. The customer wants to see a Cpk, a figure for how comfortably the process fits within the requirements. Which responses make sense? Select all that apply.",
+          "q": "A customer demands a Cpk of 1.67: a figure for how comfortably your sizes stay within the limits. You just miss that, and make only 300 parts a year. Which proposals are sensible? Select all that apply.",
           "kind": "all",
           "options": [
-            "Agree a plan if the customer accepts a Cpk of 1.33 to 1.67",
-            "Accept a Cpk for which bad parts were removed beforehand",
-            "Rely on a test of the machine and a strict control plan",
-            "Let a Cpk from 30 parts count as hard proof",
-            "Weigh which costs more: reaching a Cpk of 1.67 or checking everything"
+            "Agree on a slightly lower Cpk, with a plan for extra checks",
+            "Take out the bad parts and then measure the Cpk",
+            "Test the machine itself and make a strict control plan",
+            "Give a Cpk from 30 parts, as hard proof",
+            "Check every part, if that is cheaper than reaching 1.67"
           ],
           "answers": [
-            "Agree a plan if the customer accepts a Cpk of 1.33 to 1.67",
-            "Rely on a test of the machine and a strict control plan",
-            "Weigh which costs more: reaching a Cpk of 1.67 or checking everything"
+            "Agree on a slightly lower Cpk, with a plan for extra checks",
+            "Test the machine itself and make a strict control plan",
+            "Check every part, if that is cheaper than reaching 1.67"
           ],
-          "why": "With so few parts a Cpk is uncertain. A machine test and a control plan then give more to hold on to, and the bar and the cost can be discussed. If you remove bad parts first, the Cpk shows a process that does not exist."
+          "why": "A customer sometimes settles for a little less, if a plan comes with it. With so few parts a Cpk stays uncertain, certainly from a measurement of 30. A machine test and a control plan give more to hold on to. If you take out bad parts first, the figure describes a process that does not exist."
         }
       ],
       "practice": [

@@ -624,7 +624,7 @@ export default {
           hint: 'Denk aan werking, tegenzetten en kosten.',
           options: ['Kan de ander zelf een alternatief bouwen', 'Staat de machine op de prijslijst van de fabrikant', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
           answers: ['Kan de ander zelf een alternatief bouwen', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
-          why: 'De vragen over alternatieven, tegenzetten en bondgenoten bepalen of het verbod werkt en wat het kost. De prijslijst zegt daar weinig over.',
+          why: 'Kan de ander de machine zelf bouwen of haar bij een bondgenoot kopen, dan houdt het verbod weinig tegen. Slaat hij terug, bijvoorbeeld met grondstoffen, dan kost het je eigen land geld. Een prijslijst laat zien wat de machine kost, niet wat het verbod doet.',
         },
       ],
       situation: {

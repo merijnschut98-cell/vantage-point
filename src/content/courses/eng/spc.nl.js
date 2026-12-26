@@ -2602,21 +2602,21 @@ export default {
           "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker. Leg dus vast hoeveel stuks hij meet, over welke periode, en wat er gebeurt als hij het niet haalt. Anders krijg je een mooi cijfer dat niets zegt over je leveringen."
         },
         {
-          "q": "Je maakt een onderdeel maar een paar honderd keer per jaar. De klant wil een Cpk zien, een cijfer voor hoe ruim het proces binnen de eisen past. Welke reacties zijn zinvol? Selecteer alles wat past.",
+          "q": "Een klant eist een Cpk van 1,67: een cijfer voor hoe ruim je maten binnen de grenzen blijven. Jullie halen dat net niet, en maken maar 300 stuks per jaar. Welke voorstellen zijn verstandig? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een plan afspreken als de klant een Cpk van 1,33 tot 1,67 accepteert",
-            "Een Cpk goedvinden waarbij foute stuks vooraf zijn weggehaald",
-            "Leunen op een test van de machine en een streng controleplan",
-            "Een Cpk uit 30 onderdelen als hard bewijs laten gelden",
-            "Afwegen wat duurder is: een Cpk van 1,67 halen of alles controleren"
+            "Een iets lagere Cpk afspreken, met een plan voor extra controles",
+            "De foute stuks weghalen en daarna de Cpk meten",
+            "De machine zelf testen en een streng controleplan maken",
+            "Een Cpk uit 30 stuks geven, als hard bewijs",
+            "Elk stuk controleren, als dat goedkoper is dan 1,67 halen"
           ],
           "answers": [
-            "Een plan afspreken als de klant een Cpk van 1,33 tot 1,67 accepteert",
-            "Leunen op een test van de machine en een streng controleplan",
-            "Afwegen wat duurder is: een Cpk van 1,67 halen of alles controleren"
+            "Een iets lagere Cpk afspreken, met een plan voor extra controles",
+            "De machine zelf testen en een streng controleplan maken",
+            "Elk stuk controleren, als dat goedkoper is dan 1,67 halen"
           ],
-          "why": "Met zo weinig stuks is een Cpk onzeker. Een machinetest en een controleplan geven dan meer houvast, en over de lat en de kosten kun je praten. Haal je foute stuks eerst weg, dan toont de Cpk een proces dat niet bestaat."
+          "why": "Een klant neemt soms genoegen met iets minder, als er een plan bij zit. Met zo weinig stuks blijft een Cpk onzeker, zeker uit een meting van 30. Een machinetest en een controleplan geven meer houvast. Haal je foute stuks eerst weg, dan beschrijft het cijfer een proces dat niet bestaat."
         }
       ],
       "practice": [

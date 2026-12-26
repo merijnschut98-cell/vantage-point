@@ -2600,10 +2600,10 @@ export default {
           why: 'A thin tool bends and takes knocks, especially in tapping. HSS then gives a little. Carbide is harder but brittle: it snaps at once, and the piece stays in the hole. For bigger holes in a batch carbide does win, because it drills much faster.',
         },
         {
-          q: 'A setter has to turn a batch of stainless steel, but only finds inserts of group P, meant for ordinary steel. What does he do?',
-          options: ['He uses the P grade, the insert is carbide anyway', 'He sets the cutting speed higher for the stainless steel', 'He takes a tool bit of high speed steel (HSS)', 'He looks for a box with a grade for stainless steel'],
-          answer: 'He looks for a box with a grade for stainless steel',
-          why: 'A P grade does work in stainless steel but wears fast. The grade has to match the material group, so you look for an insert for stainless steel.',
+          q: 'A setter is turning a batch in stainless steel. He uses cutting inserts of group P, which are meant for ordinary steel. They do cut. What does he notice after a while?',
+          options: ['Nothing special: carbide is carbide', 'The stainless steel starts to rust later on', 'The inserts come loose in the holder', 'The inserts go blunt much sooner than usual'],
+          answer: 'The inserts go blunt much sooner than usual',
+          why: 'A P insert is made for ordinary steel. In stainless steel it wears fast, so the setter has to stop more often to change it. Carbide comes in grades, and each grade suits a group of materials. For stainless steel that is group M, with yellow on the box.',
         },
       ],
       practice: [
@@ -3745,7 +3745,7 @@ export default {
           q: 'On a machine the spread is the same in the morning and the afternoon, but the Cpk (how safely the sizes stay within tolerance) is lower in the afternoon. What helps most?',
           options: ['Buy a more accurate machine that has much less scatter', 'Keep the mean in place: warm up, measure in-machine', 'Make the tolerance of the dimension tighter', 'Reduce the scatter of the process even more'],
           answer: 'Keep the mean in place: warm up, measure in-machine',
-          why: 'The scatter is not the problem, the mean is wandering. Only measures that keep the mean in place help.',
+          why: 'In the afternoon the sizes are just as close together, but all a little nearer to one limit. That is because the machine warms up and the tool wears. Warming up, and measuring and adjusting along the way, puts the middle back. A machine with less scatter drifts just as much, and a tighter tolerance only makes the room smaller.',
         },
       ],
       practice: [

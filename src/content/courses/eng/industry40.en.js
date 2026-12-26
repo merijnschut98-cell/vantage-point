@@ -615,7 +615,7 @@ export default {
         },
         {
           hint: 'The standard must show what the machine can really do. Where do you get that: from wishes, averages or something else?',
-          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real speed with an ideal time per part, which you have to fill in. Where do you get that time?",
+          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real time per part with an ideal time, which you have to fill in. Where do you get that ideal time?",
           "options": [
             "From the nameplate, or the best speed the machine has proven",
             "From the cost price, because finance already works with it",

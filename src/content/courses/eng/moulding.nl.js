@@ -2058,10 +2058,10 @@ export default {
       said: 'Wat engineers zeggen: “Hij loopt niet vol aan het eind van de vloeiweg. Voordat je de druk opschroeft: check de ontluchting.”',
       recall: [
         {
-          q: 'Een product met een groot oppervlak draait op een pers met te weinig sluitkracht. Wat is het gevolg?',
-          options: ['Inzakplekken, doordat de nadruk te lang duurt', 'Short shots, doordat de smelt onderweg te koud wordt', 'Brandplekken, doordat er te veel lucht in zit', 'Braam op de deellijn: de smelt duwt de helften open'],
-          answer: 'Braam op de deellijn: de smelt duwt de helften open',
-          why: 'De druk van de smelt maal het oppervlak duwt de helften open. Is de sluitkracht lager, dan perst kunststof in de spleet.',
+          q: 'Bij spuitgieten perst een machine vloeibare kunststof in een matrijs van twee helften. De sluitkracht houdt die helften op elkaar. Voor dit grote product is die kracht te klein. Wat zie je aan het product?',
+          options: ['Kleine deukjes boven de dikke delen', 'Een stukje dat ontbreekt aan het eind', 'Bruine, verbrande plekjes op de rand', 'Een dun randje kunststof langs de naad'],
+          answer: 'Een dun randje kunststof langs de naad',
+          why: 'De kunststof drukt hard tegen beide helften. Is de sluitkracht te klein, dan gaan ze een kiertje open en loopt er kunststof in. Dat randje heet braam. Ontbreekt er juist een stukje, dan raakte de matrijs niet vol, bijvoorbeeld door te weinig druk.',
         },
         {
           q: 'Een kunststof product heeft brandplekken, steeds op de plek die in de matrijs het laatst volloopt. Wat is de meest waarschijnlijke oorzaak?',

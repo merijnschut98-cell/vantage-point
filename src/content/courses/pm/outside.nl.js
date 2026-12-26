@@ -3910,15 +3910,15 @@ export default {
           "why": "Met één regel zoek je het tijdens een overleg snel op. Het voorbeeld laat zien hoe het woord in jouw project voorkomt. Een definitie uit een norm is precies, maar vaak zo lang en technisch dat je er weinig aan hebt als je het vak nog niet kent."
         },
         {
-          "q": "Waarom vraag je een expert je tekening van het systeem te verbeteren?",
+          "q": "Je bent nieuw in een project en tekent hoe jij denkt dat het systeem werkt. Een expert zet met een rode pen strepen in je tekening. Waarom leer je daar meer van dan van zijn uitleg?",
           "options": [
-            "Om de expert te laten zien dat je je huiswerk deed",
-            "Om de tekening als officieel projectdocument te laten aftekenen",
-            "Omdat experts graag over hun vak vertellen",
-            "Omdat zijn verbeteringen laten zien wat je verkeerd begreep"
+            "De expert ziet dat je je best doet en vertelt meer",
+            "Je hebt daarna een officiële tekening van het systeem",
+            "Je hoeft de documenten daarna niet meer te lezen",
+            "Je ziet meteen wat je verkeerd had begrepen"
           ],
-          "answer": "Omdat zijn verbeteringen laten zien wat je verkeerd begreep",
-          "why": "Je tekent wat je denkt dat er gebeurt. Zet de expert er een streep door, dan zie je meteen waar je het mis had. Dat kost hem een paar minuten. Vraag je hem om uitleg, dan knik je misschien en merk je niet dat je iets verkeerd begrijpt."
+          "answer": "Je ziet meteen wat je verkeerd had begrepen",
+          "why": "Je tekent wat je denkt dat er gebeurt. Zet de expert er een streep door, dan zie je waar je het mis had. Luister je alleen naar zijn uitleg, dan knik je misschien en merk je niet dat je iets verkeerd begrijpt. En een tekening nakijken kost hem maar een paar minuten."
         },
         {
           "q": "Je begint aan een project in een vak dat je niet kent. Wat is een klassieke fout bij het leren daarvan?",

@@ -1285,11 +1285,11 @@ export default {
           why: 'You can compare euros per year only with euros per year. So the risk has to be converted first. Without the first estimate you have nothing to convert, and whoever starts with the cost often looks for a risk to match.',
         },
         {
-          q: '“Backup for this station costs € 300,000 a year and the risk is worth only € 200,000, so away with it”, says a planner. What is wrong with that reasoning? Select all that apply.',
+          q: 'A second cable to a hospital and a residential area costs €300,000 a year. A planner estimates the damage from outages at €200,000 a year: chance times consequence. “So we don’t do it”, he says. What is wrong with that reasoning? Select all that apply.',
           kind: 'all',
-          options: ['He looks too much at the law, because the risk in euros is small', 'With a higher amount per missed megawatt-hour the result can turn around', 'The chance of failure is an estimate, so the amount looks surer than it is', 'An outage that rarely happens should not have been counted', 'A hospital is on the station, and that does not fit in an amount'],
-          answers: ['With a higher amount per missed megawatt-hour the result can turn around', 'The chance of failure is an estimate, so the amount looks surer than it is', 'A hospital is on the station, and that does not fit in an amount'],
-          why: 'One amount hides how much guesswork is in it. So also show the result with a different chance or a different value. A rare, long outage simply counts. And if the law demands backup, no sum will help.',
+          options: ['He looks too much at the law and too little at money', 'If you estimate the damage per outage higher, the result can flip', 'The chance of an outage is an estimate, so the amount is not certain', 'He should not have counted an outage that rarely happens', 'What an outage means for the hospital does not fit in an amount'],
+          answers: ['If you estimate the damage per outage higher, the result can flip', 'The chance of an outage is an estimate, so the amount is not certain', 'What an outage means for the hospital does not fit in an amount'],
+          why: 'The €200,000 rests on two estimates: how often it goes wrong and what that costs. Choose them differently, and the cable may pay off after all. In the hospital it is about patients, and you weigh those separately, beside the money. A rare outage simply counts, because the damage can be large.',
         },
       ],
       practice: [
@@ -1586,10 +1586,10 @@ export default {
           why: 'A start date follows from the date something must be ready, minus the lead time. With 5 to 10 years for a substation, the start comes well before the date on which demand is certain.',
         },
         {
-          q: 'What is the downside of building before demand is certain?',
-          options: ['If demand does not arrive, a station stands unused', 'The operator then loses the ACM’s approval for the plan', 'Building too early makes the grid less reliable', 'The lead time of the project gets longer when it starts early'],
-          answer: 'If demand does not arrive, a station stands unused',
-          why: 'The money and the crews have then been spent, while customers are waiting elsewhere. So a planner prefers to start with something that is always useful, such as buying land or applying for a permit, and builds only when the growth is really there.',
+          q: 'A grid planner expects a village to use far more power in five years, but that is not certain. He can build an extra station now. What is the biggest risk of that?',
+          options: ['The money has been spent and the station is hardly used', 'The regulator no longer approves the next plans', 'The power in the village fails more often with the extra station', 'Building takes longer than if he waits a while'],
+          answer: 'The money has been spent and the station is hardly used',
+          why: 'If the growth does not come, money and crews have gone into an empty station while customers elsewhere are waiting. Waiting until it is certain is no option either, because building takes years. So a planner often starts with the land and the permit: those nearly always come in useful.',
         },
         {
           lintOk: 'No regret is often read as little money lost; the lesson means useful in every scenario.',
@@ -1837,7 +1837,7 @@ export default {
           q: 'A grid operator doubles its budget for grid expansion, but then does not build twice as much grid. What holds that back most in the Netherlands?',
           options: ['There are too few people and crews for the work', 'Contractors raise their rates when there is more work', 'The ACM releases the extra money only after a year', 'Copper and aluminium get scarcer with the demand'],
           answer: 'There are too few people and crews for the work',
-          why: 'The budget does not decide how much gets built; people and crews are the limit, and they do not grow with the money.',
+          why: 'Every job needs people to prepare it and carry it out, and in the Netherlands they have been scarce for years. Twice the money does not suddenly give you twice the technicians. Higher rates and expensive copper make a job cost more, but without a crew it does not move at all.',
         },
       ],
       parts: [
@@ -2137,15 +2137,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A cable feeder can take 12 MW of generated power and already carries 4 MW. A 10 MW solar farm and a 6 MW wind farm want to join. How do you find a solution that fits? Put the steps in order.',
+          q: 'A cable can take 12 MW of power and already carries 4 MW. A 10 MW solar farm and a 6 MW wind farm want to join it too. How do you find a solution that fits? Put the steps in order.',
           kind: 'order',
           items: [
-            'Add everything up: 20 MW, so it does not fit on the feeder like this',
-            'Clip the solar farm to 70%, so 7 MW',
-            'Let the clipped solar farm and the wind farm deliver 8 MW at most together',
-            'Add up again: 4 + 8 = 12 MW, exactly what the feeder can take',
+            'Add everything up: 4 + 10 + 6 = 20 MW, that is too much',
+            'Limit the solar farm from 10 to 7 MW',
+            'Let that smaller solar farm and the wind farm supply 8 MW at most together',
+            'Add up again: 4 + 8 = 12 MW, that fits',
           ],
-          why: 'First it turns out that simply connecting does not fit. Clipping costs the solar farm little. Solar and wind rarely peak together, so one shared 8 MW connection is nearly always enough for both. With the 4 MW already there, that makes 12 MW.',
+          why: 'Simply connecting does not fit. A solar farm rarely reaches its full power, so limiting it to 7 MW costs little. Sun and wind also hardly ever peak at the same time, so 8 MW together is usually enough for them. With the 4 MW that was already there, you get 12 MW.',
         },
       ],
       situation: {
