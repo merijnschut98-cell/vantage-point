@@ -7,11 +7,11 @@ export default {
       title: 'Wat er gebeurt als je een site opent',
       pre: [
         {
-          q: 'Je zoekt op je telefoon de website van een restaurant op en opent haar. Waar komt die pagina vandaan?',
+          q: 'Je zoekt voor het eerst de website van een restaurant op en opent haar op je telefoon. Waar komt die pagina vandaan?',
           hint: 'Bedenk wie de menukaart op de site aanpast als er een gerecht bij komt.',
-          options: ['Uit je telefoon, waar de browser haar al bewaarde', 'Uit de zendmast bij jou, die de pagina bewaart', 'Van de dienst die bij een webnaam het adres opzoekt', 'Van een computer ergens anders, een server'],
+          options: ['Uit de zoekmachine, die de site voor je bewaart', 'Uit de zendmast bij jou, die de pagina bewaart', 'Van de dienst die bij een webnaam het adres opzoekt', 'Van een computer ergens anders, een server'],
           answer: 'Van een computer ergens anders, een server',
-          why: 'De site staat op een server: een computer die klaarstaat om pagina’s te versturen. Je telefoon vraagt de pagina op. De zendmast geeft het alleen door, en de adresdienst weet waar de server is, niet wat erop staat.',
+          why: 'De site staat op een server: een computer die klaarstaat om pagina’s te versturen. De zoekmachine wijst je de weg en de zendmast geeft door. De adresdienst weet waar de server is, niet wat erop staat.',
         },
       ],
       parts: [
@@ -73,7 +73,7 @@ export default {
         {
           q: 'Een collega typt de naam van een website en krijgt de melding “adres niet gevonden”. Andere sites doen het wel. Welke stap lukt hier vermoedelijk niet?',
           hint: 'Wat moet je telefoon weten voordat hij iets naar de site kan sturen?',
-          options: ['De pagina van de server in kleine pakketjes versturen', 'Verbinding maken met het wifikastje', 'De pakketjes als pagina op het scherm zetten', 'Bij de naam het nummer van de server opzoeken'],
+          options: ['De pagina van de server in pakketjes sturen', 'Verbinding maken met het wifikastje', 'De pakketjes als pagina op het scherm zetten', 'Bij de naam het nummer van de server opzoeken'],
           answer: 'Bij de naam het nummer van de server opzoeken',
           why: 'Zonder nummer weet het apparaat niet waar het verzoek heen moet. Het wifi werkt, want andere sites komen binnen. Controleer eerst of de naam goed getypt is.',
         },
@@ -85,12 +85,12 @@ export default {
           why: 'Een bestand reist in pakketjes met een volgnummer. Zo is te zien wat er mist, en alleen dat wordt nog eens gestuurd. De mast geeft door en raadt niets.',
         },
         {
-          q: 'In een rijdende trein laadt een nieuwsfoto heel traag. Om je heen kijken veel reizigers video op hun telefoon. Welke oorzaken kunnen meespelen? Kies alle juiste antwoorden.',
+          q: 'Je zit in een rijdende trein en een foto bij een nieuwsbericht laadt heel traag. Om je heen kijken veel reizigers video. Waardoor kan dat komen? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Volg het signaal van buiten de trein tot in je hand, en kijk wie het met je deelt.',
-          options: ['De server van de nieuwssite remt af omdat jij beweegt', 'Je telefoon wisselt onderweg van zendmast', 'De wanden en ramen verzwakken het signaal', 'De foto moet na een nieuwe mast als heel bestand opnieuw komen', 'Veel mensen gebruiken dezelfde mast', 'Het traject loopt door een streek met weinig masten'],
-          answers: ['Je telefoon wisselt onderweg van zendmast', 'De wanden en ramen verzwakken het signaal', 'Veel mensen gebruiken dezelfde mast', 'Het traject loopt door een streek met weinig masten'],
-          why: 'Het probleem zit in het draadloze stuk: overstappen, een trein die het signaal tegenhoudt, een volle mast en weinig masten langs de lijn. De server weet niet hoe hard jij rijdt, en door de pakketjes hoeft de foto niet van voren af aan.',
+          hint: 'Volg de foto van de server tot in je hand. Welk stuk verandert er doordat je rijdt?',
+          options: ['Je rijdt steeds verder weg van de server met de foto', 'Je telefoon stapt telkens over op een andere zendmast', 'De wanden en ramen houden een deel van het signaal tegen', 'De foto begint bij elke nieuwe mast weer van voren af aan', 'Veel reizigers gebruiken tegelijk dezelfde zendmast'],
+          answers: ['Je telefoon stapt telkens over op een andere zendmast', 'De wanden en ramen houden een deel van het signaal tegen', 'Veel reizigers gebruiken tegelijk dezelfde zendmast'],
+          why: 'Het zit in het draadloze stuk: overstappen tussen masten, een trein die het signaal tegenhoudt en een mast die je deelt. De afstand tot de server doet er weinig toe. En door de pakketjes hoeft alleen opnieuw te komen wat ontbreekt.',
         },
         {
           q: 'Je collega kan op kantoor geen enkele website openen. Jij zit ernaast, op hetzelfde wifinetwerk, en bij jou werkt alles. Waar zoek je eerst?',
@@ -101,10 +101,10 @@ export default {
         },
         {
           q: 'Om tien uur begint de kaartverkoop voor een festival. De verkoopsite reageert dan bij bijna niemand meer, terwijl andere sites gewoon laden. Wat is de waarschijnlijkste oorzaak?',
-          hint: 'Wat gebeurt er om tien uur op één plek tegelijk?',
-          options: ['De zendmast van een koper raakt op dat moment vol met verzoeken', 'De telefoons van de kopers zijn te vol voor de pagina', 'De server van de verkoop krijgt te veel verzoeken', 'De dienst voor webadressen is de naam van de site kwijt'],
+          hint: 'Andere sites laden wel. Welke schakels kun je dan al wegstrepen?',
+          options: ['De zendmasten bij de kopers kunnen de drukte niet aan', 'Het hele internet is om tien uur drukker dan anders', 'De server van de verkoop krijgt te veel verzoeken', 'De dienst voor webadressen is de naam van de site kwijt'],
           answer: 'De server van de verkoop krijgt te veel verzoeken',
-          why: 'Duizenden mensen vragen op hetzelfde moment iets aan dezelfde computer. Andere sites werken, dus netwerk en masten zijn niet het probleem. Opnieuw blijven laden maakt de rij nog langer.',
+          why: 'Duizenden mensen vragen op hetzelfde moment iets aan dezelfde computer. Andere sites werken, dus het internet en de masten zijn niet het probleem. Steeds opnieuw laden maakt de rij nog langer.',
         },
       ],
       practice: [
@@ -123,11 +123,11 @@ export default {
           why: 'Vier schakels met elk hun eigen werk. Valt er één uit, dan merk jij vaak alleen dat de pagina niet komt.',
         },
         {
-          q: 'Je moeder belt: de website van de gemeente laadt niet op haar tablet. Welke vraag helpt het meest om te weten waar het probleem zit?',
+          q: 'Je moeder belt: de website van de gemeente laadt niet op haar tablet. Met welke vraag kom je er het snelst achter waar het probleem zit?',
           hint: 'Welk antwoord sluit in één keer een groot deel van de weg uit?',
-          options: ['Welk type tablet gebruik je?', 'Doen andere websites het nu wel?', 'Heb je het adres met of zonder www getypt?', 'Hoe lang gebruik je deze internetaanbieder al?'],
+          options: ['Welk type tablet gebruik je?', 'Doen andere websites het nu wel?', 'Heb je www voor het adres getypt?', 'Heb je de tablet al uit en aan gezet?'],
           answer: 'Doen andere websites het nu wel?',
-          why: 'Werken andere sites, dan zijn tablet, wifi en aanbieder in orde en ligt het waarschijnlijk bij de gemeentesite. Werkt niets, dan zoek je thuis. Het type tablet zegt daar weinig over.',
+          why: 'Werken andere sites, dan zijn tablet, wifi en aanbieder in orde en ligt het waarschijnlijk bij de gemeentesite. Werkt niets, dan zoek je thuis. De tablet uit en aan zetten kan helpen, maar vertelt je niet waar het zat.',
         },
       ],
       situation: {

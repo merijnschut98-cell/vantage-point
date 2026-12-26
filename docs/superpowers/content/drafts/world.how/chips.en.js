@@ -7,11 +7,11 @@ export default {
       title: 'What happens when you open a website',
       pre: [
         {
-          q: 'You look up a restaurant’s website on your phone and open it. Where does that page come from?',
+          q: 'You look up a restaurant’s website for the first time and open it on your phone. Where does that page come from?',
           hint: 'Think about who changes the menu on the site when a dish is added.',
-          options: ['From your phone, where the browser kept the page before', 'From the phone mast near you, which keeps the page', 'From the service that looks up a web address', 'From a computer somewhere else, a server'],
+          options: ['From the search engine, which keeps the site for you', 'From the phone mast near you, which keeps the page', 'From the service that looks up a web address', 'From a computer somewhere else, a server'],
           answer: 'From a computer somewhere else, a server',
-          why: 'The site lives on a server: a computer that stands ready to send pages. Your phone asks for the page. The mast only passes it on, and the address service knows where the server is, not what is on it.',
+          why: 'The site lives on a server: a computer that stands ready to send pages. The search engine shows you the way and the mast passes things on. The address service knows where the server is, not what is on it.',
         },
       ],
       parts: [
@@ -85,12 +85,12 @@ export default {
           why: 'A file travels in numbered packets. That shows what is missing, and only that is sent once more. The mast passes things on and guesses nothing.',
         },
         {
-          q: 'On a moving train a news photo loads very slowly. All around you passengers are watching video on their phones. Which causes can play a part? Select all that apply.',
+          q: 'You are on a moving train and a photo with a news story loads very slowly. All around you passengers are watching video. What can be causing it? Select all that apply.',
           kind: 'all',
-          hint: 'Follow the signal from outside the train into your hand, and see who shares it with you.',
-          options: ['The news site’s server slows down because you are moving', 'Your phone switches masts along the way', 'The walls and windows weaken the signal', 'The photo has to start from the beginning after a new mast', 'Many people are using the same mast', 'The line runs through an area with few masts'],
-          answers: ['Your phone switches masts along the way', 'The walls and windows weaken the signal', 'Many people are using the same mast', 'The line runs through an area with few masts'],
-          why: 'The problem is in the wireless stretch: switching over, a train that blocks the signal, a crowded mast and few masts along the line. The server does not know how fast you travel, and thanks to packets the photo need not start from scratch.',
+          hint: 'Follow the photo from the server into your hand. Which stretch changes because you are moving?',
+          options: ['You are getting further and further from the server with the photo', 'Your phone keeps switching to another phone mast', 'The walls and windows block part of the signal', 'The photo starts all over again at each new mast', 'Many passengers are using the same phone mast at once'],
+          answers: ['Your phone keeps switching to another phone mast', 'The walls and windows block part of the signal', 'Many passengers are using the same phone mast at once'],
+          why: 'It is in the wireless stretch: switching between masts, a train that blocks the signal and a mast you share. The distance to the server matters little. And thanks to packets, only what is missing has to come again.',
         },
         {
           q: 'Your colleague cannot open a single website at the office. You sit next to her, on the same wifi network, and everything works for you. Where do you look first?',
@@ -101,10 +101,10 @@ export default {
         },
         {
           q: 'Ticket sales for a festival open at ten. The sales site then stops responding for almost everyone, while other sites load as usual. What is the most likely cause?',
-          hint: 'What happens at ten o’clock in one place all at once?',
-          options: ['The phone masts get too many requests at that moment', 'The buyers’ phones are too full to show the page', 'The sales server is getting too many requests', 'The web address service has lost the name of the site'],
+          hint: 'Other sites do load. Which links can you cross off already?',
+          options: ['The phone masts near the buyers cannot handle the crowd', 'The whole internet is busier than usual at ten', 'The sales server is getting too many requests', 'The web address service has lost the name of the site'],
           answer: 'The sales server is getting too many requests',
-          why: 'Thousands of people ask the same computer for something at the same moment. Other sites work, so network and masts are not the problem. Reloading again and again makes the queue even longer.',
+          why: 'Thousands of people ask the same computer for something at the same moment. Other sites work, so the internet and the masts are not the problem. Reloading again and again makes the queue even longer.',
         },
       ],
       practice: [
@@ -123,11 +123,11 @@ export default {
           why: 'Four links, each with its own job. If one fails, you often only notice that the page does not come.',
         },
         {
-          q: 'Your mother calls: the town council’s website will not load on her tablet. Which question helps most to find out where the problem is?',
+          q: 'Your mother calls: the town council’s website will not load on her tablet. Which question tells you fastest where the problem is?',
           hint: 'Which answer rules out a large part of the route in one go?',
-          options: ['Which type of tablet do you use?', 'Do other websites work right now?', 'Did you type the address with or without www?', 'How long have you had this internet subscription?'],
+          options: ['Which type of tablet do you use?', 'Do other websites work right now?', 'Did you type www before the address?', 'Have you restarted the tablet yet?'],
           answer: 'Do other websites work right now?',
-          why: 'If other sites work, tablet, wifi and provider are fine and it is probably the council’s site. If nothing works, you look at home. The type of tablet tells you little about that.',
+          why: 'If other sites work, tablet, wifi and provider are fine and it is probably the council’s site. If nothing works, you look at home. Switching the tablet off and on can help, but does not tell you where it was.',
         },
       ],
       situation: {
