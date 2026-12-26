@@ -7,15 +7,15 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.proposal', quote: "A proposal wins on its first page: start with the client's problem in their numbers" },
       kind: 'mc',
-      q: 'A brewery director wants a proposal. Her bottling line stops 22 times per shift; she wants under 10. Which opening sentence?',
+      q: 'The director of a brewery asks you for a proposal. Her bottling line stops 22 times a shift, and by October she wants fewer than 10. Which sentence is the best opening for the proposal?',
       options: [
-        'For twenty years we have made bottling lines in nine countries more reliable.',
-        'Your line stops 22 times a shift; you want under 10.',
-        'Our three-phase approach will bring your stops down.',
-        'We first measure your bottling line for four weeks, then choose.'
+        '“We have been helping breweries for twenty years, in nine countries.”',
+        '“Your line stops 22 times a shift. You want fewer than 10.”',
+        '“Our three-phase approach will get you below 10 stops.”',
+        '“We suggest that we first measure your bottling line for four weeks.”'
       ],
-      answer: 'Your line stops 22 times a shift; you want under 10.',
-      why: 'On page one the sponsor checks whether you understood her problem: so her own numbers and her goal. Experience, approach and measurement matter too, but come later.'
+      answer: '“Your line stops 22 times a shift. You want fewer than 10.”',
+      why: 'On the first page she checks whether you understand her problem. So you start with her own numbers and her goal. Your experience and your approach come after that. Promising fewer than 10 stops is too early: you have not measured anything yet.'
     },
     {
       id: 'b2',
@@ -23,15 +23,15 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.proposal', quote: 'Today’s level of the measure, taken before the work starts, so the result can be shown later.' },
       kind: 'mc',
-      q: 'An airport manager says: “We want fewer lost suitcases.” What do you pin down before putting a target in the proposal?',
+      q: 'The manager of an airport wants “fewer lost suitcases” and asks you for a proposal. You want to include a target that will not cause an argument later. What do you agree with him first?',
       options: [
-        'Nothing yet: phase 1 sets the measure, after signing',
-        'A firm target: halve it, that shows ambition',
-        'The industry average: the client improves from that level',
-        'What counts as lost, today\'s level and what success is'
+        'That you choose how to count lost suitcases after signing',
+        'That the number of lost suitcases is halved within the first year',
+        'That your target is the average of other airports',
+        'What counts as lost, how many there are now and what is enough'
       ],
-      answer: 'What counts as lost, today\'s level and what success is',
-      why: 'A target only works if both sides know how you count, where it stands now and what success is. Postpone that and \'fewer\' becomes an argument later. The industry average says nothing about this airport.'
+      answer: 'What counts as lost, how many there are now and what is enough',
+      why: 'A target only works if you both count in the same way, know where things stand now and know when it is good enough. Halving sounds clear, but half of what? The average of other airports says nothing about this one.'
     },
     {
       id: 'b3',
@@ -42,20 +42,20 @@ export default {
         quote: 'Price by day rate, value or fixed price, add a risk margin to fixed bids, put extra work in writing'
       },
       kind: 'match',
-      q: 'You work alone and get four client requests. Match each request to the best way of pricing or agreeing.',
+      q: 'Four clients ask you for work. Which agreement about money fits each request best?',
       pairs: [
         [
-          'A quarter on site, work still unknown',
-          'Day rate'
+          '“Come and help us for a quarter. We don’t know yet what exactly you will do.”',
+          'A price per day worked'
         ],
-        [ 'A defined audit of two warehouses, one report', 'Fixed price for exactly that delivery' ],
+        [ '“Check our two warehouses and write one report about them.”', 'One fixed price for the whole job' ],
         [
-          'Lower stock costs: measurable, mostly your doing',
-          'Price based on what it yields'
+          '“Make our stock cheaper. Our controller measures what your work brings in.”',
+          'A share of the saving'
         ],
-        [ 'Midway through fixed price: add a third warehouse', 'Agree extra work' ]
+        [ '“Please include our third warehouse too.” You are already halfway through a fixed-price job.', 'A separate amount on top of the agreement' ]
       ],
-      why: 'Unknown work is billed by the day. Fixed work can take a fixed price. A measurable benefit that comes from you can earn a share of it. Whatever is added you agree separately, with days and price.'
+      why: 'If nobody knows what the work will be, a fixed price is a gamble, so you charge per day. If the work is settled, a fixed price is fine. If the benefit can be measured and comes from you, you can ask for a share. Whatever is added, you agree separately as extra work.'
     },
     {
       id: 'b4',
@@ -63,20 +63,20 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.pricing', quote: 'The written list of what you will deliver, and what you won’t.' },
       kind: 'all',
-      q: 'Fixed price: analysis of filling lines 1 and 2, 8 operator interviews, one report, two workshops. Which later requests are extra work? Pick all.',
+      q: 'You are working for a fixed price. You agreed on an analysis of filling lines 1 and 2, eight interviews with operators, one report and two workshops. For which later requests do you ask extra money? Select all that apply.',
       options: [
-        'Also analyse filling line 3',
-        'Make unreadable chart labels in the report clearer',
-        'Four extra interviews: the night shift started late',
-        'Shorten the report summary to one page',
-        'A third workshop, for the maintenance department'
+        'Analysing filling line 3 as well',
+        'Making the charts in the report easier to read',
+        'Talking to four more operators after the eight interviews',
+        'Shortening the summary of the report to one page',
+        'Running a third workshop, for the maintenance department'
       ],
       answers: [
-        'Also analyse filling line 3',
-        'Four extra interviews: the night shift started late',
-        'A third workshop, for the maintenance department'
+        'Analysing filling line 3 as well',
+        'Talking to four more operators after the eight interviews',
+        'Running a third workshop, for the maintenance department'
       ],
-      why: 'A third line, extra interviews and a third workshop are not in the agreement: ask for extra work with days and price. Clearer labels and a shorter summary belong to the report you already owe.'
+      why: 'A third line, extra interviews and a third workshop are not in the agreement. That is extra work, with its own days and its own price. Readable charts and a shorter summary belong to the report you already promised.'
     },
     {
       id: 'b5',
@@ -84,14 +84,14 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.pricing', quote: 'An extra 15–25% on a fixed price to cover what you can’t yet know.' },
       kind: 'order',
-      q: 'Estimate 20 days at €1,000; it takes 26, 3 due to late client data. Order the payment from low to high.',
+      q: 'You estimated a job at 20 days of €1,000. It took 26, and 3 of those came from the client handing over data late. Which agreement pays you least, and which most? Put them in order from low to high.',
       items: [
-        'Fixed price without a risk premium',
-        'Fixed price with 20% premium',
-        'Day rate over 26 days',
-        '20% premium plus extra work for 3 days'
+        'A fixed price for the estimated 20 days',
+        'A fixed price with 20% extra for setbacks',
+        'A price per day for the days worked',
+        'A fixed price with 20% extra, plus the 3 days the client was late'
       ],
-      why: 'Without a premium you get €20,000, with 20% €24,000, by the day €26,000. Premium plus 3 days of extra work is €27,000: that delay was the client\'s, and the proposal assumed data on time.'
+      why: 'The fixed price is €20,000. With 20% extra it is €24,000. Per day you get 26 times €1,000, so €26,000. With 20% extra and 3 days of extra work you reach €27,000. You can ask for that extra work if the proposal says you count on timely data.'
     },
     {
       id: 'b6',
@@ -99,35 +99,35 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.valuefee', quote: 'A mix of a fixed fee for the work and a variable part for the result.' },
       kind: 'all',
-      q: 'For a web shop you want a fixed fee plus a bonus for fewer returns. Which bonus terms will likely cause a dispute? Pick all.',
+      q: 'You help a web shop get fewer returns. You receive a fixed amount, plus a bonus if it works. Which agreements about that bonus will probably lead to an argument later? Select all that apply.',
       options: [
-        'Bonus if returns are “clearly lower than before”',
-        'Returns counted per hundred orders',
-        'Bonus follows the shop\'s total revenue growth',
-        'The best week of the final month counts',
-        'Bonus if the last quarter stays below an agreed level'
+        'You get the bonus if there are “clearly fewer” returns',
+        'You count the returns per hundred orders',
+        'The bonus grows with the total sales of the shop',
+        'The best week of the last month is the final result',
+        'The bonus applies if the last quarter stays below an agreed number'
       ],
       answers: [
-        'Bonus if returns are “clearly lower than before”',
-        'Bonus follows the shop\'s total revenue growth',
-        'The best week of the final month counts'
+        'You get the bonus if there are “clearly fewer” returns',
+        'The bonus grows with the total sales of the shop',
+        'The best week of the last month is the final result'
       ],
-      why: 'Vague wording, one best week and total revenue lead to disputes: no clear starting level, or a number that doesn\'t depend on your work. Counting per hundred orders and a fixed level over a quarter are clear.'
+      why: 'With “clearly fewer”, both sides have a different number in mind. One good week can be luck, and total sales depend on much more than your work. Counting per hundred orders also holds in busy weeks, and there is little to dispute about an agreed number.'
     },
     {
       id: 'b7',
       topic: 'offer',
       level: 3,
       source: { lesson: 'pm.consult.valuefee', quote: 'The part of a fee that depends on a measured result.' },
-      q: '40% of an adviser\'s fee is a success fee on savings she helps calculate. What protects her independence best?',
+      q: 'An adviser gets 40% of her money only if the client saves costs. She herself helps to calculate that saving. How can she best prevent the client from doubting the amount?',
       options: [
-        'The client\'s controller calculates, method fixed upfront',
-        'State in the final report that part of the fee depends on it',
-        'A colleague at her firm checks the savings calculation',
-        'Round savings down by 10%, as a cautious claim'
+        'The client has the saving calculated, with a method chosen beforehand',
+        'She writes in the final report that her payment depends on it',
+        'A colleague from her firm checks the amount before the invoice is sent',
+        'She rounds the saving down by 10%, to be on the safe side'
       ],
-      answer: 'The client\'s controller calculates, method fixed upfront',
-      why: 'The risk: her income hangs on a number she measures herself. Cleanest is that the client measures, with a method fixed before the work. Disclosing, internal checking and rounding leave the number with her.'
+      answer: 'The client has the saving calculated, with a method chosen beforehand',
+      why: 'Her income depends on a number she helps to calculate. If the client’s controller does the sums, with a method fixed before the work starts, that problem is gone. With a note, a check by a colleague or rounding down, the number still comes from her side.'
     },
     {
       id: 'b8',
@@ -135,30 +135,30 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The chance of a risk times the extra days it would cost.' },
       kind: 'mc',
-      q: 'Per job you add the average extra days. Job 1: 30% chance of 12. Job 2: 25% of 8, 50% of 3, 10% of 15. Which gets more days?',
+      q: 'You offer two fixed-price jobs. Job 1 has a 30% chance of running 12 days over. Job 2 has a 25% chance of 8 days, a 50% chance of 3 and a 10% chance of 15. Which job needs more extra days on average?',
       options: [
-        'Job 1: 3.6 days more',
-        'Job 2: 14 days more',
-        'Job 2: 1.4 days more',
-        'Job 1: 1.4 days more'
+        'For job 1, by 3.6 days',
+        'For job 2, by 14 days',
+        'For job 2, by 1.4 days',
+        'For job 1, by 1.4 days'
       ],
-      answer: 'Job 2: 1.4 days more',
-      why: 'Chance times days. Job 1: 0.3 × 12 = 3.6. Job 2: 2 + 1.5 + 1.5 = 5. So job 2, by 1.4 days. Adding days without chances prices setbacks that usually do not all happen.'
+      answer: 'For job 2, by 1.4 days',
+      why: 'Multiply each chance by the days. Job 1: 30% of 12 is 3.6 days. Job 2: 2 plus 1.5 plus 1.5 is 5 days. That is 1.4 more. If you add up the days without the chances, you count on setbacks that usually do not all happen.'
     },
     {
       id: 'b9',
       topic: 'offer',
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The lowest bid you will accept; below it you decline.' },
-      q: 'December: 16 certain days at €1,300. A new client wants fixed-price work in those weeks that may overrun. What is your floor?',
+      q: 'In December you can work 16 days for a regular client, at €1,300 a day. A new client wants you in those same weeks, for a fixed price. His job may run over. What do you base the lowest price you accept on?',
       options: [
-        'Just 16 × your day rate: lower sets a precedent',
-        'The client\'s stated budget minus a small discount, to win',
-        'Your last fixed-price quote: the market accepted it',
-        'What the certain work earns, plus an overrun premium'
+        'On 16 times €1,300, because you would earn that anyway',
+        'On the new client’s budget, with a small discount',
+        'On your previous fixed price, because that client accepted it',
+        'On 16 times €1,300, plus an amount for the overrun'
       ],
-      answer: 'What the certain work earns, plus an overrun premium',
-      why: 'Taking the new work costs you 16 × €1,300 = €20,800: that is the minimum, plus something for unpaid days if it overruns. The budget and the old quote do not tell you whether the swap pays.'
+      answer: 'On 16 times €1,300, plus an amount for the overrun',
+      why: 'If you choose the new client, you miss out on 16 times €1,300. So that is the minimum. But with a fixed price you work the overrun for free, and with your regular client you do not. That is why an amount is added. His budget and your previous price do not tell you whether this swap pays.'
     },
     {
       id: 'b10',
@@ -166,16 +166,16 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'A time-and-materials contract with a ceiling above which you stop or agree more.' },
       kind: 'best',
-      q: 'A hospital lab wants a study that may take 20 or 55 days. The finance director demands a ceiling. Which contract is best?',
+      q: 'A hospital lab wants to have a study done. Nobody knows whether it will take 20 or 55 days, but the finance director wants a maximum amount. Which contract is the best for both of you?',
       options: [
-        'First 10 days fixed, then per day, capped',
-        'Fixed price for 55 days: certainty for them',
-        'Fixed price for 20 days: you carry overruns',
-        'Day rate without cap: worked days are paid'
+        'First 10 days for a fixed price, then per day with a maximum',
+        'A fixed price for 55 days, so that she knows the amount for sure',
+        'A fixed price for 20 days, where you pay for the overrun',
+        'A price per day, so that she pays for what you really work'
       ],
-      answer: 'First 10 days fixed, then per day, capped',
-      close: 'Fixed price for 55 days: certainty for them',
-      why: 'With such a wide range one fixed price is a gamble. After a short fixed phase you know enough for a fair maximum. The 55-day price is expensive and only wins if she wants certainty above all.'
+      answer: 'First 10 days for a fixed price, then per day with a maximum',
+      close: 'A fixed price for 55 days, so that she knows the amount for sure',
+      why: 'After ten days you know much better how big the work is, and you can name a fair maximum. With 55 days she may pay far too much. That contract only wins if certainty matters more to her than price. With a price per day she does not get her maximum.'
     },
     {
       id: 'b11',
@@ -183,14 +183,14 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.trust', quote: 'Whether you do what you say, when you said it.' },
       kind: 'match',
-      q: 'Trust has four parts. Match each remark from your manager to the right part.',
+      q: 'After your first month a client gives you four remarks. Each remark shows why she trusts you more or less. Which reason goes with it?',
       pairs: [
-        [ '“You did all three interviews, notes every evening.”', 'Reliability' ],
-        [ '“Your answers held when the controller pushed.”', 'Credibility' ],
-        [ '“Am I really the right person to lead this?”', 'Intimacy' ],
-        [ '“You mainly wanted to prove you saw it already.”', 'Self-orientation' ]
+        [ '“I got your notes in the evening, as you had said.”', 'Reliability: you keep your word' ],
+        [ '“Our controller asked tough questions, and you had good answers.”', 'Credibility: you know your trade' ],
+        [ '“I’m not sure I can lead this project. What do you think?”', 'Intimacy: she feels safe with you' ],
+        [ '“You mostly wanted to show that you already knew about that mistake.”', 'Self-orientation: you are busy with yourself' ]
       ],
-      why: 'Promised and done: reliability. Knowing your subject: credibility. Daring to ask you what she asks nobody else: intimacy. Being busy with yourself: self-orientation, which lowers trust.'
+      why: 'Notes on time is doing what you promise. Good answers show that you know your trade. She shares her doubt only with someone she feels safe with. And whoever mostly wants to be right seems busy with himself. The first three build trust, self-orientation takes it away.'
     },
     {
       id: 'b12',
@@ -198,11 +198,11 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.trust', quote: 'Trust is credibility plus reliability plus intimacy, divided by self-orientation' },
       kind: 'gap',
-      q: 'Fill in the number.',
-      text: 'Trust: credibility 5, reliability 4, intimacy 3, self-orientation 2 gives 6. If self-orientation becomes 4, the score is ___ .',
+      q: 'A client trusts you less if you mostly think of yourself. The trust equation shows how much that matters. Fill in the number.',
+      text: 'You get a 5 for credibility, a 4 for reliability and a 3 for intimacy. You divide that by your self-orientation, a 2, so your score is 6. If the client notices that you want to sell extra work and your self-orientation becomes a 4, your score is only ___ .',
       accept: [ '3' ],
       choices: [ '3', '4', '6', '8' ],
-      why: 'Trust is the first three added, divided by self-orientation: 12 / 2 = 6, then 12 / 4 = 3. If a client notices you think mostly of yourself, being good counts far less.'
+      why: 'Together the first three make 12. Divided by 2 that is 6, divided by 4 it is only 3. Trust in you halves, while your skill and your promises stayed just as good. That is why the impression that you want to sell something weighs so heavily.'
     },
     {
       id: 'b13',
@@ -213,19 +213,19 @@ export default {
         quote: 'You solve the problem together, client and consultant each bringing what they know (Block).'
       },
       kind: 'match',
-      q: 'Three clients ask you something. Match each request to the role the client asks of you.',
+      q: 'Three clients ask you for help. Which role does each client want you to play?',
       pairs: [
         [
-          '“Our planner is on leave: will you make the roster?”',
-          'Extra pair of hands'
+          '“Our planner is on leave. Will you make the schedule? You get our rules.”',
+          'Extra pair of hands: the client steers, you carry out'
         ],
-        [ '“Which site should close? We\'ll follow you.”', 'Expert role' ],
+        [ '“Which of our two sites should close? We will do what you say.”', 'Expert: you give the answer' ],
         [
-          '“Find out with our team why returns are rising.”',
-          'Collaborative role'
+          '“Our returns are rising. You know the method, we know the shop floor. Will you join us?”',
+          'Partner: you look for the answer together'
         ]
       ],
-      why: 'Building to their rules is capacity: an extra pair of hands. Advice they follow: expert. Finding out together, you with the method and they with the shop floor: collaboration.'
+      why: 'With the schedule the client does the thinking and you do the work. With the sites the client leaves the thinking to you. With the returns you need each other. Check this beforehand: someone looking for a partner is not happy with a ready-made answer.'
     },
     {
       id: 'b14',
@@ -236,89 +236,86 @@ export default {
         quote: 'As expert, pair of hands or collaborator you help differently, and each role has a price'
       },
       kind: 'best',
-      q: 'Since an update a bakery chain sends wrong quantities to the ovens. Fix needed before the weekend; only you understand the system. Best role?',
+      q: 'Since an update, the ordering system of a bakery chain has been sending wrong quantities to the ovens. It must be right before the weekend. Nobody at the chain knows the system, but you do. What is the best approach?',
       options: [
-        'Collaborate: working group with branch managers and IT',
-        'Process consultant: help IT find the cause itself',
-        'Expert: fix it yourself and explain afterwards',
-        'Extra hands: run the IT manager\'s checks'
+        'Building a solution together with the branch managers and the IT team',
+        'Asking IT questions so that they find the cause themselves',
+        'Fixing the fault yourself and explaining afterwards what you did',
+        'Carrying out the checks the IT manager gives you'
       ],
-      answer: 'Expert: fix it yourself and explain afterwards',
-      close: 'Collaborate: working group with branch managers and IT',
-      why: 'There is a rush and only you have the knowledge: fix it, then explain. Building together wins if there are weeks. As extra hands you follow an IT manager who does not know the cause.'
+      answer: 'Fixing the fault yourself and explaining afterwards what you did',
+      close: 'Building a solution together with the branch managers and the IT team',
+      why: 'There is no time and only you know the system. Then fixing it yourself is fastest, and with your explanation the chain can do it next time. Building together wins if you have weeks, because then they learn more. The IT manager does not know the cause, so his list does not help you.'
     },
     {
       id: 'b15',
       topic: 'advisor',
       level: 2,
       source: { lesson: 'pm.consult.roles', quote: 'A helper who helps the client see and solve his own problem (Schein).' },
-      q: 'Hospital discharge takes long; nurses and doctors see it very differently. You want them to solve it themselves. Next step?',
+      q: 'In a hospital it takes a long time before patients can go home. Nurses and doctors give very different reasons for that. You want them to solve the problem themselves. What is your next step?',
       options: [
-        'Study the discharge data for a week and present the cause',
-        'Have both groups draw their steps and compare',
-        'Give the director figures from similar hospitals',
-        'Run discharge planning yourself for a month'
+        'Studying the figures yourself for a week and showing the cause',
+        'Having both groups draw the steps and comparing the drawings',
+        'Showing the director how fast other hospitals are',
+        'Taking over the planning for a month, so that they have more time'
       ],
-      answer: 'Have both groups draw their steps and compare',
-      why: 'When both groups draw it, they see where their pictures differ; often the problem sits there. What they find themselves they carry out. Your own diagnosis or a benchmark gives you the answer, not them.'
+      answer: 'Having both groups draw the steps and comparing the drawings',
+      why: 'If you put the two drawings side by side, they see for themselves where their pictures differ. The problem is often right there, and people sooner carry out what they found themselves. With your analysis or figures from other hospitals, the answer comes from outside.'
     },
     {
       id: 'b16',
-      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'advisor',
       level: 3,
       source: { lesson: 'pm.consult.resistance', quote: 'Agreeing to everything without acting on it; a form of resistance that looks like support.' },
-      q: 'Three weeks ago the finance director said: “Fully agreed, we start.” Nothing changed; her emails are short. What do you do?',
+      q: 'Three weeks ago the finance director said about your plan: “Completely agree, let’s start.” Nothing has happened since, and her replies to your mails are short. How do you get the plan moving again?',
       options: [
-        'Email the action list with deadlines, assistant copied',
-        'Present the advice again, with more data on waiting',
-        'Ask the CEO to remind her of the actions',
-        'Ask one-to-one what makes starting hard'
+        'Mailing her the action list with the deadlines once more',
+        'Showing her in a meeting how much money waiting costs',
+        'Asking the CEO to remind her of your plan',
+        'Asking her in private what makes it hard to start'
       ],
-      answer: 'Ask one-to-one what makes starting hard',
-      why: 'Agreeing to everything and doing nothing is resistance that looks like support. More logic or pressure makes it worse. Calmly name what you see, ask what makes it hard, and let her answer.'
+      answer: 'Asking her in private what makes it hard to start',
+      why: 'She says yes and does nothing. Something is probably holding her back that she does not say out loud. A list, more figures or pressure from the CEO do not touch that, and often make her even quieter. Calmly say what you see, ask your question and wait for her answer.'
     },
     {
       id: 'b17',
-      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'advisor',
       level: 3,
       source: { lesson: 'pm.consult.resistance', quote: 'A real concern that goes away once you answer it.' },
       kind: 'all',
-      q: 'You show a logistics director that deliveries are late. Which reactions are resistance, not a real objection? Pick all.',
+      q: 'You show a logistics director why deliveries are late. A real objection is gone once you answer it, resistance is not. Which reactions look like resistance? Select all that apply.',
       options: [
-        '“That cut-off misses the last ferry to the island.”',
-        '“Now by weekday. Now by customer. Now by driver.”',
-        '“You priced overtime at full rate: the saving is too high.”',
-        '“Does the new rule apply to rush orders too?”',
-        '“It\'s attitude: if they wanted, it\'d be on time.”'
+        '“With that closing time deliveries miss the last ferry.”',
+        '“Now split it by driver as well.” It is his fourth breakdown.',
+        '“You count overtime for late deliveries at too high a rate, so we save less.”',
+        '“Does the new rule also apply to rush deliveries?”',
+        '“It’s a matter of attitude. If you want to, you deliver on time.”'
       ],
       answers: [
-        '“Now by weekday. Now by customer. Now by driver.”',
-        '“It\'s attitude: if they wanted, it\'d be on time.”'
+        '“Now split it by driver as well.” It is his fourth breakdown.',
+        '“It’s a matter of attitude. If you want to, you deliver on time.”'
       ],
-      why: 'A real objection has a fact you can check and goes away once answered: ferry, rate, rush orders. Endless new cuts and moralising about people are resistance: they keep coming back.'
+      why: 'You can check and solve the ferry, the rate and the rush orders. A fourth breakdown does not change the conclusion, and a fifth will follow. “A matter of attitude” shifts the problem to people. Then ask what is really bothering him instead of giving even more figures.'
     },
     {
-      id: 'b18',
+      id: 'b18', lintOk: 'offtopic: the options are questions from clients in other fields, so their words do not occur in the lesson',
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'A changing problem with many causes and no single fix (Schein).' },
       kind: 'all',
-      q: 'A puzzle has a fixed question and a findable answer; a mess keeps shifting. Which are a mess? Pick all.',
-      lintOk: 'a hard question that data can settle, so a puzzle; the forecast model is a new case for the difference',
+      q: 'Five clients ask you a question. Sometimes you can look up the answer. Sometimes the problem keeps shifting, and a small trial teaches you more. For which questions do you start with a trial? Select all that apply.',
       options: [
-        'One machine on a line overheats afternoons; sensor logs exist',
-        'Merging two service desks; goals and managers change',
-        'Cutting twelve approval steps to what law requires',
-        'A university wants “a better student experience”',
-        'Testing whether the model underestimates winter demand'
+        '“This machine gets too hot in the afternoon. What is the cause?”',
+        '“How do we merge two customer service teams? The goal is not settled yet.”',
+        '“Which of our twelve approvals does the law require?”',
+        '“How do students become more satisfied? Everyone means something else by it.”',
+        '“Does our model estimate winter demand too low?”'
       ],
       answers: [
-        'Merging two service desks; goals and managers change',
-        'A university wants “a better student experience”'
+        '“How do we merge two customer service teams? The goal is not settled yet.”',
+        '“How do students become more satisfied? Everyone means something else by it.”'
       ],
-      why: 'A puzzle can be tested: a fault, a legal minimum, a model against old data. A mess has many causes and no fixed measure of success: merging with shifting goals, or a vague wish.'
+      why: 'The hot machine, the law and the model have an answer you can check. With the service teams and the students it is not even clear when things are good, and that keeps changing too. A big plan is then a gamble. A small trial shows what happens.'
     },
     {
       id: 'b19',
@@ -328,30 +325,30 @@ export default {
         lesson: 'pm.consult.humble',
         quote: 'A small step taken together, after which you watch the effect and decide the next one.'
       },
-      q: 'A retail director wants to “restore morale and performance”. Regions differ, managers rotate, nobody knows the problem. Which proposal?',
+      q: 'The director of a store chain wants the mood and the sales to improve. One region does well, another badly. Managers change often and everyone names a different cause. Which proposal fits best?',
       options: [
-        'Six months in four phases, plan fixed upfront',
-        'First survey 4,000 staff for reliable data',
-        'Two weeks in three stores, then one trial together',
-        'A workshop on the desired culture, then rollout'
+        'A six-month programme, with the plan fixed beforehand',
+        'A survey among the 4,000 employees, followed by a plan',
+        'Two weeks of watching in three stores, then one small trial',
+        'A workshop on the culture they want, for the managers of the chain'
       ],
-      answer: 'Two weeks in three stores, then one trial together',
-      why: 'Nobody knows the problem and everything shifts: a big plan is a gamble. In three very different stores you see what is going on, and a small trial shows what helps. A survey takes long and mostly gives opinions.'
+      answer: 'Two weeks of watching in three stores, then one small trial',
+      why: 'Nobody knows what the problem is, so a fixed plan is a gamble. In three stores you see what is really going on, and a small trial shows what helps. A survey looks thorough, but it takes long and mostly gives opinions. You already hear plenty of those.'
     },
     {
       id: 'b20',
       topic: 'advisor',
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'build a personal level 2 relationship, ask humbly and take small adaptive moves' },
-      q: 'A CEO you know well asks for extra budget for his pet project on Thursday. Your figures: it will badly miss target. He does not know. Best approach?',
+      q: 'A CEO you get on well with will ask for extra money for his pet project on Thursday. Your figures show that the project will miss its goal by a wide margin. He does not know that yet. What is the best approach?',
       options: [
-        'Tell him one-to-one before Thursday and discuss options',
-        'Put the figures to the steering group Thursday: it decides',
-        'Sound him out gently now and give the analysis after Thursday',
-        'First spend two more weeks making the analysis stronger'
+        'Telling him in private before Thursday, with options',
+        'Showing the figures on Thursday, so that the steering group can decide',
+        'Giving him a hint now and sending the analysis after Thursday',
+        'Doing two more weeks of sums first, so that you are sure'
       ],
-      answer: 'Tell him one-to-one before Thursday and discuss options',
-      why: 'He asks for money Thursday, so he must know before then, and one-to-one he can be shocked and ask questions. In the steering group he loses face. Sounding out or two more weeks comes after the decision.'
+      answer: 'Telling him in private before Thursday, with options',
+      why: 'He has to know before he asks for money. In private he can be shocked and ask questions. In the steering group he looks foolish and you lose his trust. He may not understand a hint, and in two weeks he will already have asked for the money.'
     },
     {
       id: 'b21',
@@ -359,20 +356,20 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'Telling the client in writing, in advance, about any link that could affect your advice.' },
       kind: 'all',
-      q: 'You advise which of four suppliers delivers a packaging line. What do you disclose in writing upfront? Pick all.',
+      q: 'A factory asks you which of four suppliers should build the new packaging line. What do you tell the client in writing before you give advice? Select all that apply.',
       options: [
-        'Your sister owns 30% of one supplier',
-        'Until two years ago you worked for a supplier',
-        'You attended a public webinar by a supplier',
-        'Your firm holds shares in a parent company',
-        'The client\'s purchasing manager attended your university'
+        'Your sister owns 30% of one of the suppliers',
+        'You worked for one of the suppliers until two years ago',
+        'You attended a public webinar by one of the suppliers',
+        'Your firm holds shares in the parent company of a supplier',
+        'You went to the same university as the client’s buyer'
       ],
       answers: [
-        'Your sister owns 30% of one supplier',
-        'Until two years ago you worked for a supplier',
-        'Your firm holds shares in a parent company'
+        'Your sister owns 30% of one of the suppliers',
+        'You worked for one of the suppliers until two years ago',
+        'Your firm holds shares in the parent company of a supplier'
       ],
-      why: 'Disclose every tie that could bend your advice: family ownership, a former employer, your firm\'s shares in the parent company. A public webinar or the same university gives you no stake in a supplier.'
+      why: 'Report what may colour your advice, or what the client may think colours it: family ownership, a former employer and shares held by your firm. A public webinar or the same university does not make you better off if a supplier wins.'
     },
     {
       id: 'b22',
@@ -380,15 +377,15 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'Keeping what you learn at one client away from others: no names, numbers or documents.' },
       kind: 'mc',
-      q: 'You finished a project at a cement plant. The country\'s only other cement plant asks what you did there. What do you do?',
+      q: 'You have finished a project at a cement plant. There is one other cement plant in the country. Its manager asks what you did at the first one. What do you do?',
       options: [
-        'Share general lessons; more only with permission',
-        'Tell it anonymously, with the exact savings figures',
-        'Tell everything: the project is finished',
-        'Say nothing about any earlier project'
+        'Say what usually works, and ask permission first for anything more',
+        'Describe the project without the name, with the amounts saved',
+        'Tell the whole story, because that project is finished',
+        'Say that you may not tell anything about earlier projects'
       ],
-      answer: 'Share general lessons; more only with permission',
-      why: 'What you learn at one client stays there. With two cement plants even an unnamed story with figures is recognisable. General lessons are fine; more only with the first client\'s permission.'
+      answer: 'Say what usually works, and ask permission first for anything more',
+      why: 'With only two plants he knows who it is about even without the name, and then his competitor’s figures are on the table. You may share general lessons, so you do not have to stay completely silent. If he wants to know more, the first client decides.'
     },
     {
       id: 'b23',
@@ -396,19 +393,19 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'Asking for and keeping only the data your question needs.' },
       kind: 'all',
-      q: 'A parcel firm asks why home delivery is late and offers all its data. Which data requests fit the question? Pick all.',
+      q: 'A parcel company wants to know why deliveries are late. It gives you access to all its data, including data about the drivers. Which data do you ask for? Select all that apply.',
       options: [
-        'Delay per day and depot, last six months',
-        'The full GPS history, for later questions',
-        'Planned and actual arrival per route, drivers coded',
-        'Home addresses, to see commuting distance',
-        'Names of the slowest drivers, to address them'
+        'The delay per day and per depot over the last six months',
+        'Two years of GPS data, in case questions come up later',
+        'Planned and actual arrival per route, with codes for drivers',
+        'The drivers’ home addresses, to look at their travel time',
+        'The names of the slowest drivers, to talk to them'
       ],
       answers: [
-        'Delay per day and depot, last six months',
-        'Planned and actual arrival per route, drivers coded'
+        'The delay per day and per depot over the last six months',
+        'Planned and actual arrival per route, with codes for drivers'
       ],
-      why: 'Ask only what the question needs. Delay per depot and times per route show where and when it goes wrong, without names. Addresses, names and \'just in case\' hurt privacy without helping.'
+      why: 'Ask only for what you need to answer the question. The delay per depot and the times per route show where and when things go wrong, without names. Data “for later”, addresses and names affect people’s privacy and do not help you now.'
     },
     {
       id: 'b24',
@@ -416,34 +413,34 @@ export default {
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'The agreement the GDPR requires when you process personal data on the client’s behalf.' },
       kind: 'all',
-      q: 'A data processing agreement is needed when you process personal data for the client. So for which tasks? Pick all.',
+      q: 'If you work for a client with data about recognisable people, you record that in a data processing agreement. For which jobs do you need one? Select all that apply.',
       options: [
-        'Analyse sick leave per employee, by name',
-        'Read temperature logs of a cold store',
-        'Work through complaint emails with names and phone numbers',
-        'Count pallets per warehouse zone, without names',
-        'Read a competitor\'s published annual report'
+        'Finding out how often each employee is ill, with a list of names',
+        'Looking at data about the temperature in a cold store',
+        'Reading complaint mails that contain names and phone numbers',
+        'Counting how many of the client’s pallets are in a warehouse',
+        'Comparing the secret cost prices of twenty products'
       ],
       answers: [
-        'Analyse sick leave per employee, by name',
-        'Work through complaint emails with names and phone numbers'
+        'Finding out how often each employee is ill, with a list of names',
+        'Reading complaint mails that contain names and phone numbers'
       ],
-      why: 'It is about data on identifiable people: sick leave by name and complaints with name and number. Temperatures, pallet counts and a public report contain none.'
+      why: 'It is about people you can recognise: ill employees by name and customers in their mails. Cost prices are secret, but they are not about a person. For those you agree on confidentiality. Temperatures and pallets say nothing about a person either.'
     },
     {
       id: 'b25',
       topic: 'ethics',
       level: 2,
       source: { lesson: 'pm.consult.data', quote: 'Replacing names with codes so people can’t be identified directly.' },
-      q: 'Project done. The agreement says: delete the data. You want to keep the coded stop logs to test a model for another client. What do you do?',
+      q: 'Your project is finished. Under the agreement you now delete the client’s data. You would like to keep the list of breakdowns for another project. In it, the operators’ names have been replaced by codes. What do you do?',
       options: [
-        'Delete; to keep anything, ask in writing',
-        'Keep them: coded data is not personal data',
-        'Store them in your own encrypted cloud',
-        'Give them, without codes, to the other client'
+        'Delete the list, or ask in writing whether you may keep it',
+        'Keep the list, because the codes make nobody recognisable',
+        'Store the list on your own drive, with a strong password',
+        'Take the codes out and then use the list for the other project'
       ],
-      answer: 'Delete; to keep anything, ask in writing',
-      why: 'The agreement says when data must go, and client knowledge stays with that client. Coded data can still be traced, and your own cloud wasn\'t agreed. Ask in writing before any reuse.'
+      answer: 'Delete the list, or ask in writing whether you may keep it',
+      why: 'The agreement says the data must go, and they belong to the client. With the list of codes the operators can also still be found. A password or removing the codes does not change the agreement. If you want to keep the list, the client decides.'
     },
     {
       id: 'b26',
@@ -451,16 +448,16 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'A choice where two legitimate values clash, so no option is clean.' },
       kind: 'best',
-      q: 'A director has you interview 30 planners. In confidence: his plan cuts ten jobs, but you must say “working better”. Best response?',
+      q: 'A director asks you to interview 30 planners. In confidence he tells you that his plan cuts ten of their jobs. You have to tell the planners it is about “working better”. What is the best response?',
       options: [
-        'Use his wording: his confidence counts',
-        'Refuse: planners may not know the real aim',
-        'Only do it if he is honest, else wait',
-        'Do it, and quietly warn one planner'
+        'Do the interviews with his explanation, because he confided in you',
+        'Refuse the assignment, because the planners are being misled',
+        'Say that you will start once he has told the planners honestly',
+        'Do the interviews and warn one planner beforehand'
       ],
-      answer: 'Only do it if he is honest, else wait',
-      close: 'Refuse: planners may not know the real aim',
-      why: 'His sentence misleads people about their jobs; telling them secretly breaks his trust. Give him the choice: he says what it may mean, or the interviews wait. Refusing wins if he will do neither.'
+      answer: 'Say that you will start once he has told the planners honestly',
+      close: 'Refuse the assignment, because the planners are being misled',
+      why: 'With his explanation you mislead people about their jobs. Warning one planner breaks his confidence and leaves 29 others in the dark. Your condition still gives him the chance to do it right. Refusing is the next step, if he does not want to be honest and does not want to wait either.'
     },
     {
       id: 'b27',
@@ -468,49 +465,48 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'A choice where two legitimate values clash, so no option is clean.' },
       kind: 'all',
-      q: 'Sometimes two good things clash, sometimes something is simply wrong. Where do two good values clash? Pick all.',
+      q: 'Sometimes you choose between two things that are both good. Sometimes a request is simply dishonest. In which situations do you choose between two good things? Select all that apply.',
       options: [
-        'Sponsor wants weak departments off the board chart, to spare people',
-        'Team lead secretly plans to leave; sponsor asks who is leaving',
-        'Bill days now that you will work unpaid later, for their budget',
-        'Cheapest roster clashes with 15 operators\' school runs'
+        'The sponsor wants three weak departments out of the board’s chart, to spare them',
+        'A team leader tells you in confidence that she is leaving. The sponsor asks who is going',
+        'The client wants to pay now for days you will work later, because his budget must be spent',
+        'The cheapest schedule clashes with the school hours of 15 operators'
       ],
       answers: [
-        'Team lead secretly plans to leave; sponsor asks who is leaving',
-        'Cheapest roster clashes with 15 operators\' school runs'
+        'A team leader tells you in confidence that she is leaving. The sponsor asks who is going',
+        'The cheapest schedule clashes with the school hours of 15 operators'
       ],
-      why: 'Keeping her secret and being honest with the sponsor; saving money and sparing families: there you must weigh. Leaving out figures misleads the board, and billing days not yet worked is false, even if you work them later.'
+      why: 'You want to keep the team leader’s secret and be honest with the sponsor. You want to save money and spare families. There you have to weigh. The other two sound kind, but the board gets a wrong picture and the invoice shows days you have not worked.'
     },
     {
       id: 'b28',
       topic: 'ethics',
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Ending your part in an assignment because you can’t stand behind what is asked.' },
-      q: 'The plan missed at 3 of 4 pilot sites. The sponsor wants “most sites” in the summary; the table stays. What do you do?',
+      q: 'The summary of your report says that a trial failed at three of the four sites. The sponsor wants to change that to “at most sites”. The table with the result per site stays in. What do you do?',
       options: [
-        'Withdraw: now it is no longer your report',
-        'Agree: it\'s still true, the table shows all',
-        'Agree, and drop the table for consistency',
-        'Refuse: without “three of four” you quit'
+        'You quit, because it is no longer your own report',
+        'You agree, because the reader still sees that it often failed',
+        'You agree and take out the table, so that the report is shorter',
+        'You refuse, because with vaguer words your report is no longer right'
       ],
-      answer: 'Agree: it\'s still true, the table shows all',
-      why: 'Three of four is most, and anyone wanting detail reads the table. Save an ultimatum for wording that misleads, such as “some sites”. Removing the table would mislead.'
+      answer: 'You agree, because the reader still sees that it often failed',
+      why: 'Three out of four is most, so the bad news is still there, and the table gives the exact number. Refusing fits words that mislead, such as “at some sites”. If you take out the table, nobody can check the result any more.'
     },
     {
       id: 'b29',
-      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'ethics',
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'No public fight, no stories at the next networking event.' },
-      q: 'You left an assignment after a row over a report. Months later a journalist asks why. Best answer?',
+      q: 'You stopped an assignment after an argument about a report. Months later a journalist asks why you left. What do you answer?',
       options: [
-        'The story without names: nobody will recognise them',
-        'You keep quiet on a former client; the work did not fit',
-        'The whole story: you\'re gone and the facts hold',
-        'Just say: “ask them, I had my reasons”'
+        '“There was an argument about a report, but I won’t name names.”',
+        '“I don’t talk about former clients. The assignment didn’t suit me.”',
+        '“I no longer work there, so I can say what went wrong.”',
+        '“Ask them. I had good reasons to leave.”'
       ],
-      answer: 'You keep quiet on a former client; the work did not fit',
-      why: 'Confidentiality does not end when you leave. Without names readers often guess who it is, and \'off the record\' protects nothing once said. A meaningful hint damages them too. Short and neutral keeps you and the client safe.'
+      answer: '“I don’t talk about former clients. The assignment didn’t suit me.”',
+      why: 'What you heard at a client stays confidential, even after you have left. Without names a reader can often still guess who it is. And “I had good reasons” sounds polite, but everyone understands that something was wrong. A short and dull answer is the safest here.'
     },
     {
       id: 'b30',
@@ -518,16 +514,16 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Withdrawing is the last step: raise it in private first, put it on paper, and hand over the work done.' },
       kind: 'best',
-      q: 'A sponsor wants your name on a forecast for the bank. Your data says 30% too high; today he refuses. Best next step?',
+      q: 'A sponsor wants to put your name under a forecast for the bank. According to your figures it is 30% too high. Today he does not want to change anything. What is the best next step?',
       options: [
-        'Step down today: you don\'t back it',
-        'Ask the client\'s CFO to overrule the sponsor',
-        'Offer one-to-one a version you can sign',
-        'Sign with a footnote giving your lower estimate'
+        'Quit the assignment today, with a short letter',
+        'Ask his finance director to stop the forecast for the bank',
+        'Talk to him alone and suggest a version you will sign',
+        'Sign, with a footnote that your estimate is lower'
       ],
-      answer: 'Offer one-to-one a version you can sign',
-      close: 'Step down today: you don\'t back it',
-      why: 'Show your data, offer a version you can sign and briefly record your concern. If he rejects it, stepping down is the move. A footnote gets missed; going to the CFO feels like betrayal.'
+      answer: 'Talk to him alone and suggest a version you will sign',
+      close: 'Quit the assignment today, with a short letter',
+      why: 'The bank must not rely on a number you do not believe in. But first give him a way out: show your figures, offer another version and put your concern on paper. If he rejects that too, you quit. Almost nobody reads a footnote.'
     },
     {
       id: 'b31',
@@ -535,80 +531,79 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.account', quote: 'A problem close to the one you solved, which you saw while doing the work.' },
       kind: 'all',
-      q: 'On a changeover project at a dairy you notice the cold store stock data is wrong. Outside your scope. Sensible ways to raise it? Pick all.',
+      q: 'You are shortening the changeover time in a dairy plant. You notice that the stock figures of the cold store are wrong too, but that is not part of your assignment. How do you raise it politely? Select all that apply.',
       options: [
-        'Mention it briefly at close and offer to talk',
-        'Press the sponsor for a wider scope halfway through',
-        'A short observation with evidence in the final report',
-        'Raise it week after week until there is a project',
-        'Investigate it evenings and offer it free'
+        'Mention it briefly at the close and ask if they want to discuss it',
+        'Suggest halfway that your assignment is extended',
+        'Write a short paragraph in the final report, with what you saw',
+        'Repeat it in the weekly meeting until there is a project',
+        'Work it out in the evenings and give the result as a present'
       ],
       answers: [
-        'Mention it briefly at close and offer to talk',
-        'A short observation with evidence in the final report'
+        'Mention it briefly at the close and ask if they want to discuss it',
+        'Write a short paragraph in the final report, with what you saw'
       ],
-      why: 'Say it once, when the client is looking ahead, and let them choose. Repeating or seeking more work midway looks like selling; doing it free gives away time they didn\'t ask for.'
+      why: 'The client benefits if you report it. Do that once, when the current work is finished, and let him choose. If you ask for more work halfway through or keep bringing it up, it looks like selling. A present costs you evenings nobody asked for.'
     },
     {
       id: 'b32',
       topic: 'grow',
       level: 1,
       source: { lesson: 'pm.consult.account', quote: 'Unpaid contact after a project to check the result holds, without a pitch.' },
-      q: 'Four months after your project the controller emails: can you “quickly” build the savings tracker for two new lines? About four days. What do you do?',
+      q: 'Four months after your project the client’s controller sends you a mail. Can you “quickly” extend the savings overview with two production lines? You estimate it is four days of work. What do you do?',
       options: [
-        'Build it free over some evenings as goodwill',
-        'Give half an hour of tips, sell the build',
-        'Send a four-day quote the same day',
-        'Explain the project is closed and you are done'
+        'Do the work in a few evenings, as thanks for the project',
+        'Call for half an hour with tips, and offer the rest as a job',
+        'Send a quote for four days of work the same day',
+        'Explain that the project is closed and that you no longer help'
       ],
-      answer: 'Give half an hour of tips, sell the build',
-      why: 'Half an hour keeps the relationship good and shows what she really needs. Four free days teach her your time costs nothing. An instant quote is too early; refusing is unnecessary.'
+      answer: 'Call for half an hour with tips, and offer the rest as a job',
+      why: 'Half an hour of help costs little, and you hear what she really needs. That may be only a small part. That is why a quote on the same day is too early. Four free days teach her that your time costs nothing, and then the next question will come the same way.'
     },
     {
       id: 'b33',
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The days a client pays for, usually 120–140 a year for an independent.' },
-      q: 'You want €175,000 revenue at €1,400 a day. You have 210 working days; 40% goes to sales and admin. Feasible?',
+      q: 'You work for yourself and want to reach €175,000 in sales this year. You charge €1,400 a day. You have 210 working days, but 40% goes into finding clients and administration. Will that work?',
       options: [
-        'Easily: 210 days fit 125 billable ones',
-        'No: 40% stays billable, so 84 days',
-        'No: you need 175 billable days',
-        'Barely: 125 needed, about 126 available'
+        'Yes, easily: you must sell 125 days and you have 210',
+        'No: you can sell just 84 days, and that is not enough',
+        'No: you must sell 175 days, and you do not have that many',
+        'Yes, just: you must sell 125 days and you have 126'
       ],
-      answer: 'Barely: 125 needed, about 126 available',
-      why: '40% is unbilled, so 60% of 210 = 126 days. €175,000 / €1,400 = 125. It just fits, with no room for illness or a quiet month: raise your rate or lower the target.'
+      answer: 'Yes, just: you must sell 125 days and you have 126',
+      why: '€175,000 divided by €1,400 is 125 days. Of your 210 days you can sell 60%, so 126. It fits, but one week of flu and you will not make it. So your plan needs a higher rate or a lower target.'
     },
     {
       id: 'b34',
-      lintOk: 'offtopic: short distractor, plausible in this scene',
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'A one-page story of a project with numbers before and after, used with permission.' },
-      q: 'For your website you want a short warehouse case; the client agrees. Which text is strongest?',
+      q: 'You want to say something on your website about a project in a warehouse. The client is fine with that. Which text convinces a new client most?',
       options: [
-        'Picking from 4.8 to 3.1 minutes; “it stuck”, says the director',
-        '14 workshops given and a report with 35 recommendations',
-        'Warehouse costs down double digits; management was delighted',
-        'Picking now 3.1 minutes, best in group, with our method'
+        '“From 4.8 to 3.1 minutes per order. The director: ‘And it has stayed that way.’”',
+        '“In one year we ran 14 workshops and wrote 35 recommendations.”',
+        '“Costs fell sharply and management was very satisfied with us.”',
+        '“An order in this warehouse now takes 3.1 minutes, the fastest in the group.”'
       ],
-      answer: 'Picking from 4.8 to 3.1 minutes; “it stuck”, says the director',
-      why: 'Strong: a number before and after, plus a line from the client. Activities say what you did, not what changed. Without a starting point nothing can be checked.'
+      answer: '“From 4.8 to 3.1 minutes per order. The director: ‘And it has stayed that way.’”',
+      why: 'A new client wants to see what changed. For that he needs the number before and after, and preferably a sentence from the client. Just 3.1 minutes says little: perhaps it was already 3.2. Workshops and recommendations show that you were busy, not that it helped.'
     },
     {
       id: 'b35',
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'The share of your proposals that turn into work, such as one in three.' },
-      q: 'Four proposals are out; you win one in four on average, start takes three months. You want a project monthly. What now?',
+      q: 'You want to start a new project every month. There are three months between a proposal and the start, and you win one in four proposals on average. Four are out now. What do you do?',
       options: [
-        'Nothing: four proposals cover four months',
-        'First wait for the four answers',
-        'Write more proposals: these yield one project',
-        'Raise your rate so that one project is enough'
+        'Focus on your work, because enough is out for four months',
+        'Wait for the four answers and write new proposals after that',
+        'Write new proposals now, because these four will bring you one',
+        'Raise your price, so that one project also pays for the empty months'
       ],
-      answer: 'Write more proposals: these yield one project',
-      why: 'One in four means these four yield about one project. What you do not write now shows up as a gap in three months. A higher rate lowers your odds.'
+      answer: 'Write new proposals now, because these four will bring you one',
+      why: 'Of four proposals you win one on average. That is work for one month, not four. Because there are three months in between, you only notice the gap when it is too late to do anything about it. Waiting makes it bigger, and with a higher price you win even fewer.'
     },
     {
       id: 'b36',
@@ -616,22 +611,22 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'A claim about a problem that people could disagree with.' },
       kind: 'all',
-      q: 'Which article titles take a position a client could disagree with? Pick all.',
+      q: 'You write articles so that clients see how you think. That works best with a point of view: something a reader can also disagree with. Which titles are a point of view? Select all that apply.',
       lintOk: 'a title that sounds like an opinion and that nobody can disagree with, which is the mistake the lesson warns about',
       options: [
-        'Waiting times fall faster with discharge planners under the ward',
-        'Why operational excellence matters more than ever',
-        'Five warehouse automation trends for 2027',
-        'Safety stock mainly covers forecast politics, not demand swings',
-        'What twenty years of improvement projects taught us',
-        'Stop reporting average lead time: it hides painful orders'
+        '“Waiting times drop faster if the ward plans the discharge itself”',
+        '“Why process improvement now matters more than ever”',
+        '“Five warehouse trends you need to know in 2027”',
+        '“Most safety stock comes from our own forecast, not from customers”',
+        '“What we learned from twenty years of improvement projects”',
+        '“Stop using average lead time: it hides your worst orders”'
       ],
       answers: [
-        'Waiting times fall faster with discharge planners under the ward',
-        'Safety stock mainly covers forecast politics, not demand swings',
-        'Stop reporting average lead time: it hides painful orders'
+        '“Waiting times drop faster if the ward plans the discharge itself”',
+        '“Most safety stock comes from our own forecast, not from customers”',
+        '“Stop using average lead time: it hides your worst orders”'
       ],
-      why: 'A position can be disputed, and you can be wrong about it. A general topic, a trend list and a career retrospective give readers nothing to accept or reject.'
+      why: 'You can have an argument about who plans the discharge, where stock comes from and whether an average is useful. Then a client knows what you stand for. “More than ever” sounds like an opinion, but nobody contradicts it.'
     },
     {
       id: 'b37',
@@ -639,36 +634,36 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'built on your own anonymised cases and budgeted as time' },
       kind: 'all',
-      q: 'You write anonymously about a bus company with the only electric depot in its province. What still identifies them? Pick all.',
+      q: 'You are writing an article about a project at a regional bus company. The client does not want to be recognised, so you leave out the name. Which details do you leave out too? Select all that apply.',
       lintOk: 'the cause feels like the most private detail, but it points to nobody; the break rosters belong to the case',
       options: [
-        'The province\'s only electric depot',
-        'Departure delays fell by about a third',
-        'The depot\'s town',
-        'The cause lay in the break rosters',
-        '143 buses and the depot opening date'
+        'That it is the only bus company in the province with an electric depot',
+        'That the buses left late a third less often',
+        'In which town the depot is',
+        'That the delay came from the way breaks were planned',
+        'That it runs 143 buses and when the depot opened'
       ],
       answers: [
-        'The province\'s only electric depot',
-        'The depot\'s town',
-        '143 buses and the depot opening date'
+        'That it is the only bus company in the province with an electric depot',
+        'In which town the depot is',
+        'That it runs 143 buses and when the depot opened'
       ],
-      why: 'In a small group a unique feature, a town or an exact fleet points to the client. The pattern and effect size do not. Remove what identifies and let the client read it.'
+      why: 'Someone can look up the only electric depot, the town and the exact number of buses, and then he knows who it is. That breaks were badly planned feels painful, but it could be any bus company. Without that cause your reader learns nothing either. Let the client read the text beforehand.'
     },
     {
       id: 'b38',
       topic: 'grow',
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'Simply publishing all you know, because clients will still hire you to apply it.' },
-      q: 'A prospect: “Why pay for your assessment model? You give it away in your article.” Best answer?',
+      q: 'A possible client says: “Why would I pay you? The model you use for your assessment is free in your article.” You want to stay honest and you would like the job. What is the best answer?',
       options: [
-        '“True, I\'ll take the model out of the article and keep it for clients.”',
-        '“That is the simple version; paying clients get the real one.”',
-        '“The article is marketing; my best methods I don\'t publish.”',
-        '“The model is easy; filling it with your data and people is the work.”'
+        '“You’re right. I’ll take the model out of the article.”',
+        '“That is a simple version. Clients get the full one.”',
+        '“The article is advertising. My best methods are not in it.”',
+        '“The model is easy. The real work is in your figures and people.”'
       ],
-      answer: '“The model is easy; filling it with your data and people is the work.”',
-      why: 'The model can be free: finding the right figures and getting people on board is what he pays for. Pretending a secret model exists undermines your article; removing it hides what you can do.'
+      answer: '“The model is easy. The real work is in your figures and people.”',
+      why: 'He may use the model for free. But then he still has to find the right figures and get his people on board, and that is what he pays you for. If you say the real model is secret, you make your own article less believable.'
     },
     {
       id: 'b39',
@@ -676,31 +671,31 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'Known, repeatable problems where the client buys efficiency (Maister).' },
       kind: 'match',
-      q: 'Three clients seek an adviser. What kind of work does each buy?',
+      q: 'Three clients are looking for an adviser. What should your proposal show each client above all?',
       pairs: [
         [
-          'Utility: new rules nobody has applied yet',
-          'Brains work'
+          '“New rules are coming that no company has applied yet.”',
+          'How you think about a problem without an example'
         ],
-        [ 'Manufacturer: someone who led three plant moves', 'Grey-hair work' ],
-        [ 'Retailer: standard stock audit, as cheap as possible', 'Procedure work' ]
+        [ '“We are moving the factory and don’t want to make beginners’ mistakes.”', 'That you have done this a few times before' ],
+        [ '“We have the stock in our 80 stores checked once a year.”', 'That you work fast and cheaply with a fixed approach' ]
       ],
-      why: 'New problem: you pay for fresh thinking. Seen before: you buy experience. Repeatable work: you buy efficiency, and price usually falls as work shifts that way.'
+      why: 'For a new problem a client buys thinking. For a move he buys experience. For a check that is the same year after year he buys a fixed way of working, and then price counts heavily. What is new at first becomes routine later, and then the price drops.'
     },
     {
       id: 'b40',
       topic: 'grow',
       level: 4,
       source: { lesson: 'pm.consult.scale', quote: 'The share of your revenue that comes from your biggest client.' },
-      q: 'Of your €210,000 yearly revenue, €84,000 comes from your largest client, €60,000 from the second. Best conclusion?',
+      q: 'You work for yourself. Of your €210,000 in sales, €84,000 comes from your biggest client and €60,000 from the second. A rule of thumb says: at most a third of your sales from one client. What do you do?',
       options: [
-        'Fine: the limit is half, you\'re at 40%',
-        'Act: together 69%, two clients may not exceed half',
-        'Legal problem: above 25% you are an employee',
-        '40% exceeds the one-third rule of thumb: reduce'
+        'Leave it, because no client pays more than half',
+        'Work less for both clients, because together they are 69%',
+        'Raise your price for the biggest client, now that he needs you',
+        'Look for work elsewhere, because your biggest client is 40%'
       ],
-      answer: '40% exceeds the one-third rule of thumb: reduce',
-      why: '84 of 210 is 40%. Lose that client and nearly half your income goes, so you are slower to say no. The rule of thumb looks at your largest client and is not law.'
+      answer: 'Look for work elsewhere, because your biggest client is 40%',
+      why: '€84,000 out of €210,000 is 40%, so more than a third. If that client leaves, you lose almost half your income. That also makes it harder to contradict him. The second client stays below a third. A higher price makes you even more dependent.'
     },
     {
       id: 'b41',
@@ -708,30 +703,30 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.proposal', quote: 'Ask early how the choice will be made, and by whom.' },
       kind: 'mc',
-      q: 'Purchasing asks three firms for a proposal: price table, three pages max. Before writing, what helps most?',
+      q: 'The purchasing department of a hospital asks three firms for a proposal: three pages at most, with a price table. What do you do before writing to improve your chances?',
       options: [
-        'Ask what the two other firms charge per day',
-        'Ask who judges on what, and see the sponsor',
-        'Plan your method and models into those pages',
-        'Offer a discount upfront'
+        'Ask what day rate the two other firms charge',
+        'Ask who will judge and what those people look at',
+        'Work out how your whole method fits on three pages',
+        'Offer a discount now, so that purchasing finds you sharp'
       ],
-      answer: 'Ask who judges on what, and see the sponsor',
-      why: 'First find out how and by whom the choice is made. Then your three pages answer what deciders look at, and the sponsor can defend your design. Rivals\' rates, method and discounts don\'t help with that.'
+      answer: 'Ask who will judge and what those people look at',
+      why: 'You cannot tell everything in three pages. If you know who chooses and on what, you write only that down. Perhaps price counts less than you think, and then a discount is wasted money. What others charge says nothing about what the hospital finds important.'
     },
     {
       id: 'b42',
       topic: 'ethics',
       level: 1,
       source: { lesson: 'pm.consult.independence', quote: 'A situation where your own gain could bend the advice you give.' },
-      q: 'Should the client renew its IT contract? Your own firm earns from that supplier on another project. What do you do?',
+      q: 'A client asks whether he should renew his contract with an IT supplier. Your own firm also does paid work for that supplier. The client does not know that. What do you do?',
       options: [
-        'Advise on the data and disclose nothing',
-        'Advise against renewing, so nobody can suspect you of bias',
-        'Disclose in writing first, then advise with reasons',
-        'Refuse: the client can\'t check your motives'
+        'Advise on the figures, because that other work is separate',
+        'Advise against renewal, so that nobody can call you biased',
+        'Report it in writing first and then give your advice',
+        'Refuse the question, because the client cannot trust you now'
       ],
-      answer: 'Disclose in writing first, then advise with reasons',
-      why: 'If the client hears it later, they stop believing you. Disclose upfront so they can weigh it. Advising against on purpose is biased too. Refusing fits only if you can\'t judge fairly.'
+      answer: 'Report it in writing first and then give your advice',
+      why: 'If the client hears it later from someone else, he no longer believes your advice, even if it was right. If you report it beforehand, he can take it into account himself. Advising against it to look honest is biased advice too. Refusing only fits if you really cannot judge fairly.'
     }
   ],
 };
