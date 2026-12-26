@@ -362,7 +362,7 @@ export default {
             'Advanced chips are in weapons too, so governments watch who gets the machines. Since 1 September 2023 the Netherlands has required a licence to sell certain chip machines outside the EU. From 1 April 2025 that covers more types (Dutch government).\n\nThe cabinet decides on each application. It is not an export ban.',
           ],
           why: ['The cabinet points to security risks: advanced chips can also be used to build military systems.'],
-          simpler: ['A licence is like a driving licence. Driving is not banned, but you may only go on the road after someone has said that you can.'],
+          simpler: ['It is like a street party with the road closed off. Parties are not banned, but for that one party you ask permission first, and the council looks at every request on its own.'],
           ask: ['r5'],
         },
       ],
@@ -517,7 +517,7 @@ export default {
           id: 'footprint',
           title: 'Power and work',
           teach: [
-            'Data centres, also for work other than AI, used about 1.5 per cent of all the electricity in the world in 2024 (IEA, the International Energy Agency). For 2030 the IEA expects roughly double the use: an estimate. Per question it is uncertain. Google measured 0.24 watt-hours for a typical text question to its chatbot (2025). Heavy tasks take far more.\n\nThe UN labour organisation ILO estimated in 2025 that this AI partly touches the job of one worker in four, mostly through tasks.',
+            'Data centres, also for work other than AI, used about 1.5 per cent of all the electricity in the world in 2024 (IEA, the International Energy Agency). For 2030 the IEA expects roughly double the use: an estimate. Per question it is uncertain. Google measured 0.24 watt-hours for a typical text question to its chatbot (2025). Heavy tasks take far more.\n\nThe UN labour organisation ILO estimated in 2025 that worldwide one worker in four has a job in which this AI touches some of the tasks.',
           ],
           why: ['A short question costs little, but very many questions and heavy tasks add up. Figures from different companies cannot simply be compared.'],
           simpler: ['One cup of water is nothing, a whole city flushing at once is not. Small helpings of electricity work the same way.'],
@@ -577,7 +577,7 @@ export default {
         {
           q: 'Google measured 0.24 watt-hours for a short text question to its chatbot. Your colleague wants to use that figure to work out the power it takes if you have AI go through long reports every week. What is right?',
           hint: 'Compare what was measured with what you are going to do.',
-          options: ['That sum is right, because short or long, a task costs the same', 'That sum comes out too high, because a long report is just one question', 'That sum comes out too low, because long tasks cost far more', 'That sum makes no sense, because asking a question takes no power'],
+          options: ['That sum is right, because short or long makes no difference to power', 'That sum comes out too high, because a long report is just one question', 'That sum comes out too low, because long tasks cost far more', 'That sum makes no sense, because asking a question takes no power'],
           answer: 'That sum comes out too low, because long tasks cost far more',
           why: 'The figure is one company’s middle value for short text questions. Long or complex tasks take far more. With a figure like this, check who measured it and what.',
         },

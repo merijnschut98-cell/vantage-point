@@ -362,7 +362,7 @@ export default {
             'Geavanceerde chips zitten ook in wapens, dus regeringen letten op wie de machines krijgt. Sinds 1 september 2023 is in Nederland een vergunning nodig om bepaalde chipmachines buiten de EU te verkopen. Per 1 april 2025 geldt dat voor meer soorten (Rijksoverheid).\n\nHet kabinet beslist per aanvraag. Het is geen exportverbod.',
           ],
           why: ['Het kabinet noemt veiligheidsrisico’s: met geavanceerde chips kunnen ook militaire systemen gebouwd worden.'],
-          simpler: ['Een vergunning is als een rijbewijs. Autorijden is niet verboden, maar je mag pas de weg op nadat iemand heeft gezegd dat het mag.'],
+          simpler: ['Het lijkt op een straatfeest met een afgesloten weg. Feesten is niet verboden, maar voor dat ene feest vraag je vooraf toestemming, en de gemeente bekijkt elke aanvraag apart.'],
           ask: ['r5'],
         },
       ],
@@ -517,7 +517,7 @@ export default {
           id: 'footprint',
           title: 'Stroom en werk',
           teach: [
-            'Datacentra, ook voor ander werk dan AI, gebruikten in 2024 ongeveer 1,5 procent van alle stroom ter wereld (IEA, het Internationaal Energieagentschap). Voor 2030 verwacht het IEA ruwweg het dubbele aan verbruik: een raming. Per vraag is het onzeker. Google mat 0,24 wattuur voor een doorsnee tekstvraag aan zijn chatbot (2025). Zware opdrachten vragen veel meer.\n\nDe VN-arbeidsorganisatie ILO schatte in 2025 dat deze AI het beroep van een op de vier werkenden deels raakt, vooral via taken.',
+            'Datacentra, ook voor ander werk dan AI, gebruikten in 2024 ongeveer 1,5 procent van alle stroom ter wereld (IEA, het Internationaal Energieagentschap). Voor 2030 verwacht het IEA ruwweg het dubbele aan verbruik: een raming. Per vraag is het onzeker. Google mat 0,24 wattuur voor een doorsnee tekstvraag aan zijn chatbot (2025). Zware opdrachten vragen veel meer.\n\nDe VN-arbeidsorganisatie ILO schatte in 2025 dat wereldwijd een op de vier werkenden een beroep heeft waarin deze AI een deel van de taken raakt.',
           ],
           why: ['Een korte vraag kost weinig, maar heel veel vragen en zware opdrachten tellen op. Cijfers per bedrijf zijn niet zomaar te vergelijken.'],
           simpler: ['Eén kopje water is niets, een volle stad die tegelijk doorspoelt wel. Zo werkt het ook met kleine porties stroom.'],
@@ -577,7 +577,7 @@ export default {
         {
           q: 'Google mat 0,24 wattuur voor een korte tekstvraag aan zijn chatbot. Je collega wil met dat getal uitrekenen hoeveel stroom het kost als jullie elke week lange rapporten door AI laten doorlichten. Wat klopt?',
           hint: 'Vergelijk wat er gemeten is met wat jullie gaan doen.',
-          options: ['Die som klopt, want kort of lang, een opdracht kost evenveel', 'Die som valt te hoog uit, want een lang rapport is maar één vraag', 'Die som valt te laag uit, want lange opdrachten kosten veel meer', 'Die som slaat nergens op, want een vraag stellen kost geen stroom'],
+          options: ['Die som klopt, want kort of lang maakt voor de stroom niet uit', 'Die som valt te hoog uit, want een lang rapport is maar één vraag', 'Die som valt te laag uit, want lange opdrachten kosten veel meer', 'Die som slaat nergens op, want een vraag stellen kost geen stroom'],
           answer: 'Die som valt te laag uit, want lange opdrachten kosten veel meer',
           why: 'Het getal is een middelste waarde van één bedrijf voor korte tekstvragen. Lange of ingewikkelde opdrachten vragen veel meer. Kijk bij zo’n cijfer wie mat en wat.',
         },
