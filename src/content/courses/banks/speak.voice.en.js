@@ -229,7 +229,7 @@ export default {
       q: "A team lead notices that her voice sounds thin and high at the start of a big meeting. A quarter of an hour later that is over. What is the best explanation?",
       options: ["Her throat is dry, and then a voice sounds higher","She is tense, and then her vocal cords tighten too","She talks louder at the start, and so higher as well","She is imagining it, because others don’t hear that"],
       answer: "She is tense, and then her vocal cords tighten too",
-      why: "When you are tense, your shoulders, neck and vocal cords tighten. For many people that makes the voice go up. When the tension drops, your voice drops with it. So she isn’t imagining it, and others can hear it too. A dry throat sounds logical, but talking doesn’t make that go away.",
+      why: "With nerves your shoulders, your neck and your vocal cords tighten. That makes many people’s voices go up. When the nerves ease, your voice comes down too. So she isn’t imagining it, and other people can hear it as well. A dry throat sounds logical, but that it passes right after the start fits nerves better.",
     },
     {
       id: "b22",
@@ -437,7 +437,7 @@ export default {
       q: "You ring a supplier. The line is bad and everything arrives a little late. What helps to make yourself understood? Choose all that apply.",
       options: ["You talk at a higher pitch than normal","You talk more slowly, in short sentences","You talk louder, with your mouth against the phone","You keep your phone at the same distance from your mouth","You wait a bit longer than normal after a question","You talk over the other person if it stays quiet"],
       answers: ["You talk more slowly, in short sentences","You keep your phone at the same distance from your mouth","You wait a bit longer than normal after a question"],
-      why: "On a bad line, sounds like the s and the f drop out. Talking louder or higher seems logical, but it doesn’t bring them back. Short sentences, a calm pace and a fixed distance do help. Because of the delay the answer is sometimes still on its way while you hear nothing. So wait a moment.",
+      why: "On a bad line, sounds like the s and the f drop out. Talking louder seems logical, but with weak consonants you stay unclear. And with your mouth against the phone you are too close: keep a hand’s width away. Because of the delay the answer is sometimes still on its way while you hear nothing. So wait a moment.",
     },
     {
       id: "b41",

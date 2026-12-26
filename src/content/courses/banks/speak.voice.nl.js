@@ -229,7 +229,7 @@ export default {
       q: "Een teamleider merkt dat haar stem in het begin van een grote vergadering dun en hoog klinkt. Een kwartier later is dat over. Wat is de beste verklaring?",
       options: ["Haar keel is droog, en dan klinkt een stem hoger","Ze is gespannen, en dan spannen ook haar stembanden aan","Ze praat in het begin harder, en daardoor ook hoger","Ze verbeeldt het zich, want haar stem blijft echt gelijk"],
       answer: "Ze is gespannen, en dan spannen ook haar stembanden aan",
-      why: "Bij spanning gaan je schouders, je nek en je stembanden strak staan. Daardoor gaat je stem bij veel mensen omhoog. Zakt de spanning, dan zakt je stem mee. Ze verbeeldt het zich dus niet, en een ander kan het ook horen. Een droge keel klinkt logisch, maar die gaat niet vanzelf over door te praten.",
+      why: "Bij spanning gaan je schouders, je nek en je stembanden strak staan. Daardoor gaat je stem bij veel mensen omhoog. Zakt de spanning, dan zakt je stem mee. Ze verbeeldt het zich dus niet, en een ander kan het ook horen. Een droge keel klinkt logisch, maar dat het juist na het begin overgaat, past beter bij spanning.",
     },
     {
       id: "b22",
@@ -437,7 +437,7 @@ export default {
       q: "Je belt een leverancier. De lijn is slecht en alles komt iets later aan. Wat helpt om goed verstaan te worden? Kies alle juiste antwoorden.",
       options: ["Je praat op een hogere toon dan normaal","Je praat langzamer, in korte zinnen","Je praat harder, met je mond tegen de telefoon","Je houdt je telefoon steeds even ver van je mond","Je wacht na een vraag wat langer dan normaal","Je praat door de ander heen als het stil blijft"],
       answers: ["Je praat langzamer, in korte zinnen","Je houdt je telefoon steeds even ver van je mond","Je wacht na een vraag wat langer dan normaal"],
-      why: "Op een slechte lijn vallen klanken als de s en de f weg. Harder of hoger praten lijkt logisch, maar daarmee komen ze niet terug. Korte zinnen, een rustig tempo en een vaste afstand helpen wel. Door de vertraging is het antwoord soms nog onderweg terwijl jij niets hoort. Wacht dus even.",
+      why: "Op een slechte lijn vallen klanken als de s en de f weg. Harder praten lijkt logisch, maar met slappe medeklinkers blijf je onduidelijk. En met je mond tegen de telefoon zit je te dichtbij: houd een handbreedte afstand. Door de vertraging is het antwoord soms nog onderweg terwijl jij niets hoort. Wacht dus even.",
     },
     {
       id: "b41",
