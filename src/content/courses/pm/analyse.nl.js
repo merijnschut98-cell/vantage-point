@@ -694,15 +694,15 @@ export default {
       "title": "Oorzaken buiten je scope",
       "pre": [
         {
-          "q": "Een aanvraag is verkeerd verwerkt en een manager vraagt: “Wie deed dit?” Kwaliteitsdenker Deming schatte dat 94% van de problemen komt door hoe het werk is ingericht. Wat doe je als je zijn idee volgt?",
+          "q": "Een manager vraagt wie een aanvraag verkeerd heeft verwerkt. Je ziet dat drie ervaren collega’s deze maand dezelfde fout maakten, op hetzelfde formulier. Je wilt de oorzaak vinden. Wat doe je als eerste?",
           "options": [
-            "De collega met de meeste fouten zoeken, want 6% ligt wel aan de mensen",
-            "Eerst vragen wat de fout zo makkelijk maakte, en pas daarna naar de persoon kijken",
-            "De vraag laten rusten, want waar mensen werken worden nu eenmaal fouten gemaakt",
-            "De naam doorgeven aan de leidinggevende, zodat die de collega kan bijsturen"
+            "De collega van deze aanvraag vragen wat er bij hem misging",
+            "Meekijken terwijl een collega datzelfde formulier invult",
+            "Een tweede collega de ingevulde formulieren laten nakijken",
+            "De drie collega’s samen op een korte opfriscursus zetten"
           ],
-          "answer": "Eerst vragen wat de fout zo makkelijk maakte, en pas daarna naar de persoon kijken",
-          "why": "Nodigt het formulier of de haast uit tot een fout, dan maakt een ander hem morgen ook. Een naam lost dat niet op. De 94% is een schatting van Deming en geen meting, maar wel een goede reden om eerst naar het werk te kijken."
+          "answer": "Meekijken terwijl een collega datzelfde formulier invult",
+          "why": "Drie ervaren mensen met dezelfde fout wijst naar het formulier, niet naar een persoon. Kijk je mee, dan zie je waar het misgaat. Een gesprek met één collega past als alleen hij de fout maakt. Kwaliteitsdenker Deming schatte dat 94% van de problemen bij het systeem hoort: geen meting, wel een reden om daar te beginnen."
         }
       ],
       "parts": [
@@ -798,46 +798,46 @@ export default {
           "kind": "best",
           "options": [
             "In de stuurgroep, samen met de andere uitkomsten, zodat iedereen tegelijk hetzelfde hoort",
-            "Niet: je laat de regel buiten het rapport, want de sponsor heeft hem zelf ingevoerd",
-            "Vooraf onder vier ogen aan de sponsor, met het bewijs en drie mogelijke oplossingen met kosten",
+            "In een bijlage van het rapport, zonder te noemen van wie de regel is",
+            "Vooraf onder vier ogen aan de sponsor, met bewijs en een paar oplossingen",
             "Via de ontwerpmanager, die er het meeste last van heeft en het de sponsor zelf kan vertellen"
           ],
-          "answer": "Vooraf onder vier ogen aan de sponsor, met het bewijs en drie mogelijke oplossingen met kosten",
+          "answer": "Vooraf onder vier ogen aan de sponsor, met bewijs en een paar oplossingen",
           "close": "In de stuurgroep, samen met de andere uitkomsten, zodat iedereen tegelijk hetzelfde hoort",
           "why": "Onder vier ogen kan de sponsor zijn eigen regel aanpassen zonder gezichtsverlies. Meteen in de stuurgroep is ook eerlijk, en beter als de sponsor zelf vraagt om alles daar te bespreken of als die groep over de regel beslist."
         },
         {
-          "q": "Klanten sturen vaak een bestelling terug. In het rapport staat “menselijke fout” als grootste oorzaak, met 38%. Je wilt weten wat je kunt veranderen. Wat vraag je als eerste?",
+          "q": "Klanten sturen vaak een bestelling terug. In het rapport staat “menselijke fout” als grootste oorzaak. Die fouten zijn ongeveer gelijk verdeeld over alle medewerkers, nieuw en ervaren. Welke vraag brengt je het snelst bij iets wat je kunt veranderen?",
           "options": [
-            "Welke medewerkers de meeste fouten maken, zodat iemand ze kan coachen",
-            "Hoeveel fouten per medewerker we goed vinden, zodat er een doel is",
-            "Of de training nog klopt, want wie fouten maakt, weet blijkbaar te weinig",
-            "Waardoor het makkelijk misgaat: door het formulier, het scherm of de haast"
+            "Welke medewerkers hebben als eerste coaching nodig?",
+            "Hoeveel geld kosten deze fouten ons per maand?",
+            "Hoe lang is de laatste training van iedereen geleden?",
+            "Bij welk scherm of formulier gaat het het vaakst mis?"
           ],
-          "answer": "Waardoor het makkelijk misgaat: door het formulier, het scherm of de haast",
-          "why": "“Menselijke fout” zegt dat er iets misging, maar niet waardoor. Aan een onduidelijk formulier of te veel haast kun je iets doen, en dat helpt ook de volgende collega. Coachen, trainen of een maximum per persoon laat zo’n formulier zoals het is."
+          "answer": "Bij welk scherm of formulier gaat het het vaakst mis?",
+          "why": "Maakt iedereen de fouten even vaak, dan ligt het niet aan een paar mensen of aan te weinig ervaring. Zoek dus wat het werk moeilijk maakt: een scherm, een formulier, haast. Coaching is de goede vraag als de fouten zich bij enkele mensen ophopen."
         },
         {
-          "q": "Je team vroeg vijf keer “waarom?” en kwam uit op: aanvragen zijn te laat door te weinig planners. Maar ook in weken waarin er genoeg planners zijn, komen aanvragen te laat. Wat leid je daaruit af?",
+          "q": "Je team vroeg vijf keer “waarom?” en kwam uit op een tekort aan planners. In weken met te weinig planners is 40 procent van de aanvragen te laat, in weken met genoeg planners 25 procent. Wat leid je daaruit af?",
           "options": [
-            "De cijfers kloppen niet, want ze spreken het onderzoek van het team tegen",
-            "Het team is te vroeg gestopt en moet nog een keer “waarom?” vragen",
-            "Het aantal planners doet er niet toe en kan van de lijst met oorzaken",
-            "Er speelt nog minstens één andere oorzaak mee, die het team heeft gemist"
+            "Het tekort verklaart de vertraging; dat moet eerst worden opgelost",
+            "Het tekort verklaart niets; het team moet opnieuw beginnen",
+            "Het tekort is een gevolg; het team moet nog eens doorvragen",
+            "Het tekort verklaart een deel; er speelt nog iets anders mee"
           ],
-          "answer": "Er speelt nog minstens één andere oorzaak mee, die het team heeft gemist",
-          "why": "Als aanvragen ook met genoeg planners te laat zijn, is er meer aan de hand. Te weinig planners kan nog steeds meespelen, dus schrappen gaat te ver. Vaak werken meerdere oorzaken samen, en vijf keer “waarom?” volgt er maar één."
+          "answer": "Het tekort verklaart een deel; er speelt nog iets anders mee",
+          "why": "Met genoeg planners gaat het beter, dus het tekort telt mee. Maar ook dan is een kwart te laat, en dat komt ergens anders vandaan. Nog eens doorvragen klinkt grondig, maar dan volg je dezelfde lijn. Zoek een tweede oorzaak ernaast, bijvoorbeeld met een visgraatdiagram."
         },
         {
-          "q": "Klanten wachten lang op hun aansluiting, voor een deel doordat de gemeente wettelijk 12 werkdagen heeft om een vergunning te geven. Dat kan jouw project niet veranderen. Wat doe je ermee?",
+          "q": "Klanten wachten lang op hun aansluiting, voor een deel doordat de gemeente wettelijk 12 werkdagen heeft om een vergunning te geven. Die termijn kun je niet veranderen. Hoe zorg je dat klanten toch korter wachten?",
           "options": [
-            "Je vraagt de vergunning eerder in het proces aan en laat de 12 dagen in je cijfers zien",
-            "Je laat de vergunning uit je rapport, want het project kan er niets aan doen",
-            "Je breidt het project uit naar de gemeente, zodat je de termijn zelf kunt aanpakken",
-            "Je maakt een kortere termijn bij de gemeente een doel van je project"
+            "De vergunning eerder aanvragen, terwijl er ander werk doorgaat",
+            "De 12 dagen apart in het rapport zetten, los van jullie eigen tijd",
+            "De gemeente vragen om jullie aanvragen met voorrang te behandelen",
+            "De klant bij de start vertellen dat de vergunning 12 dagen duurt"
           ],
-          "answer": "Je vraagt de vergunning eerder in het proces aan en laat de 12 dagen in je cijfers zien",
-          "why": "De termijn ligt vast, maar wanneer je de vergunning aanvraagt niet. Zo gaan de 12 dagen lopen terwijl er ander werk gebeurt. Weglaten maakt je rapport oneerlijk, en de andere twee beloven iets waar je project niet over gaat."
+          "answer": "De vergunning eerder aanvragen, terwijl er ander werk doorgaat",
+          "why": "De termijn ligt vast, maar het moment waarop je aanvraagt niet. Zo lopen de 12 dagen terwijl er ander werk gebeurt. Vertel je het de klant of zet je de dagen apart in het rapport, dan ben je eerlijk, maar hij wacht even lang. Op voorrang van de gemeente kun je niet rekenen."
         }
       ],
       "practice": [
@@ -2637,13 +2637,13 @@ export default {
         {
           "q": "Volgende week presenteer je waarom aanvragen te laat zijn. De ontwerpdirecteur, de hoogste baas in de zaal, zegt nu al: “Het is gewoon een tekort aan mensen.” Hoe voorkom je dat zijn mening het onderzoek vervangt?",
           "options": [
-            "Je neemt zijn oorzaak over en onderzoekt die later, als iemand erom vraagt",
-            "Je noemt zijn idee niet in de presentatie, zodat de data voor zich spreken",
+            "Je begint in de zaal met zijn idee en laat daarna de cijfers zien",
+            "Je laat zijn idee weg en laat de zaal zelf naar de cijfers kijken",
             "Je bespreekt vooraf met hem hoe je zijn idee toetst, en begint in de zaal met de cijfers",
             "Je laat hem als eerste spreken, zodat hij zich gehoord voelt en daarna openstaat voor cijfers"
           ],
           "answer": "Je bespreekt vooraf met hem hoe je zijn idee toetst, en begint in de zaal met de cijfers",
-          "why": "Zijn idee kan kloppen, dus toets je het net als elk ander. Vooraf praten voorkomt dat hij in de zaal wordt verrast. Spreekt hij als eerste, dan durft bijna niemand hem nog tegen te spreken."
+          "why": "Zijn idee kan kloppen, dus toets je het net als elk ander. Vooraf praten voorkomt dat hij in de zaal wordt verrast. Begint de zaal met zijn idee of met hemzelf, dan durft bijna niemand hem nog tegen te spreken. Laat je het weg, dan brengt hij het zelf in."
         },
         {
           "q": "Je keek tien weken lang hoeveel aanvragen er lagen en hoe lang ze wachtten. In acht weken was het zoals je dacht: veel aanvragen en lang wachten, of weinig en kort. In twee weken niet. Hoe vertel je dat eerlijk en bruikbaar aan de sponsor?",

@@ -95,7 +95,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.',
+          q: 'A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Select all that apply.',
           kind: 'all',
           options: ['Over a month the gap averages out', 'More data does not make it disappear', 'The gap keeps going the same way', 'It arises when someone crosses things out on purpose', 'You tackle it where things are written down'],
           answers: ['More data does not make it disappear', 'The gap keeps going the same way', 'You tackle it where things are written down'],
@@ -271,7 +271,7 @@ export default {
           why: 'Double adds, missed takes away, and guessing goes both ways.',
         },
         {
-          q: 'You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.',
+          q: 'You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Select all that apply.',
           kind: 'all',
           options: ['Watching at the workplace', 'The logbook of the breakdown service', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
           answers: ['Watching at the workplace', 'The logbook of the breakdown service', 'The paper job sheets of a day'],
@@ -409,10 +409,10 @@ export default {
           why: 'If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway.',
         },
         {
-          q: 'A team looks at waiting times to choose which work goes first. The data of one whole crew is missing, and it will not come any more. What do you do with the figure?',
-          options: ['Stop showing it, and tell the team why it is gone', 'Keep using it, since figures for some crews beat nothing', 'Show the figure with a footnote, and keep setting the order by it', 'Fill in an estimate yourself for the crew that is missing'],
+          q: 'A team chooses which work goes first from an overview of waiting time per crew. The data of one crew is missing and will not come any more. What do you do with the overview?',
+          options: ['Stop showing it, and tell the team why it is gone', 'Keep using it, since figures for some crews beat nothing', 'Show the overview with a footnote, and keep choosing by it', 'Fill in an estimate yourself for the crew that is missing'],
           answer: 'Stop showing it, and tell the team why it is gone',
-          why: 'The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the figure and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly.',
+          why: 'The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the overview and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly.',
         },
         {
           q: 'The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?',
@@ -435,7 +435,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.',
+          q: 'A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Select all that apply.',
           kind: 'all',
           options: ['67 to 73', '85 to 91', '89 to 95', '94 to 100', '88 to 94'],
           answers: ['85 to 91', '89 to 95', '88 to 94'],
@@ -459,7 +459,7 @@ export default {
           why: 'Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number.',
         },
         {
-          q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.',
+          q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Select all that apply.',
           kind: 'all',
           options: ['Which decision do you take with this percentage?', 'Is it higher than last month’s figure?', 'Which complaints are not counted?', 'Do other departments have a percentage like this?', 'Are there complaints that stay out of the system?'],
           answers: ['Which decision do you take with this percentage?', 'Which complaints are not counted?', 'Are there complaints that stay out of the system?'],
@@ -612,7 +612,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which numbers are mainly someone’s judgement? Pick all the right answers.',
+          q: 'Which numbers are mainly someone’s judgement? Select all that apply.',
           kind: 'all',
           options: ['The satisfaction mark of a customer', 'The number of faults reported', 'The seriousness someone gives a report', 'The risk score of a job', 'The audit score of a workplace'],
           answers: ['The satisfaction mark of a customer', 'The seriousness someone gives a report', 'The risk score of a job', 'The audit score of a workplace'],

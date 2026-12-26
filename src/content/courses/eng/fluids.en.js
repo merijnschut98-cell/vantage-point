@@ -100,11 +100,11 @@ export default {
           why: 'In turbulent flow the drop grows roughly with the flow squared: one and a half times the flow gives about 2.25 times the drop, so about 1.1 bar.',
         },
         {
-          q: 'A pump sends water through a long line with a filter and a heat exchanger into an open tank. Gauges sit at the pump inlet, at the pump outlet, after the filter and at the tank inlet. Where is the pressure highest?',
-          options: ['At the tank inlet, because the water piles up where the line comes to an end', 'At the same level on the four gauges, because water barely compresses along a line', 'At the outlet of the pump, because every part after it takes some of the push away', 'At the inlet of the pump, because the water there has not lost any pressure yet'],
-          answer: 'At the outlet of the pump, because every part after it takes some of the push away',
+          q: 'A pump pushes water through a long pipe with a filter into an open tank. There are pressure gauges at the inlet and outlet of the pump, after the filter and at the tank. Where is the pressure highest?',
+          options: ['At the tank, because the water piles up there', 'The same everywhere, because water does not compress', 'At the pump outlet, because pressure is lost after that', 'At the pump inlet, because the pipe starts there'],
+          answer: 'At the pump outlet, because pressure is lost after that',
           hint: 'Follow the water from the pump to the tank and ask what each part does to the pressure.',
-          why: 'The pump builds the pressure at its outlet. From there the pipe, the filter and the heat exchanger take it away bit by bit, so it falls along the line until the water runs into the open tank.',
+          why: 'The pump builds the pressure at its outlet. From there the pipe and the filter take it away bit by bit, until the water runs into the open tank.',
         },
         {
           q: 'The same centrifugal pump, at the same flow and speed, now pumps a thin liquid with a density of 1,200 kg/m³ instead of water (1,000 kg/m³). What changes?',
@@ -119,7 +119,7 @@ export default {
           why: 'The hot sauce stays along the wall. The cold sauce in the middle hardly gets there, so the heat has to creep through slowly. Flowing in layers is called laminar. That is why mixing helps far more than a better wall.',
         },
         {
-          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Choose all that apply.',
+          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Select all that apply.',
           kind: 'all',
           options: ['For water he often picks a speed of 1 to 3 metres per second', 'The size “DN50” means that the pipe is 50.0 mm inside', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom', 'The faster it flows, the less friction the pump has to overcome'],
           answers: ['For water he often picks a speed of 1 to 3 metres per second', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom'],
@@ -281,7 +281,7 @@ export default {
           why: 'What slows the water is the path it takes, not whether the valve is open. Through an open gate valve it runs almost straight, because the plate is completely out of the way. An open globe valve easily costs 25 times as much pressure. That one is better for controlling, but that is not needed here.',
         },
         {
-          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Choose all that apply.',
+          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Select all that apply.',
           kind: 'all',
           options: ['Steel gets smoother over the years, and that costs pressure', 'Rust and scale make the wall rougher', 'Water gets heavier when it flows in the same pipe for long', 'Scale makes the opening smaller', 'Water flowing calmly in layers suffers most from a rough wall'],
           answers: ['Rust and scale make the wall rougher', 'Scale makes the opening smaller'],
@@ -600,9 +600,9 @@ export default {
         {
           q: 'The economic diameter is the pipe size that costs least over all the years together: purchase plus pump power. A plant expects electricity to get much dearer. What happens to that size on a new project?',
           hint: 'The economic diameter balances two costs. Which of the two changes with the power price, and which pipe size lowers it?',
-          options: ['It gets smaller, because steel gets dearer along with power', 'It gets smaller, because pumping faster then pays better', 'It gets larger, because each bar of friction costs more money', 'It stays the same, because flow and velocity are fixed'],
-          answer: 'It gets larger, because each bar of friction costs more money',
-          why: 'In a wide pipe the water flows more slowly, so there is less friction and the pump uses less power. If power is dear, the wider pipe pays for itself sooner. Pumping faster through a thin pipe takes more power instead.',
+          options: ['It gets smaller, because a thin pipe is cheaper', 'It gets larger, because the pump has to deliver more water', 'It gets larger, because friction in the pipe costs more then', 'It stays the same, because the flow does not change'],
+          answer: 'It gets larger, because friction in the pipe costs more then',
+          why: 'In a wide pipe the water flows more slowly, so there is less friction and the pump uses less power. If power is dear, the wider pipe pays for itself sooner. A thin pipe is cheaper to buy; that one wins if power is cheap or the pump runs little.',
         },
         {
           q: 'A thick sauce flows calmly in layers through a pipe (laminar). Assume it stays equally thick. The flow goes up by 20%. Roughly what happens to the pressure drop from friction?',
@@ -620,10 +620,10 @@ export default {
         {
           q: 'There are two plans for a new cooling water pipe. The thin pipe is cheaper, but the pump has to work harder for it. The thick one is dearer. What is the best question for choosing?',
           kind: 'best',
-          options: ['What does each pipe cost over all the years, with the power for the pump added?', 'Which pipe is cheapest to buy and install?', 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?', 'Which pipe is lightest and needs the fewest supports?'],
-          answer: 'What does each pipe cost over all the years, with the power for the pump added?',
-          close: 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?',
-          why: 'The thin one wins on purchase, the thick one on power. Only the cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
+          options: ['What do purchase and power cost together, over all the years?', 'What does each pipe cost to buy and install?', 'Does the water flow at a normal speed of 1 to 3 m/s?', 'How many supports does each pipe need?'],
+          answer: 'What do purchase and power cost together, over all the years?',
+          close: 'Does the water flow at a normal speed of 1 to 3 m/s?',
+          why: 'The thin one wins on purchase, the thick one on power. The cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
         },
       ],
       practice: [
@@ -776,7 +776,7 @@ export default {
           why: 'The pump is shaped for much more water. At 40% the water collides and swirls inside, and that keeps pushing the shaft sideways. Bearings and seals wear because of it. A larger share of the energy also becomes heat instead of flow. So less water does not mean less wear here.',
         },
         {
-          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Choose all that apply.',
+          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Select all that apply.',
           kind: 'all',
           options: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It delivers the same amount of water, however high the pressure is', 'It suits large amounts of thin liquid, such as water', 'It suits small amounts of something very thick, such as paste'],
           answers: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It suits large amounts of thin liquid, such as water'],
@@ -1089,11 +1089,11 @@ export default {
           why: 'What the installation offers is called NPSHa (available), what the pump needs NPSHr (required). Exactly equal is not enough: at the stated value bubbles are already forming. Hence the margin. A narrow suction pipe adds friction, and then less pressure is left.',
         },
         {
-          q: 'The level in a pump’s suction tank goes up, at the same flow and speed. What happens to the NPSHa, which the installation offers, and the NPSHr, which the pump needs?',
-          options: ['NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself', 'NPSHa rises and NPSHr falls, because the pump asks for less with more liquid above it', 'NPSHa stays and NPSHr falls, because the need of the pump follows the level in the tank', 'NPSHa and NPSHr both stay, because the pump pulls in its liquid at whatever level'],
-          answer: 'NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself',
+          q: 'A pump needs pressure at its inlet, or vapour bubbles form. NPSHr is what the pump needs, NPSHa what the installation gives. The water in the suction tank rises; the flow stays the same. What happens?',
+          options: ['NPSHa rises, and NPSHr stays the same', 'NPSHa rises, and NPSHr falls', 'NPSHa stays the same, and NPSHr falls', 'NPSHa and NPSHr both stay the same'],
+          answer: 'NPSHa rises, and NPSHr stays the same',
           hint: 'Compare what the level changes with what the pump itself decides.',
-          why: 'NPSHa is built from the installation, and a higher level adds liquid height above the inlet. NPSHr is set by the pump at its flow, so it stays the same until the flow or the speed changes.',
+          why: 'More water above the inlet pushes harder, so the installation gives more. What the pump needs depends on the pump itself and on the flow. Nothing has changed there. So the margin gets bigger.',
         },
         {
           q: 'A pump delivers too much water. So an operator closes the suction valve, the valve before the pump, halfway. What is the result?',
@@ -1102,7 +1102,7 @@ export default {
           why: 'The pressure now drops exactly where it is already lowest: at the pump inlet. The liquid can start to boil there, and the bubbles knock pits into the impeller. That is called cavitation. If you throttle after the pump, the pressure at the inlet stays good. Better still is running the pump slower.',
         },
         {
-          q: 'A pump has cavitation: vapour bubbles form in the liquid and collapse again in the pump wheel (the impeller). What may you notice then? Choose all that apply.',
+          q: 'A pump has cavitation: vapour bubbles form in the liquid and collapse again in the pump wheel (the impeller). What may you notice then? Select all that apply.',
           kind: 'all',
           options: ['Rising head as the bubbles grow', 'A crackling noise as if gravel is going through', 'A pump churning against a closed valve', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
           answers: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
@@ -1153,10 +1153,10 @@ export default {
       title: 'Pump systems: from wire to water',
       pre: [
         {
-          q: 'Two identical cooling water pumps run together all year. Behind each of them a valve is half closed, because they deliver too much. One pump would be enough for most of the year. What do you do first?',
-          options: ['Replace both pumps with larger and more efficient models', 'Open both valves fully and accept the extra water', 'Fit a speed drive to both pumps and keep them running', 'Measure, then run one pump and add the second when needed'],
-          answer: 'Measure, then run one pump and add the second when needed',
-          why: 'A pump that is off uses nothing, and switching off needs no investment. Do measure first whether one pump can really cope. A speed drive may make sense later, but if you buy two now, you also pay for the pump you could have switched off.',
+          q: 'Two identical cooling water pumps run together all year. Behind each a valve is half closed, because for most of the year they supply almost twice what is needed. What do you do first?',
+          options: ['Have the impellers of both pumps made smaller', 'Open both valves, so that there is less resistance', 'Have a variable speed drive fitted to both pumps', 'Measure if one pump will do, then stop the other'],
+          answer: 'Measure if one pump will do, then stop the other',
+          why: 'A pump that is off uses nothing, and switching off needs no investment. On a hot day you add the second. Smaller impellers or speed drives fit if you need both pumps all the time. With the valves open they deliver even more water that nobody asks for.',
         },
       ],
       parts: [
@@ -1242,9 +1242,9 @@ export default {
         {
           q: 'A pump system has a motor, a variable speed drive and a pump, each with its own efficiency. How do you work out the efficiency of the whole system, from socket to water?',
           hint: 'Try it with round numbers: feed 100 units of electricity in and follow them through each part.',
-          options: ['The average of the motor, drive and pump efficiencies', 'The pump efficiency, because motor and drive lose little', 'The product of the motor, drive and pump efficiencies', 'The lowest of the three efficiencies'],
-          answer: 'The product of the motor, drive and pump efficiencies',
-          why: 'Each link loses a share of what the previous one passes on, so the efficiencies multiply. With 95%, 97% and 70% only about 64% is left: lower than any single link.',
+          options: ['Take the average of the three efficiencies', 'Take the lowest of the three efficiencies', 'Multiply the three efficiencies together', 'Add up the three losses and deduct them from 100%'],
+          answer: 'Multiply the three efficiencies together',
+          why: 'Each link loses a share of what the previous one passes on, so not of the full 100%. That is why you multiply. With 95%, 97% and 70% about 64% is left: lower than any single link. Adding up losses comes close if they are small, but counts part of them twice.',
         },
         {
           q: 'A pump has run for years at 30 kW and 150 m³ per hour. Now it still draws 30 kW but delivers only 120 m³ per hour. What does its specific pumping energy (kWh per m³) show?',
@@ -1271,17 +1271,17 @@ export default {
           why: 'A pump that is off no longer needs improving, so that comes first. If you then remove resistance, the pump can be smaller; buy it earlier and it is too large again at once. Speed control is for what still varies after that. And you overhaul only the pump that stays.',
         },
         {
-          q: 'A plant thinks its large cooling water pump uses too much power. What is the best first step?',
+          q: 'A plant thinks its large cooling water pump delivers more than needed and therefore uses too much power. What is the best first step?',
           kind: 'best',
-          options: ['Order a more efficient pump and remove the old one', 'Have the impeller trimmed, because pumps are often oversized', 'Order a speed drive based on the power on the nameplate', 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point'],
-          answer: 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point',
-          close: 'Have the impeller trimmed, because pumps are often oversized',
-          why: 'The plant only thinks the pump uses too much; nobody has measured it. With flow, pressure and power you know the real duty point. Trimming the impeller is right if the measurement shows that the pump always delivers too much, but it cannot be undone, so measure first.',
+          options: ['Measure the motor current for a day, and compare it with the nameplate', 'Have the impeller made smaller, and compare the use after a month', 'Track the pump’s kWh for a year, and compare it month by month', 'Measure flow, pressure and power for a day, and compare with demand'],
+          answer: 'Measure flow, pressure and power for a day, and compare with demand',
+          close: 'Have the impeller made smaller, and compare the use after a month',
+          why: 'Only flow, pressure and power together tell you what the pump really delivers and what that costs. Current alone does not show how much water comes out. A smaller impeller is right if the measurement shows that the pump always delivers too much. It cannot be undone, so measure first.',
         },
       ],
       practice: [
         {
-          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Choose all that apply.',
+          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Select all that apply.',
           kind: 'all',
           options: ['The pump runs 30% or more away from its BEP flow', 'Two parallel pumps both run close to their BEP', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped has stayed the same for years', 'The valve after the pump is fully open', 'The kWh per m³ pumped rises month after month'],
           answers: ['The pump runs 30% or more away from its BEP flow', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped rises month after month'],
@@ -1476,8 +1476,8 @@ export default {
       pre: [
         {
           q: 'In a heat exchanger hot and cold water flow past each other in opposite directions, with a metal wall between them. The hot water cools from 80 to 40 degrees. Can the cold water come out at 60 degrees?',
-          options: ['No, because the cold water stays below the 40 degrees at which the hot water leaves', 'No, because for that the two have to flow in the same direction', 'No, because for that you have to heat the cold water with steam', 'Yes, because the cold water leaves where the hot water of 80 degrees comes in'],
-          answer: 'Yes, because the cold water leaves where the hot water of 80 degrees comes in',
+          options: ['No, because the cold water stays below 40 degrees', 'No, because then they have to flow the same way', 'Yes, because the metal wall makes heat of its own', 'Yes, because it leaves where the hot water comes in'],
+          answer: 'Yes, because it leaves where the hot water comes in',
           why: 'Over the last metres the cold water flows past water of almost 80 degrees, so there it can still warm up a lot. If they flow the same way, they move towards one temperature together and the cold water stays below 40 degrees. That is why plants usually choose counterflow.',
         },
       ],
@@ -1585,7 +1585,7 @@ export default {
           why: 'Everything that goes in is the same, so the cooler itself passes on less heat. Deposits on the plates work like a blanket; engineers say that the U-value drops. Colder water or a larger cooler would make the product colder instead.',
         },
         {
-          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Choose all that apply.',
+          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Select all that apply.',
           kind: 'all',
           options: ['The pack of plates is small and easy to open for cleaning', 'The pack of plates can take the highest pressure', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates', 'The bundle of tubes takes up the least space'],
           answers: ['The pack of plates is small and easy to open for cleaning', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates'],
@@ -1908,10 +1908,10 @@ export default {
           why: 'Dirt on the wall holds heat back. So the heater needs more and more steam, and sometimes the milk has to run slower. It does not show as downtime, but you pay daily. With very little cleaning it costs more than the cleans you save; with a great deal of cleaning it is the other way round.',
         },
         {
-          q: 'In a batch plant, hot waste water comes in the afternoon and the process needs warm water in the morning. What makes heat recovery possible?',
-          options: ['A bigger steam boiler for the mornings', 'A faster pump on the waste water line', 'Thermal storage, such as a buffer tank', 'Mixing the waste water in the product'],
-          answer: 'Thermal storage, such as a buffer tank',
-          why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
+          q: 'In a plant the hot waste water is released in the afternoon, and the process needs warm water in the morning. Those times are fixed, and the waste water is hot enough. What do you need to use the heat?',
+          options: ['A heat exchanger with a larger surface', 'A heat pump that raises the temperature', 'A buffer tank that is well insulated', 'A control that keeps both flows equal'],
+          answer: 'A buffer tank that is well insulated',
+          why: 'The heat is there, just at the wrong moment. An insulated tank keeps it until the next morning. A larger heat exchanger helps if both flows run at the same time, and a heat pump if the heat is not hot enough. Here time is the one problem.',
         },
         {
           q: 'A dairy warms cold raw milk with the heat of pasteurised milk, in a plate exchanger. It wants to add plates to save energy. What must it count on? Select all that apply.',
@@ -2243,7 +2243,7 @@ export default {
           why: 'Each way has its price. Using water once takes a lot of water. An open tower evaporates a small part and so cools deeper than air alone. A dry cooler saves that water, but falls short on a hot day. A chiller gets lower, but takes the most electricity.',
         },
         {
-          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Choose all that apply.',
+          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Select all that apply.',
           kind: 'all',
           options: ['The bacterium Legionella grows mainly in ice-cold water', 'A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'A chiller makes cold without using electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
           answers: ['A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
@@ -2554,13 +2554,13 @@ export default {
           why: 'The little word “or” decides: reaching one limit is enough. With 30,000 m³ of gas the site is over the gas limit, even though its electricity stays below. A site that stays just under both limits does not fall under it; you do not add the two numbers together.',
         },
         {
-          q: 'A plant wants a lower energy bill for its steam, compressed air and cooling. In what order do you work?',
-          options: ['First a new energy source, then generate more efficiently, then use less', 'First generate more efficiently, then a new energy source, then use less', 'First use less, then generate more efficiently, then a new energy source', 'First the measure with the biggest investment, then the cheaper ones'],
-          answer: 'First use less, then generate more efficiently, then a new energy source',
-          why: 'What you do not use, you need not generate. If you buy a new boiler first, it is too large as soon as the leaks are sealed. Using less is usually the cheapest too: switching off and sealing leaks costs little.',
+          q: 'In a plant compressed air leaks, the steam boiler is old and management wants to stop using gas. All of it has to be done at some point. In what order do you work?',
+          options: ['First another energy source, then generate more efficiently, then use less', 'First generate more efficiently, then use less, then another energy source', 'First use less, then generate more efficiently, then another energy source', 'First another energy source, then use less, then generate more efficiently'],
+          answer: 'First use less, then generate more efficiently, then another energy source',
+          why: 'What you do not use, you need not generate. If you buy a new boiler or heat pump first, it is too large as soon as the leaks are sealed. Using less is usually the cheapest too: switching off and sealing leaks costs little. A boiler that breaks down cannot wait, of course.',
         },
         {
-          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Choose all that apply.',
+          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Select all that apply.',
           kind: 'all',
           options: ['The consumption per tonne of product at full production', 'Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'The payback time of a measure', 'Chillers and tower fans still running'],
           answers: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running'],

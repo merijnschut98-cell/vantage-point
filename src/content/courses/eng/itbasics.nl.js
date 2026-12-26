@@ -340,15 +340,15 @@ export default {
           "why": "Elke open poort is een ingang die ook een indringer kan gebruiken, dus je opent alleen wat de server echt nodig heeft. “Tijdelijk alles open” klinkt redelijk voor de opstart, maar niemand voelt zich daarna verantwoordelijk om het te sluiten, en zo blijft het vaak jaren staan."
         },
         {
-          "q": "Iemand vraagt je de firewall te openen naar de kwaliteitsdatabase, een Microsoft SQL Server, op poort 4840. In jullie poortenlijst staat 1433 bij SQL Server en 4840 bij OPC UA, een taal waarmee machines data uitwisselen. Als eigenaar is ‘kwaliteit’ ingevuld. Wat doe je?",
+          "q": "Iemand vraagt je in de firewall poort 4840 te openen naar een database. In jullie lijst hoort 1433 bij die database, en 4840 bij het uitwisselen van data met machines (OPC UA). Wat doe je?",
           "options": [
-            "Goedkeuren: het adres, de poort en de eigenaar zijn netjes ingevuld",
-            "Vragen wat hij wil bereiken: de database of een machine, want poort en doel passen niet bij elkaar",
-            "Voorstellen om een hele reeks poorten te openen, zodat de koppeling zeker gaat werken",
-            "Afwijzen: een database hoort niet via de firewall bereikbaar te zijn, ook niet met een regel"
+            "Poort 4840 openen, want die poort staat op jullie lijst",
+            "Vragen of hij de database of een machine nodig heeft",
+            "Poort 1433 openen, want die hoort bij de database",
+            "Allebei de poorten openen, dan werkt het zeker"
           ],
-          "answer": "Vragen wat hij wil bereiken: de database of een machine, want poort en doel passen niet bij elkaar",
-          "why": "De database luistert op 1433, dus via 4840 krijgt de aanvrager geen antwoord. Keur je het toch goed, dan werkt zijn koppeling niet en staat er een ingang open die niemand nodig heeft. Dat alle velden zijn ingevuld, zegt niet dat ze bij elkaar passen."
+          "answer": "Vragen of hij de database of een machine nodig heeft",
+          "why": "Poort en doel passen niet bij elkaar, en je weet niet welke van de twee de vergissing is. Open je 4840, dan geeft de database geen antwoord. Open je 1433, dan gok je dat hij de database bedoelt. En met allebei staat er een ingang open die niemand nodig heeft."
         },
         {
           "q": "Kantoor en productie zijn in aparte virtuele netwerken (VLAN’s) gezet. De firewall ertussen heeft als regel dat alles van alles naar alles mag. Wat betekent dat?",
@@ -783,26 +783,26 @@ export default {
       "recall": [
         {
           hint: 'Denk aan een gebouw zonder één binnendeur. Waar zou je je daar het meest zorgen over maken?',
-          "q": "In een fabriek hangen kantoor-pc’s, servers en machines aan één groot netwerk zonder afscheidingen ertussen, een plat netwerk. Wat is daarvan het grootste risico?",
+          "q": "In een fabriek hangen kantoor-pc’s, servers en machines aan één groot netwerk zonder scheidingen, een plat netwerk. De centrale switches zijn dubbel uitgevoerd en de kabels zijn snel genoeg. Wat is dan nog het grootste risico?",
           "options": [
-            "Het netwerk wordt te traag om alle machinedata te verwerken",
+            "Eén kapotte switch kan alle machines stilleggen",
             "Eén besmette computer kan alle machines bereiken",
-            "De IP-adressen van de machines raken op omdat ze één groot netwerk delen",
-            "Het netwerk is te duur om goed te onderhouden"
+            "Eén drukke camera kan alle machines vertragen",
+            "Eén volle server kan alle machines afsluiten"
           ],
           "answer": "Eén besmette computer kan alle machines bereiken",
-          "why": "Is één kantoor-pc besmet, bijvoorbeeld via een e-mail, dan houdt niets de besmetting tegen op weg naar de machines. Met gescheiden delen en een firewall ertussen blijft de schade in één deel. Traagheid is lastig, maar legt zelden de hele fabriek stil."
+          "why": "Opent iemand op kantoor een besmette e-mail, dan houdt niets de besmetting tegen op weg naar de machines. Met gescheiden delen en een firewall ertussen blijft de schade in één deel. Een kapotte switch is het grote risico als er maar één centrale switch is, maar hier staat een tweede klaar."
         },
         {
-          "q": "De database voor machinewaarden (historian) krijgt elke seconde een waarde van 3.000 meetpunten, samen zo’n 0,5 Mbit/s. De netwerkkabel kan 1.000 Mbit/s aan. Wat is de juiste conclusie?",
+          "q": "De database voor machinewaarden (historian) krijgt van 3.000 meetpunten samen zo’n 0,5 megabit per seconde binnen. De netwerkkabel kan 1.000 aan. Jullie willen meer meetpunten, en later camera’s voor kwaliteitscontrole. Wat klopt?",
           "options": [
-            "De netwerkkabel zit bijna vol, dus er is een snellere nodig",
-            "De netwerkkabel is net groot genoeg: meer meetpunten passen er niet bij",
-            "Het verkeer is te klein om iets te betekenen, dus bandbreedte hoeft niet bekeken te worden",
-            "De meetwaarden vullen maar een klein deel van de kabel; camerabeelden zijn zwaarder"
+            "Voor meer meetpunten is de kabel te krap, en voor camera’s ook",
+            "Voor meer meetpunten is net genoeg plek, voor camera’s niet",
+            "Voor meer meetpunten is ruim plek, en voor camera’s dus ook",
+            "Voor meer meetpunten is ruim plek, camera’s moet je apart nagaan"
           ],
-          "answer": "De meetwaarden vullen maar een klein deel van de kabel; camerabeelden zijn zwaarder",
-          "why": "Zo’n 0,5 Mbit/s is een fractie van 1.000 Mbit/s. Machinedata is klein; camerabeelden voor kwaliteitscontrole kunnen een verbinding wel vullen."
+          "answer": "Voor meer meetpunten is ruim plek, camera’s moet je apart nagaan",
+          "why": "Een meetpunt stuurt één getal per seconde, dus samen vullen ze maar een fractie van de kabel. Een camera stuurt hele beelden en kan een verbinding wel vullen. Dat er nu veel plek over is, zegt dus nog niets over camera’s. Vraag hoeveel data één camera per seconde geeft."
         },
         {
           "q": "Je loopt een fabrieksnetwerk na op een single point of failure: een onderdeel dat bij een storing de hele fabriek platlegt. Welke opstelling is dat?",
@@ -816,15 +816,15 @@ export default {
           "why": "Hangen alle lijnen aan één switch en gaat die stuk, dan staan alle lijnen stil. Zo’n onderdeel zonder reserve heet een single point of failure. Een tweede voeding, een tweede glasvezel of een ring van switches voorkomt dat juist: valt er één uit, dan neemt de ander het over."
         },
         {
-          "q": "Een fabriek heeft één groot netwerk zonder scheidingen. Je wilt het in afgeschermde delen opsplitsen. Wat doe je eerst?",
+          "q": "Een fabriek heeft één groot netwerk zonder scheidingen, en de tekening ervan is jaren oud. Je wilt het netwerk opsplitsen in afgeschermde delen. Wat doe je eerst?",
           "options": [
-            "Het netwerk in één weekend opsplitsen met een standaardregelset",
-            "Het bestaande verkeer een paar weken meten en in kaart brengen",
-            "Een nieuwe firewall kopen en de leverancier de regels laten bepalen",
-            "De oude machines eerst vervangen door nieuwe met betere beveiliging"
+            "De grens tussen kantoor en productie in een weekend dichtzetten",
+            "Het verkeer tussen de apparaten een paar weken meten",
+            "De oudste machines als eerste in een eigen deel zetten",
+            "De leverancier standaardregels voor het netwerk laten instellen"
           ],
-          "answer": "Het bestaande verkeer een paar weken meten en in kaart brengen",
-          "why": "Tussen al die apparaten lopen verbindingen die niemand ooit heeft opgeschreven. Zet je er zomaar schotten tussen, dan valt er iets stil en weet je niet waarom. Meet daarom eerst een paar weken wie met wie praat. Daarna weet je welke verbindingen open moeten blijven."
+          "answer": "Het verkeer tussen de apparaten een paar weken meten",
+          "why": "Er lopen verbindingen die niemand heeft opgeschreven. Zet je er zomaar schotten tussen, dan valt er iets stil en weet je niet waarom. Na een paar weken meten weet je welke verbindingen open moeten blijven. Daarna is de grens tussen kantoor en productie een goede eerste stap."
         },
         {
           "q": "Je maakt een lijst van alle apparaten in het fabrieksnetwerk, een assetinventaris. Bij een nieuw beveiligingslek wil je meteen zien welke apparaten geraakt zijn en wie je moet bellen. Welke gegevens zet je erin? Kies alle juiste antwoorden.",
@@ -1035,16 +1035,16 @@ export default {
           "why": "De virtuele machines weten niets van elkaar, dus iets moet regelen wie hoeveel geheugen, rekenkracht en schijf krijgt. Dat doet de hypervisor, zoals VMware ESXi of Hyper-V. Back-ups en beveiliging zijn ook nodig, maar daar heb je andere programma’s voor."
         },
         {
-          "q": "Een fabriek heeft één fysieke server, met daarop het productiesysteem (MES) als virtuele machine (VM). IT wil op dezelfde server een identieke tweede VM als reserve zetten. Beschermt dat de lijn als het moederbord kapotgaat?",
+          "q": "Het productiesysteem van een fabriek draait als virtuele machine (een computer in software) op één server. IT zet er een kopie naast, op dezelfde server. Helpt dat als het moederbord van die server kapotgaat?",
           "options": [
-            "Ja: de reserve heeft een eigen besturingssysteem, dus die draait door als de eerste uitvalt",
-            "Nee: een VM zit vast aan de server waarop hij is gemaakt, dus een kopie start niet op",
-            "Nee: beide kopieën draaien op dezelfde computer, dus die ene storing legt ze samen stil",
-            "Ja: de hypervisor geeft het werk aan de reserve als er een onderdeel uitvalt"
+            "Ja: de kopie heeft een eigen besturingssysteem",
+            "Nee: een kopie van een virtuele machine start niet op",
+            "Nee: ze vallen allebei stil, want de server is weg",
+            "Ja: het werk gaat vanzelf over naar de kopie"
           ],
-          "answer": "Nee: beide kopieën draaien op dezelfde computer, dus die ene storing legt ze samen stil",
+          "answer": "Nee: ze vallen allebei stil, want de server is weg",
           "hint": "Vraag je af waar de reserve eigenlijk draait.",
-          "why": "Virtueel is niet dubbel: beide VM’s hangen aan dezelfde fysieke server en vallen samen stil als die uitvalt. Echte reserve vraagt een tweede fysieke server die kan overnemen."
+          "why": "Virtueel is niet dubbel: beide hangen aan dezelfde server en vallen samen stil als die uitvalt. Voor echte reserve heb je een tweede server nodig die het kan overnemen. Een kopie start normaal wel gewoon op."
         },
         {
           "q": "Jullie rapporten staan in de cloud, op computers van een aanbieder, en dat bevalt goed. Een collega wil nu ook het systeem dat de lijn direct aanstuurt daarheen verhuizen. Wat is het sterkste bezwaar?",
@@ -1266,12 +1266,12 @@ export default {
         {
           "q": "Een kantoorscherm haalt elke vijf seconden nieuwe rapportcijfers uit de cloud. De vertraging naar de cloud (latentie) is 40 milliseconden. Wat concludeer je?",
           "options": [
-            "Het rapport moet naar een computer in de fabriek, want 40 ms is te traag voor een scherm",
-            "De lijn naar de cloud is defect, want latentie hoort onder 1 ms te liggen",
-            "Dat is geen probleem: voor een rapport maakt 40 ms niets uit",
-            "Rapporten kunnen niet in de cloud, want de latentie is dan te hoog"
+            "Te traag: het rapport hoort op een computer in de fabriek",
+            "Te traag: er is waarschijnlijk iets mis met de lijn",
+            "Dat is prima: voor een rapport maakt 40 ms niets uit",
+            "Te vaak: om de minuut verversen scheelt vertraging"
           ],
-          "answer": "Dat is geen probleem: voor een rapport maakt 40 ms niets uit",
+          "answer": "Dat is prima: voor een rapport maakt 40 ms niets uit",
           "why": "Latentie van 10 tot 50 ms is gewoon voor de cloud. Voor een rapport dat om de paar seconden ververst, maakt dat niets uit. Alleen werk dat binnen enkele milliseconden moet reageren, hoort op een computer vlak bij de machine (edge)."
         },
         {
@@ -1695,27 +1695,27 @@ export default {
       "said": "Wat IT zegt: “De SLA is 99,9% per maand, exclusief gepland onderhoud. Dat zegt nog niets over jullie lijnen op maandagochtend.”",
       "recall": [
         {
-          "q": "Een operator heeft het cloud-MES (99,95% beschikbaar) en de internetlijn van de fabriek (99,0% beschikbaar) nodig om te werken. Ze vallen onafhankelijk van elkaar uit. Hoe beschikbaar is die keten ongeveer?",
+          "q": "Een operator heeft twee dingen nodig om te werken: het productiesysteem in de cloud (99,95% beschikbaar) en de internetlijn van de fabriek (99,0%). Ze vallen los van elkaar uit. Hoe beschikbaar zijn ze samen ongeveer?",
           "options": [
-            "Zo’n 99,95%: de beste schakel bepaalt de keten",
-            "Iets lager dan de slechtste schakel, dus net onder 99,0%",
-            "Gelijk aan 99,0%: de slechtste schakel bepaalt de keten",
-            "Zo’n 99,5%: het gemiddelde van de twee schakels in de keten"
+            "Zo’n 99,95%: de beste van de twee telt",
+            "Net onder 99,0%: iets lager dan de slechtste",
+            "Gelijk aan 99,0%: de slechtste van de twee telt",
+            "Zo’n 99,5%: het gemiddelde van de twee"
           ],
-          "answer": "Iets lager dan de slechtste schakel, dus net onder 99,0%",
+          "answer": "Net onder 99,0%: iets lager dan de slechtste",
           "hint": "Stel je een jaar voor waarin allebei weleens uitvallen. Wanneer kan de operator niet werken?",
-          "why": "Je vermenigvuldigt de beschikbaarheden: 0,9995 × 0,99 is ruim 0,989. Dat ligt iets onder de slechtste schakel, want elke schakel kan de keten stilleggen."
+          "why": "Je vermenigvuldigt de beschikbaarheden: 0,9995 × 0,99 is ruim 0,989. Dat ligt iets onder de slechtste van de twee, want elk van beide kan het werk stilleggen."
         },
         {
           "q": "Door een korte netwerkstoring kan een sensor zijn metingen niet naar de server sturen. De sensor werkt met store-and-forward. Wat gebeurt er met die metingen?",
           "options": [
-            "De machine stopt tot de verbinding met de server terug is",
-            "De metingen worden samengevoegd tot één gemiddelde per uur",
-            "De metingen worden lokaal bewaard en later verstuurd",
-            "Het systeem schakelt automatisch over naar een tweede datacenter"
+            "De metingen gaan via een tweede kabel alsnog naar de server",
+            "De metingen gaan zolang naar een server in een ander datacenter",
+            "De metingen blijven bij de sensor wachten en gaan later alsnog",
+            "De metingen worden later op de server geschat uit de vorige"
           ],
-          "answer": "De metingen worden lokaal bewaard en later verstuurd",
-          "why": "Store-and-forward betekent bewaren en doorsturen. De metingen wachten in het geheugen bij de sensor tot de server weer bereikbaar is, dus je mist niets. Duurt de storing te lang, dan raakt dat geheugen wel vol. Overschakelen naar een reservesysteem is iets anders: failover."
+          "answer": "De metingen blijven bij de sensor wachten en gaan later alsnog",
+          "why": "Store-and-forward betekent bewaren en doorsturen. De metingen wachten in het geheugen bij de sensor tot de server weer bereikbaar is, dus je mist niets. Duurt de storing te lang, dan raakt dat geheugen vol. Een tweede kabel heet redundantie, overschakelen naar een reservesysteem heet failover."
         },
         {
           "q": "Een leverancier beloofde in het contract (de SLA) een minimale beschikbaarheid. Die haalt hij niet: jullie lijnen stonden 8 uur stil. Wat krijg je meestal vergoed?",
@@ -1729,15 +1729,15 @@ export default {
           "why": "SLA-vergoedingen zijn meestal servicecredits: een deel van de maandprijs terug, ver onder de echte schade. Reken ook even mee: 99,9% per maand laat 43 minuten uitval toe, en die vallen niet vanzelf in de pauze."
         },
         {
-          "q": "De server van het productiesysteem (MES) heeft 100% van de tijd gedraaid. Toch klagen operators dat orders vaak niet doorkomen. Wat is de beste conclusie?",
+          "q": "De server van het productiesysteem (MES) draaide deze maand de hele tijd en antwoordt snel. Toch komen op sommige dagen orders niet door, bij operators in alle ploegen. Wat is de beste conclusie?",
           "options": [
-            "De operators doen iets verkeerd bij het melden van orders",
-            "Het MES is 100% beschikbaar, dus er is technisch niets aan de hand",
-            "De server moet vervangen worden door een snellere en grotere",
-            "Meet beschikbaarheid over de hele keten, niet alleen de server"
+            "De operators hebben extra uitleg nodig over orders melden",
+            "De leverancier van de server moet strengere afspraken krijgen",
+            "De server heeft te weinig capaciteit voor de drukste dagen",
+            "De weg van scherm tot bedrijfssysteem moet worden gemeten"
           ],
-          "answer": "Meet beschikbaarheid over de hele keten, niet alleen de server",
-          "why": "Een order gaat van het scherm via het netwerk naar de server, en daarna via een koppeling naar het bedrijfssysteem. Hapert één van die stappen, dan komt de order niet door, ook al draait de server prima. Meet dus of de operator kan werken, niet of één computer aanstaat."
+          "answer": "De weg van scherm tot bedrijfssysteem moet worden gemeten",
+          "why": "Een order gaat van het scherm via het netwerk naar de server, en via een koppeling naar het bedrijfssysteem. Hapert één stap, dan komt de order niet door, ook al draait de server prima. Uitleg past als het bij een paar mensen misgaat, meer capaciteit als de server traag wordt."
         },
         {
           "q": "Vorige week viel het productiesysteem uit en stond de lijn vier uur stil. Jij schrijft een noodprocedure, zodat de lijn de volgende keer kan doordraaien. Wat zet je erin? Kies alle juiste antwoorden.",
@@ -2477,15 +2477,15 @@ export default {
       "title": "Dubbeltellingen, lege velden en het datamodel",
       "pre": [
         {
-          "q": "Aan een order werkten 3 operators en er waren 4 stilstanden. Een analist zet operators en stilstanden bij elkaar in één tabel, met alleen het ordernummer als verband. De database maakt dan een rij voor elke combinatie. Hij telt de minuten stilstand op. Wat gebeurt er?",
+          "q": "Aan een order werkten 3 operators, en er waren 4 stops. Een analist zet beide in één tabel, met alleen het ordernummer als verband. Er komt een rij voor elke combinatie. Hij telt de minuten stilstand op. Wat gebeurt er?",
           "options": [
-            "De minuten kloppen, want elke stilstand staat er één keer in",
-            "De stilstanden verdwijnen, want er hoort geen operator bij",
-            "De minuten worden drie keer zo hoog, want elke stilstand telt 3 keer mee",
-            "De database geeft een foutmelding, want de aantallen zijn niet gelijk"
+            "De minuten kloppen, want er waren echt 4 stops",
+            "De stops vallen weg, want er hoort geen operator bij",
+            "De minuten vallen drie keer zo hoog uit als ze zijn",
+            "De database geeft een fout, want 3 en 4 zijn ongelijk"
           ],
-          "answer": "De minuten worden drie keer zo hoog, want elke stilstand telt 3 keer mee",
-          "why": "De database weet niet welke operator bij welke stilstand hoort en zet elke stilstand dus naast alle drie de operators: 12 rijen in plaats van 4. Tel je de minuten op, dan tel je ze drie keer. Een foutmelding krijg je niet, want voor de database is dit een gewone vraag."
+          "answer": "De minuten vallen drie keer zo hoog uit als ze zijn",
+          "why": "De database weet niet welke operator bij welke stop hoort en zet elke stop dus naast alle drie de operators: 12 rijen in plaats van 4. Tel je de minuten op, dan tel je ze drie keer. Een foutmelding krijg je niet, want voor de database is dit een gewone vraag."
         }
       ],
       "parts": [
@@ -2580,15 +2580,15 @@ export default {
       "said": "Wat de data-analist zegt: “Je cijfer is precies drie keer te hoog. Dat is fan-out: je hebt stilstanden en operators via de order aan elkaar geknoopt.”",
       "recall": [
         {
-          "q": "Een analist koppelt stilstanden en operators aan een order. De minuten stilstand zijn nu veel hoger dan in het productiesysteem (MES), zonder foutmelding. Wat controleer je eerst?",
+          "q": "Een analist koppelt stilstanden en operators aan orders. Er komt geen foutmelding, maar bij sommige orders zijn de minuten stilstand nu twee keer zo hoog als in het productiesysteem (MES), bij andere drie keer. Wat controleer je eerst?",
           "options": [
-            "Het aantal rijen vóór en na de koppeling vergelijken",
-            "Of de database nog genoeg opslagruimte op de server heeft",
-            "Of het rapport met de juiste tijdzone is ingesteld",
-            "Of de operators nog een actief account in het MES hebben"
+            "Of er door de koppeling rijen zijn bijgekomen",
+            "Of er in het MES dubbele stilstanden staan",
+            "Of er bij stilstanden een duur niet is ingevuld",
+            "Of er uren en minuten door elkaar zijn gehaald"
           ],
-          "answer": "Het aantal rijen vóór en na de koppeling vergelijken",
-          "why": "Een koppeling die rijen herhaalt, geeft geen foutmelding. Je ziet het aan het aantal rijen: dat is na de koppeling hoger dan ervoor."
+          "answer": "Of er door de koppeling rijen zijn bijgekomen",
+          "why": "Heeft een order twee operators, dan komt elke stilstand twee keer in de tabel, bij drie operators drie keer. Tel dus de rijen vóór en na de koppeling. Dubbele stilstanden in het MES zouden daar ook al meetellen. Een fout met uren geeft steeds dezelfde factor, en een lege duur maakt het totaal lager."
         },
         {
           "q": "In de kolom met stilstandminuten staat bij sommige rijen NULL. Hoe lees je dat, voordat je een gemiddelde uitrekent?",
@@ -3546,18 +3546,18 @@ export default {
           "why": "Zoekt het ERP naar een veld dat niet meer bestaat, dan komt er niets binnen. Een nieuw middelste getal hoort niets stuk te maken, maar de lijst zegt hier iets anders, en die wint. De eerste dag opletten is te laat: dan mis je al meldingen. Een eigen versie geeft bij elke update weer werk."
         },
         {
-          "q": "De pc die een machine bestuurt draait Windows 10, een gewone versie zonder gratis updates meer. De machinesoftware draait niet op Windows 11 en de machine wordt in de zomer van 2028 vervangen. Wat is het verstandigste plan?",
+          "q": "De pc van een machine draait een gewone Windows 10, die geen gratis beveiligingsupdates meer krijgt. De machinesoftware werkt niet op Windows 11. In de zomer van 2028 wordt de machine vervangen. Wat is het verstandigste plan?",
           "options": [
-            "Betaalde updates (ESU) kopen tot oktober 2028 en de pc goed afschermen",
-            "Laten zoals het is: een pc die al jaren goed draait, blijft dat ook gewoon doen",
-            "Toch naar Windows 11 upgraden en de machinebouwer laten repareren wat er dan breekt",
-            "De pc aan internet hangen, zodat die zelf nog de laatste gratis updates van Microsoft ophaalt"
+            "Betaalde updates kopen tot de vervanging, en de pc afschermen",
+            "Betaalde updates kopen, en de pc aan het kantoornetwerk hangen",
+            "De pc afschermen, en updates overslaan tot de vervanging",
+            "De pc nu vervangen door een met Windows 11, en de software overzetten"
           ],
-          "answer": "Betaalde updates (ESU) kopen tot oktober 2028 en de pc goed afschermen",
-          "why": "Betaalde Extended Security Updates lopen tot oktober 2028 en dekken de pc dus tot de machine weggaat. Afschermen beperkt de schade als er toch iets binnenkomt. Een upgrade die de machinesoftware niet ondersteunt, kan de lijn stilleggen."
+          "answer": "Betaalde updates kopen tot de vervanging, en de pc afschermen",
+          "why": "Betaalde updates (Extended Security Updates) lopen tot oktober 2028, dus lang genoeg. Afschermen beperkt de schade als er toch iets binnenkomt. Alleen afschermen laat bekende gaten jaren open; dat is de noodoplossing als er geen updates meer te koop zijn. Windows 11 is goed zodra de machinesoftware erop werkt."
         },
         {
-          "q": "Een MES-update begint op zaterdag. Maandag om 06:00 moeten de lijnen weer draaien. De oude versie terugzetten kost 4 uur, haar daarna controleren 2 uur. Tot wanneer kun je nog besluiten om terug te gaan (rollback)?",
+          "q": "Een update van het productiesysteem (MES) begint op zaterdag. Maandag om 06:00 moeten de lijnen draaien. De oude versie terugzetten kost 4 uur, die controleren daarna 2 uur. Tot wanneer kun je nog besluiten om terug te gaan?",
           "options": [
             "Tot maandag 00:00",
             "Tot maandag 02:00",

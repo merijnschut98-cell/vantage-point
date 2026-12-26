@@ -51,8 +51,8 @@ export default {
       source: { lesson: 'pm.stuck.facts', quote: 'Count per week how many commitments were made and how many are really done.' },
       kind: 'all',
       q: 'A new customer system is hardly used. You are finding out why the introduction is stuck. Which steps give you facts that you can build on? Select all that apply.',
-      options: ['Count per week how many promised actions are really done', 'Follow the overview from the supplier of the system', 'Work a shift alongside the service desk for the system', 'Talk to the three people who proposed the system', 'Ask users in private what they do instead of using the system'],
-      answers: ['Count per week how many promised actions are really done', 'Work a shift alongside the service desk for the system', 'Ask users in private what they do instead of using the system'],
+      options: ['Count per week how many agreements about it were kept', 'Follow the overview from the supplier of the system', 'Work a shift alongside the service desk for the system', 'Talk to the three people who proposed the system', 'Ask users in private what they do instead of using the system'],
+      answers: ['Count per week how many agreements about it were kept', 'Work a shift alongside the service desk for the system', 'Ask users in private what they do instead of using the system'],
       why: 'Counting, looking yourself and asking are three separate sources. If they say the same, you are on firm ground. The supplier and the people who thought of it know a lot, but they want it to go well. Do talk to them, just not to them alone.',
     },
     {
@@ -113,9 +113,9 @@ export default {
       level: 1,
       source: { lesson: 'pm.stuck.buytime', quote: 'A holding statement is for when something goes wrong and you don’t have the full picture yet: what we know, what we’re doing now, when you’ll hear more.' },
       q: 'You measure how well machines run. Last night the data for lines 3 to 6 disappeared. At eight o’clock the plant manager asks what is going on. What do you answer?',
-      options: ['“We’re looking into it. I’ll let you know as soon as I know more.”', '“Lines 3 to 6 are missing. I’m calling IT, and you’ll hear from me at 11.”', '“It must be last night’s update. I’ll fix it.”', '“Something small went wrong, but don’t worry about the measurement.”'],
-      answer: '“Lines 3 to 6 are missing. I’m calling IT, and you’ll hear from me at 11.”',
-      why: 'Now he knows what is wrong, what you are doing and when he will hear from you again. With “as soon as I know more” he calls you himself at nine. Naming the update sounds expert, but it is a guess. If it is wrong, he believes your next message less.',
+      options: ['“We’re looking into it. I’ll call when I know more.”', '“Lines 3 to 6 are missing. I’ll call IT and report at 11.”', '“It must be last night’s update. I’ll fix it.”', '“Something small went wrong, nothing to worry about.”'],
+      answer: '“Lines 3 to 6 are missing. I’ll call IT and report at 11.”',
+      why: 'Now he knows what is wrong, what you are doing and when he will hear from you again. With “when I know more” he calls you himself at nine. Naming the update sounds expert, but it is a guess. If it is wrong, he believes your next message less.',
     },
     {
       id: 'b12',

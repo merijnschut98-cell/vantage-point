@@ -322,9 +322,9 @@ export default {
       level: 1,
       source: { lesson: "eng.drawings.loop", quote: "Elk regelaarvenster (faceplate), het kleine venster op het bedieningsscherm, toont drie getallen: SP, PV en OP." },
       q: "Een regelaar houdt water op temperatuur met een stoomklep. Op het scherm staat al een uur: gewenst 65 °C, gemeten 65,2 °C, klep 42% open. Een collega vindt het verdacht dat er niets verandert. Wat zeg je?",
-      options: ["Dit is goed: hij kan nog meer en minder stoom geven","Dit is fout: de klep kan blijkbaar niet verder open","Dit is fout: een gemeten temperatuur beweegt normaal meer","Dit is fout: de regelaar staat vast in handbediening"],
+      options: ["Dit is goed: hij kan nog meer en minder stoom geven","Dit is goed: zo’n klep hoort op één vaste stand te staan","Dit is fout: een gemeten temperatuur beweegt normaal meer","Dit is fout: de regelaar staat vast in handbediening"],
       answer: "Dit is goed: hij kan nog meer en minder stoom geven",
-      why: "De temperatuur klopt, en de klep staat ongeveer halverwege. Wordt het water kouder of warmer, dan kan de regelaar beide kanten op. Zorgen maak je je bij 0% of 100%: dan kan hij niet verder. Een rustige meting en een rustige klep zijn normaal als er niets verandert.",
+      why: "De temperatuur klopt, en de klep staat ongeveer halverwege. Wordt het water kouder of warmer, dan kan de regelaar beide kanten op. De klep hoort dus juist te bewegen als er iets verandert. Zorgen maak je je bij 0% of 100%: dan kan hij niet verder.",
     },
     {
       id: "b32",

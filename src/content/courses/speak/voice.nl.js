@@ -573,17 +573,17 @@ export default {
       said: 'Wat ervaren sprekers zeggen: “De stilte na je voorstel is het moeilijkste stuk, en het stuk dat het meeste werk doet.”',
       recall: [
         {
-          q: 'Een collega vraagt in het MT scherp waarom jouw project vertraagt. Wat is je beste eerste reactie?',
+          q: 'In het managementteam vraagt een collega scherp: “Waarom is jouw project te laat?” Je kent de oorzaak, maar je voelt je aangevallen en je hart bonst. Wat is je beste eerste reactie?',
           kind: 'best',
           options: [
-            'Twee tellen stil zijn en dan rustig antwoorden',
-            'Meteen antwoorden, zodat je zeker en krachtig klinkt',
-            'Eerst vertellen wat er in het project goed gaat',
-            'De vraag terugkaatsen naar de vragensteller',
+            'Twee tellen stil zijn en dan de oorzaak noemen',
+            'Meteen de oorzaak noemen, zonder stilte vooraf',
+            'Twee tellen stil zijn en dan je excuses maken',
+            'Eerst vragen wat hij hierover van je wil weten',
           ],
-          answer: 'Twee tellen stil zijn en dan rustig antwoorden',
-          close: 'Meteen antwoorden, zodat je zeker en krachtig klinkt',
-          why: 'De vraag is scherp, en een korte stilte geeft je tijd om te kiezen wat je zegt. Meteen antwoorden is prima als het om een simpel feit gaat, maar hier klink je dan al snel gejaagd. Vertel je eerst wat goed gaat, dan ontwijk je de vraag.',
+          answer: 'Twee tellen stil zijn en dan de oorzaak noemen',
+          close: 'Meteen de oorzaak noemen, zonder stilte vooraf',
+          why: 'De stilte geeft je tijd om rustig te kiezen wat je zegt. Meteen antwoorden is prima bij een simpel feit of als je kalm bent, maar met een bonzend hart klink je gejaagd. Excuses komen na de oorzaak, want daar vroeg hij naar. En zijn vraag is al duidelijk.',
         },
         {
           q: 'Je praat in een videogesprek met collega’s uit andere landen. Jullie spreken Engels, en dat is voor de meesten niet hun eigen taal. Wat helpt? Kies alle juiste antwoorden.',
@@ -1199,15 +1199,15 @@ export default {
       title: 'Melodie bewust inzetten',
       pre: [
         {
-          q: 'Je moet het MT toespreken en voelt dat je stem hoger klinkt dan normaal. Wat is het meest zinvol?',
+          q: 'Je vertelt zo de gewone maandcijfers aan het managementteam. Door de spanning klinkt je stem hoger en dunner dan anders. Hoe begin je?',
           options: [
-            'Rustig uitademen en op je gewone toon beginnen',
-            'Je adem inhouden en op een hogere toon beginnen',
-            'Harder praten om je toon te compenseren',
-            'Sneller praten, dan hoort niemand je toon',
+            'Rustig uitademen en op je eigen toon beginnen',
+            'Diep inademen en wat harder dan anders beginnen',
+            'Bewust een stuk lager en trager beginnen',
+            'De spanning gebruiken en levendig beginnen',
           ],
-          answer: 'Rustig uitademen en op je gewone toon beginnen',
-          why: 'Door spanning gaat je stem vaak omhoog. Rustig uitademen haalt wat van die spanning weg, en dan kun je op je gewone toon beginnen. Ga je harder of sneller praten, dan klink je juist nog gespannener.',
+          answer: 'Rustig uitademen en op je eigen toon beginnen',
+          why: 'Rustig uitademen haalt spanning weg, en dan vind je je eigen toon terug. Lager en trager past bij slecht nieuws of een besluit, vlot en levendig bij een kick-off. Voor gewone maandcijfers klinkt dat allebei vreemd. Harder praten maakt je tempo vaak gejaagd.',
         },
       ],
       parts: [
@@ -1936,15 +1936,15 @@ export default {
       title: 'Je stem een hele dag',
       pre: [
         {
-          q: 'Je begeleidt drie dagen workshops. Wat is voor je stem het slimst?',
+          q: 'Je begeleidt drie dagen achter elkaar een workshop voor acht mensen, in een rustige zaal. Wat spaart je stem het meest?',
           options: [
-            'De hele dag zo hard praten dat ook de achterste rij je goed kan horen',
-            'Pas water drinken als je keel pijn doet',
-            'Je keel schrapen als hij schor wordt',
-            'Rustmomenten en water inplannen en de groep zelf laten werken',
+            'Water klaarzetten, zodat je de hele dag kunt drinken',
+            'Een rustige derde dag plannen, als je stem moe wordt',
+            'Een microfoon regelen, zodat je zachter kunt praten',
+            'Opdrachten plannen waarin de groep praat en jij niet',
           ],
-          answer: 'Rustmomenten en water inplannen en de groep zelf laten werken',
-          why: 'Net als andere spieren raken je stemspieren moe van langdurig gebruik. Rust en een gemakkelijke manier van spreken houden ze langer fit.',
+          answer: 'Opdrachten plannen waarin de groep praat en jij niet',
+          why: 'Je stem wordt moe van lang praten, net als een spier. Praat de groep, dan rust jouw stem, elke dag weer. Water is goed erbij, maar je praat er niet minder door. Een microfoon helpt bij een grote groep of lawaai, en dat is hier niet zo.',
         },
       ],
       parts: [
@@ -2016,15 +2016,15 @@ export default {
       said: 'Wat sprekers zeggen: “Pas toen ik rust inplande, hield mijn stem de hele week.”',
       recall: [
         {
-          q: 'Je begeleidt een dag vol workshops en wilt je stem sparen. Welke aanpak past daar het beste bij?',
+          q: 'Je geeft morgen zes uur les in een droge zaal. Je wilt om vier uur ’s middags nog goed klinken. Wat plan je in?',
           options: [
-            'Zo hard praten dat iedereen je hoort',
-            'Korte rustmomenten zonder praten en regelmatig water',
-            'Je keel schrapen tegen de droogte',
-            'Doorpraten en pas rusten als je stem echt helemaal wegvalt',
+            'Eén lange pauze rond de lunch, en verder doorpraten',
+            'Korte stiltes over de hele dag, met af en toe water',
+            'Een stille avond erna, zodat je stem kan herstellen',
+            'Een volle kan water, voor als je keel droog aanvoelt',
           ],
-          answer: 'Korte rustmomenten zonder praten en regelmatig water',
-          why: 'Je stem wordt moe van lang praten, net als een spier. Met korte stiltes en slokjes water houd je het de hele dag vol. Schraap je je keel, of praat je door tot je stem wegvalt, dan maak je het juist erger.',
+          answer: 'Korte stiltes over de hele dag, met af en toe water',
+          why: 'Met korte stiltes krijgt je stem de hele dag door rust. Bij één lange pauze praat je ervoor en erna uren achter elkaar. Een stille avond is een goed idee na zo’n dag, maar helpt je niet om vier uur. Water is goed erbij, maar vervangt de rust niet.',
         },
         {
           q: 'Je praat al een paar dagen veel. Waaraan merk je dat je je stem misschien te zwaar belast? Kies alle juiste antwoorden.',
@@ -2043,15 +2043,15 @@ export default {
           why: 'Pijn, zwakte en een ruwe stem zijn signalen van overbelasting. Een stem die gewoon normaal klinkt, geeft geen signaal.',
         },
         {
-          q: 'Je bent al meer dan drie weken schor. Wat is de beste volgende stap?',
+          q: 'Je rookt, en je bent al bijna vier weken schor, sinds een drukke week met veel lesgeven. Je hebt geen pijn en je hebt je stem al twee weken gespaard. Wat is nu de beste stap?',
           options: [
-            'Meer water drinken en doorgaan zoals je deed',
-            'Naar de huisarts gaan, die zo nodig doorverwijst',
-            'Harder praten om je stem te trainen',
-            'Een paar dagen helemaal niet praten en dan weer zien',
+            'Je stem nog twee weken sparen en dan weer kijken',
+            'De huisarts laten kijken, die zo nodig doorverwijst',
+            'Oefenen met een app, zodat je stem sterker wordt',
+            'Minder lesgeven, en voortaan met een microfoon',
           ],
-          answer: 'Naar de huisarts gaan, die zo nodig doorverwijst',
-          why: 'Schor blijven langer dan ongeveer drie weken is een reden voor een arts, ook als je je verder goed voelt. Wachten of doorzetten lost het niet op.',
+          answer: 'De huisarts laten kijken, die zo nodig doorverwijst',
+          why: 'Rook je en blijf je langer dan ongeveer drie weken schor, dan laat je de huisarts kijken, ook zonder pijn. Er kan iets zijn wat rust niet oplost, en nog twee weken sparen stelt dat uit. Sparen past in de eerste dagen, een microfoon om het later te voorkomen.',
         },
         {
           q: 'Op een lawaaierige vloer kun je dichterbij gaan staan of harder gaan praten. Waarom helpt dichterbij meer?',
@@ -2088,15 +2088,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een collega zegt na een lange werkdag: “Mijn stem is schor en praten doet een beetje pijn.” Wat is een verstandige eerste reactie?',
+          q: 'Een collega gaf vandaag acht uur training. Zijn stem is schor en praten doet een beetje pijn. Slikken en ademen gaan gewoon, en hij had dit nooit eerder. Wat raad je hem aan?',
           options: [
-            'Gewoon doorpraten, want een schorre stem hoort bij een lange werkdag',
-            'Juist harder praten, zodat de stem went aan de belasting',
-            'Een zuurtje nemen en flink de keel schrapen om het los te maken',
-            'Rust aanraden, en de huisarts als het aanhoudt of erger wordt',
+            'Vanavond nog de huisarts bellen, omdat praten pijn doet',
+            'Een logopedist zoeken, die hem zuiniger leert praten',
+            'Veel water drinken en morgen weer gewoon lesgeven',
+            'Zijn stem sparen, en de huisarts bellen als het blijft',
           ],
-          answer: 'Rust aanraden, en de huisarts als het aanhoudt of erger wordt',
-          why: 'Pijn en schorheid zijn een reden om te sparen. Houdt het aan of wordt het erger, dan hoort een huisarts ernaar te kijken.',
+          answer: 'Zijn stem sparen, en de huisarts bellen als het blijft',
+          why: 'Schor na één zware dag gaat meestal over met rust; water alleen geeft die rust niet. Een logopedist past als het vaker terugkomt. Veel pijn, moeite met slikken of na drie weken nog schor? Dan de huisarts. Bij moeite met ademen bel je meteen, zo nodig 112.',
         },
       ],
       situation: {
@@ -2716,15 +2716,15 @@ export default {
       title: 'Eén stem, veel situaties',
       pre: [
         {
-          q: 'In een zaal luisteren mensen goed naar je. In een online overleg klink je vlak, en haken ze af. Wat helpt het meest?',
+          q: 'In een zaal luisteren mensen goed naar je, online haken ze af. Je luistert een online overleg terug: je bent goed te verstaan en te volgen, maar elk stuk klinkt hetzelfde. Wat helpt het meest?',
           options: [
-            'Gewoon harder praten, dan luisteren ze vanzelf weer',
-            'Je tempo, je toon en je volume samen meer laten afwisselen',
-            'Sneller praten, zodat je de groep bijhoudt',
-            'Je toon wat omhoog doen en de rest gewoon laten zoals het is',
+            'Harder en lager praten, zodat je woorden gewicht krijgen',
+            'Per stuk wisselen tussen vlot en traag, hard en zacht',
+            'Sneller en hoger praten, zodat er meer energie in zit',
+            'Trager praten met meer pauzes, zodat ze het bijhouden',
           ],
-          answer: 'Je tempo, je toon en je volume samen meer laten afwisselen',
-          why: 'Je klinkt vlak als er in je stem weinig verandert. Praat je de hele tijd harder, sneller of hoger, dan blijft het net zo gelijkmatig. Wissel je alle drie af, met af en toe een pauze, dan blijven mensen makkelijker luisteren. Online telt dat extra, want ze zien minder van je.',
+          answer: 'Per stuk wisselen tussen vlot en traag, hard en zacht',
+          why: 'Praat je de hele tijd harder, sneller of trager, dan klinkt het nog steeds overal hetzelfde. Door te wisselen horen mensen wat belangrijk is. Trager met meer pauzes helpt als ze je niet kunnen volgen, bijvoorbeeld in een tweede taal. Hier volgen ze je prima.',
         },
       ],
       parts: [
@@ -2786,7 +2786,7 @@ export default {
             kind: 'faded',
             text: 'Marcel kijkt naar zijn stemprofiel na zes weken. Zijn bereik is iets groter en hij pauzeert vaker. Bij het terugluisteren van zijn opnames hoort hij dat zijn einden nog wegzakken, en collega’s zeggen dat hij in het derde uur van een workshop steeds sneller gaat. Hij wil niet alles tegelijk aanpakken.',
             ask: 'Welke twee punten kiest hij, en hoe oefent hij ze?',
-            reveal: 'Hij kiest sterke einden en een rustig tempo in het derde uur. Voor de einden leest hij elke dag twee minuten de tekst met sterke einden. Voor het tempo plant hij in de middag een korte reset en een vraag aan de groep. Over vier weken vergelijkt hij zijn nieuwe opname met deze. Twee punten zijn genoeg, want meer verwatert.',
+            reveal: 'Hij kiest sterke einden en een rustig tempo in het derde uur. Voor de einden leest hij elke dag twee minuten de tekst met sterke einden. Voor het tempo plant hij in de middag een korte reset en een vraag aan de groep. Over vier weken vergelijkt hij zijn nieuwe opname met deze. Twee punten zijn genoeg: praten zelf vraagt al aandacht, dus op meer punten tegelijk letten lukt nauwelijks.',
           },
           ask: ['r5', 'c0'],
         },
@@ -2822,15 +2822,15 @@ export default {
           why: 'Energie bouw je op en verdeel je: rust, een reset en werk voor de groep. Zonder pauze doorgaan of luider worden put je stem juist uit.',
         },
         {
-          q: 'Je leest om de paar weken dezelfde tekst voor, en de app meet hoe snel je praat. Vandaag praat je volgens de app opeens veel sneller dan de vorige keren. Wat doe je het best?',
+          q: 'Om de paar weken lees je dezelfde tekst voor, en een app meet hoe snel je praat. Vijf keer was je tempo rustig, vandaag opeens veel sneller. Je had een drukke dag. Wat doe je met die uitkomst?',
           options: [
-            'Stoppen met je opnames, het is toch niet nuttig',
-            'Je tempo vergelijken met dat van een collega',
-            'Kijken naar het verloop over meerdere opnames',
-            'Je telefoon vervangen voor betere opnames',
+            'De komende weken extra oefenen op een rustig tempo',
+            'De tekst nog eens lezen en de beste opname bewaren',
+            'Haar laten staan en letten op de volgende opnames',
+            'Opzoeken welk tempo voor sprekers gebruikelijk is',
           ],
-          answer: 'Kijken naar het verloop over meerdere opnames',
-          why: 'Eén opname hangt van je dag en je kamer af. Het verloop over weken laat zien of er echt iets verandert, en je vergelijkt met jezelf.',
+          answer: 'Haar laten staan en letten op de volgende opnames',
+          why: 'Eén opname hangt af van je dag en je kamer; pas een reeks laat zien of je echt verandert. Oefenen op tempo past als het een paar keer achter elkaar sneller gaat. Bewaar je alleen de beste opname, dan klopt je reeks niet meer.',
         },
         {
           q: 'Je begeleidt een workshop. Wat doe je voor elk van deze drie?',
@@ -2854,15 +2854,15 @@ export default {
           why: 'Eerst een rustige adem, dan klinkt je eerste zin niet gehaast. Weten mensen waarom het project er is, dan snappen ze ook het doel en de taken. Je kernpunt komt als laatste, want dat blijft hangen. Terugluisteren kan pas als alles erop staat.',
         },
         {
-          q: 'Marcel oefent zes weken met zijn stem. In zijn opnames hoort hij van alles wat beter kan. Toch kiest hij maar twee punten om aan te werken. Waarom is dat verstandig?',
+          q: 'Marcel hoort in zijn opnames vijf dingen die beter kunnen aan hoe hij praat. Hij werkt vier weken aan twee ervan en bewaart de andere drie voor later. Waarom is dat verstandig?',
           options: [
-            'Omdat de app maximaal twee punten tegelijk laat zien',
-            'Omdat dat de norm is',
-            'Omdat twee punten te onthouden en te oefenen zijn',
-            'Omdat hij niet meer dan twee punten aankan',
+            'Omdat twee goede punten voor een zaal genoeg zijn',
+            'Omdat de andere drie dan vanzelf mee verbeteren',
+            'Omdat hij onder het praten weinig aandacht over heeft',
+            'Omdat luisteraars vooral op die twee punten letten',
           ],
-          answer: 'Omdat twee punten te onthouden en te oefenen zijn',
-          why: 'Let je tijdens het praten op vijf dingen tegelijk, dan lukt er geen een goed. Twee punten kun je onthouden en elke dag even oefenen. Zitten die erin, dan kies je de volgende.',
+          answer: 'Omdat hij onder het praten weinig aandacht over heeft',
+          why: 'Praten vraagt zelf al aandacht. Let hij dan ook nog op vijf dingen, dan lukt er geen een goed. De andere drie gaan niet vanzelf mee en zijn ook niet overbodig: hij bewaart ze voor later. Waar luisteraars op letten, helpt kiezen welke punten eerst komen, niet hoeveel.',
         },
       ],
       practice: [

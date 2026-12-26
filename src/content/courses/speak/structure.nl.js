@@ -377,7 +377,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt tegen zijn vader: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?",
+     "q": "Je neefje zegt tegen zijn vader: “Ik wil tot één uur op het feest blijven. Dan kan ik met de rest terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke slotzin maakt zijn verhaal af?",
      "hint": "Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?",
      "options": [
       "“En om elf uur wordt het daar net een beetje leuk.”",
@@ -548,7 +548,7 @@ export default {
      "why": "Eerst wat er is, dan wat het betekent, dan wat jij doet en wat hij kan doen. Begin je met de vraag, dan vraagt hij meteen: hoezo?"
     },
     {
-     "q": "Je liep een dag mee met de schoonmaak. Bij de middagronde zijn de bakken nog leeg, en jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?",
+     "q": "Bij de middagronde van de schoonmaak zijn de bakken nog leeg. Jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “Moet ik iets aan het rooster doen?” Welke eerste zin geeft hem het beste antwoord?",
      "kind": "best",
      "hint": "Welk soort vraag stelt hij: wat je zag, of wat je ervan vindt?",
      "options": [
@@ -769,18 +769,18 @@ export default {
      "why": "Wie, hoeveel en vanaf wanneer: daar kunnen ze over beslissen. Met een datum of een naam alleen moet de rest nog geregeld worden. Binnen drie dagen is een mooi doel, maar na hun ja weet nog niemand wat hij moet doen."
     },
     {
-     "q": "Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Wat is de beste eerste zin?",
+     "q": "Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Je wilt dat ze een besluit nemen. Wat is de beste eerste zin?",
      "kind": "best",
      "hint": "Waar hebben ze een maand op gewacht?",
      "options": [
       "“Jullie vroegen me vorige maand om twee plekken te vergelijken.”",
-      "“Noord is goedkoper en Zuid ligt dichterbij, dus er valt te kiezen.”",
+      "“Van de twee plekken is Noord het goedkoopst, en dat telt voor mij.”",
       "“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”",
-      "“Ik neem jullie kort mee in hoe ik de twee plekken heb vergeleken.”"
+      "“Welke van de twee plekken heeft na een maand jullie voorkeur?”"
      ],
      "answer": "“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”",
      "close": "“Jullie vroegen me vorige maand om twee plekken te vergelijken.”",
-     "why": "Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper en dichterbij zijn je redenen voor daarna."
+     "why": "Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper is een reden, en die komt na je advies. Vraag je naar hun voorkeur, dan begint het vergelijken opnieuw."
     },
     {
      "q": "In september keurde het MT een proef goed: ’s nachts een eigen monteur. Sindsdien hoorde het er niets meer over. Jij wilt dat ze de proef vandaag verlengen en je hebt twee minuten. Welke zinnen houd je? Kies alle juiste antwoorden.",
@@ -1212,16 +1212,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je vertelt een operator wat snel omstellen is, waar de methode vandaan komt, hoe het op lijn 4 ging en hoe lang hij zelf met zijn matrijs bezig is. De minuut is om, en wat hij vandaag doet, heb je nog niet gezegd. Wat haal je eruit?",
+     "q": "Je hebt één minuut om een operator uit te leggen wat snel omstellen is en wat hij vandaag doet. Je verhaal is te lang. Welke twee stukken haal je eruit?",
      "hint": "Welke stukken gaan over zijn eigen machine of heeft hij nodig om die te begrijpen?",
      "options": [
-      "Wat snel omstellen is, en hoe het op lijn 4 ging",
-      "De herkomst van de methode, en zijn tijd met de matrijs",
-      "De herkomst van de methode, en hoe het op lijn 4 ging",
-      "Wat snel omstellen is, en zijn tijd met de matrijs"
+      "Wat het is, en hoe het op lijn 4 ging",
+      "Waar het vandaan komt, en zijn eigen omsteltijd nu",
+      "Waar het vandaan komt, en hoe het op lijn 4 ging",
+      "Wat het is, en zijn eigen omsteltijd nu"
      ],
-     "answer": "De herkomst van de methode, en hoe het op lijn 4 ging",
-     "why": "Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. De tijd met zijn eigen matrijs houd je juist: daaraan ziet hij waarom het over hem gaat."
+     "answer": "Waar het vandaan komt, en hoe het op lijn 4 ging",
+     "why": "Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. Zijn eigen omsteltijd houd je juist: daaraan ziet hij waarom het over hem gaat."
     }
    ],
    "situation": {
@@ -1392,7 +1392,7 @@ export default {
      "hint": "Kan hij erop antwoorden met alleen “ja”?",
      "options": [
       "“Stel dat deze bak leeg is. Wat doe jij dan?”",
-      "“Zou jij je ploeg deze uitleg kunnen geven?”",
+      "“Heb je hier genoeg aan om morgen te beginnen?”",
       "“Welk kaartje hang jij morgen als eerste op?”",
       "“Welk stuk van mijn uitleg was nog lastig?”",
       "“Snap je nu waarom we dit zo doen?”"
@@ -1401,10 +1401,10 @@ export default {
       "“Stel dat deze bak leeg is. Wat doe jij dan?”",
       "“Welk kaartje hang jij morgen als eerste op?”"
      ],
-     "why": "Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. “Zou jij deze uitleg kunnen geven” lijkt erop, maar een beleefd ja is genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan."
+     "why": "Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. Op “heb je hier genoeg aan” is een beleefd ja genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan."
     },
     {
-     "q": "Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?",
+     "q": "Je legde Fatma een grafiek uit, met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik de partij af.” Je wilt dat ze hardop blijft meedenken. Wat is het beste antwoord?",
      "kind": "best",
      "hint": "Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?",
      "options": [
@@ -1674,16 +1674,16 @@ export default {
      "why": "Hij krijgt je advies met de prijs erbij. Zonder die prijs is het ook een goed begin, als hij de kosten al kent. Nu hoort hij ze later alsnog, en dan voelt het als verkopen. De andere twee laten hem raden wat jij wilt."
     },
     {
-     "q": "Je oefent een advies over twee opties en luistert je opname terug. Voor de optie die jij wilt noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?",
+     "q": "De directeur vraagt jouw advies over twee opties. Een voorstander van de andere optie zit erbij. Je oefent en luistert terug: je noemt drie voordelen van jouw optie en twee nadelen van de andere. Wat verander je?",
      "hint": "Hoe zou de voorstander van de andere optie dit horen?",
      "options": [
-      "Je noemt bij beide opties wat ze opleveren en wat ze kosten",
-      "Je noemt bij de andere optie ook drie voordelen, dan is het gelijk",
-      "Je laat de nadelen van de andere optie weg, dan klinkt het milder",
-      "Je zegt vooraf dat je zelf een voorkeur hebt voor de eerste"
+      "Je noemt van beide opties wat ze opleveren en wat ze kosten",
+      "Je noemt van beide opties drie voordelen, dan is het gelijk",
+      "Je laat je eigen voorkeur weg, dan kan de directeur kiezen",
+      "Je begint met je advies, dan is meteen duidelijk wat je wilt"
      ],
-     "answer": "Je noemt bij beide opties wat ze opleveren en wat ze kosten",
-     "why": "Nu kan de luisteraar zelf vergelijken: hij hoort van beide hetzelfde. Noem je van beide drie voordelen, dan lijkt dat eerlijk, maar weet hij nog niet wat jouw optie kost. Zeggen dat je een voorkeur hebt is netjes, maar vult dat gat niet."
+     "answer": "Je noemt van beide opties wat ze opleveren en wat ze kosten",
+     "why": "Nu hoort de directeur van beide hetzelfde en kan hij vergelijken. Met drie voordelen van elk weet hij nog niet wat jouw optie kost. Je voorkeur weglaten kan als hij alleen een overzicht wil, maar hij vroeg advies. Beginnen met je advies mag, maar maakt het nog niet eerlijk."
     },
     {
      "q": "De directeur moet vandaag kiezen: één ploeg monteurs of twee. Jij adviseert er twee en oefent wat je gaat zeggen. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?",
@@ -2277,7 +2277,7 @@ export default {
      "why": "De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant."
     },
     {
-     "q": "In een kaaspakhuis liep het werk vanochtend uit. Jij hebt uitgezocht hoe dat kwam. De plantmanager vraagt ernaar en heeft één minuut. Wat is de beste eerste zin?",
+     "q": "In een kaaspakhuis liep het werk vanochtend uit. De plantmanager vraagt jou hoe dat kwam. Hij heeft één minuut. Welke eerste zin geeft hem het beste antwoord?",
      "kind": "best",
      "hint": "Welk detail raakt zijn vraag, en welk detail raakt de oplossing?",
      "options": [
@@ -3127,7 +3127,7 @@ export default {
    "said": "Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”",
    "recall": [
     {
-     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin?",
+     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Bij het hoofd administratie loopt de maandafsluiting vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin om haar te laten luisteren?",
      "kind": "best",
      "hint": "Wie staat er tegenover je, en waar heeft zij last van?",
      "options": [
@@ -3257,16 +3257,16 @@ export default {
    "title": "Als je tijd gehalveerd wordt",
    "pre": [
     {
-     "q": "Je hebt tien minuten in de stuurgroep van een vervoerder. De voorzitter zegt: “We lopen uit, je krijgt er drie.” Wat doe je als eerste?",
+     "q": "De stuurgroep kent het probleem en moet vandaag ja of nee zeggen tegen jouw proef. Je zou tien minuten krijgen. De voorzitter zegt: “We lopen uit, je krijgt er drie.” Waarmee begin je?",
      "hint": "Wat moet er vandaag in die kamer gebeuren, ook als je niets anders haalt?",
      "options": [
-      "Zeggen wat je overslaat, zodat de stuurgroep dat weet",
-      "De achtergrond schrappen en met je drie oorzaken beginnen",
-      "Vragen of je volgende keer wel je tien minuten krijgt",
-      "Bepalen wat ze vandaag moeten beslissen, en daar beginnen"
+      "Met het probleem, zodat ze weten waarom je er staat",
+      "Met je drie oorzaken, want daar rust je voorstel op",
+      "Met de vraag of je een andere dag tien minuten krijgt",
+      "Met je voorstel, en de sterkste reden die je hebt"
      ],
-     "answer": "Bepalen wat ze vandaag moeten beslissen, en daar beginnen",
-     "why": "Het besluit is waar je tijd voor was. De achtergrond schrappen is een goed begin, maar met drie oorzaken zijn je drie minuten om vóór je vraag. Of je een nieuw moment nodig hebt, weet je pas als je weet wat er besloten moet worden."
+     "answer": "Met je voorstel, en de sterkste reden die je hebt",
+     "why": "Het ja of nee is waar je tijd voor was, dus dat komt eerst. Beginnen met het probleem past als ze het nog niet kennen, maar dat kennen ze hier al. Een andere dag vragen past als het besluit kan wachten, en dat kan hier niet. Met drie oorzaken zijn je drie minuten om."
     }
    ],
    "parts": [
@@ -3410,16 +3410,16 @@ export default {
      "why": "Je vraag staat er, ook als je nu wordt afgebroken. Eerst de oorzaak afmaken kan als het een halve zin is, maar je loopt het risico je vraag te missen. De zwaarste oorzaak is een goede reden, alleen weet niemand nog waarvoor."
     },
     {
-     "q": "Tom hoort dat hij half zoveel tijd krijgt en wil alles houden door sneller te praten. Wat raad je hem aan?",
-     "hint": "Wat heeft de luisteraar aan een verhaal dat hij niet kan volgen?",
+     "q": "Tom krijgt vijf minuten in plaats van tien. De directie moet vandaag beslissen, en zijn vraag staat op de laatste slide. Hij wil alles houden door sneller te praten. Wat raad je hem aan?",
+     "hint": "Wat moet de directie vandaag gehoord hebben?",
      "options": [
-      "De slides houden en per slide nog maar één zin zeggen",
-      "Het begin houden en de tweede helft van de slides weglaten",
-      "Schrappen tot de vraag, de reden en het getal overblijven",
-      "Overal iets minder over vertellen, zodat het verhaal heel blijft"
+      "Het probleem houden, met de grootste oorzaak en één getal",
+      "De eerste helft houden, en de rest na afloop mailen",
+      "Zijn vraag houden, met de sterkste reden en één getal",
+      "Zijn verhaal houden, en vragen of het volgende week kan"
      ],
-     "answer": "Schrappen tot de vraag, de reden en het getal overblijven",
-     "why": "Overal iets minder klinkt als kiezen, maar dan blijft alles even belangrijk en onthoudt niemand het. Laat hij de tweede helft weg, dan valt waarschijnlijk juist zijn vraag eraf, want die staat vaak achteraan."
+     "answer": "Zijn vraag houden, met de sterkste reden en één getal",
+     "why": "Met de vraag, de reden en het getal kan de directie vandaag beslissen. Het probleem met een oorzaak past als ze alleen hoeven te begrijpen wat er speelt. De rest nasturen is goed, maar niet de helft waar zijn vraag in zit. Een nieuw moment vragen past als het besluit kan wachten."
     },
     {
      "q": "Je krijgt drie minuten voor een keuze tussen twee magazijnindelingen, waar nog veel vragen over zijn. Wat doe je?",
@@ -3460,16 +3460,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je telefoon heeft nog 3 procent en je staat zonder sleutel voor je eigen deur. Je belt je huisgenoot. Wat zeg je eerst?",
-     "hint": "Stel dat de telefoon na je eerste zin uitvalt.",
+     "q": "Je staat zonder sleutel voor je eigen deur. De buren zijn weg en de reservesleutel ligt binnen. Je telefoon heeft nog 3 procent. Je belt je huisgenoot, die vlakbij zit. Wat zeg je?",
+     "hint": "Stel dat de telefoon na je zin uitvalt. Wat gebeurt er dan?",
      "options": [
-      "“Hé, met mij. Ben jij vanavond toevallig een beetje op tijd thuis?”",
-      "“Even snel, mijn telefoon is bijna leeg, dus luister goed.”",
-      "“Mijn sleutel ligt nog op de keukentafel, echt iets voor mij.”",
-      "“Ik sta buiten zonder sleutel, kom je alsjeblieft opendoen?”"
+      "“Mijn telefoon valt zo uit. Kun je me bij de buren terugbellen?”",
+      "“Ik sta buiten zonder sleutel. Hebben de buren er nog een van ons?”",
+      "“Schrik niet, er is niets ergs. Heb je even tijd voor me?”",
+      "“Ik sta buiten zonder sleutel. Kun je nu komen opendoen?”"
      ],
-     "answer": "“Ik sta buiten zonder sleutel, kom je alsjeblieft opendoen?”",
-     "why": "Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Luister goed” is goed bedoeld, maar kost het laatste procent. En als het bij “ben je op tijd thuis?” wegvalt, denkt hij dat je gezellig wilt koken."
+     "answer": "“Ik sta buiten zonder sleutel. Kun je nu komen opendoen?”",
+     "why": "Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Schrik niet” is lief als je alle tijd hebt, maar hier kost het je laatste procent. Een sleutel bij de buren of daar terugbellen is slim, alleen is daar vandaag niemand."
     }
    ],
    "situation": {

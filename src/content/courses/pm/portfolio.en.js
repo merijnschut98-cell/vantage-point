@@ -537,10 +537,10 @@ export default {
           why: 'Each project may be fine on its own, but the shift leads get all four at once, on top of their normal work. Then nothing sticks. It isn’t their attitude: even people who like change can only learn a few things at a time. So spread the projects out.',
         },
         {
-          q: 'A large programme has been cut into blocks. The first block is finished and users have worked with it for a month. Now management looks at it. What does it mainly decide?',
-          options: ['Whether the programme continues, changes, waits or stops', 'Which supplier is going to carry out the next block', 'How the programme’s money is divided over the teams', 'Who gets a bonus because the block was ready on time'],
-          answer: 'Whether the programme continues, changes, waits or stops',
-          why: 'After a month you see whether it works and whether people use it. This is the moment to stop or change something, because no money has been spent on the next block yet. Dividing money or choosing a supplier makes sense once you continue.',
+          q: 'The first block of a programme was finished a month ago, but half the people still work the old way. Shift leaders are short of time. Block two starts next week on the same floor. What can management best decide?',
+          options: ['Let block two wait until block one is really being used', 'Start block two as planned, with extra training added', 'Make block two smaller, and still begin next week', 'Stop the programme, because block one is not being used'],
+          answer: 'Let block two wait until block one is really being used',
+          why: 'Ready is not the same as in use, and the shift leaders cannot take on more now. Extra training or a smaller block costs them time too. Making it smaller fits when block one is running well. Stopping is too early after a month. You take such a decision at the end-of-tranche review, between two blocks.',
         },
         {
           q: 'A site allows at most 4 points of change per group per quarter. In one quarter the planners get a new planning system (score 3), a new shift roster (score 2) and a new report tool (score 1). By how many points, if any, is the limit exceeded?',
@@ -610,9 +610,9 @@ export default {
       pre: [
         {
           q: 'A plant has 12 improvement projects and capacity for about 6. Nobody says no. What usually happens?',
-          options: ['The 6 best projects get done', 'All 12 move slowly and few finish', 'People work harder and finish 10', 'The sponsor quietly stops the weakest ones'],
+          options: ['The 6 key projects get priority by themselves', 'All 12 move slowly and few finish', 'Most finish, but some months later', 'The 6 smallest are finished, the big ones are left'],
           answer: 'All 12 move slowly and few finish',
-          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other. They do not automatically pick the best six, and working harder does not turn six places into twelve.',
+          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other, and that switching costs time too. So it is not just finished a bit later. And nobody gives priority to the most important or the smallest by itself.',
         },
       ],
       parts: [
@@ -685,10 +685,10 @@ export default {
           why: 'A project of €500,000 that costs 100 days yields less per day than one of €200,000 that costs 10 days. So in those 100 days you had better do other projects. If you look just at the total value, you do not see that.',
         },
         {
-          q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
-          options: ['“No, we don’t have the capacity for it this year, sorry about that.”', '“We’ll try to squeeze it in next to the other projects.”', '“Yes, if the team is willing to work some weekends for it.”', '“We can start it; then project B slips three months. Your choice?”'],
-          answer: '“We can start it; then project B slips three months. Your choice?”',
-          why: 'The CEO now sees what his new project costs: something else finishes later. That is his choice to make. If you just say there is no room, he looks for a way round. If you say yes and squeeze it in, everything overruns and nobody chose that.',
+          q: 'The CEO decides on all projects and wants to add a new one now. The people who could do it are already fully booked. What do you answer?',
+          options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, as soon as one of the other projects is finished.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
+          answer: '“We can; then project B slips three months. Which do you choose?”',
+          why: 'This is how you say no at portfolio level: the CEO sees what the new project costs and makes the choice. If you say there is no room or that it has to wait, you choose for the CEO, who then looks for a way round. People from outside have to be trained by the same busy colleagues.',
         },
         {
           lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
@@ -1050,9 +1050,9 @@ export default {
       pre: [
         {
           q: 'A plant’s list has 22 open projects. Seven have not moved in six months, but nobody stopped them. What are they costing?',
-          options: ['Attention and time, and they hide how full the portfolio is', 'Nothing, because nobody is actually working on them now', 'The budget that was already spent on them before', 'They save money, because they are officially on hold'],
-          answer: 'Attention and time, and they hide how full the portfolio is',
-          why: 'Stalled projects still take meeting time, reporting and people’s attention, and make the list look like work that will happen.',
+          options: ['Meeting time and attention, as they are still on the agenda', 'Hardly anything: nobody works on them, so people are free', 'Mainly the money already put in, as that is now lost', 'Mainly the later benefits, as the projects can restart any time'],
+          answer: 'Meeting time and attention, as they are still on the agenda',
+          why: 'Stalled projects still take a line in the reports and time in the meetings. They also make the list look fuller than the work is. The money that was already spent does not come back, and keeping them on the list does not change that.',
         },
       ],
       parts: [
@@ -1123,11 +1123,11 @@ export default {
           why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep it as small as allowed.',
         },
         {
-          q: 'You choose projects by score, and small, safe projects keep winning. No time is left for the work the company needs in five years. What helps best against that?',
+          q: 'You divide 1,000 project hours by score. Small, safe projects win, and they use up the hours. Work the company needs in five years scores low and never gets its turn. Which agreement solves that?',
           hint: 'What makes sure that small projects can no longer use up that time?',
-          options: ['Divide the projects into groups, with one sponsor per group', 'Set aside part of the time in advance for that kind of work', 'Give the three largest projects priority from now on', 'Keep part of the time free for projects that are urgent'],
-          answer: 'Set aside part of the time in advance for that kind of work',
-          why: 'That part can no longer be used up by small jobs, and from now on you compare similar projects with each other. This is called working with strategic buckets. The largest project is not automatically the most important, and time for urgent work goes to the work of today.',
+          options: ['“Per group of projects, one sponsor sets the order.”', '“Of the 1,000 hours, 200 go to work for later.”', '“A large project gets an extra point on the score.”', '“Of the 1,000 hours, 200 stay free for urgent work.”'],
+          answer: '“Of the 1,000 hours, 200 go to work for later.”',
+          why: 'Nobody can spend those 200 hours on small jobs any more, and within that part you compare work for later with its own kind. This is called working with strategic buckets. An extra point helps large projects, and large is not the same as important for later. Hours for urgent work go to today’s work.',
         },
         {
           q: 'A plant has €5.2M of capex, and mandatory projects take €1.2M of it. The rest is split 45% run, 35% improve and 20% grow. How much goes to improve?',
@@ -1289,10 +1289,10 @@ export default {
           why: 'The steering group can still choose now, for example to cut something or give extra money. If he waits until it happens or until the meeting, the money has already been spent and he can only report that it went wrong.',
         },
         {
-          q: 'One steering group member never commits to anything, not even to proposals they like. What is the most likely reason?',
-          options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
-          answer: 'They lack a mandate from their own boss',
-          why: 'He likes the proposal, so that is not the reason. Probably his boss does not allow him to commit to anything, and he does not want to say so aloud. Agree with that boss what he may decide, or ask for someone who can.',
+          q: 'One steering group member never commits to anything, not even to proposals they like. They then say: “I will take it back to my department.” What is the most likely reason?',
+          options: ['They have not read the papers and do not dare to say so', 'They want to see first what the other members think', 'They doubt whether the project will reach its goal', 'Their own boss does not allow them to commit'],
+          answer: 'Their own boss does not allow them to commit',
+          why: 'They like the proposal, and still they take it back first. Probably their boss does not allow them to commit to anything, and they do not want to say so aloud. If they were waiting for the others, they would have said yes after them. Agree with that boss what they may decide.',
         },
       ],
       practice: [
@@ -1505,7 +1505,7 @@ export default {
       pre: [
         {
           q: 'You have 20 minutes on the management team (MT) agenda. When do you say which decision you need?',
-          options: ['At the end, after the evidence, so the conclusion follows logically', 'When someone asks, so as not to steer', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
+          options: ['At the end, after the evidence, so the conclusion follows logically', 'During the questions, so you first notice what they think', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
           answer: 'In the first minute, before you show the evidence',
           why: 'If the MT knows what it is about, it listens with that question in mind and asks better questions. If you save the decision for the end, people guess what you want, and time sometimes runs out before you ask.',
         },
@@ -1582,10 +1582,10 @@ export default {
           why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
-          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. Why do you do that?',
-          options: ['Then you no longer have to present it in the meeting itself', 'Then you have their signature and the proposal is approved', 'Then your paper can be much shorter and needs to say less', 'Then you hear their objections now, and not in the meeting'],
-          answer: 'Then you hear their objections now, and not in the meeting',
-          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he dares to voice his objection and you can still adapt your proposal. So you do not ask for a signature, but for an honest conversation.',
+          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. What is the main reason to do that?',
+          options: ['Then they know the content, and the meeting is shorter', 'Then they promise you their vote, and the decision is certain', 'Then the board members notice you take them seriously', 'Then you hear their objections while you can still adapt'],
+          answer: 'Then you hear their objections while you can still adapt',
+          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he simply says his objection, and you can still improve your proposal. So you do not ask for his vote, but for an honest conversation. A shorter meeting is a bonus.',
         },
         {
           q: 'You ask the board for money for your project. A board member says: “Is this really the priority right now?” You know he would rather have a new ERP system. What do you say?',
@@ -1646,11 +1646,10 @@ export default {
       title: 'Independent assurance and the PMO',
       pre: [
         {
-          lintOk: 'The supplier is on site daily and seems to see most, but has a stake in green; that is what this question tests.',
-          q: 'A €6M ERP programme has reported green for nine months. Who is best placed to tell the board whether that green is real?',
-          options: ['The programme manager, who knows the details of the programme best', 'The ERP supplier, whose consultants are on site daily', 'Someone independent of the programme, such as a reviewer', 'The finance department, which checks the programme’s invoices'],
-          answer: 'Someone independent of the programme, such as a reviewer',
-          why: 'He has no need to make the programme look better than it is, so he dares to report bad news too. The programme manager and the supplier know a lot, but a red status causes trouble for them. Finance sees the invoices, not whether the system works.',
+          q: 'An ERP programme (new business software) has reported green for nine months. On the shop floor the director hears other stories. Next month a decision about the start is due. Who should look at the status now?',
+          options: ['The project office, which puts the monthly reports together', 'The supplier, who has introduced the system thirty times', 'A manager from a sister company, who does not know the programme', 'The finance department, which pays the programme’s invoices'],
+          answer: 'A manager from a sister company, who does not know the programme',
+          why: 'This manager has no stake in green and so dares to bring bad news too. The supplier has the most experience, but a red status costs them money. The project office would be judging its own report. Finance sees the invoices, not whether the system works. Do ask the supplier to explain what the reviewer finds.',
         },
       ],
       parts: [
@@ -2239,10 +2238,11 @@ export default {
       title: 'Realistic business cases',
       pre: [
         {
-          q: 'Researchers looked at about 16,000 projects. Out of every 200, about 17 stayed within budget and time. With only one of those 200, what was promised also came out. What do you learn from that for your own project?',
-          options: ['Meeting budget and time is enough, as the rest then follows by itself', 'Even if you meet budget and time, you have to keep watching the benefits', 'Hardly anyone meets budget and time, so you don’t need to watch them', 'With more budget and time, what was promised usually does come out'],
-          answer: 'Even if you meet budget and time, you have to keep watching the benefits',
-          why: 'Of those 17 projects that stayed neatly within budget and time, 16 did not deliver what was promised. So being finished is not the same as getting something out of it. Keep measuring after delivery and agree who does that. The figures come from Flyvbjerg and Gardner (2023).',
+          lintOk: 'De opties zijn gesproken antwoorden aan de sponsor; “het” is het project uit de vraag',
+          q: 'Your project is finished, within budget and time. The sponsor says: “Then it is a success.” From research you know this figure: of every 17 projects that manage this, just one also delivers what was promised. What do you answer?',
+          options: ['“True. Let us write down how we managed to do that.”', '“We will know that once we have measured the savings.”', '“True, if the users are satisfied when we start.”', '“We will know that once the steering group has approved it.”'],
+          answer: '“We will know that once we have measured the savings.”',
+          why: 'Finishing on time is not the same as getting something out of it. So keep measuring after delivery, and agree who does that. Satisfied users are a good sign, but that does not bring in the savings yet. The figures come from Flyvbjerg’s database: 8.5% meets budget and time, 0.5% the benefits as well.',
         },
       ],
       parts: [
@@ -2325,11 +2325,11 @@ export default {
           why: 'The earlier projects delivered 1.5 ÷ 2.0 = 75%, and 75% of €640k is €480k. €640k keeps the promise, €160k is the part that fell short, and €853k divides by 75% instead of multiplying.',
         },
         {
-          q: 'A new machine has been running for over a year. The project is closed and the team works elsewhere. Still, you now compare what the machine yields with what was promised beforehand. Why?',
+          q: 'After a year a new machine saves just half of what was promised. Technically it runs well, and the project is closed. Now another hall requests a similar machine. What do you do with this result?',
           hint: 'Ask what is known after a year that was not known at approval.',
-          options: ['To decide whether the project leader did a good job', 'To be able to close the project officially', 'To redo the project if it is disappointing', 'To estimate a next investment more honestly'],
-          answer: 'To estimate a next investment more honestly',
-          why: 'If the machine yielded just half, you know you must be more careful with the next request. That is what it is for. If you use it to judge the project leader, everyone starts making the figures look better and you learn nothing.',
+          options: ['Ask the project leader why they promised too much', 'Reopen the old project until the savings do come in', 'Turn down the new request, because the last one disappointed', 'Recalculate the new request with the savings of today'],
+          answer: 'Recalculate the new request with the savings of today',
+          why: 'Even with lower savings the second machine may be worthwhile, and you see that when you do the sums. Turning it down can be the outcome, but not the start. If you hold the gap against people, they will make the next figures look better. Such a look back is called a post-investment review.',
         },
       ],
       practice: [

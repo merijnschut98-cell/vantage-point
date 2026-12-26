@@ -295,15 +295,15 @@ export default {
         quote: "IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count."
       },
       kind: "mc",
-      q: "In a report an analyst links every stop to the orders that were running then. Sometimes there were two or three. Since then the report shows almost twice as much downtime as the MES. What is probably going on?",
+      q: "In a report an analyst links every stop to the orders that were running then. Since then the report shows almost twice as much downtime as the production system itself. What is probably going on?",
       options: [
-        "The MES misses the short stops, and the report does count them",
+        "The production system misses short stops, the report does not",
         "Old and new data are mixed up in the report",
         "A stop counts for every order that was running then",
         "The report counts the planned breaks as downtime",
       ],
       answer: "A stop counts for every order that was running then",
-      why: "Through the link a stop of one hour with three orders becomes three rows of one hour. If you add those up, you get three hours of downtime. That it goes wrong since the link was made points to this too. So keep every stop once, in a table of its own.",
+      why: "If three orders were running at once, the link turns a stop of one hour into three rows of one hour. If you add those up, you get three hours of downtime. That it goes wrong since the link was made points to this too. So keep every stop once, in a table of its own.",
     },
     {
       id: "b16",

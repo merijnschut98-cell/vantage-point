@@ -267,10 +267,10 @@ export default {
       said: 'What engineers say: “It’s a 16 kA board on a 14 kA spot. Fine today, but one more transformer and we’re over.”',
       recall: [
         {
-          q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. But the first peak, in a fraction of a second, is higher than the current after it. Which peak must it withstand by the standard in a 50 Hz grid?',
-          options: ['25 kA as well: the current stays the same size', 'About 12 kA: a peak lasts very briefly', 'About 250 kA: the first peak is ten times as high', 'About 63 kA: the first peak is 2.5 times as high'],
+          q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. The very first peak is higher than that. Which peak must the panel withstand by the standard, in a 50 Hz grid?',
+          options: ['25 kA as well: the panel is tested at that for a second', 'About 35 kA: the top of AC current is 1.4 times as high', 'About 50 kA: the first peak is twice as high', 'About 63 kA: the first peak is 2.5 times as high'],
           answer: 'About 63 kA: the first peak is 2.5 times as high',
-          why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63.',
+          why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63. The 1.4 holds for ordinary alternating current, without that spike.',
         },
         {
           q: 'The rating plate on a switchgear panel says “rated current 630 A”. A colleague thinks this is the current the panel can take in a short circuit. What does the figure really say?',
@@ -305,7 +305,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a neighbourhood a short circuit can become heavier than before. You check the rating plate to see if the switchgear panel can take it. Which figures are about short circuits? Choose all that apply.',
+          q: 'In a neighbourhood a short circuit can become heavier than before. You check the rating plate to see if the switchgear panel can take it. Which figures are about short circuits? Select all that apply.',
           kind: 'all',
           options: ['The highest current peak the panel can bear', 'The current that may flow day and night: 630 A', 'The largest current the circuit breaker can stop', 'The current the panel can bear for one second'],
           answers: ['The highest current peak the panel can bear', 'The largest current the circuit breaker can stop', 'The current the panel can bear for one second'],
@@ -796,7 +796,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You stand in front of a switchgear panel with a technician and look at the front. What can you usually see there, without opening anything? Choose all that apply.',
+          q: 'You stand in front of a switchgear panel with a technician and look at the front. What can you usually see there, without opening anything? Select all that apply.',
           kind: 'all',
           options: ['A drawing with pointers (mimic diagram): is the switch open, closed or connected to earth', 'A map that shows where the cables lie in the street', 'A gauge that shows whether the gas is still in the panel', 'Interlocks that block a wrong action', 'A screen with the temperature inside the panel'],
           answers: ['A drawing with pointers (mimic diagram): is the switch open, closed or connected to earth', 'A gauge that shows whether the gas is still in the panel', 'Interlocks that block a wrong action'],
@@ -922,10 +922,10 @@ export default {
           why: 'Remote switching works only in secondary substations (transformer kiosks) with a motor on the switch. In the others a technician has to do it by hand. And as long as the cable is broken, there is no reserve if something else goes wrong.',
         },
         {
-          q: 'A cable has a short circuit. It feeds ten secondary substations (transformer kiosks). Each kiosk has a fault indicator: a lamp that lights up after a very large current. In kiosks 1 to 5 it is lit, in 6 to 10 it is not. Where do you look?',
+          q: 'A cable with ten transformer kiosks has a short circuit. A lamp in a kiosk lights up if a huge current has passed. In kiosks 1 to 5 it is lit, in 6 to 10 not. Where do you look?',
           options: ['In kiosk 1, where the first lamp is lit', 'In kiosk 10, at the end of the cable', 'In the cable between kiosk 5 and kiosk 6', 'In the cable between kiosk 1 and kiosk 5'],
           answer: 'In the cable between kiosk 5 and kiosk 6',
-          why: 'The large current runs from the substation to the short circuit and no further. It passed up to kiosk 5, but not kiosk 6. So the technician does not have to check every kiosk.',
+          why: 'The large current runs from the substation to the short circuit and no further. It passed up to kiosk 5, but not kiosk 6. So the technician does not have to check every kiosk. Such a lamp is called a fault indicator, and such a kiosk a secondary substation.',
         },
         {
           q: 'Twenty secondary substations (transformer kiosks) hang on one power cable. The grid operator makes just three of them suitable for remote switching. Why not all twenty?',
@@ -1097,9 +1097,9 @@ export default {
           why: 'On the battery is whatever must work in a fault: the relays (measuring boxes) that see the short circuit, the trip coils that open the circuit breaker, and the link with the control room. The transformer and the computers need far too much power or have their own supply.',
         },
         {
-          q: 'In a short circuit a relay (a small measuring box) in a substation has to open a circuit breaker through a wire. A tiny current always runs through that wire. One day the alarm goes off, although there is no short circuit. What is going on?',
+          q: 'In a short circuit a measuring box (relay) has to open a large breaker through a wire. A tiny current runs through it day and night. One day an alarm goes off, without a short circuit. What is going on?',
           hint: 'The tiny current no longer flows. What could then be wrong with the wire?',
-          options: ['The homes use too much power, so the breaker is about to open', 'The breaker has been used too often and must be replaced', 'A short circuit is coming, and the relay senses it beforehand', 'The wire is loose somewhere, so the breaker would not open'],
+          options: ['The homes use too much power for the breaker', 'The breaker has been used too often and must be replaced', 'A short circuit is coming, and the relay senses it beforehand', 'The wire is loose somewhere, so the breaker would not open'],
           answer: 'The wire is loose somewhere, so the breaker would not open',
           why: 'Otherwise you notice a loose wire when things go wrong: in a short circuit the breaker then stays closed. The tiny current no longer flows, and that sets off the alarm. So you can fix the wire in time. This is called trip circuit supervision.',
         },
@@ -1162,9 +1162,9 @@ export default {
         {
           q: 'It is 2026. For a new 10,000-volt secondary substation (transformer kiosk) a grid operator wants to buy a switchgear panel with SF6, a very strong greenhouse gas. Is that still allowed in Europe?',
           hint: 'Look at the year and think of what Europe wants with strong greenhouse gases.',
-          options: ['Yes, if he reports yearly how much gas is inside', 'Yes, if the panel leaks almost no gas', 'Yes, if there are already panels with SF6 nearby', 'In principle no; there are a few narrow exceptions'],
-          answer: 'In principle no; there are a few narrow exceptions',
-          why: 'Since 1 January 2026 a European law bans new panels with such gases up to 24,000 volts. One exception is a panel that was already ordered before 11 March 2024. Leaking little or reporting is not enough.',
+          options: ['Yes, if he reports yearly how much gas is inside', 'Yes, until 2030, when the panel ban starts', 'No, and the panels already in place go too', 'No, apart from a few narrow exceptions'],
+          answer: 'No, apart from a few narrow exceptions',
+          why: 'Since 1 January 2026 a European law bans new panels with such gases up to 24,000 volts. For higher voltages the ban starts later, for example in 2030. Panels already in place may stay. One exception is a panel that was already ordered before 11 March 2024.',
         },
       ],
       parts: [
@@ -1249,9 +1249,9 @@ export default {
       recall: [
         {
           q: 'A grid operator has thousands of switchgear panels with the greenhouse gas SF6. Management asks how much leaked away last year. Nobody knows. What do you need to be able to say?',
-          options: ['A plan to replace the SF6 panels within a year', 'An exemption from the inspectorate for the old panels', 'A fixed estimate: 1% of the gas leaks a year in the whole group', 'A list per panel: how much gas it holds and how much was added'],
-          answer: 'A list per panel: how much gas it holds and how much was added',
-          why: 'What you have to top up leaked away earlier. So without that list per panel you know nothing about the leak. A fixed estimate misses the few panels that leak a lot.',
+          options: ['Per panel the type and the date of the last check', 'Per panel the amount of gas and the year it was built', 'Per type the leak percentage that the maker states', 'Per panel the amount of gas and what was topped up'],
+          answer: 'Per panel the amount of gas and what was topped up',
+          why: 'What you have to top up leaked away earlier. With a list per panel you add that up and also see which panels they are. A percentage from the maker is useful for a first estimate, but misses exactly the few panels that leak a lot.',
         },
         {
           q: 'A grid operator plans a 30,000-volt station. New switchgear panels with strong greenhouse gases have been banned since 2026 up to 24,000 volts. Until when may he still bring them into use at 30,000 volts?',
@@ -1262,9 +1262,9 @@ export default {
         {
           q: 'You compare two switchgear panels with different gases. The brochure gives “GWP 23,500” for one gas and “GWP 1” for the other. What does that figure say?',
           hint: 'Why does Europe want to get rid of such gases? That is what this figure is about.',
-          options: ['How fast a kilo of the gas leaks out of the switchgear panel', 'How well the gas holds back current, compared with air', 'How strongly a kilo of gas warms the climate, compared with CO2', 'How much it costs to clean up a kilo of the gas later on'],
+          options: ['How long a kilo of gas stays in the air, compared with CO2', 'How well the gas holds back current, compared with air', 'How strongly a kilo of gas warms the climate, compared with CO2', 'How toxic a kilo of gas is to people, compared with CO2'],
           answer: 'How strongly a kilo of gas warms the climate, compared with CO2',
-          why: 'CO2 is the yardstick and has GWP 1. A kilo of gas with GWP 23,500 warms the climate over a hundred years as strongly as 23,500 kilos of CO2. It says nothing about leaking, but it does tell you how bad a leak is.',
+          why: 'CO2 is the yardstick and has GWP 1. A kilo of gas with GWP 23,500 warms the climate over a hundred years as strongly as 23,500 kilos of CO2. How long the gas stays around is part of that, but is not the number itself. How well it insulates is a separate matter.',
         },
         {
           q: 'A grid operator still has thousands of switchgear panels with the greenhouse gas SF6. In 2035 the European rules get stricter. What does that mean for panels that are already there?',
@@ -1292,12 +1292,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator has money to replace 200 of its 5,000 switchgear panels with the greenhouse gas SF6 this year. It wants to spare the climate as much as possible. What is the best choice: which panels first?',
+          q: 'A grid operator has 5,000 panels containing the greenhouse gas SF6 and can replace 200 this year. For each it knows type, age, amount of gas and number of top-ups. Which is it best to replace first for the climate?',
           kind: 'best',
-          options: ['The oldest panels, because they wear out first of the lot', 'The panels that have leaked or are of a type that often gives trouble', 'The panels with the most gas inside, because the most can escape', 'Wait until a panel is worn out, because most leak little'],
-          answer: 'The panels that have leaked or are of a type that often gives trouble',
-          close: 'Wait until a panel is worn out, because most leak little',
-          why: 'A tight panel does the climate no harm, even if it is old or holds a lot of gas. One leaking panel weighs more than many tight ones. Waiting is defensible for panels you know for sure are tight, but not for the leaking ones.',
+          options: ['The oldest panels, because they will start leaking first', 'The panels topped up often, because they already leak', 'The panels with the most gas, because the most can escape', 'The panels of a type that leaks more, because they are next'],
+          answer: 'The panels topped up often, because they already leak',
+          close: 'The panels of a type that leaks more, because they are next',
+          why: 'Topping up means that gas has leaked away, and that goes on as long as the panel stays. A type with known problems is a good second: you start there if no panel has been topped up yet. A tight panel does the climate no harm, even if it is old or holds a lot of gas.',
         },
         {
           q: 'Europe bans strong greenhouse gases in new switchgear panels. Not everything at once: each voltage has its own date. Put the groups from the earliest to the latest date.',
@@ -1625,7 +1625,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit the fuse closest to the fault should go first. That worked well for years. Which changes can upset that order? Choose all that apply.',
+          q: 'In a short circuit the fuse closest to the fault should go first. That worked well for years. Which changes can upset that order? Select all that apply.',
           kind: 'all',
           options: ['A blown fuse was replaced by one of the same size', 'Another source now also supplies power to the grid', 'The protection was tested and not adjusted', 'A larger fuse was fitted, because the old one kept blowing', 'An extra earth connection was added at the secondary substation'],
           answers: ['Another source now also supplies power to the grid', 'A larger fuse was fitted, because the old one kept blowing'],
@@ -1787,7 +1787,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit in a substation current flows to the fault from all sides. Which changes make that short circuit heavier? Choose all that apply.',
+          q: 'In a short circuit in a substation current flows to the fault from all sides. Which changes make that short circuit heavier? Select all that apply.',
           kind: 'all',
           options: ['A second transformer starts running beside the first', 'A cable in the neighbourhood gets a kilometre longer', 'A factory with a very large motor arrives nearby', 'A hundred new homes are connected to that cable', 'Two halves of the station are connected to each other'],
           answers: ['A second transformer starts running beside the first', 'A factory with a very large motor arrives nearby', 'Two halves of the station are connected to each other'],
@@ -1908,17 +1908,17 @@ export default {
           why: 'The protection measures just what comes out of the substation. If the farm supplies part, that can stay below the set limit. Engineers call this blinding.',
         },
         {
-          q: 'Two cables leave a substation. There is a short circuit on cable A. Nothing is wrong on cable B, but the solar farm on B sends current back, towards the fault on A. Because of that B switches off too. How do you prevent that?',
-          options: ['With protection that switches off faster at high current', 'With protection that also sees which way the current flows', 'With a larger fuse at the solar farm on cable B', 'With a rule that the solar farm goes off in a short circuit on cable A'],
-          answer: 'With protection that also sees which way the current flows',
-          why: 'The protection of B saw a lot of current and thought the fault was on B. But that current was flowing out of B, not into it. Directional protection also looks at the direction, and then B stays on. Switching off faster makes it worse.',
+          q: 'Cable A has a short circuit. The solar farm on healthy cable B feeds current back to that fault, and B switches off too. A fault on B must still trip B quickly and surely. How do you solve this?',
+          options: ['With protection on B that trips at a higher current', 'With protection on B that also sees the direction', 'With protection on B that waits a little longer', 'With protection on B that trips even faster'],
+          answer: 'With protection on B that also sees the direction',
+          why: 'The protection saw a lot of current and took it for a fault on B. But that current was flowing out of B, not in. With the direction added, B stays on. Waiting longer can work too, but then a real fault on B burns longer. A higher limit can miss such a fault. That is dangerous.',
         },
         {
           q: 'Two rules apply to a large solar farm. If the voltage dips for a moment, it must stay on. If the link with the grid is gone altogether, it must switch off. Why are those rules opposite?',
           hint: 'What happens if all farms stop at once in a short dip? And if a cut-off piece of grid keeps running?',
-          options: ['Because one rule is for solar farms and the other for wind farms', 'Because one rule is older and has not been updated for solar farms yet', 'Because otherwise the farm earns too little money in a dip', 'Because the grid needs it in a dip, but a cut-off piece of grid is dangerous'],
-          answer: 'Because the grid needs it in a dip, but a cut-off piece of grid is dangerous',
-          why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead. In the first instant the two look alike, so the setting has to tell them apart well.',
+          options: ['In a dip the farm stays intact, without a grid it breaks down', 'In a dip power is needed, on a cut-off piece of grid it is not', 'Otherwise the farm earns too little in a short dip', 'In a dip the farm helps, on a cut-off piece of grid it is dangerous'],
+          answer: 'In a dip the farm helps, on a cut-off piece of grid it is dangerous',
+          why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead, while the farm keeps it live. So the rules protect the grid and the people, not the farm itself.',
         },
         {
           q: 'A solar farm is connected to a power cable. An engineer looks into what can go wrong in a fault. Which explanation goes with which term?',
@@ -2562,9 +2562,9 @@ export default {
         },
         {
           q: 'An inspector checks a factory’s switchgear panels. They date from 1978. The factory boss says: “When they were built, they were approved.” What does the inspector test against?',
-          options: ['The rules of 1978, because the panels were built then', 'The booklet that the maker of the panels supplied', 'What the grid operator itself uses in its stations', 'What we consider safe today, with what we know now'],
-          answer: 'What we consider safe today, with what we know now',
-          why: 'The people who work there now deserve today’s level of safety. That is called the state of the art. The panel does not have to meet every new building rule, but a difference counts as a defect. The person responsible then judges how big the risk is.',
+          options: ['The rules of 1978, as long as the panels were not rebuilt', 'The instructions of the panel maker, if they still exist', 'The demands of the grid operator, which supplies the power', 'The safety level of today, even though they are old'],
+          answer: 'The safety level of today, even though they are old',
+          why: 'The people who work there now run the risk now. That is why the state of the art counts: what we consider safe today. A difference from that is a defect, and the person responsible judges how big the risk is. The rules of 1978 explain why the panel was built that way, not whether it is safe enough now.',
         },
         {
           q: 'A factory has a room of its own with 10,000-volt switchgear panels. Nothing ever goes wrong, so nobody ever goes there. How often must someone at least go and look, according to the standard?',

@@ -294,16 +294,16 @@ export default {
       said: 'Wat je na een goede haak kunt horen: “Ja, dat bedoel ik dus.”',
       recall: [
         {
-          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Je wilt dat hij verder vertelt over wat hem nu bezighoudt. Wat vraag je?',
+          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Op je lijst staat: “Wat gaat goed?” Welke vraag houdt hem het best aan de praat?',
           hint: 'Waar zit zijn stem, en waar die van je lijst?',
           options: [
             '“Wat gaat er goed aan de nieuwe jassen?”',
-            '“Hoeveel jassen zijn er vorige week gemaakt?”',
-            '“Klaar mee, zei je. Wat doen die knopen?”',
+            '“Hoeveel knopen zitten er op zo’n jas?”',
+            '“Wat is er met die knopen aan de hand?”',
             '“Hoe lang werk je al aan deze jassen?”',
           ],
-          answer: '“Klaar mee, zei je. Wat doen die knopen?”',
-          why: 'Hij gaf de knopen zelf als haak. “Wat gaat goed” staat op je lijst en kan later nog; nu vertelt hij over iets anders.',
+          answer: '“Wat is er met die knopen aan de hand?”',
+          why: 'De knopen houden hem bezig, dus daar heeft hij het meeste over te vertellen. Hoeveel het er zijn, is met één getal beantwoord. De vraag op je lijst en die over zijn werk kunnen later nog.',
         },
         {
           q: 'Een naaister zegt: “De levering van de stof is steeds een drama.” Met welke vraag kan zij zelf zeggen wat er in dat woord zit?',
@@ -555,7 +555,7 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt nu precies weten wat er bij de vogels misgaat. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een dierverzorger vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt precies weten wat er bij de vogels misgaat. Welke vragen helpen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat weet je nog niet precies over de vogels?',
           options: [
@@ -783,16 +783,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe jij de boodschappen. Je wilt dit jaar iets op tafel zetten wat ze lekker vindt. Wat vraag je haar?',
-          hint: 'Na welke zin weet zij wat jij met haar antwoord doet?',
+          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe je de boodschappen. Je wilt weten wat ze het liefst op haar bord heeft. Wat vraag je haar?',
+          hint: 'Wat weet je na haar antwoord, en wat nog niet?',
           options: [
-            '“Ze zeggen dat kalkoen dit jaar nogal duur is.”',
-            '“U vindt kalkoen toch eigenlijk ook niet zo lekker?”',
-            '“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”',
-            '“Ik maak wel weer kalkoen, dan weet u wat u krijgt.”',
+            '“Ik maak dit jaar zalm. Dat vindt u toch ook wel lekker?”',
+            '“Was de kalkoen vorig jaar te droog? U mag het zeggen, hoor.”',
+            '“Ik doe morgen de boodschappen. Wat eet u graag met kerst?”',
+            '“Ik verras u dit jaar. Is er ook iets wat u echt niet lust?”',
           ],
-          answer: '“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”',
-          why: 'Eerst waarvoor je het nodig hebt, dan één vraag. De prijs is een hint waar ze maar uit moet komen, “toch eigenlijk ook niet” is een nepvraag, en met “weer kalkoen” heb jij al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord.',
+          answer: '“Ik doe morgen de boodschappen. Wat eet u graag met kerst?”',
+          why: 'Ze weet waarvoor je het vraagt, en ze kan van alles antwoorden. Vragen wat ze niet lust is handig als je wilt verrassen, maar dan weet je nog niet wat ze het liefst eet. Bij zalm heb je zelf al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord.',
         },
       ],
       situation: {

@@ -389,9 +389,9 @@ export default {
       level: 2,
       source: { lesson: "pm.plan.raci", quote: "A table with ten names that are all C means decisions will be slow" },
       q: "In your table with roles (RACI), “introduce new planning board” has an owner, and four people who give advice. At R, who does the work, there is nobody. What will probably go wrong?",
-      options: ["The board does not come: nobody feels called upon", "The decision takes long: too many people have a say", "Nobody can say whether the board is good enough", "The shifts hear too late that a board is coming"],
-      answer: "The board does not come: nobody feels called upon",
-      why: "Each thinks another will start. The owner says whether the board is good, but does not put it there. So ask today who is going to do it and write down that name. Four people giving advice is still manageable. With ten that becomes the problem.",
+      options: ["The board will not come: people wait for one another", "The decision takes long: too many people have a say", "Nobody can say whether the board is good enough", "The shifts hear too late that a board is coming"],
+      answer: "The board will not come: people wait for one another",
+      why: "Without a name at R, nobody thinks it is their job. The owner says whether the board is good, but does not put it up. So ask today who is going to do it and write down that name. Four people giving advice is still manageable. With ten, that becomes the problem.",
     },
     {
       id: "b38",

@@ -95,11 +95,11 @@ export default {
       said: 'What engineers say: “It’s a fifteen kW motor, but it’s only drawing nine. That’s nine kW, not fifteen, and it’s running at a lousy power factor.”',
       recall: [
         {
-          q: 'A press draws a lot of power in short bursts and very little while it waits between them. How do you find the energy it used in one shift?',
-          options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that reading shows the typical load', 'Use the power of each period for its own duration, because the load rises and falls during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
-          answer: 'Use the power of each period for its own duration, because the load rises and falls during the shift',
+          q: 'A press draws a lot of power when it strikes, and little when it waits. How do you work out how much energy it used in one shift?',
+          options: ['The highest power times the whole shift', 'The power at one moment times the whole shift', 'The power per period times its duration, added up', 'The power of the connection times the whole shift'],
+          answer: 'The power per period times its duration, added up',
           hint: 'Think about what the power does during the shift.',
-          why: 'Energy is power over time, so a changing load is counted part by part: the bursts use a lot briefly, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or a wait, and the contracted power is the size of the connection, not what flowed through it.',
+          why: 'Energy is power times time, so you count a changing load part by part. The highest power gives too much, and one reading may just fall on a strike. The connection says what the press may draw, not what it drew.',
         },
         {
           q: 'You put a clamp meter around the cable of a three-phase motor and read 50 A. The voltage is 400 V. You want to know how many kW the motor takes in. Which figure are you still missing?',
@@ -121,7 +121,7 @@ export default {
           why: 'A motor states what it can deliver at the shaft, at full load. It then takes a little more from the grid, because part of it becomes heat. If it runs at half load, it uses much less. So you cannot read from the plate what a motor is using now.',
         },
         {
-          q: 'A motor draws current that does work, and current that just goes back and forth for its magnetic field. The power factor says how large the useful part is. What is true? Choose all that apply.',
+          q: 'A motor draws current that does work, and current that just goes back and forth for its magnetic field. The power factor says how large the useful part is. What is true? Select all that apply.',
           kind: 'all',
           options: ['With a higher power factor the motor itself becomes more efficient', 'At a power factor of 1 all the current does useful work', 'A motor that has almost nothing to do has a low power factor', 'A low power factor makes the motor turn more slowly', 'With a low power factor more current runs through the cables'],
           answers: ['At a power factor of 1 all the current does useful work', 'A motor that has almost nothing to do has a low power factor', 'With a low power factor more current runs through the cables'],
@@ -259,10 +259,10 @@ export default {
         },
         {
           q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
-          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask how much was produced, because a month of low output uses less without saving anything', 'Agree, because less electricity used is by definition a saving for the plant', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
-          answer: 'Ask how much was produced, because a month of low output uses less without saving anything',
+          options: ['Agree, if the working days were the same', 'You ask how much was made that month', 'You ask what power cost that month', 'You ask how high the peak power was'],
+          answer: 'You ask how much was made that month',
           hint: 'Think about what a total depends on besides efficiency.',
-          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
+          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure. Even with the same number of working days, less may have been made. The price and the peak answer another question.',
         },
         {
           q: 'A Dutch plant wants to install a large electric boiler. In its region the power grid is full (grid congestion). What do you ask first?',
@@ -277,7 +277,7 @@ export default {
           why: 'Part of the air leaks away or goes to machines that can be switched off. If you buy on today’s use, the compressor is too large as soon as that is solved. You may not even need a new one then. Warranty, space and service come after that.',
         },
         {
-          q: 'Contracted transport capacity is the power a plant agrees with the grid operator in advance. Which statements about its peak power (kW) and its energy use (kWh) are right? Choose all that apply.',
+          q: 'Contracted transport capacity is the power a plant agrees with the grid operator in advance. Which statements about its peak power (kW) and its energy use (kWh) are right? Select all that apply.',
           kind: 'all',
           options: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'Solar panels on the roof lower the contracted transport capacity by themselves', 'One careless quarter-hour with many machines at once can set the charge for the whole month', 'The grid operator bills kWh, and the power in kW plays no part in it', 'The contracted transport capacity adjusts itself to the month’s use'],
           answers: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'One careless quarter-hour with many machines at once can set the charge for the whole month'],
@@ -429,7 +429,7 @@ export default {
           why: 'It works like a swing: push in the right rhythm and it goes higher and higher. Capacitors and transformer together also have such a rhythm (resonance). Coils in front of the capacitors shift that rhythm. Bigger fuses solve nothing and are dangerous. Motors on a drive actually start gently.',
         },
         {
-          q: 'The power factor says what share of the current really does work. What makes it low in a plant? Choose all that apply.',
+          q: 'The power factor says what share of the current really does work. What makes it low in a plant? Select all that apply.',
           kind: 'all',
           options: ['A thicker cable to the main distribution board', 'Lightly loaded induction motors', 'Transformers running almost empty', 'A high efficiency of the motors', 'Welding sets', 'Older lighting'],
           answers: ['Lightly loaded induction motors', 'Transformers running almost empty', 'Welding sets', 'Older lighting'],
@@ -566,10 +566,10 @@ export default {
           why: 'Lighting, leaks and standby carry on even when nothing is made: that is the fixed part. The rest grows with output. With an average per tonne you predict too little in a quiet month, because the fixed part does not shrink. The saving is the prediction minus the real use.',
         },
         {
-          q: 'In a month with low output, kWh per tonne rose, though no one ran the line worse. What is the most likely reason?',
-          options: ['The meter reads high when output is low', 'The grid tariff rises when output falls', 'Base load is spread over fewer tonnes', 'Operators waste more energy on slow days'],
-          answer: 'Base load is spread over fewer tonnes',
-          why: 'The fixed part of the energy stays while the tonnes drop, so the ratio rises by itself.',
+          q: 'In a month with low output the energy use per tonne rose. The settings, the number of starts and the weather were the same as the month before. What is the most likely reason?',
+          options: ['The line started up more often, and that costs energy', 'The plant used more heating, because it was colder', 'The fixed energy use was spread over fewer tonnes', 'The machines were set wrongly for a low output'],
+          answer: 'The fixed energy use was spread over fewer tonnes',
+          why: 'A plant also uses energy when little comes out: lighting, ventilation, compressors. That fixed part, the base load, stays while the tonnes drop. So per tonne it rises by itself. More starts or colder weather can explain it too, but those were the same here.',
         },
         {
           q: 'You want to prove what a new compressor saves. It has a meter of its own that measures all its electricity before and after the project. A protocol for such proof (IPMVP) has four ways. Which one do you use here?',
@@ -578,13 +578,13 @@ export default {
           why: 'The meter hangs on the project and you need not estimate anything. On the main meter a busy month or a new line can hide your saving. A meter of its own does cost money. If the saving is small and something runs very evenly, one measurement with an estimate can be enough.',
         },
         {
-          q: 'A supplier promises 12% energy savings from a new control system in his brochure. What is the best response?',
-          options: ['Put the 12% in the action plan of the energy review', 'Ask what it was compared with, at what output and how it was measured', 'Ask for a higher percentage, because a brochure is usually cautious', 'Install the system and derive the saving from the next year’s energy bill'],
-          answer: 'Ask what it was compared with, at what output and how it was measured',
-          why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know what it was compared with (the baseline) and how it was measured can you see whether it holds for you. On a bill a year later everything is mixed up.',
+          q: 'A supplier promises 12% energy savings from a new control system in his brochure. You want to know whether that figure says anything about your plant. What is the best first question?',
+          options: ['How many plants in our sector already have this system?', 'What was the 12% compared with, and at what output?', 'What do you pay back if the 12% is not reached?', 'How soon does the system pay back at 12% savings?'],
+          answer: 'What was the 12% compared with, and at what output?',
+          why: 'Twelve percent less than what? If the plant in the brochure also made less at the time, its use fell by itself. Only when you know the starting point (the baseline) can you apply the 12% to yours. A guarantee is a good question for the contract, but that needs a clear starting point too.',
         },
         {
-          q: 'ISO 50001 is a standard for companies that want to work on their energy use in a planned way. What belongs to it? Choose all that apply.',
+          q: 'ISO 50001 is a standard for companies that want to work on their energy use in a planned way. What belongs to it? Select all that apply.',
           kind: 'all',
           options: ['A study that finds the biggest energy users', 'A guarantee that energy use falls once the certificate is on the wall', 'For the big users a measure, a starting point and a target', 'Action plans, and checking again and again whether they helped'],
           answers: ['A study that finds the biggest energy users', 'For the big users a measure, a starting point and a target', 'Action plans, and checking again and again whether they helped'],
@@ -740,7 +740,7 @@ export default {
           why: 'Heat makes the insulation around the copper wires old and brittle sooner. The motor does not fail at once, but it does break down much earlier. If it is 20 °C too hot, only a quarter is left. So look for the cause: overload, dirt on the cooling or a room that is too warm.',
         },
         {
-          q: 'Electric motors have a class from IE1 to IE5, which says how efficient they are. You help a factory choose new motors. What is true? Choose all that apply.',
+          q: 'Electric motors have a class from IE1 to IE5, which says how efficient they are. You help a factory choose new motors. What is true? Select all that apply.',
           kind: 'all',
           options: ['IE1 is the most efficient and IE5 the least', 'The class is on the plate on the motor', 'A motor with a higher class turns faster', 'A higher class pays mainly on motors that run many hours', 'In the EU you may still buy most new motors in IE1'],
           answers: ['The class is on the plate on the motor', 'A higher class pays mainly on motors that run many hours'],
@@ -1050,7 +1050,7 @@ export default {
           why: 'On a direct start a motor briefly draws 6 to 8 times its normal current. That heat must be gone before the next start. So the protection is doing its job here. If you set it higher or keep resetting, the motor gets too hot and can burn out.',
         },
         {
-          q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Choose all that apply.',
+          q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Select all that apply.',
           kind: 'all',
           options: ['A grid frequency that is too low at the motor', 'Poor lubrication of the bearings', 'A supply cable that is too thick to the motor', 'A poor supply voltage', 'Too many starts per hour'],
           answers: ['Poor lubrication of the bearings', 'A poor supply voltage', 'Too many starts per hour'],
@@ -1190,19 +1190,19 @@ export default {
           why: 'When production is down, whatever is quick wins. That may be an old motor that uses too much power for years. With a list you know beforehand which motors run a lot and so deserve an efficient successor, and you can have it ready in time.',
         },
         {
-          q: 'A rewind shop offers a cheap repair: it strips the old winding by burning it out at a high, uncontrolled temperature. Why should you care?',
-          options: ['The motor will turn the other way afterwards', 'The motor loses its IE label and cannot be sold', 'The heat can damage the iron, so it needs more power', 'Rewinding is no longer allowed under EU rules'],
-          answer: 'The heat can damage the iron, so it needs more power',
-          why: 'Inside a motor are thin metal sheets with an insulating layer between them: the core. If that gets too hot, the layer disappears and extra currents run through the metal. The motor runs warmer and uses more electricity for years. So ask whether the shop controls and records the temperature.',
+          q: 'An old motor, long out of warranty, needs new copper wire. A cheap shop burns out the old winding at a high temperature that it does not control. The motor simply runs afterwards. Why can this still become expensive?',
+          options: ['The new winding was weakened by the burning out', 'The motor loses the warranty of its manufacturer', 'The motor takes more power, as the iron is damaged', 'The motor runs slower, as the copper is thinner'],
+          answer: 'The motor takes more power, as the iron is damaged',
+          why: 'Inside a motor are thin metal sheets with an insulating layer between them. If that gets too hot, the layer can disappear and extra currents run through the metal. The motor then uses more for years. The new winding only goes in after the burning. Ask whether the shop controls and records the temperature.',
         },
         {
-          q: 'A large fan motor that runs many hours has burnt out. A rewind costs almost half of a new, efficient IE4 motor. What belongs in the decision under a good motor policy?',
-          options: ['The repair price: it is below the new price, so rewinding wins', 'What the energy loss after a rewind costs at so many running hours', 'Which supplier can deliver the motor first, whatever the energy use', 'The brand of the old motor, because another brand does not fit the foundation'],
-          answer: 'What the energy loss after a rewind costs at so many running hours',
-          why: 'A rewind is only cheap when the repair stays well below the new price and the energy loss is small. At many running hours the more efficient motor often pays for itself.',
+          q: 'A large fan motor has burnt out. It runs almost all year. A spare motor is in place now, so there is no rush. A rewind costs almost half of a new, efficient motor. What weighs most in the choice?',
+          options: ['Which motor of the two can be delivered fastest', 'What the difference in power costs per year', 'What the old motor cost when it was bought', 'How much lower the bill for the rewind is'],
+          answer: 'What the difference in power costs per year',
+          why: 'For a motor that runs so many hours, electricity is by far the largest cost. A small difference in efficiency then adds up every year and can outgrow what you save on the repair. Delivery time weighs most if the line stands still. What the old motor once cost no longer changes anything.',
         },
         {
-          q: 'A plant wants shorter downtime at a motor failure. Which measures help? Choose all that apply.',
+          q: 'A plant wants shorter downtime at a motor failure. Which measures help? Select all that apply.',
           kind: 'all',
           options: ['Standardise sizes and mountings so that one spare motor covers several', 'Sell the spares for critical motors to save stock costs', 'Hold spares for the critical motors', 'Go mainly by the lowest price when buying', 'Allow for lead times of weeks or months on large motors'],
           answers: ['Standardise sizes and mountings so that one spare motor covers several', 'Hold spares for the critical motors', 'Allow for lead times of weeks or months on large motors'],
@@ -1334,11 +1334,11 @@ export default {
       said: 'What engineers say: “Every time that crusher starts DOL the whole hall dips. Soft starter won’t pull it loaded; it needs a drive.”',
       recall: [
         {
-          q: 'A conveyor motor on a stiff supply is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
-          options: ['The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The motor overshoots its running speed at first, so the belts are pulled too far and stretch'],
-          answer: 'The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock',
+          q: 'The motor of a conveyor is switched straight onto the mains, with no control in between. The belt and the couplings wear out quickly. How can the start explain that?',
+          options: ['The motor puts its full force on the belt at once', 'The motor runs slower than the mains, so the belt slips', 'The motor has little force at the start, so the belt scrubs', 'The motor runs too fast at first, so the belt stretches'],
+          answer: 'The motor puts its full force on the belt at once',
           hint: 'Think about what the motor does to the machine in the first second.',
-          why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The motor does not overshoot: its rotor stays just below the speed of the field. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
+          why: 'Without control the belt gets the whole starting torque (the turning force at the start) in one blow. The motor does not overshoot: it stays just below its top speed. And the force at the start is high, not low.',
         },
         {
           q: 'A motor drives a mixer. For one recipe it has to turn slowly for hours, for another fast. Which device do you put between the grid and the motor?',
@@ -1359,7 +1359,7 @@ export default {
           why: 'A fan starts with little load and needs no speed control, so a soft starter limits the inrush at low cost.',
         },
         {
-          q: 'With a variable frequency drive you can choose the speed of a motor. Which side effects can such a drive have? Choose all that apply.',
+          q: 'With a variable frequency drive you can choose the speed of a motor. Which side effects can such a drive have? Select all that apply.',
           kind: 'all',
           options: ['It raises the starting current to 6 to 8 times the rated current', 'It draws its current in bursts and so pollutes the power supply', 'Fast switching can drive current through the motor bearings, which then get pitted', 'With a drive, screened cables and filters are no longer needed', 'It saves as much on a constant torque load as on a fan'],
           answers: ['It draws its current in bursts and so pollutes the power supply', 'Fast switching can drive current through the motor bearings, which then get pitted'],
@@ -1510,10 +1510,10 @@ export default {
           why: 'A drive only saves when it makes the pump run slower. Sometimes it is left at full speed after fitting and the old valve simply keeps controlling. Then the pump uses just as much, and the loss of the drive comes on top. Look at the speed over the last few weeks.',
         },
         {
-          q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a variable speed drive?',
+          q: 'For half the year a fan has to deliver just 70% of its air. That can be done with a damper in the duct or a variable-speed drive on the motor. Why does the damper cost much more power?',
           hint: 'Both give the same 70% flow. Ask how each one gets there, and what the motor is doing meanwhile.',
-          options: ['The damper leaves the motor at full speed and holds back pressure; the drive lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A variable speed drive has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the drive the flow but not the resistance'],
-          answer: 'The damper leaves the motor at full speed and holds back pressure; the drive lowers the speed',
+          options: ['With the damper the motor runs on at full speed', 'The damper makes the motor run heavier than normal', 'The drive uses no power itself, the damper does', 'The damper lets less air through than the drive'],
+          answer: 'With the damper the motor runs on at full speed',
           why: 'With a damper the motor simply runs on at full speed, and the extra pressure is lost in the damper. A drive does not even make that pressure: it lets the fan run slower. The power then falls with the cube: at 70% speed about a third is left.',
         },
         {
@@ -1809,10 +1809,10 @@ export default {
           why: 'STO stops the drive from making torque; it is not isolation, and the drive stays live.',
         },
         {
-          q: 'A hoist motor of 22 kW often feeds back a lot of power while lowering. What is the logical choice for that energy?',
-          options: ['A braking resistor that turns the energy into heat', 'A regenerative drive that returns the energy', 'A bigger motor that takes over the braking', 'A soft starter that cushions the load while lowering'],
-          answer: 'A regenerative drive that returns the energy',
-          why: 'A load that is lowered pushes the motor round, like a bicycle rolling down a hill. That produces electricity. If it happens often, it is a waste to burn it off: the drive sends it back to the plant grid. If braking happens only once a day, a resistor is cheaper and good enough.',
+          q: 'A hoist lowers heavy loads all day. The load going down then pushes the motor round, which keeps producing a lot of energy. Which choice suits that energy?',
+          options: ['A braking resistor, which turns the energy into heat', 'A drive that feeds the energy back into the grid', 'A soft starter, which lowers the load more gently', 'A heavier motor, which absorbs the energy itself'],
+          answer: 'A drive that feeds the energy back into the grid',
+          why: 'A motor that is pushed round produces electricity, like a bicycle dynamo. If that happens all day, it is a waste to burn it off: the drive sends it to the plant grid. If a machine brakes only once a day, a resistor is cheaper and good enough. A soft starter only helps with starting and stopping.',
         },
         {
           q: 'A machine builder chooses heavy-duty drives everywhere, which can take 150% current for a while. Also for cooling water pumps, which start light and are rarely overloaded. What do you ask him?',
@@ -1840,7 +1840,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A machine was stopped with STO (safe torque off), so the drive makes no more torque. Now a fitter has to work on the motor. Which steps belong to that? Choose all that apply.',
+          q: 'A machine was stopped with STO (safe torque off), so the drive makes no more torque. Now a fitter has to work on the motor. Which steps belong to that? Select all that apply.',
           kind: 'all',
           options: ['Lock out the drive and verify the absence of voltage', 'Treat the STO stop as isolation', 'Wait until the capacitors in the drive are empty, as the label says', 'Start as soon as the motor has stopped', 'Remember that the drive itself stays live'],
           answers: ['Lock out the drive and verify the absence of voltage', 'Wait until the capacitors in the drive are empty, as the label says', 'Remember that the drive itself stays live'],
@@ -2154,7 +2154,7 @@ export default {
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
         },
         {
-          q: 'A lab measures how clean the oil in a machine is. It gives a code, for example 18/16/13. What do you need to know about it? Choose all that apply.',
+          q: 'A lab measures how clean the oil in a machine is. It gives a code, for example 18/16/13. What do you need to know about it? Select all that apply.',
           kind: 'all',
           options: ['The higher the numbers, the cleaner the oil', 'The three numbers are about coarse, medium and fine particles', 'One point lower means about half as many particles', 'The code also shows how thick and syrupy the oil is', 'Dirt in the oil is one of the biggest causes of failures'],
           answers: ['The three numbers are about coarse, medium and fine particles', 'One point lower means about half as many particles', 'Dirt in the oil is one of the biggest causes of failures'],
@@ -2312,7 +2312,7 @@ export default {
           why: 'This figure, kW per m³ of air per minute, is a kind of fuel use per kilometre. System B needs 3 kW more on top of 6: half as much again. So at the same electricity price the same air costs half as much more too. That lets you compare systems fairly, even if they differ in size.',
         },
         {
-          q: 'A factory puts a large vessel behind its compressors in which compressed air is kept. What does it gain? Choose all that apply.',
+          q: 'A factory puts a large vessel behind its compressors in which compressed air is kept. What does it gain? Select all that apply.',
           kind: 'all',
           options: ['The air comes out of the vessel completely dry', 'If a machine briefly needs a lot of air, the vessel supplies it', 'If the compressor fails, the factory can run on for hours', 'The compressors have to switch on and off less often', 'The pressure in the pipes varies less'],
           answers: ['If a machine briefly needs a lot of air, the vessel supplies it', 'The compressors have to switch on and off less often', 'The pressure in the pipes varies less'],
@@ -2358,10 +2358,10 @@ export default {
       title: 'Fluid power: safe by design, and choosing the actuator',
       pre: [
         {
-          q: 'A pneumatic machine is switched off and its main air valve closed. One cylinder still holds a clamp shut. Why?',
-          options: ['The PLC still holds the valve output on', 'The compressor keeps running in the background', 'Air trapped behind a valve keeps the pressure', 'The cylinder is spring-loaded to open'],
-          answer: 'Air trapped behind a valve keeps the pressure',
-          why: 'The valve stops new air, but the air that is already in the cylinder cannot get out. It keeps pushing, just as in a pumped-up tyre. If you loosen a hose, the clamp can move suddenly. So first secure what can move, vent, and check that the pressure is really gone.',
+          q: 'A compressed-air machine is off: the power is cut and the main air valve is closed. Yet a cylinder without a spring still holds a clamp firmly shut. What is the likely reason?',
+          options: ['The control system still operates the valve of the clamp', 'The compressor still feeds air to the clamp', 'The air in the cylinder is trapped and keeps pushing', 'A spring holds the clamp shut once the air pressure is gone'],
+          answer: 'The air in the cylinder is trapped and keeps pushing',
+          why: 'The valve stops new air, but the air in the cylinder cannot get out and keeps pushing, as in a pumped-up tyre. If you loosen a hose, the clamp can move suddenly and injure someone. So first secure what can move, vent, and check that the pressure is gone.',
         },
       ],
       parts: [
@@ -2445,10 +2445,10 @@ export default {
       said: 'What engineers say: “Isolator off isn’t enough. Dump the air, block the ram, check the gauge reads zero, then try it. And that hose is nine years old.”',
       recall: [
         {
-          q: 'The ram of a hydraulic press is raised, and the pump is locked out. What makes it safe to reach under the ram?',
-          options: ['Switching off the pump motor at the panel', 'Blocking the ram, proving zero pressure', 'Closing the directional valve by hand', 'Pressing and latching the emergency stop'],
-          answer: 'Blocking the ram, proving zero pressure',
-          why: 'The ram hangs on oil. If a valve leaks or a hose bursts, it comes down, even with the pump off. A sturdy block or a pin holds it, whatever the oil does. Then check that the pressure is at zero and try to start. An emergency stop does not hold the ram.',
+          q: 'The heavy ram of a hydraulic press hangs raised on oil pressure. The pump is switched off and locked out. A technician has to work under the ram. What has to happen first, and in what order?',
+          options: ['Release the pressure, prove zero and then block the ram', 'Block the ram, then release the pressure and prove zero', 'Close the control valve of the press, then measure leaks', 'Latch the emergency stop of the press, then try to start'],
+          answer: 'Block the ram, then release the pressure and prove zero',
+          why: 'The ram hangs on oil. If you release the pressure first, it comes down and can crush someone: the block is too late. So first a sturdy block or pin, then release the pressure, check for zero and try to start. A valve can leak, and an emergency stop holds nothing up.',
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
@@ -2463,10 +2463,10 @@ export default {
           why: 'The valve sits on the cylinder itself, so before the hose that bursts. Without a control signal it stays shut and the oil cannot get out. This is called a load-holding valve. A valve in the hose only slows things down. Even with such a valve, never go under a load that is not blocked.',
         },
         {
-          q: 'A pneumatic cylinder at 6 bar holds 1 litre. Yet the compressor has to draw in about 7 litres of outside air for each filling. Why is that?',
-          options: ['The piston has to move the rod itself during the stroke too', 'The cylinder leaks more by nature than a hydraulic cylinder', 'The air in the cylinder is compressed, so much more of it fits in', 'The air has to be dried again before the next stroke'],
-          answer: 'The air in the cylinder is compressed, so much more of it fits in',
-          why: 'The air in the cylinder is compressed. At 6 bar it holds about seven times as much ordinary outside air as would fit without pressure. The compressor first has to draw in and compress all that air, and after the stroke you simply blow it away. That is why a small cylinder that moves often is still a big user.',
+          q: 'A compressed-air cylinder at 6 bar holds 1 litre. There are no leaks. Yet the compressor has to draw in about 7 litres of outside air for each filling. Why is that?',
+          options: ['The cylinder is filled on two sides in one stroke', 'The dryer and filters keep a large part of the outside air', 'The air in the cylinder is strongly compressed', 'The air expands from the heat of the compressor'],
+          answer: 'The air in the cylinder is strongly compressed',
+          why: 'At 6 bar the same space holds about seven times as much air as outside. The compressor first has to draw in and compress all that air, and after the stroke you blow it away. That is why a small cylinder that moves often is a big user. Drying costs something too, but not nearly as much.',
         },
         {
           q: 'A builder makes a machine that moves with oil and with compressed air. For safety he needs three documents. What is each about?',

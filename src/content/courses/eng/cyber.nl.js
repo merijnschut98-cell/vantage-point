@@ -119,16 +119,16 @@ export default {
           "why": "De gegevens zijn er nog, maar niemand kan erbij, en daardoor stopt het werk. Dat is beschikbaarheid. Vertrouwelijkheid is geraakt als iemand de orders kan lezen, integriteit als iemand ze ongemerkt verandert. In een fabriek is stilstand vaak het duurst, dus daar begint het gesprek over beveiliging meestal."
         },
         {
-          "q": "Een leverancier biedt een bewakingsdienst voor de fabriek aan, met een jaarprijs die ver onder de schade van één ransomwarestop ligt. Een collega zegt: “Dan verdient die zichzelf terug.” Wat is het juiste antwoord?",
+          "q": "Een leverancier biedt een bewakingsdienst tegen hackers aan. De jaarprijs is veel lager dan de schade van één grote aanval. Een collega zegt: “Dan verdient die zichzelf terug.” Wat antwoord je?",
           "options": [
-            "Mee eens: één stop kost veel meer dan de dienst, dus die bespaart geld",
-            "Mee eens: de dienst haalt het verwachte jaarverlies weg, en dat is veel hoger dan de prijs",
-            "Nog niet: het loont als de daling van het verwachte jaarverlies groter is dan de prijs",
-            "Nog niet: het loont pas als de fabriek een stop heeft gehad die de dienst had voorkomen"
+            "Klopt, want één aanval kost veel meer dan de dienst",
+            "Klopt, want met die dienst komt er geen aanval meer",
+            "Dat hangt af van hoeveel schade de dienst per jaar scheelt",
+            "Dat weet je pas als er een aanval is geweest"
           ],
-          "answer": "Nog niet: het loont als de daling van het verwachte jaarverlies groter is dan de prijs",
+          "answer": "Dat hangt af van hoeveel schade de dienst per jaar scheelt",
           "hint": "Wat is er anders aan het risico van de fabriek als de dienst draait?",
-          "why": "Je zet de prijs tegenover wat de maatregel van het verwachte verlies (kans maal schade per jaar) afhaalt, niet tegenover de schade van één stop. Een dienst die kans of schade nauwelijks verandert, kan meer kosten dan die bespaart, hoe groot één stop ook is."
+          "why": "Vergelijk de prijs met wat de dienst van het verwachte verlies afhaalt: de kans maal de schade per jaar. Verandert de dienst weinig aan de kans of de schade, dan kost hij meer dan hij oplevert, hoe duur één aanval ook is."
         },
         {
           "q": "Een server in de fabriek heeft een bekende fout die al twee jaar niet is bijgewerkt. Hoe noem je die fout?",
@@ -369,20 +369,20 @@ export default {
           "why": "Elke minuut telt. IT kan je sessies afsluiten, inlogpogingen nakijken en collega’s waarschuwen. Zelf wijzigen laat de rest open."
         },
         {
-          "q": "Welke van deze dingen zijn tekenen van een phishing-mail? Selecteer alles wat past.",
+          "q": "Je krijgt een onverwachte mail. Welke dingen wijzen op phishing, dus op een oplichter die je iets wil laten doen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Hij dringt aan om vandaag te handelen, voordat je kunt controleren",
-            "Het is een mail van een collega over de vergadering van vanochtend waar jullie allebei bij waren",
-            "Het afzenderadres lijkt op dat van de echte leverancier, maar klopt net niet",
-            "Het echte adres van de link verschilt van de getoonde tekst"
+            "Je moet vandaag nog iets doen",
+            "De mail gaat over de vergadering van vanochtend",
+            "Het adres van de afzender klopt net niet",
+            "De link gaat naar een ander adres dan er staat"
           ],
           "answers": [
-            "Hij dringt aan om vandaag te handelen, voordat je kunt controleren",
-            "Het afzenderadres lijkt op dat van de echte leverancier, maar klopt net niet",
-            "Het echte adres van de link verschilt van de getoonde tekst"
+            "Je moet vandaag nog iets doen",
+            "Het adres van de afzender klopt net niet",
+            "De link gaat naar een ander adres dan er staat"
           ],
-          "why": "Haast, een bijna kloppende afzender en een link die ergens anders heen leidt zijn de klassieke tekenen. Een mail over iets waarvan je weet dat het gebeurd is, is op zich niet verdacht."
+          "why": "Haast, een bijna kloppende afzender en een link die ergens anders heen leidt, zijn de klassieke tekenen. Een mail over een vergadering waar je zelf bij was, is op zich niet verdacht."
         },
         {
           "q": "Aanvallers proberen je op verschillende manieren te misleiden. Welke naam past het best bij elke situatie?",
@@ -679,15 +679,15 @@ export default {
       "title": "Minimale rechten en accountbeheer",
       "pre": [
         {
-          "q": "Een procesengineer leest mail en surft met hetzelfde account waarmee ook servers worden beheerd. Wat is het grootste risico?",
+          "q": "Een procesengineer leest zijn mail en beheert servers met hetzelfde persoonlijke account. Het wachtwoord is lang en niemand anders kent het. Je geeft hem een tweede account, voor het beheer. Wat wint de fabriek daar vooral mee?",
           "options": [
-            "Zijn beheeraccount krijgt door de mail extra spam te verwerken",
-            "Het risico is klein zolang het wachtwoord lang genoeg is",
-            "Zijn pc wordt trager door de extra rechten",
-            "Eén phishingmail geeft de aanvaller meteen beheerrechten"
+            "Er komen minder valse mails bij de procesengineer binnen",
+            "Zijn wachtwoord is voor een aanvaller lastiger te raden",
+            "Je ziet beter dat híj iets aan een server heeft gewijzigd",
+            "Een klik op een valse mail geeft geen beheerrechten meer"
           ],
-          "answer": "Eén phishingmail geeft de aanvaller meteen beheerrechten",
-          "why": "Malware draait met de rechten van wie klikt. Met een apart beheerdersaccount voor beheerwerk raakt een klik in de mail alleen een gewoon account."
+          "answer": "Een klik op een valse mail geeft geen beheerrechten meer",
+          "why": "Kwaadaardige software werkt met de rechten van wie klikt. Met één account krijgt een aanvaller via de mail meteen de servers erbij; een lang wachtwoord helpt daar niet tegen. Dat híj iets wijzigde, kon je al zien, want het account was persoonlijk. Bij een gedeeld account was dat juist de winst."
         }
       ],
       "parts": [
@@ -816,15 +816,15 @@ export default {
           "why": "Een account van iemand die weg is, houdt niemand meer in de gaten. Gebruikt een ander het, dan valt dat niet op. HR weet als eerste wie er vertrekt en wanneer. Loopt het afsluiten vanzelf mee met die datum, dan hoeft niemand eraan te denken."
         },
         {
-          "q": "Bedieners van een lijn delen één login op het bedieningsscherm (HMI). Je wilt achteraf kunnen zien wie wat deed, zonder dat het werk trager wordt. Wat werkt het best?",
+          "q": "Bedieners van een lijn delen één login op het bedieningsscherm. Je wilt kunnen zien wie een instelling heeft gewijzigd. Wijzigingen opschrijven werd vergeten, en kijken op het scherm moet vlot blijven gaan. Wat kies je?",
           "options": [
-            "Iedereen krijgt een persoonlijk beheerdersaccount op de HMI",
-            "Het gedeelde account krijgt een langer wachtwoord dat maandelijks wordt gewijzigd",
-            "Gedeeld account om te kijken, eigen badge om iets te wijzigen",
-            "De HMI krijgt geen login meer, zodat niemand zich buitengesloten voelt"
+            "Een eigen login voor iedereen, ook om te kijken",
+            "Een gedeelde login, met een lijst om af te tekenen",
+            "Een gedeelde login om te kijken, een badge om te wijzigen",
+            "Een gedeelde login per ploeg, met een eigen wachtwoord"
           ],
-          "answer": "Gedeeld account om te kijken, eigen badge om iets te wijzigen",
-          "why": "Wie alleen even kijkt, kan niets stukmaken en hoeft dus niet steeds in te loggen. Wie een instelling wijzigt, moet je later kunnen terugvinden, want zo zoek je de oorzaak van afkeur. Iedereen beheerder maken geeft wel namen, maar ook veel te veel rechten."
+          "answer": "Een gedeelde login om te kijken, een badge om te wijzigen",
+          "why": "Wie kijkt, kan niets veranderen en hoeft dus niet steeds in te loggen. Wie een instelling wijzigt, moet je later kunnen vinden, want zo zoek je de oorzaak van afkeur. Een eigen login voor alles geeft ook namen, maar maakt kijken traag. Een login per ploeg zegt nog niet welke persoon het was."
         },
         {
           "q": "Een fabriek gaat werken met minimale rechten: je krijgt wat je taak nodig heeft, zolang dat nodig is. Wat past daarbij? Kies alle juiste antwoorden.",
@@ -1036,15 +1036,15 @@ export default {
           "why": "De leverancier maakt de PLC’s, schermen en software, en moet zorgen dat daar geen gaten in zitten. De fabriek is de eigenaar, en een integrator bouwt de onderdelen tot een lijn. De norm is geen wet, dus de leverancier controleert ook niemand namens de overheid."
         },
         {
-          "q": "Een lijn uit 2012 heeft HMI’s op Windows 7, waarvoor de gratis ondersteuning in januari 2020 stopte. De lijn moet nog tot 2032 draaien. Wat betekent dat voor de beveiliging?",
+          "q": "De schermen waarmee operators een lijn bedienen, draaien op Windows 7. Daarvoor komen sinds 2020 geen gratis updates meer. De lijn moet nog tot 2032 mee. Wat betekent dat voor de beveiliging?",
           "options": [
-            "Hij draait jaren zonder gratis updates, dus afschermen met zones en firewalls is extra belangrijk",
-            "Niets bijzonders: een HMI op een oud Windows is geen doelwit voor aanvallers",
-            "De lijn moet meteen vervangen worden, want Windows 7 mag wettelijk niet meer draaien in een productielijn",
-            "De leverancier van de lijn moet de HMI’s met Windows 7 up-to-date houden"
+            "De lijn moet extra goed worden afgeschermd van andere netwerken",
+            "Weinig: een oud systeem is geen doelwit voor aanvallers",
+            "De lijn moet stoppen, want Windows 7 is verboden",
+            "De leverancier van de lijn moet Windows 7 bijwerken"
           ],
-          "answer": "Hij draait jaren zonder gratis updates, dus afschermen met zones en firewalls is extra belangrijk",
-          "why": "Na het einde van de ondersteuning blijven gevonden lekken open. In OT kun je de HMI vaak niet snel vervangen, dus afschermen wordt de belangrijkste verdediging."
+          "answer": "De lijn moet extra goed worden afgeschermd van andere netwerken",
+          "why": "Nieuwe lekken worden niet meer gedicht. In een fabriek kun je zulke schermen vaak niet snel vervangen. Dan wordt afschermen de belangrijkste verdediging: de lijn in een eigen deel van het netwerk, met een firewall ervoor."
         },
         {
           hint: 'Waarom legden de bouwers van een kasteel ook een gracht en een toren aan, in plaats van alleen de muur hoger te maken?',
@@ -1459,7 +1459,7 @@ export default {
       "recall": [
         {
           hint: 'De leverancier noemt dit getal voordat de component bij jou hangt. Wat kan hij op dat moment weten, en wat niet?',
-          "q": "Een leverancier zegt dat zijn PLC beveiligingsniveau 2 aankan. De norm IEC 62443 noemt dat het capaciteitsniveau (SL-C). Wat weet je dan over jouw installatie?",
+          "q": "Een leverancier zegt dat zijn machinebesturing (PLC) beveiligingsniveau 2 aankan. De norm IEC 62443 noemt dat het capaciteitsniveau (SL-C). Wat weet je dan over jouw installatie?",
           "options": [
             "Welk niveau jouw deel van het netwerk nu echt haalt",
             "Hoeveel aanvallen op de installatie het per jaar stopt",
@@ -1493,15 +1493,15 @@ export default {
           "why": "Niveau 2 is de eerste stap boven een vergissing: iemand wil echt naar binnen, maar gebruikt gewone hulpmiddelen en weet weinig van fabrieken. Kent hij de techniek van de fabriek, dan zit je op niveau 3. Heeft hij ook heel veel geld en tijd, zoals een staat, dan is het niveau 4."
         },
         {
-          "q": "Een leverancier zegt: “Onze PLC is gecertificeerd voor beveiligingsniveau 2, dus jullie zone haalt nu ook niveau 2.” Wat klopt daar niet aan?",
+          "q": "Een leverancier zegt: “Onze machinebesturing is gecertificeerd voor beveiligingsniveau 2, dus jullie deel van het netwerk haalt nu ook niveau 2.” Wat klopt daar niet aan?",
           "options": [
-            "PLC’s kunnen onder IEC 62443 niet worden gecertificeerd",
-            "Wat een onderdeel kan, is nog niet wat de hele zone haalt",
-            "Een PLC valt niet onder IEC 62443: de norm gaat over zones en conduits",
-            "Niveau 2 is te laag voor een zone in een fabriek"
+            "Een leverancier mag zijn eigen product niet beoordelen",
+            "Eén onderdeel zegt nog niets over het hele deel",
+            "De norm geldt voor netwerken en niet voor apparaten",
+            "De besturing moet bij jullie nog eens getest worden"
           ],
-          "answer": "Wat een onderdeel kan, is nog niet wat de hele zone haalt",
-          "why": "De PLC is één apparaat. Of het hele deel van het netwerk niveau 2 haalt, hangt ook af van de andere apparaten, de doorgangen en de instellingen. Een gecertificeerde PLC waarop het standaardwachtwoord nog staat, houdt een aanvaller nauwelijks tegen."
+          "answer": "Eén onderdeel zegt nog niets over het hele deel",
+          "why": "De besturing (PLC) is één apparaat, en haar certificaat kan gewoon kloppen. Of het hele deel van het netwerk, een zone, niveau 2 haalt, hangt ook af van de andere apparaten, de doorgangen en de instellingen. Een gecertificeerde PLC waarop het standaardwachtwoord nog staat, houdt een aanvaller nauwelijks tegen."
         },
         {
           "q": "Een fabriek kiest voor elk deel van haar netwerk hoe sterk het beveiligd moet zijn: van 1 (tegen vergissingen) tot 4 (tegen aanvallers met heel veel middelen). Wat is verstandig? Kies alle juiste antwoorden.",
@@ -2413,7 +2413,7 @@ export default {
           "why": "Ketenbeveiliging gaat over de risico’s van leveranciers en dienstverleners, zoals hun toegang tot je systemen."
         },
         {
-          "q": "Welke van deze onderwerpen horen bij de tien onderwerpen van de zorgplicht (artikel 21)? Selecteer alles wat past.",
+          "q": "Welke van deze onderwerpen horen bij de tien onderwerpen van de zorgplicht (artikel 21)? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Bedrijfscontinuïteit, met back-ups en crisisbeheer",
@@ -2644,15 +2644,15 @@ export default {
           "why": "De klok loopt vanaf het moment dat je weet dat er iets ernstigs is, niet vanaf het einde van het onderzoek. Vrijdagavond telt dus mee, en het weekend ook. De eerste melding mag kort zijn: het is een waarschuwing. Spreek vooraf af wie buiten kantooruren mag beslissen of iets ernstig genoeg is."
         },
         {
-          "q": "Bij een ransomware-aanval zijn ook personeelsgegevens buitgemaakt. Wat moet er naast de melding onder de Cyberbeveiligingswet nog gebeuren?",
+          "q": "Bij een ransomware-aanval zijn ook kopieën van paspoorten van medewerkers gestolen. De aanval zelf is al gemeld onder de Cyberbeveiligingswet. Welke melding moet er door die gestolen kopieën nog bij?",
           "options": [
-            "Niets, want één melding bij het NCSC dekt de hele situatie",
-            "Een bericht aan de getroffen medewerkers in plaats van een melding bij een autoriteit",
+            "Een aanvulling op de melding bij het NCSC, het cybercentrum",
+            "Een bericht aan de medewerkers, in plaats van een melding",
             "Een datalekmelding bij de Autoriteit Persoonsgegevens",
-            "Een melding bij de Kamer van Koophandel binnen een week"
+            "Een aangifte bij de politie, binnen 72 uur na de aanval"
           ],
           "answer": "Een datalekmelding bij de Autoriteit Persoonsgegevens",
-          "why": "De AVG heeft een eigen meldplicht voor datalekken. Die loopt naast de meldplicht van de Cyberbeveiligingswet."
+          "why": "Paspoorten zijn persoonsgegevens, dus dit is ook een datalek. Daarvoor geldt de privacywet (AVG), met een eigen melding binnen 72 uur. Die loopt naast de eerste melding. De medewerkers waarschuwen is hier ook nodig, maar vervangt de melding niet. Aangifte is verstandig, maar volgt niet uit de privacywet."
         },
         {
           "q": "Een incident dat volgens de Cyberbeveiligingswet “significant” is, moet je melden. Welke van deze zijn dat waarschijnlijk? Kies alle juiste antwoorden.",
@@ -2862,15 +2862,15 @@ export default {
           "why": "Indammen betekent zorgen dat de aanval niet verder komt. Is de verbinding dicht, dan kan de malware niet van kantoor naar de machines. Een contactlijst maak je vooraf, een evaluatie doe je achteraf, en een nieuwe virusscanner van volgend jaar helpt vandaag niet."
         },
         {
-          "q": "Ransomware verspreidt zich over de pc’s van een fabriek. Waarom scheelt ontdekking na twee uur in plaats van na tien uur veel herstelwerk?",
+          "q": "Gijzelsoftware verspreidt zich over de pc’s van een fabriek. Waarom scheelt het veel herstelwerk als je dat na twee uur ontdekt en niet pas na tien uur?",
           "options": [
-            "Dan zijn er minder pc’s besmet, dus hoeven er minder herbouwd te worden",
-            "Het losgeld is lager als de ransomware vroeg wordt ontdekt",
-            "Een pc kost minder tijd om te herbouwen als hij vroeg is gevonden, want de schade is kleiner",
-            "De verzekeraar herbouwt dan de besmette pc’s voor de fabriek"
+            "Er zijn dan minder pc’s besmet",
+            "Het losgeld is dan voor een fabriek lager",
+            "Een besmette pc vraagt dan minder herstelwerk",
+            "De verzekeraar betaalt dan het herstelwerk"
           ],
-          "answer": "Dan zijn er minder pc’s besmet, dus hoeven er minder herbouwd te worden",
-          "why": "Elk uur verspreidt de malware zich over meer pc’s, en elke pc vraagt herstelwerk. Vroeg ontdekken houdt het aantal besmette machines klein."
+          "answer": "Er zijn dan minder pc’s besmet",
+          "why": "Elk uur raken er meer pc’s besmet, en elke pc vraagt herstelwerk. Vroeg ontdekken houdt het aantal klein. Aan één besmette pc heb je evenveel werk, vroeg of laat."
         },
         {
           "q": "Op een pc in de planning blijkt een virus te zitten. Een collega wil hem meteen uitzetten. Waarom zeg je: laat hem aan?",
@@ -3132,7 +3132,7 @@ export default {
           "why": "Tijdens een aanval heb je geen tijd om te bedenken wie er beslist: dat staat in het incidentplan. Het draaiboek zegt wat je dan doet bij bijvoorbeeld ransomware. Met de noodprocedure blijft de lijn intussen draaien. En door te oefenen merk je op een rustige dag wat er nog aan ontbreekt."
         },
         {
-          "q": "Voor welke van deze situaties zou je een draaiboek schrijven, omdat je onder druk moet handelen? Selecteer alles wat past.",
+          "q": "Voor welke van deze situaties zou je een draaiboek schrijven, omdat je onder druk moet handelen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Ransomware op het kantoornetwerk",
@@ -3527,15 +3527,15 @@ export default {
       "said": "Wat de plantmanager zegt in de evaluatie: “We zoeken geen schuldige. We zoeken waarom het kon, en wie welke actie oppakt.”",
       "recall": [
         {
-          "q": "Na een incident wil de directeur weten wie de fout maakte. Waarom pleit je voor een evaluatie zonder schuldvraag?",
+          "q": "Na een cyberaanval wil de directeur weten wie de fout maakte, “want dit mag niet nog eens gebeuren”. Jij stelt een evaluatie zonder schuldvraag voor. Wat is je sterkste argument voor hem?",
           "options": [
-            "Zodat mensen eerlijk vertellen wat er gebeurde en je de systeemoorzaak vindt",
-            "Zodat het onderzoek minder tijd kost en de evaluatie sneller klaar is voor de directie",
-            "Zodat de verzekeraar sneller uitkeert na het incident",
-            "Zodat je de evaluatie niet hoeft te melden bij het NCSC"
+            "“Dan vertellen mensen eerlijk wat er is gebeurd.”",
+            "“Dan is de evaluatie met minder overleg klaar.”",
+            "“Dan keert de verzekeraar de schade eerder uit.”",
+            "“Dan blijft de sfeer in het team na de aanval goed.”"
           ],
-          "answer": "Zodat mensen eerlijk vertellen wat er gebeurde en je de systeemoorzaak vindt",
-          "why": "Wie straf verwacht, verzwijgt dingen. Zonder schuldvraag komen de echte oorzaken boven, zoals ontbrekende processen."
+          "answer": "“Dan vertellen mensen eerlijk wat er is gebeurd.”",
+          "why": "De directeur wil herhaling voorkomen, en daarvoor moet hij weten wat er echt gebeurde. Wie straf verwacht, verzwijgt dingen, en dan blijft bijvoorbeeld een ontbrekende controle bestaan. Een goede sfeer is prettig, maar beantwoordt zijn zorg niet. De verbeteracties krijgen wel gewoon een eigenaar en een datum."
         },
         {
           "q": "Een cyberaanval legt de fabriek drie dagen stil. De directeur wil weten wat dat het bedrijf in totaal kost. Welke rekensom klopt?",
@@ -3560,15 +3560,15 @@ export default {
           "why": "Een aanvaller die in de besturing kwam, kan ongemerkt een grens of een recept hebben aangepast. De machine doet dan netjes wat er staat. Wachten tot je het aan de afkeur ziet, is gevaarlijk: is er een veiligheidsgrens veranderd, dan kan iemand gewond raken. Vergelijken laat zo’n verschil zien voordat de lijn start."
         },
         {
-          "q": "In 2017 legde de malware NotPetya de systemen van voedingsbedrijf Mondelez plat. De verzekeraar, Zurich, wilde niet betalen: de polis sloot oorlogshandelingen uit. Mondelez stapte naar de rechter. Wat is de les voor je eigen verzekering?",
+          "q": "In 2017 legde de malware NotPetya het voedingsbedrijf Mondelez plat. Verzekeraar Zurich wilde niet betalen: volgens hem was het een oorlogshandeling, en die dekte de polis niet. Het geschil duurde jaren. Wat doe jij daarom voor je eigen bedrijf?",
           "options": [
-            "Een verzekering vergoedt de hele schade als je naar de rechter stapt",
-            "Een verzekeraar kan zich bij een cyberaanval niet op oorlog beroepen",
-            "Lees vooraf na welke soorten aanvallen de polis niet vergoedt",
-            "Meld een aanval eerst bij de verzekeraar en daarna bij de overheid"
+            "Een polis zoeken die ook betaald losgeld vergoedt",
+            "Een draaiboek maken om de schade snel vast te leggen",
+            "Nu nagaan welke soorten aanvallen de polis uitsluit",
+            "Nu nagaan of je back-ups aan de polis voldoen"
           ],
-          "answer": "Lees vooraf na welke soorten aanvallen de polis niet vergoedt",
-          "why": "De zaak liep jaren en werd pas in 2022 geschikt. Al die tijd wist Mondelez niet of er geld kwam. Zoek dus nu uit wat jullie polis uitsluit, zodat je weet welke schade je zelf moet kunnen dragen. Na een aanval is het te laat om dat te regelen."
+          "answer": "Nu nagaan welke soorten aanvallen de polis uitsluit",
+          "why": "Het ging niet om de hoogte van de schade of om slechte beveiliging, maar om een uitsluiting in de polis. Zoek dus nu uit welke schade je zelf moet dragen. Nagaan of je back-ups voldoen is ook verstandig, want veel polissen eisen dat, maar het had in dit geschil niets veranderd."
         },
         {
           "q": "Na ransomware zet je de systemen weer terug. Zet ze in de juiste volgorde.",
@@ -3604,15 +3604,15 @@ export default {
           "why": "Een besmette pc schoonmaken is riskant, want je weet nooit zeker of je alles vond; opnieuw opbouwen wel. Mensen vertellen pas eerlijk wat er misging als ze geen straf verwachten. Door te blijven vragen naar het waarom vind je de grondoorzaak, en zonder eigenaar en datum blijft een verbetering liggen."
         },
         {
-          "q": "Een bedrijf zonder bruikbare back-ups overweegt het losgeld te betalen. Wat adviseren de politie en het NCSC?",
+          "q": "Ransomware heeft alle bestanden van een bedrijf versleuteld, en er zijn geen bruikbare back-ups. De directie overweegt het losgeld te betalen. Wat adviseren de politie en het NCSC, het nationale cybercentrum?",
           "options": [
-            "Niet betalen: geen garantie op je data en je financiert de volgende aanval",
-            "Snel betalen, want de prijs stijgt dagelijks",
-            "Betalen als de verzekeraar akkoord is, want dan zijn de data zeker veilig en terug",
-            "De helft nu betalen en de helft zodra de data terug zijn"
+            "Niet betalen: je weet niet of je de bestanden terugkrijgt",
+            "Niet betalen: het is voor bedrijven in Nederland bij wet verboden",
+            "Wel betalen, als de aanvaller eerst een proefbestand teruggeeft",
+            "Wel betalen, als de verzekeraar het bedrag vooraf goedkeurt"
           ],
-          "answer": "Niet betalen: geen garantie op je data en je financiert de volgende aanval",
-          "why": "Betalen financiert de volgende aanval en belooft niets. Sommige bedrijven betalen toch als er geen back-up is; dat blijft een directiebesluit met juridisch advies."
+          "answer": "Niet betalen: je weet niet of je de bestanden terugkrijgt",
+          "why": "Eén bestand terugkrijgen bewijst niet dat de rest volgt, en met het geld betaal je de volgende aanval. Verboden is betalen voor bedrijven niet: de overheid adviseert dringend om het niet te doen, en het bedrijf weegt zelf af (stand april 2026). Dat blijft een besluit van de directie, met juridisch advies."
         }
       ],
       "situation": {

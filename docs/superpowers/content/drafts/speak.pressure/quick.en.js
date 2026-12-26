@@ -570,16 +570,16 @@ export default {
       title: '“Say a few words too”',
       pre: [
         {
-          q: 'At a farewell drinks someone calls out: “Come on, say a few words too!” You have only known the colleague who is leaving for three weeks. You want to say something that is really about him. What do you do?',
+          q: 'At farewell drinks, the oldest friends of a departing colleague have already spoken. Someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?',
           hint: 'What did you see in those three weeks that nobody else saw?',
           options: [
-            'You name one thing you saw him do and wish him something',
-            'You list what everyone knows about his thirty years there',
-            'You say you aren’t prepared and keep it very short',
-            'You say how nice working with your colleague was',
+            'You tell one thing he did in your first week, and add a wish',
+            'You tell what colleagues have told you about his thirty years',
+            'You pass the floor to someone who knows him much better',
+            'You name three good qualities you saw in him in those weeks',
           ],
-          answer: 'You name one thing you saw him do and wish him something',
-          why: 'One moment of your own is what only you can give. Others know his whole career better. “Not prepared” and “nice working with your colleague” say nothing about him.',
+          answer: 'You tell one thing he did in your first week, and add a wish',
+          why: 'One moment you saw yourself is easy to picture, and nobody else can tell it. A list of good qualities is soon forgotten. Passing the floor is kind when a close friend has not spoken yet, but they have all had their turn.',
         },
       ],
       parts: [
@@ -656,20 +656,20 @@ export default {
       said: 'What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”',
       recall: [
         {
-          q: 'At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader, next to you, hasn’t spoken yet. The fitter should hear something that is really about him. What do you say?',
+          q: 'At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. The fitter should hear something that really fits him. What do you say?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Who has something to tell here?',
           options: [
             '“For years he was there for everyone who works here.”',
             '“I don’t know him that well, but I’ll do my best.”',
             '“You’re his shift leader, you know him. Will you start?”',
-            '“His shift leader says that he was never once late.”',
+            '“I hear he was a really nice colleague. Cheers!”',
           ],
           answer: '“You’re his shift leader, you know him. Will you start?”',
-          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell.',
+          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. And “a nice colleague” is something you can say of anyone, so it is not really about him. Doing your best is kind, but you have nothing to tell.',
         },
         {
-          q: 'Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Pick all that apply.',
+          q: 'Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Select all that apply.',
           lintOk: 'absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment',
           kind: 'all',
           hint: 'Can you picture it: who, where, what did he do?',

@@ -257,13 +257,13 @@ export default {
         {
           "q": "In a meeting the engineers use a word you don’t know: “selectivity”. What is usually the best move?",
           "options": [
-            "Nod along and look it up after the meeting, so you don’t slow them down",
-            "Ask them to send a written explanation of the term after the meeting",
-            "Ask: “What does selectivity mean here, and why does it matter for us?”",
-            "Ask a general question about the plan so it isn’t obvious you’re lost"
+            "Note the word, and look it up after the meeting",
+            "Quietly ask the colleague next to you what it means",
+            "Ask: “What does that mean here, and why does it matter?”",
+            "Ask one of the engineers to explain it after the meeting"
           ],
-          "answer": "Ask: “What does selectivity mean here, and why does it matter for us?”",
-          "why": "A short, genuine question costs ten seconds; nodding along means you miss what the next twenty minutes are about. (Selectivity: in a fault, only the protection nearest to it switches off, so the rest of the factory keeps its power.)"
+          "answer": "Ask: “What does that mean here, and why does it matter?”",
+          "why": "Your question costs ten seconds. If you look it up later, you miss what the next twenty minutes are about. If you whisper, you both miss it. (Selectivity: in a fault, only the protection nearest to it switches off, so the rest of the factory keeps its power.)"
         }
       ],
       "parts": [
@@ -286,6 +286,7 @@ export default {
         {
           "id": "trap",
           "title": "The Dunning-Kruger trap",
+          "model": { "id": "pm.outside.humility.trap", "after": 0 },
           "teach": [
             "The trap is the Dunning-Kruger effect: in experiments by David Dunning and Justin Kruger (1999), people with the least skill in a task tended to overestimate their score the most. Later researchers argue about how big the effect is, and some think part of it is a statistical artefact, but the warning holds for you: after three weeks in a new field you feel you understand it, and that is exactly when you start making confident mistakes."
           ],
@@ -381,13 +382,13 @@ export default {
         {
           "q": "In a meeting about a new machine you do not understand a technical choice. You want to ask about it without looking clueless. How do you do that?",
           "options": [
-            "Ask it as a joke, so nobody takes it too seriously",
-            "Ask it by email afterwards, so nobody in the room sees you don’t know",
-            "Say why you ask, and ask what it means for the date or the costs",
-            "Ask the most junior person in the room to ask it for you"
+            "First say that you are no engineer, and then ask your question",
+            "Email your question afterwards to the engineer who made the choice",
+            "Say what you need to know it for, and then ask",
+            "Ask whether someone can explain the whole design again"
           ],
-          "answer": "Say why you ask, and ask what it means for the date or the costs",
-          "why": "Say, for example: “I want to understand the risk. What does this mean for the date?” The group then hears that you are thinking about the project, and that is your role. If you email later, the decision may already be made without you understanding it."
+          "answer": "Say what you need to know it for, and then ask",
+          "why": "Say, for example: “I want to understand the risk. What does this mean for the date?” The group then hears that you are thinking about the project. If you first say you are no engineer, you make yourself small. And if you email later, the decision may already be made."
         },
         {
           "q": "A project leader doesn’t know his experts’ field and often says: “I’m just a layman here.” That sounds humble. How can you tell he is using it as an easy way out?",
@@ -403,13 +404,13 @@ export default {
         {
           "q": "In your first week an engineer shows the plant layout. You notice that two buildings are linked by a very long cable run, and you wonder why. What does a beginner’s mind do?",
           "options": [
-            "Assume the experts have a good reason and stay quiet",
-            "Assume it is a mistake and report the risk to the sponsor",
-            "Ask why out loud, even if the question sounds basic",
-            "Look it up quietly afterwards instead of asking a question"
+            "Ask for the drawings of the cable run",
+            "Put it with the risks, as long means vulnerable",
+            "Ask right away what that detour is needed for",
+            "Write it down, and first read more about cables"
           ],
-          "answer": "Ask why out loud, even if the question sounds basic",
-          "why": "Insiders stop seeing what they take for granted, so a basic question asked out loud makes the reason visible."
+          "answer": "Ask right away what that detour is needed for",
+          "why": "People who have worked there for years no longer notice such a cable run. Your question brings the reason to light, or shows that nobody remembers it. A beginner may ask that, however simple it sounds. A drawing shows how the cable runs, but not why."
         }
       ],
       "practice": [
@@ -654,15 +655,15 @@ export default {
           "why": "Mentioning it yourself shows that you take it seriously. After that only what she sees counts: do you now do what you say? A long explanation sounds like an excuse, and a favour does not change whether she can count on you."
         },
         {
-          "q": "A team member tells you something is delayed. You want people to keep bringing you bad news because they feel safe with you. What do you do?",
+          "q": "Team member Sanne tells you something is delayed. You want people to keep bringing you bad news because they feel safe with you. What do you do?",
           "options": [
-            "Ask first who is to blame for the delay",
-            "Thank them for telling you and ask how you can help",
-            "Tell them to come back with solutions next time",
-            "Say you are disappointed that the bad news came so late"
+            "Thank her, and first find out who caused the delay",
+            "Thank her, and ask what you can help with",
+            "Thank her, and ask for a solution next time",
+            "Thank her, and sort it out with the sponsor yourself"
           ],
-          "answer": "Thank them for telling you and ask how you can help",
-          "why": "She told you something unpleasant and was not punished, so next time she will come again. If you first ask who is to blame, or demand solutions at once, she will wait next time until there is no other way."
+          "answer": "Thank her, and ask what you can help with",
+          "why": "She brought bad news and got help, so next time she will come again. If you look for who did it, or ask for a solution, she waits longer. If you take it over, you mean well, but you do not know yet what she needs and it goes over her head."
         }
       ],
       "practice": [
@@ -759,21 +760,22 @@ export default {
       "title": "What you never hand over",
       "pre": [
         {
-          "q": "The automation supplier proposes to drop the second safety test “because the first one went fine”. Who should ultimately decide that?",
+          "q": "The supplier of a robot cell wants to drop the endurance test: that saves a week. It is not dangerous, but the cell may break down more often later. Who should decide on this?",
           "options": [
-            "The supplier, because they know the cell best",
-            "Whoever answers for the project’s risks, with expert advice",
-            "The PLC programmer, because he wrote the safety code",
-            "The safety engineer, because it is a safety question"
+            "The supplier, because he knows the technology best",
+            "The sponsor, because he bears the effects on the result",
+            "The head of engineering, because his people repair the cell",
+            "The project leader, because he guards the schedule daily"
           ],
-          "answer": "Whoever answers for the project’s risks, with expert advice",
-          "why": "Experts advise on the risk; the decision to accept it stays with the person accountable for the project."
+          "answer": "The sponsor, because he bears the effects on the result",
+          "why": "Gaining a week against a greater chance of standstill is not a technical choice, but a trade-off. That belongs to whoever answers for the result. The supplier and the head of engineering advise, and the project leader puts it forward. He may only decide himself within the margin agreed beforehand."
         }
       ],
       "parts": [
         {
           "id": "three",
           "title": "Goal, risks and decisions stay yours",
+          "model": { "id": "pm.outside.keep.three", "after": 0 },
           "teach": [
             "You can hand over a lot of the content, but three things stay with you: the goal, the risks and the decisions. Hand those over and you’re no longer leading the project; you’re reporting on it.\n\nThe project goal is the one-line result the project exists for, with a number and a date. Experts optimise their part; only you keep asking whether the parts still add up to the goal."
           ],
@@ -863,26 +865,26 @@ export default {
       "said": "What you hear in projects: “Don’t worry about that, it’s a technical detail.” Sometimes it is. Sometimes it’s your biggest risk.",
       "recall": [
         {
-          "q": "A project leader hands a lot of work to experts. Which three things does he never hand over?",
+          "q": "You lead the building of a robot cell and have too much on your plate. An experienced engineer wants to take tasks over from you. Which task do you not give him?",
           "options": [
-            "The budget, the tools and the meetings",
-            "The design, the code and the tests",
-            "The goal, the risks and the decisions",
-            "The team, the supplier and the client"
+            "Drawing up the test plans for the cell and having them run",
+            "Describing the technical risks and estimating their chance",
+            "Checking that the parts together still reach the project’s goal",
+            "Keeping the action list of the technical tasks up to date"
           ],
-          "answer": "The goal, the risks and the decisions",
-          "why": "If someone else decides what the project is for, which risks you take or what is decided, you no longer lead it. You can leave design, code and testing to others: the experts are better at that. You do keep asking whether the result fits the goal."
+          "answer": "Checking that the parts together still reach the project’s goal",
+          "why": "An expert makes his own part as good as possible. Whether everything together still delivers what the project exists for, nobody asks if you do not. He can describe the technical risks better than you; what happens with them stays with you. You never give away goal, risks and decisions entirely."
         },
         {
           "q": "You make a table of who does what in your project, a RACI. For each task you also enter who is Accountable: who answers for it turning out right. How many people do you put there for one task?",
           "options": [
-            "One, so you know whom to call",
+            "One: the person you go to if it goes wrong",
             "Two: the person doing it and his manager",
-            "As many as are needed",
-            "No one; the group does it together"
+            "Two: someone from the client and one of yours",
+            "As many as there are working on the task"
           ],
-          "answer": "One, so you know whom to call",
-          "why": "With two names, each thinks the other is watching, and when there is a problem they point at each other. With one name you know whom to call. More people may do the work: they get a different letter in the table, the R."
+          "answer": "One: the person you go to if it goes wrong",
+          "why": "With two names, each thinks the other is watching, and when there is a problem they point at each other. So client and supplier together does not work either. With one name you know whom to call. Those who do the task get a different letter in the table, the R."
         },
         {
           "q": "You lead a project for a client. A supplier says: “Leave the risks to us.” What is the biggest danger if you do that?",
@@ -896,26 +898,26 @@ export default {
           "why": "The supplier wants to stay within his budget. That your client stands still for a week may not be a big risk to him, and then you hear about it too late. You do remain responsible for it. So let him help, but keep the list yourself."
         },
         {
-          "q": "An expert in your project says: “We’ll skip that test, it’s a technical thing.” How should you see that?",
+          "q": "An expert says: “We’ll skip that test, it’s a technical thing.” You cannot judge the technology. Which question shows you whether this is a decision for the sponsor after all?",
           "options": [
-            "As a technical choice that you leave to him",
-            "As a choice about time and risk for whoever leads the project",
-            "As a sign that the supplier is trying to cut corners",
-            "As a normal step, since tests are often trimmed near the end"
+            "“How many days does that test cost us in the schedule?”",
+            "“What can go wrong later if we skip it?”",
+            "“Did you do the same in other projects?”",
+            "“How does that test work, and what does it measure?”"
           ],
-          "answer": "As a choice about time and risk for whoever leads the project",
-          "why": "Without the test you finish sooner, but you are less sure that it works. Whether that is worth it is for the person who bears the consequences if it goes wrong. The expert can explain well what might go wrong, so ask him that first."
+          "answer": "“What can go wrong later if we skip it?”",
+          "why": "If something can go wrong later that hurts the project, you are choosing between time and risk. That is no longer a technical choice. How many days it saves is the next question: it shows what you gain, but not what you give up for it."
         },
         {
-          "q": "A decision was taken in a quick corridor talk. What makes it count as made?",
+          "q": "In the corridor the sponsor decides with two experts to postpone a delivery. In the previous project such a discussion started again three months later, because everyone remembered something different. What do you do?",
           "options": [
-            "The people involved nodded when you mentioned it afterwards",
-            "It is recorded with who decided, when and why",
-            "The expert who advised it confirms it by phone",
-            "The team starts acting on the decision straight away"
+            "Have the two experts e-mail whether they agree with it",
+            "Note who decided this, on which day and for what reason",
+            "Tell the team in the meeting what was decided and why",
+            "Change the schedule and send the new date to everyone"
           ],
-          "answer": "It is recorded with who decided, when and why",
-          "why": "In a month, everyone remembers that talk differently. If it says who decided, when and why, the discussion doesn’t start again. A nod is no use later, and if the team is already at work, still nobody knows who decided it."
+          "answer": "Note who decided this, on which day and for what reason",
+          "why": "In three months everyone can read it back, with the reason, and the talk need not be repeated. Telling the team in the meeting is a good second step, so that they know. But people remember that in their own way too. Such a list is called a decision log."
         }
       ],
       "practice": [
@@ -1294,6 +1296,7 @@ export default {
         {
           "id": "premortem",
           "title": "The premortem",
+          "model": { "id": "pm.outside.fail.premortem", "after": 0 },
           "teach": [
             "A premortem is a structured version of the first question. Gary Klein described it in Harvard Business Review (2007): the team imagines the project has already failed and each person writes down why, before anyone speaks.\n\nKlein cites a study (Mitchell, Russo and Pennington, 1989) in which people who imagined an event had already happened came up with about 30% more reasons for it. It counted reasons, not their quality, but more candidates is what you want here. Writing first stops the senior voice from setting the tone."
           ],
@@ -1380,13 +1383,13 @@ export default {
         {
           "q": "Your team pretends the project has already failed and thinks of the causes. This gives you more reasons than simply looking ahead: about 30% in a 1989 study. Now there are 25 notes on the wall. What do you do with them?",
           "options": [
-            "Put the whole pile in the plan: the more, the better",
+            "Put a measure in the plan for the whole pile",
             "Pick the most serious ones and agree who does what about them",
-            "Throw them away, as the session was mainly good for the mood",
-            "Keep them for the review at the end of the project"
+            "Pick the reasons that appear on the notes most often",
+            "Keep them, and check halfway which ones come true"
           ],
           "answer": "Pick the most serious ones and agree who does what about them",
-          "why": "Many notes don’t make the project safer yet: the researchers counted how many reasons people gave, not how good those were. So choose what would really hurt and give it an owner. If you keep it all for the end, it is too late to do anything about it."
+          "why": "Choose what would really hurt and give it an owner. A reason that is named often need not be the worst. If you do something about 25 notes, nothing gets enough attention. And if you wait until halfway, it is too late for some."
         },
         {
           "q": "Which is the strongest evidence that a scanner works on the line?",
@@ -1565,6 +1568,7 @@ export default {
         {
           "id": "reference",
           "title": "Reference classes",
+          "model": { "id": "pm.outside.estimates.reference", "after": 0 },
           "teach": [
             "A reference class is a group of similar past projects you use as a yardstick. Kahneman and Bent Flyvbjerg recommend it: instead of reasoning from the plan, ask “how long did the last five interfaces like this take?”\n\nFlyvbjerg and Gardner (How Big Things Get Done, 2023) report from a database of about 16,000 projects, mostly large ones, that only 8.5% hit both budget and schedule, and only 0.5% also delivered the promised benefits. A base rate like that beats a confident plan."
           ],
@@ -1672,10 +1676,10 @@ export default {
             "Treat it as the best case and ask what would stretch it",
             "Accept it, since the supplier knows the work",
             "Round it up to five weeks and leave it at that",
-            "Ask the supplier to repeat it at the next meeting"
+            "Ask the supplier to confirm the four weeks on paper"
           ],
           "answer": "Treat it as the best case and ask what would stretch it",
-          "why": "Something almost always goes wrong: someone is ill, or a test fails. So ask what could make it longer and by how many weeks. If you make it five weeks yourself, that is just a guess too."
+          "why": "Something almost always goes wrong: someone is ill, or a test fails. So ask what could make it longer and by how many weeks. Five weeks is just a guess too. And four weeks on paper are still four weeks if nothing goes wrong."
         }
       ],
       "practice": [
@@ -1876,15 +1880,15 @@ export default {
       "said": "What you hear in projects: “So what you’re saying is…” The most useful five words a project leader has.",
       "recall": [
         {
-          "q": "An expert explains something to you in technical language. You want to listen actively, so that you can retell it properly later. What do you do during his explanation?",
+          "q": "An expert explains a problem to you. You know the words, but you doubt whether you see what he means. Later you have to retell it. What do you do while he is still explaining?",
           "options": [
-            "Ask open questions, react cheerfully and say at once whether you agree",
-            "Ask open questions, repeat his point in your own words and allow silences",
-            "Ask why he wants this so much, and then judge whether he is right",
-            "Take notes, nod encouragingly and let him talk until he has finished"
+            "Write down as much as you can, to read it back later",
+            "Repeat his point in your words and wait for his reaction",
+            "Interrupt him at the technical terms and ask what they mean",
+            "Let him finish and go over it with a colleague later"
           ],
-          "answer": "Ask open questions, repeat his point in your own words and allow silences",
-          "why": "He hears what you make of it and can correct it. In a silence he often adds something important. MORE PIES helps you remember: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence. Judging is not part of it: understand first."
+          "answer": "Repeat his point in your words and wait for his reaction",
+          "why": "When he hears your version, he corrects what is wrong, and that is what you learn from. In the silence after it he often adds something important. Asking about terms helps when you do not know the words. With a full notepad you still do not know whether you understand it."
         },
         {
           "lintOk": "Other useful question sets (owner and blocker, repeated why, scope and sign-off) that do not lead to date, cost and risk.",
@@ -1899,16 +1903,16 @@ export default {
           "why": "The sponsor decides on money, time and risk. If you hear what it means for those, you can pass it on without understanding the technology. Digging for the cause is useful for the expert, but afterwards you still do not know what the project will notice."
         },
         {
-          "q": "An expert has explained a difficult technical point to you. Tomorrow you will tell the sponsor. What is the best way to find out today whether you understood it?",
+          "q": "An expert has explained a difficult technical point to you. Tomorrow you tell the sponsor. You have ten more minutes with the expert. What is the best way to find out whether you understood it?",
           "hint": "Who shows something in each option: the expert or you?",
           "options": [
-            "Ask the expert to check your minutes of the talk",
-            "Ask the expert to explain it once more, but more simply",
-            "Tell the point to the expert, and let him correct it",
-            "Ask the expert to come along to the sponsor tomorrow"
+            "Have him check your notes of the conversation",
+            "Have him explain the point again, with a drawing",
+            "Tell him the point the way you will do it tomorrow",
+            "Have him write down the sentence you should say tomorrow"
           ],
-          "answer": "Tell the point to the expert, and let him correct it",
-          "why": "If you tell it the way you will tomorrow, he hears at once where it goes wrong. And you are left with a plain sentence that he stands behind. Checking minutes looks similar, but in those you can copy his words without understanding them. This is called teach-back, and it comes from health care."
+          "answer": "Tell him the point the way you will do it tomorrow",
+          "why": "If you tell it, he hears at once where it goes wrong. Notes may be his own words, which you copied without understanding them. Using his sentence is safe, until the sponsor asks a further question. This is called teach-back and comes from health care."
         },
         {
           "q": "You translate an expert’s jargon for the sponsor. Which is a typical failure?",
@@ -2126,13 +2130,13 @@ export default {
         {
           "q": "An expert does work whose content you cannot judge. What do you check instead?",
           "options": [
-            "The expert’s CV and the references from his last three projects",
-            "Nothing more; trust is enough with a good expert",
+            "Whether he did this work well before on another project",
+            "Whether he is on schedule and has enough hours for the work",
             "The results, and that a qualified second person checked them",
-            "The work itself, step by step, as far as you can follow it"
+            "The steps of his work, as far as you can follow them"
           ],
           "answer": "The results, and that a qualified second person checked them",
-          "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A nice CV says something about the past, not about this work."
+          "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A good earlier project says something about then, and being on schedule does not mean it is right."
         },
         {
           "q": "An expert has written the control software of a machine. You ask for the four-eyes principle. What has to happen then?",
@@ -2566,6 +2570,7 @@ export default {
         {
           "id": "drivers",
           "title": "Autonomy, mastery, purpose",
+          "model": { "id": "pm.outside.time.drivers", "after": 0 },
           "teach": [
             "Motivation. Daniel Pink (Drive, 2009), building on self-determination theory by the psychologists Edward Deci and Richard Ryan, names three drivers for knowledge work: autonomy, mastery and purpose.\n\nAutonomy is control over how they do the work. Mastery is getting better at something that matters to them. Purpose is seeing what the work is for."
           ],
@@ -2775,15 +2780,15 @@ export default {
       "title": "Red flags",
       "pre": [
         {
-          "q": "For six weeks running, the developer reports the interface as “90% done”. What is this most likely a sign of?",
+          "q": "For six weeks a developer has reported that an interface is “90% done”. He works on it all week and says it is going fine. Which question tells you most about how things really stand?",
           "options": [
-            "Effort is being reported, not working results; the hard part is still ahead",
-            "The work is nearly finished; the last few details simply take a bit more patience",
-            "The developer is not putting enough hours into the interface",
-            "The plan was a week too short, so it will finish next week"
+            "“Which points are left, and which is the hardest?”",
+            "“On which date will the interface be fully finished?”",
+            "“Do you need someone to help you with that last 10%?”",
+            "“How many hours have you put into it these six weeks?”"
           ],
-          "answer": "Effort is being reported, not working results; the hard part is still ahead",
-          "why": "“Almost done” for weeks usually means the last, hardest part hasn’t been faced yet."
+          "answer": "“Which points are left, and which is the hardest?”",
+          "why": "Weeks of “almost done” usually means that the hardest part is still to come. Asking point by point makes that visible. Ask for a date and you get another estimate, just like that 90%. Offering help is good once you know where it is stuck."
         }
       ],
       "parts": [
@@ -2902,38 +2907,37 @@ export default {
           "why": "A watermelon is green outside and red inside. Often the team does not dare to report bad news, or the report makes it look better than it is. So do not ask only for the colour, but also what was finished this week and what is still going wrong."
         },
         {
-          "lintOk": "A sudden rise in meetings is a warning sign a colleague might name; it is not one of the three red flags.",
-          "q": "A software supplier has been building for months. You want to know whether anything really works, apart from what he says about it. Which signal is then the most worrying?",
+          "q": "A supplier has been building software for your project for eight months, and you have not seen any of it work yet. In one week four things strike you. Which signal weighs heaviest?",
           "options": [
-            "He has not shown anything that works",
-            "He has said “almost done” for weeks",
-            "He suddenly plans more meetings",
-            "He gives vague answers to questions"
+            "He shows the screens on slides, and not the real thing",
+            "He moves the delivery back by a week for the second time",
+            "He has a different contact person for the second time",
+            "He answers a question about faults by saying it will be fine"
           ],
-          "answer": "He has not shown anything that works",
-          "why": "After months of building there must be something to see, however small. If there is not, probably nobody knows whether it works. “Almost done” and vague answers are a warning too, but those are words. So ask for a demo with real data."
+          "answer": "He shows the screens on slides, and not the real thing",
+          "why": "After eight months there must be something that really works, however small. Slides show what was thought up, not what runs. The other three are warnings too, but you can ask about those. So ask for a demo with real data."
         },
         {
           "q": "You spot one red flag in a project, for example a demo that keeps being postponed. What is the right response?",
           "options": [
-            "Escalate it to the sponsor straight away, before it grows",
-            "Start looking for a replacement supplier",
-            "Wait until you have seen three",
-            "Ask specific questions and ask for evidence"
+            "Report it to the sponsor, before it gets bigger",
+            "Note it, and pay extra attention at the next demo",
+            "Ask the supplier for a new date for the demo",
+            "Ask what does not work yet, and whether you can see it"
           ],
-          "answer": "Ask specific questions and ask for evidence",
-          "why": "Perhaps the demo was postponed because someone was ill. You hear that if you ask what doesn’t work yet and whether you can see it. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for two more signals, you may be too late."
+          "answer": "Ask what does not work yet, and whether you can see it",
+          "why": "Perhaps someone was ill. You hear that if you ask what does not work yet. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for the next demo, you may be too late. And you were given new dates before: they do not say why it keeps slipping."
         },
         {
-          "q": "You cannot judge the technical work. Which of these can still warn you that a project is in trouble?",
+          "q": "You cannot judge the technical work in your project. On paper everything looks fine. What then tells you most about how the project is really doing?",
           "options": [
-            "The total number of hours the team has booked",
-            "How people talk and report, such as always saying “almost done”",
-            "How detailed the technical drawings look at a glance",
-            "How many meetings the team holds each week"
+            "Whether the team made its planned hours this month",
+            "Whether someone says it is almost done week after week",
+            "Whether this month’s milestones have been ticked off",
+            "Whether the status on the weekly report is still green"
           ],
-          "answer": "How people talk and report, such as always saying “almost done”",
-          "why": "If someone says for three weeks that it is almost finished, he is probably stuck, and you can hear that without technical knowledge. A neat drawing or many hours say nothing about whether it works. Then ask: what exactly is not finished yet, and what can I see already?"
+          "answer": "Whether someone says it is almost done week after week",
+          "why": "If someone says for three weeks that it is almost finished, he is probably stuck. Hours, ticks and green are filled in by the team itself, and they do not say whether it works. Then ask: what exactly is not finished yet, and what can I see already?"
         }
       ],
       "practice": [
@@ -3290,6 +3294,7 @@ export default {
         {
           "id": "doors",
           "title": "One-way and two-way doors",
+          "model": { "id": "pm.outside.decide.doors", "after": 0 },
           "teach": [
             "Outside your field you will rarely have certainty. The skill is deciding well with what you have, and knowing when it isn’t your decision to make.\n\nFirst ask: is it a reversible decision, one you can undo at low cost, or not? Jeff Bezos (shareholder letter for 2015, published in 2016) called irreversible ones one-way doors: walk through and you can’t come back. Reversible ones are two-way doors."
           ],
@@ -3414,11 +3419,11 @@ export default {
           "options": [
             "Start with an apology, so people do not feel passed over",
             "Say it calmly and clearly, without “sorry” or “perhaps”",
-            "Keep it a little vague, so you can still change course later",
+            "Name the drawbacks first, so they see that you are honest",
             "Let the expert announce it, because they believe him sooner"
           ],
           "answer": "Say it calmly and clearly, without “sorry” or “perhaps”",
-          "why": "People hear from your tone whether the decision stands. If you say sorry or perhaps, they think it is still open and the discussion starts again. Answering questions is fine, of course. If you still have doubts yourself, settle them before you announce it."
+          "why": "People hear from your tone whether the decision stands. If you start with sorry or with the drawbacks, they think it is still open and the discussion starts again. You can answer questions after that. If you still have doubts yourself, settle them before you announce it."
         },
         {
           "q": "A team has postponed a choice between two tools for three weekly meetings. The choice can be undone later at little cost. Which question helps most?",
@@ -3678,15 +3683,15 @@ export default {
           "why": "The email is full of jargon, so the reader doesn’t understand what it means for him. He then does nothing with it, or gets it wrong. Write two sentences yourself: what changes and what he has to do. The email can go with it as an attachment."
         },
         {
-          "q": "A delay affects the factory director, the line operators and the supplier’s engineers. How do you tell them?",
+          "q": "A delay affects the factory director, the line operators and the supplier’s engineers. For the operators the shift schedule already changes on Monday. How do you tell them?",
           "options": [
-            "One technical report for the whole group, so the facts stay identical",
+            "One message for the whole group, so that everyone reads the same",
             "The same facts for each group, in its own terms",
-            "The director, who will pass it on to the others",
-            "Each group the facts it happens to ask about"
+            "First the director, who decides what the others hear",
+            "The director and engineers now, and the operators once the new date is fixed"
           ],
           "answer": "The same facts for each group, in its own terms",
-          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. The story is the same, only the words differ. In one technical report each has to search for what matters to him."
+          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. One message is honest, but half of them will not understand it or finish it. Waiting until the date is fixed sounds careful, but then the operators find out on Monday from their schedule."
         }
       ],
       "practice": [
@@ -3779,15 +3784,17 @@ export default {
       "title": "Learning a new field fast",
       "pre": [
         {
-          "q": "You start next month on a project in a field you don’t know: grid connections. What is the most useful first step?",
+          kind: 'best',
+          "q": "In three days you have your first meeting about grid connections, a field you do not know. You already have the project documents, but you stumble over the jargon. What is the best first step?",
           "options": [
-            "Find the ten words the project keeps using and learn why each matters",
-            "Read a grid engineering textbook cover to cover before your first day there",
-            "Wait for the kick-off, where the experts will explain the basics",
-            "Take an online course in electrical engineering first"
+            "Look up ten words that keep coming back in the documents",
+            "Read an introduction to power grids, a chapter per evening",
+            "Spend a day with a technician who makes connections",
+            "Make a drawing of the grid and ask an expert about it"
           ],
-          "answer": "Find the ten words the project keeps using and learn why each matters",
-          "why": "The same words come back in each meeting. If you know them, you can follow the talk and ask good questions. A whole book or a course takes weeks, and much of it you don’t need for this project. If you wait for the kick-off, you won’t understand much there."
+          "answer": "Look up ten words that keep coming back in the documents",
+          close: 'Spend a day with a technician who makes connections',
+          "why": "With those ten words you can follow the first meeting and ask questions. A day with a technician is best when you know the words already; now most of it would pass you by. Drawing comes after that. A book gives you a lot this project does not need."
         }
       ],
       "parts": [
@@ -3842,6 +3849,7 @@ export default {
         {
           "id": "contribute",
           "title": "Days 61–90: contribute",
+          "model": { "id": "pm.outside.learnfast.contribute", "after": 0 },
           "teach": [
             "Days 61–90: contribute. By now you should be able to explain the project in plain words to an outsider, name the three biggest technical risks and why, and ask questions experts find useful.\n\nTest yourself: explain the system to someone outside the project in five minutes. Where you stumble is what to learn next."
           ],
@@ -3883,27 +3891,27 @@ export default {
       "said": "What you hear in projects: “You’ll pick it up as you go.” Faster if you plan it.",
       "recall": [
         {
-          "q": "You learn a new field in three steps of 30 days: first the words, then how the system works, and then contributing yourself. It is day 45 of a project about the power grid. Which activity fits best now?",
+          "q": "You have worked on a project about the power grid for six weeks. You know the jargon by now. How the parts affect each other you do not see yet. Which activity teaches you most now?",
           "options": [
-            "Building your list of the ten core words",
-            "Reading the contract and the tender carefully for the first time",
+            "Growing your word list from ten to fifty technical terms",
+            "Reading the contract and the tender from start to finish",
             "Presenting the top three technical risks to the board",
-            "Drawing how the system connects and having an expert correct it"
+            "Drawing the grid yourself and having an expert mark the errors"
           ],
-          "answer": "Drawing how the system connects and having an expert correct it",
-          "why": "You know the words by now, so you can try to draw how the parts connect. Where the expert corrects something you were wrong, and that is the fastest way to learn it. If you present risks to the board now, you cannot yet answer their questions."
+          "answer": "Drawing the grid yourself and having an expert mark the errors",
+          "why": "You know the words by now, so you can try to draw how the parts connect. Where the expert corrects something you were wrong, and that is the fastest way to learn it. More words do not show that connection. If you present risks now, you cannot yet answer the questions."
         },
         {
-          "q": "You build a glossary in a new field. What should a glossary entry contain?",
+          "q": "You start on a project about grid connections and make your own word list, so that you can follow the meetings. Which line helps you most with that?",
           "hint": "Think of a word you looked up and still forgot. What was missing?",
           "options": [
-            "The term, so the list stays short",
-            "The term, a one-line meaning and an example",
-            "The full definition from the technical standard",
-            "The term and the name of the expert who uses it"
+            "“Grid congestion: see chapter 4 of the standard.”",
+            "“Grid congestion: the grid is full, so hall 3 gets no power yet.”",
+            "“Grid congestion: scarcity of transport capacity at a grid level.”",
+            "“Grid congestion: a problem of the grid operator.”"
           ],
-          "answer": "The term, a one-line meaning and an example",
-          "why": "With one line you can look it up quickly during a meeting. The example shows how the word turns up in your project. A definition from a standard is precise, but often so long and technical that it helps little when you do not yet know the field."
+          "answer": "“Grid congestion: the grid is full, so hall 3 gets no power yet.”",
+          "why": "One line in plain words is quick to look up, and the example shows what it does in your project. The official description is more precise and fits in a contract. But if you do not know the field, you have to look up three more words in it."
         },
         {
           "q": "You are new on a project and draw how you think the system works. An expert goes through your drawing with a red pen. Why does that teach you more than his explanation?",
@@ -3930,13 +3938,13 @@ export default {
         {
           "q": "You start on a project in a field you don’t know. Your boss asks for a 30-60-90 plan, named after your first 30, 60 and 90 days. What use is it to you?",
           "options": [
-            "After three months you are a recognised expert in the field",
-            "You choose beforehand what you learn and do in each period",
-            "You show the sponsor how many hours you spend on learning",
-            "You let the experts decide what you need to know"
+            "You can help decide on the technology after 30 days",
+            "You choose beforehand what you learn in each period",
+            "Your boss can see whether you learn fast enough",
+            "You need not ask the experts anything after a month"
           ],
-          "answer": "You choose beforehand what you learn and do in each period",
-          "why": "There is too much to learn, so you have to choose. First the most important words and people, more later. That way you can soon follow the work. You won’t become an expert in three months, and you don’t need to: that is what the experts are for."
+          "answer": "You choose beforehand what you learn in each period",
+          "why": "There is too much to learn, so you have to choose. First the most important words and people, more later. That way you can soon follow the work. Your boss sees the plan too, but that is not your gain. You won’t become an expert in three months: you keep asking questions."
         }
       ],
       "practice": [

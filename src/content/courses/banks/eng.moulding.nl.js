@@ -450,7 +450,7 @@ export default {
       source: {"lesson":"eng.moulding.tooling","quote":"Geen aanspuitafval en vaak een kortere cyclus, maar een duurdere matrijs en meer dat kapot kan"},
       kind: "best",
       q: "Een klant wil 800.000 kleine producten van dure kunststof. Bij een gewone matrijs wordt 30% van de kunststof afval. Met een heetkanaal blijft de toevoer vloeibaar en is er geen afval, maar dat kost 15.000 euro meer. Hoe kies je het beste?",
-      options: ["Eerst uitrekenen hoeveel het bespaarde afval waard is","Het heetkanaal nemen, want 30% afval is te veel","De gewone matrijs nemen, want die kost het minst","De gewone matrijs nemen, en het afval gratis hergebruiken"],
+      options: ["Eerst uitrekenen hoeveel het bespaarde afval waard is","Het heetkanaal nemen, want 30% afval is te veel","Eerst nagaan welke matrijs het snelst geleverd wordt","De gewone matrijs nemen, en het afval gratis hergebruiken"],
       answer: "Eerst uitrekenen hoeveel het bespaarde afval waard is",
       close: "Het heetkanaal nemen, want 30% afval is te veel",
       why: "Bij dure kunststof en grote aantallen wint het heetkanaal vaak, dus dat meteen kiezen is te verdedigen. Maar bij heel kleine producten is 30% soms maar een paar gram. De som duurt vijf minuten. Hergebruiken is niet gratis: de kunststof wordt zwakker en de klant moet het goedvinden.",

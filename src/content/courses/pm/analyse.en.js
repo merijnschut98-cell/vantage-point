@@ -694,15 +694,15 @@ export default {
       "title": "Causes outside your scope",
       "pre": [
         {
-          "q": "A request was handled wrongly and a manager asks: “Who did this?” Quality thinker Deming estimated that 94% of problems come from the way the work is set up. What do you do if you follow his idea?",
+          "q": "A manager asks who handled a request wrongly. You see that three experienced colleagues made the same error this month, on the same form. You want to find the cause. What do you do first?",
           "options": [
-            "Look for the colleague with the most errors, since 6% is down to people",
-            "First ask what made the error so easy, and look at the person after that",
-            "Let the question rest, since errors simply happen wherever people work",
-            "Pass the name on to the manager, so that they can correct the colleague"
+            "Ask the colleague behind this request what went wrong for him",
+            "Watch while a colleague fills in that same form",
+            "Have a second colleague check the completed forms",
+            "Put the three colleagues on a short refresher course"
           ],
-          "answer": "First ask what made the error so easy, and look at the person after that",
-          "why": "If the form or the time pressure invites an error, someone else will make it tomorrow. A name does not solve that. The 94% is Deming’s estimate and not a measurement, but it is a good reason to look at the work first."
+          "answer": "Watch while a colleague fills in that same form",
+          "why": "Three experienced people with the same error points to the form, not to a person. If you watch, you see where it goes wrong. A talk with one colleague fits when only he makes the error. Quality thinker Deming estimated that 94% of problems belong to the system: not a measurement, but a reason to start there."
         }
       ],
       "parts": [
@@ -798,46 +798,47 @@ export default {
           "kind": "best",
           "options": [
             "In the steering group, together with the other findings, so that people hear it at the same time",
-            "Leave the rule out of the report, since the sponsor introduced it",
-            "Beforehand and in private to the sponsor, with the evidence and three possible solutions with costs",
+            "In an appendix to the report, without saying whose rule it is",
+            "Beforehand and in private to the sponsor, with evidence and a few solutions",
             "Through the design manager, who suffers from it most and can tell the sponsor in person"
           ],
-          "answer": "Beforehand and in private to the sponsor, with the evidence and three possible solutions with costs",
+          "answer": "Beforehand and in private to the sponsor, with evidence and a few solutions",
           "close": "In the steering group, together with the other findings, so that people hear it at the same time",
           "why": "In private the sponsor can change their own rule without losing face. Going straight to the steering group is honest too, and better if the sponsor asks to discuss everything there or if that group decides on the rule."
         },
         {
-          "q": "Customers often send an order back. The report gives “human error” as the largest cause, at 38%. You want to know what you can change. What do you ask first?",
+          lintOk: 'Training is wat velen als eerste vragen; de gelijke verdeling over nieuw en ervaren sluit het uit.',
+          "q": "Customers often send an order back. The report gives “human error” as the largest cause. Those errors are spread about evenly over all employees, new and experienced. Which question gets you fastest to something you can change?",
           "options": [
-            "Which employees make the most errors, so that someone can coach them",
-            "How many errors per employee we accept, so that there is a target",
-            "Whether the training is up to date, since people who err know too little",
-            "What makes it easy to go wrong: the form, the screen or the time pressure"
+            "Which employees need coaching first?",
+            "How much do these errors cost us per month?",
+            "How long ago was everyone’s last training?",
+            "At which screen or form do most errors occur?"
           ],
-          "answer": "What makes it easy to go wrong: the form, the screen or the time pressure",
-          "why": "“Human error” says that something went wrong, but not why. You can do something about an unclear form or too much time pressure, and that helps the next colleague too. Coaching, training or a maximum per person leaves such a form as it is."
+          "answer": "At which screen or form do most errors occur?",
+          "why": "If everyone makes the errors equally often, it is not down to a few people or too little experience. So look for what makes the work hard: a screen, a form, time pressure. Coaching is the right question when the errors pile up with a few people."
         },
         {
-          "q": "Your team asked “why?” five times and ended at: requests are late because there are too few planners. But requests are also late in weeks with enough planners. What do you conclude from that?",
+          "q": "Your team asked “why?” five times and ended at a shortage of planners. In weeks with too few planners 40 percent of the requests are late, in weeks with enough planners 25 percent. What do you conclude from that?",
           "options": [
-            "The figures are wrong, because they contradict what the team found",
-            "The team stopped too early and must ask “why?” one more time",
-            "The number of planners does not matter and can come off the list of causes",
-            "At least one other cause plays a part, which the team has missed"
+            "The shortage explains the delay; that has to be solved first",
+            "The shortage explains nothing; the team has to start again",
+            "The shortage is an effect; the team has to ask “why?” again",
+            "The shortage explains a part; something else is at work too"
           ],
-          "answer": "At least one other cause plays a part, which the team has missed",
-          "why": "If requests are late with enough planners too, there is more going on. Too few planners may still play a part, so dropping it goes too far. Often several causes work together, and asking “why?” five times follows only one."
+          "answer": "The shortage explains a part; something else is at work too",
+          "why": "With enough planners things go better, so the shortage counts. But even then a quarter is late, and that comes from somewhere else. Asking “why?” again sounds thorough, but then you follow the same line. Look for a second cause beside it, for example with a fishbone diagram."
         },
         {
-          "q": "Customers wait long for their connection, partly because the municipality has 12 working days by law to grant a permit. Your project cannot change that. What do you do with it?",
+          "q": "Customers wait long for their connection, partly because the municipality has 12 working days by law to grant a permit. You cannot change that term. How do you make sure customers still wait less?",
           "options": [
-            "You apply for the permit earlier in the process and show the 12 days in your figures",
-            "You leave the permit out of your report, because the project can do nothing about it",
-            "You extend the project to the municipality, so that you can tackle the term yourself",
-            "You make a shorter term at the municipality one of the goals of your project"
+            "Apply for the permit earlier, while other work goes on",
+            "Show the 12 days apart in the report, separate from your own time",
+            "Ask the municipality to give your applications priority",
+            "Tell the customer at the start that the permit takes 12 days"
           ],
-          "answer": "You apply for the permit earlier in the process and show the 12 days in your figures",
-          "why": "The term is fixed, but the moment you apply is not. That way the 12 days run while other work is being done. Leaving it out makes your report dishonest, and the other two promise something your project does not control."
+          "answer": "Apply for the permit earlier, while other work goes on",
+          "why": "The term is fixed, but the moment you apply is not. That way the 12 days run while other work is being done. If you tell the customer, or show the days apart in the report, you are honest, but they wait just as long. You cannot count on priority from the municipality."
         }
       ],
       "practice": [
@@ -2637,13 +2638,13 @@ export default {
         {
           "q": "Next week you present why requests are late. The design director, the most senior person in the room, already says: “It is simply a shortage of people.” How do you prevent their opinion from replacing the investigation?",
           "options": [
-            "You adopt their cause and investigate it later, if someone asks for it",
-            "You do not mention their idea in the presentation, so that the data speak for themselves",
+            "You start with their idea in the room and show the figures afterwards",
+            "You leave their idea out and let the room look at the figures",
             "You discuss with them beforehand how you test their idea, and start with the figures in the room",
             "You let them speak first, so that they feel heard and are open to figures afterwards"
           ],
           "answer": "You discuss with them beforehand how you test their idea, and start with the figures in the room",
-          "why": "Their idea may be right, so you test it like any other. Talking beforehand prevents a surprise in the room. If they speak first, hardly anyone will dare to contradict them."
+          "why": "Their idea may be right, so you test it like any other. Talking beforehand prevents a surprise in the room. If the room starts with their idea, or with them, hardly anyone will dare to contradict it. If you leave it out, they will bring it up themselves."
         },
         {
           "q": "For ten weeks you watched how many requests were lying there and how long they waited. In eight weeks it was as you thought: many requests and long waits, or few and short. In two weeks it was not. How do you tell the sponsor honestly and usefully?",

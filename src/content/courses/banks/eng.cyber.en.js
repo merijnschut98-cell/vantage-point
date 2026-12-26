@@ -111,7 +111,7 @@ export default {
       level: 3,
       source: { lesson: "eng.cyber.mfa", quote: "In credential stuffing, attackers automatically try leaked username and password pairs from other sites." },
       kind: "all",
-      q: "An operator uses the same password for a webshop and for the MES. The webshop is hacked. A month later a stranger logs in to the MES, right first time. What would have prevented that? Select all that apply.",
+      q: "An operator uses the same password for a webshop and the production system (MES). The webshop is hacked. A month later a stranger logs in to the MES, right first time. What would have prevented that? Select all that apply.",
       options: [
         "A different password for the MES than for the webshop",
         "A code on the phone as well when logging in (MFA)",

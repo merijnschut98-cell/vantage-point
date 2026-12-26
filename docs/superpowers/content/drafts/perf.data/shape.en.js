@@ -266,7 +266,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.',
+          q: 'Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Select all that apply.',
           options: [
             'How many orders are behind the percentage',
             'Whether open orders are already past the promise',
@@ -330,13 +330,13 @@ export default {
         {
           q: 'Small jobs went from 90 to 95 percent on time, large from 50 to 55. Can the total still fall?',
           options: [
-            'No, unless someone miscounted the jobs',
-            'No, a rise in the groups lifts the total up with it',
-            'Yes, if far more of the hard jobs have come in',
-            'No, unless customers set stricter demands for the jobs',
+            'No, unless some jobs were counted wrongly',
+            'No, as both groups pull the total up',
+            'Yes, if far more large jobs have come in',
+            'Yes, if far more small jobs have come in',
           ],
-          answer: 'Yes, if far more of the hard jobs have come in',
-          why: 'The total also depends on how much work each group brings. More of the hard work pulls it down.',
+          answer: 'Yes, if far more large jobs have come in',
+          why: 'The total also depends on how much work each group brings. More large jobs, with 55 percent on time, pull it down. More small jobs pull it up instead.',
         },
       ],
       parts: [
@@ -406,7 +406,7 @@ export default {
           q: 'A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?',
           options: [
             'The share of the hard work has gone up a great deal',
-            'Both kinds have in fact quietly become worse in the end',
+            'Fewer jobs were done in total than in the period before',
             'The measuring was done with a different definition',
             'The percentage of one of the groups was rounded',
           ],
@@ -415,7 +415,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.',
+          q: 'A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Select all that apply.',
           options: [
             'The percentage per kind of work in both periods',
             'The number of cases per kind of work in both periods',
@@ -629,7 +629,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.',
+          q: 'The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Select all that apply.',
           options: [
             'Average and median side by side for a while',
             'A mark at the month in which it was switched',

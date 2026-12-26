@@ -109,7 +109,7 @@ export default {
           why: 'For you every box comes with a story. For her it is a box with a name in it. That you drew it for your team explains why she doesn’t get it, but not why you missed the gaps.',
         },
         {
-          q: 'It is a new colleague’s first day. Which sentences can he follow without further explanation? Pick all the right ones.',
+          q: 'It is a new colleague’s first day. Which sentences can he follow without further explanation? Select all that apply.',
           kind: 'all',
           hint: 'Is there a word in it you didn’t know on your own first day?',
           options: [
@@ -309,16 +309,16 @@ export default {
       ],
       practice: [
         {
-          q: 'You tell an operator what quick changeover is, where the method comes from, how it went on line 4 and how long he spends with his own mould. The minute is up, and you haven’t said what he does today. What do you take out?',
+          q: 'You have one minute to explain to an operator what quick changeover is and what he does today. Your story is too long. Which two pieces do you take out?',
           hint: 'Which pieces are about his own machine, or does he need to understand it?',
           options: [
-            'What quick changeover is, and how it went on line 4',
-            'Where the method comes from, and his time with the mould',
-            'Where the method comes from, and how it went on line 4',
-            'What quick changeover is, and his time with the mould',
+            'What it is, and how it went on line 4',
+            'Where it comes from, and his own changeover time now',
+            'Where it comes from, and how it went on line 4',
+            'What quick changeover is, and how long his own takes now',
           ],
-          answer: 'Where the method comes from, and how it went on line 4',
-          why: 'He needs to know what it is, what he notices of it himself and what he does today. Line 4 looks like good proof, but he doesn’t work there. The time with his own mould is what you keep: it shows him why this is about him.',
+          answer: 'Where it comes from, and how it went on line 4',
+          why: 'He needs to know what it is, what he notices of it himself and what he does today. Line 4 looks like good proof, but he doesn’t work there. His own changeover time is what you keep: it shows him why this is about him.',
         },
       ],
       situation: {
@@ -459,12 +459,12 @@ export default {
           why: 'He knows stock better than you do. What is new is what the cards change, so begin there. The cupboard is a good picture for someone who never reorders anything; he does it every day. And rules without that difference are just things to memorise.',
         },
         {
-          q: 'You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Choose all that apply.',
+          q: 'You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Select all that apply.',
           kind: 'all',
           hint: 'Can he answer it with just “yes”?',
           options: [
             '“Say this bin is empty. What do you do?”',
-            '“Could you explain this to your crew like that?”',
+            '“Is this enough for you to start tomorrow?”',
             '“Which card do you hang up first tomorrow?”',
             '“Which part of my explanation was still hard?”',
             '“Do you see now why we do it this way?”',
@@ -473,10 +473,10 @@ export default {
             '“Say this bin is empty. What do you do?”',
             '“Which card do you hang up first tomorrow?”',
           ],
-          why: 'These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
+          why: 'These two can only be answered by using your explanation. For “is this enough” a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
         },
         {
-          q: 'You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?',
+          q: 'You explained a graph to Fatma, with limit lines that come from the process itself. She says: “So with a point above the line I reject the batch.” You want her to keep thinking aloud. What is the best answer?',
           kind: 'best',
           hint: 'Whose slip is it that she thinks this now, and what does she need?',
           options: [
@@ -706,16 +706,16 @@ export default {
           why: 'He gets your advice with the price attached. Without the price it is a good start too, if he already knows the cost. Now he would hear it later anyway, and then it feels like selling. The other two leave him guessing what you want.',
         },
         {
-          q: 'You practise a piece of advice about two options and listen to your recording. For the option you want you name three upsides, for the other two downsides. What do you do the second time?',
+          q: 'The director asks for your advice on two options. A supporter of the other option will be there. You practise and listen back: you name three upsides of your option and two downsides of the other. What do you change?',
           hint: 'How would the supporter of the other option hear this?',
           options: [
-            'Say for both options what they bring and what they cost',
-            'Name three upsides for the other option too, so it’s even',
-            'Leave out the downsides of the other one, so it sounds milder',
-            'Say up front that you have a preference for the first one',
+            'You name what both options bring and what they both cost',
+            'You name three upsides of both options, so that it is even',
+            'You leave out your own preference, so the director can choose',
+            'You start with your advice, so it is clear what you want',
           ],
-          answer: 'Say for both options what they bring and what they cost',
-          why: 'Now the listener can compare for himself: he hears the same about both. Name three upsides for each, and it looks fair, but he still doesn’t know what your option costs. Saying you have a preference is polite, but doesn’t fill that gap.',
+          answer: 'You name what both options bring and what they both cost',
+          why: 'Now the director hears the same about both and can compare. With three upsides of each he still does not know what your option costs. Leaving out your preference is fine if he just wants an overview, but he asked for advice. Starting with your advice is allowed, but does not make it fair.',
         },
         {
           q: 'The director has to choose today: one crew of engineers or two. You advise two and practise what you will say. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?',

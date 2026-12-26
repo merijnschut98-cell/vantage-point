@@ -884,13 +884,13 @@ export default {
     {
      "q": "Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?",
      "options": [
-      "Find out who sees the times and why, and then discuss that with them",
-      "Promise that nobody will ever be taken to task over these figures",
-      "Explain that the times are for the company and that they need not worry",
-      "Take the travel time from the vans’ gps from now on, so nobody can steer it"
+      "Find out who sees the times and why, and discuss that",
+      "Promise that nobody will be blamed for these figures",
+      "Explain what you yourself need the travel times for",
+      "Take the travel time from the vans’ gps from now on"
      ],
-     "answer": "Find out who sees the times and why, and then discuss that with them",
-     "why": "An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
+     "answer": "Find out who sees the times and why, and discuss that",
+     "why": "His worry is what others do with the times. You have to know that first; explaining your own purpose is then not enough, and a broad promise is often one you cannot keep. With gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
     },
     {
      "q": "A team leader wants to drop a weekly inspection list that nobody reads. A colleague says: “The customer requires it.” What do you do?",
@@ -1128,7 +1128,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.",
+     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Select all that apply.",
      "kind": "all",
      "options": [
       "Over a month the gap averages out",
@@ -1392,7 +1392,7 @@ export default {
      "why": "Double adds, missed takes away, and guessing goes both ways."
     },
     {
-     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.",
+     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Select all that apply.",
      "kind": "all",
      "options": [
       "Watching at the workplace",
@@ -1575,15 +1575,15 @@ export default {
      "why": "If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway."
     },
     {
-     "q": "A team looks at waiting times to choose which work goes first. The data of one whole crew is missing, and it will not come any more. What do you do with the figure?",
+     "q": "A team chooses which work goes first from an overview of waiting time per crew. The data of one crew is missing and will not come any more. What do you do with the overview?",
      "options": [
       "Stop showing it, and tell the team why it is gone",
       "Keep using it, since figures for some crews beat nothing",
-      "Show the figure with a footnote, and keep setting the order by it",
+      "Show the overview with a footnote, and keep choosing by it",
       "Fill in an estimate yourself for the crew that is missing"
      ],
      "answer": "Stop showing it, and tell the team why it is gone",
-     "why": "The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the figure and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly."
+     "why": "The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the overview and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly."
     },
     {
      "q": "The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?",
@@ -1621,7 +1621,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.",
+     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Select all that apply.",
      "kind": "all",
      "options": [
       "67 to 73",
@@ -1672,7 +1672,7 @@ export default {
      "why": "Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number."
     },
     {
-     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.",
+     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Select all that apply.",
      "kind": "all",
      "options": [
       "Which decision do you take with this percentage?",
@@ -1891,7 +1891,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which numbers are mainly someone’s judgement? Pick all the right answers.",
+     "q": "Which numbers are mainly someone’s judgement? Select all that apply.",
      "kind": "all",
      "options": [
       "The satisfaction mark of a customer",
@@ -2279,16 +2279,16 @@ export default {
    "recall": [
     {
      "kind": "best",
-     "q": "You want to know how many connection appointments in May were missed. Which request to the planner is best?",
+     "q": "You want to know how many connection appointments in May were missed, and be able to check the sum. Which request to the planner is best?",
      "options": [
-      "All May appointments with every column the system has, and then I will work out myself what I need",
-      "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
-      "An overview of May with the share of missed appointments per week",
-      "The list of missed appointments for May, the way you prepare it for the meeting every month"
+      "Everything about the May appointments, with every column",
+      "All May appointments: planned date, actual date and status",
+      "The missed appointments in May: planned date, actual date, reason",
+      "The number of appointments kept and missed in May, per week"
      ],
-     "answer": "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
-     "close": "All May appointments with every column the system has, and then I will work out myself what I need",
-     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out."
+     "answer": "All May appointments: planned date, actual date and status",
+     "close": "Everything about the May appointments, with every column",
+     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A number, or a list of the missed ones, is already filtered: you cannot see what is missing."
     },
     {
      "q": "An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?",
@@ -2337,7 +2337,7 @@ export default {
      "why": "Keep the original first, or there is no way back. Check before you calculate, or a double or empty line is already in your figure. Only then do you know what you left out. With that noted next to it, someone else can check your figure."
     },
     {
-     "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.",
+     "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Select all that apply.",
      "kind": "all",
      "options": [
       "The columns are in another order than you asked",
@@ -2590,7 +2590,7 @@ export default {
      "why": "First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong."
     },
     {
-     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.",
+     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Select all that apply.",
      "kind": "all",
      "options": [
       "Who enters it, and at what moment?",
@@ -2777,7 +2777,7 @@ export default {
      "why": "His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing."
     },
     {
-     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.",
+     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Select all that apply.",
      "kind": "all",
      "options": [
       "The end time from before the change",
@@ -3211,7 +3211,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.",
+     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Select all that apply.",
      "options": [
       "How many orders are behind the percentage",
       "Whether open orders are already past the promise",
@@ -3299,13 +3299,13 @@ export default {
     {
      "q": "Small jobs went from 90 to 95 percent on time, large from 50 to 55. Can the total still fall?",
      "options": [
-      "No, unless someone miscounted the jobs",
-      "No, a rise in the groups lifts the total up with it",
-      "Yes, if far more of the hard jobs have come in",
-      "No, unless customers set stricter demands for the jobs"
+      "No, unless some jobs were counted wrongly",
+      "No, as both groups pull the total up",
+      "Yes, if far more large jobs have come in",
+      "Yes, if far more small jobs have come in"
      ],
-     "answer": "Yes, if far more of the hard jobs have come in",
-     "why": "The total also depends on how much work each group brings. More of the hard work pulls it down."
+     "answer": "Yes, if far more large jobs have come in",
+     "why": "The total also depends on how much work each group brings. More large jobs, with 55 percent on time, pull it down. More small jobs pull it up instead."
     }
    ],
    "parts": [
@@ -3413,7 +3413,7 @@ export default {
      "q": "A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?",
      "options": [
       "The share of the hard work has gone up a great deal",
-      "Both kinds have in fact quietly become worse in the end",
+      "Fewer jobs were done in total than in the period before",
       "The measuring was done with a different definition",
       "The percentage of one of the groups was rounded"
      ],
@@ -3422,7 +3422,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.",
+     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Select all that apply.",
      "options": [
       "The percentage per kind of work in both periods",
       "The number of cases per kind of work in both periods",
@@ -3692,7 +3692,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.",
+     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Select all that apply.",
      "options": [
       "Average and median side by side for a while",
       "A mark at the month in which it was switched",

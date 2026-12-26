@@ -335,7 +335,7 @@ export default {
           why: 'She hears why you are going and that you listened. “Sorry, got to run” is honest, and enough if you are already late, but then she doesn’t know whether you heard her story. “Another time” sounds warm, but it is a promise, and she doesn’t know you have to go.',
         },
         {
-          q: 'Someone asks: “Done anything fun?” Which answers give him something to carry on with? Choose all the correct answers.',
+          q: 'Someone asks: “Done anything fun?” Which answers give him something to carry on with? Select all that apply.',
           kind: 'all',
           hint: 'Can you think of a follow-up question other than “such as?”',
           options: [
@@ -525,7 +525,7 @@ export default {
           why: 'He offers a little attention, with his eyes on the bottles. Ten questions are far more than that. Walking off turns down what he offered, and standing there waiting looks over his shoulder.',
         },
         {
-          q: 'First day at the belt, you know nobody. Which questions are curious without prying? Choose all the correct answers.',
+          q: 'First day at the belt, you know nobody. Which questions are curious without prying? Select all that apply.',
           kind: 'all',
           hint: 'With which question could the answer cause someone trouble later?',
           options: [
@@ -734,16 +734,16 @@ export default {
           why: 'He asks nothing and is already looking elsewhere. Offering help at once turns a sigh into a sales talk. Changing the subject quickly is odd too: he is welcome to go on.',
         },
         {
-          q: 'At a reception a client tells you for the third time about her machine that keeps stopping. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What do you do?',
+          q: 'At a reception a client complains about her machine for the third time. She takes you aside: “How do you tackle something like that?” You did such a project yourself. The speech starts in five minutes. What do you do?',
           hint: 'Count the signs she is giving.',
           options: [
-            'You keep it light: a reception is not meant for work',
-            'You set out the whole approach, now that she is taking the time',
-            'You say in two sentences how you start and suggest a time to talk',
-            'You say you cannot say anything about that without your project lead there',
+            'You sympathise with her and leave work alone for tonight',
+            'You explain the approach in full, now that she asks for it',
+            'You say briefly how you start and suggest a time to talk',
+            'You ask your project lead to ring her about it tomorrow',
           ],
-          answer: 'You say in two sentences how you start and suggest a time to talk',
-          why: 'Now she asks for it herself, in a place where she can talk quietly. So you may answer, and briefly, because it is still a reception. A quarter of an hour of explaining is too long there. No need to say nothing: how you start is no secret.',
+          answer: 'You say briefly how you start and suggest a time to talk',
+          why: 'She asks for it herself, in a quiet place. So you may answer, and briefly, because the speech is about to start. Just sympathising fits when she is simply grumbling, or someone else is listening. Passing it on fits when you do not know the answer, but you did such a project.',
         },
         {
           q: 'Over coffee a client mentions a stock problem of the kind your firm often works on. You are junior and want a follow-up. Which sentence is best?',
@@ -790,17 +790,17 @@ export default {
           why: 'Remembering is fine, with a note too. It goes wrong because the question about the children serves to make his offer land more softly. Talking longer only makes the run-up longer.',
         },
         {
-          q: 'At the reception a client suddenly asks: “What does something like that cost with you?” You are junior and do not know the rates well. What do you say?',
+          q: 'At the reception a client asks: “What does something like that cost with you? I want to put it in my budget tomorrow.” You are junior and do not know the rates. What do you say?',
           hint: 'What do you know for sure, and who knows the rest?',
           options: [
-            '“It usually isn’t too bad. Count on a couple of thousand, I think.”',
-            '“That depends on so many things, there is really nothing to say about it.”',
-            '“I don’t know that well enough. Shall my project lead ring you?”',
-            '“Let’s not go into that tonight. Cheers!”',
+            '“Usually a few thousand euros. That’s an estimate, mind you.”',
+            '“That depends on the machines. How many have you got?”',
+            '“I don’t know. I’ll ask my project lead to ring you.”',
+            '“We’ll work that out properly. You’ll get a quote next week.”',
           ],
-          answer: '“I don’t know that well enough. Shall my project lead ring you?”',
+          answer: '“I don’t know. I’ll ask my project lead to ring you.”',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'Honest, and she knows what happens next. A guessed figure stays in her head. “Nothing to say” and cheers are both a shut door to an open question.',
+          why: 'You are honest, and she hears it from someone who knows the rates. An estimate is in her budget tomorrow, even if you call it an estimate. Asking how many machines she has makes sense if you can then name a price, and you cannot.',
         },
       ],
       practice: [

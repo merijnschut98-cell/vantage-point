@@ -119,16 +119,16 @@ export default {
           "why": "The data is still there, but nobody can get at it, and so the work stops. That is availability. Confidentiality is hit if someone can read the orders, integrity if someone changes them unnoticed. In a plant standing still is often what costs most, so talks about security usually start there."
         },
         {
-          "q": "A vendor offers a monitoring service for the plant at a yearly price far below the damage of one ransomware stop. A colleague says: “Then it pays for itself.” What is the right reply?",
+          "q": "A supplier offers a monitoring service against hackers. The yearly price is far below the damage of one big attack. A colleague says: “Then it pays for itself.” What do you answer?",
           "options": [
-            "Agreed: one stop costs far more than the service, so it saves money",
-            "Agreed: the service takes away the expected yearly loss, which is far larger than its price",
-            "Not yet: it pays if it takes more off the expected yearly loss than it costs",
-            "Not yet: it pays once the plant has had a stop that the service would have prevented"
+            "Right, because one attack costs far more than the service",
+            "Right, because with that service no attack will come",
+            "That depends on how much damage a year the service saves",
+            "You will know once there has been an attack"
           ],
-          "answer": "Not yet: it pays if it takes more off the expected yearly loss than it costs",
+          "answer": "That depends on how much damage a year the service saves",
           "hint": "What is different about the plant’s risk once the service is running?",
-          "why": "The price is set against what the measure takes off the expected loss (chance times damage per year), not against the damage of one stop. A service that hardly changes chance or damage can cost more than it saves, however large one stop is."
+          "why": "Compare the price with what the service takes off the expected loss: the chance times the damage per year. If the service changes little about the chance or the damage, it costs more than it brings, however expensive one attack is."
         },
         {
           "q": "A server in the plant has a known flaw that has not been fixed for two years. What do you call that flaw?",
@@ -369,20 +369,20 @@ export default {
           "why": "Every minute counts. IT can end your sessions, check login attempts and warn colleagues. Changing it yourself leaves the rest open."
         },
         {
-          "q": "Which of these are signs of a phishing email? Select all that apply.",
+          "q": "You get an unexpected mail. Which things point to phishing, so to a scammer who wants you to do something? Select all that apply.",
           "kind": "all",
           "options": [
-            "It pushes you to act today, before you can check",
-            "It is an email from a colleague about the meeting you both attended this morning",
-            "The sender address is almost, but not quite, the real supplier’s",
-            "The link’s real address differs from the text shown"
+            "You have to do something today",
+            "The mail is about this morning’s meeting",
+            "The sender’s address is not quite right",
+            "The link goes to another address than it shows"
           ],
           "answers": [
-            "It pushes you to act today, before you can check",
-            "The sender address is almost, but not quite, the real supplier’s",
-            "The link’s real address differs from the text shown"
+            "You have to do something today",
+            "The sender’s address is not quite right",
+            "The link goes to another address than it shows"
           ],
-          "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about something you know happened is not suspicious by itself."
+          "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about a meeting you attended yourself is not suspicious in itself."
         },
         {
           "q": "Attackers try to fool you in different ways. Which name fits each situation best?",
@@ -679,15 +679,15 @@ export default {
       "title": "Least privilege and account management",
       "pre": [
         {
-          "q": "A process engineer reads email and browses with the same account that is used to administer servers. What is the biggest risk?",
+          "q": "A process engineer reads his email and manages servers with the same personal account. The password is long and nobody else knows it. You give him a second account, for management work. What does the plant mainly gain from that?",
           "options": [
-            "His admin account gets extra spam to deal with through email",
-            "The risk is small as long as the password is long enough",
-            "His PC gets slower because of the extra rights",
-            "One phishing email gives the attacker admin rights at once"
+            "Fewer false emails end up in his mailbox",
+            "His password is harder for an attacker to guess",
+            "You can see better that he changed something on a server",
+            "A click on a false email no longer gives admin rights"
           ],
-          "answer": "One phishing email gives the attacker admin rights at once",
-          "why": "Malware runs with the rights of whoever clicks. With a separate admin account for admin work, a click in the email only hits an ordinary account."
+          "answer": "A click on a false email no longer gives admin rights",
+          "why": "Malicious software works with the rights of whoever clicks. With one account an attacker gets the servers straight away through the email; a long password does not help against that. That he changed something you could already see, because the account was personal. With a shared account that would be the gain."
         }
       ],
       "parts": [
@@ -816,15 +816,15 @@ export default {
           "why": "Nobody keeps an eye on the account of someone who has left. If another person uses it, it goes unnoticed. HR is the first to know who is leaving and when. If the closing follows from that date automatically, nobody has to remember it."
         },
         {
-          "q": "Operators of a line share one login on the operating screen (HMI). You want to be able to see afterwards who did what, without slowing the work down. What works best?",
+          "q": "Operators of a line share one login on the control screen. You want to be able to see who changed a setting. Writing down changes was forgotten, and looking at the screen has to stay quick. What do you choose?",
           "options": [
-            "Everyone gets a personal admin account on the HMI",
-            "The shared account gets a longer password that is changed monthly",
-            "Shared for viewing, own badge for changing settings",
-            "The HMI gets no login any more, so nobody feels shut out"
+            "A personal login for everybody, also for viewing",
+            "A shared login, with a list to sign off changes",
+            "A shared login for viewing, a badge for changing",
+            "A shared login per shift, with its own password"
           ],
-          "answer": "Shared for viewing, own badge for changing settings",
-          "why": "Someone who is just looking cannot break anything and so need not log in each time. Whoever changes a setting must be traceable later, because that is how you find the cause of scrap. Making everyone an administrator does give names, but also far too many rights."
+          "answer": "A shared login for viewing, a badge for changing",
+          "why": "Whoever looks cannot change anything and so does not have to log in all the time. Whoever changes a setting must be traceable later, because that is how you find the cause of rejects. A personal login for everything gives names too, but makes viewing slow. A login per shift does not tell you which person it was."
         },
         {
           "q": "A plant starts working with least privilege: you get what your task needs, for as long as it is needed. What fits that? Select all that apply.",
@@ -1036,15 +1036,15 @@ export default {
           "why": "The supplier makes the PLCs, screens and software, and must make sure there are no holes in them. The plant is the owner, and an integrator builds the parts into a line. The standard is not a law, so the supplier does not check anyone on behalf of the government either."
         },
         {
-          "q": "A line from 2012 has HMIs on Windows 7, for which free support ended in January 2020. The line must run until 2032. What does that mean for its security?",
+          "q": "The screens that operators use to run a line work on Windows 7. Free updates for it stopped in 2020. The line has to last until 2032. What does that mean for its security?",
           "options": [
-            "It runs for years without free updates, so shielding with zones and firewalls matters even more",
-            "Nothing special: an HMI on old Windows is not a security target for attackers",
-            "The line must be replaced at once, because Windows 7 may not legally run any more in a production line",
-            "The supplier of the line has to keep the Windows 7 HMIs up to date"
+            "The line must be shielded extra well from other networks",
+            "Little: an old system is no target for attackers",
+            "The line must stop, because Windows 7 is forbidden",
+            "The supplier of the line must update Windows 7"
           ],
-          "answer": "It runs for years without free updates, so shielding with zones and firewalls matters even more",
-          "why": "After the end of support the flaws that are found stay open. In OT you often cannot replace the HMI quickly, so shielding the line becomes the main defence."
+          "answer": "The line must be shielded extra well from other networks",
+          "why": "New holes are no longer closed. In a plant you often cannot replace such screens quickly. Then shielding becomes the main defence: the line in its own part of the network, with a firewall in front."
         },
         {
           hint: 'Why would the builders of a castle add a moat and a keep, instead of only making the wall higher?',
@@ -1459,7 +1459,7 @@ export default {
       "recall": [
         {
           hint: 'The supplier states this number before the component is in your plant. What can the supplier know at that moment, and what not?',
-          "q": "A supplier says that its PLC can handle security level 2. The IEC 62443 standard calls that the capability level (SL-C). What do you then know about your installation?",
+          "q": "A supplier says that its machine controller (PLC) can handle security level 2. The IEC 62443 standard calls that the capability level (SL-C). What do you then know about your installation?",
           "options": [
             "Which level your part of the network really reaches now",
             "How many attacks on the installation it stops a year",
@@ -1493,15 +1493,15 @@ export default {
           "why": "Level 2 is the first step above a mistake: someone really wants to get in, but uses ordinary tools and knows little about plants. If he knows the technology of the plant, you are at level 3. If he also has a great deal of money and time, like a state, it is level 4."
         },
         {
-          "q": "A supplier says: “Our PLC is certified for security level 2, so your zone now reaches level 2 as well.” What is wrong with that?",
+          "q": "A supplier says: “Our machine controller is certified for security level 2, so your part of the network now reaches level 2 as well.” What is wrong with that?",
           "options": [
-            "PLCs cannot be certified under IEC 62443",
-            "What one component can do is not yet what the whole zone reaches",
-            "A PLC is outside IEC 62443: the standard is about zones and conduits",
-            "Level 2 is too low for a zone in a plant"
+            "A supplier may not judge a product of its own",
+            "One component does not speak for the whole part",
+            "The standard is for networks and not for devices",
+            "The controller has to be tested again at your plant"
           ],
-          "answer": "What one component can do is not yet what the whole zone reaches",
-          "why": "The PLC is one device. Whether the whole part of the network reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
+          "answer": "One component does not speak for the whole part",
+          "why": "The controller (PLC) is one device, and its certificate may well be right. Whether the whole part of the network, a zone, reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
         },
         {
           "q": "A plant chooses for each part of its network how strongly it must be secured: from 1 (against mistakes) to 4 (against attackers with very large means). What is sensible? Select all that apply.",
@@ -2644,15 +2644,15 @@ export default {
           "why": "The clock runs from the moment you know something serious is going on, not from the end of the investigation. So Friday evening counts, and the weekend too. The first report may be short: it is a warning. Agree beforehand who may decide outside office hours whether something is serious enough."
         },
         {
-          "q": "In a ransomware attack, staff data was stolen too. What must happen besides the report under the Dutch Cybersecurity Act?",
+          "q": "In a ransomware attack, copies of employees' passports were stolen too. The attack itself has already been reported under the Cyberbeveiligingswet (the Dutch cybersecurity act). Which report must be added because of those stolen copies?",
           "options": [
-            "Nothing, because one report to the NCSC covers the whole situation",
-            "A message to the affected employees instead of a report to any authority",
-            "Report to the Dutch Data Protection Authority",
-            "A report to the Chamber of Commerce within a week"
+            "An addition to the report to the NCSC, the cyber centre",
+            "A message to the employees, instead of a report",
+            "A data breach report to the data protection authority",
+            "A report to the police, within 72 hours of the attack"
           ],
-          "answer": "Report to the Dutch Data Protection Authority",
-          "why": "The GDPR has its own reporting obligation for personal data breaches. It runs alongside the reporting obligation of the Dutch Cybersecurity Act."
+          "answer": "A data breach report to the data protection authority",
+          "why": "Passports are personal data, so this is a data breach too. The privacy law (GDPR) applies to that, with its own report within 72 hours. It runs alongside the first report. Warning the employees is needed here as well, but does not replace the report. Going to the police is wise, but does not follow from the privacy law."
         },
         {
           "q": "An incident that is “significant” under the Cybersecurity Act has to be reported. Which of these probably are? Select all that apply.",
@@ -2862,15 +2862,15 @@ export default {
           "why": "Containing means making sure the attack gets no further. With the connection closed, the malware cannot move from the office to the machines. A contact list is made beforehand, a review is held afterwards, and next year’s antivirus does not help today."
         },
         {
-          "q": "Ransomware spreads through a plant’s PCs. Why does detecting it after two hours instead of ten hours cut the recovery work?",
+          "q": "Ransomware spreads through a plant’s PCs. Why does it save a lot of recovery work if you find out after two hours and not after ten?",
           "options": [
-            "Fewer PCs are infected by then, so fewer have to be rebuilt",
-            "The ransom is lower when the ransomware is detected early",
-            "A PC takes less time to rebuild when it is found early, as the damage is smaller",
-            "The insurer then rebuilds the infected PCs for the plant"
+            "Fewer PCs are infected by then",
+            "The ransom for a plant is lower by then",
+            "An infected PC then needs less recovery work",
+            "The insurer then pays for the recovery work"
           ],
-          "answer": "Fewer PCs are infected by then, so fewer have to be rebuilt",
-          "why": "Every hour the malware spreads to more PCs, and each one needs recovery work. Early detection keeps the number of infected machines small."
+          "answer": "Fewer PCs are infected by then",
+          "why": "Every hour more PCs get infected, and each one needs recovery work. Finding out early keeps the number small. One infected PC takes just as much work, early or late."
         },
         {
           "q": "A PC in the planning office turns out to have a virus. A colleague wants to switch it off at once. Why do you say: leave it on?",
@@ -3527,15 +3527,15 @@ export default {
       "said": "What the plant manager says in the review: “We’re not looking for someone to blame. We’re looking for why it could happen, and who takes which action.”",
       "recall": [
         {
-          "q": "After an incident the director wants to know who made the mistake. Why do you argue for a review without blame?",
+          "q": "After a cyberattack the director wants to know who made the mistake, “because this must not happen again”. You propose a review without blame. What is your strongest argument for him?",
           "options": [
-            "So people say honestly what happened and you find the system cause",
-            "So the review takes less time and is finished sooner for the whole board",
-            "So the insurer pays out faster after the incident",
-            "So you do not have to report the review to the NCSC"
+            "“Then people tell honestly what happened.”",
+            "“Then the review is finished with fewer meetings.”",
+            "“Then the insurer pays out the damage sooner.”",
+            "“Then the mood in the team stays good after the attack.”"
           ],
-          "answer": "So people say honestly what happened and you find the system cause",
-          "why": "Whoever expects punishment keeps things back. Without blame the real causes surface, such as missing processes."
+          "answer": "“Then people tell honestly what happened.”",
+          "why": "The director wants to prevent a repeat, and for that he has to know what really happened. Whoever expects punishment keeps things quiet, and then a missing check, for example, stays missing. A good mood is pleasant, but does not answer his concern. The improvement actions still get an owner and a date."
         },
         {
           "q": "A cyber attack stops the plant for three days. The director wants to know what it costs the company in total. Which sum is right?",
@@ -3560,15 +3560,15 @@ export default {
           "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
-          "q": "In 2017 the NotPetya malware took down the systems of food company Mondelez. The insurer, Zurich, did not want to pay: the policy excluded acts of war. Mondelez went to court. What is the lesson for your own insurance?",
+          "q": "In 2017 the malware NotPetya brought down the food company Mondelez. Insurer Zurich refused to pay: to them it was an act of war, which the policy excluded. The dispute took years. What do you do for your company?",
           "options": [
-            "Insurance covers the whole damage if you go to court",
-            "An insurer cannot invoke war after a cyber attack",
-            "Check beforehand which kinds of attack are not covered",
-            "Report an attack to the insurer first and then to the government"
+            "Look for a policy that also covers ransom you pay",
+            "Make a playbook to record the damage quickly",
+            "Check now which kinds of attacks the policy excludes",
+            "Check now whether your backups meet the policy"
           ],
-          "answer": "Check beforehand which kinds of attack are not covered",
-          "why": "The case dragged on for years and was settled only in 2022. All that time Mondelez did not know whether money would come. So find out now what your policy excludes, so that you know which damage you must be able to bear yourself. After an attack it is too late to arrange that."
+          "answer": "Check now which kinds of attacks the policy excludes",
+          "why": "It was not about the size of the damage or about poor security, but about an exclusion in the policy. So find out now which damage you have to bear yourself. Checking whether your backups comply is wise too, because many policies demand that, but it would have changed nothing in this dispute."
         },
         {
           "q": "After ransomware you bring the systems back. Put them in the right order.",
@@ -3604,15 +3604,15 @@ export default {
           "why": "Cleaning an infected PC is risky, because you never know for certain that you found everything; rebuilding is safer. People only tell honestly what went wrong if they do not expect punishment. By asking why again and again you find the root cause, and without an owner and a date an improvement is left lying."
         },
         {
-          "q": "A company without usable backups considers paying the ransom. What do the police and the NCSC advise?",
+          "q": "Ransomware has encrypted all the files of a company, and there are no usable backups. Management is considering paying the ransom. What do the police and the NCSC, the national cyber centre, advise?",
           "options": [
-            "Not to pay: no guarantee you get the data back, and it funds the next attack",
-            "To pay quickly, because the price rises daily",
-            "To pay when the insurer agrees, since the data will then be safe and returned to you",
-            "To pay half now and half once the data are back"
+            "Do not pay: you cannot know whether the files come back",
+            "Do not pay: it is forbidden by law for companies in the Netherlands",
+            "Do pay, if the attacker first returns a sample file",
+            "Do pay, if the insurer approves the amount beforehand"
           ],
-          "answer": "Not to pay: no guarantee you get the data back, and it funds the next attack",
-          "why": "Paying funds the next attack and promises nothing. Some companies still pay when there is no backup; that stays a board decision with legal advice."
+          "answer": "Do not pay: you cannot know whether the files come back",
+          "why": "Getting one file back does not prove that the rest will follow, and the money funds the next attack. Paying is not forbidden for companies: the Dutch government urgently advises against it, and the company weighs it up itself (as of April 2026). That remains a decision for management, with legal advice."
         }
       ],
       "situation": {

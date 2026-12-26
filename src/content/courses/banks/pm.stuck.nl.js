@@ -51,8 +51,8 @@ export default {
       source: { lesson: 'pm.stuck.facts', quote: 'Tel per week hoeveel toezeggingen er gedaan zijn en hoeveel er echt af zijn.' },
       kind: 'all',
       q: 'Een nieuw klantsysteem wordt nauwelijks gebruikt. Jij zoekt uit waarom de invoering vastloopt. Met welke stappen kom je aan feiten waar je op kunt bouwen? Kies alle juiste antwoorden.',
-      options: ['Per week tellen hoeveel beloofde acties echt af zijn', 'Het overzicht van de leverancier van het systeem volgen', 'Een dienst meelopen op de servicedesk van het systeem', 'Praten met de drie mensen die het systeem voorstelden', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
-      answers: ['Per week tellen hoeveel beloofde acties echt af zijn', 'Een dienst meelopen op de servicedesk van het systeem', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
+      options: ['Per week tellen hoeveel afspraken erover zijn nagekomen', 'Het overzicht van de leverancier van het systeem volgen', 'Een dienst meelopen op de servicedesk van het systeem', 'Praten met de drie mensen die het systeem voorstelden', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
+      answers: ['Per week tellen hoeveel afspraken erover zijn nagekomen', 'Een dienst meelopen op de servicedesk van het systeem', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
       why: 'Tellen, zelf kijken en vragen zijn drie losse bronnen. Zeggen ze hetzelfde, dan sta je stevig. De leverancier en de bedenkers weten veel, maar zij willen graag dat het goed gaat. Praat gerust met ze, alleen niet als enige.',
     },
     {
@@ -113,8 +113,8 @@ export default {
       level: 1,
       source: { lesson: 'pm.stuck.buytime', quote: 'Een tussenbericht is voor als er iets misgaat en je nog niet het hele beeld hebt: wat we weten, wat we nu doen, wanneer je meer hoort.' },
       q: 'Je meet hoe goed machines draaien. Vannacht verdwenen de gegevens van lijn 3 tot en met 6. Om acht uur vraagt de fabrieksmanager wat er aan de hand is. Wat antwoord je?',
-      options: ['“We zoeken het uit. Ik laat het je weten zodra ik meer weet.”', '“Lijn 3 tot en met 6 ontbreken. Ik bel IT, en om 11 uur hoor je me.”', '“Dat komt vast door de update van vannacht. Ik los het op.”', '“Er hapert iets kleins, maar over de meting hoef je niet in te zitten.”'],
-      answer: '“Lijn 3 tot en met 6 ontbreken. Ik bel IT, en om 11 uur hoor je me.”',
+      options: ['“We zoeken het uit. Ik laat het je weten zodra ik meer weet.”', '“Lijn 3 tot en met 6 ontbreken. Ik bel IT en meld me om 11 uur.”', '“Dat komt vast door de update van vannacht. Ik los het op.”', '“Er hapert iets kleins, daar hoef je niet over in te zitten.”'],
+      answer: '“Lijn 3 tot en met 6 ontbreken. Ik bel IT en meld me om 11 uur.”',
       why: 'Nu weet hij wat er mis is, wat jij doet en wanneer hij weer iets hoort. Bij “zodra ik meer weet” belt hij om negen uur zelf. De update noemen klinkt deskundig, maar het is een gok. Klopt die niet, dan gelooft hij je volgende bericht minder.',
     },
     {

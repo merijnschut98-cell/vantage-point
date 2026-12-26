@@ -81,7 +81,7 @@ export default {
       level: 3,
       source: {"lesson":"speak.pressure.blank","quote":"Pak je laatste punt en zeg het in andere woorden"},
       kind: "best",
-      q: "Je vertelt: “Op dinsdag staan er drie vrachtwagens tegelijk voor de deur.” Dan weet je even niet meer wat je wilde zeggen. Niemand heeft het gemerkt. Wat is nu de beste zin?",
+      q: "Je vertelt: “Op dinsdag staan er drie vrachtwagens tegelijk voor de deur.” Dan weet je even niet meer wat er daarna kwam. Niemand merkt het. Met welke zin vind je het beste de draad terug, zonder iets over te slaan?",
       options: ["“Er moet dan dus al snel een chauffeur wachten.”","“Een momentje, ik kijk even op mijn blad waar ik was.”","“Waar het om gaat: er moet een deur bij komen.”","“Dat was het eerste punt. Zijn er tot zover vragen?”"],
       answer: "“Er moet dan dus al snel een chauffeur wachten.”",
       close: "“Een momentje, ik kijk even op mijn blad waar ik was.”",

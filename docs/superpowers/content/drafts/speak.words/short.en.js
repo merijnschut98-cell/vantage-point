@@ -323,7 +323,7 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Select all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
@@ -474,7 +474,7 @@ export default {
           hint: 'How much is at stake for this man?',
         },
         {
-          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
+          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Select all that apply.',
           kind: 'all',
           options: [
             'That someone can get hurt: a safety guard is switched off',
@@ -660,7 +660,7 @@ export default {
           hint: 'What do you know for certain, and what will the sponsor wonder after your sentence?',
         },
         {
-          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
+          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Select all that apply.',
           kind: 'all',
           options: [
             'Who on the evening shift brought it up',
@@ -673,19 +673,19 @@ export default {
           hint: 'What would you want to know if someone said this to you, and what is none of your business?',
         },
         {
-          q: 'For the third time an operator asks whether his workstation is going. Each time you have said: “I can’t comment on that right now.” What do you do?',
+          q: 'For the third time an operator asks whether his workstation is going. You kept saying: “I can’t comment on that.” The director decides on Friday. You do not know what it will be. What do you do?',
           options: [
-            'Repeat the same line, so you promise nothing that is untrue',
-            'Reassure him that it will surely be fine, so the asking stops',
-            'Say you see it is on his mind, and tell him who decides and when',
-            'Tell him what you expect yourself, so he has something to go on',
+            'Say that you will come back to it once you know more',
+            'Ask what worries him most about Friday’s decision',
+            'Say you see his worry, and who decides on Friday',
+            'Say what you expect yourself, so he can prepare',
           ],
-          answer: 'Say you see it is on his mind, and tell him who decides and when',
-          why: 'His asking again shows that your short answer sounds like dodging. Knowing who decides and when gives him something to hold on to, without a promise from you. Your own expectation soon sounds like a commitment to him.',
+          answer: 'Say you see his worry, and who decides on Friday',
+          why: 'Who decides and when gives him something to hold on to, without a promise. Asking what worries him fits when you do not know. He has said it three times: his workstation. Another question then sounds like dodging. “I’ll come back to it” fits when you have no date, but you do. Your own expectation soon sounds like a promise.',
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Select all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -703,7 +703,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour a day. Asked whether it worked, you want to say: “Partly. It’s faster. Evenings must get used to it, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',

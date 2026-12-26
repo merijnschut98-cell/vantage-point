@@ -570,16 +570,16 @@ export default {
       title: '“Zeg jij ook even iets”',
       pre: [
         {
-          q: 'Op een afscheidsborrel roept iemand: “Zeg jij ook even iets!” Je kent de vertrekkende collega nog maar drie weken. Je wilt iets zeggen wat echt over hem gaat. Wat doe je?',
+          q: 'Op een afscheidsborrel hebben de oudste vrienden van de vertrekkende collega al gesproken. Dan roept iemand: “Zeg jij ook iets!” Jij kent hem drie weken. Je wilt dat hij je woorden onthoudt. Wat doe je?',
           hint: 'Wat heb je in die drie weken dat niemand anders heeft gezien?',
           options: [
-            'Je noemt één ding dat jij zelf van hem zag, en wenst hem iets',
-            'Je somt op wat iedereen al weet over zijn dertig jaar werk',
-            'Je zegt dat je niet voorbereid bent en houdt het kort',
-            'Je vertelt hoe fijn de samenwerking met je collega was',
+            'Je vertelt één ding dat hij in je eerste week deed, met een wens',
+            'Je vertelt wat collega’s je over zijn dertig jaar hebben verteld',
+            'Je geeft het woord aan iemand die hem veel beter kent dan jij',
+            'Je noemt drie goede eigenschappen die je in die weken bij hem zag',
           ],
-          answer: 'Je noemt één ding dat jij zelf van hem zag, en wenst hem iets',
-          why: 'Eén eigen moment is wat alleen jij kunt geven. Zijn hele loopbaan kennen anderen beter. “Niet voorbereid” en “fijne samenwerking” zeggen niets over hem.',
+          answer: 'Je vertelt één ding dat hij in je eerste week deed, met een wens',
+          why: 'Eén moment dat jij zelf zag, zie je voor je, en niemand anders kan het vertellen. Een lijst goede eigenschappen is snel vergeten. Doorgeven is mooi als een goede vriend nog niets zei, maar die waren al aan de beurt.',
         },
       ],
       parts: [
@@ -656,17 +656,17 @@ export default {
       said: 'Wat iemand na een toost kan zeggen: “Dat van die regen wist ik niet. Mooi dat je dat onthield.”',
       recall: [
         {
-          q: 'Op een borrel gaat het over een monteur die weggaat. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je en heeft nog niets gezegd. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
+          q: 'Op een borrel neemt een monteur afscheid. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Wie heeft hier iets te vertellen?',
           options: [
             '“Hij heeft hier jarenlang voor iedereen klaargestaan.”',
             '“Ik ken hem niet zo goed, maar ik doe mijn best.”',
             '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-            '“Zijn ploegchef zegt dat hij nooit te laat kwam.”',
+            '“Ik hoorde dat hij een heel fijne collega was. Proost!”',
           ],
           answer: '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen.',
+          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. En “een fijne collega” kun je van iedereen zeggen, dus dat gaat niet echt over hem. Je best doen is aardig, maar je hebt niets om te vertellen.',
         },
         {
           q: 'Je collega Wim neemt afscheid en jij zegt iets over hem. Je wilt vertellen over een moment dat je zelf met hem meemaakte. Welke zinnen doen dat? Kies alle juiste antwoorden.',

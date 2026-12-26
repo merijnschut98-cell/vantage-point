@@ -410,6 +410,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   const lessonId = await card.getAttribute('data-lesson');
   await card.locator('.start-go').click();
   await p5.locator('main.screen.lesson').waitFor();
+  await p5.waitForFunction((id) => window.__app.state.courses?.eng?.lessons?.[id]?.opened, lessonId); // a lesson counts as opened once its text is there
   await p5.locator('.icon-btn[aria-label="Sluiten"]').first().click();
   await p5.locator(`.start-next[data-lesson="${lessonId}"] .start-go`, { hasText: 'Verder' }).waitFor();
   await p5.locator('.start-tile-eng').click();

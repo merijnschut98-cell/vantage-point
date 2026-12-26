@@ -162,7 +162,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -295,7 +295,7 @@ export default {
           why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
-          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',
+          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
@@ -493,16 +493,16 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now the data turns out to exist, so you do want to do it. But he should not learn that pushing works with you. What do you say?',
+          q: 'You said no to an extra analysis, because collecting the data takes two days. Your colleague kept asking. Now the data turns out to exist, so you will do it. He should not think pushing works. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
-            '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-            '“Go on then, because it’s you. But this really is the last time I’m doing it this way.”',
-            '“Okay, you win. I shouldn’t have made such a fuss about it in the first place, sorry.”',
-            '“Fine, I’ll do the analysis. You’ve asked a few times now, so it must be important.”',
+            '“The data is already there, I didn’t know. Then I’ll do it.”',
+            '“I’ve given it some more thought. Fine, I’ll do it.”',
+            '“Okay, you were right. Sorry I said no at first.”',
+            '“Fine, I’ll do it. But this really is the last time.”',
           ],
-          answer: '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-          why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
+          answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
+          why: 'He hears that a fact changed your answer. Say that you gave it more thought, and it looks as if his asking helped. With “the last time” you also gave in without a reason. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
           q: 'Your manager wants you to take on an extra client. You said no, because your week is full. He says: “But I promised that client someone would come by on Monday.” What does that change about your no?',
@@ -567,16 +567,16 @@ export default {
       title: 'Captain of your friends',
       pre: [
         {
-          q: 'You are captain, and your friend starts on the bench on Sunday. You tell him. What do you do the same as with any other player?',
+          q: 'You are captain, and a good friend starts on the bench on Sunday. The team is watching whether you favour your friends. What has to go the same with him as with the other players?',
           hint: 'Imagine two players later compare how it went. Which difference would be unfair?',
           options: [
-            'The tone: as businesslike as with players you hardly know',
-            'The place: in the changing room, with the whole team there',
-            'The explanation: very short, or it looks like favouritism',
-            'The message: the decision itself, and how clearly you say it',
+            'The place where you tell him and the time you take',
+            'The tone you use and the way you address him',
+            'The reason you give and how much detail you go into',
+            'The message you give and how clear you make it',
           ],
-          answer: 'The message: the decision itself, and how clearly you say it',
-          why: 'The decision is the same for everyone. The tone, the place and the time you take may differ. Be businesslike with a friend, and it can feel like a punishment to him.',
+          answer: 'The message you give and how clear you make it',
+          why: 'If a friend hears a softer message, he thinks there is still something to arrange, and the team sees a different captain. The place, the time and your tone you adapt to the person. The reason may differ too, as long as it is honest: each player is on the bench for something else.',
         },
       ],
       parts: [
@@ -670,7 +670,7 @@ export default {
           why: 'He asks and you already know, so he gets the answer. “Like everyone else” sounds fair, but it leaves him waiting for something that is settled. “Probably not” gives him hope that isn’t there.',
         },
         {
-          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Pick every correct answer.',
+          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Select all that apply.',
           kind: 'all',
           hint: 'With each sentence, look at which of the two of you it is really about.',
           options: [
@@ -684,16 +684,16 @@ export default {
           why: 'These three name something he really did. The other two are about you, and make your question unimportant in advance. It sounds polite, but it is no use to him.',
         },
         {
-          q: 'You ask a new teammate if he will do a bar shift at the club on Saturday. He looks away and says: “I’ll see what I can do.” You would rather have an honest answer than half a promise. What do you say?',
+          q: 'You ask a new teammate to do Saturday’s bar shift. He looks away: “I’ll see what I can do.” You know he rarely says no outright. The list has to be finished now. How do you get an honest answer?',
           hint: 'There are two things he could mean. After which sentence do you know which one it is?',
           options: [
-            '“Is Saturday bad for you? Do say so, and I’ll look for another day.”',
-            '“Great, I’ll put you on the list for Saturday. Thanks for helping us!”',
-            '“Just be direct, that’s how we do it here. So is it a yes or a no?”',
-            '“Fine, just let me know what it’ll be. I’ll hear from you before then.”',
+            '“Is Saturday bad for you? Then I’ll find you another day.”',
+            '“Take your time to think. I’ll hear tomorrow what it’ll be.”',
+            '“So is that a yes or a no? You can just say so here.”',
+            '“No problem, then I’ll ask someone else for Saturday.”',
           ],
-          answer: '“Is Saturday bad for you? Do say so, and I’ll look for another day.”',
-          why: 'Maybe this is his no, maybe he really will check his diary. You make it easy to say no, and then you will hear it. “Just be direct” asks him to talk the way you do.',
+          answer: '“Is Saturday bad for you? Then I’ll find you another day.”',
+          why: 'You make it easy to say no: he just has to nod. Asking for a yes or a no works with someone who is direct himself; he may hear anger in it. Time to think fits when the list can wait. And by asking someone else you decide for him.',
         },
         {
           q: 'You are captain and have decided that your friend Bas starts on the bench on Sunday. He says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer to both: the match and your friendship?',
@@ -723,16 +723,16 @@ export default {
       ],
       practice: [
         {
-          q: 'You snapped at a teammate because he had forgotten to wash the shirts. They are needed on Sunday, and washing them is his job. You bring it up with him. What do you say?',
-          hint: 'You have two things to sort out: how you acted and what is needed on Sunday. Check that both survive.',
+          q: 'You snapped at a teammate for forgetting to wash the shirts. Washing is his job, and you play in them tomorrow. You want to make up for snapping, and the shirts must be clean. What do you say?',
+          hint: 'You have two things to sort out: how you acted and what is needed tomorrow. Check that both survive.',
           options: [
-            '“Sorry I snapped, but you did forget them. Will you wash them for Sunday?”',
-            '“Sorry I snapped. Just leave the shirts, I’ll wash them myself on Sunday.”',
-            '“Sorry if that came across as harsh. Will you make sure the shirts are clean?”',
-            '“Sorry, I snapped, and that wasn’t okay. Will you wash the shirts for Sunday?”',
+            '“Sorry I snapped, but we really do need those shirts for tomorrow.”',
+            '“Sorry, snapping wasn’t okay. I’ll wash the shirts myself tonight.”',
+            '“Sorry, snapping wasn’t okay. We can talk about the shirts later.”',
+            '“Sorry, snapping wasn’t okay. Will you wash the shirts for tomorrow?”',
           ],
-          answer: '“Sorry, I snapped, and that wasn’t okay. Will you wash the shirts for Sunday?”',
-          why: 'You say sorry for what you did, and your request still stands. With “but you did forget them” your sorry never reaches him. “If that came across as harsh” puts it on him. And if you take over the washing out of regret, you give away your request too.',
+          answer: '“Sorry, snapping wasn’t okay. Will you wash the shirts for tomorrow?”',
+          why: 'Your sorry is about your tone, and your request still stands. After “but” he no longer hears the sorry. Talking later fits criticism that can wait; these shirts have to be washed tonight. If you take it over out of regret, you give away his job too.',
         },
       ],
       situation: {

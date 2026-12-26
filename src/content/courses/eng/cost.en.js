@@ -677,15 +677,15 @@ export default {
       title: "Should-cost and reading a supplier quote",
       pre: [
         {
-          q: "Steel prices go up and a supplier asks for a price increase on the whole part. Which question shows best whether the increase is fair?",
+          q: "Steel gets 10 percent more expensive. A supplier that buys new steel every month asks 10 percent more for the whole part. Which question best shows whether that is justified?",
           options: [
-            "How long the supplier has already made this part",
-            "Which share of the part price is steel, at which weight",
-            "Whether the supplier made a profit on this part last year",
-            "Whether other customers pay the same price for it",
+            "How much steel it still has in stock at the old price",
+            "How much of the part price is steel, and over what weight",
+            "How much profit it is making on the part at the moment",
+            "How much other suppliers are raising their prices now",
           ],
-          answer: "Which share of the part price is steel, at which weight",
-          why: "An increase only applies to the material part of the price, and it depends on whether the weight is finished or gross, including offcuts.",
+          answer: "How much of the part price is steel, and over what weight",
+          why: "If steel is a third of the price, just that third should rise. Watch the weight: the finished weight, or the steel cut away as well. Old stock would be a good question if it had bought for months ahead, but it buys monthly. Profit and other suppliers say nothing about its steel.",
         },
       ],
       parts: [
@@ -781,15 +781,15 @@ export default {
       recall: [
         {
           hint: 'The percentage belongs to a fixed step in the number of units made. What is that step, and what is it a percentage of?',
-          q: "The more often a plant makes a product, the faster it gets. This product follows an 85% learning curve. What does the 85% tell you?",
+          q: "The more often a plant makes a product, the faster it goes. For this product the plant works with a learning curve of 85%. What drops to 85%, and when?",
           options: [
-            "That 85% of the units come out without defects",
-            "That the time per unit falls by 85% in the first year",
-            "That each doubling cuts the time per unit to 85%",
-            "That the price falls to 85% when the volume doubles",
+            "The price per piece, after each year that the product runs",
+            "The time per piece, after each year that the product runs",
+            "The time per piece, at each doubling of the number made",
+            "The price per piece, at each doubling of the number made",
           ],
-          answer: "That each doubling cuts the time per unit to 85%",
-          why: "If unit 100 still took 10 hours, unit 200 takes about 8.5 hours. For the next 15% you have to go to 400 units. So it goes fast at the start, and later you hardly notice it.",
+          answer: "The time per piece, at each doubling of the number made",
+          why: "If piece 100 took 10 hours, piece 200 takes about 8.5 hours. For the next 15% you have to get to 400 pieces. So it goes fast at first, and later you hardly notice it. The price does not drop along by itself: you have to talk to the supplier about that.",
         },
         {
           hint: 'Look at how you got from unit 100 to unit 200. Is the step from 200 to 400 the same kind of step?',
@@ -804,27 +804,27 @@ export default {
           why: "From 200 to 400 is another doubling, so you take 85% of the last time: 34 minutes. The gain in minutes gets smaller each time. This is called a learning curve, and you use it to discuss a lower price for large numbers.",
         },
         {
-          q: "A supplier has to make special tooling for your part, such as a mould. Why do you ask for its price separately, and not in the piece price?",
+          q: "A supplier makes a mould for your part. It wants to spread the cost over the part price. In two years you may want another supplier. Why do you ask for the mould as a separate line in the quote?",
           options: [
-            "So that cost and ownership of the tooling are clear",
-            "Because tooling becomes the customer’s property by itself after the first batch",
-            "Because otherwise the supplier may not depreciate the tooling",
-            "So the supplier can draw up the quote faster",
+            "Then it is settled what the mould costs and who owns it",
+            "Then you pay for the mould once the part is good",
+            "Then the part price stays the same if you buy fewer",
+            "Then the supplier pays for the upkeep of the mould",
           ],
-          answer: "So that cost and ownership of the tooling are clear",
-          why: "If the mould is in the piece price, you go on paying after it has long been paid off. And if you want to move to another supplier, you get a row about who owns it. With a separate line you agree on that beforehand.",
+          answer: "Then it is settled what the mould costs and who owns it",
+          why: "If the mould is in the part price, you keep paying long after it has been paid off. And if you move, you get a dispute about who owns it. Payment after approval and who maintains the mould can be agreed as well, but do not follow from a separate line.",
         },
         {
           hint: 'The contract runs for years and the market price of steel or aluminium does not stand still. What must the clause take care of?',
-          q: "A supplier and a customer sign a multi-year contract for turned parts, with a material index clause in it. What does that clause do?",
+          q: "A customer and a supplier sign a three-year contract for aluminium parts. It contains a material index clause. What happens when aluminium gets more expensive on the market?",
           options: [
-            "It fixes the material price for the whole term of the contract",
-            "It moves the material part of the price with a published index",
-            "It lets the supplier change the price whenever metal prices rise",
-            "It removes the material from the price; you buy it yourself",
+            "The part price stays the same, and the supplier bears the difference",
+            "The aluminium share of the price rises with a published index",
+            "The whole part price rises with a published index",
+            "The supplier may propose a new price for the contract",
           ],
-          answer: "It moves the material part of the price with a published index",
-          why: "The material share follows the market openly, so neither side speculates; the rest of the price stays as agreed.",
+          answer: "The aluminium share of the price rises with a published index",
+          why: "The index is public, so nobody has to guess or negotiate. Wages and machine hours do not follow aluminium, so they stay as agreed. Without a clause the supplier has to bear the risk, and then builds in a margin beforehand that you pay, even when the price falls.",
         },
         {
           q: "You are going to talk to a supplier about the price of a part. Beforehand you work out what it should cost: material, machine time and margin. What can you do with that calculation? Select all that apply.",
@@ -1025,7 +1025,7 @@ export default {
           why: "If €5 is left per unit and you sell 1,000 units, you have €5,000. If the line’s fixed people and machines cost €8,000, there is a loss. What is left per unit is called the contribution margin.",
         },
         {
-          q: "After material and other costs per unit, an amount is left from each unit sold. It pays a factory’s fixed costs, such as the rent. Now the price goes up and the costs per unit stay the same. How many units must the factory sell to break even?",
+          q: "After the costs per unit, an amount is left from each unit sold. It pays a factory’s fixed costs, such as rent. Now just the price goes up. How many units must it sell to break even?",
           options: [
             "More, as a higher price comes with higher fixed costs",
             "The same, as nothing has changed in the fixed costs",
@@ -1036,15 +1036,15 @@ export default {
           why: "The rent stays the same, but each unit now pays a bigger share of it. So you get there sooner. What is left per unit is the contribution margin, and the number at which you break even is the break-even volume.",
         },
         {
-          q: "A bottleneck is fully booked, and demand for both products exceeds what the bottleneck can make. Product A earns a lot per unit but occupies the bottleneck for a long time. Product B earns less per unit and occupies it briefly. What do you rank on to decide which gets priority?",
+          q: "One machine holds back the whole plant and is full. Customers want more of A and B than it can make. A earns a lot but takes long; B earns less and is quick. What do you compare?",
           options: [
-            "Contribution per unit, as the customer pays per unit and not per minute",
-            "Contribution per bottleneck minute, as the minute is what is scarce",
-            "Lowest cost price per unit, as making things cheaply is sensible",
-            "The product that occupies the bottleneck shortest, as that gives the most units",
+            "What is left per unit after the costs per unit",
+            "What is left per minute on that machine",
+            "Which product has the lowest costs per unit",
+            "Which product takes up the machine for less time",
           ],
-          answer: "Contribution per bottleneck minute, as the minute is what is scarce",
-          why: "On a full bottleneck the minute there is the scarce thing. So rank on contribution per bottleneck minute: what a minute there earns, not what a unit earns.",
+          answer: "What is left per minute on that machine",
+          why: "Time on that full machine, the bottleneck, is scarce. So look at what each minute there earns: the contribution per bottleneck minute. A unit that earns a lot but takes long can then lose. And the quickest product may earn just a little per minute.",
         },
         {
           hint: 'Suppose the order does not happen. Which spending would then not occur, and which would you have anyway?',
@@ -1480,12 +1480,12 @@ export default {
         {
           q: "Sales says: “We want a 25% margin, so we add 25% to the cost price.” What is wrong with that?",
           options: [
-            "Nothing is wrong, as 25% on top of the cost is a 25% margin",
-            "That is a mark-up on cost; the margin on the price comes out below 25%",
-            "The quote is too high, as margin is counted on cost and not on price",
-            "It is a 25% margin on cost, so the margin on price is even higher",
+            "Nothing, as a 25% margin is 25% of the cost price",
+            "The margin on the price is then below 25%",
+            "The quote gets too high, as margin is about cost",
+            "The margin on the price is then above 25%",
           ],
-          answer: "That is a mark-up on cost; the margin on the price comes out below 25%",
+          answer: "The margin on the price is then below 25%",
           why: "Take a cost price of €100. With 25% added you ask €125, and the profit is €25. That is 25 out of 125, so 20% of the price. So always say what a percentage is of: of the cost or of the price.",
         },
         {
@@ -1737,16 +1737,16 @@ export default {
         },
         {
           kind: "best",
-          q: "A customer orders in small lots with many rush orders, and the ABC study shows it barely earns. What is the best first move?",
+          q: "A customer buys a good product, but in small batches and with many rush orders. After that extra work you hardly earn anything on him. He has never heard what his ordering costs. What is the best first step?",
           options: [
-            "Agree bigger call-offs or a surcharge for rush orders",
-            "Stop supplying the customer at the end of the current contract",
-            "Raise its prices by the same percentage straight away",
-            "Leave it as it is, because the customer brings in revenue anyway",
+            "Agreeing on larger batches or a rush surcharge",
+            "Not renewing the customer's contract when it ends",
+            "Raising his prices by a fixed percentage",
+            "Appointing a fixed employee for his rush orders",
           ],
-          answer: "Agree bigger call-offs or a surcharge for rush orders",
-          close: "Stop supplying the customer at the end of the current contract",
-          why: "The costs come from the small lots and the rush, so you tackle that pattern: then the cost-to-serve falls and the contribution margin stays. No longer supplying is right when the customer will not change anything and still loses you money. A blunt price increase may simply lose the customer.",
+          answer: "Agreeing on larger batches or a rush surcharge",
+          close: "Not renewing the customer's contract when it ends",
+          why: "The extra work comes from the small batches and the rush, so that is what you talk about. He knows nothing yet, so he may adapt right away. Not renewing fits if he does not want to change anything and you lose money on him. A general price rise also hits what goes well.",
         },
         {
           q: "Some customers take a lot of work to serve (cost-to-serve). Which agreement tackles which cause?",
@@ -2387,7 +2387,7 @@ export default {
       said: "What engineers say: “Forty-one percent looks great on a slide, but the robot cell adds four times the value. Pick on NPV, then test the robot’s saving hard.”",
       recall: [
         {
-          q: "A machine costs €400,000 and saves €100,000 a year for 8 years. Later money counts for less: €1 a year for 8 years is worth €5.75 today in total. How do you work out what the machine is worth to the company today?",
+          q: "A machine costs €400,000 and saves €100,000 a year for 8 years. Later money counts for less: €1 a year for 8 years is worth €5.75 today. How do you work out what the machine brings in, in today’s money?",
           options: [
             "€100,000 times 8 years, and take off €400,000",
             "€400,000 divided by €100,000 a year",
@@ -2409,11 +2409,11 @@ export default {
           why: "With money you have now, you can earn something for two years. For later money you have to wait. At 10% a year the two amounts together are worth about €86,000 today. Counting back like this is called discounting.",
         },
         {
-          q: "You can choose only one project. Project A gives a 35% return and brings in €80,000, in today’s money, on top of the investment. Project B gives 18% and brings in €250,000. The company requires 8% and has the money. Which project is best for the company?",
+          q: "You can choose one project. A gives a 35% return and brings in €80,000 extra in today’s money. B gives 18% and brings in €250,000. The company requires 8% and has the money. Which project is best?",
           options: [
             "B, as it brings the company more money",
             "A, as it gives more return per euro",
-            "Neither, as the investment is not paid back in time",
+            "Neither project, as the percentages are too far apart",
             "They are equally good, as they both meet the required 8%",
           ],
           answer: "B, as it brings the company more money",
@@ -2620,26 +2620,26 @@ export default {
           why: "Each €1 of yearly saving is worth €5.75 today, so you need 100,000 of them: €100,000 a year. Dividing by 8 gives a limit that is too low, because you then pretend that later money is worth as much as now.",
         },
         {
-          q: "A new production cell is built for a product that ends on a fixed date. The cell starts six months late. What does the delay do to the investment case?",
+          q: "A production cell is being built for a product that stops on a fixed date. The cell brings a saving every year. Because of a delay it starts half a year later. What does that do to the total saving?",
           options: [
-            "Nothing, since the NPV is calculated over the whole life anyway",
-            "It adds the lost six months to the investment as extra cost",
-            "It lowers the discount rate, since the money is waiting",
-            "Six months of savings fall away, as the end date does not move",
+            "It moves up by half a year, but stays just as large",
+            "It falls by the amount that the building costs extra",
+            "It rises slightly, because the spending also comes later",
+            "It gets smaller, because half a year drops out",
           ],
-          answer: "Six months of savings fall away, as the end date does not move",
-          why: "The product ends on the same date, so a later start removes six months of savings. That is the price of waiting.",
+          answer: "It gets smaller, because half a year drops out",
+          why: "The product stops on the same date, so the cell runs half a year less. If the product could run on for another half year, the saving would simply move. Spending later saves some interest, and a more expensive build comes on top, but that is something other than the saving.",
         },
         {
-          q: "A management team approves dozens of investments a year and wants to know how reliable the people asking are. What is a review a year after the start for?",
+          q: "A management team approves dozens of investments a year. It wants to know how much weight it can give to the promises in new requests. What should a review, a year after a machine starts, then mainly look at?",
           options: [
-            "Finding out who is to blame when a case falls short",
-            "Drawing up the budget for the next investment",
-            "Checking whether the promised savings really arrived",
-            "Approving the machine supplier’s invoice for the investment",
+            "Whether the machine does what the supplier's brochure promised",
+            "Whether extra money is still needed to finish the project",
+            "Whether the saving in the request has really come in",
+            "Whether the request was approved by the rules at the time",
           ],
-          answer: "Checking whether the promised savings really arrived",
-          why: "Past cases are the reference class for the next ones; without reviews the board can only guess how optimistic a team is.",
+          answer: "Whether the saving in the request has really come in",
+          why: "If earlier plans kept delivering two thirds of the promised saving, management knows how to read a new promise. A machine can do exactly what the brochure says and still save nothing, for example because there is too little work for it. That check belongs to the handover.",
         },
         {
           q: "A plan for a new machine looks good. The controller works out what happens in a bad year: fewer sales, less saving and a late start, all at once. What is that called?",
@@ -2690,15 +2690,15 @@ export default {
           why: "People see their own plan in too rosy a light. Looking at what comparable projects really cost corrects that. And a plan you may stop or expand later is worth more than one you are tied to.",
         },
         {
-          q: "You ask management for money for a machine. Your slide only says that the plan reaches the required return. Which questions from management does that leave open?",
+          q: "You ask management for money for a machine. Your slide says that the plan meets the required return. Your previous two plans brought in 60 and 75 percent of the promised saving. Which question do you prepare for first?",
           options: [
-            "Whether the plan earns enough for what the company requires",
-            "Whether management may approve the plan without asking questions",
-            "Whether the plan still pays if things go wrong, and if your figures hold",
-            "Whether the company will be content with a lower return next year",
+            "“Does it still pay if we start a year later?”",
+            "“Does it still pay if interest goes up next year?”",
+            "“Does it still pay if the saving falls short?”",
+            "“Does it still pay if the machine costs more?”",
           ],
-          answer: "Whether the plan still pays if things go wrong, and if your figures hold",
-          why: "A plan is an estimate. Management wants to know what is left if the saving disappoints, and whether your earlier plans came true. So also show a bad scenario and what previous projects really brought in.",
+          answer: "“Does it still pay if the saving falls short?”",
+          why: "Management knows your earlier plans, so it doubts the saving. Show from which saving the plan just breaks even, work out a bad scenario and mention the earlier results yourself. A higher price or interest rate may come up too, but that is not where it went wrong the last times.",
         },
       ],
       situation: {
@@ -3314,7 +3314,7 @@ export default {
       said: "What controllers say: “Your stock cut is real cash. It also takes three hundred thousand out of this year’s profit. Let’s tell the board now.”",
       recall: [
         {
-          q: "A factory adds €30 to each unit for fixed costs, such as rent. For units in stock it only counts that €30 as a cost in the year of sale. This year it makes 4,000 units more than it sells. What happens to this year’s profit?",
+          q: "A factory counts €30 of rent in each unit. For units in stock that €30 becomes a cost in the year of sale. This year it makes 4,000 units more than it sells. What happens to this year’s profit?",
           options: [
             "It looks higher, as part of the rent moves to a later year",
             "It looks lower, as the extra units are booked as a loss",
@@ -3325,7 +3325,7 @@ export default {
           why: "That puts 4,000 times €30, so €120,000 of rent, into the stock instead of into this year’s costs. The profit looks better, while not one extra euro came in. Counting this way is called absorption costing.",
         },
         {
-          q: "The steps for a product family, together a value stream, cost €180,000 a week. 4,500 units are shipped, so €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit?",
+          q: "A production line costs €180,000 a week and ships 4,500 units: €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit shipped?",
           options: [
             "It falls to €36, as the line can now make more",
             "It rises, as the extra capacity costs money too",
@@ -3333,7 +3333,7 @@ export default {
             "It stays €40, as no more units are shipped",
           ],
           answer: "It stays €40, as no more units are shipped",
-          why: "Average cost per unit is the cost of the value stream divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
+          why: "The average cost is the cost of the line (the value stream) divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
         },
         {
           q: "In many factories part of the rent counts in the value of the stock. That rent only lowers the profit when the units are sold. Why does a Lean accountant criticise this?",
@@ -3538,15 +3538,15 @@ export default {
           why: "0.15 kWh per part, times 400,000 parts and €0.20, gives about €12,000 a year. The difference between the two bills is much larger, but that is also because fewer parts were made and power became cheaper.",
         },
         {
-          q: "Project A claims €40,000 a year, including €15,000 of Saturday overtime that stopped. Project B claims €25,000, including the same €15,000. How do you handle the claims when you add them up?",
+          q: "Project A reports a saving of €40,000 a year, of which €15,000 is Saturday overtime that has stopped. Project B reports €25,000, including that same overtime. You add up the plant's savings. What do you do with that €15,000?",
           options: [
-            "Count the shared €15,000 once, so the total stays lower",
-            "Add both claims in full, as the projects did their own work",
-            "Drop project B, as project A claimed the overtime first",
-            "Average the two claims, as nobody can tell which project saved it",
+            "Count it once, because the plant saves it once",
+            "Count it twice, because both projects worked on it",
+            "Leave it out, because it is unclear who achieved it",
+            "Count it once, and drop the rest of project B",
           ],
-          answer: "Count the shared €15,000 once, so the total stays lower",
-          why: "A euro of overtime can only be saved once. The shared €15,000 counts once, so claims of €40,000 and €25,000 give €50,000 combined.",
+          answer: "Count it once, because the plant saves it once",
+          why: "The wage bill drops by €15,000, not €30,000. That both projects worked on it does not make the amount larger. The rest of project B is real and stays. Who gets the saving to their name is for the projects to agree; for the total it makes no difference.",
         },
         {
           q: "Because of your project fewer parts are rejected, so you throw away less material. Meanwhile that material gets 8% cheaper. What do you do with that price drop in your saving?",

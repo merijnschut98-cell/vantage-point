@@ -137,7 +137,7 @@ export default {
           why: '“No load” means nobody is using power; the iron core still costs energy then. “Load” is what customers use: the busier, the more heat in the copper. Dyn5 is a code that has to match when you connect two transformers to each other.',
         },
         {
-          q: 'In a secondary substation (transformer kiosk) along the street a transformer turns 10,000 volts into 400 volts for the homes. What is true about it? Choose all the right answers.',
+          q: 'In a secondary substation (transformer kiosk) along the street a transformer turns 10,000 volts into 400 volts for the homes. What is true about it? Select all that apply.',
           kind: 'all',
           options: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'At night, with no use, it loses no energy', 'Its core is solid copper, not iron', 'It hums softly, even when nothing is wrong'],
           answers: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'It hums softly, even when nothing is wrong'],
@@ -305,7 +305,7 @@ export default {
           why: 'The power follows this route: in through the switchgear, through the transformer, and via the rack to the streets. If one street has a short circuit, that one fuse blows and the rest stays on. The grilles are needed because a transformer gets warm.',
         },
         {
-          q: 'You walk past a secondary substation (transformer kiosk) in a residential area. What suggests that something is not right? Choose all the right answers.',
+          q: 'You walk past a secondary substation (transformer kiosk) in a residential area. What suggests that something is not right? Select all that apply.',
           kind: 'all',
           options: ['The transformer hums softly and steadily day and night', 'The ventilation grilles have been closed off', 'On cold evenings fuses blow', 'It is a small grey building with grilles in the door'],
           answers: ['The ventilation grilles have been closed off', 'On cold evenings fuses blow'],
@@ -476,7 +476,7 @@ export default {
           why: 'What does not meet the law drops out at once: no need to calculate it. Then you turn the loss into an amount, because you cannot add kW and euros. It takes the total to show who is really cheaper.',
         },
         {
-          q: 'A colleague compares offers for transformers. He wants to include what their energy loss costs: in the core (day and night) and in the copper (when it is busy). Which steps are wrong? Choose all the right answers.',
+          q: 'A colleague compares offers for transformers. He wants to include what their energy loss costs: in the core (day and night) and in the copper (when it is busy). Which steps are wrong? Select all that apply.',
           kind: 'all',
           options: ['Choosing on the lowest purchase price after all', 'Calculating the loss of the core over a whole year', 'Calculating with an energy price from years ago', 'Checking that the winner also wins if energy gets dearer', 'Counting loss in the copper as heavily as in the core'],
           answers: ['Choosing on the lowest purchase price after all', 'Calculating with an energy price from years ago', 'Counting loss in the copper as heavily as in the core'],
@@ -486,9 +486,9 @@ export default {
       practice: [
         {
           q: 'A buyer compares transformers that last for decades. He includes what their energy loss costs. Energy happens to be cheap this year, so he wants to calculate with that low price. What do you say?',
-          options: ['Leave the energy loss out, because the price goes up and down anyway', 'Good idea: loss costs little now, so that saves money', 'Use the price you expect over those years, and try a high and a low one', 'Count loss in the core and in the copper equally, then it evens out'],
-          answer: 'Use the price you expect over those years, and try a high and a low one',
-          why: 'He is not buying for this year, but for decades. With a price that is too low a wasteful transformer looks cheap, and you pay later. Nobody knows the future price. If the same transformer wins at a high and a low price, you are fine.',
+          options: ['Calculate with the average price of recent years', 'Fine: this is the one price you know for certain', 'Calculate with an expected, a high and a low price', 'Calculate with the highest price of recent years'],
+          answer: 'Calculate with an expected, a high and a low price',
+          why: 'He is buying for decades, and nobody knows the future price. With a price that is too low a wasteful transformer looks cheap, and you pay later. One price, even an average or a high one, does not show whether his choice would flip. If the same transformer wins at a high and a low price, you are fine.',
         },
       ],
       situation: {
@@ -638,7 +638,7 @@ export default {
           why: 'The first two tackle the loss on the way: a better path or a shorter path. The third shifts everything at once, so it does not help if one street is too high and the other too low. The fourth costs little, but also does little in a street.',
         },
         {
-          q: 'A cable runs from a transformer along a long street with homes and solar panels. What is true about the voltage in that street? Choose all the right answers.',
+          q: 'A cable runs from a transformer along a long street with homes and solar panels. What is true about the voltage in that street? Select all that apply.',
           kind: 'all',
           options: ['On a sunny afternoon it is lowest at the end', 'On a winter evening it is lowest at the end', 'Solar panels sending power back push it up', 'It may be 20% higher or lower than 230 volts', 'The transformer starts at 230 volts, without margin'],
           answers: ['On a winter evening it is lowest at the end', 'Solar panels sending power back push it up'],
@@ -646,16 +646,16 @@ export default {
         },
         {
           q: 'In a street solar panels switch themselves off because the voltage is too high. A technician wants to set the transformer one step (tap) lower, for the whole year. What should you measure first?',
-          options: ['The voltage at the end of the street, for a whole year', 'The voltage at the transformer, on one sunny afternoon', 'The power of the solar panels in the street', 'The power use of the street in a year'],
+          options: ['The voltage at the end of the street, for a whole year', 'The voltage at the transformer, on the sunniest day', 'The voltage at the end of the street, on the sunniest day', 'The voltage at the transformer, for a whole year'],
           answer: 'The voltage at the end of the street, for a whole year',
-          why: 'The new setting also applies on winter evenings, when the voltage is low instead. So you want to know the highest and the lowest point of the year, at the place where it is worst: the end of the street. Measure each phase separately there, because they can differ.',
+          why: 'The new setting also applies on winter evenings, when the voltage is low instead. So you want to know the highest and the lowest point of the year, where it is worst: at the end of the street. One sunny day is enough to understand the complaint, but not to choose the setting.',
         },
       ],
       practice: [
         {
           q: 'In a street full of solar panels the voltage gets too high. Panels can lower it with “reactive power”. On long medium-voltage lines that works well. A colleague wants it in this street too. What is the best response?',
           kind: 'best',
-          options: ['First have someone work out how much it does on this cable', 'Switch it on, and see after one summer whether it was enough', 'Switch it on, because it works even better on a short cable', 'Rather set the transformer lower, for the whole year'],
+          options: ['First have someone work out how much it does on this cable', 'Switch it on, and see after one summer whether it was enough', 'First have someone work out how much power the panels supply', 'Rather set the transformer lower, for the whole year'],
           answer: 'First have someone work out how much it does on this cable',
           close: 'Switch it on, and see after one summer whether it was enough',
           why: 'A street cable mainly has resistance, and then reactive power does much less than on a long line. So calculate first, or the voltage may still be too high. Switching it on at once is right if the voltage is just slightly too high. Set the transformer lower all year, and the voltage is too low in winter.',
@@ -801,7 +801,7 @@ export default {
           why: 'Visiting tens of thousands and opening a sealed tank costs more than it yields. Their oil does age. So for small transformers the grid operator watches other things: age, how busy they are and which types often fail.',
         },
         {
-          q: 'A transformer has been in the same street for thirty years. It now gets warm more often and for longer than before. What can cause that? Choose all the right answers.',
+          q: 'A transformer has been in the same street for thirty years. It now gets warm more often and for longer than before. What can cause that? Select all that apply.',
           kind: 'all',
           options: ['The oil and steel inside warm up slowly', 'The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening', 'A bigger transformer was put in the secondary substation'],
           answers: ['The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening'],
@@ -976,7 +976,7 @@ export default {
           why: 'Think of a rev counter: up to 98 degrees at the hottest place (the hotspot) is the green part. Up to 120 is allowed, but it costs lifetime. In an emergency, when a neighbouring station fails, more current may pass for a while. At 140 a short circuit can occur at once.',
         },
         {
-          q: 'A transformer says 400 kVA. What is true about that number? Choose all the right answers.',
+          q: 'A transformer says 400 kVA. What is true about that number? Select all that apply.',
           kind: 'all',
           options: ['This much it may supply day and night at a normal temperature', 'On a cold evening it can go above it for a while', 'If it goes above it, it breaks at once', 'Above it is allowed, if you track how hot it gets', 'It already allows for long hot summer afternoons'],
           answers: ['This much it may supply day and night at a normal temperature', 'On a cold evening it can go above it for a while', 'Above it is allowed, if you track how hot it gets'],
@@ -1292,10 +1292,10 @@ export default {
           why: 'The chance of failure is equal, so the consequence decides. If the older one fails, the nearby substation takes over the 2,000 homes. If the younger one fails, 300 homes have no power until it is replaced. Risk is chance times consequence, and the consequence also depends on whether there is a backup.',
         },
         {
-          q: 'A grid operator gives each transformer a score from 0 to 100 for its condition. Nobody knows yet how often a transformer with score 80 really fails. How do you turn the score into a probability?',
-          options: ['Rounding the score to whole numbers', 'Adding more inputs with smaller weights', 'Comparing the scores with real failures', 'Approval of the index by the regulator'],
-          answer: 'Comparing the scores with real failures',
-          why: 'You look at how many transformers with score 80 really failed in recent years. That share is the probability; this is called calibrating. Without that comparison you only know that 80 is worse than 60, not by how much.',
+          q: 'A grid operator gives each transformer a score from 0 to 100 for its condition. Higher is worse. It wants to know how likely it is that a transformer with score 80 fails this year. How does it find out?',
+          options: ['Divide the score by 100, so 80 becomes a chance of 80%', 'Have the weights in the score checked by technicians', 'Count how many with such a score really failed', 'Have the condition of more transformers measured'],
+          answer: 'Count how many with such a score really failed',
+          why: 'The share with score 80 that really failed in recent years is the probability. This is called calibrating. Without that comparison you only know that 80 is worse than 60, not by how much. Better weights or more measurements improve the ranking, but do not give a probability yet.',
         },
         {
           q: 'An old transformer gets hot each evening, and heat wears it out. A younger one of the same size, in another street, has it easy. Buying a new one takes a year. What can you do now?',
@@ -1316,7 +1316,7 @@ export default {
           why: 'The score says which transformer is in poor condition. The British method and the Dutch agreements say how to go about that properly. Whether the score is right shows once you put it next to real faults, and those are in Nestor.',
         },
         {
-          q: 'A grid operator knows which transformers are in the worst condition. It cannot replace them all. What else can it do that is smart? Choose all the right answers.',
+          q: 'A grid operator knows which transformers are in the worst condition. It cannot replace them all. What else can it do that is smart? Select all that apply.',
           kind: 'all',
           options: ['Order at once on a bad score, without checking that the score is right', 'Let a busy and a quiet transformer swap places', 'No longer count in the score how busy a transformer is', 'Replace the oldest where the street has to be opened anyway', 'Have a big one refurbished: dry the oil and seal the leaks'],
           answers: ['Let a busy and a quiet transformer swap places', 'Replace the oldest where the street has to be opened anyway', 'Have a big one refurbished: dry the oil and seal the leaks'],
@@ -1488,7 +1488,7 @@ export default {
           why: 'The first two say what the insulation is made of. That matters when something breaks: a paper cable needs other materials and other hands. The last two are places where work was done by hand, and there it goes wrong more often.',
         },
         {
-          q: 'A power cable in the ground has failed. Which of these things can be the cause? Choose all the right answers.',
+          q: 'A power cable in the ground has failed. Which of these things can be the cause? Select all that apply.',
           kind: 'all',
           options: ['Someone hit the cable while digging', 'A joint between two cables was made in a hurry, in a wet pit', 'While a joint was made, a tent stood over the pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
           answers: ['Someone hit the cable while digging', 'A joint between two cables was made in a hurry, in a wet pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
@@ -2024,10 +2024,10 @@ export default {
         {
           q: 'A table says that a cable can handle 300 amperes. A customer wants it laid in a new place and asks whether 300 is possible there too. What is the best answer?',
           kind: 'best',
-          options: ['Yes, as long as the copper gets no hotter than 90 °C', 'Yes, because the number belongs to the cable, not the place', 'No, in reality a cable can handle half at most', 'That depends on the ground, the depth and other cables there'],
+          options: ['Yes, as long as the copper gets no hotter than 90 °C', 'Yes, because the table already assumes the worst ground', 'That depends on the length, the voltage and the customers', 'That depends on the ground, the depth and other cables there'],
           answer: 'That depends on the ground, the depth and other cables there',
           close: 'Yes, as long as the copper gets no hotter than 90 °C',
-          why: 'The table assumes a certain ground and depth. If it ends up in dry sand or next to other cables, 300 is too much. The limit of 90 degrees is right, but answers another question: how hot may the copper get? Not: does this place manage that at 300?',
+          why: 'A cable has to lose its heat to the ground. The table assumes a certain ground and depth. If it ends up in dry sand or next to other cables, 300 is too much. The limit of 90 degrees is right, but does not say whether this place manages that at 300 amperes.',
         },
       ],
       situation: {
@@ -2671,9 +2671,9 @@ export default {
         {
           q: 'A transformer is going into the basement of a block of flats. The grid operator fills it with vegetable oil, not with ordinary mineral oil. Why?',
           hint: 'Look at where this transformer stands. Which risks weigh more there than in a field far from buildings?',
-          options: ['It catches fire less easily, and it can break down', 'It is cheaper than ordinary mineral oil', 'Then there is no need for a steel tank around the oil', 'It holds the heat of the transformer better'],
-          answer: 'It catches fire less easily, and it can break down',
-          why: 'People live above a basement, so fire counts most. Vegetable oil burns above 300 °C. And if there is a leak after all, the damage to the ground is smaller. It is dearer, though. The jargon is natural ester.',
+          options: ['It catches fire less easily, and breaks down if it leaks', 'It costs less than mineral oil, and is quicker to get', 'It stays thinner in the cold, and then flows better', 'It dampens the noise of the transformer for the residents'],
+          answer: 'It catches fire less easily, and breaks down if it leaks',
+          why: 'People live above a basement, so fire counts most. Vegetable oil has a fire point above 300 °C. And if there is a leak after all, the damage to the ground is smaller. It is dearer, though, and behaves differently in the cold. The jargon is natural ester.',
         },
         {
           q: 'A grid operator has to build many secondary substations (transformer kiosks) in a short time, with too few people. What does each measure help with most?',

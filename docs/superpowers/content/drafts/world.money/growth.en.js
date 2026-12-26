@@ -88,7 +88,7 @@ export default {
           why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
-          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
+          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Select all that apply.',
           kind: 'all',
           hint: 'Take the price change away in your head and see what is left.',
           options: ['More bikes come off the line at the same price', 'The same bikes get 10 percent more expensive', 'A hospital treats more patients', 'Petrol gets more expensive and the same amount is filled up', 'Barbers cut more customers’ hair for the same fee'],
@@ -244,7 +244,7 @@ export default {
           why: 'One hour of paid work a week is enough to count. She does want more hours, but that is not in the unemployment figure.',
         },
         {
-          q: 'Who counts as unemployed? Choose all that apply.',
+          q: 'Who counts as unemployed? Select all that apply.',
           kind: 'all',
           hint: 'Test each case against every part of the definition.',
           options: ['Tom lost his job, is applying and can start tomorrow', 'Ria stopped looking because she thinks there are no jobs', 'A student without a side job who wants one and can start now', 'Bas works three hours a week and wants more', 'Noor wants a job but cannot start until next year'],
@@ -429,7 +429,7 @@ export default {
           why: 'This is the Baumol effect. Sectors compete for the same people, even when they do not become more productive at the same pace.',
         },
         {
-          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Choose all that apply.',
+          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Select all that apply.',
           kind: 'all',
           hint: 'Ask yourself where extra people for all those vacancies would have to come from.',
           options: ['More people are reaching retirement age', 'Dutch people rarely work part-time', 'Few young people are added who can work', 'Many people who could work do not want to', 'Most who can and want to work already have a job'],
@@ -543,7 +543,7 @@ export default {
       said: 'What you hear: “GDP is nonsense, it is about happiness.”',
       recall: [
         {
-          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Choose all that apply.',
+          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Select all that apply.',
           kind: 'all',
           hint: 'Ask of each: does the total go up, and does anyone really gain from it?',
           options: ['More traffic jams mean more petrol is sold', 'Prices go up, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],
@@ -562,11 +562,11 @@ export default {
           why: 'Health now is about the people living here today. Nature for your grandchildren only counts later. And the environmental pressure of what we import is felt by people in other countries. So you also see whether we do well here at the expense of others.',
         },
         {
-          q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
+          q: 'Statistics Netherlands (CBS) measures broad prosperity: how well people are doing, now and later. A director reads that almost 85 percent are satisfied and says: “Then broad prosperity is fine.” What must he look at first before saying that?',
           hint: 'Satisfaction is one part. Which others belong to it?',
-          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature and trust can still be under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
-          answer: 'That nature and trust can still be under pressure',
-          why: 'One good figure says nothing about the other parts. The CBS monitor on 2025 found much satisfaction, but also too much nitrogen and less social contact and trust. Satisfaction does count, and incomes are in fact high.',
+          options: ['How satisfied people are in other countries', 'How things stand with nature and trust', 'How fast production per head has been growing', 'How satisfied people were a year earlier'],
+          answer: 'How things stand with nature and trust',
+          why: 'Satisfaction is one part of broad prosperity. The CBS monitor on 2025 also found too much nitrogen and less social contact and trust. Production per head says nothing about those. Comparing with other countries or last year is useful, but then you still only know something about satisfaction.',
         },
         {
           q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
@@ -596,11 +596,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Two towns have an equally high GDP per head. In one the air is dirty and people wait long for care. An alderman says: “GDP is the same, so things are going equally well.” What is wrong with that reasoning?',
-          hint: 'See which facts in the question are not in money.',
-          options: ['In the dirty town less is produced than GDP suggests', 'GDP counts money, and not whether people live well', 'Incomes are shared more unevenly in the dirty town', 'The dirty town will grow less quickly next year'],
-          answer: 'GDP counts money, and not whether people live well',
-          why: 'GDP counts what is made and paid for, and in that the towns are equal. Dirty air and long waits do not show in it, although people do suffer from them. For that you look at broad prosperity: how well people are doing. These facts say nothing about incomes or later growth.',
+          q: 'Two towns have the same GDP per head, and incomes are shared equally evenly. In one of them the air is dirty and you wait long for care. An alderman says: “Things are going equally well.” Which objection fits here?',
+          hint: 'In what do the two towns really differ?',
+          options: ['GDP gives an average, not who gets the money', 'GDP counts production, not how well people live', 'GDP counts production, not the hours it took', 'GDP counts production now, not the growth after'],
+          answer: 'GDP counts production, not how well people live',
+          why: 'All four objections are true, but here the towns differ in air and care, and GDP does not show those. That it is an average matters when incomes differ, and here they are shared equally. So look at broad prosperity: how well people are doing.',
         },
         {
           q: 'A colleague grumbles about GDP, the well-known figure for a country’s economy: “Just scrap it.” What is a strong reason to keep it?',

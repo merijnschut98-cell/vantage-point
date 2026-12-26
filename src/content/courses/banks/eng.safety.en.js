@@ -136,7 +136,7 @@ export default {
       source: { lesson: "eng.safety.loto", quote: "Energy left after isolation, such as pressure, springs, charged electronics or a raised load." },
       kind: "match",
       q: "The power of a bottling line has been switched off and locked. Still, all sorts of things can move or be hot. What do you do in these places before you begin?",
-      pairs: [["A lifting table holds up a full pallet","Lower the load or support it firmly"],["There is still product in a hopper above a screw","Close and lock the slide under the hopper"],["A kettle is heated with steam","Lock the steam valve and let everything cool down"],["A heavy flywheel is still spinning","Wait until it stands still and then secure it"]],
+      pairs: [["A lifting table holds up a full pallet","Lower the load or support it firmly"],["There is still product in a hopper above a screw","Close the slide under it and lock it"],["A kettle is heated with steam","Lock the valve and let everything cool down"],["A heavy flywheel is still spinning","Wait until it stands still and then secure it"]],
       why: "The lock on the switch only holds back the power. A load above you can drop, product can fall down, steam comes from its own pipe and a heavy wheel keeps turning without power. So look for every kind of energy, and check that it is really gone.",
     },
     {
@@ -206,7 +206,7 @@ export default {
       id: "b20",
       topic: "energy",
       level: 4,
-      source: { lesson: "eng.safety.arcflash", quote: "The zone around the live working zone where work needs measures such as screens, distance or supervision." },
+      source: { lesson: "eng.safety.arcflash", quote: "People without it may do so only while a skilled person watches all the time." },
       q: "Cleaners have to sweep the floor of a room with switch cabinets. Behind a fixed screen are copper bars that carry power. The cleaners have no electrical training. Is this allowed?",
       options: ["Yes, with the screen closed and a skilled person present","Yes, if they stay at least a hand’s width away from the screen","Yes, if they wear suits that protect against an arc flash","No, because without electrical training you may not go in there"],
       answer: "Yes, with the screen closed and a skilled person present",

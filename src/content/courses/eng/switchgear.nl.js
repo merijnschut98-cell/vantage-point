@@ -267,10 +267,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is een installatie van 16 kA op een plek van 14 kA. Prima vandaag, maar nog één trafo erbij en we zitten erboven.”',
       recall: [
         {
-          q: 'Een schakelinstallatie (schakelkast) kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. Maar de allereerste piek, in de eerste fractie van een seconde, is hoger dan de stroom daarna. Welke piek moet de kast volgens de norm in een net van 50 Hz aankunnen?',
-          options: ['Ook 25 kA: een kortsluiting blijft even groot', 'Zo’n 12 kA: een piek duurt maar kort', 'Zo’n 250 kA: de eerste piek is tien keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
+          q: 'Een schakelkast kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. De allereerste piek is nog hoger dan de stroom daarna. Welke piek moet de kast volgens de norm aankunnen, in een net van 50 Hz?',
+          options: ['Ook 25 kA: daar is de kast een seconde lang op getest', 'Zo’n 35 kA: de top van wisselstroom is 1,4 keer zo hoog', 'Zo’n 50 kA: de eerste piek is twee keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
           answer: 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog',
-          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63.',
+          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63. De 1,4 geldt voor gewone wisselstroom, zonder die uitschieter.',
         },
         {
           q: 'Op de typeplaat van een schakelinstallatie (schakelkast) staat “toegekende stroom 630 A”. Een collega denkt dat dit de stroom is die de kast bij kortsluiting aankan. Wat zegt het getal echt?',
@@ -923,10 +923,10 @@ export default {
           why: 'Op afstand schakelen kan alleen in netstations (transformatorhuisjes) met een motor op de schakelaar. In de andere moet een monteur het met de hand doen. En zolang de kabel stuk is, is er geen reserve als er nog iets misgaat.',
         },
         {
-          q: 'Op een kabel met tien netstations (transformatorhuisjes) zit kortsluiting. In elk station zit een kortsluitverklikker: een lampje dat gaat branden als er een heel grote stroom langskomt. In station 1 tot en met 5 brandt het, in 6 tot en met 10 niet. Waar zoek je?',
-          options: ['In station 1, waar het eerste lampje brandt', 'In station 10, aan het eind van de kabel', 'In de kabel tussen station 5 en station 6', 'In de kabel tussen station 1 en station 5'],
-          answer: 'In de kabel tussen station 5 en station 6',
-          why: 'De grote stroom loopt van het onderstation naar de kortsluiting en niet verder. Tot en met station 5 kwam hij langs, bij 6 niet meer. Zo hoeft de monteur niet elk station na te lopen.',
+          q: 'Een kabel met tien transformatorhuisjes heeft kortsluiting. In elk huisje brandt een lampje als er een heel grote stroom langskwam. In huisje 1 tot en met 5 brandt het, in 6 tot en met 10 niet. Waar zoek je?',
+          options: ['In huisje 1, waar het eerste lampje brandt', 'In huisje 10, aan het eind van de kabel', 'In de kabel tussen huisje 5 en huisje 6', 'In de kabel tussen huisje 1 en huisje 5'],
+          answer: 'In de kabel tussen huisje 5 en huisje 6',
+          why: 'De grote stroom loopt van het onderstation naar de kortsluiting en niet verder. Tot en met huisje 5 kwam hij langs, bij 6 niet meer. Zo hoeft de monteur niet elk huisje na te lopen. Zo’n lampje heet een kortsluitverklikker, en zo’n huisje een netstation.',
         },
         {
           lintOk: 'Afstand klinkt als de reden om iets op afstand te bedienen; het gaat om plekken die de ring goed verdelen.',
@@ -1101,9 +1101,9 @@ export default {
         },
         {
           lintOk: 'Een verouderde instelling is een echte verborgen fout uit deze module, maar de bewaking kijkt naar de bedrading.',
-          q: 'Een relais (meetkastje) in een onderstation moet bij kortsluiting via een draad een vermogensschakelaar openen. Door die draad stuurt men dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, terwijl er geen kortsluiting is. Wat is er aan de hand?',
+          q: 'Bij kortsluiting moet een meetkastje (relais) via een draad een grote schakelaar openen. Door die draad loopt dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, zonder kortsluiting. Wat is er aan de hand?',
           hint: 'Het kleine stroompje loopt niet meer. Wat kan er dan met de draad zijn?',
-          options: ['De huizen gebruiken te veel stroom, dus de schakelaar gaat zo open', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het relais voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
+          options: ['De huizen gebruiken te veel stroom voor de schakelaar', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het relais voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
           answer: 'De draad is ergens los, dus de schakelaar zou niet opengaan',
           why: 'Een losse draad merk je anders pas als het misgaat: bij een kortsluiting blijft de schakelaar dan dicht. Het kleine stroompje loopt niet meer, en dat geeft het alarm. Zo kun je de draad op tijd maken. Dit heet uitschakelcircuitbewaking.',
         },
@@ -1166,9 +1166,9 @@ export default {
         {
           q: 'Het is 2026. Een netbeheerder wil voor een nieuw netstation (transformatorhuisje) van 10.000 volt een schakelinstallatie (schakelkast) kopen met SF6, een heel sterk broeikasgas. Mag dat in Europa nog?',
           hint: 'Let op het jaartal en bedenk wat Europa met sterke broeikasgassen wil.',
-          options: ['Ja, als hij ieder jaar netjes meldt hoeveel gas erin zit', 'Ja, als de nieuwe kast bijna geen gas lekt', 'Ja, als er in de buurt al kasten met SF6 staan', 'In principe niet; er zijn smalle uitzonderingen'],
-          answer: 'In principe niet; er zijn smalle uitzonderingen',
-          why: 'Sinds 1 januari 2026 verbiedt een Europese wet nieuwe kasten met zulke gassen tot 24.000 volt. Een uitzondering is bijvoorbeeld een kast die al vóór 11 maart 2024 is besteld. Weinig lekken of melden is niet genoeg.',
+          options: ['Ja, als hij jaarlijks meldt hoeveel gas erin zit', 'Ja, tot 2030, want dan pas begint het verbod', 'Nee, en ook de kasten die er al staan moeten weg', 'Nee, op een paar smalle uitzonderingen na'],
+          answer: 'Nee, op een paar smalle uitzonderingen na',
+          why: 'Sinds 1 januari 2026 verbiedt een Europese wet nieuwe kasten met zulke gassen tot 24.000 volt. Voor hogere spanningen begint het verbod later, bijvoorbeeld in 2030. Kasten die er al staan, mogen blijven. Een uitzondering is een kast die al vóór 11 maart 2024 is besteld.',
         },
       ],
       parts: [
@@ -1253,9 +1253,9 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder heeft duizenden schakelinstallaties (schakelkasten) met het broeikasgas SF6. De directie vraagt hoeveel er vorig jaar is weggelekt. Niemand weet het. Wat heb je nodig om dat te kunnen zeggen?',
-          options: ['Een plan om de schakelkasten binnen een jaar te vervangen', 'Een uitzondering van de inspectie voor de oude kasten', 'Een vaste schatting: 1% lek per jaar voor de hele groep', 'Een lijst per kast: hoeveel gas zit erin en hoeveel is bijgevuld'],
-          answer: 'Een lijst per kast: hoeveel gas zit erin en hoeveel is bijgevuld',
-          why: 'Wat je moet bijvullen, is eerder weggelekt. Zonder die lijst per kast weet je dus niets over het lek. Met een vaste schatting mis je juist de paar kasten die veel lekken.',
+          options: ['Per kast het type en de datum van de laatste controle', 'Per kast de hoeveelheid gas en het bouwjaar', 'Per type het lekpercentage dat de maker opgeeft', 'Per kast de hoeveelheid gas en wat er is bijgevuld'],
+          answer: 'Per kast de hoeveelheid gas en wat er is bijgevuld',
+          why: 'Wat je moet bijvullen, is eerder weggelekt. Met een lijst per kast tel je dat op en zie je ook welke kasten het zijn. Een percentage van de maker is bruikbaar voor een eerste schatting, maar mist juist de paar kasten die veel lekken.',
         },
         {
           q: 'Een netbeheerder plant een station van 30.000 volt. Nieuwe schakelinstallaties (schakelkasten) met sterke broeikasgassen zijn tot 24.000 volt al sinds 2026 verboden. Tot wanneer mag hij ze op 30.000 volt nog in gebruik nemen?',
@@ -1266,9 +1266,9 @@ export default {
         {
           q: 'Je vergelijkt twee schakelinstallaties (schakelkasten) met een verschillend gas. In de folder staat bij het ene gas “GWP 23.500” en bij het andere “GWP 1”. Wat zegt dat getal?',
           hint: 'Waarom wil Europa van zulke gassen af? Daar gaat dit getal over.',
-          options: ['Hoe snel een kilo gas uit de schakelkast lekt', 'Hoe goed het gas stroom tegenhoudt, vergeleken met lucht', 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2', 'Hoeveel het kost om het gas later op te ruimen'],
+          options: ['Hoe lang een kilo gas in de lucht blijft, vergeleken met CO2', 'Hoe goed het gas stroom tegenhoudt, vergeleken met lucht', 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2', 'Hoe giftig een kilo gas voor mensen is, vergeleken met CO2'],
           answer: 'Hoe sterk een kilo gas het klimaat opwarmt, vergeleken met CO2',
-          why: 'CO2 is de maatlat en heeft GWP 1. Een kilo gas met GWP 23.500 warmt het klimaat over honderd jaar even sterk op als 23.500 kilo CO2. Over lekken zegt het niets, maar het vertelt wel hoe erg een lek is.',
+          why: 'CO2 is de maatlat en heeft GWP 1. Een kilo gas met GWP 23.500 warmt het klimaat over honderd jaar even sterk op als 23.500 kilo CO2. Hoe lang het gas blijft hangen telt daarin mee, maar is niet het getal zelf. Hoe goed het isoleert, staat er los van.',
         },
         {
           q: 'Een netbeheerder heeft nog duizenden schakelinstallaties (schakelkasten) met het broeikasgas SF6. In 2035 worden de Europese regels strenger. Wat betekent dat voor kasten die er dan al staan?',
@@ -1296,12 +1296,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder heeft geld om dit jaar 200 van zijn 5.000 schakelinstallaties (schakelkasten) met het broeikasgas SF6 te vervangen. Hij wil het klimaat zo veel mogelijk sparen. Wat is de beste keuze: welke kasten eerst?',
+          q: 'Een netbeheerder heeft 5.000 schakelkasten met het broeikasgas SF6 en kan er dit jaar 200 vervangen. Per kast kent hij type, leeftijd, hoeveelheid gas en hoe vaak er is bijgevuld. Welke kasten eerst vervangen is het beste voor het klimaat?',
           kind: 'best',
-          options: ['De oudste kasten, want die zijn het eerst versleten', 'De kasten die al lekten of van een type zijn dat vaak problemen geeft', 'De kasten met het meeste gas erin, want daar kan het meeste uit', 'Wachten tot een kast op is, want de meeste lekken weinig'],
-          answer: 'De kasten die al lekten of van een type zijn dat vaak problemen geeft',
-          close: 'Wachten tot een kast op is, want de meeste lekken weinig',
-          why: 'Een dichte kast doet het klimaat geen kwaad, ook niet als hij oud is of veel gas bevat. Eén lekkende telt zwaarder dan veel dichte. Wachten is verdedigbaar voor kasten waarvan je zeker weet dat ze dicht zijn, maar niet voor de lekkende.',
+          options: ['De oudste kasten, want die gaan straks het eerst lekken', 'De kasten die vaak zijn bijgevuld, want die lekken al', 'De kasten met het meeste gas, want daar kan het meeste uit', 'De kasten van een type dat vaker lekt, want die volgen straks'],
+          answer: 'De kasten die vaak zijn bijgevuld, want die lekken al',
+          close: 'De kasten van een type dat vaker lekt, want die volgen straks',
+          why: 'Bijvullen betekent dat er gas is weggelekt, en zolang de kast blijft staan gaat dat door. Een type met bekende problemen is een goede tweede: daar begin je als nog geen enkele kast is bijgevuld. Een dichte kast doet het klimaat geen kwaad, ook niet als hij oud is of veel gas bevat.',
         },
         {
           q: 'Europa verbiedt sterke broeikasgassen in nieuwe schakelinstallaties (schakelkasten). Niet alles tegelijk: elke spanning heeft een eigen datum. Zet de groepen van de vroegste naar de laatste datum.',
@@ -1914,17 +1914,17 @@ export default {
         },
         {
           lintOk: 'De directe trap hoger zetten is de voor de hand liggende ingreep; het relais ziet dan nog steeds niet welke kant de stroom op loopt.',
-          q: 'Uit een onderstation lopen twee kabels. Op kabel A zit kortsluiting. Op kabel B is niets mis, maar het zonnepark aan B stuurt stroom terug, richting de fout op A. Daardoor schakelt ook B uit. Hoe voorkom je dat?',
-          options: ['Met een beveiliging die sneller uitschakelt bij veel stroom', 'Met een beveiliging die ook ziet welke kant de stroom op loopt', 'Met een grotere zekering bij het zonnepark op kabel B', 'Met een regel dat het zonnepark uitgaat bij een kortsluiting op kabel A'],
-          answer: 'Met een beveiliging die ook ziet welke kant de stroom op loopt',
-          why: 'De beveiliging van B zag veel stroom en dacht dat de fout op B zat. Maar die stroom liep B uit, niet B in. Een richtingsgevoelige beveiliging kijkt ook naar de richting, en dan blijft B aan. Sneller uitschakelen maakt het juist erger.',
+          q: 'Kabel A heeft kortsluiting. Het zonnepark aan de gezonde kabel B stuurt stroom terug naar die fout, en daardoor schakelt ook B uit. Bij een fout op B zelf moet die wel even snel en zeker uitschakelen. Hoe los je dit op?',
+          options: ['Met een beveiliging op B die pas bij meer stroom uitschakelt', 'Met een beveiliging op B die ook de stroomrichting ziet', 'Met een beveiliging op B die wat langer wacht', 'Met een beveiliging op B die nog sneller uitschakelt'],
+          answer: 'Met een beveiliging op B die ook de stroomrichting ziet',
+          why: 'De beveiliging zag veel stroom en dacht aan een fout op B. Maar die stroom liep B uit, niet in. Met de richting erbij blijft B aan. Langer wachten kan ook werken, maar dan brandt een echte fout op B langer door. Een hogere grens kan zo’n fout missen. Dat is gevaarlijk.',
         },
         {
           q: 'Voor een groot zonnepark gelden twee regels. Zakt de spanning even, dan moet het aanblijven. Is de verbinding met het net helemaal weg, dan moet het uit. Waarom zijn die regels tegengesteld?',
           hint: 'Wat gebeurt er als alle parken bij een korte dip tegelijk stoppen? En als een los stuk net blijft doordraaien?',
-          options: ['Omdat de ene regel voor grote zonneparken geldt en de andere voor windparken', 'Omdat de ene regel ouder is en nog niet op zonneparken is aangepast', 'Omdat het park anders bij een korte dip te weinig geld verdient', 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is'],
-          answer: 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is',
-          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is. In de eerste tel lijken die twee op elkaar, dus de instelling luistert nauw.',
+          options: ['Bij een dip blijft het park heel, zonder net gaat het kapot', 'Bij een dip is er vraag naar stroom, op een los stuk net niet', 'Het park verdient anders te weinig bij een korte dip', 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk'],
+          answer: 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk',
+          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is, terwijl het park hem onder spanning houdt. De regels beschermen dus het net en de mensen, niet het park zelf.',
         },
         {
           q: 'Een zonnepark wordt aangesloten op een stroomkabel. Een engineer onderzoekt wat er bij een storing kan misgaan. Welke uitleg hoort bij welk woord?',
@@ -2570,9 +2570,9 @@ export default {
         {
           lintOk: 'De handleiding is waar je bij onderhoud naar kijkt; de norm neemt het veiligheidsniveau van nu.',
           q: 'Een inspecteur controleert de schakelinstallaties (schakelkasten) van een fabriek. Ze komen uit 1978. De fabrieksbaas zegt: “Toen ze werden gebouwd, waren ze goedgekeurd.” Waaraan toetst de inspecteur?',
-          options: ['Aan de regels van 1978, want de kasten zijn toen gebouwd', 'Aan het boekje dat de maker van de kasten meeleverde', 'Aan wat de netbeheerder zelf in zijn stations gebruikt', 'Aan wat we nu veilig vinden, met de kennis van vandaag'],
-          answer: 'Aan wat we nu veilig vinden, met de kennis van vandaag',
-          why: 'De mensen die er nu werken, verdienen de veiligheid van nu. Dat heet de stand der techniek. De kast hoeft niet aan elke nieuwe bouwregel te voldoen, maar een verschil telt als gebrek. De verantwoordelijke beoordeelt dan hoe groot het risico is.',
+          options: ['Aan de regels van 1978, zolang de kasten niet zijn verbouwd', 'Aan de voorschriften van de maker, zolang die er nog zijn', 'Aan de eisen van de netbeheerder, want die levert de stroom', 'Aan het veiligheidsniveau van nu, ook al zijn ze oud'],
+          answer: 'Aan het veiligheidsniveau van nu, ook al zijn ze oud',
+          why: 'De mensen die er nu werken, lopen nu het risico. Daarom telt de stand der techniek: wat we vandaag veilig vinden. Een verschil daarmee is een gebrek, en de verantwoordelijke beoordeelt hoe groot het risico is. De regels van 1978 leggen uit waarom de kast zo gebouwd is, niet of hij nu veilig genoeg is.',
         },
         {
           q: 'Een fabriek heeft een eigen ruimte met schakelinstallaties (schakelkasten) van 10.000 volt. Er is nooit iets mis, dus er komt nooit iemand. Hoe vaak moet er volgens de norm minstens iemand gaan kijken?',

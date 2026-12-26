@@ -105,10 +105,10 @@ export default {
           why: 'In de 4 uur voor één analyse had Priya 4 offertes kunnen schrijven. Tom doet 5 uur over een analyse en schrijft in die tijd nog geen 2 offertes. Doet Tom de analyses, dan blijft er dus minder werk liggen, ook al is hij trager. Dit heet comparatief voordeel.',
         },
         {
-          q: 'Een model voorspelt hoeveel landen met elkaar handelen. Het kijkt naar de grootte van hun economieën en naar de afstand. Twee landen zijn even groot: het ene grenst aan Nederland, het andere ligt aan de andere kant van de wereld. Hoeveel handelt Nederland met die twee, volgens het model?',
+          q: 'Een model voorspelt de handel tussen landen uit de grootte van hun economie en de afstand. Twee landen zijn even groot: één is een buurland, het andere ligt heel ver weg. Met welk land handelt Nederland volgens het model meer?',
           hint: 'Twee dingen tellen in het model. Eén is hier gelijk.',
-          options: ['Met beide landen evenveel, want hun economieën zijn even groot', 'Met het verre land meer, want daar is minder aanbod uit de buurt', 'Met het buurland meer, want de afstand remt de handel af', 'Met beide weinig, want het model geldt niet voor kleine landen'],
-          answer: 'Met het buurland meer, want de afstand remt de handel af',
+          options: ['Met beide evenveel, want ze zijn even groot', 'Met het verre land, want daar is minder aanbod in de buurt', 'Met het buurland, want afstand remt de handel af', 'Met geen van beide veel, want ze zijn te klein'],
+          answer: 'Met het buurland, want afstand remt de handel af',
           why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {
@@ -137,11 +137,11 @@ export default {
           why: 'Het land betaalt meer voor spullen uit het buitenland dan het aan het buitenland verdient. Dat verschil heet een tekort op de handelsbalans. Het gaat over kopen en verkopen, en is dus iets anders dan een tekort van de overheid.',
         },
         {
-          q: 'Goedkope invoer treft een fabriek in een klein dorp. Waarom hoor je dat verlies vaak luider dan de winst?',
+          q: 'Een dorpsfabriek sluit, omdat haar producten uit het buitenland goedkoper zijn. Kopers in het hele land betalen nu iets minder. Toch hoor je vooral over de sluiting. Waarom?',
           hint: 'Vergelijk hoeveel ieder afzonderlijk merkt.',
-          options: ['Het verlies is opgeteld groter dan de winst van de kopers', 'De winst komt pas na tientallen jaren terecht bij de kopers', 'Weinig mensen verliezen veel en velen winnen een beetje', 'De winst komt terecht bij bedrijven in het buitenland'],
-          answer: 'Weinig mensen verliezen veel en velen winnen een beetje',
-          why: 'Een paar euro voordeel per koper valt niet op, een verloren baan wel. Dat zegt nog niet welke van de twee opgeteld groter is.',
+          options: ['Het verlies is opgeteld groter dan wat de kopers besparen', 'De kopers merken de lagere prijs pas na tientallen jaren', 'Weinig mensen verliezen veel, en veel mensen winnen een beetje', 'Het voordeel komt terecht bij bedrijven in het buitenland'],
+          answer: 'Weinig mensen verliezen veel, en veel mensen winnen een beetje',
+          why: 'Een paar euro voordeel per koper valt niet op en niemand belt er een krant over. Wie zijn baan verliest, merkt dat elke dag, en het hele dorp ziet het. Dat zegt nog niet welke van de twee opgeteld groter is.',
         },
       ],
       situation: {
@@ -409,15 +409,15 @@ export default {
           why: 'Zonder afdichting is geen pomp af, ook al liggen er motoren genoeg. Niet de prijs telt, maar hoelang je voorraad reikt. Een ander bedrijf heeft zo’n speciale afdichting meestal niet klaarliggen, en jij moet hem eerst goedkeuren. Een paar weken extra voorraad van iets van € 2 had hier veel gescheeld.',
         },
         {
-          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',
+          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',
           kind: 'match',
-          hint: 'Vraag per maatregel welk probleem hij kleiner maakt.',
+          hint: 'Stel je bij elke maatregel voor dat hij al genomen is. Wat kan er dan nog misgaan?',
           pairs: [
-            ['Vier weken extra voorraad', 'Tijd om een storing uit te zitten'],
-            ['Een tweede leverancier keuren', 'Een ander adres als de eerste wegvalt'],
-            ['Het onderdeel in Polen laten maken', 'Een kortere weg en minder lang onderweg'],
+            ['Vier weken extra voorraad', 'Een storing van drie maanden'],
+            ['Een tweede leverancier, ook in Azië', 'Een zeeroute die voor allebei dichtgaat'],
+            ['Alles in één fabriek in Polen laten maken', 'Een staking in die ene fabriek'],
           ],
-          why: 'Met extra voorraad werk je vier weken door terwijl de levering stilligt. Een tweede leverancier neemt het over als de eerste wegvalt. Polen verkort de reis, maar met één fabriek daar blijf je kwetsbaar. Geen van de drie helpt tegen alles.',
+          why: 'Met vier weken voorraad werk je vier weken door, maar daarna sta je stil. Een tweede leverancier neemt het over als de eerste wegvalt, tenzij ze allebei over dezelfde zee leveren. Polen verkort de reis, maar je hangt nog van één fabriek af. Geen van de drie helpt tegen alles.',
         },
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',
@@ -589,17 +589,17 @@ export default {
           why: 'Eerder had Amerika de uitvoer van chips en chipmachines naar China beperkt, dus velen zagen dit als antwoord daarop. China zelf zei dat niet: het noemde veiligheid. Houd uit elkaar wat een regering zegt en wat anderen erin lezen.',
         },
         {
-          q: 'Een klant koopt 98 procent van een metaal bij één land. Hij wil de risico’s verkleinen zonder de relatie te breken. Welke aanpak past bij wat de EU de-risking noemt?',
+          q: 'Een klant koopt 98 procent van een metaal in één land. Hij wil minder kwetsbaar zijn, maar de relatie houden. Een nieuwe leverancier goedkeuren duurt een jaar. Wat past bij de-risking, zoals de EU dat noemt?',
           hint: 'Toets elke optie aan allebei de wensen van de klant.',
-          options: ['De handel met dat land per direct stoppen', 'Een tweede bron en voorraad opbouwen en blijven handelen', 'Het risico aanpakken zodra de levering uit dat land stokt', 'Dezelfde hoeveelheid bij hetzelfde land tegen een vaste prijs bestellen'],
-          answer: 'Een tweede bron en voorraad opbouwen en blijven handelen',
-          why: 'De-risking betekent: minder kwetsbaar worden en toch blijven handelen. Met een tweede bron en voorraad kun je door als dat land stopt met leveren. Een vaste prijs helpt dan niet, want je hebt nog steeds geen ander adres. Stoppen met de handel zou juist de relatie breken.',
+          options: ['In een jaar helemaal overstappen naar een ander land', 'Daar blijven kopen en nu een tweede bron opbouwen', 'Daar blijven kopen en bij een tekort een ander land zoeken', 'Daar blijven kopen en de prijs voor een jaar vastleggen'],
+          answer: 'Daar blijven kopen en nu een tweede bron opbouwen',
+          why: 'De-risking is minder kwetsbaar worden en toch blijven handelen. Pas bij een tekort een ander land zoeken is te laat, want goedkeuren duurt een jaar. Een vaste prijs helpt als de prijs het risico is, niet als er niets meer komt. Helemaal overstappen heet ontkoppeling.',
         },
         {
-          q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat zie je niet aan dat landelijke cijfer?',
+          q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat kun je uit dat landelijke cijfer niet halen?',
           hint: 'Denk aan waar de nieuwe banen ontstaan en wie ze krijgt.',
-          options: ['Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere', 'Dat de studie over de regio de uitvoer veel te zwaar heeft meegeteld', 'Dat er in werkelijkheid in het hele land geen banen verloren gingen', 'Dat goedkope invoer ook in de regio zelf nieuwe fabrieken meebracht'],
-          answer: 'Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere',
+          options: ['Of wie zijn baan verloor, ook een van de nieuwe kreeg', 'Of er door de uitvoer ook nieuwe banen bij kwamen', 'Of het land door de handel onder de streep banen verloor', 'Of de nieuwe banen het verlies ongeveer goedmaakten'],
+          answer: 'Of wie zijn baan verloor, ook een van de nieuwe kreeg',
           why: 'Een nieuwe baan in een havenstad helpt iemand niet die in een ander dorp zijn werk verloor. Verhuizen of een ander vak leren lukt niet iedereen. In een landelijk totaal vallen verlies en winst tegen elkaar weg, dus dat zie je er niet aan.',
         },
         {
@@ -612,11 +612,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Je klant maakt chips en hoort in 2023 dat China een vergunning invoert voor gallium. Hij denkt dat er niets meer geleverd wordt. Wat leg je uit?',
+          q: 'Het is zomer 2023. Je Nederlandse klant maakt chips en heeft gallium uit China nodig. China voert voor dat metaal een exportvergunning in, naar eigen zeggen tegen geen bepaald land. Wat leg je je klant uit?',
           hint: 'Vergelijk een vergunning met een verbod.',
-          options: ['Uitvoer kan nog, maar de exporteur moet toestemming vragen', 'Uitvoer naar landen buiten China is verboden', 'Uitvoer kan vrij, zolang de klant niet uit de VS komt', 'Uitvoer loopt voortaan via een tussenhandelaar in de EU'],
-          answer: 'Uitvoer kan nog, maar de exporteur moet toestemming vragen',
-          why: 'Een vergunningplicht is geen verbod. Wel kan de uitvoer later of niet doorgaan, dus een tweede bron en wat voorraad blijven verstandig.',
+          options: ['Levering kan doorgaan, maar hangt af van toestemming', 'Levering stopt, want een vergunning is in feite een verbod', 'Levering loopt gewoon door, want dit is een formaliteit', 'Levering loopt gewoon door, want dit gaat om de VS'],
+          answer: 'Levering kan doorgaan, maar hangt af van toestemming',
+          why: 'Met een vergunning mag het metaal weg als China ja zegt. Dat is geen verbod, maar het ja kan later komen of uitblijven. Daarom is het ook geen formaliteit. De regel geldt voor de uitvoer naar elk land, dus ook voor jouw klant. Een tweede bron en wat voorraad blijven verstandig.',
         },
         {
           q: 'Een regering denkt erover de uitvoer van een machine naar een bepaald land te verbieden. Welke vragen helpen om te wegen of dat verstandig is? Kies alle juiste.',

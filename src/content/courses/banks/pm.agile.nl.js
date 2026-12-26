@@ -420,10 +420,10 @@ export default {
       source: { lesson: "pm.agile.flowsteer", quote: "Een team op 100% heeft geen ruimte voor het onverwachte." },
       kind: "best",
       q: "Een manager plant zijn IT-team voor 95% vol. Klanten wachten lang. De klussen zijn ongeveer even groot, maar er komen elke dag onverwachte storingen tussendoor. Wat is het beste advies?",
-      options: ["Ongeveer 80% volplannen en de rest vrijhouden", "95% houden en de storingen laten wachten", "De klussen in kleinere stukken knippen", "95% houden en klanten een latere datum geven"],
+      options: ["Ongeveer 80% volplannen en de rest vrijhouden", "95% houden en de storingen laten wachten", "De klussen in kleinere stukken knippen", "95% houden en de klussen wekelijks opnieuw op volgorde zetten"],
       answer: "Ongeveer 80% volplannen en de rest vrijhouden",
       close: "De klussen in kleinere stukken knippen",
-      why: "Op een volle dag heeft een storing geen plek, dus schuift alles op. Met wat ruimte vangt het team haar op. Kleiner knippen is het beste als een paar grote klussen de rest ophouden, maar hier zijn ze even groot. Een latere datum is wel eerlijk, maar het wachten blijft.",
+      why: "Op een volle dag heeft een storing geen plek, dus schuift alles op. Met wat ruimte vangt het team haar op. Kleiner knippen is het beste als een paar grote klussen de rest ophouden, maar hier zijn ze even groot. Een andere volgorde verandert wie er wacht, maar maakt de week niet leger.",
     },
     {
       id: "b40",

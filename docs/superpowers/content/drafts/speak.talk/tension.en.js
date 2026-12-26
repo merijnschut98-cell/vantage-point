@@ -116,7 +116,7 @@ export default {
           why: 'This adds something he can build on. The hours are a fair point, but after “and” it is still a brake. Cheering alone adds nothing.',
         },
         {
-          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Choose all that apply.',
+          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Select all that apply.',
           kind: 'all',
           hint: 'For each sentence, look at what happens to her idea after “and”.',
           options: [
@@ -546,7 +546,7 @@ export default {
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
-          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Choose all that are right.',
+          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Select all that apply.',
           kind: 'all',
           hint: 'Which of her words do the sentences leave lying?',
           options: [
@@ -599,7 +599,7 @@ export default {
           why: 'This is a threat, and then calming is no longer your job. After a ten-minute break the other one is still in the same car park.',
         },
         {
-          q: 'Two planners are quarrelling over the rota. Then Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. What is your best sentence?',
+          q: 'Two planners are quarrelling over the rota. Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. Which sentence is best for getting to a rota that works for both?',
           kind: 'best',
           hint: 'Has Ruben solved something, or has he stopped?',
           options: [
@@ -661,16 +661,16 @@ export default {
       title: 'Bringing the group back',
       pre: [
         {
-          q: 'A meeting about moving crates has been on the new work clothes for ten minutes. You lead it. What do you do, without anyone feeling cut off?',
-          hint: 'What does he need in order to let the clothes go?',
+          q: 'A meeting about moving crates has been on the new work clothes for ten minutes. Another department handles those. The removal van comes in an hour. How do you bring the talk back, without anyone feeling cut off?',
+          hint: 'What do they need in order to let the clothes go?',
           options: [
-            'You say it isn’t on the agenda and you carry on',
-            'You honour the point, say who picks it up and ask today’s question',
-            'You let it run its course, it will end by itself',
-            'You promise that you will sort the clothes out yourself today',
+            'You let everyone say briefly what they think of the clothes',
+            'You say who will ask about the clothes and put today’s question',
+            'You promise to sort out the clothes yourself after this meeting',
+            'You name the agenda and ask everyone to stick to the crates',
           ],
-          answer: 'You honour the point, say who picks it up and ask today’s question',
-          why: 'Once they know who picks up the point, they can let go of it. If you only say it isn’t on the agenda, someone feels cut off. Sorting out the clothes yourself sounds kind, but you may be promising something that isn’t yours to decide.',
+          answer: 'You say who will ask about the clothes and put today’s question',
+          why: 'Once they know who picks up the point, they can let go of it. A quick round fits when the clothes are yours to decide and there is time. You cannot promise to sort it out, because another department does that. And just naming the agenda feels like cutting them off.',
         },
       ],
       parts: [
@@ -805,16 +805,16 @@ export default {
           why: 'It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out.',
         },
         {
-          q: 'Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
+          q: 'Your meeting is about which crates have to leave first. Someone brought up something else, and you said when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
           hint: 'Who speaks if you say nothing now?',
           options: [
             '“Right, then let’s just carry on with it again.”',
             '“Are there any other points someone wants to raise?”',
             '“Evelien, which crate has to leave first, and why?”',
-            '“Well, that was about it, I think, or wasn’t it?”',
+            '“And that other point, is everyone happy with how we left it?”',
           ],
           answer: '“Evelien, which crate has to leave first, and why?”',
-          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to, and asking for other points opens a new side track.',
+          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to. Ask about the other point, or for more points, and you are away from the crates again.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
@@ -830,7 +830,7 @@ export default {
           why: 'He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn.',
         },
         {
-          q: 'Your meeting is about the keys. You have just parked the broken printer: you will raise it with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard, but the keys must be settled today. What is the best reaction?',
+          q: 'Your meeting is about the keys. You just said you will discuss the broken printer on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard. What is the best reaction?',
           kind: 'best',
           hint: 'What is new in his second sentence?',
           options: [
@@ -858,17 +858,17 @@ export default {
           why: 'Sometimes the other point is more urgent, so you look at that first. If not, he wants to know that you heard him and when his point gets its turn. Only then can he let go of it and listen to the next question.',
         },
         {
-          q: 'At your parents’ table the talk has been about pineapple on pizza for fifteen minutes, while the pizza still has to be ordered. Which sentence brings you back?',
+          q: 'At your parents’ table the talk has been about pineapple on pizza for fifteen minutes. The pizzeria is about to close, and you don’t know yet what anyone wants. You want to keep it friendly. What do you say?',
           hint: 'Which sentence stays friendly and gets to the order?',
           options: [
             '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
-            '“You just carry on chatting, I’ll order something anyway.”',
-            '“Could we please talk about something else for once?”',
-            '“Let’s have a proper vote on it, the three of us.”',
+            '“We won’t settle this. I’ll order four margheritas for us.”',
+            '“Let’s vote on it. Who is for pineapple and who is against?”',
+            '“Pineapple, big subject. I’ll look up what Italians think.”',
           ],
           answer: '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
-          why: 'Honour, park until Sunday, and the question at hand. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
+          why: 'You give the subject a place, and everyone knows what you want to hear from them now. Voting or looking it up is fun when there is time, but then it is about pineapple again. Ordering yourself is quick if you know what they like. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
         },
       ],
       situation: {

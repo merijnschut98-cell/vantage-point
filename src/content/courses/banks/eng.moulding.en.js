@@ -450,7 +450,7 @@ export default {
       source: {"lesson":"eng.moulding.tooling","quote":"No runner waste and often a shorter cycle, but a dearer mould and more to fail"},
       kind: "best",
       q: "A client wants 800,000 small products of expensive plastic. With an ordinary mould 30% of the plastic becomes waste. With a hot runner the feed stays liquid and there is no waste, but that costs 15,000 euros more. How do you best choose?",
-      options: ["First work out how much the saved waste is worth","Take the hot runner, because 30% waste is too much","Take the ordinary mould, because it costs least","Take the ordinary mould, and reuse the waste for free"],
+      options: ["First work out how much the saved waste is worth","Take the hot runner, because 30% waste is too much","First find out which mould can be delivered soonest","Take the ordinary mould, and reuse the waste for free"],
       answer: "First work out how much the saved waste is worth",
       close: "Take the hot runner, because 30% waste is too much",
       why: "With expensive plastic and large numbers the hot runner often wins, so choosing it at once is defensible. But with very small products 30% is sometimes just a few grams. The sum takes five minutes. Reuse is not free: the plastic gets weaker and the client has to agree.",

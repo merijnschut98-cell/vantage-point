@@ -85,7 +85,7 @@ export default {
           why: '“Staff, yes” shows what you heard without saying he is right. With “True” you say yes first and the opposite next. The rota is an answer, but he can’t tell that his worry arrived.',
         },
         {
-          q: 'Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Pick every correct one.',
+          q: 'Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Select all that apply.',
           kind: 'all',
           hint: 'After the second sentence, does she know where she stands?',
           options: [
@@ -290,7 +290,7 @@ export default {
           why: 'He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out.',
         },
         {
-          q: 'You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.',
+          q: 'You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Select all that apply.',
           kind: 'all',
           hint: 'Ask of each case: can this wait until your sentence is done?',
           options: [
@@ -498,7 +498,7 @@ export default {
       said: 'What a shift lead may say later: “I was winding you up with that question, and you just answered it.”',
       recall: [
         {
-          q: 'You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.',
+          q: 'You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Select all that apply.',
           kind: 'all',
           hint: 'Put “is that so?” after each question and see where it means something.',
           options: [
@@ -715,7 +715,7 @@ export default {
       said: 'What their own expert may say afterwards: “Three times you said you didn’t know something. That’s why I believe the rest.”',
       recall: [
         {
-          q: 'For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Pick every correct one.',
+          q: 'For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Select all that apply.',
           kind: 'all',
           hint: 'What was really on the meters, and what has someone thought on top of it?',
           options: [
@@ -744,16 +744,16 @@ export default {
           why: 'You are honest, and people also hear what you do know. “About forty years” is a guess that they will remember as a fact. There is no need for sorry: not knowing three things yet doesn’t make your visit a failure.',
         },
         {
-          q: 'According to the water meter, the West district uses much more than before. Jaap now asks for the third time: “How do you know that meter is right?” The meter is his company’s. You read it, you did not test it. What is the best answer?',
-          hint: 'Who in the room can really take the doubt away?',
+          q: 'Leak expert Jaap asks for the third time: “How do you know that water meter is right?” You have already given him readings twice. He has known these meters for years, you only read them. What is the best answer?',
+          hint: 'He already had figures. So why does he ask again?',
           options: [
-            '“That meter showed the same three nights running, so I trust it.”',
-            '“The rise is far too big to come from a faulty meter.”',
-            '“I have done this kind of measurement before, you can count on it.”',
-            '“I don’t know that. I read your meter. Shall we test it together?”',
+            '“Three nights looked the same. I’ll send you the full series.”',
+            '“Good question. I’ll look into it and tell you on Friday.”',
+            '“I don’t know. But the other districts did stay the same.”',
+            '“I don’t know for sure. Would you test it with me on Thursday?”',
           ],
-          answer: '“I don’t know that. I read your meter. Shall we test it together?”',
-          why: 'He keeps asking, so he does not trust the meter. You say honestly that you don’t know, and in a test he sees it for himself. Three equal nights look like proof, but a meter that reads wrong reads wrong three nights too.',
+          answer: '“I don’t know for sure. Would you test it with me on Thursday?”',
+          why: 'When an expert asks for the third time, it is about trust. In a test he sees it for himself. Saying what is certain works well when you lack facts. But you already gave figures twice, and a meter that reads wrong reads wrong three nights too.',
         },
         {
           q: 'Heleen asks for everyone: “When will we know how much water we’re losing?” Jaap can compare two meters on Monday. Another department plans the calculation. What do you promise?',

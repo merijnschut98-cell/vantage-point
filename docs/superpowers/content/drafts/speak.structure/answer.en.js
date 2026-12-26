@@ -117,7 +117,7 @@ export default {
           why: 'Now she knows where she stands, and when she will hear more. “I’ll get back to you soon” is just as honest, but she’ll end up ringing you. And she may pass on “probably” as if it were settled.',
         },
         {
-          q: 'The client asks: “Is the presentation ready?” In which answers does he hear that in the first sentence? Pick every correct answer.',
+          q: 'The client asks: “Is the presentation ready?” In which answers does he hear that in the first sentence? Select all that apply.',
           kind: 'all',
           hint: 'Suppose the connection drops after each first sentence. Does he know?',
           options: [
@@ -305,7 +305,7 @@ export default {
           why: 'Everyone stepped around it and no one said a word: that is what the puddle shows. “Hear from the people” is close, but here nobody told him anything. That reason needs a different example.',
         },
         {
-          q: 'You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Choose all that apply.',
+          q: 'You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Select all that apply.',
           kind: 'all',
           hint: 'Suppose someone walks in at your last sentence. Does he know what you want?',
           options: [
@@ -324,11 +324,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Your sixteen-year-old nephew wants to stay at a party until one. He says: “I want to stay until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?',
+          q: 'Your nephew tells his dad: “I want to stay at the party until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence completes his story?',
           hint: 'His dad is about to say something. What should he hear last?',
           options: [
             '“And around eleven it’s just starting to be fun there.”',
-            '“So I really don’t want to cycle that far by myself again.”',
+            '“So I really don’t want to cycle back on my own again.”',
             '“So can I stay till one? Then I’ll ride with the others.”',
             '“So what do you think is a normal time, Dad?”',
           ],
@@ -463,7 +463,7 @@ export default {
           why: 'First what is happening, then what it means, then what you do and what he can do. Start with the request, and he will ask at once: why?',
         },
         {
-          q: 'You spent a day with the cleaners. At the midday round the bins are still empty, and you think that round can go. The head of facilities asks: “So, should I change anything in the rota?” What is the best first sentence?',
+          q: 'At the cleaners’ midday round the bins are still empty. You think that round can go. The head of facilities asks: “Should I change the rota?” Which first sentence gives him the best answer?',
           kind: 'best',
           hint: 'What kind of question is this: what you saw, or what you make of it?',
           options: [
@@ -656,18 +656,18 @@ export default {
           why: 'Who, how much and from when: that is something they can decide on. With just a date or just a name, the rest still has to be arranged. Three days is a fine goal, but after their yes no one knows what to do.',
         },
         {
-          q: 'Last month the management team asked you to compare two places for the archive. Today you’re back, with the same people at the table. What is the best first sentence?',
+          q: 'Last month the management team asked you to compare two places for the archive. Today you’re back, with the same people at the table. Which first sentence best helps them reach a decision?',
           kind: 'best',
           hint: 'What have they been waiting for all month?',
           options: [
             '“Last month you asked me to compare two places for the archive.”',
-            '“North is cheaper and south is closer, so there’s a choice to make.”',
+            '“Of the two places north is the cheaper, and that counts for me.”',
             '“I advise the north site, and I need your approval for that today.”',
-            '“I’ll briefly take you through how I compared the two places.”',
+            '“After a month, which of the two places do you prefer?”',
           ],
           answer: '“I advise the north site, and I need your approval for that today.”',
           close: '“Last month you asked me to compare two places for the archive.”',
-          why: 'They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper and closer are your reasons, for afterwards.',
+          why: 'They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper is a reason, and that comes after your advice. Ask what they prefer, and the comparing starts all over again.',
         },
         {
           q: 'In September the management team approved a trial: a dedicated mechanic at night. Since then they have heard nothing about it. You want them to extend the trial today, and you have two minutes. Which sentences do you keep? Select all that apply.',

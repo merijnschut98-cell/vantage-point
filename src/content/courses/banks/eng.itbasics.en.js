@@ -513,7 +513,7 @@ export default {
       topic: "software",
       level: 1,
       source: { lesson: "eng.itbasics.clientserver", quote: "Rights hang off the account: an operator may report, a shift leader may correct, an administrator may change settings." },
-      q: "An operator becomes shift leader and must be able to correct quantities in the MES from now on. For every correction it has to be visible who made it. How do you best arrange his rights?",
+      q: "An operator becomes shift leader and must be able to correct quantities in the production system from now on. For every correction it has to be visible who made it. How do you best arrange his rights?",
       options: [
         "Give his own account the role of shift leader",
         "Give him a second account for the corrections",
@@ -529,7 +529,7 @@ export default {
       level: 2,
       source: { lesson: "eng.itbasics.api", quote: "The status code tells you at once whose problem it is: a 4xx code (anything from 400 to 499) usually lies with the sender, a 5xx code with the receiver." },
       kind: "mc",
-      q: "At night the MES sends production figures to the ERP. For forty minutes it got error code 503 back. After that it went well again by itself. Codes that start with a 5 point to the receiver. What was probably going on?",
+      q: "At night the production system (MES) sends figures to the stock system (ERP). For forty minutes it got error 503 back; then it recovered by itself. Codes starting with a 5 point to the receiver. What was probably wrong?",
       options: [
         "The MES sent messages with a mistake in them",
         "The MES used a password that had expired",
@@ -545,7 +545,7 @@ export default {
       level: 2,
       source: { lesson: "eng.itbasics.api", quote: "Real-time gives current stock, but every outage is felt at once; batch is simpler, but the ERP is always behind." },
       kind: "best",
-      q: "The MES counts the good pieces of every line. The ERP uses those numbers for one cost report a day. An engineer wants to send a message to the ERP right after each pallet. What is the best answer?",
+      q: "A production system (MES) counts the good pieces per line. The cost system (ERP) turns them into one report a day. An engineer wants to send a message right after each pallet. What is the best answer?",
       options: [
         "Do it: with fresh numbers the report gets better",
         "Send one overview an hour, that is a nice middle way",
@@ -609,7 +609,7 @@ export default {
       level: 4,
       source: { lesson: "eng.itbasics.releases", quote: "Release notes are the list of what changed in a new version: new features, fixed bugs, and above all known issues and changes you have to adapt to." },
       kind: "best",
-      q: "An update for the MES closes no security holes and only repairs faults in a module you do not use. It does break the printing of labels with four barcodes, and you use those daily. What is the best approach?",
+      q: "An update for the production system closes no security holes and only repairs faults in a part you do not use. It does break the printing of labels with four barcodes. You use those daily. What is the best approach?",
       options: [
         "Put the update on one line and see what happens",
         "Install the update, because falling behind means more work later",

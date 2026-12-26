@@ -82,7 +82,7 @@ export default {
       level: 2,
       source: { lesson: 'world.money.measure', quote: 'The gap of €250 sits in one word of the contract.' },
       kind: 'all',
-      q: 'Your client wants a multi-year service contract to say that the price follows inflation. What must the clause set down to avoid a row later? Choose all that apply.',
+      q: 'Your client wants a multi-year service contract to say that the price follows inflation. What must the clause set down to avoid a row later? Select all that apply.',
       options: [
         'What inflation you yourselves expect next year',
         'Which index applies, for example the Dutch or the European one',
@@ -154,7 +154,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.tradeoffs', quote: 'Borrowing gets more expensive for firms, for home buyers and for the state.' },
       kind: 'all',
-      q: 'At lunch a colleague argues for a much higher interest rate: “It costs nobody anything, it just slows inflation.” Who do you think does pay for it? Choose all that apply.',
+      q: 'At lunch a colleague argues for a much higher interest rate: “It costs nobody anything, it just slows inflation.” Who do you think does pay for it? Select all that apply.',
       lintOk: 'offtopic false positive: the option answers this new situation in its own words',
       options: [
         'An agency worker in construction, with no debts or savings',
@@ -394,7 +394,7 @@ export default {
       level: 1,
       source: { lesson: 'world.money.swap', quote: 'Exports are what a country sells abroad, imports are what it buys there.' },
       kind: 'all',
-      q: 'Your young cousin asks what exports are, and you look for Dutch examples. Which of these sales are Dutch exports? Choose all that apply.',
+      q: 'Your young cousin asks what exports are, and you look for Dutch examples. Which of these sales are Dutch exports? Select all that apply.',
       lintOk: 'offtopic false positive: the option answers this new situation in its own words',
       options: [
         'A French client pays your firm for an online training',
@@ -512,7 +512,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.geo', quote: 'Such a link is called a chokepoint: whoever controls it can shut others out.' },
       kind: 'all',
-      q: 'Your client wants to know which links in his chain someone could use as pressure. Which of these are such a chokepoint in another’s hands? Choose all that apply.',
+      q: 'Your client wants to know which links in his chain someone could use as pressure. Which of these are such a chokepoint in another’s hands? Select all that apply.',
       options: [
         'A large customer that can also buy from other suppliers',
         'A small bolt that dozens of firms in several countries make',
@@ -565,7 +565,7 @@ export default {
       level: 1,
       source: { lesson: 'world.money.gdp', quote: 'GDP mainly measures what goes through a market and has a price in money.' },
       kind: 'all',
-      q: 'Your uncle asks what counts in GDP, the figure for what a country earns in a year. Which of these things count? Choose all that apply.',
+      q: 'Your uncle asks what counts in GDP, the figure for what a country earns in a year. Which of these things count? Select all that apply.',
       lintOk: 'offtopic false positive: the option answers this new situation in its own words',
       options: [
         'Living in your own home, as a rent to yourself',
@@ -699,7 +699,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.broad', quote: 'Dirty air is not in it.' },
       kind: 'all',
-      q: 'A town cheers: a new factory means more is earned per inhabitant. You want to know whether people are really better off, here and elsewhere, now and later. What do you look up? Choose all that apply.',
+      q: 'A town cheers: a new factory means more is earned per inhabitant. You want to know whether people are really better off, here and elsewhere, now and later. What do you look up? Select all that apply.',
       options: [
         'How many euros of turnover the factory makes a year',
         'Whether neighbours sleep worse because of the lorries',

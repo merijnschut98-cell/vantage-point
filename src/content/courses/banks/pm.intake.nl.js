@@ -467,7 +467,7 @@ export default {
       level: 4,
       source: { lesson: "pm.intake.sensitivity", quote: "In de verwachting 3 jaar, precies op de grens. Vallen de baten tegen zoals bij de vorige twee projecten, dan 4 jaar" },
       kind: "best",
-      q: "Een fabriek wil alle machines ombouwen, als dat binnen 3 jaar is terugverdiend. Dat kan één voor één. Jij komt precies op 3 jaar, maar eerdere projecten leverden 25% minder op dan verwacht. “Kan ik vandaag ja zeggen?” vraagt de directeur. Wat is het beste antwoord?",
+      q: "Een fabriek wil haar machines ombouwen, als dat zich binnen 3 jaar terugverdient. Het kan één voor één. Jij komt op 3 jaar, maar eerdere projecten leverden 25% minder op. “Ja dus?” vraagt de directeur. Wat is het beste antwoord?",
       options: ["“Zeg ja tegen één machine, want het kan ook 4 jaar worden.”", "“Ja, want de productiemanager heeft de som nagerekend.”", "“Nog niet: ik reken eerst een lage en een hoge uitkomst door.”", "“Ja, want we weten waardoor die projecten tegenvielen.”"],
       answer: "“Zeg ja tegen één machine, want het kan ook 4 jaar worden.”",
       close: "“Nog niet: ik reken eerst een lage en een hoge uitkomst door.”",

@@ -514,7 +514,7 @@ export default {
       level: 4,
       source: { lesson: "eng.lines.sequencing", quote: "Where a switch really costs time, such as a colour change in a paint shop, plants group variants into small blocks instead of mixing every product." },
       kind: "best",
-      q: "A welding station builds three variants mixed. For another variant the operator changes the fixture by hand, and that takes a lot of time. The product will run for just one more year. What is the best approach?",
+      q: "A welding station builds three variants mixed. For another variant the operator changes the fixture by hand, and that takes a lot of time. In a year the product stops. What is the best approach?",
       options: [
         "Have one fixture made that adjusts itself per variant",
         "Build the variants in small blocks one after another",

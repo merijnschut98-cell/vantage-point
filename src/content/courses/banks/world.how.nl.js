@@ -450,7 +450,7 @@ export default {
       source: { lesson: 'world.how.gps', quote: 'Onder open hemel zit een telefoon meestal binnen ongeveer 5 meter' },
       kind: 'mc',
       q: 'Je buurman denkt dat jouw schutting 30 centimeter over de grens staat. Je wilt dat met de kaart op je telefoon controleren. Je staat onder open hemel. Kan dat?',
-      options: ['Ja, satellieten meten tot op de centimeter', 'Ja, als je er maar lang genoeg stil blijft staan', 'Ja, want er staan geen hoge gebouwen omheen', 'Nee, je telefoon kan er een paar meter naast zitten'],
+      options: ['Ja, satellieten meten tot op de centimeter', 'Ja, als je een paar minuten stil blijft staan', 'Nee, want zonder internet weet hij niet waar je bent', 'Nee, je telefoon kan er een paar meter naast zitten'],
       answer: 'Nee, je telefoon kan er een paar meter naast zitten',
       why: 'Ook onder open hemel zit een telefoon er zomaar een paar meter naast, tot ongeveer 5 meter. Dat is veel meer dan de 30 centimeter waar het om gaat. Voor een erfgrens heb je een landmeter nodig.',
     },

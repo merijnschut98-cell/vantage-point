@@ -624,9 +624,9 @@ export default {
         },
         {
           q: 'Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?',
-          options: ['Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken', 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken', 'Uitleggen dat de tijden voor het bedrijf zijn en dat ze zich geen zorgen hoeven te maken', 'De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen'],
-          answer: 'Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken',
-          why: 'Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
+          options: ['Uitzoeken wie de tijden ziet en waarvoor, en dat bespreken', 'Beloven dat niemand op deze cijfers wordt aangesproken', 'Uitleggen waar jij zelf de reistijden voor nodig hebt', 'De reistijd voortaan uit de gps van de busjes halen'],
+          answer: 'Uitzoeken wie de tijden ziet en waarvoor, en dat bespreken',
+          why: 'Zijn zorg is wat anderen met de tijden doen. Dat moet je eerst weten; jouw eigen doel uitleggen is dan niet genoeg, en een ruime belofte kun je vaak niet waarmaken. Met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
         },
         {
           q: 'Een teamleider wil een wekelijkse keuringslijst schrappen die niemand leest. Een collega zegt: “Die moet van de klant.” Wat doe je?',

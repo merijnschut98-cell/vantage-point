@@ -107,7 +107,7 @@ export default {
           why: '3.8 percent is a rise too. It comes on top of the 10.0 percent of the year before. So prices did not go back.',
         },
         {
-          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Choose all that apply.',
+          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Select all that apply.',
           kind: 'all',
           hint: 'For each line, check whether it is about how high prices are or how fast they change.',
           options: ['With deflation prices fall on average', 'With inflation of 1 percent prices fall', 'With disinflation prices rise less quickly', 'After a year of high inflation prices return by themselves'],
@@ -291,7 +291,7 @@ export default {
       ],
       practice: [
         {
-          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
+          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Select all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
           options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'Living in your own home, counted as rent'],
@@ -567,7 +567,7 @@ export default {
       said: 'What you hear: “That 2 percent is made up. Why not just zero, or three?”',
       recall: [
         {
-          q: 'Who benefits, on average, from unexpectedly high inflation? Choose all that apply.',
+          q: 'Who benefits, on average, from unexpectedly high inflation? Select all that apply.',
           lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'all',
           hint: 'Ask in each case: is the amount they must pay or receive already fixed in euros?',
@@ -758,7 +758,7 @@ export default {
           why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
         {
-          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Pick all that apply.',
+          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Select all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the bank and the borrower promise each other.',
           options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest from tax however you repay'],
@@ -1186,7 +1186,7 @@ export default {
           id: 'wtp',
           title: 'Your pension is changing',
           teach: [
-            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you get a share of your own, your pension pot. It shows what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
+            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you get a share of your own, your pension pot. It shows what has been put in for you and how it grows. In most schemes the pension fund or the insurer invests that money for you. Your pension can go up sooner, but also down. Not every pension changes.',
           ],
           why: ['A pot of your own shows what was put in for you and how it is doing. The risk then sits closer to you too.'],
           simpler: ['There used to be one big pot that everyone shared in. Now each person gets a little pot of their own inside it, with a visible balance.'],
@@ -1233,29 +1233,29 @@ export default {
           why: 'The state keeps replacing old loans with new ones. If the rate is higher by then, the same debt costs more. That happened after 2020. In 2020 the Netherlands even gained a little by borrowing, so “never free” is not right. The mistake is in “forever”.',
         },
         {
-          q: 'In 2013 economists argued over a study that saw 90 percent debt as a limit for growth. A country goes from 89 to 91 percent of GDP and a colleague says: “Now growth will collapse.” What holds after that debate?',
+          q: 'In 2013 economists found calculation errors in a well-known study of government debt. A country goes from 89 to 91 percent of GDP. A colleague warns: “Above 90 growth collapses.” What was left after those corrections?',
           hint: 'Look at what changed on rechecking and what remained.',
-          options: ['That growth then suddenly drops is not proven', 'Above 90 percent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 percent'],
-          answer: 'That growth then suddenly drops is not proven',
+          options: ['With high debt growth is a bit lower, with no break at 90', 'With high debt the economy shrinks, from about 90', 'With high debt growth is just as high as with low debt', 'With high debt growth collapses, but far above 90'],
+          answer: 'With high debt growth is a bit lower, with no break at 90',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
-          why: 'Others checked the study and found a calculation error, left-out years and an unusual weighting. After that, growth at high debt was still somewhat lower, but with no sharp line at 90 percent. Whether debt slows growth, or low growth leads to debt, is still not settled.',
+          why: 'At first the economy seemed to shrink above 90 percent. After the corrections that became ordinary growth, though a bit lower than in countries with less debt. There is no sharp line any more. Whether debt slows growth, or low growth leads to debt, is still not settled.',
         },
         {
-          q: 'A colleague says: “The central bank made lots of money, so inflation had to be high.” What is the fairest reply?',
+          q: 'A colleague says: “The central bank made lots of money, so inflation in 2022 had to be high.” Which reply best fits what researchers found?',
           hint: 'Think of periods with lots of money and still low inflation.',
-          options: ['True, because money and prices always move together', 'Impossible, because the central bank makes no money', 'Money growth can help explain it, but not in every period', 'It does not matter, because prices depend on oil'],
-          answer: 'Money growth can help explain it, but not in every period',
-          why: 'In 2021 and 2022 prices rose faster in countries where much money had been added, according to the BIS, the bank for central banks. But in years of low inflation that link is almost gone. So more money can play a part, but “had to be” is too strong.',
+          options: ['“True: where much money is added, high inflation follows.”', '“No: in the euro area the central bank may not make money.”', '“It played a part: with low inflation you hardly see that link.”', '“No: inflation comes from costly energy, not from money.”'],
+          answer: '“It played a part: with low inflation you hardly see that link.”',
+          why: 'In the peak of 2021 and 2022 prices rose faster where much money had been added, according to the BIS, the bank for central banks. That is why “true” seems logical. But in years of low inflation the link is almost gone. So “had to be” is too strong.',
         },
         {
-          q: 'A colleague of 26 asks what the new pension system changes for him. What is right for most schemes?',
+          q: 'A colleague of 26 is moving to the new pension system. He asks what happens to the money he pays in. What is right for most schemes?',
           hint: 'Think of where the contribution ends up and who notices the ups and downs.',
-          options: ['His pension amount is now fixed and certain', 'His money goes into a personal pot that can rise and fall', 'His old accrual is lost and starts again at zero', 'His contribution now goes to the government debt'],
-          answer: 'His money goes into a personal pot that can rise and fall',
-          why: 'There is a personal pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
+          options: ['It goes into his own pot, and his pension amount is fixed', 'It goes into his own pot, and his pension can rise and fall', 'It goes into one big pot, with the same build-up for everyone', 'It goes into his own pot, which he may invest himself'],
+          answer: 'It goes into his own pot, and his pension can rise and fall',
+          why: 'He will see what has been paid in for him and how it grows. That depends on the investments, so it can go up and down. One pot with the same build-up for everyone was the old system. A pot of his own does not mean he invests himself: usually the fund or insurer does that.',
         },
         {
-          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
+          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Select all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
           options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that such a choice weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
@@ -1263,11 +1263,11 @@ export default {
           why: 'Supporters found the switch too uncertain, because your pension moves more with the stock market. Opponents wanted to keep sharing risks together (solidarity) and not pay for two systems side by side. Nobody would lose what they had built up: those who did not switch stayed under the old rules.',
         },
         {
-          q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
+          q: 'An acquaintance suggests: “Just let the ECB, the central bank of the euro area, pay for the state’s new spending itself.” What is right?',
           hint: 'Note from whom the central bank may and may not buy.',
-          options: ['The central bank is banned from buying straight from a state', 'It is allowed as long as inflation stays below two percent', 'It is allowed if the parliament of that country agrees to it', 'It already happened when the ECB bought bonds on the market'],
-          answer: 'The central bank is banned from buying straight from a state',
-          why: 'Buying on the market, from investors, is not the same as paying the state itself. The European treaty rules out the second.',
+          options: ['It is banned, but buying state loans from investors is allowed', 'It is allowed, as long as inflation stays below two percent', 'It is allowed, if the countries of the euro area agree to it', 'It is banned, just like buying its bonds on the open market'],
+          answer: 'It is banned, but buying state loans from investors is allowed',
+          why: 'The European treaty bans the ECB from paying a state directly, even when inflation is low. On the market, from investors, it may buy state loans. It did so in the years of low inflation. That makes it look as if it paid the state itself.',
         },
         {
           q: 'Dutch pensions are moving to a new system. A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
@@ -1401,7 +1401,7 @@ export default {
           why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
-          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
+          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Select all that apply.',
           kind: 'all',
           hint: 'Take the price change away in your head and see what is left.',
           options: ['More bikes come off the line at the same price', 'The same bikes get 10 percent more expensive', 'A hospital treats more patients', 'Petrol gets more expensive and the same amount is filled up', 'Barbers cut more customers’ hair for the same fee'],
@@ -1558,7 +1558,7 @@ export default {
           why: 'One hour of paid work a week is enough to count. She does want more hours, but that is not in the unemployment figure.',
         },
         {
-          q: 'Who counts as unemployed? Choose all that apply.',
+          q: 'Who counts as unemployed? Select all that apply.',
           kind: 'all',
           hint: 'Test each case against every part of the definition.',
           options: ['Tom lost his job, is applying and can start tomorrow', 'Ria stopped looking because she thinks there are no jobs', 'A student without a side job who wants one and can start now', 'Bas works three hours a week and wants more', 'Noor wants a job but cannot start until next year'],
@@ -1745,7 +1745,7 @@ export default {
           why: 'This is the Baumol effect. Sectors compete for the same people, even when they do not become more productive at the same pace.',
         },
         {
-          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Choose all that apply.',
+          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Select all that apply.',
           kind: 'all',
           hint: 'Ask yourself where extra people for all those vacancies would have to come from.',
           options: ['More people are reaching retirement age', 'Dutch people rarely work part-time', 'Few young people are added who can work', 'Many people who could work do not want to', 'Most who can and want to work already have a job'],
@@ -1866,7 +1866,7 @@ export default {
       said: 'What you hear: “GDP is nonsense, it is about happiness.”',
       recall: [
         {
-          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Choose all that apply.',
+          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Select all that apply.',
           kind: 'all',
           hint: 'Ask of each: does the total go up, and does anyone really gain from it?',
           options: ['More traffic jams mean more petrol is sold', 'Prices go up, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],
@@ -1885,11 +1885,11 @@ export default {
           why: 'Health now is about the people living here today. Nature for your grandchildren only counts later. And the environmental pressure of what we import is felt by people in other countries. So you also see whether we do well here at the expense of others.',
         },
         {
-          q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
+          q: 'Statistics Netherlands (CBS) measures broad prosperity: how well people are doing, now and later. A director reads that almost 85 percent are satisfied and says: “Then broad prosperity is fine.” What must he look at first before saying that?',
           hint: 'Satisfaction is one part. Which others belong to it?',
-          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature and trust can still be under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
-          answer: 'That nature and trust can still be under pressure',
-          why: 'One good figure says nothing about the other parts. The CBS monitor on 2025 found much satisfaction, but also too much nitrogen and less social contact and trust. Satisfaction does count, and incomes are in fact high.',
+          options: ['How satisfied people are in other countries', 'How things stand with nature and trust', 'How fast production per head has been growing', 'How satisfied people were a year earlier'],
+          answer: 'How things stand with nature and trust',
+          why: 'Satisfaction is one part of broad prosperity. The CBS monitor on 2025 also found too much nitrogen and less social contact and trust. Production per head says nothing about those. Comparing with other countries or last year is useful, but then you still only know something about satisfaction.',
         },
         {
           q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
@@ -1919,11 +1919,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Two towns have an equally high GDP per head. In one the air is dirty and people wait long for care. An alderman says: “GDP is the same, so things are going equally well.” What is wrong with that reasoning?',
-          hint: 'See which facts in the question are not in money.',
-          options: ['In the dirty town less is produced than GDP suggests', 'GDP counts money, and not whether people live well', 'Incomes are shared more unevenly in the dirty town', 'The dirty town will grow less quickly next year'],
-          answer: 'GDP counts money, and not whether people live well',
-          why: 'GDP counts what is made and paid for, and in that the towns are equal. Dirty air and long waits do not show in it, although people do suffer from them. For that you look at broad prosperity: how well people are doing. These facts say nothing about incomes or later growth.',
+          q: 'Two towns have the same GDP per head, and incomes are shared equally evenly. In one of them the air is dirty and you wait long for care. An alderman says: “Things are going equally well.” Which objection fits here?',
+          hint: 'In what do the two towns really differ?',
+          options: ['GDP gives an average, not who gets the money', 'GDP counts production, not how well people live', 'GDP counts production, not the hours it took', 'GDP counts production now, not the growth after'],
+          answer: 'GDP counts production, not how well people live',
+          why: 'All four objections are true, but here the towns differ in air and care, and GDP does not show those. That it is an average matters when incomes differ, and here they are shared equally. So look at broad prosperity: how well people are doing.',
         },
         {
           q: 'A colleague grumbles about GDP, the well-known figure for a country’s economy: “Just scrap it.” What is a strong reason to keep it?',
@@ -2051,10 +2051,10 @@ export default {
           why: 'In the 4 hours for one analysis Priya could have written 4 quotes. Tom takes 5 hours for an analysis and writes fewer than 2 quotes in that time. So if Tom does the analyses, less work is left undone, even though he is slower. This is called comparative advantage.',
         },
         {
-          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are the same size: one borders the Netherlands, the other is on the far side of the world. How much does the Netherlands trade with those two, says the model?',
+          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are equally large: one is a neighbour, the other is very far away. Which one does the Netherlands trade with more?',
           hint: 'Two things count in the model. One of them is equal here.',
-          options: ['The same with both, as their economies are equally big', 'More with the far one, as there is less on offer nearby', 'More with the neighbour, as distance holds trade back', 'Little with both, as the model fails for small countries'],
-          answer: 'More with the neighbour, as distance holds trade back',
+          options: ['The same with both, as they are equally large', 'The far one, as there is less on offer near it', 'The neighbour, as distance holds trade back', 'Not much with either country, as they are too small'],
+          answer: 'The neighbour, as distance holds trade back',
           why: 'The economies are equally large, so distance decides. Transport costs more and takes longer, and language and rules often differ more. It is called the gravity model: large countries attract each other, and distance weakens that pull.',
         },
         {
@@ -2253,7 +2253,7 @@ export default {
           why: 'After the outer border it moves freely through the customs union. Italy charges nothing extra.',
         },
         {
-          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Choose all that apply.',
+          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Select all that apply.',
           kind: 'all',
           hint: 'A tariff makes imports dearer. What could you want to achieve with that?',
           options: ['Protecting jobs at home', 'Making goods cheaper for buyers', 'Raising money for the government', 'Answering state support elsewhere'],
@@ -2388,7 +2388,7 @@ export default {
           why: 'The road gets shorter, but you still depend on one supplier. If a fire breaks out there, your factory stops just the same. With a second supplier you can then keep going.',
         },
         {
-          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Select all that apply.',
           kind: 'all',
           hint: 'Keep two things apart: doing damage, and really making a country act differently.',
           options: ['The study counted success in about a third of the cases', 'Researchers agree on how much sanctions contribute', 'A critic finds the study too positive about sanctions', 'A sanction that does damage has thereby reached its goal'],
@@ -2544,17 +2544,17 @@ export default {
           why: 'The US had earlier restricted the export of chips and chip machines to China, so many saw this as an answer to that. China itself did not say so: it named security. Keep apart what a government says and what others read into it.',
         },
         {
-          q: 'A client buys 98 percent of a metal in one country. He wants to lower the risk without breaking the relationship. Which approach fits what the EU calls de-risking?',
+          q: 'A client buys 98 percent of a metal in one country. He wants to be less vulnerable, but keep the relationship. Approving a new supplier takes a year. What fits de-risking, as the EU calls it?',
           hint: 'Test each option against both of the client’s wishes.',
-          options: ['Stop trade with that country at once', 'Build a second source and stock and keep trading', 'Tackle the risk once deliveries from that country stall', 'Order the same amount from the same country at a fixed price'],
-          answer: 'Build a second source and stock and keep trading',
-          why: 'De-risking means: becoming less vulnerable and still trading. With a second source and stock you can carry on if that country stops delivering. A fixed price does not help then, because you still have no other address. Stopping the trade would break the relationship.',
+          options: ['Switch over completely to another country in a year', 'Keep buying there and build up a second source now', 'Keep buying there and find another country if supply fails', 'Keep buying there and fix the price for a full year'],
+          answer: 'Keep buying there and build up a second source now',
+          why: 'De-risking is becoming less vulnerable and still trading. Looking for another country once supply fails is too late, because approval takes a year. A fixed price helps when the price is the risk, not when nothing arrives. Switching over completely is called decoupling.',
         },
         {
-          q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What does that national figure not show you?',
+          q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What can you not tell from that national figure?',
           hint: 'Think about where new jobs arise and who gets them.',
-          options: ['That a loss in one place is not made good in another by itself', 'That the study of the region gave exports far too much weight', 'That in reality no jobs were lost anywhere in the country', 'That cheap imports also brought new factories to the region itself'],
-          answer: 'That a loss in one place is not made good in another by itself',
+          options: ['Whether those who lost a job also got one of the new ones', 'Whether exports brought any new jobs to the country', 'Whether the country lost jobs to trade on balance', 'Whether the new jobs roughly made up for the loss'],
+          answer: 'Whether those who lost a job also got one of the new ones',
           why: 'A new job in a port city does not help someone who lost his work in another town. Not everyone can move or learn another trade. In a national total, losses and gains cancel out, so it does not show you that.',
         },
         {
@@ -2567,14 +2567,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Your client makes chips and hears in 2023 that China is introducing a licence for gallium. He thinks nothing will be delivered any more. What do you explain?',
+          q: 'It is summer 2023. Your Dutch client makes chips and needs gallium from China. China introduces an export licence for that metal, aimed, it says, at no particular country. What do you explain to your client?',
           hint: 'Compare a licence with a ban.',
-          options: ['Exports can go on, but the exporter must ask permission', 'Exports to countries outside China are banned', 'Exports are free as long as the buyer is not from the US', 'Exports now have to run through a trader in the EU'],
-          answer: 'Exports can go on, but the exporter must ask permission',
-          why: 'A licence requirement is not a ban. Exports can still be delayed or refused though, so a second source and some stock remain wise.',
+          options: ['Delivery can go on, but it depends on permission', 'Delivery stops, because a licence is really a ban', 'Delivery simply continues: the licence is a formality', 'Delivery goes on as before, as this is aimed at the US'],
+          answer: 'Delivery can go on, but it depends on permission',
+          why: 'With a licence the metal may leave if China says yes. That is not a ban, but the yes can come late or not at all. So it is no formality either. The rule covers exports to any country, so your client too. A second source and some stock remain wise.',
         },
         {
-          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Choose all that apply.',
+          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Select all that apply.',
           kind: 'all',
           hint: 'Think about effect, counter-moves and costs.',
           options: ['Can that country build such a machine itself?', 'Who once invented the machine?', 'Can that country hit back with something else?', 'Do allies join the ban?'],

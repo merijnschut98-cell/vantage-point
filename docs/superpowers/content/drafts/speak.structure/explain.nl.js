@@ -309,16 +309,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je vertelt een operator wat snel omstellen is, waar de methode vandaan komt, hoe het op lijn 4 ging en hoe lang hij zelf met zijn matrijs bezig is. De minuut is om, en wat hij vandaag doet, heb je nog niet gezegd. Wat haal je eruit?',
+          q: 'Je hebt één minuut om een operator uit te leggen wat snel omstellen is en wat hij vandaag doet. Je verhaal is te lang. Welke twee stukken haal je eruit?',
           hint: 'Welke stukken gaan over zijn eigen machine of heeft hij nodig om die te begrijpen?',
           options: [
-            'Wat snel omstellen is, en hoe het op lijn 4 ging',
-            'De herkomst van de methode, en zijn tijd met de matrijs',
-            'De herkomst van de methode, en hoe het op lijn 4 ging',
-            'Wat snel omstellen is, en zijn tijd met de matrijs',
+            'Wat het is, en hoe het op lijn 4 ging',
+            'Waar het vandaan komt, en zijn eigen omsteltijd nu',
+            'Waar het vandaan komt, en hoe het op lijn 4 ging',
+            'Wat het is, en zijn eigen omsteltijd nu',
           ],
-          answer: 'De herkomst van de methode, en hoe het op lijn 4 ging',
-          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. De tijd met zijn eigen matrijs houd je juist: daaraan ziet hij waarom het over hem gaat.',
+          answer: 'Waar het vandaan komt, en hoe het op lijn 4 ging',
+          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. Zijn eigen omsteltijd houd je juist: daaraan ziet hij waarom het over hem gaat.',
         },
       ],
       situation: {
@@ -464,7 +464,7 @@ export default {
           hint: 'Kan hij erop antwoorden met alleen “ja”?',
           options: [
             '“Stel dat deze bak leeg is. Wat doe jij dan?”',
-            '“Zou jij je ploeg deze uitleg kunnen geven?”',
+            '“Heb je hier genoeg aan om morgen te beginnen?”',
             '“Welk kaartje hang jij morgen als eerste op?”',
             '“Welk stuk van mijn uitleg was nog lastig?”',
             '“Snap je nu waarom we dit zo doen?”',
@@ -473,10 +473,10 @@ export default {
             '“Stel dat deze bak leeg is. Wat doe jij dan?”',
             '“Welk kaartje hang jij morgen als eerste op?”',
           ],
-          why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. “Zou jij deze uitleg kunnen geven” lijkt erop, maar een beleefd ja is genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
+          why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. Op “heb je hier genoeg aan” is een beleefd ja genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
         },
         {
-          q: 'Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?',
+          q: 'Je legde Fatma een grafiek uit, met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik de partij af.” Je wilt dat ze hardop blijft meedenken. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?',
           options: [
@@ -706,16 +706,16 @@ export default {
           why: 'Hij krijgt je advies met de prijs erbij. Zonder die prijs is het ook een goed begin, als hij de kosten al kent. Nu hoort hij ze later alsnog, en dan voelt het als verkopen. De andere twee laten hem raden wat jij wilt.',
         },
         {
-          q: 'Je oefent een advies over twee opties en luistert je opname terug. Voor de optie die jij wilt noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?',
+          q: 'De directeur vraagt jouw advies over twee opties. Een voorstander van de andere optie zit erbij. Je oefent en luistert terug: je noemt drie voordelen van jouw optie en twee nadelen van de andere. Wat verander je?',
           hint: 'Hoe zou de voorstander van de andere optie dit horen?',
           options: [
-            'Je noemt bij beide opties wat ze opleveren en wat ze kosten',
-            'Je noemt bij de andere optie ook drie voordelen, dan is het gelijk',
-            'Je laat de nadelen van de andere optie weg, dan klinkt het milder',
-            'Je zegt vooraf dat je zelf een voorkeur hebt voor de eerste',
+            'Je noemt van beide opties wat ze opleveren en wat ze kosten',
+            'Je noemt van beide opties drie voordelen, dan is het gelijk',
+            'Je laat je eigen voorkeur weg, dan kan de directeur kiezen',
+            'Je begint met je advies, dan is meteen duidelijk wat je wilt',
           ],
-          answer: 'Je noemt bij beide opties wat ze opleveren en wat ze kosten',
-          why: 'Nu kan de luisteraar zelf vergelijken: hij hoort van beide hetzelfde. Noem je van beide drie voordelen, dan lijkt dat eerlijk, maar weet hij nog niet wat jouw optie kost. Zeggen dat je een voorkeur hebt is netjes, maar vult dat gat niet.',
+          answer: 'Je noemt van beide opties wat ze opleveren en wat ze kosten',
+          why: 'Nu hoort de directeur van beide hetzelfde en kan hij vergelijken. Met drie voordelen van elk weet hij nog niet wat jouw optie kost. Je voorkeur weglaten kan als hij alleen een overzicht wil, maar hij vroeg advies. Beginnen met je advies mag, maar maakt het nog niet eerlijk.',
         },
         {
           q: 'De directeur moet vandaag kiezen: één ploeg monteurs of twee. Jij adviseert er twee en oefent wat je gaat zeggen. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?',

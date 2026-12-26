@@ -11,17 +11,18 @@ export default {
           "options": [
             "Who booked it first in the calendar?",
             "What does each of them need the room for?",
-            "Which of the two is more senior?",
-            "Would they settle it by flipping a coin?"
+            "For which of the two is the meeting more important?",
+            "Could one of the two move to another afternoon?"
           ],
           "answer": "What does each of them need the room for?",
-          "why": "Their needs may fit together: one may need a screen, the other only quiet. You only find that out by asking why."
+          "why": "Their needs may fit together: one may need a screen, the other a quiet place. You only find that out by asking why. If you ask straight away for another afternoon, one of the two has to give way when that may not be needed."
         }
       ],
       "parts": [
         {
           "id": "position",
           "title": "Position and interest",
+          "model": { "id": "pm.negotiate.interests.position", "after": 0 },
           "teach": [
             "A position is what someone says they want: “We need the report by Friday”, “The price must drop 10%”. An interest is why they want it: a board meeting on Monday, a budget cut they have to show.\n\nRoger Fisher and William Ury call their method principled negotiation (Getting to Yes, 1981): bargaining over positions makes people dig in; looking at interests opens up options."
           ],
@@ -264,6 +265,7 @@ export default {
         {
           "id": "theirs",
           "title": "The other side’s alternative",
+          "model": { "id": "pm.negotiate.batna.theirs", "after": 0 },
           "teach": [
             "Estimate theirs too. What happens to them without a deal: another supplier, doing it themselves, waiting?\n\nThe range between your walk-away point and theirs is the ZOPA, the zone of possible agreement. If there is none, no clever wording will create a deal; change what is on the table instead."
           ],
@@ -358,13 +360,13 @@ export default {
         {
           "q": "You will negotiate with a client in a few weeks. Your alternative is weak: if you can’t agree, you have no other work. What is the best thing to do until then?",
           "options": [
-            "Keep your alternative quiet and open with a very high offer",
-            "Bluff about a better offer that you say you already have",
-            "Improve it, for example by getting a second real option",
-            "Accept the first offer they make, so you are not left empty-handed"
+            "Keep your alternative quiet, and open with a high amount",
+            "Let slip that another client is interested as well",
+            "Look for a second real job that could also go ahead",
+            "Work out the lowest offer that you would accept"
           ],
-          "answer": "Improve it, for example by getting a second real option",
-          "why": "If you really have another job lined up, you can calmly say no to a bad offer. If you bluff, the client only has to ask one more question and he no longer believes you."
+          "answer": "Look for a second real job that could also go ahead",
+          "why": "If you really have another job lined up, you can calmly say no to a bad offer. Knowing your lower limit is needed too, but it does not make you stronger. And if you invent a client, the other side just has to ask one more question."
         },
         {
           "q": "You supply parts for machines. A client’s buyer threatens: “Then we’ll switch to the competitor next month.” What says most about how strong that threat is?",
@@ -481,6 +483,7 @@ export default {
         {
           "id": "sheet",
           "title": "The preparation sheet",
+          "model": { "id": "pm.negotiate.prepare.sheet", "after": 1 },
           "teach": [
             "At this level you prepare on paper, not in your head. Deepak Malhotra and Max Bazerman (Negotiation Genius, 2007) argue that many mistakes happen before the meeting: people prepare their own case and guess the other side’s.\n\nA preparation sheet has five lines for each side: the issues, the priorities, the BATNA, the walk-away point and the target point, the outcome you aim for. Fill in the other side as estimates, and mark what you still need to find out.",
             "Issues are the separate things you can agree on: fee, days, start date, scope, payment terms, who supplies the data. List them all, not only the price.\n\nThen rank them: which three matter most to you, and which do you think matter most to them? Where the rankings differ, you can trade later. Where they match, expect a hard talk, and prepare a fair standard, a yardstick both sides can check."
@@ -691,15 +694,15 @@ export default {
       "title": "Negotiating from a weaker position",
       "pre": [
         {
-          "q": "Your client is a large utility and your small firm needs the work. What usually gives you the most room?",
+          "q": "Your client is a large utility and your small firm needs the work. What usually makes you strongest in the negotiation?",
           "options": [
-            "Accepting their first terms quickly to show goodwill and start soon",
-            "Hinting at other offers on the table, even if you don’t actually have any yet",
-            "Telling them openly how much your firm needs this contract now",
-            "Knowing what you bring that others can’t, and what failing costs them"
+            "Offering a small first project, so they get to know you",
+            "A lower price than the big firms, as buyers look at that",
+            "Offering a fixed price, so that they run less risk",
+            "Knowing what you can do that another firm cannot offer them"
           ],
-          "answer": "Knowing what you bring that others can’t, and what failing costs them",
-          "why": "Power depends on how much each side needs the deal. The big client also has a problem to solve; your distinct value is what makes you hard to replace."
+          "answer": "Knowing what you can do that another firm cannot offer them",
+          "why": "Power depends on how much each side needs the deal. The big client has a problem too, and if you can do something special, you are hard to replace. A low price, a fixed price or a small start may win them over, but any other firm can offer that as well."
         }
       ],
       "parts": [
@@ -786,24 +789,24 @@ export default {
           "q": "A client says: “You are 15% more expensive than the competition.” You want to answer with your value proposition. What do you explain then?",
           "hint": "Hear the remark from his side. What is he really asking you?",
           "options": [
-            "What you offer that he can’t easily get elsewhere, in his own terms",
-            "The lowest price at which your firm can still deliver the work well",
-            "A list of the services your firm provides to other clients",
-            "The discount you give at the very end to close the deal"
+            "What he gets from you and not from the other firm",
+            "How many hours are in it and what an hour costs",
+            "Which well-known clients you worked for before",
+            "Why such a low price gets you lower quality"
           ],
-          "answer": "What you offer that he can’t easily get elsewhere, in his own terms",
-          "why": "The client now compares only the price. If you show what he loses by switching, for example that you already know his line, he compares more. With a discount you admit that you were too expensive."
+          "answer": "What he gets from you and not from the other firm",
+          "why": "The client now compares only the price. If you show, for example, that you already know his line, he compares more. With hours the talk stays on price. Well-known clients do not say what is in it for him. And if you run the competitor down, you have to prove something you do not know."
         },
         {
           "q": "You know the client has to show his board a proposal next week. How do you use that in an honest way to stand stronger?",
           "options": [
-            "Mentioning a competing offer that you don’t really have",
-            "Hinting that you will otherwise go to his board yourself",
-            "Letting the client believe his board has already approved your proposal",
+            "Asking a higher price now, as he cannot compare any more",
+            "Saying other clients are waiting too, so that he signs fast",
+            "Asking him to move the date, so that you can prepare better",
             "Making sure your proposal is ready just before he needs it"
           ],
           "answer": "Making sure your proposal is ready just before he needs it",
-          "why": "That is just when your proposal is worth a lot to him, and you help him get there in time. His hurry is real. Inventing an offer or pretending the board has already agreed is lying. And threatening him with his board costs you the relationship, even if he gives in."
+          "why": "That is just when your proposal is worth a lot to him, and you help him get there in time. His hurry is real. If you ask more money because of it, he feels cheated, and you will meet him again. Inventing clients is lying, and with another date his hurry is over."
         },
         {
           "q": "In a negotiation you are weaker than the client. Which move shows it and gets you nothing in return?",
@@ -817,26 +820,26 @@ export default {
           "why": "The client hears that you are afraid of losing the job, and then calmly asks for more. With the other three you show what it costs him if you are not there. That makes you stronger, even if you badly need the job."
         },
         {
-          "q": "Three small suppliers are being pressed by the same large client, each on their own. What strengthens their position most?",
+          "q": "Three small firms each supply a different part of one machine. The large client puts them under pressure separately: “For your part I can easily find someone else.” The talks are next week. What strengthens their position most now?",
           "options": [
-            "Making separate deals one by one, so the client can’t compare them",
-            "Signing a multi-year contract that ties the three to the client",
-            "Forming a coalition and negotiating together as one group",
-            "Bringing their own managers to the meeting with the client"
+            "Asking separately for a longer contract, against a discount",
+            "Showing separately how your own price is built up",
+            "Making one proposal together for the whole machine",
+            "Looking separately for a second client, as an alternative"
           ],
-          "answer": "Forming a coalition and negotiating together as one group",
-          "why": "The client can do without one small supplier, but not without three at once. If each makes its own deal, the client plays them off against each other with “the other one is cheaper”. Do check beforehand whether negotiating together is allowed in your case."
+          "answer": "Making one proposal together for the whole machine",
+          "why": "One part can be replaced, a whole machine not so easily. A second client makes you stronger too, and is the best route when you have months; now you have a week. Have it checked beforehand whether negotiating together is allowed in your case. Such a group is called a coalition."
         },
         {
-          "q": "You are talking to a buyer about a job. For the same days you already have a confirmed offer from another client. He asks whether you have other work. What is best to do?",
+          "q": "You are talking to a buyer about a job. For the same days another client made a firm offer and can wait two weeks for your answer. The buyer asks about other work. What is best to do?",
           "options": [
-            "Keep quiet about it: your alternative is private",
-            "Mention it calmly, as information and not as a threat",
-            "Make it sound bigger than it is, so it impresses",
-            "Wait to mention it until the client has signed"
+            "Say that you would rather not tell him about it",
+            "Mention the offer calmly, and go on talking about this job",
+            "Mention the offer, and give him until tonight to decide",
+            "Mention the offer, and ask a higher rate straight away"
           ],
-          "answer": "Mention it calmly, as information and not as a threat",
-          "why": "He then knows you have something else you can do, and that makes you stronger. If you say nothing, he may think you badly need this job. If you exaggerate and it comes out, he will not believe your next number either."
+          "answer": "Mention the offer calmly, and go on talking about this job",
+          "why": "He then knows you have something else you can do, and that makes you stronger. If you will not talk about it, he may think you badly need this job. A deadline is honest if you really have to choose soon, but you still have two weeks. Then it becomes a threat, just like a higher rate."
         }
       ],
       "practice": [
@@ -944,6 +947,7 @@ export default {
         {
           "id": "anchor",
           "title": "The first number pulls",
+          "model": { "id": "pm.negotiate.anchor.anchor", "after": 0 },
           "teach": [
             "Anchoring (Tversky and Kahneman, 1974): the first number in the room pulls everyone’s estimates towards it, even when they know it is arbitrary. In negotiations, first offers strongly predict the final deal (Galinsky and Mussweiler, 2001). So if you know the market well, it usually pays to put the first number on the table."
           ],
@@ -1189,6 +1193,7 @@ export default {
         {
           "id": "pattern",
           "title": "Your concession pattern",
+          "model": { "id": "pm.negotiate.concede.pattern", "after": 0 },
           "teach": [
             "The size and rhythm of your steps send a message. Your concession pattern is that rhythm. Steps that shrink, from 2 days to 1 to half a day, tell the other side you are close to your limit. Steps that stay the same or grow tell them there is plenty of room left. This is common advice from negotiation trainers, not a law.\n\nGive slowly too: a big concession in the first minutes makes your opening number look as if it was never meant."
           ],
@@ -1409,6 +1414,7 @@ export default {
         {
           "id": "value",
           "title": "Claiming and creating value",
+          "model": { "id": "pm.negotiate.package.value", "after": 1 },
           "teach": [
             "Most deals hold two kinds of value. Claiming value is dividing what is there: every euro off the fee is yours or theirs. That is a distributive negotiation. Creating value is making the total bigger, by trading issues that the two sides value differently: an integrative negotiation.\n\nMost real deals have both. The mistake is treating a deal with five issues as five separate fights.",
             "Logrolling is trading across issues: you give way on what matters less to you and more to them, and they do the reverse. The negotiation researcher Dean Pruitt described it in the 1980s; it is the engine of every package deal.\n\nExample: the client cares most about the start date, you care most about the scope. You start early; they keep the full scope. Both get their top priority."
@@ -1428,6 +1434,7 @@ export default {
         {
           "id": "meso",
           "title": "MESOs: several packages",
+          "model": { "id": "pm.negotiate.package.meso", "after": 0 },
           "teach": [
             "MESOs, multiple equivalent simultaneous offers, are two or three packages worth the same to you, offered at once: “Option A: 20 days, start in March. Option B: 18 days, start in May, with your planner doing the data pull.” Their choice shows what they value.\n\nResearch by Geoffrey Leonardelli, Adam Galinsky and colleagues (2019) suggests MESOs can help: they anchor, come across as a more sincere and cooperative attempt to agree, and can lead to bigger joint gains."
           ],
@@ -1619,15 +1626,16 @@ export default {
       "title": "Hard tactics, and tools from hostage talks",
       "pre": [
         {
-          "q": "The other side says: “This is our final offer. Take it or leave it by five o’clock.” What is usually best?",
+          lintOk: 'De opties zijn gesproken antwoorden op het laatste bod; een vakwoord erin klinkt niet als een mens',
+          "q": "You almost agree on an assignment you would like to have. Yesterday there was no hurry. Now the other side suddenly says: “This is our final offer, valid until five o’clock.” What do you answer?",
           "options": [
-            "Accept, because a firm deadline shows they are serious about it",
-            "Make one big concession so that they don’t walk away from you",
-            "Name the tactic calmly and test whether the deadline is real",
-            "Walk out yourself to show that you can’t be pressured like that"
+            "“Then I will sign today, if you can start on it soon.”",
+            "“I can make that, if we round the price up a little.”",
+            "“What happens at five o’clock if I have not signed yet?”",
+            "“Then it ends here for me. Call me if that changes.”"
           ],
-          "answer": "Name the tactic calmly and test whether the deadline is real",
-          "why": "Say, for example: “That is a hard deadline. What happens at five?” If it is real, the other side can explain it. If it is made up, there is often suddenly more time."
+          "answer": "“What happens at five o’clock if I have not signed yet?”",
+          "why": "You do not know yet whether the deadline is real, and this question tells you. If it is, the other side can explain it; if not, there is often suddenly more time. Walking away only fits when the offer is below your limit. Now you would lose an assignment you want."
         }
       ],
       "parts": [
@@ -1710,27 +1718,27 @@ export default {
       "said": "What you hear in projects: “Help me understand where that deadline comes from.”",
       "recall": [
         {
-          "q": "A buyer first keeps you waiting for an hour and then pressures you to sign on the spot. You recognise it as a trick. What do Fisher and Ury, who wrote about negotiating, advise?",
+          "q": "A buyer keeps you waiting an hour, then wants you to sign at once. You decide yourself, and have no other client for these days. You want to stay honest. What fits the advice of negotiators Fisher and Ury?",
           "options": [
-            "Show nothing and wait to see whether he stops by himself",
-            "Say that you see through the trick and then use it yourself too",
-            "Leave the room and come back later with a new offer",
-            "Calmly name the trick and ask whether this is fair negotiating"
+            "“I will sign now, if you bring the payment forward a month.”",
+            "“Another client wants to book these days today as well.”",
+            "“I have to put this to my director first.”",
+            "“First a wait, then a rush. Shall we take our time?”"
           ],
-          "answer": "Calmly name the trick and ask whether this is fair negotiating",
-          "why": "A trick works as long as nobody says anything about it. If you calmly ask whether this is how you both want to do business, he has to explain or stop. Silence lets him go on, and paying him back turns it into a fight."
+          "answer": "“First a wait, then a rush. Shall we take our time?”",
+          "why": "Fisher and Ury advise: recognise the trick, name it out loud, and ask whether this is fair. After that it often stops working. Naming another client or a director gives you room too, and is fine if it is true. Here it would be a lie, and those come out some day."
         },
         {
           "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. Your colleague told you beforehand: “Go to the balcony then.” What do you do?",
           "hint": "Think about what anger does to your next sentence.",
           "options": [
-            "You step back in your mind, so you don’t react on impulse",
-            "You lift the talk straight up to a higher level in the organisation",
-            "You give in to the new demand at once, so the tension drops",
-            "You say openly that you are getting angry, so the other side backs off"
+            "You look at the talk from a distance in your mind for a moment",
+            "You ask whether his manager can join the conversation",
+            "You calmly explain once more why your proposal is fair",
+            "You say you are getting angry, so he knows where your limit is"
           ],
-          "answer": "You step back in your mind, so you don’t react on impulse",
-          "why": "When angry you sooner say something you regret. If you look from a distance for a moment, as if from a balcony, you see what he is trying and can choose what to do. Giving in at once ends the tension but costs you money. The image is William Ury’s."
+          "answer": "You look at the talk from a distance in your mind for a moment",
+          "why": "When angry you sooner say something you regret. If you look from a distance for a moment, as if from a balcony, you see what he is trying and can choose what to do. Explaining is a reaction too, and now it comes from anger. The image is William Ury’s."
         },
         {
           "q": "Chris Voss advises questions that get the other person to think along about your problem. He calls them calibrated questions. Which of these questions does that?",
@@ -1853,13 +1861,13 @@ export default {
         {
           "q": "Halfway through a project with a fixed price, the client asks for “one extra analysis”. What is the best first response?",
           "options": [
-            "Yes, straight away, to keep him happy and the relationship good",
-            "No, because it isn’t in the contract and the price was fixed",
-            "Ask what he needs it for, then say what it costs or what has to be dropped",
-            "Do it quietly over the weekend, so the plan doesn’t have to change"
+            "Say yes, because one analysis still fits in the schedule",
+            "Say no, because the price and the work are already fixed",
+            "Ask what he needs it for, and then name the cost",
+            "Say you will look into it, and come back to it next week"
           ],
-          "answer": "Ask what he needs it for, then say what it costs or what has to be dropped",
-          "why": "Perhaps something smaller is enough for what he has to decide. Once he knows what it costs, he can choose himself. Just saying no does not help him. If you do it quietly at the weekend, he learns that extra work costs nothing."
+          "answer": "Ask what he needs it for, and then name the cost",
+          "why": "Perhaps something smaller is enough for what he has to decide. Once he knows what it costs, he can choose himself. If you say yes because it still fits, he learns that extra work costs nothing. Just saying no does not help him."
         }
       ],
       "parts": [
@@ -1967,13 +1975,13 @@ export default {
         {
           "q": "A client asks for extra work in the same time and budget. What is the best response?",
           "options": [
-            "Refuse, because extra work isn’t in the contract you both signed",
-            "Say yes and work evenings and weekends so the client sees your effort",
-            "Offer options: more time, less of something else, or a paid follow-up",
-            "Ask your own manager to say no to the client on your behalf"
+            "Explain in a friendly way that the work is outside the contract",
+            "Do it this time, and say that it stays at this one time",
+            "Let them choose: finish later, drop something else, or pay extra",
+            "Do it, and make the other parts a little less thorough"
           ],
-          "answer": "Offer options: more time, less of something else, or a paid follow-up",
-          "why": "It keeps the relationship and makes the trade visible. The client owns the priority."
+          "answer": "Let them choose: finish later, drop something else, or pay extra",
+          "why": "This way the client sees what the request costs, and decides what comes first. If you point to the contract, you are right but it does not help them. If you make the rest less thorough, they pay in quality without knowing it."
         },
         {
           "q": "You work for a consulting firm. A client asks in passing for two extra days of analysis at no extra cost. Your firm would then pay for those days. What do you do before you promise anything?",
@@ -2366,15 +2374,15 @@ export default {
       "said": "What you hear in projects: “Let’s write down what we each need, so we both know what happens if it slips.”",
       "recall": [
         {
-          "q": "In your proposal you write: “We get access to the production line on measurement days.” What kind of sentence is that?",
+          "q": "In your proposal you write: “We get access to the production line on measurement days.” Why do you put that in?",
           "options": [
-            "A guess at what the analysis will probably deliver, written down in advance",
-            "A promise from the client to pay your invoices on time",
-            "A list of the methods the team wants to use per phase",
-            "A written condition that your price depends on"
+            "Then the client is obliged to keep the line running",
+            "Then the client knows which measurements you will do",
+            "Then you get the money even if the measurements fail",
+            "Then you can talk about the price if that does not work out"
           ],
-          "answer": "A written condition that your price depends on",
-          "why": "Your price counts on being able to measure on those days. If the line is down or you are not allowed near it, that costs extra days. Because it is written down, you can talk about that again. It is not a promise: it only says what you assumed."
+          "answer": "Then you can talk about the price if that does not work out",
+          "why": "Your price counts on being able to measure on those days. If the line is down or you are not allowed near it, that costs extra days. Because the condition is on paper, you can talk about that again. It does not oblige the client to anything: it only says what you assumed."
         },
         {
           "q": "A client keeps sending comments on your report and won’t approve it. What could you have settled in advance with acceptance criteria?",
@@ -2503,13 +2511,13 @@ export default {
         {
           "q": "Halfway through a fixed-price project you foresee an overrun of 8 days, because the client’s data came three weeks late. What is best?",
           "options": [
-            "Absorb the days quietly, to protect the relationship with the client",
-            "Raise it now, with the facts and options, before it happens",
-            "Wait for the final invoice and add the extra days there",
-            "Tell the team to work faster and trim the final report instead"
+            "Absorb the days, and ask for something in the next project",
+            "Bring it up now, and put forward a few choices",
+            "Send an invoice for 8 days now, with the reason",
+            "First see for a month how many days the team can make up"
           ],
-          "answer": "Raise it now, with the facts and options, before it happens",
-          "why": "Early, there are still options. On the final invoice it becomes a dispute; absorbing it quietly teaches the client that late data costs nothing."
+          "answer": "Bring it up now, and put forward a few choices",
+          "why": "Early there are still choices: do less, finish later or pay more. If you send an invoice, you choose for him and it becomes a dispute. Seeing whether you can make it up sounds proper, but costs a month in which he could choose. If you absorb it, he learns that late data costs nothing."
         }
       ],
       "parts": [
@@ -2595,13 +2603,13 @@ export default {
         {
           "q": "Halfway through the project it turns out the client’s data is not coming, an assumption in your proposal. When is the best moment to reopen the deal?",
           "options": [
-            "As soon as you see it, while options are still open",
-            "At the end of the project, when the whole overrun is known",
-            "Once you can back up the size of the overrun well",
-            "Not before the client brings it up himself"
+            "Right now, even if you do not know the size of it yet",
+            "In the monthly meeting with the client, with a new plan",
+            "Once you can show how many days it costs",
+            "Once the first extra days have really been made"
           ],
-          "answer": "As soon as you see it, while options are still open",
-          "why": "Early there is room to choose. Late, only the bill is left to argue about."
+          "answer": "Right now, even if you do not know the size of it yet",
+          "why": "Now the client can still choose: get the data after all, have less done or pay more. Working it out first looks careful, but a choice disappears with each week you wait. The amount can follow later, because the assumption has already failed."
         },
         {
           "q": "A project runs over and the client wants to know who caused it. Why do you separate the cause from the solution?",
@@ -2637,15 +2645,16 @@ export default {
           "why": "Each side carries what it caused, and naming your own part builds trust."
         },
         {
-          "q": "You absorb two days of overrun yourself, as goodwill towards a client you want to keep. When does that build trust?",
+          lintOk: '“Het” is het gebaar uit de vraag; het herhalen maakt de opties zwaar',
+          "q": "A job runs two days over. You do not charge for them, as a gesture to a client you want to keep. He does not see your hours. How do you make sure this gesture builds trust?",
           "options": [
-            "When you do it quietly, so the client is not bothered by it",
-            "When you name it: “These two days are on us”",
-            "When you mention it if the client asks about it",
-            "When you ask for something in return at the next deal"
+            "You keep it quiet, so that he does not feel awkward",
+            "You write to him briefly: “These two days are on us.”",
+            "You save it, and mention it with the next proposal",
+            "You mention it, and ask a small favour in return"
           ],
-          "answer": "When you name it: “These two days are on us”",
-          "why": "If the client doesn’t know that you worked two extra days, he thinks all went to plan. If you say it briefly, he sees that you did something for him. If you ask for something back later, it was not goodwill but a trade."
+          "answer": "You write to him briefly: “These two days are on us.”",
+          "why": "If he does not know, he thinks everything went to plan. If you say it briefly now, he sees that you carry something. If you save it for the next proposal, or ask for something back, the gesture becomes a bill. Trading is fine, but then say beforehand that it is a trade."
         }
       ],
       "practice": [
@@ -2747,6 +2756,7 @@ export default {
         {
           "id": "yesnoyes",
           "title": "Yes, no, yes",
+          "model": { "id": "pm.negotiate.no.yesnoyes", "after": 0 },
           "teach": [
             "Saying yes to everything makes your yes worth less and your work late. William Ury’s “positive no” (2007) has three parts: Yes, No, Yes.\n\nFirst the yes to what you are protecting, such as a promise to a client or the quality of the work. Then a clear no. Then a yes to something else: an option, a trade, a later time."
           ],
@@ -2994,6 +3004,7 @@ export default {
         {
           "id": "modes",
           "title": "Five conflict modes",
+          "model": { "id": "pm.negotiate.assert.modes", "after": 0 },
           "teach": [
             "Kenneth Thomas and Ralph Kilmann (1974) describe five conflict modes on two axes, assertiveness and cooperativeness: competing, collaborating, compromising, avoiding and accommodating. None is always right. Accommodate on what matters little to you, collaborate on what matters to both, compete only on your red lines.\n\nThe risk for a junior is defaulting to avoiding or accommodating everywhere, so your yes and your silence are taken for granted."
           ],
@@ -3204,19 +3215,20 @@ export default {
         {
           "q": "In a meeting, the client’s director names a cause for a problem that your data clearly contradicts. What is usually best?",
           "options": [
-            "Stay silent in the meeting and send him an email with the data afterwards",
-            "Contradict him firmly, straight away, so that everyone in the room hears it",
-            "Ask a question that brings in the data: “Can I add one thing from the data?”",
-            "Agree with him now and bring in the data at a later meeting"
+            "Say nothing now, and email him the data afterwards",
+            "Say that the cause is not right, and show the chart",
+            "Ask: “Can I add one thing from the data to this?”",
+            "Ask who in the room sees it differently"
           ],
-          "answer": "Ask a question that brings in the data: “Can I add one thing from the data?”",
-          "why": "It gets the facts on the table without a public contest. Silence lets a wrong decision go ahead; a firm contradiction makes him defend."
+          "answer": "Ask: “Can I add one thing from the data to this?”",
+          "why": "That gets the facts on the table without a fight in front of others. Emailing is polite, but then the decision may have been taken. If you say it is not right, he starts to defend himself. And if you ask the group, nobody dares, while you have the data."
         }
       ],
       "parts": [
         {
           "id": "fvr",
           "title": "Fact, view, request",
+          "model": { "id": "pm.negotiate.senior.fvr", "after": 1 },
           "teach": [
             "Disagreeing upwards is part of what clients pay you for. They don’t hire a consultant to hear their own opinion back.\n\nAmy Edmondson’s research on psychological safety (1999), the shared belief that it is safe to speak up, ask and disagree, shows that teams with more of it learn more. You help create it by speaking up well.",
             "Use fact-view-request: prepare three things and keep them apart, the fact, your view and your request.\n\n“The data from the last 12 weeks shows X” is the fact. “I think that means Y” is your view. “I’d like us to check Z before deciding” is the request.\n\nA clear request turns disagreement into a next step."
@@ -3307,13 +3319,13 @@ export default {
         {
           "q": "A senior manager decides against your advice. It is not about safety or integrity. What do you do?",
           "options": [
-            "Keep raising it in the meetings until he finally changes his mind",
-            "Go to his boss and explain why the decision is wrong",
-            "Accept the decision, commit to it, and note what you advised",
-            "Carry on quietly and do it your own way anyway"
+            "Explain it once more in the next meeting, with the same figures",
+            "Ask his boss to have a look at it as well",
+            "Carry the decision out well, and note what you advised",
+            "Carry the decision out, and tell your team you were against it"
           ],
-          "answer": "Accept the decision, commit to it, and note what you advised",
-          "why": "This is his decision to make, even if you see it differently. If you carry it out well, he will listen to you again next time. If you wrote down your advice, everyone knows later what you said."
+          "answer": "Carry the decision out well, and note what you advised",
+          "why": "This is his decision to make, even if you see it differently. If you carry it out well, he will listen to you again next time. If you tell your team you were against it, the team does it half-heartedly. And without new facts another explanation changes nothing."
         },
         {
           "q": "Someone senior to you makes a decision that you disagree with. Usually you say so and then accept it. When do you take it to someone above him after all?",
@@ -3341,13 +3353,13 @@ export default {
         {
           "q": "In the steering committee the director says something that is wrong. In front of the whole group you show with figures that he is mistaken. The figures are right. What is the risk?",
           "options": [
-            "You are right, but he no longer wants to work with you",
-            "You lose the point because numbers do not persuade",
-            "The director sees you as too soft for the job",
-            "The committee asks you to retract the numbers anyway"
+            "He looks foolish, and may work against you later",
+            "The group starts doubting your other figures as well",
+            "The group expects you to correct mistakes from now on",
+            "The meeting runs over, and your own point drops off"
           ],
-          "answer": "You are right, but he no longer wants to work with you",
-          "why": "He looks foolish in front of his colleagues, and he remembers that longer than your figures. He may block your next proposal. In the group, ask a question instead, or show him the figures in private. Then he can correct it himself."
+          "answer": "He looks foolish, and may work against you later",
+          "why": "He remembers being wrong in front of his colleagues longer than your figures. He may block your next proposal. The group does not doubt you: the figures were right. Ask a question instead, or show him the figures in private. Then he can correct it himself."
         }
       ],
       "practice": [
@@ -3437,13 +3449,13 @@ export default {
         {
           "q": "A client director presses you in a meeting to agree on the spot to a change that is outside your authority. What is best?",
           "options": [
-            "Say you will answer by a set time, after checking with whoever can decide",
-            "Agree, to keep the meeting moving, and sort out the details afterwards",
-            "Refuse firmly and make it clear to him that the subject is now closed for good",
-            "Promise him a final decision before the end of this meeting"
+            "Say when you will answer, after checking with whoever decides",
+            "Say yes, on condition that your boss agrees with it",
+            "Say no, and explain why the change does not fit the contract",
+            "Say that it is not up to you, and go on with the agenda"
           ],
-          "answer": "Say you will answer by a set time, after checking with whoever can decide",
-          "why": "Pressure works by shrinking time. Naming a time gives it back, without a yes you can’t keep or a no that closes the door."
+          "answer": "Say when you will answer, after checking with whoever decides",
+          "why": "By naming a time you take the pressure off, and he knows where he stands. The room hears a conditional yes as a yes, and you may not be able to keep it. If you just say it is not up to you, he will be back tomorrow."
         }
       ],
       "parts": [
@@ -3486,6 +3498,7 @@ export default {
         {
           "id": "bridge",
           "title": "Building a golden bridge",
+          "model": { "id": "pm.negotiate.escalate.bridge", "after": 0 },
           "teach": [
             "Build a golden bridge, an image Ury uses in Getting Past No (1991): make it easy for the other side to say yes without losing face. Credit their concerns, leave them a way to change their mind (“with the new data it makes sense to look again”), and let them announce the decision.\n\nAfter the decision, close the loop: thank them, carry it out fully, and don’t replay the argument."
           ],
@@ -3529,36 +3542,36 @@ export default {
           "q": "The client presses for a discount for the third time and you have already explained why that is not possible. What does the broken record technique do here?",
           "hint": "The name is a picture of a sound. Check what each option does to your message.",
           "options": [
-            "You repeat your strongest argument a little louder the next time",
-            "You write down the objections so you can answer them later",
-            "You calmly repeat the same short sentence instead of new arguments",
-            "You repeat the other side’s view word for word, out of respect"
+            "You give your strongest argument again, with an example",
+            "You write down his objection and come back to it later",
+            "You calmly say the same short sentence once more",
+            "You calmly ask why that discount matters so much"
           ],
-          "answer": "You calmly repeat the same short sentence instead of new arguments",
-          "why": "For example: “I understand, and the price stays as it is.” If you bring a new argument, the client has something to push against again. If you get louder each time, it turns into a fight."
+          "answer": "You calmly say the same short sentence once more",
+          "why": "For example: “I understand, and the price stays as it is.” If you give a new example or argument, the client has something to push against again. Asking why is often good, but after three times it reopens the discussion. If you come back to it later, he keeps hoping for a discount."
         },
         {
-          "q": "You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?",
+          "q": "After three talks you and the client’s manager still disagree about extra work. Only the sponsor may decide on that. You will work together for another year. How do you put it to him?",
           "hint": "Ask what each option does to your relationship with that manager afterwards.",
           "options": [
-            "You present it together, with one shared description of both options",
-            "You put it to your own sponsor first, and the other side follows the same day",
-            "You put both managers in cc from now on on emails about this issue",
-            "The sponsor and you decide together, without the other side present"
+            "Make one page together, with both points of view on it",
+            "Make two separate pages, and send them at the same time",
+            "Call him yourself first, and let the manager respond later",
+            "Have a colleague from outside explain it for you both"
           ],
-          "answer": "You present it together, with one shared description of both options",
-          "why": "The sponsor gets one fair account with both options. If you go to him alone first, the other side feels bypassed, and the sponsor has to work out who is right."
+          "answer": "Make one page together, with both points of view on it",
+          "why": "With one page you at least agree on the problem, and the sponsor sees a fair picture. Two pages seem fair too, but then he has to work out where they clash. If you call first, the other feels bypassed. This is called a joint escalation."
         },
         {
           "q": "A manager at the client told his team that your proposal will not go ahead. Now he likes it after all, but he does not dare to back down. How do you build a “golden bridge” for him?",
           "options": [
-            "By promising his team a bonus if he agrees quickly and quietly",
-            "By linking two separate deals so they close on the same day",
-            "By letting a colleague from another department decide",
-            "By giving him a reason to say yes without losing face"
+            "By explaining your proposal to his whole team once more",
+            "By asking his director to take the decision",
+            "By giving him a few weeks to get used to your proposal",
+            "By changing one point of your proposal at his request"
           ],
-          "answer": "By giving him a reason to say yes without losing face",
-          "why": "Change one point, for example, so he can say: “Now it is right.” He then changes his mind without his team thinking he lost. The image comes from William Ury. A bonus or a referee does not take away that embarrassment."
+          "answer": "By changing one point of your proposal at his request",
+          "why": "He can then say: “Now it is right.” That way he changes his mind without his team thinking he lost. If you explain it to his team, or his director decides, he looks like the loser. With just more time he still has no reason to go back on his no. The image comes from William Ury."
         },
         {
           "q": "You want to take something about a manager to his boss. Normally you tell him first. In which case may you skip that?",

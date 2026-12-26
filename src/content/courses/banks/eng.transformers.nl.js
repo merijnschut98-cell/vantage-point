@@ -318,7 +318,7 @@ export default {
       level: 4,
       source: { lesson: 'eng.transformers.rating', quote: 'Een kabel warmt ook langzaam op en koelt langzaam af, net als een transformator, dus korte pieken kunnen.' },
       q: 'Een kabel mag volgens de tabel dag en nacht 300 ampère voeren, in grond van 15 °C. Op tien winteravonden wordt het drie uur 330 ampère, in natte grond van 8 °C. Een nieuwe is duur. Wat doe je eerst?',
-      options: ['De kabel vervangen, want 330 is meer dan de tabel toestaat', 'De 330 ampère toestaan, want in een tabel zit marge', 'Klanten vragen om hun verbruik naar de zomer te schuiven', 'Uitrekenen hoe heet de kabel op zo’n winteravond wordt'],
+      options: ['De kabel vervangen, want 330 is meer dan de tabel toestaat', 'De 330 ampère toestaan, want in een tabel zit marge', 'Uitrekenen wat een dikkere kabel in de grond kost', 'Uitrekenen hoe heet de kabel op zo’n winteravond wordt'],
       answer: 'Uitrekenen hoe heet de kabel op zo’n winteravond wordt',
       why: 'De tabel gaat uit van warmere grond en stroom zonder pauze. In koude, natte grond raakt een kabel zijn warmte beter kwijt, en in drie uur warmt hij niet helemaal op. Het kan dus best. Maar weet het voordat je het toestaat: wordt hij te heet, dan gaat de isolatie voorgoed achteruit.',
     },

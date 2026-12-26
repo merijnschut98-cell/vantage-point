@@ -389,9 +389,9 @@ export default {
       level: 2,
       source: { lesson: "pm.plan.raci", quote: "Tien namen die allemaal C zijn, betekent trage besluiten" },
       q: "In je tabel met rollen (RACI) staat bij “nieuw planbord invoeren” een eigenaar, en vier mensen die meedenken. Bij R, wie het werk doet, staat niemand. Wat gaat er waarschijnlijk mis?",
-      options: ["Het bord komt er niet: niemand voelt zich geroepen", "Het besluit duurt lang: er praten te veel mensen mee", "Niemand kan zeggen of het bord goed genoeg is", "De ploegen horen te laat dat er een bord komt"],
-      answer: "Het bord komt er niet: niemand voelt zich geroepen",
-      why: "Ieder denkt dat een ander begint. De eigenaar zegt of het bord goed is, maar zet het er niet neer. Vraag dus vandaag wie het gaat doen en schrijf die naam op. Vier mensen die meedenken is nog te doen. Bij tien wordt dat het probleem.",
+      options: ["Het bord komt er niet: ieder wacht op een ander", "Het besluit duurt lang: er praten te veel mensen mee", "Niemand kan zeggen of het bord goed genoeg is", "De ploegen horen te laat dat er een bord komt"],
+      answer: "Het bord komt er niet: ieder wacht op een ander",
+      why: "Zonder naam bij R voelt niemand zich geroepen. De eigenaar zegt of het bord goed is, maar zet het er niet neer. Vraag dus vandaag wie het gaat doen en schrijf die naam op. Vier mensen die meedenken is nog te doen. Bij tien wordt dat het probleem.",
     },
     {
       id: "b38",

@@ -597,7 +597,7 @@ export default {
           why: 'Dit is een dreiging, en dan is kalmeren niet meer jouw taak. Na een pauze van tien minuten staat de ander nog steeds op dezelfde parkeerplaats.',
         },
         {
-          q: 'Twee planners ruziën over het rooster. Dan zegt Ruben: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is jouw beste zin?',
+          q: 'Twee planners ruziën over het rooster. Ruben zegt: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is de beste zin om tot een rooster voor allebei te komen?',
           kind: 'best',
           hint: 'Heeft Ruben iets opgelost, of is hij gestopt?',
           options: [
@@ -659,17 +659,17 @@ export default {
       title: 'De groep terugbrengen',
       pre: [
         {
-          q: 'Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Jij leidt het. Wat doe je, zonder dat iemand zich afgekapt voelt?',
-          hint: 'Wat heeft hij nodig om de kleding los te laten?',
+          q: 'Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Die regelt een andere afdeling. De verhuiswagen komt over een uur. Hoe breng je het gesprek terug, zonder dat iemand zich afgekapt voelt?',
+          hint: 'Wat hebben ze nodig om de kleding los te laten?',
           options: [
-            'Je zegt dat dit niet op de agenda staat en gaat verder',
-            'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
-            'Je laat het uitrazen, dan is het vanzelf een keer klaar',
-            'Je belooft dat je de nieuwe kleding zelf vandaag nog voor ze regelt',
+            'Je laat iedereen nog kort zeggen wat hij van de kleding vindt',
+            'Je zegt wie de kleding daar navraagt en stelt de vraag van nu',
+            'Je belooft dat je de kleding na dit overleg zelf gaat regelen',
+            'Je noemt de agenda en vraagt iedereen om bij de kisten te blijven',
           ],
-          answer: 'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
+          answer: 'Je zegt wie de kleding daar navraagt en stelt de vraag van nu',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
-          why: 'Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Zeg je alleen dat het niet op de agenda staat, dan voelt iemand zich afgekapt. De kleding zelf gaan regelen klinkt aardig, maar dan beloof je misschien iets wat niet aan jou is.',
+          why: 'Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Een rondje past als jullie zelf over de kleding gaan en er tijd is. Zelf regelen kun je niet beloven, want dat doet een andere afdeling. En alleen de agenda noemen voelt als afkappen.',
         },
       ],
       parts: [
@@ -804,16 +804,16 @@ export default {
           why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien.',
         },
         {
-          q: 'Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
+          q: 'Je overleg gaat over welke kisten het eerst weg moeten. Iemand begon over iets anders, en je zei wanneer dat aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
           hint: 'Wie praat er als jij nu niets zegt?',
           options: [
             '“Goed, laten we dan maar weer verder gaan met zijn allen.”',
             '“Zijn er nog andere punten die iemand kwijt wil?”',
             '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-            '“Dan was dat het wel zo’n beetje, denk ik, of niet?”',
+            '“En dat andere punt, is dat zo voor iedereen goed geregeld?”',
           ],
           answer: '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen, en nog andere punten opent een nieuw zijspoor.',
+          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen. Vraag je naar het andere punt, of naar nog meer punten, dan ben je weer weg van de kisten.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
         {
@@ -829,7 +829,7 @@ export default {
           why: 'Hij hoort dat het telt, wanneer jij het navraagt en waar het nu over gaat. Zonder dag is het punt kwijt, zonder erkenning voelt hij zich afgekapt, en “we gaan door” geeft niemand de beurt.',
         },
         {
-          q: 'Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet merken dat je hem hoort, maar de sleutels moeten vandaag klaar. Wat is de beste reactie?',
+          q: 'Jullie overleg gaat over de sleutels. De kapotte printer bespreek je donderdag, zei je net. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet zich gehoord voelen. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat is er nieuw in zijn tweede zin?',
           options: [
@@ -857,16 +857,16 @@ export default {
           why: 'Soms is het andere punt dringender, dus dat bekijk je eerst. Zo niet, dan wil hij weten dat je hem hoorde en wanneer zijn punt aan de beurt komt. Pas dan kan hij het loslaten en luistert hij mee naar de volgende vraag.',
         },
         {
-          q: 'Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza, terwijl de pizza besteld moet worden. Welke zin brengt jullie terug?',
+          q: 'Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza. De pizzeria sluit bijna, en je weet nog van niemand wat hij wil eten. Je wilt het gezellig houden. Wat zeg je?',
           hint: 'Welke zin houdt iedereen vriendelijk en komt bij de bestelling?',
           options: [
             '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
-            '“Jullie kletsen maar door, ik bestel wel gewoon iets.”',
-            '“Kunnen we alsjeblieft ooit over iets anders praten?”',
-            '“Laten we er een keer goed over stemmen, met z’n allen.”',
+            '“Zo komen we er niet uit. Ik bestel voor ons vier margherita’s.”',
+            '“We stemmen erover. Wie is er voor ananas en wie is tegen?”',
+            '“Ananas, groot onderwerp. Ik zoek even op wat Italianen vinden.”',
           ],
           answer: '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
-          why: 'Erkennen, parkeren tot zondag, en de vraag van nu. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
+          why: 'Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen of opzoeken is leuk als er tijd is, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
         },
       ],
       situation: {
