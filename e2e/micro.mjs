@@ -1412,6 +1412,7 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       check((await shown()).length === lines.length, 'afterwards every line can be read');
       await page.locator('.voice-after').scrollIntoViewIfNeeded();
       await shot('after');
+      await page.waitForTimeout(600); // after "I said it" the card has new buttons: no tap at once
       await btn('Opnieuw opnemen').click();
       await page.locator('.voice-part .fc-front').waitFor(); // turned back
       await page.waitForTimeout(600); // and takes a tap
