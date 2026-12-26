@@ -50,7 +50,7 @@ export default {
       level: 2,
       source: { lesson: 'world.money.measure', quote: 'If you live in a home you own, CBS uses an \'imputed rent\': what a comparable rented home would cost.' },
       kind: 'mc',
-      q: 'Each month CBS, the Dutch statistics office, measures how much dearer life gets, with the consumer price index (CPI). Your neighbour has paid off his house: “Living costs me nothing, so my house does not count.” What is right?',
+      q: 'Each month CBS, the Dutch statistics office, measures how much dearer life gets, with the consumer price index (CPI). Your neighbour has paid off his house: “Housing costs me nothing, so my house does not count.” What is right?',
       options: [
         'CBS counts the value of his house as spending',
         'His house counts in the year that he sells it',
@@ -350,7 +350,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.burden', quote: 'In their corrected figures those countries still grew slowest, but the deep drop was gone.' },
       kind: 'mc',
-      q: 'In 2010 Reinhart and Rogoff wrote that countries with a lot of debt shrink on average. Without their errors those countries do grow, but slightly less than others. Your uncle says: “So debt and growth are unrelated.” What do you answer?',
+      q: 'A study said: countries with debt above 90 percent of GDP shrink. Without errors that was 2.2 percent growth, and with debt of 60 to 90 percent 3.2. Your uncle says: “So debt does not matter for growth.” What do you answer?',
       options: [
         'Right, because without the error those countries grow just as fast',
         'No, the error did not matter, so the old conclusion stands',
@@ -358,7 +358,7 @@ export default {
         'No, it has now been proven that debt slows growth',
       ],
       answer: 'No, the gap is smaller than people thought, but not gone',
-      why: 'It was about debt above 90 percent. Reinhart and Rogoff arrived at a shrinkage of 0.1 percent a year. In 2013 Herndon, Ash and Pollin found the errors and arrived at 2.2 percent growth. So a smaller gap remains. Whether debt is the cause, nobody knows for sure: a country that grows little also has to borrow more.',
+      why: 'The study by Reinhart and Rogoff (2010) arrived at a shrinkage of 0.1 percent a year. In 2013 Herndon, Ash and Pollin found the errors. The gap is now still a point: 2.2 against 3.2. Whether debt is the cause, nobody knows for sure: a country that grows little also has to borrow more.',
     },
     {
       id: 'b23',
@@ -432,15 +432,15 @@ export default {
       level: 2,
       source: { lesson: 'world.money.tariffs', quote: 'Then comes the question of who really bears it: the foreign seller who lowers his price, the importer or the buyer in the shop.' },
       kind: 'mc',
-      q: 'Say a lamp gets €20 of import duty. The foreign seller lowers his price by €5 and the importer passes the rest on in the shop. Who bears what?',
+      q: 'Say a lamp gets €20 of import duty. The importer pays that to customs. The foreign seller lowers his price by €5, and in the shop the lamp gets €12 dearer. Who bears what?',
       options: [
-        'The seller €20, the buyer in the shop nothing',
-        'The importer €20, as he pays it to customs',
-        'The seller €5, the buyer in the shop €15',
-        'The buyer in the shop €20, the seller nothing',
+        'The importer €20, the seller and the buyer nothing',
+        'The seller €5, the importer €15, the buyer nothing',
+        'The seller €5, the importer €3, the buyer €12',
+        'The importer €8, the buyer €12, the seller nothing',
       ],
-      answer: 'The seller €5, the buyer in the shop €15',
-      why: 'The importer transfers the €20, but the burden moves: the seller gives up €5 and €15 goes into the shop price. Whoever transfers the money is not necessarily who bears it.',
+      answer: 'The seller €5, the importer €3, the buyer €12',
+      why: 'The importer transfers the €20, but the burden moves. The seller gives up €5 and the buyer pays €12 more. That is €17 together, so €3 stays with the importer and comes off his profit. Whoever transfers the money is not necessarily who bears it.',
     },
     {
       id: 'b28',
@@ -448,7 +448,7 @@ export default {
       level: 2,
       source: { lesson: 'world.money.tariffs', quote: 'A free trade area is looser: members charge each other nothing, but each sets its own tariff for the rest.' },
       kind: 'mc',
-      q: 'Two neighbouring countries charge no import duty on each other’s goods. On bikes from outside, one charges 2 percent and the other 15. A trader wants to bring Chinese bikes through the cheap country to the dear one. What do you expect?',
+      q: 'Two neighbouring countries charge no import duty on each other’s goods. On bikes from outside, one charges 2 percent and the other 15. A trader wants to bring Chinese bikes through the cheap country to the other. What do you expect?',
       options: [
         'That is free, as there is no tariff between those two countries',
         'At the border between them they check where the bikes come from',
@@ -532,7 +532,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.geo', quote: 'On balance: 0.2 to 0.3 million fewer jobs up to 2007, and roughly even up to 2011.' },
       kind: 'best',
-      q: 'Somebody says: “Imports from China cost America no jobs.” One study also counts the jobs from exports: up to 2007 America was 0.2 to 0.3 million jobs short, up to 2011 about even. What is the best nuance?',
+      q: 'A laid-off American from a factory town reads: “Imports from China cost our country no jobs.” One study also counts jobs from exports: 0.2 to 0.3 million lost on balance up to 2007, about none up to 2011. What is your best answer to him?',
       options: [
         'That is wrong, because the jobs from exports were not counted',
         'That depends on the years, and some areas did lose many jobs',
@@ -541,7 +541,7 @@ export default {
       ],
       answer: 'That depends on the years, and some areas did lose many jobs',
       close: 'That depends on the years: roughly right up to 2011, wrong up to 2007',
-      why: 'A new job in one state does not help a laid-off worker in another. Autor, Dorn and Hanson saw that areas with much competition from China did lose work and pay up to 2007. Naming just the years is right too, and is enough if it is purely about the whole country. The count is by Feenstra and colleagues.',
+      why: 'He is asking about his town, not just the country. A new job in another state does not help him. Autor, Dorn and Hanson saw that areas with much competition from China lost work and pay up to 2007. Naming just the years wins when the talk is about the whole country. The count is by Feenstra and colleagues.',
     },
     {
       id: 'b34',
@@ -667,7 +667,7 @@ export default {
       level: 3,
       source: { lesson: 'world.money.wages', quote: 'A tight labour market means many vacancies and few people looking.' },
       kind: 'mc',
-      q: 'In a region there were 120 vacancies per 100 unemployed last year, now there are 90. Your client concludes: “Finding staff is easy again.” What do you say?',
+      q: 'In a region there were 120 vacancies per 100 unemployed last year, now 90 per 100. Your client concludes: “Finding staff is easy again.” What do you say?',
       lintOk: 'offtopic false positive: the option answers this new situation in its own words',
       options: [
         'Right, under 100 there is a suitable person per vacancy',

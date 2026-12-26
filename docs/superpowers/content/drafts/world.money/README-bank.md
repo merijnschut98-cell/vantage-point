@@ -17,6 +17,8 @@ Reviewed 23 December 2026 (`reviews/world.money-bank-review.md`): chart values c
 
 Final review, 23 December 2026: the options of b11 and b33 are all measured now (before, only the right one was), and b37 says “not yet, the common rule” instead of a flat “no”. The bank files here equal the live ones.
 
+Fresh reading, 26 December 2026: b22 now gives the two growth figures (2.2 percent above 90 percent debt, 3.2 percent for 60 to 90 percent). Source, opened 26 December 2026: Herndon, Ash and Pollin, Cambridge Journal of Economics version, https://content.csbs.utah.edu/~mli/Economics%207004/Does_High_Public_Debt_Consistently_Stifle_Economic_Growth__CJE_version.pdf. b27 splits the duty over three parties (invented amounts). b33 has a speaker from a factory town, so that the regional answer wins.
+
 ## Items
 
 | Id | Topic | Level | Kind | Idea tested | Source |
