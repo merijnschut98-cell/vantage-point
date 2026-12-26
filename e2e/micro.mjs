@@ -1160,7 +1160,7 @@ const pitchSection = (width) => async ({ browser, server }) => {
   check(await page.locator('.part-bar .part-done').count() === 2, 'two parts are done');
   await page.locator('.teach-card').waitFor();
   check(await page.locator('.teach-card .why').count() === 1 && await page.locator('.teach-card .why').isVisible(), 'the why fold is visible on the "Vlak of levendig" part');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') > kids.indexOf('teach-text'); });
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why')].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') > kids.indexOf('teach-text'); });
   check(order, 'the why fold stands after the explanation');
   const wbtn = page.locator('.why-btn');
   const wpanel = page.locator(`[id="${await wbtn.getAttribute('aria-controls')}"]`);
