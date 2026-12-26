@@ -57,15 +57,14 @@ export default {
         { mark: '3', label: L('Consent', 'Consent') },
         { mark: '4', label: L('Consensus', 'Consensus') },
       ],
-      note: L('meer mensen', 'more people'),
+      note: L('minder mensen mee', 'fewer people on board'),
     },
     parts: [
       [L('Adviesbesluit', 'Advice process'), L('De eigenaar vraagt advies en besluit dan zelf. Luisteren moet, volgen niet.', 'The owner asks advice and then decides alone. Must listen, need not follow.')],
       [L('Meerderheid', 'Majority'), L('Meer dan de helft kiest ervoor.', 'More than half choose it.')],
       [L('Consent', 'Consent'), L('Niemand heeft een beargumenteerd bezwaar. Enthousiast hoeft niet.', 'Nobody has a reasoned objection. Enthusiasm is not needed.')],
-      [L('Consensus', 'Consensus'), L('Iedereen kan ermee leven. Dit kost de meeste tijd.', 'Everyone can live with it. This takes the most time.')],
-      [L('Meer mensen', 'More people'), L('Hoe hoger de trede, hoe meer mensen mee moeten gaan.', 'The higher the step, the more people must go along.')],
+      [L('Consensus', 'Consensus'), L('Iedereen kan ermee leven. Elke trede lager hoeven er minder mensen mee.', 'Everyone can live with it. Going down, fewer people on board are needed.')],
     ],
-    work: L('Het team kiest de dag voor het jaarlijkse uitje. Meer dan de helft wil vrijdag, dus het wordt vrijdag.', 'The team picks the day for its yearly outing. More than half want Friday, so Friday it is.'),
+    work: L('De afdeling kiest een goed doel voor de kerstactie. Meer dan de helft stemt voor de voedselbank, dus dat wordt het.', 'The department picks a charity for its Christmas drive. More than half vote for the food bank, so that is it.'),
   },
 };

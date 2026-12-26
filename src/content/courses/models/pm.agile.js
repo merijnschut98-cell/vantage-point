@@ -84,13 +84,12 @@ export default {
       ],
     },
     parts: [
-      [L('Product Owner', 'Product Owner'), L('Eén persoon die de waarde bewaakt: wat het team eerst doet, en waarom.', 'One person who looks after the value: what the team does first, and why.')],
-      [L('Developers', 'Developers'), L('De mensen die het werk maken, ook testers en analisten.', 'The people who do the work, testers and analysts included.')],
-      [L('Scrum Master', 'Scrum Master'), L('Helpt team en organisatie Scrum goed te gebruiken en haalt obstakels weg.', 'Helps the team and organisation use Scrum well and removes obstacles.')],
-      [L('Eén doel', 'One goal'), L('Alle drie werken samen aan één doel.', 'All three work towards one goal.')],
-      [L('Geen baas', 'No boss'), L('Er is geen hiërarchie en geen subteams. Meestal hooguit tien mensen.', 'No hierarchy and no sub-teams. Usually ten people or fewer.')],
+      [L('Product Owner', 'Product Owner'), L('Eén persoon die kiest wat eerst komt, en waarom.', 'One person who chooses what comes first, and why.')],
+      [L('Developers', 'Developers'), L('De mensen die het werk maken, ook testers en analisten.', 'The people who do the work, testers and analysts too.')],
+      [L('Scrum Master', 'Scrum Master'), L('Helpt Scrum goed te gebruiken en haalt obstakels weg.', 'Helps use Scrum well and removes obstacles.')],
+      [L('Eén doel', 'One goal'), L('Samen aan één doel, zonder baas of subteams.', 'Together on one goal, with no boss or sub-teams.')],
     ],
-    work: L('Bij een onderhoudsplanner in een fabriek kiest het hoofd technische dienst wat eerst komt, bouwen drie mensen, en helpt een procescoach het team samenwerken.', 'On a maintenance planner for a factory, the head of maintenance picks what comes first, three people build, and a process coach helps them work together.'),
+    work: L('Voor een onderhoudsplanner kiest het hoofd technische dienst wat eerst komt, bouwen drie mensen en helpt een procescoach het team samenwerken.', 'For a maintenance planner, the head of maintenance picks what comes first, three people build and a process coach helps them work together.'),
   },
 
   'pm.agile.events.planning': {
@@ -111,12 +110,11 @@ export default {
     },
     parts: [
       [L('Sprint', 'Sprint'), L('Bevat de andere vier. De tijden zijn maxima bij een sprint van een maand.', 'Holds the other four. The times are maximums for a one-month sprint.')],
-      [L('Sprint Planning', 'Sprint Planning'), L('Aan het begin: waarom is deze sprint waardevol, wat kan er af, en hoe?', 'At the start: why is this sprint valuable, what can be done, and how?')],
-      [L('Daily Scrum', 'Daily Scrum'), L('Elke werkdag kijken de Developers of ze op weg zijn naar het sprintdoel.', 'Every working day the Developers check they are heading for the sprint goal.')],
-      [L('Sprint Review', 'Sprint Review'), L('Belanghebbenden zien wat af is en praten mee over wat nu komt.', 'Stakeholders see what is done and discuss what comes next.')],
-      [L('Retrospective', 'Retrospective'), L('Het team kijkt hoe het werkte en kiest verbeteringen.', 'The team looks at how it worked and picks improvements.')],
+      [L('Sprint Planning', 'Sprint Planning'), L('Aan het begin: waarom, wat kan er af, en hoe?', 'At the start: why, what can be done, and how?')],
+      [L('Daily Scrum', 'Daily Scrum'), L('Elke werkdag: zijn we op weg naar het sprintdoel?', 'Every working day: are we heading for the sprint goal?')],
+      [L('Review en Retrospective', 'Review and Retrospective'), L('Eerst het resultaat met belanghebbenden bespreken, daarna de manier van werken.', 'First discuss the result with stakeholders, then the way of working.')],
     ],
-    work: L('Een team dat etikettenprinters in een verpakkingshal aansluit, plant op de eerste maandag en bespreekt op de laatste vrijdag eerst het resultaat, dan de samenwerking.', 'A team connecting label printers in a packing hall plans on the first Monday, and on the last Friday discusses the result first, then how they worked.'),
+    work: L('Een team dat etikettenprinters aansluit, plant op de eerste maandag en eindigt de laatste vrijdag met review en retrospective.', 'A team connecting label printers plans on the first Monday and ends the last Friday with review and retrospective.'),
   },
 
   'pm.agile.artefacts.increment': {
@@ -126,7 +124,7 @@ export default {
     source: GUIDE,
     alt: L('Drie artefacten naast elkaar, elk met een pijl naar de toezegging die erbij hoort.', 'Three artefacts side by side, each with an arrow to the commitment that goes with it.'),
     draw: {
-      top: L('artefact', 'artifact'),
+      top: L('artefact', 'artefact'),
       bottom: L('toezegging (commitment)', 'commitment'),
       pairs: [
         [L('Product Backlog', 'Product Backlog'), L('Product Goal', 'Product Goal')],
@@ -135,7 +133,7 @@ export default {
       ],
     },
     parts: [
-      [L('Artefact', 'Artifact'), L('Een lijst of resultaat dat het werk zichtbaar maakt.', 'A list or a result that makes the work visible.')],
+      [L('Artefact', 'Artefact'), L('Een lijst of resultaat dat het werk zichtbaar maakt.', 'A list or a result that makes the work visible.')],
       [L('Product Backlog', 'Product Backlog'), L('Alles wat beter kan. Het Product Goal is het doel op langere termijn.', 'Everything that could be better. The Product Goal is the longer-term objective.')],
       [L('Sprint Backlog', 'Sprint Backlog'), L('Het plan voor deze sprint. Het Sprint Goal is het ene doel ervan.', 'The plan for this sprint. The Sprint Goal is its single objective.')],
       [L('Increment', 'Increment'), L('Een werkend stuk dat af is. De Definition of Done zegt wanneer iets af is.', 'A working piece that is done. The Definition of Done says when something is done.')],

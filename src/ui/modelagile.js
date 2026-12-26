@@ -144,8 +144,8 @@ export function joins(m, L) {
   [1, 2, 4, 8].forEach((size, row) => {
     const y = 2 + row * 78;
     out.push(...text(2, y + 14, L(m.steps[row]), { width: 230, anchor: 'start', cls: 'mc-b' }), ...text(298, y + 46, row < 3 ? String(size) : 'All', { width: 40, anchor: 'end', cls: 'mc-big' }));
-    const step = 36;
-    const x0 = 24;
+    const step = 32;
+    const x0 = 18;
     // one plate under each group of this size
     for (let g = 0; g < 8 / size; g++) out.push(rect(x0 + g * size * step - 14, y + 30, (size - 1) * step + 28, 34, 'mc-zone', 17));
     for (let i = 0; i < 8; i++) out.push(dot(x0 + i * step, y + 47, 10, 'mc-head'));
