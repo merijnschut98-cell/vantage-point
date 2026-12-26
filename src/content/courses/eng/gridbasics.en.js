@@ -238,7 +238,7 @@ export default {
           q: 'There are 100 homes in a street. Each home can use at most 17 kW at a time. What peak for the whole street did a grid planner use in the past, before heat pumps and charge points?',
           options: ['1,700 kW: a hundred times the maximum', 'About 850 kW: half of the homes join in', 'About 17 kW: one home at a time', 'About 150 kW: 1.5 kW per home'],
           answer: 'About 150 kW: 1.5 kW per home',
-          why: 'One cooks at six, another showers at seven. Two homes rarely use their maximum at the same moment. Over a whole street that left about 1.5 kW per home at the busiest moment. With heat pumps that no longer holds: on a cold evening almost all of them run at once.',
+          why: 'One cooks at six, another starts the washing machine at nine. Two homes rarely use their maximum at the same moment. Planners call that simultaneity. Over a whole street that left about 1.5 kW per home. With heat pumps that no longer holds: on a cold evening almost all of them run at once.',
         },
       ],
       parts: [
@@ -360,7 +360,7 @@ export default {
             'Heat pumps run on direct current, which loads a cable more heavily',
             'Heat pumps run mostly in summer, when the cable is already full',
             'On cold evenings almost all of them run at the same moment',
-            'On cold days they send power back, and that does not fit as well',
+            'On cold days they send power back, and the cable has no room for that',
           ],
           answer: 'On cold evenings almost all of them run at the same moment',
           why: 'When it freezes, all homes want heat at the same moment. The kWh figure adds up a whole year and does not show that one evening. That evening is exactly what the cable has to cope with.',
@@ -381,7 +381,7 @@ export default {
           q: 'A motor draws more current from the cable than it puts to use. Part of it only goes back and forth. A planner has three words for this. What does each word mean?',
           kind: 'match',
           pairs: [['kVA', 'All the cable has to carry, including what goes back and forth'], ['kW', 'The part that really does work'], ['Power factor', 'Which share of the total is useful, such as 0.9']],
-          why: 'Current that only goes back and forth heats a cable too. That is why you choose a cable by kVA and not by kW. For homes the power factor is 0.9 to 1, so there kVA and kW differ little. In a factory with many motors the difference can be larger.',
+          why: 'The part that only goes back and forth, called reactive power, heats a cable too. That is why you choose a cable by kVA and not by kW. For homes the power factor is 0.9 to 1, so there kVA and kW differ little. In a factory with many motors the difference can be larger.',
         },
         {
           q: 'A planner works out how heavily 200 new heat pumps will load the grid. He has to choose what share runs at the same time, the simultaneity, and asks your advice. What is the best reply?',
@@ -621,7 +621,7 @@ export default {
             'Building a bigger distribution substation in the same spot',
           ],
           answer: 'Setting the transformer one position lower',
-          why: 'A transformer has a switch with a few positions. One position lower gives the whole cable a little less voltage, without digging. Do check that the last home still has enough on a winter evening. Heavier fuses let more current through, but do nothing about the voltage.',
+          why: 'A transformer has a switch with a few positions, the tap changer. A technician moves it while the transformer is off. One position lower gives the whole cable a little less voltage, without digging. Do check that the last home still has enough on a winter evening. Heavier fuses let more current through, but do nothing about the voltage.',
         },
         {
           q: 'In a village, solar panel inverters keep switching off. You find out why and solve it. Put the steps in a sensible order.',
@@ -1083,9 +1083,9 @@ export default {
         {
           q: 'Between the tall pylons and the cable in your street there is another grid: the medium-voltage grid. A colleague tells you about it. Which statements are true? Select all that apply.',
           kind: 'all',
-          options: ['Homes connect to it directly', 'It runs from the large substations to the transformer kiosks in the neighbourhood', 'Factories and greenhouses can sit on it directly', 'TenneT runs it', 'The regional grid operators run it'],
-          answers: ['It runs from the large substations to the transformer kiosks in the neighbourhood', 'Factories and greenhouses can sit on it directly', 'The regional grid operators run it'],
-          why: 'Medium voltage (10 to 20 kilovolts) brings power into the neighbourhood. For a home that is far too high: that is why the transformer kiosk first turns it into 230 and 400 volts. A factory has its own transformer and can sit on it. TenneT stops one layer higher, at 110 kilovolts.',
+          options: ['Homes connect to it directly', 'It feeds the distribution substations', 'Factories and greenhouses can sit on it directly', 'TenneT runs it', 'The regional grid operators run it'],
+          answers: ['It feeds the distribution substations', 'Factories and greenhouses can sit on it directly', 'The regional grid operators run it'],
+          why: 'Medium voltage (10 to 20 kilovolts) brings power into the neighbourhood. For a home that is far too high: that is why the distribution substation (transformer kiosk) first turns it into 230 and 400 volts. A factory has its own transformer and can sit on it. TenneT stops one layer higher, at 110 kilovolts.',
         },
       ],
       situation: {
@@ -1114,10 +1114,10 @@ export default {
       title: 'From substation to socket',
       pre: [
         {
-          q: 'A cable runs in a ring from a large substation past about 15 transformer kiosks and back again. How is such a ring normally switched?',
+          q: 'A cable runs in a ring from a large substation past about 15 distribution substations (transformer kiosks) and back again. How is such a ring normally switched?',
           options: ['Broken at one point: each kiosk gets power from one side', 'Closed all round: each kiosk gets power from two sides at once', 'Broken at every point: each kiosk has a cable of its own', 'On only in the daytime: little power is needed at night'],
           answer: 'Broken at one point: each kiosk gets power from one side',
-          why: 'With one break the two halves work separately. If a digger hits the cable, just one half goes down. The technicians take the broken piece out and close the break: the rest then gets power from the other side. In a closed ring the fault would be fed from two sides.',
+          why: 'The break is called the normally open point. Because of it the two halves work separately. If a digger hits the cable, just one half goes down. Technicians isolate the broken piece and close the open point: the rest then gets power from the other side. In a closed ring the fault would be fed from two sides.',
         },
       ],
       parts: [
@@ -1442,7 +1442,7 @@ export default {
           why: 'Large generators keep turning when a plant fails, like a heavy flywheel. That gives the reserves a few seconds to step in. A solar panel has nothing that turns. Inverters can imitate that braking, but then they have to be built and set up for it.',
         },
         {
-          q: 'On a sunny Sunday solar panels make more power than the Netherlands uses. The power price turns negative: whoever takes power gets paid. Which statements are true? Select all that apply.',
+          q: 'On a sunny Sunday solar panels make more power than expected. There is too much across the whole country. The power price turns negative: whoever takes power gets paid. Which statements are true? Select all that apply.',
           kind: 'all',
           options: ['TenneT uses reserves to have less power made', 'That price makes it pay to use more or make less', 'The frequency of the European grid falls sharply', 'A battery charging now beside a solar park relieves the full cable there', 'A battery that waits until 18:00 to charge in a busy district relieves the grid there'],
           answers: ['TenneT uses reserves to have less power made', 'That price makes it pay to use more or make less', 'A battery charging now beside a solar park relieves the full cable there'],
@@ -1490,7 +1490,7 @@ export default {
           q: 'A wind farm lies 100 kilometres off the coast. Your socket carries alternating current, which keeps changing direction. Yet the wind power comes ashore as direct current. Why?',
           options: ['Alternating current has to keep charging such a long sea cable, which leaves little room', 'Wind turbines cannot make alternating current, so direct current is the one option', 'Direct current earns more money on the power market than alternating current', 'Direct current in seawater is safer for fish and for ships than alternating current'],
           answer: 'Alternating current has to keep charging such a long sea cable, which leaves little room',
-          why: 'A cable in the sea works a little like a battery: it has to be charged. With alternating current that happens over and over, because the direction keeps changing. Over 100 kilometres that charging fills a large part of the cable. With direct current it is needed only once.',
+          why: 'A cable in the sea works a little like a battery: it has to be charged. With alternating current that happens over and over, because the direction keeps changing. Over 100 kilometres this charging current fills a large part of the cable. With direct current the charging is needed only once.',
         },
       ],
       parts: [
@@ -1596,7 +1596,7 @@ export default {
           q: 'TenneT is building a platform for a wind farm far out at sea. It has to send 2 gigawatts to land, almost three times as much as the old platforms close to the coast. Which cable suits it?',
           options: ['Alternating current at 220 kilovolts, as with the old platforms', 'Alternating current at 150 kilovolts, as in the regional grid on land', 'Direct current at 525 kilovolts, more than twice the old voltage', 'Direct current at 66 kilovolts, as between the turbines at sea'],
           answer: 'Direct current at 525 kilovolts, more than twice the old voltage',
-          why: 'A cable can take only a certain current. If you want far more power through it, the voltage has to go up. And over such a distance alternating current loses too much room to charging the cable again and again. Close to the coast, with the old 700 megawatt platforms, alternating current was still possible.',
+          why: 'A cable can take only a certain current. If you want far more power through it, the voltage has to go up. And over such a distance alternating current loses too much room to charging the cable again and again. Hence HVDC: high-voltage direct current. Close to the coast, with 700 megawatts, alternating current was still possible.',
         },
         {
           q: 'Old wind platforms at sea send 700 megawatts to land at 220 kilovolts. New platforms send 2,000 megawatts, and TenneT chose 525 kilovolts for them. What is the advantage of that higher voltage?',
@@ -1882,7 +1882,7 @@ export default {
             'Connect and deliver the power in full, whatever it costs',
           ],
           answer: 'Do connect, but promise less power if there really is no room',
-          why: 'The law separates two duties. The cable has to come: an operator may not shut a customer out, because there is no other grid. How much power may go through it can be limited for as long as the grid cannot take it. So the company already gets what is possible.',
+          why: 'The law has two duties. The cable has to come, because there is no other grid: that is the duty to connect. The operator must transport power too, but may limit that for as long as the grid cannot take it: the duty to transport. So the company already gets what is possible.',
         },
       ],
       parts: [
@@ -1998,12 +1998,12 @@ export default {
         {
           q: 'A haulage company asks for power for 20 charge points, in an area where the grid is full. The operator says: “You will get the connection, but not all the power for now.” How do you explain that answer?',
           options: [
-            'That is right: he must connect, but need not transport if there is really no room',
+            'That is right: it must connect, but need not transport if there is really no room',
             'Nobody knows that: the regulator decides per customer how much power it gets',
-            'That is kind of him: with a full grid he may refuse the connection itself too',
+            'That is generous: with a full grid it may refuse the connection itself too',
             'That is wrong: whoever gives a connection must also deliver the power in full',
           ],
-          answer: 'That is right: he must connect, but need not transport if there is really no room',
+          answer: 'That is right: it must connect, but need not transport if there is really no room',
           why: 'To the law the cable and the power through it are two things. The cable is a duty. For the transport there is an exception if there is reasonably no room. That is useful for the company: it can already charge some of its vehicles, or charge outside the busy hours. In a dispute it can go to the regulator.',
         },
         {
@@ -2062,15 +2062,15 @@ export default {
       title: 'Connection, transport and tariff',
       pre: [
         {
-          q: 'The cable to a factory can take 2,000 kW. The contract with the grid operator says the factory may use 1,200 kW at a time. How much may it use?',
+          q: 'The cable to a factory can take 2,000 kW. The contract with the grid operator says 1,200 kW. On a busy day the factory wants to use 1,500 kW at a time. Is that allowed?',
           options: [
-            '2,000 kW, because that is what the cable can take',
-            'What it needs, as long as the cable can take it',
-            '1,200 kW, because that is what was agreed',
-            'About 1,600 kW, the average of the two',
+            'Yes, because the cable can take 2,000 kW',
+            'Yes, as long as it is for that one day',
+            'No, because 1,200 kW was agreed',
+            'No, unless the supplier buys extra power',
           ],
-          answer: '1,200 kW, because that is what was agreed',
-          why: 'The cable is like a wide driveway, the contract says how many cars may use it. The operator adds up all the agreements to know whether the station can cope. If everyone takes what their cable can carry, that station gets overloaded.',
+          answer: 'No, because 1,200 kW was agreed',
+          why: 'The cable is like a wide driveway, the contract says how many cars may use it. That maximum is called the contracted transport capacity (CTC). The operator adds up all the contracts to know whether the station can cope. If everyone takes what their cable can carry, that station gets overloaded.',
         },
       ],
       parts: [
@@ -2188,7 +2188,7 @@ export default {
             'Neither: the energy supplier pays for peaks',
           ],
           answer: 'The factory: a large customer pays for its busiest quarter-hour',
-          why: 'With one peak a large customer can load the whole station heavily, so its busiest quarter-hour counts on the bill. For the factory it therefore pays to switch machines on one after another. The bakery pays a fixed amount that depends just on the size of its connection.',
+          why: 'With one peak a large customer can load the whole station heavily. That is why its busiest quarter-hour of the month counts on the bill: the kWmax. So it pays the factory to switch machines on one after another. The bakery pays a fixed amount that depends only on the size of its connection.',
         },
         {
           q: 'Where the grid is full, a factory waits for 1 MW more contracted capacity (CTC), although the cable could carry it. The warehouse next door leaves 1.5 MW of its CTC unused all year. What can the operator do?',
@@ -2601,7 +2601,7 @@ export default {
             'He goes on a waiting list, until room becomes free on the grid',
           ],
           answer: 'He goes on a waiting list, until room becomes free on the grid',
-          why: 'A cable of his own does not help: the squeeze is further up, in the station that feeds the whole area. New large customers and customers who want more therefore wait until there is room, through building or because others use less. It is not no for good. So apply early, because then you are sooner in the queue.',
+          why: 'A cable of his own does not help: the bottleneck is further up, in the station that feeds the whole area. New large customers and customers who want more therefore wait until there is room, through building or because others use less. It is not a permanent no. So apply early, because then you are sooner in the queue.',
         },
         {
           q: 'A water treatment plant agrees to delay its pumping until after the evening peak, for a fee from the grid operator. Which measure is this?',
@@ -2623,7 +2623,7 @@ export default {
             'The grid operator puts up a second station within a few months',
           ],
           answer: 'In those 120 hours something comes off, and the rest of the year it all fits',
-          why: 'A year has over 8,700 hours, and in almost all of them there is room. Just the busy hours are the problem. If the cold store shifts its cooling then, the station stays under its limit. The cold store simply runs on for the rest of the year, and building a new station takes years.',
+          why: 'A year has over 8,700 hours, and in almost all of them there is room. If the cold store shifts its cooling in the busy hours, the station stays under its limit. The rest of the year it simply runs on. Such an agreement is called a capacity-limiting contract. Building a new station takes years.',
         },
         {
           q: 'In a rural area a wind farm and a new charging hub share a substation. Tick every situation that is grid congestion.',

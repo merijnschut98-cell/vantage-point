@@ -256,7 +256,7 @@ export default {
       q: 'Grid operators measure how long a customer is without power per year on average. A and B had equal outage minutes last year, adding up all customers. A has three times as many customers. Which is doing better?',
       options: ['Neither: in total their customers were without power for equally long', 'B: it has fewer customers, so fewer people were without power', 'B: with fewer customers faults are found and solved more quickly', 'A: there the same number of minutes is spread over far more customers'],
       answer: 'A: there the same number of minutes is spread over far more customers',
-      why: 'Divide the same total by three times as many customers, and a customer of A is without power for a third of the time on average. A total mostly says how big an operator is. If you want to compare two organisations, always look per customer, per order or per hour.',
+      why: 'Divide the same total by three times as many customers, and a customer of A is without power for a third of the time on average. That average per customer is called the SAIDI. A total mostly says how big an operator is. If you want to compare two organisations, always look per customer, per order or per hour.',
     },
     {
       id: 'b24',

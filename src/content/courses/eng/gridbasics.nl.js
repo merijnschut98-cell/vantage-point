@@ -238,7 +238,7 @@ export default {
           q: 'In een straat staan 100 woningen. Elke woning kan hooguit 17 kW tegelijk gebruiken. Met welke piek voor de hele straat rekende een netplanner vroeger, vóór de warmtepompen en laadpalen?',
           options: ['1.700 kW: honderd keer het maximum', 'Zo’n 850 kW: de helft van de woningen doet mee', 'Zo’n 17 kW: één woning tegelijk', 'Zo’n 150 kW: 1,5 kW per woning'],
           answer: 'Zo’n 150 kW: 1,5 kW per woning',
-          why: 'De een kookt om zes uur, de ander doucht om zeven uur. Zelden gebruiken twee woningen op hetzelfde moment hun maximum. Over een hele straat bleef er op het drukste moment zo’n 1,5 kW per woning over. Met warmtepompen gaat dat niet meer op: die draaien op een koude avond bijna allemaal tegelijk.',
+          why: 'De een kookt om zes uur, de ander zet om negen uur de wasmachine aan. Zelden gebruiken twee woningen op hetzelfde moment hun maximum. Planners noemen dat gelijktijdigheid. Over een hele straat bleef er zo’n 1,5 kW per woning over. Met warmtepompen gaat dat niet meer op: die draaien op een koude avond bijna allemaal tegelijk.',
         },
       ],
       parts: [
@@ -381,7 +381,7 @@ export default {
           q: 'Een motor trekt meer stroom uit de kabel dan hij nuttig gebruikt. Een deel gaat alleen heen en weer. Een planner heeft daar drie woorden voor. Wat betekent elk woord?',
           kind: 'match',
           pairs: [['kVA', 'Alles wat de kabel moet dragen, ook wat heen en weer gaat'], ['kW', 'Het deel dat echt werk doet'], ['Arbeidsfactor', 'Welk deel van het totaal nuttig is, zoals 0,9']],
-          why: 'Ook stroom die alleen heen en weer gaat, maakt een kabel warm. Daarom kies je een kabel op kVA en niet op kW. Bij woningen is de arbeidsfactor 0,9 tot 1, dus daar schelen kVA en kW weinig. Bij een fabriek met veel motoren kan het verschil groter zijn.',
+          why: 'Ook het deel dat alleen heen en weer gaat, het blindvermogen, maakt een kabel warm. Daarom kies je een kabel op kVA en niet op kW. Bij woningen is de arbeidsfactor 0,9 tot 1, dus daar schelen kVA en kW weinig. Bij een fabriek met veel motoren kan het verschil groter zijn.',
         },
         {
           q: 'Een planner rekent uit hoe zwaar 200 nieuwe warmtepompen het net belasten. Hij moet kiezen welk deel ervan tegelijk draait, de gelijktijdigheid, en vraagt jouw advies. Wat is het beste antwoord?',
@@ -621,7 +621,7 @@ export default {
             'Een groter netstation op dezelfde plek bouwen',
           ],
           answer: 'De transformator een stand lager zetten',
-          why: 'Een transformator heeft een schakelaar met een paar standen. Eén stand lager geeft de hele kabel wat minder spanning, zonder graven. Kijk wel of het laatste huis op een winteravond nog genoeg overhoudt. Zwaardere zekeringen laten meer stroom door, maar doen niets aan de spanning.',
+          why: 'Een transformator heeft een schakelaar met een paar standen, de trappenschakelaar. Een monteur verzet die terwijl de transformator uit staat. Eén stand lager geeft de hele kabel wat minder spanning, zonder graven. Kijk wel of het laatste huis op een winteravond genoeg overhoudt. Zwaardere zekeringen laten meer stroom door, maar doen niets aan de spanning.',
         },
         {
           q: 'In een dorp schakelen omvormers van zonnepanelen uit. Je zoekt uit waarom en lost het op. Zet de stappen in een verstandige volgorde.',
@@ -1083,9 +1083,9 @@ export default {
         {
           q: 'Tussen de hoge masten en de kabel in je straat zit nog een net: het middenspanningsnet. Een collega vertelt erover. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Woningen zitten er rechtstreeks op', 'Het loopt van de grote onderstations naar de transformatorhuisjes in de wijk', 'Fabrieken en kassen kunnen er rechtstreeks op', 'TenneT beheert het', 'De regionale netbeheerders beheren het'],
-          answers: ['Het loopt van de grote onderstations naar de transformatorhuisjes in de wijk', 'Fabrieken en kassen kunnen er rechtstreeks op', 'De regionale netbeheerders beheren het'],
-          why: 'Middenspanning (10 tot 20 kilovolt) brengt stroom de wijk in. Voor een woning is dat veel te hoog: daarom maakt het transformatorhuisje er eerst 230 en 400 volt van. Een fabriek heeft een eigen transformator en kan er wel op. TenneT stopt een laag hoger, bij 110 kilovolt.',
+          options: ['Woningen zitten er rechtstreeks op', 'Het voedt de netstations in de wijk', 'Fabrieken en kassen kunnen er rechtstreeks op', 'TenneT beheert het', 'De regionale netbeheerders beheren het'],
+          answers: ['Het voedt de netstations in de wijk', 'Fabrieken en kassen kunnen er rechtstreeks op', 'De regionale netbeheerders beheren het'],
+          why: 'Middenspanning (10 tot 20 kilovolt) brengt stroom de wijk in. Voor een woning is dat veel te hoog: daarom maakt het netstation (transformatorhuisje) er eerst 230 en 400 volt van. Een fabriek heeft een eigen transformator en kan er wel op. TenneT stopt een laag hoger, bij 110 kilovolt.',
         },
       ],
       situation: {
@@ -1114,10 +1114,10 @@ export default {
       title: 'Van onderstation tot stopcontact',
       pre: [
         {
-          q: 'Een kabel loopt in een ring vanuit een groot onderstation langs zo’n 15 transformatorhuisjes en weer terug. Hoe staat zo’n ring normaal geschakeld?',
+          q: 'Een kabel loopt in een ring vanuit een groot onderstation langs zo’n 15 netstations (transformatorhuisjes) en weer terug. Hoe staat zo’n ring normaal geschakeld?',
           options: ['Op één plek onderbroken: elk huisje krijgt stroom van één kant', 'Overal gesloten: elk huisje krijgt stroom van twee kanten tegelijk', 'Op elke plek onderbroken: elk huisje heeft een eigen kabel', 'Alleen overdag aan: ’s nachts is er weinig stroom nodig'],
           answer: 'Op één plek onderbroken: elk huisje krijgt stroom van één kant',
-          why: 'Met één onderbreking werken de twee helften los van elkaar. Raakt een graafmachine de kabel, dan valt maar één helft uit. De monteurs halen het kapotte stuk ertussenuit en sluiten de onderbreking: de rest krijgt dan stroom van de andere kant. Bij een gesloten ring zou de storing van twee kanten gevoed worden.',
+          why: 'De onderbreking heet het normaal openpunt. Daardoor werken de twee helften los van elkaar. Raakt een graafmachine de kabel, dan valt maar één helft uit. Monteurs sluiten het kapotte stuk af en zetten het openpunt dicht: de rest krijgt dan stroom van de andere kant. Bij een gesloten ring zou de storing van twee kanten gevoed worden.',
         },
       ],
       parts: [
@@ -1442,7 +1442,7 @@ export default {
           why: 'Grote generatoren draaien door als er een centrale uitvalt, zoals een zwaar vliegwiel. Dat geeft de reserves een paar seconden om bij te springen. Een zonnepaneel heeft niets wat draait. Omvormers kunnen dat remmen nadoen, maar dan moeten ze er wel voor gemaakt en ingesteld zijn.',
         },
         {
-          q: 'Op een zonnige zondag maken zonnepanelen meer stroom dan Nederland gebruikt. De stroomprijs wordt negatief: wie stroom afneemt, krijgt geld toe. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Op een zonnige zondag maken zonnepanelen meer stroom dan verwacht. Er is in het hele land te veel. De stroomprijs wordt negatief: wie stroom afneemt, krijgt geld toe. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['TenneT zet reserves in om minder stroom te laten maken', 'Door die prijs loont het om meer te gebruiken of minder te maken', 'De frequentie van het Europese net zakt scherp', 'Een batterij die nu laadt naast een zonnepark ontlast de volle kabel daar', 'Een batterij die pas om 18:00 laadt in een drukke wijk ontlast het net daar'],
           answers: ['TenneT zet reserves in om minder stroom te laten maken', 'Door die prijs loont het om meer te gebruiken of minder te maken', 'Een batterij die nu laadt naast een zonnepark ontlast de volle kabel daar'],
@@ -1490,7 +1490,7 @@ export default {
           q: 'Een windpark ligt 100 kilometer uit de kust. In je stopcontact zit wisselstroom, die steeds van richting verandert. Toch komt de windstroom met gelijkstroom aan land. Waarom?',
           options: ['Wisselstroom moet zo’n lange zeekabel steeds opladen, en dan blijft er weinig ruimte over', 'Windturbines kunnen geen wisselstroom maken, dus gelijkstroom is de enige keus', 'Gelijkstroom brengt op de stroommarkt meer geld op dan wisselstroom', 'Gelijkstroom is in zeewater veiliger voor vissen en voor schepen'],
           answer: 'Wisselstroom moet zo’n lange zeekabel steeds opladen, en dan blijft er weinig ruimte over',
-          why: 'Een kabel in zee werkt een beetje als een batterij: hij moet opgeladen worden. Bij wisselstroom gebeurt dat telkens opnieuw, omdat de richting steeds wisselt. Over 100 kilometer vult dat opladen een groot deel van de kabel. Bij gelijkstroom hoeft het maar één keer.',
+          why: 'Een kabel in zee werkt een beetje als een batterij: hij moet opgeladen worden. Bij wisselstroom gebeurt dat telkens opnieuw, omdat de richting steeds wisselt. Over 100 kilometer vult die laadstroom een groot deel van de kabel. Bij gelijkstroom hoeft het opladen maar één keer.',
         },
       ],
       parts: [
@@ -1596,7 +1596,7 @@ export default {
           q: 'TenneT bouwt een platform voor een windpark ver op zee. Het moet 2 gigawatt naar land sturen, bijna drie keer zoveel als de oude platforms dicht bij de kust. Welke kabel past daarbij?',
           options: ['Wisselstroom van 220 kilovolt, zoals bij de oude platforms', 'Wisselstroom van 150 kilovolt, zoals het regionale net op land', 'Gelijkstroom van 525 kilovolt, meer dan twee keer de oude spanning', 'Gelijkstroom van 66 kilovolt, zoals tussen de turbines op zee'],
           answer: 'Gelijkstroom van 525 kilovolt, meer dan twee keer de oude spanning',
-          why: 'Een kabel kan maar een bepaalde stroom aan. Wil je er veel meer vermogen door, dan moet de spanning omhoog. En over zo’n afstand gaat bij wisselstroom te veel ruimte op aan het steeds opladen van de kabel. Dicht bij de kust, bij de oude platforms van 700 megawatt, kon wisselstroom nog wel.',
+          why: 'Een kabel kan maar een bepaalde stroom aan. Wil je er veel meer vermogen door, dan moet de spanning omhoog. En over zo’n afstand gaat bij wisselstroom te veel ruimte op aan het steeds opladen van de kabel. Daarom HVDC: gelijkstroom op hoge spanning. Dicht bij de kust, met 700 megawatt, kon wisselstroom nog wel.',
         },
         {
           q: 'Oude windplatforms op zee sturen 700 megawatt naar land op 220 kilovolt. Nieuwe platforms sturen 2.000 megawatt, en TenneT koos daarvoor 525 kilovolt. Wat is het voordeel van die hogere spanning?',
@@ -1882,7 +1882,7 @@ export default {
             'Aansluiten en de gevraagde stroom volledig leveren, wat dat ook kost',
           ],
           answer: 'Wel aansluiten, maar minder stroom beloven als er echt geen ruimte is',
-          why: 'De wet maakt twee plichten los van elkaar. De kabel moet er komen: een netbeheerder mag geen klant buiten de deur houden, want een ander net is er niet. Hoeveel stroom erdoorheen mag, kan hij wel beperken zolang het net het niet aankan. Zo krijgt het bedrijf alvast wat er wél kan.',
+          why: 'De wet kent twee plichten. De kabel moet er komen, want een ander net is er niet: dat is de aansluitplicht. Stroom vervoeren moet ook, maar dat mag de netbeheerder beperken zolang het net het niet aankan: de transportplicht. Zo krijgt het bedrijf alvast wat er wél kan.',
         },
       ],
       parts: [
@@ -2067,15 +2067,15 @@ export default {
       title: 'Aansluiting, transport en tarief',
       pre: [
         {
-          q: 'De kabel naar een fabriek kan 2.000 kW aan. In het contract met de netbeheerder staat dat de fabriek 1.200 kW tegelijk mag gebruiken. Hoeveel mag ze gebruiken?',
+          q: 'De kabel naar een fabriek kan 2.000 kW aan. In het contract met de netbeheerder staat 1.200 kW. Op een drukke dag wil de fabriek 1.500 kW tegelijk gebruiken. Mag dat?',
           options: [
-            '2.000 kW, want zoveel kan de kabel aan',
-            'Wat ze nodig heeft, zolang de kabel het aankan',
-            '1.200 kW, want zoveel is er afgesproken',
-            'Zo’n 1.600 kW, het gemiddelde van de twee',
+            'Ja, want de kabel kan 2.000 kW aan',
+            'Ja, zolang het bij die ene dag blijft',
+            'Nee, want er is 1.200 kW afgesproken',
+            'Nee, tenzij de leverancier extra stroom inkoopt',
           ],
-          answer: '1.200 kW, want zoveel is er afgesproken',
-          why: 'De kabel is als een brede oprit, het contract zegt hoeveel auto’s er mogen rijden. De netbeheerder telt alle afspraken bij elkaar op om te weten of het station het aankan. Neemt iedereen wat zijn kabel aankan, dan raakt dat station te zwaar belast.',
+          answer: 'Nee, want er is 1.200 kW afgesproken',
+          why: 'De kabel is als een brede oprit, het contract zegt hoeveel auto’s er mogen rijden. Dat maximum heet het gecontracteerd transportvermogen (GTV). De netbeheerder telt alle contracten bij elkaar op om te weten of het station het aankan. Neemt iedereen wat zijn kabel aankan, dan raakt dat station te zwaar belast.',
         },
       ],
       parts: [
@@ -2193,7 +2193,7 @@ export default {
             'Geen van beiden: de energieleverancier betaalt voor pieken',
           ],
           answer: 'De fabriek: een grote klant betaalt voor zijn drukste kwartier',
-          why: 'Een grote klant kan met één piek het hele station zwaar belasten, dus telt zijn drukste kwartier mee op de rekening. Voor de fabriek loont het dus om machines na elkaar aan te zetten. De bakker betaalt een vast bedrag dat alleen afhangt van de grootte van zijn aansluiting.',
+          why: 'Een grote klant kan met één piek het hele station zwaar belasten. Daarom telt zijn drukste kwartier van de maand mee op de rekening: de kWmax. Voor de fabriek loont het dus om machines na elkaar aan te zetten. De bakker betaalt een vast bedrag dat alleen afhangt van de grootte van zijn aansluiting.',
         },
         {
           q: 'Op een plek waar het net vol is, wacht een fabriek op 1 MW extra gecontracteerd vermogen (GTV), hoewel de kabel het aankan. Het magazijn ernaast gebruikt het hele jaar 1,5 MW van zijn GTV niet. Wat kan de netbeheerder doen?',
@@ -2628,7 +2628,7 @@ export default {
             'De netbeheerder zet binnen een paar maanden een tweede station neer',
           ],
           answer: 'In die 120 uur gaat er iets af, en in de rest van het jaar past alles al',
-          why: 'Een jaar heeft ruim 8.700 uur, en in bijna al die uren is er ruimte. Alleen de drukke uren zijn het probleem. Schuift het koelhuis dan zijn koeling op, dan blijft het station onder zijn grens. Het koelhuis draait de rest van het jaar gewoon door, en een nieuw station bouwen duurt jaren.',
+          why: 'Een jaar heeft ruim 8.700 uur, en in bijna al die uren is er ruimte. Schuift het koelhuis op de drukke uren zijn koeling op, dan blijft het station onder zijn grens. De rest van het jaar draait het gewoon door. Zo’n afspraak heet een capaciteitsbeperkingscontract. Een nieuw station bouwen duurt jaren.',
         },
         {
           q: 'In een landelijk gebied delen een windpark en een nieuw laadplein een onderstation. Vink elke situatie aan die netcongestie is.',

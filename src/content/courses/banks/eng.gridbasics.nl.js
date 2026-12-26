@@ -256,7 +256,7 @@ export default {
       q: 'Netbeheerders meten hoelang een klant gemiddeld per jaar zonder stroom zit. A en B hadden vorig jaar evenveel storingsminuten, alle klanten opgeteld. A heeft drie keer zoveel klanten. Wie staat er beter voor?',
       options: ['Geen van beide: samen zaten hun klanten even lang zonder stroom', 'B: die heeft minder klanten, dus er zaten minder mensen zonder stroom', 'B: met minder klanten zijn storingen sneller gevonden en opgelost', 'A: hetzelfde aantal minuten is daar over veel meer klanten verdeeld'],
       answer: 'A: hetzelfde aantal minuten is daar over veel meer klanten verdeeld',
-      why: 'Deel je hetzelfde totaal door drie keer zoveel klanten, dan zit een klant van A gemiddeld drie keer zo kort zonder stroom. Een totaal zegt vooral hoe groot een netbeheerder is. Wil je twee organisaties vergelijken, kijk dan altijd per klant, per order of per uur.',
+      why: 'Deel je hetzelfde totaal door drie keer zoveel klanten, dan zit een klant van A gemiddeld drie keer zo kort zonder stroom. Dat gemiddelde per klant heet de SAIDI. Een totaal zegt vooral hoe groot een netbeheerder is. Wil je twee organisaties vergelijken, kijk dan altijd per klant, per order of per uur.',
     },
     {
       id: 'b24',
