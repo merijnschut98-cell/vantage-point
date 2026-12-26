@@ -1426,8 +1426,8 @@ export default {
         },
         {
           lintOk: 'De opties zijn gesproken argumenten voor de sponsor; het geld bewaken is een echt maar zwakker argument',
-          q: 'Bij de start van een project wil jij afspreken wanneer jullie ermee stoppen. De sponsor, die het zelf bedacht, zegt: “Dat zien we dan wel.” Zijn vorige project liep nog een half jaar door nadat iedereen het zag mislukken. Welk argument past hier het best?',
-          options: ['“Dan weet het team waar het naartoe moet werken.”', '“Dan kan de stuurgroep het geld beter bewaken.”', '“Dan hebben we onderweg minder overleg nodig.”', '“Halverwege geven we ons eigen plan moeilijk op.”'],
+          q: 'Jij wilt bij de start van een project afspreken wanneer jullie ermee stoppen. De sponsor, die het zelf bedacht, zegt: “Dat zien we dan wel.” Zijn vorige project liep door terwijl iedereen het zag mislukken. Welk argument past het best?',
+          options: ['“Dan weet het team waar het naartoe moet werken.”', '“Dan kan de stuurgroep het geld beter bewaken.”', '“Dan kunnen we de risico’s eerder bij u melden.”', '“Halverwege geven we ons eigen plan moeilijk op.”'],
           answer: '“Halverwege geven we ons eigen plan moeilijk op.”',
           why: 'Dat gebeurde hem de vorige keer. Wie tijd en geld in een eigen plan stak, gaat door, ook als stoppen beter is. Nu denk je daar nog nuchter over. Het geld bewaken is ook waar, maar dat kan met de gewone rapportage. Dit heet escalatie van commitment.',
         },
@@ -2091,7 +2091,7 @@ export default {
         },
         {
           q: 'Het wekelijkse overleg van je drie werkstroomleiders (data, planning en training) duurt 90 minuten. Je wilt terug naar 30. Je leest de agenda van morgen. Welk punt hou je in dit overleg?',
-          options: ['Hoe ver de stroom data is met het opschonen van de lijsten', 'Wanneer de stroom training de lijsten van data krijgt', 'Hoe de stroom planning de zieke collega gaat vervangen', 'Waarom de stroom training een nieuwe zaal heeft geboekt'],
+          options: ['Hoe ver de stroom data is met het opschonen van de lijsten', 'Wanneer de stroom training de lijsten van data krijgt', 'Hoe de stroom planning de zieke collega gaat vervangen', 'Welke onderwerpen de stroom training in week één behandelt'],
           answer: 'Wanneer de stroom training de lijsten van data krijgt',
           why: 'Hier wacht de ene stroom op de andere, en dat lossen de leiders alleen samen op. De andere punten regelt een leider met zijn eigen team. Hoe ver data is lijkt ook nuttig, maar training heeft vooral een datum nodig. Zo’n punt heet een afhankelijkheid.',
         },

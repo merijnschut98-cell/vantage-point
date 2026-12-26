@@ -726,7 +726,7 @@ export default {
       title: 'Hoeveel SAFe heb je nodig?',
       pre: [
         {
-          q: 'Acht teams werken aan één product, maar hun delen passen vaak niet op elkaar. Aan geld is geen gebrek. Een adviseur wil de grootste vorm van SAFe, een aanpak met lagen voor samen plannen, geld en grote systemen. Wat zeg jij?',
+          q: 'Acht teams werken aan één product, maar hun delen passen vaak niet op elkaar. Geld is er genoeg. Een adviseur wil de grootste vorm van SAFe, een aanpak met lagen voor samen plannen, geld en grote systemen. Wat zeg jij?',
           options: [
             '“Voer de lagen in één keer in, dan is de onrust korter.”',
             '“Begin met de laag voor geld, want daar beslist de directie.”',
@@ -846,7 +846,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een klant werkt met de vier lagen van SAFe. Van één laag kan niemand zeggen welk probleem die oplost. Die laag keurt wel de grote levering van over twee weken goed. De directie vraagt jouw advies. Wat is de beste volgende stap?',
+          q: 'Een klant werkt met de vier lagen van SAFe. Van één laag kan niemand zeggen welk probleem die oplost. Die laag keurt wel de grote levering van over twee weken goed. De directie vraagt advies. Wat is de beste stap?',
           options: [
             'Met de mensen uit die laag nagaan wat er zonder hen misgaat',
             'Die laag een kwartaal stilleggen en kijken wie hem mist',
@@ -1777,7 +1777,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Teams werken vijf maanden met een vast budget. De controller wil terug naar losse projecten: “Ik weet niet wat ik voor mijn geld krijg.” Een overzicht kreeg hij nog niet. Heel dure plannen waren er niet. Wat is je beste reactie?',
+          q: 'Teams werken vijf maanden met een vast budget. De controller wil terug naar losse projecten: “Ik weet niet wat ik voor mijn geld krijg.” Een overzicht kreeg hij nog niet. Dure plannen waren er niet. Wat is je beste reactie?',
           options: [
             'Plannen boven een miljoen weer in de jaarronde bespreken',
             'Het budget voortaan per maand geven, met een aanvraag vooraf',
@@ -2784,7 +2784,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Het eerste station is getest. Er zit één fout in de software; herstel op afstand duurt twee weken. Bestel je vandaag alle andere stations, dan komen ze over vijf maanden, net op tijd voor de startdatum. Wat is het beste besluit?',
+          q: 'Het eerste station is getest. Eén fout in de software wordt in twee weken op afstand hersteld. Bestel je vandaag de andere stations, dan komen ze over vijf maanden, net op tijd voor de start. Wat is het beste besluit?',
           options: [
             'Nu bestellen, en pas starten als de fout aantoonbaar weg is',
             'Over twee weken bestellen, als de test opnieuw is geslaagd',
@@ -2796,7 +2796,7 @@ export default {
           why: 'De software werk je bij terwijl de stations nog gemaakt worden. De voorwaarde zorgt dat niemand met de fout begint. Wachten is beter als de fout in de kast zelf zit of als er gevaar is, want dan bestel je iets verkeerds. De start opschuiven is niet nodig: er zijn vijf maanden.',
         },
         {
-          q: 'Vooraf vroegen gebruikers om twee functies. In een demo blijkt dat ze die niet nodig hebben. Het verslag zit in het dossier. Een week later telt de directie of de documenten er zijn, en keurt de bouw van beide functies goed. Wat verander je?',
+          q: 'Gebruikers vroegen om twee functies. In een demo blijkt dat ze die niet nodig hebben; het verslag zit in het dossier. Een week later telt de directie of de documenten er zijn, en keurt beide functies goed. Wat verander je?',
           options: [
             'De demo voortaan drie weken voor het besluit houden',
             'Bij het besluit eerst bespreken wat de demo leerde',
@@ -2819,7 +2819,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Over dertig weken komen er nieuwe stations. De leverancier wil nu de datum weten. In week twaalf is er nog een test, en die kan de volgorde van het werk veranderen. De directie wil nu alles plannen. Wat is de beste aanpak?',
+          q: 'Over dertig weken komen er nieuwe stations. De leverancier wil nu de datum weten. Een test in week twaalf kan de volgorde van het werk nog veranderen. De directie wil nu alles plannen. Wat is de beste aanpak?',
           options: [
             'Nu een plan per dag maken en het na de test bijwerken',
             'Nu de datum en de eisen vastleggen, en de details later',
@@ -3632,7 +3632,7 @@ export default {
       title: 'Kritiek op SAFe, eerlijk gewogen',
       pre: [
         {
-          q: 'Je bent net begonnen als adviseur bij een bedrijf dat met SAFe werkt, een aanpak om veel teams samen te laten plannen. Een coach zegt: “Hier is dat gewoon ouderwets vooraf plannen.” Je hebt de teams nog niet gezien. Wat is je beste reactie?',
+          q: 'Je begint als adviseur bij een bedrijf dat met SAFe werkt, een aanpak om veel teams samen te laten plannen. Een coach zegt: “Hier is dat gewoon ouderwets vooraf plannen.” De teams zag je nog niet. Wat antwoord je?',
           options: [
             '“Dat hoor ik vaker. Het past ook niet bij ieder bedrijf.”',
             '“Waar zie je dat hier aan? Dan ga ik daar ook kijken.”',
@@ -3735,28 +3735,28 @@ export default {
           why: 'Zegt het bureau “het werkt niet”, dan verkoopt het geen trainingen meer. Het kan toch gelijk hebben, maar laat iemand anders meekijken. De andere drie zijn ook bekende kritiek op SAFe, maar gaan niet over wie er oordeelt.',
         },
         {
-          q: 'Een coach legt twaalf verhalen op tafel van bedrijven die blij zijn met SAFe, een aanpak om veel teams samen te laten plannen. Negen staan op de site van bureaus die er training in geven. “Sterk bewijs,” zegt hij. Wat is je beste tegenwerping?',
+          q: 'Een coach toont twaalf verhalen van bedrijven die blij zijn met SAFe, een aanpak om veel teams samen te laten plannen. Negen staan op sites van bureaus die er training in geven. “Sterk bewijs,” zegt hij. Wat werp je tegen?',
           options: [
             '“Twaalf is te weinig, bij vijftig zou ik overtuigd zijn.”',
-            '“Het zijn verhalen, dus daar kun je niets van leren.”',
+            '“Het zijn verhalen, dus er staan geen cijfers in.”',
             '“Zo’n bureau zet de mislukkingen niet op zijn site.”',
             '“Een ander bedrijf zegt niets over hoe het hier gaat.”',
           ],
           answer: '“Zo’n bureau zet de mislukkingen niet op zijn site.”',
-          why: 'De verhalen kunnen kloppen, maar je mist de slechte. Bij vijftig verhalen van dezelfde sites is dat nog zo. Leren kun je er wel van, zeker van bedrijven die op het jouwe lijken. Ook een overzicht van studies uit 2018 vond dat een deel van de bronnen van zulke partijen kwam.',
+          why: 'De verhalen kunnen kloppen, maar je mist de slechte. Bij vijftig verhalen van dezelfde sites is dat nog zo. Leren kun je er wel van, ook zonder cijfers, zeker van bedrijven die op het jouwe lijken. Ook een overzicht van studies uit 2018 vond dat een deel van de bronnen van zulke partijen kwam.',
         },
         {
           kind: 'best',
-          q: 'Een bedrijf plant een jaar met veel teams samen volgens SAFe. Teams wachten minder op elkaar, maar zitten twee keer zo lang in overleg. De een wil stoppen, de ander doorgaan. Er is geen haast. Wat is de beste volgende stap voor jou als adviseur?',
+          q: 'Een bedrijf laat al een jaar veel teams samen plannen met SAFe. Teams wachten minder op elkaar, maar zitten twee keer zo lang in overleg. De een wil stoppen, de ander doorgaan. Wat is de beste volgende stap?',
           options: [
             'Per onderdeel nagaan wat het oplost en kost',
-            'Nu een besluit vragen, zodat de twijfel voorbij is',
+            'De directie laten kiezen: stoppen of doorgaan',
             'Nog een half jaar doorgaan en dan opnieuw meten',
             'Stoppen, en de teams weer apart laten plannen',
           ],
           answer: 'Per onderdeel nagaan wat het oplost en kost',
-          close: 'Nu een besluit vragen, zodat de twijfel voorbij is',
-          why: 'Een deel helpt en een deel kost tijd, dus “doorgaan of stoppen” is de verkeerde vraag. Kijk je per onderdeel, dan houd je het samen plannen en schrap je overleg dat niets oplevert. Nu beslissen is beter als er haast bij is, maar dan gooi je het goede met het slechte weg.',
+          close: 'Nog een half jaar doorgaan en dan opnieuw meten',
+          why: 'Een deel helpt en een deel kost tijd, dus “doorgaan of stoppen” is de verkeerde vraag. Kijk je per onderdeel, dan houd je het samen plannen en schrap je overleg dat niets oplevert. Nog een half jaar meten is het beste als je nog geen effect ziet. Hier ken je het al.',
         },
         {
           q: 'Een bedrijf heeft borden, vergaderingen en functienamen ingevoerd om agile te werken: leren, en je plan daarop aanpassen. De directie is trots. Jij wilt weten of er echt anders gewerkt wordt. Welke vraag stel je aan een team?',

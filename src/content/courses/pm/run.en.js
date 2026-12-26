@@ -700,7 +700,7 @@ export default {
           why: 'Each euro spent delivered 96 / 120 = 0.80 euros of work; that is called the CPI. If that goes on, all the work together costs 240 / 0.80 = 300 thousand euros. You are still below the budget now, but you will end up above it.',
         },
         {
-          q: 'Your project will go 8 thousand euros over the limit the steering group set. Your exception report gives the amount, the cause and the effect on the end date. Tomorrow they must decide how to go on. What do you add?',
+          q: 'Your project will go 8 thousand euros over the steering group’s limit. Your exception report gives the amount, the cause and the effect on the end date. Tomorrow the group must decide how to go on. What do you add?',
           options: ['The hours per week, explaining the largest differences', 'The new schedule, with the tasks up to the end date', 'The measures the team has already taken', 'The choices there are, with your advice added'],
           answer: 'The choices there are, with your advice added',
           why: 'The steering group now knows what is going on, but not what it can choose from. Think of: more money, doing less or finishing later. The measures taken are good to mention, but they do not help with tomorrow’s choice. A schedule down to task level comes after the decision.',
@@ -713,7 +713,7 @@ export default {
           why: 'The limit is 160 × 1.05 = 168 thousand euros. The forecast is 175 − 168 = 7 thousand above it. The 15 thousand is the difference from the budget itself, but you may go 5% over that.',
         },
         {
-          q: 'A stage has a budget of 200 thousand euros (BAC). The finished work was budgeted at 100 thousand (EV) and cost 110 thousand (AC). That was due to one expensive measurement, which will not recur. Which final cost (EAC) do you forecast?',
+          q: 'A stage has a budget of 200 thousand euros (BAC). The finished work was budgeted at 100 thousand (EV) and cost 110 thousand (AC). That was due to a one-off expensive measurement. Which final cost (EAC) do you forecast?',
           options: ['200 thousand euros', '220 thousand euros', '210 thousand euros', '310 thousand euros'],
           answer: '210 thousand euros',
           why: 'The setback was a one-off, so the work still to come costs what was budgeted for it: 110 + (200 − 100) = 210. You get 220 with BAC divided by CPI (100 / 110). That fits when the work stays more expensive than expected. You stay at 200 only if you earn back that 10 thousand somewhere.',
@@ -1427,8 +1427,8 @@ export default {
         },
         {
           lintOk: 'De opties zijn gesproken argumenten voor de sponsor; het geld bewaken is een echt maar zwakker argument',
-          q: 'At the start of a project you want to agree when you would stop it. The sponsor, whose idea it was, says: “We’ll see when we get there.” The last project ran on for months after everyone saw it fail. Which argument fits best here?',
-          options: ['“Then the team knows what it is working towards.”', '“Then the steering group can guard the money better.”', '“Then we need fewer meetings along the way.”', '“Halfway through, it is hard to give up our own plan.”'],
+          q: 'You want to agree now when you would stop a new project. The sponsor, whose idea it was, says: “We’ll see when we get there.” The last project ran on while everyone saw it fail. Which argument fits best?',
+          options: ['“Then the team knows what it is working towards.”', '“Then the steering group can guard the money better.”', '“Then we can report the risks to you earlier.”', '“Halfway through, it is hard to give up our own plan.”'],
           answer: '“Halfway through, it is hard to give up our own plan.”',
           why: 'That is what happened last time. People who put time and money into their own plan carry on, even when stopping is better. Now you can still look at it soberly. Guarding the money is true too, but the ordinary reports can do that. This is called escalation of commitment.',
         },
@@ -2092,7 +2092,7 @@ export default {
         },
         {
           q: 'The weekly meeting of your three workstream leads (data, planning and training) takes 90 minutes. You want to go back to 30. You read tomorrow’s agenda. Which item do you keep in this meeting?',
-          options: ['How far the data stream is with cleaning up the lists', 'When the training stream will get the lists from data', 'How the planning stream will replace the sick colleague', 'Why the training stream has booked a new room'],
+          options: ['How far the data stream is with cleaning up the lists', 'When the training stream will get the lists from data', 'How the planning stream will replace the sick colleague', 'Which topics the training stream will cover in week one'],
           answer: 'When the training stream will get the lists from data',
           why: 'Here one stream waits for another, and the leads can only solve that together. A lead arranges the other items with their own team. How far data has got seems useful too, but what training needs most is a date. Such an item is called a dependency.',
         },

@@ -261,7 +261,7 @@ export default {
       pre: [
         {
           q: 'Een directie tekent haar strategie als kaart met vier lagen: leren, processen, klanten en geld, met pijlen ertussen. De financieel directeur wil een training schrappen: “Die levert niets op.” Wat laat de kaart hem zien?',
-          options: ['Hoeveel de training kost naast de andere uitgaven', 'Welke directeur over het budget voor training gaat', 'Hoeveel mensen de training nog moeten volgen', 'Via welke stappen de training geld moet opleveren'],
+          options: ['Hoeveel de training kost naast wat ze oplevert', 'Welke processen beter moeten zijn vóór de training', 'Welke medewerkers de training het hardst nodig hebben', 'Via welke stappen de training geld moet opleveren'],
           answer: 'Via welke stappen de training geld moet opleveren',
           why: 'De pijlen lopen van leren naar geld: wie beter is opgeleid maakt minder fouten, de klant krijgt zijn order op tijd en koopt vaker. Of dat hier echt zo gaat, moet je nog meten. Wat de training kost, staat in de begroting. Kaplan en Norton noemen dit een strategiekaart.',
         },
@@ -291,7 +291,7 @@ export default {
         },
         {
           q: 'Op de strategiekaart van een bedrijf loopt een pijl van “meer training” naar “meer winst”. Dit jaar stegen ze allebei. “Zie je wel, de kaart klopt,” zegt de directeur. Welk bezwaar past bij de kritiek van onderzoeker Hanne Nørreklit?',
-          options: ['“Training is te klein om op zo’n kaart te zetten.”', '“Winst is geen goed cijfer om een strategie te volgen.”', '“Op zo’n kaart horen meer pijlen tussen de doelen.”', '“De winst kan ook door iets anders gestegen zijn.”'],
+          options: ['“Training hoort op zo’n kaart onder processen.”', '“Winst is geen goed cijfer om een strategie te volgen.”', '“Op zo’n kaart horen meer pijlen tussen de doelen.”', '“De winst kan ook door iets anders gestegen zijn.”'],
           answer: '“De winst kan ook door iets anders gestegen zijn.”',
           why: 'Een pijl is een verwachting, geen bewijs. Misschien trok de markt aan. Ook kan training pas na een jaar effect hebben, en dan hoort deze winst er niet bij. Kijk dus wat er tussen die twee gebeurt: maakten de getrainde mensen echt minder fouten?',
         },
@@ -615,7 +615,7 @@ export default {
       said: 'Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”',
       recall: [
         {
-          q: 'Een team levert 85% van de orders op tijd; 95% is het doel. Bij de meeste late orders kwam het materiaal te laat bij de machine. Wat zorgt ervoor dat klanten ook over drie maanden hun order vaker op de beloofde dag krijgen?',
+          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders kwam het materiaal te laat bij de machine. Waardoor krijgen klanten ook over drie maanden hun order vaker op tijd?',
           options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
           answer: 'Een order starten zodra het materiaal ervoor klaarligt',
           why: 'Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet.',
@@ -930,7 +930,7 @@ export default {
       pre: [
         {
           q: 'Twee afdelingen van een ziekenhuis hebben even zware patiënten en even ervaren verpleegkundigen. Afdeling A werkt beter samen, maar meldt veel meer fouten met medicijnen dan afdeling B. Wat is de waarschijnlijkste verklaring, als je onderzoeker Amy Edmondson volgt?',
-          options: ['Op A is het gezelliger, dus let men er minder goed op', 'Op A is de leiding strenger, dus telt ze meer fouten mee', 'Op A is het drukker, dus gaat er ook meer mis', 'Op A is het veiliger om te praten, dus hoor je meer'],
+          options: ['Op A is het vertrouwen groter, dus let men minder op fouten', 'Op A is de leiding strenger, dus telt ze meer fouten mee', 'Op A is het drukker, dus gaat er ook meer mis', 'Op A is het veiliger om te praten, dus hoor je meer'],
           answer: 'Op A is het veiliger om te praten, dus hoor je meer',
           why: 'Waarschijnlijk maakt B evenveel fouten, maar blijven ze daar onder tafel. In Edmondsons onderzoek meldden juist de betere teams er meer. Een strenge leiding werkt vaak andersom: dan melden mensen minder. Wees dus niet meteen blij met een afdeling die niets meldt.',
         },
@@ -1295,7 +1295,7 @@ export default {
         },
         {
           q: 'Een weekcijfer schommelt al een half jaar rond 82%, zonder vreemde uitschieters. Het doel is 90%. Het team bespreekt trouw de slechte weken, maar vindt steeds een andere oorzaak. Wat brengt het doel dichterbij?',
-          options: ['De slechte weken grondiger uitzoeken, met meer tijd', 'Het doel in stappen verhogen: eerst 84%, dan 87%', 'Het werk zelf anders inrichten, voor goede en slechte weken', 'Nog een half jaar meten, tot er een patroon te zien is'],
+          options: ['De slechte weken grondiger uitzoeken, met meer tijd', 'Het doel in stappen verhogen: eerst 84%, dan 87%', 'Het werk zelf anders inrichten, voor goede en slechte weken', 'De slechte weken vergelijken met de beste weken van het jaar'],
           answer: 'Het werk zelf anders inrichten, voor goede en slechte weken',
           why: 'Zonder uitschieters is een slechte week gewoon toeval, en daar vind je geen oorzaak. Dit werk levert zo’n 82% op, dus moet het werk veranderen. Een slechte week uitzoeken is goed als het cijfer buiten zijn normale grenzen valt. Een ander doel verandert niets aan het werk.',
         },

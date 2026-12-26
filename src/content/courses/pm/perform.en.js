@@ -261,7 +261,7 @@ export default {
       pre: [
         {
           q: 'A board draws its strategy as a map with four layers: learning, processes, customers and money, with arrows between them. The financial director wants to drop a training: “It brings in nothing.” What does the map show him?',
-          options: ['How much the training costs next to other expenses', 'Which director is in charge of the training budget', 'How many people still have to take the training', 'Through which steps the training should earn money'],
+          options: ['How much the training costs next to what it brings in', 'Which processes must improve before the training', 'Which employees need the training the most', 'Through which steps the training should earn money'],
           answer: 'Through which steps the training should earn money',
           why: 'The arrows run from learning to money: better trained people make fewer mistakes, the customer gets his order on time and buys more often. Whether that really happens here you still have to measure. What the training costs is in the budget. Kaplan and Norton call this a strategy map.',
         },
@@ -291,7 +291,7 @@ export default {
         },
         {
           q: 'On a company’s strategy map an arrow runs from “more training” to “more profit”. This year both went up. “You see, the map is right,” says the director. Which objection fits the criticism of researcher Hanne Nørreklit?',
-          options: ['“Training is too small to put on a map like that.”', '“Profit is not a good figure to follow a strategy.”', '“A map like that needs more arrows between the goals.”', '“The profit may have risen because of something else.”'],
+          options: ['“Training belongs under processes on a map like that.”', '“Profit is not a good figure to follow a strategy.”', '“A map like that needs more arrows between the goals.”', '“The profit may have risen because of something else.”'],
           answer: '“The profit may have risen because of something else.”',
           why: 'An arrow is an expectation, not proof. Perhaps the market picked up. Training may also take a year to have an effect, and then this profit does not belong to it. So look at what happens between the two: did the trained people really make fewer mistakes?',
         },
@@ -615,7 +615,7 @@ export default {
       said: 'What you hear in projects: “Fine, ninety percent. By what method?”',
       recall: [
         {
-          q: 'A team delivers 85% of the orders on time; 95% is the target. With most late orders the material reached the machine too late. What makes sure that in three months, too, customers get their order on the promised day more often?',
+          q: 'A team delivers 85% of the orders on time; the target is 95%. With most late orders the material reached the machine too late. What will still get customers their orders on time more often in three months?',
           options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order once its material is lying ready'],
           answer: 'Start an order once its material is lying ready',
           why: 'This takes away what makes orders stand still, and it still works in three months. An extra shift helps to clear a backlog, but after that it comes back. Giving priority makes other orders late. And whether it goes wrong at the supplier or in your own warehouse, you do not know yet.',
@@ -930,7 +930,7 @@ export default {
       pre: [
         {
           q: 'Two hospital wards have equally serious patients and equally experienced nurses. Ward A works together better, but reports far more medication errors than ward B. What is the most likely explanation, following researcher Amy Edmondson?',
-          options: ['On A it is more sociable, so people pay less attention', 'On A the management is stricter, so it counts more errors', 'On A it is busier, so more goes wrong as well', 'On A it is safer to speak, so you hear about more'],
+          options: ['On A trust is greater, so people look less for errors', 'On A the management is stricter, so it counts more errors', 'On A it is busier, so more goes wrong as well', 'On A it is safer to speak, so you hear about more'],
           answer: 'On A it is safer to speak, so you hear about more',
           why: 'Probably B makes as many errors, but there they stay under the table. In Edmondson’s study it was the better teams that reported more. Strict management often works the other way: people report less. So do not be pleased too soon with a ward that reports nothing.',
         },
@@ -1295,7 +1295,7 @@ export default {
         },
         {
           q: 'A weekly figure has moved around 82% for half a year, without strange outliers. The target is 90%. The team faithfully discusses the bad weeks, but keeps finding a different cause. What brings the target closer?',
-          options: ['Look into the bad weeks more thoroughly, with more time', 'Raise the target in steps: first 84%, then 87%', 'Set up the work itself differently, for good and bad weeks', 'Measure for another half year, until a pattern shows'],
+          options: ['Look into the bad weeks more thoroughly, with more time', 'Raise the target in steps: first 84%, then 87%', 'Set up the work itself differently, for good and bad weeks', 'Compare the bad weeks with the best weeks of the year'],
           answer: 'Set up the work itself differently, for good and bad weeks',
           why: 'Without outliers a bad week is simply chance, and there you will not find a cause. This work delivers about 82%, so the work must change. Looking into a bad week is good when the figure falls outside its normal limits. Another target does not change the work.',
         },

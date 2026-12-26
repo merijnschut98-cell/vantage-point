@@ -829,10 +829,10 @@ export default {
       "said": "What you hear on projects: “Could you just come and see what’s wrong? But without too much fuss, OK?”",
       "recall": [
         {
-          "q": "You review a colleague’s stuck project. They read your report before the sponsor gets it, and send back four remarks. Which one do you simply process?",
+          "q": "You review a colleague’s stuck project. They read your report before the sponsor gets it, and send back four remarks. Which one do you adopt without discussion?",
           "options": [
-            "“Red is too harsh. Make it amber, then things stay calm.”",
-            "“Leave out the part about the sponsor, that is sensitive.”",
+            "“Amber fits better than red, as the team works hard.”",
+            "“The part on the sponsor can be shorter, it is sensitive.”",
             "“Send it in two weeks, then the schedule is in order again.”",
             "“The supplier started in May. Your report says March.”"
           ],
@@ -875,12 +875,12 @@ export default {
         {
           "q": "A project with welding robots is stuck. The sponsor wants to know within two days whether the chosen robot is the right one. There are no complaints about the cooperation. Who can judge this best?",
           "options": [
-            "A project leader from another plant, who introduced them too",
+            "A project leader from another plant, who introduced such robots too",
             "An outside adviser, who has reviewed projects in many industries",
             "The supplier of the robot, who knows the technology inside out",
             "The project leader, who has the whole file in their head"
           ],
-          "answer": "A project leader from another plant, who introduced them too",
+          "answer": "A project leader from another plant, who introduced such robots too",
           "why": "The doubt is about technology and there is little time, so you need someone who knows the field. An outside adviser looks more freely, and is better when it is about cooperation or the sponsor. The supplier and the project leader know a lot, but have a stake in the answer themselves."
         }
       ],
@@ -1855,7 +1855,7 @@ export default {
         },
         {
           lintOk: 'De opties zijn gesproken bezwaren tegen het voorstel van de expert uit de vraag',
-          "q": "A plant wants its shifts to help each other more. People react to measures differently than expected, and it is clear why only afterwards. An expert says: “Give me three weeks, and I will work out what works.” What is the best objection?",
+          "q": "A plant wants its shifts to help each other more. People react differently than expected, and why is clear only afterwards. An expert says: “Give me three weeks, and I will work out what works.” What is the best objection?",
           "options": [
             "“Three weeks is too short for a plant of this size.”",
             "“Someone from outside knows the shifts too little for that.”",
@@ -1877,7 +1877,7 @@ export default {
           "why": "A report helps if the answer can be calculated. After weeks without an answer that is probably not so here. Then try something small: in a few days you see what happens, and that says more than the next report."
         },
         {
-          "q": "New planning software is stuck on two points. The interface with the warehouse gives an error code that is in the manual. And the planners do not use the software; whatever you do, they react differently than you thought. How do you tackle it?",
+          "q": "New planning software is stuck on two points. The warehouse interface gives an error code that is in the manual. And the planners do not use the software; they keep reacting differently than expected. How do you tackle it?",
           "options": [
             "The interface with small trials, the planners with an expert",
             "The interface and the planners both with small trials",
@@ -1890,13 +1890,13 @@ export default {
         {
           "q": "A manager wants the same approach for any problem: first a week of investigation by an expert, and then do something. For which problem is that a good approach?",
           "options": [
-            "A pump has vibrated for months, and nobody knows why",
+            "A scale has read too high for months, and nobody knows why",
             "Shifts do not use a new board, for varying reasons",
             "A pipe has burst, and the hall is filling with water",
             "A report is late, because someone forgot a fixed step"
           ],
-          "answer": "A pump has vibrated for months, and nobody knows why",
-          "why": "With the pump there is one answer, and an expert can find it. With the leak you must act at once: first shut it off and make the hall safe. The report calls for the known way of working. How shifts react to a board you learn with small trials. These are four kinds from the Cynefin model."
+          "answer": "A scale has read too high for months, and nobody knows why",
+          "why": "With the scale there is one answer, and an expert can find it. With the leak you must act at once: first shut it off and make the hall safe. The report calls for the known way of working. How shifts react to a board you learn with small trials. These are four kinds from the Cynefin model."
         }
       ],
       "practice": [
@@ -3927,7 +3927,7 @@ export default {
           "why": "Once you are in the middle of it, stopping feels like failing and you go on anyway. Now you can still think about it calmly. Discussing it together sounds reasonable, and fits a project that is going well. Here that talk led to an extension three times. Such an agreement is called a kill criterion."
         },
         {
-          "q": "A stuck project is temporarily working with extra short checks. The agreement: that stops when three milestones in a row have been met. Two have been met, and the third is due on Friday. The team wants to stop today. What do you do?",
+          "q": "A stuck project temporarily works with extra short checks. The agreement: that stops after three milestones met in a row. Two have been met, and the third is due Friday. The team wants to stop today. What do you do?",
           "options": [
             "Go on until Friday, and stop if the third one is met",
             "Stop today, because the team shows that it can do it",

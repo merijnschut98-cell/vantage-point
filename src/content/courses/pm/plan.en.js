@@ -906,14 +906,14 @@ export default {
       said: 'What you hear in projects: “I want to know now what happens in month eight. Down to the week.”',
       recall: [
         {
-          q: 'The steering group lets the end date slip by one week at most. A supplier is late, and you now expect a delay of three weeks. Your reserve is used up. On Friday the supplier will know its final date. What do you do?',
+          q: 'The steering group lets the end date slip one week at most. A supplier is late, and you expect three weeks’ delay. Your reserve is used up. The supplier will know its final date on Friday. What do you do?',
           options: [
             'Wait for the date on Friday, and then report it with certainty',
-            'Tell the steering group today that you expect three weeks',
+            'Tell the steering group today that you expect three weeks’ delay',
             'Arrange overtime today, and report what then remains',
             'Make a new schedule today, and present that on Friday',
           ],
-          answer: 'Tell the steering group today that you expect three weeks',
+          answer: 'Tell the steering group today that you expect three weeks’ delay',
           why: 'You expect to pass the agreed limit, and then it is up to the steering group. Each day sooner gives it more choice. You sort out the date and the overtime while it already knows. Waiting first is fine as long as you think you will stay within that one week.',
         },
         {
@@ -1961,7 +1961,7 @@ export default {
           why: 'The experienced people have to train the new ones and get less work done themselves. And with more people there is more to coordinate. That is called Brooks’s law: adding people to a late software project makes it later.',
         },
         {
-          q: 'The start of a pilot has now moved by a week four reports in a row. There was a different reason each time. The team reports “green”, because the end date of the project is still achievable. What do you do with the report?',
+          q: 'The start of a pilot has moved by a week four reports in a row, each time for a different reason. The team reports “green”, because the project’s end date is still achievable. What do you do with the report?',
           hint: 'Ask what four reports in a row say that one report cannot.',
           options: [
             'Leave it green, and keep a close eye on the end date',
@@ -4072,7 +4072,7 @@ export default {
           why: '0.3 × 20,000 = 6,000, 0.1 × 25,000 = 2,500 and 0.5 × 5,000 = 2,500. Together that is €11,000. If you set aside the full amounts (€50,000), you act as if all three risks are certain to happen.',
         },
         {
-          q: 'A bridge closes unexpectedly, and that costs your project € 8,000 in extra transport. Nobody had foreseen this. Your contingency reserve holds € 11,000, for three risks on your list that can still happen. The sponsor manages a separate management reserve. What do you pay from?',
+          q: 'A bridge closes unexpectedly, costing your project € 8,000 in extra transport; nobody foresaw it. Your contingency reserve holds € 11,000, for three open risks on your list. The sponsor manages a separate management reserve. What do you pay from?',
           options: [
             'From the contingency reserve, because it holds enough',
             'From the contingency reserve, and you note what for',

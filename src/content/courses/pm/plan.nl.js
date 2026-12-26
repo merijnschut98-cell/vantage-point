@@ -909,11 +909,11 @@ export default {
           q: 'De einddatum mag van de stuurgroep hooguit een week schuiven. Een leverancier is laat, en jij verwacht nu drie weken uitloop. Je reserve is op. Vrijdag weet de leverancier zijn definitieve datum. Wat doe je?',
           options: [
             'Vrijdag de datum afwachten, en het dan met zekerheid melden',
-            'De stuurgroep vandaag melden dat je drie weken verwacht',
+            'De stuurgroep vandaag melden dat je drie weken uitloop verwacht',
             'Vandaag overwerk regelen, en melden wat er dan overblijft',
             'Vandaag een nieuwe planning maken, en die vrijdag voorleggen',
           ],
-          answer: 'De stuurgroep vandaag melden dat je drie weken verwacht',
+          answer: 'De stuurgroep vandaag melden dat je drie weken uitloop verwacht',
           why: 'Je verwacht over de afgesproken grens te gaan, en dan is het aan de stuurgroep. Elke dag eerder geeft haar meer keus. De datum en het overwerk zoek je uit terwijl ze het al weet. Eerst afwachten is goed zolang je binnen die ene week denkt te blijven.',
         },
         {
@@ -4072,7 +4072,7 @@ export default {
           why: '0,3 × 20.000 = 6.000, 0,1 × 25.000 = 2.500 en 0,5 × 5.000 = 2.500. Samen is dat € 11.000. Leg je alle bedragen helemaal opzij (€ 50.000), dan doe je alsof alle drie de risico’s zeker uitkomen.',
         },
         {
-          q: 'Een brug gaat onverwacht dicht, en dat kost je project € 8.000 extra vervoer. Niemand had dit bedacht. In je risicoreserve zit € 11.000, voor drie risico’s op je lijst die nog kunnen gebeuren. De sponsor beheert een aparte managementreserve. Waaruit betaal je?',
+          q: 'Een brug gaat onverwacht dicht. Dat kost je project € 8.000 extra vervoer, en niemand had het bedacht. In je risicoreserve zit € 11.000, voor drie open risico’s op je lijst. De sponsor beheert een aparte managementreserve. Waaruit betaal je?',
           options: [
             'Uit de risicoreserve, want er zit genoeg in',
             'Uit de risicoreserve, en je schrijft op waarvoor',

@@ -833,8 +833,8 @@ export default {
         {
           "q": "Je beoordeelt het vastgelopen project van een collega. Zij leest je rapport voordat de sponsor het krijgt, en stuurt vier opmerkingen terug. Welke verwerk je zonder meer?",
           "options": [
-            "“Rood is te hard. Maak er oranje van, dan blijft het rustig.”",
-            "“Laat het stuk over de sponsor weg, dat ligt gevoelig.”",
+            "“Oranje past beter dan rood, want het team werkt hard.”",
+            "“Het stuk over de sponsor kan korter, dat ligt gevoelig.”",
             "“Stuur het over twee weken, dan is de planning weer op orde.”",
             "“De leverancier begon in mei. In je rapport staat maart.”"
           ],
@@ -1876,7 +1876,7 @@ export default {
           "why": "Een rapport helpt als het antwoord te berekenen is. Na weken zonder antwoord is dat hier waarschijnlijk niet zo. Probeer dan iets kleins: je ziet in een paar dagen wat er gebeurt, en dat zegt meer dan het volgende rapport."
         },
         {
-          "q": "Nieuwe planningssoftware loopt op twee punten vast. De koppeling met het magazijn geeft een foutcode die in de handleiding staat. En de planners gebruiken de software niet; wat je ook doet, ze reageren anders dan je dacht. Hoe pak je het aan?",
+          "q": "Nieuwe planningssoftware loopt op twee punten vast. De koppeling met het magazijn geeft een foutcode die in de handleiding staat. En de planners gebruiken de software niet; ze reageren telkens anders dan je dacht. Hoe pak je het aan?",
           "options": [
             "De koppeling met kleine proeven, de planners met een expert",
             "De koppeling en de planners allebei met kleine proeven",
@@ -1890,13 +1890,13 @@ export default {
           lintOk: 'De opties zijn vier verschillende problemen; de vraag gaat over de aanpak die erbij past',
           "q": "Een manager wil bij ieder probleem dezelfde aanpak: eerst een week onderzoek door een expert, en dan pas iets doen. Voor welk probleem is dat een goede aanpak?",
           "options": [
-            "Een pomp trilt al maanden, en niemand weet waardoor",
+            "Een weegschaal meet al maanden te hoog, en niemand weet waardoor",
             "Ploegen gebruiken een nieuw bord niet, om wisselende redenen",
             "Een leiding is gesprongen, en de hal loopt onder water",
             "Een rapport is te laat, want iemand vergat een vaste stap"
           ],
-          "answer": "Een pomp trilt al maanden, en niemand weet waardoor",
-          "why": "Bij de pomp is er één antwoord, en een expert kan het vinden. Bij de lekkage moet je meteen handelen: eerst afsluiten en de hal veilig maken. Het rapport vraagt om de bekende werkwijze. Hoe ploegen op een bord reageren, leer je met kleine proeven. Dit zijn vier soorten uit het Cynefin-model."
+          "answer": "Een weegschaal meet al maanden te hoog, en niemand weet waardoor",
+          "why": "Bij de weegschaal is er één antwoord, en een expert kan het vinden. Bij de lekkage moet je meteen handelen: eerst afsluiten en de hal veilig maken. Het rapport vraagt om de bekende werkwijze. Hoe ploegen op een bord reageren, leer je met kleine proeven. Dit zijn vier soorten uit het Cynefin-model."
         }
       ],
       "practice": [
@@ -3932,7 +3932,7 @@ export default {
           "why": "Zit je er middenin, dan voelt stoppen als falen en ga je toch door. Nu denk je er nog rustig over na. Samen bespreken klinkt redelijk, en past bij een project dat goed loopt. Hier leidde dat gesprek drie keer tot verlengen. Zo’n afspraak heet een stopcriterium."
         },
         {
-          "q": "Een vastgelopen project werkt tijdelijk met extra korte controles. De afspraak: dat stopt als drie mijlpalen op rij gehaald zijn. Er zijn er nu twee gehaald, en vrijdag volgt de derde. Het team wil er vandaag mee stoppen. Wat doe je?",
+          "q": "Een vastgelopen project werkt tijdelijk met extra korte controles. De afspraak: dat stopt als drie mijlpalen op rij gehaald zijn. Er zijn er nu twee gehaald, en vrijdag volgt de derde. Het team wil vandaag al stoppen. Wat doe je?",
           "options": [
             "Doorgaan tot vrijdag, en stoppen als de derde gehaald is",
             "Vandaag stoppen, want het team laat zien dat het kan",

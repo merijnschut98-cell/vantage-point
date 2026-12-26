@@ -537,7 +537,7 @@ export default {
           why: 'Each project may be fine on its own, but the shift leads get all four at once, on top of their normal work. Then nothing sticks. It isn’t their attitude: even people who like change can only learn a few things at a time. So spread the projects out.',
         },
         {
-          q: 'The first block of a large programme is ready on time. Next week block two starts, on the same shop floor. After a month half the people still work the old way, and the shift leaders are short of time. What can management best decide?',
+          q: 'The first block of a programme was finished a month ago, but half the people still work the old way. Shift leaders are short of time. Block two starts next week on the same floor. What can management best decide?',
           options: ['Let block two wait until block one is really being used', 'Start block two as planned, with extra training added', 'Make block two smaller, and still begin next week', 'Stop the programme, because block one is not being used'],
           answer: 'Let block two wait until block one is really being used',
           why: 'Ready is not the same as in use, and the shift leaders cannot take on more now. Extra training or a smaller block costs them time too. Making it smaller fits when block one is running well. Stopping is too early after a month. You take such a decision at the end-of-tranche review, between two blocks.',
@@ -1646,7 +1646,6 @@ export default {
       title: 'Independent assurance and the PMO',
       pre: [
         {
-          lintOk: 'The supplier is on site daily and seems to see most, but has a stake in green; that is what this question tests.',
           q: 'An ERP programme (new business software) has reported green for nine months. On the shop floor the director hears other stories. Next month a decision about the start is due. Who should look at the status now?',
           options: ['The project office, which puts the monthly reports together', 'The supplier, who has introduced the system thirty times', 'A manager from a sister company, who does not know the programme', 'The finance department, which pays the programme’s invoices'],
           answer: 'A manager from a sister company, who does not know the programme',
@@ -2241,7 +2240,7 @@ export default {
         {
           lintOk: 'De opties zijn gesproken antwoorden aan de sponsor; “het” is het project uit de vraag',
           q: 'Your project is finished, within budget and time. The sponsor says: “Then it is a success.” From research you know this figure: of every 17 projects that manage this, just one also delivers what was promised. What do you answer?',
-          options: ['“True. Let us write down how we managed to do that.”', '“We will know that once we have measured the savings.”', '“True, if the users are satisfied when we start.”', '“We will know that once the last invoice has been paid.”'],
+          options: ['“True. Let us write down how we managed to do that.”', '“We will know that once we have measured the savings.”', '“True, if the users are satisfied when we start.”', '“We will know that once the steering group has approved it.”'],
           answer: '“We will know that once we have measured the savings.”',
           why: 'Finishing on time is not the same as getting something out of it. So keep measuring after delivery, and agree who does that. Satisfied users are a good sign, but that does not bring in the savings yet. The figures come from Flyvbjerg’s database: 8.5% meets budget and time, 0.5% the benefits as well.',
         },
@@ -2326,7 +2325,7 @@ export default {
           why: 'The earlier projects delivered 1.5 ÷ 2.0 = 75%, and 75% of €640k is €480k. €640k keeps the promise, €160k is the part that fell short, and €853k divides by 75% instead of multiplying.',
         },
         {
-          q: 'After a year a new machine saves just half of what was promised. Technically it runs well, and the project is closed. Now there is a request for a similar machine in another hall. What do you do with this result?',
+          q: 'After a year a new machine saves just half of what was promised. Technically it runs well, and the project is closed. Now another hall requests a similar machine. What do you do with this result?',
           hint: 'Ask what is known after a year that was not known at approval.',
           options: ['Ask the project leader why they promised too much', 'Reopen the old project until the savings do come in', 'Turn down the new request, because the last one disappointed', 'Recalculate the new request with the savings of today'],
           answer: 'Recalculate the new request with the savings of today',

@@ -726,7 +726,7 @@ export default {
       title: 'How much SAFe do you need?',
       pre: [
         {
-          q: 'Eight teams work on one product, but their parts often do not fit together. There is no shortage of money. An adviser wants the biggest form of SAFe, an approach with layers for joint planning, money and large systems. What do you say?',
+          q: 'Eight teams work on one product, but their parts often do not fit. There is enough money. An adviser wants the biggest form of SAFe, an approach with layers for joint planning, money and large systems. What do you say?',
           options: [
             '“Introduce the layers in one go, then the unrest is shorter.”',
             '“Start with the layer for money, as management decides there.”',
@@ -846,7 +846,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A client works with the four layers of SAFe. Of one layer nobody can say which problem it solves. That layer does approve the large delivery due in two weeks. Management asks for your advice. What is the best next step?',
+          q: 'A client works with the four layers of SAFe. Of one layer nobody can say which problem it solves. That layer does approve the large delivery due in two weeks. Management asks your advice. What is the best next step?',
           options: [
             'Ask the people in that layer what fails without them',
             'Stop that layer for a quarter and see who misses it',
@@ -1777,7 +1777,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Teams have worked with a fixed budget for five months. The controller wants to go back to separate projects: “I do not know what I get for my money.” No overview has been sent yet. No plan was very expensive. What is your best reaction?',
+          q: 'Teams have worked with a fixed budget for five months. The controller wants separate projects back: “I do not know what I get for my money.” No overview has been sent. No plan was expensive. What is your best reaction?',
           options: [
             'Discuss plans above a million in the yearly round again',
             'Give the budget per month from now on, on request',
@@ -2784,7 +2784,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'The first station has been tested. There is one fault in the software; remote repair takes two weeks. If you order all the other stations today, they arrive in five months, just in time for the start date. What is the best decision?',
+          q: 'The first station has been tested. One software fault takes two weeks to repair remotely. If you order the other stations today, they arrive in five months, just in time for the start. What is the best decision?',
           options: [
             'Order now, and start once the fault is shown to be gone',
             'Order in two weeks, when the test has been passed again',
@@ -2819,12 +2819,12 @@ export default {
         },
         {
           kind: 'best',
-          q: 'New stations will arrive in thirty weeks. The supplier wants to know the date now. In week twelve there is another test, and that may change the order of the work. Management wants to plan everything now. What is the best approach?',
+          q: 'New stations will arrive in thirty weeks. The supplier wants to know the date now. A test in week twelve may still change the order of the work. Management wants to plan everything now. What is the best approach?',
           options: [
             'Make a plan per day now and update it after the test',
             'Fix the date and requirements now, and the details later',
-            'Begin with the planning after the test in week twelve',
-            'Have the supplier make the planning, per day',
+            'Begin with the schedule after the test in week twelve',
+            'Have the supplier draw up the schedule, per day',
           ],
           answer: 'Fix the date and requirements now, and the details later',
           close: 'Make a plan per day now and update it after the test',
@@ -3632,9 +3632,9 @@ export default {
       title: 'Criticism of SAFe, weighed fairly',
       pre: [
         {
-          q: 'You have just started as adviser at a company that works with SAFe, an approach that has many teams plan together. A coach says: “Here that is just old-fashioned planning ahead.” You have not seen the teams yet. What is your best reaction?',
+          q: 'You start as adviser at a company that uses SAFe, an approach that has many teams plan together. A coach says: “Here that is just old-fashioned planning ahead.” You have not seen the teams yet. What do you answer?',
           options: [
-            '“I hear that more often. Some companies it does not suit.”',
+            '“I hear that often. There are companies it does not suit.”',
             '“Where do you see that? Then I will go and look too.”',
             '“You have to plan ahead, with teams that wait on others.”',
             '“At other companies it works, if you carry it out properly.”',
@@ -3735,29 +3735,28 @@ export default {
           why: 'If the firm says “it does not work”, it sells no more courses. It may still be right, but have someone else look too. The other three are also well-known criticism of SAFe, but are not about who is judging.',
         },
         {
-          q: 'A coach puts twelve stories on the table from companies that are happy with SAFe, an approach that has many teams plan together. Nine are on the sites of firms that sell training in it. “Strong evidence,” says the coach. What is your best objection?',
+          q: 'A coach shows twelve stories from companies happy with SAFe, an approach that has many teams plan together. Nine are on the sites of firms that sell training in it. “Strong evidence,” says the coach. What is your best objection?',
           options: [
             '“Twelve is too few, with fifty I would be convinced.”',
-            '“They are stories, so you cannot learn anything from them.”',
+            '“They are stories, so there are no figures in them.”',
             '“Such a firm does not put the failures on its site.”',
             '“Another company says nothing about how it goes here.”',
           ],
           answer: '“Such a firm does not put the failures on its site.”',
-          why: 'The stories may be true, but you miss the bad ones. With fifty stories from the same sites that is still so. You can learn from them, certainly from companies that resemble yours. A review of studies from 2018 also found that some of the sources came from such parties.',
+          why: 'The stories may be true, but you miss the bad ones. With fifty stories from the same sites that is still so. You can learn from them, even without figures, certainly from companies that resemble yours. A review of studies from 2018 also found that some of the sources came from such parties.',
         },
         {
           kind: 'best',
-          lintOk: 'De opties zijn vier stappen in het geschil dat de vraag beschrijft',
-          q: 'For a year a company has had many teams plan together with SAFe. Teams wait less for each other, but meet twice as long. Some want to stop, others to go on. There is no hurry. What is the best next step for you as adviser?',
+          q: 'For a year a company has had many teams plan together with SAFe. Teams wait less for each other, but meet twice as long. Some want to stop, others to go on. What is the best next step?',
           options: [
             'Check per part what it solves here and what it costs',
-            'Ask for a decision now, so that the doubt is over',
+            'Have management choose: stop or go on',
             'Go on for another half year and then measure again',
             'Stop, and let the teams plan separately again',
           ],
           answer: 'Check per part what it solves here and what it costs',
-          close: 'Ask for a decision now, so that the doubt is over',
-          why: 'One part helps and another costs time, so “go on or stop” is the wrong question. If you look per part, you keep the joint planning and drop meetings that yield nothing. Deciding now is better when there is a hurry, but then you throw out the good with the bad.',
+          close: 'Go on for another half year and then measure again',
+          why: 'One part helps and another costs time, so “go on or stop” is the wrong question. If you look per part, you keep the joint planning and drop meetings that yield nothing. Measuring for another half year is best when you see no effect yet. Here you know it already.',
         },
         {
           q: 'A company has introduced boards, meetings and job titles in order to work agile: learning, and adapting your plan to it. Management is proud. You want to know whether people really work differently. Which question do you ask a team?',

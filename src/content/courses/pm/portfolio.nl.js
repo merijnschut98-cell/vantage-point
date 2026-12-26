@@ -538,7 +538,7 @@ export default {
           why: 'Ieder project apart is misschien prima, maar de ploegleiders krijgen ze alle vier tegelijk, naast hun gewone werk. Dan blijft er niets hangen. Dat ligt niet aan hun houding: ook wie graag verandert, kan maar een paar dingen tegelijk leren. Spreid de projecten dus.',
         },
         {
-          q: 'Het eerste blok van een groot programma is op tijd klaar. Volgende week begint blok twee, op dezelfde vloer. Na een maand werkt de helft nog op de oude manier, en de ploegleiders komen tijd tekort. Wat kan de directie het best besluiten?',
+          q: 'Het eerste blok van een programma is een maand klaar, maar de helft werkt nog op de oude manier. De ploegleiders komen tijd tekort. Volgende week begint blok twee op dezelfde vloer. Wat kan de directie het best besluiten?',
           options: ['Blok twee laten wachten tot blok één echt gebruikt wordt', 'Blok twee volgens plan starten, met extra training erbij', 'Blok twee kleiner maken, en volgende week toch beginnen', 'Het programma stoppen, want blok één wordt niet gebruikt'],
           answer: 'Blok twee laten wachten tot blok één echt gebruikt wordt',
           why: 'Klaar is nog niet in gebruik, en de ploegleiders kunnen er nu niets bij hebben. Ook extra training of een kleiner blok kost hun tijd. Kleiner maken past als blok één al goed loopt. Stoppen is te vroeg na een maand. Zo’n besluit neem je bij de tranche-review, tussen twee blokken.',
@@ -1649,7 +1649,6 @@ export default {
       title: 'Onafhankelijke toetsing en het PMO',
       pre: [
         {
-          lintOk: 'De leverancier is dagelijks ter plekke en lijkt het beste zicht te hebben, maar heeft belang bij groen; dat test deze vraag.',
           q: 'Een ERP-programma (nieuwe bedrijfssoftware) meldt al negen maanden groen. Op de vloer hoort de directeur andere verhalen. Volgende maand moet hij beslissen over de start. Wie laat hij nu het best naar de status kijken?',
           options: ['Het projectbureau, dat de maandrapporten zelf samenstelt', 'De leverancier, die het systeem al dertig keer invoerde', 'Een manager van een zusterbedrijf, die het programma niet kent', 'De afdeling finance, die de facturen van het programma betaalt'],
           answer: 'Een manager van een zusterbedrijf, die het programma niet kent',
@@ -2244,7 +2243,7 @@ export default {
         {
           lintOk: 'De opties zijn gesproken antwoorden aan de sponsor; “het” is het project uit de vraag',
           q: 'Je project is klaar, binnen budget en tijd. De sponsor zegt: “Dan is het geslaagd.” Uit onderzoek ken je dit cijfer: van iedere 17 projecten die dat lukt, levert er maar één ook op wat beloofd was. Wat antwoord je?',
-          options: ['“Klopt. Laten we opschrijven hoe ons dat gelukt is.”', '“Dat weten we pas als we de besparing gemeten hebben.”', '“Klopt, als de gebruikers bij de start tevreden zijn.”', '“Dat weten we pas als de laatste rekening betaald is.”'],
+          options: ['“Klopt. Laten we opschrijven hoe ons dat gelukt is.”', '“Dat weten we pas als we de besparing gemeten hebben.”', '“Klopt, als de gebruikers bij de start tevreden zijn.”', '“Dat weten we pas als de stuurgroep het heeft goedgekeurd.”'],
           answer: '“Dat weten we pas als we de besparing gemeten hebben.”',
           why: 'Op tijd klaar zijn is iets anders dan er iets aan hebben. Meet dus door na de oplevering, en spreek af wie dat doet. Tevreden gebruikers zijn een goed teken, maar de besparing is daarmee nog niet binnen. De cijfers komen uit de database van Flyvbjerg: 8,5% haalt budget en tijd, 0,5% ook de baten.',
         },
@@ -2331,7 +2330,7 @@ export default {
           why: 'De eerdere projecten leverden 1,5 ÷ 2,0 = 75%, en 75% van € 640k is € 480k. € 640k houdt de belofte aan, € 160k is het deel dat tekortschoot en € 853k deelt door 75% in plaats van te vermenigvuldigen.',
         },
         {
-          q: 'Een nieuwe machine bespaart na een jaar maar de helft van wat beloofd was. Technisch draait hij goed, en het project is gesloten. Nu ligt er een aanvraag voor net zo’n machine in een andere hal. Wat doe je met dit resultaat?',
+          q: 'Een nieuwe machine bespaart na een jaar maar de helft van wat beloofd was. Technisch draait hij goed, en het project is gesloten. Nu vraagt een andere hal net zo’n machine aan. Wat doe je met dit resultaat?',
           hint: 'Vraag je af wat je na een jaar weet dat bij de goedkeuring nog onbekend was.',
           options: ['De projectleider vragen waarom hij te veel beloofd heeft', 'Het oude project heropenen tot de besparing er wel is', 'De nieuwe aanvraag afwijzen, omdat de vorige ook tegenviel', 'De nieuwe aanvraag narekenen met de besparing van nu'],
           answer: 'De nieuwe aanvraag narekenen met de besparing van nu',
