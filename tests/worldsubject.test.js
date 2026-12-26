@@ -1,4 +1,4 @@
-// World knowledge, the fifth subject: on the subject bar since it opened, with Money written and five modules to come.
+// World knowledge, the fifth subject: on the subject bar since it opened, with How things work and Money written and four modules to come.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,10 +40,12 @@ test('no other file in the app keeps its own list of the subjects', () => {
   assert.deepEqual(chain.sort(), ['content/courses/validate.js', 'core/tour.js'], 'validate: which subjects need a pushback; tour: the two that are always listed');
 });
 
-test('Money is written, the other five are coming, four topics and 16 lessons each', () => {
+const WRITTEN = ['world.how', 'world.money'];
+
+test('How things work and Money are written, the other four are coming, four topics and 16 lessons each', () => {
   assert.deepEqual(world.map((m) => m.id), ['how', 'earth', 'money', 'power', 'business', 'history'].map((x) => `world.${x}`));
   for (const m of world) {
-    if (m.id === 'world.money') {
+    if (WRITTEN.includes(m.id)) {
       assert.ok(!isComing(m) && !m.comingTopics);
       assert.equal(m.topics.length, 4);
       assert.equal(m.lessons.length, 16);
@@ -79,14 +81,14 @@ test('history has its four topics and stands last, in the second zone', () => {
   assert.deepEqual(FIELDS.find((f) => f.id === 'world.field.works').modules, ['world.how', 'world.earth']);
 });
 
-test('a coming world module loads empty, the openers are of Money only, and each has an intro text', async () => {
-  assert.deepEqual(await loadModule('world', 'world.how', 'nl'), { lessons: [] });
-  for (const lang of ['nl', 'en']) assert.equal((await loadModule('world', 'world.money', lang)).lessons.length, 16, lang);
-  assert.deepEqual(Object.keys(await loadOpeners('world')).sort(), ['debt', 'growth', 'inflation', 'trade'].map((t) => `world.money/${t}`).sort());
+test('a coming world module loads empty, the openers are of the written modules only, and each has an intro text', async () => {
+  assert.deepEqual(await loadModule('world', 'world.earth', 'nl'), { lessons: [] });
+  for (const id of WRITTEN) for (const lang of ['nl', 'en']) assert.equal((await loadModule('world', id, lang)).lessons.length, 16, `${id} ${lang}`);
+  assert.deepEqual(Object.keys(await loadOpeners('world')).sort(), [...['debt', 'growth', 'inflation', 'trade'].map((t) => `world.money/${t}`), ...['fire', 'weather', 'body', 'chips'].map((t) => `world.how/${t}`)].sort());
   const texts = await loadIntroTexts();
   for (const m of world) for (const lang of ['nl', 'en']) assert.equal(texts[m.id][lang].length, 2, `${m.id} ${lang}`);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
+  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js', 'world/how.nl.js', 'world/how.en.js', 'models/world.how.js', 'banks/world.how.nl.js', 'banks/world.how.en.js', 'banks/world.how.blueprint.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
 });
 
 test('it is on screen: bar, start screen, tour, shown subjects and a remembered choice', () => {
@@ -94,7 +96,7 @@ test('it is on screen: bar, start screen, tour, shown subjects and a remembered 
   assert.deepEqual(shownTabs().at(-1), ['world', 'globe']);
   assert.deepEqual(SUBJECT_TABS.at(-1), ['world', 'globe']);
   assert.equal(today.SUBJECTS.at(-1), 'world');
-  assert.deepEqual(tourModel(null).at(-1), { id: 'world', modules: 6, lessons: 16, films: null, drills: 0, hasMap: true, firstModule: 'world.money' });
+  assert.deepEqual(tourModel(null).at(-1), { id: 'world', modules: 6, lessons: 32, films: null, drills: 0, hasMap: true, firstModule: 'world.how' });
   assert.equal(homeSubject({ subject: 'world' }), 'world');
 });
 
@@ -138,10 +140,10 @@ test('every zone of the World map has a colour, on the map and on the tour', () 
 });
 
 // While modules are still to come, the line under the name promises only what is open and says that more follows.
-test('the line of World knowledge on the welcome and the tour names Money only and says more is coming', () => {
+test('the line of World knowledge on the welcome and the tour names what is open and says more is coming', () => {
   if (!world.some(isComing)) return;
-  assert.match(STRINGS.nl.welcomeSubject_world, /geld.*Er komt meer/i);
-  assert.match(STRINGS.en.welcomeSubject_world, /money.*More is coming/i);
+  assert.match(STRINGS.nl.welcomeSubject_world, /vuur.*weer.*lichaam.*chips.*geld.*Er komt meer/i);
+  assert.match(STRINGS.en.welcomeSubject_world, /fire.*weather.*body.*chips.*money.*More is coming/i);
   for (const lang of ['nl', 'en']) assert.doesNotMatch(STRINGS[lang].welcomeSubject_world, /macht|power|plekken|places|geschiedenis|history/i);
 });
 
@@ -188,24 +190,24 @@ test('a world title is also kept inside courses.world, and comes back from there
   assert.equal('title' in reload(defaultState()).courses.world, false);
 });
 
-// What opening may and may not do by itself: the written module can be picked for My real week; nothing is earned,
+// What opening may and may not do by itself: the written modules can be picked for My real week; nothing is earned,
 // and no module still to come appears in any list.
-test('opening it adds the written module to the lists and gives nothing away', async () => {
+test('opening it adds the written modules to the lists and gives nothing away', async () => {
   const { pickableModules } = await import('../src/core/realweek.js');
   const { newBadges } = await import('../src/core/badges.js');
   const { newLookBacks } = await import('../src/core/lookback.js');
   const fresh = defaultState();
-  assert.deepEqual(shownSubjects().flatMap((s) => pickableModules(s)).filter((m) => m.subject === 'world').map((m) => m.id), ['world.money']);
+  assert.deepEqual(shownSubjects().flatMap((s) => pickableModules(s)).filter((m) => m.subject === 'world').map((m) => m.id), WRITTEN);
   assert.doesNotMatch(JSON.stringify(awardFlair(fresh, 1)), /"world\.|"tier"/);
   assert.deepEqual(newBadges(fresh, 1), []);
   assert.doesNotMatch(JSON.stringify(newLookBacks(fresh)), /world\./);
 });
 
 // "I know this already" writes to the record and to spaced review, so it is closed in the rules, not only on screen.
-test('"I know this already" is open for Money, closed for a subject off the bar and for a module to come', async () => {
+test('"I know this already" is open for the written modules, closed for a subject off the bar and for a module to come', async () => {
   const { checkOpen, applyCheck } = await import('../src/core/levelcheck.js');
+  for (const id of WRITTEN) assert.equal(checkOpen(defaultState(), MODULES.find((m) => m.id === id), 1), true, id);
   const meta = MODULES.find((m) => m.id === 'world.money');
-  assert.equal(checkOpen(defaultState(), meta, 1), true);
   assert.equal(checkOpen(defaultState(), meta, 1, SHUT_BAR), false);
   for (const m of world.filter(isComing)) assert.equal(checkOpen(defaultState(), m, 1), false, m.id);
   const lesson = (await loadModule('world', 'world.money', 'nl')).lessons[0];
@@ -215,8 +217,9 @@ test('"I know this already" is open for Money, closed for a subject off the bar 
 });
 
 // Opening changes nobody's next step: not for a new learner, and not for one in a running module of another subject.
-// Money is offered once it is the subject he worked in, and never a module still to come.
-test('the start screen keeps the next step of an existing learner; Money comes when he works there', async () => {
+// World knowledge is offered once it is the subject he worked in: the lesson he left, else the next by level, as in
+// Engineering and Projects (the Basis of every module before any Werkkennis). Never a module still to come.
+test('the start screen keeps the next step of an existing learner; World knowledge comes when he works there', async () => {
   const { startNext } = await import('../src/core/today.js');
   const now = Date.parse('2026-12-23T12:00:00Z');
   const run = (state) => { const { prompt, ...n } = startNext(state, '2026-12-23', nl, 'nl', now); return n; };
@@ -229,8 +232,18 @@ test('the start screen keeps the next step of an existing learner; Money comes w
     assert.deepEqual(run(state), before);
     assert.notEqual(before.subject, 'world');
   }
-  const n = run(inCourse('world', 'world.money.money'));
-  assert.deepEqual([n.subject, n.moduleId, n.lessonId], ['world', 'world.money', 'world.money.money']);
+  const at = (n) => [n.subject, n.moduleId, n.lessonId];
+  // halfway a lesson of Money: that lesson, also now a module stands before it
+  const left = inCourse('world', 'world.money.money');
+  left.courses.world.lessons['world.money.money'] = { opened: now - 1000, parts: { use: { ts: now - 900, ok: true } } };
+  assert.deepEqual(at(run(left)), ['world', 'world.money', 'world.money.money']);
+  // a lesson of Money done: the first Basis lesson of the subject
+  const done = inCourse('world', 'world.money.money');
+  done.courses.world.lessons['world.money.money'] = { opened: now - 2000, read: now - 1000, passed: now - 900 };
+  assert.deepEqual(at(run(done)), ['world', 'world.how', 'world.how.burn']);
+  // the Money module itself goes on where he was
+  const { nextLesson } = await import('../src/core/course.js');
+  assert.equal(nextLesson(done, MODULES.find((m) => m.id === 'world.money')), 'world.money.loan');
 });
 
 test('opening changes no level, medal, title, badge or streak of an existing learner', async () => {
@@ -244,6 +257,26 @@ test('opening changes no level, medal, title, badge or streak of an existing lea
     assert.deepEqual(strip(awardFlair(s, 5)), strip(awardFlair(s, 5, without)));
     assert.deepEqual(awardFlair(s, 5).state, awardFlair(s, 5, without).state);
     assert.deepEqual(newBadges(s, 5), newBadges(s, 5, { modules: without }));
+  }
+});
+
+// How things work came after Money: what somebody earned in Money stays as it is, to the last field.
+test('a learner who did Money keeps his record, medals, title, badges and reviews when How things work opens', async () => {
+  const { newBadges } = await import('../src/core/badges.js');
+  const before = MODULES.map((m) => (m.id === 'world.how' ? { ...m, coming: true, topics: [], lessons: [], questions: {}, parts: undefined } : m));
+  const money = MODULES.find((m) => m.id === 'world.money');
+  for (const count of [1, 4, 8, 16]) {
+    const s = defaultState();
+    for (const id of money.lessons.slice(0, count)) {
+      s.courses.world.lessons[id] = { opened: 1, read: 2, passed: 3, parts: Object.fromEntries(money.parts[id].map((p) => [p, { ts: 2, ok: true }])) };
+      s.courseReviews[`nl|${id}#r0`] = { box: 5, due: '2027-01-01', lesson: id, subject: 'world', lang: 'nl' };
+    }
+    const earned = reload(awardFlair(s, 5, before).state);
+    const after = awardFlair(earned, 6);
+    assert.deepEqual(after.state.courses, earned.courses, `${count}: record and medals`);
+    assert.deepEqual(after.state.titles, earned.titles, `${count}: title`);
+    assert.deepEqual(after.state.courseReviews, earned.courseReviews, `${count}: reviews`);
+    assert.deepEqual(newBadges(earned, 6), newBadges(earned, 6, { modules: before }), `${count}: badges`);
   }
 });
 

@@ -12,8 +12,8 @@ export const LANGS = ['nl', 'en'];
 export const LIMITS = { teach: 90, example: EXAMPLE_WORDS, reveal: 120, why: 60 };
 export const words = (s) => (String(s || '').match(/\S+/g) || []).length;
 
-// Not measured: world knowledge (not open yet) and speak.structure.
-export const openModules = () => MODULES.filter((m) => !isComing(m) && m.subject !== 'world' && m.id !== 'speak.structure');
+// Not measured: speak.structure.
+export const openModules = () => MODULES.filter((m) => !isComing(m) && m.id !== 'speak.structure');
 
 // The texts of one lesson. key is stable per text: <lessonId>/<partId>/teach<k>[.piece] | example | reveal,
 // and <lessonId>#<r|p|c><n> for an explanation. words: the text itself; card: with what is on the same face.

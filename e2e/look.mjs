@@ -191,7 +191,7 @@ const SCREENS = [
     },
   },
   {
-    // Wereldkennis as it opened: Money is open among five still to come, and nothing of "Wereld nu" without a live pack.
+    // Wereldkennis as it opened: How things work and Money are open among four still to come, and nothing of "Wereld nu" without a live pack.
     name: 'course-world',
     desktop: true,
     setup: async (page) => { await seed(page, stateOf({ subject: 'world' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-world .theme-grid').waitFor(); },
@@ -208,7 +208,7 @@ const SCREENS = [
         await page.locator('.theme-grid').waitFor();
         await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
       }
-      check(soon === 5 && open.join() === 'world.money', `Money is the one button, the five to come are rows (${soon}, ${open})`);
+      check(soon === 4 && open.join() === 'world.how,world.money', `the two written modules are buttons, the four to come are rows (${soon}, ${open})`);
     },
   },
   { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.trail-go').click(); await page.locator('.teach-card').waitFor(); } },
@@ -593,6 +593,7 @@ const DECK_CARDS = [
   { name: 'figure', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.capability', part: 5, card: '.example-card', has: '.figure-wrap' },
   { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
   { name: 'model', subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.stakeholders', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
+  { name: 'model-world', subject: 'world', moduleId: 'world.how', lessonId: 'world.how.body', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
   { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
   { name: 'order', subject: 'pm', moduleId: 'pm.run', lessonId: 'pm.run.scope', part: 2, card: '.quiz-pane', has: '.kind-order' },
   { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card', split: true }, // on two cards: both are looked at

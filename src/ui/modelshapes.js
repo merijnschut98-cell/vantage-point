@@ -7,6 +7,7 @@ import { W, NS, r1, el, path, line, poly, rect, arrow, wrap, text } from './mode
 import { stones, shrink, streammap, stopbars, melon, rings, stack, iceberg, kata, strip, pipe } from './modelscenes.js';
 import { tiles, lanes, pareto, fork, scatter, sheet } from './modelcharts.js';
 import * as lean from './modellean.js';
+import * as world from './modelworld.js';
 
 export { MAX_HEIGHT } from './modeldraw.js';
 
@@ -221,7 +222,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

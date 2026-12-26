@@ -5808,6 +5808,126 @@
       "question",
       "round",
       "reply"
+    ],
+    "world.how.burn": [
+      "triangle",
+      "water",
+      "pan",
+      "leave",
+      "outside"
+    ],
+    "world.how.convert": [
+      "forms",
+      "loss",
+      "chain",
+      "power",
+      "pump"
+    ],
+    "world.how.density": [
+      "two",
+      "liquid",
+      "hydrogen",
+      "fit",
+      "battery"
+    ],
+    "world.how.heatclaim": [
+      "yield",
+      "ladder",
+      "whole",
+      "toogood",
+      "sides"
+    ],
+    "world.how.sky": [
+      "pressure",
+      "rise",
+      "front",
+      "place",
+      "thunder"
+    ],
+    "world.how.forecast": [
+      "chance",
+      "codes",
+      "area",
+      "radar",
+      "road"
+    ],
+    "world.how.chaos": [
+      "chaos",
+      "ensemble",
+      "plume",
+      "vary",
+      "decide"
+    ],
+    "world.how.climate": [
+      "climate",
+      "known",
+      "worlds",
+      "read",
+      "not"
+    ],
+    "world.how.body": [
+      "lungs",
+      "heart",
+      "gut",
+      "immune",
+      "together",
+      "alarm",
+      "stroke",
+      "allergy"
+    ],
+    "world.how.recover": [
+      "fuel",
+      "sleep",
+      "night",
+      "dip",
+      "stress",
+      "match",
+      "head",
+      "headcare"
+    ],
+    "world.how.germs": [
+      "kinds",
+      "drugs",
+      "vaccine",
+      "safety",
+      "herd",
+      "resist"
+    ],
+    "world.how.claims": [
+      "risk",
+      "designs",
+      "cause",
+      "chance",
+      "size",
+      "whole"
+    ],
+    "world.how.web": [
+      "route",
+      "address",
+      "packets",
+      "slow"
+    ],
+    "world.how.gps": [
+      "listen",
+      "distance",
+      "blocked",
+      "helpers",
+      "masts"
+    ],
+    "world.how.chips": [
+      "layers",
+      "light",
+      "firms",
+      "shortage",
+      "export"
+    ],
+    "world.how.ai": [
+      "predict",
+      "invent",
+      "data",
+      "check",
+      "footprint",
+      "when"
     ]
   }
 }

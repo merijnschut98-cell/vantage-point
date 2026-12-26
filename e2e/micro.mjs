@@ -2123,6 +2123,7 @@ export const microSections = [
   { name: 'Ophalen as cards at 412 px, dark, reduced motion', run: dueSection(412, { scheme: 'dark', reduced: true, height: 892 }) },
   { name: 'a practice test as cards at 360 px with text at 130 percent: silent until he hands in, then the answers', run: testSection(360, { big: true }) },
   { name: 'a practice test as cards at 412 px, dark, English, reduced motion', run: testSection(412, { scheme: 'dark', lang: 'en', reduced: true, height: 892 }) },
+  { name: 'a practice test of world.how at 360 px', run: testSection(360, { module: 'world.how', id: 'level/4' }) },
   ...[360, 412].map((w) => ({ name: `hard cases at ${w} px: both pilots played to the end, reload half way, the review`, run: caseSection({ width: w }) })),
   { name: 'hard cases at 360 px, dark, English, reduced motion, offline after a reload', run: caseSection({ width: 360, scheme: 'dark', lang: 'en', offline: true, ids: ['pm.case.omstellen'] }) },
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },

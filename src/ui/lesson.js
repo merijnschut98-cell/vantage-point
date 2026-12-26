@@ -795,7 +795,7 @@ export function renderLesson(app, params, root) {
           body.push(...teachNodes(c.part, { k: c.k, g: c.g, text: c.text }, { first: i === firstCardOf(cards, c.part), last: lastRead(i), tail: c.piece === c.pieces - 1 }));
         } else if (c.kind === 'model') {
           el.classList.add('model-card');
-          body.push(models.ui.modelCard(app, models.cards[c.id], { surface: el, onTurn: () => {
+          body.push(models.ui.modelCard(app, models.cards[c.id], { surface: el, subject, onTurn: () => {
             if (turnSeen(app.state)) return;
             app.setState(markTurnSeen(app.state));
             for (const tip of tapTips) tip.hidden = true;
