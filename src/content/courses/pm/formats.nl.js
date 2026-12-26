@@ -1846,15 +1846,16 @@ export default {
       title: 'Faciliteren als vak',
       pre: [
         {
-          q: 'Een sponsor vraagt: “Kun je een sessie leiden waarin iedereen het eens wordt met mijn plan?” Wat doe je eerst?',
+          lintOk: 'Naar bezwaren vragen is een goede voorbereiding; hier komt het voor de vraag wat open is.',
+          q: 'Een sponsor vraagt: “Kun je een sessie leiden waarin iedereen het eens wordt met mijn plan?” Je weet nog niet of zijn plan al helemaal vaststaat. Wat vraag je hem eerst?',
           options: [
-            'Je zegt ja en ontwerpt de sessie zo dat de groep naar het plan toe werkt',
-            'Je zegt meteen nee: een plan dat vaststaat verdient geen sessie',
-            'Je zegt ja en bereidt een sterke presentatie voor die het plan verkoopt',
-            'Je vraagt eerst wat er echt open staat en wat de sessie moet opleveren',
+            '“Welke bezwaren verwacht u, zodat ik me kan voorbereiden?”',
+            '“Wie is er het meest op tegen, zodat ik die eerst spreek?”',
+            '“Hoeveel tijd is er, zodat ik er vragen bij kan plannen?”',
+            '“Wat kan er in het plan nog veranderen door de sessie?”',
           ],
-          answer: 'Je vraagt eerst wat er echt open staat en wat de sessie moet opleveren',
-          why: 'Misschien staat het plan vast, maar mag de groep nog kiezen hoe jullie het invoeren. Dan is een sessie nuttig. Staat echt alles vast, noem het dan een presentatie. Zeg je meteen ja, dan voelt de groep zich voor de gek gehouden.',
+          answer: '“Wat kan er in het plan nog veranderen door de sessie?”',
+          why: 'Staat alles vast, dan is het een presentatie en noem je het zo. Mag de groep nog kiezen hoe het ingevoerd wordt, dan is een sessie nuttig. Bezwaren en tegenstanders verkennen helpt daarna, maar begin je daarmee, dan help je een plan verkopen en voelt de groep zich voor de gek gehouden.',
         },
       ],
       parts: [
@@ -1954,26 +1955,26 @@ export default {
       said: 'Wat je hoort in projecten: “Doe maar een sessie, dan komt er vanzelf draagvlak.”',
       recall: [
         {
-          q: 'Je krijgt een sessie voor 25 medewerkers en de sponsor wil “vooral dat ze erbij betrokken zijn”. Wat leg je met de sponsor vast voordat je ja zegt?',
+          q: 'Een sponsor vraagt je een sessie met 25 medewerkers te leiden, “vooral zodat ze zich betrokken voelen”. Na zijn vorige sessie hoorde niemand meer iets over de ideeën. Wat spreek je dit keer af voordat je ja zegt?',
           options: [
-            'Wat vaststaat en wat open is, wat er met de uitkomst gebeurt, wie beslist',
-            'De opbouw van de dag, de werkvormen per blok en wie de sessie gaat leiden',
-            'Wie er komen, hoe lang de sessie duurt en wie de uitnodiging verstuurt',
-            'Welke uitkomst de sponsor wil en hoe jij de groep daarheen leidt',
+            'Waar de groep over meedenkt, en wie met de uitkomst iets beslist',
+            'Welke werkvormen passen, en wie de kleine groepen begeleidt',
+            'Wie er wordt uitgenodigd, en hoeveel tijd ze ervoor krijgen',
+            'Welke ideeën hij zelf al heeft, en waar jij die laat terugkomen',
           ],
-          answer: 'Wat vaststaat en wat open is, wat er met de uitkomst gebeurt, wie beslist',
-          why: 'Het contract zegt waar de groep invloed op heeft en waar niet. De agenda en de uitnodiging komen daarna; en een gewenste uitkomst vooraf afspreken maakt van de sessie een voorstelling.',
+          answer: 'Waar de groep over meedenkt, en wie met de uitkomst iets beslist',
+          why: 'Betrokken voelt iemand zich pas als zijn idee ergens terechtkomt. Dus moet vooraf vaststaan wat open is, wie beslist en wat er met de uitkomst gebeurt. De deelnemers en werkvormen kies je daarna: die hangen af van wat er te kiezen valt.',
         },
         {
-          q: 'Je bent facilitator en hebt een voorkeur voor één van de drie opties op het bord. Wat doe je?',
+          q: 'Je begeleidt een sessie waarin een groep uit drie opties kiest. Bij optie B krijgt jouw bureau een vervolgopdracht. De groep weet dat niet. Wat doe je?',
           options: [
-            'Je houdt je voorkeur voor je en vraagt gericht door op de opties die je zelf aanspreken',
-            'Je plakt je voorkeur als geeltje bij de rest, dan is het even zichtbaar als de rest',
-            'Je zegt dat je een voorkeur hebt, of draagt de sessie over aan iemand anders',
-            'Je laat de groep stemmen en noemt je voorkeur als eerste, zodat het open is',
+            'Je houdt het voor je en vraagt op de drie opties even lang door',
+            'Je plakt je eigen voorkeur als geeltje tussen die van de groep',
+            'Je zegt het vooraf en vraagt of de groep jou als leider wil',
+            'Je laat de groep eerst kiezen en vertelt het daarna meteen',
           ],
-          answer: 'Je zegt dat je een voorkeur hebt, of draagt de sessie over aan iemand anders',
-          why: 'Neutraliteit breek je met een eigen geeltje, een sturende vraag of de volgorde van sprekers. Heb je een belang, zeg het dan hardop of draag de sessie over. Een geeltje van de facilitator leest de groep al snel als het antwoordblad.',
+          answer: 'Je zegt het vooraf en vraagt of de groep jou als leider wil',
+          why: 'Je hebt een belang, en dan kan elke vraag die je stelt sturend lijken. Zeg het vooraf of laat een ander leiden. Even lang doorvragen is genoeg als je er niets aan verdient. Vertel je het pas na de keuze, dan twijfelt iedereen achteraf aan de uitslag.',
         },
         {
           kind: 'best',
@@ -2838,15 +2839,15 @@ export default {
       title: 'Legitimiteit en schijninspraak',
       pre: [
         {
-          q: 'De directie heeft al gekozen voor een nieuwe organisatie, maar wil “het team laten meedenken”. Wat is het grootste risico?',
+          q: 'De directie heeft de nieuwe organisatie al gekozen. Toch vraagt ze het team een middag om ideeën. Een maand later heeft ze voor iets anders echt advies van het team nodig. Wat is dan het grootste risico?',
           options: [
-            'Dat de directie de keuze moet heropenen en daardoor tijd verliest',
-            'Dat mensen merken dat de uitkomst vaststond en minder gaan bijdragen',
-            'Dat de sessie meer tijd kost dan de directie ervoor heeft uitgetrokken',
-            'Dat de ondernemingsraad de sessies als formele inspraak telt',
+            'Dat het team dezelfde ideeën nog een keer inbrengt',
+            'Dat het team wegblijft of er weinig meer over zegt',
+            'Dat het team nu zelf over het onderwerp wil beslissen',
+            'Dat het team veel meer tijd vraagt om mee te denken',
           ],
-          answer: 'Dat mensen merken dat de uitkomst vaststond en minder gaan bijdragen',
-          why: 'Mensen zien snel of hun inbreng iets doet; zo niet, dan blijft de volgende uitnodiging onbeantwoord. Dat vertrouwen is het kapitaal dat een nepsessie opmaakt, ook voor de volgende projectleider.',
+          answer: 'Dat het team wegblijft of er weinig meer over zegt',
+          why: 'Mensen zien snel dat hun inbreng de vorige keer niets deed. Dan is meedenken verspilde moeite, ook als het nu wel telt. Dat vertrouwen verspeel je ook voor de volgende projectleider. Vragen terwijl de uitkomst vaststaat, heet schijninspraak.',
         },
       ],
       parts: [
@@ -2951,15 +2952,17 @@ export default {
       said: 'Wat je hoort in projecten: “Ze vragen onze mening, maar het is toch al besloten.”',
       recall: [
         {
-          q: 'De directie kiest een nieuwe indeling voor de hal. Daarna mogen dertig medewerkers een middag ideeën geven. De indeling blijft zoals hij was, en de medewerkers zijn boos. Wat had de directie het best anders kunnen doen?',
+          kind: 'best',
+          q: 'Een nieuwe indeling van een hal ligt vast door eisen van de brandweer. Alleen de plek van de werkbanken is nog vrij. Dertig medewerkers geven een middag ideeën over de hele hal, en zijn daarna boos. Wat was de beste manier geweest om dat te voorkomen?',
           options: [
-            'De medewerkers achteraf laten stemmen over de indeling',
-            'Een ervaren gespreksleider de middag laten leiden',
-            'Vooraf zeggen wat al vastligt en waarover ze meepraten',
-            'Een paar weken wachten voordat ze de indeling liet zien',
+            'De middag houden voordat de indeling van de hal werd gekozen',
+            'De middag laten leiden door een ervaren iemand van buiten',
+            'In de uitnodiging zetten dat het om de werkbanken gaat',
+            'Na de middag per idee uitleggen waarom het niet kon',
           ],
-          answer: 'Vooraf zeggen wat al vastligt en waarover ze meepraten',
-          why: 'De boosheid komt niet door de indeling, maar doordat hun mening werd gevraagd terwijl er niets meer te kiezen was. Dat heet schijninspraak. Een betere gespreksleider, een stemming of wachten verandert daar niets aan. Een directie mag zelf beslissen, als ze dat maar eerlijk zegt.',
+          answer: 'In de uitnodiging zetten dat het om de werkbanken gaat',
+          close: 'Na de middag per idee uitleggen waarom het niet kon',
+          why: 'Dan bedenkt niemand ideeën voor iets wat al vastligt. Achteraf uitleggen moet ook, en is het beste als alles echt nog open was en je een deel niet overneemt. Hier komt de uitleg te laat. Eerder vragen helpt niet: de eisen van de brandweer liggen toch vast.',
         },
         {
           q: 'Je nodigt 20 medewerkers uit om mee te denken over een nieuw rooster. De directie leest wat eruit komt en neemt daarna zelf het besluit. Wat schrijf je daarover in de uitnodiging?',
@@ -3959,15 +3962,15 @@ export default {
       said: 'Wat je hoort in projecten: “Het event was geweldig, maar daarna is er niets meer gebeurd.”',
       recall: [
         {
-          q: 'Een manager zegt: “Ons kaizen-event kost niets extra, die acht mensen staan toch al op de loonlijst.” Welk antwoord klopt?',
+          q: 'Een manager wil acht operators vier dagen vrijmaken voor een kaizen-event, een korte verbeterweek. Hij zegt: “Dat kost niets extra, ze staan toch op de loonlijst.” Met welke vraag laat je hem zien wat het wel kost?',
           options: [
-            'Hun gewone werk blijft liggen of moet worden opgevangen, dus het kost wel degelijk iets',
-            'Hun loon loopt toch door, dus het gaat vooral om de rekening van de begeleider',
-            'Hun uren zijn gratis, maar de zaal, de lunches en het materiaal kosten natuurlijk wel geld',
-            'Hun uren tellen pas mee als het team ’s avonds moet doorwerken om het af te krijgen',
+            '“Wie doet die vier dagen hun gewone werk?”',
+            '“Wat verdienen deze acht mensen per uur?”',
+            '“Wat kosten de zaal en de lunches die week?”',
+            '“Wat levert de verbetering ons per jaar op?”',
           ],
-          answer: 'Hun gewone werk blijft liggen of moet worden opgevangen, dus het kost wel degelijk iets',
-          why: 'Ook wie toch betaald wordt, kan tijdens het event zijn eigen werk niet doen. Dat werk blijft liggen, komt terug als overwerk of gaat naar een vervanger, en er kan productie wegvallen.',
+          answer: '“Wie doet die vier dagen hun gewone werk?”',
+          why: 'Hun loon loopt inderdaad door, dus met het uurloon overtuig je hem niet. Maar hun werk blijft liggen, komt terug als overwerk of gaat naar een vervanger. Dat zijn de echte kosten. De opbrengst heb je pas daarna nodig, om te zien of het de moeite waard is.',
         },
         {
           q: 'De sponsor van een kaizen-event van vier dagen vraagt wat hij zelf moet doen. Wat zeg je?',
@@ -4041,15 +4044,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een afdeling wil een team een week lang een storing laten aanpakken (kaizen-event). De storing komt twee keer per jaar voor. Wat zeg je daarover?',
+          q: 'Een machine valt ongeveer twee keer per jaar uit, op onverwachte momenten. Niemand weet waardoor. De afdeling wil er een team een week op zetten: een kaizen-event. Wat raad je aan?',
           options: [
-            'Prima, een event van een week lost ook zeldzame storingen op',
-            'Doen, maar plan het in de week waarin de storing meestal optreedt',
-            'Doen, maar sla de opvolglijst over om tijd te winnen',
-            'Een event past slecht: dit probleem heeft metingen over maanden nodig',
+            'Doen, in de maand waarin de laatste storing was',
+            'Doen, met de leverancier van de machine in het team',
+            'Niet doen, maar het dagelijks in het teamoverleg bespreken',
+            'Niet doen, maar maandenlang bijhouden wat er gebeurt',
           ],
-          answer: 'Een event past slecht: dit probleem heeft metingen over maanden nodig',
-          why: 'De kans is groot dat de storing die week niet optreedt, en dan valt er niets te zien. Noteer daarom een paar maanden lang wat er rond de machine gebeurt. Een kaizen-event past bij problemen die je elke dag ziet.',
+          answer: 'Niet doen, maar maandenlang bijhouden wat er gebeurt',
+          why: 'De kans is klein dat de storing net in die week komt, en dan valt er niets te zien. Schrijf dus maandenlang op wat er rond de machine gebeurt. Een event met de leverancier past als je het probleem elke dag ziet. Dagelijks bespreken levert zonder gegevens vooral meningen op.',
         },
       ],
       situation: {

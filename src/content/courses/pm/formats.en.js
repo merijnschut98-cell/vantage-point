@@ -1846,15 +1846,16 @@ export default {
       title: 'Facilitation as a craft',
       pre: [
         {
-          q: 'A sponsor asks: “Can you lead a session in which everyone agrees with my plan?” What do you do first?',
+          lintOk: 'Naar bezwaren vragen is een goede voorbereiding; hier komt het voor de vraag wat open is.',
+          q: 'A sponsor asks: “Can you lead a session in which everyone agrees with my plan?” You do not know yet whether his plan is completely fixed. What do you ask him first?',
           options: [
-            'You say yes and design the session so that the group works towards the plan',
-            'You say no straight away: a plan that is fixed does not deserve a session',
-            'You say yes and prepare a strong presentation that sells the plan',
-            'You ask what is really open and what the session produces',
+            '“Which objections do you expect, so that I can prepare?”',
+            '“Who is most against it, so that I can talk to them first?”',
+            '“How much time is there, so that I can plan in questions?”',
+            '“What in the plan can still change through the session?”',
           ],
-          answer: 'You ask what is really open and what the session produces',
-          why: 'Perhaps the plan is fixed, but the group may still choose how to introduce it. Then a session is useful. If everything really is fixed, call it a presentation. If you say yes at once, the group feels fooled.',
+          answer: '“What in the plan can still change through the session?”',
+          why: 'If everything is fixed, it is a presentation and you call it that. If the group may still choose how it is introduced, a session is useful. Exploring objections and opponents helps after that, but if you start there you help to sell a plan and the group feels fooled.',
         },
       ],
       parts: [
@@ -1954,26 +1955,26 @@ export default {
       said: 'What you hear in projects: “Just run a session, support will follow by itself.”',
       recall: [
         {
-          q: 'You are given a session for 25 employees and the sponsor wants “mostly that they feel involved”. What do you agree with the sponsor before you say yes?',
+          q: 'A sponsor asks you to lead a session with 25 employees, “mainly so that they feel involved”. After his previous session nobody heard anything more about the ideas. What do you agree this time before you say yes?',
           options: [
-            'What is fixed and what is open, what happens to the output, who decides',
-            'The build-up of the day, the format per block and who leads the session',
-            'Who comes, how long the session takes and who sends the invitation',
-            'Which output the sponsor wants and how you lead the group there',
+            'What the group can shape, and who decides on the outcome',
+            'Which formats fit, and who leads the small groups',
+            'Who will be invited, and how much time they get for it',
+            'Which ideas he already has, and where you bring those in',
           ],
-          answer: 'What is fixed and what is open, what happens to the output, who decides',
-          why: 'The contract says where the group has influence and where it has not. The agenda and the invitation come after; and agreeing a wanted output beforehand turns the session into a performance.',
+          answer: 'What the group can shape, and who decides on the outcome',
+          why: 'People only feel involved when their idea ends up somewhere. So it must be settled beforehand what is open, who decides and what happens with the outcome. You choose the participants and formats after that: they depend on what there is to choose.',
         },
         {
-          q: 'You are the facilitator and prefer one of the three options on the board. What do you do?',
+          q: 'You lead a session in which a group chooses from three options. With option B your firm gets a follow-up assignment. The group does not know that. What do you do?',
           options: [
-            'You keep your preference to yourself and ask follow-up questions mainly on the options that appeal to you',
-            'You stick your preference on a note with the rest, so it is as visible as the rest',
-            'You say you have a preference, or hand the session over to someone else',
-            'You let the group vote and name your preference first, so it is open',
+            'You keep it to yourself and ask equally long about the three options',
+            'You stick your own preference on a note among those of the group',
+            'You say so beforehand and ask if the group wants you to lead',
+            'You let the group choose first and tell them right after that',
           ],
-          answer: 'You say you have a preference, or hand the session over to someone else',
-          why: 'You break neutrality with a note of your own, a leading question or the order of speakers. If you have a stake, say so aloud or hand the session over. A facilitator’s sticky note soon gets read as the answer sheet.',
+          answer: 'You say so beforehand and ask if the group wants you to lead',
+          why: 'You have an interest, and then every question you ask may look steering. Say so beforehand or let someone else lead. Asking equally long is enough when you earn nothing from it. If you tell them only after the choice, everyone doubts the result.',
         },
         {
           kind: 'best',
@@ -2838,15 +2839,15 @@ export default {
       title: 'Legitimacy and consultation theatre',
       pre: [
         {
-          q: 'Management has already chosen a new organisation, but wants to “let the team think along”. What is the biggest risk?',
+          q: 'Management has already chosen the new organisation. Still it asks the team for ideas for an afternoon. A month later it really needs the team’s advice on something else. What is the biggest risk then?',
           options: [
-            'That management has to reopen the choice and loses time',
-            'That people notice the outcome was fixed and contribute less',
-            'That the session takes more time than management set aside',
-            'That the works council counts the sessions as formal consultation',
+            'That the team brings in the same ideas once more',
+            'That the team stays away or says little about it',
+            'That the team now wants to decide on the subject itself',
+            'That the team asks for far more time to think along',
           ],
-          answer: 'That people notice the outcome was fixed and contribute less',
-          why: 'People quickly see whether their input does anything; if not, the next invitation goes unanswered. That trust is the capital a fake session uses up, also for the next project manager.',
+          answer: 'That the team stays away or says little about it',
+          why: 'People quickly see that their input did nothing last time. Then thinking along is wasted effort, even if it does count now. You lose that trust for the next project leader as well. Asking while the outcome is fixed is called consultation theatre.',
         },
       ],
       parts: [
@@ -2951,15 +2952,17 @@ export default {
       said: 'What you hear in projects: “They ask for our opinion, but it has been decided anyway.”',
       recall: [
         {
-          q: 'Management chooses a new layout for the hall. After that thirty employees may give ideas for an afternoon. The layout stays as it was, and the employees are angry. What would have been the best thing to do differently?',
+          kind: 'best',
+          q: 'A new layout of a hall is fixed by fire safety requirements. Only the place of the workbenches is still free. Thirty employees give ideas about the whole hall for an afternoon, and are angry afterwards. What would have been the best way to prevent that?',
           options: [
-            'Have the employees vote on the layout afterwards',
-            'Have an experienced facilitator lead that whole afternoon',
-            'Say beforehand what is fixed and what they can still shape',
-            'Wait a few weeks before showing them the layout',
+            'Hold the afternoon before the layout of the hall was chosen',
+            'Have an experienced person from outside lead the afternoon',
+            'Say in the invitation that it is about the workbenches',
+            'Explain per idea after the afternoon why it was not possible',
           ],
-          answer: 'Say beforehand what is fixed and what they can still shape',
-          why: 'The anger does not come from the layout, but from being asked for an opinion when there was nothing left to choose. That is called consultation theatre. A better facilitator, a vote or waiting changes nothing about that. Management may decide by itself, as long as it says so honestly.',
+          answer: 'Say in the invitation that it is about the workbenches',
+          close: 'Explain per idea after the afternoon why it was not possible',
+          why: 'Then nobody thinks up ideas for something that is already fixed. Explaining afterwards is needed too, and is best when everything really was open and you do not adopt some of it. Here the explanation comes too late. Asking earlier does not help: the fire safety requirements are fixed anyway.',
         },
         {
           q: 'You invite 20 employees to think along about a new roster. Management reads what comes out and then takes the decision itself. What do you write about that in the invitation?',
@@ -3959,15 +3962,15 @@ export default {
       said: 'What you hear in projects: “The event was great, but nothing happened afterwards.”',
       recall: [
         {
-          q: 'A manager says: “Our kaizen event costs nothing extra, the eight people are on the payroll anyway.” Which reply is right?',
+          q: 'A manager wants to free eight operators for four days for a kaizen event, a short improvement week. He says: “That costs nothing extra, they are on the payroll anyway.” Which question shows him what it does cost?',
           options: [
-            'Their usual work waits or needs cover for those days, so it has a real price',
-            'Their wages run anyway, so the facilitator’s fee is the cost that matters',
-            'Their hours are free, yet the room, the lunches and the materials still cost money',
-            'Their hours count once the team has to work late to get the event done',
+            '“Who does their usual work on those four days?”',
+            '“What do these eight people earn per hour?”',
+            '“What do the room and the lunches cost that week?”',
+            '“What does the improvement bring us per year?”',
           ],
-          answer: 'Their usual work waits or needs cover for those days, so it has a real price',
-          why: 'People who are paid anyway still cannot do their own work during the event. That work waits, comes back as overtime or goes to a replacement, and production may be lost.',
+          answer: '“Who does their usual work on those four days?”',
+          why: 'Their wages do run on, so you will not convince him with the hourly wage. But their work is left lying, comes back as overtime or goes to a replacement. Those are the real costs. You need the proceeds only after that, to see whether it is worth it.',
         },
         {
           q: 'The sponsor of a four-day kaizen event asks what the sponsor has to do personally. What do you say?',
@@ -4041,15 +4044,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A department wants a team to spend a week tackling a failure (kaizen event). The failure happens twice a year. What do you say about that?',
+          q: 'A machine breaks down about twice a year, at unexpected moments. Nobody knows why. The department wants to put a team on it for a week: a kaizen event. What do you advise?',
           options: [
-            'Fine, an event of one week also solves rare failures',
-            'Do it, but plan it in the week in which the failure usually occurs',
-            'Do it, but skip the follow-up list to save time',
-            'An event fits badly: this problem needs measurements over months',
+            'Do it, in the month in which the last failure was',
+            'Do it, with the supplier of the machine in the team',
+            'Don’t do it, but discuss it daily in the team meeting',
+            'Don’t do it, but record for months what happens',
           ],
-          answer: 'An event fits badly: this problem needs measurements over months',
-          why: 'The failure will probably not occur that week, and then there is nothing to see. So write down for a few months what happens around the machine. A kaizen event fits problems you see every day.',
+          answer: 'Don’t do it, but record for months what happens',
+          why: 'The chance is small that the failure comes in that very week, and then there is nothing to see. So write down for months what happens around the machine. An event with the supplier fits when you see the problem every day. Without data, daily discussion mostly brings opinions.',
         },
       ],
       situation: {
