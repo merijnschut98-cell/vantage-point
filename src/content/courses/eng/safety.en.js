@@ -1182,10 +1182,17 @@ export default {
           id: 'zones',
           title: 'Zones around live parts',
           teach: [
-            'NEN-EN 50110 draws zones around live parts. The live working zone is so close that you could touch the live part; entering it counts as live working, done only by specially trained crews with special tools and procedures. Around it lies the vicinity zone: work there needs measures such as screens, distance and supervision by a skilled person. The distances depend on the voltage and are given in the standard.\n\nDutch grid operators add sector rules on top: the BEI, the sector’s rules for operating electrical installations.',
+            'NEN-EN 50110 draws zones around live parts. The live working zone is so close that you can touch the part, or that the current can jump across. Entering it counts as live working, done only by specially trained crews with special tools and procedures. Around it lies the vicinity zone: you touch nothing, but you are close.\n\nThe distances depend on the voltage and are given in the standard. Dutch grid operators add sector rules on top: the BEI, the sector’s rules for operating electrical installations.',
+            'Working close to a live part? The rule is: switch off first. Only when that demonstrably cannot be done is there another way.\n\nPreferably a screen or insulating cover in front of the part. People with electrical instruction may then work there. People without it may do so only while a skilled person watches all the time.\n\nNo screen possible? Then you keep a safe distance. Only people with electrical instruction may do that. Everyone hears beforehand where the limit is, and somebody makes sure nobody gets too close.',
           ],
-          why: ['The closer you get to a live part, the greater the chance that you touch it or that an arc forms. That is why there are zones with their own rules, and only trained people may enter the innermost one.'],
-          simpler: ['Think of a field with a bull. Only the farmer, who knows the animal, steps inside the fence. Along the outside you keep your distance while somebody keeps watch. The zones around live parts work that way: the innermost for trained crews, the next with distance and supervision.'],
+          why: [
+            'The closer you get to a live part, the greater the chance that you touch it or that an arc forms. That is why there are zones with their own rules, and only trained people may enter the innermost one.',
+            'With the power off, a wrong step cannot give a shock. A screen also stops you when you stumble. Distance only works if you know where the danger is and keep paying attention.',
+          ],
+          simpler: [
+            'Think of a field with a bull. Only the farmer, who knows the animal, steps inside the fence. Close along the fence you do not just stroll either. The zones around live parts work that way: the innermost for trained crews, the next only with precautions.',
+            'Think of a deep pit on a building site. Best is to fill it in. If you cannot, you put a fence around it, and a visitor walks with a guide. If a fence is impossible too, only people who know the pit come near, and they stay well away from the edge.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
@@ -1215,7 +1222,7 @@ export default {
         {
           q: 'An arc flash, a kind of electrical explosion, releases a lot of heat. There are several imaginary boundaries around a switch cabinet. One of them is the arc flash boundary. What does it show?',
           hint: 'Around a cabinet you can get hurt in different ways. Which of them goes with the words arc flash?',
-          options: ['How far out your bare skin can still get a serious burn', 'How far out you are so close that you work live', 'How far out your work needs shielding and supervision', 'How far out you can still be hit by flying metal'],
+          options: ['How far out your bare skin can still get a serious burn', 'How far out you are so close that you work live', 'How far out a screen has to keep you from touching', 'How far out you can still be hit by flying metal'],
           answer: 'How far out your bare skin can still get a serious burn',
           why: 'At this boundary the heat has dropped to 1.2 cal/cm²: bare skin can only just get a second-degree burn there. So closer in you need protective clothing. The other distances are about touching: the live working zone and the vicinity zone around it.',
         },
@@ -1245,11 +1252,11 @@ export default {
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',
         },
         {
-          q: 'Painters have to work close to a part that is live. Switching off first is the rule, but here that is demonstrably impossible. They stay outside touching range. What has to be arranged at the least?',
+          q: 'Painters without electrical training have to work close to a part that is live. Switching off first is the rule, but here that is demonstrably impossible. They do not need to touch the part. What has to be arranged at the least?',
           hint: 'You touch nothing, but one wrong step is enough. What has to be arranged before you start?',
           options: ['Arc-rated clothing, a face shield and gloves for the crew', 'A screen in front of the part, and a skilled person watching', 'Insulated tools and a crew trained for live working', 'Tape, a sign near the part and a briefing beforehand'],
           answer: 'A screen in front of the part, and a skilled person watching',
-          why: 'One wrong step or a long ladder touches the part, and that can be fatal. A screen prevents that, and the skilled person steps in. Clothing or tape stops nobody. A special crew works inside touching range; this is the vicinity zone around it. If the power can go off after all, always switch off first.',
+          why: 'One wrong step or a long ladder touches the part, and that can be fatal. A screen prevents that, and the skilled person sees danger that painters do not. Clothing or tape stops nobody. Insulated tools are for a crew that touches the part itself. If the power can go off after all, always switch off first.',
         },
       ],
       practice: [
@@ -1260,7 +1267,7 @@ export default {
             ['Incident energy', 'How much heat reaches the person working on the cabinet'],
             ['Arc flash boundary', 'How far away you can still get a serious burn without protection'],
             ['Live working zone', 'Right next to the voltage, where specially trained crews may go'],
-            ['Vicinity zone', 'A little further off, where you work with shielding and supervision'],
+            ['Vicinity zone', 'A little further off, where you need a screen or a safe distance'],
           ],
           why: 'The heat decides which clothing someone needs. The arc flash boundary (where the heat has dropped to 1.2 cal/cm²) says who has to stay away. The two zones are about something else: the danger of touching a live part.',
         },
@@ -1298,7 +1305,7 @@ export default {
         },
         {
           term: 'Vicinity zone',
-          def: 'The zone around the live working zone where work needs measures such as screens, distance or supervision.',
+          def: 'The zone around the live working zone. If the power cannot go off, a screen or a safe distance is needed here.',
         },
       ],
     },

@@ -1195,10 +1195,17 @@ export default {
           id: 'zones',
           title: 'Zones rond spanning',
           teach: [
-            'NEN-EN 50110 tekent zones rond spanningvoerende delen. De zone voor werken onder spanning (live working zone) ligt zo dichtbij dat je het spanningvoerende deel zou kunnen aanraken; wie erin komt, werkt onder spanning, en dat doen alleen speciaal opgeleide ploegen met speciaal gereedschap en eigen procedures. Daaromheen ligt de nabijheidszone (vicinity zone): werk daar vraagt maatregelen zoals afschermen, afstand en toezicht door een vakbekwaam persoon. De afstanden hangen af van de spanning en staan in de norm.\n\nNetbeheerders hebben daarbovenop eigen sectorregels, de BEI (Bedrijfsvoering Elektrische Installaties).',
+            'NEN-EN 50110 tekent zones rond delen onder spanning. De zone voor werken onder spanning (live working zone) ligt zo dichtbij dat je het deel kunt aanraken, of dat de stroom kan overspringen. Wie erin komt, werkt onder spanning. Dat doen alleen speciaal opgeleide ploegen met speciaal gereedschap en eigen procedures. Daaromheen ligt de nabijheidszone (vicinity zone): je raakt niets aan, maar bent wel dichtbij.\n\nDe afstanden hangen af van de spanning en staan in de norm. Netbeheerders hebben daarbovenop eigen sectorregels, de BEI (Bedrijfsvoering Elektrische Installaties).',
+            'Moet je werken vlak bij een deel onder spanning? De regel is: eerst uitschakelen. Alleen als dat aantoonbaar niet kan, is er een andere manier.\n\nLiefst een scherm of isolerende kap voor het deel. Dan mogen mensen met elektrische instructie er werken. Mensen zonder die instructie mogen het alleen als een vakbekwaam persoon steeds toekijkt.\n\nKan een scherm niet? Dan houd je een veilige afstand. Dat mogen alleen mensen met elektrische instructie. Vooraf hoort iedereen waar de grens ligt, en iemand let op dat niemand te dichtbij komt.',
           ],
-          why: ['Hoe dichter je bij een spanningvoerend deel komt, hoe groter de kans dat je het raakt of dat er een boog ontstaat. Daarom zijn er zones met eigen regels, en alleen opgeleide mensen mogen in de binnenste.'],
-          simpler: ['Denk aan een weiland met een stier. Alleen de boer, die het dier kent, stapt binnen het hek. Buiten langs het hek houd je afstand en let iemand op. Zo werken de zones om onderdelen onder spanning: binnenin de getrainde ploeg, daaromheen afstand en toezicht.'],
+          why: [
+            'Hoe dichter je bij een spanningvoerend deel komt, hoe groter de kans dat je het raakt of dat er een boog ontstaat. Daarom zijn er zones met eigen regels, en alleen opgeleide mensen mogen in de binnenste.',
+            'Is de spanning eraf, dan kan een misstap geen schok geven. Een scherm houdt je ook tegen als je struikelt. Afstand werkt alleen als je weet waar het gevaar zit en blijft opletten.',
+          ],
+          simpler: [
+            'Denk aan een weiland met een stier. Alleen de boer, die het dier kent, stapt binnen het hek. Ook vlak langs het hek loop je niet zomaar. Zo werken de zones om onderdelen onder spanning: binnenin de getrainde ploeg, daaromheen alleen met maatregelen.',
+            'Denk aan een diepe put op een bouwplaats. Het beste is de put dichtgooien. Kan dat niet, dan zet je er een hek omheen, en een bezoeker loopt mee met een begeleider. Kan ook een hek niet, dan komen er alleen mensen die de put kennen, en die blijven ruim van de rand.',
+          ],
           ask: ['r2', 'c0'],
         },
         {
@@ -1228,7 +1235,7 @@ export default {
         {
           lintOk: 'A line marked for visitors is a real boundary on a switchgear floor, easily taken for the arc flash boundary.', q: 'Bij een vlamboog, een soort elektrische explosie, komt veel hitte vrij. Rond een schakelkast horen verschillende denkbeeldige grenzen. Eén daarvan is de vlambooggrens. Wat geeft die aan?',
           hint: 'Rond een kast kun je op verschillende manieren gewond raken. Welke daarvan hoort bij het woord vlamboog?',
-          options: ['Tot waar je blote huid nog een ernstige brandwond kan oplopen', 'Tot waar je zo dichtbij bent dat je onder spanning werkt', 'Tot waar je werk afscherming en toezicht nodig heeft', 'Tot waar je nog geraakt kunt worden door rondvliegend metaal'],
+          options: ['Tot waar je blote huid nog een ernstige brandwond kan oplopen', 'Tot waar je zo dichtbij bent dat je onder spanning werkt', 'Tot waar een scherm je tegen aanraken moet beschermen', 'Tot waar je nog geraakt kunt worden door rondvliegend metaal'],
           answer: 'Tot waar je blote huid nog een ernstige brandwond kan oplopen',
           why: 'Op deze grens is de hitte gezakt tot 1,2 cal/cm²: blote huid kan daar nog net een tweedegraads brandwond krijgen. Dichterbij heb je dus beschermende kleding nodig. De andere afstanden gaan over aanraken: de zone voor werken onder spanning en de nabijheidszone daaromheen.',
         },
@@ -1258,11 +1265,11 @@ export default {
           why: 'Hoe langer een vlamboog brandt, hoe meer hitte. Schakelt de beveiliging later uit, dan komt er meer hitte vrij dan op het label staat, en kiest een ploeg te lichte bescherming. Een dik pak op goed geluk helpt niet: je weet niet of het genoeg is.',
         },
         {
-          q: 'Schilders moeten werken vlak bij een deel dat onder spanning staat. Eerst uitschakelen is de regel, maar dat kan hier aantoonbaar niet. Ze blijven buiten de aanraakzone. Wat moet er minstens geregeld zijn?',
+          q: 'Schilders zonder elektrische opleiding moeten werken vlak bij een deel dat onder spanning staat. Eerst uitschakelen is de regel, maar dat kan hier aantoonbaar niet. Ze hoeven het deel niet aan te raken. Wat moet er minstens geregeld zijn?',
           hint: 'Je raakt niets aan, maar één misstap is genoeg. Wat moet er dan al geregeld zijn voordat je begint?',
           options: ['Vlamboogkleding, een gelaatsscherm en handschoenen voor de ploeg', 'Een scherm voor het deel, en steeds een vakman die toeziet', 'Geïsoleerd gereedschap en een ploeg voor werk onder spanning', 'Een lint, een waarschuwingsbord bij het deel en een bespreking'],
           answer: 'Een scherm voor het deel, en steeds een vakman die toeziet',
-          why: 'Eén misstap of een lange ladder raakt het deel, en dat kan dodelijk zijn. Een scherm voorkomt dat, en de vakman grijpt in. Kleding of een lint houdt niemand tegen. Een speciale ploeg werkt ín de aanraakzone; dit is de nabijheidszone eromheen. Kan de spanning er wel af, schakel dan altijd eerst uit.',
+          why: 'Eén misstap of een lange ladder raakt het deel, en dat kan dodelijk zijn. Een scherm voorkomt dat, en de vakman ziet gevaar dat schilders niet zien. Kleding of een lint houdt niemand tegen. Geïsoleerd gereedschap is voor een ploeg die het deel zelf aanraakt. Kan de spanning er toch af, schakel dan altijd eerst uit.',
         },
       ],
       practice: [
@@ -1273,7 +1280,7 @@ export default {
             ['Invallende energie', 'Hoeveel hitte er aankomt bij wie aan de kast werkt'],
             ['Vlambooggrens', 'Tot waar je zonder bescherming een ernstige brandwond kunt krijgen'],
             ['Zone voor werken onder spanning', 'Vlak bij de spanning, waar speciaal opgeleide ploegen mogen komen'],
-            ['Nabijheidszone', 'Iets verder weg, waar je werkt met afscherming en toezicht'],
+            ['Nabijheidszone', 'Iets verder weg, waar een scherm of veilige afstand nodig is'],
           ],
           why: 'De hitte bepaalt welke kleding iemand nodig heeft. De vlambooggrens (waar de hitte tot 1,2 cal/cm² is gezakt) zegt wie op afstand moet blijven. De twee zones gaan over iets anders: het gevaar dat je een deel onder spanning raakt.',
         },
@@ -1311,7 +1318,7 @@ export default {
         },
         {
           term: 'Nabijheidszone',
-          def: 'De zone rond de zone voor werken onder spanning, waar werk maatregelen vraagt zoals afschermen, afstand of toezicht.',
+          def: 'De zone rond de zone voor werken onder spanning. Kan de spanning er niet af, dan is hier een scherm of een veilige afstand nodig.',
         },
       ],
     },
