@@ -9,6 +9,7 @@
 // picks, and prints it, so parallel runs in several worktrees never collide.
 // E2E_PORT=nnnn forces a port. The server closes on exit, failure and SIGINT;
 // the script never kills a process it did not start.
+import { toCard, seeCard, goOn, rate } from './deck.mjs';
 import { cardStill } from './still.mjs';
 import { startServer } from './serve.mjs';
 import { microSections } from './micro.mjs';
@@ -239,8 +240,8 @@ async function playRound() {
   await page.getByRole('button', { name: 'Klaar' }).click();
   await page.locator('.stats').first().waitFor();
   // The round counts once it is rated and closed.
-  await page.locator('.rate-btn').nth(3).click();
-  await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
+  await rate(page, 4);
+  await goOn(page);
   await page.waitForFunction((k) => (JSON.parse(localStorage.getItem(k)).history || []).length === 1, KEY);
   await page.goto(BASE);
 }
@@ -1510,7 +1511,7 @@ await step('lesson: 3 rounds', async () => {
     }
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor();
-    await page.locator('.coach-card .scores').waitFor({ timeout: 5000 });
+    await seeCard(page, '.coach-card .scores', { timeout: 5000 });
     await page.locator('.rate-btn').nth(3).click();
     if (i === 0) await shot('04-feedback');
     await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
@@ -1593,7 +1594,7 @@ await step('live conversation: 4 turns then feedback with dialogue', async () =>
   await page.locator('.chat-controls .btn-primary', { hasText: 'Afronden' }).waitFor({ timeout: 15000 });
   await shot('11-convo-end');
   await page.locator('.chat-controls .btn-primary', { hasText: 'Afronden' }).click();
-  await page.locator('.coach-card .scores').waitFor({ timeout: 5000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   const req = await page.evaluate(() => window.__coachReq);
   if (!/Them: /.test(req.messages[0].content) || !/Him: /.test(req.messages[0].content)) throw new Error('dialogue missing in coach request');
   const n = await page.evaluate(() => window.__partnerReqs);
@@ -1614,7 +1615,7 @@ await step('story chain shows a twist and passes it to the coach', async () => {
   await page.locator('.twist:not([hidden])').waitFor({ timeout: 12000 });
   await shot('12-story');
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.coach-card .scores').waitFor({ timeout: 5000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   const req = await page.evaluate(() => window.__coachReq);
   if (!/Twists that appeared, in order: (?!\(none\))/.test(req.messages[0].content)) throw new Error('twists missing in coach request');
 });
@@ -1629,7 +1630,7 @@ await step('pause drill shows live counters and pause stats', async () => {
   await page.waitForTimeout(1000); // let the fake mic finish its sentence (under 5 words = too short)
   await shot('13-pause');
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.stats.two').waitFor({ timeout: 5000 });
+  await seeCard(page, '.stats.two', { timeout: 5000 });
   await shot('14-pause-feedback');
 });
 
@@ -1677,7 +1678,7 @@ await step('finish while recording keeps the last answer', async () => {
   await mic.waitFor({ timeout: 15000 });
   await mic.click(); await page.waitForTimeout(1100);
   await page.locator('.chat-controls .btn-ghost', { hasText: 'Afronden' }).click();
-  await page.locator('.coach-card .scores').waitFor({ timeout: 8000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 8000 });
   const req = await page.evaluate(() => window.__coachReq);
   const hims = (req.messages[0].content.match(/^Him: /gm) || []).length;
   if (hims !== 2) throw new Error(`expected 2 user turns, got ${hims}`);
@@ -1702,9 +1703,9 @@ await step('say it again shows a before/after comparison', async () => {
     await page.waitForTimeout(1300);
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor();
-    if (i === 0) await page.locator('main > .btn-ghost', { hasText: 'Zeg het nog eens' }).click();
+    if (i === 0) await (await toCard(page, '.say-again')).click();
   }
-  await page.locator('.compare-card').waitFor({ timeout: 3000 });
+  await seeCard(page, '.compare-card', { timeout: 3000 });
   await shot('17-compare');
 });
 
@@ -1718,7 +1719,7 @@ await step('coach checks recognition: misheard pairs show, and the transcript ca
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
   const card = page.locator('.coach-card');
-  await card.locator('.scores').waitFor({ timeout: 5000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   // Card shots: the sticky header would cover the top of a tall card.
   await page.addStyleTag({ content: '.coach-shot header.top { visibility: hidden; }' });
   await page.evaluate(() => document.body.classList.add('coach-shot'));
@@ -1742,7 +1743,7 @@ await step('coach checks recognition: misheard pairs show, and the transcript ca
   const req = await page.evaluate(() => window.__coachReq);
   if (!req.messages[0].content.includes('over de brug en de rivier')) throw new Error('corrected text not sent');
   if (!/corrected the transcript by hand/.test(req.messages[0].content)) throw new Error('coach not told about the correction');
-  if (!(await page.locator('.transcript').innerText()).includes('over de brug en de rivier')) throw new Error('transcript on screen not updated');
+  if (!(await page.locator('.transcript').textContent()).includes('over de brug en de rivier')) throw new Error('transcript on screen not updated');
   if (await card.locator('.misheard').count()) throw new Error('empty misheard list still shows a block');
   // Dark theme: the same card with misheard items and the open editor.
   await page.evaluate(() => { window.__misheard = [{ heard: 'river', likely: 'rivier' }, { heard: 'like a', likely: 'echt een' }]; window.__app.updateSettings({ theme: 'dark' }); });
@@ -1798,7 +1799,7 @@ await step('daily quests: cold start completes a quest with a toast', async () =
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
   await page.locator('.stats').first().waitFor();
-  await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
+  await goOn(page);
   await page.locator('.toast', { hasText: 'Opdracht' }).waitFor({ timeout: 3000 });
   await page.locator('.quest.done').first().waitFor({ timeout: 3000 });
 });
@@ -1848,7 +1849,7 @@ await step('personal best card on a real-length round', async () => {
   await page.locator('textarea').fill(Array.from({ length: 40 }, (_, i) => `woord${i}`).join(' '));
   await page.waitForTimeout(5500);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.pb-card').waitFor({ timeout: 3000 });
+  await seeCard(page, '.pb-card', { timeout: 3000 });
   await shot('21-pb');
 });
 
@@ -2058,6 +2059,7 @@ await step('challenge link opens the same prompt and offers a reply', async () =
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
   await page.locator('.stats').first().waitFor();
+  await toCard(page, '.challenge-btn');
   await page.getByRole('button', { name: /Antwoord met jouw resultaat/ }).click();
   await page.locator('.toast').first().waitFor({ timeout: 3000 });
   await shot('31-challenge-reply');
@@ -2098,8 +2100,9 @@ await step('spaced re-attempt: due prompt on home, compared with last time', asy
   await page.locator('.phase-label.go').waitFor({ timeout: 20000 });
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await seeCard(page, '.compare-card');
   await page.locator('.compare-card', { hasText: 'Vorige keer' }).waitFor();
-  await page.locator('.compare-card').scrollIntoViewIfNeeded();
+  await toCard(page, '.compare-card');
   await shot('34-review-compare');
 });
 
@@ -2168,8 +2171,7 @@ await step('follow-up drill speaks a line and checks question + detail', async (
   await page.locator('.phase-label.go').waitFor({ timeout: 20000 });
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.followup-card').waitFor();
-  await page.locator('.followup-card').scrollIntoViewIfNeeded();
+  await seeCard(page, '.followup-card');
   await shot('39-followup');
 });
 
@@ -2215,11 +2217,10 @@ await step('pace over time and one fix carried to the next round', async () => {
   await open();
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('.stats').first().waitFor({ timeout: 40000 });
-  await page.locator('.pace-card .pace-bar').nth(1).waitFor();
-  await page.locator('.fix-options button').first().click();
-  await page.locator('.pace-card').scrollIntoViewIfNeeded();
+  await seeCard(page, '.pace-card .pace-bar');
   await shot('42-pace');
-  await page.locator('.fix-card').scrollIntoViewIfNeeded();
+  await (await toCard(page, '.fix-options')).locator('button').first().click();
+  await page.locator('.fix-card .fc-back').waitFor();
   await shot('43-fix');
   await open();
   await page.locator('.intro-card .fix-chip').waitFor();
@@ -2273,7 +2274,7 @@ await step('a fresh install opened from a challenge gets the welcome afterwards'
   await p3.waitForTimeout(1300);
   await p3.getByRole('button', { name: 'Klaar' }).click();
   await p3.locator('.stats').first().waitFor();
-  await p3.getByRole('button', { name: /Volgende|Afronden/ }).click();
+  await goOn(p3);
   await p3.locator('.screen.welcome').waitFor();
   await c3.close();
 });
@@ -2386,12 +2387,11 @@ await step('voice variety card after a spoken round (optional toggle)', async ()
   });
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('.stats').first().waitFor({ timeout: 40000 });
-  await page.locator('.voice-card').waitFor({ timeout: 3000 });
+  await seeCard(page, '.voice-card', { timeout: 3000 });
   await page.locator('.voice-card', { hasText: 'Levendige stem' }).waitFor({ timeout: 1000 });
   await page.locator('.voice-card', { hasText: 'zakte aan het eind weg' }).waitFor({ timeout: 1000 });
   const m = await page.evaluate(() => window.__meter);
   if (m.gum !== 1 || m.stopped !== 1 || m.closed !== 1) throw new Error(`meter not cleaned up: ${JSON.stringify(m)}`);
-  await page.locator('.voice-card').scrollIntoViewIfNeeded();
   await shot('45b-voice');
   await page.evaluate(() => window.__app.updateSettings({ voiceStats: false }));
   const off = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).settings.voiceStats);
@@ -2712,9 +2712,8 @@ await step('under pressure: interruption, then a checklist on the reply', async 
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('.cue-text.interrupt').waitFor({ timeout: 20000 });
   await shot('48-pressure');
-  await page.locator('.pressure-card').waitFor({ timeout: 30000 });
+  await seeCard(page, '.pressure-card', { timeout: 30000 });
   if ((await page.locator('.pressure-card p').count()) < 4) throw new Error('checklist missing');
-  await page.locator('.pressure-card').scrollIntoViewIfNeeded();
   await shot('49-pressure-feedback');
 });
 
@@ -2735,7 +2734,8 @@ await step('shadow the stronger version, then say it in your own words', async (
   await page.getByRole('button', { name: 'Start' }).click();
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  // First his own fix, then the stronger version opens.
+  // First his own fix, then the card turns to the stronger version.
+  await seeCard(page, '.self-q');
   await page.locator('.self-q input').fill('begin met mijn punt');
   await shot('51-self-fix');
   await page.getByRole('button', { name: 'Toon de sterkere versie' }).click();
@@ -2749,7 +2749,7 @@ await step('shadow the stronger version, then say it in your own words', async (
   if (await page.locator('.shadow-model').isVisible()) throw new Error('model should be hidden while he repeats it');
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.shadow-card').waitFor();
+  await seeCard(page, '.shadow-card');
   if (await page.locator('.coach-card').count()) throw new Error('shadow rounds should not call the coach');
   await shot('50-shadow');
   await page.getByRole('button', { name: /Nu in je eigen woorden/ }).click();
@@ -2759,6 +2759,7 @@ await step('shadow the stronger version, then say it in your own words', async (
   await page.locator('.phase-label.go').waitFor({ timeout: 20000 });
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await seeCard(page, '.compare-card');
   await page.locator('.compare-card', { hasText: 'Vorige → nu' }).waitFor();
 });
 
@@ -4312,7 +4313,7 @@ await step('listen back: ask once, rounds kept, Terugluisteren plays at 1.25x, c
       }
     };
   });
-  const round = async (rate) => {
+  const round = async (stars) => {
     await page.evaluate(async () => {
       const { makePrompt } = await import('./src/core/lesson.js');
       const { default: nl } = await import('./src/content/prompts.nl.js');
@@ -4324,22 +4325,22 @@ await step('listen back: ask once, rounds kept, Terugluisteren plays at 1.25x, c
     await page.waitForTimeout(1300);
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor({ timeout: 8000 });
-    if (rate) await page.locator('.rate-btn').nth(rate - 1).click();
+    if (stars) await rate(page, stars);
   };
   // 1. Recording is off: the feedback asks once, with the Android caveat.
   await round(4);
+  await seeCard(page, '.record-ask', { timeout: 3000 });
   await page.locator('.record-ask', { hasText: 'Android' }).waitFor({ timeout: 3000 });
-  await page.locator('.record-ask').scrollIntoViewIfNeeded();
   await shot('80-listen-ask');
   await page.getByRole('button', { name: 'Ja, opnemen' }).click();
   await page.locator('.record-ask', { hasText: 'Opnemen staat aan' }).waitFor();
-  await page.getByRole('button', { name: 'Volgende' }).click();
+  await goOn(page);
   // 2. Two recorded rounds on the same prompt; no second question.
   for (const r of [4, 4]) {
     await round(r);
     if (await page.locator('.record-ask').count()) throw new Error('asked twice');
     await page.locator('audio').waitFor({ state: 'attached', timeout: 3000 });
-    await page.getByRole('button', { name: 'Volgende' }).click();
+    await goOn(page);
     await page.locator('.btn-hero').waitFor();
   }
   const mr = await page.evaluate(() => window.__mr);

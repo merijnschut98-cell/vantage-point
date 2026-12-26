@@ -588,7 +588,8 @@ export function renderFeedback(app, params, root) {
     if (!prompt.id || !challengePrompt({ drill: prompt.drill, promptId: prompt.id }, app.content)) return null;
     const reply = app.challengeId === prompt.id;
     return h('button', {
-      class: 'btn btn-ghost',
+      type: 'button',
+      class: 'btn btn-ghost challenge-btn',
       onclick: async () => {
         const text = t('challengeText', t(`drill_${prompt.drill}`), metrics.words, metrics.fillerRate);
         const url = challengeLink(prompt, app.lang, location.href);
@@ -603,6 +604,7 @@ export function renderFeedback(app, params, root) {
   function friendBtn() {
     if (!prompt.id || !challengePrompt({ drill: prompt.drill, promptId: prompt.id }, app.content)) return null;
     return h('button', {
+      type: 'button',
       class: 'btn btn-ghost friend-ask',
       onclick: async () => {
         const nonce = newNonce();
