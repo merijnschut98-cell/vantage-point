@@ -964,7 +964,7 @@ export default {
           "why": "The median, the middle week, does not shift with one outlier, and 46 is the real number of running weeks. But a quiet summer is not like the rest of the year. Without a correction you carry that quiet over into the busy months, and the amount is off."
         },
         {
-          "q": "Your project delivers an estimated 60,000 euro a year. With a quiet autumn it becomes 45,000, and if everyone gets up to speed quickly 70,000. The controller wants to be able to check how certain it is. How do you put it in your report?",
+          "q": "Your project delivers an estimated 60,000 euro a year: 45,000 with a quiet autumn, and 70,000 if everyone learns quickly. The controller wants to be able to check how certain it is. How do you put it in your report?",
           "options": [
             "As 60,000 euro, with the calculation in the appendix",
             "As at least 45,000 euro, with the calculation in the appendix",
@@ -1980,7 +1980,7 @@ export default {
           "why": "It can still happen and nobody can solve it now: that is a risk, not a task. The open-items list fits as soon as the training can be planned. After Friday there is no project any more, so someone in the department must watch it. What remains after your measures is called a residual risk."
         },
         {
-          "q": "In a project the steering group chose a buffer of two pallets instead of one. A year later a new manager wants to abolish the buffer, because nobody remembers why it is there. In which document should he have been able to find that?",
+          "q": "In a project the steering group chose a buffer of two pallets instead of one. A year later a new manager wants to abolish it, because nobody remembers why it is there. In which document should that be explained?",
           "options": [
             "In the project’s decision log",
             "In the project’s issue log",

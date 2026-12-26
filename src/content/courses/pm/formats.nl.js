@@ -2953,7 +2953,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Een nieuwe indeling van een hal ligt vast door eisen van de brandweer. Alleen de plek van de werkbanken is nog vrij. Dertig medewerkers geven een middag ideeën over de hele hal, en zijn daarna boos. Wat was de beste manier geweest om dat te voorkomen?',
+          q: 'De eisen van de brandweer leggen de indeling van een hal vast; alleen de plek van de werkbanken is vrij. Dertig medewerkers geven een middag ideeën over de hele hal en zijn daarna boos. Wat had dat het beste voorkomen?',
           options: [
             'De middag houden voordat de indeling van de hal werd gekozen',
             'De middag laten leiden door een ervaren iemand van buiten',

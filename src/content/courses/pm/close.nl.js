@@ -1980,7 +1980,7 @@ export default {
           "why": "Het kan nog gebeuren en niemand kan het nu oplossen: dat is een risico, geen taak. De openpuntenlijst past zodra de opleiding wel gepland kan worden. Na vrijdag is er geen project meer, dus moet iemand van de afdeling erop letten. Wat overblijft na je maatregelen heet een restrisico."
         },
         {
-          "q": "Bij een project koos de stuurgroep voor een buffer van twee pallets in plaats van één. Een jaar later wil een nieuwe manager de buffer afschaffen, want niemand weet nog waarom hij er staat. In welk stuk had hij dat moeten kunnen vinden?",
+          "q": "Bij een project koos de stuurgroep een buffer van twee pallets in plaats van één. Een jaar later wil een nieuwe manager hem afschaffen, want niemand weet nog waarom hij er staat. In welk stuk had hij dat kunnen vinden?",
           "options": [
             "In de besluitenlijst van het project",
             "In de probleemlijst van het project",

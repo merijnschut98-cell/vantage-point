@@ -653,7 +653,7 @@ export default {
       title: 'De route van de klant: gates, PMO en niet beginnen',
       pre: [
         {
-          q: 'Het projectbureau (PMO) van een klant werkt met twaalf vaste formulieren. Je project is kort, dus je wilt er een paar weglaten. Volgende week moet je voorstel er liggen, en je kent de regels nog niet. Wat vraag je het PMO?',
+          q: 'Het projectbureau (PMO) van een klant werkt met twaalf formulieren. Je project is kort, dus je wilt er een paar weglaten. Volgende week moet je voorstel er liggen, en je kent de regels nog niet. Wat vraag je het PMO?',
           options: [
             '“Mag ik een kortere set voorstellen die ons tien uur scheelt?”',
             '“Welke formulieren zijn verplicht, en welke leest iemand echt?”',
@@ -1718,7 +1718,7 @@ export default {
           why: 'Het projectbureau vertrouwt op de methode, dus laat zien wat die zelf zegt: pas haar aan de grootte van het project aan. Dat schrijft PeopleCert, de eigenaar van PRINCE2. Dat de sponsor akkoord is of dat het tijd scheelt, is ook waar, maar dan kan het bureau nog steeds zeggen dat het geen PRINCE2 is.',
         },
         {
-          q: 'Een klant beslist na elke fase van drie maanden of een project doorgaat. De directie komt daar één keer per kwartaal voor bijeen. Jouw team werkt in rondes van twee weken, omdat de operators vaak moeten bijsturen. Hoe breng je die twee bij elkaar?',
+          q: 'Een klant beslist na elke fase van drie maanden of een project doorgaat. De directie komt één keer per kwartaal bijeen. Jouw team werkt in rondes van twee weken, omdat de operators vaak moeten bijsturen. Hoe combineer je die twee?',
           options: [
             'Vraag de directie om na een ronde van twee weken te beslissen',
             'Maak van de fase één lange ronde, die eindigt bij het besluit',

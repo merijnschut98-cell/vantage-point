@@ -813,13 +813,13 @@ export default {
             "Which employees need coaching first?",
             "How much do these errors cost us per month?",
             "How long ago was everyone’s last training?",
-            "Which screen or form causes most errors?"
+            "At which screen or form do most errors occur?"
           ],
-          "answer": "Which screen or form causes most errors?",
+          "answer": "At which screen or form do most errors occur?",
           "why": "If everyone makes the errors equally often, it is not down to a few people or too little experience. So look for what makes the work hard: a screen, a form, time pressure. Coaching is the right question when the errors pile up with a few people."
         },
         {
-          "q": "Your team asked “why?” five times and ended at a shortage of planners. In weeks with too few planners 40 percent of the requests are late. In weeks with enough planners it is 25 percent. What do you conclude from that?",
+          "q": "Your team asked “why?” five times and ended at a shortage of planners. In weeks with too few planners 40 percent of the requests are late, in weeks with enough planners 25 percent. What do you conclude from that?",
           "options": [
             "The shortage explains the delay; that has to be solved first",
             "The shortage explains nothing; the team has to start again",

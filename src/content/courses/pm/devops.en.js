@@ -1665,7 +1665,7 @@ export default {
       title: 'Steering with DORA without breaking the measure',
       pre: [
         {
-          q: 'A software team puts 20 new versions live per month. From 50 it gets a bonus. The team itself decides what counts as a version, and nothing changes in the way of working. What will you probably see after three months?',
+          q: 'A software team puts 20 new versions live per month. From 50 it gets a bonus. The team decides what counts as a version, and nothing changes in the way of working. What will you probably see after three months?',
           options: [
             'Over 50 versions, of which customers notice little',
             'Over 50 versions, of which fewer go wrong than before',
@@ -1769,7 +1769,7 @@ export default {
       recall: [
         {
           lintOk: 'Meer programmeurs is een gewone reflex bij traag leveren; de drie dagen in de vraag sluiten het uit.',
-          q: 'A change in the software takes five weeks to reach the customer. The programming takes three days and the installing an hour. Nobody knows where the rest of the time goes. Management wants to speed it up. What do you suggest?',
+          q: 'A change in the software takes five weeks to reach the customer. Programming takes three days, and installing an hour. Nobody knows where the rest of the time goes. Management wants to speed it up. What do you suggest?',
           options: [
             'Automate the installing, so that it takes minutes',
             'Add a programmer, so that the code is ready sooner',
@@ -2599,7 +2599,7 @@ export default {
       title: 'Rolling back or fixing forward',
       pre: [
         {
-          q: 'A new version of an ordering program stores name and address separately; they used to be together in one field. After an hour full of new orders you find a fault. A colleague wants to put the old version back. What is the biggest problem with that?',
+          q: 'A new version of an ordering program stores name and address separately; they used to share one field. After an hour of orders it shows a fault, and a colleague wants the old version back. What is the biggest problem?',
           options: [
             'The fault is probably in the old version as well',
             'The old version cannot read the orders from that hour',
@@ -2703,7 +2703,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'After an update an ordering program uses a wrong VAT rate. The cause is known, and a repaired version can be tested within twenty minutes. The previous version had a security leak, which is now closed. What is the best choice?',
+          q: 'After an update an ordering program uses a wrong VAT rate. The cause is known, and a repaired version can be tested in twenty minutes. The previous version had a security leak, now closed. What is the best choice?',
           hint: 'How long does going forward take, and what do you bring back if you go backwards?',
           options: [
             'Test the repaired version and put it live',
@@ -3642,16 +3642,16 @@ export default {
       said: 'What you hear at a CAB: “It’s just a printer. Why do I have to wait a week for that?”',
       recall: [
         {
-          q: 'A team changes the software of a filling machine weekly. In ten weeks the line stood still twice afterwards. The meeting beforehand takes three days each time. The team asks: “Can we do it without the meeting from now on?” What do you answer?',
+          q: 'A team changes the software of a filling machine weekly. In ten weeks the line stood still twice afterwards. The meeting beforehand takes three days each time. The team asks to skip it from now on. What do you answer?',
           options: [
-            '“Yes, if you put two changes into one.”',
-            '“Yes, because you know this work better than the meeting.”',
+            '“Yes, but bundle it into one change per month then.”',
+            '“Yes, once we have approved your way of working.”',
             '“Not yet. First build a test and a quick way back.”',
-            '“No. Have the meeting look at it twice from now on.”',
+            '“No. Have the supplier join that meeting as well.”',
           ],
           answer: '“Not yet. First build a test and a quick way back.”',
           hint: 'What earns a change the right to skip the meeting?',
-          why: 'A standstill two times out of ten is no small risk, however well the team knows the work. With a test and a quick way back it becomes one, and then the meeting can go. ITIL calls that a standard change. Bundling makes a fault bigger and harder to find.',
+          why: 'A standstill two times out of ten is no small risk, however well the team knows the work. With a test and a quick way back it becomes one, and then approving it once is enough. ITIL calls that a standard change. Bundling makes a fault bigger and harder to find.',
         },
         {
           q: 'A help desk puts a few new colleagues into the system daily. That has gone well for years, but a meeting still has to give permission each time. What is the best solution according to ITIL, a collection of practices for IT management?',
@@ -3665,12 +3665,12 @@ export default {
           why: 'The risk is small and known, so a meeting adds nothing except waiting. You assess the procedure once, not each time it is carried out. That is called a standard change. This way the meeting has time left for what is risky.',
         },
         {
-          q: 'An IT team gets 300 alerts a day from its systems. Someone is on duty all day to look at them. Still a real failure was missed yesterday. What helps most to see the next one?',
+          q: 'An IT team gets 300 alerts a day from its systems, and nearly always nothing is wrong. Someone looks at them all day. Still a real failure was missed yesterday. What helps most to see the next one?',
           options: [
             'Drop alerts until nearly every alert is a real one',
             'Divide the alerts, so that everyone looks at thirty',
-            'Collect the alerts in an overview at the end of the day',
-            'Send the alerts on to the supplier of the system as well',
+            'Have a second person go through the alerts in the evening',
+            'Sort the alerts by the system that they come from',
           ],
           answer: 'Drop alerts until nearly every alert is a real one',
           why: 'Whoever keeps getting false alarms stops believing the real one. Divided, the failure is still one real alert among thirty of noise. Dividing fits when the alerts are right and there is simply too much work. An andon cord in a factory works the same way: it has to mean something, and somebody has to come.',

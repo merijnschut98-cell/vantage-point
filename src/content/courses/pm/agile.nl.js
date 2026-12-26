@@ -2669,7 +2669,6 @@ export default {
           why: '4 × 9 = 36 maanden. Omlaag deel je door vier: 2,25 maanden. Zo breed is de marge als je nog bijna niets weet. Hoe meer je hebt uitgezocht en gebouwd, hoe smaller hij wordt. Daarom heet dit de onzekerheidskegel.',
         },
         {
-          lintOk: 'Een gecorrigeerde beste gok wordt vaak als voorspelling gepresenteerd; er staat geen kans bij, en dat test de vraag.',
           q: 'De stuurgroep kan de klant een vroege of een late opleverdatum beloven. Ze wil zelf kiezen hoeveel risico ze daarmee neemt. Met welk antwoord van jouw team kan dat?',
           hint: 'Wat moet je van een datum weten om te zien hoe riskant hij is?',
           options: [
@@ -3524,7 +3523,6 @@ export default {
       title: 'Sturen op flow: verwachtingen, veroudering en bezetting',
       pre: [
         {
-          lintOk: 'Gelijk blijven of evenredig meestijgen zijn de twee intuïties van wie wachtrijen niet kent; de les laat de steile curve zien.',
           q: 'Programmeurs zijn voor 80 procent volgepland, en nieuw werk wacht gemiddeld vier dagen. Het werk komt onregelmatig binnen en de klussen verschillen in lengte. Hun manager plant ze voortaan voor 90 procent vol. Wat gebeurt er waarschijnlijk met de wachttijd?',
           options: [
             'Die zakt een beetje, naar ongeveer drie dagen',

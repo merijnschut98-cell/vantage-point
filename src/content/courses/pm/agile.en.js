@@ -2667,7 +2667,6 @@ export default {
           why: '4 × 9 = 36 months. Downwards you divide by four: 2.25 months. The margin is that wide when you know next to nothing. The more you have worked out and built, the narrower it gets. That is why it is called the cone of uncertainty.',
         },
         {
-          lintOk: 'An adjusted best guess is often presented as a forecast; it carries no probability, which is what is tested.',
           q: 'The steering group can promise the customer an early or a late delivery date. It wants to choose for itself how much risk it takes. Which answer from your team makes that possible?',
           hint: 'What do you need to know about a date to see how risky it is?',
           options: [
@@ -3522,8 +3521,7 @@ export default {
       title: 'Managing flow: expectations, ageing and utilisation',
       pre: [
         {
-          lintOk: 'Staying the same or rising in proportion are the two intuitions without queueing knowledge; the lesson shows the steep curve.',
-          q: 'Programmers are booked for 80 percent, and new work waits four days on average. The work comes in irregularly and the jobs differ in length. From now on their manager books them for 90 percent. What probably happens to the waiting time?',
+          q: 'Programmers are booked for 80 percent, and new work waits four days on average. Work comes in irregularly and jobs differ in length. From now on their manager books them for 90 percent. What probably happens to the waiting time?',
           options: [
             'It drops a little, to about three days',
             'It more than doubles, to about nine days',

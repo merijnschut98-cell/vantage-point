@@ -818,7 +818,7 @@ export default {
           "why": "Maakt iedereen de fouten even vaak, dan ligt het niet aan een paar mensen of aan te weinig ervaring. Zoek dus wat het werk moeilijk maakt: een scherm, een formulier, haast. Coaching is de goede vraag als de fouten zich bij enkele mensen ophopen."
         },
         {
-          "q": "Je team vroeg vijf keer “waarom?” en kwam uit op een tekort aan planners. In weken met te weinig planners is 40 procent van de aanvragen te laat. In weken met genoeg planners is dat 25 procent. Wat leid je daaruit af?",
+          "q": "Je team vroeg vijf keer “waarom?” en kwam uit op een tekort aan planners. In weken met te weinig planners is 40 procent van de aanvragen te laat, in weken met genoeg planners 25 procent. Wat leid je daaruit af?",
           "options": [
             "Het tekort verklaart de vertraging; dat moet eerst worden opgelost",
             "Het tekort verklaart niets; het team moet opnieuw beginnen",

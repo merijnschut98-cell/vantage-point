@@ -1769,7 +1769,7 @@ export default {
       recall: [
         {
           lintOk: 'Meer programmeurs is een gewone reflex bij traag leveren; de drie dagen in de vraag sluiten het uit.',
-          q: 'Een wijziging in de software doet er vijf weken over om bij de klant te komen. Het programmeren duurt drie dagen en het installeren een uur. Waar de rest van de tijd heen gaat, weet niemand. De directie wil het versnellen. Wat stel je voor?',
+          q: 'Een wijziging in de software bereikt de klant pas na vijf weken. Programmeren duurt drie dagen, installeren een uur. Waar de rest van de tijd heen gaat, weet niemand. De directie wil het versnellen. Wat stel je voor?',
           options: [
             'Het installeren automatiseren, zodat het minuten kost',
             'Een programmeur erbij, zodat de code eerder af is',
@@ -2599,7 +2599,7 @@ export default {
       title: 'Terugdraaien of vooruit herstellen',
       pre: [
         {
-          q: 'Een nieuwe versie van een bestelprogramma slaat naam en adres apart op; eerst stonden ze samen in één vak. Na een uur vol nieuwe bestellingen vind je een fout. Een collega wil de oude versie terugzetten. Wat is daarbij het grootste probleem?',
+          q: 'Een nieuwe versie van een bestelprogramma slaat naam en adres apart op; eerst stonden ze samen in één vak. Na een uur vol bestellingen wil een collega de oude versie terugzetten, vanwege een fout. Wat is daarbij het grootste probleem?',
           options: [
             'De fout zit dan waarschijnlijk ook in de oude versie',
             'De oude versie kan de bestellingen van dat uur niet lezen',
@@ -2703,7 +2703,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Na een update rekent een bestelprogramma met een verkeerd btw-tarief. De oorzaak is bekend, en een herstelde versie is binnen twintig minuten getest. In de vorige versie zat een lek in de beveiliging, dat nu gedicht is. Wat is de beste keuze?',
+          q: 'Na een update rekent een bestelprogramma met een verkeerd btw-tarief. De oorzaak is bekend, en een herstelde versie is in twintig minuten getest. In de vorige versie zat een beveiligingslek, dat nu dicht is. Wat is de beste keuze?',
           hint: 'Hoe lang duurt vooruitgaan, en wat haal je terug als je achteruitgaat?',
           options: [
             'De herstelde versie testen en die live zetten',
@@ -2738,7 +2738,7 @@ export default {
           why: 'Op de vergeten computer zette de schakelaar oude code aan, en die begon uit zichzelf te handelen. Had hij stilgestaan, dan was de schade klein gebleven. De andere computers deden wat ze moesten doen. Twee lessen: haal oude code weg in plaats van een schakelaar te hergebruiken, en controleer of iedere computer dezelfde versie heeft.',
         },
         {
-          q: 'Bij de vorige update bleef het team de hele nacht zoeken naar de fout. Om zes uur begon de ploeg, en toen was het te laat om nog terug te gaan naar het oude systeem. Welke afspraak in het plan voorkomt dat zaterdag?',
+          q: 'Bij de vorige update zocht het team de hele nacht naar de fout. Om zes uur begon de ploeg, en toen kon men niet meer terug naar het oude systeem. Welke afspraak in het plan voorkomt dat zaterdag?',
           hint: 'Ze konden wel terug. Wat ontbrak er die nacht?',
           options: [
             'Wie op welk moment besluit om terug te gaan',
@@ -3644,14 +3644,14 @@ export default {
         {
           q: 'Een team past wekelijks de software van een vulmachine aan. In tien weken stond de lijn daarna twee keer stil. Het overleg vooraf kost telkens drie dagen. Het team vraagt: “Mag het voortaan zonder overleg?” Wat antwoord je?',
           options: [
-            '“Ja, als jullie twee wijzigingen in één keer doen.”',
-            '“Ja, want jullie kennen dit werk beter dan het overleg.”',
+            '“Ja, maar bundel het dan tot één wijziging per maand.”',
+            '“Ja, als wij jullie werkwijze één keer hebben goedgekeurd.”',
             '“Nog niet. Bouw eerst een test en een snelle weg terug.”',
-            '“Nee. Laat het overleg er voortaan twee keer naar kijken.”',
+            '“Nee. Laat ook de leverancier in het overleg meekijken.”',
           ],
           answer: '“Nog niet. Bouw eerst een test en een snelle weg terug.”',
           hint: 'Waarmee verdient een wijziging het dat het overleg wordt overgeslagen?',
-          why: 'Twee van de tien keer stilstand is geen klein risico, hoe goed het team het werk ook kent. Met een test en een snelle weg terug wordt het dat wel, en dan kan het overleg weg. ITIL noemt dat een standaardwijziging. Bundelen maakt een fout groter en lastiger te vinden.',
+          why: 'Twee van de tien keer stilstand is geen klein risico, hoe goed het team het werk ook kent. Met een test en een snelle weg terug wordt het dat wel, en dan is één keer goedkeuren genoeg. ITIL noemt dat een standaardwijziging. Bundelen maakt een fout groter en lastiger te vinden.',
         },
         {
           q: 'Een helpdesk zet elke dag een paar nieuwe collega’s in het systeem. Dat gaat al jaren goed, maar toch moet elke keer een overleg toestemming geven. Wat is hier de beste oplossing volgens ITIL, een verzameling werkwijzen voor IT-beheer?',
@@ -3665,12 +3665,12 @@ export default {
           why: 'Het risico is klein en bekend, dus een overleg voegt niets toe behalve wachttijd. Je beoordeelt één keer de werkwijze, niet iedere keer de uitvoering. Dat heet een standaardwijziging. Zo houdt het overleg tijd over voor wat wel riskant is.',
         },
         {
-          q: 'Een IT-team krijgt 300 meldingen per dag van zijn systemen. Er heeft de hele dag iemand dienst die ze bekijkt. Toch werd gisteren een echte storing gemist. Wat helpt het meest om de volgende wel te zien?',
+          q: 'Een IT-team krijgt 300 meldingen per dag, en bijna altijd is er niets aan de hand. Iemand bekijkt ze de hele dag. Toch werd gisteren een echte storing gemist. Wat helpt het meest om de volgende te zien?',
           options: [
             'Meldingen schrappen tot bijna iedere melding echt is',
             'Meldingen verdelen, zodat iedereen er dertig bekijkt',
-            'Meldingen verzamelen in een overzicht aan het eind van de dag',
-            'Meldingen ook doorsturen naar de leverancier van het systeem',
+            'Meldingen ’s avonds door een tweede persoon laten nalopen',
+            'Meldingen sorteren op het systeem waar ze vandaan komen',
           ],
           answer: 'Meldingen schrappen tot bijna iedere melding echt is',
           why: 'Wie steeds vals alarm krijgt, gelooft het echte ook niet meer. Ook verdeeld blijft de storing dertig keer ruis met één echte ertussen. Verdelen past als de meldingen kloppen en er gewoon te veel werk is. Bij een andonkoord in de fabriek geldt hetzelfde: het moet iets betekenen, en er moet iemand komen.',

@@ -2844,10 +2844,10 @@ export default {
             'That the team brings in the same ideas once more',
             'That the team stays away or says little about it',
             'That the team now wants to decide on the subject itself',
-            'That the team asks for far more time to think along',
+            'That the team asks for far more time to give its input',
           ],
           answer: 'That the team stays away or says little about it',
-          why: 'People quickly see that their input did nothing last time. Then thinking along is wasted effort, even if it does count now. You lose that trust for the next project leader as well. Asking while the outcome is fixed is called consultation theatre.',
+          why: 'People quickly see that their input did nothing last time. Then giving input feels like wasted effort, even if it does count now. You lose that trust for the next project leader as well. Asking while the outcome is fixed is called consultation theatre.',
         },
       ],
       parts: [
@@ -2953,7 +2953,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'A new layout of a hall is fixed by fire safety requirements. Only the place of the workbenches is still free. Thirty employees give ideas about the whole hall for an afternoon, and are angry afterwards. What would have been the best way to prevent that?',
+          q: 'Fire safety rules fix the new layout of a hall; only the place of the workbenches is free. Thirty employees spend an afternoon giving ideas about the whole hall, and are angry afterwards. What would have prevented that best?',
           options: [
             'Hold the afternoon before the layout of the hall was chosen',
             'Have an experienced person from outside lead the afternoon',

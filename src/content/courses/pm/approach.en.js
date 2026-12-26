@@ -649,7 +649,7 @@ export default {
       title: 'The client’s route: gates, PMO and not starting',
       pre: [
         {
-          q: 'A client’s project office (PMO) works with twelve standard forms. Your project is short, so you want to leave some out. Your proposal is due next week, and you do not know the rules yet. What do you ask the PMO?',
+          q: 'A client’s project office (PMO) works with twelve forms. Your project is short, so you want to leave some out. Your proposal is due next week, and you do not know the rules yet. What do you ask the PMO?',
           options: [
             '“May I propose a shorter set that saves us ten hours?”',
             '“Which forms are mandatory, and which does someone really read?”',
@@ -1723,7 +1723,7 @@ export default {
           why: 'The project office trusts the method, so show what it says itself: fit it to the size of the project. That is what PeopleCert, the owner of PRINCE2, writes. That the sponsor agrees or that it saves time is true as well, but then the office can still say that it is not PRINCE2.',
         },
         {
-          q: 'A client decides after each phase of three months whether a project goes on. Management meets for that once a quarter. Your team works in rounds of two weeks, because the operators often need to adjust things. How do you bring the two together?',
+          q: 'A client decides after each three-month phase whether a project goes on. Management meets once a quarter. Your team works in rounds of two weeks, because the operators often need to adjust things. How do you combine the two?',
           options: [
             'Ask management to decide after a round of two weeks',
             'Turn the phase into one long round that ends at the decision',
@@ -1734,7 +1734,7 @@ export default {
           why: 'This way the operators adjust every two weeks and management keeps its moment to decide. Deciding more often only suits a management that has time for it. With one long round you only hear after months whether it is right.',
         },
         {
-          q: 'You lead a small project in a client’s project method and do not want to make needless paper. In a year an auditor comes, who does not know anyone on the team. Which question helps you choose which documents to make?',
+          q: 'You lead a small project in a client’s project method and do not want to make needless paper. In a year an auditor comes, who knows nobody on the team. Which question helps you choose which documents to make?',
           options: [
             'Which documents does the method prescribe for a large project?',
             'Which documents does the steering group like to read now?',
