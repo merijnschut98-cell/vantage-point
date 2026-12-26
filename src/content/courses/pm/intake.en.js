@@ -2873,15 +2873,15 @@ export default {
           why: 'Making extra products also costs extra material. That is why you count what is left, the contribution margin, and not the revenue. That is 3 × €450 = €1,350 a week, and €59,400 over 44 weeks.',
         },
         {
-          q: 'A business case counts the consultant and the tooling. The project also needs two operators four hours a week for eight weeks, but that is not mentioned. Which item is missing?',
+          q: 'A consultant and two operators work together on a machine for eight weeks. The business case counts the consultant, new tooling and a yearly licence. What has probably been forgotten?',
           options: [
-            'The consultant’s days, which are in the proposal',
-            'Tooling the team already has in house',
-            'The 64 hours of the own operators',
-            'Costs that keep running after the start',
+            'Costs that come back yearly after the start',
+            'The tooling that was already in the factory',
+            'The hours of the two operators themselves',
+            'The days on which the consultant works there',
           ],
-          answer: 'The 64 hours of the own operators',
-          why: 'Two operators × 4 hours × 8 weeks is 64 hours that do not run in production. Many business cases leave out the time of their own people and so look cheaper than they are.',
+          answer: 'The hours of the two operators themselves',
+          why: 'Hours spent on the project are not spent in production, so they cost money. They are on no bill, and that is why you easily forget them. The licence comes back each year and is already in there. Tooling that was already there costs the project nothing extra.',
         },
         {
           q: 'A sponsor asks what a business case for a small improvement project shows. Which things belong in it? Select all that apply.',

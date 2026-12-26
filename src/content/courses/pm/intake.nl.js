@@ -2873,15 +2873,15 @@ export default {
           why: 'Extra producten maken kost ook extra materiaal. Daarom reken je met wat er overblijft, de dekkingsbijdrage, en niet met de omzet. Dat is 3 × €450 = €1.350 per week, en over 44 weken €59.400.',
         },
         {
-          q: 'Een businesscase telt de consultant en het gereedschap. Het project vraagt ook twee operators vier uur per week gedurende acht weken, maar daar staat niets over. Welke post ontbreekt?',
+          q: 'Een consultant en twee operators werken acht weken samen aan een machine. De businesscase telt de consultant, nieuw gereedschap en een licentie per jaar. Wat is er waarschijnlijk vergeten?',
           options: [
-            'De dagen van de consultant, die in het voorstel staan',
-            'Het gereedschap dat het team al in huis heeft',
-            'De 64 uur van de eigen operators',
-            'Kosten die na de start blijven doorlopen',
+            'Kosten die na de start jaarlijks terugkomen',
+            'Het gereedschap dat al in de fabriek lag',
+            'De uren van de twee eigen operators',
+            'De dagen waarop de consultant er werkt',
           ],
-          answer: 'De 64 uur van de eigen operators',
-          why: 'Twee operators × 4 uur × 8 weken is 64 uur die niet in productie draaien. Veel businesscases laten de tijd van de eigen mensen weg en lijken daardoor goedkoper dan ze zijn.',
+          answer: 'De uren van de twee eigen operators',
+          why: 'Uren aan het project draaien ze niet in productie, en die kosten dus geld. Ze staan op geen enkele rekening, en daarom vergeet je ze makkelijk. De licentie komt elk jaar terug en staat er al bij. Gereedschap dat er al lag, kost het project niets extra.',
         },
         {
           q: 'Een sponsor vraagt wat een businesscase voor een klein verbeterproject laat zien. Welke dingen horen erin? Kies alle juiste antwoorden.',

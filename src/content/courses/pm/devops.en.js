@@ -139,15 +139,15 @@ export default {
           why: 'If you build again, something slightly different may be in it: a new line of code or another tool. Then your test says nothing about what users get. Passing on the same package is what makes the test worth something.',
         },
         {
-          q: 'In many companies one department builds software and another keeps it running. The builders often want something new, the operators want peace and quiet. What is the idea of DevOps?',
+          q: 'One department builds software, another keeps it running. At each failure they point at each other. What would a company do that works with DevOps?',
           options: [
-            'From now on the operators decide which software is built',
-            'The builders deliver something new less often, so things calm down',
-            'A manager is added who mediates between the two departments',
-            'One team builds the software and also keeps it running itself',
+            'Let the operators have a say in what gets built',
+            'Release a new version less often, so that less goes wrong',
+            'Appoint a manager who mediates between the departments',
+            'Make the builders responsible for running it as well',
           ],
-          answer: 'One team builds the software and also keeps it running itself',
-          why: 'People who are woken up themselves when it goes wrong build more carefully and test better. And people who know the software repair it faster. As long as there are two departments, they push the problem to each other.',
+          answer: 'Make the builders responsible for running it as well',
+          why: 'People who are woken up themselves when it goes wrong build more carefully and test better. And people who know the software repair it faster. Fewer versions sounds safe, but each version then gets bigger, and with a fault you search longer. Mediating leaves the wall between the two standing.',
         },
         {
           kind: 'match',
@@ -1053,14 +1053,14 @@ export default {
       said: 'What an IT manager says: “We hit every deadline, so why would I track DORA numbers?”',
       recall: [
         {
-          q: 'A team measures how fast it recovers when a new version of its own goes wrong. This week there were two failures: a new version broke the order screen, and later the provider’s internet went down. Which one counts?',
+          q: 'A team measures how fast it recovers when a new version goes wrong. This week an update broke the order screen: down for 2 hours. Later the provider’s internet failed: down for 6 hours. Which figure belongs in the measurement?',
           options: [
-            'The one of the order screen, because a new version caused it',
-            'The one of the internet, because nobody could order anything then',
-            'Both, because in both cases the orders stood still',
-            'Neither, because the new version has been put back',
+            '2 hours, because the team did not cause the second failure',
+            '4 hours, because that is the average of the two',
+            '6 hours, because the longest failure counts most',
+            '8 hours, because that is how long customers could not order',
           ],
-          answer: 'The one of the order screen, because a new version caused it',
+          answer: '2 hours, because the team did not cause the second failure',
           hint: 'Ask where each outage came from.',
           why: 'The figure should show how well the team deals with its own changes. It cannot change anything about the provider. If you count that too, you no longer know whether the team is improving. DORA calls this the failed deployment recovery time.',
         },

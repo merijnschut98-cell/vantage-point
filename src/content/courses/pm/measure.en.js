@@ -85,10 +85,10 @@ export default {
           why: 'The mechanic can do it himself, but nobody has asked him. So the company pays twice for the same knowledge. Nothing is made too much or too well, and nobody walks further because of it. So ask people what else they can do.',
         },
         {
-          q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',
-          options: ['Right: what the customer does not pay for goes', 'It stays if the team itself thinks it is good', 'It stays until the operator says it is unnecessary', 'It adds nothing, but has to stay as the law requires it'],
-          answer: 'It adds nothing, but has to stay as the law requires it',
-          why: 'Without that check the factory may not deliver the product, and someone could get hurt. You can see whether it can be done faster or at a better moment. That way you save time without breaking the law.',
+          q: 'Before a product may leave the factory, the law says someone must check that it is safe. A colleague wants to drop that step: “The customer does not pay for it.” What do you say?',
+          options: ['“Fine, then from now on that time goes to the real work.”', '“First ask the team whether they find the check useful.”', '“Good idea, but keep one sample a week.”', '“It stays. We can see whether it can be done faster, though.”'],
+          answer: '“It stays. We can see whether it can be done faster, though.”',
+          why: 'Without that check someone can get hurt, and the factory may not deliver. So dropping it or checking now and then is dangerous, whatever the team thinks. Your colleague is right that the step adds nothing to the product. So make it as short and handy as possible.',
         },
       ],
       practice: [

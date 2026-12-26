@@ -2169,15 +2169,15 @@ export default {
           "why": "If everyone knows from day one that someone checks the work, it is simply part of the job. If you only start after something went wrong, the expert thinks you no longer trust him."
         },
         {
-          "q": "An expert complains: “We don’t have time for paperwork.” Which reply keeps the useful checks and shows respect?",
+          "q": "An expert in your project complains: “All those forms and checks, I have no time for them.” What is the best thing to say?",
           "options": [
-            "“Paperwork is part of the project, so the checks stay as they are.”",
-            "“Which checks do you think actually catch problems? Those we keep.”",
-            "“Fine, then the checks go and you are responsible.”",
-            "“I will ask the sponsor to make the checks compulsory.”"
+            "“I understand, but they simply belong to the project.”",
+            "“Which check has ever found a mistake in your work?”",
+            "“Fine, you are the expert. Then we skip the checks.”",
+            "“I will find someone to fill in the forms for you.”"
           ],
-          "answer": "“Which checks do you think actually catch problems? Those we keep.”",
-          "why": "He may be right that some of the forms achieve nothing. He knows best which check really finds mistakes. If you drop everything, that one useful check disappears too."
+          "answer": "“Which check has ever found a mistake in your work?”",
+          "why": "He may be right that some of the forms achieve nothing, and he knows that best himself. What finds mistakes, you keep; the rest may go. If you skip everything, that one useful check disappears too. If someone else fills them in, nobody really looks any more."
         }
       ],
       "practice": [

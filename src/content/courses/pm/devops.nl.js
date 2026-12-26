@@ -139,15 +139,15 @@ export default {
           why: 'Bouw je opnieuw, dan kan er net iets anders in zitten: een nieuwe regel code of een ander hulpmiddel. Dan zegt je test niets over wat de gebruikers krijgen. Hetzelfde pakket doorgeven maakt de test pas waardevol.',
         },
         {
-          q: 'In veel bedrijven bouwt de ene afdeling software en zorgt de andere dat die blijft draaien. De bouwers willen vaak iets nieuws, de beheerders willen rust. Wat is het idee van DevOps?',
+          q: 'Een afdeling bouwt software, een andere houdt die draaiend. Bij iedere storing wijzen ze naar elkaar. Wat zou een bedrijf doen dat met DevOps werkt?',
           options: [
-            'De beheerders beslissen voortaan welke software er gebouwd wordt',
-            'De bouwers leveren minder vaak iets nieuws, zodat er rust komt',
-            'Er komt een manager bij die tussen de twee afdelingen bemiddelt',
-            'Eén team bouwt de software en houdt haar ook zelf draaiend',
+            'De beheerders laten meebeslissen over wat er gebouwd wordt',
+            'Minder vaak een nieuwe versie uitbrengen, dan gaat er minder mis',
+            'Een manager aanstellen die tussen de afdelingen bemiddelt',
+            'De bouwers ook verantwoordelijk maken voor het draaien',
           ],
-          answer: 'Eén team bouwt de software en houdt haar ook zelf draaiend',
-          why: 'Wie zelf wakker gebeld wordt als het misgaat, bouwt voorzichtiger en test beter. En wie de software kent, herstelt haar sneller. Zolang het twee afdelingen zijn, schuiven ze het probleem naar elkaar door.',
+          answer: 'De bouwers ook verantwoordelijk maken voor het draaien',
+          why: 'Wie zelf wakker gebeld wordt als het misgaat, bouwt voorzichtiger en test beter. En wie de software kent, herstelt haar sneller. Minder versies klinkt veilig, maar elke versie wordt dan groter, en bij een fout zoek je langer. Bemiddelen laat de muur tussen de twee staan.',
         },
         {
           kind: 'match',
@@ -1053,14 +1053,14 @@ export default {
       said: 'Wat een IT-manager zegt: “We halen alle deadlines, dus waarom zou ik DORA-cijfers bijhouden?”',
       recall: [
         {
-          q: 'Een team meet hoe snel het herstelt als een eigen nieuwe versie fout gaat. Deze week waren er twee storingen: een nieuwe versie brak het bestelscherm, en later viel het internet van de provider uit. Welke telt mee?',
+          q: 'Een team meet hoe snel het herstelt als een nieuwe versie misgaat. Deze week brak een update het bestelscherm: 2 uur stil. Later viel het internet van de provider uit: 6 uur stil. Welk getal hoort in de meting?',
           options: [
-            'Die van het bestelscherm, want die kwam door een nieuwe versie',
-            'Die van het internet, want toen kon niemand iets bestellen',
-            'Allebei, want in beide gevallen lagen de bestellingen stil',
-            'Geen van beide, want de nieuwe versie is weer teruggezet',
+            '2 uur, want de tweede storing kwam niet door het team',
+            '4 uur, want dat is het gemiddelde van de twee',
+            '6 uur, want de langste storing telt het zwaarst',
+            '8 uur, want zo lang konden klanten niet bestellen',
           ],
-          answer: 'Die van het bestelscherm, want die kwam door een nieuwe versie',
+          answer: '2 uur, want de tweede storing kwam niet door het team',
           hint: 'Kijk waar elke storing vandaan kwam.',
           why: 'Het cijfer moet laten zien hoe goed het team met zijn eigen wijzigingen omgaat. Aan de provider kan het niets veranderen. Tel je die mee, dan weet je niet meer of het team beter wordt. DORA noemt dit de failed deployment recovery time.',
         },

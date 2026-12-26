@@ -1089,16 +1089,16 @@ export default {
           hint: 'What do you pay per month, and what once?',
         },
         {
-          q: 'A company buys a software package from a big supplier. Besides that it hires a second company, the implementation partner. What does that second company do?',
+          q: 'A company has bought a software package from a big supplier. It also hires a second company: the implementation partner. What does that second company mainly do?',
           hint: 'The package is finished, but does not know your company yet. What has to happen then?',
           options: [
-            'It makes the software and brings out new versions',
-            'It checks whether the supplier’s price is right',
-            'It manages the computers the software runs on',
-            'It gets the package ready for your company',
+            'Make and bring out new versions of the package',
+            'Find out which package suits the company best',
+            'Manage the computers the package runs on',
+            'Set up the package, and train people to use it',
           ],
-          answer: 'It gets the package ready for your company',
-          why: 'The package arrives bare: it does not know your products, customers and other systems. The partner arranges that, together with your people. There are often two contracts, so record who does what, or they will point at each other.',
+          answer: 'Set up the package, and train people to use it',
+          why: 'The package does not know your products, customers and other systems yet. The partner arranges that, together with your people. The supplier makes new versions, and the choice has already been made here. There are often two contracts, so record who does what, or they will point at each other.',
         },
         {
           q: 'A company used to buy software: one large amount, and then use it for years on its own computers. Now it wants to rent software over the internet (SaaS). What changes about the costs?',

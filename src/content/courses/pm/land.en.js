@@ -2354,15 +2354,15 @@ export default {
           why: '5% − 3% = 2 percentage points; 2% of 3,000,000 = 60,000 pieces; 60,000 × €0.40 = €24,000 a year.',
         },
         {
-          q: 'A project had to make changing over a machine faster. You want to know whether the operators have really started working differently because of the project. What shows you that?',
+          q: 'A project had to make changing over a machine faster. You want to know whether anything has really changed on the floor in how people work. What shows you that best?',
           options: [
-            'There is a new cart with tools ready at the machine',
+            'The new cart with tools is standing ready at the machine',
             'The controller counts a saving of € 30,000 a year',
-            'The whole team took a training course last month',
-            'The operators follow the new steps at each changeover',
+            'The whole crew took the training course last month',
+            'The night crew follows the new steps, without you there',
           ],
-          answer: 'The operators follow the new steps at each changeover',
-          why: 'A cart and a training course are what the project delivered: that is the output. People can receive those and still carry on in the old way. That they work differently is the outcome. After that comes the benefit, the money, but that can have another cause too.',
+          answer: 'The night crew follows the new steps, without you there',
+          why: 'A cart and a training course are what the project delivered: that is the output. People can receive those and still carry on in the old way. If they follow the steps without you too, something has really changed: the outcome. The money is the benefit, and that can have another cause too.',
         },
         {
           q: 'Your project ends in March, but the gain it should bring (the benefit) only comes in the months after. Who should be the owner of that gain?',

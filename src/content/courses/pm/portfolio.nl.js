@@ -1867,10 +1867,10 @@ export default {
       recall: [
         {
           lintOk: 'De consultant die het bedacht als eigenaar zien is een echte vergissing, zeker voor een consultant; de les legt het bij de lijn.',
-          q: 'Door een nieuwe planningstool moet een fabriek minder overwerk krijgen. Iemand moet er ook na het project op letten dat dat echt gebeurt. Wie kan dat het best doen?',
-          options: ['De projectleider die de tool heeft ingevoerd', 'De consultant die de oplossing heeft bedacht', 'De manager die het overwerk uit zijn budget betaalt', 'De afdeling finance, die de kosten iedere maand boekt'],
-          answer: 'De manager die het overwerk uit zijn budget betaalt',
-          why: 'De projectleider vertrekt als het project klaar is, en de besparing moet dan nog komen. De lijnmanager is er nog wel en kan ervoor zorgen dat mensen anders blijven werken. Finance kan het geld tellen, maar kan het werk niet veranderen.',
+          q: 'Een nieuwe planningstool moet een fabriek minder overwerk opleveren. Over een maand is het project klaar. Wie kan er daarna het best voor zorgen dat het overwerk echt daalt?',
+          options: ['De projectleider, want die kent de tool en het plan het best', 'De planner, want die werkt er iedere dag mee', 'De productiemanager, want die betaalt het overwerk', 'De afdeling finance, want die ziet de kosten per maand'],
+          answer: 'De productiemanager, want die betaalt het overwerk',
+          why: 'Hij merkt het in zijn eigen budget en kan het werk anders verdelen. De projectleider is over een maand weg. De planner gebruikt de tool, maar beslist niet over overwerk. Finance kan het geld tellen, maar niets aan het werk veranderen. Zo iemand heet de batenhouder.',
         },
         {
           q: 'Een gereedheidscheck brengt de verspilde ploegdagen terug van 130 naar 80 per maand. Een ploegdag kost € 650. Wat is de baat per jaar?',

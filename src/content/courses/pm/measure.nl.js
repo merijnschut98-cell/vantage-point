@@ -85,10 +85,10 @@ export default {
           why: 'De monteur kan het zelf, maar niemand heeft het hem gevraagd. Zo betaalt het bedrijf twee keer voor dezelfde kennis. Er wordt niets te veel of te mooi gemaakt, en niemand loopt er meer door. Vraag mensen dus wat ze nog meer kunnen.',
         },
         {
-          q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',
-          options: ['Dat klopt: wat de klant niet betaalt, gaat eruit', 'Hij blijft staan als het team hem zelf goed vindt', 'Hij blijft staan tot de operator zelf zegt dat hij overbodig is', 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist'],
-          answer: 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist',
-          why: 'Zonder die controle mag de fabriek het product niet leveren, en kan er iemand gewond raken. Wel kun je kijken of hij sneller of op een beter moment kan. Zo spaar je tijd zonder de wet te overtreden.',
+          q: 'Voordat een product de fabriek uit mag, moet volgens de wet iemand controleren of het veilig is. Een collega wil die stap schrappen: “De klant betaalt er niet voor.” Wat zeg je?',
+          options: ['“Goed, dan gaat die tijd voortaan naar het echte werk.”', '“Vraag eerst aan het team of zij de controle nuttig vinden.”', '“Goed idee, maar houd één steekproef per week.”', '“Die blijft. We kunnen wel kijken of het sneller kan.”'],
+          answer: '“Die blijft. We kunnen wel kijken of het sneller kan.”',
+          why: 'Zonder die controle kan er iemand gewond raken, en mag de fabriek niet leveren. Schrappen of af en toe controleren is dus gevaarlijk, wat het team er ook van vindt. Je collega heeft wel gelijk dat de stap niets aan het product toevoegt. Maak hem daarom zo kort en handig mogelijk.',
         },
       ],
       practice: [

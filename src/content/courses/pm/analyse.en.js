@@ -1816,15 +1816,15 @@ export default {
       "title": "A cause is a hypothesis",
       "pre": [
         {
-          "q": "At a grid operator, requests are often late. A planner says: “That is because paper forms arrive incomplete.” Nobody has counted that yet. What is his statement at this moment?",
+          "q": "At a grid operator, requests are often late. An experienced planner says: “That is because of the paper forms, something is always missing.” What do you do with that statement?",
           "options": [
-            "A fact, because the planner works with the forms daily and sees it happen himself",
-            "The root cause, because he names one concrete reason",
-            "A hypothesis: a statement that you can confirm or refute with data",
-            "An open question, because nobody has measured it yet"
+            "Take it as the cause, because he sees it happen daily",
+            "Leave it out, because one person’s opinion says nothing",
+            "Count whether paper requests are late more often than others",
+            "Replace the paper forms with digital ones right away"
           ],
-          "answer": "A hypothesis: a statement that you can confirm or refute with data",
-          "why": "He names a concrete cause, but nobody has checked it: that is a hypothesis. His experience makes it more likely, not a fact. It is not a question either, because he claims something."
+          "answer": "Count whether paper requests are late more often than others",
+          "why": "His experience is a good tip, but experienced people too mostly remember what stood out. Count it, and you know whether it is right before you spend money on new forms. Such a statement that you can check is called a hypothesis."
         }
       ],
       "parts": [

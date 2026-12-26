@@ -1092,16 +1092,16 @@ export default {
           hint: 'Wat betaal je per maand, en wat één keer?',
         },
         {
-          q: 'Een bedrijf koopt een softwarepakket van een grote leverancier. Daarnaast huurt het een tweede bedrijf in, de implementatiepartner. Wat doet dat tweede bedrijf?',
+          q: 'Een bedrijf heeft een softwarepakket gekocht bij een grote leverancier. Het huurt ook een tweede bedrijf in: de implementatiepartner. Wat doet dat tweede bedrijf vooral?',
           hint: 'Het pakket is af, maar kent jouw bedrijf nog niet. Wat moet er dan gebeuren?',
           options: [
-            'Het maakt de software en brengt nieuwe versies uit',
-            'Het controleert of de prijs van de leverancier klopt',
-            'Het beheert de computers waar de software op draait',
-            'Het maakt het pakket klaar voor jouw bedrijf',
+            'Nieuwe versies van het pakket maken en uitbrengen',
+            'Uitzoeken welk pakket het best bij het bedrijf past',
+            'De computers beheren waar het pakket op draait',
+            'Het pakket instellen, en de mensen ermee leren werken',
           ],
-          answer: 'Het maakt het pakket klaar voor jouw bedrijf',
-          why: 'Het pakket komt kaal binnen: het kent je producten, klanten en andere systemen niet. De partner regelt dat, samen met jouw mensen. Het zijn vaak twee contracten, dus leg vast wie wat doet, anders wijzen ze naar elkaar.',
+          answer: 'Het pakket instellen, en de mensen ermee leren werken',
+          why: 'Het pakket kent je producten, klanten en andere systemen nog niet. De partner regelt dat, samen met jouw mensen. Nieuwe versies maakt de leverancier, en de keuze is hier al gemaakt. Het zijn vaak twee contracten, dus leg vast wie wat doet, anders wijzen ze naar elkaar.',
         },
         {
           q: 'Een bedrijf kocht vroeger software: één groot bedrag, en dan jaren gebruiken op eigen computers. Nu wil het software huren via internet (SaaS). Wat verandert er aan de kosten?',

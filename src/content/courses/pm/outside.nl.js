@@ -2176,15 +2176,15 @@ export default {
           "why": "Weet iedereen vanaf dag één dat er iemand meekijkt, dan hoort het gewoon bij het werk. Begin je er pas mee nadat er iets misging, dan denkt de expert dat je hem niet meer vertrouwt."
         },
         {
-          "q": "Een expert klaagt: “We hebben geen tijd voor papierwerk.” Welk antwoord houdt de nuttige controles over en toont respect?",
+          "q": "Een expert in je project klaagt: “Al die formulieren en controles, daar heb ik geen tijd voor.” Wat zeg je het best?",
           "options": [
-            "“Papierwerk hoort bij het project, dus de controles blijven zoals ze zijn.”",
-            "“Welke controles vangen volgens jou echt problemen? Die houden we.”",
-            "“Prima, dan vervallen de controles en ben jij verantwoordelijk.”",
-            "“Ik vraag de sponsor de controles verplicht te stellen.”"
+            "“Ik snap het, maar ze horen nu eenmaal bij het project.”",
+            "“Welke controle heeft bij jou weleens een fout gevonden?”",
+            "“Goed, jij bent de expert. Dan slaan we de controles over.”",
+            "“Ik zoek iemand die de formulieren voor je invult.”"
           ],
-          "answer": "“Welke controles vangen volgens jou echt problemen? Die houden we.”",
-          "why": "Hij heeft misschien gelijk dat een deel van de formulieren niets oplevert. Hij weet zelf het best welke controle echt fouten vindt. Laat je alles vallen, dan verdwijnt ook die ene nuttige."
+          "answer": "“Welke controle heeft bij jou weleens een fout gevonden?”",
+          "why": "Misschien heeft hij gelijk dat een deel van de formulieren niets oplevert, en hij weet dat zelf het best. Wat fouten vindt, houd je; de rest mag weg. Sla je alles over, dan verdwijnt ook die ene nuttige. Laat je een ander invullen, dan kijkt er niemand meer echt naar."
         }
       ],
       "practice": [

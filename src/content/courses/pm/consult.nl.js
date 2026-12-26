@@ -112,15 +112,15 @@ export default {
           why: 'De klant kent je nog niet goed en zegt makkelijker ja tegen iets kleins. Jij ziet intussen hoe zijn data en zijn mensen echt zijn. Daarna kun je de rest beter schatten, en kunnen jullie allebei zonder ruzie stoppen als het niet past.',
         },
         {
-          q: 'Je schrijft de eerste alinea van een offerte voor een netbeheerder met veel afgezegde klussen. Welke opening past het best?',
+          q: 'Je schrijft een offerte voor een netbeheerder. In het gesprek mopperde de manager vooral over klussen die op het laatste moment niet doorgaan. Met welke zin begin je?',
           options: [
-            '“Vantage helpt al jaren organisaties hun prestaties te verbeteren.”',
-            '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
-            '“Wij werken met een beproefd model in vijf fases.”',
-            '“Onze referenties zijn drie netbeheerders en twee fabrikanten.”',
+            '“Wij helpen al tien jaar netbeheerders met hun planning.”',
+            '“14% van uw klussen valt uit, en dat kost steeds een ploegdag.”',
+            '“Met onze aanpak in vijf fases krijgt u grip op de planning.”',
+            '“Hartelijk dank voor het prettige gesprek van vorige week.”',
           ],
-          answer: '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
-          why: 'De klant leest zijn eigen probleem, met zijn eigen getal, en wil weten hoe het verdergaat. De andere drie zinnen gaan over jou. Wie je bent en hoe je werkt, wil hij pas weten als hij merkt dat je zijn probleem snapt.',
+          answer: '“14% van uw klussen valt uit, en dat kost steeds een ploegdag.”',
+          why: 'De manager leest zijn eigen probleem, met zijn eigen getal, en wil weten hoe het verdergaat. Een bedankje is beleefd, maar past beter in de mail erbij. Wie je bent en hoe je werkt, wil hij pas weten als hij merkt dat je zijn probleem snapt.',
         },
         {
           q: 'Je schrijft een offerte voor een klant die veel te laat levert. In welke volgorde zet je de onderdelen erin?',

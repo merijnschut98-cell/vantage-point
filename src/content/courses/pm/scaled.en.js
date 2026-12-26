@@ -119,15 +119,15 @@ export default {
           why: '8 / 2 = 4 rounds, and 4 − 1 = 3. If you forget that last round, you promise a third too much. In SAFe such a period of eight to twelve weeks is called a PI, and the last round the IP iteration.',
         },
         {
-          q: 'Eight teams work together on one product. A colleague leads their joint meetings and solves problems that affect more than one team. She does not hand out tasks. Which role does she have in SAFe?',
+          q: 'A company works with SAFe. Three of the eight teams have been waiting for each other for days. A colleague brings them together and gets the work moving again. Which role fits that best?',
           options: [
-            'Product Management: chooses what gets built',
-            'Business Owner: watches what it brings the business',
-            'Scrum Master: helps one team to work well',
-            'Release Train Engineer: helps the eight teams together',
+            'Product Management, which chooses the features for the teams',
+            'Business Owner, a manager who watches the result',
+            'Scrum Master, the coach of a Scrum team',
+            'Release Train Engineer, the coach of the train',
           ],
-          answer: 'Release Train Engineer: helps the eight teams together',
-          why: 'With eight teams, problems between teams are left lying because each team thinks another will deal with it. That is what this role is for. A Scrum Master does the same for one team. The other two are about content and results.',
+          answer: 'Release Train Engineer, the coach of the train',
+          why: 'In SAFe the eight teams together are called a train. Problems between teams are easily left lying, because people think someone else will solve it. That is what this role is for. A Scrum Master removes obstacles too, but for his own team. The other two are about content and results.',
         },
         {
           q: 'Eight teams work in periods of ten weeks. No building work is planned in the last two weeks. A manager wants to use those weeks for work that was not finished. What are they mainly meant for?',
@@ -2915,15 +2915,15 @@ export default {
       title: 'Three ways to scale up',
       pre: [
         {
-          q: 'Three teams build one website together. Each part works, but merging them goes wrong every time. What is the smallest change that does something about it?',
+          q: 'Three teams build one website together. What each team makes works. But when you put the parts together, something breaks every time. What is the smallest change that can solve that?',
           options: [
-            'Put a group of managers above the teams, with their own budget',
-            'Merge the three teams into one big team',
-            'Let the teams choose how long their work period is',
-            'Have a small team make sure the parts work together',
+            'Appoint a manager who leads the three teams',
+            'Merge the teams into one big team',
+            'Have the teams build in turn, one after the other',
+            'Have a few people watch over the whole',
           ],
-          answer: 'Have a small team make sure the parts work together',
-          why: 'Nobody watches the whole, so that is the gap to fill. Extra managers or one big team cost much more and solve no more. Different work periods make merging harder. Such a small team comes from the approach Nexus.',
+          answer: 'Have a few people watch over the whole',
+          why: 'Each team watches its own part and nobody the whole. You fill that gap with a few experienced people. A manager does not see why the code clashes, one big team talks a lot and builds less, and working one after the other takes three times as long. Such a small team comes from the approach Nexus.',
         },
       ],
       parts: [
@@ -3010,15 +3010,15 @@ export default {
       said: 'What you hear in the coffee corner at Maasveld: “Do we now have to choose yet another method, or is SAFe simply the only one?”',
       recall: [
         {
-          q: 'Four Scrum teams build one product together. Separately it all works, but the merging keeps going wrong. Apart from that they want to change as little as possible. Which approach fits best?',
+          q: 'Four Scrum teams build one product together, but merging their work keeps going wrong. Apart from that they want to keep the teams and their way of working. Which approach fits best?',
           options: [
-            'LeSS: one list of work and as few extra roles as possible',
-            'Nexus: a small team is added that watches over the merging',
-            'SAFe: fixed roles and layers are added above the teams',
-            'The Spotify model: teams choose for themselves how they work',
+            'LeSS, because it adds almost no roles',
+            'Nexus, because it adds an integration team',
+            'SAFe, because it adds a layer above the teams',
+            'The Spotify model, because teams choose how they work',
           ],
-          answer: 'Nexus: a small team is added that watches over the merging',
-          why: 'Their problem is the merging, and that is exactly where Nexus puts a small team. LeSS does not add such a team. SAFe solves it as well, but with many roles and meetings they are not looking for.',
+          answer: 'Nexus, because it adds an integration team',
+          why: 'Nexus adds one small team that watches the whole; the rest stays as it is. LeSS sounds even lighter, but asks for a big change: teams that build a customer wish from start to finish. SAFe brings many roles they are not looking for. The Spotify model is not an approach with rules.',
         },
         {
           q: 'Three teams are going to build one product together. They choose LeSS, an approach that keeps things as much as possible the same as in ordinary Scrum. How do they work then?',
@@ -3033,15 +3033,15 @@ export default {
           why: 'One product needs one choice of what comes first. If each team chooses separately, they build at cross purposes. Apart from that LeSS adds almost nothing. An extra team for the merging belongs to Nexus and extra leadership above the teams to SAFe.',
         },
         {
-          q: 'A director read a 2012 article about the teams at Spotify. He wants to introduce that “Spotify model” next month, with a manual and fixed steps. Why can that not be done?',
+          q: 'A director read a 2012 article about how teams work at Spotify. He wants to introduce that “Spotify model” at your company next month, with the same names for the teams. What is the best thing to say?',
           options: [
-            'The article describes how one company worked then, not a method',
-            'The method is meant for companies that make apps, not for this one',
-            'It is another name for Nexus, so that is where he must look up the rules',
-            'The method belongs to Spotify, so he has to buy a licence first',
+            '“Good ideas. Which problem do you want to solve?”',
+            '“Good plan, but let us start with two teams first.”',
+            '“That does not work here, because we do not make apps.”',
+            '“Fine, but then buy the manual of that model first.”',
           ],
-          answer: 'The article describes how one company worked then, not a method',
-          why: 'The authors told how it went for them at the time, and the company changed again afterwards. So there is nothing to follow step by step. You can take an idea from it, if it solves a problem you really have.',
+          answer: '“Good ideas. Which problem do you want to solve?”',
+          why: 'The article tells how one company worked at that time. It is not a method with steps, and there is no manual. If you start small, you still mostly copy the names. Take an idea from it if it fits a problem you really have.',
         },
         {
           q: 'A grid operator has eight teams on one product. It wants fixed roles above the teams, joint planning with the business leaders every ten weeks, and software that is ready in time for new stations. Which approach already has all of that in it?',

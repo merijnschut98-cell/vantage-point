@@ -2373,15 +2373,15 @@ export default {
           why: '5% − 3% = 2 procentpunt; 2% van 3.000.000 = 60.000 stuks; 60.000 × € 0,40 = € 24.000 per jaar.',
         },
         {
-          q: 'Een project moest het ombouwen van een machine sneller maken. Je wilt weten of de operators door het project echt anders zijn gaan werken. Waaraan zie je dat?',
+          q: 'Een project moest het ombouwen van een machine sneller maken. Je wilt weten of er op de vloer nu echt iets veranderd is in hoe mensen werken. Waaraan zie je dat het best?',
           options: [
-            'Er staat een nieuwe kar met gereedschap klaar bij de machine',
+            'De nieuwe kar met gereedschap staat klaar bij de machine',
             'De controller telt een besparing van € 30.000 per jaar',
-            'Het hele team heeft vorige maand een training gevolgd',
-            'De operators volgen bij iedere ombouw de nieuwe stappen',
+            'De hele ploeg heeft vorige maand de training gevolgd',
+            'De nachtploeg bouwt om volgens de nieuwe stappen, zonder jou',
           ],
-          answer: 'De operators volgen bij iedere ombouw de nieuwe stappen',
-          why: 'Een kar en een training heeft het project geleverd: dat is de output. Mensen kunnen die krijgen en toch op de oude manier doorgaan. Dat ze anders werken, is de uitkomst. Pas daarna volgt de baat, het geld, maar dat kan ook een andere oorzaak hebben.',
+          answer: 'De nachtploeg bouwt om volgens de nieuwe stappen, zonder jou',
+          why: 'Een kar en een training heeft het project geleverd: dat is de output. Mensen kunnen die krijgen en toch op de oude manier doorgaan. Volgen ze de stappen ook zonder jou, dan is er echt iets veranderd: de uitkomst. Het geld is de baat, en dat kan ook een andere oorzaak hebben.',
         },
         {
           q: 'Je project is in maart klaar, maar de winst die het moet opleveren (de baat) komt pas in de maanden erna. Wie hoort eigenaar van die winst te zijn?',

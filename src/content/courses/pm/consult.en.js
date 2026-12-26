@@ -112,15 +112,15 @@ export default {
           why: 'The client doesn’t know you well yet and says yes more easily to something small. Meanwhile you see what his data and people are really like. After that you can estimate the rest better, and you can both stop without a fight if it doesn’t fit.',
         },
         {
-          q: 'You write the first paragraph of a proposal for a grid operator with many cancelled jobs. Which opening fits best?',
+          q: 'You are writing a proposal for a grid operator. In the talk the manager mostly grumbled about jobs that fall through at the last moment. With which sentence do you begin?',
           options: [
-            '“Vantage has been helping organisations improve their performance for years.”',
-            '“14% of your jobs are cancelled, and each one costs you a crew day.”',
-            '“We work with a proven model in five phases.”',
-            '“Our references are three grid operators and two manufacturers.”',
+            '“We have helped grid operators with their planning for ten years.”',
+            '“14% of your jobs fall through, each costing a crew day.”',
+            '“With our five-phase approach you get a grip on your planning.”',
+            '“Thank you very much for the pleasant conversation last week.”',
           ],
-          answer: '“14% of your jobs are cancelled, and each one costs you a crew day.”',
-          why: 'The client reads his own problem, with his own number, and wants to know how it goes on. The other three sentences are about you. Who you are and how you work only interests him once he sees that you understand his problem.',
+          answer: '“14% of your jobs fall through, each costing a crew day.”',
+          why: 'The manager reads his own problem, with his own number, and wants to know how it goes on. A thank-you is polite, but fits better in the mail that goes with it. Who you are and how you work only interests him once he sees that you understand his problem.',
         },
         {
           q: 'You write a proposal for a client whose deliveries are often late. In which order do you put the parts in it?',

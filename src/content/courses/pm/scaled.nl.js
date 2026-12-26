@@ -119,15 +119,15 @@ export default {
           why: '8 / 2 = 4 rondes, en 4 − 1 = 3. Vergeet je die laatste ronde, dan beloof je een derde te veel. In SAFe heet zo’n periode van acht tot twaalf weken een PI, en de laatste ronde de IP-iteratie.',
         },
         {
-          q: 'Acht teams werken samen aan één product. Een collega leidt hun gezamenlijke bijeenkomsten en lost problemen op waar meer teams last van hebben. Taken uitdelen doet zij niet. Welke rol heeft zij in SAFe?',
+          q: 'Een bedrijf werkt met SAFe. Drie van de acht teams wachten al dagen op elkaar. Een collega brengt ze bij elkaar en regelt dat het werk weer doorgaat. Welke rol past daar het best bij?',
           options: [
-            'Product Management: kiest wat er gebouwd wordt',
-            'Business Owner: let op wat het zakelijk oplevert',
-            'Scrum Master: helpt één team om goed te werken',
-            'Release Train Engineer: helpt de acht teams samen',
+            'Product Management, dat de features voor de teams kiest',
+            'Business Owner, een manager die op het resultaat let',
+            'Scrum Master, de coach van een Scrum-team',
+            'Release Train Engineer, de coach van de trein',
           ],
-          answer: 'Release Train Engineer: helpt de acht teams samen',
-          why: 'Bij acht teams blijven problemen tussen teams liggen, omdat elk team denkt dat een ander het doet. Daar is deze rol voor. Een Scrum Master doet hetzelfde voor één team. De andere twee gaan over de inhoud en de opbrengst.',
+          answer: 'Release Train Engineer, de coach van de trein',
+          why: 'De acht teams samen heten in SAFe een trein. Problemen tussen teams blijven snel liggen, omdat iedereen denkt dat een ander het oplost. Daar is deze rol voor. Een Scrum Master haalt ook obstakels weg, maar voor zijn eigen team. De andere twee gaan over de inhoud en de opbrengst.',
         },
         {
           q: 'Acht teams werken in perioden van tien weken. In de laatste twee weken staat geen bouwwerk gepland. Een manager wil die weken gebruiken voor werk dat niet af kwam. Waar zijn ze vooral voor bedoeld?',
@@ -2915,15 +2915,15 @@ export default {
       title: 'Drie manieren om op te schalen',
       pre: [
         {
-          q: 'Drie teams bouwen samen één website. Elk deel werkt, maar het samenvoegen gaat telkens mis. Wat is de kleinste verandering die daar iets aan doet?',
+          q: 'Drie teams bouwen samen één website. Wat elk team maakt, werkt. Maar zet je de delen bij elkaar, dan gaat er telkens iets stuk. Wat is de kleinste verandering die dat kan oplossen?',
           options: [
-            'Een groep managers boven de teams zetten, met een eigen budget',
+            'Een manager aanstellen die de drie teams aanstuurt',
             'De drie teams samenvoegen tot één groot team',
-            'De teams zelf laten kiezen hoe lang hun werkperiode is',
-            'Een klein team laten zorgen dat de delen samen werken',
+            'De teams om beurten laten bouwen, na elkaar',
+            'Een paar mensen op het geheel laten letten',
           ],
-          answer: 'Een klein team laten zorgen dat de delen samen werken',
-          why: 'Er is niemand die op het geheel let, dus dat is het gat dat je vult. Extra managers of één groot team kosten veel meer en lossen niet meer op. Verschillende werkperiodes maken samenvoegen juist moeilijker. Zo’n klein team ken je uit de aanpak Nexus.',
+          answer: 'Een paar mensen op het geheel laten letten',
+          why: 'Elk team let op zijn eigen deel en niemand op het geheel. Dat gat vul je met een paar ervaren mensen. Een manager ziet niet waarom de code botst, één groot team praat veel en bouwt minder, en na elkaar werken duurt drie keer zo lang. Zo’n klein team ken je uit de aanpak Nexus.',
         },
       ],
       parts: [
@@ -3010,15 +3010,15 @@ export default {
       said: 'Wat je hoort in de koffiehoek bij Maasveld: “Moeten we nu ook nog een andere methode kiezen, of is dat SAFe gewoon het enige?”',
       recall: [
         {
-          q: 'Vier Scrum-teams bouwen samen één product. Los werkt alles, maar het samenvoegen gaat steeds mis. Ze willen verder zo weinig mogelijk veranderen. Welke aanpak past het best?',
+          q: 'Vier Scrum-teams bouwen samen één product, maar het samenvoegen van hun werk gaat steeds mis. De teams en hun manier van werken willen ze verder zo houden. Welke aanpak past het best?',
           options: [
-            'LeSS: één lijst met werk en zo min mogelijk extra rollen',
-            'Nexus: er komt een klein team bij dat het samenvoegen bewaakt',
-            'SAFe: er komen vaste rollen en lagen boven de teams',
-            'Het Spotify-model: teams kiezen zelf hoe ze werken',
+            'LeSS, want daar komen bijna geen rollen bij',
+            'Nexus, want daar komt een integratieteam bij',
+            'SAFe, want daar komt een laag boven de teams bij',
+            'Het Spotify-model, want daar kiezen teams zelf hoe ze werken',
           ],
-          answer: 'Nexus: er komt een klein team bij dat het samenvoegen bewaakt',
-          why: 'Hun probleem is het samenvoegen, en precies daar zet Nexus een klein team op. LeSS voegt zo’n team niet toe. SAFe lost het ook op, maar met veel rollen en overleg die ze niet zoeken.',
+          answer: 'Nexus, want daar komt een integratieteam bij',
+          why: 'Nexus voegt één klein team toe dat op het geheel let; de rest blijft zoals het is. LeSS klinkt nog lichter, maar vraagt juist een grote omslag: teams die een klantwens van begin tot eind bouwen. SAFe brengt veel rollen mee die ze niet zoeken. Het Spotify-model is geen aanpak met regels.',
         },
         {
           q: 'Drie teams gaan samen één product bouwen. Ze kiezen LeSS, een aanpak die alles van gewoon Scrum zo veel mogelijk hetzelfde laat. Hoe werken ze dan?',
@@ -3033,15 +3033,15 @@ export default {
           why: 'Bij één product hoort één keuze wat eerst komt. Kiest elk team apart, dan bouwen ze langs elkaar heen. Verder voegt LeSS bijna niets toe. Een extra team voor het samenvoegen hoort bij Nexus en extra leiding boven de teams bij SAFe.',
         },
         {
-          q: 'Een directeur las een artikel uit 2012 over de teams bij Spotify. Hij wil dat “Spotify-model” volgende maand invoeren, met een handleiding en vaste stappen. Waarom kan dat niet zo?',
+          q: 'Een directeur las een artikel uit 2012 over hoe teams bij Spotify werken. Hij wil dat “Spotify-model” volgende maand bij jullie invoeren, met dezelfde namen voor de teams. Wat zeg je het best?',
           options: [
-            'Het artikel beschrijft hoe één bedrijf toen werkte, geen methode',
-            'De methode is bedoeld voor bedrijven die apps maken, niet voor deze',
-            'Het is een andere naam voor Nexus, dus daar moet hij de regels zoeken',
-            'De methode is van Spotify, dus hij moet eerst een licentie kopen',
+            '“Goede ideeën. Welk probleem wil je ermee oplossen?”',
+            '“Goed plan, maar laten we met twee teams beginnen.”',
+            '“Dat werkt hier niet, want wij maken geen apps.”',
+            '“Goed, maar koop dan eerst de handleiding van dat model.”',
           ],
-          answer: 'Het artikel beschrijft hoe één bedrijf toen werkte, geen methode',
-          why: 'De schrijvers vertelden hoe het toen bij hen ging, en het bedrijf veranderde daarna weer. Er is dus niets om stap voor stap te volgen. Je kunt er wel een idee uit halen, als het een probleem oplost dat jullie echt hebben.',
+          answer: '“Goede ideeën. Welk probleem wil je ermee oplossen?”',
+          why: 'Het artikel vertelt hoe één bedrijf toen werkte. Het is geen methode met stappen, en een handleiding is er niet. Begin je klein, dan kopieer je nog steeds vooral de namen. Haal er een idee uit als het past bij een probleem dat jullie echt hebben.',
         },
         {
           q: 'Een netbeheerder heeft acht teams aan één product. Hij wil vaste rollen boven de teams, elke tien weken samen plannen met de zakelijke leiding, en software die op tijd klaar is voor nieuwe stations. Welke aanpak heeft dat allemaal al in zich?',

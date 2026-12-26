@@ -1816,15 +1816,15 @@ export default {
       "title": "Een oorzaak is een hypothese",
       "pre": [
         {
-          "q": "Bij een netbeheerder zijn aanvragen vaak te laat. Een planner zegt: “Dat komt doordat papieren formulieren onvolledig binnenkomen.” Niemand heeft dat nog geteld. Wat is zijn uitspraak op dit moment?",
+          "q": "Bij een netbeheerder zijn aanvragen vaak te laat. Een ervaren planner zegt: “Dat komt door de papieren formulieren, daar mist altijd iets.” Wat doe je met die uitspraak?",
           "options": [
-            "Een feit, want de planner werkt dagelijks met de formulieren en ziet het zelf gebeuren",
-            "De grondoorzaak, want hij noemt één concrete reden",
-            "Een hypothese: een uitspraak die je met data kunt bevestigen of weerleggen",
-            "Een open vraag, want niemand heeft het nog gemeten"
+            "Overnemen als oorzaak, want hij ziet het dagelijks gebeuren",
+            "Weglaten, want een mening van één persoon zegt niets",
+            "Tellen of papieren aanvragen vaker te laat zijn dan andere",
+            "De papieren formulieren meteen vervangen door digitale"
           ],
-          "answer": "Een hypothese: een uitspraak die je met data kunt bevestigen of weerleggen",
-          "why": "Hij noemt een concrete oorzaak, maar niemand heeft die nagekeken: dat is een hypothese. Zijn ervaring maakt het waarschijnlijker, geen feit. Het is ook geen vraag, want hij beweert iets."
+          "answer": "Tellen of papieren aanvragen vaker te laat zijn dan andere",
+          "why": "Zijn ervaring is een goede tip, maar ook een ervaren mens onthoudt vooral wat opviel. Tel het, dan weet je of het klopt voordat je geld uitgeeft aan nieuwe formulieren. Zo’n uitspraak die je kunt nagaan, heet een hypothese."
         }
       ],
       "parts": [

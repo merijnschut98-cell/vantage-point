@@ -1863,10 +1863,10 @@ export default {
       recall: [
         {
           lintOk: 'Seeing the consultant who designed it as owner is a real mistake, especially for a consultant; the lesson puts it in the line.',
-          q: 'A new planning tool should give a factory less overtime. Someone has to keep an eye on whether that really happens, also after the project. Who can do that best?',
-          options: ['The project leader who introduced the tool', 'The consultant who came up with the solution', 'The manager who pays the overtime from his budget', 'The finance department, which books the costs monthly'],
-          answer: 'The manager who pays the overtime from his budget',
-          why: 'The project leader leaves when the project is finished, and the saving still has to come. The line manager is still there and can make sure people keep working differently. Finance can count the money, but cannot change the work.',
+          q: 'A new planning tool should give a factory less overtime. In a month the project is finished. Who can best make sure after that that the overtime really falls?',
+          options: ['The project leader, because he knows the tool and the plan', 'The planner, because he works with it every day', 'The production manager, because he pays for the overtime', 'The finance department, because it sees the costs per month'],
+          answer: 'The production manager, because he pays for the overtime',
+          why: 'He notices it in his own budget and can divide the work differently. The project leader is gone in a month. The planner uses the tool, but does not decide on overtime. Finance can count the money, but change nothing about the work. Such a person is called the benefit owner.',
         },
         {
           q: 'A readiness check brings wasted crew-days down from 130 to 80 a month. A crew-day costs €650. What is the yearly benefit?',
