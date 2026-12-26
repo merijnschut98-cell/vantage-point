@@ -2235,12 +2235,12 @@ export default {
         {
           q: "Een lakstraat controleert elke dag alle panelen en schrijft op hoeveel er zijn afgekeurd. Wat voor data is dat?",
           options: [
-            "Attributieve data: elk paneel is alleen goed of fout",
+            "Attributieve data: elk paneel is goed of fout",
             "Continue data, want de uitkomst is een getal",
-            "Continue data, want er komt elke dag een getal bij",
-            "Attributieve data, want het is steeds dezelfde lak",
+            "Continue data, want het aantal is elke dag anders",
+            "Attributieve data, want de panelen zijn allemaal gelijk",
           ],
-          answer: "Attributieve data: elk paneel is alleen goed of fout",
+          answer: "Attributieve data: elk paneel is goed of fout",
           why: "Goed of fout beoordelen en tellen geeft attributieve data. Continue data zijn meetwaarden op een schaal, zoals millimeters of graden; die zeggen meer per stuk.",
         },
       ],

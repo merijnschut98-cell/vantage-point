@@ -2735,9 +2735,9 @@ export default {
       recall: [
         {
           q: 'A CNC machine counts how many minutes a tool has been cutting. The workshop has set a limit. What does the machine do when that limit is reached?',
-          options: ['Cut deeper, so that the part is finished sooner', 'Take a spare tool or stop for a change', 'Reset the counter and carry on with the same tool', 'Go on cutting more slowly with the same tool'],
+          options: ['Cut on until the size of a part is no longer right', 'Take a spare tool or stop for a change', 'Correct the size for the wear and then carry on', 'Go on cutting more slowly with the same tool'],
           answer: 'Take a spare tool or stop for a change',
-          why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. If a spare tool is ready, the machine simply runs on.',
+          why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. Correcting the size or cutting more slowly does not make a worn edge sharp. If a spare tool is ready, the machine simply runs on.',
         },
         {
           q: 'A milling machine has run the same program with the same cutter for hours. What tells you the cutter is getting dull?',

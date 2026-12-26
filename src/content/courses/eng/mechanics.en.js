@@ -3415,13 +3415,13 @@ export default {
         {
           q: 'For a machine that is washed down wet every day you make parts of stainless steel 316. They are welded to the frame. Someone suggests grade 303, because it is faster to machine (cut into shape). What do you answer?',
           options: [
-            'Yes, because 303 is stainless too, so just as good',
-            'Yes, because faster machining makes the parts cheaper',
+            'Yes, if the welder has experience with stainless steel',
+            'Yes, because 303 is stainless too, and you finish sooner',
             'No, because 303 is too soft for a frame',
             'No, because 303 rusts sooner and welds poorly',
           ],
           answer: 'No, because 303 rusts sooner and welds poorly',
-          why: '303 contains extra sulphur. That makes it easy to cut, but it also rusts sooner and welds poorly. What you gain in machining you soon lose again. For a dry part that is not welded, 303 can be a good choice.',
+          why: '303 contains extra sulphur. That makes it easy to cut, but it also rusts sooner and welds poorly, even for an experienced welder. What you gain in machining you soon lose again. For a dry part that is not welded, 303 can be a good choice.',
         },
         {
           q: 'A shaft is made of a certain steel grade. Purchasing finds a cheaper grade from another country in a table, which is called “equivalent”. What has to happen before the shaft is made of that steel?',

@@ -2240,12 +2240,12 @@ export default {
         {
           q: "Every day a paint line inspects all panels and writes down how many were rejected. What kind of data is that?",
           options: [
-            "Attribute data: each panel is only good or bad",
+            "Attribute data: each panel is good or bad",
             "Variables data, because the result is a number",
-            "Variables data, because a number is added each day",
-            "Attribute data, because the paint is always the same",
+            "Variables data, because the number differs from day to day",
+            "Attribute data, because the panels are all the same",
           ],
-          answer: "Attribute data: each panel is only good or bad",
+          answer: "Attribute data: each panel is good or bad",
           why: "Judging good or bad and counting gives attribute data. Variables data are readings on a scale, such as millimetres or degrees; they say more per piece.",
         },
       ],

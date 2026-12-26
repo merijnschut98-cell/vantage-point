@@ -338,13 +338,13 @@ export default {
         {
           "q": "A gauge shows large steps: each is a quarter of the room the size gets. Measure a part again, and you see almost the same number each time. So in a test it scores very well. What do you do?",
           "options": [
-            "Distrust the score and test a finer gauge",
-            "Accept the score, because the readings agree",
-            "Average the readings to get finer steps",
-            "Ask the customer for more room on the size"
+            "Doubt the score and test a finer gauge instead",
+            "Accept the score, because measuring again gives the same",
+            "Measure more often and average, which is more precise",
+            "Repeat the test with more people and more parts"
           ],
-          "answer": "Distrust the score and test a finer gauge",
-          "why": "Small differences vanish in the rounding, so the gauge looks better than it is. As a rule of thumb a step is at most a tenth of the tolerance. Averaging does not help if the display keeps showing the same, and a wider tolerance does not change the gauge."
+          "answer": "Doubt the score and test a finer gauge instead",
+          "why": "Small differences vanish in the rounding, so the gauge looks better than it is. As a rule of thumb a step is at most a tenth of the tolerance. Averaging does not help if the display keeps showing the same, and with more people or parts the steps stay just as large."
         },
         {
           "q": "In a test three people measure the same ten parts, a few times each. Their readings lie close together, and the gauge gets a good score. What can still be wrong with the gauge?",
@@ -1013,7 +1013,7 @@ export default {
           "why": "Right after each other, parts differ only by chance, and that is exactly the room the limits should give. If the process shifted during that month, the spread over the month is larger. The limits then get so wide that you no longer see such a shift."
         },
         {
-          "q": "Deming named two mistakes in reacting to readings. The first: you see a change that is not there. The second: you miss a change that is there. What do you do in the first mistake?",
+          "q": "Deming named two mistakes in reacting to readings. The first: you see a change that is not there. The second: you miss a change that is there. Which behaviour fits the first mistake?",
           "options": [
             "You step in while the process is just swinging a little",
             "You wait to step in until the customer reports mistakes",
@@ -1434,7 +1434,7 @@ export default {
       "said": "What engineers say: “The Shewhart chart is fine for the big stuff. For a one-sigma drift on the filler, put a CUSUM next to it.”",
       "recall": [
         {
-          "q": "A CUSUM chart adds up how far readings lie above the target. So the sum grows when a process stays too high; it never drops below zero. It is now 1.2. The next reading lies below the target. What happens?",
+          "q": "A CUSUM chart adds up how far readings lie above the target. So the sum grows when a process stays too high. The sum is now 1.2. The next reading lies below the target. What does the sum do?",
           "options": [
             "It drops below zero, because the reading is too low",
             "It goes straight to zero, because one reading is below the target",
@@ -2217,7 +2217,7 @@ export default {
             "It is right, because the formula uses the average",
             "It is too strict, so you are on the safe side",
             "It can mislead, because the formula expects a bell shape",
-            "It does not exist, as flatness cannot go below zero"
+            "It is usable, because most plates are close to zero"
           ],
           "answer": "It can mislead, because the formula expects a bell shape",
           "why": "The formula acts as if the readings form a neat bell, with equal tails on both sides. Here the long tail is on the side of the limit. So usually more plates fall outside than the figure promises: that is not the safe side."
@@ -2569,7 +2569,7 @@ export default {
           "why": "A part close to the limit is accepted, but it often fits or works less well than one on target. Cpm shows that, Cp does not. The spread is already small here, so moving the mean is enough."
         },
         {
-          "q": "A customer demands that in the long run 4σ (four standard deviations) still fit between the mean and the limit. At your supplier it is 5σ now, but its mean will later shift 1.5σ towards the limit. Is that enough?",
+          "q": "A customer demands that in the long run 4σ (four standard deviations) still fit between the mean and the limit. At your supplier it is 5σ now, but its mean will later shift 1.5σ towards the limit. Does it meet the demand?",
           "options": [
             "Yes: 5σ is well over the customer’s 4σ",
             "No: after the shift 3.5σ is left",
@@ -3349,11 +3349,11 @@ export default {
           "options": [
             "A second checker who goes through the 120 charts weekly",
             "Set the limits wider, so that fewer signals come",
-            "Replace the paper charts with software at the line",
+            "Train the operators in reading control charts well",
             "Keep the useful charts, and note what is done at a signal"
           ],
           "answer": "Keep the useful charts, and note what is done at a signal",
-          "why": "With 120 charts there are more signals than anyone can look into, so people learn to ignore them. With fewer charts a signal does get attention. Software or an extra checker makes more signals visible but does not solve any. Wider limits hide real problems."
+          "why": "With 120 charts there are more signals than anyone can look into, so people learn to ignore them. With fewer charts a signal does get attention. Training or an extra checker makes signals easier to spot, but nobody has the time to solve them. Wider limits hide real problems."
         }
       ],
       "parts": [

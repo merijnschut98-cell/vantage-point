@@ -159,7 +159,7 @@ export default {
           why: 'Wat je ziet (vastgelopen) zegt nog niet hoe het kwam. De gebroken smeerfilm vertelt hoe het metaal kapotging, en de vergeten smeerronde waarom. Los je alleen het eerste op met een nieuw lager, dan komt de storing terug.',
         },
         {
-          q: 'Machines en leidingen kunnen op allerlei manieren kapotgaan. Bij welke van deze manieren kun je vooraf meten dat het eraan komt? Selecteer alles wat past.',
+          q: 'Machines en leidingen kunnen op allerlei manieren kapotgaan. Bij welke van deze manieren kun je vooraf meten dat het eraan komt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Slijtage van een tandwiel', 'Blikseminslag op een bovenleiding', 'Corrosie van een leiding', 'Een plotselinge blokkade in een machine'],
           answers: ['Slijtage van een tandwiel', 'Corrosie van een leiding'],
@@ -943,7 +943,7 @@ export default {
           why: 'Een indeling helpt je kiezen: welke machine krijgt de monteur, het reservedeel en het geld eerst? Als driekwart voorrang heeft, heeft niets voorrang. Leg de lat hoger, bijvoorbeeld tot 10 à 20% in A valt.',
         },
         {
-          q: 'Een fabriek deelt haar machines in op hoe erg het is als ze uitvallen. De meest kritieke staan in klasse A. Wat krijgen die machines, als de fabriek de indeling echt gebruikt? Selecteer alles wat past.',
+          q: 'Een fabriek deelt haar machines in op hoe erg het is als ze uitvallen. De meest kritieke staan in klasse A. Wat krijgen die machines, als de fabriek de indeling echt gebruikt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Gebruik tot ze stukgaan, zonder onderhoud',
@@ -1176,7 +1176,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een FMEA is een tabel met hoe een machine kan falen, waardoor, en wat er dan gebeurt. Welke fouten komen vaak voor als een team zo’n tabel maakt? Selecteer alles wat past.',
+          q: 'Een FMEA is een tabel met hoe een machine kan falen, waardoor, en wat er dan gebeurt. Welke fouten komen vaak voor als een team zo’n tabel maakt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De tabel wordt na een belangrijke storing bijgewerkt',
@@ -2010,7 +2010,7 @@ export default {
           why: 'Onderhoud moet meer opleveren dan het kost. Hier lukt dat niet, en niemand loopt gevaar, dus wachten tot het stukgaat is de goedkoopste keuze. Leg wel een onderdeel klaar als het vaak nodig is. Bij een veiligheidsrisico mag je dit niet kiezen.',
         },
         {
-          q: 'RCM is een methode die met zeven vragen bepaalt welk onderhoud een machine nodig heeft. Welke van deze vragen horen daarbij? Selecteer alles wat past.',
+          q: 'RCM is een methode die met zeven vragen bepaalt welk onderhoud een machine nodig heeft. Welke van deze vragen horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Wie heeft de machine ingekocht?',
@@ -2674,7 +2674,7 @@ export default {
           why: 'Vijfhonderd kleppen die elk een jaar draaien geven 500 unitjaren. Vallen er 5 uit, dan is de kans 5 gedeeld door 500: 1% per jaar. Eén gedeeld door 1% geeft een MTBF van 100 jaar. Elke stap heeft het getal van de vorige nodig.',
         },
         {
-          q: 'De MTBF is de gemiddelde tijd tussen storingen: de draaitijd gedeeld door het aantal storingen. Wat maakt zo’n getal misleidend? Selecteer alles wat past.',
+          q: 'De MTBF is de gemiddelde tijd tussen storingen: de draaitijd gedeeld door het aantal storingen. Wat maakt zo’n getal misleidend? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Rekenen met een lange reeks storingen',
@@ -2880,7 +2880,7 @@ export default {
           why: 'Verloren tijd is storingen maal stilstand per storing. Het wachten verkorten verkleint de tweede factor, net zoals een hogere MTBF de eerste verkleint.',
         },
         {
-          q: 'Een machine was vorige maand 95% van de tijd beschikbaar. Je baas wil weten wat er misging. Wat meld je naast dat percentage? Selecteer alles wat past.',
+          q: 'Een machine was vorige maand 95% van de tijd beschikbaar. Je baas wil weten wat er misging. Wat meld je naast dat percentage? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Wat de machine bij aankoop kostte', 'Hoe vaak de machine stilstond', 'Hoe lang een stop duurde', 'Hoeveel klanten er zijn bediend'],
           answers: ['Hoe vaak de machine stilstond', 'Hoe lang een stop duurde'],

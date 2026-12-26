@@ -3420,13 +3420,13 @@ export default {
         {
           q: 'Voor een machine die elke dag nat wordt schoongespoten, maak je delen van roestvast staal 316. Ze worden aan het frame gelast. Iemand stelt soort 303 voor, want die is sneller te verspanen (in vorm te snijden). Wat antwoord je?',
           options: [
-            'Ja, want 303 is ook roestvast en dus net zo goed',
-            'Ja, want sneller verspanen maakt de delen goedkoper',
+            'Ja, als de lasser ervaring heeft met roestvast staal',
+            'Ja, want ook 303 is roestvast, en je bent sneller klaar',
             'Nee, want 303 is te zacht voor een frame',
             'Nee, want 303 roest eerder en is slecht te lassen',
           ],
           answer: 'Nee, want 303 roest eerder en is slecht te lassen',
-          why: 'In 303 zit extra zwavel. Daardoor laat het zich makkelijk snijden, maar het roest ook eerder en is slecht te lassen. De winst bij het verspanen ben je zo weer kwijt. Voor een droog deel dat niet gelast wordt, kan 303 wel een goede keuze zijn.',
+          why: 'In 303 zit extra zwavel. Daardoor laat het zich makkelijk snijden, maar het roest ook eerder en is slecht te lassen, ook voor een ervaren lasser. De winst bij het verspanen ben je zo weer kwijt. Voor een droog deel dat niet gelast wordt, kan 303 wel een goede keuze zijn.',
         },
         {
           lintOk: 'Matching hardness as proof of equivalence is a real shortcut in material substitution.', q: 'Een as is van een bepaalde staalsoort. Inkoop vindt in een tabel een goedkopere soort uit een ander land, die “gelijkwaardig” heet. Wat moet er gebeuren voordat de as van dat staal gemaakt wordt?',

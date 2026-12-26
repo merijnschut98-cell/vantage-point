@@ -2426,9 +2426,9 @@ export default {
         },
         {
           q: 'Op een verpakkingslijn zet een motor de geleiders (de randen waar het product tussen loopt) zelf op de goede breedte. Dat is duurder dan verstellen met de hand. Bij welke lijn verdient het zich het snelst terug?',
-          options: ['Een lijn die een keer per maand van product wisselt', 'Een lijn die een paar keer per dag van product wisselt', 'Een lijn waar verstellen met de hand al in seconden gaat', 'Een lijn die dag en nacht hetzelfde product maakt'],
-          answer: 'Een lijn die een paar keer per dag van product wisselt',
-          why: 'Elke wissel zonder handwerk spaart tijd. Hoe vaker je wisselt, hoe sneller de duurdere motor (een servo-as) is terugverdiend. Gaat verstellen nu al in seconden, dan valt er weinig te winnen.',
+          options: ['Een lijn die één keer per maand wisselt, met de hand in vier uur', 'Een lijn die drie keer per dag wisselt, met de hand in een half uur', 'Een lijn die acht keer per dag wisselt, met de hand in vijf seconden', 'Een lijn die één keer per week wisselt, met de hand in een uur'],
+          answer: 'Een lijn die drie keer per dag wisselt, met de hand in een half uur',
+          why: 'Tel de tijd die je met de hand kwijt bent. Drie keer een half uur per dag is ruim zeven uur in een werkweek. De andere lijnen zijn hooguit een paar uur per maand of een uur per week kwijt. Vaak wisselen telt dus alleen als elke wissel ook tijd kost. Zo’n motor heet een servo-as.',
         },
       ],
       practice: [

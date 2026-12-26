@@ -2734,9 +2734,9 @@ export default {
       recall: [
         {
           q: 'Een CNC-machine telt hoeveel minuten een gereedschap heeft gesneden. De werkplaats heeft een grens ingesteld. Wat doet de machine als die grens bereikt is?',
-          options: ['Dieper snijden, zodat het stuk eerder klaar is', 'Een reservegereedschap pakken of stoppen voor een wissel', 'De minuten op nul zetten en met hetzelfde doorgaan', 'Met hetzelfde gereedschap langzamer verder snijden'],
+          options: ['Doorsnijden tot de maat van een stuk niet meer klopt', 'Een reservegereedschap pakken of stoppen voor een wissel', 'De maat bijstellen voor de slijtage en dan doorgaan', 'Met hetzelfde gereedschap langzamer verder snijden'],
           answer: 'Een reservegereedschap pakken of stoppen voor een wissel',
-          why: 'De grens ligt met opzet iets voor het moment waarop de snijkant meestal opraakt. Zo wissel je op tijd, en niet pas als er een stuk is afgekeurd of een gereedschap is gebroken. Staat er een reservegereedschap klaar, dan draait de machine gewoon door.',
+          why: 'De grens ligt met opzet iets voor het moment waarop de snijkant meestal opraakt. Zo wissel je op tijd, en niet pas als er een stuk is afgekeurd of een gereedschap is gebroken. Bijstellen of langzamer snijden maakt een versleten snijkant niet scherp. Staat er een reservegereedschap klaar, dan draait de machine gewoon door.',
         },
         {
           lintOk: 'A worn tool taken for a slower cycle is a real mix-up; the why says that the feed is fixed in the program.', q: 'Een freesmachine draait al uren hetzelfde programma met dezelfde frees. Wat verraadt dat de frees bot wordt?',

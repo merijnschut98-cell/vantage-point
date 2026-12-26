@@ -374,7 +374,7 @@ export default {
           why: "De jaarkosten, zoals afschrijving, lopen door als de machine stilstaat. Verdeel je hetzelfde bedrag over 2.500 in plaats van 4.000 uur, dan kost elk uur meer. Wie blijft offreren met het oude tarief, legt op elk uur geld toe.",
         },
         {
-          q: "Het tarief van een machine is bepaald op een begroting van productieve uren. Welke van deze dingen kunnen de echte kosten per uur boven het tarief brengen? Selecteer alles wat past.",
+          q: "Het tarief van een machine is bepaald op een begroting van productieve uren. Welke van deze dingen kunnen de echte kosten per uur boven het tarief brengen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "De fabriek voegt een tweede ploeg op de machine toe",
@@ -1289,7 +1289,7 @@ export default {
           why: "Laat je juist dit onderdeel door een ander maken, dan gaat de kennis de deur uit. Die krijg je moeilijk terug, en de leverancier kan ermee naar je concurrent. Dat weegt zwaarder dan een klein prijsverschil. Gewoonte en een betaalde machine zeggen iets over vroeger, niet over waar je straks mee wint.",
         },
         {
-          q: "Welke kosten horen naast de prijs van de leverancier bij de koopkant van een make-or-buyvergelijking? Selecteer alles wat past.",
+          q: "Welke kosten horen naast de prijs van de leverancier bij de koopkant van een make-or-buyvergelijking? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Afschrijving van de machine die toch in de fabriek blijft",

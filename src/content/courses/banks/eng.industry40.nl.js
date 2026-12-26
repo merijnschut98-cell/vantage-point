@@ -295,7 +295,7 @@ export default {
         quote: "IT-fundamenten (eng.itbasics) legt het stermodel uit en waarom slordige koppelingen dubbel tellen."
       },
       kind: "mc",
-      q: "Een analist koppelt in een rapport elke stop aan de orders die toen liepen. Soms waren dat er drie. Sindsdien toont het rapport bijna twee keer zoveel stilstand als het productiesysteem zelf. Wat is er waarschijnlijk aan de hand?",
+      q: "Een analist koppelt in een rapport elke stop aan de orders die toen liepen. Sindsdien toont het rapport bijna twee keer zoveel stilstand als het productiesysteem zelf. Wat is er waarschijnlijk aan de hand?",
       options: [
         "Het productiesysteem mist korte stops, en het rapport niet",
         "Oude en nieuwe gegevens staan in het rapport door elkaar",
@@ -303,7 +303,7 @@ export default {
         "Het rapport telt de geplande pauzes mee als stilstand",
       ],
       answer: "Een stop telt mee voor elke order die toen liep",
-      why: "Een stop van één uur met drie orders wordt door de koppeling drie regels van één uur. Tel je die op, dan krijg je drie uur stilstand. Dat het misgaat sinds de koppeling, wijst daar ook op. Laat elke stop daarom één keer in een eigen tabel staan.",
+      why: "Liepen er drie orders tegelijk, dan maakt de koppeling van een stop van één uur drie regels van één uur. Tel je die op, dan krijg je drie uur stilstand. Dat het misgaat sinds de koppeling, wijst daar ook op. Laat elke stop daarom één keer in een eigen tabel staan.",
     },
     {
       id: "b16",

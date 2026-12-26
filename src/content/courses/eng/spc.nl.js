@@ -140,7 +140,7 @@ export default {
           "why": "Metingen schommelen altijd een beetje. Meet je lang genoeg, dan valt er wel een keer een getal goed uit. Vaker meten helpt pas als je vooraf afspreekt hoe vaak, en dan het gemiddelde neemt."
         },
         {
-          "q": "Je meet hetzelfde ijkstuk heel vaak en de uitkomsten lopen meer uiteen dan verwacht. Welke soorten meetfout zorgen voor zulk uiteenlopen? Selecteer alles wat past.",
+          "q": "Je meet hetzelfde ijkstuk heel vaak en de uitkomsten lopen meer uiteen dan verwacht. Welke soorten meetfout zorgen voor zulk uiteenlopen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Herhaalbaarheid: één persoon krijgt telkens iets anders",
@@ -338,13 +338,13 @@ export default {
         {
           "q": "Een meetmiddel toont grote stappen: elke stap is een kwart van de ruimte die de maat krijgt. Meet je een onderdeel opnieuw, dan zie je bijna steeds hetzelfde getal. In een test scoort het daarom heel goed. Wat doe je?",
           "options": [
-            "De score wantrouwen en een fijner meetmiddel testen",
-            "De score accepteren, want de metingen zijn gelijk",
-            "De metingen middelen, zodat de stappen fijner worden",
-            "De klant vragen om meer ruimte voor de maat"
+            "De score niet geloven en een fijner meetmiddel testen",
+            "De score goedkeuren, want opnieuw meten geeft hetzelfde",
+            "Vaker meten en het gemiddelde nemen, dat is preciezer",
+            "De test herhalen met meer mensen en meer onderdelen"
           ],
-          "answer": "De score wantrouwen en een fijner meetmiddel testen",
-          "why": "Kleine verschillen verdwijnen in de afronding, dus het meetmiddel lijkt beter dan het is. Als vuistregel is een stap hooguit een tiende van de tolerantie. Middelen helpt niet als het display steeds hetzelfde toont, en een ruimere tolerantie verandert het meetmiddel niet."
+          "answer": "De score niet geloven en een fijner meetmiddel testen",
+          "why": "Kleine verschillen verdwijnen in de afronding, dus het meetmiddel lijkt beter dan het is. Als vuistregel is een stap hooguit een tiende van de tolerantie. Middelen helpt niet als het display steeds hetzelfde toont, en met meer mensen of onderdelen blijven de stappen even groot."
         },
         {
           "q": "In een test meten drie mensen dezelfde tien onderdelen, ieder een paar keer. Hun metingen liggen dicht bij elkaar, en het meetmiddel krijgt een goede score. Wat kan er toch nog mis zijn met het meetmiddel?",
@@ -805,7 +805,7 @@ export default {
           "why": "Meet je 9,962, dan kan de echte maat 9,957 zijn, en dat is te klein. Daarom haal je aan beide kanten 0,005 mm van de tolerantie af. Die vrije strook heet de veiligheidsband; de norm ISO 14253-1 geeft er regels voor."
         },
         {
-          "q": "Omdat elke meting onzeker is, houd je net binnen de tolerantiegrens een strook vrij: de veiligheidsband. Een onderdeel meet precies in die strook. Wat mag je ermee doen? Selecteer alles wat past.",
+          "q": "Omdat elke meting onzeker is, houd je net binnen de tolerantiegrens een strook vrij: de veiligheidsband. Een onderdeel meet precies in die strook. Wat mag je ermee doen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Opnieuw meten op een beter meetmiddel",
@@ -1013,7 +1013,7 @@ export default {
           "why": "Vlak na elkaar verschillen stuks alleen door toeval, en dat is precies de ruimte die de grenzen moeten geven. Verschoof het proces in die maand, dan is de spreiding over de maand groter. De grenzen worden dan zo breed dat je zo’n verschuiving niet meer ziet."
         },
         {
-          "q": "Deming noemde twee fouten bij het reageren op metingen. De eerste: je ziet een verandering die er niet is. De tweede: je mist een verandering die er wel is. Wat doe je bij de eerste fout?",
+          "q": "Deming noemde twee fouten bij het reageren op metingen. De eerste: je ziet een verandering die er niet is. De tweede: je mist een verandering die er wel is. Welk gedrag past bij de eerste fout?",
           "options": [
             "Je grijpt in terwijl het proces gewoon wat schommelt",
             "Je wacht met ingrijpen tot de klant over fouten klaagt",
@@ -1024,7 +1024,7 @@ export default {
           "why": "Metingen schommelen altijd een beetje. Stel je de machine bij terwijl er niets veranderd is, dan maak je het proces onrustiger. Dat is fout 1. Wie nooit reageert maakt fout 2. Regelgrenzen zeggen wanneer reageren zin heeft, en houden de twee in evenwicht."
         },
         {
-          "q": "Op een regelkaart zet je steeds een nieuwe meting als punt, om te zien of het proces verandert. Wat op de kaart is een signaal dat er iets veranderd is? Selecteer alles wat past.",
+          "q": "Op een regelkaart zet je steeds een nieuwe meting als punt, om te zien of het proces verandert. Wat op de kaart is een signaal dat er iets veranderd is? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een punt dicht bij de specgrens maar binnen de regelgrenzen",
@@ -1434,7 +1434,7 @@ export default {
       "said": "Wat engineers zeggen: “De Shewhart-kaart is prima voor het grove werk. Voor een verloop van één sigma op de vuller zet je er een CUSUM naast.”",
       "recall": [
         {
-          "q": "Een CUSUM-kaart telt op hoe ver metingen boven het doel liggen. Ze groeit dus als een proces te hoog blijft, en gaat niet onder nul. Ze staat op 1,2. De volgende meting ligt onder het doel. Wat doet de som?",
+          "q": "Een CUSUM-kaart telt op hoe ver metingen boven het doel liggen. Zo groeit de som als een proces te hoog blijft. De som staat nu op 1,2. De volgende meting ligt onder het doel. Wat doet de som?",
           "options": [
             "Die zakt onder nul, want de meting is te laag",
             "Die gaat meteen naar nul, want er ligt een meting onder het doel",
@@ -1692,7 +1692,7 @@ export default {
           "why": "Metingen vlak na elkaar verschillen weinig, dus de kaart krijgt te smalle grenzen. Meet je minder vaak, dan zie je de echte schommeling. Je kunt ook een model de volgende waarde laten voorspellen en uitzetten wat overblijft: het residu."
         },
         {
-          "q": "Op een DNOM-kaart delen artikelen een kaart: je zet van elk de afwijking van zijn eigen doel uit. Welke artikelen mogen zo’n kaart delen? Selecteer alles wat past.",
+          "q": "Op een DNOM-kaart delen artikelen een kaart: je zet van elk de afwijking van zijn eigen doel uit. Welke artikelen mogen zo’n kaart delen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Gemaakt voor dezelfde klant",
@@ -2217,7 +2217,7 @@ export default {
             "Die klopt, want de formule gebruikt het gemiddelde",
             "Die is te streng, dus je zit aan de veilige kant",
             "Die kan misleiden, want de formule verwacht een klokvorm",
-            "Die bestaat niet, want krom zijn kan niet onder nul"
+            "Die is bruikbaar, want de meeste platen zitten vlak bij nul"
           ],
           "answer": "Die kan misleiden, want de formule verwacht een klokvorm",
           "why": "De formule doet alsof de metingen een nette klok vormen, met aan beide kanten evenveel uitlopers. Hier zit de lange staart juist aan de kant van de grens. Er vallen dus meestal meer platen buiten dan het cijfer belooft: dat is niet de veilige kant."
@@ -2397,7 +2397,7 @@ export default {
           "why": "Heeft je data een lange staart, dan voorspelt een klokkromme de afkeur verkeerd. Je kiest een vorm die wel past en controleert dat met een kansplot. Of je neemt de percentielen, want die werken bij elke vorm."
         },
         {
-          "q": "De variatie van een proces heeft zelf gewoon de vorm van een klok (normaal verdeeld). Wat kan de meetdata er toch anders uit laten zien? Selecteer alles wat past.",
+          "q": "De variatie van een proces heeft zelf gewoon de vorm van een klok (normaal verdeeld). Wat kan de meetdata er toch anders uit laten zien? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een krappe tolerantie op het proces",
@@ -3347,13 +3347,13 @@ export default {
         {
           "q": "Een fabriek heeft 120 regelkaarten. In drie maanden is maar bij 9% van de signalen opgeschreven wat iemand deed. Wat is de beste eerste stap?",
           "options": [
-            "Een tweede controleur die de 120 kaarten wekelijks nakijkt",
+            "Een tweede controleur die de 120 kaarten ook nakijkt",
             "De grenzen ruimer zetten, zodat er minder signalen komen",
-            "De papieren kaarten vervangen door software bij de lijn",
+            "De operators trainen in het lezen van regelkaarten",
             "De nuttige kaarten houden, en bij een signaal iets noteren"
           ],
           "answer": "De nuttige kaarten houden, en bij een signaal iets noteren",
-          "why": "Bij 120 kaarten komen er meer signalen dan iemand kan uitzoeken, dus leren mensen ze te negeren. Met minder kaarten krijgt een signaal wel aandacht. Software of een extra controleur maakt meer signalen zichtbaar, maar lost er geen op. Ruimere grenzen verbergen echte problemen."
+          "why": "Bij 120 kaarten komen er meer signalen dan iemand kan uitzoeken, dus leren mensen ze te negeren. Met minder kaarten krijgt een signaal wel aandacht. Door training of een extra controleur worden signalen beter gezien, maar niemand heeft tijd om ze op te lossen. Ruimere grenzen verbergen echte problemen."
         }
       ],
       "parts": [

@@ -2426,9 +2426,9 @@ export default {
         },
         {
           q: 'On a packaging line a motor sets the guides (the rails the product runs between) to the right width by itself. That costs more than adjusting by hand. On which line does it pay back fastest?',
-          options: ['A line that changes product once a month', 'A line that changes product a few times a day', 'A line where adjusting by hand already takes seconds', 'A line that makes the same product day and night'],
-          answer: 'A line that changes product a few times a day',
-          why: 'Each change without manual work saves time. The more often you change over, the sooner the dearer motor (a servo axis) has paid for itself. If adjusting already takes seconds, there is little to gain.',
+          options: ['A line that changes once a month, by hand in four hours', 'A line that changes three times a day, by hand in half an hour', 'A line that changes eight times a day, by hand in five seconds', 'A line that changes once a week, by hand in one hour'],
+          answer: 'A line that changes three times a day, by hand in half an hour',
+          why: 'Count the time you lose by hand. Three times half an hour a day is over seven hours in a working week. The other lines lose a few hours a month or an hour a week at most. So changing often only counts if each change also takes time. Such a motor is called a servo axis.',
         },
       ],
       practice: [

@@ -679,15 +679,15 @@ export default {
           why: 'A person can read a PDF or photo, but the program needs data that is tied to the faces and holes of the model. That is called PMI: product and manufacturing information. Retyping, with its mistakes, then drops out.',
         },
         {
-          q: 'In the drawing system a new drawing has the status “in review”: colleagues are still checking it. Production wants to start already. Is that allowed with this drawing?',
+          q: 'A new drawing is marked “in review” in the system. Two colleagues have to check it. The first is done and found nothing. Production has time to spare today and wants to start. What do you say?',
           options: [
-            'Yes, once one colleague has looked at the drawing',
-            'Yes, as whatever is in the system is valid',
-            'No, production waits until the customer has seen it',
-            'No, production waits until it has been released',
+            'Go ahead, because the first colleague found no mistakes',
+            'Make one part now, then we see if the drawing is right',
+            'Wait until the customer has seen the drawing as well',
+            'Wait until the drawing has been released in the system',
           ],
-          answer: 'No, production waits until it has been released',
-          why: 'Whoever checks can still find a mistake, and then the drawing changes. Parts already made are then wrong. Released means: checked and approved.',
+          answer: 'Wait until the drawing has been released in the system',
+          why: 'The second colleague can still find a mistake, and then the drawing changes. What has been made by then is wrong. A trial part shows whether you can make it, not whether the sizes are right. Released means: checked and approved. So ask the second colleague whether it can be done today.',
         },
         {
           q: 'A hole on a drawing has to be bigger. Put the steps of that change in the right order.',

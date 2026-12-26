@@ -1389,7 +1389,7 @@ export default {
           "q": "A machine controller (PLC) sends the data of each part made to the production system (MES). It sends the next set once receipt is confirmed. What does such a handshake prevent?",
           "options": [
             "Someone reaching the controller without a password",
-            "Two machines updating the same counter at once",
+            "The MES and the controller updating a counter at once",
             "The machine running faster than the recipe allows",
             "Data being lost when the MES is briefly slow"
           ],
@@ -1402,10 +1402,10 @@ export default {
             "Keep it, but leave it out of the calculations",
             "Throw it away, so it does not spoil the figures",
             "Replace it with the average of the last values",
-            "Stop the line until someone checks the sensor"
+            "Count it, and show the mark in the report"
           ],
           "answer": "Keep it, but leave it out of the calculations",
-          "why": "Such a mark is called a quality flag: it tells you whether to trust a value. A bad value must not count in the production figures. If you throw it away, you can no longer see later that something was wrong with the sensor."
+          "why": "Such a mark is called a quality flag: it tells you whether to trust a value. A bad value must not count, not even with a mark in the report, because then the total is wrong. If you throw it away, you can no longer see later that something was wrong with the sensor."
         }
       ],
       "practice": [
@@ -1613,10 +1613,10 @@ export default {
             "Writing and testing the interface software personally",
             "Collecting the users’ wishes for the production system",
             "Keeping the interface working and handling errors",
-            "Deciding which products the plant will make"
+            "Choosing which system is right when the numbers differ"
           ],
           "answer": "Keeping the interface working and handling errors",
-          "why": "A connection can stop silently: both systems still work, but the messages do not arrive. Without an owner nobody notices, or IT and the two suppliers point at each other. The owner watches whether messages get through and arranges for someone to fix an error. The owner does not have to do all of it personally."
+          "why": "A connection can stop silently: both systems still work, but the messages do not arrive. Without an owner nobody notices, or IT and the two suppliers point at each other. The owner arranges for someone to fix an error. If the numbers differ, the owner has someone find out why, rather than picking one of them."
         },
         {
           "q": "Every morning you compare the numbers in the production system with those in the business system. Today four lines differ. Which difference do you look into first?",
@@ -3033,13 +3033,13 @@ export default {
         {
           "q": "At night a technician changes a waiting time in the controller of a machine (the PLC) to clear a fault. He does not write it down anywhere. What is the biggest risk?",
           "options": [
-            "The controller gets slower because something was changed",
-            "The supplier has to set up the controller again",
+            "The fault comes back when the machine starts again",
+            "The supplier sets the waiting time back on a visit",
             "The machine makes somewhat fewer products that night",
             "It affects quality, and nobody knows the cause"
           ],
           "answer": "It affects quality, and nobody knows the cause",
-          "why": "A change that is recorded nowhere can hit a product or a safeguard. The next technician then searches endlessly for the difference. Slightly less output in one night is annoying, but you see that at once."
+          "why": "A change that is recorded nowhere can hit a product or a safeguard. The next technician then searches endlessly for the difference. Less output or a fault that comes back is annoying, but you notice that at once. A fault in the product you may only notice when the customer does."
         }
       ],
       "parts": [
@@ -3117,27 +3117,27 @@ export default {
       "said": "What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”",
       "recall": [
         {
-          "q": "Four plants tell you how they keep track of changes in their machine controllers (PLCs). At which plant can you best see what is really different now?",
+          "q": "Four plants tell you how they keep track of changes in their machine controllers (PLCs). Which plant is quickest to notice that someone changed something without reporting it?",
           "options": [
-            "Someone checks weekly what has changed in the PLCs",
-            "A detailed procedure for changes is signed by the board",
-            "A tool saves the differences, but nobody looks at them",
-            "There is a backup from the day the line started"
+            "Someone compares the PLCs with the approved version every week",
+            "Technicians fill in a detailed form for every change they make",
+            "A tool saves the differences every night, but nobody looks at them",
+            "Twice a year someone makes a backup of all the PLCs"
           ],
-          "answer": "Someone checks weekly what has changed in the PLCs",
+          "answer": "Someone compares the PLCs with the approved version every week",
           "hint": "Think about how you would find out what is in a PLC today.",
-          "why": "Paper shows what should happen. Someone who regularly checks where the PLCs differ sees what really happened. A folder of differences helps once someone looks in it, and an old backup does not show what changed later."
+          "why": "A form shows what was reported, and this change was not. Compare the PLC with the approved version, and you see what is really in it. A tool that does so every night is quicker still, but only if someone looks at the differences. A backup is a copy, not a comparison."
         },
         {
           "q": "After a failure a team wants to see what has changed in the program of a machine controller (PLC). Which version do they compare it with?",
           "options": [
             "The last approved version in the archive",
             "The very first version from the machine builder",
-            "The version the operator sees on the screen",
-            "The version on the technician’s laptop"
+            "The backup taken from the controller last night",
+            "The version on the laptop of whoever last worked on it"
           ],
           "answer": "The last approved version in the archive",
-          "why": "You want to know what has changed since everyone agreed on it. That is the last approved version, the baseline. If the program in the controller is different, someone changed something without recording it. The builder’s first version lacks all the changes that were approved after it."
+          "why": "You want to know what has changed since everyone agreed on it. That is the last approved version, the baseline. Last night’s backup and the laptop may already contain the change you are looking for: then you see no difference. The builder’s first version lacks what was approved after it."
         },
         {
           "q": "A programmer has changed the program of a machine, including the part for the light curtain that has to stop it. The crew wants to start again. What has to happen first?",
@@ -3153,13 +3153,13 @@ export default {
         {
           "q": "Because of a failure, the program of a machine controller (PLC) has to be changed quickly. Such an emergency change follows other rules than a normal one. What is the difference?",
           "options": [
-            "An emergency change no longer has to be recorded",
+            "You do record it, but you no longer have to assess it",
             "You assess and record it afterwards, within a set time",
-            "An emergency change must be made by the machine builder",
-            "An emergency change is undone after the failure"
+            "Whoever solves the failure may also approve it",
+            "You undo it as soon as the failure is over"
           ],
           "answer": "You assess and record it afterwards, within a set time",
-          "why": "An authorised person approves it, and then it may go ahead at once. After that the change is still assessed and recorded. Otherwise nobody knows at the next failure what was changed in the program."
+          "why": "An authorised person approves it, so not the technician who makes it, and then it may go ahead at once. After that the change is still assessed and recorded. That is when it turns out whether it can stay. Without that step nobody knows at the next failure what was changed in the program."
         },
         {
           "q": "A plant has a fine change procedure on paper, but technicians keep bypassing it. What is the most likely cause?",

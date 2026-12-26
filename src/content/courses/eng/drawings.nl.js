@@ -680,15 +680,15 @@ export default {
           why: 'Een pdf of foto kan een mens lezen, maar het programma heeft gegevens nodig die vastzitten aan de vlakken en gaten van het model. Dat heet PMI: product and manufacturing information. Overtypen, en de fouten daarbij, vervalt dan.',
         },
         {
-          q: 'In het tekeningensysteem heeft een nieuwe tekening de status “in review”: collega’s kijken hem nog na. De productie wil alvast beginnen. Mag dat met deze tekening?',
+          q: 'Een nieuwe tekening staat in het systeem op “in review”. Twee collega’s moeten hem nakijken. De eerste is klaar en vond niets. De productie heeft vandaag tijd over en wil beginnen. Wat zeg je?',
           options: [
-            'Ja, zodra één collega de tekening bekeken heeft',
-            'Ja, want wat in het systeem staat, is geldig',
-            'Nee, de productie wacht tot de klant hem heeft gezien',
-            'Nee, de productie wacht tot hij is vrijgegeven',
+            'Begin maar, want de eerste collega vond geen fouten',
+            'Maak vast één stuk, dan zien we of de tekening klopt',
+            'Wacht tot de klant de tekening ook heeft gezien',
+            'Wacht tot de tekening in het systeem is vrijgegeven',
           ],
-          answer: 'Nee, de productie wacht tot hij is vrijgegeven',
-          why: 'Wie nakijkt, kan nog een fout vinden, en dan verandert de tekening. Delen die al gemaakt zijn, kloppen dan niet meer. Vrijgegeven betekent: gecontroleerd en goedgekeurd.',
+          answer: 'Wacht tot de tekening in het systeem is vrijgegeven',
+          why: 'De tweede collega kan nog een fout vinden, en dan verandert de tekening. Wat al gemaakt is, klopt dan niet meer. Een proefstuk laat zien of je het kunt maken, niet of de maten goed zijn. Vrijgegeven betekent: gecontroleerd en goedgekeurd. Vraag de tweede collega dus of het vandaag kan.',
         },
         {
           q: 'Een gat op een tekening moet groter. Zet de stappen van die wijziging in de goede volgorde.',

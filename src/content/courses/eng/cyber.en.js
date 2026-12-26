@@ -1495,13 +1495,13 @@ export default {
         {
           "q": "A supplier says: “Our machine controller is certified for security level 2, so your part of the network now reaches level 2 as well.” What is wrong with that?",
           "options": [
-            "A controller cannot get a certificate like that",
+            "A supplier may not judge a product of its own",
             "One component does not speak for the whole part",
             "The standard is for networks and not for devices",
-            "Level 2 is too low for a network in a plant"
+            "The controller has to be tested again at your plant"
           ],
           "answer": "One component does not speak for the whole part",
-          "why": "The controller (PLC) is one device. Whether the whole part of the network, a zone, reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
+          "why": "The controller (PLC) is one device, and its certificate may well be right. Whether the whole part of the network, a zone, reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
         },
         {
           "q": "A plant chooses for each part of its network how strongly it must be secured: from 1 (against mistakes) to 4 (against attackers with very large means). What is sensible? Select all that apply.",

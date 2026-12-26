@@ -342,13 +342,13 @@ export default {
         {
           "q": "Iemand vraagt je in de firewall poort 4840 te openen naar een database. In jullie lijst hoort 1433 bij die database, en 4840 bij het uitwisselen van data met machines (OPC UA). Wat doe je?",
           "options": [
-            "De poort openen, want het verzoek is netjes ingevuld",
+            "Poort 4840 openen, want die poort staat op jullie lijst",
             "Vragen of hij de database of een machine nodig heeft",
-            "Een reeks poorten openen, zodat het zeker werkt",
-            "Afwijzen, want een database hoort niet achter een firewall"
+            "Poort 1433 openen, want die hoort bij de database",
+            "Allebei de poorten openen, dan werkt het zeker"
           ],
           "answer": "Vragen of hij de database of een machine nodig heeft",
-          "why": "De database luistert op 1433, dus via 4840 krijgt hij geen antwoord. Keur je het toch goed, dan werkt zijn koppeling niet en staat er een ingang open die niemand nodig heeft. Een verzoek kan netjes ingevuld zijn en toch niet kloppen."
+          "why": "Poort en doel passen niet bij elkaar, en je weet niet welke van de twee de vergissing is. Open je 4840, dan geeft de database geen antwoord. Open je 1433, dan gok je dat hij de database bedoelt. En met allebei staat er een ingang open die niemand nodig heeft."
         },
         {
           "q": "Kantoor en productie zijn in aparte virtuele netwerken (VLAN’s) gezet. De firewall ertussen heeft als regel dat alles van alles naar alles mag. Wat betekent dat?",
@@ -1266,10 +1266,10 @@ export default {
         {
           "q": "Een kantoorscherm haalt elke vijf seconden nieuwe rapportcijfers uit de cloud. De vertraging naar de cloud (latentie) is 40 milliseconden. Wat concludeer je?",
           "options": [
-            "Het rapport moet naar een computer in de fabriek",
-            "De lijn naar de cloud is waarschijnlijk defect",
+            "Te traag: het rapport hoort op een computer in de fabriek",
+            "Te traag: er is waarschijnlijk iets mis met de lijn",
             "Dat is prima: voor een rapport maakt 40 ms niets uit",
-            "Het scherm moet minder vaak nieuwe cijfers ophalen"
+            "Te vaak: om de minuut verversen scheelt vertraging"
           ],
           "answer": "Dat is prima: voor een rapport maakt 40 ms niets uit",
           "why": "Latentie van 10 tot 50 ms is gewoon voor de cloud. Voor een rapport dat om de paar seconden ververst, maakt dat niets uit. Alleen werk dat binnen enkele milliseconden moet reageren, hoort op een computer vlak bij de machine (edge)."

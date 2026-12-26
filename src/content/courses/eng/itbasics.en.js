@@ -342,13 +342,13 @@ export default {
         {
           "q": "Someone asks you to open port 4840 in the firewall to a database. In your list 1433 belongs to that database, and 4840 to exchanging data with machines (OPC UA). What do you do?",
           "options": [
-            "Open the port, because the request is neatly filled in",
+            "Open port 4840, because that port is on your list",
             "Ask whether they need the database or a machine",
-            "Open a range of ports, so that it is sure to work",
-            "Reject it, because a database does not belong behind a firewall"
+            "Open port 1433, because it belongs to the database",
+            "Open both ports, then it will surely work"
           ],
           "answer": "Ask whether they need the database or a machine",
-          "why": "The database listens on 1433, so on 4840 they get no answer. If you approve it anyway, their connection does not work and an entrance stays open that nobody needs. A request can be neatly filled in and still be wrong."
+          "why": "The port and the target do not match, and you do not know which of the two is the mistake. If you open 4840, the database gives no answer. If you open 1433, you are guessing that they mean the database. And with both, an entrance stays open that nobody needs."
         },
         {
           "q": "Office and production have been put in separate virtual networks (VLANs). The rule on the firewall between them lets everything go from anywhere to anywhere. What does that mean?",
@@ -1266,10 +1266,10 @@ export default {
         {
           "q": "An office screen fetches new report figures from the cloud every five seconds. The delay to the cloud (latency) is 40 milliseconds. What do you conclude?",
           "options": [
-            "The report must move to a computer in the plant",
-            "The line to the cloud is probably faulty",
+            "Too slow: the report belongs on a computer in the plant",
+            "Too slow: there is probably something wrong with the line",
             "That is fine: for a report 40 ms makes no difference",
-            "The screen must fetch new figures less often"
+            "Too often: refreshing once a minute cuts the delay"
           ],
           "answer": "That is fine: for a report 40 ms makes no difference",
           "why": "Latency of 10 to 50 ms is normal for the cloud. For a report that refreshes every few seconds it makes no difference. Only work that must react within a few milliseconds belongs on a computer close to the machine (edge)."

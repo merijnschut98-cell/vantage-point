@@ -315,9 +315,9 @@ export default {
       level: 4,
       source: { lesson: "eng.process.pinch", quote: "A smaller one recovers more heat but needs more area." },
       q: "With heat exchangers a factory wants to reuse waste heat. Plan A leaves 10 degrees between hot and cold, plan B 5 degrees. Plan B saves slightly more gas, but needs bigger equipment. What decides it?",
-      options: ["Which difference in degrees is usual at other factories", "What percentage of the waste heat the two plans recover", "How fast the extra saving pays back the extra price", "How much maintenance the bigger equipment will need"],
+      options: ["Which of the two plans gives the lowest gas bill", "What percentage of the waste heat the two plans recover", "How fast the extra saving pays back the extra price", "How much maintenance the bigger equipment will need"],
       answer: "How fast the extra saving pays back the extra price",
-      why: "Recovering the last bit of heat takes a lot of extra equipment. Whether that pays depends on the gas price and on what the equipment costs. Ten degrees is a good start if you know nothing yet, but here there are two plans. So work out what the difference earns you per year.",
+      why: "Plan B surely has the lowest gas bill, but recovering the last bit of heat takes a lot of extra equipment. Whether that pays depends on the gas price and the equipment price. Ten degrees is a good start if you know nothing yet, but here there are two plans. So work out what the difference earns per year.",
     },
     {
       id: "b31",

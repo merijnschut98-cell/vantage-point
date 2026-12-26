@@ -1495,13 +1495,13 @@ export default {
         {
           "q": "Een leverancier zegt: “Onze machinebesturing is gecertificeerd voor beveiligingsniveau 2, dus jullie deel van het netwerk haalt nu ook niveau 2.” Wat klopt daar niet aan?",
           "options": [
-            "Een besturing kan zo’n certificaat niet krijgen",
+            "Een leverancier mag zijn eigen product niet beoordelen",
             "Eén onderdeel zegt nog niets over het hele deel",
             "De norm geldt voor netwerken en niet voor apparaten",
-            "Niveau 2 is te laag voor een netwerk in een fabriek"
+            "Het niveau telt pas als het hele netwerk is getest"
           ],
           "answer": "Eén onderdeel zegt nog niets over het hele deel",
-          "why": "De besturing (PLC) is één apparaat. Of het hele deel van het netwerk, een zone, niveau 2 haalt, hangt ook af van de andere apparaten, de doorgangen en de instellingen. Een gecertificeerde PLC waarop het standaardwachtwoord nog staat, houdt een aanvaller nauwelijks tegen."
+          "why": "De besturing (PLC) is één apparaat, en haar certificaat kan gewoon kloppen. Of het hele deel van het netwerk, een zone, niveau 2 haalt, hangt ook af van de andere apparaten, de doorgangen en de instellingen. Een gecertificeerde PLC waarop het standaardwachtwoord nog staat, houdt een aanvaller nauwelijks tegen."
         },
         {
           "q": "Een fabriek kiest voor elk deel van haar netwerk hoe sterk het beveiligd moet zijn: van 1 (tegen vergissingen) tot 4 (tegen aanvallers met heel veel middelen). Wat is verstandig? Kies alle juiste antwoorden.",
@@ -2413,7 +2413,7 @@ export default {
           "why": "Ketenbeveiliging gaat over de risico’s van leveranciers en dienstverleners, zoals hun toegang tot je systemen."
         },
         {
-          "q": "Welke van deze onderwerpen horen bij de tien onderwerpen van de zorgplicht (artikel 21)? Selecteer alles wat past.",
+          "q": "Welke van deze onderwerpen horen bij de tien onderwerpen van de zorgplicht (artikel 21)? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Bedrijfscontinuïteit, met back-ups en crisisbeheer",
@@ -3132,7 +3132,7 @@ export default {
           "why": "Tijdens een aanval heb je geen tijd om te bedenken wie er beslist: dat staat in het incidentplan. Het draaiboek zegt wat je dan doet bij bijvoorbeeld ransomware. Met de noodprocedure blijft de lijn intussen draaien. En door te oefenen merk je op een rustige dag wat er nog aan ontbreekt."
         },
         {
-          "q": "Voor welke van deze situaties zou je een draaiboek schrijven, omdat je onder druk moet handelen? Selecteer alles wat past.",
+          "q": "Voor welke van deze situaties zou je een draaiboek schrijven, omdat je onder druk moet handelen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Ransomware op het kantoornetwerk",

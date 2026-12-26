@@ -315,9 +315,9 @@ export default {
       level: 4,
       source: { lesson: "eng.process.pinch", quote: "Een kleiner verschil wint meer terug maar vraagt meer oppervlak." },
       q: "Met warmtewisselaars wil een fabriek restwarmte hergebruiken. In plan A blijft er 10 graden verschil over tussen warm en koud, in plan B 5 graden. Plan B bespaart iets meer gas, maar vraagt grotere apparaten. Wat beslist?",
-      options: ["Welk verschil in graden bij andere fabrieken gebruikelijk is", "Hoeveel procent van de restwarmte de plannen terugwinnen", "Hoe snel de extra besparing de meerprijs terugbetaalt", "Hoeveel onderhoud de grotere apparaten gaan vragen"],
+      options: ["Welk van de twee plannen de laagste gasrekening geeft", "Hoeveel procent van de restwarmte de plannen terugwinnen", "Hoe snel de extra besparing de meerprijs terugbetaalt", "Hoeveel onderhoud de grotere apparaten gaan vragen"],
       answer: "Hoe snel de extra besparing de meerprijs terugbetaalt",
-      why: "Het laatste beetje warmte terugwinnen vraagt veel extra apparaat. Of dat loont, hangt af van de gasprijs en van wat het apparaat kost. Tien graden is een goed begin als je nog niets weet, maar hier liggen er twee plannen. Reken dus uit wat het verschil je per jaar oplevert.",
+      why: "De laagste gasrekening heeft plan B zeker, maar het laatste beetje warmte terugwinnen vraagt veel extra apparaat. Of dat loont, hangt af van de gasprijs en van wat het apparaat kost. Tien graden is een goed begin als je nog niets weet, maar hier liggen twee plannen. Reken dus uit wat het verschil per jaar oplevert.",
     },
     {
       id: "b31",
