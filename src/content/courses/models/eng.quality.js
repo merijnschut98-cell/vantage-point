@@ -46,7 +46,7 @@ export default {
       P('Kans op optreden', 'Occurrence', 'Hoe waarschijnlijk de oorzaak is. Een poka-yoke maakt de fout onmogelijk.', 'How likely the cause is. A poka-yoke makes the error impossible.'),
       P('Detectie', 'Detection', 'Omgekeerde schaal: 1 is vrijwel zeker gevonden, 10 is geen kans.', 'The scale runs backwards: 1 is almost certainly caught, 10 is no chance.'),
     ],
-    work: L('Koelvloeistof kan lekken en is giftig. Een ander ontwerp met niet-giftige vloeistof verlaagt de ernst, een betere slangklem de kans, een lektest op elk deel de detectiescore.', 'Coolant can leak and is toxic. A non-toxic coolant lowers severity, a better hose clamp lowers occurrence, a leak test on every part lowers the detection score.'),
+    work: L('Koelvloeistof is giftig. Een ander ontwerp zonder gif verlaagt de ernst, een betere slangklem de kans, een lektest de detectiescore.', 'Coolant is toxic. A design change to a non-toxic one lowers severity, a better hose clamp occurrence, a leak test the detection score.'),
     own: true,
   },
 
@@ -68,7 +68,7 @@ export default {
     },
     alt: L('Eén regel van een control plan, van boven naar beneden: spec, meetmiddel, frequentie, wie meet, reactieplan.', 'One row of a control plan, read downwards: spec, gauge, frequency, who checks, reaction plan.'),
     parts: [
-      P('Eén regel per kenmerk', 'One row per characteristic', 'Op het echte blad naast elkaar, met vastleggen: SPC-kaart.', 'On the real sheet side by side, with recording: SPC chart.'),
+      P('Eén regel per kenmerk', 'One row per characteristic', 'Op het echte blad staat alles naast elkaar, ook hoe je vastlegt: SPC-kaart.', 'The real sheet puts all this side by side, plus how to record: SPC chart.'),
       P('Reactieplan', 'Reaction plan', 'Ook: tot de laatste goede meting in quarantaine, teamleider bellen.', 'Also: quarantine back to the last good check, call the team leader.'),
       P('Van FMEA naar werkvloer', 'From FMEA to shop floor', 'Een risico uit de FMEA krijgt hier een echte controle.', 'A risk from the FMEA gets a real check here.'),
     ],
