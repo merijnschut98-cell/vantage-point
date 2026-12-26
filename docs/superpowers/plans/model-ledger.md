@@ -1421,3 +1421,12 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-26 | Three Quality cards reviewed, seven more drawn (modelquality.js) | opus | - | - | - | all ten cards there; opus review next |
 | 2026-12-26 | Short test banks eng.gridbasics, gridops, gridplanning, switchgear, transformers | opus | - | - | - | 195 of 200 rewritten; N-1 rule changed on 1 Jan 2026 found; fresh reader next |
 | 2026-12-26 | Review of the screens after a speaking round | opus | - | - | - | day of counting, clock set back, damaged record and account switch repaired; smoke 194 ok |
+| 2026-12-26 | Fresh reading of six factory banks, 252 items | opus | - | - | - | 247 clear (98%); 38 repaired, five of them made safer |
+| 2026-12-26 | Fresh reading of five IT and line banks, 212 items | opus | 33 | 24 min | 328k | 203 clear (96%), no wrong key; 61 repaired |
+| 2026-12-26 | Last cold reading of 85 changed questions | opus | - | - | - | 83 clear; one shared cause in a safety question repaired |
+| 2026-12-26 | Fresh reading of five power grid banks, 200 items | opus | - | - | - | 192 clear (96%), 15 given away; about 65 repaired; transformer scene made safe |
+| 2026-12-26 | Short test banks speak.structure, words, talk, voice, pressure | opus | 69 | 40 min | 148k | 201 of 202 rewritten; fresh reader next |
+| 2026-12-26 | Last cold reading of 72 changed grid questions | opus | - | - | - | 69 clear, all keys agree; 11 repaired |
+| 2026-12-26 | Fresh reading of five speaking banks, 202 items | opus | - | - | - | 186 clear (92%); 44 repaired, seven were a matter of taste |
+| 2026-12-26 | Last cold reading of 44 speaking questions and 14 light voice items | opus | - | - | - | 41 clear; 8 repaired, 8 made harder |
+| 2026-12-26 | Version 816 checked and pushed | integrator | - | - | - | all suites 0, smoke 194 ok |
