@@ -729,7 +729,7 @@ export default {
           q: 'Eight teams work on one product, but their parts often do not fit together. There is no shortage of money. An adviser wants the biggest form of SAFe, an approach with layers for joint planning, money and large systems. What do you say?',
           options: [
             '“Introduce the layers in one go, then the unrest is shorter.”',
-            '“Start with the layer for money, as that is where they decide.”',
+            '“Start with the layer for money, as management decides there.”',
             '“Start with the layer for large systems, as eight is a lot.”',
             '“Start with planning together, then see what still goes wrong.”',
           ],
