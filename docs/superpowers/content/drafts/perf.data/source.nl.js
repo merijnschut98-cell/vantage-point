@@ -414,7 +414,7 @@ export default {
           q: 'Na een storing wil de directie weten hoe laat klanten weer stroom hadden. De meter in het net zegt 14:10. De werkorder is om 15:05 op “klaar” gezet. Welke tijd geef je door?',
           options: ['15:05, want de werkorder is de officiële administratie', '15:05, want met de laatste tijd zit je aan de veilige kant', 'Rond 14:40, want de juiste tijd ligt vast in het midden', '14:10, want de monteur meldde de klus pas daarna af'],
           answer: '14:10, want de monteur meldde de klus pas daarna af',
-          why: 'De monteur ruimde op, reed misschien al weg en vulde toen de werkorder in. Die zegt dus wanneer de klus is afgemeld, niet wanneer het licht aanging. Voor de rekening van de aannemer is de werkorder juist wel de goede bron. Een gemiddelde klopt voor geen van beide.',
+          why: 'De monteur moest misschien nog opruimen en wegrijden, en vulde daarna pas de werkorder in. Die zegt dus wanneer de klus is afgemeld, niet wanneer het licht aanging. Voor de rekening van de aannemer is de werkorder juist wel de goede bron. Een gemiddelde klopt voor geen van beide.',
         },
         {
           q: 'Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?',

@@ -93,7 +93,7 @@ export default {
             'Ongeveer 10 dagen, want dat lukt bij de helft van de reparaties',
           ],
           answer: 'Ongeveer 10 of ongeveer 30 dagen; ik zoek uit welke van de twee',
-          why: 'Geen van de acht duurde ongeveer 20 dagen: het gemiddelde valt in het gat tussen twee groepen. Er zijn blijkbaar twee soorten reparaties. Zoek uit bij welke soort die van de klant hoort. Met 10 of met iets meer dan 20 zit je er bij de helft weken naast.',
+          why: 'Geen van de acht duurde ongeveer 20 dagen: het gemiddelde valt in het gat tussen twee groepen. Er zijn blijkbaar twee soorten reparaties. Zoek uit bij welke soort die van de klant hoort. Met 10 dagen zit je er bij de helft bijna drie weken naast, en iets meer dan 20 klopt bij niemand.',
         },
         {
           kind: 'all',

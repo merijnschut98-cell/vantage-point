@@ -2540,7 +2540,7 @@ export default {
       "14:10, because the technician did not close the job until later"
      ],
      "answer": "14:10, because the technician did not close the job until later",
-     "why": "The technician cleared up, perhaps drove off already and then filled in the work order. So it says when the job was closed, not when the lights came on. For the contractor’s invoice the work order is the right source. An average is right for neither."
+     "why": "The technician perhaps still had to clear up and drive off, and filled in the work order after that. So it says when the job was closed, not when the lights came on. For the contractor’s invoice the work order is the right source. An average is right for neither."
     },
     {
      "q": "A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?",
@@ -2973,7 +2973,7 @@ export default {
       "About 10 days, because half of the repairs manage that"
      ],
      "answer": "About 10 or about 30 days; I will find out which of the two",
-     "why": "None of the eight took about 20 days: the average falls in the gap between two groups. Apparently there are two kinds of repair. Find out which kind the customer’s belongs to. With 10 or with a bit more than 20 you are weeks out in half of the cases."
+     "why": "None of the eight took about 20 days: the average falls in the gap between two groups. Apparently there are two kinds of repair. Find out which kind the customer’s belongs to. With 10 days you are almost three weeks out in half of the cases, and a bit more than 20 is right for nobody."
     },
     {
      "kind": "all",
