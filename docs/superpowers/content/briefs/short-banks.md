@@ -25,6 +25,9 @@ So the form works, and it lost some difficulty. Both rules count: short AND some
 
 - At least two wrong options tempt someone who half knows it: the usual mistake, the right rule in the wrong case, the good step at the wrong moment. Not: the absurd, the opposite, "it makes no difference" as filler.
 - Level 1: apply one idea to a scene. Level 2: choose between two causes or steps. Level 3 and 4: weigh, with a fact in the scene that turns the balance. No question at level 3 or 4 is answered by recall.
+- Give the measured values, not the culprit ("6,8 bar vóór het filter, 5,6 bar erachter"): the reader draws the conclusion.
+- Never one recent change that is also the cause. Name two changes, and one fact that rules one of them out.
+- A good wrong option is sensible advice in general that one fact in the scene excludes. The feedback names that fact.
 - The stem does not list the ingredients of the right answer. Read stem and right option next to each other: the same noun in both, and only there, gives it away.
 - The right option is not the longest more often than chance, and not the only one with a reason.
 - Best-answer: a truly defensible runner-up (never unsafe); the feedback says why the best wins and when the runner-up would be right.
@@ -47,6 +50,6 @@ Ids, topic, level, kind, number of items, place of the right answer, no lesson q
 ## Way of working
 
 1. Per bank: read cold, then rewrite, then read again shuffled without key.
-2. Checks per bank: `node src/content/courses/validate.js`, `node scripts/lintquestions.js --list`, `node --test tests/bank.test.js` (stricter on the length of the right option than the validator). Short options often miss a word from the lesson (`offtopic`): reuse one word from the question.
+2. Checks per bank: `node src/content/courses/validate.js`, `node scripts/lintquestions.js --list`, `node --test tests/bank.test.js` (stricter on the length of the right option than the validator). Short options often miss a word from the lesson (`offtopic`): reuse one word from the question. After sharpening the wrong options the right one can become the longest again: count that once more. In English, `each` and `further` count as absolute words too.
 3. `npm test` once at the end. One commit per bank.
 4. A fresh reader who did not write them reads the questions without key before merge.
