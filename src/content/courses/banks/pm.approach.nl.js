@@ -104,7 +104,7 @@ export default {
       source: { lesson: "pm.approach.clientroute", quote: "Een verstandige uitweg is de eerste fase als aparte, korte opdracht met een herbesluit erna" },
       kind: "order",
       q: "Een netbeheerder wil een vaste prijs voor een verbeterproject. Maar niemand weet nog waar het misgaat. Je wilt een eerlijke afspraak. In welke volgorde zeg je dit tegen hem?",
-      items: ["“Voor € 8.000 zoeken we in drie weken uit waar het misgaat.”", "“Het meeste gaat mis in de planning, en bijna niets op straat.”", "“Is dat groot genoeg om samen door te gaan?”", "“Dan pakken we de planning aan voor € 30.000.”"],
+      items: ["“Voor € 8.000 zoeken we in drie weken uit waar het misgaat.”", "“Het meeste gaat mis in de planning, en bijna niets op straat.”", "“Is dat probleem groot genoeg om samen door te gaan?”", "“Wilt u door? Dan pakken we de planning aan voor € 30.000.”"],
       why: "Een vaste prijs voor onbekend werk is gokken. De eerste fase is klein genoeg om wel een prijs voor te noemen, en daarna weet je wat er nodig is. Stoppen kan ook een goed besluit zijn, als het probleem kleiner blijkt dan gedacht.",
     },
     {
@@ -200,8 +200,8 @@ export default {
       level: 4,
       source: { lesson: "pm.approach.translate", quote: "Toon je vakmanschap in hun woorden en laat daarnaast resultaten zien" },
       kind: "match",
-      q: "Je klant werkt met PRINCE2, een vaste projectmethode. Jij doet mee, en laat een paar onderdelen weg die niets toevoegen. Er gebeuren vier dingen. Hoe reageer je op elk?",
-      pairs: [["Het projectbureau vraagt naar je certificaten", "Die laten zien, met een resultaat erbij"], ["Een verplicht formulier wordt ingevuld, maar niemand leest het", "Vragen welk besluit iemand ermee neemt"], ["Een collega zegt: “Jij laat te veel weg, dit is geen PRINCE2 meer”", "Vragen wat een auditor later wil kunnen nakijken"], ["De klant wil na elke fase een eindrapport", "Opschrijven wat er in die fase is besloten, en waarom"]],
+      q: "Je klant werkt met PRINCE2, een vaste projectmethode. Jij laat een paar onderdelen weg die niets toevoegen. Hoe reageer je op elk van deze vier dingen?",
+      pairs: [["Het projectbureau vraagt naar je certificaten", "Die laten zien, met een resultaat erbij"], ["Niemand leest een formulier dat wel verplicht is", "Vragen welk besluit iemand ermee neemt"], ["Een collega zegt: “Jij laat te veel weg, dit is geen PRINCE2 meer”", "Vragen wat een auditor later wil kunnen nakijken"], ["De klant wil na elke fase een eindrapport", "Opschrijven wat er in die fase is besloten, en waarom"]],
       why: "Achter zo’n vraag zit steeds iets anders. Het projectbureau wil weten of het je kan vertrouwen. Bij een ongelezen formulier zoek je of het nog nut heeft. Of je iets mag weglaten, hangt af van wat iemand later moet kunnen nakijken. En een rapport zonder besluiten helpt niemand.",
     },
     {
@@ -322,8 +322,8 @@ export default {
       source: { lesson: "pm.approach.toolcost", quote: "Na een jaar zijn er vier borden en weet niemand welk het plan is" },
       kind: "all",
       q: "Een klant met vier teams zegt: “Neem je eigen takenbord maar mee.” Dat is handig voor jou, maar kan de klant later last geven. Wat zoek je eerst uit? Kies alle juiste antwoorden.",
-      options: ["Hoeveel plekken met taken er dan al zijn", "Of zijn gegevens in jouw tool mogen staan", "Of iemand cijfers moet gaan overtypen", "Wie het bord beheert en betaalt als jij weg bent", "Of jouw tool meer kan dan die van de klant", "Of jij in je eigen tool sneller werkt"],
-      answers: ["Hoeveel plekken met taken er dan al zijn", "Of zijn gegevens in jouw tool mogen staan", "Of iemand cijfers moet gaan overtypen", "Wie het bord beheert en betaalt als jij weg bent"],
+      options: ["Hoeveel andere takenborden er al in gebruik zijn", "Of zijn gegevens in jouw tool mogen staan", "Of iemand cijfers moet gaan overtypen", "Wie het bord beheert en betaalt als jij weg bent", "Of jouw tool meer kan dan die van de klant", "Of jij in je eigen tool sneller werkt"],
+      answers: ["Hoeveel andere takenborden er al in gebruik zijn", "Of zijn gegevens in jouw tool mogen staan", "Of iemand cijfers moet gaan overtypen", "Wie het bord beheert en betaalt als jij weg bent"],
       why: "Vier teams met elk een eigen bord, en dan nog dat van jou: na een jaar weet niemand welk plan geldt (toolwildgroei). Over de gegevens beslist de klant, dus vraag het aan zijn beveiliging. Dat jouw tool meer kan en sneller werkt, is een voordeel voor jou en geen last voor hem.",
     },
     {
