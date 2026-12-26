@@ -465,7 +465,7 @@ export default {
       pre: [
         {
           q: 'In het onderhoudsplan staat: “Tandwielkast inspecteren, maandelijks.” De ene monteur kijkt naar de olie, de andere luistert naar de lagers, en allebei schrijven ze “goed” op. Welke verandering helpt het meest?',
-          options: ['De taak vaker plannen, zodat allebei de manieren aan bod komen', 'De taak aan één vaste monteur geven, die de kast goed leert kennen', 'De taak aan de operators geven, die de machine elke dag horen', 'In de taak zetten wat je meet en bij welke waarde je ingrijpt'],
+          options: ['De taak vaker plannen, zodat allebei de manieren aan bod komen', 'De taak aan één vaste monteur geven, die de kast goed leert kennen', 'De taak aan de operators geven, die de machine dagelijks horen', 'In de taak zetten wat je meet en bij welke waarde je ingrijpt'],
           answer: 'In de taak zetten wat je meet en bij welke waarde je ingrijpt',
           why: 'Nu bepaalt iedere monteur zelf wat “inspecteren” is, en niemand kan zien of “goed” klopt. Zet erin welk defect je zoekt, wat je meet en welke grens geldt. Eén vaste monteur geeft wel hetzelfde beeld, maar ook hij heeft geen grens, en bij ziekte begint het opnieuw.',
         },
@@ -1152,7 +1152,7 @@ export default {
         },
         {
           q: 'TPM, een aanpak voor beter machineonderhoud, kende eerst zes verliezen, allemaal van machines. Later werden het er zestien, omdat een fabriek op meer plekken verliest. Welk verlies stond nog niet op de korte lijst?',
-          options: ['Een lijn die na het omstellen eerst langzaam draait', 'Operators die een uur per dienst zoeken en wachten', 'Een vulmachine die telkens een halve minuut stilvalt', 'Een oven die bij het opstarten afgekeurde stukken maakt'],
+          options: ['Een lijn die na het omstellen eerst langzaam draait', 'Operators die een uur per dienst zoeken en wachten', 'Een machine die telkens een halve minuut stilvalt', 'Een oven die bij het opstarten afgekeurde stukken maakt'],
           answer: 'Operators die een uur per dienst zoeken en wachten',
           why: 'De eerste zes gaan over tijd en stuks die een machine verliest: storingen, omstellen, korte stops, te langzaam draaien en afkeur. Bij zoeken en wachten gaan mensuren verloren, ook als alle machines draaien. De lange lijst telt ook middelen zoals energie, materiaal en gereedschap mee.',
         },
@@ -1176,7 +1176,7 @@ export default {
         },
         {
           q: 'Een fabriek begon vorig jaar op alle lijnen tegelijk met TPM, een programma voor beter machineonderhoud. Overal liepen de teams op dezelfde fouten vast. Nu begint de manager op één lijn met veel verlies. Wat is de belangrijkste reden?',
-          options: ['Daar ziet de directie het snelst resultaat van het geld', 'Daar wennen de operators alvast aan de audits van TPM', 'Daar kosten de teams samen minder uren dan op alle lijnen', 'Daar leren de teams wat werkt, voordat de rest volgt'],
+          options: ['Daar ziet de directie het snelst resultaat van het geld', 'Daar wennen de operators aan de audits die bij TPM horen', 'Daar kosten de teams minder uren dan bij de vorige start', 'Daar leren de teams wat werkt, voordat de rest volgt'],
           answer: 'Daar leren de teams wat werkt, voordat de rest volgt',
           why: 'Vorig jaar maakte elke lijn dezelfde fouten opnieuw. Op één zogeheten modellijn maak je ze één keer en neemt de rest over wat werkt. Snel resultaat en minder uren zijn prettig, maar lossen dat probleem niet op als je daarna alsnog overal tegelijk begint.',
         },
@@ -1785,7 +1785,7 @@ export default {
         {
           q: 'De klussenlijst voor een geplande stilstand is dicht. Toch komen er nog klussen binnen, en een paar daarvan zijn echt nodig. De reserve-uren zijn bedoeld voor schade die pas bij het openen van machines blijkt. Wat doe je met de late klussen?',
           hint: 'De lijst is dicht, maar een klus kan toch echt nodig zijn. Hoe laat je die toe zonder dat alles erin glipt?',
-          options: ['Ze uit de reserve-uren betalen zolang die er nog zijn', 'Ze per stuk laten beoordelen en ondertekenen als wijziging', 'Ze toelaten als ze minder dan een halve dag werk kosten', 'Ze allemaal doorschuiven naar de volgende stilstand'],
+          options: ['Ze uit de reserve-uren betalen zolang die er nog zijn', 'Ze per stuk laten beoordelen en ondertekenen als wijziging', 'Ze toelaten als ze minder dan een halve dag werk kosten', 'Ze doorschuiven naar de volgende geplande stilstand'],
           answer: 'Ze per stuk laten beoordelen en ondertekenen als wijziging',
           why: 'Per stuk weeg je of de klus echt nu moet, en of onderdelen, vergunningen en mensen nog te regelen zijn. Kleine klussen ongezien toelaten lijkt onschuldig, maar juist daarmee groeit de lijst. Gaat de reserve eraan op, dan heb je niets meer als een machine van binnen kapot blijkt.',
         },

@@ -593,11 +593,11 @@ export default {
       said: 'What engineers say: “In the snapshot it’s red, but in the time series it’s only a few hours a year above the limit. We solve that with smart charging first.”',
       recall: [
         {
-          q: 'A computer calculates 1,000 possible winters, and gives the heaviest load of a cable for each winter. The planner chooses his cable at the 95th percentile of those. What does that mean?',
+          q: 'A computer works through 1,000 possible winters and gives the highest load on a cable for each winter. The planner chooses the cable on the 95th percentile of those. What does that number mean?',
           hint: 'Put the 1,000 winters in a row in your mind, from light to heavy. Where is the chosen winter?',
-          options: ['In 950 of the 1,000 winters the load stays below it', 'It is the average of the 950 heaviest winters', 'It is the heaviest winter, with 5% taken off', 'In 950 of the 1,000 winters the cable is overloaded'],
+          options: ['In 950 of the 1,000 winters the load stays below it', 'In 50 of the 1,000 winters the load stays below it', 'In a normal winter the load is below it 95% of the time', 'In the heaviest winter the load is 5% above it'],
           answer: 'In 950 of the 1,000 winters the load stays below it',
-          why: 'Put the 1,000 results in a row from low to high and walk to number 950. So in one in twenty winters the load does go above it. The planner takes that risk on purpose, because a cable for the very heaviest winter is much more expensive.',
+          why: 'Put the 1,000 results in a row from low to high and walk to number 950. So in one in twenty winters the load does go above it. How many hours that then lasts, this number does not say. The planner takes the risk on purpose, because a cable for the very heaviest winter costs far more.',
         },
         {
           q: 'A farmer wants solar panels on a big barn at the end of a long cable. A planner finds out how much solar power can still be added. What decides that? Select all that apply.',
@@ -1163,10 +1163,10 @@ export default {
       title: 'Risk-based design: when to relax N-1',
       pre: [
         {
-          q: 'An extra cable costs € 2 million. Without it there is a small chance that a neighbourhood has too little power for days in winter. How do you decide whether to lay it?',
-          options: ['You lay it, because too little power for days is unacceptable', 'You do not lay it, because you can forget such a small chance', 'You wait until the old cable is forty years old', 'You put the yearly risk in euros next to the yearly cost'],
-          answer: 'You put the yearly risk in euros next to the yearly cost',
-          why: '“Unacceptable” and “small chance” both sound reasonable, but then you talk past each other. If you turn the chance times the damage into euros per year, you can put it next to the cost of the cable. And you can show what is behind your choice.',
+          q: 'An extra cable costs €2 million. Without it there is a small chance that a district has too little power for days. One of you finds that unacceptable, the other finds the chance too small. Which comparison helps you decide?',
+          options: ['The damage of one such outage next to the price of the cable', 'The chance of an outage here next to that in other districts', 'The price of this cable next to that of the previous cable', 'The risk per year in euros next to the cost per year'],
+          answer: 'The risk per year in euros next to the cost per year',
+          why: 'Your colleagues each look at one half: one at the damage, the other at the chance. Chance times damage gives euros a year, and you put those next to the yearly cost of the cable. Just the damage of one outage leaves out the chance, and then nearly any cable seems worth it.',
         },
       ],
       parts: [
@@ -1251,9 +1251,9 @@ export default {
       recall: [
         {
           q: 'Once in fifty years a station may fail for a few days. A planner wants to express that risk in euros per year. What does he multiply?',
-          options: ['The power customers miss, the number of customers and the hours', 'The cost of the repair and the number of customers affected', 'The chance per year, the power customers miss and what it is worth', 'The cost of a solution and the number of years it lasts'],
-          answer: 'The chance per year, the power customers miss and what it is worth',
-          why: 'It comes down to chance times damage. Once in fifty years is a chance of 2% a year. If customers miss € 5 million worth of power, the risk is € 100,000 a year. Without the chance you know only how bad one time is.',
+          options: ['The chance per year, the number of customers and the hours without power', 'The power that customers miss, what it is worth and the repair time', 'The chance per year, the power that customers miss and what it is worth', 'The chance per year, the price of a spare station and its lifetime'],
+          answer: 'The chance per year, the power that customers miss and what it is worth',
+          why: 'Once in fifty years is a chance of 2% a year. If customers miss €5 million worth of power, the risk is €100,000 a year. With customers and hours you know how many people are affected for how long, but not yet any euros. Without the chance you know how bad one time is.',
         },
         {
           q: 'A grid operator considers a second cable against outages. It costs the equivalent of € 100,000 a year. When is it worth that money?',
@@ -1269,10 +1269,10 @@ export default {
           why: 'Buying a megawatt-hour of power costs only a fraction of that. Missing it costs much more: machines stand still and people cannot work. The exact figure from 2022 is € 68,887. It is called the VOLL (value of lost load), and grid operators use it to decide whether extra backup is worth its money.',
         },
         {
-          q: 'A grid operator wants to build a large station on the 110 kilovolt high-voltage grid without a spare transformer. Its calculation shows the risk is small, and it saves millions. Why can it not simply do that?',
-          options: ['By law you may not express a risk in euros', 'A transformer is usually replaced within a day after a fault', 'The national grid operator designs these stations itself', 'The law demands backup here, and you must apply for an exception'],
-          answer: 'The law demands backup here, and you must apply for an exception',
-          why: 'Sometimes a whole city depends on such a station. That is why the law demands N-1 here: if one part fails, the power may be gone only briefly. A calculation of its own does not change that. If the operator has a good reason, it can ask the regulator for an exemption.',
+          q: 'A grid operator wants to build a large station on the 110 kilovolt grid without a spare transformer. By its own calculation the risk is small, and it saves millions. Why is it not simply allowed to?',
+          options: ['The law lays down with which amount it calculates the risk', 'The law leaves this decision to the national grid operator', 'The law first asks for a second calculation by someone else', 'The law requires a spare here, unless it gets an exemption'],
+          answer: 'The law requires a spare here, unless it gets an exemption',
+          why: 'A whole city sometimes depends on such a station. That is why the law requires N-1 here: if one component fails, the power may be gone for a short while at most. A better calculation does not change that. With a good reason, it can ask the regulator for an exemption. At lower voltages it may weigh more itself.',
         },
         {
           q: 'A grid operator wants to know whether a backup cable is worth its money. Put the steps in order.',
@@ -1294,10 +1294,10 @@ export default {
       ],
       practice: [
         {
-          q: 'A backup cable is worth its money if you use the regulator’s amount per megawatt-hour of power that customers miss. With the grid operator’s own lower amount it just is not. What do you put in the proposal to the board?',
-          options: ['The result with the high amount, because that is safest', 'Both results, and which amount goes with which result', 'The result with the low amount, because that is cheapest', 'The result with the average of the two amounts'],
-          answer: 'Both results, and which amount goes with which result',
-          why: 'If the decision hangs on one assumption, the board has to know. If you show only one result, you have already made the choice for them. An average seems fair, but it hides that the answer flips.',
+          q: 'A spare cable pays if you calculate with the amount the regulator names for power that customers miss. With the lower amount that you use yourselves, it just does not pay. What do you put in the proposal to management?',
+          options: ['The result with the official amount of the regulator', 'Both results, with the amount that belongs to each result', 'The result with the amount that you use for other cables', 'The result with the average of the two amounts'],
+          answer: 'Both results, with the amount that belongs to each result',
+          why: 'There is something to be said for each of the two amounts, and that is why the decision hangs on that choice. If you show one result, you have already made that choice for management. An average seems fair, but hides that the answer flips. If both amounts gave the same answer, one would be enough.',
         },
       ],
       situation: {
@@ -1945,10 +1945,10 @@ export default {
           why: 'In a project of a year the crew may be busy outside for a few weeks. If it works 20% faster, that saves days. If you halve the waiting for a permit, materials or a corrected drawing, it saves months.',
         },
         {
-          q: 'Why can early agreements with municipalities, such as reserving spots for stations in new estates, speed up building the grid by years?',
-          options: ['Because sites and permits often take longer than building', 'Because municipalities pay for building the station themselves', 'Because the KLIC notification is then no longer needed', 'Because standard designs then no longer have to be applied'],
-          answer: 'Because sites and permits often take longer than building',
-          why: 'Finding a site for an MV station or substation can take longer than building, and municipalities decide about space. That is why early agreements save years.',
+          q: 'In a district that has yet to be built, a transformer station will be needed in a few years. The design is standard and the material is ready. Why do you start talking to the municipality now?',
+          options: ['Getting a site and permit often takes longer than building', 'The municipality knows best how much power the district will use', 'The municipality finds out for you where other cables are buried', 'The municipality pays part if the station belongs to the district'],
+          answer: 'Getting a site and permit often takes longer than building',
+          why: 'The municipality decides on the space. Once the district has been drawn, there is often no room left and you search for years. A standard design does not help against that. How much power is needed you work out yourself, and the position of other cables you request with a KLIC notification.',
         },
         {
           q: 'A design for a new cable is ready. Which steps must it still go through before power runs through the cable? Select all that apply.',
@@ -1960,12 +1960,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A region wants 1,200 jobs built next year. Contractors can handle 1,300, but the work planners get only about 765 ready: 30% of their jobs come back for rework. What is the best first action?',
+          q: 'A region wants to build 1,200 jobs. Contractors can handle 1,300, but the job planners get about 765 ready: 30 percent come back because of wrong grid data and changed designs. What is the best first action?',
           kind: 'best',
-          options: ['Hire extra contractors to reach the 1,300 jobs', 'Find and tackle the biggest causes of rework', 'Have the work planners work faster with less checking', 'Release the 1,200 jobs and see what happens'],
-          answer: 'Find and tackle the biggest causes of rework',
-          close: 'Hire extra contractors to reach the 1,300 jobs',
-          why: 'Preparation is the narrowest step, so extra crews outside would only wait longer. Less rework gives those same planners time back, without new people. Hiring contractors is right when the work outside is the narrowest step and jobs are lying ready.',
+          options: ['Having contractors prepare the standard jobs', 'Finding and removing the causes of the returns', 'Hiring extra contractors to catch up on the backlog', 'Releasing jobs earlier and sending documents later'],
+          answer: 'Finding and removing the causes of the returns',
+          close: 'Having contractors prepare the standard jobs',
+          why: 'Preparation is the narrowest step, and it loses a lot of time on redoing work. If you remove the cause, time comes free without new people. Having contractors prepare is a good second step, but now they would get the same wrong data. More crews or half-ready jobs just mean waiting in the field.',
         },
         {
           q: 'A crew is going to lay a cable. All kinds of things happen before and after. Which term fits which situation?',
@@ -2616,10 +2616,10 @@ export default {
           why: 'In year three the delay costs more than it saves. That you kept some money in the first years does not change that: each extra year of waiting then costs money. Building takes years, so start in time. How full the cable is says nothing about which is cheaper.',
         },
         {
-          q: 'A grid operator pays customers to use less power on busy evenings. More and more heat pumps are coming to the neighbourhood. Why does that paying get more expensive each year?',
-          options: ['It is too busy more often and longer, so it needs more help', 'The regulator raises the payment a little year by year', 'The customers’ batteries wear out and have to be replaced', 'The customers get tired of it and ask for more and more'],
-          answer: 'It is too busy more often and longer, so it needs more help',
-          why: 'At first it was ten evenings of one hour, later forty evenings of three hours. Someone has to be paid each time. That is why this is usually a solution for a few years, and you prepare the new cable in the meantime.',
+          q: 'A grid operator pays customers to use less power on busy evenings. The amount per time is fixed for five years. More and more heat pumps arrive in the district. Why does the bill still rise every year?',
+          options: ['It is too busy more often and for longer, so it calls on more help', 'Power itself gets more expensive, so the customers pass that on', 'The customers deliver less, so it has to look for others as well', 'The cable wears faster, so it has to be inspected more often'],
+          answer: 'It is too busy more often and for longer, so it calls on more help',
+          why: 'First it was ten evenings of one hour, then forty evenings of three hours. Each time someone is paid, even though the amount per time is the same. That is why this is usually a solution for a few years, and you prepare the new cable in the meantime.',
         },
         {
           q: 'A grid operator postpones a heavier cable. Instead, customers use less power at busy hours (flex). What do you have ready for when they fail to do that? Select all that apply.',
@@ -2637,10 +2637,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Paying customers to use less power (flex) is now cheaper than a heavier cable. In three years it will cost more, and a cable takes years of preparation. What is the best plan?',
-          options: ['Start on the cable in three years, when flex gets too expensive, and then build fast', 'Keep extending the flex until the heavier cable is no longer needed', 'Scrap the cable, because flex is cheaper now, and arrange nothing else', 'Prepare now, so the cable is there in three years, with an emergency plan for the flex'],
-          answer: 'Prepare now, so the cable is there in three years, with an emergency plan for the flex',
-          why: 'If you wait until flex is too expensive, you keep paying that high price for years while the cable is being prepared. The emergency plan is for when customers fail to deliver once in those three years.',
+          q: 'Paying customers to use less power at busy hours is now cheaper than a heavier cable. In three years it will be more expensive, because the district is growing. Preparing and laying a cable takes three years. What is the best planning?',
+          options: ['Start on the cable in three years, when it is cheaper', 'Stop paying now, and have the cable laid in a rush', 'Calculate again next year, when the growth is clearer', 'Prepare the cable now, and pay customers until it is there'],
+          answer: 'Prepare the cable now, and pay customers until it is there',
+          why: 'If you start when the cable is cheaper, you pay the high bill for another three years. Calculating again is wise when the growth is uncertain, but costs a year here. Stopping lets the cable get overloaded now. Also make an emergency plan for when customers do not deliver.',
         },
       ],
       situation: {

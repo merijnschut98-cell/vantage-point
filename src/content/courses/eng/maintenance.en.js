@@ -458,7 +458,7 @@ export default {
       pre: [
         {
           q: 'The maintenance plan says: “Inspect gearbox, monthly.” One technician looks at the oil, the other listens to the bearings, and both write down “good”. Which change helps the most?',
-          options: ['Planning the task more often, so that both ways get their turn', 'Giving the task to one fixed technician, who gets to know the box', 'Giving the task to the operators, who hear the machine every day', 'Stating in the task what to measure and at which value to act'],
+          options: ['Planning the task more often, so that both ways get their turn', 'Giving the task to one fixed technician, who gets to know the box', 'Giving the task to the operators, who hear the machine daily', 'Stating in the task what to measure and at which value to act'],
           answer: 'Stating in the task what to measure and at which value to act',
           why: 'Now each technician decides for himself what “inspect” means, and nobody can see whether “good” is right. State which defect you look for, what you measure and which limit applies. One fixed technician does give a consistent picture, but he has no limit either, and when he is ill it starts all over.',
         },
@@ -566,7 +566,7 @@ export default {
           options: [
             'Tracking the failures on those machines for a few months',
             'Having the tasks done half as often for the time being',
-            'Asking the machine builder to approve each task after all',
+            'Asking the machine builder to approve the removal after all',
             'Moving the tasks into the round of the operators',
           ],
           answer: 'Tracking the failures on those machines for a few months',
@@ -1162,7 +1162,7 @@ export default {
         },
         {
           q: 'Last year a plant started TPM, a programme for better machine care, on all lines at once. Everywhere the teams got stuck on the same mistakes. Now the manager starts on one line with a lot of loss. What is the main reason?',
-          options: ['Management sees results for its money there the soonest', 'The operators can get used to the TPM audits there', 'The teams cost fewer hours there than on all lines', 'The teams learn there what works, before the rest follows'],
+          options: ['Management sees results for its money there the soonest', 'The operators there get used to the audits of the machine care', 'The teams cost fewer hours there than at the last start', 'The teams learn there what works, before the rest follows'],
           answer: 'The teams learn there what works, before the rest follows',
           why: 'Last year each line made the same mistakes anew. On one so-called model line you make them once and the rest takes over what works. Quick results and fewer hours are pleasant, but do not solve that problem if you then start everywhere at once after all.',
         },
@@ -1766,7 +1766,7 @@ export default {
         {
           q: 'The job list for a planned shutdown is closed. Still, more jobs come in, and a few of them are really needed. The reserve hours are meant for damage that only shows when machines are opened. What do you do with the late jobs?',
           hint: 'The list is closed, yet a job may really be needed. How do you let it in without everything slipping through?',
-          options: ['Pay for them from the reserve hours as long as there are any', 'Have them judged one by one and signed off as a change', 'Let them in if they take less than half a day of work', 'Move them all to the next planned shutdown'],
+          options: ['Pay for them from the reserve hours as long as there are any', 'Have them judged one by one and signed off as a change', 'Let them in if they take less than half a day of work', 'Move them to the next planned shutdown'],
           answer: 'Have them judged one by one and signed off as a change',
           why: 'One by one you weigh whether the job really has to be done now, and whether parts, permits and people can still be arranged. Letting small jobs in unseen seems innocent, but that is just how the list grows. If the reserve is used up, you have nothing left when a machine turns out to be broken inside.',
         },

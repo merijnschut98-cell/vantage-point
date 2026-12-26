@@ -2725,7 +2725,7 @@ export default {
           "q": "A project wants to send data from the machine controllers to the cloud. There must be no direct path from the internet to the machines, not even if a laptop in the office gets infected. Which connection do you choose?",
           "options": [
             "A buffer network with a firewall on both sides",
-            "A secure tunnel from the cloud to each controller",
+            "A secure tunnel from the cloud to the controllers",
             "A connection to the office network behind the firewall",
             "A separate 4G router per controller, apart from the office"
           ],
@@ -3671,7 +3671,7 @@ export default {
           "q": "A spreadsheet works with averages. A simulation plays a line piece by piece, with failures and queues. That takes weeks of extra work. There are good data on these four lines. For which one is the simulation most worth that work?",
           "options": [
             "One machine with a fixed speed that often stops",
-            "Four machines with so much stock between them that they never wait",
+            "Four machines with so much stock between them that they rarely wait",
             "Four machines with little space between them that often stop",
             "Four machines with little space between them that rarely stop"
           ],

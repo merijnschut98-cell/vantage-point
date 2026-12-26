@@ -750,7 +750,7 @@ export default {
           "q": "A plant puts the system for orders and counts in the cloud. The controllers (PLCs) keep running the machines. Still, an extra computer is placed in the hall between the machines and the cloud. What is it mainly for?",
           "options": [
             "Operating valves and motors when the cloud is slow",
-            "Comparing the results of all sites with each other",
+            "Comparing the results of the plant with other sites",
             "Holding on to orders and counts when internet fails",
             "Storing measurements for years for later analyses"
           ],
@@ -2357,12 +2357,12 @@ export default {
         {
           "q": "Eight systems in a plant are linked to each other separately. A supplier offers one central hub: “Then all the links disappear.” Orders from the business system (ERP) must not get lost or arrive twice. What is true about this promise?",
           "options": [
-            "All of it, because every system will read from the hub",
-            "None of it, because the hub is added to the old links",
-            "Part of it, because orders still need a link of their own",
-            "Part of it, because old systems cannot connect to it"
+            "It is right, because the systems will read from the hub",
+            "It is wrong, because the hub is added to the old links",
+            "It is partly right, because orders still need their own link",
+            "It is partly right, because old systems cannot connect to it"
           ],
-          "answer": "Part of it, because orders still need a link of their own",
+          "answer": "It is partly right, because orders still need their own link",
           "why": "For data that many systems want to read, such as whether a machine is running, the hub replaces separate links. An order must arrive exactly once, with a confirmation. A link of its own is better for that. So there will be fewer left, not zero."
         }
       ],
@@ -2479,7 +2479,7 @@ export default {
         {
           "q": "All systems in a plant send their data to one central place. After half a year hardly anybody uses that place: the planner finds three speeds for line 3 and does not know which is right. What is mainly missing?",
           "options": [
-            "An archive that also stores the old values",
+            "An archive that also stores the old data",
             "Agreements on names, units and who sends what",
             "A faster server that can handle more messages",
             "A dashboard that shows the values clearly"
@@ -2490,10 +2490,10 @@ export default {
         {
           "q": "A manager wants all plant data in one central place, a unified namespace. There are quotes from three suppliers. When you ask what he will use it for, he says: “We will see about that later.” What do you start with?",
           "options": [
-            "With a trial to choose the fastest server",
+            "With a trial to choose the fastest server for the data",
             "With one problem and the systems it involves",
-            "With a list of all the data that exist",
-            "With agreements on the names of all data"
+            "With a list of the data that already exist",
+            "With agreements on the names of the data"
           ],
           "answer": "With one problem and the systems it involves",
           "why": "“Everything in one place” is never finished. “The planner sees within a minute that line 3 has stopped” can be ticked off. Agreements on names are badly needed, but make them for those first few systems. If you make them for everything at once, you are busy for months without anyone benefiting."
@@ -3254,7 +3254,7 @@ export default {
           "options": [
             "Choose IT, because then one security policy applies",
             "Choose engineering, because it knows production best",
-            "Choose per plant, because each plant has its own people",
+            "Choose per plant, because the plants have their own people",
             "First lay down who decides what, whichever model it is"
           ],
           "answer": "First lay down who decides what, whichever model it is",
@@ -3351,7 +3351,7 @@ export default {
           "q": "There is a security hole in the controls of your plant. Closing it costs a day of downtime. The hole can stop production, but nobody can get hurt by it. According to the standard IEC 62443, who decides whether you wait another month?",
           "options": [
             "The manufacturer, because the hole is in its product",
-            "The integrator, because it built the system",
+            "The integrator, because it built the system in the plant",
             "The plant, because it owns the installation",
             "The government, because it sets the rules"
           ],

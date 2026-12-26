@@ -560,7 +560,7 @@ export default {
         {
           q: 'A company wants to drill holes straight through the centre of a shaft, without taking the shaft to a milling machine. Its lathe can already stop the spindle at any angle you want. What does the machine still lack?',
           hint: 'Think of a hole drilled across the side. A turning tool cannot make it: what does a plain lathe lack?',
-          options: ['A second spindle that takes over the shaft from the first', 'A feeder that pushes the bar further forward each time', 'A holder in which drills and cutters turn by themselves', 'An extra axis that lets the tool work beside the centre'],
+          options: ['A second spindle that takes over the shaft from the first', 'A feeder that pushes the bar forward for the next part', 'A holder in which drills and cutters turn by themselves', 'An extra axis that lets the tool work beside the centre'],
           answer: 'A holder in which drills and cutters turn by themselves',
           why: 'A drill has to turn to cut, and for a cross hole the shaft stands still. That is what driven tools are for, with their own motor. You need an extra axis (the Y-axis) to work beside the centre, and a second spindle when the back has to be finished too.',
         },
@@ -1776,7 +1776,7 @@ export default {
         {
           q: 'On a drawing, a hole through a thick plate has a position tolerance of Ø0.1. What does that mean for the centre line of the hole?',
           hint: 'Look at the Ø sign before 0.1, and at the thickness of the plate.',
-          options: ['It may lie 0.1 mm from the exact spot, in whichever direction', 'It may be off by 0.05 mm sideways and also 0.05 mm upwards', 'It must stay within a cylinder of Ø0.1 over the whole depth', 'It must lie within a circle of Ø0.1 at the top surface'],
+          options: ['It may lie 0.1 mm from the exact spot, in whichever direction', 'The centre line may be off by 0.05 mm sideways and 0.05 mm upwards', 'It must stay within a cylinder of Ø0.1 over the whole depth', 'It must lie within a circle of Ø0.1 at the top surface'],
           answer: 'It must stay within a cylinder of Ø0.1 over the whole depth',
           why: 'The tolerance is a diameter, so the centre may be at most 0.05 mm from the exact spot. If it is off by 0.05 mm both sideways and upwards, it lies further away measured diagonally, and so outside. And a hole that is right at the top but runs at an angle still leaves the cylinder at the bottom.',
         },
@@ -3062,7 +3062,7 @@ export default {
         {
           q: 'In a workshop each machine has its own kinds of tools. The cutting speeds are already well chosen everywhere. From now on all machines use the same kinds as much as possible. What does that mainly bring?',
           hint: 'Picture the tool cabinet once everyone uses the same choice. What is different for whoever prepares the next job?',
-          options: ['Cutting edges that last longer at the same speed', 'Less stock and less changing between two orders', 'Higher cutting speeds with the same wear', 'Parts that stay within tolerance better'],
+          options: ['Cutting edges that last longer at the same speed', 'Less stock and less changing between two orders', 'Higher cutting speeds with the same wear', 'Tools that cut more accurately within tolerance'],
           answer: 'Less stock and less changing between two orders',
           why: 'With fewer kinds you have less to store, and tools can stay in the machine between two orders. A cutting edge does not get stronger from it: speed and tool life were already well chosen. That would be different if some machines were now working with badly chosen tools.',
         },

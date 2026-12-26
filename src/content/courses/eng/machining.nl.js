@@ -1776,7 +1776,7 @@ export default {
         {
           q: 'Op een tekening heeft een gat door een dikke plaat een positietolerantie van Ø0,1. Wat betekent dat voor de hartlijn van het gat?',
           hint: 'Let op het Ø-teken vóór 0,1, en op de dikte van de plaat.',
-          options: ['Die mag 0,1 mm van de exacte plek liggen, naar welke kant ook', 'Die mag 0,05 mm opzij en ook 0,05 mm omhoog afwijken', 'Die moet over de hele diepte binnen een cilinder van Ø0,1 blijven', 'Die moet aan de bovenkant binnen een cirkel van Ø0,1 liggen'],
+          options: ['Die mag 0,1 mm van de exacte plek liggen, naar welke kant ook', 'De hartlijn mag 0,05 mm opzij en ook 0,05 mm omhoog afwijken', 'Die moet over de hele diepte binnen een cilinder van Ø0,1 blijven', 'Die moet aan de bovenkant binnen een cirkel van Ø0,1 liggen'],
           answer: 'Die moet over de hele diepte binnen een cilinder van Ø0,1 blijven',
           why: 'De tolerantie is een diameter, dus het hart mag hooguit 0,05 mm van de exacte plek liggen. Wijkt het opzij én omhoog 0,05 mm af, dan ligt het schuin gemeten verder weg en dus erbuiten. En een gat dat bovenin goed zit maar scheef loopt, valt onderin alsnog buiten de cilinder.',
         },
@@ -3061,7 +3061,7 @@ export default {
         {
           q: 'In een werkplaats heeft elke machine haar eigen soorten gereedschap. De snijsnelheden zijn overal al goed gekozen. Voortaan gebruiken alle machines zoveel mogelijk dezelfde soorten. Wat levert dat vooral op?',
           hint: 'Stel je de gereedschapskast voor nadat iedereen dezelfde keuze gebruikt. Wat is er anders voor wie de volgende klus klaarzet?',
-          options: ['Snijkanten die langer meegaan op dezelfde snelheid', 'Minder voorraad en minder wisselen tussen twee orders', 'Hogere snijsnelheden met dezelfde slijtage', 'Stukken die beter binnen de tolerantie blijven'],
+          options: ['Snijkanten die langer meegaan op dezelfde snelheid', 'Minder voorraad en minder wisselen tussen twee orders', 'Hogere snijsnelheden met dezelfde slijtage', 'Gereedschap dat nauwkeuriger binnen de tolerantie snijdt'],
           answer: 'Minder voorraad en minder wisselen tussen twee orders',
           why: 'Met minder soorten hoef je minder te bewaren, en gereedschap kan tussen twee orders in de machine blijven zitten. Een snijkant wordt er niet sterker van: snelheid en standtijd waren al goed gekozen. Dat zou anders zijn als sommige machines nu met slecht gekozen gereedschap werkten.',
         },

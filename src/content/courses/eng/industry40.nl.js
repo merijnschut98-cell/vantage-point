@@ -2725,7 +2725,7 @@ export default {
           "q": "Een project wil gegevens uit de machinebesturingen naar de cloud sturen. Er mag geen directe weg van internet naar de machines ontstaan, ook niet als een laptop op kantoor besmet raakt. Welke verbinding kies je?",
           "options": [
             "Een tussennetwerk met een firewall aan beide kanten",
-            "Een beveiligde tunnel van de cloud naar elke besturing",
+            "Een beveiligde tunnel van de cloud naar de besturingen",
             "Een aansluiting op het kantoornetwerk achter de firewall",
             "Een eigen 4G-router per besturing, los van kantoor"
           ],
@@ -3671,7 +3671,7 @@ export default {
           "q": "Een spreadsheet rekent met gemiddelden. Een simulatie speelt een lijn stuk voor stuk na, met storingen en wachtrijen. Dat kost weken extra werk. Van deze vier lijnen zijn goede data. Bij welke is de simulatie dat werk het meest waard?",
           "options": [
             "Eén machine met een vaste snelheid die vaak stilvalt",
-            "Vier machines met zoveel voorraad ertussen dat ze nooit wachten",
+            "Vier machines met zoveel voorraad ertussen dat ze zelden wachten",
             "Vier machines met weinig ruimte ertussen die vaak stilvallen",
             "Vier machines met weinig ruimte ertussen die zelden stilvallen"
           ],

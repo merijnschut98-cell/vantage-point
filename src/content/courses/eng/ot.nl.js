@@ -751,7 +751,7 @@ export default {
           "q": "Een fabriek zet het systeem voor orders en tellingen in de cloud. De besturingen (PLC’s) blijven de machines aansturen. Toch komt er in de hal een extra computer tussen de machines en de cloud. Waarvoor is die vooral?",
           "options": [
             "Kleppen en motoren aansturen als de cloud traag is",
-            "Resultaten van alle vestigingen met elkaar vergelijken",
+            "Resultaten van de fabriek vergelijken met andere vestigingen",
             "Orders en tellingen vasthouden als internet wegvalt",
             "Metingen jarenlang bewaren voor latere analyses"
           ],
@@ -2359,12 +2359,12 @@ export default {
         {
           "q": "Acht systemen in een fabriek zijn los met elkaar gekoppeld. Een leverancier biedt één centraal knooppunt aan: “Dan vervallen alle koppelingen.” Orders van het bedrijfssysteem (ERP) mogen niet kwijtraken of dubbel aankomen. Wat klopt er van zijn belofte?",
           "options": [
-            "Alles, want elk systeem leest straks uit het knooppunt",
-            "Niets, want het knooppunt komt naast de oude koppelingen",
-            "Een deel, want voor orders blijft een eigen koppeling nodig",
-            "Een deel, want oude systemen kunnen er niet op aansluiten"
+            "Het klopt, want de systemen lezen straks uit het knooppunt",
+            "Het klopt niet, want het knooppunt komt naast de oude koppelingen",
+            "Het klopt deels, want voor orders blijft een eigen koppeling nodig",
+            "Het klopt deels, want oude systemen kunnen er niet op aansluiten"
           ],
-          "answer": "Een deel, want voor orders blijft een eigen koppeling nodig",
+          "answer": "Het klopt deels, want voor orders blijft een eigen koppeling nodig",
           "why": "Voor gegevens die veel systemen willen lezen, zoals of een machine draait, vervangt het knooppunt losse koppelingen. Een order moet precies één keer aankomen, met een bevestiging. Daar is een eigen koppeling beter voor. Er blijven er dus minder over, niet nul."
         }
       ],
@@ -2445,7 +2445,7 @@ export default {
         {
           "q": "Acht fabriekssystemen halen hun gegevens uit één broker, een server die berichten doorgeeft en zelf niets bewaart. IT wil hem beheren als een gewone testserver, zonder reserve. Wat zeg je?",
           "options": [
-            "Dat kan, want als hij stukgaat is er geen historie weg",
+            "Dat kan, want er gaan geen bewaarde gegevens verloren",
             "Dat kan niet, want als hij uitvalt raakt dat alle acht",
             "Dat kan niet, want dan is de historie van de fabriek weg",
             "Dat kan, want de machines draaien door op hun besturing"
@@ -2481,7 +2481,7 @@ export default {
         {
           "q": "Alle systemen van een fabriek sturen hun gegevens naar één centrale plek. Na een half jaar gebruikt bijna niemand die plek: de planner vindt drie snelheden voor lijn 3 en weet niet welke klopt. Wat ontbreekt er vooral?",
           "options": [
-            "Een archief dat ook de oude waarden bewaart",
+            "Een archief dat ook de oude gegevens bewaart",
             "Afspraken over namen, eenheden en wie wat stuurt",
             "Een snellere server die meer berichten aankan",
             "Een dashboard dat de waarden overzichtelijk toont"
@@ -2492,10 +2492,10 @@ export default {
         {
           "q": "Een manager wil alle fabrieksgegevens op één centrale plek, een unified namespace. Er liggen offertes van drie leveranciers. Als je vraagt waarvoor hij het gaat gebruiken, zegt hij: “Dat zien we dan wel.” Waarmee begin je?",
           "options": [
-            "Met een proef om de snelste server te kiezen",
+            "Met een proef om de snelste server voor de gegevens te kiezen",
             "Met één probleem en de systemen die daarbij horen",
-            "Met een lijst van alle gegevens die er zijn",
-            "Met afspraken over de namen van alle gegevens"
+            "Met een lijst van de gegevens die er al zijn",
+            "Met afspraken over de namen van de gegevens"
           ],
           "answer": "Met één probleem en de systemen die daarbij horen",
           "why": "“Alles op één plek” is nooit af. “De planner ziet binnen een minuut dat lijn 3 stilstaat” is wel af te vinken. Afspraken over namen zijn hard nodig, maar maak ze voor die eerste paar systemen. Wie ze voor alles tegelijk maakt, is maanden bezig zonder dat iemand er iets aan heeft."
@@ -3259,7 +3259,7 @@ export default {
           "options": [
             "Kies IT, want dan geldt er één beleid voor beveiliging",
             "Kies engineering, want die kent de productie het best",
-            "Kies per fabriek, want elke fabriek heeft eigen mensen",
+            "Kies per fabriek, want de fabrieken hebben eigen mensen",
             "Leg eerst vast wie wat beslist, welk model het ook wordt"
           ],
           "answer": "Leg eerst vast wie wat beslist, welk model het ook wordt",
@@ -3356,7 +3356,7 @@ export default {
           "q": "In de besturing van jullie fabriek zit een beveiligingslek. Dichten kost een dag stilstand. Het lek kan de productie stilleggen, maar niemand kan er gewond door raken. Wie beslist volgens de norm IEC 62443 of jullie nog een maand wachten?",
           "options": [
             "De fabrikant, want het lek zit in zijn product",
-            "De integrator, want hij bouwde het systeem",
+            "De integrator, want hij bouwde het systeem in de fabriek",
             "De fabriek, want zij bezit de installatie",
             "De overheid, want zij stelt de regels vast"
           ],
