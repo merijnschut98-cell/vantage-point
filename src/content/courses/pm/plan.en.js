@@ -4072,7 +4072,7 @@ export default {
           why: '0.3 × 20,000 = 6,000, 0.1 × 25,000 = 2,500 and 0.5 × 5,000 = 2,500. Together that is €11,000. If you set aside the full amounts (€50,000), you act as if all three risks are certain to happen.',
         },
         {
-          q: 'A bridge closes unexpectedly, and that costs your project € 8,000 in extra transport. Nobody had thought of this. Your contingency reserve holds € 11,000, for three risks on your list that can still happen. The sponsor manages a separate management reserve. What do you pay from?',
+          q: 'A bridge closes unexpectedly, and that costs your project € 8,000 in extra transport. Nobody had foreseen this. Your contingency reserve holds € 11,000, for three risks on your list that can still happen. The sponsor manages a separate management reserve. What do you pay from?',
           options: [
             'From the contingency reserve, because it holds enough',
             'From the contingency reserve, and you note what for',

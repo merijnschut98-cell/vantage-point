@@ -960,8 +960,8 @@ export default {
         },
         {
           q: 'You visit four teams and want to know where it is “psychologically safe”: where people dare to say what goes wrong. In which meeting do you see that most clearly?',
-          options: ['The meeting where people quickly agree with each other', 'The meeting where a mistake is forgiven and they move on', 'The meeting where someone puts a mistake of their own on the table', 'The meeting where the mood is good and people laugh a lot'],
-          answer: 'The meeting where someone puts a mistake of their own on the table',
+          options: ['The meeting where people quickly agree with one another', 'The meeting where a mistake is forgiven and they move on', 'The meeting where someone brings up their own mistake', 'The meeting where the mood is good and people laugh a lot'],
+          answer: 'The meeting where someone brings up their own mistake',
           why: 'Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy.',
         },
         {

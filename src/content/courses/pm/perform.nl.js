@@ -616,7 +616,7 @@ export default {
       recall: [
         {
           q: 'Een team levert 85% van de orders op tijd; 95% is het doel. Bij de meeste late orders kwam het materiaal te laat bij de machine. Wat zorgt ervoor dat klanten ook over drie maanden hun order vaker op de beloofde dag krijgen?',
-          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, steeds voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
+          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
           answer: 'Een order starten zodra het materiaal ervoor klaarligt',
           why: 'Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet.',
         },

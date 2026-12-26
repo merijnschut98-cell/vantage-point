@@ -831,15 +831,15 @@ export default {
       "said": "Wat je hoort in projecten: “Kom jij eens even kijken wat er mis is? Maar niet te veel ophef, hè.”",
       "recall": [
         {
-          "q": "Je beoordeelt het vastgelopen project van een collega. Zij mag je rapport lezen voordat de sponsor het krijgt. Wat is daarvoor de beste reden?",
+          "q": "Je beoordeelt het vastgelopen project van een collega. Zij leest je rapport voordat de sponsor het krijgt, en stuurt vier opmerkingen terug. Welke verwerk je zonder meer?",
           "options": [
-            "Zij moet het rapport goedkeuren voordat het naar buiten gaat",
-            "Zij kan je oordeel nog aanpassen als ze het er niet mee eens is",
-            "De sponsor leest het zorgvuldiger als het verzorgd is",
-            "Zij kan fouten in de feiten aanwijzen en wordt niet verrast"
+            "“Rood is te hard. Maak er oranje van, dan blijft het rustig.”",
+            "“Laat het stuk over de sponsor weg, dat ligt gevoelig.”",
+            "“Stuur het over twee weken, dan is de planning weer op orde.”",
+            "“De leverancier begon in mei. In je rapport staat maart.”"
           ],
-          "answer": "Zij kan fouten in de feiten aanwijzen en wordt niet verrast",
-          "why": "Zij kent het project en ziet het als een datum of getal niet klopt. Weet ze dat ze het eerst leest, dan praat ze ook eerlijker met je. Over je oordeel gaat ze niet: dat blijft van jou, anders heeft de sponsor er niets aan."
+          "answer": "“De leverancier begon in mei. In je rapport staat maart.”",
+          "why": "Daarom leest zij het eerst: zij ziet fouten in de feiten, en wordt niet verrast. Kijk zo’n datum na en pas hem aan. Over je oordeel gaat zij niet. Blijkt het door de juiste feiten anders te liggen, dan pas je het zelf aan. Wat gevoelig ligt, moet de sponsor juist weten."
         },
         {
           "q": "Je doet een projectreview bij een project met veertig mensen. Hoeveel mensen interview je ongeveer?",
@@ -875,15 +875,15 @@ export default {
           "why": "Een korte lijst met eigenaar en datum wordt opgepakt; een lange lijst verdwijnt in een la."
         },
         {
-          "q": "Een sponsor twijfelt tussen een buitenstaander en een collega uit hetzelfde vak als reviewer. Wat is het voordeel van de collega?",
+          "q": "Een project met lasrobots loopt vast. De sponsor wil in twee dagen weten of de gekozen robot wel de juiste is. Over de samenwerking zijn er geen klachten. Wie kan dit het best beoordelen?",
           "options": [
-            "De collega kent de inhoud en de gangbare oplossingen",
-            "De collega is vrijer om hard te oordelen",
-            "De collega kent de organisatie beter dan het team",
-            "De collega hoeft geen mensen te interviewen"
+            "Een projectleider uit een andere fabriek, die ook lasrobots invoerde",
+            "Een adviseur van buiten, die in veel sectoren projecten beoordeelde",
+            "De leverancier van de robot, die de techniek van binnen kent",
+            "De projectleider zelf, die het hele dossier in het hoofd heeft"
           ],
-          "answer": "De collega kent de inhoud en de gangbare oplossingen",
-          "why": "Hij weet meteen of een technische keuze vreemd is; een buitenstaander moet dat eerst navragen. Er staat wel iets tegenover: hij vindt misschien dingen normaal die een buitenstaander juist opvallen."
+          "answer": "Een projectleider uit een andere fabriek, die ook lasrobots invoerde",
+          "why": "De twijfel gaat over techniek en er is weinig tijd, dus je hebt iemand nodig die het vak kent. Een adviseur van buiten kijkt vrijer, en is beter als het om de samenwerking of de sponsor gaat. De leverancier en de projectleider weten veel, maar hebben zelf belang bij het antwoord."
         }
       ],
       "practice": [
@@ -1738,15 +1738,15 @@ export default {
       "title": "Welk soort probleem is dit? Cynefin",
       "pre": [
         {
-          "q": "Een team analyseert al twee maanden waarom de afzeggingen van klussen schommelen, en vindt steeds nieuwe oorzaken die samenhangen. Wat past het best?",
+          "q": "Klanten zeggen vaak een klus af. Een team zoekt al twee maanden uit waarom, en vindt telkens nieuwe oorzaken die op elkaar inwerken. Wat past nu het best?",
           "options": [
-            "Een paar kleine, veilige proeven doen en kijken wat werkt",
-            "Nog meer data verzamelen tot het patroon zichtbaar wordt",
-            "Een externe expert de echte oorzaak laten bepalen",
-            "De beste werkwijze van een andere regio kopiëren"
+            "In één wijk twee weken proberen of vooraf bellen helpt",
+            "Nog een maand cijfers verzamelen, nu per wijk en per monteur",
+            "Een statisticus vragen de oorzaken uit elkaar te halen",
+            "De werkwijze overnemen van een regio met weinig afzeggingen"
           ],
-          "answer": "Een paar kleine, veilige proeven doen en kijken wat werkt",
-          "why": "Als oorzaken op elkaar reageren, vind je het antwoord sneller door uit te proberen dan door verder te analyseren."
+          "answer": "In één wijk twee weken proberen of vooraf bellen helpt",
+          "why": "Werken oorzaken op elkaar in, dan leer je meer van een kleine proef dan van nog meer rekenen. Mislukt die, dan is de schade klein. Een statisticus is een goede keus als er één antwoord te vinden is. Wat in een andere regio werkt, kan hier anders uitpakken."
         }
       ],
       "parts": [
@@ -1854,15 +1854,15 @@ export default {
           "why": "Er is een goed antwoord, alleen ziet niet iedereen het. Dan loont het om een expert te laten rekenen. Bij een complex probleem kan ook een expert het niet voorspellen, bijvoorbeeld omdat het afhangt van hoe mensen reageren."
         },
         {
-          "q": "Een fabriek wil dat ploegen elkaar beter helpen. Mensen reageren op elke maatregel anders dan verwacht, en pas achteraf snapt men waarom. Welke aanpak past daarbij?",
+          "q": "Een fabriek wil dat ploegen elkaar beter helpen. Mensen reageren op maatregelen anders dan verwacht, en pas achteraf snapt men waarom. Een expert zegt: “Geef me drie weken, dan reken ik uit wat werkt.” Wat is het beste bezwaar?",
           "options": [
-            "Een bekende werkwijze kiezen en die stap voor stap volgen",
-            "Eerst het hele probleem onderzoeken en uitrekenen, en dan iets doen",
-            "Meteen ingrijpen in de hele fabriek en later pas vragen stellen",
-            "Een paar kleine proeven doen, kijken wat er gebeurt en bijsturen"
+            "“Drie weken is te kort voor een fabriek van deze grootte.”",
+            "“Iemand van buiten kent de ploegen daar te slecht voor.”",
+            "“Zo lang kunnen we niet wachten, het moet nu beter.”",
+            "“Hoe de ploegen reageren, blijkt pas als je iets probeert.”"
           ],
-          "answer": "Een paar kleine proeven doen, kijken wat er gebeurt en bijsturen",
-          "why": "Als je niet kunt voorspellen hoe mensen reageren, helpt langer nadenken niet. Een kleine proef laat het wel zien. Gaat die mis, dan is de schade klein. Gaat hij goed, dan maak je hem groter."
+          "answer": "“Hoe de ploegen reageren, blijkt pas als je iets probeert.”",
+          "why": "Zie je pas achteraf waarom iets werkte, dan valt er vooraf niets uit te rekenen. Doe een kleine proef met twee ploegen en bouw voort op wat aanslaat. Meer tijd of iemand van binnen verandert dat niet. Een expert past wel bij een vraag met één antwoord, zoals een trillende pomp."
         },
         {
           "q": "Een project zit al weken vast en het team schrijft elke week een nieuw rapport. Welke fout maakt het team waarschijnlijk?",
@@ -1876,26 +1876,27 @@ export default {
           "why": "Een rapport helpt als het antwoord te berekenen is. Na weken zonder antwoord is dat hier waarschijnlijk niet zo. Probeer dan iets kleins: je ziet in een paar dagen wat er gebeurt, en dat zegt meer dan het volgende rapport."
         },
         {
-          "q": "Een project heeft een technisch deel met een duidelijk antwoord en een adoptiedeel waar mensen onvoorspelbaar reageren. Wat doe je?",
+          "q": "Nieuwe planningssoftware loopt op twee punten vast. De koppeling met het magazijn geeft een foutcode die in de handleiding staat. En de planners gebruiken de software niet; wat je ook doet, ze reageren anders dan je dacht. Hoe pak je het aan?",
           "options": [
-            "Eerst de adoptie analyseren tot die helemaal duidelijk is",
-            "Het hele project behandelen als een complex probleem",
-            "Het opknippen: techniek analyseren, adoptie uitproberen",
-            "Het hele project overdragen aan de technische expert"
+            "De koppeling met kleine proeven, de planners met een expert",
+            "De koppeling en de planners allebei met kleine proeven",
+            "De koppeling met een expert, de planners met kleine proeven",
+            "De koppeling en de planners allebei met een expert"
           ],
-          "answer": "Het opknippen: techniek analyseren, adoptie uitproberen",
-          "why": "Voor de techniek is er een goed antwoord, dus daar loont rekenen. Hoe mensen reageren, kun je niet uitrekenen; dat merk je in een kleine proef. Eén aanpak voor beide past bij de helft van het werk niet."
+          "answer": "De koppeling met een expert, de planners met kleine proeven",
+          "why": "Voor de koppeling bestaat er een goed antwoord, en een expert vindt dat snel. Hoe planners reageren, kan niemand vooraf uitrekenen; dat merk je in een kleine proef. Met één aanpak voor beide werk je bij de helft verkeerd. Dit opknippen raden Snowden en Boone aan, van het Cynefin-model."
         },
         {
-          "q": "Een manager wil voor elk vastgelopen project dezelfde standaardaanpak gebruiken. Wat is daar mis mee?",
+          lintOk: 'De opties zijn vier verschillende problemen; de vraag gaat over de aanpak die erbij past',
+          "q": "Een manager wil bij ieder probleem dezelfde aanpak: eerst een week onderzoek door een expert, en dan pas iets doen. Voor welk probleem is dat een goede aanpak?",
           "options": [
-            "Elk soort probleem vraagt een andere manier van werken",
-            "Een standaardaanpak is trager dan een aanpak per probleem",
-            "Het laat de sponsor te weinig ruimte om te beslissen",
-            "Het maakt het team afhankelijk van één expert"
+            "Een pomp trilt al maanden, en niemand weet waardoor",
+            "Ploegen gebruiken een nieuw bord niet, om wisselende redenen",
+            "Een leiding is gesprongen, en de hal loopt onder water",
+            "Een rapport is te laat, want iemand vergat een vaste stap"
           ],
-          "answer": "Elk soort probleem vraagt een andere manier van werken",
-          "why": "Een vaste aanpak past maar bij één verhouding tussen oorzaak en gevolg. Bij de andere soorten kost het werk veel en lost het weinig op."
+          "answer": "Een pomp trilt al maanden, en niemand weet waardoor",
+          "why": "Bij de pomp is er één antwoord, en een expert kan het vinden. Bij de lekkage moet je meteen handelen: eerst afsluiten en de hal veilig maken. Het rapport vraagt om de bekende werkwijze. Hoe ploegen op een bord reageren, leer je met kleine proeven. Dit zijn vier soorten uit het Cynefin-model."
         }
       ],
       "practice": [
@@ -2857,15 +2858,15 @@ export default {
       "said": "Wat je hoort in projecten: “Als het bij mij komt te liggen, wordt het niks. Vraag het hem maar, maar je weet wat hij zegt.”",
       "recall": [
         {
-          "q": "Elke afdeling haalt haar eigen KPI, maar de klant krijgt zijn bestelling te laat. Wat is hier aan de hand?",
+          "q": "De fabriek haalt haar doel: lage kosten, door grote series. Het magazijn haalt zijn doel: weinig voorraad. Er zijn genoeg mensen en machines. Toch krijgen klanten hun bestelling te laat. Wat is de beste verklaring?",
           "options": [
-            "Een project dat net zijn doel mist",
-            "Een afdeling met te weinig mensen",
-            "Elk deel wint, het geheel verliest",
-            "Een bestelling van de klant die kwijt is geraakt"
+            "De fabriek is te klein voor het aantal bestellingen",
+            "De klanten bestellen te laat voor de levertijd",
+            "De doelen van de afdelingen werken elkaar tegen",
+            "De afdelingen houden zich niet aan hun afspraken"
           ],
-          "answer": "Elk deel wint, het geheel verliest",
-          "why": "Een afdeling kan haar eigen cijfer halen op een manier die een andere ophoudt. Grote series zijn goedkoop voor de fabriek, maar dan wacht de klant. Kijk dus ook naar één cijfer voor het geheel, zoals op tijd geleverd."
+          "answer": "De doelen van de afdelingen werken elkaar tegen",
+          "why": "Grote series duren lang, en met weinig voorraad ligt er intussen niets klaar voor de klant. Beide afdelingen doen het goed voor hun eigen doel, en samen gaat het mis. Aan hun afspraken houden ze zich juist. Dit heet suboptimalisatie. Kijk ook naar één cijfer voor het geheel, zoals op tijd geleverd."
         },
         {
           "q": "Twee afdelingshoofden worden het niet eens. Je zet beide standpunten op één A4 en legt dat voor aan hun gezamenlijke baas. Waarom keuren beide hoofden het A4 eerst goed?",
@@ -2890,15 +2891,15 @@ export default {
           "why": "Die gaat over allebei de afdelingen en mag dus kiezen. De directeur met de meeste invloed gaat er misschien niet over, en dan voert een van de twee zijn besluit niet uit."
         },
         {
-          "q": "De verkoop wordt beoordeeld op snelle levering, de fabriek op grote series. In je project botsen ze daardoor steeds opnieuw. Wat helpt het best om dat blijvend op te lossen?",
+          "q": "De verkoop wordt beoordeeld op snelle levering, de fabriek op grote series. De twee hoofden kunnen goed met elkaar opschieten. Een afspraak over spoedorders hield twee maanden stand, en nu botsen ze weer. Wat lost dit blijvend op?",
           "options": [
-            "Een van de twee hoofden laten vervangen",
-            "Beide afdelingen op één gezamenlijk doel beoordelen",
-            "Het project kleiner en eenvoudiger van opzet maken",
-            "Een extra overleg per week met beide hoofden"
+            "De directeur bij een botsing laten beslissen wie voorgaat",
+            "Beide hoofden beoordelen op dezelfde maat: op tijd geleverd",
+            "De afspraak over spoedorders opnieuw en strenger maken",
+            "De twee hoofden wekelijks samen de planning laten maken"
           ],
-          "answer": "Beide afdelingen op één gezamenlijk doel beoordelen",
-          "why": "Beide hoofden doen precies waar ze op worden beoordeeld. Nieuwe mensen of meer overleg veranderen daar niets aan. Krijgen ze samen één doel, zoals op tijd leveren met weinig voorraad, dan loont het om elkaar te helpen."
+          "answer": "Beide hoofden beoordelen op dezelfde maat: op tijd geleverd",
+          "why": "Zolang ieder op iets anders wordt beoordeeld, trekt dat harder dan een afspraak. Met één maat loont het om elkaar te helpen. Dat kan alleen hun gezamenlijke baas veranderen. Wekelijks samen plannen helpt daarna, en is genoeg als ze alleen te weinig van elkaar weten. Hier is dat het probleem niet."
         },
         {
           "q": "Je loopt dagelijks tussen twee hoofden heen en weer met boodschappen over het project. Wat gaat er vaak mis?",
@@ -3920,26 +3921,26 @@ export default {
           "why": "Het team heeft nu net genoeg tijd voor wat echt nodig is. Komt er iets bij, dan blijft nodig werk liggen. Ruilen heeft hetzelfde gevolg. Schrijf je de wens op, dan raakt hij niet kwijt en weet de afdeling wanneer je ernaar kijkt."
         },
         {
-          "q": "Je begint aan een plan om een vastgelopen project te redden. Het kan ook mislukken, en je wilt dan niet maanden blijven doormodderen. Wat spreek je nu al met de sponsor af?",
+          "q": "Je gaat een vastgelopen project redden. De vorige poging werd drie keer verlengd na een goed gesprek, en kostte zo een half jaar te veel. Welke afspraak maak je nu met de sponsor?",
           "options": [
-            "Bij welke resultaten in de eerste weken jullie stoppen",
-            "Hoeveel extra budget er komt als het plan tegenvalt",
-            "Hoe groot het team blijft tot het einde van het project",
-            "Wie de nieuwe projectleider wordt als het plan uitloopt"
+            "“Is stap één na zes weken niet af, dan stoppen we.”",
+            "“Is stap één na zes weken niet af, dan komt er geld bij.”",
+            "“Na zes weken bespreken we samen hoe het ervoor staat.”",
+            "“Na zes weken neemt een andere projectleider het over.”"
           ],
-          "answer": "Bij welke resultaten in de eerste weken jullie stoppen",
-          "why": "Zit je er middenin, dan voelt stoppen als falen en ga je toch nog een maand door. Nu kun je er rustig over nadenken. Bijvoorbeeld: is de eerste mijlpaal na zes weken niet gehaald, dan stoppen we."
+          "answer": "“Is stap één na zes weken niet af, dan stoppen we.”",
+          "why": "Zit je er middenin, dan voelt stoppen als falen en ga je toch door. Nu denk je er nog rustig over na. Samen bespreken klinkt redelijk, en past bij een project dat goed loopt. Hier leidde dat gesprek drie keer tot verlengen. Zo’n afspraak heet een stopcriterium."
         },
         {
-          "q": "Een vastgelopen project werkt tijdelijk in een strakker herstelritme, met extra korte controles. Na twee goede weken wil iemand daarmee stoppen. Wat doe je?",
+          "q": "Een vastgelopen project werkt tijdelijk met extra korte controles. De afspraak: dat stopt als drie mijlpalen op rij gehaald zijn. Er zijn er nu twee gehaald, en vrijdag volgt de derde. Het team wil er vandaag mee stoppen. Wat doe je?",
           "options": [
-            "Het herstel afronden als de afgesproken voorwaarden gehaald zijn",
-            "Direct terug naar het normale ritme, want het gaat nu goed",
-            "Het ritme langzaam afbouwen zonder dat daar iets over wordt afgesproken",
-            "Het herstel verlengen tot het einde van het hele project"
+            "Doorgaan tot vrijdag, en stoppen als de derde gehaald is",
+            "Vandaag stoppen, want het team laat zien dat het kan",
+            "De controles vandaag halveren, en na een maand stoppen",
+            "Doorgaan tot het project klaar is, want dit werkt goed"
           ],
-          "answer": "Het herstel afronden als de afgesproken voorwaarden gehaald zijn",
-          "why": "Dezelfde gewoontes trekken het project terug in het oude patroon, dus pas bij gehaalde voorwaarden is het herstel echt klaar."
+          "answer": "Doorgaan tot vrijdag, en stoppen als de derde gehaald is",
+          "why": "Twee goede weken zijn nog geen nieuwe gewoonte, en de afspraak geeft het team een duidelijk eind. Vandaag stoppen voelt als een beloning, maar dan telt de afspraak de volgende keer ook niet. Doorgaan tot het einde put het team uit. Afbouwen kan ook, als je dat vooraf had afgesproken."
         }
       ],
       "practice": [

@@ -819,10 +819,10 @@ export default {
         {
           "q": "Three small firms each supply a different part of one machine. The large client puts them under pressure separately: “For your part I can easily find someone else.” The talks are next week. What strengthens their position most now?",
           "options": [
-            "Each asking for a longer contract in return for a discount",
-            "Each showing how their own price is built up",
+            "Asking separately for a longer contract, against a discount",
+            "Showing separately how your own price is built up",
             "Making one proposal together for the whole machine",
-            "Each looking for a second client, as an alternative"
+            "Looking separately for a second client, as an alternative"
           ],
           "answer": "Making one proposal together for the whole machine",
           "why": "One part can be replaced, a whole machine not so easily. A second client makes you stronger too, and is the best route when you have months; now you have a week. Have it checked beforehand whether negotiating together is allowed in your case. Such a group is called a coalition."
@@ -3544,7 +3544,7 @@ export default {
           "hint": "Ask what each option does to your relationship with that manager afterwards.",
           "options": [
             "Make one page together, with both points of view on it",
-            "Make a page each, and send them at the same time",
+            "Make two separate pages, and send them at the same time",
             "Call him yourself first, and let the manager respond later",
             "Have a colleague from outside explain it for you both"
           ],

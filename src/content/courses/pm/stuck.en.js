@@ -829,15 +829,15 @@ export default {
       "said": "What you hear on projects: “Could you just come and see what’s wrong? But without too much fuss, OK?”",
       "recall": [
         {
-          "q": "You review a colleague’s stuck project. They may read your report before the sponsor gets it. What is the best reason for that?",
+          "q": "You review a colleague’s stuck project. They read your report before the sponsor gets it, and send back four remarks. Which one do you simply process?",
           "options": [
-            "They have to approve the report before it goes out",
-            "They can still change your verdict if they disagree with it",
-            "The sponsor reads it more carefully when it is polished",
-            "They can point out factual errors and are not taken by surprise"
+            "“Red is too harsh. Make it amber, then things stay calm.”",
+            "“Leave out the part about the sponsor, that is sensitive.”",
+            "“Send it in two weeks, then the schedule is in order again.”",
+            "“The supplier started in May. Your report says March.”"
           ],
-          "answer": "They can point out factual errors and are not taken by surprise",
-          "why": "They know the project and see it when a date or figure is wrong. If they know they will read it first, they also talk to you more honestly. The verdict is not theirs to change: it stays yours, otherwise it is no use to the sponsor."
+          "answer": "“The supplier started in May. Your report says March.”",
+          "why": "That is why your colleague reads it first: they see factual errors, and are not taken by surprise. Check such a date and correct it. Your verdict is not up to them. If the right facts change the picture, you adjust it yourself. What is sensitive is just what the sponsor should know."
         },
         {
           "q": "You do a project review of a project with forty people. About how many people do you interview?",
@@ -873,15 +873,15 @@ export default {
           "why": "A short list with owner and date gets picked up; a long list ends up in a drawer."
         },
         {
-          "q": "A sponsor hesitates between an outsider and a colleague from the same field as reviewer. What is the colleague’s advantage?",
+          "q": "A project with welding robots is stuck. The sponsor wants to know within two days whether the chosen robot is the right one. There are no complaints about the cooperation. Who can judge this best?",
           "options": [
-            "The colleague knows the content and the usual solutions",
-            "The colleague is freer to judge harshly",
-            "The colleague knows the organisation better than the team does",
-            "The colleague does not need to interview anyone"
+            "A project leader from another plant, who introduced them too",
+            "An outside adviser, who has reviewed projects in many industries",
+            "The supplier of the robot, who knows the technology inside out",
+            "The project leader, who has the whole file in their head"
           ],
-          "answer": "The colleague knows the content and the usual solutions",
-          "why": "He knows at once whether a technical choice is odd; an outsider has to ask first. There is a downside: he may find things normal that would strike an outsider."
+          "answer": "A project leader from another plant, who introduced them too",
+          "why": "The doubt is about technology and there is little time, so you need someone who knows the field. An outside adviser looks more freely, and is better when it is about cooperation or the sponsor. The supplier and the project leader know a lot, but have a stake in the answer themselves."
         }
       ],
       "practice": [
@@ -1738,15 +1738,15 @@ export default {
       "title": "What kind of problem is this? Cynefin",
       "pre": [
         {
-          "q": "A team has spent two months analysing why job cancellations fluctuate, and keeps finding new causes that interact. What fits best?",
+          "q": "Customers often cancel a job. A team has been working out why for two months, and keeps finding new causes that affect each other. What fits best now?",
           "options": [
-            "Run a few small, safe trials and see what works",
-            "Collect more data until the pattern becomes visible",
-            "Have an outside expert determine the real cause",
-            "Copy the best way of working from another region"
+            "Try in one district for two weeks whether calling ahead helps",
+            "Collect figures for another month, now per district and technician",
+            "Ask a statistician to pull the causes apart",
+            "Copy the way of working of a region with few cancellations"
           ],
-          "answer": "Run a few small, safe trials and see what works",
-          "why": "When causes react to each other, you find the answer faster by trying than by analysing further."
+          "answer": "Try in one district for two weeks whether calling ahead helps",
+          "why": "When causes affect each other, you learn more from a small trial than from more calculation. If it fails, the damage is small. A statistician is a good choice when there is one answer to be found. What works in another region may turn out differently here."
         }
       ],
       "parts": [
@@ -1854,15 +1854,16 @@ export default {
           "why": "There is a right answer, but not everyone sees it. Then it pays to have an expert calculate. With a complex problem even an expert cannot predict it, for example because it depends on how people react."
         },
         {
-          "q": "A plant wants its shifts to help each other more. People react to each measure differently than expected, and it is clear why only afterwards. Which approach fits?",
+          lintOk: 'De opties zijn gesproken bezwaren tegen het voorstel van de expert uit de vraag',
+          "q": "A plant wants its shifts to help each other more. People react to measures differently than expected, and it is clear why only afterwards. An expert says: “Give me three weeks, and I will work out what works.” What is the best objection?",
           "options": [
-            "See which known method fits and follow it to the letter",
-            "First investigate and work out the whole thing, and then act",
-            "Step in across the whole plant at once and ask questions later",
-            "Do a few small trials, see what happens and adjust"
+            "“Three weeks is too short for a plant of this size.”",
+            "“Someone from outside knows the shifts too little for that.”",
+            "“We cannot wait that long, it has to improve now.”",
+            "“How the shifts react shows when you try something.”"
           ],
-          "answer": "Do a few small trials, see what happens and adjust",
-          "why": "If you cannot predict how people will react, thinking longer does not help. A small trial does show it. If it goes wrong, the damage is small. If it goes well, you make it bigger."
+          "answer": "“How the shifts react shows when you try something.”",
+          "why": "If you see only afterwards why something worked, there is nothing to work out beforehand. Do a small trial with two shifts and build on what catches on. More time or an insider does not change that. An expert does fit a question with one answer, such as a vibrating pump."
         },
         {
           "q": "A project has been stuck for weeks and the team writes a new report every week. Which mistake is the team probably making?",
@@ -1876,26 +1877,26 @@ export default {
           "why": "A report helps if the answer can be calculated. After weeks without an answer that is probably not so here. Then try something small: in a few days you see what happens, and that says more than the next report."
         },
         {
-          "q": "A project has a technical part with a clear answer and an adoption part where people react unpredictably. What do you do?",
+          "q": "New planning software is stuck on two points. The interface with the warehouse gives an error code that is in the manual. And the planners do not use the software; whatever you do, they react differently than you thought. How do you tackle it?",
           "options": [
-            "First analyse the adoption until it is fully worked out",
-            "Treat the whole project as a complex problem",
-            "Cut it up: analyse the technology, try out the adoption",
-            "Hand the whole project to the technical expert"
+            "The interface with small trials, the planners with an expert",
+            "The interface and the planners both with small trials",
+            "The interface with an expert, the planners with small trials",
+            "The interface and the planners both with an expert"
           ],
-          "answer": "Cut it up: analyse the technology, try out the adoption",
-          "why": "For the technology there is a right answer, so calculating pays off there. How people react you cannot calculate; you notice that in a small trial. One approach for both does not fit half of the work."
+          "answer": "The interface with an expert, the planners with small trials",
+          "why": "For the interface there is a right answer, and an expert finds it quickly. How planners react nobody can work out beforehand; you find out in a small trial. With one approach for both, you work wrongly on half of it. This cutting up is advised by Snowden and Boone, of the Cynefin model."
         },
         {
-          "q": "A manager wants to use the same standard approach for every stuck project. What is wrong with that?",
+          "q": "A manager wants the same approach for any problem: first a week of investigation by an expert, and then do something. For which problem is that a good approach?",
           "options": [
-            "Each kind of problem needs a different way of working",
-            "Standard approaches are slower than custom ones",
-            "It leaves the sponsor too little room to decide",
-            "It makes the team depend on a single expert"
+            "A pump has vibrated for months, and nobody knows why",
+            "Shifts do not use a new board, for varying reasons",
+            "A pipe has burst, and the hall is filling with water",
+            "A report is late, because someone forgot a fixed step"
           ],
-          "answer": "Each kind of problem needs a different way of working",
-          "why": "A fixed approach fits only one relation between cause and effect. For the other kinds the work costs a lot and solves little."
+          "answer": "A pump has vibrated for months, and nobody knows why",
+          "why": "With the pump there is one answer, and an expert can find it. With the leak you must act at once: first shut it off and make the hall safe. The report calls for the known way of working. How shifts react to a board you learn with small trials. These are four kinds from the Cynefin model."
         }
       ],
       "practice": [
@@ -2853,15 +2854,15 @@ export default {
       "said": "What you hear on projects: “If it lands with me, it won’t work. Ask him by all means, but you know what he’ll say.”",
       "recall": [
         {
-          "q": "Every department hits its own KPI, but the client gets the order late. What is going on here?",
+          "q": "The factory meets its goal: low costs, through large batches. The warehouse meets its goal: little stock. There are enough people and machines. Yet customers get their order late. What is the best explanation?",
           "options": [
-            "A project that just misses its goal",
-            "A department with too few people",
-            "Each part wins, the whole loses",
-            "A client order that got lost in the system"
+            "The factory is too small for the number of orders",
+            "The customers order too late for the delivery time",
+            "The goals of the departments work against each other",
+            "The departments do not stick to their agreements"
           ],
-          "answer": "Each part wins, the whole loses",
-          "why": "A department can meet its own figure in a way that holds up another. Large batches are cheap for the factory, but then the customer waits. So also look at one figure for the whole, such as delivered on time."
+          "answer": "The goals of the departments work against each other",
+          "why": "Large batches take long, and with little stock nothing is ready for the customer meanwhile. Both departments do well for their own goal, and together it goes wrong. They do stick to their agreements. This is called local optimisation. Also look at one figure for the whole, such as delivered on time."
         },
         {
           "q": "Two department heads cannot agree. You put both positions on one page and take it to their shared boss. Why do both heads approve the page first?",
@@ -2886,15 +2887,15 @@ export default {
           "why": "That person is in charge of both departments and so may choose. The most influential director may have no say over them, and then one of the two will not carry out his decision."
         },
         {
-          "q": "Sales is judged on fast delivery, the factory on large batches. Because of that they keep clashing in your project. What helps most to solve that for good?",
+          "q": "Sales is judged on fast delivery, the factory on large batches. The two heads get on well. An agreement about rush orders lasted two months, and now they clash again. What solves this for good?",
           "options": [
-            "Having one of the two heads replaced by someone else",
-            "Judging both departments on one common goal",
-            "Making the project smaller and simpler",
-            "An extra weekly meeting with both heads"
+            "Have the director decide who goes first when they clash",
+            "Judge both heads on the same measure: delivered on time",
+            "Renew the agreement about rush orders and make it stricter",
+            "Have the two heads make the schedule together weekly"
           ],
-          "answer": "Judging both departments on one common goal",
-          "why": "Both heads do exactly what they are judged on. New people or more meetings do not change that. If they get one goal together, such as delivering on time with little stock, it pays to help each other."
+          "answer": "Judge both heads on the same measure: delivered on time",
+          "why": "As long as they are judged on different things, that pulls harder than an agreement. With one measure it pays to help each other. Only their shared boss can change that. Planning together weekly helps after that, and is enough if they simply know too little about each other. That is not the problem here."
         },
         {
           "q": "You walk between two heads every day carrying messages about the project. What often goes wrong?",
@@ -3915,26 +3916,26 @@ export default {
           "why": "The team now has just enough time for what is really needed. If something is added, needed work is left undone. Swapping has the same effect. If you write the wish down, it does not get lost and the department knows when you will look at it."
         },
         {
-          "q": "You start on a plan to rescue a stuck project. It may also fail, and then you do not want to muddle on for months. What do you agree with the sponsor right now?",
+          "q": "You are going to rescue a stuck project. The last attempt was extended three times after a good talk, and so cost half a year too much. Which agreement do you make with the sponsor now?",
           "options": [
-            "At which results in the first weeks you will stop the project",
-            "How much extra budget comes if the plan disappoints",
-            "How large the team stays until the end of the project",
-            "Who becomes the new project lead if the plan runs late"
+            "“If step one is not done after six weeks, we stop.”",
+            "“If step one is not done after six weeks, we add money.”",
+            "“After six weeks we discuss together how things stand.”",
+            "“After six weeks another project leader takes over.”"
           ],
-          "answer": "At which results in the first weeks you will stop the project",
-          "why": "Once you are in the middle of it, stopping feels like failing and you go on for another month. Now you can think about it calmly. For example: if the first milestone is not reached after six weeks, we stop."
+          "answer": "“If step one is not done after six weeks, we stop.”",
+          "why": "Once you are in the middle of it, stopping feels like failing and you go on anyway. Now you can still think about it calmly. Discussing it together sounds reasonable, and fits a project that is going well. Here that talk led to an extension three times. Such an agreement is called a kill criterion."
         },
         {
-          "q": "A stuck project is temporarily working in a tighter recovery rhythm, with extra short checks. After two good weeks someone wants to stop that. What do you do?",
+          "q": "A stuck project is temporarily working with extra short checks. The agreement: that stops when three milestones in a row have been met. Two have been met, and the third is due on Friday. The team wants to stop today. What do you do?",
           "options": [
-            "Close the recovery only when the agreed conditions are met",
-            "Go straight back to the normal rhythm, as it is going well",
-            "Wind the rhythm down slowly without an agreement",
-            "Extend the recovery to the end of the project"
+            "Go on until Friday, and stop if the third one is met",
+            "Stop today, because the team shows that it can do it",
+            "Halve the checks today, and stop after a month",
+            "Go on until the project is finished, as this works well"
           ],
-          "answer": "Close the recovery only when the agreed conditions are met",
-          "why": "The same habits pull the project back into the old pattern, so the recovery is only truly done when the conditions are met."
+          "answer": "Go on until Friday, and stop if the third one is met",
+          "why": "Two good weeks are not a new habit yet, and the agreement gives the team a clear end. Stopping today feels like a reward, but then the agreement does not count next time either. Going on to the end wears the team out. Winding down is possible too, if you had agreed that beforehand."
         }
       ],
       "practice": [
