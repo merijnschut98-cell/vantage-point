@@ -44,6 +44,29 @@ Every wrong option must tempt a half-informed colleague. Good sources: a real mi
 
 Good models (keep): `eng.flow.capacity#r1` (every option is a plausible intuition about queues), `eng.mechanics.fracture#r1` (three of four options are real fracture patterns; the fourth, "Alleen corrosie, zonder wisselende last", carries an absolute: copy the pattern, not that option), `pm.agile.fit#r3` (four reasonable questions, the key is the one that matters most).
 
+### 3a. What makes a wrong option good (measured on 160 Projects questions, 26 December)
+
+The test: print the options without the question. If you can point at the right one, the wrong ones are too weak. A first repair of 160 questions made options longer and more polite, and still a strong reader picked the right one surely in 72 percent of the new versions (94 percent of the old ones), because it was the only sensible act in the list.
+
+1. A good wrong option is the right answer to another situation. Ask: "when would this be the best thing to do?" No answer means it is filler.
+2. One fact in the question rules it out. If no fact does, it is a second good answer: put the fact in the question, or change the option.
+3. All four options are equally decent. The kind, open, careful act may not stand alone among a blunt, a lazy and a sly one.
+4. All four are equally concrete. The right one is not the only one with a date, a condition or two steps ("test, and then adapt").
+5. Let the options share their first words when you can, so that only the point of the question differs.
+6. The right option does not argue for itself: no "however simple that sounds", "as information and not as a threat". That belongs in the feedback.
+7. Take the step that comes too early or too late, the fix before the cause is known, or the help that takes the work over: these tempt a good colleague.
+8. Stay away from what the question itself already contradicts, and from "wait and see", "say nothing" and "ask the boss" as standard filling.
+9. The feedback says when the tempting option would be right, and which fact makes it fall short here.
+10. Read the question again with the new option in it. A stronger wrong option easily becomes a second right one.
+
+| Question | Weak wrong option | Good wrong option | Why it is better |
+|---|---|---|---|
+| `pm.outside.credibility#r4`: Sanne reports a delay, and you want people to keep bringing you bad news. Right: thank her, and ask how you can help | "Zeggen dat het niet erg is, en zelf de planning aanpassen" | "Haar bedanken, en het zelf verder met de sponsor regelen" | Just as kind and with the same opening; it fails because you take it over before you know what she needs |
+| `pm.land.lsw#r3`: fifteen checks a day take two hours that Kees does not have. Right: cut the card to three or four | "Een digitale app invoeren die de tijdstippen van de checks vastlegt" | "Met hem per punt een vaste tijd op de dag afspreken" | Right for someone who forgets; the two hours in the question rule it out |
+| `pm.stuck.rootcause#r2`: when do you stop asking why? Right: at something someone can do differently this week | "Zodra je weet op welke afdeling het misgaat" | "Bij iets waar het hele team het over eens is" | Agreement feels like an end point; the feedback shows that a team also agrees on "the culture" |
+
+Measuring: the maker cannot do this test. Give a fresh reader each question once, old or new version, never both: whoever sees both recognises the option that stayed the same.
+
 ## 4. The new kinds (data shape from design 2.3; the engine is F1)
 
 A `kind` is optional; no `kind` means `mc` (four options) or `num` (has `number`).
