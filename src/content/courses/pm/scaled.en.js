@@ -3294,7 +3294,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Three Scrum teams build one product together. With Nexus, an approach for three to nine teams, they have three extra meetings. What do they do in each?',
+          q: 'Three Scrum teams build one product together. They use Nexus, an approach for three to nine teams. It includes these three meetings, among others. What do the teams do in each?',
           pairs: [
             [
               'Cross-Team Refinement',
@@ -3306,7 +3306,7 @@ export default {
             ],
             [
               'Nexus Daily Scrum',
-              'Check daily whether the parts still work together',
+              'Check whether the teams’ pieces still work together',
             ],
           ],
           why: 'If you know beforehand who waits for whom, you can divide the work so that nobody stands still. During the round things may still go wrong where parts come together. That is why the teams look at it daily, and not just at the end.',

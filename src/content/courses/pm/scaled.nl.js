@@ -3294,7 +3294,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Drie Scrum-teams bouwen samen één product. Met Nexus, een aanpak voor drie tot negen teams, hebben ze drie extra overleggen. Wat doen ze in elk overleg?',
+          q: 'Drie Scrum-teams bouwen samen één product. Ze gebruiken Nexus, een aanpak voor drie tot negen teams. Daarbij horen onder andere deze drie overleggen. Wat doen de teams in elk overleg?',
           pairs: [
             [
               'Cross-Team Refinement',
@@ -3306,7 +3306,7 @@ export default {
             ],
             [
               'Nexus Daily Scrum',
-              'Elke dag kijken of de delen samen nog werken',
+              'Kijken of de stukken van de teams samen nog werken',
             ],
           ],
           why: 'Weet je vooraf wie op wie wacht, dan kun je het werk zo verdelen dat niemand stilstaat. Tijdens de ronde kan het toch nog misgaan waar delen samenkomen. Daarom kijken de teams daar elke dag naar, en niet pas aan het eind.',
