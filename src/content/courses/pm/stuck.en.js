@@ -1754,7 +1754,7 @@ export default {
           "id": "intro",
           "title": "Fit the approach",
           "teach": [
-            "Projects often get stuck because the approach does not fit the kind of problem. The Cynefin framework (pronounced kuh-NEV-in, Welsh for “habitat”) by Dave Snowden helps you see that. It became known through an article by Snowden and Mary Boone in Harvard Business Review (2007).\n\nIt distinguishes four kinds of situation, plus a fifth: disorder, when you do not know which one you are in."
+            "Projects often get stuck because the approach does not fit the kind of problem. The Cynefin framework (pronounced kuh-NEV-in, Welsh for “habitat”) by Dave Snowden helps you see that. It became known through an article by Snowden and Mary Boone in Harvard Business Review (2007).\n\nIt distinguishes four kinds of situation, plus a fifth: disorder (now also called “confused”), when you do not know which one you are in."
           ],
           "why": [
             "An approach only works if it fits how cause and effect relate. Pick the wrong one and you work hard in a way that does not touch the problem."
@@ -1770,7 +1770,7 @@ export default {
           "id": "known",
           "title": "Simple and complicated",
           "teach": [
-            "Simple (later renamed “obvious”, then “clear”): cause and effect are obvious to everyone. You recognise the situation, categorise it and apply the known way of working.\n\nComplicated: there is an answer, but you need an expert or an analysis. You investigate, analyse and then act. A vibrating pump or an OEE calculation that does not add up is usually complicated: find the specialist."
+            "Simple (later renamed “obvious”, then “clear”): cause and effect are obvious to everyone. You recognise the situation, categorise it and apply the known way of working (sense, categorise, respond).\n\nComplicated: there is an answer, but you need an expert or an analysis. You investigate and analyse, and then act (sense, analyse, respond). A vibrating pump or an OEE calculation that does not add up is usually complicated: find the specialist."
           ],
           "why": [
             "When the link between cause and effect is fixed, the answer already exists somewhere: in a procedure or with an expert. Looking at that source saves a lot of experimenting."
@@ -1804,7 +1804,7 @@ export default {
           "id": "chaos",
           "title": "Chaos and the typical mistake",
           "teach": [
-            "Chaotic: no time to understand. Act first to stabilise, as in a major breakdown or a safety incident; analyse only afterwards.\n\nThe typical mistake in a stuck project: treating a complex problem as complicated. The team keeps analysing and waits for the one right answer, while there is none in advance. The reverse happens too: experimenting where an expert simply knows the answer."
+            "Chaotic: no time to understand. Act first to stabilise, as in a major breakdown or a safety incident; analyse only afterwards (act, sense, respond).\n\nThe typical mistake in a stuck project: treating a complex problem as complicated. The team keeps analysing and waits for the one right answer, while there is none in advance. The reverse happens too: experimenting where an expert simply knows the answer."
           ],
           "why": [
             "When there is no time to understand, damage grows while you analyse; stabilising first gives room to think afterwards. Analysing a complex problem instead keeps your team going in circles."

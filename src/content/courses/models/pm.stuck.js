@@ -10,21 +10,21 @@ export default {
     alt: L('Een weg met vier poorten: doel, weg, mensen, capaciteit. De eerste staat open, de tweede is dicht: daar begin je.', 'A road with four gates: goal, way, people, capacity. The first stands open, the second is shut: that is where you start.'),
     draw: {
       gates: [
-        { name: L('Onduidelijk doel', 'Unclear goal'), ask: L('Eén doel?', 'One goal?') },
-        { name: L('Onduidelijke weg', 'Unclear way'), ask: L('Drie stappen bekend?', 'Three steps known?') },
-        { name: L('Mensenprobleem', 'People problem'), ask: L('Alle steun?', 'All support?') },
-        { name: L('Capaciteitsprobleem', 'Capacity problem'), ask: L('Uren vrij?', 'Hours free?') },
+        { name: L('Onduidelijk doel', 'Unclear goal'), ask: L('Hetzelfde doel?', 'The same goal?') },
+        { name: L('Onduidelijke weg', 'Unclear way'), ask: L('Volgende stappen bekend?', 'Next steps known?') },
+        { name: L('Mensenprobleem', 'People problem'), ask: L('Steunt iedereen het?', 'Does everyone support it?') },
+        { name: L('Capaciteitsprobleem', 'Capacity problem'), ask: L('Genoeg uren vrij?', 'Enough hours free?') },
       ],
       shut: 1,
       mark: L('hier begin je', 'you start here'),
     },
     parts: [
-      [L('Onduidelijk doel', 'Unclear goal'), L('Eén doel? Zo niet: onenigheid over succes.', 'One goal? If not: success is disputed.')],
-      [L('Onduidelijke weg', 'Unclear way'), L('Drie stappen bekend? Zo niet: niemand weet hoe.', 'Three steps known? If not: nobody knows how.')],
-      [L('Mensenprobleem', 'People problem'), L('Alle steun? Zo niet: iemand zegt geen ja.', 'All support? If not: someone withholds a yes.')],
-      [L('Capaciteitsprobleem', 'Capacity problem'), L('Uren vrij? Zo niet: eens, maar geen tijd.', 'Hours free? If not: agreed, but no time.')],
+      [L('Onduidelijk doel', 'Unclear goal'), L('Hetzelfde doel? Zo niet: onenigheid over succes.', 'The same goal? If not: people disagree on success.')],
+      [L('Onduidelijke weg', 'Unclear way'), L('Volgende stappen bekend? Zo niet: niemand weet hoe.', 'Next steps known? If not: nobody knows how.')],
+      [L('Mensenprobleem', 'People problem'), L('Steunt iedereen het? Zo niet: iemand geeft geen ja.', 'Does everyone support it? If not: a yes is missing.')],
+      [L('Capaciteitsprobleem', 'Capacity problem'), L('Genoeg uren vrij? Zo niet: geen tijd.', 'Enough hours free? If not: no time.')],
     ],
-    work: L('Eerste nee: hier begin je. Vraag bij een papierfabriek sponsor en team apart, vóór een workshop.', 'First no: you start here. At a paper mill, ask sponsor and team apart, before any workshop.'),
+    work: L('Bij het eerste nee: hier begin je. Vraag in een papierfabriek sponsor en team apart naar het doel.', 'At the first no: you start here. At a paper mill, ask sponsor and team separately what the goal is.'),
   },
 
   'pm.stuck.facts.triangulate': {
@@ -42,7 +42,7 @@ export default {
       [L('Op papier', 'On paper'), L('Wat er gemeld is.', 'What has been recorded.')],
       [L('Wat je ziet', 'What you see'), L('Ga kijken waar het werk gebeurt.', 'Go and look at the work.')],
       [L('Wat mensen zeggen', 'What people say'), L('Praat met ze, liefst apart.', 'Talk to them one by one.')],
-      [L('Vergelijken', 'Comparing'), L('Waar ze botsen, daar zit vaak het probleem.', 'Where they clash, that is often where the problem sits.')],
+      [L('Waar ze botsen', 'Where they clash'), L('Daar zit vaak het probleem.', 'That is often where the problem sits.')],
     ],
     work: L('Een drukkerijchef zegt dat omstellen een half uur duurt. Leg logboek en je eigen klok ernaast en vraag de drukker apart.', 'A print manager says a changeover takes half an hour. Check the logbook and your own stopwatch, and ask the printer alone.'),
   },
@@ -63,9 +63,9 @@ export default {
       over: L('boven water', 'above water'), under: L('onder water', 'under water'),
     },
     parts: [
-      [L('Gebeurtenis', 'Event'), L('Boven water, wat je ziet: een actie loopt uit.', 'Above water, what you see: an action slips.')],
+      [L('Gebeurtenis', 'Event'), L('Wat je ziet: een actie loopt uit.', 'What you see: an action slips.')],
       [L('Patroon', 'Pattern'), L('Onder water: het komt steeds terug.', 'Under water: it keeps coming back.')],
-      [L('Structuur', 'Structure'), L('Hoe het is ingericht: regels en afspraken.', 'How it is set up: rules and agreements.')],
+      [L('Structuur', 'Structure'), L('Hoe het is ingericht: de regels.', 'How it is set up: the rules.')],
       [L('Mentaal model', 'Mental model'), L('Wat mensen geloven.', 'What people believe.')],
     ],
     work: L('Elke maandag gaat in een verffabriek de verkeerde kleur de ketel in. Wat vindt iedereen daar normaal?', 'Every Monday a paint factory puts the wrong colour in the vat. What counts as normal there?'),
@@ -74,32 +74,33 @@ export default {
   'pm.stuck.cynefin.chaos': {
     shape: 'cynefin',
     name: L('Cynefin', 'Cynefin'),
+    // Names and order of acting: Wikipedia. Which area sits where: https://mermaid.js.org/syntax/cynefin.html
     source: 'https://en.wikipedia.org/wiki/Cynefin_framework',
-    by: L('Snowden, 1999; geen assen', 'Snowden, 1999; no axes'),
+    by: L('Dave Snowden, 1999', 'Dave Snowden, 1999'),
     alt: L('Vier vlakken met golvende grenzen: complex linksboven, gecompliceerd rechtsboven, chaotisch linksonder, eenvoudig rechtsonder, wanorde in het midden.', 'Four areas with wavy borders: complex top left, complicated top right, chaotic bottom left, simple bottom right, disorder in the middle.'),
     draw: {
       complex: { name: L('Complex', 'Complex'), act: L('aftasten, waarnemen, reageren', 'probe, sense, respond') },
-      complicated: { name: L('Gecompliceerd', 'Complicated'), act: L('onderzoeken, analyseren, handelen', 'investigate, analyse, act') },
-      chaotic: { name: L('Chaotisch', 'Chaotic'), act: L('eerst handelen, dan analyseren', 'act first, analyse later') },
-      clear: { name: L('Eenvoudig', 'Simple'), act: L('herkennen, ordenen, toepassen', 'recognise, categorise, apply') },
+      complicated: { name: L('Gecompliceerd', 'Complicated'), act: L('waarnemen, analyseren, reageren', 'sense, analyse, respond') },
+      chaotic: { name: L('Chaotisch', 'Chaotic'), act: L('handelen, waarnemen, reageren', 'act, sense, respond') },
+      clear: { name: L('Eenvoudig', 'Simple'), act: L('waarnemen, ordenen, reageren', 'sense, categorise, respond') },
       middle: L('Wanorde', 'Disorder'),
     },
     parts: [
-      [L('Eenvoudig', 'Simple'), L('Herkennen, ordenen, toepassen.', 'Recognise, categorise, apply.')],
-      [L('Gecompliceerd', 'Complicated'), L('Expert: onderzoeken, analyseren, handelen.', 'Expert: investigate, analyse, act.')],
+      [L('Eenvoudig', 'Simple'), L('Bekende werkwijze. Heet nu “clear”.', 'Known approach. Now called “clear”.')],
+      [L('Gecompliceerd', 'Complicated'), L('Haal er een expert of analyse bij.', 'Bring in an expert or an analysis.')],
       [L('Complex', 'Complex'), L('Doe kleine, veilige proeven.', 'Run small, safe trials.')],
-      [L('Chaotisch', 'Chaotic'), L('Eerst handelen, dan analyseren.', 'Act first, analyse later.')],
-      [L('Wanorde', 'Disorder'), L('Onbekend vak: knip het probleem op.', 'Area unknown: cut the problem up.')],
+      [L('Chaotisch', 'Chaotic'), L('Eerst stabiliseren, dan analyseren.', 'Stabilise first, analyse later.')],
+      [L('Wanorde', 'Disorder'), L('Je weet niet in welk vak je zit.', 'You do not know which one you are in.')],
     ],
-    work: L('Zet in een kick-off elk vraagstuk in een vak. Zijn jullie het oneens, praat daar eerst over.', 'In a kick-off, put each issue in an area. If you disagree, talk about that first.'),
+    work: L('Geef samen elk vraagstuk een vak. Oneens? Praat daar eerst over.', 'Together, give each issue an area. If you disagree, talk about that first.'),
   },
 
   'pm.stuck.blocker.levels': {
     shape: 'stairs',
     name: L('Drie niveaus van weerstand', 'Three levels of resistance'),
-    // Maker and levels: https://www.koji.so/visuals/three-levels-of-resistance-to-change-maurer (it words level 3 as "I don't trust you").
+    // An extract of the book with the three levels: https://www.zenbusiness.com/blog/whatiwant1. Also: https://www.koji.so/visuals/three-levels-of-resistance-to-change-maurer (it words level 3 as "I don't trust you").
     source: 'https://www.koji.so/visuals/three-levels-of-resistance-to-change-maurer',
-    by: L('Rick Maurer; niveau 3 heet ook wel “ik vertrouw je niet”', 'Rick Maurer; level 3 is also worded “I don’t trust you”'),
+    by: L('Rick Maurer, boek uit 2002; niveau 3 heet ook wel “ik vertrouw je niet”', 'Rick Maurer, book of 2002; level 3 is also worded “I don’t trust you”'),
     alt: L('Drie treden omhoog: ik snap het niet, ik vind het niks, ik mag jou niet. Het gaat om informatie, gevoel en relatie.', 'Three steps up: I don’t get it, I don’t like it, I don’t like you. They are about information, feeling and relationship.'),
     draw: {
       steps: [
@@ -111,7 +112,7 @@ export default {
     parts: [
       [L('Niveau 1', 'Level 1'), L('Informatie: ik snap het niet. Leg uit.', 'Information: I don’t get it. Explain.')],
       [L('Niveau 2', 'Level 2'), L('Gevoel: ik vind het niks. Vaak angst voor verlies.', 'Feeling: I don’t like it. Often fear of loss.')],
-      [L('Niveau 3', 'Level 3'), L('Relatie: ik mag jou niet. Het gaat om jou.', 'Relationship: I don’t like you. It is about you.')],
+      [L('Niveau 3', 'Level 3'), L('Relatie: ik mag jou niet. Het gaat om jou, of wie je vertegenwoordigt.', 'Relationship: I don’t like you. It is about you, or whoever you represent.')],
     ],
     work: L('Een expeditiechef zegt niets tegen je nieuwe laadvolgorde, maar gebruikt hem niet. Zoek eerst uit op welke trede hij staat.', 'A dispatch lead says nothing against your new loading order but does not use it. First find out which step he is on.'),
   },
@@ -140,13 +141,14 @@ export default {
   'pm.stuck.smallwins.principle': {
     shape: 'loop',
     name: L('Vooruitgangsprincipe', 'Progress principle'),
+    // Their “progress loop” (progress and mood feed each other), drawn in the lesson's words.
     source: 'https://www.mindtools.com/arzm8fy/amabile-and-kramers-progress-theory/',
-    by: L('Amabile en Kramer, 2011; de kring is van ons', 'Amabile and Kramer, 2011; the loop is ours'),
+    by: L('Amabile en Kramer, 2011; vrij getekend', 'Amabile and Kramer, 2011; freely drawn'),
     alt: L('Een kring van vier: klein succes, vooruitgang merken, energie, volgende stap.', 'A loop of four: small win, noticing progress, energy, next step.'),
     draw: { steps: [L('Klein succes', 'Small win'), L('Vooruitgang merken', 'Noticing progress'), L('Energie', 'Energy'), L('Volgende stap', 'Next step')] },
     parts: [
       [L('Klein succes', 'Small win'), L('Een zichtbare stap die mensen zelf vooruitgang vinden.', 'A visible step people see as progress.')],
-      [L('Vooruitgang merken', 'Noticing progress'), L('In zinvol werk de sterkste opsteker.', 'In meaningful work, the strongest lift.')],
+      [L('Vooruitgang merken', 'Noticing progress'), L('In zinvol werk de sterkste opsteker: energie voor de volgende stap.', 'In meaningful work, the strongest lift: energy for the next step.')],
       [L('Tegenslag', 'Setback'), L('Weegt zwaarder dan even groot succes.', 'Weighs more than an equal success.')],
     ],
     work: L('Een ploeg in een glasfabriek zoekt al weken de oorzaak van uitval. Zet vrijdag op het bord welke oorzaken zijn uitgesloten.', 'A glass factory crew has hunted a cause of scrap for weeks. On Friday, put the ruled-out causes on the board.'),

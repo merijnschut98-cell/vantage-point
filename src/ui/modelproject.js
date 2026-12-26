@@ -21,7 +21,6 @@ export function trustsum(m, L) {
   });
   out.push(line(14, 214, 286, 214, 'mc-spine'));
   out.push(rect(62, 228, 176, 44, 'mc-ext-solid'), ...text(150, 250, L(m.bottom), { width: 166, cls: 'mc-b' }));
-  out.push(line(262, 232, 262, 262, 'mc-arc'), arrow(262, 272, 0, 1));
   out.push(...text(150, 296, L(m.note), { width: 280, cls: 'mc-m' }));
   return [out, 296 + (wrap(L(m.note), 280).length - 1) * 9 + 14];
 }
@@ -115,7 +114,7 @@ export function gates(m, L) {
   m.gates.forEach((g, i) => {
     const y = 30 + i * 84;
     out.push(rect(14, y - 14, 8, 28, 'mc-head', 2), rect(74, y - 14, 8, 28, 'mc-head', 2));
-    if (i < m.shut) out.push(line(22, y - 8, 42, y - 28, 'mc-arc'));
+    if (i < m.shut) out.push(line(22, y, 34, y + 48, 'mc-arc')); // swung open along the road
     else if (i === m.shut) out.push(rect(20, y - 7, 56, 14, 'mc-node-on', 3));
     else out.push(rect(22, y - 5, 52, 10, 'mc-lost', 2));
     out.push(...text(94, y - 14, L(g.name), { width: 204, anchor: 'start', cls: 'mc-b' }));

@@ -1322,9 +1322,9 @@ export default {
         },
         {
           id: 'levels',
-          title: 'Two levels of relationship',
+          title: 'Levels of relationship',
           teach: [
-            'Schein describes levels of relationships. A Level 1 relationship is role-bound and businesslike, with professional distance: the classic consultant. A Level 2 relationship is personal: you see each other as whole people and are open and trusting.\n\nHe argues for building Level 2 from the very first contact, because clients then tell you sooner what is really going on.',
+            'Edgar and Peter Schein describe four levels of relationships (Humble Leadership, 2018). Level -1 is coercion, Level 3 is very close, like good friends. For you the two in between matter most. A Level 1 relationship is role-bound and businesslike, with professional distance: the classic consultant. A Level 2 relationship is personal: you see each other as whole people and are open and trusting.\n\nEdgar Schein argues for building Level 2 from the very first contact, because clients then tell you sooner what is really going on.',
           ],
           why: [
             'People speak openly to someone who sees them as a person, not as a role. What they then tell you is often exactly the piece that stays out of a businesslike conversation.',
