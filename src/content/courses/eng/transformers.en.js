@@ -653,12 +653,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In a street full of solar panels the voltage gets too high. The panels can lower it with “reactive power”, which works better on some cables. A colleague wants to switch it on here. What is the best response?',
+          q: 'In a street full of solar panels the voltage gets too high. Panels can lower it with “reactive power”. On long medium-voltage lines that works well. A colleague wants it in this street too. What is the best response?',
           kind: 'best',
-          options: ['First work out whether it helps enough in this street', 'Switch it on at once, and see after one summer if it helped', 'Do not do it, because panels may not control the voltage', 'Rather set the transformer lower, for the whole year'],
-          answer: 'First work out whether it helps enough in this street',
-          close: 'Switch it on at once, and see after one summer if it helped',
-          why: 'Reactive power usually does little on a street cable, because such a cable mainly has resistance. So calculate first, or the voltage may still be too high. Switching it on at once is right if the voltage is just slightly too high. Set the transformer lower all year, and the voltage is too low in winter.',
+          options: ['First have someone work out how much it does on this cable', 'Switch it on, and see after one summer whether it was enough', 'Switch it on, because it works even better on a short cable', 'Rather set the transformer lower, for the whole year'],
+          answer: 'First have someone work out how much it does on this cable',
+          close: 'Switch it on, and see after one summer whether it was enough',
+          why: 'A street cable mainly has resistance, and then reactive power does much less than on a long line. So calculate first, or the voltage may still be too high. Switching it on at once is right if the voltage is just slightly too high. Set the transformer lower all year, and the voltage is too low in winter.',
         },
       ],
       situation: {
@@ -1024,10 +1024,10 @@ export default {
       title: 'Reading the oil: DGA and paper tests',
       pre: [
         {
-          q: 'Gas in the oil gives away what is going wrong in a transformer. A lab sees the gas of overheating rise, and also a bit more gas from heated paper. There is hardly any gas from an arc (a spark that keeps burning). What is probably going on?',
-          options: ['There is an arc in a switch', 'There is moisture in the oil, and that gives partial discharges', 'Nothing is wrong: gas in the oil is simply part of it', 'Something is getting too hot, and the paper is heated with it'],
-          answer: 'Something is getting too hot, and the paper is heated with it',
-          why: 'One gas says little, the combination tells the story. Ethylene points to heat, carbon monoxide to warm paper, and acetylene to an arc. There is almost none of the last. So look for a hot place, such as a bad contact, and measure again soon. Partial discharges are small sparks in the insulation.',
+          q: 'Heat in a transformer makes gas in the oil. A spark gives acetylene, a hot spot ethylene. Heated paper around the wires gives carbon monoxide. A lab finds much ethylene, some carbon monoxide, hardly any acetylene. Where do you look?',
+          options: ['At a switch that sparks when it changes over', 'At a leak that lets moisture into the oil', 'At the cooling, as the whole transformer is too warm', 'At a bad contact, right next to the wires'],
+          answer: 'At a bad contact, right next to the wires',
+          why: 'Ethylene points to one spot that gets far too hot, and carbon monoxide says there is paper nearby. Without acetylene a spark is unlikely. If all the oil is a bit too warm, it does not get hot enough for much ethylene. So one gas says little; the combination points to the place.',
         },
       ],
       parts: [
@@ -1117,11 +1117,11 @@ export default {
           why: 'You look at which gas is the biggest part. Here that is the gas of moderate heat, so you look for a place that gets too warm. At 700 degrees ethylene would be the largest. The method with these three gases is called the Duval triangle.',
         },
         {
-          q: 'Acetylene in the oil of a transformer points to an arc or heavy sparks. In two months it rose from 2 to 8 ppm (parts per million). The alarm goes off at a higher value. What do you do?',
-          options: ['Take action, because four times as much in two months is fast', 'Wait until the alarm goes off, because 8 is still a low value', 'Throw the sample away, because a gas cannot rise that fast', 'Have the paper checked, because acetylene comes from old paper'],
-          answer: 'Take action, because four times as much in two months is fast',
+          q: 'Acetylene in the oil of a transformer points to sparks. In two months it rose from 2 to 8 ppm (parts per million). The alarm only goes off at a higher value. What do you do?',
+          options: ['Have it measured again within days, and look for the cause', 'Measure again in three months, because the value is still low', 'Have the oil cleaned, so that the acetylene is gone again', 'Set the alarm lower, so that you hear it the next time'],
+          answer: 'Have it measured again within days, and look for the cause',
           hint: 'One measurement is a photo, two are a film. What do you see in this film?',
-          why: 'A value can be low and still be bad news. If the gas has been at 2 ppm for years, nothing is going on. If it jumps to 8 in two months, something is sparking now. So have it measured again soon and look for the cause.',
+          why: 'If the gas has been at 2 for years, nothing is going on. If it jumps to 8 in two months, something is sparking now, and waiting three months is dangerous. Clean the oil, and the evidence goes, not the spark. A lower alarm is useful, but only after that.',
         },
         {
           lintOk: 'Water in oil is a real test on the same oil sample, so it tempts; furans come from the paper.',
@@ -1855,12 +1855,12 @@ export default {
       ],
       practice: [
         {
-          q: 'One kind of cable joint from 2005 to 2009 fails three times as often as others. Many of them are still in the ground, between power cables. What is the best approach?',
+          q: 'One kind of cable joint from 2005 to 2009 fails three times as often as others. Hundreds are still in the ground, and there is not enough money to do them all this year. What is the best approach?',
           kind: 'best',
-          options: ['Replacing such a joint as soon as it fails', 'Finding out where they are, and replacing them to a plan', 'Replacing the cables from those years, the oldest first', 'Waiting until the whole grid has more faults'],
-          answer: 'Finding out where they are, and replacing them to a plan',
-          close: 'Replacing such a joint as soon as it fails',
-          why: 'You already know that more will fail. With a plan you choose when, and you do the places with many customers first. Waiting costs a fault and a rush job each time. Replacing when it fails is right for a kind that does not fail more often than others.',
+          options: ['Replace a joint as soon as it fails, with spares in stock', 'Find out where they are, and do the busiest places first', 'First have someone study why this very kind is so weak', 'Replace the cables from those years, starting with the oldest'],
+          answer: 'Find out where they are, and do the busiest places first',
+          close: 'Replace a joint as soon as it fails, with spares in stock',
+          why: 'You already know enough: more will fail. With a plan you choose when, and you start where many customers depend on them. A study does not make the joints in the ground stronger. Replacing when it fails is right for a kind that does not fail more often than others.',
         },
       ],
       situation: {

@@ -1792,12 +1792,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Er zijn te weinig ingenieurs voor alles. Je kunt project P doen: 20 MW ruimte voor de wachtlijst. Of Q en R samen: 6 MW ruimte, en een oud station dat minder kans heeft om uit te vallen. Wat vraag je het beste als eerste?',
+          q: 'Er zijn te weinig ingenieurs. Project P geeft 20 MW ruimte voor de wachtlijst. In dezelfde tijd kun je ook Q en R doen: 6 MW ruimte, en een oud station wordt betrouwbaarder. Wat is de beste eerste vraag?',
           kind: 'best',
-          options: ['Welke van de drie projecten het minst kost', 'Of een aannemer project Q kan voorbereiden', 'Of er mensen gevaar lopen als dat oude station uitvalt', 'Hoeveel klanten er op de wachtlijst staan bij Q'],
-          answer: 'Of er mensen gevaar lopen als dat oude station uitvalt',
+          options: ['Hoeveel uren van ingenieurs er per MW nodig zijn', 'Of een aannemer project Q kan voorbereiden', 'Wat er kan gebeuren als het oude station uitvalt', 'Hoeveel klanten er op de wachtlijst staan bij Q'],
+          answer: 'Wat er kan gebeuren als het oude station uitvalt',
           close: 'Of een aannemer project Q kan voorbereiden',
-          why: 'Lopen er mensen gevaar, dan gaat het oude station voor, hoeveel ruimte P ook geeft. Dat ene antwoord kan de hele keuze omdraaien. Is er geen gevaar, dan is de aannemer de beste volgende vraag: die maakt ingenieurs vrij om meer te doen.',
+          why: 'Kan er iemand gewond raken als het station uitvalt, dan gaat dat voor, hoeveel ruimte P ook geeft. Dat ene antwoord kan de keuze omdraaien. Uren per MW zegt alleen iets over ruimte, en daar wint P toch al. Is er geen gevaar, dan is de aannemer de beste volgende vraag: die maakt ingenieurs vrij.',
         },
         {
           q: 'Een netbeheerder kiest welke knelpunten het eerst worden aangepakt. Welke vraag stelt elk criterium?',
@@ -2615,10 +2615,10 @@ export default {
           why: 'Het koelhuis krijgt dus ook geld als er een zachte winter komt en niemand belt. Wordt het elk jaar drukker, dan belt de netbeheerder vaker en loopt de tweede post op. Op een dag is de kabel dan goedkoper.',
         },
         {
-          q: 'Een netbeheerder stelt een kabelverzwaring uit. In plaats daarvan betaalt hij klanten om op drukke uren minder te gebruiken: hij koopt flex in. Wanneer loont dat uitstel niet meer?',
-          options: ['Als de klant met flex een hoger tarief betaalt', 'Als de flex per jaar meer kost dan het uitstel', 'Na vijf jaar, volgens de Systeemcode', 'Als de kabel meer dan 80% belast is'],
-          answer: 'Als de flex per jaar meer kost dan het uitstel',
-          why: 'Uitstel bespaart ieder jaar evenveel rente, maar de betalingen aan klanten groeien mee met de drukte. Op een dag kosten die meer dan de rente die je spaart. Dan is de kabel goedkoper. Hoe vol de kabel nu is, zegt daar niets over.',
+          q: 'Een netbeheerder stelt een zwaardere kabel uit. Dat bespaart € 50.000 per jaar. Wel betaalt hij klanten om bij drukte minder te gebruiken: € 20.000 dit jaar, daarna € 35.000 en € 55.000. Wat is je conclusie?',
+          options: ['Over drie jaar samen is er meer bespaard dan betaald: ga door', 'In jaar drie is de kabel goedkoper: start de bouw ruim ervoor', 'Zolang genoeg klanten meedoen, blijft betalen goedkoper dan bouwen', 'Wacht tot de kabel vol zit: dan pas is bouwen goedkoper'],
+          answer: 'In jaar drie is de kabel goedkoper: start de bouw ruim ervoor',
+          why: 'In het derde jaar kost uitstel meer dan het bespaart. Dat je in de eerste jaren iets overhield, verandert daar niets aan: elk jaar langer wachten kost dan geld. Bouwen duurt jaren, dus begin op tijd. Hoe vol de kabel is, zegt niets over wat goedkoper is.',
         },
         {
           q: 'Een netbeheerder betaalt klanten om op drukke avonden minder stroom te gebruiken. In de wijk komen steeds meer warmtepompen. Waarom wordt dat betalen ieder jaar duurder?',

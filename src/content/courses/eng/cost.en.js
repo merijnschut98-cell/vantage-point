@@ -561,15 +561,15 @@ export default {
       said: "What engineers say: “The specials look great because the high runners pay for their setups. Put the setups where they happen and the picture flips.”",
       recall: [
         {
-          q: "In activity-based costing (ABC) all setup costs sit in one cost pool. Next year it costs the same, but there are twice as many setups. What happens to the rate per setup?",
+          q: "A plant divides the cost of setups by the number of setups. Next year the cost stays the same, but there are twice as many setups. Product A is set up once every year. What does product A notice?",
           options: [
-            "It halves, as the pool is shared over more setups",
-            "It doubles, as twice the work costs twice as much",
-            "It stays the same, as the pool itself did not change",
-            "It rises a little, as the setters have to work faster",
+            "It gets half of the setup cost it had before",
+            "It gets the same, because it is set up just as often",
+            "It gets double, because there is more setup work",
+            "It gets nothing any more, because the other products pay",
           ],
-          answer: "It halves, as the pool is shared over more setups",
-          why: "The rate is the pool cost per driver event. The same pool over twice the events gives half the rate per event.",
+          answer: "It gets half of the setup cost it had before",
+          why: "The same amount is spread over twice as many setups, so one setup costs half. Product A itself does not change, and still gets a different amount. So with a new cost price also look at what changed elsewhere in the plant. This way of sharing costs is called activity-based costing (ABC).",
         },
         {
           hint: 'A rate is a division, and the name says of what. What goes above the line, and what below it?',
@@ -2505,15 +2505,15 @@ export default {
       title: "Defending a case at the investment board",
       pre: [
         {
-          q: "Engineering asks for money for a new investment. Their last five requests delivered on average 65% of the promised saving. What does a sensible controller do?",
+          q: "Engineering asks for money for an investment. Their last five requests delivered on average 65% of the promised saving. They say: “This time we calculated better.” What do you do as the controller?",
           options: [
-            "Approve it as presented; past cases say nothing about this one",
-            "Reject it until engineering proves its track record",
-            "Test it at about 65% of the promised saving too",
-            "Add 35% to the investment instead of cutting savings",
+            "Approve it, if they explain how they calculate better now",
+            "Reject it, until an earlier request still reaches its goal",
+            "Check whether it still works out if two thirds is delivered",
+            "Add 35% to the investment they ask for, as a buffer",
           ],
-          answer: "Test it at about 65% of the promised saving too",
-          why: "The track record is the best evidence of realism. If the case still clears the hurdle at 65%, it is robust.",
+          answer: "Check whether it still works out if two thirds is delivered",
+          why: "A better calculation is still their own estimate. What really happened five times is the strongest evidence. If the investment is still good enough with two thirds of the saving, you can say yes with confidence. A buffer on the amount does not help: the costs were not the problem, the saving was.",
         },
       ],
       parts: [

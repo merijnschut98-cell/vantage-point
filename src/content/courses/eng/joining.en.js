@@ -411,15 +411,15 @@ export default {
       title: 'Welding on paper: WPS, WPQR and qualified welders',
       pre: [
         {
-          q: 'A welding procedure was qualified on a 12 mm test plate. Can you simply use it on 30 mm plate?',
+          q: 'A way of welding was tested on a 12 mm plate and approved. Now you want to weld 30 mm plates with it. The steel and the welder are the same. Is that allowed without a new test?',
           options: [
-            'Yes, a welding procedure covers any thickness',
-            'No: 30 mm is outside the qualified thickness range',
-            'Yes, as long as the welder is experienced',
-            'Yes, if you switch to a different filler material',
+            'Yes, because the steel and the welder have not changed',
+            'No, because 30 mm is too far from the tested thickness',
+            'Yes, if you weld the thicker plate in more layers',
+            'No, because any thickness needs a test of its own',
           ],
-          answer: 'No: 30 mm is outside the qualified thickness range',
-          why: 'A test proves something for thicknesses near the test piece, up to about twice as thick. A much thicker plate draws the heat away faster, and then the weld can turn hard and crack. So that needs a new test.',
+          answer: 'No, because 30 mm is too far from the tested thickness',
+          why: 'A test covers a range around the test plate, up to about twice as thick. So a 20 mm plate would still have been fine. A much thicker plate draws the heat away faster, and then the weld can turn hard and crack. That is why a new test is needed here, even with the same welder.',
         },
       ],
       parts: [
@@ -511,15 +511,15 @@ export default {
           why: 'More heat makes the grains in the steel coarser, and then it breaks sooner in the cold. So with a toughness requirement ISO 15614-1 allows at most about 25% above the test. Go beyond that and the weld is not proven safe.',
         },
         {
-          q: 'A welding certificate stays valid only if the company confirms every six months that the welder still uses that process. A welder has not welded that way for eight months. The end date has not passed yet. What does that mean?',
+          q: 'A welder\'s certificate still runs for a year. Because of illness he has not welded for eight months. Tomorrow he has to make a weld that needs this certificate. Is that allowed?',
           options: [
-            'He may simply weld, because the end date counts',
-            'He may still tack, but not make full welds',
-            'He may weld as soon as the welding coordinator signs now',
-            'He may not weld this process until he passes again',
+            'Yes, because the certificate still runs for a year',
+            'No, he first has to weld alongside a colleague for a week',
+            'Yes, as soon as the welding coordinator signs it off',
+            'No, he first has to pass a new test with a trial weld',
           ],
-          answer: 'He may not weld this process until he passes again',
-          why: 'Without practice skill declines, and you cannot see that on paper. So after more than six months without this process he first welds a new test piece. The rule is in ISO 9606-1.',
+          answer: 'No, he first has to pass a new test with a trial weld',
+          why: 'Without practice skill declines, and a date does not show that. So the company has to confirm every six months that the welder still does this work. After eight months without welding nobody can confirm that, not even the coordinator, and the certificate lapses. The rule is in ISO 9606-1.',
         },
         {
           q: 'A welding procedure was approved with argon and 18% CO₂ as shielding gas. Production now wants to use pure CO₂. What does the welding engineer check?',
@@ -2202,15 +2202,15 @@ export default {
           why: 'You can still look at the picture years later, but radiation is dangerous, so the surroundings must be empty. A flat crack across the beam takes away hardly any metal, so it does not stand out. Ultrasound is better for that.',
         },
         {
-          q: 'In very strong steel a weld can still crack up to days later. A colleague tested such a weld with ultrasound right after welding. He has no certificate for that test. What do you do?',
+          q: 'Very strong steel can still crack days after welding. A colleague without a certificate tested such a weld with ultrasound at once and found nothing. A certified tester can come in three days. What do you do?',
           options: [
-            'Let the test count, because the colleague has experience',
-            'Have the weld tested later by someone with a certificate',
-            'Make the demands on the weld stricter and carry on',
-            'Approve the weld, because the test found no crack',
+            'Let the colleague test again tomorrow, to be on the safe side',
+            'Wait three days and then have that tester test the weld',
+            'Approve it now, and let the tester do a sample check later',
+            'Approve it now, as such a test would have shown a crack',
           ],
-          answer: 'Have the weld tested later by someone with a certificate',
-          why: 'Two things are wrong. A crack from hydrogen may not have been there yet, and without training you easily misread the peaks. Only a test after the waiting time by someone certified says enough.',
+          answer: 'Wait three days and then have that tester test the weld',
+          why: 'A crack may not have been there yet, and without training you easily misread the measurement. Testing again tomorrow does not solve the second point, and three days later there may still be a crack. Approving and checking later is dangerous: the weld is then already in use.',
         },
       ],
       practice: [

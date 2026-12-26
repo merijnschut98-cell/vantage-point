@@ -444,15 +444,15 @@ export default {
         },
         {
           q: 'Je deelt al het werk voor één product door de tijd die je per station plant. Daar komt 5,6 uit. Hoeveel stations heb je minimaal nodig?',
-          options: ['5 stations: rond 5,6 naar beneden af, het laatste stukje krijg je er wel in', '5 stations: de laatste 0,6 vang je op doordat de operators iets sneller werken', '6 stations: met 5 past het werk niet in de geplande tijd per station', '7 stations: een berekend minimum heeft nog een veiligheidsstation nodig'],
-          answer: '6 stations: met 5 past het werk niet in de geplande tijd per station',
-          why: 'De uitkomst is een minimum en je rondt naar boven af: met 5 stations past het werk niet in de geplande tijd. In de praktijk heb je soms nog een station extra, omdat taken niet netjes te verdelen zijn.',
+          options: ['5, want de ruimte in de geplande tijd vangt de 0,6 op', '5, als de operators het werk handig onder elkaar verdelen', '6, want met 5 heeft elk station meer werk dan tijd', '7, want taken zijn in het echt niet netjes te verdelen'],
+          answer: '6, want met 5 heeft elk station meer werk dan tijd',
+          why: 'Je rondt een minimum naar boven af. De ruimte in de geplande tijd is er voor kleine stops; vul je die met werk, dan loopt de lijn bij elke hapering vast. Handig verdelen maakt het werk niet minder. Een zevende station kan later nodig blijken, maar dat is niet het minimum.',
         },
         {
-          q: 'Een station zit volgens de balans op 44 seconden bij een geplande cyclustijd van 48. De operator loopt per product 6 meter naar een rek, en dat lopen staat niet in de taaktijden. Wat doe je eerst?',
-          options: ['Loop- en paktijd meten en in de balans opnemen', 'Niets: 4 seconden marge vangt dat beetje lopen wel op', 'De takt van de hele lijn verlengen', 'Een robot op dit station laten offreren'],
-          answer: 'Loop- en paktijd meten en in de balans opnemen',
-          why: '6 meter heen en terug kost al snel meer dan 4 seconden. Eerst de echte tijd, dan pas beslissen.',
+          q: 'Een station heeft op papier 44 seconden werk, en 48 is de grens. Toch komt de operator steeds tijd tekort. Per product loopt hij 6 meter naar een rek. Wat controleer je eerst?',
+          options: ['Of lopen en pakken in die 44 seconden zijn meegeteld', 'Of hij even snel werkt als de operators naast hem', 'Of de grens van 48 seconden niet te krap is gekozen', 'Of er een taak naar een buurstation kan verhuizen'],
+          answer: 'Of lopen en pakken in die 44 seconden zijn meegeteld',
+          why: 'Een balans op papier vergeet vaak het lopen. 6 meter heen en 6 meter terug kost al snel meer dan de 4 seconden die over zijn. Meet dus eerst de echte tijd. Een taak verhuizen kan daarna nodig zijn, maar nu weet je nog niet hoeveel er weg moet.',
         },
         {
           q: 'Op een montagelijn moeten een kabel en een ventilator erin voordat de kap dichtgaat. In het volgordediagram loopt tussen de kabel en de ventilator geen pijl, ook niet via andere taken. De werkplek die beide doet, heeft te veel werk. Wat mag je doen?',
@@ -1667,10 +1667,10 @@ export default {
       title: 'OEE eerlijk definiëren, en TEEP',
       pre: [
         {
-          q: 'Twee fabrieken hebben dezelfde machine. De ene meldt een score van 78%, de andere 62%. De score, de OEE, zegt hoeveel goeds een machine maakt in de geplande tijd. Wat zoek je als eerste uit?',
-          options: ['Of ze allebei op dezelfde manier meten', 'Welke fabriek de beste operators heeft', 'Welke machine het nieuwst is', 'Of 78% een goede score is voor deze machine'],
-          answer: 'Of ze allebei op dezelfde manier meten',
-          why: 'Misschien telt de ene fabriek het ombouwen niet mee en de andere wel. Dan zegt het verschil niets over de mensen of de machine. Pas als ze hetzelfde meten, heeft het zin om te kijken wie het beter doet.',
+          q: 'Twee fabrieken hebben dezelfde machine. Ze meten met de OEE hoeveel goeds die maakt in de geplande tijd: fabriek A haalt 78%, fabriek B 62%. De directeur wil dat B van A leert. Wat zoek je eerst uit?',
+          options: ['Wat ze allebei als geplande tijd tellen', 'Welke stops in fabriek B de meeste tijd kosten', 'Wat de operators in fabriek A anders doen', 'Of 78% voor fabriek B wel haalbaar is'],
+          answer: 'Wat ze allebei als geplande tijd tellen',
+          why: 'Misschien laat fabriek A het ombouwen buiten de geplande tijd en telt B het mee. Dan lijkt A beter, terwijl de machines even goed draaien. Vergelijk dus eerst de manier van tellen. Daarna heeft het zin om naar stops en operators te kijken.',
         },
       ],
       parts: [

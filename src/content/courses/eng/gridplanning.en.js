@@ -1789,12 +1789,12 @@ export default {
       ],
       practice: [
         {
-          q: 'There are too few engineers for everything. You can do project P: 20 MW of room for the waiting list. Or Q and R together: 6 MW of room, and an old station that becomes less likely to fail. What is the best question to ask first?',
+          q: 'There are too few engineers. Project P gives 20 MW of room for the waiting list. In that time you can also do Q and R: 6 MW, and an old station becomes more reliable. What is the best first question?',
           kind: 'best',
-          options: ['Which of the three projects costs the least', 'Whether a contractor can prepare project Q', 'Whether people are in danger if that old station fails', 'How many customers are on the waiting list at Q'],
-          answer: 'Whether people are in danger if that old station fails',
+          options: ['How many engineering hours are needed per MW', 'Whether a contractor can prepare project Q', 'What can happen if the old station fails', 'How many customers are on the waiting list at Q'],
+          answer: 'What can happen if the old station fails',
           close: 'Whether a contractor can prepare project Q',
-          why: 'If people are in danger, the old station goes first, however much room P gives. That one answer can turn the whole choice around. If there is no danger, the contractor is the best next question: that frees engineers to do more.',
+          why: 'If someone can get hurt when the station fails, that goes first, however much room P gives. That one answer can turn the choice around. Hours per MW only says something about room, and there P already wins. If there is no danger, the contractor is the best next question: that frees engineers.',
         },
         {
           q: 'A grid operator chooses which bottlenecks to tackle first. Which question does each criterion ask?',
@@ -2610,10 +2610,10 @@ export default {
           why: 'So the cold store also gets money if a mild winter comes and nobody calls. If it gets busier each year, the grid operator calls more often and the second item goes up. One day the cable is then cheaper.',
         },
         {
-          q: 'A grid operator postpones a cable reinforcement. Instead it pays customers to use less at busy hours: it buys flex. When does that delay stop paying off?',
-          options: ['When the customer with flex has to pay a higher tariff', 'When flex costs more per year than the deferral yields', 'After five years, according to the System Code rules', 'When the cable is more than 80% loaded at peak'],
-          answer: 'When flex costs more per year than the deferral yields',
-          why: 'Delay saves the same interest each year, but the payments to customers grow as the grid gets busier. One day they cost more than the interest you save. Then the cable is cheaper. How full the cable is now says nothing about that.',
+          q: 'A grid operator postpones a heavier cable. That saves € 50,000 a year. It does pay customers to use less at busy times: € 20,000 this year, then € 35,000 and € 55,000. What do you conclude?',
+          options: ['Over three years more is saved than paid in total: go on', 'In year three the cable is cheaper: start building well before', 'As long as enough customers join, paying stays the cheaper way', 'Wait until the cable is really full; then building is cheaper'],
+          answer: 'In year three the cable is cheaper: start building well before',
+          why: 'In year three the delay costs more than it saves. That you kept some money in the first years does not change that: each extra year of waiting then costs money. Building takes years, so start in time. How full the cable is says nothing about which is cheaper.',
         },
         {
           q: 'A grid operator pays customers to use less power on busy evenings. More and more heat pumps are coming to the neighbourhood. Why does that paying get more expensive each year?',

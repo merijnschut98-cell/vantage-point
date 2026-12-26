@@ -1044,10 +1044,10 @@ export default {
           why: 'Moisture weakens the insulation around the copper wires. If you then switch the power on, it can short-circuit and the motor burns out. So a skilled person first measures the insulation resistance, with a megger. If the value is too low, the winding is dried first.',
         },
         {
-          q: 'A motor trips after its third start within an hour. The maker gives a maximum number of starts per hour. What do you do?',
-          options: ['Set the overload relay higher so that it no longer trips at starting', 'Start less often: a start takes a lot of current and heats the motor', 'Raise the insulation resistance with a higher test voltage on the winding', 'Protect the motor one class higher and leave the trip as it is'],
-          answer: 'Start less often: a start takes a lot of current and heats the motor',
-          why: 'On a direct start the motor briefly draws 6 to 8 times its normal current. That heat must be gone before it starts again. If you set the relay higher, it no longer trips, but the motor gets just as hot and can burn out.',
+          q: 'A motor trips at its third start within an hour. Half an hour later it runs normally again. The line stops and starts a lot today. What do you do?',
+          options: ['Set the protection higher, so that it stays on at a start', 'Look up how many starts an hour it can take, and stay below', 'Reset it after a trip, because it runs well after that', 'Have the cables checked, as three starts should be no problem'],
+          answer: 'Look up how many starts an hour it can take, and stay below',
+          why: 'On a direct start a motor briefly draws 6 to 8 times its normal current. That heat must be gone before the next start. So the protection is doing its job here. If you set it higher or keep resetting, the motor gets too hot and can burn out.',
         },
         {
           q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Choose all that apply.',
@@ -2300,10 +2300,10 @@ export default {
           why: 'Even without delivering air, the motor has to turn itself and the screws. That takes roughly 25 to 35% of full power. So running on for a night costs real money. Ask whether it can switch itself off when no air is needed for a long time.',
         },
         {
-          q: 'One packaging machine needs very dry air. An engineer proposes a desiccant dryer for the whole plant, with a −40 °C dew point (the lower, the drier). What do you ask first?',
-          options: ['How much air such a dryer uses for itself', 'Whether the dryer can be placed outside', 'Whether a refrigerant dryer also reaches −40 °C', 'Which users really need air that dry'],
-          answer: 'Which users really need air that dry',
-          why: 'A desiccant dryer uses part of the air to regenerate; drying everything for one user wastes energy. A local dryer may do. A refrigerant dryer gets no lower than about +3 °C.',
+          q: 'The packaging line complains about moisture in the compressed air. So an engineer wants a dryer for the whole plant that makes the air extremely dry. Such a dryer uses air itself too. What do you ask first?',
+          options: ['How much air the dryer itself uses per hour', 'What the moisture costs the packaging line per year', 'Whether there is a more economical make of dryer', 'Which machines really need air that dry'],
+          answer: 'Which machines really need air that dry',
+          why: 'Extremely dry air costs energy every hour. If one line needs it, a small dryer at that line is enough, and the rest gets normally dried air. The consumption and the make only matter once you know how much air has to be that dry.',
         },
         {
           q: 'System A needs 6 kW to make 1 m³ of compressed air per minute, system B 9 kW. The electricity price is the same. What is right?',

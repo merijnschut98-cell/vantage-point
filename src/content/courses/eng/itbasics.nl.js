@@ -1485,15 +1485,15 @@ export default {
           "why": "De RPO kijkt terug: hoeveel werk mag er weg zijn? Bij een RPO van een uur moet je dus minstens elk uur een kopie maken. De RTO kijkt vooruit: hoe lang mag het duren voor alles weer draait? Een systeem kan snel terug zijn en toch een dag aan gegevens missen."
         },
         {
-          "q": "Het MES crasht om 02:00. De storingsdienst krijgt pas om 03:30 de melding, terugzetten duurt daarna 2,5 uur en testen een uur. Vanaf welk moment telt de hersteltijd (RTO) van dit MES?",
+          "q": "Het productiesysteem crasht om 02:00. De storingsdienst krijgt om 03:30 een melding, en om 07:00 draait alles weer. Afgesproken is een hersteltijd (RTO) van hooguit 4 uur. Is dat gehaald?",
           "options": [
-            "Vanaf de crash om 02:00: de tijd tot iemand het merkt telt mee",
-            "Vanaf de melding om 03:30, want dan weet IT ervan",
-            "Vanaf het begin van het terugzetten, want dan begint het echte herstel",
-            "Vanaf het testen, want pas dan komt het systeem terug"
+            "Nee, want van crash tot herstel duurde het 5 uur",
+            "Ja, want na de melding duurde het nog 3,5 uur",
+            "Ja, want ’s nachts lag de productie toch al stil",
+            "Nee, want het terugzetten zelf duurde langer dan 4 uur"
           ],
-          "answer": "Vanaf de crash om 02:00: de tijd tot iemand het merkt telt mee",
-          "why": "De klok loopt vanaf de storing: het MES ligt vanaf 02:00 plat, ook als niemand het weet. De verloren tijd zit hier in het opmerken, niet in het terugzetten."
+          "answer": "Nee, want van crash tot herstel duurde het 5 uur",
+          "why": "De klok loopt vanaf 02:00: het systeem ligt plat, ook als niemand het weet. Wie vanaf de melding telt, mist juist de grootste winst: anderhalf uur ging op aan het opmerken. Een betere bewaking helpt hier meer dan sneller terugzetten."
         },
         {
           "q": "Een fabriek wil dat een back-up een brand, een kapotte schijf en ransomware overleeft. Welke vuistregel past daarbij?",
@@ -3535,15 +3535,15 @@ export default {
           "why": "Alleen het laatste getal verandert, en dat staat voor foutherstel (een patch). Nieuwe functies zie je aan het middelste getal en wijzigingen die iets kunnen breken aan het eerste. Deze afspraak heet semantische versienummering; lees toch de lijst met wijzigingen, want niet elke leverancier houdt zich eraan."
         },
         {
-          "q": "Bij versie 4.8.0 van jullie productiesysteem (MES) staat in de lijst met wijzigingen: “Het veld qty_good heet voortaan quantity_good.” De koppeling met het bedrijfssysteem (ERP) leest dat veld. Wat doe je vóór de update?",
+          "q": "Jullie productiesysteem (MES) gaat naar versie 4.8.0. In de lijst met wijzigingen staat dat het veld qty_good voortaan quantity_good heet. Het ERP leest dat veld uit het MES. Wat doe je?",
           "options": [
-            "Niets: bij een nieuw middelste getal gaat er niets stuk",
-            "De leverancier vragen het veld voor jouw fabriek terug te hernoemen",
-            "De koppeling laten aanpassen aan de nieuwe naam en in acceptatie testen",
-            "De update installeren en kijken of het ERP de gereedmeldingen nog binnenkrijgt"
+            "Installeren: een nieuw middelste getal maakt niets bestaands stuk",
+            "De leverancier vragen de oude naam voor jullie te houden",
+            "De koppeling laten aanpassen en die samen met de update testen",
+            "Installeren, en de eerste dag kijken of het veld goed aankomt"
           ],
-          "answer": "De koppeling laten aanpassen aan de nieuwe naam en in acceptatie testen",
-          "why": "Een nieuw middelste getal hoort niets bestaands kapot te maken, maar de release notes zeggen hier iets anders, en die winnen. Afwachten in productie betekent gereedmeldingen die het ERP nooit bereiken."
+          "answer": "De koppeling laten aanpassen en die samen met de update testen",
+          "why": "Zoekt het ERP naar een veld dat niet meer bestaat, dan komt er niets binnen. Een nieuw middelste getal hoort niets stuk te maken, maar de lijst zegt hier iets anders, en die wint. De eerste dag opletten is te laat: dan mis je al meldingen. Een eigen versie geeft bij elke update weer werk."
         },
         {
           "q": "De pc die een machine bestuurt draait Windows 10, een gewone versie zonder gratis updates meer. De machinesoftware draait niet op Windows 11 en de machine wordt in de zomer van 2028 vervangen. Wat is het verstandigste plan?",

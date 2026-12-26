@@ -499,15 +499,15 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump fails for the third time this year: €6,000 in costs, 3 hours down, no bottleneck, nobody hurt. The plant investigates the root cause (RCFA) for a safety event, over €10,000, a bottleneck stop over four hours or a repeat failure. What applies?',
+          q: 'A pump fails for the third time this year, with the same damage. Each failure costs € 2,000 and an hour; the line keeps running. The maintenance manager wants another repair. When do you investigate the root cause?',
           options: [
-            'An RCFA is needed: a repeat failure is a trigger in itself',
-            'No RCFA: it costs less than €10,000',
-            'No RCFA: it did not stop a bottleneck for more than four hours',
-            'Wait for a fourth failure: the trigger asks for four in a year',
+            'Now, because the repair clearly does not remove the cause',
+            'Later, when a single failure costs the plant real money',
+            'Later, when the pump brings the whole line to a stop',
+            'Later, when it fails again and chance has been ruled out',
           ],
-          answer: 'An RCFA is needed: a repeat failure is a trigger in itself',
-          why: 'The same failure three times means the repair does not remove the cause. So the fourth is on its way. That is why a repeat failure is on the list by itself: one of the conditions is enough, even if cost and downtime stay below their limits.',
+          answer: 'Now, because the repair clearly does not remove the cause',
+          why: 'Three times the same damage is no longer chance: the fourth is coming too. That is why a repeat failure is on the list of reasons to investigate by itself, next to safety, high cost and long downtime. One of those reasons is enough, even if each failure on its own is small.',
         },
         {
           q: 'PROACT, a method for finding causes, has three kinds of causes. A fitter fits a new seal but does not flush the line, and debris then scores the seal. What kind of cause is the skipped flush?',
@@ -2198,15 +2198,15 @@ export default {
           why: 'If you plan more work beforehand, you see it in this figure at once. Less downtime and lower costs follow only months later. That way you can adjust before it is too late. A figure that runs ahead of the result is called a leading indicator.',
         },
         {
-          q: 'You worked out which failure each maintenance task should prevent. For one check there is none to be found, and it is not compulsory either. What do you do with it?',
+          q: 'Every month a technician opens a gearbox to look inside. It is not compulsory, and you find no failure that he prevents with it. He says: “An extra check does no harm.” What do you do?',
           options: [
-            'Leave it in, because an extra check does no harm',
-            'Delete it, or swap it for a task that prevents something',
-            'Have it done twice as often, to be on the safe side',
-            'Have the operators do it from now on',
+            'Leave the check in, because he knows this machine best',
+            'Delete it, and spend the hours on another failure',
+            'Have it done once a quarter, as a safe middle way',
+            'Give it to the operators, so it costs no technician',
           ],
-          answer: 'Delete it, or swap it for a task that prevents something',
-          why: 'The check costs time on every round and brings nothing. It can even do harm: a cover that is opened often lets dirt in. Those hours are better spent on a failure that does occur.',
+          answer: 'Delete it, and spend the hours on another failure',
+          why: 'It can do harm: each time it is opened, dirt gets into the gearbox. And the hours bring nothing. Once a quarter or by an operator, it is still a task without a purpose. You keep a task if you can say which failure it prevents.',
         },
         {
           q: 'A plant looks for the deeper cause only with a repeat failure, because studying every failure takes too much time. For which pump does it do that?',

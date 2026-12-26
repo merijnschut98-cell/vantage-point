@@ -499,15 +499,15 @@ export default {
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
-          q: 'Een pomp valt voor de derde keer dit jaar uit: €6.000 kosten, 3 uur stilstand, geen knelpunt, geen gewonden. De fabriek onderzoekt de grondoorzaak (RCFA) bij een veiligheidsincident, meer dan €10.000, een knelpuntstop boven vier uur of een herhaalstoring. Wat geldt?',
+          q: 'Een pomp valt voor de derde keer dit jaar uit, met dezelfde schade. Elke keer kost dat € 2.000 en een uur, en de lijn loopt door. De onderhoudschef wil hem weer repareren. Wanneer onderzoek je de grondoorzaak?',
           options: [
-            'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
-            'Geen RCFA: het kost minder dan €10.000',
-            'Geen RCFA: het legde geen knelpunt langer dan vier uur stil',
-            'Wacht op een vierde storing: de trigger vraagt er vier in een jaar',
+            'Nu, want de reparatie haalt de oorzaak blijkbaar niet weg',
+            'Later, als één storing de fabriek echt veel geld kost',
+            'Later, als de lijn door de pomp stil komt te staan',
+            'Later, als de pomp nog eens uitvalt: nu kan het nog toeval zijn',
           ],
-          answer: 'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
-          why: 'Drie keer dezelfde storing betekent dat de reparatie de oorzaak niet wegneemt. De vierde komt dus ook. Daarom staat een herhaalstoring los op de lijst: één van de voorwaarden is genoeg, ook als geld en stilstand onder hun grens blijven.',
+          answer: 'Nu, want de reparatie haalt de oorzaak blijkbaar niet weg',
+          why: 'Drie keer dezelfde schade is geen toeval meer: de vierde komt ook. Daarom zet je een herhaalstoring apart op de lijst met redenen voor onderzoek, naast veiligheid, hoge kosten en lange stilstand. Eén van die redenen is genoeg, ook als elke storing los bekeken klein is.',
         },
         {
           q: 'PROACT, een methode voor oorzakenanalyse, kent drie soorten oorzaken. Een monteur plaatst een nieuwe afdichting maar spoelt de leiding niet door, waarna vuil de afdichting beschadigt. Wat voor oorzaak is het overgeslagen doorspoelen?',
@@ -2207,15 +2207,15 @@ export default {
           why: 'Wie meer werk vooraf plant, ziet dat meteen in dit cijfer. Minder stilstand en lagere kosten volgen pas maanden later. Zo kun je bijsturen voordat het te laat is. Een cijfer dat vooruitloopt op het resultaat heet een voorlopende indicator (leading indicator).',
         },
         {
-          q: 'Je hebt uitgezocht welke storing elke onderhoudstaak moet voorkomen. Bij één controle is er geen enkele te vinden, en ze is ook niet verplicht. Wat doe je ermee?',
+          q: 'Elke maand maakt een monteur een tandwielkast open om erin te kijken. Verplicht is het niet, en je vindt geen storing die hij ermee voorkomt. Hij zegt: “Een extra controle kan geen kwaad.” Wat doe je?',
           options: [
-            'Laten staan, want een extra controle kan geen kwaad',
-            'Schrappen, of vervangen door een taak die iets voorkomt',
-            'Voor de zekerheid twee keer zo vaak laten uitvoeren',
-            'Vanaf nu door de operators laten doen',
+            'Laten staan, want hij kent deze machine het best',
+            'Schrappen, en de uren aan een andere storing besteden',
+            'Eens per kwartaal laten doen, als veilige middenweg',
+            'Aan de operators geven, dan kost het geen monteur',
           ],
-          answer: 'Schrappen, of vervangen door een taak die iets voorkomt',
-          why: 'De controle kost elke keer tijd en levert niets op. Ze kan zelfs schade geven: een deksel dat vaak opengaat, laat vuil binnen. Die uren kun je beter besteden aan een storing die wel voorkomt.',
+          answer: 'Schrappen, en de uren aan een andere storing besteden',
+          why: 'Het kan wel kwaad: met elk openen komt er vuil in de kast. En de uren leveren niets op. Eens per kwartaal of door een operator blijft het een taak zonder doel. Een taak houd je als je kunt zeggen welke storing ze voorkomt.',
         },
         {
           q: 'Een fabriek zoekt de diepere oorzaak pas uit bij een herhaalstoring, want elke storing uitzoeken kost te veel tijd. Bij welke pomp doet ze dat?',

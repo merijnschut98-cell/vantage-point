@@ -1975,15 +1975,15 @@ export default {
       said: 'Wat engineers zeggen: “Onze melk zit gemiddeld op 3,56% bij een spec van 3,5%. Dat is 0,06 procentpunt vet weggegeven op elke liter.”',
       recall: [
         {
-          q: 'Een gemengde melk meet 3,8% vet, het doel is 3,5%. Je mengt room (veel vet) met ondermelk (bijna geen vet). Wat pas je aan in het mengsel?',
-          why: 'Het vetgehalte van het mengsel ligt tussen dat van de twee stromen. Meer van de magere stroom trekt het gehalte omlaag, meer room trekt het omhoog.',
+          q: 'Een tank melk moet 3,5% vet hebben, maar er ging 10 kilo room te veel in. Room is 40% vet, ondermelk bijna 0%. Een collega wil dat goedmaken met 10 kilo ondermelk. Wat zeg je?',
+          why: '3,5% ligt vlak bij ondermelk en ver van room. In 10 kilo room zit 4 kilo vet, genoeg voor ruim 110 kilo melk van 3,5%. Er moet dus zo’n 100 kilo ondermelk bij. Het vet blijft inderdaad in de tank, maar het verdeelt zich dan over meer melk.',
           options: [
-            'Iets meer ondermelk erbij, want die bevat bijna geen vet',
-            'Iets meer room erbij, want die bevat veel vet',
-            'Het mengsel langer roeren zodat het vet zich verdeelt',
-            'Het mengsel opwarmen zodat het overtollige vet smelt en eraf gaat',
+            '“Dat is veel te weinig, daar is meer ondermelk voor nodig.”',
+            '“Dat klopt, dan heffen de room en de ondermelk elkaar op.”',
+            '“Dat is te veel, want ondermelk verlaagt het vet juist sterk.”',
+            '“Dat helpt niet, want het vet blijft in de tank.”',
           ],
-          answer: 'Iets meer ondermelk erbij, want die bevat bijna geen vet',
+          answer: '“Dat is veel te weinig, daar is meer ondermelk voor nodig.”',
         },
         {
           q: 'Een droger krijgt 5.000 kg verse grondstof per uur. Van wat eruit komt voldoet 8% niet, en dat gaat meteen terug naar de ingang. De droger draait zo al dagen. Hoeveel neemt hij per uur op?',

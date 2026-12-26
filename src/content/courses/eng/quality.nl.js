@@ -1465,15 +1465,15 @@ export default {
           why: "In een paar dagen wisselen ploeg, materiaal en temperatuur vanzelf. Zo zie je of de maten dan nog goed blijven. Meet je alles achter elkaar, dan zie je alleen wat de machine op haar best kan. De eerste heet een processtudie, de tweede een machinestudie.",
         },
         {
-          q: "Een machine maakt veel afkeur. Je meet vijftig delen die direct na elkaar zijn gemaakt, zonder iets te wisselen: de spreiding is al te groot. Over een week gemeten is ze ook te groot. Waar zoek je de oorzaak eerst?",
+          q: "Vijftig delen die direct na elkaar van een machine komen, verschillen al te veel van elkaar. Over een hele week gemeten is het verschil ook te groot. Waar zoek je de oorzaak eerst?",
           options: [
             "Bij de machine, of bij hoe het deel vastzit",
-            "Bij het wisselen van ploegen en batches",
-            "Bij de manier waarop je de week hebt gemeten",
-            "Bij de opleiding van de operator",
+            "Bij de ploegen, die de machine anders instellen",
+            "Bij het materiaal, dat per batch wat verschilt",
+            "Bij het gereedschap, dat in een week flink slijt",
           ],
           answer: "Bij de machine, of bij hoe het deel vastzit",
-          why: "In die vijftig delen wisselde er niets: zelfde ploeg, zelfde materiaal. De spreiding zit dus al in de machine of de opspanning. Was alleen de week slecht geweest, dan zocht je bij de wisselingen. Een machinestudie en een processtudie vergelijken wijst zo de plek aan.",
+          why: "In die vijftig delen wisselde er niets: zelfde ploeg, zelfde batch, en het gereedschap sleet nauwelijks. Toch was het verschil al te groot, dus zit het in de machine of de opspanning. Was alleen de week slecht geweest, dan zocht je bij de ploegen, de batches of de slijtage.",
         },
         {
           q: "Een leverancier meet 50 delen die direct na elkaar van een nieuwe pers komen. De Cmk, die zegt hoe ruim de pers zelf binnen de tolerantie past, is 1,9. Dat is goed. Wat laat deze machinestudie nog niet zien?",
@@ -3139,16 +3139,16 @@ export default {
       title: "Control plan, meten en PPAP",
       pre: [
         {
-          q: "Een gauge R&R-studie (een test van hoeveel een meetmiddel zelf spreidt) laat zien dat het meetsysteem 45% van de tolerantie gebruikt. Wat betekent dat?",
-          hint: 'Twee metingen van hetzelfde deel zouden gelijk moeten zijn. Waar komt een verschil dan vandaan, en hoe groot is dat hier?',
+          q: "Met een proef bepaal je hoeveel een meetmiddel zelf spreidt (gauge R&R). De uitkomst is 45% van de tolerantie. Een deel meet net binnen de grens. Wat weet je nu over dat deel?",
+          hint: 'Hoe ver kan één meting ernaast zitten, vergeleken met de ruimte die het deel heeft?',
           options: [
-            "Het meetmiddel is prima geschikt voor dit kenmerk",
-            "45% van de gemeten delen wordt afgekeurd",
-            "Bijna de helft van de tolerantie is meetruis",
-            "Het proces is voor 45% capabel volgens de studie",
+            "Het is goed, want de gemeten maat ligt binnen de grens",
+            "Het is goed, zodra een tweede operator het ook goedkeurt",
+            "Het kan in werkelijkheid ook buiten de grens liggen",
+            "Het is fout, want bij 45% moet je strenger keuren",
           ],
-          answer: "Bijna de helft van de tolerantie is meetruis",
-          why: "Meet je hetzelfde deel twee keer, dan kunnen de uitkomsten flink verschillen. Vlak bij een grens weet je dan niet of een deel goed of fout is. Boven de 30% geldt een meetmiddel als niet geschikt. Verbeter dus eerst de meting, en kijk dan pas naar het proces.",
+          answer: "Het kan in werkelijkheid ook buiten de grens liggen",
+          why: "Meet je hetzelfde deel nog eens, dan kan de uitkomst flink anders zijn. Vlak bij een grens weet je dus niet of het goed of fout is. Een tweede operator meet met dezelfde spreiding. Boven de 30% geldt een meetmiddel als niet geschikt. Verbeter dus eerst de meting.",
         },
       ],
       parts: [

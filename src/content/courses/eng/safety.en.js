@@ -1716,10 +1716,10 @@ export default {
           why: 'Say a switch on the gate gets stuck. A system that checks itself notices this and stops the machine. Without that check you only find out when someone opens the gate and the machine keeps running. The more of these faults it finds by itself, the higher the coverage.',
         },
         {
-          q: 'A robot stops as soon as someone opens the door in its fence. A contractor has changed the software for that. What has to happen before the robot runs again?',
-          options: ['The robot gets a new CE marking from the contractor', 'The change goes into the maintenance logbook of the machine', 'Someone tests that the robot still stops, even with a fault', 'The robot does a trial run while the safety manager looks on'],
-          answer: 'Someone tests that the robot still stops, even with a fault',
-          why: 'A small change in the software can knock out the stop without anyone noticing. An ordinary trial run does not show that, because nothing goes wrong in it. So you test the stop itself, with a simulated fault too. That is called validation.',
+          q: 'A robot stops as soon as someone opens the door in its fence. A contractor has changed something in that software. What has to happen before the robot runs again?',
+          options: ['The contractor states on paper that the stop still works well', 'Someone records the change and informs the operators', 'Someone tests the stop again, with a simulated fault too', 'Someone opens the door once and sees if the robot stops'],
+          answer: 'Someone tests the stop again, with a simulated fault too',
+          why: 'A small change can knock out the stop without anyone noticing. Opening the door once is too little: the stop must also work when a wire is loose or a contact sticks. Relying on paper only is dangerous. Such a test is called validation.',
         },
         {
           q: 'How surely a robot stops when its fence opens has a level: a is the lowest, e the highest. At e the chance of a dangerous failure is below one in ten million per hour. Which chance goes with the level below it, d?',

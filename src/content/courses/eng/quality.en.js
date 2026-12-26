@@ -1470,15 +1470,15 @@ export default {
           why: "Over a few days the shift, material and temperature change by themselves. So you see whether the sizes still stay good. If you measure everything in a row, you only see what the machine can do at its best. The first is called a process study, the second a machine study.",
         },
         {
-          q: "A machine makes many rejects. You measure fifty parts made one after another, without changing anything: the spread is already too big. Measured over a week it is too big as well. Where do you look for the cause first?",
+          q: "Fifty parts that come off a machine one after another already differ too much. Measured over a whole week the difference is too big as well. Where do you look for the cause first?",
           options: [
             "In the machine, or in how the part is held",
-            "In the changing of shifts and batches",
-            "In the way you measured the week",
-            "In the training of the operator",
+            "In the shifts, which set the machine differently",
+            "In the material, which varies a bit per batch",
+            "In the tool, which wears a good deal in a week",
           ],
           answer: "In the machine, or in how the part is held",
-          why: "Nothing changed during those fifty parts: same shift, same material. So the spread is already in the machine or the fixture. If only the week had been bad, you would look at the changes. Comparing a machine study with a process study points to the place this way.",
+          why: "Nothing changed during those fifty parts: same shift, same batch, and the tool hardly wore. Yet the difference was already too big, so it is in the machine or the fixture. If only the week had been bad, you would look at the shifts, the batches or the wear.",
         },
         {
           q: "A supplier measures 50 parts that come off a new press straight after one another. The Cmk, which says how comfortably the press itself fits within the tolerance, is 1.9. That is good. What does this machine study not show yet?",
@@ -3144,16 +3144,16 @@ export default {
       title: "Control plan, measurement and PPAP",
       pre: [
         {
-          q: "A gauge R&R study (a test of how much a measuring instrument varies) shows the measurement system uses 45% of the tolerance. What does that mean?",
-          hint: 'Two readings of the same part should be equal. So where does a difference come from, and how big is it here?',
+          q: "With a test you find out how much a measuring instrument itself varies (gauge R&R). The result is 45% of the tolerance. A part measures just inside the limit. What do you know about that part now?",
+          hint: 'How far off can a single reading be, compared with the room the part has?',
           options: [
-            "The gauge is perfectly suited for this characteristic",
-            "45% of the measured parts are rejected",
-            "Almost half the tolerance is eaten by measurement noise",
-            "The process is 45% capable according to the study",
+            "It is good, because the reading is inside the limit",
+            "It is good, once a second operator approves it",
+            "It may in reality be outside the limit after all",
+            "It is bad, because 45% calls for a stricter limit",
           ],
-          answer: "Almost half the tolerance is eaten by measurement noise",
-          why: "Measure the same part twice and the results can differ a lot. Close to a limit you then do not know whether a part is good or bad. Above 30% a gauge counts as not acceptable. So improve the measurement first, and look at the process after that.",
+          answer: "It may in reality be outside the limit after all",
+          why: "Measure the same part again, and the result can be quite different. So close to a limit you do not know whether it is good or bad. A second operator measures with the same variation. Above 30% a gauge counts as not acceptable. So improve the measurement first.",
         },
       ],
       parts: [

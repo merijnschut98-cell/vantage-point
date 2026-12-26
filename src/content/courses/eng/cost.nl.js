@@ -561,15 +561,15 @@ export default {
       said: "Wat engineers zeggen: “De specials zien er goed uit omdat de hardlopers hun omstellingen betalen. Leg de omstellingen waar ze gebeuren en het beeld draait om.”",
       recall: [
         {
-          q: "Bij activity-based costing (ABC) staan alle omstelkosten in één kostenpool. Volgend jaar kost die evenveel, maar zijn er twee keer zoveel omstellingen. Wat gebeurt er met het tarief per omstelling?",
+          q: "Een fabriek deelt de kosten van omstellen door het aantal omstellingen. Volgend jaar blijven de kosten gelijk, maar er zijn twee keer zoveel omstellingen. Product A wordt elk jaar één keer omgesteld. Wat merkt product A?",
           options: [
-            "Het halveert, want de pool wordt over meer omstellingen gedeeld",
-            "Het verdubbelt, want twee keer zoveel werk kost twee keer zoveel",
-            "Het blijft gelijk, want de omstelpool zelf is niet veranderd",
-            "Het stijgt een beetje, want de instellers moeten sneller werken",
+            "Het krijgt nog maar de helft van de omstelkosten",
+            "Het krijgt evenveel, want het wordt even vaak omgesteld",
+            "Het krijgt het dubbele, want er zijn meer omstellingen",
+            "Het krijgt niets meer, want de andere producten betalen",
           ],
-          answer: "Het halveert, want de pool wordt over meer omstellingen gedeeld",
-          why: "Het tarief is de poolkosten per gebeurtenis van de drijver. Dezelfde pool over twee keer zoveel gebeurtenissen geeft de helft per gebeurtenis.",
+          answer: "Het krijgt nog maar de helft van de omstelkosten",
+          why: "Hetzelfde bedrag wordt over twee keer zoveel omstellingen verdeeld, dus één omstelling kost de helft. Product A verandert zelf niet, en krijgt toch een ander bedrag. Kijk dus bij een nieuwe kostprijs ook naar wat er elders in de fabriek veranderde. Deze manier van verdelen heet activity-based costing (ABC).",
         },
         {
           hint: 'Een tarief is een deling, en de naam zegt waarvan. Wat staat er boven de streep, en wat eronder?',
@@ -2505,15 +2505,15 @@ export default {
       title: "Een case verdedigen bij de investeringscommissie",
       pre: [
         {
-          q: "Engineering vraagt geld voor een nieuwe investering. Hun laatste vijf aanvragen leverden gemiddeld 65% van de beloofde besparing op. Wat doet een verstandige controller?",
+          q: "Engineering vraagt geld voor een investering. Hun laatste vijf aanvragen leverden gemiddeld 65% van de beloofde besparing op. Ze zeggen: “Deze keer hebben we beter gerekend.” Wat doe je als controller?",
           options: [
-            "Goedkeuren zoals de case is; de vorige cases zeggen niets over deze",
-            "Afwijzen tot engineering het trackrecord bewijst",
-            "De case ook toetsen op zo’n 65% van de beloofde besparing",
-            "35% bij de investering optellen in plaats van besparingen te korten",
+            "Goedkeuren, als ze uitleggen hoe ze nu beter rekenen",
+            "Afwijzen, tot een eerdere aanvraag alsnog zijn doel haalt",
+            "Narekenen of het ook uitkomt als twee derde wordt gehaald",
+            "35% bij de gevraagde investering optellen, als buffer",
           ],
-          answer: "De case ook toetsen op zo’n 65% van de beloofde besparing",
-          why: "Het trackrecord is het beste bewijs van realisme. Haalt de case bij 65% nog steeds de drempel, dan is de case robuust.",
+          answer: "Narekenen of het ook uitkomt als twee derde wordt gehaald",
+          why: "Een betere berekening is nog steeds hun eigen schatting. Wat vijf keer echt gebeurde, is het sterkste bewijs. Is de investering met twee derde van de besparing nog goed genoeg, dan durf je ja te zeggen. Een buffer op het bedrag helpt niet: niet de kosten vielen tegen, maar de besparing.",
         },
       ],
       parts: [

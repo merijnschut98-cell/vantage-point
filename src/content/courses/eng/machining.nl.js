@@ -479,10 +479,10 @@ export default {
       title: 'Draaifreescentra: alles in één opspanning',
       pre: [
         {
-          q: 'Een flens wordt nu gedraaid op een draaibank, en daarna krijgt hij op een freesmachine zijn boutgaten. Wat is de grootste winst als één machine allebei doet?',
-          options: ['Een lager uurtarief, omdat één machine eenvoudiger is', 'Eén opspanning: minder wachten, en de gaten zitten recht ten opzichte van het draaiwerk', 'Voor de tweede bewerking is geen CNC-programma nodig', 'Het gereedschap gaat langer mee als het in één machine blijft'],
-          answer: 'Eén opspanning: minder wachten, en de gaten zitten recht ten opzichte van het draaiwerk',
-          why: 'Elke keer dat een werkstuk opnieuw wordt vastgezet, kost dat tijd en schuift het een beetje. In één opspanning blijft alles op dezelfde referentie.',
+          q: 'Een flens wordt gedraaid op een draaibank en krijgt daarna op een freesmachine zijn boutgaten. Er bestaat een machine die allebei kan, maar die is duurder per uur. Waarom kan hij toch lonen?',
+          options: ['Het boren van de gaten gaat op zo’n machine veel sneller', 'De flens wordt één keer vastgezet en hoeft niet te wachten', 'De plaats van de gaten hoef je niet meer te programmeren', 'Het gereedschap slijt minder, want het blijft in één machine'],
+          answer: 'De flens wordt één keer vastgezet en hoeft niet te wachten',
+          why: 'Elke keer dat een stuk opnieuw wordt vastgezet, kost dat tijd en schuift het een beetje. Ook ligt het vaak te wachten op de volgende machine. In één keer vastgezet zitten de gaten recht ten opzichte van het draaiwerk. Het boren zelf duurt even lang, en programmeren blijft nodig.',
         },
       ],
       parts: [
@@ -2432,10 +2432,10 @@ export default {
           why: 'Het bestand in CAM is het origineel, en daar zit de fout nog in. Bij een nieuwe order maakt het bedrijf er opnieuw code van. Geef een verbetering aan de machine dus altijd door aan de programmeur.',
         },
         {
-          q: 'Elk nieuw programma loopt eerst langzaam proef op de machine. Een bedrijf ziet dat dit bij de meeste programma’s uren duurt. Waar wijst dat het meest op?',
-          options: ['Dat fouten te laat in het maken van programma’s gevonden worden', 'Dat de machine na het programmeren niet snel genoeg kan draaien', 'Dat er een snellere operator bij het proefdraaien nodig is', 'Dat de gereedschappen in de machine te kort meegaan'],
-          answer: 'Dat fouten te laat in het maken van programma’s gevonden worden',
-          why: 'Wie een programma vertrouwt, laat het vlot lopen. Uren stapje voor stapje betekent dat fouten pas aan de dure machine gevonden worden. Beter simuleren en vaste sjablonen halen dat werk naar de computer.',
+          q: 'Elk nieuw programma loopt eerst langzaam proef op de machine. Bij een bedrijf kost dat uren per programma, ook met ervaren operators. Waar valt de meeste tijd te winnen?',
+          options: ['Op de computer: het hele programma daar eerst goed simuleren', 'Bij de machine: een tweede operator laten meekijken', 'Bij het proefdraaien: de eerste keer op volle snelheid', 'In de planning: nieuwe programma’s ’s nachts proefdraaien'],
+          answer: 'Op de computer: het hele programma daar eerst goed simuleren',
+          why: 'Uren stapje voor stapje betekent dat niemand het programma vertrouwt en dat fouten pas aan de dure machine blijken. Een simulatie vindt ze eerder. Een tweede operator of een nachtdienst verplaatst de uren alleen. Meteen op volle snelheid is gevaarlijk: een fout in het programma wordt dan een botsing.',
         },
         {
           q: 'Een werkplaats maakt vooral kleine series, met steeds nieuwe onderdelen. Voor elk moet iemand een programma maken en voorzichtig proefdraaien. Wat maakt dat per programma het meest goedkoper?',

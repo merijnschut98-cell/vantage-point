@@ -1046,10 +1046,10 @@ export default {
           why: 'Vocht maakt de isolatie rond de koperdraden zwak. Zet je er dan spanning op, dan kan er kortsluiting ontstaan en brandt de motor door. Een vakman meet daarom eerst de isolatieweerstand, met een megger. Is de waarde te laag, dan wordt de wikkeling eerst gedroogd.',
         },
         {
-          q: 'Een motor schakelt af na de derde start binnen een uur. De fabrikant geeft een maximum aantal starts per uur. Wat doe je?',
-          options: ['Het thermisch relais hoger zetten zodat hij niet meer afschakelt bij starten', 'Minder vaak starten: bij een start loopt er veel stroom en wordt hij heet', 'De isolatieweerstand verhogen met een hogere meetspanning', 'De motor een klasse hoger beveiligen en de afschakeling zo laten als hij staat'],
-          answer: 'Minder vaak starten: bij een start loopt er veel stroom en wordt hij heet',
-          why: 'Bij een directe start trekt de motor even 6 tot 8 keer zijn gewone stroom. Die warmte moet weg zijn voordat hij weer start. Zet je het relais hoger, dan schakelt het niet meer af, maar de motor wordt net zo heet en kan doorbranden.',
+          q: 'Een motor schakelt af bij zijn derde start binnen een uur. Een halfuur later loopt hij weer gewoon. De lijn stopt en start vandaag vaak. Wat doe je?',
+          options: ['De beveiliging hoger zetten, zodat hij bij een start aanblijft', 'Opzoeken hoeveel starts per uur hij aankan, en daaronder blijven', 'Hem na een afschakeling resetten, want daarna loopt hij goed', 'De kabels laten nakijken, want drie starts mag geen punt zijn'],
+          answer: 'Opzoeken hoeveel starts per uur hij aankan, en daaronder blijven',
+          why: 'Bij een directe start trekt een motor even 6 tot 8 keer zijn gewone stroom. Die warmte moet weg zijn voor de volgende start. De beveiliging doet hier dus haar werk. Zet je haar hoger of reset je steeds, dan wordt de motor te heet en kan hij doorbranden.',
         },
         {
           q: 'Een motorbeheerder zoekt de oorzaak van terugkerende motorstoringen in de fabriek. Welke oorzaken zijn gangbaar? Kies alle juiste antwoorden.',
@@ -2302,10 +2302,10 @@ export default {
           why: 'Ook zonder lucht te leveren moet de motor zichzelf en de schroeven ronddraaien. Dat kost ruwweg 25 tot 35% van het volle vermogen. Een nacht doordraaien kost dus echt geld. Vraag of hij vanzelf kan afslaan als er lang geen lucht nodig is.',
         },
         {
-          q: 'Een verpakkingsmachine heeft heel droge lucht nodig. Een engineer stelt voor de hele fabriek een adsorptiedroger voor met −40 °C dauwpunt (hoe lager, hoe droger). Wat vraag je eerst?',
-          options: ['Hoeveel lucht zo’n droger voor zichzelf gebruikt', 'Of de droger buiten kan worden geplaatst', 'Of een koeldroger ook −40 °C dauwpunt haalt', 'Welke gebruikers echt zo droog nodig hebben'],
-          answer: 'Welke gebruikers echt zo droog nodig hebben',
-          why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan. Een koeldroger komt niet verder dan zo’n +3 °C.',
+          q: 'De verpakkingslijn klaagt over vocht in de perslucht. Een engineer wil daarom een droger voor de hele fabriek die de lucht extreem droog maakt. Zo’n droger verbruikt zelf ook lucht. Wat vraag je eerst?',
+          options: ['Hoeveel lucht de droger per uur zelf verbruikt', 'Wat het vocht de verpakkingslijn per jaar kost', 'Of er ook een zuiniger merk droger te koop is', 'Welke machines zulke droge lucht nodig hebben'],
+          answer: 'Welke machines zulke droge lucht nodig hebben',
+          why: 'Extreem droge lucht kost elk uur energie. Heeft één lijn die nodig, dan is een kleine droger bij die lijn genoeg, en krijgt de rest gewoon gedroogde lucht. Het verbruik en het merk doen er pas toe als je weet hoeveel lucht zo droog moet zijn.',
         },
         {
           q: 'Systeem A heeft 6 kW nodig om 1 m³ perslucht per minuut te maken, systeem B 9 kW. De stroomprijs is gelijk. Wat klopt?',

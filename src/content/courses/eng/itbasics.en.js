@@ -1485,15 +1485,15 @@ export default {
           "why": "The RPO looks back: how much work may be gone? With an RPO of an hour you must therefore make a copy at least once an hour. The RTO looks forward: how long may it take before everything runs again? A system can be back quickly and still miss a day of data."
         },
         {
-          "q": "The MES crashes at 02:00. The on-call engineer only gets the alert at 03:30, restoring then takes 2.5 hours and testing an hour. From which moment does the recovery time (RTO) of this MES count?",
+          "q": "The production system crashes at 02:00. The on-call engineer gets an alert at 03:30, and at 07:00 everything runs again. The agreed recovery time (RTO) is 4 hours at most. Was that met?",
           "options": [
-            "From the crash at 02:00: the time until someone notices counts too",
-            "From the alert at 03:30, because that is when IT knows",
-            "From the start of the restore, because that is when real recovery begins",
-            "From the testing, because that is when the system comes back"
+            "No, because from crash to recovery it took 5 hours",
+            "Yes, because after the alert it took another 3.5 hours",
+            "Yes, because production was at a standstill at night anyway",
+            "No, because the restore itself took longer than 4 hours"
           ],
-          "answer": "From the crash at 02:00: the time until someone notices counts too",
-          "why": "The clock runs from the failure: the MES is down from 02:00, even if nobody knows. The lost time here is in noticing, not in restoring."
+          "answer": "No, because from crash to recovery it took 5 hours",
+          "why": "The clock runs from 02:00: the system is down, even if nobody knows. Whoever counts from the alert misses the biggest gain: an hour and a half went into noticing. Better monitoring helps more here than restoring faster."
         },
         {
           "q": "A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?",
@@ -3535,15 +3535,15 @@ export default {
           "why": "Only the last number changes, and that stands for bug fixes (a patch). New features show in the middle number, and changes that can break something in the first. This convention is called semantic versioning; still read the list of changes, because not every supplier sticks to it."
         },
         {
-          "q": "For version 4.8.0 of your production system (MES) the list of changes says: “The field qty_good is now called quantity_good.” The interface to the business system (ERP) reads that field. What do you do before the update?",
+          "q": "Your production system (MES) is going to version 4.8.0. The list of changes says that the field qty_good is now called quantity_good. The ERP reads that field from the MES. What do you do?",
           "options": [
-            "Nothing: a new middle number does not break anything",
-            "Ask the supplier to rename the field back for your plant",
-            "Have the interface adapted to the new name and test it in acceptance",
-            "Install it and watch whether the ERP still gets its completion reports"
+            "Install it: a new middle number does not break anything",
+            "Ask the supplier to keep the old name for your company",
+            "Have the interface adapted, and test it together with the update",
+            "Install it, and watch on day one whether the field comes through"
           ],
-          "answer": "Have the interface adapted to the new name and test it in acceptance",
-          "why": "A new middle number should not break anything that exists, but the release notes say otherwise here, and they win. Waiting to see in production means completion reports that never reach the ERP."
+          "answer": "Have the interface adapted, and test it together with the update",
+          "why": "If the ERP looks for a field that no longer exists, nothing comes in. A new middle number should not break anything, but the list says otherwise here, and it wins. Watching on day one is too late: you are already missing reports. A version of your own means work again at every update."
         },
         {
           "q": "The PC that controls a machine runs Windows 10, an ordinary edition that gets no more free updates. The machine software doesn’t run on Windows 11 and the machine will be replaced in summer 2028. What is the soundest plan?",

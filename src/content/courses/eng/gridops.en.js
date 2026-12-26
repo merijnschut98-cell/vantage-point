@@ -408,10 +408,10 @@ export default {
       said: 'What engineers say: “GIS says paper-insulated, the crew found XLPE and a joint nobody registered. Switching plan’s back to the drawing board.”',
       recall: [
         {
-          q: 'A crew repairs a power cable and finds a different type of cable than the digital map shows. The repair works out fine. What must the crew still do at the end, so that a colleague is not surprised later?',
-          options: ['Have a colleague check that it was switched off safely', 'Put the cable on the list for the next inspection round', 'Have it recalculated how much current the cable can take', 'Update the map with the cable that is really there'],
-          answer: 'Update the map with the cable that is really there',
-          why: 'Whoever prepares a later job looks at the digital map (the GIS), not in the ground. If the old cable is still on it, he orders the wrong materials. The crew that sees the cable can fix the mistake in a few minutes.',
+          q: 'A crew repairs a power cable and sees that it is a different type than the digital map shows. The repair works out, and the next job is already waiting. What does the crew do?',
+          options: ['Move on, and tell the planner at the office tomorrow', 'Move on, and put the cable on the list for inspection', 'First find out why the map is wrong, then move on', 'First put type and photo in the app, then move on'],
+          answer: 'First put type and photo in the app, then move on',
+          why: 'Whoever prepares a later job looks at the map (the GIS), not in the ground. If the old cable is still on it, he orders the wrong materials. Telling someone tomorrow often goes wrong: half is forgotten by then. Now, with the cable in sight, it takes a few minutes. The office can find out why the map was wrong.',
         },
         {
           q: 'Next week a crew will replace a power cable. Now it turns out that a very different type of cable lies in the ground than the map shows. What does that usually mean for the job?',
@@ -1195,9 +1195,9 @@ export default {
         },
         {
           q: 'A grid operator has someone note at random moments what technicians are doing. They turn out to lose a lot of time driving between jobs. What helps most?',
-          options: ['Longer shifts, so more hours are left over', 'Bundling jobs by area in the planning', 'A faster van for the technicians to drive', 'Dropping the daily start so crews leave earlier'],
-          answer: 'Bundling jobs by area in the planning',
-          why: 'If the jobs of one day lie close together, the driving itself disappears. A faster van or a longer shift leaves the distance as it is. So the solution is in the planning, not with the technician.',
+          options: ['An app that picks the fastest route between two jobs', 'Grouping jobs from the same neighbourhood in the planning', 'Letting technicians start from home instead of the depot', 'Starting the day earlier, before the traffic jams'],
+          answer: 'Grouping jobs from the same neighbourhood in the planning',
+          why: 'If the jobs of one day lie close together, the driving itself disappears. An app or an early start makes the same drive slightly shorter. Starting from home only saves on the first and last drive, not between jobs. So the solution is in the planning, not with the technician.',
         },
         {
           q: 'The region wants to note at random moments what technicians are doing, known as work sampling. Technicians see it as being checked up on. How do you go about it?',
@@ -1696,10 +1696,10 @@ export default {
           why: 'If one feeds a hospital and the other a few garages, a failure of the first is much worse. The chance is equal, but the consequence is not. And risk is chance times consequence, so you replace the first one sooner.',
         },
         {
-          q: 'Cables are linked by connecting pieces: joints. One type of joint breaks strikingly often across the whole region. A thousand of them are still in the ground. What is the best way for the grid operator to handle that?',
-          options: ['Repair the broken joint per outage, as with other outages', 'Connect thicker cables to them, so that the joints get less hot', 'Make a plan for the whole thousand, as the type itself is weak', 'Visit more often to look at the joints from the outside'],
-          answer: 'Make a plan for the whole thousand, as the type itself is weak',
-          why: 'It is no coincidence, and not wear of one joint either: the design is weak. So each of the thousand can be the next. If you repair them one by one, you keep running after the outages.',
+          q: 'Cables are linked by joints. This year nine of them failed in one region. Eight of those are of one model, which is little used and was fitted by all kinds of technicians. What do you conclude?',
+          options: ['The nine have been replaced, so the problem is now solved', 'The technicians need better training in fitting joints', 'The joints of that model still in the ground are suspect too', 'The cables in this region carry too much current'],
+          answer: 'The joints of that model still in the ground are suspect too',
+          why: 'If a model is rare and still fails most often, the model is weak. So the joints still in the ground can fail too. Make a plan for all of them, instead of repairing per outage. Poor fitting or too much current would show up in other models as well.',
         },
         {
           q: 'A grid operator wants to manage its cables and stations according to ISO 55000, an international standard for managing assets. What does that standard ask at its core?',

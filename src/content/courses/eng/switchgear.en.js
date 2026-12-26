@@ -1895,10 +1895,10 @@ export default {
       said: 'What engineers say: “It’s not a fault on that feeder, it’s sympathetic tripping. That relay needs to be directional now the park’s on it.”',
       recall: [
         {
-          q: 'A cable is switched off in the substation because something is broken. But a solar farm hangs on that cable, and it keeps supplying power. What is the danger, and what prevents it?',
-          options: ['The protection in the substation sees too little current; a more sensitive setting prevents that', 'The farm goes off too early; a rule that it must stay on prevents that', 'There is still voltage on the cable when technicians come; making the farm switch off prevents that', 'The farm draws too much current from the grid; a larger fuse prevents that'],
-          answer: 'There is still voltage on the cable when technicians come; making the farm switch off prevents that',
-          why: 'Such a piece of grid that keeps running on its own is called an island (islanding). Deadly for anyone who thinks the cable is dead. Loss-of-mains protection in the farm notices that the link to the grid is gone and stops within seconds. Testing for voltage is still always required before anyone works on it.',
+          q: 'A broken cable is switched off in the substation. Houses are connected to it, and also a solar farm. The owner of the farm says: “Let us stay on, then the houses keep their power.” What do you answer?',
+          options: ['“Fine, as long as the houses need no more than you supply.”', '“Fine, if we tell the technicians that the farm is on.”', '“No, technicians count on such a cable having no voltage.”', '“No, too much current would flow back to the substation.”'],
+          answer: '“No, technicians count on such a cable having no voltage.”',
+          why: 'Such a piece of grid that keeps running on its own is called an island, and it is deadly for anyone who touches the cable. A message to the technicians is not enough. So the protection in the farm switches it off within seconds. Testing for voltage is still always required. Nothing can flow back: the cable is disconnected there.',
         },
         {
           q: 'Halfway along a long cable stands a solar farm. At the far end a short circuit occurs. The protection in the substation does not switch off, although it did before the farm came. How can that be?',
@@ -2398,10 +2398,10 @@ export default {
           why: 'When racking it out you are close to live parts. If that goes wrong, you are standing next to an arc (a spark that keeps burning). Reading and looking change nothing. Note: under the BEI rules, grid operators require an authorisation for remote switching too. And you may enter the station only with someone who is authorised there.',
         },
         {
-          q: 'A cable has been made safe. The person responsible for the installation (IV) now hands the workplace over on paper to the person in charge of the work (WV). What must certainly be on that paper?',
-          options: ['Who repairs the cable and what time the crew wants to be done', 'What is off, where the locks and earths are and how far it is safe', 'Which switches there are in the whole grid and what the last inspection found', 'How many volts the control room now measures on the other cables'],
-          answer: 'What is off, where the locks and earths are and how far it is safe',
-          why: 'The crew must know exactly what is safe and where that ends: one panel further on there may still be voltage. With such a handover on paper you can read it back. After a phone call everyone remembers something slightly different.',
+          q: 'A cable has been switched off, locked and earthed. The person responsible for the installation phones the crew leader: “Everything is off, you can start work.” What does the crew leader do?',
+          options: ['Start, because the person responsible decides about this', 'Wait until it is on paper what is off and where it is safe', 'Check the locks himself, and start if they are closed', 'Test the cable himself, and start if there is no voltage'],
+          answer: 'Wait until it is on paper what is off and where it is safe',
+          why: 'One panel further on there may still be voltage. On paper it says what is off, where locks and earths are and where the safe area ends. After a phone call everyone remembers something slightly different. Checking locks or testing is needed too, but starting on that alone is dangerous: you do not know the limit yet.',
         },
         {
           q: 'At a grid operator one person, the IV, is responsible for the safety of an installation. Someone suggests splitting that task between four people. The standard says: do so only where it is really needed. Why?',

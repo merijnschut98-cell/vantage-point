@@ -1972,15 +1972,15 @@ export default {
       said: 'What engineers say: “Our milk averages 3.56% against a 3.5% spec. That’s 0.06 percentage points of fat given away on every litre.”',
       recall: [
         {
-          q: 'A blended milk measures 3.8% fat, the target is 3.5%. You blend cream (much fat) with skim milk (almost no fat). What do you change in the blend?',
-          why: 'The fat content of the blend lies between that of the two streams. More of the lean stream pulls the content down, more cream pushes it up.',
+          q: 'A tank of milk must have 3.5% fat, but 10 kilos too much cream went in. Cream is 40% fat, skim milk almost 0%. A colleague wants to correct it with 10 kilos of skim milk. Your answer?',
+          why: '3.5% is close to skim milk and far from cream. 10 kilos of cream hold 4 kilos of fat, enough for over 110 kilos of milk at 3.5%. So about 100 kilos of skim milk must be added. The fat does stay in the tank, but then it is spread over more milk.',
           options: [
-            'Add a little more skim milk, which has almost no fat',
-            'Add a little more cream, which has much fat',
-            'Stir the blend for longer so the fat spreads out',
-            'Warm the blend so the extra fat melts off and leaves',
+            '“That is far too little, it takes more skim milk than that.”',
+            '“That is right, then the cream and the skim cancel out.”',
+            '“That is too much, because skim lowers the fat strongly.”',
+            '“That does not help, because the fat stays in the tank.”',
           ],
-          answer: 'Add a little more skim milk, which has almost no fat',
+          answer: '“That is far too little, it takes more skim milk than that.”',
         },
         {
           q: 'A dryer gets 5,000 kg of fresh material per hour. Of what comes out, 8% is not good enough and goes straight back to the inlet. The dryer has run like this for days. How much does it take in per hour?',

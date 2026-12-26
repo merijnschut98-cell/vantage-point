@@ -1078,10 +1078,10 @@ export default {
           why: 'Bij een kleine order betaal je per product veel aan de dure matrijs, bij een grote order wint de kortere perstijd. Alleen de kosten per product tellen beide mee. Wie op prijs of op snelheid kiest, ziet de helft.',
         },
         {
-          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'Een matrijs maakt acht producten tegelijk. Eén holte raakt steeds te vol, een andere niet vol genoeg. Wat is de waarschijnlijke oorzaak?',
-          options: ['De kunststof is te nat de pers in gegaan', 'De producten koelen te lang in de matrijs', 'De kunststof bereikt niet alle holtes tegelijk', 'De schroef lekt en geeft elk shot te weinig'],
-          answer: 'De kunststof bereikt niet alle holtes tegelijk',
-          why: 'De holte die het eerst vol is, krijgt daarna te veel druk. De laatste krijgt te weinig. Dat heet een slechte vulbalans. Nat materiaal of een lekkende schroef raakt alle holtes op dezelfde manier.',
+          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'Een matrijs maakt acht producten tegelijk. Product 1 heeft steeds een dun randje te veel, product 8 is niet helemaal vol. Wat is de waarschijnlijke oorzaak?',
+          options: ['De druk op de kunststof staat te hoog', 'De kunststof is te nat de pers in gegaan', 'Holte 1 loopt eerder vol dan holte 8', 'Er gaat per keer te weinig kunststof in'],
+          answer: 'Holte 1 loopt eerder vol dan holte 8',
+          why: 'De holte die het eerst vol is, krijgt daarna te veel druk; de laatste krijgt te weinig. Dat heet een slechte vulbalans. Te hoge druk verklaart alleen het randje, te weinig kunststof alleen het onvolle product. Nat materiaal raakt alle producten op dezelfde manier.',
         },
         {
           q: 'Een matrijs heeft een heetkanaal: de kunststof blijft vloeibaar tot bij de holtes. Daar komt een naaldsluiting bij. Wat voegt die toe?',
@@ -1090,10 +1090,10 @@ export default {
           why: 'De naald geeft een strak aanspuitpunt en laat de insteller bepalen wanneer elke holte vult.',
         },
         {
-          q: 'Een matrijs met acht holtes vult ze allemaal vanuit hetzelfde stelsel van kanalen. Hij moet nog besteld worden. Welke vraag stel je de matrijzenmaker?',
-          options: ['Kan de koeltijd langer voor de zekerheid?', 'Vullen alle acht de holtes op hetzelfde moment?', 'Welke pers in de fabriek heeft het laagste uurtarief?', 'Hoeveel holtes kunnen er later nog bij?'],
-          answer: 'Vullen alle acht de holtes op hetzelfde moment?',
-          why: 'Bij veel holtes bepaalt de vloeiweg of ze samen vullen. Een onbalans in het kanaalsysteem geeft braam in de ene holte en onvolle producten in de andere.',
+          q: 'Je laat een matrijs met acht holtes maken. Op de tekening loopt één recht kanaal langs de holtes: de eerste zit er vlakbij, de laatste ver weg. Welke vraag aan de matrijzenmaker is het belangrijkst?',
+          options: ['Passen er langs dit kanaal ook nog extra holtes?', 'Is de laatste holte even snel vol als de eerste?', 'Kan het kanaal korter, zodat er minder afval is?', 'Kan de koeltijd langer, zodat de producten vlak blijven?'],
+          answer: 'Is de laatste holte even snel vol als de eerste?',
+          why: 'Loopt de eerste holte veel eerder vol, dan krijgt die een randje te veel en blijft de laatste onvol. Dat los je na de bouw moeilijk op. Vaak krijgt het kanaal daarom een vorm waarbij de weg naar elke holte even lang is. Meer holtes maken dit probleem juist groter.',
         },
       ],
       practice: [
@@ -2398,10 +2398,10 @@ export default {
       said: 'Wat engineers zeggen: “Geen staal wegnemen op de producten van vanochtend. Eerst conditioneren, op de mal meten, en dan corrigeren we één keer.”',
       recall: [
         {
-          q: 'In een plaat van kunststof met glasvezels liggen de vezels bijna allemaal in de lengte. In de breedte krimpt de plaat veel meer dan in de lengte, en hij trekt krom. Wat zit daarachter?',
-          options: ['De vezels houden de krimp in de lengte tegen', 'De plaat is aan de randen dikker dan in het midden', 'De ene helft van de matrijs is warmer dan de andere', 'De plaat neemt na het spuiten vocht op uit de lucht'],
-          answer: 'De vezels houden de krimp in de lengte tegen',
-          why: 'Glas krimpt bijna niet en houdt de kunststof langs de vezel vast. Dwars erop is er niets dat tegenhoudt. De vezels gaan liggen zoals de kunststof stroomt, dus met een andere ingang in de matrijs verander je ook hoe de plaat trekt.',
+          q: 'Een plaat van kunststof met glasvezels trekt krom: hij krimpt veel meer in de breedte dan in de lengte. De plaat is overal even dik, en beide matrijshelften zijn even warm. Wat zit er waarschijnlijk achter?',
+          options: ['De meeste vezels liggen in de lengte van de plaat', 'De meeste vezels liggen in de breedte van de plaat', 'De plaat komt nog te warm uit de matrijs', 'De plaat neemt na het spuiten vocht op uit de lucht'],
+          answer: 'De meeste vezels liggen in de lengte van de plaat',
+          why: 'Glas krimpt bijna niet en houdt de kunststof langs de vezel vast. Dwars erop houdt niets de krimp tegen. Een te warme plaat krimpt meer, maar dan in beide richtingen. De vezels gaan liggen zoals de kunststof stroomt, dus met een andere ingang in de matrijs verander je ook hoe de plaat trekt.',
         },
         {
           q: 'Een spuitgegoten bak is ontworpen met rechte wanden. Na het uitwerpen hellen de wanden bij de hoeken naar binnen. Wat is de waarschijnlijkste oorzaak?',

@@ -1280,10 +1280,10 @@ export default {
       title: 'Balans en frequentie',
       pre: [
         {
-          q: 'In heel Europa gaat de stroom 50 keer per seconde heen en weer: de frequentie. Dan valt ergens in Europa een grote centrale uit. Wat merk je het eerst, ook in Nederland?',
-          options: ['De spanning in je stopcontact verdubbelt heel even', 'De frequentie zakt een klein beetje onder de 50', 'De transformatorhuisjes in Nederland schakelen uit', 'De stroomprijs op je rekening gaat meteen omhoog'],
-          answer: 'De frequentie zakt een klein beetje onder de 50',
-          why: 'Er wordt ineens meer stroom gebruikt dan gemaakt. De andere centrales moeten dat even opvangen en gaan een fractie langzamer draaien, zoals een fietser die een heuvel op gaat. Alle generatoren in Europa zitten aan elkaar vast, dus je ziet het overal tegelijk. Daarna springen reserves bij.',
+          q: 'Ergens in Europa valt een grote elektriciteitscentrale uit. Er wordt dan meer stroom gebruikt dan gemaakt. Wat gebeurt er in Nederland in de eerste seconden?',
+          options: ['Niets, want de centrale staat in een ander land', 'De draaiende centrales gaan een fractie langzamer draaien', 'Een deel van de huizen zit een paar tellen zonder stroom', 'Extra windmolens gaan aan om het tekort op te vangen'],
+          answer: 'De draaiende centrales gaan een fractie langzamer draaien',
+          why: 'De andere centrales vangen het tekort even op en vertragen, zoals een fietser die een heuvel op gaat. Alle generatoren in Europa zitten aan elkaar vast, dus je ziet het overal: de frequentie zakt iets onder de 50 hertz. Pas daarna springen reserves bij. Huizen afschakelen is de laatste noodstap.',
         },
       ],
       parts: [

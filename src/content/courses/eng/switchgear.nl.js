@@ -1900,10 +1900,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is geen fout op die streng, het is onterecht afschakelen. Dat relais moet richtingsgevoelig worden nu het park erop zit.”',
       recall: [
         {
-          q: 'Een kabel wordt in het onderstation uitgezet omdat er iets kapot is. Maar aan die kabel hangt een zonnepark, en dat blijft stroom leveren. Wat is het gevaar, en wat voorkomt het?',
-          options: ['De beveiliging in het station ziet te weinig stroom; een gevoeligere instelling voorkomt dat', 'Het park gaat te vroeg uit; een regel dat het moet aanblijven voorkomt dat', 'Er staat nog spanning op de kabel als er monteurs komen; het park zelf laten uitschakelen voorkomt dat', 'Het park trekt te veel stroom uit het net; een grotere zekering voorkomt dat'],
-          answer: 'Er staat nog spanning op de kabel als er monteurs komen; het park zelf laten uitschakelen voorkomt dat',
-          why: 'Zo’n stuk net dat op zichzelf doordraait, heet een eiland (eilandbedrijf). Levensgevaarlijk voor wie denkt dat de kabel dood is. De netontkoppelbeveiliging in het park merkt dat de verbinding met het net weg is en stopt binnen seconden. Meten blijft altijd verplicht voordat iemand eraan werkt.',
+          q: 'Een kapotte kabel wordt in het onderstation uitgezet. Er hangen huizen aan, en ook een zonnepark. De eigenaar van het park zegt: “Laat ons aanblijven, dan houden de huizen stroom.” Wat antwoord je?',
+          options: ['“Dat kan, zolang de huizen niet meer vragen dan jullie leveren.”', '“Dat kan, als wij de monteurs melden dat het park aanstaat.”', '“Nee, monteurs rekenen erop dat zo’n kabel geen spanning heeft.”', '“Nee, dan loopt er te veel stroom terug naar het onderstation.”'],
+          answer: '“Nee, monteurs rekenen erop dat zo’n kabel geen spanning heeft.”',
+          why: 'Zo’n stuk net dat op zichzelf doordraait, heet een eiland, en dat is levensgevaarlijk voor wie aan de kabel komt. Een bericht aan de monteurs is niet genoeg. De beveiliging in het park schakelt het daarom binnen seconden zelf uit. Meten of er spanning staat, blijft altijd verplicht. Terug naar het station kan niets, want daar is de kabel los.',
         },
         {
           q: 'Halverwege een lange kabel staat een zonnepark. Helemaal aan het eind ontstaat kortsluiting. De beveiliging in het onderstation schakelt niet uit, terwijl ze dat vóór de komst van het park wel deed. Hoe kan dat?',
@@ -2404,10 +2404,10 @@ export default {
           why: 'Bij het uitrijden sta je vlak bij delen onder spanning. Gaat dat mis, dan sta je naast een vlamboog (een vonk die blijft staan). Lezen en kijken verandert niets. Let op: volgens de BEI vraagt bij netbeheerders ook schakelen op afstand een aanwijzing. En het station in mag je alleen met iemand die daar bevoegd is.',
         },
         {
-          q: 'Een kabel is veilig gemaakt. De installatieverantwoordelijke (IV) geeft de werkplek nu op papier over aan de werkverantwoordelijke (WV), die de ploeg leidt. Wat moet er zeker op dat papier staan?',
-          options: ['Wie de kabel repareert en hoe laat de ploeg klaar wil zijn', 'Wat uit staat, waar sloten en aardingen zitten en tot waar het veilig is', 'Welke schakelaars er in het hele stroomnet zijn en wat de laatste keuring vond', 'Hoeveel volt de controlekamer nu op de andere kabels meet'],
-          answer: 'Wat uit staat, waar sloten en aardingen zitten en tot waar het veilig is',
-          why: 'De ploeg moet precies weten wat veilig is en waar dat ophoudt: één kast verder kan er nog spanning op staan. Bij zo’n overdracht op papier kun je dat nalezen. Bij een telefoontje onthoudt iedereen net iets anders.',
+          q: 'Een kabel is uitgezet, op slot gedaan en geaard. De installatieverantwoordelijke belt de leider van de ploeg: “Alles is uit, jullie kunnen aan het werk.” Wat doet de ploegleider?',
+          options: ['Beginnen, want de installatieverantwoordelijke gaat hierover', 'Wachten tot op papier staat wat uit is en waar het veilig is', 'Zelf de sloten nalopen, en beginnen als ze dicht zijn', 'Zelf de kabel nameten, en beginnen als er niets op staat'],
+          answer: 'Wachten tot op papier staat wat uit is en waar het veilig is',
+          why: 'Eén kast verder kan nog spanning staan. Op papier staat wat uit is, waar sloten en aardingen zitten en waar het veilige gebied ophoudt. Na een telefoontje onthoudt iedereen net iets anders. Sloten bekijken of meten moet ook, maar alleen daarop beginnen is gevaarlijk: je kent de grens nog niet.',
         },
         {
           q: 'Bij een netbeheerder is één persoon, de IV (installatieverantwoordelijke), verantwoordelijk voor de veiligheid van een installatie. Iemand stelt voor om die taak over vier mensen te verdelen. De norm zegt: doe dat alleen waar het echt nodig is. Waarom?',

@@ -444,15 +444,15 @@ export default {
         },
         {
           q: 'You divide all the work for one product by the time you plan per station. The result is 5.6. How many stations do you need at least?',
-          options: ['5 stations: round 5.6 down, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned time per station', '7 stations: a calculated minimum needs a safety station on top'],
-          answer: '6 stations: with 5 the work does not fit in the planned time per station',
-          why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned time. In practice a line may still need one more, because tasks do not divide neatly.',
+          options: ['5, because the slack in the planned time absorbs the 0.6', '5, if the operators divide the work cleverly between them', '6, because with 5 each station has more work than time', '7, because in real life tasks do not divide neatly'],
+          answer: '6, because with 5 each station has more work than time',
+          why: 'You round a minimum up. The slack in the planned time is there for small stops; fill it with work and the line jams at every hitch. Dividing cleverly does not make the work less. A seventh station may turn out to be needed later, but that is not the minimum.',
         },
         {
-          q: 'According to the balance a station runs at 44 seconds against a planned cycle time of 48. The operator walks 6 metres to a rack per product, and that walking is not in the task times. What do you do first?',
-          options: ['Measure walking and reaching time and add it to the balance', 'Nothing: 4 seconds of margin will easily absorb that bit of walking', 'Lengthen the takt of the whole line', 'Ask for a quote for a robot on this station'],
-          answer: 'Measure walking and reaching time and add it to the balance',
-          why: '6 metres there and back easily costs more than 4 seconds. First the real time, then decide.',
+          q: 'On paper a station has 44 seconds of work, and 48 is the limit. Yet the operator keeps running short of time. For each product he walks 6 metres to a rack. What do you check first?',
+          options: ['Whether those 44 seconds include walking and reaching', 'Whether he works as fast as the operators beside him', 'Whether the limit of 48 seconds was not set too tight', 'Whether a task can move to a neighbouring station'],
+          answer: 'Whether those 44 seconds include walking and reaching',
+          why: 'A balance on paper often forgets the walking. 6 metres there and 6 metres back easily costs more than the 4 seconds that are left. So measure the real time first. Moving a task may be needed afterwards, but for now you do not know how much has to go.',
         },
         {
           q: 'On an assembly line a cable and a fan must go in before the cover is closed. In the precedence diagram no arrow links the cable and the fan, not even through other tasks. The station that does both has too much work. What may you do?',
@@ -1667,10 +1667,10 @@ export default {
       title: 'Defining OEE honestly, and TEEP',
       pre: [
         {
-          q: 'Two plants have the same machine. One reports a score of 78%, the other 62%. The score, the OEE, says how much good output a machine makes in its planned time. What do you find out first?',
-          options: ['Whether they both measure in the same way', 'Which plant has the best operators', 'Which machine is the newest', 'Whether 78% is a good score for this machine'],
-          answer: 'Whether they both measure in the same way',
-          why: 'Perhaps one plant leaves out changeovers and the other does not. Then the difference says nothing about the people or the machine. Only when they measure the same way does it make sense to look at who does better.',
+          q: 'Two plants have the same machine. The OEE shows how much good output it makes in planned time: 78% in plant A, 62% in plant B. The director wants B to learn from A. What do you check first?',
+          options: ['What each of them counts as planned time', 'Which stops in plant B cost the most time', 'What the operators in plant A do differently', 'Whether 78% is within reach for plant B'],
+          answer: 'What each of them counts as planned time',
+          why: 'Perhaps plant A leaves changeovers out of the planned time and B counts them. Then A looks better, while the machines run equally well. So first compare the way of counting. After that it makes sense to look at stops and operators.',
         },
       ],
       parts: [

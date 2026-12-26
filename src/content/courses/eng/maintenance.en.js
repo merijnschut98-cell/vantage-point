@@ -977,10 +977,10 @@ export default {
       said: 'What a TPM coordinator says: “They cleaned beautifully in step 1. Then the leaks came back, because nobody fixed the seals.”',
       recall: [
         {
-          q: 'Operators hang a tag on every fault they find on their machine. The board says 90% of the tags are closed, but the oldest open tag has hung there for 14 weeks. What does that show?',
-          options: ['The tag system is broken and has to be replaced', 'Operators close their tags too fast for anyone to check them', 'The rate hides old tags; check the oldest open tag too', 'The rate has to be recalculated per shift to be reliable'],
-          answer: 'The rate hides old tags; check the oldest open tag too',
-          why: 'A rate counts how many tags are closed, not how long the open ones wait. The age of the oldest open tag shows which promises are being avoided.',
+          q: 'Operators hang a tag on the machine for every fault. The board says: 90% closed, target met. Yet an operator says: “I have stopped hanging them, it is no use.” What do you find out first?',
+          options: ['Whether he knows how to fill in such a tag properly', 'Whether the board is really updated weekly', 'How long the tags that are still open have been hanging', 'Whether the target of 90% was not set too low'],
+          answer: 'How long the tags that are still open have been hanging',
+          why: 'A rate counts how many tags are closed, not how long the rest wait. If the oldest has hung there for fourteen weeks, you see why he stops. He already knows how to fill in a tag. A higher target still says nothing about waiting time. So put the oldest open tag on the board too.',
         },
         {
           q: 'Operators have looked after their own machine for a few months. At first cleaning took a lot of time per shift, now much less, and the machine stays just as clean. What does that show?',

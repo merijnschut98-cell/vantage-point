@@ -2379,16 +2379,16 @@ export default {
           "why": "Proportionaliteit staat in de wet: een middelgrote fabriek hoeft niet te doen wat een bank doet, maar moet zijn eigen risico’s wel beheersen."
         },
         {
-          "q": "Voor jullie soort bedrijf noemt de cyberwet twee grenzen voor de hoogste boete op slechte beveiliging: €7 miljoen, en 1,4% van de wereldwijde jaaromzet. Een bestuurder zegt: “Onze omzet is bescheiden, dus ons maximum is laag.” Klopt dat?",
+          "q": "Bij slechte beveiliging noemt de cyberwet voor jullie soort bedrijf twee bedragen voor de hoogste boete: € 7 miljoen, of 1,4% van de jaaromzet. Een bestuurder zegt: “Bij ons is het dus € 1,4 miljoen.” Klopt dat?",
           "options": [
-            "Ja: het percentage telt, en 1,4% van een bescheiden omzet is niet veel",
-            "Ja: de €7 miljoen is bedoeld voor grote bedrijven, niet voor jullie",
-            "Nee: de hoogste van de twee telt, dus voor jullie is dat €7 miljoen",
-            "Nee: de twee worden opgeteld, dus het is €7 miljoen plus het percentage"
+            "Ja, want bij € 100 miljoen omzet is 1,4% dat bedrag",
+            "Ja, want de € 7 miljoen is er voor veel grotere bedrijven",
+            "Nee, want voor jullie ligt de grens op € 7 miljoen",
+            "Nee, want samen is het voor jullie € 8,4 miljoen"
           ],
-          "answer": "Nee: de hoogste van de twee telt, dus voor jullie is dat €7 miljoen",
+          "answer": "Nee, want voor jullie ligt de grens op € 7 miljoen",
           "hint": "Bedenk waarom er een vast bedrag naast het percentage staat.",
-          "why": "De wet neemt het hoogste van de twee, zodat ook een kleiner bedrijf een serieuze boete kan krijgen. Pas bij een heel grote omzet komt 1,4% boven €7 miljoen uit. Het blijft een maximum: hoe hoog een boete echt wordt, hangt af van wat er mis was."
+          "why": "De wet neemt het hoogste van de twee, zodat ook een kleiner bedrijf een serieuze boete kan krijgen. Pas bij een omzet boven € 500 miljoen komt 1,4% boven de € 7 miljoen uit. Het blijft een maximum: hoe hoog een boete echt wordt, hangt af van wat er mis was."
         },
         {
           "q": "Een bestuurder vraagt wat de Cyberbeveiligingswet van het bestuur zelf vraagt, naast het werk van de IT-afdeling. Wat zeg je?",

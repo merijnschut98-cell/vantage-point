@@ -1729,10 +1729,10 @@ export default {
           why: 'Stel dat een schakelaar op het hek blijft hangen. Een systeem dat zichzelf controleert, merkt dat en stopt de machine. Zonder die controle merk je het pas als iemand het hek opent en de machine doordraait. Hoe meer van zulke fouten het zelf vindt, hoe hoger de dekking.',
         },
         {
-          q: 'Een robot stopt zodra iemand de deur van zijn hek opent. Een aannemer heeft de software daarvan aangepast. Wat moet er gebeuren voordat de robot weer gaat draaien?',
-          options: ['De robot krijgt een nieuwe CE-markering van de aannemer', 'De wijziging komt in het onderhoudslogboek van de machine', 'Iemand test of de robot nog stopt, ook als er iets stuk is', 'De robot draait proef terwijl de veiligheidskundige toekijkt'],
-          answer: 'Iemand test of de robot nog stopt, ook als er iets stuk is',
-          why: 'Een kleine wijziging in de software kan de stop laten uitvallen zonder dat je het merkt. Een gewone proefrun laat dat niet zien, want dan gaat er niets mis. Daarom test je de stop zelf, ook met een nagebootste fout. Dat heet valideren.',
+          q: 'Een robot stopt zodra iemand de deur van zijn hek opent. Een aannemer heeft iets in die software aangepast. Wat moet er gebeuren voordat de robot weer gaat draaien?',
+          options: ['De aannemer verklaart op papier dat de stop nog goed werkt', 'Iemand schrijft de wijziging op en licht de operators in', 'Iemand test de stop opnieuw, ook met een nagebootste storing', 'Iemand opent de deur een keer en kijkt of de robot stopt'],
+          answer: 'Iemand test de stop opnieuw, ook met een nagebootste storing',
+          why: 'Een kleine wijziging kan de stop laten uitvallen zonder dat je het merkt. De deur één keer openen is te weinig: de stop moet ook werken als er een draad los zit of een contact blijft hangen. Alleen op papier vertrouwen is gevaarlijk. Zo’n test heet valideren.',
         },
         {
           q: 'Hoe zeker een robot stopt als zijn hek opengaat, heeft een niveau: a is het laagst, e het hoogst. Bij e is de kans op gevaarlijk falen kleiner dan één op de tien miljoen per uur. Welke kans hoort bij het niveau eronder, d?',

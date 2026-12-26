@@ -421,15 +421,15 @@ export default {
       title: 'Lassen op papier: LMB, LMK en gekwalificeerde lassers',
       pre: [
         {
-          q: 'Een lasmethode is gekwalificeerd op een proefplaat van 12 mm. Mag je er zonder meer platen van 30 mm mee lassen?',
+          q: 'Een manier van lassen is getest op een plaat van 12 mm en goedgekeurd. Nu wil je er platen van 30 mm mee lassen. Het staal en de lasser zijn hetzelfde. Mag dat zonder nieuwe test?',
           options: [
-            'Ja, een lasmethode geldt ook voor dikkere platen',
-            'Nee: 30 mm valt buiten het gekwalificeerde diktebereik',
-            'Ja, zolang de lasser ervaren is',
-            'Ja, als je ander toevoegmateriaal neemt',
+            'Ja, want het staal en de lasser zijn niet veranderd',
+            'Nee, want 30 mm ligt te ver af van de geteste dikte',
+            'Ja, als je de dikkere plaat in meer lagen last',
+            'Nee, want voor iedere dikte is een eigen test nodig',
           ],
-          answer: 'Nee: 30 mm valt buiten het gekwalificeerde diktebereik',
-          why: 'Een test bewijst iets voor diktes in de buurt van het proefstuk, tot ongeveer twee keer zo dik. Een veel dikkere plaat zuigt de warmte sneller weg, en dan kan de las hard worden en scheuren. Daar is dus een nieuwe test voor nodig.',
+          answer: 'Nee, want 30 mm ligt te ver af van de geteste dikte',
+          why: 'Een test geldt voor een gebied rond de proefplaat, tot ongeveer twee keer zo dik. Een plaat van 20 mm mocht dus nog wel. Een veel dikkere plaat zuigt de warmte sneller weg, en dan kan de las hard worden en scheuren. Daarom is hier een nieuwe test nodig, ook met dezelfde lasser.',
         },
       ],
       parts: [
@@ -521,15 +521,15 @@ export default {
           why: 'Meer warmte maakt de korrels in het staal grover, en dan breekt het bij kou eerder. Daarom laat ISO 15614-1 bij een taaiheidseis hooguit zo’n 25% boven de test toe. Ga je daar overheen, dan is de las niet bewezen veilig.',
         },
         {
-          q: 'Een lascertificaat blijft alleen geldig als het bedrijf elke zes maanden bevestigt dat de lasser dat proces nog gebruikt. Een lasser heeft acht maanden niet zo gelast. De einddatum is nog niet voorbij. Wat betekent dat?',
+          q: 'Het certificaat van een lasser loopt nog een jaar. Door ziekte heeft hij acht maanden niet gelast. Morgen moet hij aan een las waarvoor dat certificaat nodig is. Mag dat?',
           options: [
-            'Hij mag gewoon lassen, want de einddatum telt',
-            'Hij mag nog wel hechten, maar geen hele lassen maken',
-            'Hij mag lassen zodra de lascoördinator nu alsnog tekent',
-            'Hij mag dit proces niet lassen tot hij opnieuw slaagt',
+            'Ja, want het certificaat loopt nog een heel jaar door',
+            'Nee, hij moet eerst een week met een collega meelassen',
+            'Ja, zodra de lascoördinator het certificaat aftekent',
+            'Nee, hij moet eerst opnieuw slagen voor een proeflas',
           ],
-          answer: 'Hij mag dit proces niet lassen tot hij opnieuw slaagt',
-          why: 'Zonder oefening gaat vaardigheid achteruit, en dat zie je niet aan een papier. Na meer dan zes maanden zonder dit proces last hij dus eerst een nieuw proefstuk. De regel staat in ISO 9606-1.',
+          answer: 'Nee, hij moet eerst opnieuw slagen voor een proeflas',
+          why: 'Zonder oefening gaat vaardigheid achteruit, en dat zie je niet aan een datum. Daarom moet het bedrijf elke zes maanden bevestigen dat de lasser dit werk nog doet. Na acht maanden zonder lassen kan niemand dat bevestigen, ook de lascoördinator niet, en vervalt het certificaat. De regel staat in ISO 9606-1.',
         },
         {
           lintOk: 'De lasstroom staat ook in de lasmethode, dus controleren lijkt logisch; het gas zelf is hier de variabele die verandert.',
@@ -2213,15 +2213,15 @@ export default {
           why: 'De foto kun je jaren later nog bekijken, maar straling is gevaarlijk, dus de omgeving moet leeg. Een platte scheur dwars op de straal neemt bijna geen metaal weg en valt dus niet op. Daarvoor is ultrasoon geluid beter.',
         },
         {
-          q: 'In zeer sterk staal kan een las tot dagen later nog scheuren. Een collega heeft zo’n las vlak na het lassen met ultrasoon geluid getest. Hij heeft geen certificaat voor die test. Wat doe je?',
+          q: 'Heel sterk staal kan dagen na het lassen nog scheuren. Een collega zonder certificaat testte zo’n las meteen met ultrasoon geluid en vond niets. Een gecertificeerde tester kan pas over drie dagen. Wat doe je?',
           options: [
-            'De test laten gelden, want de collega heeft ervaring',
-            'De las later laten testen door iemand met certificaat',
-            'De eisen aan de las strenger maken en doorgaan',
-            'De las goedkeuren, want de test vond geen scheur',
+            'De collega morgen nog eens laten testen, voor de zekerheid',
+            'Drie dagen wachten en de las dan door die tester laten testen',
+            'Nu goedkeuren, en de tester er later een steekproef uit laten doen',
+            'Nu goedkeuren, want zo’n test had een scheur laten zien',
           ],
-          answer: 'De las later laten testen door iemand met certificaat',
-          why: 'Twee dingen kloppen niet. Een scheur door waterstof was er misschien nog niet, en zonder opleiding lees je de pieken makkelijk verkeerd. Pas een test na de wachttijd door iemand met certificaat zegt genoeg.',
+          answer: 'Drie dagen wachten en de las dan door die tester laten testen',
+          why: 'Een scheur was er misschien nog niet, en zonder opleiding lees je de meting makkelijk verkeerd. Morgen nog eens testen lost dat tweede niet op, en drie dagen later kan er alsnog een scheur zijn. Goedkeuren en later kijken is gevaarlijk: dan is de las al in gebruik.',
         },
       ],
       practice: [

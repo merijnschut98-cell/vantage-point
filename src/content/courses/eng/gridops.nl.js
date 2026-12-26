@@ -408,10 +408,10 @@ export default {
       said: 'Wat engineers zeggen: “GIS zegt GPLK, de ploeg vond XLPE en een mof die niemand had geregistreerd. Schakelplan kan opnieuw.”',
       recall: [
         {
-          q: 'Een ploeg repareert een stroomkabel en ontdekt dat er een ander type kabel ligt dan op de digitale kaart staat. De reparatie lukt gewoon. Wat moet de ploeg aan het eind nog doen, zodat een collega later niet verrast wordt?',
-          options: ['Een collega laten controleren of er veilig is afgeschakeld', 'De kabel op de lijst zetten voor de volgende inspectieronde', 'Opnieuw laten berekenen hoeveel stroom de kabel aankan', 'De kaart bijwerken met de kabel die er echt ligt'],
-          answer: 'De kaart bijwerken met de kabel die er echt ligt',
-          why: 'Wie later een klus voorbereidt, kijkt op de digitale kaart (het GIS) en niet in de grond. Staat daar nog de oude kabel, dan bestelt hij het verkeerde materiaal. De ploeg die de kabel ziet liggen, kan de fout in een paar minuten herstellen.',
+          q: 'Een ploeg repareert een stroomkabel en ziet dat er een ander type ligt dan op de digitale kaart staat. De reparatie lukt, en de volgende klus wacht al. Wat doet de ploeg?',
+          options: ['Doorgaan, en het morgen op kantoor aan de planner vertellen', 'Doorgaan, en de kabel op de lijst voor de inspectie zetten', 'Eerst uitzoeken waarom de kaart niet klopt, dan doorgaan', 'Eerst het type en een foto in de app zetten, dan doorgaan'],
+          answer: 'Eerst het type en een foto in de app zetten, dan doorgaan',
+          why: 'Wie later een klus voorbereidt, kijkt op de kaart (het GIS) en niet in de grond. Staat daar de oude kabel nog, dan bestelt hij verkeerd materiaal. Morgen vertellen gaat vaak mis: de helft is dan vergeten. Nu, met de kabel in zicht, kost het een paar minuten. Waarom de kaart fout was, kan kantoor uitzoeken.',
         },
         {
           q: 'Volgende week gaat een ploeg een stroomkabel vervangen. Nu blijkt dat er een heel ander type kabel in de grond ligt dan op de kaart staat. Wat betekent dat meestal voor de klus?',
@@ -1195,9 +1195,9 @@ export default {
         },
         {
           q: 'Een netbeheerder laat op willekeurige momenten noteren wat monteurs doen. Ze blijken veel tijd kwijt te zijn aan rijden tussen klussen. Wat helpt het meest?',
-          options: ['Langere diensten, zodat er meer uren overblijven', 'Klussen per gebied bundelen in de planning', 'Een snellere bus voor de monteurs', 'De dagstart schrappen zodat ploegen eerder vertrekken'],
-          answer: 'Klussen per gebied bundelen in de planning',
-          why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een snellere bus of een langere dienst laat de afstand zoals die is. De oplossing zit dus in de planning, niet bij de monteur.',
+          options: ['Een app die tussen twee klussen de snelste weg kiest', 'In de planning klussen uit dezelfde buurt samenvoegen', 'De monteurs thuis laten starten in plaats van op het depot', 'De dag vroeger beginnen, vóór de files, zodat het rijden vlotter gaat'],
+          answer: 'In de planning klussen uit dezelfde buurt samenvoegen',
+          why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een app of een vroege start maakt dezelfde rit iets korter. Thuis starten scheelt alleen in de eerste en de laatste rit, niet tussen de klussen. De oplossing zit dus in de planning, niet bij de monteur.',
         },
         {
           q: 'De regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn, een multimomentopname. Monteurs zien dat als controle. Hoe pak je het aan?',
@@ -1696,10 +1696,10 @@ export default {
           why: 'Voedt de ene een ziekenhuis en de andere een paar garages, dan is een storing bij de eerste veel erger. De kans is gelijk, maar het gevolg niet. En risico is kans maal gevolg, dus vervang je de eerste eerder.',
         },
         {
-          q: 'Kabels zitten aan elkaar met verbindingsstukken: moffen. Eén soort mof gaat in de hele regio opvallend vaak stuk. Er liggen er nog duizend van in de grond. Hoe pakt de netbeheerder dat het beste aan?',
-          options: ['Per storing de kapotte mof repareren, zoals bij andere storingen', 'Er dikkere kabels aan leggen, zodat de moffen minder heet worden', 'Een plan maken voor de hele duizend, want het soort is zwak', 'Vaker langsgaan om de duizend moffen van buiten te bekijken'],
-          answer: 'Een plan maken voor de hele duizend, want het soort is zwak',
-          why: 'Het is geen toeval en ook geen slijtage van één stuk: het ontwerp is zwak. Elk van de duizend kan dus de volgende zijn. Repareer je ze één voor één, dan loop je achter de storingen aan.',
+          q: 'Kabels zitten aan elkaar met moffen. Dit jaar gingen er in een regio negen stuk. Acht daarvan zijn van één model, dat weinig wordt gebruikt en door allerlei monteurs is geplaatst. Wat is je conclusie?',
+          options: ['De negen zijn vervangen, dus het probleem is nu opgelost', 'De monteurs hebben betere training in moffen nodig', 'De moffen van dat model die nog liggen, zijn ook verdacht', 'De kabels in deze regio worden te zwaar belast'],
+          answer: 'De moffen van dat model die nog liggen, zijn ook verdacht',
+          why: 'Komt een model weinig voor en gaat het toch het vaakst stuk, dan is het model zwak. De moffen die nog liggen, kunnen dus ook falen. Maak een plan voor allemaal, in plaats van per storing te repareren. Slecht monteren of te veel stroom zou je ook bij andere modellen terugzien.',
         },
         {
           q: 'Een netbeheerder wil zijn kabels en stations beheren volgens ISO 55000, een internationale norm voor het beheer van bezit. Wat vraagt die norm in de kern?',

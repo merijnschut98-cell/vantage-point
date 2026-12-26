@@ -2580,15 +2580,15 @@ export default {
           "why": "“Five sigma” sounds roomy, but it holds for the short term. After the shift 3.5σ is left, and that is too little. As a Ppk: about 1.2 where 1.33 is needed. So ask whether a slogan is about the short or the long term."
         },
         {
-          "q": "A tool makes holes and wears as planned. So the size drifts slowly until the tool is changed after 500 parts. Someone measures 30 parts in a row and works out how well the process fits within the requirements. Why does that mislead?",
+          "q": "A tool makes holes and wears as planned; it is changed after 500 parts. A supplier measures 30 parts in a row, and they fit well within the requirements. What is the main objection to that result?",
           "options": [
-            "Thirty parts in a row exaggerate the spread",
-            "The tool wear makes the gauge read too high",
-            "Such a calculation cannot be used for holes",
-            "You see only a small piece of the drift"
+            "Thirty parts is too few; fifty in a row would have been enough",
+            "With a tool that wears, measuring the size tells you little",
+            "Parts made in a row differ more from one another than usual",
+            "Just before the tool change the size may be very different"
           ],
-          "answer": "You see only a small piece of the drift",
-          "why": "In 30 parts the tool hardly wears, so they are very alike and the figure looks good. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
+          "answer": "Just before the tool change the size may be very different",
+          "why": "In 30 parts the tool hardly wears, so they are alike and the result looks good. With fifty in a row that is still so. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
         },
         {
           "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably the process fits within the requirements. The supplier may prove it himself. What else must certainly be in there?",
@@ -3119,15 +3119,15 @@ export default {
       "title": "Reading patterns and finding the cause",
       "pre": [
         {
-          "q": "On a control chart of averages, almost every point lies close to the centre line for weeks. The limits were worked out from the differences within each group of parts. What is the most likely explanation?",
+          "q": "On a control chart of averages, almost every point lies close to the centre for weeks. The limits have just been recalculated from the differences within each group of measured parts. What is the most likely explanation?",
           "options": [
-            "The process has become much better, so the points lie closer together",
-            "The operators adjust the machine very skilfully and very often",
-            "Each group mixes parts from two machines, so the limits are too wide",
-            "The gauge is far more precise than needed"
+            "The process is calmer than when the limits were set",
+            "The operators adjust the machine a little after each group",
+            "Each group is made up of parts from two different machines",
+            "Each group is made up of parts made right after one another"
           ],
-          "answer": "Each group mixes parts from two machines, so the limits are too wide",
-          "why": "Ordinary points fill the space between the limits. If they do not, the limits are too far away. That happens because each group contains the fixed difference between the machines. Such a chart looks good but misses a real shift."
+          "answer": "Each group is made up of parts from two different machines",
+          "why": "If two machines make a slightly different size, that fixed difference sits in every group. So the limits end up too far away, and all points look calm. If the process itself is calmer, new limits are narrower too. Such a chart looks good but misses a real shift."
         }
       ],
       "parts": [

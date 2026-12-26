@@ -1077,10 +1077,10 @@ export default {
           why: 'In a small order each part carries a lot of the expensive mould; in a large order the shorter press time wins. Only the cost per part counts both. Choosing on price or on speed shows you half the picture.',
         },
         {
-          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'A mould makes eight parts at a time. One cavity keeps getting overfilled, another does not fill enough. What is the likely cause?',
-          options: ['The plastic went into the press too wet', 'The parts cool for too long in the mould', 'The plastic does not reach all cavities at once', 'The screw leaks and gives too little each shot'],
-          answer: 'The plastic does not reach all cavities at once',
-          why: 'The cavity that fills first then gets too much pressure. The last one gets too little. This is called poor fill balance. Wet material or a leaking screw affects all cavities in the same way.',
+          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'A mould makes eight parts at a time. Part 1 keeps getting a thin extra edge, part 8 is not completely full. What is the likely cause?',
+          options: ['The pressure on the plastic is set too high', 'The plastic went into the press too wet', 'Cavity 1 fills up earlier than cavity 8', 'Too little plastic goes in each time'],
+          answer: 'Cavity 1 fills up earlier than cavity 8',
+          why: 'The cavity that fills first then gets too much pressure; the last one gets too little. This is called poor fill balance. Too much pressure explains only the edge, too little plastic only the part that is not full. Wet material affects all parts in the same way.',
         },
         {
           q: 'A mould has a hot runner: the plastic stays liquid up to the cavities. A valve gate is added to it. What does that add?',
@@ -1089,10 +1089,10 @@ export default {
           why: 'The needle gives a clean gate mark and lets the setter control when each cavity fills.',
         },
         {
-          q: 'An eight-cavity mould fills all of them from one system of channels. It has yet to be ordered. Which question do you ask the toolmaker?',
-          options: ['Can the cooling time be set longer to be safe?', 'Will all eight cavities fill at the same moment?', 'Which press in the plant has the lowest hourly rate?', 'How many cavities could be added later?'],
-          answer: 'Will all eight cavities fill at the same moment?',
-          why: 'With many cavities the flow path decides whether they fill together. An unbalanced runner gives flash in one cavity and short parts in another.',
+          q: 'You are having a mould with eight cavities made. On the drawing one straight channel runs past the cavities: the first is close to it, the last far away. Which question to the toolmaker matters most?',
+          options: ['Is there room for extra cavities along this channel?', 'Is the last cavity full as quickly as the first?', 'Can the channel be shorter, so there is less waste?', 'Can the cooling time be longer, so the parts stay flat?'],
+          answer: 'Is the last cavity full as quickly as the first?',
+          why: 'If the first cavity fills much earlier, it gets an extra edge and the last one stays short. That is hard to fix once the mould is built. So the channel often gets a shape in which the way to each cavity is equally long. More cavities only make this problem bigger.',
         },
       ],
       practice: [
@@ -2397,10 +2397,10 @@ export default {
       said: 'What engineers say: “Don’t cut steel on this morning’s parts. Condition them, measure them on the fixture, and then we correct once.”',
       recall: [
         {
-          q: 'In a plate of glass-fibre plastic nearly all the fibres lie lengthwise. The plate shrinks much more in width than in length, and it warps. What is behind that?',
-          options: ['The fibres hold back the shrinkage lengthwise', 'The plate is thicker at the edges than in the middle', 'One half of the mould is warmer than the other', 'The plate takes up moisture from the air after moulding'],
-          answer: 'The fibres hold back the shrinkage lengthwise',
-          why: 'Glass hardly shrinks and holds the plastic along the fibre. Across it there is nothing to hold it back. The fibres lie the way the plastic flows, so with another entrance in the mould you also change how the plate warps.',
+          q: 'A plate of glass-fibre plastic warps: it shrinks much more in width than in length. The plate has the same thickness everywhere, and both mould halves are equally warm. What is probably behind it?',
+          options: ['Most of the fibres lie along the length of the plate', 'Most of the fibres lie across the width of the plate', 'The plate comes out of the mould while still too warm', 'The plate takes up moisture from the air after moulding'],
+          answer: 'Most of the fibres lie along the length of the plate',
+          why: 'Glass hardly shrinks and holds the plastic along the fibre. Across it nothing holds the shrinkage back. A plate that is too warm shrinks more, but in both directions. The fibres lie the way the plastic flows, so with another entrance in the mould you also change how the plate warps.',
         },
         {
           q: 'A moulded box was designed with straight walls. After ejection the walls lean inwards at the corners. What is the most likely cause?',

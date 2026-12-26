@@ -993,10 +993,10 @@ export default {
       said: 'Wat een TPM-coördinator zegt: “In stap 1 maakten ze prachtig schoon. Toen kwamen de lekken terug, want niemand had de afdichtingen vervangen.”',
       recall: [
         {
-          q: 'Operators hangen bij elk gebrek aan hun machine een kaartje (label). Het bord meldt dat 90% van de labels gesloten is, maar het oudste open label hangt er al 14 weken. Wat laat dat zien?',
-          options: ['Het labelsysteem is stuk en moet door een nieuw systeem vervangen worden', 'Operators sluiten labels te snel om te kunnen controleren', 'Het percentage verbergt oude labels; kijk ook naar het oudste open label', 'Het percentage moet per ploeg opnieuw worden berekend om te kloppen'],
-          answer: 'Het percentage verbergt oude labels; kijk ook naar het oudste open label',
-          why: 'Een percentage telt hoeveel labels gesloten zijn, niet hoe lang de open labels wachten. De leeftijd van het oudste open label laat zien welke beloftes worden ontweken.',
+          q: 'Operators hangen bij elk gebrek een kaartje aan de machine. Op het bord staat: 90% gesloten, doel gehaald. Toch zegt een operator: “Ik hang er geen meer op, het heeft geen zin.” Wat zoek je eerst uit?',
+          options: ['Of hij wel weet hoe je zo’n kaartje goed invult', 'Of het bord wel vaak genoeg wordt bijgewerkt', 'Hoe lang de kaartjes die nog open zijn al hangen', 'Of het doel van 90% niet te laag is gekozen'],
+          answer: 'Hoe lang de kaartjes die nog open zijn al hangen',
+          why: 'Een percentage telt hoeveel kaartjes gesloten zijn, niet hoe lang de rest wacht. Hangt het oudste er al veertien weken, dan snap je waarom hij stopt. Hoe je een kaartje invult, weet hij al. Een hoger doel zegt nog steeds niets over de wachttijd. Zet dus ook het oudste open kaartje op het bord.',
         },
         {
           q: 'Operators zorgen sinds een paar maanden zelf voor hun machine. In het begin kostte schoonmaken veel tijd per ploeg, nu veel minder, en de machine blijft net zo schoon. Wat laat dat zien?',

@@ -846,15 +846,15 @@ export default {
           "why": "If it says that only 82% of the stops have a reason, the manager knows to be careful with the chart of stop reasons, while total downtime may well be right. How often a report is refreshed or opened says nothing about whether the figures are right."
         },
         {
-          "q": "Why does cleaning bad data in the report, rather than at the source, fall short in the long run?",
+          "q": "A weekly report always contains wrong stop reasons. An analyst repairs them every Monday in Power BI, in a quarter of an hour. After that the report is right. What helps most in the long run?",
           "options": [
-            "Power BI cannot keep cleaned values in its data model",
-            "ISO 8000 forbids cleaning data inside a reporting tool",
-            "The cause stays, and each new report must repeat it",
-            "Cleaned data always load more slowly than the raw data"
+            "Automating the repair, so that it no longer costs any time",
+            "Sending the operators a message about choosing the reason",
+            "Finding out why someone at the machine picks the wrong reason",
+            "Sharing the repaired report, so everyone has the same figures"
           ],
-          "answer": "The cause stays, and each new report must repeat it",
-          "why": "If you repair a wrong number in the report, it is still wrong in the source. Tomorrow another one arrives, and a colleague with a different report sees the old error. So find out where the number is entered wrongly, and fix it there once."
+          "answer": "Finding out why someone at the machine picks the wrong reason",
+          "why": "In the source the reasons stay wrong, and another report simply shows them again. Automating the repair only hides that better. Maybe the list does not fit, or the screen is too far away. Solve that once, and all reports are right. A message to pay attention often helps only briefly."
         },
         {
           "q": "A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?",
@@ -2506,15 +2506,15 @@ export default {
           "why": "The department that creates data knows them best and can repair errors fastest. You can use that idea anywhere. The full model needs people, agreements and technology in each department: that pays off sooner in a large group than in a single plant."
         },
         {
-          "q": "A new kind of stop has been added in the production system. Finance counts it as planned time, production as a loss. Who should decide what the new kind means?",
+          "q": "There is a new kind of stop in the production system. Finance counts it as planned time, production as a loss, and now the reports differ. Who should decide what the new kind means?",
           "options": [
-            "IT, which looks after the servers and the database",
-            "The supplier, which added the new kind",
-            "The production manager who is in charge of the stop data",
-            "The finance department, which sees what it costs"
+            "IT, because it manages the system that holds the stop",
+            "Finance and production together, because both use it",
+            "Production, because it knows what happens at such a stop",
+            "Finance, because it works out what such a stop costs"
           ],
-          "answer": "The production manager who is in charge of the stop data",
-          "why": "Production uses the data daily and knows what happens on the line. That is why someone there owns the stop data. That person decides, after talking to finance, and then everyone calculates the same way. IT keeps the system running, but does not decide on the meaning."
+          "answer": "Production, because it knows what happens at such a stop",
+          "why": "The meaning belongs with whoever makes the data and uses it daily. So a manager in production owns the stop data. That person asks finance for advice, but makes the decision. Deciding together sounds fair, but then nobody decides as long as they disagree."
         }
       ],
       "practice": [

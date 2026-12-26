@@ -1280,10 +1280,10 @@ export default {
       title: 'Balance and frequency',
       pre: [
         {
-          q: 'All over Europe the current goes back and forth 50 times a second: the frequency. Then a large power plant fails somewhere in Europe. What do you notice first, in the Netherlands too?',
-          options: ['The voltage in your socket briefly doubles', 'The frequency dips a little below 50', 'The transformer kiosks in the Netherlands switch off', 'The power price on your bill goes up at once'],
-          answer: 'The frequency dips a little below 50',
-          why: 'Suddenly more power is used than made. The other plants have to absorb that for a moment and turn a fraction slower, like a cyclist going up a hill. All generators in Europe are tied together, so you see it everywhere at once. After that, reserves step in.',
+          q: 'Somewhere in Europe a large power plant fails. More power is then used than made. What happens in the Netherlands in the first seconds?',
+          options: ['Nothing, because the plant is in another country', 'The running power plants turn a fraction slower', 'Some of the homes lose power for a few moments', 'Extra wind turbines start up to cover the shortage'],
+          answer: 'The running power plants turn a fraction slower',
+          why: 'The other plants absorb the shortage for a moment and slow down, like a cyclist going up a hill. All generators in Europe are tied together, so you see it everywhere: the frequency dips a little below 50 hertz. Only after that do reserves step in. Cutting off homes is the last emergency step.',
         },
       ],
       parts: [

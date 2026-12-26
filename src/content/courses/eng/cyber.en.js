@@ -2379,16 +2379,16 @@ export default {
           "why": "Proportionality is in the law: a mid-sized plant does not have to do what a bank does, but must manage its own risks."
         },
         {
-          "q": "For your kind of company the cyber act names two limits for the highest fine for poor security: €7 million, and 1.4% of worldwide annual turnover. A director says: “Our turnover is modest, so our maximum is low.” Is that right?",
+          "q": "For poor security the cyber act names two amounts for your kind of company as the highest fine: € 7 million, or 1.4% of annual turnover. A director says: “So for us it is € 1.4 million.” Right?",
           "options": [
-            "Yes: the percentage counts, and 1.4% of a modest turnover is not much",
-            "Yes: the €7 million is meant for large companies, not for yours",
-            "No: the higher of the two counts, so for you that is €7 million",
-            "No: the two are added, so it is €7 million plus the percentage"
+            "Yes, because at € 100 million turnover 1.4% is that amount",
+            "Yes, because the € 7 million is for much larger companies",
+            "No, because for you the limit is € 7 million",
+            "No, because together it is € 8.4 million for you"
           ],
-          "answer": "No: the higher of the two counts, so for you that is €7 million",
+          "answer": "No, because for you the limit is € 7 million",
           "hint": "Think about why a fixed figure stands next to the percentage.",
-          "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a very large turnover does 1.4% rise above €7 million. It remains a maximum: how high a fine really is depends on what was wrong."
+          "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a turnover above € 500 million does 1.4% rise above € 7 million. It remains a maximum: how high a fine really is depends on what was wrong."
         },
         {
           "q": "A board member asks what the Cybersecurity Act demands of the board itself, besides the work of the IT department. What do you say?",
