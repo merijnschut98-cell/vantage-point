@@ -1591,10 +1591,10 @@ export default {
           why: 'Three of ten is far from 70%, and a first-in-list code is a known habit. Ten items cannot prove a percentage exactly, but they are enough to doubt it. Splitting the code does not touch the habit of picking the top entry.',
         },
         {
-          q: 'In a system, staff tick off when a quote has been sent. You suspect that they do not do this at once, but a whole pile at a time. What in the data points to that most strongly?',
-          options: ['Quotes take slightly longer on average this month than the month before', 'Dozens of requests get the status “sent” at 17:00 on the same Friday', 'Most requests are sent on a weekday', 'The lead times of the quotes vary widely, from two up to twenty days'],
-          answer: 'Dozens of requests get the status “sent” at 17:00 on the same Friday',
-          why: 'Many records with the same date and time point to a bulk booking, not to work that finished all at once. The other patterns are normal for any process.',
+          q: 'In a system, staff tick off when a quote has been sent. You want to use those dates to measure the lead time. Which pattern makes you most suspicious?',
+          options: ['Quotes take longer on average this month than last month', 'On Friday at 17:00 dozens of them get the status “sent”', 'At the weekend hardly any quote gets the status “sent”', 'One quote takes two days, another takes twenty'],
+          answer: 'On Friday at 17:00 dozens of them get the status “sent”',
+          why: 'Dozens of quotes are not finished in the same minute. Someone probably ticks off a whole pile at the end of the week, and then the date is wrong. The other patterns may simply be true: work sometimes takes longer, and at the weekend there is hardly anyone.',
         },
       ],
       practice: [

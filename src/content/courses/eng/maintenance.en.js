@@ -542,10 +542,10 @@ export default {
         },
         {
           lintOk: 'A fixed yearly swap sounds like something to leave alone; the lesson puts such a replacement up for review.',
-          q: 'A plant is cleaning up its list of preventive jobs. Which job stays on it even if it has found nothing for years?',
-          options: ['The statutory crane inspection', 'A wear check from the manual', 'A yearly swap of a cooling fan', 'An inspection added after a breakdown'],
-          answer: 'The statutory crane inspection',
-          why: 'The law requires this inspection, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
+          q: 'A plant is cleaning up its list of preventive jobs. These four jobs have found nothing in recent years. Which one stays on the list all the same?',
+          options: ['The yearly inspection of the hoisting crane', 'The monthly wear check from the manual', 'The yearly swap of a cooling fan', 'The inspection thought up after a major breakdown'],
+          answer: 'The yearly inspection of the hoisting crane',
+          why: 'The law requires the inspection of a hoisting crane, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
         },
         {
           q: 'Working out for a machine how it can fail and which task fits (RCM) takes a lot of time. Going through the existing task list is faster. When is the thorough method worth its price?',

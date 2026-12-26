@@ -3702,21 +3702,21 @@ export default {
           "why": "Het programma stuurt eerst een lijn aan die alleen in de computer bestaat. Vergeet het bijvoorbeeld een klep te sluiten, dan merk je dat op het scherm en niet met een botsing in de hal. De opstart in de fabriek gaat daardoor sneller, maar testen op de echte lijn blijft nodig."
         },
         {
-          "q": "Je laat een simulatie van een lijn draaien; elke herhaling heet een replicatie. Welke beweringen over herhalen en het melden van het resultaat kloppen? Kies alle juiste antwoorden.",
+          "q": "Je laat de computer een nieuwe lijn nabootsen, met storingen op willekeurige momenten. De directie wil weten hoeveel stuks de lijn per dag gaat maken. Wat klopt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Eén run met toevallige storingen geeft één mogelijke uitkomst",
-            "Eén run is genoeg als de animatie er gladjes uitziet",
-            "Veel replicaties, vaak tien tot dertig of meer, tonen de spreiding",
-            "Een directie die één getal hoort, ziet het als een ruwe schatting",
-            "Een bandbreedte is eerlijker dan één getal"
+            "Draai je de simulatie één keer, dan zie je één mogelijke uitkomst",
+            "Eén keer draaien is genoeg als je een hele week nabootst",
+            "Draai je hem tien tot dertig keer, dan zie je de spreiding",
+            "Noem je één getal, dan ziet de directie het als een ruwe schatting",
+            "“400 tot 460 stuks” is eerlijker dan “430 stuks”"
           ],
           "answers": [
-            "Eén run met toevallige storingen geeft één mogelijke uitkomst",
-            "Veel replicaties, vaak tien tot dertig of meer, tonen de spreiding",
-            "Een bandbreedte is eerlijker dan één getal"
+            "Draai je de simulatie één keer, dan zie je één mogelijke uitkomst",
+            "Draai je hem tien tot dertig keer, dan zie je de spreiding",
+            "“400 tot 460 stuks” is eerlijker dan “430 stuks”"
           ],
-          "why": "Elke run is één mogelijke uitkomst, dus je hebt veel replicaties nodig en meld je het bereik. Een directie die één getal hoort ziet het als een belofte, niet als een schatting."
+          "why": "Door de storingen op willekeurige momenten geeft elke keer een ander aantal, ook als je een hele week nabootst. Pas na veel keren (replicaties) zie je hoe ver die uiteenlopen, en dat bereik meld je. Een directie die één getal hoort, ziet het als een belofte."
         },
         {
           "q": "Een klant wil een 3D-model van zijn fabriek dat live meebeweegt. Je vraagt wat hij ermee gaat beslissen. Dat weet niemand. Wat raad je aan?",

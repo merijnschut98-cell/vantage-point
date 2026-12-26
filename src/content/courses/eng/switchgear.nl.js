@@ -1086,10 +1086,10 @@ export default {
           why: 'Een storing kan uren duren. Al die tijd gebruiken de relais (meetkastjes) en de verbinding op afstand een beetje stroom. Komt er aan het eind een kortsluiting, dan moet er nog genoeg over zijn om vermogensschakelaars te openen. Een wijk voeden kan zo’n batterij niet.',
         },
         {
-          q: 'Een onderstation heeft twee transformatoren, elk met een eigen helft van de wijk. Tussen de helften zit een schakelaar: de railkoppeling. Die staat nu dicht. Wat gebeurt er als één transformator uitvalt?',
-          options: ['Allebei de helften vallen uit, want de railkoppeling geeft de fout door', 'Zijn helft valt uit, want de transformatoren werken los van elkaar', 'De andere transformator voedt dan ook zijn helft van de wijk', 'De batterij van het station neemt het werk over'],
+          q: 'Een onderstation heeft twee transformatoren, elk voor een eigen helft van de wijk. Tussen de helften zit een schakelaar: de railkoppeling. Die staat nu dicht, dus de helften zijn met elkaar verbonden. Wat gebeurt er als één transformator uitvalt?',
+          options: ['Allebei de helften vallen uit, want de railkoppeling geeft de fout door', 'Zijn helft valt uit, tot iemand de railkoppeling opent', 'De andere transformator voedt dan ook zijn helft van de wijk', 'De batterij van het station neemt het werk over'],
           answer: 'De andere transformator voedt dan ook zijn helft van de wijk',
-          why: 'Met de railkoppeling dicht hangen beide transformatoren aan elkaar. Valt er één uit, dan gaat de ander door. De prijs: bij een kortsluiting leveren ze ook allebei stroom, dus die wordt zwaarder.',
+          why: 'Met de railkoppeling dicht hangen beide transformatoren aan elkaar. Valt er één uit, dan gaat de ander door; openen zou zijn helft juist afsnijden. De prijs: bij een kortsluiting leveren ze ook allebei stroom, dus die wordt zwaarder.',
         },
         {
           lintOk: 'De koeling van de transformator lijkt ook vitaal bij een storing; zij draait op de gewone voeding, niet op de batterij.',

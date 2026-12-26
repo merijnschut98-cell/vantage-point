@@ -153,12 +153,12 @@ export default {
           why: "A shorter changeover means less changeover time at the same rate, shared over the same batch, so less cost per part.",
         },
         {
-          q: "Which of these lines does the bottom-up cost price of a part contain? Select all that apply.",
+          q: "You work out what it costs to make and deliver a part. You add up the costs one by one. Which items belong in your sum? Select all that apply.",
           kind: "all",
           options: [
             "The price the customer says they will pay",
             "Material, including the offcuts",
-            "The profit the plant made last year",
+            "The profit you want to make on the part",
             "Machine time at the machine hour rate",
             "Outside coating by a subcontractor",
             "Packaging and transport",
@@ -169,7 +169,7 @@ export default {
             "Outside coating by a subcontractor",
             "Packaging and transport",
           ],
-          why: "The cost price adds what the part really uses: material with offcuts, machine time at its rate and outside work. The customer’s price and last year’s profit are not costs of this part.",
+          why: "The cost price adds up what the part really uses: material with offcuts, machine time, outside work, and packaging and transport too. Profit is not a cost: it is added when you turn the cost price into a selling price. What the customer wants to pay says nothing about what the part costs.",
         },
         {
           q: "You work out what a part costs, to see whether you want the order. Put the steps in the right order.",

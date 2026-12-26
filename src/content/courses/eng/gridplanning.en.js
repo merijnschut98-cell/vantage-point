@@ -2450,10 +2450,10 @@ export default {
           why: 'The power price is national. It can be low because it is very windy at sea, while the grid here is already full. Then this battery starts charging and adds to the load. The other three watch what happens on the cable here.',
         },
         {
-          q: 'The grid is full, but a battery owner may still connect. The contract says he is sure of power in 85% of the hours of the year. What does he give up?',
-          options: ['Supplying power, until the contract ends', 'The certainty in the other 15% of the hours', 'Part of his power, the whole year', 'The freedom to sell his power on the market'],
-          answer: 'The certainty in the other 15% of the hours',
-          why: 'In that 15% the grid operator may say: not now. It is about hours, not about a smaller battery. In return the owner does not have to wait years for a place, and can simply trade in all the other hours.',
+          q: 'The grid is full, but a battery owner may still connect. The contract says that in 85% of the hours of the year he can be sure of taking and supplying power. What does he notice of that?',
+          options: ['He may use at most 85% of his power', 'He sometimes hears that he may not run the next day', 'He stands still for a few hours a day in the evening peak', 'He has to stop as soon as his hours for that year are used up'],
+          answer: 'He sometimes hears that he may not run the next day',
+          why: 'The 85% is about hours, not about power. In the other 15%, up to about 1,300 hours a year, the grid operator may limit him, announced at least a day ahead. When, depends on how busy the grid is. In return the owner does not have to wait years for a place.',
         },
         {
           q: 'A grid operator looks at when a battery really helps a full power grid. In which cases is that so? Select all that apply.',

@@ -724,11 +724,11 @@ export default {
           why: 'Een noodstop is bedoeld om snel te stoppen, niet om veilig te werken. Een collega die van niets weet, zet de machine zo weer aan. En een zware stempel kan nog zakken. Daarom gaat de energie eraf, hangt je eigen slot erop en controleer je of er niets meer beweegt.',
         },
         {
-          q: 'De stroom van een pers is eraf en er hangt een slot op de schakelaar. Wat moet je nog blokkeren of drukloos maken voordat je erin werkt?',
-          hint: 'De stroom is eraf en vergrendeld. Wat kan er dan nog uit zichzelf gaan bewegen?',
-          options: ['Het paneel, want dat onthoudt hoe snel de pers stond', 'De stoter, die door oliedruk omhoog blijft', 'De startknop, want die zit niet achter het slot', 'De noodstop, want die kan vanzelf terugveren'],
-          answer: 'De stoter, die door oliedruk omhoog blijft',
-          why: 'In de stoter zit nog energie, ook zonder stroom. Valt de oliedruk weg of schuift er een klep, dan komt hij omlaag. Zet er een steunblok onder en laat de druk eraf. Knoppen en paneel doen niets meer zolang de stroom eraf is.',
+          q: 'Je moet in een hydraulische pers werken. De stroom is eraf en er hangt een slot op de schakelaar. Wat kan je dan nog verwonden?',
+          hint: 'De elektriciteit is weg. Welke andere energie zit er nog in een pers?',
+          options: ['De besturing van de pers, die de laatste slag nog afmaakt', 'De stoter, die nog boven in de pers hangt', 'De startknop, die een collega per ongeluk indrukt', 'De noodstop, die vanzelf terugveert'],
+          answer: 'De stoter, die nog boven in de pers hangt',
+          why: 'De stoter blijft door oliedruk omhoog, ook zonder stroom. Valt de druk weg of schuift er een klep, dan komt hij omlaag. Zet er een steunblok onder en laat de druk eraf voordat je erin werkt. De knoppen en de besturing doen niets meer zolang de stroom eraf en vergrendeld is.',
         },
         {
           q: 'Je hebt de energie gescheiden, vergrendeld en gelabeld, en de opgeslagen energie ontladen. Wat is de volgende stap?',

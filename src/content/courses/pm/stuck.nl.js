@@ -2906,15 +2906,15 @@ export default {
           "why": "Elke boodschap loopt door jouw filter, dus niemand hoort de ander rechtstreeks en elk beeld wordt gekleurd."
         },
         {
-          "q": "Twee afdelingshoofden waren het oneens en je legde de keuze op één A4 voor aan hun baas. Een van hen voelt zich nu verraden. Wat is de meest waarschijnlijke oorzaak?",
+          "q": "Twee afdelingshoofden waren het oneens. Jij zette beide opties eerlijk op één A4 en besprak dat met hun baas. Toch is een van de twee nu boos op jou. Wat ging er waarschijnlijk mis?",
           "options": [
-            "Je ging naar de baas zonder dat zij het A4 kenden",
-            "Je hebt de keuze eerlijk met cijfers onderbouwd",
-            "Je gaf je advies apart onder de opties",
-            "De baas stond boven beide afdelingen van het bedrijf"
+            "Je liet hun het A4 niet eerst zelf lezen",
+            "Je gaf naast de opties ook je eigen advies",
+            "Je onderbouwde de opties met cijfers",
+            "Je ging niet eerst voor een compromis"
           ],
-          "answer": "Je ging naar de baas zonder dat zij het A4 kenden",
-          "why": "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om. Samen escaleren voorkomt dat."
+          "answer": "Je liet hun het A4 niet eerst zelf lezen",
+          "why": "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om, ook als het eerlijk is. Laat dus beiden het A4 lezen en ga er samen mee naar de baas. Een eigen advies mag, zolang het los van de opties staat."
         }
       ],
       "practice": [

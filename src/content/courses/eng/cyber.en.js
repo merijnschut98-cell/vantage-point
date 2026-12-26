@@ -3087,15 +3087,15 @@ export default {
           "why": "With paper orders and practised people a line still makes part of its normal output. Without a fallback all of it is lost for the whole outage."
         },
         {
-          "q": "Management wants to test who decides what and who calls whom in an incident, without putting production at risk. Which exercise fits?",
+          "q": "A plant has a plan for when it gets hacked. Management wants to check that people know what they must then decide and whom to call. Production keeps running. Which exercise fits?",
           "options": [
-            "A training in which operators learn how the crisis team carries out the incident plan",
-            "Having an outside firm carry out a real attack",
-            "A restore exercise in which the backups are brought back on a test server",
-            "A tabletop exercise: talking a scenario through at a table without touching systems"
+            "Having the departments read the plan and sign it off",
+            "Having an outside firm try to break in",
+            "Restoring the backups on a test server, apart from the plant",
+            "Talking an invented attack through with the crisis team"
           ],
-          "answer": "A tabletop exercise: talking a scenario through at a table without touching systems",
-          "why": "Such an exercise shows where the plan falters, who does not know what and which decisions are hard, with no risk to production."
+          "answer": "Talking an invented attack through with the crisis team",
+          "why": "This is called a tabletop exercise. While talking you notice where the plan falters and which decision nobody dares to take, with no risk to production. Someone who has read the plan has not worked with it yet. Breaking in and restoring backups test the technology, not the people."
         },
         {
           "q": "Aluminium company Norsk Hydro was hit by ransomware in 2019. What does its approach teach about dealing with customers and press during an incident?",

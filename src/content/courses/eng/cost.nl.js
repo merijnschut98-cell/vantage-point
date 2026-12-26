@@ -153,12 +153,12 @@ export default {
           why: "Een kortere omstelling betekent minder omsteltijd tegen hetzelfde tarief, gedeeld over dezelfde serie, dus minder kosten per stuk.",
         },
         {
-          q: "Welke van deze regels bevat de kostprijs van een onderdeel die je van onderop opbouwt? Selecteer alles wat past.",
+          q: "Je rekent uit wat het kost om een onderdeel te maken en te leveren. Je telt de kosten één voor één op. Welke posten horen in je berekening? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "De prijs die de klant zegt te willen betalen",
             "Materiaal, inclusief het snijverlies",
-            "De winst die de fabriek vorig jaar maakte",
+            "De winst die je op het onderdeel wilt maken",
             "Machinetijd tegen het machine-uurtarief",
             "Coaten door een toeleverancier",
             "Verpakking en transport",
@@ -169,7 +169,7 @@ export default {
             "Coaten door een toeleverancier",
             "Verpakking en transport",
           ],
-          why: "De kostprijs telt op wat het stuk echt gebruikt: materiaal met snijverlies, machinetijd tegen het tarief en uitbesteed werk. De prijs van de klant en de winst van vorig jaar zijn geen kosten van dit stuk.",
+          why: "De kostprijs telt op wat het stuk echt gebruikt: materiaal met snijverlies, machinetijd, uitbesteed werk en ook verpakking en transport. Winst is geen kostenpost: die komt er pas bij als je van de kostprijs een verkoopprijs maakt. Wat de klant wil betalen, zegt niets over wat het stuk kost.",
         },
         {
           q: "Je rekent uit wat een onderdeel kost, om te zien of je de order wilt. Zet de stappen in de goede volgorde.",

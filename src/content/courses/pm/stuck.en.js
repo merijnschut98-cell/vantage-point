@@ -2902,15 +2902,15 @@ export default {
           "why": "Every message passes through your filter, so nobody hears the other directly and each picture is coloured."
         },
         {
-          "q": "Two department heads disagreed and you put the choice on one page to their boss. One of them now feels betrayed. What is the most likely cause?",
+          "q": "Two department heads disagreed. You put both options fairly on one page and discussed it with their boss. Still, one of the two is now angry with you. What probably went wrong?",
           "options": [
-            "You went to the boss before they had seen the page",
-            "You backed the choice honestly with numbers",
-            "You gave your advice separately, below the options",
-            "The boss was above both departments of the firm"
+            "You did not let them read the page first",
+            "You gave your own advice next to the options",
+            "You backed the options with numbers",
+            "You did not try for a compromise first"
           ],
-          "answer": "You went to the boss before they had seen the page",
-          "why": "What someone has not seen and approved feels like it happened behind their back. Escalating together prevents that."
+          "answer": "You did not let them read the page first",
+          "why": "What someone has not seen and approved feels like it happened behind their back, even when it is fair. So let both read the page, and take it to the boss together. Your own advice is allowed, as long as it stands apart from the options."
         }
       ],
       "practice": [

@@ -550,10 +550,10 @@ export default {
         },
         {
           lintOk: 'Een vaste jaarlijkse wissel klinkt als iets dat je laat staan; de les zet zo’n vervanging bij een doorlichting juist ter discussie.',
-          q: 'Een fabriek ruimt haar lijst met preventieve taken op. Welke taak blijft erin staan, ook als ze al jaren niets vindt?',
-          options: ['De wettelijke keuring van de kraan', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
-          answer: 'De wettelijke keuring van de kraan',
-          why: 'De wet verplicht deze keuring, dus daar heb je niets over te kiezen. Bij de andere drie mag je vragen: heeft deze taak ooit iets gevonden of voorkomen? Zo niet, dan kan ze weg of minder vaak.',
+          q: 'Een fabriek ruimt haar lijst met preventieve taken op. Deze vier taken vonden de laatste jaren niets. Welke blijft er toch op staan?',
+          options: ['De jaarlijkse keuring van de hijskraan', 'De maandelijkse slijtagecheck uit de handleiding', 'De jaarlijkse wissel van een ventilator', 'De inspectie die na een grote storing is bedacht'],
+          answer: 'De jaarlijkse keuring van de hijskraan',
+          why: 'De wet verplicht de keuring van een hijskraan, dus daar heb je niets over te kiezen. Bij de andere drie mag je vragen: heeft deze taak ooit iets gevonden of voorkomen? Zo niet, dan kan ze weg of minder vaak.',
         },
         {
           q: 'Per machine uitzoeken hoe ze kan falen en welke taak daarbij past (RCM) kost veel tijd. De lijst met bestaande taken nalopen gaat sneller. Wanneer is de grondige methode haar prijs waard?',

@@ -2462,15 +2462,15 @@ export default {
           why: 'Work outside your field takes you longer and turns out worse. A client who only wants to be proved right does nothing with your advice. And if the price only works without setbacks, you end up paying. A famous name looks good but says nothing about the assignment.',
         },
         {
-          q: 'You work alone and have 60 days of work booked this year. Now an engineering firm offers you another 100 days this year as a subcontractor. Why is that a problem?',
+          q: 'You work alone, as a consultant. You already have 60 paid days booked this year. Now an engineering firm offers you another 100, as a subcontractor. Where will you probably get stuck?',
           options: [
-            'Subcontracting is not allowed by law',
-            'You would work for a large firm instead of a small one',
-            'Together that is 160 days, more than the 120 to 140 you can bill',
-            'Days as a subcontractor cannot be billed',
+            'On the law: a subcontractor may not have clients of their own',
+            'On your money: a subcontractor is not paid until the end',
+            'On the rest of your work: finding clients takes days too',
+            'On the calendar: 160 working days do not fit in one year',
           ],
-          answer: 'Together that is 160 days, more than the 120 to 140 you can bill',
-          why: 'You also need days to find clients, do your admin and learn. With 160 paid days, all of that moves to your evenings, and next year you have no new client. So ask whether it can also be done in fewer days.',
+          answer: 'On the rest of your work: finding clients takes days too',
+          why: 'A year does hold 160 working days, but on your own you can often bill 120 to 140. The rest goes to finding clients, administration and learning. That now moves to your evenings, and next year you have no new client. So ask whether fewer days would also do.',
         },
       ],
       practice: [
@@ -2733,10 +2733,10 @@ export default {
       title: 'Beyond yourself: leverage and the rules for independents',
       pre: [
         {
-          q: 'David Maister sorts consulting work into kinds. A client buys a well-known analysis from you, which you have often done in the same way for other clients. Which kind of work is that?',
-          options: ['Brains work: you look for an answer to something new', 'Grey-hair work: you judge a difficult case', 'Procedure work: you follow steps that are already fixed', 'Pro bono work: you help without sending an invoice'],
-          answer: 'Procedure work: you follow steps that are already fixed',
-          why: 'The steps are already fixed, so the client pays for doing it quickly and neatly, not for new ideas. More firms can do this, and that pushes the price down. With grey-hair work he pays for your judgement in a difficult case, and that is not needed here.',
+          q: 'David Maister sorts consulting work by what the client buys. You have made the same stock analysis twenty times. With your checklist a junior can now do it too. A new client orders one. Which kind of work is that?',
+          options: ['Brains work: the client buys a new idea', 'Grey-hair work: the client buys your judgement', 'Procedure work: the client buys a smooth job', 'Custom work: the client buys his own solution'],
+          answer: 'Procedure work: the client buys a smooth job',
+          why: 'You have a lot of experience, but it is not needed here: a junior can do it too. So the client pays for doing it quickly and neatly. More firms can do this, and that pushes the price down. With grey-hair work he pays for your judgement in a difficult case. Custom work is not one of Maister’s kinds.',
         },
       ],
       parts: [

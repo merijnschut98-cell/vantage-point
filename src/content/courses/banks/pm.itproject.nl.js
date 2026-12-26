@@ -173,7 +173,7 @@ export default {
       level: 3,
       source: { lesson: "pm.itproject.tco", quote: "Over vijf jaar liggen de twee vaak dicht bij elkaar; over tien jaar kan het veel schelen." },
       kind: "mc",
-      q: "Je kunt software huren voor € 150.000 per jaar. Je kunt hem ook kopen voor € 500.000, en dan kost hij nog € 50.000 per jaar. Na hoeveel jaar zijn huren en kopen samen even duur geweest?",
+      q: "Je kunt software huren voor € 150.000 per jaar. Je kunt hem ook kopen voor € 500.000, en dan kost hij nog € 50.000 per jaar. Na hoeveel jaar heb je met huren in totaal evenveel betaald als met kopen?",
       options: ["Na ruim 3 jaar", "Na 4 jaar", "Na 5 jaar", "Na 10 jaar"],
       answer: "Na 5 jaar",
       why: "Kopen scheelt elk jaar € 100.000, dus na 5 jaar heb je de € 500.000 terug. Deel je door de hele huur, dan kom je op ruim 3 jaar, maar dan vergeet je dat gekochte software ook elk jaar geld kost. Vraag jezelf dus af hoelang je hem denkt te gebruiken.",

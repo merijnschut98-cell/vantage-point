@@ -2423,9 +2423,9 @@ export default {
       title: 'Hardware en software laten samenkomen',
       pre: [
         {
-          q: 'De software van de besturing van een elektriciteitsstation verandert elke twee weken. Het eerste station staat er pas over vijf maanden. Hoe test je tot die tijd of de besturing echt werkt?',
+          q: 'Je bouwt de besturing van een elektriciteitsstation: een kastje met software die elke twee weken verandert. Het eerste station staat er pas over vijf maanden. Hoe test je tot die tijd of de besturing echt werkt?',
           options: [
-            'Wachten tot het station er staat, want eerder testen heeft geen zin',
+            'Nog niet testen, en dat later in één keer op het echte station doen',
             'Het kastje aansluiten op een computer die het station nabootst',
             'Een collega de code van de besturing laten nalezen op fouten',
             'De software proberen op een station van een andere netbeheerder',

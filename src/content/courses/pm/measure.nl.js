@@ -1591,10 +1591,10 @@ export default {
           why: 'Drie van de tien is ver van 70%, en een code die bovenaan staat is een bekende gewoonte. Tien items bewijzen een percentage niet precies, maar zijn genoeg om eraan te twijfelen. De code splitsen verandert niets aan de gewoonte om de bovenste te kiezen.',
         },
         {
-          q: 'In een systeem vinken medewerkers aan wanneer een offerte is verstuurd. Je vermoedt dat ze dat niet meteen doen, maar een hele stapel tegelijk. Wat in de gegevens wijst daar het sterkst op?',
-          options: ['Offertes duren deze maand gemiddeld iets langer dan de maand ervoor', 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag', 'De meeste aanvragen worden op een werkdag verstuurd', 'De doorlooptijden van de offertes lopen erg uiteen, van twee tot wel twintig dagen'],
-          answer: 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag',
-          why: 'Veel records met dezelfde datum en tijd wijzen op een bulkboeking, niet op werk dat allemaal tegelijk klaar was. De andere patronen zijn normaal voor elk proces.',
+          q: 'In een systeem vinken medewerkers aan wanneer een offerte is verstuurd. Jij wilt met die datums de doorlooptijd meten. Welk patroon maakt je het meest wantrouwig?',
+          options: ['Offertes duren deze maand gemiddeld langer dan de vorige maand', 'Op vrijdag om 17:00 krijgen er tientallen de status “verstuurd”', 'In het weekend krijgt bijna geen offerte de status “verstuurd”', 'De ene offerte duurt twee dagen, de andere twintig'],
+          answer: 'Op vrijdag om 17:00 krijgen er tientallen de status “verstuurd”',
+          why: 'Tientallen offertes zijn niet op dezelfde minuut klaar. Waarschijnlijk vinkt iemand aan het eind van de week een hele stapel aan, en dan klopt de datum niet. De andere patronen kunnen gewoon waar zijn: werk duurt soms langer, en in het weekend is er bijna niemand.',
         },
       ],
       practice: [

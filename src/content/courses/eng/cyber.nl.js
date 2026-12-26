@@ -3087,15 +3087,15 @@ export default {
           "why": "Met papieren orders en geoefende mensen maakt een lijn nog een deel van de normale productie. Zonder noodprocedure gaat alles verloren voor de hele uitval."
         },
         {
-          "q": "De directie wil testen wie bij een incident wat beslist en wie wie belt, zonder dat de productie risico loopt. Welke oefening past daarbij?",
+          "q": "Een fabriek heeft een plan voor als ze gehackt wordt. De directie wil nagaan of iedereen weet wat hij dan moet beslissen en wie hij moet bellen. De productie draait door. Welke oefening past daarbij?",
           "options": [
-            "Een training waarin operators leren hoe het crisisteam het incidentplan uitvoert",
-            "Een echte aanval laten uitvoeren door een extern bedrijf",
-            "Een hersteloefening waarbij de back-ups op een testserver worden teruggezet",
-            "Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken"
+            "De afdelingen het plan laten lezen en laten aftekenen",
+            "Een extern bedrijf laten proberen om binnen te komen",
+            "De back-ups terugzetten op een testserver, los van de fabriek",
+            "Met het crisisteam aan tafel een verzonnen aanval doorspreken"
           ],
-          "answer": "Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken",
-          "why": "Zo’n oefening laat zien waar het plan hapert, wie wat niet weet en welke beslissingen lastig zijn, zonder risico voor de productie."
+          "answer": "Met het crisisteam aan tafel een verzonnen aanval doorspreken",
+          "why": "Dit heet een tabletopoefening. Al pratend merk je waar het plan hapert en welke beslissing niemand durft te nemen, zonder risico voor de productie. Wie het plan heeft gelezen, heeft er nog niet mee gewerkt. Inbreken en back-ups terugzetten testen de techniek, niet de mensen."
         },
         {
           "q": "Aluminiumbedrijf Norsk Hydro kreeg in 2019 ransomware. Wat leert zijn aanpak over de omgang met klanten en pers tijdens een incident?",

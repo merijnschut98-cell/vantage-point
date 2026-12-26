@@ -937,10 +937,10 @@ export default {
       said: 'Wat collega’s zeggen: “Als jij een woord iets rekt, weet ik dat het erom gaat.”',
       recall: [
         {
-          q: 'Je zegt: “Ik stuur het rapport morgen.” Je wilt dat de luisteraar hoort dat het niet vandaag is. Op welk woord leg je de klemtoon?',
+          q: 'Je baas wil het rapport vanmiddag in zijn vergadering gebruiken. Dat lukt niet. Je zegt: “Ik stuur het rapport morgen.” Op welk woord leg je de klemtoon, zodat hij dat meteen hoort?',
           options: ['Morgen', 'Ik', 'Stuur', 'Rapport'],
           answer: 'Morgen',
-          why: 'De klemtoon hoort op het woord dat antwoord geeft op wat de luisteraar wil weten. Hier is dat het moment.',
+          why: 'De klemtoon hoort op het woord dat anders is dan hij verwacht. Hij rekent op vanmiddag, dus “morgen” is het nieuws. Leg je hem op “rapport”, dan hoort hij dat er nog iets anders is dat je niet stuurt.',
         },
         {
           q: 'Je praat met vijf mensen in een stille kamer. Wat is de beste manier om een kernwoord te laten opvallen?',

@@ -422,8 +422,8 @@ export default {
       level: 4,
       source: { lesson: 'eng.gridops.cmvalue', quote: 'De afweging gaat dus over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid van de flexibiliteit op het piekmoment, en hoeveel reserve het net overhoudt.' },
       kind: 'order',
-      q: 'Vier stations hebben op koude avonden vier uur lang te veel vraag. Klanten gebruiken dan tijdelijk minder. Een station kan ook reserve hebben, voor als er een kabel stukgaat. Zet de stations van het kleinste naar het grootste risico.',
-      items: ['Klanten minderen vier uur, en de reserve is vrij', 'Klanten minderen drie uur, en de reserve is vrij', 'Klanten minderen twee uur, en de reserve is vrij', 'Klanten minderen twee uur, en de reserve is al verkocht'],
+      q: 'Vier stations hebben op koude avonden vier uur lang te veel vraag. Een deel van die tijd gebruiken klanten minder; daarna moet de reserve het opvangen. Die reserve is ook nodig als er een kabel stukgaat. Zet de stations van het kleinste naar het grootste risico.',
+      items: ['Klanten helpen vier uur, en de reserve is er nog', 'Klanten helpen drie uur, en de reserve is er nog', 'Klanten helpen twee uur, en de reserve is er nog', 'Klanten helpen twee uur, en de reserve is al verkocht'],
       why: 'Minderen de klanten de hele vier uur, dan blijft de reserve over voor een kapotte kabel. Stoppen ze eerder, dan gaat de reserve op aan de gewone piek. Hoe eerder, hoe langer een storing je zonder reserve treft. Is de reserve al aan een andere klant verkocht, dan is er na twee uur niets meer over.',
     },
     {

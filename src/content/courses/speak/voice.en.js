@@ -925,10 +925,10 @@ export default {
       said: 'What colleagues say: “When you stretch a word a little, I know it matters.”',
       recall: [
         {
-          q: 'You say: “I am sending the report tomorrow.” You want the listener to hear that it is not today. Which word do you stress?',
+          q: 'Your boss wants to use the report in his meeting this afternoon. That will not work. You say: “I am sending the report tomorrow.” Which word do you stress, so that he hears it at once?',
           options: ['Tomorrow', 'I', 'Sending', 'Report'],
           answer: 'Tomorrow',
-          why: 'The stress belongs on the word that answers what the listener wants to know. Here that is the moment.',
+          why: 'The stress belongs on the word that differs from what he expects. He counts on this afternoon, so “tomorrow” is the news. If you stress “report”, he hears that there is something else you are not sending.',
         },
         {
           q: 'You are talking to five people in a quiet room. What is the best way to make a key word stand out?',

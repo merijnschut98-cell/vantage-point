@@ -2423,9 +2423,9 @@ export default {
       title: 'Bringing hardware and software together',
       pre: [
         {
-          q: 'The software of the controls of an electricity substation changes every two weeks. The first station will not be there for five months. How do you test until then whether the controls really work?',
+          q: 'You build the controls of an electricity substation: a unit with software that changes every two weeks. The first station will not be there for five months. How do you test until then whether the controls really work?',
           options: [
-            'Wait until the station is there, because testing earlier is no use',
+            'Do not test yet, and do it later in one go on the real station',
             'Connect the unit to a computer that imitates the station',
             'Have a colleague read the code of the controls for mistakes',
             'Try the software on a station of another grid operator',

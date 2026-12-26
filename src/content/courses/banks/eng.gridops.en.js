@@ -422,8 +422,8 @@ export default {
       level: 4,
       source: { lesson: 'eng.gridops.cmvalue', quote: 'So the trade-off is about three things at once: the cost per released MW, the certainty of the flexibility at the peak moment, and how much reserve the grid keeps.' },
       kind: 'order',
-      q: 'Four substations have too much demand for four hours on cold evenings. Customers then use less for a while. A substation can also have a reserve, for when a cable breaks. Put them in order from the smallest to the greatest risk.',
-      items: ['Customers cut back for four hours, and the reserve is free', 'Customers cut back for three hours, and the reserve is free', 'Customers cut back for two hours, and the reserve is free', 'Customers cut back for two hours, and the reserve has been sold'],
+      q: 'Four substations have too much demand for four hours on cold evenings. For part of that time customers use less; after that the reserve has to take over. That reserve is also needed when a cable breaks. Put the substations in order from the smallest to the greatest risk.',
+      items: ['Customers help for four hours, and the reserve is still there', 'Customers help for three hours, and the reserve is still there', 'Customers help for two hours, and the reserve is still there', 'Customers help for two hours, and the reserve has been sold'],
       why: 'If the customers cut back for all four hours, the reserve is left for a broken cable. If they stop earlier, the reserve is used up by the ordinary peak. The earlier, the longer a fault finds you without a reserve. If the reserve has been sold to another customer, nothing is left after two hours.',
     },
     {

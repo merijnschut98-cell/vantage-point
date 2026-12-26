@@ -2185,11 +2185,11 @@ export default {
           why: 'De kabel is dik genoeg, maar het recht om 1.200 kW te gebruiken ontbreekt. Dat recht heet het gecontracteerd transportvermogen (GTV) en regel je met de netbeheerder. Doe dat vóór je de lijn koopt: is het net vol, dan kom je op een wachtlijst. De leverancier verkoopt stroom, maar gaat niet over de ruimte op de kabel.',
         },
         {
-          q: 'Een bakker met een kleine aansluiting en een fabriek met een grote hebben allebei één ochtend waarop alles tegelijk aanstaat. Wie betaalt de netbeheerder daardoor die maand meer?',
+          q: 'Een bakker heeft een kleine stroomaansluiting en een fabriek een grote. Bij allebei staat op één ochtend alles tegelijk aan. Wie krijgt daardoor die maand een hogere rekening van de netbeheerder?',
           options: [
             'De bakker: een kleine klant betaalt voor zijn hoogste piek',
             'De fabriek: een grote klant betaalt voor zijn drukste kwartier',
-            'Allebei evenveel meer, want je betaalt de netbeheerder per kWh',
+            'Allebei evenveel, want de netbeheerder rekent per kWh',
             'Geen van beiden: de energieleverancier betaalt voor pieken',
           ],
           answer: 'De fabriek: een grote klant betaalt voor zijn drukste kwartier',

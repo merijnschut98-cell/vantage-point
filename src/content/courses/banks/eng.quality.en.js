@@ -137,9 +137,9 @@ export default {
       level: 1,
       source: { lesson: "eng.quality.variation", quote: "tool wear gives a slope, two machines mixed give two humps" },
       q: "Thirty shafts were measured in the order in which they were made. The size creeps up slowly and jumps back after each tool change. In the histogram you see only one wide hump. How do you make the spread smaller?",
-      options: ["Change the cutting tool earlier", "Buy a more precise lathe", "Sort the shafts by size into two groups", "Keep adjusting the machine between shafts"],
+      options: ["Change the cutting tool earlier", "Buy a more precise lathe", "Sort the shafts by size into two groups", "Let the machine warm up before the first shaft"],
       answer: "Change the cutting tool earlier",
-      why: "Creeping up and jumping back with a new tool: that is wear. If you change earlier, the size creeps up less far. The histogram leaves out the order and hides this, so the machine seems inaccurate. Sorting leaves the spread as it is, and adjusting after every shaft also reacts to chance, which makes it worse.",
+      why: "The size creeps up and jumps back with a new tool: that is wear. Change it earlier and the size creeps up less far. The histogram leaves out the order, so the machine looks inaccurate. Sorting leaves the spread as it is. Warming up helps with a cold start, but here the jump comes at every tool change.",
     },
     {
       id: "b14",

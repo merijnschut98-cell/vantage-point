@@ -658,15 +658,15 @@ export default {
       "title": "Type-1-studie, destructief meten en de discussie over %GRR",
       "pre": [
         {
-          "q": "Een trekproef (een proefstuk trekken tot het breekt) vernietigt het onderdeel. Kun je een klassieke gauge R&R doen, waarbij elke operator hetzelfde onderdeel drie keer meet?",
+          "q": "Je wilt weten of drie operators hetzelfde meten. Normaal meten ze alle drie een paar keer hetzelfde onderdeel (een gauge R&R). Nu gaat het om een trekproef, en die trekt het onderdeel kapot. Hoe pak je het dan aan?",
           "options": [
-            "Nee: je hebt een geneste studie op bijna gelijke proefstukken nodig",
-            "Ja, zolang de proefstukken genummerd zijn",
-            "Ja, als één en dezelfde operator de proeven zelf uitvoert",
-            "Nee: destructieve proeven hebben helemaal geen meetstudie nodig"
+            "Geef elke operator eigen proefstukken die bijna gelijk zijn",
+            "Laat de drie operators samen hetzelfde proefstuk testen",
+            "Laat voortaan één vaste operator de trekproeven doen",
+            "Sla de controle over: hier meet de machine, niet de operator"
           ],
-          "answer": "Nee: je hebt een geneste studie op bijna gelijke proefstukken nodig",
-          "why": "Een gebroken proefstuk kun je niet nog eens meten, dus test elke operator een eigen set proefstukken die als gelijk wordt beschouwd."
+          "answer": "Geef elke operator eigen proefstukken die bijna gelijk zijn",
+          "why": "Een gebroken proefstuk kun je niet nog eens meten. Daarom krijgt elke operator eigen stukken, bijvoorbeeld uit dezelfde partij, die je als gelijk beschouwt. Dat heet een geneste studie. Met één vaste operator weet je nog steeds niet of de drie verschillen, en ook bij een trekproef kan de een anders inspannen dan de ander."
         }
       ],
       "parts": [
@@ -1445,15 +1445,15 @@ export default {
           "why": "De lage meting trekt een stuk van de 1,2 af. De bodem van nul is bewust: anders spaart de kaart lage metingen op, en merkt ze een latere stijging pas als dat tegoed op is. Voor te lage waarden houdt de kaart een tweede som bij."
         },
         {
-          "q": "Een EWMA-kaart zet een lopend gemiddelde uit waarin een factor bepaalt hoe zwaar de nieuwste meting telt. Je verlaagt die factor van 0,2 naar 0,05. Wat gebeurt er?",
+          "q": "Een EWMA-kaart zet een lopend gemiddelde uit. Een factor bepaalt hoe zwaar de nieuwste meting telt. Je verlaagt die factor van 0,2 naar 0,05. Dan komt er één erg hoge meting. Wat doet de lijn, vergeleken met vroeger?",
           "options": [
-            "Elke nieuwe meting telt zwaarder en oude metingen vervagen sneller",
-            "Elke meting telt even zwaar, zoals in een gewoon gemiddelde van alle metingen",
-            "De kaart gebruikt eerdere metingen niet meer en zet losse punten uit",
-            "Elke nieuwe meting telt minder en oude metingen blijven langer meetellen"
+            "Ze springt verder omhoog, en zakt daarna sneller terug",
+            "Ze springt mee naar die meting, en blijft daar dan staan",
+            "Ze blijft vlak, want losse metingen tellen niet meer mee",
+            "Ze gaat minder omhoog, en zakt daarna trager terug"
           ],
-          "answer": "Elke nieuwe meting telt minder en oude metingen blijven langer meetellen",
-          "why": "Bij 0,05 telt de nieuwste meting voor 5% en al het eerdere voor 95%. De lijn wordt rustiger en laat een kleine, blijvende verschuiving beter zien. De prijs: op een grote sprong reageert ze trager."
+          "answer": "Ze gaat minder omhoog, en zakt daarna trager terug",
+          "why": "De hoge meting telt nu voor 5% mee in plaats van 20%. De lijn wordt dus rustiger, maar onthoudt langer wat er geweest is. Zo zie je een kleine, blijvende verschuiving beter. De prijs: op een grote sprong reageert ze trager."
         },
         {
           "q": "Een gewone regelkaart bekijkt elk punt apart. Een CUSUM- of EWMA-kaart onthoudt ook de punten ervoor. Wanneer is zo’n kaart met geheugen duidelijk beter?",

@@ -2826,15 +2826,15 @@ export default {
           why: "De klant heeft de eis gesteld en gebruikt het product. Alleen hij weet wat er met een afwijkend deel mis kan gaan. Het eigen team (de MRB) mag dus voorstellen om de delen te gebruiken, maar bij veiligheid niet zelf beslissen. De toestemming heet een deviatie.",
         },
         {
-          q: "De rode kooi, de afgesloten plek voor verdachte delen, staat al weken vol met delen die op een beslissing wachten. Wat is de beste vraag om te stellen?",
+          q: "De rode kooi, de afgesloten plek voor verdachte delen, staat al weken vol. Met welke vraag aan de afdeling krijg je hem het snelst leeg?",
           options: [
-            "Wie de delen in de kooi heeft gezet op de werkvloer",
-            "Hoe oud het oudste deel is en wie wanneer beslist",
-            "Of de kooi groter gemaakt kan worden voor deze delen",
-            "Welke kleur label het beste gebruikt kan worden",
+            "“Door welke fout komen de meeste delen hier terecht?”",
+            "“Wie beslist over het oudste deel, en op welke dag?”",
+            "“Kan de kooi groter, zodat er weer plek is?”",
+            "“Wie heeft deze delen hier neergezet, en waarom?”",
           ],
-          answer: "Hoe oud het oudste deel is en wie wanneer beslist",
-          why: "Wachtende delen kosten geld en ruimte, en hun informatie veroudert. Een termijn en een eigenaar maken een beslissing af te dwingen.",
+          answer: "“Wie beslist over het oudste deel, en op welke dag?”",
+          why: "Delen blijven liggen omdat niemand een besluit neemt. Een naam en een datum dwingen dat af, voordat iedereen vergeten is van welke machine ze kwamen. Naar de oorzaak zoeken is goed voor later: er komen dan minder delen bij, maar deze liggen er nog.",
         },
         {
           q: "Een operator meet een deel dat niet goed is. Hij weet niet sinds wanneer het misgaat. In welke volgorde pakt hij het aan?",

@@ -2563,10 +2563,10 @@ export default {
       title: 'Escalating in tiers: tier meetings and obeya',
       pre: [
         {
-          q: 'In a plant there is a short meeting per level every day: first the shifts, then the department heads, then the directors. A shift leader has a problem they cannot solve themselves. What is supposed to happen?',
-          options: ['They wait for the monthly meeting, where it is discussed with the rest', 'They look for a solution themselves and report it when it is done', 'They take it to the level above them within the time that was agreed', 'They email the director, who can solve it faster than the tiers in between'],
-          answer: 'They take it to the level above them within the time that was agreed',
-          why: 'This is called tiered meetings. Because each level meets daily, a problem reaches someone who can solve it within a few days. Until the monthly meeting it would lie still for weeks. If they email the director, the department heads know nothing about it.',
+          q: 'In a plant, first the shifts meet every day, then the department heads and then the directors. A shift leader has not been able to solve a problem with a machine for two days. What is supposed to happen now?',
+          options: ['They keep it in the shift, which knows the machine best', 'They first work out the cause and report it after that', 'They bring it to the meeting of the department heads today', 'They call the directors about it, who can decide the fastest'],
+          answer: 'They bring it to the meeting of the department heads today',
+          why: 'This is called tiered meetings. Because each level meets daily, a problem reaches someone who can solve it within a few days. If they first work everything out themselves, it lies still for longer. If they call the directors, the department heads know nothing about it.',
         },
       ],
       parts: [

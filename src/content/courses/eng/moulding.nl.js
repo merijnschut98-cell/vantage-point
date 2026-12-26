@@ -2601,11 +2601,11 @@ export default {
           why: 'Een fout kan ook toevallig wegblijven, bijvoorbeeld door een drogere partij korrels. Weet je met cijfers waardoor hij ontstond, dan weet je wat je in de gaten moet houden. Een extra controle vangt de fout alleen op, maar voorkomt hem niet.',
         },
         {
-          q: 'In de uitslag van een proefopzet (DOE) over de instellingen van een pers staat het “hoofdeffect” van de nadruktijd. Wat zegt dat getal?',
+          q: 'In een proefopzet (DOE) test je op een pers een korte en een lange nadruktijd: hoelang de pers blijft nadrukken. Je meet hoeveel het product krimpt. In de uitslag staat het “hoofdeffect” van de nadruktijd. Wat zegt dat getal?',
           hint: 'Een effect is iets wat je aan het resultaat merkt. Wat wil een procesengineer weten voordat hij aan de nadruktijd draait?',
-          options: ['Welke instelling als eerste is veranderd', 'Of de instelling samenwerkt met een andere instelling van de pers', 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde', 'Hoeveel runs de instelling nodig heeft'],
-          answer: 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde',
-          why: 'Het hoofdeffect is het gemiddelde resultaat bij hoog min het gemiddelde bij laag. Of een instelling van een andere afhangt, is iets anders: een interactie.',
+          options: ['Hoeveel het product krimpt bij de beste nadruktijd', 'Of de nadruktijd samenwerkt met een andere instelling', 'Hoeveel de krimp gemiddeld verschilt tussen kort en lang', 'Welk deel van de krimp door de nadruktijd komt'],
+          answer: 'Hoeveel de krimp gemiddeld verschilt tussen kort en lang',
+          why: 'Het hoofdeffect is de gemiddelde krimp bij een lange nadruktijd min het gemiddelde bij een korte. Is het verschil groot, dan loont het om aan de nadruktijd te draaien. Of het effect van een andere instelling afhangt, is iets anders: een interactie.',
         },
       ],
       practice: [

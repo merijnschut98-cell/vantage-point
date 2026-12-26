@@ -173,7 +173,7 @@ export default {
       level: 3,
       source: { lesson: "pm.itproject.tco", quote: "Over five years the two are often close; over ten they can differ a lot." },
       kind: "mc",
-      q: "You can rent software for €150,000 per year. You can also buy it for €500,000, and then it still costs €50,000 per year. After how many years have renting and buying cost the same in total?",
+      q: "You can rent software for €150,000 per year. You can also buy it for €500,000, and then it still costs €50,000 per year. After how many years have you paid as much in total by renting as by buying?",
       options: ["After just over 3 years", "After 4 years", "After 5 years", "After 10 years"],
       answer: "After 5 years",
       why: "Buying saves €100,000 each year, so after 5 years you have the €500,000 back. If you divide by the whole rent, you get just over 3 years, but then you forget that bought software costs money each year too. So ask yourself how long you expect to use it.",

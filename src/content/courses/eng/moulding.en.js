@@ -2600,11 +2600,11 @@ export default {
           why: 'A defect can also stay away by chance, for example because of a drier batch of granules. If figures show you what caused it, you know what to keep an eye on. An extra check only catches the defect; it does not prevent it.',
         },
         {
-          q: 'The results of a designed experiment (DOE) on the settings of a press give the “main effect” of the holding time. What does that number say?',
+          q: 'In a designed experiment (DOE) you test a short and a long holding time on a press: how long it keeps pressing. You measure how much the product shrinks. The results give the “main effect” of the holding time. What does that number say?',
           hint: 'An effect is something you notice in the result. What does a process engineer want to know before touching the holding time?',
-          options: ['Which setting was changed first', 'Whether it works together with another setting of the press', 'How much the result moves between its low and high value', 'How many runs the setting needs'],
-          answer: 'How much the result moves between its low and high value',
-          why: 'The main effect is the average result at high minus the average at low. Whether one setting depends on another is something else: an interaction.',
+          options: ['How much the product shrinks at the best holding time', 'Whether the holding time works together with another setting', 'How much the shrinkage differs on average between short and long', 'Which part of the shrinkage comes from the holding time'],
+          answer: 'How much the shrinkage differs on average between short and long',
+          why: 'The main effect is the average shrinkage at a long holding time minus the average at a short one. If the difference is large, it pays to adjust the holding time. Whether the effect depends on another setting is something else: an interaction.',
         },
       ],
       practice: [

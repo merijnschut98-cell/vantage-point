@@ -2563,10 +2563,10 @@ export default {
       title: 'Escaleren in lagen: tier-overleg en obeya',
       pre: [
         {
-          q: 'In een fabriek is er elke dag een kort overleg per laag: eerst de ploegen, dan de afdelingshoofden, dan de directie. Een ploegleider heeft een probleem dat hij niet zelf kan oplossen. Wat is dan de bedoeling?',
-          options: ['Hij wacht tot het overleg van de maand, waar het met de rest besproken wordt', 'Hij zoekt zelf een oplossing en meldt het pas als die klaar is', 'Hij brengt het binnen de afgesproken tijd naar de laag erboven', 'Hij mailt de directeur, die het sneller kan oplossen dan de lagen daartussen'],
-          answer: 'Hij brengt het binnen de afgesproken tijd naar de laag erboven',
-          why: 'Dit heet tier-overleg. Omdat elke laag dagelijks overlegt, is een probleem binnen een paar dagen bij iemand die het kan oplossen. Tot het maandoverleg ligt het weken stil. Mailt hij de directeur, dan weten de afdelingshoofden van niets.',
+          q: 'In een fabriek overleggen elke dag eerst de ploegen, dan de afdelingshoofden en dan de directie. Een ploegleider krijgt een probleem met een machine al twee dagen niet opgelost. Wat is nu de bedoeling?',
+          options: ['Hij houdt het bij zijn ploeg, want die kent de machine het best', 'Hij zoekt eerst de oorzaak uit en meldt het daarna', 'Hij brengt het vandaag in bij het overleg van de afdelingshoofden', 'Hij belt de directie over het probleem, want die beslist het snelst'],
+          answer: 'Hij brengt het vandaag in bij het overleg van de afdelingshoofden',
+          why: 'Dit heet tier-overleg. Omdat elke laag dagelijks overlegt, is een probleem binnen een paar dagen bij iemand die het kan oplossen. Zoekt hij eerst alles zelf uit, dan ligt het langer stil. Belt hij de directie, dan weten de afdelingshoofden van niets.',
         },
       ],
       parts: [

@@ -185,8 +185,8 @@ export default {
       source: { lesson: 'pm.negotiate.package', quote: 'Creating value is making the total bigger, by trading issues that the two sides value differently' },
       kind: 'all',
       q: 'A buyer and a supplier of boxes are making a deal for a year. Which steps make them both better off? Select all that apply.',
-      options: ['The buyer orders everything at once and gets free delivery', 'They bargain over the price of the boxes until they meet halfway', 'The buyer may pay later and takes a fixed minimum', 'One asks for a 5% discount, the other offers 3%, and it becomes 4%', 'After signing they look together for an even better agreement', 'The supplier asks what the buyer finds most important'],
-      answers: ['The buyer orders everything at once and gets free delivery', 'The buyer may pay later and takes a fixed minimum', 'After signing they look together for an even better agreement', 'The supplier asks what the buyer finds most important'],
+      options: ['The buyer orders everything at once, so one trip, and gets free delivery', 'They bargain over the price of the boxes until they meet halfway', 'The buyer may pay later, and takes a fixed minimum', 'One asks for a 5% discount, the other offers 3%, and it becomes 4%', 'After signing they look together for something else to trade', 'The supplier asks what the buyer finds most important'],
+      answers: ['The buyer orders everything at once, so one trip, and gets free delivery', 'The buyer may pay later, and takes a fixed minimum', 'After signing they look together for something else to trade', 'The supplier asks what the buyer finds most important'],
       why: 'Delivering in one go is cheap for the supplier and free for the buyer. Paying later helps the buyer, a fixed minimum helps the supplier. You find a trade like that by asking, also after signing. If they talk only about price or discount, each euro for one is a euro less for the other.',
     },
     {

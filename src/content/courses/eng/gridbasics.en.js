@@ -2180,11 +2180,11 @@ export default {
           why: 'The cable is thick enough, but the right to use 1,200 kW is missing. That right is called the contracted transport capacity (CTC) and you arrange it with the grid operator. Do that before you buy the line: if the grid is full, you go on a waiting list. The supplier has no say over that.',
         },
         {
-          q: 'A bakery with a small connection and a factory with a large one both have one morning when everything is on at once. Who pays the grid operator more that month because of it?',
+          q: 'A bakery has a small power connection and a factory a large one. At both, everything is on at once one morning. Who gets a higher bill from the grid operator that month because of it?',
           options: [
             'The bakery: a small customer pays for its highest peak',
             'The factory: a large customer pays for its busiest quarter-hour',
-            'Both equally more, because you pay the grid operator per kWh',
+            'Both equally, because the grid operator charges per kWh',
             'Neither: the energy supplier pays for peaks',
           ],
           answer: 'The factory: a large customer pays for its busiest quarter-hour',
