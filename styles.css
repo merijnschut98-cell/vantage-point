@@ -1452,6 +1452,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .feedback .rate-btn { flex: 1 1 0; }
 .screen.feedback.from-round, .from-round .fc-front * { animation: none; } /* the same card: nothing on it comes up again */
 /* the cards behind it: one thing each, the arrows at the bottom */
+.reel-card.fb-card { overflow-wrap: break-word; } /* words stay whole, so the five of the rating go to a second row instead */
 .reel-card.fb-card > * { flex: none; }
 .fb-card > .card, .fb-card .fc-face { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .fb-card p, .fb-card h2 { margin: 0; }

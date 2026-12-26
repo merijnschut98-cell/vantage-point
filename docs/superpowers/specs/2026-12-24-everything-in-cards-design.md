@@ -279,3 +279,12 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 9. Step 8: `drillround.js` needs nothing new for the round itself; only its own card in the lesson. A double tap on Start is stopped on the round card (`DOUBLE_MS`): copy that where Start and Stop share a place.
 10. Added in the review: buttons that come where Done was (Again, Skip, or Done itself when the thinking time runs out) take no tap in their first half second; do the same in step 8. The live text gets the room above Done (`keepInView`), a new question or twist scrolls the card back up (`toTop`). The live text is not a live region: a screen reader would talk into the microphone.
 11. Known and left: after two slow backs in one take (more than 5 seconds apart, no tap in between) there is no history entry left, so a third back leaves the app instead of the round.
+
+**From step 7 (built), for step 8 and the review:**
+
+12. `feedback.js` is one `reelPager`, one thing per card: the round's card, rating, shadow overlap, pauses, pressure, follow-up, harder condition, coach, stronger version, compare, fillers, pace, voice, fix, the recording question, and the end card (records, say again, the two friend buttons, the way on). A card with nothing to show is left out. Rating, fix, recording question and stronger version turn on the tap; "Toch anders" turns rating and fix back. `done.js` is one card.
+13. The round is counted once, by `commitRound` (core/round.js), when the screen is left by any way (the cleanup). From the end of the take it is in `state.ui.pendingRound` (device only, never synced); rating, coach, own fix, chosen fix and a corrected transcript are written into that record. An app closed on a card is counted at the next start by `recoverRound` (app.js, before the streak is checked), on the day of the take. It refuses a second count of the same `ts`.
+14. Nothing may count a round on its own again. A screen that goes on from here calls `commit()` and nothing else.
+15. Known limits: until the app is opened again after a kill the round is not counted or synced, and the session's XP line is lost; a round counted at a start gives no toasts.
+16. The second swipe on the last card goes on; the first `MOVE_MS` on it are ignored, so a fast series of swipes does not leave the screen.
+17. Step 8: the browser helpers in `e2e/deck.mjs` (`toCard`, `seeCard`, `goOn`, `rate`) walk the cards; only the card on top can be tapped.
