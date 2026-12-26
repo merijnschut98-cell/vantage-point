@@ -21,7 +21,7 @@ const TODAY = BEFORE.today, NOW = BEFORE.now;
 test('Task 14: shown subjects come from course modules only', () => {
   assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf', 'world']);
   assert.deepEqual(TRACKS.perf, ['direction', 'data', 'people']);
-  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf', 'world']);
   assert.deepEqual(shownSubjects(modulesAt(1)), ['pm', 'perf']);
   assert.equal(homeSubject({ subject: 'perf' }), 'perf');
   assert.equal(homeSubject({ subject: 'perf' }, modulesAt(1)), 'perf');
@@ -31,11 +31,11 @@ test('Task 14: shown subjects come from course modules only', () => {
 test('Task 14: the next lesson, tabs and tour show only what is shown', () => {
   const four = startNext(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
   assert.notEqual(four.subject, 'eng', 'a subject that is not shown is never the next step');
-  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm', 'perf']);
+  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm', 'perf', 'world']);
   assert.deepEqual(shownTabs(modulesAt(1)).map(([id]) => id), ['speak', 'pm', 'perf']);
   const bar = subjectBar({ t: translator('nl'), subject: 'pm', setSubject() {} });
-  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 4);
-  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
+  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 5);
+  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm', 'perf', 'world']);
   assert.deepEqual(tourModel(null, modulesAt(1)).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
 });
 

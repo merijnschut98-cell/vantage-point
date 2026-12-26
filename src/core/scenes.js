@@ -111,12 +111,14 @@ export const SCENES = Object.freeze({
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';
 
-// The round pictures of the start screen (192 px crops, made from the paintings). A subject to come (World knowledge) adds one line here.
+// The round pictures of the start screen (192 px crops, made from the paintings). World knowledge has no painting
+// yet: its circle is a crop of the mountain until brand/subjects/world.webp is replaced (briefs/world-paintings.md).
 export const SUBJECT_PICTURES = Object.freeze({
   speak: 'brand/subjects/speak.webp',
   eng: 'brand/subjects/eng.webp',
   pm: 'brand/subjects/pm.webp',
   perf: 'brand/subjects/perf.webp',
+  world: 'brand/subjects/world.webp',
 });
 
 // A subject's own painting, for its modules without one (before the mountain). Spreken: the village hall,
@@ -126,6 +128,7 @@ export const SUBJECT_SCENES = Object.freeze({
   eng: 'brand/scenes/eng.flow.takt.webp',
   pm: 'brand/scenes/pm.webp',
   perf: 'brand/scenes/perf.webp',
+  world: FALLBACK_SCENE,
 });
 
 export function sceneFor(moduleId, lessonId, scenes = SCENES) {

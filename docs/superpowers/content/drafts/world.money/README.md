@@ -2,6 +2,10 @@
 
 > After the final review (23 December 2026) the live files lead: `src/content/courses/world/money.nl.js` and `money.en.js`. The draft lesson files in this folder were not updated; what changed is in `docs/superpowers/content/reviews/world.money-final-review.md`.
 
+> Fact check 25 December 2026 (dated figures, sources reopened): two lines changed in the live files.
+> Student debt rate, lesson loan: 2.70% for 2027 under the 35-year rules (was 2.57% for 2025), DUO, 7 October 2026, https://duo.nl/organisatie/pers/rentepercentages-studiefinanciering-voor-2027-zijn-bekend.jsp
+> Suez share, lesson shocks: now in the past tense (about 12% in 2021), MFAT, 18 April 2021 (link in README-trade.md).
+
 First topic of Wereldkennis (spec `docs/superpowers/specs/2026-12-18-the-world-design.md`, pilot D3). Four lessons, each split into parts, nl and en with the same shape and key positions.
 
 Files: `inflation.nl.js`, `inflation.en.js`, `openers.world.js` (levels 2 to 4). When wired, the two lesson files become `src/content/courses/world/money.nl.js` and `money.en.js`; later topics are appended to the same files.
