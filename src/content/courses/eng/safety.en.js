@@ -1252,7 +1252,7 @@ export default {
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',
         },
         {
-          q: 'Painters without electrical training have to work close to a part that is live. Switching off first is the rule, but here that is demonstrably impossible. They do not need to touch the part. What has to be arranged at the least?',
+          q: 'Painters without electrical training have to work close to a part that is live. Switching off first is the rule, but here that is demonstrably impossible. They do not need to touch the part. What must at least be arranged?',
           hint: 'You touch nothing, but one wrong step is enough. What has to be arranged before you start?',
           options: ['Arc-rated clothing, a face shield and gloves for the crew', 'A screen in front of the part, and a skilled person watching', 'Insulated tools and a crew trained for live working', 'Tape, a sign near the part and a briefing beforehand'],
           answer: 'A screen in front of the part, and a skilled person watching',
