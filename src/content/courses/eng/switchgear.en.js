@@ -1162,9 +1162,9 @@ export default {
         {
           q: 'It is 2026. For a new 10,000-volt secondary substation (transformer kiosk) a grid operator wants to buy a switchgear panel with SF6, a very strong greenhouse gas. Is that still allowed in Europe?',
           hint: 'Look at the year and think of what Europe wants with strong greenhouse gases.',
-          options: ['Yes, if he reports yearly how much gas is inside', 'Yes, if the panel leaks almost no gas', 'Yes, if there are already panels with SF6 nearby', 'In principle no; there are a few narrow exceptions'],
-          answer: 'In principle no; there are a few narrow exceptions',
-          why: 'Since 1 January 2026 a European law bans new panels with such gases up to 24,000 volts. One exception is a panel that was already ordered before 11 March 2024. Leaking little or reporting is not enough.',
+          options: ['Yes, if he reports yearly how much gas is inside', 'Yes, until 2030, when the panel ban starts', 'No, and the panels already in place go too', 'No, apart from a few narrow exceptions'],
+          answer: 'No, apart from a few narrow exceptions',
+          why: 'Since 1 January 2026 a European law bans new panels with such gases up to 24,000 volts. For higher voltages the ban starts later, for example in 2030. Panels already in place may stay. One exception is a panel that was already ordered before 11 March 2024.',
         },
       ],
       parts: [
@@ -1249,9 +1249,9 @@ export default {
       recall: [
         {
           q: 'A grid operator has thousands of switchgear panels with the greenhouse gas SF6. Management asks how much leaked away last year. Nobody knows. What do you need to be able to say?',
-          options: ['A plan to replace the SF6 panels within a year', 'An exemption from the inspectorate for the old panels', 'A fixed estimate: 1% of the gas leaks a year in the whole group', 'A list per panel: how much gas it holds and how much was added'],
-          answer: 'A list per panel: how much gas it holds and how much was added',
-          why: 'What you have to top up leaked away earlier. So without that list per panel you know nothing about the leak. A fixed estimate misses the few panels that leak a lot.',
+          options: ['Per panel the type and the date of the last check', 'Per panel the amount of gas and the year it was built', 'Per type the leak percentage that the maker states', 'Per panel the amount of gas and what was topped up'],
+          answer: 'Per panel the amount of gas and what was topped up',
+          why: 'What you have to top up leaked away earlier. With a list per panel you add that up and also see which panels they are. A percentage from the maker is useful for a first estimate, but misses exactly the few panels that leak a lot.',
         },
         {
           q: 'A grid operator plans a 30,000-volt station. New switchgear panels with strong greenhouse gases have been banned since 2026 up to 24,000 volts. Until when may he still bring them into use at 30,000 volts?',
@@ -1262,9 +1262,9 @@ export default {
         {
           q: 'You compare two switchgear panels with different gases. The brochure gives “GWP 23,500” for one gas and “GWP 1” for the other. What does that figure say?',
           hint: 'Why does Europe want to get rid of such gases? That is what this figure is about.',
-          options: ['How fast a kilo of the gas leaks out of the switchgear panel', 'How well the gas holds back current, compared with air', 'How strongly a kilo of gas warms the climate, compared with CO2', 'How much it costs to clean up a kilo of the gas later on'],
+          options: ['How long a kilo of gas stays in the air, compared with CO2', 'How well the gas holds back current, compared with air', 'How strongly a kilo of gas warms the climate, compared with CO2', 'How toxic a kilo of gas is to people, compared with CO2'],
           answer: 'How strongly a kilo of gas warms the climate, compared with CO2',
-          why: 'CO2 is the yardstick and has GWP 1. A kilo of gas with GWP 23,500 warms the climate over a hundred years as strongly as 23,500 kilos of CO2. It says nothing about leaking, but it does tell you how bad a leak is.',
+          why: 'CO2 is the yardstick and has GWP 1. A kilo of gas with GWP 23,500 warms the climate over a hundred years as strongly as 23,500 kilos of CO2. How long the gas stays around is part of that, but is not the number itself. How well it insulates is a separate matter.',
         },
         {
           q: 'A grid operator still has thousands of switchgear panels with the greenhouse gas SF6. In 2035 the European rules get stricter. What does that mean for panels that are already there?',
@@ -1292,12 +1292,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator has money to replace 200 of its 5,000 switchgear panels with the greenhouse gas SF6 this year. It wants to spare the climate as much as possible. What is the best choice: which panels first?',
+          q: 'A grid operator has 5,000 panels containing the greenhouse gas SF6 and can replace 200 this year. For each it knows type, age, amount of gas and number of top-ups. Which is it best to replace first for the climate?',
           kind: 'best',
-          options: ['The oldest panels, because they wear out first of the lot', 'The panels that have leaked or are of a type that often gives trouble', 'The panels with the most gas inside, because the most can escape', 'Wait until a panel is worn out, because most leak little'],
-          answer: 'The panels that have leaked or are of a type that often gives trouble',
-          close: 'Wait until a panel is worn out, because most leak little',
-          why: 'A tight panel does the climate no harm, even if it is old or holds a lot of gas. One leaking panel weighs more than many tight ones. Waiting is defensible for panels you know for sure are tight, but not for the leaking ones.',
+          options: ['The oldest panels, because they will start leaking first', 'The panels topped up often, because they already leak', 'The panels with the most gas, because the most can escape', 'The panels of a type that leaks more, because they are next'],
+          answer: 'The panels topped up often, because they already leak',
+          close: 'The panels of a type that leaks more, because they are next',
+          why: 'Topping up means that gas has leaked away, and that goes on as long as the panel stays. A type with known problems is a good second: you start there if no panel has been topped up yet. A tight panel does the climate no harm, even if it is old or holds a lot of gas.',
         },
         {
           q: 'Europe bans strong greenhouse gases in new switchgear panels. Not everything at once: each voltage has its own date. Put the groups from the earliest to the latest date.',
@@ -1908,10 +1908,10 @@ export default {
           why: 'The protection measures just what comes out of the substation. If the farm supplies part, that can stay below the set limit. Engineers call this blinding.',
         },
         {
-          q: 'Two cables leave a substation. There is a short circuit on cable A. Nothing is wrong on cable B, but the solar farm on B sends current back, towards the fault on A. Because of that B switches off too. How do you prevent that?',
-          options: ['With protection that switches off faster at high current', 'With protection that also sees which way the current flows', 'With a larger fuse at the solar farm on cable B', 'With a rule that the solar farm goes off in a short circuit on cable A'],
-          answer: 'With protection that also sees which way the current flows',
-          why: 'The protection of B saw a lot of current and thought the fault was on B. But that current was flowing out of B, not into it. Directional protection also looks at the direction, and then B stays on. Switching off faster makes it worse.',
+          q: 'Cable A has a short circuit. The solar farm on healthy cable B feeds current back to that fault, and B switches off too. A fault on B must still trip B quickly and surely. How do you solve this?',
+          options: ['With protection on B that trips at a higher current', 'With protection on B that also sees the direction', 'With protection on B that waits a little longer', 'With protection on B that trips even faster'],
+          answer: 'With protection on B that also sees the direction',
+          why: 'The protection saw a lot of current and took it for a fault on B. But that current was flowing out of B, not in. With the direction added, B stays on. Waiting longer can work too, but then a real fault on B burns longer. A higher limit can miss such a fault. That is dangerous.',
         },
         {
           q: 'Two rules apply to a large solar farm. If the voltage dips for a moment, it must stay on. If the link with the grid is gone altogether, it must switch off. Why are those rules opposite?',
@@ -2562,9 +2562,9 @@ export default {
         },
         {
           q: 'An inspector checks a factory’s switchgear panels. They date from 1978. The factory boss says: “When they were built, they were approved.” What does the inspector test against?',
-          options: ['The rules of 1978, because the panels were built then', 'The booklet that the maker of the panels supplied', 'What the grid operator itself uses in its stations', 'What we consider safe today, with what we know now'],
-          answer: 'What we consider safe today, with what we know now',
-          why: 'The people who work there now deserve today’s level of safety. That is called the state of the art. The panel does not have to meet every new building rule, but a difference counts as a defect. The person responsible then judges how big the risk is.',
+          options: ['The rules of 1978, as long as the panels were not rebuilt', 'The instructions of the panel maker, if they still exist', 'The demands of the grid operator, which supplies the power', 'The safety level of today, even though they are old'],
+          answer: 'The safety level of today, even though they are old',
+          why: 'The people who work there now run the risk now. That is why the state of the art counts: what we consider safe today. A difference from that is a defect, and the person responsible judges how big the risk is. The rules of 1978 explain why the panel was built that way, not whether it is safe enough now.',
         },
         {
           q: 'A factory has a room of its own with 10,000-volt switchgear panels. Nothing ever goes wrong, so nobody ever goes there. How often must someone at least go and look, according to the standard?',

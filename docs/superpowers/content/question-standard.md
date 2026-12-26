@@ -65,6 +65,22 @@ The test: print the options without the question. If you can point at the right 
 | `pm.land.lsw#r3`: fifteen checks a day take two hours that Kees does not have. Right: cut the card to three or four | "Een digitale app invoeren die de tijdstippen van de checks vastlegt" | "Met hem per punt een vaste tijd op de dag afspreken" | Right for someone who forgets; the two hours in the question rule it out |
 | `pm.stuck.rootcause#r2`: when do you stop asking why? Right: at something someone can do differently this week | "Zodra je weet op welke afdeling het misgaat" | "Bij iets waar het hele team het over eens is" | Agreement feels like an end point; the feedback shows that a team also agrees on "the culture" |
 
+Measured with a cheap reader (haiku) that knows neither the course nor the key, 26 December. Pure guessing gives 25 percent.
+
+| Set | Right from the options alone | Sure and right |
+|---|---|---|
+| Random sample, Engineering / Projects / Speaking / World | 66 / 66 / 55 / 60% | 25 / 36 / 25 / 18% |
+| Level 4, the weakest questions of Engineering B, Speaking and World: old | 96% | 69% |
+| The same questions after one writer and one fresh reader | 71% | 35% |
+| Level 4, the weakest questions of Projects: old | 92% | 65% |
+| The same questions after one writer and one fresh reader | 60% | 19% |
+
+So a repair at least halves the certain picks, and a second round on the same questions gains little. Rules from this:
+
+- A new module: run `node scripts/guess-sheet.mjs make` on its lesson questions before its last review, have a haiku reader fill in the sheets, and give the ids that were picked surely and rightly to the writer. Aim: at most one in four sure and right.
+- In a factual subject (the EU, the climate) the reader also uses what it knows: a wrong option that is simply untrue falls away without the question. Look at the options before you send them back; when each is a mistake people really make, the question is good.
+- An existing module: only the questions that two readers picked rightly, one of them surely. Leave pure knowledge (a law, a name, a year) alone.
+
 Measuring: the maker cannot do this test. Give a fresh reader each question once, old or new version, never both: whoever sees both recognises the option that stayed the same.
 
 ## 4. The new kinds (data shape from design 2.3; the engine is F1)

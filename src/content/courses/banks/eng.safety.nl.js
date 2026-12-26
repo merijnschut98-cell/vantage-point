@@ -206,7 +206,7 @@ export default {
       id: "b20",
       topic: "energy",
       level: 4,
-      source: { lesson: "eng.safety.arcflash", quote: "De zone rond de zone voor werken onder spanning, waar werk maatregelen vraagt zoals afschermen, afstand of toezicht." },
+      source: { lesson: "eng.safety.arcflash", quote: "Mensen zonder die instructie mogen het alleen als een vakbekwaam persoon steeds toekijkt." },
       q: "Schoonmakers moeten de vloer van een ruimte met schakelkasten droog vegen. Achter een vast scherm staan koperen rails met stroom erop. De schoonmakers hebben geen elektrische opleiding. Mag dit?",
       options: ["Ja, met het scherm dicht en een vakbekwaam persoon erbij","Ja, als ze zelf minstens een handbreedte van het scherm wegblijven","Ja, als ze pakken dragen die tegen een vlamboog beschermen","Nee, want zonder elektrische opleiding mag je daar niet binnen"],
       answer: "Ja, met het scherm dicht en een vakbekwaam persoon erbij",

@@ -964,15 +964,15 @@ export default {
           "why": "The median, the middle week, does not shift with one outlier, and 46 is the real number of running weeks. But a quiet summer is not like the rest of the year. Without a correction you carry that quiet over into the busy months, and the amount is off."
         },
         {
-          "q": "The controller asks how sure your yearly amount is. The effect is measured at about 60,000 euro, but it depends on the busy autumn and the ramp-up. How do you present it?",
+          "q": "Your project delivers an estimated 60,000 euro a year: 45,000 with a quiet autumn, and 70,000 if everyone learns quickly. The controller wants to be able to check how certain it is. How do you put it in your report?",
           "options": [
-            "As one amount of 60,000 euro, with the calculation in the appendix",
-            "As the lowest amount you are sure of, without the assumptions",
-            "As a range of 45,000 to 70,000 euro, with the assumptions alongside",
-            "As a percentage of the baseline, so the controller converts it to euro"
+            "As 60,000 euro, with the calculation in the appendix",
+            "As at least 45,000 euro, with the calculation in the appendix",
+            "As 45,000 to 70,000 euro, with the assumptions alongside",
+            "As 60,000 euro, with a margin of ten percent"
           ],
-          "answer": "As a range of 45,000 to 70,000 euro, with the assumptions alongside",
-          "why": "A range with assumptions shows what you know and what you do not. The controller can check each assumption; a falsely certain amount falls at the first question."
+          "answer": "As 45,000 to 70,000 euro, with the assumptions alongside",
+          "why": "With the range and the assumptions the controller sees what it depends on, and can judge the autumn himself. At least 45,000 is safe, and fits when he only asks for a lower limit for his budget. A fixed ten percent comes from nowhere."
         },
         {
           "q": "Thanks to your project a line that sells everything runs 5 extra hours a week, 40 weeks a year. Each hour brings 320 euro after variable costs. In the first year you reach only 60% of that effect. How much does that first year bring?",
@@ -1969,26 +1969,26 @@ export default {
           "why": "The project manager prepares the closure and proposes it; the steering group, which also once started the project, decides."
         },
         {
-          "q": "You are closing a project. The new way of working works, but only the day shift has been trained in it. So in the evening things can still go wrong. What do you do with that at closing?",
+          "q": "Your project stops on Friday. On the evening shift only one operator can handle the new way of working. If he is ill, things can go wrong. Training more people is not possible this year. Where do you put that?",
           "options": [
-            "Take it off the risk list, because the training in the new way of working was given",
-            "Leave it on the project’s list of problems, because it is already happening",
-            "Put it in the final report as a limitation, without anyone becoming its owner",
-            "Put it on the department’s risk list with an owner, and tell the client as well"
+            "On the open-items list, as a task with an end date",
+            "In the final report, among the limitations of the project",
+            "On your firm’s risk list, with you as the owner",
+            "On the department’s risk list, with the shift leader"
           ],
-          "answer": "Put it on the department’s risk list with an owner, and tell the client as well",
-          "why": "The project stops, so soon nobody will read a project list any more. The department stays, and an owner can get the evening shift trained. The risk that is left after your measures is called a residual risk."
+          "answer": "On the department’s risk list, with the shift leader",
+          "why": "It can still happen and nobody can solve it now: that is a risk, not a task. The open-items list fits as soon as the training can be planned. After Friday there is no project any more, so someone in the department must watch it. What remains after your measures is called a residual risk."
         },
         {
-          "q": "A year after the project a new line manager wants to abolish the buffer of two pallets. He does not know the reason for it. Which document should have gone to the archive at closing for this?",
+          "q": "In a project the steering group chose a buffer of two pallets instead of one. A year later a new manager wants to abolish it, because nobody remembers why it is there. In which document should that be explained?",
           "options": [
-            "The decision log, with what was decided, by whom and why",
-            "The issue log, with the problems that arose during the project",
-            "The open-items list, with an owner and a date per item",
-            "The closure notification to everyone who was involved in the project"
+            "In the project’s decision log",
+            "In the project’s issue log",
+            "In the project’s risk register",
+            "In the project’s lessons report"
           ],
-          "answer": "The decision log, with what was decided, by whom and why",
-          "why": "The reason behind a decision is forgotten after a year. Whoever can read the decision log does not reverse a good decision by accident."
+          "answer": "In the project’s decision log",
+          "why": "The decision log says what was chosen, by whom and why. That is why it goes to the archive. The risk register may name the breakdown the buffer helps against, but not why it became two. The lessons report is for a next project."
         },
         {
           "q": "You are closing a warehouse move and going through the risk register. Which of these risks may you strike as lapsed?",
@@ -2969,15 +2969,17 @@ export default {
           "why": "People do not even open the knowledge base, so faster searching helps little. Age is not the problem either: even whoever finds the newest lesson still does not know what to do. A lesson has to be concrete and come to the work. So put it in the template or checklist that people use anyway."
         },
         {
-          "q": "After a construction project your team has eighteen lessons on post-its. The firm has a start template, a closing checklist and a monthly knowledge session. What is the best approach?",
+          kind: 'best',
+          "q": "After a project your team has eighteen lessons. You want colleagues who were not there to do their next project differently too. Nobody opened the previous lessons report. What is the best approach?",
           "options": [
-            "Put all eighteen in the lessons report, with two sentences of explanation each",
-            "Group the eighteen by theme and tell one story per theme in the knowledge session",
-            "Pick three, each with an owner and a place in the template or the checklist",
-            "Pick six and put the rest in the lessons report, without owners"
+            "Sort the eighteen lessons by theme in a new lessons report",
+            "Tell the three strongest as a story in the monthly knowledge session",
+            "Put the three strongest as a line in the template for the start",
+            "Divide the eighteen, so that team members pass on a few"
           ],
-          "answer": "Pick three, each with an owner and a place in the template or the checklist",
-          "why": "Three lessons that land in the work change more than eighteen that stay in a report. Six lessons without an owner get no further than the report, and every lesson added makes follow-up heavier. Eighteen lessons on sticky notes are, a month later, mainly eighteen sticky notes."
+          "answer": "Put the three strongest as a line in the template for the start",
+          close: 'Tell the three strongest as a story in the monthly knowledge session',
+          "why": "Everyone who starts a project uses the template, also those who do not know you. A story sticks better, and is best when people first have to believe it is needed, but whoever misses that session does not hear it. Give each lesson an owner as well."
         }
       ],
       "practice": [
@@ -3957,15 +3959,15 @@ export default {
           "why": "A phase-out is done when the owner does the work alone. A month on her own, snags included, shows that. A team’s opinion, a month with you beside her or a single good run does not."
         },
         {
-          "q": "Your work with the client is coming to an end and you do not want to leave a dependency behind. Which question do you ask for each task you do now?",
+          "q": "In six weeks you leave a client. There is a clear manual for your tasks, but nobody at the client has ever done them. Which question do you now ask about each task?",
           "options": [
-            "Who can do this after me, and what do they need to be able to do it?",
-            "How do I record this so the client can call me if something goes wrong?",
-            "Which task do I keep myself the longest, so the quality is safeguarded?",
-            "Which task do I hand to a colleague at my firm?"
+            "Who at the client can do this later, and what must they practise?",
+            "Where is this described, and who will know how to find it?",
+            "How long can they reach me about this, and on which days?",
+            "Which colleague at my firm can take this over from me later?"
           ],
-          "answer": "Who can do this after me, and what do they need to be able to do it?",
-          "why": "Knowledge transfer is a goal: asking for each task who can do it after you leaves the capability with the client. The other questions keep the work with you or your firm."
+          "answer": "Who at the client can do this later, and what must they practise?",
+          "why": "The description is there already; what is missing is someone who can do it. Let that person do it now, while you are still there. Asking where it is written helps when people already know the work. Staying available or sending a colleague keeps the work with your firm."
         }
       ],
       "practice": [

@@ -260,10 +260,10 @@ export default {
       title: 'Strategy maps and testing the links',
       pre: [
         {
-          q: 'Kaplan and Norton draw a strategy as a map with four layers: learning, processes, customers and money. Arrows run between the layers. What does such a map show?',
-          options: ['Which director is in charge of which layer', 'Which layer matters most this year', 'Which department works in which layer', 'How one layer makes the next one better'],
-          answer: 'How one layer makes the next one better',
-          why: 'Better trained people make fewer mistakes, for example. So the customer gets his order on time and buys more often. That way you see why training can bring in money. A separate list per layer does not show that link.',
+          q: 'A board draws its strategy as a map with four layers: learning, processes, customers and money, with arrows between them. The financial director wants to drop a training: “It brings in nothing.” What does the map show him?',
+          options: ['How much the training costs next to what it brings in', 'Which processes must improve before the training', 'Which employees need the training the most', 'Through which steps the training should earn money'],
+          answer: 'Through which steps the training should earn money',
+          why: 'The arrows run from learning to money: better trained people make fewer mistakes, the customer gets his order on time and buys more often. Whether that really happens here you still have to measure. What the training costs is in the budget. Kaplan and Norton call this a strategy map.',
         },
       ],
       teach: [
@@ -290,10 +290,10 @@ export default {
           why: '31 − 9 = 22; 22 + 2 = 24 measures.',
         },
         {
-          q: 'A company draws its strategy as objectives with arrows between them, for example from “more training” to “more profit”. The researcher Nørreklit criticised such maps. What was her point?',
-          options: ['They hold too few objectives about money for large companies', 'They have no room for objectives outside the four fixed areas', 'They were designed for services and do not work in plants', 'An arrow does not prove that one thing causes the other'],
-          answer: 'An arrow does not prove that one thing causes the other',
-          why: 'An arrow sounds logical, but perhaps profit rises for another reason. And the effect may take a year to show, while the map does not say so. So check whether the expectation comes true instead of believing the arrow.',
+          q: 'On a company’s strategy map an arrow runs from “more training” to “more profit”. This year both went up. “You see, the map is right,” says the director. Which objection fits the criticism of researcher Hanne Nørreklit?',
+          options: ['“Training belongs under processes on a map like that.”', '“Profit is not a good figure to follow a strategy.”', '“A map like that needs more arrows between the goals.”', '“The profit may have risen because of something else.”'],
+          answer: '“The profit may have risen because of something else.”',
+          why: 'An arrow is an expectation, not proof. Perhaps the market picked up. Training may also take a year to have an effect, and then this profit does not belong to it. So look at what happens between the two: did the trained people really make fewer mistakes?',
         },
         {
           q: 'You expected orders to be finished sooner if you changed over the busiest machine faster. After six months changeovers are a third shorter, but orders still take as long. What do you do first?',
@@ -593,10 +593,10 @@ export default {
       title: 'Targets and variation: Deming’s challenge',
       pre: [
         {
-          q: 'W. Edwards Deming believed that results mainly come from how the work is set up, and less from how hard people try. So what did he think of numerical goals for employees?',
-          options: ['Raise them year after year, so the work keeps getting better', 'Abolish them, and help people do their work better', 'Link them to a bonus, so that someone really goes for it', 'Discuss them daily, so that the work stays on course'],
-          answer: 'Abolish them, and help people do their work better',
-          why: 'Imposing a number changes nothing about the machines, the material or the method. People then start rushing or shifting the number. A bonus or a higher goal makes that worse. This is point 11 of his 14 points for management.',
+          q: 'A supervisor gives his operators a target: 2 percent scrap at most. It has been around 4 percent for a year, in all shifts, because of play in an old machine. What would quality thinker Deming have advised him?',
+          options: ['“Set the target at 3 percent, then it is achievable.”', '“Take the target away and have the machine repaired.”', '“Link the target to a bonus, then it comes alive.”', '“Discuss the target daily, then it will drop by itself.”'],
+          answer: '“Take the target away and have the machine repaired.”',
+          why: 'The operators can do nothing about the play, so a target only adds pressure. Then people start to rush or shift the figures. A more achievable target does not change the machine either. Deming kept asking: by what method? In his 14 points he wanted to abolish numerical targets on the floor.',
         },
       ],
       teach: [
@@ -615,10 +615,10 @@ export default {
       said: 'What you hear in projects: “Fine, ninety percent. By what method?”',
       recall: [
         {
-          q: 'A team has to deliver 95% of orders on time and achieves 85%. The end of the month is near. Which response makes sure that customers also get their orders on time more often next month?',
-          options: ['Enter late orders in the system next month instead', 'Count an order that is one day late as on time', 'Work overtime until this month’s late orders are gone', 'Make sure materials are ready when an order starts'],
-          answer: 'Make sure materials are ready when an order starts',
-          why: 'This removes a cause of the delay, and that still works next month. Nobody keeps up overtime for long. Shifting orders or the definition makes the number look better, but the customer waits just as long. This division comes from Brian Joiner.',
+          q: 'A team delivers 85% of the orders on time; the target is 95%. With most late orders the material reached the machine too late. What will still get customers their orders on time more often in three months?',
+          options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order once its material is lying ready'],
+          answer: 'Start an order once its material is lying ready',
+          why: 'This takes away what makes orders stand still, and it still works in three months. An extra shift helps to clear a backlog, but after that it comes back. Giving priority makes other orders late. And whether it goes wrong at the supplier or in your own warehouse, you do not know yet.',
         },
         {
           q: 'Monthly on-time delivery is stable: it varies around 88% with no trend and no change in method. The target is set at exactly 88%. Over the next 12 months, about how many months do you expect below the target?',
@@ -629,16 +629,17 @@ export default {
           why: 'In a stable process about half the values fall below the average: half of 12 is about 6 months.',
         },
         {
-          q: 'A warehouse gets one goal: pack 500 orders a day. In “Goals gone wild”, the researcher Ordóñez and her colleagues warn that a goal like this can also do harm. What kind of harm do they have in mind?',
-          options: ['People no longer know how many orders a day have to be done', 'People pack fewer orders than when there was no goal', 'People want a bonus from now on when they reach the goal', 'People watch less for mistakes or cheat with the count'],
-          answer: 'People watch less for mistakes or cheat with the count',
-          why: 'With only a number in mind, people pay less attention to the rest, and sometimes they cheat to reach it. The authors did not say that a clear goal works worse than “do your best”: the number of orders may well go up. The harm is in what you don’t count.',
+          lintOk: 'De opties zijn vier dingen om na te kijken; 500 en 510 komen uit de vraag, een extra vakwoord maakt ze niet duidelijker',
+          q: 'A warehouse gets one goal: pack 500 orders a day. After a month it manages 510. Researcher Lisa Ordóñez warns that such a goal can also do harm. So what do you check?',
+          options: ['Whether 500 is still high enough for this team', 'Whether the team expects a reward for reaching 510', 'Whether the shifts find the goal equally important', 'Whether more wrongly packed orders are coming back'],
+          answer: 'Whether more wrongly packed orders are coming back',
+          why: 'With one number in mind people watch less for what is not counted, such as mistakes. Sometimes they even cheat with the count. A higher goal seems logical after 510, but first you must know where that gain comes from. Put a second figure next to it, such as the number of mistakes.',
         },
         {
-          q: 'A director wants to give four teams a hard, precise target. Which team will that probably help most?',
-          options: ['A team that hears the target from the director in person', 'A team that is mainly held back by old machines and late material', 'A team whose bonus depends on the target', 'A team that knows how to do it and controls the means itself'],
-          answer: 'A team that knows how to do it and controls the means itself',
-          why: 'If people know how to do it and have what they need, working harder really pays off. If it is down to old machines or late material, there is little they can do. Pressure, for example from a bonus, then leads to excuses and massaged figures.',
+          q: 'A director wants to give one team a hard, precise target, to see whether that works. He chooses from four teams. With which team is it most likely to help?',
+          options: ['A team that had a bad year and wants to prove itself', 'A team that often waits for work from another department', 'A team that has just started with a new machine', 'A team that has its own schedule and a fixed way of working'],
+          answer: 'A team that has its own schedule and a fixed way of working',
+          why: 'A hard target helps when people know how to do it and control the means themselves. The team that wants to prove itself is motivated, but after a bad year there is little room for misses. Waiting for others or a new machine is not something you solve by trying harder.',
         },
       ],
       situation: {
@@ -928,10 +929,10 @@ export default {
       title: 'Coaching the leader in the review',
       pre: [
         {
-          q: 'In Amy Edmondson’s study of hospital nursing teams, the better teams reported more medication errors. What was her explanation?',
-          options: ['The better teams had more new nurses on their wards', 'The better teams worked longer shifts with more patients', 'Their managers counted errors more strictly than others', 'They felt safe to speak up, so more errors came to light'],
-          answer: 'They felt safe to speak up, so more errors came to light',
-          why: 'They probably didn’t make more errors; they reported more, because it was safe to.',
+          q: 'Two hospital wards have equally serious patients and equally experienced nurses. Ward A works together better, but reports far more medication errors than ward B. What is the most likely explanation, following researcher Amy Edmondson?',
+          options: ['On A trust is greater, so people look less for errors', 'On A the management is stricter, so it counts more errors', 'On A it is busier, so more goes wrong as well', 'On A it is safer to speak, so you hear about more'],
+          answer: 'On A it is safer to speak, so you hear about more',
+          why: 'Probably B makes as many errors, but there they stay under the table. In Edmondson’s study it was the better teams that reported more. Strict management often works the other way: people report less. So do not be pleased too soon with a ward that reports nothing.',
         },
       ],
       teach: [
@@ -958,16 +959,16 @@ export default {
           why: '42 + 6 = 48 contributions; 6 / 48 = 0.125, so 12.5% were questions.',
         },
         {
-          q: 'A team is “psychologically safe”, a term from the researcher Amy Edmondson. What do you notice in that team?',
-          options: ['Nobody has been injured at work for a full year', 'Nobody there is judged on the results of their work', 'People admit a mistake without fearing the consequences', 'The targets are not raised in the course of the year'],
-          answer: 'People admit a mistake without fearing the consequences',
-          why: 'People dare to say something because they are not afraid of being laughed at or punished. So problems come up early. It does not mean that things are easy: standards can be high, and people may hold each other to results.',
+          q: 'You visit four teams and want to know where it is “psychologically safe”: where people dare to say what goes wrong. In which meeting do you see that most clearly?',
+          options: ['The meeting where people quickly agree with one another', 'The meeting where a mistake is forgiven and they move on', 'The meeting where someone brings up their own mistake', 'The meeting where the mood is good and people laugh a lot'],
+          answer: 'The meeting where someone brings up their own mistake',
+          why: 'Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy.',
         },
         {
-          q: 'In the meeting the plant manager cut off a team leader three times. After that nobody said anything. Yet he wants people to report problems. How do you tell him what you saw?',
-          options: ['The same day, in private, with this moment as the example', 'Right after the meeting, with the team leaders still there', 'In two weeks, in your regular talk about the project', 'The same day by e-mail, with the team leader in copy'],
-          answer: 'The same day, in private, with this moment as the example',
-          why: 'When his people are there or reading along, he has to defend himself. One on one he can listen. If you do it the same day, he still knows exactly what he said. In two weeks he has forgotten, and there have been more meetings in which nobody reported anything.',
+          q: 'A plant manager cut off a team leader three times. After that nobody said anything, while he wants people to report problems. An hour later you talk to him in private. How do you begin?',
+          options: ['“You cut Jan off three times. After that it went quiet.”', '“Your meeting did not feel safe for people today.”', '“A few team leaders think you are a poor listener.”', '“Next time, let your people finish what they are saying.”'],
+          answer: '“You cut Jan off three times. After that it went quiet.”',
+          why: 'This is what you saw and what happened next, and there is no arguing about that. Then ask what he wanted to achieve with the meeting. A tip can come after that: if it comes first, he does not know why. With a judgement, or what others think, he starts to defend himself.',
         },
         {
           q: 'You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?',
@@ -1293,16 +1294,16 @@ export default {
           why: '2.66 × 4.0 = 10.64, and 85 + 10.64 = 95.64. If a week goes above that limit, something has probably really changed and you look for the cause. A week of 92 may just be chance. The number 2.66 is a fixed factor for this kind of chart (XmR chart).',
         },
         {
-          q: 'A weekly number has moved around 82% in the same way for half a year. There are no strange outliers. The target is 90%. What do you have to do to reach that target?',
-          options: ['Have the weeks below 90% explained in the meeting', 'Work out again on a weekly basis how much the number varies', 'Change the way of working, because that produces this result', 'Set the target a little lower, so that more weeks are green'],
-          answer: 'Change the way of working, because that produces this result',
-          why: 'The weeks differ by chance, so you will not find a cause in a single week. As long as the work stays the same, it will be about 82% again. Having every low week explained costs time and gives you excuses, not a better number.',
+          q: 'A weekly figure has moved around 82% for half a year, without strange outliers. The target is 90%. The team faithfully discusses the bad weeks, but keeps finding a different cause. What brings the target closer?',
+          options: ['Look into the bad weeks more thoroughly, with more time', 'Raise the target in steps: first 84%, then 87%', 'Set up the work itself differently, for good and bad weeks', 'Compare the bad weeks with the best weeks of the year'],
+          answer: 'Set up the work itself differently, for good and bad weeks',
+          why: 'Without outliers a bad week is simply chance, and there you will not find a cause. This work delivers about 82%, so the work must change. Looking into a bad week is good when the figure falls outside its normal limits. Another target does not change the work.',
         },
         {
-          q: 'A chart shows a weekly figure, with a centre line and limits for ordinary variation. Which pattern counts as a signal under the usual rules?',
-          options: ['One week below the target line', 'Two weeks in a row lower than the week before', 'Nine weeks in a row above the average', 'The lowest week of the last month'],
-          answer: 'Nine weeks in a row above the average',
-          why: 'Without a change, a week falls above the average as easily as below it, like heads or tails. Nine times the same side is then very unlikely, so something has probably changed. A lowest week or two weeks of falling simply happens all the time.',
+          q: 'A weekly figure averages 85 and normally moves between 74 and 96. From week to week it differs by 13 points at most. The target is 90. Which pattern tells you that something has really changed?',
+          options: ['One week at 76, the lowest of the year', 'Three weeks in a row below the target of 90', 'Nine weeks in a row between 86 and 89', 'A drop from 90 to 80 in one week'],
+          answer: 'Nine weeks in a row between 86 and 89',
+          why: 'Without a change a week falls above 85 as easily as below it. Nine times on the same side is then very unlikely. The drop of ten points is alarming, but falls within the ordinary variation, just like 76. The target says what you want, not what has changed.',
         },
         {
           q: 'With a team’s weekly numbers you work out between which limits the number normally moves up and down. What do you know then?',

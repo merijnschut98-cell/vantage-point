@@ -679,15 +679,15 @@ export default {
       "title": "Least privilege and account management",
       "pre": [
         {
-          "q": "A process engineer reads email and browses with the same account that is used to administer servers. What is the biggest risk?",
+          "q": "A process engineer reads his email and manages servers with the same personal account. The password is long and nobody else knows it. You give him a second account, for management work. What does the plant mainly gain from that?",
           "options": [
-            "His admin account gets extra spam to deal with through email",
-            "The risk is small as long as the password is long enough",
-            "His PC gets slower because of the extra rights",
-            "One phishing email gives the attacker admin rights at once"
+            "Fewer false emails end up in his mailbox",
+            "His password is harder for an attacker to guess",
+            "You can see better that he changed something on a server",
+            "A click on a false email no longer gives admin rights"
           ],
-          "answer": "One phishing email gives the attacker admin rights at once",
-          "why": "Malware runs with the rights of whoever clicks. With a separate admin account for admin work, a click in the email only hits an ordinary account."
+          "answer": "A click on a false email no longer gives admin rights",
+          "why": "Malicious software works with the rights of whoever clicks. With one account an attacker gets the servers straight away through the email; a long password does not help against that. That he changed something you could already see, because the account was personal. With a shared account that would be the gain."
         }
       ],
       "parts": [
@@ -816,15 +816,15 @@ export default {
           "why": "Nobody keeps an eye on the account of someone who has left. If another person uses it, it goes unnoticed. HR is the first to know who is leaving and when. If the closing follows from that date automatically, nobody has to remember it."
         },
         {
-          "q": "Operators of a line share one login on the operating screen (HMI). You want to be able to see afterwards who did what, without slowing the work down. What works best?",
+          "q": "Operators of a line share one login on the control screen. You want to be able to see who changed a setting. Writing down changes was forgotten, and looking at the screen has to stay quick. What do you choose?",
           "options": [
-            "Everyone gets a personal admin account on the HMI",
-            "The shared account gets a longer password that is changed monthly",
-            "Shared for viewing, own badge for changing settings",
-            "The HMI gets no login any more, so nobody feels shut out"
+            "A personal login for everybody, also for viewing",
+            "A shared login, with a list to sign off changes",
+            "A shared login for viewing, a badge for changing",
+            "A shared login per shift, with its own password"
           ],
-          "answer": "Shared for viewing, own badge for changing settings",
-          "why": "Someone who is just looking cannot break anything and so need not log in each time. Whoever changes a setting must be traceable later, because that is how you find the cause of scrap. Making everyone an administrator does give names, but also far too many rights."
+          "answer": "A shared login for viewing, a badge for changing",
+          "why": "Whoever looks cannot change anything and so does not have to log in all the time. Whoever changes a setting must be traceable later, because that is how you find the cause of rejects. A personal login for everything gives names too, but makes viewing slow. A login per shift does not tell you which person it was."
         },
         {
           "q": "A plant starts working with least privilege: you get what your task needs, for as long as it is needed. What fits that? Select all that apply.",
@@ -2644,15 +2644,15 @@ export default {
           "why": "The clock runs from the moment you know something serious is going on, not from the end of the investigation. So Friday evening counts, and the weekend too. The first report may be short: it is a warning. Agree beforehand who may decide outside office hours whether something is serious enough."
         },
         {
-          "q": "In a ransomware attack, staff data was stolen too. What must happen besides the report under the Dutch Cybersecurity Act?",
+          "q": "In a ransomware attack, copies of employees' passports were stolen too. The attack itself has already been reported under the Cyberbeveiligingswet (the Dutch cybersecurity act). Which report must be added because of those stolen copies?",
           "options": [
-            "Nothing, because one report to the NCSC covers the whole situation",
-            "A message to the affected employees instead of a report to any authority",
-            "Report to the Dutch Data Protection Authority",
-            "A report to the Chamber of Commerce within a week"
+            "An addition to the report to the NCSC, the cyber centre",
+            "A message to the employees, instead of a report",
+            "A data breach report to the data protection authority",
+            "A report to the police, within 72 hours of the attack"
           ],
-          "answer": "Report to the Dutch Data Protection Authority",
-          "why": "The GDPR has its own reporting obligation for personal data breaches. It runs alongside the reporting obligation of the Dutch Cybersecurity Act."
+          "answer": "A data breach report to the data protection authority",
+          "why": "Passports are personal data, so this is a data breach too. The privacy law (GDPR) applies to that, with its own report within 72 hours. It runs alongside the first report. Warning the employees is needed here as well, but does not replace the report. Going to the police is wise, but does not follow from the privacy law."
         },
         {
           "q": "An incident that is “significant” under the Cybersecurity Act has to be reported. Which of these probably are? Select all that apply.",
@@ -3527,15 +3527,15 @@ export default {
       "said": "What the plant manager says in the review: “We’re not looking for someone to blame. We’re looking for why it could happen, and who takes which action.”",
       "recall": [
         {
-          "q": "After an incident the director wants to know who made the mistake. Why do you argue for a review without blame?",
+          "q": "After a cyberattack the director wants to know who made the mistake, “because this must not happen again”. You propose a review without blame. What is your strongest argument for him?",
           "options": [
-            "So people say honestly what happened and you find the system cause",
-            "So the review takes less time and is finished sooner for the whole board",
-            "So the insurer pays out faster after the incident",
-            "So you do not have to report the review to the NCSC"
+            "“Then people tell honestly what happened.”",
+            "“Then the review is finished with fewer meetings.”",
+            "“Then the insurer pays out the damage sooner.”",
+            "“Then the mood in the team stays good after the attack.”"
           ],
-          "answer": "So people say honestly what happened and you find the system cause",
-          "why": "Whoever expects punishment keeps things back. Without blame the real causes surface, such as missing processes."
+          "answer": "“Then people tell honestly what happened.”",
+          "why": "The director wants to prevent a repeat, and for that he has to know what really happened. Whoever expects punishment keeps things quiet, and then a missing check, for example, stays missing. A good mood is pleasant, but does not answer his concern. The improvement actions still get an owner and a date."
         },
         {
           "q": "A cyber attack stops the plant for three days. The director wants to know what it costs the company in total. Which sum is right?",
@@ -3560,15 +3560,15 @@ export default {
           "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
-          "q": "In 2017 the NotPetya malware took down the systems of food company Mondelez. The insurer, Zurich, did not want to pay: the policy excluded acts of war. Mondelez went to court. What is the lesson for your own insurance?",
+          "q": "In 2017 the malware NotPetya brought down the food company Mondelez. Insurer Zurich refused to pay: to them it was an act of war, which the policy excluded. The dispute took years. What do you do for your company?",
           "options": [
-            "Insurance covers the whole damage if you go to court",
-            "An insurer cannot invoke war after a cyber attack",
-            "Check beforehand which kinds of attack are not covered",
-            "Report an attack to the insurer first and then to the government"
+            "Look for a policy that also covers ransom you pay",
+            "Make a playbook to record the damage quickly",
+            "Check now which kinds of attacks the policy excludes",
+            "Check now whether your backups meet the policy"
           ],
-          "answer": "Check beforehand which kinds of attack are not covered",
-          "why": "The case dragged on for years and was settled only in 2022. All that time Mondelez did not know whether money would come. So find out now what your policy excludes, so that you know which damage you must be able to bear yourself. After an attack it is too late to arrange that."
+          "answer": "Check now which kinds of attacks the policy excludes",
+          "why": "It was not about the size of the damage or about poor security, but about an exclusion in the policy. So find out now which damage you have to bear yourself. Checking whether your backups comply is wise too, because many policies demand that, but it would have changed nothing in this dispute."
         },
         {
           "q": "After ransomware you bring the systems back. Put them in the right order.",
@@ -3604,15 +3604,15 @@ export default {
           "why": "Cleaning an infected PC is risky, because you never know for certain that you found everything; rebuilding is safer. People only tell honestly what went wrong if they do not expect punishment. By asking why again and again you find the root cause, and without an owner and a date an improvement is left lying."
         },
         {
-          "q": "A company without usable backups considers paying the ransom. What do the police and the NCSC advise?",
+          "q": "Ransomware has encrypted all the files of a company, and there are no usable backups. Management is considering paying the ransom. What do the police and the NCSC, the national cyber centre, advise?",
           "options": [
-            "Not to pay: no guarantee you get the data back, and it funds the next attack",
-            "To pay quickly, because the price rises daily",
-            "To pay when the insurer agrees, since the data will then be safe and returned to you",
-            "To pay half now and half once the data are back"
+            "Do not pay: you cannot know whether the files come back",
+            "Do not pay: it is forbidden by law for companies in the Netherlands",
+            "Do pay, if the attacker first returns a sample file",
+            "Do pay, if the insurer approves the amount beforehand"
           ],
-          "answer": "Not to pay: no guarantee you get the data back, and it funds the next attack",
-          "why": "Paying funds the next attack and promises nothing. Some companies still pay when there is no backup; that stays a board decision with legal advice."
+          "answer": "Do not pay: you cannot know whether the files come back",
+          "why": "Getting one file back does not prove that the rest will follow, and the money funds the next attack. Paying is not forbidden for companies: the Dutch government urgently advises against it, and the company weighs it up itself (as of April 2026). That remains a decision for management, with legal advice."
         }
       ],
       "situation": {

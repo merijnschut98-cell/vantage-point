@@ -22,6 +22,7 @@ export default {
         {
           "id": "position",
           "title": "Standpunt en belang",
+          "model": { "id": "pm.negotiate.interests.position", "after": 0 },
           "teach": [
             "Een standpunt is wat iemand zegt te willen: “We moeten het rapport vrijdag hebben”, “De prijs moet 10% omlaag”. Een belang is waarom hij dat wil: een directieoverleg op maandag, een bezuiniging die hij moet laten zien.\n\nRoger Fisher en William Ury noemen hun methode principieel onderhandelen, ook wel de Harvard-methode (Getting to Yes, 1981): wie over standpunten onderhandelt, graaft zich in; wie naar belangen kijkt, ziet ruimte voor opties."
           ],
@@ -264,6 +265,7 @@ export default {
         {
           "id": "theirs",
           "title": "Het alternatief van de ander",
+          "model": { "id": "pm.negotiate.batna.theirs", "after": 0 },
           "teach": [
             "Schat ook die van hen in. Wat gebeurt er met hen zonder deal: een andere leverancier, het zelf doen, wachten?\n\nDe ruimte tussen jouw ondergrens en die van hen is de ZOPA, de zone waarin een akkoord mogelijk is. Is die er niet, dan maakt geen enkele slimme formulering een deal; verander dan wat er op tafel ligt."
           ],
@@ -481,6 +483,7 @@ export default {
         {
           "id": "sheet",
           "title": "Het voorbereidingsblad",
+          "model": { "id": "pm.negotiate.prepare.sheet", "after": 1 },
           "teach": [
             "Op dit niveau bereid je voor op papier, niet in je hoofd. Deepak Malhotra en Max Bazerman (Negotiation Genius, 2007) stellen dat veel fouten vóór het gesprek ontstaan: mensen bereiden hun eigen verhaal voor en gokken naar dat van de ander.\n\nEen voorbereidingsblad heeft per kant vijf regels: de onderhandelpunten (issues), de prioriteiten, de BATNA, de ondergrens en het streefpunt (target point), de uitkomst waar je op mikt. Vul de kant van de ander in als schatting, en markeer wat je nog moet uitzoeken.",
             "Onderhandelpunten zijn de losse dingen waarover je afspraken kunt maken: tarief, dagen, startdatum, scope, betaaltermijn, wie de data aanlevert. Zet ze allemaal op een rij, niet alleen de prijs.\n\nRangschik ze dan: welke drie zijn voor jou het belangrijkst, en welke denk je voor hen? Waar de volgorde verschilt, kun je later ruilen. Waar die gelijk is, verwacht je een stevig gesprek en bereid je een eerlijke maatstaf voor, een meetlat die beide partijen kunnen checken."
@@ -817,15 +820,15 @@ export default {
           "why": "De klant hoort dat je bang bent de klus te missen, en vraagt daarna rustig om nog meer. Met de andere drie laat je zien wat het hem kost als jij er niet bent. Dat maakt je sterker, ook als je de klus hard nodig hebt."
         },
         {
-          "q": "Drie kleine leveranciers worden door dezelfde grote klant onder druk gezet, ieder apart. Wat versterkt hun positie het meest?",
+          "q": "Drie kleine bureaus leveren elk een ander deel van één machine. De grote klant zet ze apart onder druk: “Voor jouw deel heb ik zo een ander.” De gesprekken zijn volgende week. Wat versterkt hun positie nu het meest?",
           "options": [
-            "Ieder apart een eigen deal sluiten, zodat de klant ze niet kan vergelijken",
-            "Een meerjarig contract tekenen dat de drie aan de klant bindt",
-            "Een coalitie vormen en samen onderhandelen als één groep",
-            "Hun eigen managers meenemen naar het overleg met de klant"
+            "Ieder een langer contract vragen in ruil voor korting",
+            "Ieder de opbouw van de eigen prijs laten zien",
+            "Samen één voorstel voor de hele machine doen",
+            "Ieder een tweede klant zoeken, als alternatief"
           ],
-          "answer": "Een coalitie vormen en samen onderhandelen als één groep",
-          "why": "Eén kleine leverancier kan de klant missen, drie tegelijk niet. Sluit ieder een eigen deal, dan speelt de klant hen tegen elkaar uit met “de ander is goedkoper”. Laat wel vooraf nakijken of samen onderhandelen in jullie geval mag."
+          "answer": "Samen één voorstel voor de hele machine doen",
+          "why": "Eén deel is te vervangen, een hele machine niet zomaar. Een tweede klant maakt je ook sterker, en is de beste weg als je maanden hebt; nu heb je een week. Laat vooraf nakijken of samen onderhandelen in jullie geval mag. Zo’n groep heet een coalitie."
         },
         {
           "q": "Je praat met een inkoper over een klus. Voor dezelfde dagen heb je een vast aanbod van een andere klant, die nog twee weken op antwoord wacht. De inkoper vraagt of je ander werk hebt. Wat doe je het best?",
@@ -944,6 +947,7 @@ export default {
         {
           "id": "anchor",
           "title": "Het eerste getal trekt",
+          "model": { "id": "pm.negotiate.anchor.anchor", "after": 0 },
           "teach": [
             "Verankering (Tversky en Kahneman, 1974): het eerste getal in de kamer trekt ieders schatting naar zich toe, zelfs als iedereen weet dat het willekeurig is. Bij onderhandelen voorspelt het eerste bod sterk waar de deal uitkomt (Galinsky en Mussweiler, 2001). Ken je de markt goed, dan loont het meestal om zelf het eerste getal op tafel te leggen."
           ],
@@ -1189,6 +1193,7 @@ export default {
         {
           "id": "pattern",
           "title": "Je concessiepatroon",
+          "model": { "id": "pm.negotiate.concede.pattern", "after": 0 },
           "teach": [
             "De grootte en het ritme van je stappen zenden een boodschap. Je concessiepatroon (concession pattern) is dat ritme. Stappen die kleiner worden, van 2 dagen naar 1 naar een halve, vertellen de ander dat je dicht bij je grens zit. Stappen die gelijk blijven of groeien, vertellen dat er nog genoeg ruimte is. Dat is gangbaar advies van onderhandeltrainers, geen wet.\n\nGeef ook langzaam: een grote concessie in de eerste minuten laat je openingsbod lijken alsof je het nooit meende."
           ],
@@ -1409,6 +1414,7 @@ export default {
         {
           "id": "value",
           "title": "Waarde claimen en creëren",
+          "model": { "id": "pm.negotiate.package.value", "after": 1 },
           "teach": [
             "In de meeste deals zitten twee soorten waarde. Waarde claimen is verdelen wat er is: elke euro van het tarief af is van jou of van hen. Dat is verdelend onderhandelen (distributive). Waarde creëren is het geheel groter maken, door punten te ruilen die de twee kanten verschillend waarderen: integratief onderhandelen (integrative).\n\nDe meeste echte deals hebben allebei. De fout is een deal met vijf punten behandelen als vijf losse gevechten.",
             "Uitruilen (logrolling) is ruilen tussen punten: jij geeft toe op wat voor jou minder belangrijk is en voor hen meer, en zij omgekeerd. De onderhandelingsonderzoeker Dean Pruitt beschreef het in de jaren tachtig; het is de motor van elke pakketdeal.\n\nVoorbeeld: de klant vindt de startdatum het belangrijkst, jij de scope. Je start vroeg; zij houden de volledige scope. Allebei krijgen ze hun hoogste prioriteit."
@@ -1428,6 +1434,7 @@ export default {
         {
           "id": "meso",
           "title": "MESO’s: meerdere pakketten",
+          "model": { "id": "pm.negotiate.package.meso", "after": 0 },
           "teach": [
             "MESO’s, multiple equivalent simultaneous offers, zijn twee of drie pakketten die voor jou evenveel waard zijn en die je tegelijk aanbiedt: “Optie A: 20 dagen, start in maart. Optie B: 18 dagen, start in mei, en jullie planner haalt de data op.” Hun keuze laat zien wat zij waarderen.\n\nOnderzoek van Geoffrey Leonardelli, Adam Galinsky en collega’s (2019) wijst erop dat MESO’s kunnen helpen: ze verankeren, komen over als een oprechtere en coöperatievere poging om eruit te komen, en kunnen tot een grotere gezamenlijke winst leiden."
           ],
@@ -1619,15 +1626,16 @@ export default {
       "title": "Harde tactieken, en gereedschap uit gijzelingsgesprekken",
       "pre": [
         {
-          "q": "De ander zegt: “Dit is ons laatste bod. Graag of niet, vóór vijf uur.” Wat is meestal het best?",
+          lintOk: 'De opties zijn gesproken antwoorden op het laatste bod; een vakwoord erin klinkt niet als een mens',
+          "q": "Je bent het bijna eens over een opdracht die je graag wilt. Gisteren was er geen haast. Nu zegt de ander opeens: “Dit is ons laatste bod, geldig tot vijf uur.” Wat antwoord je?",
           "options": [
-            "Accepteren, want een harde deadline laat zien dat ze het menen",
-            "Eén grote concessie doen, zodat ze niet bij je weglopen",
-            "De tactiek rustig benoemen en testen of de deadline echt is",
-            "Zelf weglopen om te laten zien dat je je zo niet laat opjagen"
+            "“Dan teken ik vandaag, als u er snel mee kunt beginnen.”",
+            "“Dat haal ik, als we de prijs nog iets naar boven afronden.”",
+            "“Wat gebeurt er om vijf uur als ik nog niet getekend heb?”",
+            "“Dan houdt het voor mij hier op. Bel me als dat verandert.”"
           ],
-          "answer": "De tactiek rustig benoemen en testen of de deadline echt is",
-          "why": "Zeg bijvoorbeeld: “Dat is een harde deadline. Wat gebeurt er om vijf uur?” Is hij echt, dan kan de ander dat uitleggen. Is hij verzonnen, dan is er vaak ineens meer tijd."
+          "answer": "“Wat gebeurt er om vijf uur als ik nog niet getekend heb?”",
+          "why": "Je weet nog niet of de deadline echt is, en met deze vraag kom je erachter. Is hij echt, dan kan de ander hem uitleggen; anders is er vaak ineens meer tijd. Weglopen past pas als het bod onder je ondergrens ligt. Nu verlies je een opdracht die je wilt."
         }
       ],
       "parts": [
@@ -1710,15 +1718,15 @@ export default {
       "said": "Wat je hoort in projecten: “Help me even begrijpen waar die deadline vandaan komt.”",
       "recall": [
         {
-          "q": "Een inkoper laat je eerst een uur wachten en zet je dan onder druk om meteen te tekenen. Je herkent het als een truc. Wat raden Fisher en Ury, schrijvers over onderhandelen, je aan?",
+          "q": "Een inkoper laat je een uur wachten en wil dan meteen een handtekening. Je beslist zelf, en een andere klant voor deze dagen heb je niet. Je wilt eerlijk blijven. Wat past bij het advies van onderhandelaars Fisher en Ury?",
           "options": [
-            "Niets laten merken en afwachten of hij er zelf mee ophoudt",
-            "Zeggen dat je de truc doorhebt en die daarna zelf ook inzetten",
-            "Bij de inkoper weglopen en later met een nieuw bod terugkomen",
-            "De truc rustig benoemen en vragen of dit een eerlijke manier is"
+            "“Ik teken nu, als u de betaling een maand vervroegt.”",
+            "“Een andere klant wil deze dagen vandaag ook vastleggen.”",
+            "“Ik moet dit eerst aan mijn directeur voorleggen.”",
+            "“Eerst wachten, dan haast. Zullen we het rustig aan doen?”"
           ],
-          "answer": "De truc rustig benoemen en vragen of dit een eerlijke manier is",
-          "why": "Een truc werkt zolang niemand er iets over zegt. Vraag je rustig of dit de manier is waarop jullie zaken willen doen, dan moet hij uitleg geven of stoppen. Zwijgen laat hem doorgaan, en terugdoen maakt er een gevecht van."
+          "answer": "“Eerst wachten, dan haast. Zullen we het rustig aan doen?”",
+          "why": "Fisher en Ury raden aan: herken de truc, noem hem hardop, en vraag of dit eerlijk is. Daarna werkt hij vaak niet meer. Een andere klant of een directeur noemen geeft ook lucht, en mag als het waar is. Hier zou het een leugen zijn, en die komt een keer uit."
         },
         {
           "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Je collega zei vooraf: “Ga dan naar het balkon.” Wat doe je dan?",
@@ -2637,15 +2645,16 @@ export default {
           "why": "Elke kant draagt wat ze veroorzaakte, en je eigen deel benoemen bouwt vertrouwen."
         },
         {
-          "q": "Je vangt twee dagen overschrijding zelf op, als goede wil naar een klant die je wilt houden. Wanneer bouwt dat vertrouwen op?",
+          lintOk: '“Het” is het gebaar uit de vraag; het herhalen maakt de opties zwaar',
+          "q": "Een klus loopt twee dagen uit. Je rekent die niet door, als gebaar naar een klant die je wilt houden. Hij ziet je uren niet. Hoe zorg je dat dit gebaar vertrouwen geeft?",
           "options": [
-            "Als je het stil doet, zodat de klant er geen last van heeft",
-            "Als je het benoemt: “Deze twee dagen zijn voor ons”",
-            "Als je het pas noemt wanneer de klant ernaar vraagt",
-            "Als je er bij de volgende deal iets voor terugvraagt"
+            "Je houdt het stil, zodat hij zich niet bezwaard voelt",
+            "Je schrijft hem kort: “Deze twee dagen zijn voor ons.”",
+            "Je bewaart het, en noemt het bij de volgende offerte",
+            "Je noemt het, en vraagt er een kleine gunst voor terug"
           ],
-          "answer": "Als je het benoemt: “Deze twee dagen zijn voor ons”",
-          "why": "Weet de klant niet dat je twee dagen extra hebt gewerkt, dan denkt hij dat alles volgens plan ging. Zeg je het kort, dan ziet hij dat je iets voor hem doet. Vraag je er later iets voor terug, dan was het geen goede wil maar een ruil."
+          "answer": "Je schrijft hem kort: “Deze twee dagen zijn voor ons.”",
+          "why": "Weet hij het niet, dan denkt hij dat alles volgens plan ging. Zeg je het nu kort, dan ziet hij dat jij iets draagt. Bewaar je het voor de volgende offerte, of vraag je iets terug, dan wordt het gebaar een rekening. Ruilen is prima, maar zeg dan vooraf dat het een ruil is."
         }
       ],
       "practice": [
@@ -2747,6 +2756,7 @@ export default {
         {
           "id": "yesnoyes",
           "title": "Ja, nee, ja",
+          "model": { "id": "pm.negotiate.no.yesnoyes", "after": 0 },
           "teach": [
             "Als je overal ja op zegt, is je ja minder waard en is je werk te laat. William Ury’s “positieve nee” (2007) heeft drie delen: ja, nee, ja.\n\nEerst het ja tegen wat je beschermt, zoals een belofte aan een klant of de kwaliteit van het werk. Dan een duidelijk nee. Dan een ja tegen iets anders: een optie, een ruil, een later moment."
           ],
@@ -2994,6 +3004,7 @@ export default {
         {
           "id": "modes",
           "title": "Vijf conflictstijlen",
+          "model": { "id": "pm.negotiate.assert.modes", "after": 0 },
           "teach": [
             "Kenneth Thomas en Ralph Kilmann (1974) beschrijven vijf conflictstijlen (conflict modes) op twee assen, assertiviteit en coöperativiteit: concurreren, samenwerken, compromis sluiten, vermijden en toegeven. Geen ervan is altijd goed. Geef toe op wat jou weinig kan schelen, werk samen op wat voor allebei telt, en concurreer alleen op je rode lijnen.\n\nHet risico voor een junior is overal standaard vermijden of toegeven, zodat je ja en je stilte als vanzelfsprekend worden gezien."
           ],
@@ -3217,6 +3228,7 @@ export default {
         {
           "id": "fvr",
           "title": "Feit, visie, verzoek",
+          "model": { "id": "pm.negotiate.senior.fvr", "after": 1 },
           "teach": [
             "Het oneens zijn met wie boven je staat, hoort bij waar klanten je voor betalen. Ze huren geen consultant in om hun eigen mening terug te horen.\n\nHet onderzoek van Amy Edmondson naar psychologische veiligheid (1999), het gedeelde gevoel dat je veilig je mond kunt opendoen, vragen kunt stellen en het oneens kunt zijn, laat zien dat teams met meer daarvan meer leren. Jij helpt dat op gang door het zelf goed te doen.",
             "Gebruik feit-visie-verzoek: bereid drie dingen voor en houd ze uit elkaar, het feit, je visie en je verzoek.\n\n“De data van de laatste 12 weken laat X zien” is het feit. “Ik denk dat dat Y betekent” is je visie. “Ik wil voorstellen Z te checken voordat we besluiten” is je verzoek.\n\nEen helder verzoek maakt van onenigheid een volgende stap."
@@ -3486,6 +3498,7 @@ export default {
         {
           "id": "bridge",
           "title": "Een gouden brug bouwen",
+          "model": { "id": "pm.negotiate.escalate.bridge", "after": 0 },
           "teach": [
             "Bouw een gouden brug (golden bridge), een beeld dat Ury in Getting Past No (1991) gebruikt: maak het de ander makkelijk om ja te zeggen zonder gezichtsverlies. Erken hun zorgen, laat ze een manier om van mening te veranderen (“met de nieuwe data is het logisch om er opnieuw naar te kijken”), en laat hen het besluit aankondigen.\n\nNa het besluit: de cirkel sluiten (close the loop). Bedank ze, voer het volledig uit, en speel de discussie niet opnieuw af."
           ],
@@ -3538,16 +3551,16 @@ export default {
           "why": "Bijvoorbeeld: “Ik snap het, en de prijs blijft zoals hij is.” Geef je een nieuw voorbeeld of argument, dan heeft de klant weer iets om tegenin te gaan. Vragen waarom is vaak goed, maar na drie keer open je zo de discussie opnieuw. Kom je er later op terug, dan blijft er hoop op korting."
         },
         {
-          "q": "Jij en de klantmanager komen er niet uit en het punt moet naar de sponsor. Hoe pak je een gezamenlijke escalatie aan?",
+          "q": "Jij en de manager van de klant zijn het na drie gesprekken oneens over extra werk. Alleen de sponsor mag daarover beslissen. Jullie werken nog een jaar samen. Hoe leg je het voor?",
           "hint": "Vraag bij elke optie wat die daarna met je relatie met die manager doet.",
           "options": [
-            "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
-            "Je legt het eerst voor aan je eigen sponsor, de ander volgt dezelfde dag",
-            "Jullie zetten beide managers vanaf nu in de cc bij de mails over dit punt",
-            "De sponsor en jij beslissen samen, zonder dat de andere kant erbij is"
+            "Samen één blad maken, met beide standpunten erop",
+            "Ieder apart een blad maken, en ze tegelijk opsturen",
+            "Zelf eerst bellen, en hem daarna laten reageren",
+            "Een collega van buiten het voor jullie laten uitleggen"
           ],
-          "answer": "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
-          "why": "De sponsor krijgt één eerlijk verhaal met allebei de opties. Ga je eerst alleen naar hem toe, dan voelt de ander zich gepasseerd, en moet de sponsor uitzoeken wie er gelijk heeft."
+          "answer": "Samen één blad maken, met beide standpunten erop",
+          "why": "Met één blad zijn jullie het in elk geval eens over het probleem, en ziet de sponsor een eerlijk beeld. Twee bladen lijkt ook eerlijk, maar dan moet hij uitzoeken waar ze botsen. Bel je eerst zelf, dan voelt de ander zich gepasseerd. Dit heet een gezamenlijke escalatie."
         },
         {
           "q": "Een manager bij de klant zei tegen zijn team dat jouw voorstel er niet komt. Nu vindt hij het toch goed, maar hij durft niet terug te krabbelen. Hoe bouw je een “gouden brug” voor hem?",

@@ -769,15 +769,15 @@ export default {
       title: 'Coalitions and the informal network',
       pre: [
         {
-          q: 'The org chart says the plant manager decides. What else do you need to understand before a big change across departments?',
+          q: 'The plant manager and the department heads support a big change. That was so with the previous one too, but on the floor almost nobody joined in. What do you find out first this time?',
           options: [
-            'The informal network: whom people go to for advice, and whom they trust',
-            'How the steering committee is made up, because it approves the change',
-            'The HR department’s plans, because HR owns the org chart',
-            'The view of the biggest customer, because it ultimately pays for the change',
+            'Whom people on the floor ask for advice when in doubt',
+            'Who sits in the steering group for the departments',
+            'Which goals the departments have to reach this year',
+            'How many other changes are already running on the floor',
           ],
-          answer: 'The informal network: whom people go to for advice, and whom they trust',
-          why: 'The plant manager can say yes, while everyone first asks an experienced mechanic what he thinks. If you know who that is, you talk to him too. That is not in an organisation chart.',
+          answer: 'Whom people on the floor ask for advice when in doubt',
+          why: 'The bosses said yes last time too, so that was not it. Everyone first asks an experienced colleague what he thinks of it. If you know who that is, you talk to him as well. Too many changes at once may also play a part; you hear that soonest from those same people.',
         },
       ],
       parts: [
@@ -955,15 +955,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Your sponsor cancels a meeting for the third time and lets a deputy run the steering committee. What is the best next step?',
+          kind: 'best',
+          lintOk: 'Een overzicht sturen is wat velen zouden doen; het laat niet zien waarom de sponsor wegblijft.',
+          q: 'Your sponsor cancels a meeting for the third time and sends a deputy to the steering group. Next month you need his decision on the budget. You do not know what is going on. What is the best next step?',
           options: [
-            'Ask whether this project is still in their top three and agree anew',
-            'Replace the sponsor with a second senior backer straight away',
-            'Wait until they have time for the project again, then pick it up',
-            'Ask the deputy to take over the sponsor’s role on the project',
+            'Ask him whether the project is still in his top three',
+            'Look for a second director who also backs the project',
+            'Ask the deputy to take the decision next month',
+            'Send him a short overview of what is waiting for him',
           ],
-          answer: 'Ask whether this project is still in their top three and agree anew',
-          why: 'First find out whether the attention is really gone, then make agreements. A second backer is good as an addition, but replacing the sponsor at once skips that question and damages the relationship you still need.',
+          answer: 'Ask him whether the project is still in his top three',
+          close: 'Look for a second director who also backs the project',
+          why: 'First you need to know whether he is too busy or has dropped out; after that you make new agreements. A second director is best when he is about to leave. If you do that now behind his back, you may lose him. An overview does not show why he stays away.',
         },
       ],
       situation: {
@@ -1777,15 +1780,17 @@ export default {
       title: 'Feedback that hits you',
       pre: [
         {
-          q: 'A senior partner says your workshop was “chaotic”. You thought it went fine. What do Stone and Heen suggest you do first?',
+          kind: 'best',
+          q: 'A senior partner calls your workshop “chaotic”. “See it as a tip,” he says. You thought it went well and have no idea what he is referring to. What is the best first question?',
           options: [
-            'Contradict “chaotic” with the agenda you sent beforehand',
-            'Ask other participants whether they agree with them',
-            'Find out what they saw: what “chaotic” means to them',
-            'Accept it and promise to do better next time',
+            '“Do you think the other participants felt that too?”',
+            '“What should I have done differently, in your view?”',
+            '“At which moment did you see that, and what happened?”',
+            '“Is this a tip, or does it count in my evaluation?”',
           ],
-          answer: 'Find out what they saw: what “chaotic” means to them',
-          why: '“Chaotic” can mean many things: too many topics, or a room where everyone talked at once. As long as you do not know, you cannot contradict it or improve it. Afterwards you can still say that you see it differently.',
+          answer: '“At which moment did you see that, and what happened?”',
+          close: '“What should I have done differently, in your view?”',
+          why: '“Chaotic” can be anything: too many topics, or a room where people talk over each other. First ask what he saw, and only then what should change. That last one is the best question when you already recognise the situation. This way, say Stone and Heen, you start with understanding instead of judging.',
         },
       ],
       parts: [
@@ -4006,15 +4011,15 @@ export default {
           why: 'People feel safe, so they do dare to say something. But nobody asks for better, so there is no reason to. Edmondson calls that the comfort zone. Raise the bar and keep the atmosphere; then they start to learn.',
         },
         {
-          q: 'A manager says psychological safety means nobody is held accountable for anything any more. Is that right?',
+          q: 'A manager wants people to dare to report mistakes. He thinks he can then no longer hold anyone to account. According to researcher Amy Edmondson he sometimes can. Which of these four may he hold to account?',
           options: [
-            'Yes: holding people to account would make them afraid to speak',
-            'Yes, for mistakes; results are still checked',
-            'No, but in practice mostly managers are held to account',
-            'No: honest mistakes are safe, knowingly breaking a rule is not',
+            'The mechanic who fitted a wrong part and reported it',
+            'The planner who tried a new approach, which failed',
+            'The new operator who missed a step nobody taught him',
+            'The operator who skipped a safety step to be on time',
           ],
-          answer: 'No: honest mistakes are safe, knowingly breaking a rule is not',
-          why: 'Someone who makes a mistake by accident and reports it is not punished. Someone who works without fall protection on purpose is held to account. If that difference is clear, people actually dare to name their mistakes.',
+          answer: 'The operator who skipped a safety step to be on time',
+          why: 'He knew the rule and skipped it on purpose, and that is how someone gets hurt. An honest mistake, a failed trial or a step you never learned is information: there you ask further. If that line is clear, people dare to name their mistakes.',
         },
         {
           kind: 'match',

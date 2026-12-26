@@ -772,15 +772,15 @@ export default {
           "why": "Scatter is not the problem, because the first score is good. So what remains is that all the readings are off by about the same amount. You can usually adjust that. The scores are called Cg (scatter only) and Cgk (scatter and offset)."
         },
         {
-          "q": "A report says: of the spread in your readings, 30% comes from the gauge, counted in standard deviations. A colleague says: “So 70% comes from the parts.” Only variances, the squares, may be added up to 100%. Is he right?",
+          "q": "A report says: the gauge gives 30% of the spread, counted in standard deviations. A colleague thinks: “So 70% comes from the parts.” But only squares (variances) add up to 100%. Which share comes from the parts, in squares?",
           "options": [
-            "Yes: together the gauge and the parts must make 100%",
-            "No: 30% is the share of the parts that you reject",
-            "No: the gauge accounts for 9% and the parts for 91%",
-            "No: the other way round, the parts account for 30% of it"
+            "About 70%, because together the shares must make 100%",
+            "About 45%, because a small share gets bigger in squares",
+            "About 90%, because a small share gets smaller in squares",
+            "About 40%, because the gauge counts double in squares"
           ],
-          "answer": "No: the gauge accounts for 9% and the parts for 91%",
-          "why": "The square of 0.3 is 0.09, so 9% of the variance comes from the gauge and 91% from the parts. A gauge at “30%” is therefore less bad than it sounds. Still, many customers reject anything above 30%, because their manual sets that limit."
+          "answer": "About 90%, because a small share gets smaller in squares",
+          "why": "The square of 0.3 is 0.09. So just 9% comes from the gauge, and 91% from the parts. With shares that you may simply add up, the colleague would be right. A gauge at “30%” is therefore less bad than it sounds. Still, many customers reject anything above 30%, because their manual sets that limit."
         },
         {
           "q": "In a tensile test each sample breaks, so you can measure it only once. So each operator tests samples of their own that are nearly the same. Why does the gauge then often look worse than it is?",
@@ -1683,13 +1683,13 @@ export default {
         {
           "q": "A sensor measures a temperature every second. Each reading looks a lot like the one before, because the product does not change that fast. So an ordinary control chart gives many false alarms. Which approach fits?",
           "options": [
-            "Keep the ordinary limits and accept the many alarms",
-            "Keep widening the limits until the alarms stop",
+            "Measure more often, and plot the average of five readings",
+            "Choose wider limits, until the false alarms stop",
             "Measure less often, or plot the gap from a prediction",
-            "Chart the number of seconds outside the requirement"
+            "Use fewer rules, and skip the small signals"
           ],
           "answer": "Measure less often, or plot the gap from a prediction",
-          "why": "Readings right after each other differ little, so the chart gets limits that are too narrow. If you measure less often, you see the real variation. You can also let a model predict the next value and plot what is left over: the residual."
+          "why": "Readings right after each other differ little, so the chart gets limits that are too narrow. If you measure less often, you see the real variation. A model can also predict the next value; you then plot what is left over, the residual. Averaging five readings in a row solves nothing: they still resemble each other."
         },
         {
           "q": "On a DNOM chart part numbers share one chart: for each you plot the deviation from its own target. Which part numbers may share such a chart? Select all that apply.",
@@ -2591,15 +2591,15 @@ export default {
           "why": "In 30 parts the tool hardly wears, so they are alike and the result looks good. With fifty in a row that is still so. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
         },
         {
-          "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably the process fits within the requirements. The supplier may prove it himself. What else must certainly be in there?",
+          "q": "In the contract a customer demands “Cpk at least 1.33”: how comfortably a process fits within the requirements. The supplier proves it himself. What must be added, so that the figure says something about deliveries during the whole year?",
           "options": [
-            "That the figure must rise from year to year",
-            "What percentage of bad parts belongs to a Cpk of 1.33",
-            "How many parts, over what period, and what if it is missed",
-            "That the supplier’s director signs the report"
+            "Which figure applies next year, and the year after",
+            "How many bad parts go with it, and who sorts them",
+            "How many parts he measures, and over what period",
+            "How good his gauge is, and when it was last calibrated"
           ],
-          "answer": "How many parts, over what period, and what if it is missed",
-          "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33. So record how many parts he measures, over what period, and what happens if he misses it. Otherwise you get a fine figure that says nothing about your deliveries."
+          "answer": "How many parts he measures, and over what period",
+          "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33, with a calibrated gauge too. With a number and a period, other shifts and batches count as well. Who sorts out bad parts is a good agreement too, but does not make the figure more reliable."
         },
         {
           "q": "A customer demands a Cpk of 1.67. That figure says how comfortably your sizes stay within the limits. You just miss it and make only 300 parts a year. Which proposals are sensible? Select all that apply.",
@@ -3448,16 +3448,16 @@ export default {
       "said": "What engineers say: “A hundred and forty charts and nine percent reaction. Let’s run eighty charts that people actually react to.”",
       "recall": [
         {
-          "q": "A plant counts for how many signals on its control charts someone wrote down what the cause was and what they did. It is 95%. What does that say?",
-          "hint": "Look at what is counted: for how many of the signals something is recorded. What does a high share then say about the charts?",
+          "q": "A plant counts for how many signals on its control charts someone wrote down what the cause was and what was done. It is 95%. What may you conclude from that?",
+          "hint": "Read exactly which two things are counted and divided. Which conclusion needs no other figure?",
           "options": [
-            "The software gives the operators too many alarms",
-            "There are few signals, because the limits are too wide",
-            "The charts are really used to steer the process",
-            "The charts are mainly filled in for show"
+            "The process is stable, because signals are solved quickly",
+            "The limits are right, because there are few false alarms",
+            "The charts are used, because signals lead to action",
+            "The product is good, because 95% of the signals were solved"
           ],
-          "answer": "The charts are really used to steer the process",
-          "why": "At nearly every signal someone went to look and did something about it. Then a chart helps to prevent faults. If only 1 in 10 signals has a note, points are being plotted for show. This percentage says nothing about the number of signals."
+          "answer": "The charts are used, because signals lead to action",
+          "why": "At nearly every signal someone went to look and did something about it. That is what a chart is for. About the process itself this percentage says nothing: there may have been many or few signals. Whether the process is stable you see from the number of signals on the chart."
         },
         {
           "q": "A plant wants to replace the control chart of one characteristic with a check now and then. Ppk says how comfortably a process fits within the requirements; 1.33 is common. For which characteristic is that best?",
@@ -3472,16 +3472,16 @@ export default {
           "why": "A year without change and plenty of room to the limit: there the chart tells you almost nothing new. With the others things can go wrong quickly. A safety characteristic with a signal or a new process needs looking at often."
         },
         {
-          "q": "IATF 16949 is the quality standard for car suppliers. An auditor looks at one of your control charts, which has a few signals. What does he want to see beside it?",
+          "q": "IATF 16949 is the quality standard for car suppliers. An auditor looks at one of your control charts. It shows three signals: points outside the limits. What does he ask for because of those signals?",
           "hint": "The auditor wants to know whether the chart is more than paper on the wall. What trace shows that people work with it?",
           "options": [
-            "A printed copy of the AIAG SPC manual at each line",
-            "The control limits recalculated every single month",
-            "Signatures of the plant manager on each chart",
-            "Notes of what was done after each signal"
+            "The calculation that the limits on the chart come from",
+            "The training record of whoever plotted the points",
+            "The list of customer complaints over those weeks",
+            "The notes of what was done after those points"
           ],
-          "answer": "Notes of what was done after each signal",
-          "why": "A control chart only helps if someone steps in after a signal. So the standard asks for a reaction plan, and for proof that you follow it: what was the cause, what was done, and what happened to the suspect parts? A signature does not show that."
+          "answer": "The notes of what was done after those points",
+          "why": "A control chart only helps if someone steps in after a signal. So the standard asks for a reaction plan, and for proof that you follow it: what was the cause, what was done, and what happened to the suspect parts? The calculation of the limits may come up too, but does not show that anyone reacted."
         },
         {
           "q": "Software can watch control charts and sound an alarm by eight different rules. A plant switches on all the rules, for every dimension of every part. What is the biggest risk?",

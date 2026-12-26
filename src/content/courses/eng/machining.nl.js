@@ -558,11 +558,11 @@ export default {
       said: 'Wat engineers zeggen: “Op uurtarief verliest hij altijd. Je koopt hem voor de nachten met de staafaanvoer, en omdat de gaten dan eindelijk goed zitten ten opzichte van de draaimaat.”',
       recall: [
         {
-          q: 'Op een gewone draaibank draait het werkstuk en staat de beitel stil. Wat kan een draaifreescentrum extra?',
+          q: 'Een bedrijf wil gaten dwars door het hart van een as boren, zonder de as naar een freesmachine te brengen. Zijn draaibank kan de spil al onder elke gewenste hoek stilzetten. Wat mist de machine nog?',
           hint: 'Denk aan een gat dwars in de zijkant. Een draaibeitel kan dat niet maken: wat ontbreekt een gewone draaibank dan?',
-          options: ['Het laat het gereedschap om een stilstaande as draaien', 'Het laat de hoofdspil veel sneller draaien', 'Het heeft ook gereedschap met een eigen motor, zoals frezen', 'Het heeft een tweede houder die sneller wisselt'],
-          answer: 'Het heeft ook gereedschap met een eigen motor, zoals frezen',
-          why: 'Een frees of boor moet zelf draaien om te snijden. Met een eigen motor in de gereedschapshouder kan dat, terwijl het werkstuk in de spil blijft zitten. Je krijgt dus ronde vormen, vlakken en gaten zonder het stuk over te zetten.',
+          options: ['Een tweede spil die de as van de eerste overneemt', 'Een aanvoer die de staaf telkens verder naar voren schuift', 'Een houder waarin boren en frezen zelf ronddraaien', 'Een extra as die het gereedschap naast het hart laat werken'],
+          answer: 'Een houder waarin boren en frezen zelf ronddraaien',
+          why: 'Een boor moet zelf draaien om te snijden, en bij een dwarsgat staat de as stil. Daarvoor is er aangedreven gereedschap, met een eigen motor. Een extra as (de Y-as) heb je nodig als je naast het hart wilt werken, een tweede spil als de achterkant ook af moet.',
         },
         {
           q: 'Een draaibank heeft ook een boor met een eigen motor. Er moet een gat in de zijkant van een ronde as, op één vaste plek. Wat doet de C-as van de machine daarbij?',
@@ -577,10 +577,10 @@ export default {
           why: '’s Nachts kan niemand een staaf aanvoeren of een botte snijkant opmerken. De machine moet dat zelf doen. Ook moeten de metaalkrullen kort blijven, anders lopen ze vast. Sneller snijden maakt gereedschap juist eerder bot.',
         },
         {
-          q: 'Een bedrijf draait een stuk op de ene machine en freest het daarna op een andere. Eén machine die allebei kan, kost per uur veel meer. Welke vraag helpt het meest bij de keuze?',
-          options: ['Wat kost het overzetten nu aan wachten en afkeur?', 'Welke machine heeft de mooiste besturing?', 'Hoeveel gereedschappen passen er in de revolver?', 'Wat kost de goedkoopste machine van de leverancier per uur?'],
+          q: 'Flenzen worden nu op de ene machine gedraaid en op een andere gefreesd. Eén machine die allebei kan, is per uur veel duurder en snijdt niet sneller. ’s Nachts zonder operator draaien kan niet. Welke vraag beslist of hij loont?',
+          options: ['Wat kost het overzetten nu aan wachten en afkeur?', 'Hoeveel onbemande uren draait hij straks per week?', 'Hoeveel minuten snijtijd scheelt hij per flens?', 'Hoeveel stuks gereedschap passen er in de houder?'],
           answer: 'Wat kost het overzetten nu aan wachten en afkeur?',
-          why: 'De nieuwe machine bespaart het overzetten: wachten, opnieuw vastzetten en stukken die daardoor scheef zitten. Pas als je weet wat dat nu kost, kun je zien of het hogere uurtarief loont. De besturing en het aantal gereedschappen zeggen daar niets over.',
+          why: 'De duurdere machine kan hier maar op één plek geld terugverdienen: het overzetten vervalt, met het wachten en de stukken die daarna scheef vastzitten. Onbemande uren zijn vaak een sterke reden, maar kunnen hier niet. De snijtijd blijft gelijk en plaats voor gereedschap levert op zichzelf niets op.',
         },
         {
           q: 'Een werkstuk moet ook aan de achterkant bewerkt worden, zonder dat iemand het met de hand omdraait. Wat heeft de machine nodig?',
@@ -1171,10 +1171,10 @@ export default {
           why: 'Zet je een stuk opnieuw vast, dan ligt het nooit precies zoals daarvoor. De ene kant is dan net verschoven ten opzichte van de andere. Blijft het stuk zitten, dan meet de machine beide kanten vanaf hetzelfde punt.',
         },
         {
-          q: 'Een bedrijf kocht een dure machine die vijf assen tegelijk kan bewegen. Meestal zet het een stuk schuin vast en freest het daarna met drie assen. Is de machine haar geld waard? Welke vraag helpt daarbij het meest?',
-          options: ['Hoeveel keer omspannen scheelt het, en hoe vaak zijn vijf assen nodig?', 'Waarom laten we de vijf assen niet gewoon vaker tegelijk bewegen?', 'Welke leverancier heeft nu de goedkoopste machine met vijf assen?', 'Welke operator maakt de ingewikkeldste stukken op de machine?'],
-          answer: 'Hoeveel keer omspannen scheelt het, en hoe vaak zijn vijf assen nodig?',
-          why: 'Ook schuin vastzetten verdient geld terug, want je spant minder vaak om. Vijf assen tegelijk betaal je mee in de prijs, dus kijk hoe vaak je dat echt gebruikt. De andere vragen zeggen niets over wat de machine oplevert.',
+          q: 'Een dure freesmachine kan vijf assen tegelijk bewegen. Meestal zet een bedrijf een stuk schuin vast en freest dan met drie assen. De freestijd is gelijk aan die op een gewone machine. Waaraan zie je of hij loont?',
+          options: ['Hoeveel omspannen hij scheelt en hoe vaak vijf assen nodig zijn', 'Hoe vaak vijf assen bewegen en hoe je dat aandeel verhoogt', 'Hoeveel sneller hij freest en hoeveel stukken dat per uur scheelt', 'Hoeveel de machine nu kost en wat een andere leverancier vraagt'],
+          answer: 'Hoeveel omspannen hij scheelt en hoe vaak vijf assen nodig zijn',
+          why: 'Ook schuin vastzetten verdient geld terug: je spant minder om en de gaten passen beter bij elkaar. Vijf assen tegelijk betaal je mee, dus kijk of je werk dat nodig heeft. Sneller frezen doet hij hier niet. Het aandeel verhogen is geen doel: voor een blok met schuine gaten maakt het het programmeren duurder.',
         },
       ],
       practice: [
@@ -1768,17 +1768,17 @@ export default {
       said: 'Wat engineers zeggen: “Maat is goed, positie niet. ’s Middags lopen ze allemaal twee honderdsten naar rechts; dat is de machine die warm wordt.”',
       recall: [
         {
-          q: 'Voor de positie van een gat meet je hoe ver het hart van de exacte plek ligt. Waarom verdubbel je die afstand voor je hem vergelijkt met de positietolerantie?',
-          options: ['De afstand is een straal, terwijl de tolerantie een diameter is', 'De CMM meet maar de helft van het gat zelf', 'Een dubbele meting is veiliger voor de positie van het gat', 'Een boor wijkt aan twee kanten af, dus de positie loopt dubbel op'],
-          answer: 'De afstand is een straal, terwijl de tolerantie een diameter is',
-          why: 'De gemeten afstand loopt van het midden naar het hart van het gat, een straal. Positie wordt als diameter gegeven, dus 2 × de afstand.',
+          q: 'Een meetmachine vindt het hart van een gat 0,04 mm naast de exacte plek. In het rapport staat positie 0,08. Een collega denkt dat het rapport fout is. Wat leg je uit?',
+          options: ['De afstand is een straal, de positie is een diameter', 'De afstand geldt voor opzij, de positie telt omhoog erbij', 'De afstand is de meting, de positie telt de meetfout erbij', 'De afstand geldt bovenin, de positie ook onder in het gat'],
+          answer: 'De afstand is een straal, de positie is een diameter',
+          why: 'De tekening geeft voor de positie een diameter: het hart mag ergens in een rond gebied liggen. Vanuit het midden is 0,04 mm een straal, dus vergelijk je twee keer die afstand met de tekening. Opzij en omhoog zijn al samengevoegd in die ene afstand van 0,04 mm.',
         },
         {
-          q: 'Op een tekening staat bij een gat een positietolerantie van Ø0,1. Wat betekent dat voor de ligging van het gat?',
-          hint: 'Let op het Ø-teken vóór 0,1. Welke vorm hoort daarbij, en wat moet daarbinnen blijven?',
-          options: ['Het gat mag 0,1 mm groter zijn dan de nominale maat op de tekening', 'Het gat mag 0,1 mm dieper zijn dan de tekening zegt dat het moet', 'De hartlijn moet binnen een cilinder van Ø0,1 op de exacte plek liggen', 'Het gat mag 0,1 mm naar welke kant dan ook schuiven'],
-          answer: 'De hartlijn moet binnen een cilinder van Ø0,1 op de exacte plek liggen',
-          why: 'De tolerantie is een diameter: het hart mag hooguit 0,05 mm van de exacte plek liggen, in elke richting.',
+          q: 'Op een tekening heeft een gat door een dikke plaat een positietolerantie van Ø0,1. Wat betekent dat voor de hartlijn van het gat?',
+          hint: 'Let op het Ø-teken vóór 0,1, en op de dikte van de plaat.',
+          options: ['Die mag 0,1 mm van de exacte plek liggen, naar welke kant ook', 'De hartlijn mag 0,05 mm opzij en ook 0,05 mm omhoog afwijken', 'Die moet over de hele diepte binnen een cilinder van Ø0,1 blijven', 'Die moet aan de bovenkant binnen een cirkel van Ø0,1 liggen'],
+          answer: 'Die moet over de hele diepte binnen een cilinder van Ø0,1 blijven',
+          why: 'De tolerantie is een diameter, dus het hart mag hooguit 0,05 mm van de exacte plek liggen. Wijkt het opzij én omhoog 0,05 mm af, dan ligt het schuin gemeten verder weg en dus erbuiten. En een gat dat bovenin goed zit maar scheef loopt, valt onderin alsnog buiten de cilinder.',
         },
         {
           q: 'Gaten op een bewerkingscentrum schuiven in de loop van de dag langzaam allemaal dezelfde kant op. Wat is de waarschijnlijkste oorzaak?',
@@ -1792,10 +1792,10 @@ export default {
           answer: 'Fout: als diameter is dat 0,14, meer dan 0,1',
           why: 'Ø0,1 is een rondje van 0,1 mm breed om de goede plek. Van het midden tot de rand is dat maar 0,05 mm. Het hart zit er 0,07 mm vandaan, dus buiten het rondje. Als diameter uitgedrukt: 2 × 0,07 = 0,14.',
         },
-        { q: 'Een gat zit net te ver van de plek die de tekening aangeeft. Een manager wil dat het niet weer gebeurt. Met welke vraag vindt hij het snelst de oorzaak?',
-          options: ['Wie heeft de boor het laatst geslepen, en op welke machine?', 'Kan de eis op de tekening ruimer worden?', 'Moeten we voortaan meer gaten per order nameten?', 'Hoe dicht zitten we meestal bij de grens, en speelt warmte mee?'],
-          answer: 'Hoe dicht zitten we meestal bij de grens, en speelt warmte mee?',
-          why: 'Zitten de gaten meestal al dicht bij de grens, dan is dit geen toeval maar een krap proces. En warmte schuift een machine in de loop van de dag op. Een schuldige zoeken, de eis verruimen of meer meten neemt de oorzaak niet weg.',
+        { q: 'Bij een serie platen zit één gat net te ver van zijn plek. Dat is dit jaar de eerste keer. De manager wil weten of dit toeval was of dat het vaker gaat gebeuren. Welke vraag moet hij stellen?',
+          options: ['Met welke boor en in welke mal is dit gat gemaakt?', 'Hoeveel ruimer mag de eis op de tekening van de klant?', 'Hoeveel gaten per order meten we op dit moment na?', 'Hoe dicht bij de grens zitten de goedgekeurde gaten?'],
+          answer: 'Hoe dicht bij de grens zitten de goedgekeurde gaten?',
+          why: 'Zitten ook de goede gaten steeds dicht bij de grens, dan is het proces krap en valt er vaker een buiten, bijvoorbeeld als de machine opwarmt. Zitten ze ruim binnen, dan was dit een uitzondering. Boor en mal helpen om dit ene gat te verklaren, niet om de volgende te voorspellen.',
         },
         {
           q: 'Een nieuwe leverancier stuurt meetrapporten van gaten. Bij elk gat staat precies de helft van wat jij zelf meet als positie. Wat is de waarschijnlijkste verklaring?',
@@ -2407,10 +2407,10 @@ export default {
       said: 'Wat engineers zeggen: “De post was goed, het malmodel niet. De simulatie zei schoon, en we raakten de klem in de tweede bewerking.”',
       recall: [
         {
-          q: 'Een insteller laat een nieuw programma eerst regel voor regel lopen, en laat ook de snelle verplaatsingen langzaam gaan. Waarom?',
-          options: ['Om het gereedschap rustig in te lopen op de machine', 'Om de simulatie van de baan te vervangen', 'Omdat de besturing een nieuw programma anders niet zal laten starten', 'Om een fout te stoppen vóór het gereedschap het materiaal raakt'],
-          answer: 'Om een fout te stoppen vóór het gereedschap het materiaal raakt',
-          why: 'Een nieuw programma is nog nooit echt gelopen. Met trage stappen heeft de insteller tijd om op stop te drukken als een beweging niet klopt.',
+          q: 'Een insteller laat een nieuw programma regel voor regel lopen, met langzame verplaatsingen. In de simulatie ging het goed. Een collega vindt dit zonde van de tijd. Wat is het belangrijkste argument van de insteller?',
+          options: ['Zo komt de machine rustig op temperatuur voor de serie', 'Zo zie ik hoeveel minuten het programma per stuk kost', 'Zo kan ik meteen meten of het eerste stuk op maat is', 'Zo kan ik stoppen als een klem anders staat dan getekend'],
+          answer: 'Zo kan ik stoppen als een klem anders staat dan getekend',
+          why: 'Een simulatie is zo goed als haar model. Staat een klem in het echt 10 mm hoger dan getekend, dan is de simulatie schoon en volgt er toch een botsing. Regel voor regel is er tijd om te stoppen. Meten van het eerste stuk hoort er ook bij, maar komt daarna.',
         },
         {
           q: 'Een programmeur wisselt van machine en moet in CAM een andere postprocessor kiezen. Wat doet een postprocessor?',
@@ -2432,16 +2432,16 @@ export default {
           why: 'Het bestand in CAM is het origineel, en daar zit de fout nog in. Bij een nieuwe order maakt het bedrijf er opnieuw code van. Geef een verbetering aan de machine dus altijd door aan de programmeur.',
         },
         {
-          q: 'Elk nieuw programma loopt eerst stap voor stap proef op de freesmachine. Dat kost uren, en zolang maakt de machine niets. De operators zijn ervaren, maar vinden telkens nog fouten in het programma. Waar valt de meeste tijd te winnen?',
-          options: ['Op de computer: het programma en de hele machine nabootsen', 'Bij de machine: de operators leren fouten sneller te herstellen', 'Bij het proefdraaien: de eerste keer meteen op volle snelheid', 'In de planning: nieuwe programma’s ’s nachts laten proefdraaien'],
-          answer: 'Op de computer: het programma en de hele machine nabootsen',
-          why: 'De fouten zitten al in het programma, maar blijken pas aan de dure machine. Een simulatie vindt ze eerder, terwijl de machine doorwerkt. Sneller herstellen maakt het zoeken korter, maar de fouten blijven komen. ’s Nachts proefdraaien verplaatst de uren alleen. Meteen op volle snelheid is gevaarlijk: een fout wordt dan een botsing.',
+          q: 'Nieuwe programma’s lopen urenlang proef op een freesmachine die dag en nacht nodig is. Operators vinden dan steeds fouten die al in het programma zaten. Vrijwel elke order is nieuw. Waar valt de meeste machinetijd te winnen?',
+          options: ['Op de computer: het programma eerst op een model laten draaien', 'Bij de operators: leren hoe je fouten in het programma snel herstelt', 'In het archief: verbeteringen van de operators netjes terugzetten', 'In de planning: het proefdraaien naar de nachtploeg verplaatsen'],
+          answer: 'Op de computer: het programma eerst op een model laten draaien',
+          why: 'De fouten zitten al in het programma, dus een simulatie van de hele machine vindt ze terwijl de echte doorwerkt. Verbeteringen terugzetten is goud waard als orders terugkomen, maar dat gebeurt hier bijna niet. Verplaatsen naar de nacht helpt niet, want dan is de machine ook nodig.',
         },
         {
-          q: 'Een werkplaats maakt vooral kleine series, met steeds nieuwe onderdelen. Voor elk moet iemand een programma maken en voorzichtig proefdraaien. Wat maakt dat per programma het meest goedkoper?',
-          options: ['De operators sneller laten lopen met het programma op de machine', 'De spil sneller laten draaien tijdens het frezen', 'Vaste voorbeelden gebruiken voor vormen die vaak terugkomen', 'De simulatie uitzetten bij kleine programma’s'],
-          answer: 'Vaste voorbeelden gebruiken voor vormen die vaak terugkomen',
-          why: 'Bij kleine series kosten het programmeren en proefdraaien meer dan het frezen zelf. Wat al eens goed heeft gelopen, hoef je niet opnieuw te bedenken en te testen. Sneller laten lopen of de simulatie overslaan vergroot juist de kans op een botsing.',
+          q: 'Een werkplaats freest kleine series van steeds nieuwe onderdelen, meestal met hetzelfde soort kamers en gaten. Programmeren kost meer uren dan frezen. Programma’s worden al gesimuleerd. Wat verlaagt de kosten per onderdeel het meest?',
+          options: ['Snellere frezen kopen voor kamers en gaten', 'Een taster die het eerste stuk zelf nameet', 'Sjablonen maken voor vormen die terugkomen', 'Series samenvoegen tot grotere orders'],
+          answer: 'Sjablonen maken voor vormen die terugkomen',
+          why: 'Het geld zit hier in het programmeren. Wat al eens goed liep, hoef je niet opnieuw te bedenken en te testen. Snellere frezen lonen als het frezen de grootste post is. Grotere orders zouden de uren over meer stuks verdelen, maar hier is elk onderdeel nieuw, dus er valt niets samen te voegen.',
         },
       ],
       practice: [
@@ -2968,10 +2968,10 @@ export default {
       title: 'Gereedschapskosten per stuk: de economische snijsnelheid',
       pre: [
         {
-          q: 'Snijgereedschap is vaak maar zo’n 3 % van de kostprijs van een verspaand onderdeel. Betekent dat dat de gereedschapskeuze nauwelijks uitmaakt voor de kosten?',
-          options: ['Ja, 3 % is te weinig om aandacht aan te besteden', 'Nee: gereedschap bepaalt snelheid en stops, en dus de machinetijd', 'Ja, behalve als het gereedschap tijdens de klus breekt', 'Nee, want gereedschap is in werkelijkheid 30 % van de totale kosten'],
-          answer: 'Nee: gereedschap bepaalt snelheid en stops, en dus de machinetijd',
-          why: 'De snijkant zelf is goedkoop, maar hij bepaalt hoe snel de machine kan snijden en hoe vaak zij stilstaat voor een wissel. Machinetijd is een veel groter deel van de prijs. Een duurdere snijkant die sneller werkt, kan het stuk dus goedkoper maken.',
+          q: 'Snijgereedschap is zo’n 3 procent van de kostprijs van een gefreesd onderdeel. Een nieuwe snijkant is twee keer zo duur, maar freest in een proef een kwart sneller en gaat even veel stuks mee. Wat adviseer je?',
+          options: ['Niet doen, want de gereedschapskosten per stuk verdubbelen', 'Overstappen, want de machinetijd per stuk is een grotere post', 'Overstappen, want op zo’n klein deel valt het verschil niet op', 'Niet doen, want met duur gereedschap draai je juist langzamer'],
+          answer: 'Overstappen, want de machinetijd per stuk is een grotere post',
+          why: 'De snijkant is goedkoop, maar bepaalt hoe lang de dure machine bezig is. Daar valt meer te winnen dan de snijkant extra kost. Duur gereedschap laat je vaak rustiger lopen om er langer mee te doen, maar hier gaat het even lang mee. “Het valt niet op” is geen reden om iets te kopen.',
         },
       ],
       parts: [
@@ -3059,17 +3059,17 @@ export default {
           why: 'Een dure snijkant is zijn prijs alleen waard als hij langer snijdt, dus de goedkoopste standtijd wordt langer.',
         },
         {
-          q: 'In een werkplaats heeft elke machine haar eigen soorten gereedschap. Voortaan gebruiken ze zoveel mogelijk dezelfde. Wat levert dat vooral op?',
+          q: 'In een werkplaats heeft elke machine haar eigen soorten gereedschap. De snijsnelheden zijn overal al goed gekozen. Voortaan gebruiken alle machines zoveel mogelijk dezelfde soorten. Wat levert dat vooral op?',
           hint: 'Stel je de gereedschapskast voor nadat iedereen dezelfde keuze gebruikt. Wat is er anders voor wie de volgende klus klaarzet?',
-          options: ['Hogere snijsnelheden voor de hele werkplaats', 'Minder voorraad, minder ombouwen en bekende instellingen', 'Een langere standtijd per snijkant in de snede', 'Het presetten van gereedschap is niet meer nodig'],
-          answer: 'Minder voorraad, minder ombouwen en bekende instellingen',
-          why: 'Met minder soorten hoef je minder in te kopen en te bewaren. Tussen twee orders kan gereedschap blijven zitten, en iedereen kent de instellingen die goed werken. De snijkant zelf gaat er niet sneller of langer door.',
+          options: ['Snijkanten die langer meegaan op dezelfde snelheid', 'Minder voorraad en minder wisselen tussen twee orders', 'Hogere snijsnelheden met dezelfde slijtage', 'Gereedschap dat nauwkeuriger binnen de tolerantie snijdt'],
+          answer: 'Minder voorraad en minder wisselen tussen twee orders',
+          why: 'Met minder soorten hoef je minder te bewaren, en gereedschap kan tussen twee orders in de machine blijven zitten. Een snijkant wordt er niet sterker van: snelheid en standtijd waren al goed gekozen. Dat zou anders zijn als sommige machines nu met slecht gekozen gereedschap werkten.',
         },
         {
-          q: 'De goedkoopste snijsnelheid is uitgerekend op 200 meter per minuut. De planner draait voor de zekerheid 190. Wat doet dat met de totale prijs per stuk?',
-          options: ['Nauwelijks: de kostencurve is vlak bij het laagste punt', 'Met ongeveer 5 %, evenredig met de snelheid', 'Sterk, want de standtijd hangt zo sterk van de snelheid af', 'Ze daalt, want langzamer draaien bespaart gereedschap'],
-          answer: 'Nauwelijks: de kostencurve is vlak bij het laagste punt',
-          why: 'Bij het laagste punt verandert de totaalprijs nauwelijks met de snelheid, dus een iets veiligere snelheid kost bijna niets.',
+          q: 'Bij 200 meter per minuut zijn de totale kosten per stuk het laagst: machinetijd, wissels en snijkanten samen. De planner kiest voor de zekerheid 190. Wat gebeurt er met de totale kosten per stuk?',
+          options: ['Die blijven bijna gelijk, want rond het laagste punt is de lijn vlak', 'Die stijgen ongeveer 5 procent, want de machine snijdt zoveel trager', 'Die stijgen sterk, want de standtijd reageert sterk op de snelheid', 'Die dalen iets, want de snijkanten gaan nu langer mee'],
+          answer: 'Die blijven bijna gelijk, want rond het laagste punt is de lijn vlak',
+          why: 'Er zijn twee effecten tegelijk: de machine is iets langer bezig, maar je verslijt minder snijkanten. Vlak bij het laagste punt heffen die elkaar bijna op. Onder het laagste punt kom je niet, dus dalen kan niet. Veel te langzaam draaien kost wel echt geld.',
         },
       ],
       practice: [
@@ -3632,10 +3632,10 @@ export default {
       title: 'Een capabel verspaningsproces',
       pre: [
         {
-          lintOk: 'Blaming the Monday operator is the common first reaction to bad first parts on Monday.', q: 'Een CNC-freesmachine maakt de hele middag goede stukken, maar de eerste stukken op maandagochtend zitten 0,02 mm ernaast. Wat is de waarschijnlijkste oorzaak?',
-          options: ['De operator van maandag', 'De machine is nog koud en groeit terwijl ze opwarmt', 'De materiaalpartij van maandag', 'De programmaversie van maandag'],
-          answer: 'De machine is nog koud en groeit terwijl ze opwarmt',
-          why: 'Spil, kogelomloopspindels en frame zetten uit als ze warm worden; posities verschuiven tot de machine op temperatuur is.',
+          lintOk: 'Blaming the Monday operator is the common first reaction to bad first parts on Monday.', q: 'Op een freesmachine zitten de eerste stukken op maandagochtend 0,02 mm naast de maat. Na een uur kloppen ze, zonder dat iemand iets wijzigt. Operator, programma en materiaal zijn hetzelfde als vrijdag. Wat is de waarschijnlijkste oorzaak?',
+          options: ['De snijkanten zijn vrijdag bot geworden', 'De machine is koud en zet uit bij het opwarmen', 'Het nulpunt is na het weekend verkeerd ingevoerd', 'De klem drukt het stuk tijdens het frezen krom'],
+          answer: 'De machine is koud en zet uit bij het opwarmen',
+          why: 'De fout verdwijnt vanzelf, dus zoek iets wat in dat uur vanzelf verandert: de temperatuur. Spil en frame zetten uit tot de machine warm is. Een bot mes, een verkeerd nulpunt of een kromme klemming geven ook maatfouten, maar die blijven tot iemand ingrijpt.',
         },
       ],
       parts: [

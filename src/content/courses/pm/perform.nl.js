@@ -260,10 +260,10 @@ export default {
       title: 'Strategiekaarten en de verbanden toetsen',
       pre: [
         {
-          q: 'Kaplan en Norton tekenen een strategie als een kaart met vier lagen: leren, processen, klanten en geld. Tussen de lagen lopen pijlen. Wat laat zo’n kaart zien?',
-          options: ['Welke directeur over welke laag gaat', 'Welke laag dit jaar het zwaarst telt', 'Welke afdeling aan welke strategie werkt', 'Hoe de ene laag de volgende beter maakt'],
-          answer: 'Hoe de ene laag de volgende beter maakt',
-          why: 'Beter opgeleide mensen maken bijvoorbeeld minder fouten. Daardoor krijgt de klant zijn order op tijd en koopt hij vaker. Zo zie je waarom een training geld kan opleveren. Een losse lijst per laag laat dat verband niet zien.',
+          q: 'Een directie tekent haar strategie als kaart met vier lagen: leren, processen, klanten en geld, met pijlen ertussen. De financieel directeur wil een training schrappen: “Die levert niets op.” Wat laat de kaart hem zien?',
+          options: ['Hoeveel de training kost naast wat ze oplevert', 'Welke processen beter moeten zijn vóór de training', 'Welke medewerkers de training het hardst nodig hebben', 'Via welke stappen de training geld moet opleveren'],
+          answer: 'Via welke stappen de training geld moet opleveren',
+          why: 'De pijlen lopen van leren naar geld: wie beter is opgeleid maakt minder fouten, de klant krijgt zijn order op tijd en koopt vaker. Of dat hier echt zo gaat, moet je nog meten. Wat de training kost, staat in de begroting. Kaplan en Norton noemen dit een strategiekaart.',
         },
       ],
       teach: [
@@ -290,10 +290,10 @@ export default {
           why: '31 − 9 = 22; 22 + 2 = 24 maatstaven.',
         },
         {
-          q: 'Een bedrijf tekent zijn strategie als doelen met pijlen ertussen, bijvoorbeeld van “meer training” naar “meer winst”. De onderzoeker Nørreklit had kritiek op zulke kaarten. Welke?',
-          options: ['Er staan te weinig doelen over geld in voor grote bedrijven', 'Er is geen plek voor doelen buiten de vier vaste gebieden', 'De kaart is bedacht voor diensten en werkt niet in fabrieken', 'Een pijl bewijst niet dat het een het ander veroorzaakt'],
-          answer: 'Een pijl bewijst niet dat het een het ander veroorzaakt',
-          why: 'Een pijl klinkt logisch, maar misschien stijgt de winst door iets anders. En het effect kan een jaar op zich laten wachten, terwijl de kaart dat niet vertelt. Controleer dus of de verwachting uitkomt, in plaats van de pijl te geloven.',
+          q: 'Op de strategiekaart van een bedrijf loopt een pijl van “meer training” naar “meer winst”. Dit jaar stegen ze allebei. “Zie je wel, de kaart klopt,” zegt de directeur. Welk bezwaar past bij de kritiek van onderzoeker Hanne Nørreklit?',
+          options: ['“Training hoort op zo’n kaart onder processen.”', '“Winst is geen goed cijfer om een strategie te volgen.”', '“Op zo’n kaart horen meer pijlen tussen de doelen.”', '“De winst kan ook door iets anders gestegen zijn.”'],
+          answer: '“De winst kan ook door iets anders gestegen zijn.”',
+          why: 'Een pijl is een verwachting, geen bewijs. Misschien trok de markt aan. Ook kan training pas na een jaar effect hebben, en dan hoort deze winst er niet bij. Kijk dus wat er tussen die twee gebeurt: maakten de getrainde mensen echt minder fouten?',
         },
         {
           q: 'Je verwachtte dat orders sneller klaar zouden zijn als je de drukste machine sneller ombouwt. Na zes maanden is het ombouwen een derde korter, maar orders duren nog even lang. Wat doe je eerst?',
@@ -593,10 +593,10 @@ export default {
       title: 'Doelen en spreiding: de uitdaging van Deming',
       pre: [
         {
-          q: 'W. Edwards Deming vond dat het resultaat vooral komt door hoe het werk is ingericht, en minder door hoe hard mensen hun best doen. Wat vond hij dus van getalsdoelen voor medewerkers?',
-          options: ['Maak ze ieder jaar hoger, zodat het werk beter blijft worden', 'Schaf ze af, en help mensen hun werk beter te doen', 'Koppel ze aan een bonus, zodat iemand er echt voor gaat', 'Bespreek ze dagelijks, zodat het werk op koers blijft'],
-          answer: 'Schaf ze af, en help mensen hun werk beter te doen',
-          why: 'Een getal opleggen verandert niets aan de machines, het materiaal of de werkwijze. Mensen gaan dan haasten of met het cijfer schuiven. Een bonus of een hoger doel maakt dat erger. Dit staat in punt 11 van zijn 14 punten voor management.',
+          q: 'Een chef geeft zijn operators een doel: hooguit 2 procent afkeur. Het is al een jaar rond de 4 procent, in alle ploegen, door speling in een oude machine. Wat had kwaliteitsdenker Deming de chef aangeraden?',
+          options: ['“Zet het doel op 3 procent, dan is het haalbaar.”', '“Haal het doel weg en laat de machine herstellen.”', '“Koppel het doel aan een bonus, dan gaat het leven.”', '“Bespreek het doel dagelijks, dan zakt het vanzelf.”'],
+          answer: '“Haal het doel weg en laat de machine herstellen.”',
+          why: 'De operators kunnen niets doen aan de speling, dus een doel geeft alleen druk. Dan gaan mensen haasten of met het cijfer schuiven. Ook een haalbaarder doel verandert de machine niet. Demings vraag was steeds: met welke methode? In zijn 14 punten wilde hij getalsdoelen op de vloer afschaffen.',
         },
       ],
       teach: [
@@ -615,10 +615,10 @@ export default {
       said: 'Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”',
       recall: [
         {
-          q: 'Een team moet 95% van de orders op tijd leveren en haalt 85%. Het einde van de maand komt dichterbij. Welke reactie zorgt ervoor dat klanten hun orders ook volgende maand vaker op tijd krijgen?',
-          options: ['Late orders pas volgende maand in het systeem zetten', 'Een order van één dag te laat ook als op tijd tellen', 'Overwerken tot de late orders van deze maand weg zijn', 'Zorgen dat materiaal al klaarligt als een order start'],
-          answer: 'Zorgen dat materiaal al klaarligt als een order start',
-          why: 'Zo haal je een oorzaak van de vertraging weg, en dat werkt volgende maand nog steeds. Overwerk houdt niemand lang vol. Schuiven met orders of met de definitie maakt het cijfer mooier, maar de klant wacht even lang. Deze indeling komt van Brian Joiner.',
+          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders kwam het materiaal te laat bij de machine. Waardoor krijgen klanten ook over drie maanden hun order vaker op tijd?',
+          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
+          answer: 'Een order starten zodra het materiaal ervoor klaarligt',
+          why: 'Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet.',
         },
         {
           q: 'De maandelijkse leverbetrouwbaarheid is stabiel: ze schommelt rond 88%, zonder trend en zonder verandering in de werkwijze. Het doel wordt op precies 88% gezet. Hoeveel maanden verwacht je ongeveer onder het doel in de komende 12 maanden?',
@@ -629,16 +629,17 @@ export default {
           why: 'In een stabiel proces valt ongeveer de helft van de waarden onder het gemiddelde: de helft van 12 is ongeveer 6 maanden.',
         },
         {
-          q: 'Een magazijn krijgt één doel: 500 orders per dag inpakken. De onderzoeker Ordóñez en haar collega’s waarschuwen in “Goals gone wild” dat zo’n doel ook schade kan doen. Aan wat voor schade denken ze?',
-          options: ['Mensen weten niet meer hoeveel orders er per dag af moeten', 'Mensen pakken minder orders in dan toen er geen doel was', 'Mensen willen voortaan een bonus als ze het doel halen', 'Mensen letten minder op fouten of sjoemelen met de telling'],
-          answer: 'Mensen letten minder op fouten of sjoemelen met de telling',
-          why: 'Met alleen een getal voor ogen letten mensen minder op de rest, en soms sjoemelen ze om het te halen. De schrijvers zeiden niet dat een duidelijk doel slechter werkt dan “doe je best”: het aantal orders kan best stijgen. De schade zit in wat je niet telt.',
+          lintOk: 'De opties zijn vier dingen om na te kijken; 500 en 510 komen uit de vraag, een extra vakwoord maakt ze niet duidelijker',
+          q: 'Een magazijn krijgt één doel: 500 orders per dag inpakken. Na een maand haalt het er 510. Onderzoeker Lisa Ordóñez waarschuwt dat zo’n doel ook schade kan doen. Wat kijk je daarom na?',
+          options: ['Of 500 nog wel hoog genoeg is voor dit team', 'Of het team bij 510 een beloning verwacht', 'Of de ploegen het doel even belangrijk vinden', 'Of er meer verkeerd ingepakte orders terugkomen'],
+          answer: 'Of er meer verkeerd ingepakte orders terugkomen',
+          why: 'Met één getal voor ogen letten mensen minder op wat niet geteld wordt, zoals fouten. Soms sjoemelen ze zelfs met de telling. Een hoger doel lijkt logisch na 510, maar eerst moet je weten waar die winst vandaan komt. Zet er een tweede cijfer naast, zoals het aantal fouten.',
         },
         {
-          q: 'Een directeur wil vier teams een lastig, precies doel geven. Bij welk team helpt dat waarschijnlijk het meest?',
-          options: ['Een team dat het doel van de directeur zelf te horen krijgt', 'Een team dat vooral last heeft van oude machines en laat materiaal', 'Een team waarvan de bonus aan het doel hangt', 'Een team dat weet hoe het moet en de middelen zelf in de hand heeft'],
-          answer: 'Een team dat weet hoe het moet en de middelen zelf in de hand heeft',
-          why: 'Weten mensen hoe het moet en hebben ze wat nodig is, dan levert harder werken echt iets op. Ligt het aan oude machines of laat materiaal, dan kunnen ze er weinig aan doen. Druk, bijvoorbeeld door een bonus, leidt dan tot smoezen en geschoven cijfers.',
+          q: 'Een directeur wil één team een lastig, precies doel geven, om te zien of dat werkt. Hij kiest uit vier teams. Bij welk team is de kans het grootst dat het helpt?',
+          options: ['Een team dat een slecht jaar had en zich wil bewijzen', 'Een team dat vaak wacht op werk van een andere afdeling', 'Een team dat net met een nieuwe machine is begonnen', 'Een team dat zijn eigen planning en vaste werkwijze heeft'],
+          answer: 'Een team dat zijn eigen planning en vaste werkwijze heeft',
+          why: 'Een lastig doel helpt als mensen weten hoe het moet en de middelen zelf in de hand hebben. Het team dat zich wil bewijzen is gemotiveerd, maar juist na een slecht jaar is er weinig ruimte voor missers. Wachten op anderen of een nieuwe machine kun je niet wegwerken met harder je best doen.',
         },
       ],
       situation: {
@@ -928,10 +929,10 @@ export default {
       title: 'De leidinggevende coachen in het overleg',
       pre: [
         {
-          q: 'In de studie van Amy Edmondson naar verpleegteams in ziekenhuizen meldden de betere teams meer medicatiefouten. Wat was haar verklaring?',
-          options: ['De betere teams hadden meer nieuwe verpleegkundigen op hun afdeling', 'De betere teams draaiden langere diensten met meer patiënten', 'Hun leidinggevenden telden fouten strenger dan anderen', 'Ze durfden fouten te melden, dus kwamen er meer boven'],
-          answer: 'Ze durfden fouten te melden, dus kwamen er meer boven',
-          why: 'Waarschijnlijk maakten ze niet meer fouten; ze meldden er meer, omdat dat veilig was.',
+          q: 'Twee afdelingen van een ziekenhuis hebben even zware patiënten en even ervaren verpleegkundigen. Afdeling A werkt beter samen, maar meldt veel meer fouten met medicijnen dan afdeling B. Wat is de waarschijnlijkste verklaring, als je onderzoeker Amy Edmondson volgt?',
+          options: ['Op A is het vertrouwen groter, dus let men minder op fouten', 'Op A is de leiding strenger, dus telt ze meer fouten mee', 'Op A is het drukker, dus gaat er ook meer mis', 'Op A is het veiliger om te praten, dus hoor je meer'],
+          answer: 'Op A is het veiliger om te praten, dus hoor je meer',
+          why: 'Waarschijnlijk maakt B evenveel fouten, maar blijven ze daar onder tafel. In Edmondsons onderzoek meldden juist de betere teams er meer. Een strenge leiding werkt vaak andersom: dan melden mensen minder. Wees dus niet meteen blij met een afdeling die niets meldt.',
         },
       ],
       teach: [
@@ -958,16 +959,16 @@ export default {
           why: '42 + 6 = 48 bijdragen; 6 / 48 = 0,125, dus 12,5% waren vragen.',
         },
         {
-          q: 'In een team is het “psychologisch veilig”, een begrip van onderzoeker Amy Edmondson. Wat merk je dan in dat team?',
-          options: ['Er is al een heel jaar niemand gewond geraakt bij het werk', 'Niemand wordt er beoordeeld op het resultaat van zijn werk', 'Mensen geven een fout toe zonder bang te zijn voor de gevolgen', 'De doelen van het team worden dit jaar niet verhoogd'],
-          answer: 'Mensen geven een fout toe zonder bang te zijn voor de gevolgen',
-          why: 'Mensen durven iets te zeggen omdat ze niet bang zijn om uitgelachen of gestraft te worden. Zo komen problemen vroeg boven. Het betekent niet dat het makkelijk is: de eisen kunnen hoog zijn, en je mag elkaar aanspreken op resultaten.',
+          q: 'Je bezoekt vier teams en wilt weten waar het “psychologisch veilig” is: waar mensen durven zeggen wat er misgaat. In welk overleg zie je dat het duidelijkst?',
+          options: ['Het overleg waar mensen het snel met elkaar eens zijn', 'Het overleg waar een fout wordt vergeven en men doorgaat', 'Het overleg waar iemand een eigen fout op tafel legt', 'Het overleg waar de sfeer goed is en men veel lacht'],
+          answer: 'Het overleg waar iemand een eigen fout op tafel legt',
+          why: 'Een eigen fout noemen kost moed, en doe je alleen als het je niet wordt nagedragen. Een goede sfeer of snel eens zijn kan juist betekenen dat niemand iets lastigs durft te zeggen. Een fout vergeven is mooi, maar wie meteen doorgaat, leert er niets van. Veilig is iets anders dan makkelijk.',
         },
         {
-          q: 'De plantmanager viel in het overleg drie keer een teamleider in de rede. Daarna zei niemand meer iets. Hij wil juist dat mensen problemen melden. Hoe vertel je hem wat je zag?',
-          options: ['Dezelfde dag onder vier ogen, met dit voorbeeld erbij', 'Direct na het overleg, waar de teamleiders bij zijn', 'Over twee weken, in jullie vaste gesprek over het project', 'Dezelfde dag per mail, met de teamleider in de cc'],
-          answer: 'Dezelfde dag onder vier ogen, met dit voorbeeld erbij',
-          why: 'Waar zijn mensen bij zijn of meelezen, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. Over twee weken is hij het kwijt, en zijn er weer overleggen geweest waarin niemand iets meldde.',
+          q: 'Een plantmanager viel een teamleider drie keer in de rede. Daarna zei niemand meer iets, terwijl hij juist wil dat mensen problemen melden. Een uur later spreek je hem onder vier ogen. Hoe begin je?',
+          options: ['“Je viel Jan drie keer in de rede. Daarna werd het stil.”', '“Je overleg voelde vandaag niet veilig voor de mensen.”', '“Een paar teamleiders vinden dat je slecht luistert.”', '“Laat je mensen de volgende keer eerst uitpraten.”'],
+          answer: '“Je viel Jan drie keer in de rede. Daarna werd het stil.”',
+          why: 'Dit is wat je zag en wat er daarna gebeurde, en daar valt niet over te twisten. Vraag dan wat hij met het overleg wilde bereiken. Een tip geven kan daarna: komt die eerst, dan weet hij niet waarom. Bij een oordeel, of wat anderen vinden, gaat hij zich verdedigen.',
         },
         {
           q: 'Je helpt een plantmanager om bij een rood cijfer anders te beginnen, zodat mensen problemen blijven melden. Welke eerste vraag helpt daarbij?',
@@ -1293,16 +1294,16 @@ export default {
           why: '2,66 × 4,0 = 10,64, en 85 + 10,64 = 95,64. Komt er een week boven die grens uit, dan is er waarschijnlijk echt iets veranderd en zoek je de oorzaak. Een week van 92 kan gewoon toeval zijn. Het getal 2,66 is een vaste factor voor zo’n grafiek (XmR-kaart).',
         },
         {
-          q: 'Een weekcijfer schommelt al een half jaar op dezelfde manier rond 82%. Er zijn geen vreemde uitschieters. Het doel is 90%. Wat moet je doen om dat doel te halen?',
-          options: ['Iedere week onder 90% in het overleg laten uitleggen', 'Iedere week opnieuw uitrekenen hoeveel het cijfer schommelt', 'De manier van werken veranderen, want die levert dit op', 'Het doel iets lager zetten, zodat er meer weken groen zijn'],
-          answer: 'De manier van werken veranderen, want die levert dit op',
-          why: 'De weken verschillen door toeval, dus in een losse week vind je geen oorzaak. Zolang het werk hetzelfde blijft, komt er weer zo’n 82% uit. Iedere lage week laten uitleggen kost tijd en levert smoezen op, geen beter cijfer.',
+          q: 'Een weekcijfer schommelt al een half jaar rond 82%, zonder vreemde uitschieters. Het doel is 90%. Het team bespreekt trouw de slechte weken, maar vindt steeds een andere oorzaak. Wat brengt het doel dichterbij?',
+          options: ['De slechte weken grondiger uitzoeken, met meer tijd', 'Het doel in stappen verhogen: eerst 84%, dan 87%', 'Het werk zelf anders inrichten, voor goede en slechte weken', 'De slechte weken vergelijken met de beste weken van het jaar'],
+          answer: 'Het werk zelf anders inrichten, voor goede en slechte weken',
+          why: 'Zonder uitschieters is een slechte week gewoon toeval, en daar vind je geen oorzaak. Dit werk levert zo’n 82% op, dus moet het werk veranderen. Een slechte week uitzoeken is goed als het cijfer buiten zijn normale grenzen valt. Een ander doel verandert niets aan het werk.',
         },
         {
-          q: 'Een grafiek toont een weekcijfer, met een middenlijn en grenzen voor gewone schommeling. Welk patroon telt volgens de gangbare regels als signaal?',
-          options: ['Eén week onder de doellijn', 'Twee weken op rij lager dan de week ervoor', 'Negen weken op rij boven het gemiddelde', 'De laagste week van de afgelopen maand'],
-          answer: 'Negen weken op rij boven het gemiddelde',
-          why: 'Zonder verandering valt een week even makkelijk boven als onder het gemiddelde, net als kop of munt. Negen keer dezelfde kant is dan heel onwaarschijnlijk, dus er is vast iets veranderd. Dat er een laagste week is of twee weken dalen, komt gewoon steeds voor.',
+          q: 'Een weekcijfer is gemiddeld 85 en schommelt normaal tussen 74 en 96. Van week op week verschilt het hooguit 13 punten. Het doel is 90. Welk patroon vertelt je dat er echt iets is veranderd?',
+          options: ['Eén week op 76, de laagste van het jaar', 'Drie weken op rij onder het doel van 90', 'Negen weken op rij tussen 86 en 89', 'Een daling van 90 naar 80 in één week'],
+          answer: 'Negen weken op rij tussen 86 en 89',
+          why: 'Zonder verandering valt een week even makkelijk boven als onder 85. Negen keer dezelfde kant is dan heel onwaarschijnlijk. De daling van tien punten schrikt af, maar valt binnen de gewone schommeling, net als 76. Het doel zegt wat je wilt, niet wat er veranderd is.',
         },
         {
           q: 'Je rekent met de weekcijfers van een team uit tussen welke grenzen het cijfer normaal op en neer gaat. Wat weet je dan?',
