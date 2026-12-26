@@ -1482,6 +1482,11 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* on the deck Record and Stop stay in view under a long text, above the row with the arrows */
 .reel-card .voice-foot { position: sticky; bottom: 40px; z-index: 1; padding: 8px 0; background: var(--card); }
 .voice-title { margin: 0 0 8px; overflow-wrap: anywhere; }
+.voice-part .voice-check .btn { min-width: 44px; }
+/* on the deck the buttons of an exchange stay in view too, before he starts */
+.reel-card .voice-reply .reply-controls { position: sticky; bottom: 40px; z-index: 1; padding: 8px 0; margin: 0; background: var(--card); }
+/* On the deck the whole card turns: no perspective of their own, or Chrome paints the icons and the strip askew after it. */
+.reel-card .voice-part .fc, .reel-card .drill-part .fc { perspective: none; }
 /* A reply: the line that comes rises, the answer before it turns to done. */
 @media (prefers-reduced-motion: no-preference) {
   .reply-rise { animation: deck-pg-reply-rise 260ms cubic-bezier(.2,.8,.2,1); }

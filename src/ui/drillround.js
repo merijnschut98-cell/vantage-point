@@ -86,7 +86,7 @@ export function drillCard(app, { drill, ready, onStart, onSaid }) {
       h('h3', { class: 'drill-title' }, ...name()),
       h('p', {}, t(howKey(prompt))),
       h('p', { class: 'muted small' }, t('drillSpeechNote')),
-      start(false),
+      h('div', { class: 'voice-foot' }, start(false)), // in sight under large text too, as Record
     ] : gone(),
     h('button', { type: 'button', class: 'btn btn-quiet drill-said', onclick: () => {
       if (said) return;
