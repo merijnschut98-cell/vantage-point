@@ -67,6 +67,7 @@ export default {
             kind: 'worked',
             text: 'A client talks about a new plant in Chile. This is how you place it.\n\nStep 1: continent. South America.\nStep 2: water. On the Pacific Ocean.\nStep 3: neighbours. Among others Argentina, across the Andes.\nStep 4: latitude. Entirely south of the equator, so the seasons are the other way round. Try asking: “So do you build in summer or in winter?”',
           },
+          model: { id: 'world.earth.globe.latitude', after: 0 },
           ask: ['r4', 'r5'],
         },
       ],
@@ -204,6 +205,7 @@ export default {
           ],
           why: ['Whoever uses a map also sees what looks large and important. So the choice of projection is not entirely neutral.'],
           simpler: ['A photo of a party can put one guest large in front and another small at the back. Choose another angle and the impression changes, not the people.'],
+          model: { id: 'world.earth.projection.choose', after: 0 },
           ask: ['r2', 'c2'],
         },
         {
@@ -214,6 +216,7 @@ export default {
           ],
           why: ['A country likes everyone to use the same clock. That is easier for trade and trains than every town following the sun.'],
           simpler: ['See time zones as agreements in a big office building. The sun falls differently on each window, but the clock in the hall counts for everyone.'],
+          model: { id: 'world.earth.projection.time', after: 0 },
           ask: ['r3', 'c1'],
         },
         {
@@ -386,6 +389,7 @@ export default {
             'A neighbourhood with one exit is stuck if it closes. A neighbourhood with a long back road only has delay.',
             'Picture a narrow street right through a big city. The council decides who may drive, but may not simply shut off the shops behind it.',
           ],
+          model: { id: 'world.earth.chokepoints.gulf', after: 1 },
           ask: ['r3', 'r4', 'c0'],
         },
         {
@@ -409,6 +413,7 @@ export default {
             ask: 'What changes besides the delivery time, and what do you ask the client?',
             reveal: 'The freight rate rises too, because each ship is at sea for longer and so makes fewer trips. Ask how much stock there is, how long it lasts, and whether there is a supplier closer by. Only then do you know whether it is a real problem.',
           },
+          model: { id: 'world.earth.chokepoints.price', after: 0 },
           ask: ['r5', 'c1', 'c2'],
         },
       ],
@@ -575,6 +580,7 @@ export default {
             'Two fields with the same soil but different farmers give different harvests. The soil counts, and so does the person who works it.',
             'Ask three people why a district is poor and you get three answers. Each looks at something else: the location, the rules or the story told about it.',
           ],
+          model: { id: 'world.earth.lens.limits', after: 1 },
           ask: ['r4', 'c0'],
         },
         {
@@ -727,6 +733,7 @@ export default {
           simpler: [
             'Put a tilted spinning top near a lamp and walk it around. Sometimes the top faces the lamp, sometimes the bottom.',
           ],
+          model: { id: 'world.earth.zones.seasons', after: 0 },
           ask: ['r1'],
         },
         {
@@ -751,6 +758,7 @@ export default {
           simpler: [
             'Think of a loop: up at the equator with a bucket of water that empties, and down again further on with an empty bucket.',
           ],
+          model: { id: 'world.earth.zones.belts', after: 0 },
           ask: ['r3'],
         },
         {
@@ -966,6 +974,7 @@ export default {
           simpler: [
             'Put on an extra jumper. Your body makes no more heat, but you get warmer because less leaks away. The Earth does something similar.',
           ],
+          model: { id: 'world.earth.greenhouse.more', after: 0 },
           ask: ['r2'],
         },
         {
@@ -999,6 +1008,7 @@ export default {
           simpler: [
             'You know it from the shop floor: if more arrives each hour than you handle, the pile grows, even at a steady pace.',
           ],
+          model: { id: 'world.earth.greenhouse.bath', after: 0 },
           ask: ['r4', 'c2'],
         },
       ],
@@ -1172,6 +1182,7 @@ export default {
           simpler: [
             'A wet sponge gets smaller as it dries. With peat some of the sponge itself disappears too. That does not come back.',
           ],
+          model: { id: 'world.earth.delta.soft', after: 0 },
           ask: ['r1', 'c2'],
         },
         {
@@ -1182,6 +1193,7 @@ export default {
           ],
           why: ['The range comes from two questions: how much will we still emit, and how will the ice respond.'],
           simpler: ['Like a schedule: a best and a worst case, plus a small risk that things go far worse. You allow for both.'],
+          model: { id: 'world.earth.delta.rise', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1453,6 +1465,7 @@ export default {
           simpler: [
             'The thermometer says you have a fever. Whether you stay home is your call, with that number in hand. Measuring and choosing are two steps.',
           ],
+          model: { id: 'world.earth.outlook.sort', after: 0 },
           ask: ['r4', 'c0'],
         },
         {

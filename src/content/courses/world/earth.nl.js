@@ -67,6 +67,7 @@ export default {
             kind: 'worked',
             text: 'Een klant vertelt over een nieuwe fabriek in Chili. Zo plaats je dat.\n\nStap 1: werelddeel. Zuid-Amerika.\nStap 2: water. Aan de Stille Oceaan.\nStap 3: buren. Onder andere Argentinië, aan de andere kant van het Andesgebergte.\nStap 4: breedtegraad. Helemaal ten zuiden van de evenaar, dus de seizoenen zijn andersom. Vraag maar eens: “Bouwen jullie dan in de zomer of de winter?”',
           },
+          model: { id: 'world.earth.globe.latitude', after: 0 },
           ask: ['r4', 'r5'],
         },
       ],
@@ -204,6 +205,7 @@ export default {
           ],
           why: ['Wie een kaart gebruikt, ziet ook wat groot en belangrijk lijkt. Daarom is de keuze van de projectie niet helemaal neutraal.'],
           simpler: ['Een foto van een feestje kan de ene gast groot vooraan zetten en de andere klein achteraan. Kies je een andere hoek, dan verandert de indruk, niet de mensen.'],
+          model: { id: 'world.earth.projection.choose', after: 0 },
           ask: ['r2', 'c2'],
         },
         {
@@ -214,6 +216,7 @@ export default {
           ],
           why: ['Een land wil graag dat iedereen dezelfde klok gebruikt. Dat is handiger voor handel en treinen dan dat elke stad de zon volgt.'],
           simpler: ['Zie tijdzones als afspraken in een groot kantoorgebouw. Buiten schijnt de zon op verschillende ramen anders, maar de klok in de hal telt voor iedereen.'],
+          model: { id: 'world.earth.projection.time', after: 0 },
           ask: ['r3', 'c1'],
         },
         {
@@ -386,6 +389,7 @@ export default {
             'Een woonwijk met één uitgang zit vast als die dicht is. Een wijk met een lange sluipweg heeft alleen vertraging.',
             'Stel je een smalle straat voor dwars door een grote stad. De gemeente regelt wie er mag rijden, maar mag de winkels achter de straat niet zomaar afsluiten.',
           ],
+          model: { id: 'world.earth.chokepoints.gulf', after: 1 },
           ask: ['r3', 'r4', 'c0'],
         },
         {
@@ -409,6 +413,7 @@ export default {
             ask: 'Wat verandert er behalve de levertijd, en wat vraag je de klant?',
             reveal: 'Ook het vrachttarief stijgt, want elk schip is langer onderweg en maakt dus minder reizen. Vraag hoeveel voorraad er ligt, hoe lang die reikt, en of er een leverancier dichterbij is. Pas daarna weet je of het echt een probleem is.',
           },
+          model: { id: 'world.earth.chokepoints.price', after: 0 },
           ask: ['r5', 'c1', 'c2'],
         },
       ],
@@ -575,6 +580,7 @@ export default {
             'Twee akkers met dezelfde grond en verschillende boeren geven verschillende oogsten. De grond telt mee, maar wie ermee werkt ook.',
             'Vraag drie mensen waarom een wijk arm is en je krijgt drie antwoorden. Ze kijken elk naar iets anders: de ligging, de regels of het verhaal dat je erover vertelt.',
           ],
+          model: { id: 'world.earth.lens.limits', after: 1 },
           ask: ['r4', 'c0'],
         },
         {
@@ -727,6 +733,7 @@ export default {
           simpler: [
             'Zet een scheve tol naast een lamp en loop eromheen. Soms kijkt de bovenkant naar de lamp, soms de onderkant.',
           ],
+          model: { id: 'world.earth.zones.seasons', after: 0 },
           ask: ['r1'],
         },
         {
@@ -751,6 +758,7 @@ export default {
           simpler: [
             'Denk aan een rondje: omhoog bij de evenaar met een emmer water die leegloopt, en verderop met een lege emmer weer omlaag.',
           ],
+          model: { id: 'world.earth.zones.belts', after: 0 },
           ask: ['r3'],
         },
         {
@@ -972,6 +980,7 @@ export default {
           simpler: [
             'Doe een extra trui aan. Je lichaam maakt niet meer warmte, maar je krijgt het warmer omdat er minder wegloopt. De aarde doet iets soortgelijks.',
           ],
+          model: { id: 'world.earth.greenhouse.more', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1005,6 +1014,7 @@ export default {
           simpler: [
             'Op de werkvloer ken je het: komt er elk uur meer binnen dan je afhandelt, dan groeit de stapel, ook bij een gelijk tempo.',
           ],
+          model: { id: 'world.earth.greenhouse.bath', after: 0 },
           ask: ['r4', 'c2'],
         },
       ],
@@ -1178,6 +1188,7 @@ export default {
           simpler: [
             'Een natte spons die uitdroogt, wordt kleiner. Bij veen verdwijnt er ook nog een stukje van de spons zelf. Dat komt niet terug.',
           ],
+          model: { id: 'world.earth.delta.soft', after: 0 },
           ask: ['r1', 'c2'],
         },
         {
@@ -1190,6 +1201,7 @@ export default {
           simpler: [
             'Zoals bij een planning: een beste en een slechtste geval, plus een klein risico dat alles veel erger uitpakt. Je houdt met allebei rekening.',
           ],
+          model: { id: 'world.earth.delta.rise', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1461,6 +1473,7 @@ export default {
           simpler: [
             'De thermometer zegt dat je koorts hebt. Of je thuisblijft, beslis je zelf, met dat cijfer erbij. Meten en kiezen zijn twee stappen.',
           ],
+          model: { id: 'world.earth.outlook.sort', after: 0 },
           ask: ['r4', 'c0'],
         },
         {
