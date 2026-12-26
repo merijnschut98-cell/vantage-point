@@ -1126,15 +1126,15 @@ export default {
       "title": "Formal acceptance",
       "pre": [
         {
-          "q": "When do you agree acceptance criteria, the measurable conditions that say the project is done?",
+          "q": "You start a project that has to cut the number of cancelled jobs. When do you agree with the client which figure makes the project a success?",
           "options": [
-            "At the end of the project, once you know what has actually been achieved",
-            "At the start of the project, written down in the project charter",
-            "Halfway, as soon as the team knows the details of the delivery",
-            "At sign-off, together with the sponsor in the closing meeting"
+            "At the end, once it is clear what was feasible",
+            "At the start, and you put it in the written assignment",
+            "Halfway, as soon as the first results are in",
+            "In the last meeting, just before the client signs"
           ],
-          "answer": "At the start of the project, written down in the project charter",
-          "why": "Criteria agreed at the end become a negotiation; at the start they are a goal. The project charter is the short written agreement on goal, scope and roles."
+          "answer": "At the start, and you put it in the written assignment",
+          "why": "If you agree it later, it becomes a negotiation: you name a figure you have already reached, the client wants more. At the start it is a goal you work towards together. Such agreements are called acceptance criteria."
         }
       ],
       "parts": [
@@ -2099,15 +2099,15 @@ export default {
       "title": "A retrospective people learn from",
       "pre": [
         {
-          "q": "What happens in practice to most “lessons learned” documents, the write-ups of what a project taught you?",
+          "q": "At the end of a project the team writes down what it learned. The report goes into a shared folder. A year later a new project starts. What has probably happened to those lessons?",
           "options": [
-            "They are fetched and used at the start of the next project",
-            "They are barely read after the project and change nothing",
-            "They are summarised by the board into policy for later projects",
-            "They are turned by the line into actions with an owner"
+            "The new team went through them at the start",
+            "Hardly anyone has looked at them since",
+            "Senior management turned them into rules",
+            "The departments turned them into actions themselves"
           ],
-          "answer": "They are barely read after the project and change nothing",
-          "why": "Lessons only change something when they become actions someone owns. A write-up without an owner ends up in the drawer."
+          "answer": "Hardly anyone has looked at them since",
+          "why": "A report in a folder asks nobody to do anything, so it is forgotten. A lesson works only when it gives someone a task: this person does this, at that moment."
         }
       ],
       "parts": [
@@ -2199,15 +2199,15 @@ export default {
       "said": "What you hear in projects: “Lessons learned? We wrote those last time too. Nothing ever happens with them.”",
       "recall": [
         {
-          "q": "Which of these lessons from a retro has become an action?",
+          "q": "After a look back there are four lessons on the board. Tomorrow everyone goes back to their normal work. Which lesson will probably lead to something?",
           "options": [
-            "“Communication between the shifts could be better next time.”",
-            "“Next time we should plan more time for IT in a project like this, as it often takes much longer.”",
-            "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
-            "“The planners should be involved earlier in the design next time.”"
+            "“The shifts have to talk more to one another; we will keep an eye on it.”",
+            "“Next time we plan more time for IT, because that often runs late.”",
+            "“The test team leader books the test room in week 1 of the rollout.”",
+            "“For the next design we bring in the planners earlier.”"
           ],
-          "answer": "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
-          "why": "Here someone knows what to do and when. With the other three everyone nods, but nobody feels addressed. In six months it will go the same way again."
+          "answer": "“The test team leader books the test room in week 1 of the rollout.”",
+          "why": "Here one person knows what to do and when. With the other three everyone nods, but nobody feels it is up to them. “We” is not a name, and “next time” is not a date."
         },
         {
           "q": "You lead a retrospective with the client’s team. You notice that nobody dares to say what they did wrong themselves. What is the best thing to do as leader of the conversation?",
@@ -2256,15 +2256,15 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the parts of a retrospective in the right order.",
+          "q": "Your project is finished. You look back with the team, so that the next project goes better. In what order do you do this?",
           "kind": "order",
           "items": [
-            "Draw a timeline of the project and let people mark highs and lows",
-            "Ask the three questions: what went well, what didn’t, what do we do differently",
-            "Turn the lessons into two or three actions, with owner and moment",
-            "Check later whether the actions were used"
+            "Put on a timeline together what happened when",
+            "Ask at those moments what went well and what did not",
+            "Turn the main lessons into a few actions, each with an owner",
+            "Check whether the owners have carried out their action"
           ],
-          "why": "Without the timeline everyone talks about their own memory. The three questions draw lessons from it. A lesson without an owner and a moment stays a nice sentence, so you turn it into actions. And only when there are actions is there something to check later."
+          "why": "Without a timeline everyone talks about their own memory. The questions draw lessons from it. A lesson without an owner stays a nice sentence, so you turn it into two or three actions. And only when there are actions is there something to check later."
         },
         {
           "q": "After a retrospective there are five actions on the board. You want them to really happen in the next project. Which are written down well enough for that? Select all that apply.",
@@ -3077,15 +3077,15 @@ export default {
       "title": "Closing report and presentation",
       "pre": [
         {
-          "q": "What comes first in a closing presentation for the management team, the group of senior managers who run the company?",
+          "q": "You have worked on a project for six months. Today you tell senior management how it turned out. What do you start with?",
           "options": [
-            "The background of the project and the approach chosen",
-            "A thank-you to everyone who took part in the project",
-            "The planning of the project, phase by phase",
-            "The result against the agreed goal, in one sentence"
+            "The reason why this project was started back then",
+            "A thank-you to the people who worked on it",
+            "Your approach, so that they trust the figures later on",
+            "The result, next to the goal you started with"
           ],
-          "answer": "The result against the agreed goal, in one sentence",
-          "why": "They want to know whether it worked. Once they have heard that, they listen calmly to how you did it. If you start with the background or a thank-you, they sit waiting for the answer."
+          "answer": "The result, next to the goal you started with",
+          "why": "Senior managers want to know whether it worked. If they hear that at once, they then listen calmly to how you did it. If you start with the background or the approach, everyone sits waiting for the answer."
         }
       ],
       "parts": [
@@ -3242,20 +3242,20 @@ export default {
           "why": "A busy director sometimes reads only the beginning. If your message is at the top, they already have the most important thing. If they doubt it, they read the points below, and if they want to check, they find the evidence at the bottom."
         },
         {
-          "q": "What belongs on the A4 of the closing report? Select all that apply.",
+          "q": "Your project is finished. The client’s director reads one page of your closing report; he has no time for the rest. What do you put on that page? Select all that apply.",
           "kind": "all",
           "options": [
-            "The analyses and raw data of the project",
-            "The goal as agreed and the result against it in numbers",
-            "A week-by-week account of the project",
-            "What is still open with owners, and the next step",
-            "The slides of the presentation in miniature"
+            "The analyses with the raw figures, so that he can check them",
+            "What the goal was and which figure you reached",
+            "What the team did in which month",
+            "What is still open, who finishes it and what you advise now",
+            "How the project method works, in brief"
           ],
           "answers": [
-            "The goal as agreed and the result against it in numbers",
-            "What is still open with owners, and the next step"
+            "What the goal was and which figure you reached",
+            "What is still open, who finishes it and what you advise now"
           ],
-          "why": "The A4 gives whoever reads only this enough to know what the project delivered. Analyses and data belong in an appendix."
+          "why": "After this page he has to know whether it worked and what he still has to do. How you worked and where the figures come from is for people who want to check. That goes in an appendix."
         }
       ],
       "situation": {

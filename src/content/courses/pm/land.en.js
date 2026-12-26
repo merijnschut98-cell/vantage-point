@@ -787,15 +787,15 @@ export default {
       title: 'What really drives adoption',
       pre: [
         {
-          q: 'What best predicts whether operators keep using a new way of working after the project?',
+          q: 'Operators have had training and now work in a new way. Next month the project team leaves. What does it depend on most whether they keep working like that?',
           options: [
-            'How clear and polished the slides of the training session were',
-            'How many emails and posters announced the change beforehand',
-            'Whether the director announced the change in person on the floor',
-            'Whether their direct supervisor keeps asking about it',
+            'How clear and enjoyable the training was',
+            'How well the change was announced beforehand',
+            'Whether the director explained the reason on the floor',
+            'Whether their shift leader keeps asking about it',
           ],
-          answer: 'Whether their direct supervisor keeps asking about it',
-          why: 'People do what their direct boss pays attention to day after day. Slides, emails and a good kick-off help the start, but do not sustain the use.',
+          answer: 'Whether their shift leader keeps asking about it',
+          why: 'People do what their direct boss pays attention to day after day. Good training and a director who explains it help at the start. But after a busy week people slip back, and then the shift leader is still there.',
         },
       ],
       parts: [

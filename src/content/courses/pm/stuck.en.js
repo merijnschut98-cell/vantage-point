@@ -132,15 +132,15 @@ export default {
           "why": "Without a goal you do not know which work is needed, and so not how many hours either. If the team gets more time now, it goes to work that may not be needed. Once the goal is clear, some work may drop out."
         },
         {
-          "q": "What is a useful early signal that you yourself are stuck?",
+          "q": "Your project is not getting anywhere and you wonder whether that is down to you. What tells you early that you yourself are stuck?",
           "options": [
-            "You’ve been “about to” do it for two weeks",
-            "Your calendar is full of meetings about the project",
-            "The team asks questions you can’t answer yet",
+            "For two weeks you’ve been “about to” call the sponsor",
+            "You spend whole days in meetings about the project",
+            "The team asks questions you cannot answer yet",
             "A team member disagrees with your approach"
           ],
-          "answer": "You’ve been “about to” do it for two weeks",
-          "why": "If you have been saying for two weeks that you are “about to” do it, something is holding you back: perhaps you dread the talk or don’t know how to start. A full diary or a team member who disagrees is just part of the job."
+          "answer": "For two weeks you’ve been “about to” call the sponsor",
+          "why": "If you keep putting off the same thing, something is holding you back: perhaps you dread the talk or don’t know how to start. See that early, and you can ask for help. Full days, open questions and a team member who sees it differently are part of the job."
         },
         {
           "q": "You ask the team to write the goal in one sentence and everyone writes the same. Then you ask for the next three steps and nobody can name them. What is your diagnosis?",
@@ -3003,15 +3003,15 @@ export default {
       "title": "What you need from your sponsor",
       "pre": [
         {
-          "q": "According to surveys by the consulting firm Prosci, which sponsor activity contributes most to a change succeeding?",
+          "q": "A plant is going to work in a new way. The director pays for the project and asks how he can help best. What makes the most difference, according to surveys?",
           "options": [
-            "Taking part actively and visibly",
-            "Approving the budget on time",
-            "Choosing the right project manager",
-            "Giving the final presentation in person"
+            "Showing up often and talking about the change",
+            "Approving the budget on time, without fuss",
+            "Picking an experienced project lead who decides himself",
+            "Giving the final presentation to the whole company"
           ],
-          "answer": "Taking part actively and visibly",
-          "why": "In the Prosci reports, active and visible sponsorship usually ranks first."
+          "answer": "Showing up often and talking about the change",
+          "why": "Consulting firm Prosci has asked people in change projects since 1998 what decides success. A sponsor who visibly takes part usually comes first. Staff then see that the boss means it. A budget and a good project lead are needed too, but nobody sees those on the floor."
         }
       ],
       "parts": [

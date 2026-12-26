@@ -8,11 +8,11 @@ export default {
       title: 'Programme or project',
       pre: [
         {
-          q: 'What turns a set of projects into a programme, rather than just a list of projects?',
-          hint: 'Ask why an organisation would bother to manage them as one.',
-          options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
-          answer: 'Together they deliver an outcome none of them achieves alone',
-          why: 'Such an outcome is for example that 92% of orders arrive on time: that takes a new system and a different way of working. One sponsor or one budget is handy, but they can still be separate projects.',
+          q: 'Four projects are running at a plant. The director wants to steer them as one programme from now on, with a meeting of its own. When is that worth the trouble?',
+          hint: 'Steering together costs a meeting every month. When do you get something back for that?',
+          options: ['If they are paid from the same budget', 'If they have the same sponsor, who approves them', 'If together they achieve what they cannot separately', 'If they are similar and use the same method'],
+          answer: 'If together they achieve what they cannot separately',
+          why: 'Take “92% of orders on time”: that needs a new system and a different way of working. Then someone has to match the projects to each other. If they share a sponsor, a budget or a method, that is handy, but each project can still do its work separately.',
         },
       ],
       parts: [
@@ -1795,10 +1795,10 @@ export default {
       title: 'From output to benefit',
       pre: [
         {
-          q: 'When are most project benefits lost?',
-          options: ['During the design, when the scope is adjusted', 'In the year after the project closes', 'During the pilot, when the first setbacks appear', 'When the business case (costs and benefits on paper) is written'],
-          answer: 'In the year after the project closes',
-          why: 'By then the team is gone and nobody looks at the number any more. People slowly go back to what they were used to. So agree before the project closes who keeps an eye on it, and when you measure again.',
+          q: 'A project brings better planning and overtime drops by a fifth. A year after the project closed, overtime is almost as high as it used to be. What is the most likely cause?',
+          options: ['During the design the project’s scope was changed too much', 'Once the team was gone, nobody followed the figure any more', 'The pilot was too small to prove the benefits', 'The gain had been estimated too high on paper beforehand'],
+          answer: 'Once the team was gone, nobody followed the figure any more',
+          why: 'The drop was real, so the design, the trial and the sums were not the problem. But once the team was gone, nobody asked about it any more and people went back to what they were used to. So agree before the project closes who keeps watching, and when you measure again.',
         },
       ],
       parts: [

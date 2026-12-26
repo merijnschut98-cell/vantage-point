@@ -505,15 +505,15 @@ export default {
       "title": "Geloofwaardig zonder vakkennis",
       "pre": [
         {
-          "q": "Twee projectleiders weten allebei weinig van techniek. De experts vertrouwen Sara wel en de andere projectleider niet. Wat doet Sara waarschijnlijk anders?",
+          "q": "Twee projectleiders kennen het vak van hun experts niet. Bij Sara komen de experts vanzelf langs met problemen, bij haar collega niet. Wat doet Sara waarschijnlijk anders?",
           "options": [
-            "Ze vertelt over de grotere projecten die ze al leidde",
-            "Ze gebruikt in overleggen al snel de vaktaal van de experts",
-            "Ze kiest bij de sponsor de kant van de experts",
-            "Ze komt na wat ze belooft en zet het project voorop"
+            "Ze leest zich ’s avonds in en praat mee over de techniek",
+            "Ze houdt slecht nieuws weg bij de sponsor, zodat er rust is",
+            "Ze laat hen vrij en vraagt pas op de einddatum hoe het staat",
+            "Ze komt na wat ze belooft en is niet bezig met haar eigen naam"
           ],
-          "answer": "Ze komt na wat ze belooft en zet het project voorop",
-          "why": "Experts zien snel dat je hun vak niet kent, en dat vinden ze meestal niet erg. Ze letten op of je doet wat je zegt en of je hun werk helpt. Jargon napraten valt juist door de mand, en steun bij de sponsor zegt nog niet dat ze op je kunnen rekenen."
+          "answer": "Ze komt na wat ze belooft en is niet bezig met haar eigen naam",
+          "why": "Experts vinden het meestal niet erg dat je hun vak niet kent. Ze letten erop of ze op je kunnen rekenen en of het je om het project gaat. Half begrepen vaktaal valt door de mand. Slecht nieuws verzwijgen of niets vragen helpt hen niet als er iets vastzit."
         }
       ],
       "parts": [
@@ -1140,16 +1140,15 @@ export default {
           "why": "Wat je gaat leveren, staat meestal netjes op papier. Maar de klant denkt er vaak iets bij, zoals de training of het opruimen van oude data, en zegt dat niet. Schrijf je op wat er niet in zit, dan merk je dat meteen, en niet pas aan het eind."
         },
         {
-          "lintOk": "Vertrouwelijkheid is een geloofwaardige reden om apart te vragen; de les noemt de invloed van de senior stem.",
-          "q": "Waarom vraag je experts één voor één naar risico’s in plaats van in een groep?",
+          "q": "Je vraagt vijf experts samen wat er in het project mis kan gaan. De meest ervaren man zegt: “Dat komt wel goed.” De rest knikt. Hoe kom je er het best achter of er toch zorgen zijn?",
           "options": [
-            "Zo weet je wie welk risico op zijn naam krijgt",
-            "In een groep zet de meest senior stem de toon",
-            "In een groep noemen experts te veel kleine risico’s",
-            "Zo blijft het risicoregister vertrouwelijk"
+            "Vragen wie het risico op zich neemt als het misgaat",
+            "Ze daarna één voor één spreken, zonder de anderen",
+            "Het nog eens vragen en de tafel rondgaan voor een antwoord",
+            "De risicolijst rondsturen, zodat zij die samen aanvullen"
           ],
-          "answer": "In een groep zet de meest senior stem de toon",
-          "why": "Heeft de meest ervaren collega gezegd dat het wel goed zit, dan spreekt een ander hem niet snel tegen. Onder vier ogen noemt hij zijn zorg vaak wel. Leg daarna alle zorgen naast elkaar."
+          "answer": "Ze daarna één voor één spreken, zonder de anderen",
+          "why": "De meest ervaren stem heeft de toon gezet. Ook als je de tafel rondgaat of een lijst rondstuurt, ziet de groep wie hem tegenspreekt. Onder vier ogen noemen mensen hun zorg vaak wel. Leg daarna alle zorgen naast elkaar."
         },
         {
           "q": "In een project buiten je vak ligt het werk vaak stil, terwijl de experts niets fout doen. Waardoor komt dat meestal?",
@@ -3181,15 +3180,15 @@ export default {
           "hint": "Wat kan er nog misgaan nadat zo’n controle is geslaagd?"
         },
         {
-          "q": "Welke van deze is een goede mijlpaal voor een kabelleggingsproject?",
+          "q": "Een installateur legt een kabel voor jouw project. Je kunt zelf niet beoordelen hoe ver hij is. Welke mijlpaal zet je in de planning?",
           "options": [
-            "De installateurs hebben extra uren in het project gestoken",
-            "De kabel is getest en het getekende testrapport ligt er",
-            "Het kabelwerk is volgens de installateur ongeveer driekwart klaar",
-            "De installateur is positief over de voortgang van het project"
+            "“De installateur heeft 80% van zijn uren gemaakt”",
+            "“De kabel is getest en het testrapport is getekend”",
+            "“Het kabelwerk is voor driekwart klaar”",
+            "“De installateur heeft gemeld dat hij op schema ligt”"
           ],
-          "answer": "De kabel is getest en het getekende testrapport ligt er",
-          "why": "Is er een getekend rapport, dan is het klaar. Is het er niet, dan is het nog niet klaar. Bij “driekwart” of “het gaat goed” kun je blijven praten over hoever het echt is."
+          "answer": "“De kabel is getest en het testrapport is getekend”",
+          "why": "Een getekend rapport is er wel of niet, dus daar valt niet over te praten. Gemaakte uren zeggen niet hoeveel er af is. “Driekwart” en “op schema” zijn een oordeel, en juist dat kun jij niet nakijken."
         }
       ],
       "practice": [
@@ -3217,15 +3216,15 @@ export default {
           "why": "Zonder afspraak vooraf betekent “af” voor iedereen iets anders. In de acceptatiecriteria staat wanneer dit ene resultaat goed is, in de definition of done wat voor al het werk geldt. Bij een mijlpaal en een test kijk je of het ook echt zo is."
         },
         {
-          "q": "Zet deze stappen van een robotcelproject op volgorde, van vroegst naar laatst.",
+          "q": "Een leverancier bouwt een robotcel voor jouw klant. Vier dingen moeten nog gebeuren. In welke volgorde plan je ze?",
           "kind": "order",
           "items": [
-            "Acceptatiecriteria afgesproken met de gebruiker",
-            "Fabrieksacceptatietest bij de leverancier",
-            "Verzending naar de klant",
-            "Locatieacceptatietest na installatie"
+            "Met de gebruiker afspreken wanneer de cel goed is",
+            "De cel bij de leverancier testen aan die afspraken",
+            "De geteste cel naar de klant vervoeren",
+            "De cel nog een keer testen op zijn plek bij de klant"
           ],
-          "why": "Zonder criteria weet je bij een test niet wanneer het goed is. Je test eerst bij de leverancier, want daar los je een fout makkelijker op dan bij de klant. Na vervoer en installatie test je nog een keer, omdat er onderweg of bij het aansluiten iets mis kan gaan."
+          "why": "Zonder afspraken weet je bij een test niet wanneer het goed is. Je test eerst bij de leverancier (de FAT), want daar los je een fout makkelijker op. Na vervoer en aansluiten test je opnieuw (de SAT), omdat er onderweg of bij het installeren iets mis kan gaan."
         }
       ],
       "situation": {

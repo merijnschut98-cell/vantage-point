@@ -793,15 +793,15 @@ export default {
       title: 'Wat adoptie echt drijft',
       pre: [
         {
-          q: 'Wat voorspelt het best of operators een nieuwe werkwijze na het project blijven gebruiken?',
+          q: 'Operators hebben een training gehad en werken nu op een nieuwe manier. Volgende maand vertrekt het projectteam. Waarvan hangt het meest af of ze daarna zo blijven werken?',
           options: [
-            'Hoe helder en verzorgd de slides van de trainingssessie waren',
-            'Hoeveel mails en posters de verandering vooraf aankondigden',
-            'Of de directeur de verandering zelf op de vloer heeft aangekondigd',
-            'Of hun directe leidinggevende er steeds naar blijft vragen',
+            'Hoe duidelijk en leuk de training was',
+            'Hoe goed de verandering vooraf is aangekondigd',
+            'Of de directeur zelf op de vloer uitlegde waarom',
+            'Of hun ploegleider ernaar blijft vragen',
           ],
-          answer: 'Of hun directe leidinggevende er steeds naar blijft vragen',
-          why: 'Mensen doen waar hun directe baas dag in dag uit aandacht aan besteedt. Slides, mails en een mooie kick-off helpen het begin, maar houden het gebruik niet vast.',
+          answer: 'Of hun ploegleider ernaar blijft vragen',
+          why: 'Mensen doen waar hun directe baas dag in dag uit aandacht aan geeft. Een goede training en een directeur die het uitlegt, helpen bij het begin. Maar na een drukke week vallen mensen terug, en dan is de ploegleider er nog.',
         },
       ],
       parts: [

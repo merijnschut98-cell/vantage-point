@@ -167,24 +167,24 @@ export default {
           why: 'Levert het in vier weken niets op, dan mist waarschijnlijk niemand het. Willen mensen alleen weten hoe het gaat, dan is een bericht genoeg. Een half uur zonder opbrengst is nog steeds een half uur van iedereen.',
         },
         {
-          q: 'Koppel elk overleg aan waar het voor dient.',
+          q: 'In je project komen vier dingen voor. Je wilt voor elk het overleg gebruiken dat ervoor bedoeld is. Welk overleg past waarbij?',
           kind: 'match',
           pairs: [
             [
               'Kick-off',
-              'Het project start, met doel, rollen en eerste stappen',
+              'Morgen begint het project; ieder moet zijn doel en rol kennen',
             ],
             [
               'Stand-up',
-              'Dagelijks kort afstemmen bij het bord',
+              'Dagelijks kort horen wie vastzit en wat er vandaag gebeurt',
             ],
             [
               'Stuurgroep',
-              'De sponsor neemt besluiten die het team niet kan nemen',
+              'Er is meer geld nodig, en dat mag het team niet zelf beslissen',
             ],
             [
               'Terugblik',
-              'Kijken naar de manier van werken',
+              'Het team werkt langs elkaar heen en wil dat voortaan anders',
             ],
           ],
           why: 'Ieder overleg beantwoordt een andere vraag: wat gaan we doen, wat doe jij vandaag, mag dit, en hoe werken we samen? Stop je alles in één overleg, dan wint het dagelijkse werk en komt de samenwerking nooit aan bod.',
@@ -1505,21 +1505,21 @@ export default {
           why: 'Met een rij per rol zie je meteen waar het werk van de een naar de ander gaat. Juist daar blijft het vaak liggen, dus schrijf je de wachttijd erbij. Teken je hoe het zou moeten gaan in plaats van hoe het nu gaat, dan verdwijnt dat wachten uit beeld.',
         },
         {
-          q: 'Bij een brown-papersessie tekent een groep haar eigen werkproces op een groot vel papier aan de muur. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Je begeleidt een groep die op een lang vel aan de muur haar eigen werkproces plakt: een brown paper. De manager doet vijf voorstellen. Welke neem je over? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Je tekent eerst hoe het nu gaat, de gewenste situatie volgt later',
-            'Je begint met de ideale situatie, zodat de groep gemotiveerd is',
-            'Er bestaat geen vaste norm voor deze werkwijze',
-            'De groep tekent het proces van links naar rechts',
-            'De facilitator plakt de stappen om het tempo hoog te houden',
+            '“Eerst hoe het nu gaat, daarna pas hoe het moet worden”',
+            '“Begin met het ideaal, dan is de groep gemotiveerd”',
+            '“Pas de aanpak aan als dat beter is voor deze groep”',
+            '“Plak de stappen van links naar rechts”',
+            '“Plak jij de stappen, dan blijft het tempo erin”',
           ],
           answers: [
-            'Je tekent eerst hoe het nu gaat, de gewenste situatie volgt later',
-            'Er bestaat geen vaste norm voor deze werkwijze',
-            'De groep tekent het proces van links naar rechts',
+            '“Eerst hoe het nu gaat, daarna pas hoe het moet worden”',
+            '“Pas de aanpak aan als dat beter is voor deze groep”',
+            '“Plak de stappen van links naar rechts”',
           ],
-          why: 'Teken je eerst hoe het nu gaat, dan ziet de groep zelf waar het hapert. Begin je met het ideaal, dan sla je dat over. Van links naar rechts volg je het werk in de tijd. De groep plakt zelf, want zo verbeteren mensen elkaar. Er is geen officiële norm, dus je mag de aanpak aanpassen.',
+          why: 'Plakt de groep eerst hoe het nu gaat, dan ziet ze zelf waar het hapert. Van links naar rechts volg je het werk in de tijd. Laat de groep zelf plakken, want dan verbeteren mensen elkaar. Er is geen officiële norm, dus aanpassen mag.',
         },
         {
           q: 'Een groep tekent op de muur hoe een aanvraag loopt. Na een uur hangt er ook werk van Verkoop en van Inkoop, en de tekening groeit nog steeds. Wat had je het best anders gedaan?',

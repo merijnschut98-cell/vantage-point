@@ -525,20 +525,20 @@ export default {
           why: 'Bij allebei betekent 1: volgens plan. Met een SPI van 1,1 is er meer af dan gepland. Met een CPI van 0,8 leverde elke uitgegeven euro maar 80 cent aan begroot werk op. Het gaat dus snel, maar het is duur.',
         },
         {
-          q: 'Een project is bijna klaar, maar maanden te laat. De SPI vergelijkt het werk dat af is met het werk dat af had moeten zijn, en staat op 1,0. Iemand zegt dat het dus goed gaat. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een project is bijna klaar, twee maanden te laat. De SPI (werk dat af is, gedeeld door werk dat nu af moest zijn) staat op 1,0. Een manager zegt: “Dus we liggen op schema.” Wat antwoord je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
-            'Een SPI van 1 aan het eind bewijst dat het project op tijd klaar was',
-            'Je moet naast de SPI ook naar de einddatum kijken',
-            'De SPI meet hoeveel van het geplande werk af is, niet wanneer het af kwam',
+            '“Aan het eind komt de SPI op 1 uit, ook bij een laat project”',
+            '“Klopt, met een SPI van 1,0 is het project weer bijgetrokken”',
+            '“Kijk naast de SPI ook naar de einddatum”',
+            '“De SPI telt hoeveel er af is, niet wanneer het af kwam”',
           ],
           answers: [
-            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
-            'Je moet naast de SPI ook naar de einddatum kijken',
-            'De SPI meet hoeveel van het geplande werk af is, niet wanneer het af kwam',
+            '“Aan het eind komt de SPI op 1 uit, ook bij een laat project”',
+            '“Kijk naast de SPI ook naar de einddatum”',
+            '“De SPI telt hoeveel er af is, niet wanneer het af kwam”',
           ],
-          why: 'Aan het eind is al het geplande werk af. Je deelt dan twee gelijke getallen op elkaar, dus de SPI is 1, hoe laat het ook af kwam. Of het project op tijd is, zie je alleen aan de datum.',
+          why: 'Aan het eind is bijna al het geplande werk af. Je deelt dan twee bijna gelijke getallen op elkaar, dus de SPI komt op 1 uit, hoe laat het ook af kwam. De achterstand is er nog. Je ziet die aan de datum.',
         },
         {
           q: 'Je wilt eerlijk meten of een project op tempo ligt. Daarvoor vergelijk je de waarde van het werk dat af is (EV) met die van het werk dat af had moeten zijn (PV). De uitkomst heet SPI. Zet de stappen op volgorde.',
@@ -1502,10 +1502,10 @@ export default {
       title: 'Een overlegritme dat werkt',
       pre: [
         {
-          q: 'Welk agendapunt voor de stuurgroep, het overleg waarin de sponsor de grote besluiten neemt, levert het meest waarschijnlijk een besluit op?',
-          options: ['“Pilot regio Noord: hoe staat het met de voortgang en de planning?”', '“Pilot: welke resultaten hebben we tot nu toe en wat vinden we daarvan?”', '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”', '“Wat betekent de pilot voor de volgende fase van het project?”'],
-          answer: '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”',
-          why: 'Alleen een punt dat om ja of nee vraagt levert een besluit op; een open vraag over voortgang, resultaten of de volgende fase levert een gesprek op.',
+          q: 'Volgende week praat de sponsor met zijn stuurgroep over jouw proef in één regio. Jij hebt een besluit nodig om verder te kunnen. Welk agendapunt helpt daarbij het meest?',
+          options: ['“Proef: hoe staat het met de voortgang en de planning?”', '“Proef: wat vinden we van de resultaten tot nu toe?”', '“Proef: vanaf week 12 ook in regio Noord, ja of nee?”', '“Proef: wat betekent dit voor de rest van het project?”'],
+          answer: '“Proef: vanaf week 12 ook in regio Noord, ja of nee?”',
+          why: 'Op een vraag met ja of nee moet iemand kiezen. Bij een open vraag over voortgang, resultaten of de toekomst zegt ieder wat hij ervan vindt. Dat is een nuttig gesprek, maar na afloop weet jij nog niet of je verder mag.',
         },
       ],
       parts: [

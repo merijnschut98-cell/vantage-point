@@ -1953,16 +1953,16 @@ export default {
           "why": "15 extra dagen op 60 geplande dagen: 15 / 60 = 25% meer werk voor dezelfde prijs."
         },
         {
-          "q": "Waarom houd je tijdens een project een wijzigingslog bij?",
-          "hint": "Stel dat aan het eind de uren oplopen. Wat wil je dan kunnen laten zien?",
+          "q": "Een klant vraagt tijdens je project steeds om kleine extra’s. Je schrijft ze op in een wijzigingslog: de vraag, de uren en het besluit. Later loopt het project uit. Wat heb je dan aan dat log?",
+          "hint": "Een maand later weet ieder nog maar de helft. Wat maakt het gesprek dan makkelijker?",
           "options": [
-            "Om de klant ieder uur en ieder klein verzoek in rekening te brengen",
-            "Zodat het over feiten gaat: wat gevraagd is, hoeveel werk, wat besloten is",
-            "Omdat auditors en kwaliteitsmanagers er bij ieder project een verplicht stellen",
-            "Om een dossier op te bouwen dat bewijst dat de klant lastig is"
+            "Je kunt de losse verzoeken alsnog in rekening brengen",
+            "Je kunt samen zien waar de extra tijd is gebleven",
+            "Je hoeft nieuwe verzoeken niet meer te bespreken",
+            "Je kunt laten zien dat de klant de schuld draagt"
           ],
-          "answer": "Zodat het over feiten gaat: wat gevraagd is, hoeveel werk, wat besloten is",
-          "why": "Een verzoek van een uur lijkt niets, maar tien ervan kosten meer dan een dag. In het log zie je dat samen staan. Dan praat je met de klant over wat er gevraagd is, en niet over wie er lastig doet."
+          "answer": "Je kunt samen zien waar de extra tijd is gebleven",
+          "why": "Een verzoek van een uur lijkt niets, maar tien ervan kosten meer dan een dag. In het log staan ze bij elkaar. Dan praten jullie over feiten en niet over wie er lastig doet. Achteraf geld vragen voor iets waarvan je de prijs niet noemde, geeft ruzie."
         },
         {
           "q": "Een klant vraagt extra werk binnen dezelfde tijd en hetzelfde budget. Wat is de beste reactie?",

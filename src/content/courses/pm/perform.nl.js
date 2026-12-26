@@ -426,10 +426,10 @@ export default {
       title: 'Doelen waar mensen in geloven',
       pre: [
         {
-          q: 'Welk soort doel leidt volgens onderzoek naar doelen stellen meestal tot de beste prestaties?',
-          options: ['“Doe je best”, zodat niemand zich beperkt voelt door een getal', 'Een makkelijk doel, zodat iedereen het haalt en gemotiveerd blijft', 'Een specifiek, uitdagend doel dat mensen accepteren', 'Een doel zo hoog mogelijk, om mensen op te rekken'],
-          answer: 'Een specifiek, uitdagend doel dat mensen accepteren',
-          why: 'Bij “doe je best” weet niemand wanneer het goed genoeg is, en een makkelijk doel haal je zonder iets te veranderen. Is een doel onhaalbaar, dan geven mensen het op. Een duidelijk en lastig doel waar ze achter staan, laat ze echt beter hun best doen.',
+          q: 'Een team krijgt 78% van zijn klussen op tijd af. De teamleider wil dat het beter gaat en zoekt een doel. Welk doel werkt volgens onderzoek meestal het best?',
+          options: ['“Doe je best”, want een getal zet mensen onder druk', '79%, want dat halen ze zeker en dat geeft vertrouwen', '85%: lastig maar haalbaar, en het team staat erachter', '99%, want hoe hoger het doel, hoe harder mensen werken'],
+          answer: '85%: lastig maar haalbaar, en het team staat erachter',
+          why: 'Bij “doe je best” weet niemand wanneer het goed genoeg is, en 79% haal je zonder iets te veranderen. Bij 99% geven mensen het op, want dat lukt toch niet. Een duidelijk en lastig doel waar het team achter staat, laat mensen zoeken naar wat er beter kan.',
         },
       ],
       teach: [

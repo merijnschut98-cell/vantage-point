@@ -134,15 +134,15 @@ export default {
           "why": "Zonder doel weet je niet welk werk nodig is, en dus ook niet hoeveel uren. Krijgt het team nu meer tijd, dan gaat die op aan werk dat misschien niet hoeft. Is het doel duidelijk, dan valt er soms werk af."
         },
         {
-          "q": "Wat is een bruikbaar vroeg signaal dat jij zelf vastzit?",
+          "q": "Je project schiet niet op en je vraagt je af of dat aan jou ligt. Waaraan merk je vroeg dat jij zelf vastzit?",
           "options": [
-            "Al twee weken “op het punt” staan het te doen",
-            "Je agenda zit vol met overleg over het project",
+            "Je zegt al twee weken dat je de sponsor “morgen” belt",
+            "Je zit hele dagen in overleg over het project",
             "Het team stelt vragen die je nog niet kunt beantwoorden",
             "Een teamlid is het niet eens met je aanpak"
           ],
-          "answer": "Al twee weken “op het punt” staan het te doen",
-          "why": "Zeg je al twee weken dat je het “bijna” gaat doen, dan houdt iets je tegen: misschien vind je het gesprek eng of weet je niet hoe je begint. Een volle agenda of een teamlid dat het niet met je eens is, hoort gewoon bij het werk."
+          "answer": "Je zegt al twee weken dat je de sponsor “morgen” belt",
+          "why": "Stel je hetzelfde steeds uit, dan houdt iets je tegen: misschien vind je het gesprek eng of weet je niet hoe je begint. Zie je dat vroeg, dan kun je hulp vragen. Volle dagen, open vragen en een teamlid dat het anders ziet, horen bij het werk."
         },
         {
           "q": "Je vraagt het team om het doel in één zin op te schrijven en iedereen schrijft hetzelfde. Daarna vraag je naar de volgende drie stappen en niemand kan ze noemen. Wat is je diagnose?",
@@ -3007,16 +3007,15 @@ export default {
       "title": "Wat je van je sponsor nodig hebt",
       "pre": [
         {
-          "lintOk": "De juiste projectleider kiezen is een geloofwaardige sponsortaak; in de enquêtes van Prosci staat zichtbaar meedoen bovenaan.",
-          "q": "Welke activiteit van de sponsor draagt volgens enquêtes van het adviesbureau Prosci het meest bij aan het slagen van een verandering?",
+          "q": "Een fabriek gaat op een nieuwe manier werken. De directeur betaalt het project en vraagt hoe hij het best kan helpen. Wat maakt volgens enquêtes het meeste verschil?",
           "options": [
-            "Actief en zichtbaar meedoen",
-            "Het budget op tijd goedkeuren",
-            "De juiste projectleider kiezen",
-            "De eindpresentatie zelf geven"
+            "Zich vaak laten zien en over de verandering praten",
+            "Het budget op tijd goedkeuren, zonder gedoe",
+            "Een ervaren projectleider kiezen die zelf beslist",
+            "De eindpresentatie geven aan het hele bedrijf"
           ],
-          "answer": "Actief en zichtbaar meedoen",
-          "why": "In de Prosci-rapporten staat actieve en zichtbare sponsoring meestal op nummer één."
+          "answer": "Zich vaak laten zien en over de verandering praten",
+          "why": "Adviesbureau Prosci vraagt al sinds 1998 aan mensen in verandertrajecten wat succes bepaalt. Een sponsor die zichtbaar meedoet, staat daar meestal bovenaan. Medewerkers zien dan dat het de baas ernst is. Budget en een goede projectleider zijn ook nodig, maar die ziet niemand op de vloer."
         }
       ],
       "parts": [

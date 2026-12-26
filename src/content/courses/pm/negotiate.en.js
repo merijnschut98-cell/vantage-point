@@ -1953,16 +1953,16 @@ export default {
           "why": "15 extra days on 60 planned days: 15 / 60 = 25% more work for the same price."
         },
         {
-          "q": "Why keep a change log during a project?",
-          "hint": "Suppose the hours add up at the end. What do you want to be able to show then?",
+          "q": "During your project a client keeps asking for small extras. You note them in a change log: the request, the hours and the decision. Later the project overruns. What use is that log then?",
+          "hint": "A month later people remember only half of it. What makes the talk easier then?",
           "options": [
-            "To bill the client for even the smallest request, hour by hour",
-            "So the talk is about facts: what was asked, how much work, what was decided",
-            "Because auditors and quality managers demand one on any project they review",
-            "To build a file that proves the client is difficult to work with"
+            "You can still bill the separate requests afterwards",
+            "You can see together where the extra time went",
+            "You no longer have to discuss new requests",
+            "You can show that the client is to blame"
           ],
-          "answer": "So the talk is about facts: what was asked, how much work, what was decided",
-          "why": "A request of one hour seems like nothing, but ten of them cost more than a day. In the log you see them together. Then you talk with the client about what was asked, not about who is being difficult."
+          "answer": "You can see together where the extra time went",
+          "why": "A request of one hour seems like nothing, but ten of them cost more than a day. In the log they stand together. Then you talk about facts, not about who is being difficult. Asking money afterwards for something you never named a price for leads to a row."
         },
         {
           "q": "A client asks for extra work in the same time and budget. What is the best response?",
