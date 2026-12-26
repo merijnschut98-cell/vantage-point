@@ -411,7 +411,7 @@ export default {
       source: { lesson: "eng.cost.vsc", quote: "Value stream costing werkt het best als mensen en machines grotendeels één waardestroom bedienen; een gedeelde harderijoven vraagt een simpele sleutel." },
       kind: "best",
       q: "Drie teams delen één testapparaat. Je wilt de kosten eerlijk verdelen en weet al hoeveel uur elk team test. De controller wil eerst een prijs per soort test uitrekenen. Dat duurt maanden. Wat is het beste advies?",
-      options: ["Eerst die prijzen uitrekenen, want dat is het eerlijkst","De teams allemaal een derde laten betalen, zonder ruzie","Nu verdelen naar het aantal uren","De kosten bij het team leggen dat het meest test"],
+      options: ["Eerst die prijzen uitrekenen, want dat is het eerlijkst","De kosten in drie gelijke delen verdelen, dan is er geen ruzie","Nu verdelen naar het aantal uren","De kosten bij het team leggen dat het meest test"],
       answer: "Nu verdelen naar het aantal uren",
       close: "Eerst die prijzen uitrekenen, want dat is het eerlijkst",
       why: "De uren heb je al, en ze volgen het gebruik goed genoeg. Eerst precies rekenen is beter als de ene test veel duurder is dan de andere én je daardoor iets anders zou besluiten. Een derde per team straft het team dat weinig test. Goed genoeg vandaag is vaak beter dan precies over een halfjaar.",
