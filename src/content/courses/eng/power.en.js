@@ -1862,7 +1862,7 @@ export default {
         { term: 'IES class', def: 'Efficiency class of a motor and drive together (IES0 to IES2), from IEC 61800-9-2.' },
         { term: 'Braking resistor', def: 'A resistor that turns the energy a load sends back into the drive into heat.' },
         { term: 'Regenerative drive', def: 'A drive that feeds braking energy back to the plant supply instead of burning it.' },
-        { term: 'Safe torque off', def: 'A function in a motor drive that stops the motor from producing any turning force. The voltage is still there, so it is not isolation.' },
+        { term: 'Safe torque off', def: 'A function in a motor drive that stops the motor from producing any turning force. The voltage is still there: to work on the motor safely you still have to isolate it.' },
         { term: 'EMC category', def: 'The class in IEC 61800-3, C1 to C4, that says where a drive may be used without disturbing other equipment.' },
       ],
     },

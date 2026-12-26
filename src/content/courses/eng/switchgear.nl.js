@@ -438,8 +438,8 @@ export default {
         },
         {
           q: 'Een vermogensschakelaar gaat elke dag een paar keer open en dicht. Klasse M1 is getest voor 2.000 keer, dus die is na een jaar of twee op. Je kiest M2. Wat koop je daarmee?',
-          options: ['Een schakelaar die 2.000 zware kortsluitingen kan stoppen', 'Een schakelaar die is getest voor 10.000 keer open en dicht', 'Een schakelaar die twee keer zo veel stroom doorlaat', 'Een schakelaar die zijn leven lang geen onderhoud vraagt'],
-          answer: 'Een schakelaar die is getest voor 10.000 keer open en dicht',
+          options: ['Een schakelaar die 2.000 zware kortsluitingen kan stoppen', 'Een schakelaar waarvan het mechaniek 10.000 beurten haalt', 'Een schakelaar die twee keer zo veel stroom doorlaat', 'Een schakelaar die zijn leven lang geen onderhoud vraagt'],
+          answer: 'Een schakelaar waarvan het mechaniek 10.000 beurten haalt',
           why: 'De M staat voor mechanisch: hoe vaak het mechaniek open en dicht kan. M2 haalt vijf keer zoveel als M1. Over hoeveel stroom hij aankan of hoeveel onderhoud nodig is, zegt deze klasse niets.',
         },
         {

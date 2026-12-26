@@ -1972,7 +1972,7 @@ export default {
           q: 'Op metingen rust een besluit van 200.000 euro. Je twijfelt of het apparaat dit onderdeel goed meet. Een test kost 4.000 euro. De leverancier zegt: “Het is vorige maand nog gekalibreerd.” Wat adviseer je?',
           options: ['Niet testen: een apparaat dat pas gekalibreerd is, meet zoals het hoort', 'Wel testen: na kalibratie kan het dit onderdeel nog slecht meten', 'Eerst de meetapparaten van de hele fabriek in één keer testen', 'Eerst het besluit nemen, en pas testen als er iets misgaat'],
           answer: 'Wel testen: na kalibratie kan het dit onderdeel nog slecht meten',
-          why: 'Kalibreren gebeurt met een vast ijkstuk: het zegt dat het apparaat goed is afgesteld, niet dat verschillende mensen er dit onderdeel goed mee meten. De test is goedkoop naast een verkeerd besluit van 200.000 euro. Achteraf testen helpt niet meer, en de hele fabriek gaat veel verder dan dit besluit vraagt.',
+          why: 'Kalibreren gebeurt met een vast ijkstuk: het zegt dat het apparaat goed is afgesteld, niet dat verschillende mensen er dit onderdeel goed mee meten. De test (een meetsysteemanalyse, MSA) is goedkoop naast een verkeerd besluit van 200.000 euro. Achteraf testen helpt niet meer, en de hele fabriek gaat veel verder dan dit besluit vraagt.',
         },
         {
           q: 'Het dashboard van een leverancier over op tijd leveren is opgezet om de bonussen van hun chauffeurs te berekenen. Je sponsor wil het cijfer in de businesscase zetten. Wat raad je aan?',

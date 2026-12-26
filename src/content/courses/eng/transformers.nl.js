@@ -1506,7 +1506,7 @@ export default {
       practice: [
         {
           q: 'Een monteur maakt in de regen een mof (verbinding) tussen twee stroomkabels. Hij wil het afmaken, want morgen moet zijn ploeg ergens anders zijn. Wat zeg je?',
-          options: ['Ga door, maar test de mof daarna extra lang', 'Stop, zet er een tent over en maak de kuil eerst droog', 'Ga door: zodra de hoes om de mof zit, is die waterdicht', 'Laat een andere monteur het in de regen afmaken'],
+          options: ['Ga door, maar test de mof daarna extra lang', 'Stop, zet er een tent over en maak de kuil eerst droog', 'Ga door: met de hoes eromheen is de verbinding straks waterdicht', 'Laat een andere monteur het in de regen afmaken'],
           answer: 'Stop, zet er een tent over en maak de kuil eerst droog',
           why: 'Water dat nu meekomt, zit straks ín de hoes en kan er niet meer uit. Een test vandaag ziet dat meestal niet, en over een paar jaar gaat het stuk. Dan moet de straat weer open. Een dag vertraging is goedkoper.',
         },

@@ -1972,7 +1972,7 @@ export default {
           q: 'A decision worth 200,000 euros rests on measurements. You doubt whether the instrument measures this part well. A test costs 4,000 euros. The supplier says: “It was calibrated just last month.” What do you advise?',
           options: ['Do not test: an instrument that has just been calibrated measures well', 'Do test: after calibration it can still measure this part badly', 'First test the instruments of the whole plant in one go', 'Take the decision first, and test if something goes wrong'],
           answer: 'Do test: after calibration it can still measure this part badly',
-          why: 'Calibration is done with a fixed reference piece: it says the instrument is set correctly, not that different people measure this part well with it. The test is cheap next to a wrong decision of 200,000 euros. Testing afterwards no longer helps, and the whole plant goes far beyond what this decision needs.',
+          why: 'Calibration is done with a fixed reference piece: it says the instrument is set correctly, not that different people measure this part well with it. The test (a measurement system analysis, MSA) is cheap next to a wrong decision of 200,000 euros. Testing afterwards no longer helps, and the whole plant goes far beyond what this decision needs.',
         },
         {
           q: 'A supplier’s on-time dashboard was set up to work out the bonuses of their drivers. Your sponsor wants to put its figure in the business case. What do you advise?',

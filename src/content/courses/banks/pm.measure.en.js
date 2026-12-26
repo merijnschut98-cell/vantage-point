@@ -807,7 +807,7 @@ export default {
       "q": 'Of 40 quotes, 34 were ready within 10 working days. The goal is 95%. The board wants to know how things stand, and how certain that figure is. What is the best statement?',
       "options": [
         '“Most quotes are on time, so there is not much left to gain”',
-        '“The process capability (Cpk) is 1.0, so the process meets the demand”',
+        '“The process capability (Cpk) is 1.0, so the process meets the requirement”',
         '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
         '“85% are on time, which converts to a sigma level of just over 2.5”'
       ],

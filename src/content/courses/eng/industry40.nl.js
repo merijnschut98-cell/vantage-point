@@ -353,7 +353,7 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een systeem telt elke stop van een machine. Pas bij stops langer dan vijf minuten vraagt het de operator naar de reden. Het weektotaal is veel hoger dan de stops mét reden bij elkaar. Een manager denkt aan een meetfout. Wat zeg je?",
+          "q": "Een systeem meet bij elke stop hoelang de machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond de machine 20 uur stil, maar bij maar 12 uur staat een reden. Een manager denkt aan een meetfout. Wat zeg je?",
           "options": [
             "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
             "Klopt: van een stop zonder reden gaat ook de duur verloren",
