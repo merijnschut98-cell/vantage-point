@@ -33,7 +33,7 @@ export default {
           ],
           why: ['Een bedrijf hoeft bij een binnengrens geen invoerrecht te betalen. Een fabriek in Eindhoven kan daardoor onderdelen uit Italië halen zonder die extra kostenpost.'],
           simpler: ['Denk aan een markthal met 27 kramen. Binnen loop je vrij rond, en bij de voordeur betaalt iedereen van buiten hetzelfde.'],
-          ask: ['r1', 'c1'],
+          ask: ['r1'],
         },
         {
           id: 'euro',
@@ -53,7 +53,7 @@ export default {
           ],
           why: ['Schengen is een aparte afspraak naast het lidmaatschap. Daarom kan een land van buiten de EU meedoen en een lidstaat erbuiten blijven.'],
           simpler: ['Zie het als een bedrijventerrein waar de poorten tussen de panden openstaan. Een paar buren van buiten doen mee, en niet elke huurder.'],
-          ask: ['r3'],
+          ask: ['r3', 'c1', 'c2'],
         },
         {
           id: 'circles',
@@ -62,12 +62,12 @@ export default {
             '“Europa” kan dus vier dingen betekenen: het werelddeel, de EU, de eurozone of Schengen.\n\nNoorwegen zit in Schengen en niet in de EU. Zweden zit in de EU en Schengen, zonder euro. Ierland zit in de EU en de eurozone, niet in Schengen.\n\nVraag bij de lunch gerust “welk Europa?”. Je hebt er vier om uit te kiezen.',
           ],
           why: ['Elke groep is een eigen afspraak met eigen leden. Een land kan aan de ene meedoen en aan de andere niet.'],
-          simpler: ['Stel je drie hoepels voor die deels over elkaar liggen. Een land kan in één, twee of alle drie staan.'],
+          simpler: ['Stel je drie hoepels voor die deels over elkaar liggen op de grond. Een land kan in één hoepel staan, in twee of in alle drie, afhankelijk van waaraan het meedoet.'],
           example: {
             kind: 'worked',
             text: 'Een collega plant een vrachtrit van Rotterdam naar Oslo en zegt: “Noorwegen is toch gewoon EU?”\n\nStap 1: EU-lid? Nee.\nStap 2: Schengen? Ja, dus in principe geen paspoortcontrole voor de chauffeur.\nStap 3: de lading? Noorwegen zit niet in de douane-unie, dus er komt douanewerk bij.\n\nZeg: “Voor de chauffeur is het soepel, voor de lading niet.”',
           },
-          ask: ['r4', 'r5', 'c0', 'c2'],
+          ask: ['r4', 'r5', 'c0'],
         },
       ],
       said: 'Wat je hoort: “In Europa mag dat gewoon.” Vraag dan welk Europa.',
@@ -78,7 +78,6 @@ export default {
           options: ['Om samen één douanetarief te vragen aan landen erbuiten', 'Om te zorgen dat geen van de zes alleen wapens kon maken', 'Om arbeiders zonder paspoortcontrole tussen de landen te laten reizen', 'Om de zes landen één munt te geven voor hun staalhandel'],
           answer: 'Om te zorgen dat geen van de zes alleen wapens kon maken',
           why: 'Kolen en staal waren nodig voor wapens. Door het beheer te delen kon geen land die ongemerkt tegen de anderen maken. Eén tarief, vrij reizen en één munt kwamen later.',
-          lintOk: 'offtopic: latere stappen van de EU als afleiders',
         },
         {
           q: 'Een klant in Eindhoven gaat onderdelen uit Italië halen in plaats van uit China. Hij vraagt wat dat betekent voor de invoerrechten. Wat zeg je?',
@@ -97,8 +96,8 @@ export default {
         {
           q: 'Een collega vliegt van Amsterdam naar Dublin en laat zijn paspoort en ID-kaart thuis: “Ierland zit in de EU en heeft de euro, dus er is geen controle.” Klopt dat?',
           hint: 'Welke van de groepen gaat over controle aan de grens?',
-          options: ['Ja, want wie met euro’s betaalt, wordt niet gecontroleerd', 'Ja, want tussen twee lidstaten is er geen grenscontrole', 'Nee, want Ierland doet niet mee aan Schengen', 'Nee, want Schengen geldt voor auto’s en niet voor vliegtuigen'],
-          answer: 'Nee, want Ierland doet niet mee aan Schengen',
+          options: ['Ja, want wie met euro’s betaalt, wordt niet gecontroleerd', 'Ja, want tussen twee lidstaten is er geen grenscontrole', 'Nee, want Ierland is een EU-land dat niet in Schengen zit', 'Nee, want Schengen geldt voor auto’s en niet voor vliegtuigen'],
+          answer: 'Nee, want Ierland is een EU-land dat niet in Schengen zit',
           why: 'Schengen bepaalt of er aan de grens gecontroleerd wordt, niet het EU-lidmaatschap of de euro. Ierland doet niet mee, dus hij heeft een geldig reisdocument nodig.',
         },
         {
@@ -114,7 +113,6 @@ export default {
           options: ['Of hij Schengen bedoelt, want daar geldt de regel dan ook', 'Of hij de eurozone bedoelt, waar Zwitserland dan bij hoort', 'Of hij het werelddeel bedoelt, waar elke regel overal geldt', 'Of hij de EU bedoelt, waar Zwitserland niet bij hoort'],
           answer: 'Of hij de EU bedoelt, waar Zwitserland niet bij hoort',
           why: 'Een EU-regel geldt in de EU, en Zwitserland is geen lid. Het doet wel mee aan Schengen, maar dat gaat over grenscontrole. Voor de Zwitserse vestiging zoek je dus apart uit wat daar geldt.',
-          lintOk: 'absolute: “elke” en “overal” horen bij een bewust te ruime uitleg van “Europa”',
         },
       ],
       practice: [
@@ -137,16 +135,15 @@ export default {
           options: ['Een lidstaat kan nog zonder euro zitten', 'Een land buiten de EU kan in Schengen zitten', 'Wie lid wordt, betaalt meteen met de euro', 'De lidstaten vormen samen precies het Schengengebied', 'Nederland hoorde bij de zes oprichters'],
           answers: ['Een lidstaat kan nog zonder euro zitten', 'Een land buiten de EU kan in Schengen zitten', 'Nederland hoorde bij de zes oprichters'],
           why: 'Zweden is lid zonder euro, Noorwegen zit in Schengen zonder EU-lidmaatschap, en Nederland was er in 1951 al bij. De euro komt niet vanzelf en Ierland zit niet in Schengen.',
-          lintOk: 'absolute: “meteen” en “precies” maken de twee onjuiste zinnen toetsbaar',
         },
         {
-          q: 'Je klant zoekt het woord voor de afspraak dat goederen, diensten, geld en mensen vrij over de binnengrenzen van de EU mogen. Welk woord past?',
+          q: 'Een collega rijdt voor een klus van Nederland naar België en merkt geen paspoortcontrole. Bij welke afspraak hoort dat gebied zonder controle aan de binnengrenzen?',
           kind: 'gap',
-          hint: 'Het is een markt, niet een munt of een grensgebied.',
-          text: 'Die afspraak heet de ___.',
-          accept: ['interne markt'],
-          choices: ['interne markt', 'eurozone', 'Europese Raad', 'gezamenlijke munt'],
-          why: 'De interne markt gaat over vrij verkeer van goederen, diensten, geld en mensen. De eurozone gaat over de munt en de Europese Raad is een vergadering van leiders.',
+          hint: 'Het is niet de munt en niet de markt.',
+          text: 'Dat gebied heet ___.',
+          accept: ['Schengen'],
+          choices: ['Schengen', 'eurozone', 'douane-unie', 'Benelux'],
+          why: 'Schengen is het gebied waar aan de binnengrenzen in principe niet op paspoorten wordt gecontroleerd. De eurozone gaat over de munt, de douane-unie over invoerrechten.',
         },
       ],
       situation: {
@@ -194,7 +191,7 @@ export default {
             'Het Europees Parlement wordt om de vijf jaar rechtstreeks gekozen. Het telt 720 leden, onder wie 31 uit Nederland (stand december 2026).\n\nHet beslist samen met de Raad van de EU over wetten en over de begroting. De laatste verkiezing was in juni 2024. De volgende is waarschijnlijk in juni 2029, de datum staat nog niet vast.',
           ],
           why: ['Burgers kiezen deze instelling zelf. Zo hebben kiezers een eigen stem naast die van de regeringen.'],
-          simpler: ['Het is de kamer van de kiezers: je stemt erop zoals op de Tweede Kamer, maar dan voor EU-wetten.'],
+          simpler: ['Het is de kamer van de kiezers: je stemt erop zoals je op de Tweede Kamer stemt, maar dan voor mensen die over EU-wetten beslissen.'],
           ask: ['r1'],
         },
         {
@@ -204,7 +201,7 @@ export default {
             'In de Raad van de EU zitten de ministers van de lidstaten. Wie aanschuift hangt af van het onderwerp: bij milieu komen de milieuministers.\n\nDe Raad beslist over wetten samen met het Parlement. Elk half jaar is een ander land voorzitter. Alleen de Raad voor buitenlandse zaken heeft een vaste voorzitter.',
           ],
           why: ['Ministers zitten in een regering die thuis verantwoording aflegt. Zo beslissen de landen mee over wat ze later zelf moeten uitvoeren.'],
-          simpler: ['Het is een vergadering met 27 stoelen, met telkens de minister die over dat onderwerp gaat. De voorzittershamer gaat elk half jaar door.'],
+          simpler: ['Het is een grote vergadering met voor elk land een stoel, met telkens de minister die over dat onderwerp gaat. De voorzittershamer gaat elk half jaar door.'],
           ask: ['r2'],
         },
         {
@@ -224,7 +221,7 @@ export default {
             'De gewone weg: de Commissie stelt voor. Het Parlement en de Raad van de EU moeten het allebei eens worden. Daarna voeren de landen het uit en kijkt de Commissie of dat goed gebeurt.\n\nEen voorstel is dus nog geen wet. Lees je “Brussel wil”, vraag dan: is het voorgesteld of al aangenomen?',
           ],
           why: ['Twee instellingen met een eigen achterban moeten ja zeggen: de ene spreekt voor de kiezers, de andere voor de regeringen.'],
-          simpler: ['Zie een wijzigingsvoorstel in de fabriek: eerst tekenen twee afdelingen, pas dan merkt de werkvloer er iets van.'],
+          simpler: ['Zie het als een wijzigingsvoorstel in de fabriek: eerst moeten twee afdelingen tekenen, en pas dan merkt de werkvloer er iets van. Tot die tijd blijft alles bij het oude.'],
           example: {
             kind: 'worked',
             text: 'De kwaliteitsmanager leest voor: “Brussel verbiedt onze verpakkingsfolie.” In het bericht staat dat de Commissie het heeft voorgesteld.\n\nStap 1: wie deed wat? De Commissie deed een voorstel.\nStap 2: wie moet nog? Het Parlement en de Raad van de EU.\nStap 3: wat zeg je? “Nog niet besloten. Laten we volgen wat die twee ervan maken, voordat we iets ombouwen.”',
@@ -238,7 +235,7 @@ export default {
             'Het Hof van Justitie zit in Luxemburg. Zijn taak, volgens het Hof zelf: zorgen dat EU-recht in de hele EU op dezelfde manier wordt gevolgd en toegepast.\n\nEen Nederlandse rechter kan het Hof om uitleg vragen. Dat kan ver reiken: omdat volgens het Hof de toezichthouder, en niet de wet, aansluittermijnen voor stroom moest vaststellen, verdween de vaste termijn van 18 weken.',
           ],
           why: ['Zonder één uitleg zou dezelfde regel in elk land iets anders kunnen betekenen. Dan is het in de praktijk niet meer dezelfde regel.'],
-          simpler: ['Het is de scheidsrechter voor de uitleg: twee teams lezen dezelfde spelregel anders, en hij zegt wat er geldt.'],
+          simpler: ['Het is de scheidsrechter voor de uitleg: twee teams lezen dezelfde spelregel anders, en hij zegt wat er geldt. Daarna weten beide teams waar ze aan toe zijn.'],
           ask: ['r5', 'c2'],
         },
       ],
@@ -278,7 +275,6 @@ export default {
           options: ['Het is besloten, maar elk land mag de startdatum zelf kiezen', 'Het is nog een voorstel: Parlement en Raad van de EU moeten het eens worden', 'Het is nog een voorstel: de Europese Raad moet het nu uitvoeren', 'Het is besloten, tenzij het Hof van Justitie er bezwaar tegen maakt'],
           answer: 'Het is nog een voorstel: Parlement en Raad van de EU moeten het eens worden',
           why: 'Een voorstel verplicht nog niets en kan onderweg veranderen of sneuvelen. Adviseer om het te volgen en alvast na te denken, maar nog geen dure ombouw te bestellen.',
-          lintOk: 'length: de sleutel noemt de twee instellingen die nog moeten instemmen',
         },
         {
           q: 'Een Nederlandse en een Duitse rechter lezen dezelfde EU-regel voor machines verschillend. Wie kan zorgen dat er weer één uitleg komt?',
@@ -298,9 +294,8 @@ export default {
             ['Europees Parlement', 'Wordt rechtstreeks gekozen door burgers'],
             ['Raad van de EU', 'Bestaat uit ministers, per onderwerp anders'],
             ['Europese Raad', 'Zet de grote lijn uit, zonder wetten'],
-            ['Hof van Justitie', 'Zorgt voor één uitleg van het EU-recht'],
           ],
-          why: 'Voorstellen, beslissen, richting geven en uitleggen liggen op verschillende plekken. Weet je wie wat doet, dan weet je waar je in een nieuwsbericht moet kijken.',
+          why: 'Voorstellen, beslissen en richting geven liggen op verschillende plekken. Weet je wie wat doet, dan weet je waar je in een nieuwsbericht moet kijken.',
         },
         {
           q: 'Een klant vraagt hoe een idee een EU-regel wordt die zijn fabriek raakt. Zet de stappen in de gewone volgorde.',
@@ -312,10 +307,9 @@ export default {
         {
           q: 'Je klant leest dat de Raad van Europa een nieuwe EU-regel bekritiseert en denkt dat die regel nu vervalt. Wat zeg je?',
           hint: 'Hoort die Raad eigenlijk bij de EU?',
-          options: ['Nee, de Raad van Europa is geen onderdeel van de EU', 'Ja, de Raad van Europa is de tweede wetgever van de EU', 'Nee, de Raad van Europa mag alleen de Commissie adviseren', 'Ja, de Raad van Europa bestaat uit de regeringsleiders'],
-          answer: 'Nee, de Raad van Europa is geen onderdeel van de EU',
+          options: ['Nee, de Raad van Europa is een club los van de hele EU', 'Ja, de Raad van Europa is de tweede wetgever van de EU', 'Nee, de Raad van Europa mag alleen de Commissie adviseren', 'Ja, de Raad van Europa bestaat uit de regeringsleiders'],
+          answer: 'Nee, de Raad van Europa is een club los van de hele EU',
           why: 'De Raad van Europa is een aparte organisatie met 46 landen en staat buiten de EU. Kritiek van daar kan politiek tellen, maar een EU-regel vervalt er niet door.',
-          lintOk: 'absolute: “alleen” hoort bij een onjuiste adviesrol',
         },
       ],
       situation: {
@@ -374,7 +368,7 @@ export default {
             'Vanaf 20 januari 2027 geldt de Machineverordening (EU) 2023/1230 in plaats van de Machinerichtlijn uit 2006, voor producten die dan voor het eerst op de EU-markt komen.\n\nHet is een verordening: één tekst en één datum in elke lidstaat. Met het CE-teken verklaart een maker dat zijn machine aan de EU-regels voldoet. Meer daarover bij de machinelessen in Engineering.',
           ],
           why: ['Een machine die in één lidstaat verkocht wordt, gaat vaak ook de grens over. Met één tekst hoeft de maker niet per land opnieuw te ontwerpen.'],
-          simpler: ['Het is een nieuwe instructie die op dezelfde maandag in alle vestigingen ingaat, woord voor woord gelijk.'],
+          simpler: ['Het is een nieuwe instructie die op dezelfde maandag in alle vestigingen ingaat, woord voor woord gelijk. Niemand hoeft er thuis eerst een eigen versie van te maken.'],
           ask: ['r2'],
         },
         {
@@ -384,7 +378,7 @@ export default {
             'Een klant met fabrieken in twee landen kan van één richtlijn twee versies zien: een andere datum, een andere toezichthouder, andere details.\n\nSoms stelt een land strengere eisen dan de EU vraagt. Dat heet een “nationale kop”. Kom je er een tegen, vraag dan: is dit van de EU, of heeft ons land het erbovenop gezet?',
           ],
           why: ['Een richtlijn legt een doel vast, niet elk detail. Een land vult de rest zelf in.'],
-          simpler: ['Twee vestigingen krijgen hetzelfde doel. De ene voegt er een eigen controle aan toe, de andere niet.'],
+          simpler: ['Twee vestigingen van een bedrijf krijgen hetzelfde doel van de directie. De ene voegt er een eigen controle aan toe, de andere houdt het bij wat gevraagd werd.'],
           ask: ['r3', 'c0'],
         },
         {
@@ -394,7 +388,7 @@ export default {
             'De nationale toezichthouder kijkt of bedrijven de nationale wet naleven. De Europese Commissie kijkt of de landen de EU-regels goed toepassen.\n\nIs een land te laat, dan kan de Commissie het aanschrijven, daarna een formeel advies geven en ten slotte naar het Hof van Justitie gaan. Het Hof kan bij een te late omzetting een boete voor het land opleggen.',
           ],
           why: ['Zonder controle op de landen zou een richtlijn vrijblijvend worden. Zonder controle op bedrijven zou de nationale wet dat zijn.'],
-          simpler: ['De ploegleider controleert de operator, de kwaliteitsafdeling controleert of de ploegen de afspraken wel invoeren.'],
+          simpler: ['De ploegleider controleert of de operator de afspraak volgt, en de kwaliteitsafdeling controleert of de ploegen de afspraak van het bedrijf wel echt hebben ingevoerd.'],
           ask: ['r4', 'c1'],
         },
         {
@@ -404,7 +398,7 @@ export default {
             'Ligt er een “EU-regel” op het bureau van je klant? Stel vier vragen. Is het een verordening of een richtlijn? Sinds wanneer geldt het hier? Wie houdt hier toezicht? En waar staat de tekst die geldt?\n\nBij een richtlijn staat wat de fabriek moet doen in de nationale wet. Bij een verordening lees je de EU-tekst zelf.',
           ],
           why: ['De vier vragen brengen je bij de juiste tekst en datum. Anders bereid je je voor op de verkeerde regel.'],
-          simpler: ['Zoals bij een storing: eerst vaststellen welke machine het is, dan pas in het handboek zoeken.'],
+          simpler: ['Zoals bij een storing aan een lijn: eerst vaststellen om welke machine het gaat, en pas daarna in het juiste handboek zoeken naar de oplossing.'],
           example: {
             kind: 'faded',
             text: 'Je klant maakt machines en verkoopt ze in Nederland en Duitsland. De compliance-manager zegt: “NIS2 gold in Duitsland eerder dan hier, en de Machineverordening start overal op dezelfde dag. Hoe kan dat?”',
@@ -422,7 +416,6 @@ export default {
           options: ['Een richtlijn, omdat de EU voor beide landen het doel vastlegt', 'Een verordening, omdat de EU-tekst zelf in beide landen geldt', 'Een richtlijn, omdat beide landen haar op tijd hebben omgezet', 'Een voorstel, omdat de Commissie het aan beide tegelijk stuurt'],
           answer: 'Een verordening, omdat de EU-tekst zelf in beide landen geldt',
           why: 'Een verordening geldt rechtstreeks en in haar geheel, dus met dezelfde tekst. Een richtlijn wordt per land een eigen wet, ook als beide landen op tijd zijn. Een voorstel verplicht nog niets.',
-          lintOk: 'absolute: “precies dezelfde” staat in de vraag, niet in een antwoord',
         },
         {
           q: 'Een klant vraagt in 2026 vanaf wanneer een EU-richtlijn zijn Nederlandse fabriek plichten geeft. De omzettingstermijn is verstreken. Wat is de beste plek om dat na te kijken?',
@@ -448,7 +441,6 @@ export default {
           answer: 'Nagaan welke Nederlandse eisen bovenop de richtlijn komen',
           close: 'De Europese richtlijn lezen om te zien wat het doel is',
           why: 'Een land mag soms verder gaan dan de EU vraagt, een “nationale kop”. Leg dus de Nederlandse wet naast de richtlijn. Alleen de richtlijn lezen is goed als je het doel zoekt, maar toont niet wat hier bovenop kwam.',
-          lintOk: 'absolute: “alleen” staat in de uitleg over de tweede keus',
         },
         {
           q: 'Nederland zet een EU-richtlijn veel te laat om. Een klant denkt dat de Europese Commissie nu Nederlandse bedrijven gaat aanpakken. Wie spreekt de Commissie hierop aan?',
@@ -529,7 +521,7 @@ export default {
             'In de Raad van de EU geldt voor veel besluiten de gekwalificeerde meerderheid. Voor moet zijn: minstens 55 procent van de landen, dus 15 van de 27, die samen minstens 65 procent van de inwoners hebben (stand december 2026).\n\nTegenhouden kan met minstens vier landen die samen minstens 35 procent van de inwoners hebben.',
           ],
           why: ['Met twee drempels tellen zowel de landen als de mensen. Een paar grote of veel kleine landen kunnen het niet alleen beslissen.'],
-          simpler: ['Je telt twee keer: eerst de opgestoken handen, daarna hoeveel mensen er achter die handen staan.'],
+          simpler: ['Je telt twee keer na elkaar: eerst de opgestoken handen van de landen, en daarna hoeveel inwoners er samen achter die opgestoken handen staan.'],
           ask: ['r0'],
         },
         {
@@ -550,7 +542,7 @@ export default {
             'Stand december 2026: negen kandidaten. Onderhandelingen openden met Turkije (2005, sinds 2018 feitelijk stil), Montenegro (2012), Servië (2014), Albanië en Noord-Macedonië (2022), Moldavië en Oekraïne (2024). Met Bosnië en Herzegovina en Georgië zijn ze niet geopend.\n\nKosovo is een mogelijke kandidaat. De laatste nieuwe lidstaat was Kroatië, in 2013.',
           ],
           why: ['Een nieuw lid stemt en beslist straks mee. Daarom willen de bestaande leden vooraf zelf ja kunnen zeggen.', 'Kandidaat zijn is een stap onderweg. Het zegt niet of en wanneer een land lid wordt.'],
-          simpler: ['Het lijkt op lid worden van een vereniging: aanmelden, proeftijd met eisen, en pas lid als iedereen instemt.', 'Kandidaat is iemand die op de proef is. De ene is al ver, de andere nog niet begonnen.'],
+          simpler: ['Het lijkt op lid worden van een vereniging: je meldt je aan, krijgt een proeftijd met eisen en bent pas lid als alle leden daarmee instemmen.', 'Kandidaat zijn is als op proef zijn bij een nieuwe baan. De ene kandidaat is al een heel eind op weg, de andere moet nog echt beginnen.'],
           ask: ['r2', 'c2'],
         },
         {
@@ -568,10 +560,10 @@ export default {
           title: 'Europa of het land',
           teach: [
             'Twee regels over de grens van EU-macht. Subsidiariteit: op terreinen die niet alleen van de EU zijn, treedt zij op als landen het doel niet goed zelf halen en de EU het beter kan. Voorrang: botst nationaal recht met EU-recht, dan gaat volgens het Hof het EU-recht voor.',
-            'Voorstanders van meer meerderheidsbesluiten, zoals een adviesraad van de regering in 2026: een klein land dat met een veto alles ophoudt, is lastig uit te leggen.\n\nTegenstanders, zoals een Kamerlid in 2026: het veto is de laatste noodrem van een klein land.',
+            'Voorstanders van meer meerderheidsbesluiten, zoals een Nederlandse adviesraad in 2026: het veto zit een gezamenlijk buitenlands beleid in de weg.\n\nTegenstanders, zoals een Kamerlid in 2026: het veto is de laatste noodrem van een klein land.',
           ],
           why: ['Subsidiariteit gaat over wie iets mag regelen. Voorrang gaat over wat er geldt als twee regels botsen.', 'Achter de twee meningen zit dezelfde vraag: wil je sneller kunnen beslissen of zeker niet overstemd worden?'],
-          simpler: ['Eerst de vraag: kan de afdeling het zelf? Pas als er een fabrieksbrede regel is, gaat die boven de afdelingsregel.', 'De een wil dat de vergadering kan doorpakken, de ander wil zelf aan de noodrem kunnen.'],
+          simpler: ['Eerst de vraag: kan de afdeling het zelf? Pas als er een fabrieksbrede regel is, gaat die boven de afdelingsregel.', 'De een wil vooral dat de vergadering sneller kan doorpakken, de ander wil zelf aan de noodrem kunnen trekken als iets hem te veel schaadt.'],
           ask: ['r4'],
         },
         {
@@ -581,7 +573,7 @@ export default {
             'Hoor je “Brussel beslist over ons”, vraag dan drie dingen. Over welk onderwerp? Welke regel gold, meerderheid of unanimiteit? En hoe stemde de Nederlandse minister?\n\nBij unanimiteit had Nederland het kunnen tegenhouden. Bij meerderheid kan Nederland overstemd zijn, ook als het tegen stemde.',
           ],
           why: ['Zonder te weten welke stemregel gold, weet je niet of Nederland het kon tegenhouden.'],
-          simpler: ['Vraag eerst wat de spelregels waren, pas daarna wie er verloor.'],
+          simpler: ['Vraag eerst wat de spelregels van de stemming waren, en pas daarna wie er gewonnen of verloren heeft. Anders praat je al snel langs elkaar heen.'],
           example: {
             kind: 'faded',
             text: 'Op een verjaardag zegt je oom: “Wij hebben in Brussel niks meer te zeggen.” Je nicht antwoordt: “Eén land houdt juist alles tegen.”',
@@ -599,7 +591,6 @@ export default {
           options: ['Het is aangenomen, want ruim 55 procent van de landen is voor', 'Het is aangenomen, want ruim de helft van de inwoners is voor', 'Het is niet aangenomen, want de voorstemmers hebben te weinig inwoners', 'Het is niet aangenomen, want daarvoor zijn minstens 18 landen nodig'],
           answer: 'Het is niet aangenomen, want de voorstemmers hebben te weinig inwoners',
           why: 'Beide drempels moeten worden gehaald. 16 landen is genoeg, 60 procent van de inwoners niet. In zo’n geval zoekt een voorzitter steun bij nog een groter land.',
-          lintOk: 'length: de sleutel noemt de drempel die niet gehaald is',
         },
         {
           q: 'De Raad stemt over een nieuwe EU-belasting. 26 landen met ruim 95 procent van de inwoners zijn voor, één klein land is tegen. Wat gebeurt er?',
@@ -614,16 +605,15 @@ export default {
           options: ['Een besluit van de Commissie dat de onderhandelingen klaar zijn', 'Een stemming in de Raad met 15 landen en 65 procent', 'Een referendum waaraan alle inwoners van de EU samen meedoen', 'Een verdrag dat het Parlement steunt en elk lidland goedkeurt'],
           answer: 'Een verdrag dat het Parlement steunt en elk lidland goedkeurt',
           why: 'Na de onderhandelingen volgt een toetredingsverdrag. Het Parlement moet het steunen en elk lidland moet het volgens eigen regels goedkeuren. Kandidaat zijn is dus nog geen lidmaatschap.',
-          lintOk: 'absolute: “alle inwoners samen” beschrijft een niet bestaand EU-breed referendum',
         },
         {
           q: 'Aan tafel gaat het over uitbreiding van de EU. De een praat over veiligheid, de ander over lastiger besluiten en geld. Wat is de beste eerlijke samenvatting?',
           kind: 'best',
           hint: 'Welke samenvatting laat beide kanten in hun waarde?',
-          options: ['Het draait vooral om de rechtsstaat in het land dat lid wil worden', 'Het draait om winst in veiligheid tegenover zorgen over besluiten en geld', 'Het draait vooral om angst voor nieuwkomers, al zegt men dat anders', 'Het draait vooral om het tempo, want over het doel is men het eens'],
-          answer: 'Het draait om winst in veiligheid tegenover zorgen over besluiten en geld',
-          close: 'Het draait vooral om de rechtsstaat in het land dat lid wil worden',
-          why: 'De beste samenvatting noemt wat beide kanten wegen, zonder een kant weg te zetten. De rechtsstaat is de goede kern als het over één kandidaat en zijn hervormingen gaat, maar hier mist dan de zorg over besluiten en geld.',
+          options: ['Het gaat om hoop in het kandidaatland tegenover eisen aan de rechtsstaat', 'Het gaat om winst in veiligheid tegenover zorgen over besluiten en geld', 'Het gaat om veiligheid voor de een tegenover bangmakerij van de ander', 'Het gaat om haast bij de voorstanders tegenover geduld bij de rest'],
+          answer: 'Het gaat om winst in veiligheid tegenover zorgen over besluiten en geld',
+          close: 'Het gaat om hoop in het kandidaatland tegenover eisen aan de rechtsstaat',
+          why: 'De beste samenvatting noemt wat beide sprekers wegen, zonder een kant weg te zetten. Hoop en rechtsstaat is de goede kern als het over één kandidaat en zijn hervormingen gaat, maar hier mist dan de zorg over besluiten en geld.',
         },
         {
           q: 'Een kennis vindt dat de EU geen regel moet maken over openingstijden van dorpsbibliotheken, omdat gemeenten dat prima zelf kunnen. Op welk beginsel steunt dat argument?',
@@ -640,7 +630,6 @@ export default {
           answer: 'Alleen stoppen kon niet, maar onze minister stemde wel mee',
           close: 'Nederland had dan medestanders moeten zoeken om te blokkeren',
           why: 'Het beste antwoord pakt de denkstap van je oom aan: niet in je eentje kunnen stoppen is iets anders dan niets te zeggen hebben. Medestanders zoeken is het goede antwoord als de vraag is hoe Nederland het had kunnen tegenhouden.',
-          lintOk: 'absolute: “Alleen” betekent hier in zijn eentje',
         },
       ],
       practice: [
@@ -658,11 +647,10 @@ export default {
         {
           q: 'Een klant vraagt welke EU-besluiten in de Raad de instemming van alle landen vragen. Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'De gevoelige onderwerpen en wie er bij de club komt.',
-          options: ['Een gezamenlijk standpunt in het buitenlands beleid', 'Een nieuwe EU-belasting', 'Het toelaten van een nieuw lid', 'Een regel over productveiligheid op de interne markt', 'Een regel over wegwerpplastic'],
-          answers: ['Een gezamenlijk standpunt in het buitenlands beleid', 'Een nieuwe EU-belasting', 'Het toelaten van een nieuw lid'],
-          why: 'Buitenlands beleid, belastingen en nieuwe leden vragen instemming van elk land. Regels over producten en plastic gaan langs de gewone weg met gekwalificeerde meerderheid.',
-          lintOk: 'absolute: “alle” staat in de vraag',
+          hint: 'Welke onderwerpen noemt de EU zelf gevoelig?',
+          options: ['Een gezamenlijk standpunt in het buitenlands beleid', 'Een nieuwe EU-belasting', 'Een regel over productveiligheid op de interne markt', 'Een regel over wegwerpplastic'],
+          answers: ['Een gezamenlijk standpunt in het buitenlands beleid', 'Een nieuwe EU-belasting'],
+          why: 'Buitenlands beleid en belastingen vragen instemming van elk land, net als een nieuw lid. Regels over producten en plastic gaan langs de gewone weg met gekwalificeerde meerderheid.',
         },
         {
           q: 'Een stagiair vraagt hoe een land lid wordt van de EU. Zet de stappen in de goede volgorde.',
