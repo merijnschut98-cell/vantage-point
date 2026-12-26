@@ -2332,7 +2332,7 @@ export default {
           id: 'five',
           title: 'De vijf coachingsvragen',
           teach: [
-            'De vijf coachingsvragen, in elke coachingscyclus, vaak dagelijks, in zo’n 15 tot 20 minuten bij het bord van de leerling:\n\n1. Wat is de doeltoestand?\n2. Wat is de huidige toestand?\n3. Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken? Aan welke werk je nu?\n4. Wat is je volgende stap? Wat verwacht je?\n5. Wanneer kunnen we gaan kijken wat we van die stap hebben geleerd?',
+            'De vijf coachingsvragen, in elke coachingscyclus, vaak dagelijks, in zo’n 15 tot 20 minuten bij het bord van de leerling:\n\n1. Wat is de doeltoestand?\n2. Wat is de huidige toestand?\n3. Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken? Welk obstakel pak je nu aan?\n4. Wat is je volgende stap? Wat verwacht je?\n5. Wanneer kunnen we gaan kijken wat we van die stap hebben geleerd?',
           ],
           why: [
             'Vaste vragen in vaste volgorde laten de leerling zelf de stappen doorlopen. Zo doet de leerling het denkwerk en de coach alleen het vragen. Vraag vier maakt de verwachting expliciet, en daar valt iets van te leren.',

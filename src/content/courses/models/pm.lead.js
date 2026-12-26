@@ -116,13 +116,13 @@ export default {
     },
     // our own words in the boxes; Scott's names, which the lesson and its questions use, once each on the back (design, section 5)
     parts: [
-      [L('Eerlijk en met zorg', 'Honest and caring'), L('Radical Candor: zorg voor de ander en zeggen wat niet werkt.', 'Radical Candor: care for the other and saying what is not working.')],
+      [L('Eerlijk en met zorg', 'Honest and caring'), L('Radical Candor: zorg voor de ander én zeggen wat niet werkt.', 'Radical Candor: care for the other and saying what is not working.')],
       [L('Zorg, maar je zwijgt', 'Care, but silent'), L('Scott noemt dit ruïneuze empathie: aardig, maar niemand leert ervan.', 'Scott calls this Ruinous Empathy®: kind, but nobody learns from it.')],
       [L('Hard, zonder zorg', 'Harsh, no care'), L('Botte agressie: voelt als een aanval.', 'Obnoxious Aggression®: feels like an attack.')],
       [L('Geen van beide', 'Neither'), L('Manipulatieve onoprechtheid: vleien, en klagen achter iemands rug.', 'Manipulative Insincerity®: flattering, and complaining behind someone’s back.')],
       [L('Let op', 'Note'), L('Weinig onderzoek. Geen vrijbrief om bot te zijn.', 'Little research. No licence to be rude.')],
     ],
-    work: L('Een teamleider zegt tegen een nieuwe planner: “Ik wil dat je slaagt. In je plan mist twee keer de omsteltijd. Lopen we het samen na?”', 'A team leader tells a new planner: “I want you to succeed. Your plan leaves out the changeover time twice. Shall we check it together?”'),
+    work: L('Een teamleider zegt tegen een nieuwe planner: “Ik wil dat je slaagt. In je plan mist twee keer de omsteltijd. Kijken we samen?”', 'A team leader tells a new planner: “I want you to succeed. Your plan misses the changeover time twice. Shall we look together?”'),
   },
 
   'pm.lead.difficult.three': {
@@ -216,7 +216,7 @@ export default {
       steps: [
         { label: L('Doel', 'Target'), ask: L('Wat is de doeltoestand?', 'What is the target condition?') },
         { label: L('Nu', 'Now'), ask: L('Wat is de huidige toestand?', 'What is the actual condition now?') },
-        { label: L('Obstakel', 'Obstacle'), ask: L('Aan welke werk je nu?', 'Which one are you addressing now?') },
+        { label: L('Obstakel', 'Obstacle'), ask: L('Welk obstakel pak je nu aan?', 'Which one are you addressing now?') },
         { label: L('Volgende stap', 'Next step'), ask: L('Wat is je volgende stap? Wat verwacht je?', 'What is your next step? What do you expect?') },
         { label: L('Leren', 'Learning'), ask: L('Wanneer kunnen we gaan kijken?', 'When can we go and see?') },
       ],
