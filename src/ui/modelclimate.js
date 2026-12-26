@@ -17,7 +17,7 @@ export function tilt(m, L) {
   const [R, cy] = [40, 126];
   const n = [Math.sin(rad(m.tilt)), -Math.cos(rad(m.tilt))];
   const eq = [-n[1], n[0]];
-  const out = [dot(150, cy, 17, 'mc-flame'), el('circle', { class: 'mc-stop', cx: 150, cy, r: 17, fill: 'none' })];
+  const out = [dot(150, cy, 17, 'mc-wait'), el('circle', { class: 'mc-stop', cx: 150, cy, r: 17, fill: 'none' })];
   for (const d of [-1, 1]) out.push(line(150 + d * 22, cy, 150 + d * 46, cy, 'mc-run'), arrow(150 + d * 52, cy, d, 0, 'mc-head', 9));
   [[54, 1], [246, -1]].forEach(([cx, sun], i) => {
     out.push(dot(cx, cy, R, 'mc-node'));
@@ -35,7 +35,7 @@ export function tilt(m, L) {
     out.push(dot(...p, 5, 'mc-dot-on'));
     out.push(...text(cx, 24, L(i ? m.december : m.june), { width: 100, cls: 'mc-big' }));
     out.push(...text(cx, 206, L(i ? m.winter : m.summer), { width: 96, cls: 'mc-b' }));
-    if (!i) out.push(line(p[0] + 4, p[1] - 4, 100, 80, 'mc-axis'), ...text(150, 70, L(m.here), { width: 90, cls: 'mc-b mc-s', ...S }));
+    if (!i) out.push(line(p[0] + 4, p[1] - 4, 102, 94, 'mc-axis'), ...text(104, 86, L(m.here), { width: 90, anchor: 'start', cls: 'mc-b mc-s', ...S }));
   });
   out.push(...text(150, 160, L(m.sun), { width: 60, cls: 'mc-b' }));
   out.push(...text(80, 62, L(m.axis), { width: 30, anchor: 'start', cls: 'mc-b mc-s', ...S }));
@@ -53,13 +53,13 @@ export function aircell(m, L) {
   // trees at the equator, dunes at 30 degrees
   for (const x of [8, 56, 70]) out.push(line(x, g, x, g - 14, 'mc-twig'), dot(x, g - 19, 8, 'mc-go'), dot(x, g - 19, 8, 'mc-frame'));
   out.push(path(`M${b - 40} ${g}q14 -20 30 0q10 -13 24 0q12 -9 22 0`, 'mc-frame'));
-  out.push(line(a, 232, a, 80, 'mc-arc'), arrow(a, 68, 0, -1, 'mc-head', 14));
+  out.push(line(a, 222, a, 80, 'mc-arc'), arrow(a, 68, 0, -1, 'mc-head', 14));
   out.push(path(`M${a} 62Q${a} 40 ${a + 24} 40H${b - 22}`, 'mc-arc'), arrow(b - 8, 41, 1, 0.1, 'mc-head', 14));
-  out.push(path(`M${b - 6} 42Q${b} 46 ${b} 64V226`, 'mc-arc'), arrow(b, 240, 0, 1, 'mc-head', 14));
-  out.push(line(b - 12, 244, a + 18, 244, 'mc-arc'), arrow(a + 6, 244, -1, 0, 'mc-head', 14));
+  out.push(path(`M${b - 6} 42Q${b} 46 ${b} 64V208`, 'mc-arc'), arrow(b, 222, 0, 1, 'mc-head', 14));
+  out.push(line(b - 12, 224, a + 18, 224, 'mc-arc'), arrow(a + 6, 224, -1, 0, 'mc-head', 14));
   out.push(path('M46 108C34 108 34 92 46 90C40 78 56 68 66 76C70 62 94 64 96 78C110 76 114 100 98 108Z', 'mc-cloud'));
   for (const x of [56, 70, 84]) out.push(line(x, 116, x - 5, 134, 'mc-rain'));
-  out.push(dot(236, 76, 16, 'mc-flame'), el('circle', { class: 'mc-stop', cx: 236, cy: 76, r: 16, fill: 'none' }));
+  out.push(dot(236, 76, 16, 'mc-wait'), el('circle', { class: 'mc-stop', cx: 236, cy: 76, r: 16, fill: 'none' }));
   for (let k = 0; k < 8; k++) out.push(line(236 + 22 * Math.cos(rad(k * 45)), 76 + 22 * Math.sin(rad(k * 45)), 236 + 30 * Math.cos(rad(k * 45)), 76 + 30 * Math.sin(rad(k * 45)), 'mc-veil'));
   out.push(...text(46, 176, L(m.up), { width: 96, anchor: 'start', cls: 'mc-b' }), ...text(b + 12, 176, L(m.down), { width: 104, anchor: 'start', cls: 'mc-b' }));
   out.push(...text(a, 296, L(m.equator), { width: 70, cls: 'mc-m' }), ...text(b, 296, L(m.thirty), { width: 90, cls: 'mc-m' }));
@@ -73,16 +73,15 @@ export function aircell(m, L) {
 export function blanket(m, L) {
   has(m, 'before', 'after', 'sun', 'heat', 'escape', 'ground');
   const ground = 300;
-  const down = (x, w) => poly([[x - w / 2, 66], [x + w / 2, 66], [x + w / 2, ground - 18], [x + w, ground - 18], [x, ground - 2], [x - w, ground - 18], [x - w / 2, ground - 18]], 'mc-flame');
-  const up = (x, from, w) => poly([[x - w / 2, from], [x + w / 2, from], [x + w / 2, 84], [x + w / 2 + 7, 84], [x, 66], [x - w / 2 - 7, 84], [x - w / 2, 84]], 'mc-rich-fill');
+  const down = (x, w) => poly([[x - w / 2, 66], [x + w / 2, 66], [x + w / 2, ground - 18], [x + w, ground - 18], [x, ground - 2], [x - w, ground - 18], [x - w / 2, ground - 18]], 'mc-head-on');
+  const up = (x, from, w) => poly([[x - w / 2, from], [x + w / 2, from], [x + w / 2, 84], [x + w / 2 + 7, 84], [x, 66], [x - w / 2 - 7, 84], [x - w / 2, 84]], 'mc-head-rich');
   const out = [rect(2, ground, 296, 30, 'mc-bank', 4), line(150, 24, 150, ground - 4, 'mc-thin')];
   [[2, m.before, 160, 16], [154, m.after, 118, 8]].forEach(([x, head, at, w], i) => {
-    out.push(rect(x, at, 144, ground - at, 'mc-zone', 0), line(x, at, x + 144, at, 'mc-stop'));
-    for (let k = x + 4; k < x + 140; k += 16) out.push(line(k, at, k + 8, at, 'mc-gap'), line(k, at - 1, k + 8, at - 1, 'mc-gap'), line(k, at + 1, k + 8, at + 1, 'mc-gap'));
+    out.push(rect(x, at, 144, ground - at, 'mc-zone', 0), line(x, at, x + 144, at, 'mc-dash'));
     out.push(down(x + 34, 14), up(x + 108, at, w));
     out.push(...text(x + 72, 12, L(head), { width: 140, cls: 'mc-b' }));
     out.push(...text(x + 34, 44, L(m.sun), { width: 54, cls: 'mc-s', ...S }), ...text(x + 108, 44, L(m.heat), { width: 58, cls: 'mc-s', ...S }));
-    if (!i) out.push(...text(x + 72, at + 46, L(m.escape), { width: 64, cls: 'mc-b mc-s', ...S }), arrow(x + 72, at + 4, 0, -1, 'mc-head-m', 9), line(x + 72, at + 12, x + 72, at + 18, 'mc-axis'), ...text(x + 2, at - 12, m.height, { width: 40, anchor: 'start', cls: 'mc-m' }));
+    if (!i) out.push(...text(x + 72, at + 46, L(m.escape), { width: 64, cls: 'mc-b mc-s', ...S }), arrow(x + 72, at + 4, 0, -1, 'mc-head-m', 9), line(x + 72, at + 12, x + 72, at + 18, 'mc-axis'), ...text(x + 48, at - 12, m.height, { width: 40, anchor: 'start', cls: 'mc-m' }));
   });
   out.push(...text(150, ground + 15, L(m.ground), { width: 100, cls: 'mc-b' }));
   return [out, ground + 32];
@@ -136,7 +135,8 @@ export function polder(m, L) {
   t(26, 176, 'sea', { width: 50 });
   t(94, 84, 'dune', { width: 60 });
   t(140, 172, 'polder', { width: 60 });
-  t(166, 260, 'peat', { width: 60 });
+  out.push(rect(150, 218, 40, 20, 'mc-gap', 4));
+  t(170, 228, 'peat', { width: 40 });
   t(172, 74, 'pump', { width: 80 });
   t(246, 60, 'dike', { width: 50 });
   t(274, 172, 'river', { width: 48 });

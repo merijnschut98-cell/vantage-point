@@ -96,7 +96,7 @@ export default {
     parts: [
       [L('Balk', 'Bar'), L('Olie, miljoen vaten per dag, begin 2025. Panama telt per boekjaar.', 'Oil, million barrels a day, early 2025. Panama counts by fiscal year.')],
       [L('Druk', 'Busy'), L('Veel verkeer is iets anders dan kwetsbaar. Malakka is het drukst, maar er is een omweg over zee.', 'Busy is not the same as fragile. Malacca is busiest, but there is a way round by sea.')],
-      [L('Gevuld', 'Filled'), L('Geen omweg over zee: bij een sluiting komt er langs die weg niets meer door.', 'No way round by sea: a closure lets nothing through along that route.')],
+      [L('Gevulde balk', 'Filled bar'), L('Geen omweg over zee: bij een sluiting komt er langs die weg niets meer door.', 'No way round by sea: a closure lets nothing through along that route.')],
     ],
     work: L('Je fietst naar werk over de drukste brug van de stad. Vervelend als hij dicht is, maar erger is de rustige brug naar een eiland.', 'You cycle to work over the busiest bridge in town. Annoying if it closes, but a quiet bridge to an island is worse.'),
   },
@@ -112,11 +112,12 @@ export default {
       knobs: L('Hoe lang dicht? Hoeveel voorraad?', 'Closed for how long? How much stock?'),
     },
     parts: [
-      [L('Ja', 'Yes'), L('Is er een omweg? Dan: reis duurt langer, minder reizen per schip, hoger vrachttarief.', 'Is there a detour? Then: trip takes longer, fewer trips per ship, higher freight rate.')],
+      [L('Eerst', 'First'), L('Is er een omweg? Dat antwoord bepaalt wat er daarna gebeurt.', 'Is there a detour? That answer decides what happens next.')],
+      [L('Ja', 'Yes'), L('Reis duurt langer, minder reizen per schip, hoger vrachttarief.', 'Trip takes longer, fewer trips per ship, higher freight rate.')],
       [L('Nee', 'No'), L('Niets komt aan, voorraad loopt leeg, scherpe prijspiek doordat kopers tegen elkaar opbieden.', 'Nothing arrives, stock runs out, sharp price peak as buyers bid against each other.')],
       [L('Knoppen', 'Knobs'), L('Hoe lang dicht? Hoeveel voorraad? Die twee bepalen hoe erg het wordt.', 'Closed for how long? How much stock? Those two decide how bad it gets.')],
     ],
-    work: L('Een brug op je route is dicht: je rijdt om en bent later. Is het de enige brug naar een eiland, dan komt niemand er meer op.', 'A bridge on your route is closed: you go round and arrive later. If it is the only bridge to an island, nobody gets there.'),
+    work: L('Een brug op je route is dicht: je rijdt om en bent later. Is het de enige brug naar een eiland, dan kom je er niet meer.', 'A bridge on your route is closed: you go round and arrive later. If it is the only bridge to an island, you cannot get there at all.'),
   },
   'world.earth.lens.limits': {
     shape: 'lenses',

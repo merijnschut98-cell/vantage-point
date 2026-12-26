@@ -95,7 +95,7 @@ export function onezone(m, L) {
     // the sun moves 15 degrees an hour; before the highest point it stands to the left (east, for who looks south)
     const a = rad(((720 - noon) / 60) * 15);
     out.push(path(`M${cx - 40} 100A40 40 0 0 1 ${cx + 40} 100`, 'mc-lost'), line(cx, 53, cx, 62, 'mc-axis'));
-    out.push(el('circle', { class: 'mc-flame', cx: r1(cx + 40 * Math.sin(a)), cy: r1(100 - 40 * Math.cos(a)), r: 10 }));
+    out.push(el('circle', { class: 'mc-wait', cx: r1(cx + 40 * Math.sin(a)), cy: r1(100 - 40 * Math.cos(a)), r: 10 }));
     out.push(el('circle', { class: 'mc-stop', cx: r1(cx + 40 * Math.sin(a)), cy: r1(100 - 40 * Math.cos(a)), r: 10, fill: 'none' }));
     out.push(line(cx - 46, 100, cx + 46, 100, 'mc-axis'));
     out.push(el('circle', { class: 'mc-node', cx, cy: 142, r: 30 }));
