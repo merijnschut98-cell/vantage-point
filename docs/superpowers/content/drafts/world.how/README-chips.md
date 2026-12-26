@@ -20,7 +20,7 @@ Networks and IT basics are taught in eng.itbasics and automation in eng.industry
 
 - About 5 metres accuracy of a phone under open sky (gps).
 - ASML sole maker of EUV systems (annual report 2025); TSMC 40 per cent of the revenue of its own "Foundry 2.0" market in 2025 (chips).
-- Export rules, "stand 26 december 2026" (chips): Dutch licence since September 2023, more types in 2025, part of it on the EU list since 15 November 2025. **Check first at wiring:** the US Congress passed the Export Controls Modernization Act (with the MATCH Act) on 21 December 2026; on 22 December it was not signed. It asks allies to follow within 150 days. The lesson says only that the US sets demands of its own and that the rules change often; the bill belongs in "Wereld nu".
+- Export rules, "stand 26 december 2026" (chips): Dutch licence since September 2023, more types in 2025, part of it on the EU list since 15 November 2025. Checked again on 26 December 2026: the US Congress passed the Export Controls Modernization Act (S. 6088, with the MATCH Act) on 21 December. The president said on 24 December that he will sign it; no page opened says that he has (https://chipsact.com/export-controls-modernization-act/, page of 24 December). Its terms for allies start at the signature, 150 days with one possible extension. The lesson says only that the US sets demands of its own and that the rules change often, which is true before and after a signature; the bill belongs in “Wereld nu”.
 - EU AI Act dates, "stand december 2026", after the Digital Omnibus (ai).
 - IEA data centre share 2025 and 2030; Google 0.24 Wh (2025); ILO 2025 (ai). The AI energy figures move fastest.
 

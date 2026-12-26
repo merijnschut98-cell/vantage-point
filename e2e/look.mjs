@@ -593,6 +593,7 @@ const DECK_CARDS = [
   { name: 'figure', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.capability', part: 5, card: '.example-card', has: '.figure-wrap' },
   { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
   { name: 'model', subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.stakeholders', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
+  { name: 'model-world', subject: 'world', moduleId: 'world.how', lessonId: 'world.how.body', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
   { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
   { name: 'order', subject: 'pm', moduleId: 'pm.run', lessonId: 'pm.run.scope', part: 2, card: '.quiz-pane', has: '.kind-order' },
   { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card', split: true }, // on two cards: both are looked at
