@@ -3021,11 +3021,11 @@ export default {
           options: [
             "Het glas bij de eindkeuring met een camera controleren",
             "De monteurs trainen om de ruit voorzichtig te plaatsen",
-            "De machine die de ruit plaatst vaker onderhouden",
+            "Dikker glas kiezen dat minder snel breekt",
             "Glas kiezen dat in kleine botte korrels breekt",
           ],
           answer: "Glas kiezen dat in kleine botte korrels breekt",
-          why: "Ernst is hoe erg het is als het glas toch breekt. Een camera verbetert de detectie; training en onderhoud verkleinen de kans. Alleen een ander ontwerp, hier ander glas, maakt het gevolg zelf minder erg.",
+          why: "Ernst is hoe erg het is als het glas toch breekt. Een camera verbetert de detectie, training verkleint de kans. Dikker glas is ook een ander ontwerp, maar breekt het toch, dan zijn de scherven even scherp. Glas dat in botte korrels breekt, maakt het gevolg zelf minder erg.",
         },
         {
           q: "Een FMEA is een teamsessie waarin je op een rij zet wat er mis kan gaan, hoe erg dat is en hoe je het merkt. Wanneer levert zo’n sessie het meeste op?",
@@ -3256,7 +3256,7 @@ export default {
           why: "Tussen 10 en 30% is het een afweging. Bij een maat waar weinig van afhangt, is een duur meetmiddel zonde. Bij een maat die de veiligheid raakt, betaal je het wel: dan wil je geen fout deel goedkeuren. De test heet een gauge R&R.",
         },
         {
-          q: "In een control plan staat: draad M8, draadring, 1 per uur, operator. ’s Nachts past de ring niet en iedereen doet iets anders. Wat ontbreekt in die regel?",
+          q: "Een control plan zegt wat je bij een processtap controleert. Eén regel luidt: de operator controleert elk uur een draad met een draadring. ’s Nachts past de ring niet, en iedereen doet iets anders. Wat ontbreekt er in die regel?",
           hint: "De operator heeft wel gemeten en iets fouts gevonden. Wat moet de regel hem dan vertellen?",
           options: [
             "Een fijner meetmiddel dan een draadring",
@@ -3265,7 +3265,7 @@ export default {
             "Een tweede operator die de draden nog eens nakijkt",
           ],
           answer: "Een reactieplan: wat stoppen, wat apart zetten en wie bellen",
-          why: "Het reactieplan zegt wat er bij een afwijking gebeurt. Vaker of fijner meten helpt niet als niemand weet wat hij met een fout deel moet doen.",
+          why: "Het reactieplan zegt wat er bij een afwijking gebeurt. Vaker of fijner meten helpt niet als niemand weet wat hij met een fout deel moet doen. Schrijf het daarom in dezelfde regel, zodat iemand er ook midden in de nacht mee verder kan.",
         },
         {
           q: "Voordat een leverancier in serie mag leveren, dient hij een PPAP in: tekening, risicoanalyse (FMEA), controleplan en capability-studies. Wat moet dat pakket vooral aantonen?",

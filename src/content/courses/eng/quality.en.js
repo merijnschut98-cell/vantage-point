@@ -3026,11 +3026,11 @@ export default {
           options: [
             "Check the glass with a camera at final inspection",
             "Train the assemblers to fit the pane carefully",
-            "Service the machine that fits the pane more often",
+            "Choose thicker glass that breaks less easily",
             "Choose glass that breaks into small blunt pieces",
           ],
           answer: "Choose glass that breaks into small blunt pieces",
-          why: "Severity is how bad it is when the glass does break. A camera improves detection; training and maintenance reduce the chance. Only another design, here other glass, makes the consequence itself less bad.",
+          why: "Severity is how bad it is when the glass does break. A camera improves detection, training reduces the chance. Thicker glass is a design change too, but if it does break, the shards are just as sharp. Glass that breaks into blunt pieces makes the consequence itself less bad.",
         },
         {
           q: "An FMEA is a team session in which you list what can go wrong, how bad it is and how you would notice. When does such a session pay off most?",
@@ -3261,16 +3261,16 @@ export default {
           why: "Between 10 and 30% it is a trade-off. For a size that little depends on, an expensive tool is a waste. For a size that affects safety you do pay for it: you do not want to approve a bad part there. The test is called a gauge R&R.",
         },
         {
-          q: "A control plan line reads: thread M8, thread ring gauge, 1 per hour, operator. At night the ring does not fit and everyone does something different. What is missing from that line?",
+          q: "A control plan says what you check at a process step. One line reads: every hour the operator checks a thread with a thread ring gauge. At night the ring does not fit, and everyone does something different. What is missing from that line?",
           hint: "The operator did measure, and found something wrong. What must the line tell him then?",
           options: [
             "A finer measuring instrument than a thread ring gauge",
             "A reaction plan: what to stop, set aside and whom to call",
-            "A higher frequency, for instance six parts per hour",
+            "A higher frequency, for instance six times an hour",
             "A second operator who checks the threads again",
           ],
           answer: "A reaction plan: what to stop, set aside and whom to call",
-          why: "The reaction plan says what happens on a deviation. Measuring more often or more finely does not help if nobody knows what to do with a wrong part.",
+          why: "The reaction plan says what happens on a deviation. Measuring more often or more finely does not help if nobody knows what to do with a wrong part. So write it in the same line, and people can carry on with it even in the middle of the night.",
         },
         {
           q: "Before a supplier may deliver in series, he submits a PPAP: drawing, risk analysis (FMEA), control plan and capability studies. What must that package mainly show?",
