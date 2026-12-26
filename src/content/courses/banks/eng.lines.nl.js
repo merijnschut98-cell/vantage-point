@@ -17,7 +17,7 @@ export default {
         "Nee, want de machine moet onder de 9 seconden blijven",
       ],
       answer: "Nee, want een product kost hier 27 seconden",
-      why: "De machine kan pas verder als de operator klaar is, dus een product kost 18 + 9 = 27 seconden. De klant wil er om de 24 seconden een (dat heet de takt), dus dit station loopt achter. Eén station dat te traag is, houdt de hele lijn op. De machine zelf hoeft niet onder de 9 seconden: samen moeten ze onder de 24 blijven.",
+      why: "De machine kan pas verder als de operator klaar is, dus een product kost 18 + 9 = 27 seconden. De klant wil er om de 24 seconden een (dat heet de takt), dus dit station loopt achter. Eén te traag station houdt de hele lijn op. De machine hoeft niet onder de 9 seconden: samen moeten ze onder de 24 blijven.",
     },
     {
       id: "b2",
@@ -622,7 +622,7 @@ export default {
         "360, want meer flessen maakt de lijn in het echt niet",
       ],
       answer: "450, want meer kan er niet door de sluiter",
-      why: "De sluiter is het langzaamst, dus meer dan 450 flessen per uur komt er niet van de lijn. Daar vergelijk je mee: 360 van de 450 is 80%. Met de 600 van de vuller lijkt de lijn slechter dan ze is, en 525 kan ze niet halen. Vergelijk je 360 met zichzelf, dan lijkt alles goed en zie je het verlies niet.",
+      why: "De sluiter is het langzaamst, dus meer dan 450 per uur komt er niet af. Daar vergelijk je mee: 360 van de 450 is 80%. Met de 600 van de vuller lijkt de lijn slechter dan ze is, en 525 kan ze niet halen. Vergelijk je 360 met zichzelf, dan lijkt alles goed en zie je het verlies niet.",
     },
     {
       id: "b39",

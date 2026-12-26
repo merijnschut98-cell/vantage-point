@@ -17,7 +17,7 @@ export default {
         "No, because the machine has to stay under 9 seconds",
       ],
       answer: "No, because a product takes 27 seconds here",
-      why: "The machine cannot go on until the operator is done, so a product takes 18 + 9 = 27 seconds. The customer wants one every 24 seconds (that is called the takt), so this station falls behind. One station that is too slow holds up the whole line. The machine itself need not stay under 9 seconds: together they have to stay under 24.",
+      why: "The machine cannot go on until the operator is done, so a product takes 18 + 9 = 27 seconds. The customer wants one every 24 seconds (that is called the takt), so this station falls behind. One slow station holds up the whole line. The machine need not stay under 9 seconds: together they must stay under 24.",
     },
     {
       id: "b2",
@@ -622,7 +622,7 @@ export default {
         "360, because in reality the line makes no more bottles",
       ],
       answer: "450, because no more can get through the capper",
-      why: "The capper is the slowest, so no more than 450 bottles an hour come off the line. That is what you compare with: 360 out of 450 is 80%. With the 600 of the filler the line looks worse than it is, and it cannot reach 525. If you compare 360 with itself, all looks fine and you do not see the loss.",
+      why: "The capper is the slowest, so no more than 450 an hour come off. You compare with that: 360 out of 450 is 80%. With the 600 of the filler the line looks worse than it is, and it cannot reach 525. If you compare 360 with itself, all looks fine and you do not see the loss.",
     },
     {
       id: "b39",
