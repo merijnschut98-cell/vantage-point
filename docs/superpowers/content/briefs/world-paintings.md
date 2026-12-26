@@ -1,6 +1,6 @@
 # Paintings for World knowledge (Wereldkennis)
 
-Not sent to Merijn yet. Two pictures here; the sixteen lesson paintings of the module Money are in `gemini-image-kit.md`, section world.money. There is no separate map painting: the subject map is drawn by the app.
+On Merijn's list since 26 December (`gemini-image-kit.md`), with shorter prompts; this file keeps where each one goes. Two pictures here; the sixteen lesson paintings of the module Money are in `gemini-image-kit.md`, section world.money. There is no separate map painting: the subject map is drawn by the app.
 
 Order to ask in (the order he sees them, starting with the lesson he reads first): 1. Subject - world, 2. Scene - world, 3. Scene - world.money.burden, 4. Scene - world.money.money, 5. Scene - world.money.measure.
 
