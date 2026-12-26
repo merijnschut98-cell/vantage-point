@@ -73,7 +73,7 @@ export default {
       said: 'What a busy manager may tell you: “Great. An answer. Now I can get on.”',
       recall: [
         {
-          q: 'The site manager asks in the corridor: “Are you putting the results on the board or in an email?” You haven’t thought about it. It could be changed again tomorrow anyway. What do you say?',
+          q: 'The site manager asks in the corridor: “Are you putting the results on the board or in an email?” You haven’t thought about it. It could be changed again tomorrow anyway. He is in a hurry. What do you say?',
           hint: 'What does he hear in your first words?',
           options: [
             '“That depends on who reads the results.”',
@@ -97,7 +97,7 @@ export default {
           why: 'One reason she recognises at once, and she can order. With three reasons you give her three things to talk about: is soup really cheaper? That fits if she still has doubts. And with “sandwiches are fine” she has to choose herself after all.',
         },
         {
-          q: 'Some things at work you can choose straight away, for others you take some time first. Which ones do you not give your choice on at once? Choose all that apply.',
+          q: 'Some things at work you can choose straight away, because you can still change them tomorrow. For others you take some time first. For which choices do you take time first? Select all that apply.',
           kind: 'all',
           hint: 'What can easily be undone tomorrow, and who pays if it goes wrong?',
           options: [
@@ -139,7 +139,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A friend wants a new bike and asks: “Black or green?” You think both are fine. What do you say?',
+          q: 'A friend wants a new bike and asks: “Black or green?” You think both are fine. He has been in doubt for half an hour and wants to know what you would do. What do you say?',
           hint: 'What does he have after your answer that he can use?',
           options: [
             '“Both nice, which one suits you better?”',
@@ -316,7 +316,7 @@ export default {
           why: 'First you give her room, because she may be doing the sums. Only if nothing comes do you ask. Then you wait again, so you don’t fill in an answer she never gave.',
         },
         {
-          q: 'After your advice the client stays silent for five seconds. You feel turned down and want to water your advice down. What is best now?',
+          q: 'After your advice the client stays silent for five seconds. You feel turned down and want to water your advice down. You don’t know why he is silent. What is best now?',
           hint: 'What do you know about their view right now?',
           options: [
             'You say: “Of course we could make the advice smaller”',
@@ -364,7 +364,7 @@ export default {
       title: 'A peg in five seconds',
       pre: [
         {
-          q: 'Someone asks out of the blue: “How did that trial with the new planning go?” You have five seconds. What do you do?',
+          q: 'Someone asks out of the blue: “How did that trial with the new planning go?” You have five seconds. You want a short answer that is easy to follow. What do you do?',
           hint: 'Which answer tells you what to say after your first sentence?',
           options: [
             'You say what you still know, just as it comes to mind',
@@ -499,7 +499,7 @@ export default {
           why: 'You finish with what you know for sure, and nobody notices that a third step should have come. Promise a plan that doesn’t exist, and you have to deliver it next week. And saying sorry draws attention to something nobody saw.',
         },
         {
-          q: 'You are doing a speaking exercise: you are interviewed as an expert in the made-up field of ‘queueing’. The question is: “Which rule does everyone in your field follow?” What do you do first?',
+          q: 'You are doing a speaking exercise: you are interviewed as an expert in the made-up field of ‘queueing’. The question is: “Which rule does everyone in your field follow?” You are practising to start talking at once. What do you do first?',
           hint: 'What do you need within two seconds to carry on?',
           options: [
             'You first look for a rule that really exists',
@@ -570,7 +570,7 @@ export default {
       title: '“Say a few words too”',
       pre: [
         {
-          q: 'At a farewell drinks someone calls out: “Come on, say a few words too!” You have only known the colleague who is leaving for three weeks. What do you do?',
+          q: 'At a farewell drinks someone calls out: “Come on, say a few words too!” You have only known the colleague who is leaving for three weeks. You want to say something that is really about him. What do you do?',
           hint: 'What did you see in those three weeks that nobody else saw?',
           options: [
             'You name one thing you saw him do and wish him something',
@@ -656,7 +656,7 @@ export default {
       said: 'What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”',
       recall: [
         {
-          q: 'At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you and hasn’t spoken yet. What do you say?',
+          q: 'At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader, next to you, hasn’t spoken yet. The fitter should hear something that is really about him. What do you say?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Who has something to tell here?',
           options: [
@@ -699,7 +699,7 @@ export default {
           why: 'First who, then the moment, then the wish. After the wish you raise your glass: then everyone knows it is over.',
         },
         {
-          q: 'You are halfway through your toast. Two people look at their phones, and a second story comes to mind. What do you do?',
+          q: 'You are halfway through your toast. Two people look at their phones, and a second story comes to mind. You want it to end well. What do you do?',
           hint: 'Which sentence can still come before they are gone?',
           options: [
             'You tell the second story, because it is even better',

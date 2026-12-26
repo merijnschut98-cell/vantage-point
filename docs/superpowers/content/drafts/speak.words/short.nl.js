@@ -151,7 +151,7 @@ export default {
             ['Opleiding nachtploeg', 'Twee mensen kunnen de machine nog niet starten, dus plan iemand bij'],
             ['Nieuwe software', 'De koppeling werkt nog niet, dus je krijgt orders ook op papier'],
           ],
-          why: 'Elke kernzin zegt wat er is en, na “dus”, wat de luisteraar ermee moet.',
+          why: 'Een onderwerp alleen laat de luisteraar raden. Elke zin hier zegt wat er is en, na “dus”, wat hij ermee moet: stuks nakijken, iemand bijplannen of op papier letten.',
           hint: 'Lees van elke zin eerst alleen het stuk voor de komma.',
         },
       ],
@@ -258,7 +258,7 @@ export default {
       said: 'Wat collega’s na een strakke update zeggen: “Ik weet nu wat je van me wilt.”',
       recall: [
         {
-          q: 'In de stand-up van de inpakafdeling heb je gezegd: “De nieuwe etiketten blijven zitten op lijn 1.” Je hebt tijd voor nog één zin. Welke zin is de beste?',
+          q: 'In de stand-up van de inpakafdeling heb je gezegd: “De nieuwe etiketten blijven zitten op lijn 1.” Je hebt tijd voor nog één zin. Je wilt dat de collega’s er vandaag iets mee doen. Welke zin is de beste?',
           kind: 'best',
           options: [
             '“De leverancier moest er drie keer voor langskomen.”',
@@ -304,7 +304,7 @@ export default {
             'Neem op wat na al het schrappen overblijft',
             'Luister terug of de ander nu iets mist',
           ],
-          why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname.',
+          why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname. Inkorten kost tijd. Blaise Pascal schreef al, ruim 350 jaar geleden, dat hij een brief alleen zo lang had gemaakt omdat hij geen tijd had om hem korter te maken. Schrap dus vóór de stand-up, niet tijdens.',
           hint: 'Welke stap kun je pas doen als een andere klaar is?',
         },
         {
@@ -643,7 +643,7 @@ export default {
           hint: 'Wat denkt de sponsor na elk antwoord over het geheel?',
         },
         {
-          q: 'De sponsor vraagt op de gang of het nieuwe rooster werkt. Overdag wel. Over de nacht hoorde je één klacht, die je nog niet hebt nagevraagd. Wat is de beste zin?',
+          q: 'De sponsor vraagt op de gang of het nieuwe rooster werkt. Overdag wel. Over de nacht hoorde je één klacht, die je nog niet hebt nagevraagd. Je wilt eerlijk zijn en geen onrust maken. Wat is de beste zin?',
           kind: 'best',
           options: [
             '“Het gaat de goede kant op; de dagploeg is er echt blij mee.”',

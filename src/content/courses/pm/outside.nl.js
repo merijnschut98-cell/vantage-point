@@ -109,10 +109,10 @@ export default {
       "said": "Wat je hoort in projecten: “Jij bent toch geen engineer? Hoe ga jij dit dan leiden?”",
       "recall": [
         {
-          "q": "Waar is de projectleider eigenaar van als de inhoud buiten zijn vak ligt?",
+          "q": "Je leidt een project met experts uit een vak dat je niet kent. Waar ben jij dan eigenaar van?",
           "options": [
             "Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt",
-            "De technische oplossing, want hij staat uiteindelijk voor het resultaat in",
+            "De technische oplossing, want jij staat voor het resultaat in",
             "De planning en de rapportage, terwijl de experts de besluiten nemen",
             "De technische reviews, zodat de kwaliteit onafhankelijk getoetst wordt"
           ],
@@ -663,7 +663,7 @@ export default {
             "Zeggen dat je teleurgesteld bent dat het slechte nieuws zo laat komt"
           ],
           "answer": "Bedanken voor het melden en vragen hoe je kunt helpen",
-          "why": "Slecht nieuws komt bij iemand die de boodschapper niet straft; bedanken houdt het nieuws komen."
+          "why": "Ze heeft iets vervelends verteld en er kwam geen straf, dus de volgende keer komt ze weer. Vraag je eerst naar de schuldige, of eis je meteen oplossingen, dan wacht ze een volgende keer tot het echt niet meer anders kan."
         }
       ],
       "practice": [
@@ -1015,7 +1015,7 @@ export default {
       "title": "Vragen per fase",
       "pre": [
         {
-          "q": "De installateur zegt dat de nieuwe kabel over 6 weken klaar is. Welke vraag levert het meeste op?",
+          "q": "De installateur zegt dat de nieuwe kabel over 6 weken klaar is. Je wilt weten waardoor dat nog kan uitlopen. Welke vraag stel je?",
           "options": [
             "“Weet je zeker dat je die zes weken haalt?”",
             "“Is dat zes weken in werkdagen of kalenderweken?”",
@@ -1023,7 +1023,7 @@ export default {
             "“Wat moet er kloppen om die zes weken te halen?”"
           ],
           "answer": "“Wat moet er kloppen om die zes weken te halen?”",
-          "why": "Die brengt de aannames achter de schatting boven, zoals vergunningen, materiaal en ploegen, en daar zit het risico."
+          "why": "Hij noemt dan bijvoorbeeld een vergunning, het materiaal of een ploeg die vrij moet zijn. Daar kun je achteraan. Op “weet je het zeker?” is ja het makkelijkste antwoord, en dan weet je nog niets."
         }
       ],
       "parts": [
@@ -1149,7 +1149,7 @@ export default {
             "Zo blijft het risicoregister vertrouwelijk"
           ],
           "answer": "In een groep zet de meest senior stem de toon",
-          "why": "Eén op één noemen mensen zorgen die ze bij een senior collega voor zich houden."
+          "why": "Heeft de meest ervaren collega gezegd dat het wel goed zit, dan spreekt een ander hem niet snel tegen. Onder vier ogen noemt hij zijn zorg vaak wel. Leg daarna alle zorgen naast elkaar."
         },
         {
           "q": "In een project buiten je vak ligt het werk vaak stil, terwijl de experts niets fout doen. Waardoor komt dat meestal?",
@@ -1532,7 +1532,7 @@ export default {
             "Er standaard 50% buffer bij doen, de gebruikelijke marge voor software"
           ],
           "answer": "Vragen om een bandbreedte en naar eerdere vergelijkbare koppelingen",
-          "why": "Een bandbreedte laat de onzekerheid zien, en eerdere klussen zijn de beste toets die je hebt zonder de code te kennen."
+          "why": "Vraag bijvoorbeeld: “Hoelang als het meezit, en hoelang als het tegenzit? En hoelang duurde de vorige koppeling?” Dan zie je hoe zeker die drie weken zijn. Zelf inkorten of er een vast percentage bij doen is gokken."
         }
       ],
       "parts": [
@@ -1663,7 +1663,7 @@ export default {
         },
         {
           "lintOk": "De kortste of langste schatting nemen doen projectleiders echt; de les vraagt eerst naar het verschil.",
-          "q": "Twee experts geven onafhankelijke schattingen: 4 weken en 10 weken. Wat doe je?",
+          "q": "Twee experts hebben los van elkaar hetzelfde werk geschat. De een zegt 4 weken, de ander 10 weken. Wat doe je als eerste?",
           "options": [
             "Vragen wat de een ziet dat de ander niet ziet",
             "De kortste nemen, om de druk op het team te houden",
@@ -1671,10 +1671,10 @@ export default {
             "Het gemiddelde nemen: 7 weken"
           ],
           "answer": "Vragen wat de een ziet dat de ander niet ziet",
-          "why": "Het verschil laat andere aannames zien; dat gesprek is meer waard dan elk van beide getallen."
+          "why": "Misschien rekent de een op een test die de ander vergeten is. Dat hoor je alleen als je ernaar vraagt. Kies je de kortste, de langste of het gemiddelde, dan weet je nog steeds niet wie iets over het hoofd ziet."
         },
         {
-          "q": "Een leverancier zegt dat de koppeling “vier weken kost als er niets misgaat”. Wat doe je?",
+          "q": "Een leverancier zegt dat de koppeling “vier weken kost als er niets misgaat”. Jij moet een datum in de planning zetten. Wat doe je?",
           "options": [
             "Het als beste geval zien en vragen wat het zou rekken",
             "Het accepteren, want de leverancier kent het werk",
@@ -1682,7 +1682,7 @@ export default {
             "De leverancier vragen het volgend overleg te herhalen"
           ],
           "answer": "Het als beste geval zien en vragen wat het zou rekken",
-          "why": "“Als er niets misgaat” is het beste geval, niet de schatting; vragen wat het zou rekken brengt de waarschijnlijke vertragingen in het plan."
+          "why": "Er gaat bijna altijd wel iets mis: iemand is ziek, of een test mislukt. Vraag dus wat het langer kan maken en hoeveel weken dat scheelt. Maak je er zelf vijf weken van, dan is dat ook maar een gok."
         }
       ],
       "practice": [
@@ -1915,7 +1915,7 @@ export default {
             "De expert de wijziging aan de operators laten uitleggen"
           ],
           "answer": "Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren",
-          "why": "Zo krijg je een gewone zin waar de expert achter staat, zodat je hem hogerop niet verkeerd citeert."
+          "why": "Klopt er iets niet, dan verbetert hij het meteen, en niet pas als de sponsor het verkeerd heeft gehoord. En je hebt dan een gewone zin waar hij achter staat. Een verslag laten nakijken kan ook, maar dan test je niet of jij het snapt."
         },
         {
           "q": "Je vertaalt het jargon van een expert voor de sponsor. Wat is daarbij een klassieke fout?",
@@ -2142,15 +2142,15 @@ export default {
           "why": "Of een berekening klopt, kun je niet zien. Wel of de machine doet wat was afgesproken, en of een andere vakman het werk heeft nagekeken. Vraag dus wie dat was en wanneer. Een mooi cv zegt iets over vroeger, niet over dit werk."
         },
         {
-          "q": "Wat is het vier-ogenprincipe?",
+          "q": "Een expert heeft de besturing van een machine geschreven. Jij vraagt om het vier-ogenprincipe. Wat moet er dan gebeuren?",
           "hint": "De naam telt lichaamsdelen. Vertaal dat naar mensen en hun taken.",
           "options": [
-            "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
-            "Kritische onderdelen worden bij twee leveranciers gekocht",
-            "Het project heeft twee leiders die de rol delen",
-            "Experts werken samen met een junior medewerker die over hun schouder meekijkt"
+            "Een tweede bevoegde persoon controleert het werk",
+            "Een tweede leverancier levert dezelfde besturing",
+            "Een tweede projectleider beslist voortaan mee",
+            "Een junior kijkt bij de expert over de schouder mee"
           ],
-          "answer": "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
+          "answer": "Een tweede bevoegde persoon controleert het werk",
           "why": "Je leest makkelijk over je eigen fout heen, omdat je weet wat er had moeten staan. Een ander ziet hem wel. Die moet het vak wel kennen: een junior die meekijkt, leert ervan, maar mist misschien juist de fout die ertoe doet."
         },
         {
@@ -2173,7 +2173,7 @@ export default {
             "Bij livegang"
           ],
           "answer": "Bij de start, als routine",
-          "why": "Vooraf afgesproken is het normaal; na problemen ingevoerd voelt het als verdenking."
+          "why": "Weet iedereen vanaf dag één dat er iemand meekijkt, dan hoort het gewoon bij het werk. Begin je er pas mee nadat er iets misging, dan denkt de expert dat je hem niet meer vertrouwt."
         },
         {
           "q": "Een expert klaagt: “We hebben geen tijd voor papierwerk.” Welk antwoord houdt de nuttige controles over en toont respect?",
@@ -2184,7 +2184,7 @@ export default {
             "“Ik vraag de sponsor de controles verplicht te stellen.”"
           ],
           "answer": "“Welke controles vangen volgens jou echt problemen? Die houden we.”",
-          "why": "Sommige controles zijn alleen ritueel; vragen welke echt problemen vangen houdt die over en behandelt de ervaring van de expert als nuttig."
+          "why": "Hij heeft misschien gelijk dat een deel van de formulieren niets oplevert. Hij weet zelf het best welke controle echt fouten vindt. Laat je alles vallen, dan verdwijnt ook die ene nuttige."
         }
       ],
       "practice": [
@@ -2399,7 +2399,7 @@ export default {
             "In de tekst van het contract"
           ],
           "answer": "In hun oordelen en aannames",
-          "why": "Feiten kun je controleren; experts verschillen in wat ze betekenen en wat er gaat gebeuren."
+          "why": "Een meting kunnen ze allebei nakijken, dus daar zijn ze het snel over eens. Wat die meting betekent, en wat er volgend jaar gebeurt, schat ieder anders in. Vraag dus: waar ga jij van uit?"
         },
         {
           "lintOk": "Wie de spreadsheet bouwt bepaalt in de praktijk vaak stil de gewichten; de les legt die bij de sponsor.",
@@ -3147,7 +3147,7 @@ export default {
           "why": "Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst. Daardoor lijkt het werk juist verder dan het is."
         },
         {
-          "q": "Wanneer telt een mijlpaal als af?",
+          "q": "Een expert bouwt iets wat jij niet kunt beoordelen. In je planning staat een mijlpaal voor vrijdag. Wanneer zet je die op af?",
           "options": [
             "Als de verantwoordelijke expert zegt dat hij af is",
             "Als de geplande datum voorbij is zonder gemelde problemen",
@@ -3189,7 +3189,7 @@ export default {
             "De installateur is positief over de voortgang van het project"
           ],
           "answer": "De kabel is getest en het getekende testrapport ligt er",
-          "why": "Een mijlpaal is een ja-of-nee-resultaat met bewijs dat je kunt zien; uren, percentages en gevoel zijn dat niet."
+          "why": "Is er een getekend rapport, dan is het klaar. Is het er niet, dan is het nog niet klaar. Bij “driekwart” of “het gaat goed” kun je blijven praten over hoever het echt is."
         }
       ],
       "practice": [
@@ -3668,7 +3668,7 @@ export default {
             "Bij beide, voor de zekerheid"
           ],
           "answer": "Bij de voorspelling, niet bij de feiten",
-          "why": "“De kabel is getest” is een feit; “we verwachten week 42” is een voorspelling met eerlijke onzekerheid."
+          "why": "“De kabel is getest” staat vast, dus dat zeg je zonder twijfel. “We verwachten week 42” kan nog veranderen, en dat mag de sponsor weten. Twijfel je hardop aan alles, dan weet hij niet meer waar hij op kan rekenen."
         },
         {
           "q": "Je geeft een uitleg van een expert door aan mensen buiten het vak. Wat is een klassieke communicatiefout?",
@@ -3690,7 +3690,7 @@ export default {
             "Elke groep de feiten waar ze toevallig naar vraagt"
           ],
           "answer": "Dezelfde feiten voor elke groep, in de eigen termen",
-          "why": "Elke groep beslist met andere informatie, dus dezelfde feiten moeten bij elke groep aankomen in een vorm die ze kan gebruiken."
+          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Het verhaal is hetzelfde, alleen de woorden zijn anders. In één technisch rapport moet ieder zelf zoeken wat voor hem telt."
         }
       ],
       "practice": [
@@ -3910,15 +3910,15 @@ export default {
           "why": "Met één regel zoek je het tijdens een overleg snel op. Het voorbeeld laat zien hoe het woord in jouw project voorkomt. Een definitie uit een norm is precies, maar vaak zo lang en technisch dat je er weinig aan hebt als je het vak nog niet kent."
         },
         {
-          "q": "Waarom vraag je een expert je tekening van het systeem te verbeteren?",
+          "q": "Je bent nieuw in een project en tekent hoe jij denkt dat het systeem werkt. Een expert zet met een rode pen strepen in je tekening. Waarom leer je daar meer van dan van zijn uitleg?",
           "options": [
-            "Om de expert te laten zien dat je je huiswerk deed",
-            "Om de tekening als officieel projectdocument te laten aftekenen",
-            "Omdat experts graag over hun vak vertellen",
-            "Omdat zijn verbeteringen laten zien wat je verkeerd begreep"
+            "De expert ziet dat je je best doet en vertelt meer",
+            "Je hebt daarna een officiële tekening van het systeem",
+            "Je hoeft de documenten daarna niet meer te lezen",
+            "Je ziet meteen wat je verkeerd had begrepen"
           ],
-          "answer": "Omdat zijn verbeteringen laten zien wat je verkeerd begreep",
-          "why": "Je tekent wat je denkt dat er gebeurt. Zet de expert er een streep door, dan zie je meteen waar je het mis had. Dat kost hem een paar minuten. Vraag je hem om uitleg, dan knik je misschien en merk je niet dat je iets verkeerd begrijpt."
+          "answer": "Je ziet meteen wat je verkeerd had begrepen",
+          "why": "Je tekent wat je denkt dat er gebeurt. Zet de expert er een streep door, dan zie je waar je het mis had. Luister je alleen naar zijn uitleg, dan knik je misschien en merk je niet dat je iets verkeerd begrijpt. En een tekening nakijken kost hem maar een paar minuten."
         },
         {
           "q": "Je begint aan een project in een vak dat je niet kent. Wat is een klassieke fout bij het leren daarvan?",

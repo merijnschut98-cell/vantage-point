@@ -1,6 +1,8 @@
 import { badgeName } from '../core/badges.js';
-import { h, aiErrorText, bestLabel } from './dom.js';
+import { h, aiErrorText, bestLabel, DRILL_ICON } from './dom.js';
 import { ico } from './icons.js';
+import { flipTo, backFace, buzz } from './flashcard.js';
+import { reducedMotion } from './motion.js';
 import { updateBests } from '../core/bests.js';
 import { analyze, highlightFillers, cleanRun, tokenize, paceSeries, paceTrend } from '../core/metrics.js';
 import { pauseRatio } from '../core/pauses.js';
@@ -34,8 +36,24 @@ function speak(text, lang) {
 }
 
 function chip(value, label, tone = '') {
-  return h('div', { class: `stat ${tone}` }, h('b', {}, value), h('span', {}, label));
+  const [what, per] = String(label).split('/'); // a long Dutch label breaks after the slash
+  return h('div', { class: `stat ${tone}` }, h('b', {}, value), h('span', {}, what, per ? ['/', document.createElement('wbr'), per] : null));
 }
+
+// The round's card (ui/round.js hands it over as params.card: { el, host, top, height }) in the same place and size as on
+// the round's screen. Without one (the conversation) a card of its own, which has nothing to turn from.
+function roundCard(from) {
+  const host = from ? from.host : h('div', { class: 'fc' });
+  const card = from ? from.el : h('section', { class: 'card reel-card round-card deck-top' }, host);
+  const stack = h('div', { class: 'reel-x round-stack' }, from ? h('div', { class: 'deck-sheet', 'aria-hidden': 'true' }) : null, card);
+  if (from && from.height && stack.style.setProperty) stack.style.setProperty('--front-h', `${from.height}px`);
+  card.removeAttribute('aria-label');
+  return { stack, card, host };
+}
+// After app.go has put the focus on the title of the screen: the card is where he was.
+const focusSoon = (el) => setTimeout(() => { if (el && typeof el.focus === 'function') el.focus({ preventScroll: true }); }, 0);
+
+const DOUBLE_MS = 500;
 
 export function renderFeedback(app, params, root) {
   const t = app.t;
@@ -56,17 +74,35 @@ export function renderFeedback(app, params, root) {
   const main = h('main', { class: 'screen feedback' });
   // append() would render null as the text "null"
   const add = (...nodes) => main.append(...nodes.filter(Boolean));
-  root.append(h('header', { class: 'top' },
-    h('div', { class: 'round-title' }, t(`drill_${prompt.drill}`)),
+  // The header of the round without its cross: the empty place keeps the title and the card where they were.
+  root.append(h('header', { class: 'top' }, h('span', { class: 'cross-gap', 'aria-hidden': 'true' }),
+    h('div', { class: 'round-title' }, ico(DRILL_ICON[prompt.drill]), ' ', t(`drill_${prompt.drill}`)),
     h('div', { class: 'muted small' }, app.session ? t('roundOf', app.session.index + 1, app.session.prompts.length) : '')), main);
 
+  const from = params.card && params.card.el ? params.card : null;
+  const { stack, card: roundEl, host } = roundCard(from);
+  if (from) main.classList.add('from-round'); // no fade: it is the same card
+  main.append(stack);
+
   if (params.micClash || metrics.words < 5) {
+    // Too little to score: the card does not turn. It buzzes and says so, with the assignment still on it.
     // A mic clash (round.js switched the competing feature off): say why, same retry.
-    add(
-      h('section', { class: `card center${params.micClash ? ' mic-clash' : ''}` }, h('p', {}, params.micClash ? t(clashNotice(params.micClash)) : t('tooShort'))),
-      h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('round', { prompt, modifier }) }, t('retry')),
-      h('button', { class: 'btn btn-ghost', 'data-back': '', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip')),
-    );
+    const asked = from ? host.querySelector('.prompt-card') : null;
+    const says = h('p', { class: `note round-short${params.micClash ? ' mic-clash' : ''}`, role: 'status', tabindex: '-1' }, params.micClash ? t(clashNotice(params.micClash)) : t('tooShort'));
+    const front = h('div', { class: 'fc-face fc-front' }, asked, says,
+      h('div', { class: 'sticky-cta' },
+        h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('round', { prompt, modifier }) }, t('retry')),
+        h('button', { class: 'btn btn-quiet', 'data-back': '', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip'))));
+    // Again and Skip come where Done was: a second tap, or one just after the time ran out, was meant for Done.
+    const since = Date.now();
+    front.addEventListener('click', (e) => {
+      if (!from || !(e.detail > 0) || Date.now() - since >= DOUBLE_MS) return;
+      e.stopPropagation();
+      e.preventDefault();
+    }, true);
+    host.replaceChildren(front);
+    main.classList.add('is-short');
+    if (from) { roundEl.scrollTop = 0; buzz(roundEl); focusSoon(says); }
     return undefined;
   }
 
@@ -356,12 +392,29 @@ export function renderFeedback(app, params, root) {
     return card;
   })() : null;
 
-  add(
+  // The back of the round's card: what he said, and the four numbers in one quiet row.
+  const back = backFace(app, { result: 'noted', heading: t('yourAnswer'), question: typeof prompt.body === 'string' ? prompt.body : '' });
+  const wolf = back.querySelector('.guide');
+  if (wolf) wolf.classList.add('ken-hop');
+  back.append(...[
+    transcriptEl,
+    wordsNote,
+    audioUrl ? h('div', {}, h('p', { class: 'muted small' }, t('playback')), h('audio', { controls: true, src: audioUrl }),
+      app.state.settings.record ? h('p', { class: 'muted small' }, t('lbKept')) : null) : null,
     h('section', { class: 'stats' },
       chip(metrics.words, t('m_words')),
       chip(metrics.wpm, t('m_wpm')),
       chip(t.num(metrics.fillerRate), t('m_fillers'), fillerTone),
       chip(Math.round(durationS), t('m_time'))),
+    // The card fills the screen as it did before the turn, so it says that there is more under it.
+    from ? h('button', { type: 'button', class: 'btn btn-quiet round-more', onclick: () => {
+      const next = stack.nextElementSibling;
+      if (next && next.scrollIntoView) next.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    } }, t('roundMore'), ' ', ico('chevron-down')) : null,
+  ].filter(Boolean));
+  if (!from) host.replaceChildren(back);
+
+  add(
     prompt.drill === 'pause' && metrics.pauses != null
       ? h('section', { class: 'stats two' },
         chip(metrics.pauses, t('pausesLabel'), metrics.pauses >= 3 ? 'good' : 'ok'),
@@ -400,12 +453,7 @@ export function renderFeedback(app, params, root) {
       h('h2', { class: 'card-title' }, t('topFillers')),
       topFillers.length
         ? h('div', { class: 'scaffold' }, topFillers.map(([w, n]) => h('span', { class: 'chip filler' }, `${w} ×${n}`)))
-        : h('p', { class: 'good-text' }, t('noFillers')),
-      h('h2', { class: 'card-title' }, t('yourAnswer')),
-      transcriptEl,
-      wordsNote,
-      audioUrl ? h('div', {}, h('p', { class: 'muted small' }, t('playback')), h('audio', { controls: true, src: audioUrl }),
-        app.state.settings.record ? h('p', { class: 'muted small' }, t('lbKept')) : null) : null),
+        : h('p', { class: 'good-text' }, t('noFillers'))),
     askRecord,
     paceCard,
     voiceCard,
@@ -455,6 +503,14 @@ export function renderFeedback(app, params, root) {
   if (shadowRound) coachCard.remove(); // the overlap card is the feedback; no API call
   else if (app.state.settings.apiKey) askCoach();
   else renderCoach('nokey');
+
+  // The end of the take turns the card. Everything the round gave is on this screen already, and Next (which the phone's
+  // back presses) works from the first moment: the turn is only a picture, nothing waits for it.
+  if (from) {
+    main.classList.add('turning'); // what comes under the card waits until its back is there
+    flipTo(host, back, { onShown: () => { main.classList.remove('turning'); roundEl.removeAttribute('data-no-swipe'); focusSoon(back.querySelector('.fc-title')); } });
+    if (!reducedMotion()) roundEl.scrollTop = from.top;
+  }
 
   return () => {
     // Back button on a lesson's round: it was finished, so it counts (commit() saves once).

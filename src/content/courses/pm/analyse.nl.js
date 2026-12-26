@@ -15,7 +15,7 @@ export default {
             "Met data uitzoeken welke paar van de 30 redenen de wachttijd echt veroorzaken"
           ],
           "answer": "Met data uitzoeken welke paar van de 30 redenen de wachttijd echt veroorzaken",
-          "why": "In de analysefase zoek je met data uit waardoor iets misgaat. Oplossingen bedenken komt daarna, en populair is niet hetzelfde als waar. De meting en de projectopdracht zijn al klaar."
+          "why": "30 redenen kun je niet allemaal aanpakken. Kijk dus in de cijfers bij welke redenen aanvragen echt langer liggen. Kies je wat het team het vaakst noemt, dan los je misschien iets op wat maar een uur kost. De 3,6 dagen heb je al gemeten."
         }
       ],
       "parts": [
@@ -53,6 +53,10 @@ export default {
             "Denk aan een sollicitatieronde. Veel mensen sturen een brief. Een check van de cv’s houdt er een paar over, en pas een proefdag, waarop iemand het werk echt doet, laat zien wie de baan krijgt.",
             "Denk aan een brandweerman die rook uit één huis ziet komen. Dat huis is verdacht, maar pas als hij daar het vuur vindt, weet hij het zeker. Pas daarna kiest hij het blusmiddel."
           ],
+          "model": {
+            "id": "pm.analyse.funnel.funnel",
+            "after": 1
+          },
           "ask": [
             "r0",
             "c1"
@@ -279,15 +283,13 @@ export default {
             "Denk aan een vergelijking van drie auto’s met een puntenlijst. Je geeft punten per eigenschap, laat de eigenschappen die jij belangrijk vindt zwaarder wegen en telt op. De lijst helpt kiezen wat je gaat proefrijden, hij rijdt de auto niet voor je.",
             "Denk aan een jurylid dat een cijfer geeft en erbij schrijft waarom. Een ander jurylid kan dat cijfer nalopen en erover discussiëren. Zonder de reden is het alleen een gevoel."
           ],
-          "pictures": [
-            {
-              "id": "pm.analyse.choose.matrix",
-              "alt": "Tabel van een oorzaak-gevolgmatrix met drie kandidaten, hun scores voor doorlooptijd en klachten en het totaal."
-            }
-          ],
           "example": {
             "kind": "worked",
             "text": "Het team heeft drie kandidaten over voor aanvragen die te laat zijn. Uitkomst 1: doorlooptijd binnen 10 werkdagen, gewicht 10. Uitkomst 2: klachten, gewicht 5.\n\nOnvolledige papieren formulieren: 9 op doorlooptijd, 3 op klachten: 90 + 15 = 105. Onderbezet ontwerpteam: 9 en 1: 90 + 5 = 95. Woordkeus in de offertesjabloon: 1 en 3: 10 + 15 = 25.\n\nDe sjabloon valt af. Het team toetst de formulieren en de personeelsbezetting."
+          },
+          "model": {
+            "id": "pm.analyse.choose.matrix",
+            "after": "example"
           },
           "ask": [
             "r0",
@@ -369,7 +371,7 @@ export default {
             "Eerst de mogelijke oorzaken punten geven en de beste drie toetsen"
           ],
           "answer": "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
-          "why": "De klant lijdt nu schade, dus eerst indammen. De tabel aanpassen kan later als snelle fix, en een teamsessie of punten geven komt pas als de klant beschermd is."
+          "why": "Er zijn nu klanten met een verkeerde prijs, en elke dag wordt dat erger. Haal dus eerst de offertes terug. Dat heet indammen. Waardoor het kwam, zoek je daarna rustig uit, anders gebeurt het volgende maand weer."
         },
         {
           "q": "Je hebt drie weken om de oorzaak van een probleem te vinden. Je team gaf 12 mogelijke oorzaken punten: 105, 95, 60, 45, 30 en de rest minder dan 20. Welke ga je met data toetsen?",
@@ -992,6 +994,10 @@ export default {
           "example": {
             "kind": "worked",
             "text": "Je bekijkt het logboek van de planners: bij 200 te late aanvragen van familie A is de reden genoteerd. Je telt, sorteert en telt op: 68, 122, 152, 174, 186, 194 en 200. Als percentage: 34%, 61%, 76%, 87%, 93%, 97% en 100%.\n\nJe leest: drie van de zeven redenen veroorzaken 76% van de te late aanvragen. Die drie zijn de vitale weinigen voor Analyse. De overige vier samen zijn 24%. Je weet nu waar je moet zoeken, maar niet waarom: dat vraagt de volgende stap."
+          },
+          "model": {
+            "id": "pm.analyse.pareto.vital",
+            "after": "example"
           },
           "ask": [
             "r2",
@@ -1744,7 +1750,7 @@ export default {
             "We verlagen het doel tot iets wat haalbaar is",
             "We maken het project groter, met meer tijd en mensen"
           ],
-          "why": "Kleiner, een lager doel, meer risico of een groter project: de sponsor mag kiezen, want hij gaat over het geld en het doel. Stilletjes minder doen neemt hem die keuze af."
+          "why": "De sponsor kan kiezen: minder doen, minder beloven, meer risico nemen of er meer geld in steken. Hij betaalt, dus hij beslist. Hoort hij pas aan het eind dat jullie minder deden, dan kan hij niets meer kiezen en vertrouwt hij je niet meer."
         },
         {
           "q": "Je vertelt een nieuwe collega hoe je met een paretodiagram kiest wat je project aanpakt: staven van oorzaken, van groot naar klein. Koppel elk begrip aan wat het betekent.",
@@ -2085,6 +2091,10 @@ export default {
             "Denk aan het gewicht van mensen tegen hun lengte. Langere mensen wegen meestal meer, dus de stippen stijgen. Er zijn uitzonderingen, maar de wolk heeft een duidelijke richting.",
             "Denk aan het aantal letters van een achternaam tegen salaris. De stippen vormen een wolk zonder richting: een langere naam betekent niet meer salaris. Er is dus geen verband."
           ],
+          "model": {
+            "id": "pm.analyse.evidence.scatter",
+            "after": 1
+          },
           "ask": [
             "r1"
           ]
@@ -2290,6 +2300,10 @@ export default {
             "Denk aan ijsverkoop en zwemongelukken: ze stijgen allebei in de zomer. De ijsjes veroorzaken niets, de warmte duwt beide omhoog. Zoek altijd naar zo’n derde factor voordat je een oorzaak uitroept.",
             "Denk aan een voetballer die een topseizoen heeft. Het volgende seizoen scoort hij meestal minder, ook als er niets veranderd is. Wie zijn nieuwe schoenen de eer geeft, verwart toeval met een oorzaak."
           ],
+          "model": {
+            "id": "pm.analyse.traps.third",
+            "after": 0
+          },
           "ask": [
             "r1"
           ]
@@ -2756,6 +2770,10 @@ export default {
             "Denk aan een restaurantbezoek. De gast betaalt voor het eten. Het afwassen moet gebeuren omdat de hygiëne dat eist, maar niemand betaalt ervoor. Een bord dat opnieuw gemaakt moet worden omdat het mislukte, is pure verspilling.",
             "Denk aan het opruimen van een zolder met het hele gezin. Samen beslis je wat bewaard wordt, wat moet blijven en wat weg kan. Iedereen kent de spullen uit zijn eigen hoek, dus de keuzes kloppen en worden gedragen."
           ],
+          "model": {
+            "id": "pm.analyse.valueadd.classes",
+            "after": 1
+          },
           "ask": [
             "r2",
             "c0"
@@ -3190,6 +3208,10 @@ export default {
             "Denk aan een snelweg. Is hij halfvol, dan rijdt het verkeer door. Zit hij bijna vol, dan veroorzaakt één remlicht een file die lang blijft staan. Hoe voller, hoe minder ruimte om een verstoring op te vangen.",
             "Denk aan een agenda. Met een paar lege uren per dag past een onverwachte afspraak. Is hij tot de rand gevuld, dan schuift elk extra ding alles door, en het inhalen duurt lang."
           ],
+          "model": {
+            "id": "pm.analyse.constraint.kingman",
+            "after": 1
+          },
           "ask": [
             "r1",
             "c1"
@@ -3510,7 +3532,7 @@ export default {
             "Welke stappen kunnen direct na elkaar, zonder wachten ertussen?",
             "Waar moet een stap pas beginnen als de volgende om werk vraagt?"
           ],
-          "why": "Je begint bij hoeveel de klant vraagt, laat werk doorlopen waar dat kan en laat anders de volgende stap erom vragen. Begin je bij een enthousiaste afdeling of een makkelijke stap, dan wordt één stukje beter en merkt de klant weinig."
+          "why": "Komen er 40 aanvragen per week binnen, dan moet elke stap er 40 aankunnen. Maak je één stap sneller, dan ligt het werk bij de volgende stap te wachten. En dat een afdeling er zin in heeft, zegt niet dat daar het wachten zit."
         },
         {
           "q": "De ontwerpafdeling is te vol, en daardoor blijft werk liggen. Je wilt de sponsor extra mensen voorstellen, zodat ze nog maar 80% bezet is. Hoe bereid je dat voor? Zet de stappen in de goede volgorde.",

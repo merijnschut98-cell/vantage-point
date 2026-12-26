@@ -12,7 +12,7 @@ export default {
           hint: 'Ask why an organisation would bother to manage them as one.',
           options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
           answer: 'Together they deliver an outcome none of them achieves alone',
-          why: 'A shared budget or sponsor is administration. A programme exists because the goal needs the projects together.',
+          why: 'Such an outcome is for example that 92% of orders arrive on time: that takes a new system and a different way of working. One sponsor or one budget is handy, but they can still be separate projects.',
         },
       ],
       parts: [
@@ -95,7 +95,7 @@ export default {
           why: 'Multiply the three chances: 0.95 × 0.85 × 0.75 = 0.61. The weakest project alone (75%) or the average (85%) forgets that all three must make it, and subtracting the three risks from 100% is not how chances combine.',
         },
         {
-          q: 'What does each line of a dependency list need?',
+          q: 'Your project is waiting for work from another team, and that team for a third. You put such dependencies in a list. What does each line need?',
           hint: 'Think of the last time you waited on another team. What would you have liked to know beforehand?',
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',
@@ -319,9 +319,9 @@ export default {
       pre: [
         {
           q: 'Three projects must all be ready before a new line can start up. Each is 80% likely to be on time, independently of the others. What is the chance the start-up date holds?',
-          options: ['80%, the same as one project on its own', 'About 65%, because a late project can be made up by the others', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
+          options: ['80%, the same as one project on its own', 'About 65%, because the other two can make up for one late project', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
           answer: 'About 50%, because three projects must be on time',
-          why: '0.8 × 0.8 × 0.8 = 0.51. When paths merge, any single late path makes the merge point late.',
+          why: '0.8 × 0.8 × 0.8 = 0.51. The line can only start when the last one is ready. If one is late, the start is late, even if the other two are neatly on time. Being early does not help here: that project simply waits for the rest.',
         },
       ],
       parts: [
@@ -834,7 +834,7 @@ export default {
           why: '240 − 45 − 15 = 180 real days, and 40% of 180 is 72. 78 forgets the meetings, 96 takes 40% of the days on paper, and 108 is the share of her normal job.',
         },
         {
-          q: 'What do you put in a capacity matrix?',
+          q: 'You want to see whether your key experts are booked on too many projects at once. For that you make a table, a capacity matrix. What do you put in it?',
           hint: 'A matrix has rows, columns and cells. What do you want to see at a glance before you say yes to one more project?',
           options: ['The total headcount of the departments involved in the projects', 'The scarce people, their days per project and their real availability', 'The budget per project and how much of it has already been spent so far', 'The hours booked on projects last year, per person per month'],
           answer: 'The scarce people, their days per project and their real availability',
@@ -982,13 +982,13 @@ export default {
           q: 'A plant must have a new system running before a legal cut-off date. How does the cost of waiting then develop over time?',
           options: ['A cost of delay that stays about the same every month', 'A cost of delay that is highest now and then fades quickly', 'A value that grows slowly the longer you wait for it', 'Little cost until a deadline, then a large cost all at once'],
           answer: 'Little cost until a deadline, then a large cost all at once',
-          why: 'Before the deadline waiting is cheap; after it, the whole value or a penalty is at stake.',
+          why: 'A month before the deadline, waiting costs almost nothing. A day after it the plant may no longer be allowed to run, or there is a fine. So plan back from that date, and start in time.',
         },
         {
           q: 'One team does two projects one after the other. Each costs €20k a month while unfinished. A takes 2 months, B takes 4. Which order loses least to waiting, and why?',
           options: ['B first, because the bigger project carries more value', 'A first: with equal cost of delay, the shorter job goes first', 'It makes no difference, because the monthly values are equal', 'Both in parallel at half speed, so that neither of them waits'],
           answer: 'A first: with equal cost of delay, the shorter job goes first',
-          why: 'A first: B waits 2 months, €40k. B first: A waits 4 months, €80k.',
+          why: 'If you do A first, B waits 2 months: that costs €40k. If you do B first, A waits 4 months: €80k. So when they cost the same per month, the shortest goes first. If you work on both at once, A finishes later too.',
         },
         {
           q: 'Your team is going to use CD3, the cost of waiting divided by how long the work takes. What is that number not meant for?',
@@ -1117,10 +1117,10 @@ export default {
       said: 'What you hear at portfolio reviews: “We can’t stop it now, we’ve already put so much into it.”',
       recall: [
         {
-          q: 'Why take mandatory projects off the top before ranking the rest?',
-          options: ['They have the highest value per scarce day on the whole list', 'Finance books them in a separate budget anyway, outside the capex', 'They must happen whatever their score, so they use capacity first', 'The board prefers not to see them in the ranking next to the rest'],
-          answer: 'They must happen whatever their score, so they use capacity first',
-          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep them as small as allowed.',
+          q: 'You have too few people for your projects. One project is required by law. You set it apart before you rank the rest by value. Why?',
+          options: ['It has the highest value per scarce day on the whole list', 'Finance books it separately anyway, outside the investment budget', 'It must happen whatever its score, so it uses capacity first', 'The board prefers not to see it in the ranking next to the rest'],
+          answer: 'It must happen whatever its score, so it uses capacity first',
+          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep it as small as allowed.',
         },
         {
           q: 'You choose projects by score, and small, safe projects keep winning. No time is left for the work the company needs in five years. What helps best against that?',
@@ -1277,7 +1277,7 @@ export default {
           why: '€50k on €400k is 12.5%, beyond the lead’s 10% but within the steering group’s range.',
         },
         {
-          q: 'What makes steering group minutes useful?',
+          q: 'A month after the steering group you want to look up what was decided. What kind of minutes help you most then?',
           options: ['A decision log: what, who, by when', 'A near-verbatim record of the discussion, in order of speakers', 'An overview of who presented which slides', 'The slides attached as an appendix'],
           answer: 'A decision log: what, who, by when',
           why: 'A month later you want to know what was agreed and who is working on it, so that you can ask about it. A verbatim report is complete, but nobody searches through it to find what the decision was.',
@@ -1573,7 +1573,7 @@ export default {
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
-          why: 'Readers stop after the first paragraph; it must contain the ask. An ask that waits until page three has not been made yet.',
+          why: 'A management team member often reads only the first lines. If the decision you need is there, he reads the rest with that question in mind. If you start with the background, he doesn’t know why he is reading it.',
         },
         {
           q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',
@@ -1650,7 +1650,7 @@ export default {
           q: 'A €6M ERP programme has reported green for nine months. Who is best placed to tell the board whether that green is real?',
           options: ['The programme manager, who knows the details of the programme best', 'The ERP supplier, whose consultants are on site daily', 'Someone independent of the programme, such as a reviewer', 'The finance department, which checks the programme’s invoices'],
           answer: 'Someone independent of the programme, such as a reviewer',
-          why: 'Those who run and report on the work have a stake in the outcome; an independent view tests whether the green holds.',
+          why: 'He has no need to make the programme look better than it is, so he dares to report bad news too. The programme manager and the supplier know a lot, but a red status causes trouble for them. Finance sees the invoices, not whether the system works.',
         },
       ],
       parts: [
@@ -1798,7 +1798,7 @@ export default {
           q: 'When are most project benefits lost?',
           options: ['During the design, when the scope is adjusted', 'In the year after the project closes', 'During the pilot, when the first setbacks appear', 'When the business case (costs and benefits on paper) is written'],
           answer: 'In the year after the project closes',
-          why: 'The team leaves, attention moves, and the old way creeps back while nobody watches the number.',
+          why: 'By then the team is gone and nobody looks at the number any more. People slowly go back to what they were used to. So agree before the project closes who keeps an eye on it, and when you measure again.',
         },
       ],
       parts: [
@@ -2172,7 +2172,7 @@ export default {
           q: 'After go-live of an ERP planning module you want to see early whether the benefits are coming. Which indicator is a leading one?',
           options: ['The stock value at the end of each month', 'On-time delivery to customers, measured every week', 'The fall in stock holding cost per quarter', 'The share of orders planned in the system each week'],
           answer: 'The share of orders planned in the system each week',
-          why: 'That share moves early and shows whether people really work differently. Stock and on-time delivery are end results, even when you measure them often.',
+          why: 'If people still plan their orders outside the system, you see that in week one. Stock and delivery only change months later, even if you measure them every week. Then you are too late to steer.',
         },
         {
           q: 'Your projects say they save €2 million together. In the profit and loss account (P&L), costs fell by only €0.8 million. What do you check first?',
@@ -2181,9 +2181,9 @@ export default {
           why: 'Often two projects claim the same saving. Or a job takes fewer hours, but the people are still on the payroll, and then no money has been saved. Look at that first, before you say the accounts are wrong or that it will still come.',
         },
         {
-          q: 'How do you prevent double counting when two projects work on the same presses?',
-          options: ['Let the larger of the two projects claim the whole saving', 'Report both claims and let the board decide afterwards', 'Agree before the start who owns the benefit, or a split key', 'Count the project that happened to finish first'],
-          answer: 'Agree before the start who owns the benefit, or a split key',
+          q: 'Two projects improve the same presses. Soon each project will put the whole saving to its own name, and the company counts it twice. How do you prevent that?',
+          options: ['Let the larger of the two projects claim the whole saving', 'Report both claims and let the board decide afterwards', 'Agree beforehand who counts the saving, or how to divide it', 'Count the project that happened to finish first'],
+          answer: 'Agree beforehand who counts the saving, or how to divide it',
           why: 'Beforehand there is nothing to divide yet, so nobody argues about it. Afterwards each project wants the saving. Giving it all to the biggest or fastest project sounds simple, but then it is not clear who really looks after it.',
         },
       ],

@@ -82,7 +82,7 @@ export default {
           why: '(1.200 − 300) / 1.200 = 75% gepland, tien punten onder de 85% die vaak voor goede fabrieken wordt genoemd.',
         },
         {
-          q: 'Welk onderdeel leent zich het best voor preventief vervangen op tijd?',
+          q: 'Een fabriek wil sommige onderdelen op vaste tijden vervangen, nog voordat ze stukgaan. Voor welk onderdeel werkt dat het best?',
           options: [
             'Een elektronisch onderdeel, zoals een ingangskaart van de PLC in de besturingskast',
             'Een V-snaar die gelijkmatig slijt en rekt',
@@ -90,13 +90,13 @@ export default {
             'Een lichtscherm (een rij lichtstralen die de machine stopt als iemand erin grijpt)',
           ],
           answer: 'Een V-snaar die gelijkmatig slijt en rekt',
-          why: 'Preventief vervangen werkt als een onderdeel duidelijk slijt door gebruik. Elektronica faalt meestal willekeurig, hoe oud ook.',
+          why: 'Een riem rekt en slijt elke dag een beetje, dus je weet ongeveer wanneer hij op is. Elektronica gaat meestal zomaar stuk. Een nieuw kastje kan morgen al uitvallen, dus op tijd vervangen helpt daar niet.',
         },
         {
-          q: 'Wanneer is laten draaien tot het stuk gaat een verstandige keuze?',
-          options: ['Als de machine op de bottleneck van de lijn zit', 'Als de storing iemand in de buurt ernstig kan verwonden', 'Als uitval goedkoop, veilig en snel te verhelpen is', 'Als reserveonderdelen maanden levertijd hebben'],
-          answer: 'Als uitval goedkoop, veilig en snel te verhelpen is',
-          why: 'Denk aan een lamp in een kantoor: die vervang je als hij stuk is, want voorkomen kost meer dan de storing. Kan iemand gewond raken, stopt de hele lijn of duurt een onderdeel maanden, dan is uitval juist gevaarlijk of duur.',
+          q: 'Een fabriek laat sommige onderdelen gewoon draaien tot ze stukgaan. Bij welk onderdeel is dat een verstandige keuze?',
+          options: ['De aandrijving van de machine waar de hele lijn op wacht', 'De rem van een machine waar mensen onder staan', 'Een lamp in de gang die je in vijf minuten vervangt', 'Een tandwielkast met zes maanden levertijd'],
+          answer: 'Een lamp in de gang die je in vijf minuten vervangt',
+          why: 'Voorkomen kost bij zo’n lamp meer dan de storing zelf, en niemand loopt gevaar. Bij de rem kan iemand gewond raken. Bij de aandrijving en de tandwielkast kost één storing uren tot maanden productie. Daar wil je de uitval dus voor zijn.',
         },
         {
           q: 'Een sensor meet elke dag de trilling van een pomp. Aanpak 1 repareert zodra de trilling boven een grens komt. Aanpak 2, predictief onderhoud, doet iets extra’s met dezelfde metingen. Wat?',
@@ -108,11 +108,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke van deze zijn nadelen van preventief onderhoud met een vast interval? Kies alle juiste antwoorden.',
+          q: 'Een fabriek vervangt onderdelen op een vaste datum, versleten of niet. Welke nadelen heeft dat? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het vraagt sensoren op de lagers', 'Goede onderdelen worden weggegooid', 'Het wacht op de storing voordat er gewerkt wordt', 'Een machine openmaken kan een fout veroorzaken, zoals vuil'],
-          answers: ['Goede onderdelen worden weggegooid', 'Een machine openmaken kan een fout veroorzaken, zoals vuil'],
-          why: 'Vervangen op de kalender gooit onderdelen weg die nog goed waren, en elke keer openmaken geeft kans op een montagefout. Sensoren horen bij toestandsafhankelijk werk, en wachten op de storing is correctief onderhoud.',
+          options: ['Er zijn sensoren nodig die de lagers volgen', 'Je gooit onderdelen weg die nog goed zijn', 'Je komt pas in actie als de machine al stuk is', 'Bij het openmaken kan er vuil of een montagefout bij komen'],
+          answers: ['Je gooit onderdelen weg die nog goed zijn', 'Bij het openmaken kan er vuil of een montagefout bij komen'],
+          why: 'De kalender weet niet hoe versleten iets is, dus je vervangt vaak te vroeg. En elke keer dat je een machine openmaakt, kan er iets misgaan. Sensoren horen bij onderhoud op basis van de toestand. Wachten tot het stuk is, is juist het tegendeel van een vaste datum.',
         },
         {
           q: 'Wanneer ga je aan een machine werken? Onderhoud kent vier manieren om dat te bepalen. Wat is bij elke manier het teken om te beginnen?',
@@ -318,10 +318,10 @@ export default {
       title: 'Conditiemonitoring',
       pre: [
         {
-          q: 'Welke van deze methoden ziet een beginnend defect in een kogellager meestal het eerst?',
-          options: ['Het lagerhuis voelen of het warm is', 'Een nieuw geluid horen', 'Trillingsanalyse', 'Rook zien opstijgen'],
-          answer: 'Trillingsanalyse',
-          why: 'Trillingen laten lagerschade weken tot maanden eerder zien dan warmte of hoorbaar geluid.',
+          q: 'In het kogellager van een pomp zit een eerste klein putje. Wat merkt dat meestal het vroegst op?',
+          options: ['Een hand die voelt of het lagerhuis warm is', 'Een monteur die een nieuw geluid hoort', 'Een sensor die de trillingen meet', 'Een operator die rook ziet opstijgen'],
+          answer: 'Een sensor die de trillingen meet',
+          why: 'Een klein putje in het lager geeft bij elke omwenteling een tikje. Een sensor voelt dat al weken tot maanden voordat jij het hoort. Warmte komt pas als er veel wrijving is, en rook als het te laat is.',
         },
       ],
       parts: [
@@ -553,7 +553,7 @@ export default {
           q: 'Een fabriek ruimt haar lijst met preventieve taken op. Welke taak blijft erin staan, ook als ze al jaren niets vindt?',
           options: ['De wettelijke keuring van de kraan', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
           answer: 'De wettelijke keuring van de kraan',
-          why: 'De wet verplicht hem, dus zijn bevindingspercentage bepaalt niet of hij blijft. Een taak uit een handleiding of van na een storing moet zich bij de doorlichting gewoon bewijzen.',
+          why: 'De wet verplicht deze keuring, dus daar heb je niets over te kiezen. Bij de andere drie mag je vragen: heeft deze taak ooit iets gevonden of voorkomen? Zo niet, dan kan ze weg of minder vaak.',
         },
         {
           q: 'Per machine uitzoeken hoe ze kan falen en welke taak daarbij past (RCM) kost veel tijd. De lijst met bestaande taken nalopen gaat sneller. Wanneer is de grondige methode haar prijs waard?',
@@ -856,11 +856,11 @@ export default {
           why: 'Te veel vet is even slecht als te weinig, en vetspuiten verschillen. Weeg dus wat één slag van deze spuit geeft en reken de hoeveelheid om naar slagen. Dan geeft iedereen het lager evenveel.',
         },
         {
-          q: 'Waar dient een merkstreep over moer en bout voor?',
+          q: 'Over sommige moeren en bouten loopt een dun streepje verf, half op de moer en half op de bout. Waar dient dat voor?',
           hint: 'Denk aan de dagelijkse ronde van een operator: wat wil die zonder gereedschap aan een bout kunnen controleren?',
           options: ['Hij laat zien met welk moment de moer is aangedraaid', 'Hij geeft aan welke bouten bij welke machine horen', 'Hij laat zien welke monteur de bout monteerde', 'Je ziet in één oogopslag of de moer gedraaid is'],
           answer: 'Je ziet in één oogopslag of de moer gedraaid is',
-          why: 'Lopen de twee helften van de streep niet meer door, dan is de moer bewogen en raakt hij misschien los.',
+          why: 'Na het vastdraaien zet de monteur de streep in één keer over allebei. Lopen de twee helften niet meer door, dan is de moer gaan draaien en komt hij misschien los. Hoe hard hij is aangedraaid, zie je er niet aan.',
         },
         {
           q: 'Op de dagelijkse controlelijst van een lijn staat al vier maanden in elk vakje OK, maar monteurs vinden daar steeds olielekken. Wat is waarschijnlijk het probleem?',
@@ -1360,7 +1360,7 @@ export default {
           kind: 'all',
           options: ['Hoe de monteur de werkvoorbereider beoordeelt', 'Wat er op de machine gevonden is', 'De nieuwprijs van de machine', 'Wat er gedaan is om het te herstellen', 'De naam van de leverancier van het CMMS'],
           answers: ['Wat er op de machine gevonden is', 'Wat er gedaan is om het te herstellen'],
-          why: 'De terugkoppeling legt vast wat gevonden en wat gedaan is, zodat latere analyse terugkerende storingen en hun oorzaken kan vinden.',
+          why: 'Over een half jaar staat er misschien een andere monteur bij dezelfde machine. Die wil weten: wat was het toen, en wat heeft geholpen? Komt dezelfde storing vaker terug, dan zie je dat ook alleen als het is opgeschreven.',
         },
       ],
       situation: {
@@ -1403,10 +1403,10 @@ export default {
       title: 'Werkvoorbereiding en weekplanning',
       pre: [
         {
-          q: 'Wat is in onderhoud het verschil tussen werkvoorbereiding (planning) en inplannen (scheduling)?',
-          options: ['Werkvoorbereiding is voor storingen, inplannen voor PM-taken', 'Werkvoorbereiding en inplannen zijn hetzelfde; de woorden verschillen per land', 'Voorbereiden gebeurt wekelijks, inplannen jaarlijks', 'Voorbereiden regelt hoe; inplannen regelt wanneer en wie'],
-          answer: 'Voorbereiden regelt hoe; inplannen regelt wanneer en wie',
-          why: 'Werkvoorbereiding maakt de klus klaar: stappen, onderdelen, gereedschap, vergunningen, uren. Inplannen zet voorbereide klussen in een week en bij mensen.',
+          q: 'Een klus staat netjes in de weekplanning, met een monteur erbij. Op de dag zelf blijkt het onderdeel er niet te zijn. Wat is hier misgegaan?',
+          options: ['De klus was wel voorbereid, maar niet ingepland', 'De klus was een storing, en die bereid je niet voor', 'De klus stond per week gepland, dat moet per jaar', 'De klus was wel ingepland, maar niet voorbereid'],
+          answer: 'De klus was wel ingepland, maar niet voorbereid',
+          why: 'Het zijn twee taken. Voorbereiden regelt hoe: de stappen, onderdelen, gereedschap en vergunningen. Inplannen regelt wanneer en wie. Sla je het eerste over, dan staat de monteur op tijd bij een klus die niet kan beginnen.',
         },
       ],
       parts: [
@@ -1656,10 +1656,10 @@ export default {
           why: 'Schaduwvoorraden groeien als het magazijn vaak leeg of traag is; ze maken de voorraad ook minder nauwkeurig. Loopafstand los je openlijk op, met geboekte voorraad bij het werk; verstoppen in een kluisje wijst op wantrouwen.',
         },
         {
-          q: 'Voor een voorbereide klus reserveert de werkvoorbereider de onderdelen en pakt het magazijn ze in een zak met label voordat de klus begint. Wat haalt dit uit de klus?',
-          options: ['De loop naar het magazijn en het zoeken naar onderdelen', 'De vergunning en de veiligheidsstappen van de klus', 'De noodzaak om de onderdelen uit voorraad te boeken', 'Het opzoeken van de artikelnummers door de werkvoorbereider'],
-          answer: 'De loop naar het magazijn en het zoeken naar onderdelen',
-          why: 'Kitting haalt de loop naar het magazijn en het zoeken uit de klus, zodat de monteur begint met alles bij de hand. De werkvoorbereider zoekt de artikelnummers nog steeds op, maar vooraf.',
+          q: 'Het magazijn legt voortaan alle onderdelen voor een klus vooraf klaar, in één zak met een label. De klussen zelf blijven hetzelfde. Wat levert dat op?',
+          options: ['De monteur hoeft niet meer te lopen en te zoeken', 'De fabriek heeft minder onderdelen op voorraad nodig', 'Het magazijn heeft minder werk aan een klus', 'De werkvoorbereider hoeft geen nummers op te zoeken'],
+          answer: 'De monteur hoeft niet meer te lopen en te zoeken',
+          why: 'Monteurs zijn tijdens een klus vaak veel tijd kwijt aan halen en zoeken. Dat gebeurt nu vooraf, dus ze kunnen meteen beginnen. Het werk verdwijnt niet: het magazijn pakt de zak in, en de werkvoorbereider zoekt nog steeds de artikelnummers op. De voorraad wordt er ook niet kleiner van.',
         },
       ],
       practice: [
@@ -1718,10 +1718,10 @@ export default {
       pre: [
         {
           lintOk: 'Bevriezen klinkt als geld vastzetten; de les koppelt het aan delen, vergunningen en aannemers.',
-          q: 'Waarom bevriezen shutdownplanners de scope (de lijst met klussen) weken of maanden voor de stilstand?',
-          options: ['Zodat delen, vergunningen en aannemers bij een vaste lijst passen', 'Zodat monteurs tijdens de stop geen verlof kunnen opnemen', 'Zodat het onderhoudsbudget van dat jaar niet meer omhoog kan', 'Zodat productie al maanden vooraf weet wanneer de lijn herstart'],
-          answer: 'Zodat delen, vergunningen en aannemers bij een vaste lijst passen',
-          why: 'Delen met lange levertijd, aannemers en de gedetailleerde planning hebben allemaal een stabiele klussenlijst nodig; late klussen gaan via een wijzigingsprocedure.',
+          q: 'Een fabriek ligt in oktober twee weken stil voor groot onderhoud. Vanaf juni mag er geen klus meer zomaar bij op de lijst. Waarom zo vroeg?',
+          options: ['Onderdelen, vergunningen en aannemers regel je op een vaste lijst', 'Monteurs kunnen dan tijdens de stop geen verlof meer opnemen', 'Het onderhoudsbudget kan dan dat jaar niet verder omhoog', 'Productie weet dan al maanden vooraf wanneer de lijn herstart'],
+          answer: 'Onderdelen, vergunningen en aannemers regel je op een vaste lijst',
+          why: 'Sommige onderdelen hebben maanden levertijd, en een aannemer moet weten hoeveel mensen hij stuurt. Dat lukt alleen als de lijst niet meer schuift. Komt er toch een klus bij, dan beslist iemand daar apart over. Planners noemen dit de scope bevriezen.',
         },
       ],
       parts: [
@@ -1810,10 +1810,10 @@ export default {
           why: 'In een grote stop gaat veel open en weer dicht. Een scheve pakking of een verkeerd gemonteerd lager merk je dan in de eerste dagen. Loop daarom voor de start alle open punten na en start stap voor stap op, dan vind je een deel eerder.',
         },
         {
-          q: 'Een plantmanager vraagt waarom een uur van een shutdown zo duur is. Wat is het beste antwoord?',
-          options: ['De licentiekosten van de shutdown-planningssoftware', 'Gemiste output plus arbeid, aannemers en onderdelen', 'De extra bebording tijdens de shutdown', 'De jaarlijkse training van de shutdown-planner'],
-          answer: 'Gemiste output plus arbeid, aannemers en onderdelen',
-          why: 'Output gaat verloren terwijl de lijn stilstaat, en arbeid, aannemers en onderdelen worden tegelijk betaald, dus elk uur telt.',
+          q: 'Een fabriek ligt stil voor groot onderhoud. De directeur vraagt waarom elk uur zo duur is. Wat is het beste antwoord?',
+          options: ['De onderdelen worden dan in één keer gekocht', 'De lijn verdient niets en er werken extra mensen', 'De eigen monteurs draaien overuren tijdens de stop', 'De eerste producten na het opstarten zijn vaak afval'],
+          answer: 'De lijn verdient niets en er werken extra mensen',
+          why: 'Je betaalt aan twee kanten: er komt geen geld binnen, en aannemers en monteurs kosten elk uur geld. Overuren en afval bij de start zijn er vaak ook, maar zijn een klein deel. Onderdelen kosten evenveel, hoe lang de stop ook duurt. Vraagt hij alleen naar de loonkosten, dan zijn de overuren het goede antwoord.',
         },
         {
           q: 'Een fabriek ligt elk jaar een week stil om machines te openen en na te kijken. Om geld te besparen wordt dat elke twee jaar. Niemand heeft uitgezocht of dat kan. Wat gebeurt er waarschijnlijk?',
@@ -2430,10 +2430,10 @@ export default {
           why: 'Het percentage is onderhoudskosten gedeeld door de nieuwprijs, de vervangingswaarde (RAV). Bij gelijke kosten geeft een hogere waarde een kleiner percentage. Zo kun je fabrieken van verschillende grootte vergelijken.',
         },
         {
-          q: 'Een businesscase voor een betrouwbaarheidsprogramma noemt baten en kosten. Welke van deze is een kostenpost, geen baat?',
-          options: ['Minder overwerk voor de ploeg', 'Minder spoedbestellingen van delen', 'Minder verloren bottleneckuren', 'Sensoren en training voor het team'],
+          q: 'Je rekent uit of een programma tegen storingen zich terugverdient. Eén van deze posten kost geld, de rest levert geld op. Welke kost geld?',
+          options: ['Minder overwerk voor de ploeg', 'Minder spoedbestellingen van onderdelen', 'Minder stilstand op de drukste machine', 'Sensoren en training voor het team'],
           answer: 'Sensoren en training voor het team',
-          why: 'Baten zijn minder verloren bottleneckuren maal de marge, minder overwerk en minder spoedbestellingen. Kosten zijn mensen, sensoren, training en hulp van aannemers.',
+          why: 'Sensoren en training betaal je vooraf, nog voor er één storing minder is. De andere drie komen pas als het programma werkt. Zet die twee momenten in je berekening uit elkaar, anders verwacht de directeur al in de eerste maand winst.',
         },
         {
           q: 'Een machine die normaal tijd over heeft, staat een halve dag stil. Op zaterdag maakt een extra ploeg de orders alsnog af, en de klant krijgt alles op tijd. Je schrijft een businesscase om zulke storingen te voorkomen. Hoe reken je de gemiste marge?',
@@ -2473,11 +2473,11 @@ export default {
           why: 'De reparatie zelf is vaak het kleinste bedrag: stilstand en spoed kosten meer. Voor de financiële afdeling telt ook hoe je iets boekt. Een nieuwe machine betaal je over jaren, een reparatie meteen. En met de nieuwprijs vergelijk je fabrieken van verschillende grootte.',
         },
         {
-          q: 'Een financieel controller vraagt wat de kosten van onbetrouwbaarheid naast de reparatie omvatten. Wat noem je? Kies alle juiste antwoorden.',
+          q: 'Een machine die vaak stilvalt, kost meer dan de reparaties. Een financieel controller vraagt wat er nog bij komt. Wat noem je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Gemiste marge als de bottleneck stilstaat', 'De prijs van nieuwe machines', 'Spoedonderdelen en overwerk', 'De jaarlijkse verzekering van de fabriek', 'De jaarlijkse licentie van het onderhoudssysteem'],
           answers: ['Gemiste marge als de bottleneck stilstaat', 'Spoedonderdelen en overwerk'],
-          why: 'De kosten van onbetrouwbaarheid zijn wat storingen kosten naast de reparatie: gemiste marge op de bottleneck, spoedonderdelen, overwerk en afkeur.',
+          why: 'Vraag bij elke kostenpost: was die er ook geweest zonder storing? De verzekering en de licentie wel, die betaal je toch. Verloren verkoop, spoedvracht, extra uren en afkeur niet. Samen zijn die vaak veel duurder dan de reparatie zelf.',
         },
       ],
       situation: {

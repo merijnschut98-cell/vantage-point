@@ -133,7 +133,7 @@ export default {
           why: "Call something a solution and people stop looking. Toyota says “countermeasure”: something you try against the cause. Only when the problem stays away do you know it was right. Until then you can adjust it.",
         },
         {
-          q: "A team’s 5 whys ends in “the operator forgot”. Which follow-up questions turn that into something you can act on? Select all that apply.",
+          q: "A team keeps asking “why?” and ends at: “The operator forgot.” Which follow-up questions help you find something you can change? Select all that apply.",
           kind: "all",
           options: [
             "Which operator was it, so we can talk to them?",
@@ -143,7 +143,7 @@ export default {
             "Can we stop here, since people make mistakes?",
           ],
           answers: ["Why did the process let them forget?", "Why did nothing catch the slip?"],
-          why: "Asking what the process allowed and why nothing caught the slip leads to conditions you can change; a name or a reminder does not.",
+          why: "People forget things now and then, tomorrow too. But you can make sure it gets noticed, or that forgetting is not possible: a jig, a light, a fixed order. A name or “pay more attention” changes nothing about the work itself.",
         },
         {
           q: "A machine often stops. A team looks for the cause by asking “why?” again and again. Put the steps in order.",
@@ -518,7 +518,7 @@ export default {
             "Because operators remember changes from that date better than older ones",
           ],
           answer: "Because a problem that starts on a date usually has a trigger",
-          why: "Tools, programs, suppliers, people and maintenance jobs are the usual triggers. Same at home: “nobody touched it” usually means somebody did. Ask what changed, not who did it.",
+          why: "Think of other tools, a new program, another supplier or a maintenance job. Same at home: “nobody touched it” usually means somebody did. Ask what changed, not who did it.",
         },
         {
           q: "A tile press has a defect. You describe it in four lines: what, where, when and how much, each with what is and what is not so. On which line does each note belong?",
@@ -597,7 +597,7 @@ export default {
             "That the defect has moved on to another product family",
           ],
           answer: "Almost nothing; 3 weeks is shorter than the normal gap",
-          why: "With a monthly defect, 3 quiet weeks is what you would often see without any fix.",
+          why: "If something happens once a month, three quiet weeks are quite normal, even without a change. Wait a few times the normal gap, or try whether you can bring the defect back by restoring the old situation.",
         },
       ],
       parts: [
@@ -745,13 +745,13 @@ export default {
           why: "Machines of the same type can get the same defect, so you check those. What is in the plans and instructions also holds for new colleagues and new machines; what you tell people is forgotten in a year. In plants, such a risk list is often called a PFMEA.",
         },
         {
-          q: "You check whether a defect has really been solved. Which term fits each situation?",
+          q: "You have tackled a defect and check whether it is really gone. Which term fits each situation?",
           kind: "match",
           pairs: [
-            ["Putting the old condition back makes the defect return", "On/off verification"],
-            ["No defects after only a very small batch", "Too little volume to judge"],
-            ["The check nearest the cause did not catch it", "Escape point"],
-            ["The same cause may sit on sister machines", "Read-across"],
+            ["You put the old setting back and the defect returns", "On/off verification"],
+            ["After the change ten parts were made, all good", "Too few parts to judge"],
+            ["The check right after the machine should have seen the defect, but let it through", "Escape point"],
+            ["The machine next to it may have the same cause, so you look there too", "Read-across"],
           ],
           why: "If you can make the defect come back, you almost certainly have the cause. A small run without defects can be chance. The escape point is the check that should have seen the defect. And read-across means: finding out whether other machines carry the same risk.",
         },
@@ -897,7 +897,7 @@ export default {
             "“Who was working on this machine last night?”",
           ],
           answer: "“Can you show me where you first notice it?”",
-          why: "An open question about the process invites people to show what they know; the others sound like blame.",
+          why: "Someone who shows you something tells you what he knows along the way. “Why not sooner?” and “who was here?” put him on the defensive. And “has it happened before?” gets you a yes or a no.",
         },
         {
           q: "You want to know where time is lost in the work. You stay in one spot and watch the same task twenty times. What does that bring you?",
@@ -1106,7 +1106,7 @@ export default {
             "It spreads the work evenly over the improvement teams",
           ],
           answer: "Each small problem has few causes you can test",
-          why: "A specific problem at one place has few causes; a plant-wide one mixes dozens.",
+          why: "Ask “why do we have scrap?” and you get dozens of answers. Ask “why have parts from machine 3 had a scratch since Monday?” and a few are left. Those you can still check this week.",
         },
         {
           q: "You only know how much scrap the whole plant has and want to end up at the place where you should go and look. Put the steps in the right order.",
@@ -1312,7 +1312,7 @@ export default {
             "Check that nothing else changed, such as product mix, lot or shift pattern",
             "Check how good the gauge is",
           ],
-          why: "You compare with normal variation, rule out other changes and trust the measurement. A manager’s approval or the best day proves nothing.",
+          why: "A good day can be chance: numbers always vary. Or something else changed at the same time, such as the material. Or the gauge is off. Only when those three are ruled out is it probably your change. The boss’s signature does not make it true.",
         },
         {
           q: "A team wants to know whether a change has really lowered scrap. What does each term it uses mean?",
@@ -2064,15 +2064,15 @@ export default {
           why: "Everyone makes a mistake sometimes. Retrain or replace the operator and the next one can make the same mistake. So look for what in the process made the error possible, and why no check found it. That is something you can change.",
         },
         {
-          q: "After the complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?",
+          q: "A customer received bad parts. Since then you check every part by hand and take out the bad ones. The customer wants you to keep doing that. Why does that not solve the problem?",
           options: [
-            "Customers in automotive do not accept sorting as a measure",
-            "It misses some defects and leaves the cause in place",
-            "Sorting is too expensive to keep up for long",
-            "It needs its own separate 8D report to be approved",
+            "The customer then has to check the parts as well",
+            "You always miss a few, and the cause is still there",
+            "It is not solved until the customer is happy again",
+            "There must first be a report the customer approves",
           ],
-          answer: "It misses some defects and leaves the cause in place",
-          why: "Sorting holds back bad parts, but the process keeps making them. And people who sort never see everything. It is a good first step to protect the customer, until the cause is gone.",
+          answer: "You always miss a few, and the cause is still there",
+          why: "You take out bad parts, but the process keeps making them. And people who check by eye never see everything. So now and then one slips through to the customer, however happy he is now. Checking is a good first step, until the cause is gone.",
         },
         {
           q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",
@@ -2792,7 +2792,7 @@ export default {
             "The session ends early with the right answer",
           ],
           answer: "The others stop offering alternatives",
-          why: "An early answer from authority anchors the group; quieter people with useful facts stay silent.",
+          why: "Once the most important person has said it, others do not dare or care to disagree. The operator who saw something odd then keeps it to himself. So first let everyone write down their idea, and have the senior speak last.",
         },
       ],
       parts: [
@@ -2937,7 +2937,7 @@ export default {
             "The actual bad parts on the table",
             "The operator, setter, maintenance, quality and process engineer invited",
           ],
-          why: "Preparation is a problem statement with numbers, data split by machine and time, the real bad parts and the people who touch the problem. A ready list of causes would start the session on opinions, and the session should stay near 60 to 90 minutes.",
+          why: "With numbers and a bad part on the table you talk about what is there, not about what someone thinks. The people who work with it know things that are in no report. If you start with the boss’s list, nobody looks further. And after 60 to 90 minutes attention is gone.",
         },
         {
           q: "You are leading a talk about why parts break. You have four questions up your sleeve. What do you achieve with each question?",

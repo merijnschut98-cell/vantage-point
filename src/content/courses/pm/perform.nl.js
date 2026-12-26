@@ -33,9 +33,9 @@ export default {
           why: 'Ontbreekt er materiaal bij de start, dan komt de order later waarschijnlijk te laat. Je ziet het dus terwijl je nog iets kunt doen. Zo’n cijfer heet een voorlopende indicator. De andere vertellen pas achteraf wat er is misgegaan.',
         },
         {
-          q: 'Wat maakt van een cijfer een KPI?',
-          options: ['Het staat al jaren op het dashboard van de directie', 'Iemand handelt erop als het beweegt', 'Het wordt dagelijks als cijfer gemeten en vastgelegd', 'Het komt rechtstreeks uit het ERP-systeem (het centrale systeem voor orders en voorraad)'],
-          answer: 'Iemand handelt erop als het beweegt',
+          q: 'Op een dashboard staan twintig cijfers. De manager wil weten welke daarvan echt KPI’s zijn. Waaraan herken je een KPI?',
+          options: ['Het staat al jaren op het dashboard van de directie', 'Iemand doet iets als het cijfer verandert', 'Het cijfer wordt dagelijks gemeten en vastgelegd', 'Het komt rechtstreeks uit het systeem voor orders'],
+          answer: 'Iemand doet iets als het cijfer verandert',
           why: 'Stel dat een cijfer iedere dag netjes op het dashboard komt, maar niemand doet iets als het zakt. Dan heb je er alleen werk aan. Vraag dus bij ieder cijfer: wie doet wat als dit verandert? Is er geen antwoord, dan is het informatie en geen KPI.',
         },
         {
@@ -248,7 +248,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit waarom twee mensen dezelfde KPI kunnen meten en toch verschillende cijfers krijgen, en hoe een KPI-kaart dat voorkomt.',
       terms: [
         { term: 'Operationele definitie', def: 'Een definitie die zo precies is dat twee mensen die hetzelfde meten op hetzelfde cijfer komen: wat telt, hoe, wanneer en uit welke bron.' },
-        { term: 'KPI-kaart', def: 'Eén pagina per KPI met doel, formule, wat wel en niet meetelt, bron, frequentie, eigenaar, doel, actiegrens en richting.' },
+        { term: 'KPI-kaart', def: 'Eén pagina waarop staat waarom je een cijfer meet, hoe je het berekent, wat meetelt, waar het vandaan komt, wie erover gaat en bij welke waarde je iets doet.' },
         { term: 'Noemer', def: 'De basis onder een verhouding, zoals gestarte of goede stuks; als je die verandert, beweegt het cijfer zonder dat het werk verandert.' },
         { term: 'Percentiel', def: 'De waarde waar een bepaald deel van de gevallen onder blijft; het 90e percentiel van de doorlooptijd is de waarde waar 90% van de orders onder blijft.' },
         { term: 'Breuk in de reeks', def: 'Een notitie op een trendgrafiek waar een definitie veranderde, zodat de sprong niet wordt gelezen als een verandering in prestatie.' },
@@ -384,10 +384,10 @@ export default {
           why: '4,0% − 3,0% = 1 procentpunt; 1% × 50.000 = 500 uitvalstuks per maand minder.',
         },
         {
-          q: 'Welke toevoeging maakt van een SMART-streefwaarde een plan?',
-          options: ['Een tweede deadline halverwege de periode', 'Een strengere regel over wie eigenaar is', 'De eerste acties die het cijfer gaan bewegen', 'Een hoger getal, zodat het team echt wordt opgerekt'],
+          q: 'Een team heeft een SMART-streefwaarde: de afkeur van 4% naar 2% voor 1 juli. Iedereen knikt, maar er verandert niets. Wat ontbreekt er nog?',
+          options: ['Een tweede deadline halverwege de periode', 'Een strengere regel over wie eigenaar is', 'De eerste acties die het cijfer gaan bewegen', 'Een scherper getal, zodat het team echt wordt opgerekt'],
           answer: 'De eerste acties die het cijfer gaan bewegen',
-          why: 'In een streefwaarde staat waar je wilt uitkomen, maar niet wat er maandag anders gaat. Zonder acties werkt iedereen gewoon door en komt hetzelfde cijfer eruit. Een hoger getal of een extra deadline maakt de druk groter, maar vertelt nog steeds niet hoe het moet.',
+          why: 'In een streefwaarde staat waar je wilt uitkomen, maar niet wat er maandag anders gaat. Zonder acties werkt iedereen gewoon door en komt hetzelfde cijfer eruit. Een scherper getal of een extra deadline maakt de druk groter, maar vertelt nog steeds niet hoe het moet.',
         },
       ],
       situation: {
@@ -414,7 +414,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat SMART toetst en wat niet, met één doel van een productievloer.',
       terms: [
-        { term: 'SMART', def: 'De criteria van Doran (1981) om een doel op te schrijven: specifiek, meetbaar, toewijsbaar, realistisch en tijdgebonden.' },
+        { term: 'SMART', def: 'Vijf eisen van Doran (1981) aan een goed opgeschreven doel: het is duidelijk, je kunt het meten, iemand is er verantwoordelijk voor, het is haalbaar en er hangt een datum aan.' },
         { term: 'Toewijsbaar', def: 'De A in Dorans oorspronkelijke SMART (assignable): er is een persoon verantwoordelijk voor het doel.' },
         { term: 'Doel', def: 'Wat je wilt bereiken en waarom, zoals minder klachten van klanten.' },
         { term: 'Streefwaarde', def: 'Het niveau van een KPI waar je op een bepaalde datum op mikt, vaak de groene lijn op een bord.' },
@@ -554,7 +554,7 @@ export default {
           q: 'Een fabriek heeft vijftien doorbraakdoelen voor volgend jaar. Wat is het meest waarschijnlijke gevolg?',
           options: ['Iedere afdeling vindt een doel waar ze zich verantwoordelijk voor voelt', 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert', 'De fabriek verbetert sneller omdat er meer onderwerpen gedekt zijn', 'De X-matrix wordt de belangrijkste rapportage voor de raad van bestuur'],
           answer: 'De aandacht wordt zo dun verdeeld dat er weinig echt verandert',
-          why: 'Doorbraken vragen mensen en aandacht. Vijftien tegelijk betekent meestal dat geen enkele genoeg krijgt.',
+          why: 'Een doorbraak vraagt mensen, tijd en aandacht van de leiding. Met vijftien tegelijk krijgt elk doel een beetje, en ben je aan het eind van het jaar met alles begonnen en met niets klaar. Kies er liever een paar.',
         },
       ],
       situation: {
@@ -635,10 +635,10 @@ export default {
           why: 'Met alleen een getal voor ogen letten mensen minder op de rest, en soms sjoemelen ze om het te halen. De schrijvers zeiden niet dat een duidelijk doel slechter werkt dan “doe je best”: het aantal orders kan best stijgen. De schade zit in wat je niet telt.',
         },
         {
-          q: 'Wanneer helpen specifieke, lastige doelen het meest waarschijnlijk in plaats van dat ze schaden?',
-          options: ['Als de hoogste manager ze persoonlijk aankondigt', 'Als het resultaat vooral door het systeem om mensen heen wordt bepaald', 'Als ieders bonus aan het doel is gekoppeld', 'Als mensen de middelen in de hand hebben en de methode bekend is'],
-          answer: 'Als mensen de middelen in de hand hebben en de methode bekend is',
-          why: 'Weten mensen hoe het moet en hebben ze alles wat nodig is, dan helpt een lastig doel: harder werken levert dan echt iets op. Ligt het vooral aan oude machines of te laat materiaal, dan kunnen ze er weinig aan doen. Druk leidt dan tot smoezen en geschoven cijfers.',
+          q: 'Een directeur wil vier teams een lastig, precies doel geven. Bij welk team helpt dat waarschijnlijk het meest?',
+          options: ['Een team dat het doel van de directeur zelf te horen krijgt', 'Een team dat vooral last heeft van oude machines en laat materiaal', 'Een team waarvan de bonus aan het doel hangt', 'Een team dat weet hoe het moet en de middelen zelf in de hand heeft'],
+          answer: 'Een team dat weet hoe het moet en de middelen zelf in de hand heeft',
+          why: 'Weten mensen hoe het moet en hebben ze wat nodig is, dan levert harder werken echt iets op. Ligt het aan oude machines of laat materiaal, dan kunnen ze er weinig aan doen. Druk, bijvoorbeeld door een bonus, leidt dan tot smoezen en geschoven cijfers.',
         },
       ],
       situation: {
@@ -665,7 +665,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het bezwaar van Deming tegen getalsdoelen uit, en wanneer doelen wel helpen.',
       terms: [
-        { term: 'Sturen op doelstellingen', def: 'Managen met getalsdoelen per niveau of persoon (management by objective); punt 11 van Deming vroeg om het af te schaffen.' },
+        { term: 'Sturen op doelstellingen', def: 'Leidinggeven met een getal dat elke afdeling of persoon moet halen; Deming (punt 11) wilde ervan af.' },
         { term: 'Stabiel proces', def: 'Een proces waarvan de resultaten alleen rond een vast gemiddelde schommelen, zodat het systeem, niet de week, het resultaat bepaalt.' },
         { term: 'Data vervormen', def: 'Een doel halen door te veranderen hoe het cijfer wordt geteld of geregistreerd, niet door het werk te veranderen.' },
         { term: 'Stretchdoel', def: 'Een doel ver voorbij alles wat tot nu toe gehaald is; het vraagt middelen en ruimte om te leren.' },
@@ -697,7 +697,7 @@ export default {
       said: 'Wat je hoort in projecten: “Voordat we het over het waarom hebben: zijn we het eens over wat de cijfers zeggen?”',
       recall: [
         {
-          q: 'Wat is de volgorde van de drie stappen in een prestatiegesprek?',
+          q: 'Een teamleider heeft zijn doel niet gehaald. In het gesprek bespreken jullie de feiten, de oorzaak en een afspraak. Welke volgorde werkt het best?',
           options: ['Oorzaak, feiten, afspraak', 'Feiten, oorzaak, afspraak', 'Afspraak, feiten, oorzaak', 'Feiten, afspraak, oorzaak'],
           answer: 'Feiten, oorzaak, afspraak',
           why: 'Je wordt het eens over wat er gebeurde, dan waarom, dan wat je gaat doen. Sla je de oorzaak over, dan krijg je acties die niks oplossen.',
@@ -712,7 +712,7 @@ export default {
           q: 'Een teamleider schuift een gemist doel helemaal af op iets buiten de invloed van zijn team. Wat is de beste reactie?',
           options: ['Het accepteren en snel doorgaan naar het volgende cijfer op het bord', 'Zeggen dat het als een smoes klinkt en vragen of hij beter zijn best doet', 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden', 'Escaleren naar zijn leidinggevende, die kan beoordelen of het klopt'],
           answer: 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden',
-          why: 'Een echte oorzaak van buiten ontkennen kost vertrouwen. Vragen naar het deel van binnen houdt het gesprek bij wat het team kan veranderen.',
+          why: 'Kwam het materiaal echt te laat, dan is het oneerlijk om dat weg te wuiven. Maar misschien had het team het eerder kunnen melden. Daarover praat je dan, want dat kunnen ze de volgende keer zelf anders doen.',
         },
         {
           q: 'Vorige week stonden er 40 klussen gepland en startten er 30 op de geplande dag. Van de 10 klussen die dat niet deden, werden er 4 opgehouden door het weer en 6 door ontbrekend materiaal. Welk deel van de gemiste klussen kwam door ontbrekend materiaal, in %?',
@@ -830,7 +830,7 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden de wet van Goodhart uit, met één voorbeeld van hoe een KPI gegamed kan worden.',
       terms: [
-        { term: 'Wet van Goodhart', def: 'Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer (Goodhart 1975, in de formulering van Strathern uit 1997).' },
+        { term: 'Wet van Goodhart', def: 'Zodra je mensen afrekent op een cijfer, zegt dat cijfer steeds minder over hoe het echt gaat, want iedereen gaat op het cijfer sturen.' },
         { term: 'Gaming', def: 'Een cijfer laten bewegen op een manier die niet verbetert wat het moest laten zien.' },
         { term: 'Krenten uit de pap halen', def: 'De makkelijke gevallen doen om een aantal te halen, en de lastige laten liggen.' },
         { term: 'Verkeerde prikkel', def: 'Een beloning die gedrag uitlokt dat het tegenovergestelde is van wat bedoeld was.' },
@@ -885,10 +885,10 @@ export default {
           why: 'Hij zoekt uit hoe het werk loopt, en niemand heeft er last van als het cijfer slecht is. Dan blijven mensen eerlijk. Hangt er een bonus, een ranglijst of een gesprek aan, dan gaan ze het cijfer mooier maken. Austin noemt het eerste informatief meten.',
         },
         {
-          q: 'Welk cijfer houd je weg van bonussen, zodat mensen blijven melden?',
+          q: 'Een bedrijf geeft teams een bonus op hun cijfers. Bij welk cijfer doe je dat beter niet, omdat mensen dan minder gaan melden?',
           options: ['Gemaakte stuks per dienst door het team', 'Bijna-ongevallen gemeld door de teams', 'Energiekosten per ton product van het team', 'Orderregels op tijd verzonden door het team'],
           answer: 'Bijna-ongevallen gemeld door de teams',
-          why: 'Daarvan wil je er juist meer gemeld zien. Elke straf of bonus op het aantal leert mensen hun mond te houden.',
+          why: 'Een bijna-ongeval zie je alleen als iemand het vertelt. Kost dat het team een bonus, dan zwijgt iedereen, en hoor je er pas van als er echt iemand gewond raakt. De andere drie cijfers komen uit metingen en niet uit wat iemand meldt.',
         },
       ],
       situation: {
@@ -967,7 +967,7 @@ export default {
           q: 'Wanneer geef je een plantmanager feedback op hoe hij het overleg leidde?',
           options: ['Onder vier ogen en snel, over specifiek gedrag en het effect', 'In het overleg zelf, zodat iedereen ziet dat de lat hoog ligt', 'Aan het eind van het project, als hoofdstuk in het eindrapport', 'Pas als hij er zelf om vraagt, zodat het niet opdringerig is'],
           answer: 'Onder vier ogen en snel, over specifiek gedrag en het effect',
-          why: 'Onder vier ogen spaart zijn gezicht; kort erna houdt het geheugen vers; specifiek maakt het bruikbaar.',
+          why: 'Waar zijn team bij is, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. In een eindrapport heeft hij er niets meer aan.',
         },
         {
           q: 'Je helpt een plantmanager om bij een rood cijfer anders te beginnen, zodat mensen problemen blijven melden. Welke eerste vraag helpt daarbij?',
@@ -1015,7 +1015,7 @@ export default {
           q: 'Wat moet een voorbijganger binnen ongeveer een minuut op het prestatiebord van een team kunnen zien?',
           options: ['Iedere KPI van het team, voor volledige transparantie op het bord', 'De plek van het team op de ranglijst van de teams in de fabriek deze maand', 'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is', 'Het volledige maandrapport, geprint en opgehangen zodat iedereen het kan lezen'],
           answer: 'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is',
-          why: 'Een bord stuurt als het in één oogopslag het gat en de actie laat zien. De rest hoort in een rapportage.',
+          why: 'Zie je dat het team twaalf stuks achterloopt en wie dat vanmiddag oplost, dan werkt het bord. Hangt alles erop, dan leest niemand het in een minuut.',
         },
       ],
       teach: [
@@ -1046,10 +1046,10 @@ export default {
           why: 'Safety gaat voor, want een order is nooit een ongeluk waard. Daarna komt of het product goed is en of het op tijd is, en dan pas de kosten. Zo ziet een ploeg meteen wat voorgaat als er te weinig tijd is.',
         },
         {
-          q: 'Op het bord van een team staan de laatste weken meerdere dagen op rood: het doel is toen niet gehaald. Bij geen van die dagen staat een uitleg of een actie. Wat zegt dat?',
-          options: ['Het team had een slechte week en haalt het vanzelf weer in', 'Het doel op het bord is te hoog gezet voor dit team', 'De data op het bord is waarschijnlijk verkeerd ingevoerd', 'Het bord wordt ingevuld, maar niemand doet er iets mee'],
-          answer: 'Het bord wordt ingevuld, maar niemand doet er iets mee',
-          why: 'Rood betekent dat er iets misging. Vraagt niemand waardoor en doet niemand er iets aan, dan is het bord alleen administratie. Zet daarom bij rood kort wat er was en wie wat doet. Of het doel te hoog is, weet je pas als je dat hebt uitgezocht.',
+          q: 'Op het bord van een team waren deze maand acht dagen rood: het doel is toen niet gehaald. Het vakje “oorzaak en actie” bleef leeg. De teamleider wil het doel nu verlagen. Wat raad je hem als eerste aan?',
+          options: ['Een maand wachten, want een slechte maand haalt het team weer in', 'Het doel verlagen, want acht keer rood maakt mensen moedeloos', 'De cijfers laten nakijken, want zo vaak rood kan niet kloppen', 'Bij rood opschrijven wat er misging en wie er iets aan doet'],
+          answer: 'Bij rood opschrijven wat er misging en wie er iets aan doet',
+          why: 'Rood betekent dat er iets misging. Vraagt niemand wat, dan komt het morgen weer en is het bord alleen administratie. Of het doel echt te hoog is, weet je pas als je de oorzaken kent. Verlaag je het nu, dan wordt het bord groen terwijl er op de vloer niets verandert.',
         },
         {
           q: 'Op een bord aan de lijn staat voor ieder uur hoeveel stuks er gepland waren en hoeveel er zijn gemaakt. Een computer kan dat ook bijhouden. Waarom laten veel fabrieken een operator het toch zelf opschrijven?',
@@ -1082,7 +1082,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat ervoor zorgt dat het prestatiebord van een team stuurt in plaats van versiert.',
       terms: [
-        { term: 'Dagelijkse sturing', def: 'Het gewone werk elke dag op standaard houden: plannen, checken, bijsturen, aan het bord van het team (daily management).' },
+        { term: 'Dagelijkse sturing', def: 'Het gewone werk elke dag op standaard houden: plannen, checken en bijsturen, aan het bord van het team.' },
         { term: 'Prestatiebord', def: 'Een bord bij de werkplek van het team met een paar cijfers, plan tegenover werkelijk, trends en acties.' },
         { term: 'SQDC', def: 'Safety, quality, delivery, cost (veiligheid, kwaliteit, levering, kosten): een gangbare indeling van de cijfers op een prestatiebord.' },
         { term: 'Uur-per-uurbord', def: 'Een bord dat per uur het geplande aantal, het werkelijke aantal en de reden van een eventueel gat laat zien.' },
@@ -1098,7 +1098,7 @@ export default {
           q: 'Wat is zes maanden nadat een consultant is vertrokken de meest voorkomende reden dat een nieuw prestatieoverleg doodbloedt?',
           options: ['De KPI’s blijken de verkeerde te zijn zodra de consultant weg is', 'De licentie van de dashboardsoftware verloopt en niemand verlengt hem', 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert', 'De doelen waren te laag, dus het team verliest de interesse in het overleg'],
           answer: 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert',
-          why: 'Een overleg dat een buitenstaander draait, stopt als de buitenstaander stopt. Eigenaarschap bij een lijnmanager, iemand die het dagelijkse werk aanstuurt, houdt het in leven.',
+          why: 'Liep het overleg op de consultant, dan is er daarna niemand die de mensen bij elkaar roept. Eerst valt het een keer uit, en dan steeds. Laat dus een manager uit de lijn het leiden terwijl je er nog bent.',
         },
       ],
       teach: [
@@ -1124,7 +1124,7 @@ export default {
           q: 'Welk van deze cijfers past bij een maandoverleg in plaats van een dagelijks overleg?',
           options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare ploegen voor het overleg van morgen'],
           answer: 'Kosten per opgeleverde aansluiting',
-          why: 'Kosten per aansluiting bewegen langzaam en hebben een maand data nodig om iets te zeggen. De andere veranderen elke dag.',
+          why: 'Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen.',
         },
         {
           q: 'In een wekelijks overleg over de cijfers maakt het team steeds nieuwe afspraken, maar bijna niemand voert ze uit. Waar begin je het volgende overleg mee?',
@@ -1167,7 +1167,7 @@ export default {
       terms: [
         { term: 'Overlegstructuur', def: 'Een keten van korte overleggen op team-, afdelings- en managementniveau die elkaar voeden.' },
         { term: 'Escaleren', def: 'Een probleem dat een team niet kan oplossen een niveau hoger leggen, met een besluit dat terugkomt.' },
-        { term: 'Vaste agenda', def: 'Elk overleg dezelfde korte volgorde: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties.' },
+        { term: 'Vaste agenda', def: 'Een vast lijstje punten voor elk overleg: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties.' },
         { term: 'Actielijst', def: 'Eén zichtbare lijst van wie wat voor wanneer doet, die elk overleg als eerste opengaat.' },
         { term: 'Overdracht', def: 'Het eigenaarschap van een overleg in stappen naar de lijn brengen, terwijl de consultant nog kan coachen.' },
       ],
@@ -1266,7 +1266,7 @@ export default {
           q: 'Een wekelijkse KPI ging van 86% naar 83%. Wat moet je weten voordat je het een echte verandering noemt?',
           options: ['Wie er in de week van de daling de leiding over het team had', 'Wat het jaardoel voor deze KPI is', 'Wat het cijfer in dezelfde week vorig jaar was', 'Hoeveel dit cijfer normaal per week schommelt'],
           answer: 'Hoeveel dit cijfer normaal per week schommelt',
-          why: 'Een daling van drie punten zegt niks als het cijfer gewoonlijk vijf punten beweegt.',
+          why: 'Gaat het cijfer elke week zo’n vijf punten op en neer, dan is drie punten eraf heel gewoon. Beweegt het bijna nooit, dan is er waarschijnlijk iets gebeurd. Het jaardoel zegt alleen of je tevreden bent, niet of er iets veranderd is.',
         },
       ],
       teach: [

@@ -109,10 +109,10 @@ export default {
       "said": "What you hear in projects: “You’re not an engineer, are you? So how are you going to lead this?”",
       "recall": [
         {
-          "q": "What does the project leader own when the content is outside his field?",
+          "q": "You lead a project with experts from a field you don’t know. What do you own, then?",
           "options": [
             "The process: who decides what, when, and how progress is shown",
-            "The technical solution, since he answers for the overall result",
+            "The technical solution, since you answer for the overall result",
             "The schedule and the reporting, while the experts make the decisions",
             "The technical reviews, so quality is checked independently"
           ],
@@ -662,7 +662,7 @@ export default {
             "Say you are disappointed that the bad news came so late"
           ],
           "answer": "Thank them for telling you and ask how you can help",
-          "why": "People bring bad news to someone who does not punish them for it; thanking the messenger keeps the news coming."
+          "why": "She told you something unpleasant and was not punished, so next time she will come again. If you first ask who is to blame, or demand solutions at once, she will wait next time until there is no other way."
         }
       ],
       "practice": [
@@ -1011,7 +1011,7 @@ export default {
       "title": "Questions for each phase",
       "pre": [
         {
-          "q": "The installer says the new cable will be ready in 6 weeks. Which question reveals the most?",
+          "q": "The installer says the new cable will be ready in 6 weeks. You want to know what could still delay it. Which question do you ask?",
           "options": [
             "“Are you confident you can hold the six weeks?”",
             "“Is that six weeks in working days or calendar weeks?”",
@@ -1019,7 +1019,7 @@ export default {
             "“What has to be true for it to be six weeks?”"
           ],
           "answer": "“What has to be true for it to be six weeks?”",
-          "why": "It brings out the assumptions behind the estimate, such as permits, materials and crews, which is where the risk sits."
+          "why": "He will then mention a permit, the material or a crew that has to be free. Those you can chase. To “are you sure?” yes is the easiest answer, and then you still know nothing."
         }
       ],
       "parts": [
@@ -1144,7 +1144,7 @@ export default {
             "It keeps the risk register confidential"
           ],
           "answer": "In a group the most senior voice sets the tone",
-          "why": "One-on-one, people name worries they’d keep to themselves in front of a senior colleague."
+          "why": "Once the most senior colleague has said it will be fine, others don’t easily contradict him. In private they often do name their worry. Then put all the worries side by side."
         },
         {
           "q": "On a project outside your field, work often stands still while the experts do nothing wrong. What usually causes this?",
@@ -1526,7 +1526,7 @@ export default {
             "Add a 50% buffer, the usual margin for software work"
           ],
           "answer": "Ask for a range and how long similar interfaces took before",
-          "why": "A range shows the uncertainty, and past jobs are the best check you have without knowing the code."
+          "why": "Ask, for example: “How long if it goes well, and how long if it doesn’t? And how long did the last interface take?” Then you see how certain those three weeks are. Shortening it yourself or adding a fixed percentage is guessing."
         }
       ],
       "parts": [
@@ -1656,7 +1656,7 @@ export default {
           "why": "If five similar projects each took about ten weeks, an estimate of four weeks is suspicious. You do not need to know the technology for that. Even the most experienced expert can be too rosy about his own work, and this way you catch that."
         },
         {
-          "q": "Two experts give independent estimates: 4 weeks and 10 weeks. What do you do?",
+          "q": "Two experts have estimated the same work separately. One says 4 weeks, the other 10 weeks. What do you do first?",
           "options": [
             "Ask what each sees that the other doesn’t",
             "Take the shorter one, to keep pressure on the team",
@@ -1664,10 +1664,10 @@ export default {
             "Take the average: 7 weeks"
           ],
           "answer": "Ask what each sees that the other doesn’t",
-          "why": "The gap shows different assumptions; that conversation is worth more than either number."
+          "why": "Perhaps one of them counts on a test that the other forgot. You only find out if you ask. If you pick the shortest, the longest or the average, you still don’t know who is missing something."
         },
         {
-          "q": "A supplier says the interface takes “four weeks if nothing goes wrong”. What do you do?",
+          "q": "A supplier says the interface “takes four weeks if nothing goes wrong”. You have to put a date in the plan. What do you do?",
           "options": [
             "Treat it as the best case and ask what would stretch it",
             "Accept it, since the supplier knows the work",
@@ -1675,7 +1675,7 @@ export default {
             "Ask the supplier to repeat it at the next meeting"
           ],
           "answer": "Treat it as the best case and ask what would stretch it",
-          "why": "“If nothing goes wrong” is the best case, not the estimate; asking what would stretch it puts the likely delays into the plan."
+          "why": "Something almost always goes wrong: someone is ill, or a test fails. So ask what could make it longer and by how many weeks. If you make it five weeks yourself, that is just a guess too."
         }
       ],
       "practice": [
@@ -1908,7 +1908,7 @@ export default {
             "Asking the expert to explain the change to the operators"
           ],
           "answer": "Retelling his point as you’d tell the sponsor, for him to correct",
-          "why": "It gives you a plain sentence the expert agrees with, so you don’t misquote him upstairs."
+          "why": "If something is wrong, he corrects it at once, and not after the sponsor has heard it wrongly. And you have a plain sentence that he stands behind. Having minutes checked is possible too, but that doesn’t test whether you understand it."
         },
         {
           "q": "You translate an expert’s jargon for the sponsor. Which is a typical failure?",
@@ -2135,15 +2135,15 @@ export default {
           "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A nice CV says something about the past, not about this work."
         },
         {
-          "q": "What is the four-eyes principle?",
+          "q": "An expert has written the control software of a machine. You ask for the four-eyes principle. What has to happen then?",
           "hint": "The name counts body parts. Turn that into people and their jobs.",
           "options": [
-            "Important work is checked by a second qualified person",
-            "Critical parts are bought from two different suppliers",
-            "The project has two leaders who share the role",
-            "Experts work with a junior who watches over their shoulder"
+            "A second qualified person checks the work",
+            "A second supplier delivers the same software",
+            "A second project leader decides along from now on",
+            "A junior looks over the expert’s shoulder"
           ],
-          "answer": "Important work is checked by a second qualified person",
+          "answer": "A second qualified person checks the work",
           "why": "You easily read past your own mistake, because you know what should have been there. Someone else does see it. That person has to know the field, though: a junior who looks on learns from it, but may miss the very mistake that matters."
         },
         {
@@ -2166,7 +2166,7 @@ export default {
             "At go-live"
           ],
           "answer": "At the start, as routine",
-          "why": "Agreed upfront it is normal; introduced after trouble it feels like suspicion."
+          "why": "If everyone knows from day one that someone checks the work, it is simply part of the job. If you only start after something went wrong, the expert thinks you no longer trust him."
         },
         {
           "q": "An expert complains: “We don’t have time for paperwork.” Which reply keeps the useful checks and shows respect?",
@@ -2177,7 +2177,7 @@ export default {
             "“I will ask the sponsor to make the checks compulsory.”"
           ],
           "answer": "“Which checks do you think actually catch problems? Those we keep.”",
-          "why": "Some checks are only ritual; asking which ones really catch problems keeps those and treats the expert’s experience as useful."
+          "why": "He may be right that some of the forms achieve nothing. He knows best which check really finds mistakes. If you drop everything, that one useful check disappears too."
         }
       ],
       "practice": [
@@ -2392,7 +2392,7 @@ export default {
             "In the wording of the contract"
           ],
           "answer": "In judgements and assumptions",
-          "why": "Facts can be checked; experts differ on what they mean and what will happen."
+          "why": "They can both check a measurement, so they soon agree on that. What it means, and what will happen next year, each of them judges differently. So ask: what are you assuming?"
         },
         {
           "q": "You compare three machines and give them points for price, safety and speed. Those three do not weigh equally in the total. Who decides how heavily each one counts?",
@@ -3141,7 +3141,7 @@ export default {
           "why": "You can’t check it, and the last part of the work usually takes longest. That makes the work look further along than it is."
         },
         {
-          "q": "When does a milestone count as done?",
+          "q": "An expert builds something you cannot judge. Your schedule has a milestone for Friday. When do you mark it as done?",
           "options": [
             "When the expert responsible says it is done",
             "When its planned date has passed and no issue was reported",
@@ -3184,7 +3184,7 @@ export default {
             "The installer feels good about how the cable work is going"
           ],
           "answer": "The cable has been tested and the signed test report exists",
-          "why": "A milestone is a yes-or-no result with evidence you can see; hours, percentages and feelings are not."
+          "why": "If there is a signed report, it is done. If there isn’t, it is not done yet. With “three quarters” or “it is going well” you can keep arguing about how far it really is."
         }
       ],
       "practice": [
@@ -3664,7 +3664,7 @@ export default {
             "Both, to be safe"
           ],
           "answer": "The forecast, not the facts",
-          "why": "“The cable is tested” is a fact; “we expect week 42” is a forecast with honest uncertainty."
+          "why": "“The cable has been tested” is certain, so you say it without doubt. “We expect week 42” can still change, and the sponsor should know that. If you voice doubt about everything, he no longer knows what he can count on."
         },
         {
           "q": "You pass an expert’s explanation on to people outside the field. Which is a typical communication failure?",
@@ -3686,7 +3686,7 @@ export default {
             "Each group the facts it happens to ask about"
           ],
           "answer": "The same facts for each group, in its own terms",
-          "why": "Each group decides with different information, so the same facts must reach each in a form it can use."
+          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. The story is the same, only the words differ. In one technical report each has to search for what matters to him."
         }
       ],
       "practice": [
@@ -3906,15 +3906,15 @@ export default {
           "why": "With one line you can look it up quickly during a meeting. The example shows how the word turns up in your project. A definition from a standard is precise, but often so long and technical that it helps little when you do not yet know the field."
         },
         {
-          "q": "Why ask an expert to correct your drawing of the system?",
+          "q": "You are new on a project and draw how you think the system works. An expert goes through your drawing with a red pen. Why does that teach you more than his explanation?",
           "options": [
-            "To show the expert you did your homework",
-            "To get the drawing signed off as an official project document",
-            "Because experts enjoy explaining their field",
-            "Because his corrections show what you misunderstood"
+            "The expert sees your effort and tells you more",
+            "Afterwards you have an official drawing of the system",
+            "You no longer need to read the documents after that",
+            "You see at once what you had misunderstood"
           ],
-          "answer": "Because his corrections show what you misunderstood",
-          "why": "You draw what you think happens. If the expert crosses something out, you see at once where you were wrong. It costs him a few minutes. If you ask him to explain, you may nod and not notice that you have misunderstood something."
+          "answer": "You see at once what you had misunderstood",
+          "why": "You draw what you think happens. If the expert crosses something out, you see where you were wrong. If you only listen to his explanation, you may nod and not notice that you have misunderstood something. And checking a drawing costs him just a few minutes."
         },
         {
           "q": "You start a project in a field you don’t know. Which is a typical failure when learning it?",

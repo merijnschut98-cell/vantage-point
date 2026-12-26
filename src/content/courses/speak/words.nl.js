@@ -153,7 +153,7 @@ export default {
             ['Opleiding nachtploeg', 'Twee mensen kunnen de machine nog niet starten, dus plan iemand bij'],
             ['Nieuwe software', 'De koppeling werkt nog niet, dus je krijgt orders ook op papier'],
           ],
-          why: 'Elke kernzin zegt wat er is en, na “dus”, wat de luisteraar ermee moet.',
+          why: 'Een onderwerp alleen laat de luisteraar raden. Elke zin hier zegt wat er is en, na “dus”, wat hij ermee moet: stuks nakijken, iemand bijplannen of op papier letten.',
           hint: 'Lees van elke zin eerst alleen het stuk voor de komma.',
         },
       ],
@@ -260,7 +260,7 @@ export default {
       said: 'Wat collega’s na een strakke update zeggen: “Ik weet nu wat je van me wilt.”',
       recall: [
         {
-          q: 'In de stand-up van de inpakafdeling heb je gezegd: “De nieuwe etiketten blijven zitten op lijn 1.” Je hebt tijd voor nog één zin. Welke zin is de beste?',
+          q: 'In de stand-up van de inpakafdeling heb je gezegd: “De nieuwe etiketten blijven zitten op lijn 1.” Je hebt tijd voor nog één zin. Je wilt dat de collega’s er vandaag iets mee doen. Welke zin is de beste?',
           kind: 'best',
           options: [
             '“De leverancier moest er drie keer voor langskomen.”',
@@ -645,7 +645,7 @@ export default {
           hint: 'Wat denkt de sponsor na elk antwoord over het geheel?',
         },
         {
-          q: 'De sponsor vraagt op de gang of het nieuwe rooster werkt. Overdag wel. Over de nacht hoorde je één klacht, die je nog niet hebt nagevraagd. Wat is de beste zin?',
+          q: 'De sponsor vraagt op de gang of het nieuwe rooster werkt. Overdag wel. Over de nacht hoorde je één klacht, die je nog niet hebt nagevraagd. Je wilt eerlijk zijn en geen onrust maken. Wat is de beste zin?',
           kind: 'best',
           options: [
             '“Het gaat de goede kant op; de dagploeg is er echt blij mee.”',
@@ -1019,7 +1019,7 @@ export default {
       said: 'Wat je hoort in projecten: “Zeg maar gewoon nee, dan weet ik dat ik verder moet zoeken.”',
       recall: [
         {
-          q: 'Je hebt voor vrijdag tien uur de omsteltijden van lijn 3 nodig. Joost is de teamleider. Wat zeg je?',
+          q: 'Joost is teamleider van lijn 3. Van zijn lijn heb je vrijdagochtend om tien uur de omsteltijden nodig, voor een presentatie. Je wilt er zeker van zijn dat ze er dan liggen. Wat zeg je?',
           hint: 'Stel dat je Joost bent. Weet je na deze zin wat je op je lijstje zet?',
           options: [
             '“Joost, lukt het om deze week de omsteltijden van lijn 3 eens te laten klokken?”',
@@ -1045,7 +1045,7 @@ export default {
           why: 'In deze twee zinnen staat wat je niet doet. “Lastig” en “behoorlijk vol” gaan over je agenda. Hij kan dan denken dat je het toch doet als hij het nog eens vraagt.',
         },
         {
-          q: 'Je vraagt een planner of ze de orderlijst voor morgen negen uur stuurt. Ze kijkt naar haar scherm en zegt drie tellen niets. Wat doe je?',
+          q: 'Je vraagt een planner of ze de orderlijst voor morgen negen uur stuurt. Ze kijkt naar haar scherm en zegt drie tellen niets. Je hebt die lijst echt om negen uur nodig. Wat doe je?',
           hint: 'Wat is zij in die drie tellen waarschijnlijk aan het doen?',
           options: [
             'Zeggen dat overmorgen ook nog kan, zodat ze ruimte heeft',
@@ -1118,7 +1118,7 @@ export default {
       title: 'Blijven staan',
       pre: [
         {
-          q: 'Je hebt vriendelijk nee gezegd tegen een collega. Even later vraagt hij het weer, en er is niets bij gekomen. Wat doe je?',
+          q: 'Een collega vroeg je om hulp en je hebt vriendelijk nee gezegd. Even later vraagt hij het weer, zonder iets nieuws. Je wilt bij je nee blijven en geen ruzie krijgen. Wat doe je?',
           hint: 'Bedenk bij elke optie wat hij daarna zou kunnen terugzeggen.',
           options: [
             'Een nieuwe reden geven, zodat hij ziet dat het echt niet kan',
@@ -1204,7 +1204,7 @@ export default {
       said: 'Wat managers zeggen: “Zeg liever nu dat het niet past dan over drie weken dat het niet af is.”',
       recall: [
         {
-          q: 'Een collega wil dat je woensdag aan zijn offerte meewerkt. Je zei al nee. Hij zegt: “Kom op, het is zo gedaan, en jij bent er zo goed in.” Wat is het beste antwoord?',
+          q: 'Een collega wil dat je woensdag aan zijn offerte meewerkt. Je zei al nee. Hij zegt: “Kom op, het is zo gedaan, en jij bent er zo goed in.” Je wilt bij je nee blijven en de sfeer goed houden. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Kijk bij elke zin wat hij nu nog kan voorstellen.',
           options: [
@@ -1229,7 +1229,7 @@ export default {
           why: 'Een compliment verandert niets aan april. Neemt Lisa werk over, dan schuift er iets en kun je praten. Schuift het rapport naar juni, dan is je reden weg.',
         },
         {
-          q: 'Je zei nee tegen een extra analyse, omdat het verzamelen van de data twee dagen kost. Nu blijkt dat de data er al is. Je wilt het alsnog doen. Wat zeg je?',
+          q: 'Een collega vroeg je een paar keer om een extra analyse. Je zei nee, omdat het verzamelen van de data twee dagen kost. Nu blijkt dat de data er al is, dus je wilt het toch doen. Hij mag alleen niet leren dat aandringen bij jou helpt. Wat zeg je?',
           hint: 'Wat leert hij van jouw zin voor de volgende keer dat jij nee zegt?',
           options: [
             '“De data is er al, dat wist ik niet. Dan doe ik de analyse, en heb je hem donderdag.”',
@@ -1420,7 +1420,7 @@ export default {
           why: 'Deze drie noemen iets wat hij echt deed. De andere twee gaan over jou, en maken je vraag alvast onbelangrijk. Beleefd klinkt dat wel, maar hij heeft er niets aan.',
         },
         {
-          q: 'Je vraagt een nieuwe teamgenoot of hij zaterdag bardienst doet. Hij kijkt weg en zegt: “Ik zal kijken wat ik kan doen.” Wat zeg je?',
+          q: 'Je vraagt een nieuwe teamgenoot of hij zaterdag bardienst doet. Hij kijkt weg en zegt: “Ik zal kijken wat ik kan doen.” Je hebt liever een eerlijk antwoord dan een halve toezegging. Wat zeg je?',
           hint: 'Er zijn twee dingen die hij kan bedoelen. Na welke zin weet je welk van de twee het is?',
           options: [
             '“Komt zaterdag slecht uit? Zeg het gerust, dan zoek ik een andere dag.”',
@@ -1459,7 +1459,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je snauwde tegen een teamgenoot die de shirts was vergeten te wassen. Zondag moeten ze schoon zijn. Wat zeg je?',
+          q: 'Je snauwde tegen een teamgenoot die de shirts was vergeten te wassen. Je wilt dat goedmaken, maar de shirts moeten zondag wel schoon zijn en dat blijft zijn taak. Wat zeg je?',
           hint: 'Je hebt twee dingen te regelen: hoe je deed en wat er zondag nodig is. Kijk of ze allebei heel blijven.',
           options: [
             '“Sorry dat ik zo deed, maar je was ze wel vergeten. Zondag moeten ze schoon zijn.”',
@@ -1838,7 +1838,7 @@ export default {
           why: 'Die drie zeggen iets waars: je weet het niet, je wilt aanvulling of je houdt het gesprek open. ‘Volgens mij’ is dus niet per se fout. Of je zelf hebt gemeten weet je wel, en de sorry voegt niets toe.',
         },
         {
-          q: 'Je teamlead vraagt of de pilot werkt. De doorlooptijd daalde, maar je hebt pas vier dagen gemeten. Wat zeg je?',
+          q: 'Je teamlead moet vandaag weten of de pilot werkt. De doorlooptijd daalde, maar je hebt pas vier dagen gemeten. Je wilt geen onzin vertellen en ook niets achterhouden. Wat zeg je?',
           hint: 'Welke delen van wat je weet staan vast, en welke niet?',
           options: ['Ik denk dat het misschien wel een beetje werkt, toch?', 'Het werkt, de doorlooptijd is omlaag en blijft zo.', 'Daar kan ik pas iets over zeggen als de pilot klaar is.', 'De tijd daalde; na vier dagen weet ik niet of dat blijft.'],
           answer: 'De tijd daalde; na vier dagen weet ik niet of dat blijft.',
@@ -1852,7 +1852,7 @@ export default {
           why: 'Je mag beslissen en je weet waarop. Erin geloven is nog geen meting, en verwacht je kritiek, dan is dat juist een reden om eerst te vragen.',
         },
         {
-          q: 'Je vroeg de operators wat er niet klopt aan je idee: de gereedschapskar naast de machine. Een operator zegt: “Dan staat hij voor het luik.” Wat zeg je?',
+          q: 'Je vroeg de operators wat er niet klopt aan je idee: de gereedschapskar naast de machine. Een operator zegt: “Dan staat hij voor het luik.” Je wilt een plek die voor iedereen werkt. Wat zeg je?',
           hint: 'Wat gebeurt er na elke zin met je idee, en met wat de operator net zei?',
           options: ['Daar vinden we wel iets op, de kortere afstand telt.', 'Dan laten we de kar staan, jullie weten het beter.', 'Dat had ik niet gezien. Waar kan de kar dan wel?', 'Goed punt, dat bekijken we maandag nog een keer.'],
           answer: 'Dat had ik niet gezien. Waar kan de kar dan wel?',
@@ -1868,7 +1868,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Wat is de beste reactie?',
+          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Je wilt eerlijk zijn, maar hij moet ook met je mee blijven denken. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Je wilt je meting overeind houden en ook horen wat hij weet.',
           options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Sorry, misschien klopt mijn meting niet, ik wil niet lastig zijn.'],
@@ -1895,7 +1895,7 @@ export default {
       title: 'Onzeker én stevig',
       pre: [
         {
-          q: 'De directeur vraagt wat een nieuwe werkvolgorde oplevert. Je schat 35 duizend euro per jaar als ook de nachtploeg meedoet, en 20 duizend als dat niet lukt. Wat zeg je?',
+          q: 'De directeur vraagt wat een nieuwe werkvolgorde oplevert. Je schat 35 duizend euro per jaar als ook de nachtploeg meedoet, en 20 duizend als dat niet lukt. Hij gaat dit in zijn begroting zetten en mag later niet verrast worden. Wat zeg je?',
           hint: 'Wat heeft de directeur nodig om er goed op te kunnen beslissen?',
           options: ['Dat kan oplopen tot 35 duizend euro per jaar', '20 tot 35 duizend, het hangt af van de nachtploeg', 'Moeilijk te zeggen, het kan nog beide kanten op', 'Ongeveer 27.500 euro per jaar, gemiddeld gezien'],
           answer: '20 tot 35 duizend, het hangt af van de nachtploeg',
@@ -1983,7 +1983,7 @@ export default {
           why: 'Een meting met een datum geeft hem een moment om opnieuw te beslissen. ‘In de gaten houden’ belooft niets dat hij kan plannen.',
         },
         {
-          q: 'Je schat dat een nieuwe looproute 6 tot 10 uur per week scheelt. De teamleider zegt: “Ik moet vandaag één getal in het rooster zetten.” Wat is het beste antwoord?',
+          q: 'Je schat dat een nieuwe looproute 6 tot 10 uur per week scheelt. De teamleider zegt: “Ik moet vandaag één getal in het rooster zetten.” Valt de besparing tegen, dan komt hij mensen tekort. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wat merkt de teamleider als het straks anders uitvalt?',
           options: ['Eén getal kan ik niet geven, het blijft een bereik.', 'Zet er 8 uur in, het midden tussen mijn twee grenzen.', 'Zet er 6 uur in. Op de 14e meet ik en stel ik bij.', 'Zet er 10 uur in, dan haalt het rooster er het meeste uit.'],
@@ -2000,7 +2000,7 @@ export default {
           why: 'Beide blijven bij de meting en geven houvast; bij een doorlooptijd is zeven de voorzichtige kant. Een ‘ja’ belooft de beste uitkomst, en hopen of afwachten geeft de klant niets om op te plannen.',
         },
         {
-          q: 'De directeur wil één getal voor zijn begroting. Je zegt: “Reken met 20 duizend tot ik de nachtploeg heb gemeten.” Hij leunt achterover en zegt niets. Wat doe je?',
+          q: 'De directeur wil één getal voor zijn begroting. Je zegt: “Reken met 20 duizend tot ik de nachtploeg heb gemeten.” Hij leunt achterover en zegt niets. Je staat achter dat getal. Wat doe je?',
           hint: 'Is er iets dat je antwoord nog mist?',
           options: ['Wachten tot hij reageert', 'Nog een voorwaarde toevoegen', 'Alsnog een hoger getal noemen', 'Vragen of dat getal zo goed is'],
           answer: 'Wachten tot hij reageert',
@@ -2356,7 +2356,7 @@ export default {
           why: 'Dit is gebeurd en jij was erbij. “Iedereen” kun je niet waarmaken, en over de sfeer of een klant die misschien weggaat kan hij met je in discussie.',
         },
         {
-          q: 'Je hoort jezelf terug: “Het gaat om de vrachtwagen van gisteren. Je tekende de vrachtbrief zonder te tellen. We kwamen vanmorgen zes dozen tekort. Dat gaat bij jou eigenlijk al maanden zo. Tel je de lading van vanmiddag voordat je tekent?” Welke zin haal je eruit?',
+          q: 'Je hoort jezelf terug: “Je tekende de vrachtbrief zonder te tellen. We kwamen vanmorgen zes dozen tekort. Dat gaat bij jou eigenlijk al maanden zo. Tel je de lading van vanmiddag voordat je tekent?” Je wilt dat hij luistert en niet in de verdediging schiet. Welke zin haal je eruit?',
           hint: 'Over welke zin gaat hij waarschijnlijk met je in discussie?',
           options: [
             '“Je tekende de vrachtbrief zonder te tellen.”',
@@ -2417,7 +2417,7 @@ export default {
       title: 'Vragen of zeggen',
       pre: [
         {
-          q: 'Je collega Hidde plant een meting op vrijdagmiddag. Jij weet dat de lijn dan stilstaat. Wat zeg je tegen hem?',
+          q: 'Je collega Hidde plant een meting op vrijdagmiddag. Jij weet dat de lijn dan stilstaat. Hij kan het vandaag nog verzetten. Wat zeg je tegen hem?',
           hint: 'Wie van jullie twee heeft iets wat de ander niet heeft?',
           options: [
             '“Vrijdagmiddag staat de lijn stil, dus dan meet je niets.”',
@@ -2503,7 +2503,7 @@ export default {
       said: 'Wat leerlingen zeggen: “Ik hoor liever wat je denkt dan dat ik het moet raden uit je vragen.”',
       recall: [
         {
-          q: 'Een nieuwe collega laat je een offerte zien en vraagt: “Zal ik dit zo naar de klant sturen?” Je ziet dat het totaal niet klopt. Wat zeg je?',
+          q: 'Een nieuwe collega laat je een offerte zien en vraagt: “Zal ik dit zo naar de klant sturen?” Je ziet dat het totaal niet klopt. De klant wacht erop, dus hij wil hem nu versturen. Wat zeg je?',
           hint: 'Wat weet jij al, en wat vraagt hij van je?',
           options: [
             '“Wat vind je zelf van de bedragen die erin staan?”',
@@ -2527,7 +2527,7 @@ export default {
           why: 'Hij heeft kennis die jij mist en hij moet er zelf mee verder. In de andere drie weet jij iets wat nu nodig is, of er wordt om je mening gevraagd.',
         },
         {
-          q: 'Een collega wil morgen een nieuwe looproute invoeren. Jij vindt dat de operators er eerst naar moeten kijken, en dat is niet gebeurd. Wat zeg je?',
+          q: 'Een collega wil morgen een nieuwe looproute invoeren. Jij vindt dat de operators er eerst naar moeten kijken, en dat is niet gebeurd. Je wilt dat hij meteen weet wat jij vindt. Wat zeg je?',
           hint: 'Stel dat jij die collega bent. Na welke zin hoef je niet te raden wat er bedoeld wordt?',
           options: [
             '“Denk je niet dat de operators hier iets van gaan vinden?”',
@@ -2539,7 +2539,7 @@ export default {
           why: 'Je hebt al een mening, dus zeg die met je reden. In de drie vragen hoort hij dat er iets mis is, en moet hij raden wat jij wilt.',
         },
         {
-          q: 'Je zei tegen Wouter: “Ik vind je planning te krap.” Hij legt nu al twee minuten uit waarom alles klopt, en jullie komen niet verder. Wat zeg je?',
+          q: 'Je zei tegen Wouter: “Ik vind je planning te krap.” Hij legt nu al twee minuten uit waarom alles klopt, en jullie komen niet verder. Je wilt dat hij weer naar de planning kijkt in plaats van naar jou. Wat zeg je?',
           hint: 'Zeggen leverde verdediging op. Wat heb je nog niet geprobeerd?',
           options: [
             '“Tel de dagen maar na, dan zie je zelf dat het niet past.”',
@@ -2576,7 +2576,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je bespreekt met een collega een stilstand aan station 3. Welke zinnen zijn echte vragen? Kies alle juiste antwoorden.',
+          q: 'Je bespreekt met een collega een stilstand aan station 3 en wilt weten wat er gebeurde. Sommige vragen zijn eigenlijk een oordeel met een vraagteken erachter. Welke zinnen zijn echte vragen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Kun je bij de vraag met elk antwoord iets, of hoop je op één antwoord?',
           options: [
@@ -2613,7 +2613,7 @@ export default {
       title: 'Slecht nieuws voorop',
       pre: [
         {
-          q: 'Je moet teamleider Ilse vertellen dat haar nieuwe heftafel zes weken later komt. Waarmee begin je?',
+          q: 'Je moet teamleider Ilse vertellen dat haar nieuwe heftafel zes weken later komt. Zij moet er haar planning op aanpassen. Waarmee begin je?',
           hint: 'Na welke zin weet ze wat er voor haar verandert?',
           options: [
             '“We zijn hier de afgelopen weken heel druk mee geweest.”',
@@ -2714,7 +2714,7 @@ export default {
           why: 'Dit is wat er voor hem verandert. De zieke trainer is de oorzaak: waar, en die komt daarna. Bij het voorstel en de goede scanners hoort hij nog niet eens dat er iets vervalt.',
         },
         {
-          q: 'Bij welk slecht nieuws past één waarschuwende zin vooraf? Kies alle juiste antwoorden.',
+          q: 'Soms zeg je vóór slecht nieuws eerst: “Ik heb minder leuk nieuws voor je.” Dan kan de ander zich even schrap zetten. Bij welk nieuws past dat? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Vraag je bij elk geval af: raakt het de ander zelf, en moet er nu meteen iets gebeuren?',
           options: [
@@ -2728,7 +2728,7 @@ export default {
           why: 'Een contract, een genoemde datum en een afgewezen voorstel raken de persoon zelf. Bij de losse afscherming kan iemand gewond raken: zeg het direct. Een planning die een dag later hangt is lastig, maar gaat niet over hem.',
         },
         {
-          q: 'Je vertelde Ilse net dat haar heftafel zes weken later komt. Er valt nog veel uit te leggen, over de oorzaak en over haar planning. Je was eerst even stil. Ze kijkt je aan en zegt nog niets. Wat zeg je?',
+          q: 'Je vertelde Ilse net dat haar heftafel zes weken later komt. Je kunt nog veel uitleggen, over de oorzaak en over haar planning. Je bent even stil, en zij zegt ook niets. Je wilt dat ze nu hoort wat voor haar het belangrijkst is. Wat zeg je?',
           hint: 'Wie weet op dit moment het best wat zij nodig heeft?',
           options: [
             '“De maker van je heftafel wacht op een onderdeel.”',

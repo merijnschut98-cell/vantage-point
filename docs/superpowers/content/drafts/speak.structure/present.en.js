@@ -7,7 +7,7 @@ export default {
       title: 'Open, three points, close',
       pre: [
         {
-          q: 'At the end of a workshop in the invoicing department you get three minutes. Which sentence do you open with?',
+          q: 'At the end of a workshop in the invoicing department you get three minutes to close. People are tired, and you want them to know what to listen for. Which sentence do you open with?',
           hint: 'They want to go home. What should they know after your first sentence?',
           options: [
             '“Before I start: thank you for being here this whole afternoon.”',
@@ -183,7 +183,7 @@ export default {
       title: 'From point to point',
       pre: [
         {
-          q: 'You are showing visitors round and have finished at the sorter. Now you are walking to the loading dock. What do you say on the way?',
+          q: 'You are showing visitors round and have finished at the sorter. Now you are walking to the loading dock. You want them to follow the tour as one story. What do you say on the way?',
           hint: 'Someone at the back stopped listening for a moment. What helps her most?',
           options: [
             '“Right, now we’ll walk on to the loading dock, just follow me.”',

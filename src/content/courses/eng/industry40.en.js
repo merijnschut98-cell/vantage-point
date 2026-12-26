@@ -185,27 +185,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Data quality has several dimensions. Which question goes with each?",
+          "q": "You check whether the stop records of a line can be trusted. You do that on four points. Which question goes with each point?",
           "kind": "match",
           "pairs": [
             [
               "Completeness",
-              "Are all required values there?"
+              "Is everything filled in for each stop?"
             ],
             [
               "Uniqueness",
-              "Is each real event recorded only once?"
+              "Is each stop in there just once?"
             ],
             [
               "Timeliness",
-              "Are the data there when the decision is made?"
+              "Are the data there in time for the morning meeting?"
             ],
             [
               "Consistency",
-              "Do two systems agree about the same fact?"
+              "Do two systems say the same about the same stop?"
             ]
           ],
-          "why": "Each dimension asks its own question. Accuracy and validity are the other two: does the value match what happened, and does it fit the agreed format?"
+          "why": "Data can be good on one point and not on another. A list without empty fields can still contain double stops, or arrive after the meeting. That is why you ask the questions separately. There are two more: is the value right, and is it in the agreed form?"
         }
       ],
       "situation": {
@@ -260,7 +260,7 @@ export default {
             "The machines miss most of the long breakdowns of the month"
           ],
           "answer": "The machines show far more stop time, mostly in short stops",
-          "why": "People log long stops and forget the many short ones; machines record every stop to the second."
+          "why": "Nobody writes down a stop of forty seconds: by the time you have a pen, the line is running again. The machine does see it, and all the others like it. Together they often add up to hours. Long breakdowns usually are on paper, because they stand out."
         }
       ],
       "parts": [
@@ -353,16 +353,16 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A plant records its stops automatically and asks the operator for a reason only above a set length. The weekly total shows far more stop time than the chart of stops by reason. A manager says the system is losing data. What is your reply?",
+          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
           "options": [
-            "Agreed: the sensors failed to pick up the stops with no reason",
-            "Agreed: a stop that gets no reason also loses its length",
-            "Not so: the short stops are counted but are not given a reason",
-            "Not so: the total counts a number of the longer stops a second time"
+            "You are right: the sensors missed the stops without a reason",
+            "You are right: a stop without a reason also loses its length",
+            "Not so: short stops do count, but they get no reason",
+            "Not so: the total counts some of the long stops twice"
           ],
-          "answer": "Not so: the short stops are counted but are not given a reason",
+          "answer": "Not so: short stops do count, but they get no reason",
           "hint": "Which stops can appear in one figure and not in the other?",
-          "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
+          "why": "The machine records every stop and its length itself, so the total holds them all. A person fills in the reason, and is asked only after five minutes. Many short stops together are then hours without a reason. Nothing is lost, you just do not know yet why the machine stops briefly so often."
         },
         {
           hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each signal to the way it is best captured.",
+          "q": "You connect a machine to get data out of it. How often do you record each signal?",
           "kind": "match",
           "pairs": [
             [
-              "Machine state: running or stopped",
-              "As an event, the moment it changes"
+              "Whether the machine runs or stands still",
+              "At the moment it changes"
             ],
             [
-              "Temperature of an oven",
-              "A value every few seconds"
+              "The temperature of an oven",
+              "One value every few seconds"
             ],
             [
-              "Vibration of a gearbox",
-              "Thousands of samples per second"
+              "The vibration of a gearbox",
+              "Thousands of times per second"
             ]
           ],
-          "why": "A state is best caught the moment it changes. A slow temperature needs a look every few seconds. Vibration moves so fast that you need more than twice its highest frequency."
+          "why": "An oven warms up slowly, so measuring more often mostly fills your disks. Vibration goes back and forth hundreds of times a second; measure too little and you miss it. And running or standing still changes only now and then: there you want the exact moment."
         }
       ],
       "situation": {
@@ -615,10 +615,10 @@ export default {
         },
         {
           hint: 'The standard must show what the machine can really do. Where do you get that: from wishes, averages or something else?',
-          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real speed with an ideal time per part, which you have to fill in. Where do you get that time?",
+          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real time per part with an ideal time, which you have to fill in. Where do you get that ideal time?",
           "options": [
             "From the nameplate, or the best speed the machine has proven",
-            "From the cost price, because finance already works with it",
+            "From the cost price, because finance already works with that time",
             "From last year’s average, because that was really measured",
             "From the planner, who agreed it with the line leader"
           ],
@@ -854,7 +854,7 @@ export default {
             "Cleaned data always load more slowly than the raw data"
           ],
           "answer": "The cause stays, and each new report must repeat it",
-          "why": "The bad records keep being made, and every report needs its own copy of the fix."
+          "why": "If you repair a wrong number in the report, it is still wrong in the source. Tomorrow another one arrives, and a colleague with a different report sees the old error. So find out where the number is entered wrongly, and fix it there once."
         },
         {
           "q": "A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?",
@@ -865,7 +865,7 @@ export default {
             "A uniqueness check: is no row recorded twice?"
           ],
           "answer": "A freshness check: has the value changed lately?",
-          "why": "A frozen value is valid and in range; only a check on change over time spots it."
+          "why": "72.0 °C is a neat value: a number, within the limits, and not a duplicate. So one reading tells you nothing. Only when you look at time does it stand out: a real temperature always moves a little. If it stays exactly the same for an hour, the sensor is suspect."
         },
         {
           "q": "You buy a file with data about parts: name, size, material. The supplier says it follows ISO 8000, a standard for the quality of data. What does the plant mainly gain from that?",
@@ -879,7 +879,7 @@ export default {
           "why": "If one party writes “stainless steel” and another “SS 304”, a system does not see that they are the same. The standard lays down how you describe and exchange such things. Whether the size that was filled in is right, you still have to check yourself."
         },
         {
-          "q": "Which of these make a data quality scorecard useful rather than decoration? Select all that apply.",
+          "q": "A scorecard shows how good a plant’s data are. What makes sure people really get something out of it? Select all that apply.",
           "kind": "all",
           "options": [
             "It is looked at once a year during the audit",
@@ -895,7 +895,7 @@ export default {
             "It shows pass rates per rule, per line and per week",
             "It tells readers how far to trust the report"
           ],
-          "why": "A scorecard works when readers see it with the report, the numbers are split enough to point at a cause, and a named owner acts. A yearly look comes too late to steer."
+          "why": "The reader of a report wants to know: can I trust this? That is why the scorecard sits next to it. If you see the score per rule, line and week, you also know where it goes wrong. And without an owner nothing happens with a bad score. Looking once a year comes too late to steer."
         }
       ],
       "practice": [
@@ -1095,14 +1095,14 @@ export default {
             "Monitoring the most important numbers at a glance"
           ],
           "answer": "Monitoring the most important numbers at a glance",
-          "why": "Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports."
+          "why": "Think of the dashboard in a car: one glance and you know whether all is well. If you want to know why something goes wrong, you need more time and more detail. According to Few that belongs in a separate report, because on one crowded screen you find neither quickly."
         },
         {
-          "q": "Which of these questions belong before you build a dashboard? Select all that apply.",
+          "q": "You are going to build a dashboard. Which questions do you ask before that? Select all that apply.",
           "kind": "all",
           "options": [
             "Who looks at it, and in which meeting?",
-            "Which data are easiest to pull from the MES?",
+            "Which data are easiest to pull from the machines?",
             "What will they decide with it?",
             "How many gauges can fit on one screen?",
             "Which numbers support that decision?"
@@ -1112,7 +1112,7 @@ export default {
             "What will they decide with it?",
             "Which numbers support that decision?"
           ],
-          "why": "A dashboard serves a decision: who, in which meeting, which numbers. What is easy to pull and how many gauges fit are the wrong starting points."
+          "why": "Start with the people: who is in the meeting and what do they have to decide there? Then you know which numbers are needed. If you start with the data that happen to be easy to get, you end up with a full screen nobody decides anything with. How many gauges fit says nothing about its use either."
         }
       ],
       "practice": [
@@ -1435,7 +1435,7 @@ export default {
             "A line screen: plan versus actual for this hour"
           ],
           "answer": "A line screen: plan versus actual for this hour",
-          "why": "He needs to know now, in the shift, so he can still act. The other displays come too late and show too much."
+          "why": "He wants to know now whether he is behind, so he can still add someone or have a fault fixed. Two numbers are enough for that: how many should there have been this hour, and how many are there? A weekly or monthly report only comes when the shift is over."
         }
       ],
       "parts": [
@@ -1561,18 +1561,18 @@ export default {
             "Screens cannot show red and green at once"
           ],
           "answer": "Many men cannot tell red from green well",
-          "why": "Roughly 1 in 12 men has a red-green colour vision deficiency; add a symbol or text."
+          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. So add a word or a sign, such as a tick or a cross. Then everyone can read it."
         },
         {
           "q": "Above the line hangs a lamp with which an operator shows that help is needed. Which tool is that?",
           "options": [
             "A performance board that shows the plan per shift",
             "A Pareto: the biggest causes of loss in a row",
-            "An andon: a signal with which you call for help",
+            "An andon, with a cord or button at the workplace",
             "A short meeting at the line when the shift starts"
           ],
-          "answer": "An andon: a signal with which you call for help",
-          "why": "An andon, often a light or a sound, calls for help at once when there is a problem."
+          "answer": "An andon, with a cord or button at the workplace",
+          "why": "Andon is Japanese for lantern. The operator pulls a cord or presses a button, the lamp comes on and someone comes to help. That way the operator does not have to leave the spot and a problem does not wait. A board or a Pareto only shows how things are going, it calls nobody."
         },
         {
           "q": "A plant manager wants to hang the new Power BI report, with eight filters, above line 3 for the operators. What is the main problem?",
@@ -1672,7 +1672,7 @@ export default {
             "The number of breakdowns in the plant drops sharply"
           ],
           "answer": "People filter them into a folder and stop reading",
-          "why": "Too many alerts teach people to ignore them, including the one that matters."
+          "why": "Three hundred a week is about sixty per working day. For most of them nobody has to do anything, so the team learns that you can skip them. Then you also miss the one that does matter. Fewer alerts, each with a clear action, helps more than adding another colour."
         }
       ],
       "parts": [
@@ -1778,15 +1778,15 @@ export default {
           "answer": "Nobody can read that many per shift, so the important one drowns"
         },
         {
-          "q": "A system sends a message to the maintenance team. When is that an alert that really calls for action?",
+          "q": "A system can send the maintenance team an alert: a message that interrupts people in their work. When is that justified?",
           "options": [
-            "It goes to as many people on the list as possible at once",
-            "It is marked red and sounds loud on the line screen",
-            "It shows a KPI compared with its target",
-            "Someone can and must do something about it now"
+            "When as many people as possible get it at once",
+            "When the message is red and sounds loud",
+            "When it shows a KPI next to its target",
+            "When someone can and must act on it now"
           ],
-          "answer": "Someone can and must do something about it now",
-          "why": "An alert nobody can act on is information; it belongs on a dashboard."
+          "answer": "When someone can and must act on it now",
+          "why": "Ask of each message: what does someone have to do now? If there is no answer, it is information and belongs on a dashboard, where you look when it suits you. Red or loud does not make a message more important, and more recipients makes everyone think someone else will pick it up."
         },
         {
           "q": "The team is setting the threshold for a new alert. Where should that value usually come from?",
@@ -1797,7 +1797,7 @@ export default {
             "The value the supplier advises in the manual"
           ],
           "answer": "The process’s own normal variation",
-          "why": "Normal variation shows when something has really changed; a target only says where you want to be."
+          "why": "A process always moves a little. If you put the threshold inside that movement, the alert goes off all day. If you put it just outside, an alert means something really is different. A target says where you want to go, not what is normal today."
         },
         {
           "q": "A system sent a team 240 warnings last month. For 12 of them the team did something; for the rest nothing was the matter. What does that say?",
@@ -1825,7 +1825,7 @@ export default {
             "Escalate to the next level if the owner does not respond in time",
             "Review the alerts monthly and remove those nobody acted on"
           ],
-          "why": "Grouping cuts noise, escalation makes sure someone responds, and a monthly review prunes the rules. A list of recipients means nobody owns it, and unchecked new rules multiply."
+          "why": "One failure can give ten alerts; grouped, that is one. If the owner does not respond, it goes to the next person, so it does not lie around. And every month you clear out what nobody used. A mailing list looks safe, but then everyone thinks someone else is doing it."
         }
       ],
       "practice": [
@@ -2013,7 +2013,7 @@ export default {
             "A reboot can stop a line or put safety at risk"
           ],
           "answer": "A reboot can stop a line or put safety at risk",
-          "why": "OT puts availability and safety first, so every change is planned and tested."
+          "why": "An office PC restarts quickly over lunch. If the computer of an oven does that, the line stops or for a moment nothing controls the process. So you test each update first and wait for a planned stop. Patches do exist, then; they just come later."
         },
         {
           "q": "A data project wants to read signals directly from a machine’s controller (PLC). Who must you involve first?",
@@ -2024,7 +2024,7 @@ export default {
             "The supplier of the data platform, who knows the signals"
           ],
           "answer": "The controls engineer or machine builder, and OT security",
-          "why": "They own the PLC and the network; a careless connection can load the PLC or open a security hole."
+          "why": "A PLC is busy with the machine. If you ask it for too much data or too often, it can slow down. And each new connection is a possible way in for an attacker. The control engineer knows what the PLC can take, OT security how to connect it safely. The platform supplier comes after that."
         },
         {
           "q": "A manager wants a screen that shows this hour’s output of line 2. Which source can deliver that in time?",
@@ -2594,7 +2594,7 @@ export default {
             "Ongoing costs: integration, licences, support, time"
           ],
           "answer": "Ongoing costs: integration, licences, support, time",
-          "why": "Hardware is visible and cheap; the recurring costs and the effort to keep data and people engaged are not."
+          "why": "You buy a sensor once and it is on the quote. But after that you pay every year for licences, for someone who keeps the connections working and for the time of people who work with the numbers. None of that is on a quote. So ask: what does this cost in year three?"
         }
       ],
       "parts": [
@@ -2719,7 +2719,7 @@ export default {
             "Using a separate test network that won’t be used later"
           ],
           "answer": "A baseline and success criteria agreed up front",
-          "why": "Without a baseline and agreed criteria, every pilot can be called a success and nothing gets decided."
+          "why": "Say downtime is 8% after three months. Is that good? You only know if you have the figure from before the pilot and agreed beforehand what drop is enough. Otherwise anyone can call the result a success, and nobody decides. The easiest machine says little about the others."
         },
         {
           "q": "A project wants to send data from the machine controllers (PLCs) to the cloud. Nobody outside must be able to reach the machines because of it. How do you make that connection?",
@@ -2733,7 +2733,7 @@ export default {
           "why": "The machines put their data in the in-between network (a DMZ) and the cloud collects them there. So there is no direct route from the internet to a controller. A 4G router creates just such a route, and on the office network one infected laptop can already reach the machines."
         },
         {
-          "q": "Which of these help a rollout of machine data succeed on the floor? Select all that apply.",
+          "q": "A plant is going to work with machine data on the floor. What helps to make that succeed? Select all that apply.",
           "kind": "all",
           "options": [
             "Operators see less paperwork or fewer arguments about the numbers",
@@ -2747,7 +2747,7 @@ export default {
             "A daily meeting that uses the data",
             "Someone can say who will act differently on Monday, and in which meeting"
           ],
-          "why": "People adopt data that help them, in a meeting that uses them. Blaming people and connecting everything before there is a result both push the floor away."
+          "why": "Operators join in if it gives them something, such as less writing. And data only do something if there is a meeting where someone takes a decision on them. If you use them to see who made mistakes, nobody fills in anything honestly any more. If you connect everything first, the floor sees no result for months."
         }
       ],
       "practice": [
@@ -2980,7 +2980,7 @@ export default {
             "A model learns from labelled images which parts are scratched",
             "A model learns from past failures which sensor patterns come before them"
           ],
-          "why": "Machine learning finds a pattern from examples. A rule that a person wrote, such as a limit, is not learned."
+          "why": "Ask yourself who thought of the limit. If a person said “over 10.05 mm is wrong”, the computer only carries out a rule. If it gets thousands of examples and finds the difference by itself, it is machine learning. That is handy when you cannot write the rule down yourself, as with scratches."
         }
       ],
       "practice": [
@@ -3178,7 +3178,7 @@ export default {
           "why": "A model that must recognise failures needs many failures to learn from. There are none here. Ordinary running hours there are plenty of. The model learns from those and warns when something differs. The drawback: it does not say what is failing, so a technician still has to go and look."
         },
         {
-          "q": "A model flags a bearing fault three days ahead. The spare bearing takes two weeks to arrive. What does that tell you?",
+          "q": "A model sees bearing damage coming: in three days the bearing will fail. A new bearing takes two weeks to arrive. What is the problem here?",
           "options": [
             "The model is perfect and needs no change",
             "The bearing fault must be repaired right now",
@@ -3186,35 +3186,35 @@ export default {
             "It warns too late to plan the repair"
           ],
           "answer": "It warns too late to plan the repair",
-          "why": "Warning time must exceed the time to get parts and plan the job; otherwise keep a spare or warn earlier."
+          "why": "The model may well be right, but it is of little use to you: in three days the new bearing will be nowhere near. The warning has to come earlier than the delivery time plus the time to plan the job. If that cannot be done, keep a spare bearing in stock. Then three days is enough."
         },
         {
-          "q": "Which maintenance strategy acts when vibration passes a set limit?",
+          "q": "A sensor measures the vibration of a bearing. If it goes over a set limit, the technician schedules a new bearing. What kind of maintenance is this?",
           "options": [
             "Condition-based maintenance",
-            "Preventive maintenance at fixed intervals",
-            "Reactive maintenance after a breakdown",
-            "Run-to-failure maintenance"
+            "Maintenance at fixed times",
+            "Maintenance after a failure",
+            "Running the bearing until it breaks"
           ],
           "answer": "Condition-based maintenance",
           "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."
         },
         {
-          "q": "Which statements about predicting remaining useful life are true? Select all that apply.",
+          "q": "A model predicts how long a machine will last before it fails. Which statements are true? Select all that apply.",
           "kind": "all",
           "options": [
-            "It is supervised: it needs many failures with the data leading up to them",
-            "It works from data of normal running alone, like anomaly detection",
+            "The model needs many failures, with the data leading up to them",
+            "Data of normal running are enough for the model to learn from",
             "Few plants have enough failure data for one type of asset",
             "It works well on assets that are repaired long before they fail",
             "Fleets of similar assets can give enough failure data"
           ],
           "answers": [
-            "It is supervised: it needs many failures with the data leading up to them",
+            "The model needs many failures, with the data leading up to them",
             "Few plants have enough failure data for one type of asset",
             "Fleets of similar assets can give enough failure data"
           ],
-          "why": "Predicting the time to failure is a supervised task that needs failures with their lead-up. Repairing early removes exactly those examples, which is why fleets of similar assets help."
+          "why": "To learn how long something will still last, the model must often have seen how it failed. One plant usually has too few examples of that, certainly if everything is repaired in time. Many similar machines together give more. Looking for deviations (anomaly detection) does work with normal data alone."
         },
         {
           "q": "A plant fits vibration sensors to twelve gearboxes. If one vibrates differently from usual, a message goes out. Nobody has agreed who looks at that message. What is most likely to happen?",
@@ -3479,7 +3479,7 @@ export default {
             "Inspectors who disagree on borderline parts",
             "A new supplier whose material looks unlike the training images"
           ],
-          "why": "The model can only copy what it was shown: too few images, inconsistent labels and unfamiliar material all weaken it. Varied training images and agreed labels help."
+          "why": "The model copies what it has seen. If it saw a defect only five times, it recognises it badly. If one inspector calls a scratch good and another calls it bad, it learns both. And it does not know new material. Photos with a lot of variation in light, and agreements about the limit, make it better."
         }
       ],
       "practice": [

@@ -119,7 +119,7 @@ export default {
           why: '33 − 6 = 27 weeks of iterations, and 27 / 3 = 9. Each of those 9, the first one included, is a chance to adjust to what users say.',
         },
         {
-          q: 'Which value is in the Agile Manifesto?',
+          q: 'The Agile Manifesto from 2001 says what agile teams value more: “this over that”. Which of these sentences is really in it?',
           options: [
             'Following a plan over responding to change',
             'Comprehensive documentation over working software',
@@ -246,7 +246,7 @@ export default {
             'The team should keep a pace it can sustain indefinitely',
           ],
           answer: 'The team should keep a pace it can sustain indefinitely',
-          why: 'Principle 8 asks for a sustainable pace. Months of overtime cause more mistakes and cost you people.',
+          why: 'After three months without a weekend people make mistakes, and those cost time again later. Some leave. Working on once is possible, but not as a habit. A sustainable pace is the eighth of the twelve principles.',
         },
       ],
       parts: [
@@ -327,15 +327,15 @@ export default {
       said: 'What engineers say: “We can always add those fields later. Let’s first see what they actually use.”',
       recall: [
         {
-          q: 'According to the Agile Manifesto, what is the primary measure of progress?',
+          q: '“We’re at 80%,” a team of programmers has been saying for two months. You want to know how far it really is. What do you look at above all, according to the Agile Manifesto?',
           options: [
             'The hours the team works',
             'The percentage complete in the status report',
-            'Working software',
+            'Software that you can already use and that works',
             'The number of lines of code written',
           ],
-          answer: 'Working software',
-          why: 'Principle 7. Something users can use now says more than any percentage on paper.',
+          answer: 'Software that you can already use and that works',
+          why: 'You can keep saying “80% done” for months. If you show a screen that works, everyone sees how far you are, and you hear at once what isn’t right yet. This is the seventh of the twelve principles.',
         },
         {
           q: 'A software team wants to build an extra feature just to be safe, though nobody asked for it. A colleague points to the principles behind agile working. Which principle argues against that extra feature?',
@@ -350,16 +350,16 @@ export default {
         },
         {
           lintOk: 'Reading debt literally, as money carried over, is the mistake this term question tests.',
-          q: 'What is technical debt?',
+          q: 'A programmer says: “This screen works, but there’s a lot of technical debt in it.” What does he mean?',
           hint: 'In this comparison, what would be the loan and what the interest?',
           options: [
-            'Money IT still owes a supplier for software',
-            'Hours of overtime the team still has to take off',
-            'Budget overrun carried over to the next year',
-            'Quick, messy fixes that cost extra work later',
+            'There is still an open bill with the software supplier',
+            'The team worked overtime that it still has to take off',
+            'The screen cost more, and that is carried over to next year',
+            'It was built fast and messily, and that costs extra work later',
           ],
-          answer: 'Quick, messy fixes that cost extra work later',
-          why: 'Like interest on a loan: the longer you leave it, the more every next change costs.',
+          answer: 'It was built fast and messily, and that costs extra work later',
+          why: 'You finish fast now, but with every next change someone first has to work around the mess. That is like interest: the longer you wait to clean up, the more you pay. It has nothing to do with real money owed to a supplier.',
         },
         {
           q: 'A software team plans its work in two-week rounds, sprints. It only gets that work done with overtime on Friday evenings. What is the most sensible measure?',
@@ -716,7 +716,7 @@ export default {
             'First a year of research into printer types',
           ],
           answer: 'A sequential plan with a fixed roll-out schedule',
-          why: 'What has to happen and how is known and repeats 20 times. Short learning rounds add little there.',
+          why: 'You know which printer is coming and how to connect it. After line 1, line 2 is almost the same. Reviewing every two weeks what you are going to do then mainly costs meetings. A list with a date per line is enough.',
         },
       ],
       parts: [
@@ -813,13 +813,13 @@ export default {
         {
           q: 'A company doubts whether agile suits its projects. In which situation does agile deliver the most?',
           options: [
-            'When everything is known up front and nothing changes',
+            'When the requirements are known up front and stay stable',
             'When a lot is uncertain about what you make or how',
             'When the contract fixes price and scope',
             'When the team is large and has many agreements',
           ],
           answer: 'When a lot is uncertain about what you make or how',
-          why: 'Short feedback loops pay off when you have to learn. With known work they are mostly extra meetings.',
+          why: 'If you don’t know exactly yet what users need, you show something small and adjust it. That way you discover a mistake after two weeks. If you know everything already, all those meetings only cost time.',
         },
         {
           q: 'A team works in fixed two-week rounds, has a board and holds a short meeting every morning. Users see nothing until a year later. What is going on here?',
@@ -882,7 +882,7 @@ export default {
             'The same controller model is replaced in 12 cabinets, one after the other',
             'Both what is needed and how to build it are known',
           ],
-          why: 'When both the what and the how are known, a sequential plan is faster and clearer. An unknown what, an unknown how or users who find out when they see something are where short feedback loops pay off.',
+          why: 'After the first cabinet you know how the other eleven will go, so you can plan everything beforehand. If the technology is new or nobody knows what should be on the screen, such a plan is wrong after a month.',
         },
       ],
       situation: {
@@ -1871,7 +1871,7 @@ export default {
             '“Improve the downtime reporting so that it is better and faster than now”',
           ],
           answer: '“As shift leader I want the top 3 stop causes, so that handovers stay short”',
-          why: 'It says who needs it, what they want and why. “Improve the downtime reporting” has a “so that”, but “better and faster” is no reason anyone can check.',
+          why: 'If the builder knows that the handover has to stay short, he makes three lines and not a ten-page report. “Better and faster” sounds like a reason, but nobody knows when that has been achieved.',
         },
       ],
       parts: [
@@ -1972,7 +1972,7 @@ export default {
             'The “so that”: why it is needed',
           ],
           answer: 'The “so that”: why it is needed',
-          why: 'The why helps the team choose between solutions and drop what doesn’t contribute.',
+          why: 'If you know why someone wants it, you may find something simpler that helps too. If it only says what to build, the team builds exactly that, even if it helps nobody.',
         },
         {
           q: 'A colleague writes a wish on a card and hands it to the programmers: “That is all you need.” According to Ron Jeffries a wish needs three things, with three Cs. Which are they?',
@@ -1997,7 +1997,7 @@ export default {
           why: 'They make clear when the story is done, before the team starts. Without those conditions the builder thinks the job is finished while the user still misses something. How many hours it takes or what comes first is not in them.',
         },
         {
-          q: 'What is an epic?',
+          q: 'A Scrum Team writes down users’ wishes as stories. About one story they say: “That is an epic.” What do they mean?',
           hint: 'Compare it with a story: why would a team give something a different name?',
           options: [
             'A story that is done and has been shown in the review',
@@ -2006,7 +2006,7 @@ export default {
             'The stories that get finished in one sprint',
           ],
           answer: 'A story too big for one sprint, cut up later',
-          why: 'Epics keep the overview at headline level; the smaller stories are what the team actually picks up.',
+          why: 'For example: “Team leaders can keep track of downtime.” That is too much for a few weeks, so the team later cuts smaller stories from it, such as only showing the top 3 causes. For what comes months from now, the rough idea is enough.',
         },
         {
           kind: 'all',
@@ -2466,22 +2466,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Teams measure their velocity, the number of story points finished per sprint. Match each situation to the explanation that fits it.',
+          q: 'A team estimates each job in points. Velocity is the number of points it finishes per sprint. What do you say in each situation?',
           pairs: [
             [
-              'Velocity rises, but nothing more is done',
-              'A target on the measure makes teams estimate looser',
+              'The points per sprint go up, but no more work gets done',
+              '“We have started to estimate the same jobs higher”',
             ],
             [
-              'A team plans on its best sprint of 30 points, although sprints ran from 18 to 30',
-              'Use the spread of velocity, not a single number',
+              'The sprints gave 18 to 30 points, and the team now plans 30',
+              '“Use that whole spread, not the best sprint”',
             ],
             [
-              'A team simply counts the finished items',
-              'That predicts just as well when the items are small and about the same size',
+              'The jobs are small and about the same size',
+              '“Then you might as well simply count the jobs”',
             ],
           ],
-          why: 'Velocity as a target becomes managing by the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
+          why: 'If you judge a team on points, it simply gives the same job a higher number. If you plan on the best round ever, you almost always fall short. And if the jobs are the same size, you may as well count them.',
         },
       ],
       practice: [
@@ -2676,7 +2676,7 @@ export default {
             'The Product Owner’s best guess, adjusted for holidays',
           ],
           answer: 'A date with a chance attached, such as 85% by 1 March',
-          why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
+          why: 'That way the steering group sees that it could be later. If 85% is too little, they choose a later date or less work. A date without a chance sounds certain, but nobody can promise that nothing will go wrong.',
         },
         {
           q: 'Teams give their jobs points for size. The manager rewards teams that make more points per round. The points go up, but users do not get more than before. What has probably happened?',
@@ -3152,16 +3152,16 @@ export default {
           why: '60% of 30 hours is lost, so 40% is left: 0.4 × 30 = 12 hours. Split over 4 projects that is 3 hours each.',
         },
         {
-          q: 'What is a WIP limit?',
+          q: 'Above the Testing column on a task board there is a 3: the WIP limit. Three cards are in it now. What does that mean for the team?',
           hint: 'Look at what each option counts, and which of those the abbreviation is about.',
           options: [
-            'An agreed maximum of items at once in a step',
-            'A cap on working hours per week',
-            'A deadline that a work item must meet',
-            'The number of people allowed in the team',
+            'A new card may only come in when one is done',
+            'A card may be worked on for three hours',
+            'A card has to be done within three days',
+            'Three people may be testing at the same time',
           ],
-          answer: 'An agreed maximum of items at once in a step',
-          why: 'When the step is full, you start nothing new. That makes the board a pull system. A limit can also be set on the whole system instead of per step.',
+          answer: 'A new card may only come in when one is done',
+          why: 'WIP is work in progress. The 3 counts cards, not hours, days or people. If the step is full, you first help finish something, and less half-done work stays behind. A limit can also be set on the whole board instead of per step.',
         },
         {
           q: 'A team agrees how many cards may sit in each column of its board at once (a WIP limit). The “review” column is full. You have just finished a design. What do you do?',

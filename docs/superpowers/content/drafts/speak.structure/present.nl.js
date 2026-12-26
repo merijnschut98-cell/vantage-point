@@ -7,7 +7,7 @@ export default {
       title: 'Openen, drie punten, sluiten',
       pre: [
         {
-          q: 'Aan het eind van een workshop op de facturatieafdeling krijg jij drie minuten. Met welke zin open je?',
+          q: 'Aan het eind van een workshop op de facturatieafdeling krijg jij drie minuten om af te sluiten. Mensen zijn moe, en je wilt dat ze weten waarvoor ze nog even opletten. Met welke zin open je?',
           hint: 'Ze willen naar huis. Wat moeten ze na je eerste zin weten?',
           options: [
             '“Voor ik begin: fijn dat jullie er de hele middag bij waren.”',
@@ -183,7 +183,7 @@ export default {
       title: 'Van punt naar punt',
       pre: [
         {
-          q: 'Je leidt bezoekers rond en bent klaar met het verhaal bij de sorteerband. Nu loop je naar het laadperron. Wat zeg je onderweg?',
+          q: 'Je leidt bezoekers rond en bent klaar met het verhaal bij de sorteerband. Nu loop je naar het laadperron. Je wilt dat ze de rondleiding als één verhaal volgen. Wat zeg je onderweg?',
           hint: 'Iemand loopt achteraan en heeft even niet geluisterd. Waaraan heeft hij het meest?',
           options: [
             '“Goed, dan lopen we nu door naar het laadperron, volg mij maar.”',

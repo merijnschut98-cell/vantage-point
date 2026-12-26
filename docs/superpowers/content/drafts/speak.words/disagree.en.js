@@ -329,7 +329,7 @@ export default {
           why: 'This happened and you were there. You can’t back up “everyone”, and he can argue with you about the mood or a client who might leave.',
         },
         {
-          q: 'You play yourself back: “This is about yesterday’s lorry. You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” Which sentence do you take out?',
+          q: 'You play yourself back: “You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” He should listen, not get defensive. Which sentence do you take out?',
           hint: 'Which sentence is he likely to argue with you about?',
           options: [
             '“You signed the delivery note without counting.”',
@@ -390,7 +390,7 @@ export default {
       title: 'Ask or tell',
       pre: [
         {
-          q: 'Your colleague Hidde plans a measurement on Friday afternoon. You know the line is down then. What do you say to him?',
+          q: 'Your colleague Hidde plans a measurement on Friday afternoon. You know the line is down then. He can still move it today. What do you say to him?',
           hint: 'Which of you has something the other one doesn’t?',
           options: [
             '“The line is down on Friday afternoon, so you’d measure nothing.”',
@@ -476,7 +476,7 @@ export default {
       said: 'What learners say: “I’d rather hear what you think than have to guess it from your questions.”',
       recall: [
         {
-          q: 'A new colleague shows you a quote and asks: “Shall I send this to the client like this?” You see that the total is wrong. What do you say?',
+          q: 'A new colleague shows you a quote and asks: “Shall I send this to the client like this?” You see that the total is wrong. The client is waiting for it, so he wants to send it now. What do you say?',
           hint: 'What do you already know, and what is he asking you for?',
           options: [
             '“What do you yourself think of the amounts that are in it?”',
@@ -500,7 +500,7 @@ export default {
           why: 'He has knowledge you lack and has to take it further himself. In the other three you know something that is needed now, or you are asked for your view.',
         },
         {
-          q: 'A colleague wants to bring in a new walking route tomorrow. You think the operators should look at it first, and that hasn’t happened. What do you say?',
+          q: 'A colleague wants to bring in a new walking route tomorrow. You think the operators should look at it first, and that hasn’t happened. You want him to know at once what you think. What do you say?',
           hint: 'Imagine you are that colleague. After which sentence don’t you have to guess what is meant?',
           options: [
             '“Don’t you think the operators will have views on this?”',
@@ -512,7 +512,7 @@ export default {
           why: 'You already have a view, so say it with your reason. The three questions tell him something is wrong and leave him guessing what you want.',
         },
         {
-          q: 'You told Wouter: “I think your schedule is too tight.” He has been explaining for two minutes why it all adds up, and you are getting nowhere. What do you say?',
+          q: 'You told Wouter: “I think your schedule is too tight.” He has been explaining for two minutes why it all adds up, and you are getting nowhere. You want him to look at the schedule again instead of at you. What do you say?',
           hint: 'Telling got you a defence. What haven’t you tried yet?',
           options: [
             '“Count the days yourself, then you will see it doesn’t fit.”',
@@ -549,7 +549,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You discuss a stop at station 3 with a colleague. Which sentences are real questions? Choose all that apply.',
+          q: 'You discuss a stop at station 3 with a colleague and want to know what happened. Some questions are really a judgement with a question mark behind it. Which sentences are real questions? Select all that apply.',
           kind: 'all',
           hint: 'Can you do something with any answer, or are you hoping for one?',
           options: [
@@ -586,7 +586,7 @@ export default {
       title: 'Bad news first',
       pre: [
         {
-          q: 'You have to tell team leader Ilse that her new lifting table arrives six weeks late. How do you open?',
+          q: 'You have to tell team leader Ilse that her new lifting table arrives six weeks late. She has to change her planning because of it. How do you open?',
           hint: 'After which sentence does she know what changes for her?',
           options: [
             '“We have been very busy with this over the past weeks.”',
@@ -687,7 +687,7 @@ export default {
           why: 'This is what changes for him. The sick trainer is the cause: true, and it comes after. With the suggestion and the working scanners he doesn’t even hear that something is off.',
         },
         {
-          q: 'With which bad news does one warning sentence in front fit? Choose all that apply.',
+          q: 'Sometimes you say before bad news: “I have some less pleasant news for you.” It gives the other person a moment to brace. With which news does that fit? Select all that apply.',
           kind: 'all',
           hint: 'For each case, ask: does it touch the person, and does something have to happen right now?',
           options: [
@@ -701,7 +701,7 @@ export default {
           why: 'A contract, an announced date and a rejected proposal touch the person. With the loose guard someone can get hurt: say it directly. A schedule that goes up a day late is a nuisance, but it isn’t about him.',
         },
         {
-          q: 'You have just told Ilse that her lifting table arrives six weeks late. There is still a lot to explain, about the cause and about her planning. First you were quiet for a moment. She looks at you and still says nothing. What do you say?',
+          q: 'You have just told Ilse that her lifting table arrives six weeks late. You could still explain a lot, about the cause and about her planning. You pause, and she says nothing either. You want her to hear now what matters most to her. What do you say?',
           hint: 'Who knows best at this moment what she needs?',
           options: [
             '“The maker of the table is still waiting for a part.”',

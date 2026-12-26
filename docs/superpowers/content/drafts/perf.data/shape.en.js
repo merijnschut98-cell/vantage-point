@@ -16,7 +16,7 @@ export default {
             'That it most often took 20 days to finish',
           ],
           answer: 'Little: it may have taken far less or far more time',
-          why: 'An average says something about the whole group together. You cannot see from it how the single cases lie.',
+          why: 'Perhaps one repair took 2 days and another 38: the average is still 20. So the number doesn’t tell you how long one repair takes, nor how often 20 days occurs.',
         },
       ],
       parts: [
@@ -595,7 +595,7 @@ export default {
       said: 'What you hear at the client: “Since July we use the median, and look how well it is going.”',
       recall: [
         {
-          q: 'Why can a report that is correct still keep a rare serious case completely out of sight?',
+          q: 'One customer had no power for nine days. The monthly report says: 97% of faults repaired within a day. That is correct. Why do you not see that customer in it?',
           options: [
             'Because rare cases are not recorded in the system',
             'Because one heavy case barely moves a summary of many',

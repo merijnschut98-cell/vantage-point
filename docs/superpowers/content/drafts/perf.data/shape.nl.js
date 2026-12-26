@@ -16,7 +16,7 @@ export default {
             'Dat die het vaakst 20 dagen in beslag heeft genomen',
           ],
           answer: 'Weinig: die kan veel korter of veel langer hebben geduurd',
-          why: 'Een gemiddelde zegt iets over de hele groep samen. Hoe de losse gevallen liggen, zie je er niet aan.',
+          why: 'Misschien duurde de ene reparatie 2 dagen en de andere 38: ook dan is het gemiddelde 20. Het getal vertelt je dus niet hoelang één reparatie duurt, en ook niet hoe vaak 20 dagen voorkomt.',
         },
       ],
       parts: [
@@ -601,7 +601,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Sinds juli gebruiken we de mediaan, en kijk hoe goed het gaat.”',
       recall: [
         {
-          q: 'Waarom kan een rapport dat klopt toch een zeldzaam ernstig geval volledig uit beeld houden?',
+          q: 'Eén klant zat negen dagen zonder stroom. In het maandrapport staat: 97% van de storingen binnen een dag hersteld. Dat klopt. Waarom zie je die klant er niet in?',
           options: [
             'Omdat zeldzame gevallen niet in het systeem worden vastgelegd',
             'Omdat één zwaar geval weinig doet met een samenvatting van velen',

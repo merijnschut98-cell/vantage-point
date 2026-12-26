@@ -96,7 +96,7 @@ test('pm.analyse: openers for every topic and level 2 to 4, a bank in the list, 
   assert.deepEqual(checkOpeners([meta], mine), []);
   for (const t of TOPICS) for (const lv of [2, 3, 4]) assert.ok(openers[`pm.analyse/${t}`][lv].nl && openers[`pm.analyse/${t}`][lv].en, `${t} ${lv}`);
   assert.ok(BANKS.includes('pm.analyse'));
-  assert.equal(Object.keys(pictures).length, 4);
+  assert.equal(Object.keys(pictures).length, 3); // the cause-and-effect matrix moved to its model card
   for (const id of Object.keys(pictures)) assert.ok(LESSONS.includes(id.split('.').slice(0, 3).join('.')), id);
 });
 

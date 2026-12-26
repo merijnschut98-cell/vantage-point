@@ -51,15 +51,15 @@ export default {
         "lesson": "pm.analyse.funnel",
         "quote": "The problem sits in the head of a fish, the possible causes sit on bones, by category."
       },
-      "q": "Which tool arranges possible causes by category around the problem?",
+      "q": 'A team has twenty possible causes of scrap on sticky notes. It wants to sort them under headings such as people, machine and material. Which tool fits that?',
       "options": [
-        "The SIPOC with the suppliers and customers of the problem",
-        "The pareto chart with a cumulative line over the causes",
-        "The fishbone diagram of Ishikawa",
-        "The 5 why with a chain of questions"
+        'The SIPOC with suppliers, process and customers',
+        'The pareto chart with a cumulative line of causes',
+        'The fishbone diagram, also called Ishikawa diagram',
+        'The 5 why, as a chain of questions'
       ],
-      "answer": "The fishbone diagram of Ishikawa",
-      "why": "The fishbone arranges possible causes per heading. The pareto counts categories, the SIPOC draws boundaries and 5 why follows one chain."
+      "answer": 'The fishbone diagram, also called Ishikawa diagram',
+      "why": 'The problem is in the head of the fish, the possible causes per heading on the bones. That way you also see which heading is still empty. A pareto counts how often something occurs, a SIPOC shows where a process starts and ends, and with 5 why you follow one cause.'
     },
     {
       "id": "b4",
@@ -191,7 +191,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing number.",
-      "text": "A pareto of complaints has a line that adds up the shares. Above the last bar that line stands at ___ percent.",
+      "text": 'A chart has a bar for each kind of complaint, from frequent to rare. A line above it adds up the shares: first 45%, then 70%, then 85%. Above the last bar that line stands at ___ percent.',
       "accept": [
         "100",
         "hundred"
@@ -202,7 +202,7 @@ export default {
         "50",
         "20"
       ],
-      "why": "The line adds up the shares of all kinds, and together they are the whole problem. The 80 and 20 come from a rule of thumb about uneven spreads, not from the end of the line."
+      "why": 'All kinds of complaints together are the whole problem, so the line ends at 100. Such a chart is called a pareto. The 80 and 20 come from a rule of thumb about uneven spreads, not from the end of the line.'
     },
     {
       "id": "b12",
@@ -393,7 +393,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "A cause is a ___ until data back it.",
+      "text": 'The shift lead is certain: the scrap comes from the new glue. Nobody has measured it. So treat the idea as a ___, which you test before you change anything.',
       "accept": [
         "hypothesis"
       ],
@@ -404,7 +404,7 @@ export default {
         "countermeasure",
         "conclusion"
       ],
-      "why": "Without data a cause is a hypothesis: a proposal you can test. A fact or conclusion follows only from data."
+      "why": 'A hypothesis is an idea you can test, for example by comparing scrap with the old and the new glue. Only when the figures support it do you call it a cause. A story that sounds good is not a fact yet.'
     },
     {
       "id": "b22",
@@ -592,7 +592,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "A step the customer would not pay for but that the law requires is ___ but not value-adding.",
+      "text": 'By law a factory has to measure its emissions every quarter. The customer would not pay for that separately. The step adds no value for him, but it is ___.',
       "accept": [
         "necessary"
       ],
@@ -603,7 +603,7 @@ export default {
         "redundant",
         "external"
       ],
-      "why": "What the law requires is necessary, even if the customer does not pay for it. It would be wasteful or redundant only if the requirement fell away."
+      "why": 'What the law asks you cannot drop, even if the customer does not pay for it. You can make it simpler or faster. The step only becomes redundant if the requirement falls away.'
     },
     {
       "id": "b32",

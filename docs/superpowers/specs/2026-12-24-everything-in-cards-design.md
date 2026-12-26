@@ -265,3 +265,17 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 12. "Heb je het gebruikt?" fits as it is: the plan is the intro card, and `open()` after his tap unlocks the way on.
 13. A read card between two questions does not fit in the one pane. Use `reelPager` directly, as `lesson.js` does; do not stretch `cardRun` for it.
 14. Move the screen from `TODO` to `CARDS` in `tests/cardsonly.test.js`. Compare old and new with random answers, as `tests/due.test.js` does.
+
+**For the builder of steps 7 and 8 (after step 6):**
+
+1. `round.js` holds one card in a `reelPager`: `.round-card` > `.fc` (host) > one `.fc-face`; `fill([...])` draws the next front. The microphone code did not change.
+2. The take ends in `finish()`: it goes to `feedback` at once, with everything, and hands the card itself over as `params.card` (`el`, `host`, `top`, `height`). `feedback.js` turns it with `flipTo`. Nothing waits for the turn, so nothing can be lost in it. Keep that order.
+3. `roundCard()` in `feedback.js` puts the card in `.round-stack`, in the same place and size (`--front-h`). Without `params.card` (the conversation) the back is there at once.
+4. Step 7: put this card first in a pager and turn the boxes under it into the next cards; "Meer over deze ronde", `.turning` and `.round-stack` then go. The transcript, the four numbers and the player are on the back already.
+5. A round is counted in `commit()`, on Next or on leaving a lesson's round; not by the turn. The phone's back presses `[data-back]`, also during the turn: keep one such button from the first moment.
+6. Too short or a microphone clash: the card does not turn, buzzes, and its front says so. That is one branch at the top of `renderFeedback`.
+7. During a take the card has `data-no-swipe`. The phone's back asks once (`quit.vpBack`, 5 seconds), the cross leaves at once.
+8. The frames drill turns its card when he picks a structure (`fill(..., { turn: true })`); the clock runs on as before.
+9. Step 8: `drillround.js` needs nothing new for the round itself; only its own card in the lesson. A double tap on Start is stopped on the round card (`DOUBLE_MS`): copy that where Start and Stop share a place.
+10. Added in the review: buttons that come where Done was (Again, Skip, or Done itself when the thinking time runs out) take no tap in their first half second; do the same in step 8. The live text gets the room above Done (`keepInView`), a new question or twist scrolls the card back up (`toTop`). The live text is not a live region: a screen reader would talk into the microphone.
+11. Known and left: after two slow backs in one take (more than 5 seconds apart, no tap in between) there is no history entry left, so a third back leaves the app instead of the round.

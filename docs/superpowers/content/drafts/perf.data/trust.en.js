@@ -409,16 +409,16 @@ export default {
           why: 'If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway.',
         },
         {
-          q: 'A figure on waiting time lacks a whole crew, and that cannot be repaired. The team uses it to set the order of the work. Which choice fits best?',
-          options: ['Stop showing it, and tell the team why it has been removed', 'Use it as it is, since figures for some crews beat nothing', 'Show it with a footnote and keep setting the order by it', 'Fill it in yourself with an estimate for the missing crew'],
-          answer: 'Stop showing it, and tell the team why it has been removed',
-          why: 'The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it.',
+          q: 'A team looks at waiting times to choose which work goes first. The data of one whole crew is missing, and it will not come any more. What do you do with the figure?',
+          options: ['Stop showing it, and tell the team why it is gone', 'Keep using it, since figures for some crews beat nothing', 'Show the figure with a footnote, and keep setting the order by it', 'Fill in an estimate yourself for the crew that is missing'],
+          answer: 'Stop showing it, and tell the team why it is gone',
+          why: 'The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the figure and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly.',
         },
         {
-          q: 'Short stops are not entered and the number goes on the board anyway. Which caveat helps the reader most?',
+          q: 'The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?',
           options: ['The data on downtime may be inaccurate in some respects', 'People are working hard at the moment on the entering of short stops', 'Short stops are missing, so the real downtime is higher than this', 'The number comes from the fault system, extract of Monday'],
           answer: 'Short stops are missing, so the real downtime is higher than this',
-          why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
+          why: 'The reader now knows what is missing and that the real downtime is higher. That there are “inaccuracies”, or that people are working hard on it, doesn’t help: he still doesn’t know whether the number is too high or too low.',
         },
         {
           q: 'An engineer measures a part. One dimension is 0.1 millimetres inside the limit. If it is really bigger than that limit, the part has to be rejected. Which question do you ask the engineer?',
@@ -430,7 +430,7 @@ export default {
           q: 'A supplier shows 99 percent on time and you have to decide whether you can build on it. Which question gets you furthest?',
           options: ['How many deliveries is this year’s number based on?', 'Do you count in the same way from month to month?', 'Who on your side calculated and checked the percentage?', 'What is counted, and which deliveries are left out?'],
           answer: 'What is counted, and which deliveries are left out?',
-          why: 'What falls outside the count can explain a high percentage. The total, the months and who calculated say nothing about that.',
+          why: 'Perhaps deliveries that were moved on request don’t count, or only complete orders do. Then 99 percent says little about what you will get. The number of deliveries and who calculated it are good to know too, but they don’t reveal such an exception.',
         },
       ],
       practice: [

@@ -584,15 +584,15 @@ export default {
       topic: 'grow',
       level: 2,
       source: { lesson: 'pm.consult.practice', quote: 'Het deel van je offertes dat werk oplevert, zoals één op de drie.' },
-      q: 'Het is maart. Je hebt vier offertes uitstaan en schrijft nu geen nieuwe. Gemiddeld win je één op de vier. Om vol geboekt te blijven moet er elke maand een nieuw project starten. Wat is de beste conclusie?',
+      q: 'Je bent adviseur en hebt vier offertes uitstaan. Gemiddeld win je er één op de vier. Van offerte tot start duurt ongeveer drie maanden, en je hebt elke maand een nieuw project nodig. Wat doe je nu?',
       options: [
-        'Vier offertes dekken de komende vier maanden, dus je hoeft nu geen nieuwe te schrijven',
-        'Wacht op de vier antwoorden voordat je beslist of je meer offertes schrijft, zodat er geen tijd gaat zitten in offertes die je misschien niet nodig hebt',
-        'Verwacht ongeveer één gewonnen offerte, dus een gat over ongeveer een kwartaal is waarschijnlijk tenzij je nu meer offertes schrijft',
-        'Het tarief in de openstaande offertes verhogen, zodat de ene die je wint ook de lege maanden betaalt'
+        'Niets extra: met vier offertes heb je werk voor de komende vier maanden',
+        'Eerst de vier antwoorden afwachten, en dan pas beslissen of je er meer schrijft',
+        'Meer offertes schrijven, want deze vier leveren samen ongeveer één project op',
+        'Je tarief in de vier offertes verhogen, zodat één project de lege maanden betaalt'
       ],
-      answer: 'Verwacht ongeveer één gewonnen offerte, dus een gat over ongeveer een kwartaal is waarschijnlijk tenzij je nu meer offertes schrijft',
-      why: 'Als je er één op de vier wint, leveren vier offertes ongeveer één project op, geen vier. Te weinig offertes nu merk je ongeveer een kwartaal later als lege maanden. Schrijf dus nu: wachten kost weken, en met een hoger tarief win je nog minder.'
+      answer: 'Meer offertes schrijven, want deze vier leveren samen ongeveer één project op',
+      why: 'Als je er één op de vier wint, leveren vier offertes ongeveer één project op, geen vier. Wat je nu niet schrijft, merk je over een maand of drie als lege maanden. Afwachten maakt dat gat groter, en met een hoger tarief win je nog minder.'
     },
     {
       id: 'b36',
@@ -643,7 +643,7 @@ export default {
       id: 'b38',
       topic: 'grow',
       level: 3,
-      source: { lesson: 'pm.consult.thought', quote: 'Je ideeën vrij weggeven, omdat klanten je inhuren om ze toe te passen.' },
+      source: { lesson: 'pm.consult.thought', quote: 'Alles wat je weet gewoon publiceren, omdat klanten je toch inhuren om het toe te passen.' },
       q: 'Een prospect zegt: “Waarom zou ik je betalen voor het beoordelingsmodel? Je geeft het gewoon weg in je artikel.” Wat is het beste antwoord?',
       options: [
         'Je hebt gelijk, ik haal het model uit het artikel en bied het aan klanten aan',

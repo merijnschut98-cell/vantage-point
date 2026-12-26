@@ -759,7 +759,7 @@ export default {
    "title": "Als registreren een last wordt",
    "pre": [
     {
-     "q": "In een werkplaats liggen elf formulieren, en er verdwijnt er zelden één. Wat is de gewoonste verklaring?",
+     "q": "Een werkplaats gebruikt elf formulieren. Af en toe komt er een formulier bij, maar er wordt bijna nooit een oud formulier afgeschaft. Wat is meestal de reden?",
      "options": [
       "Wetten en klanten stellen de meeste ervan gewoon verplicht",
       "Monteurs leggen graag uitgebreid vast wat ze die dag hebben gedaan",
@@ -920,7 +920,7 @@ export default {
       "Hoe vaak het per week wordt ingevuld",
       "Hoeveel mensen het invullen"
      ],
-     "why": "Tijd per keer, hoe vaak en door hoeveel mensen geven samen de last. Leeftijd en opmaak zeggen daar niets over."
+     "why": "Vier minuten, tien keer per week, door vijf mensen: dat is ruim drie uur. Hoe oud een formulier is of hoe netjes het eruitziet, kost niemand tijd."
     },
     {
      "kind": "match",
@@ -1575,18 +1575,18 @@ export default {
      "why": "Is het cijfer twee punten te hoog, dan is het echt 94 en moet het team ingrijpen. De fout kan het besluit dus omdraaien. Had er 80 gestaan, dan maakten een paar punten niets uit: dan grijp je toch in."
     },
     {
-     "q": "In een cijfer over wachttijd ontbreekt een hele ploeg, en dat is niet te herstellen. Het team bepaalt er de volgorde van het werk mee. Welke keuze past het beste?",
+     "q": "Een team kijkt naar de wachttijden om te kiezen welk werk eerst gaat. Van één hele ploeg ontbreken de gegevens, en die komen ook niet meer. Wat doe je met het cijfer?",
      "options": [
-      "Niet meer tonen, en het team zeggen waarom het is weggehaald",
-      "Gewoon gebruiken, want een deel van de cijfers is beter dan niets",
-      "Tonen met een voetnoot en de volgorde erop blijven bepalen",
-      "Zelf aanvullen met een schatting voor de ploeg die ontbreekt"
+      "Niet meer laten zien, en het team vertellen waarom het weg is",
+      "Gewoon blijven gebruiken, want een deel van de cijfers is beter dan niets",
+      "Het cijfer laten zien met een voetnoot, en er de volgorde mee blijven bepalen",
+      "Zelf een schatting invullen voor de ploeg die ontbreekt"
      ],
-     "answer": "Niet meer tonen, en het team zeggen waarom het is weggehaald",
-     "why": "Het cijfer stuurt de volgorde verkeerd en is niet te herstellen. Een voetnoot verandert niet wat mensen ermee doen."
+     "answer": "Niet meer laten zien, en het team vertellen waarom het weg is",
+     "why": "Het team ziet niet hoelang het werk van die ploeg wacht, dus dat komt achteraan te liggen terwijl het misschien haast heeft. Een voetnoot lost dat niet op: mensen lezen het cijfer en kiezen er toch mee. Een eigen schatting ziet eruit als een meting en stuurt net zo goed verkeerd."
     },
     {
-     "q": "Korte stops worden niet ingevoerd en het cijfer gaat toch op het bord. Welke kanttekening helpt de lezer het meest?",
+     "q": "Op het bord komt te staan hoeveel uur de lijn deze week stilstond. Korte stops voert niemand in. Welke zin zet je bij het cijfer, zodat de lezer het goed begrijpt?",
      "options": [
       "De gegevens over stilstand kunnen op onderdelen onnauwkeurig zijn",
       "Aan het invoeren van korte stops wordt op dit moment hard gewerkt",
@@ -1594,7 +1594,7 @@ export default {
       "Dit cijfer komt uit het storingssysteem, uitdraai van maandag"
      ],
      "answer": "Korte stops ontbreken, de echte stilstand ligt dus hoger dan dit",
-     "why": "Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen."
+     "why": "De lezer weet nu wat er mist en dat de echte stilstand hoger is. Dat er “onnauwkeurigheden” zijn of dat er hard aan gewerkt wordt, helpt hem niet: hij weet dan nog niet of het cijfer te hoog of te laag is."
     },
     {
      "q": "Een engineer meet een onderdeel op. Eén maat valt 0,1 millimeter binnen de grens. Is hij in werkelijkheid groter dan die grens, dan moet het onderdeel worden afgekeurd. Welke vraag stel je de engineer?",
@@ -1616,7 +1616,7 @@ export default {
       "Wat telt er mee, en welke leveringen vallen erbuiten?"
      ],
      "answer": "Wat telt er mee, en welke leveringen vallen erbuiten?",
-     "why": "Wat buiten de telling valt, kan een hoog percentage verklaren. Het aantal, de maanden en de rekenaar zeggen daar niets over."
+     "why": "Misschien tellen leveringen die op verzoek zijn verschoven niet mee, of alleen de hele orders. Dan zegt 99 procent weinig over wat jij gaat krijgen. Het aantal en de rekenaar zijn ook goed om te weten, maar die laten zo’n uitzondering niet zien."
     }
    ],
    "practice": [
@@ -2394,7 +2394,7 @@ export default {
    "title": "Twee systemen, twee cijfers",
    "pre": [
     {
-     "q": "Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Wat levert het meeste op?",
+     "q": "Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Je wilt weten waar het verschil vandaan komt. Wat doe je?",
      "options": [
       "Het gemiddelde van de twee nemen en dat getal op het bord zetten",
       "Afspreken dat het planningssysteem gelijk heeft, want dat is officieel",
@@ -2879,7 +2879,7 @@ export default {
       "Dat die het vaakst 20 dagen in beslag heeft genomen"
      ],
      "answer": "Weinig: die kan veel korter of veel langer hebben geduurd",
-     "why": "Een gemiddelde zegt iets over de hele groep samen. Hoe de losse gevallen liggen, zie je er niet aan."
+     "why": "Misschien duurde de ene reparatie 2 dagen en de andere 38: ook dan is het gemiddelde 20. Het getal vertelt je dus niet hoelang één reparatie duurt, en ook niet hoe vaak 20 dagen voorkomt."
     }
    ],
    "parts": [
@@ -3658,7 +3658,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Sinds juli gebruiken we de mediaan, en kijk hoe goed het gaat.”",
    "recall": [
     {
-     "q": "Waarom kan een rapport dat klopt toch een zeldzaam ernstig geval volledig uit beeld houden?",
+     "q": "Eén klant zat negen dagen zonder stroom. In het maandrapport staat: 97% van de storingen binnen een dag hersteld. Dat klopt. Waarom zie je die klant er niet in?",
      "options": [
       "Omdat zeldzame gevallen niet in het systeem worden vastgelegd",
       "Omdat één zwaar geval weinig doet met een samenvatting van velen",

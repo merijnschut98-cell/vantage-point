@@ -185,27 +185,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Datakwaliteit kent meerdere dimensies. Welke vraag hoort bij elke?",
+          "q": "Je controleert of de stopregistratie van een lijn te vertrouwen is. Dat doe je op vier punten. Welke vraag hoort bij elk punt?",
           "kind": "match",
           "pairs": [
             [
               "Volledigheid",
-              "Zijn alle benodigde waarden er?"
+              "Is bij elke stop alles ingevuld?"
             ],
             [
               "Uniciteit",
-              "Staat elke echte gebeurtenis er maar één keer in?"
+              "Staat elke stop er maar één keer in?"
             ],
             [
               "Tijdigheid",
-              "Zijn de data er op het moment van beslissen?"
+              "Zijn de gegevens er op tijd voor het ochtendoverleg?"
             ],
             [
               "Consistentie",
-              "Zijn twee systemen het eens over hetzelfde feit?"
+              "Geven twee systemen voor dezelfde stop hetzelfde aan?"
             ]
           ],
-          "why": "Elke dimensie stelt zijn eigen vraag. Juistheid en validiteit zijn de andere twee: klopt de waarde met wat er gebeurde, en past hij in het afgesproken formaat?"
+          "why": "Gegevens kunnen op het ene punt goed zijn en op het andere niet. Een lijst zonder lege velden kan nog steeds dubbele stops bevatten, of pas na het overleg binnenkomen. Daarom stel je de vragen los van elkaar. Er zijn er nog twee: klopt de waarde, en staat hij in de goede vorm?"
         }
       ],
       "situation": {
@@ -260,7 +260,7 @@ export default {
             "De machines missen de meeste lange storingen van de maand"
           ],
           "answer": "De machines tonen veel meer stoptijd, vooral in korte stops",
-          "why": "Mensen loggen lange stops en vergeten de vele korte; machines leggen elke stop op de seconde vast."
+          "why": "Een stop van veertig seconden schrijft niemand op: tegen de tijd dat je een pen hebt, draait de lijn weer. De machine ziet hem wel, en al zijn soortgenoten. Samen zijn dat vaak uren. Lange storingen staan meestal wél op papier, want die vallen op."
         }
       ],
       "parts": [
@@ -353,16 +353,16 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een fabriek legt stops automatisch vast en vraagt de operator pas boven een ingestelde duur om een reden. Het weektotaal laat veel meer stilstand zien dan de grafiek van stops per reden. Een manager zegt dat het systeem data kwijtraakt. Wat antwoord je?",
+          "q": "Een systeem meet bij elke stop hoelang de machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond de machine 20 uur stil, maar bij maar 12 uur staat een reden. Een manager denkt aan een meetfout. Wat zeg je?",
           "options": [
             "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
-            "Klopt: een stop die geen reden krijgt, raakt ook zijn duur kwijt",
-            "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
-            "Niet waar: het totaal telt een deel van de lange stops een tweede keer"
+            "Klopt: van een stop zonder reden gaat ook de duur verloren",
+            "Klopt niet: korte stops tellen mee, maar krijgen geen reden",
+            "Klopt niet: het totaal telt een deel van de lange stops dubbel"
           ],
-          "answer": "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+          "answer": "Klopt niet: korte stops tellen mee, maar krijgen geen reden",
           "hint": "Welke stops kunnen wel in het ene cijfer zitten en niet in het andere?",
-          "why": "De machine legt elke stop en de duur vast, dus in het totaal zitten ze allemaal. De reden is mensenwerk en wordt hier pas boven de ingestelde duur gevraagd. Kortere stops zitten wel in het totaal maar hebben geen reden, dus de grafiek per reden laat minder zien."
+          "why": "De machine legt elke stop en de duur zelf vast, dus in het totaal zitten ze allemaal. De reden vult een mens in, en die wordt pas na vijf minuten gevraagd. Veel korte stops samen zijn dan uren zonder reden. Er is niets kwijt, je weet alleen nog niet waaróm de machine zo vaak kort stilstaat."
         },
         {
           hint: 'Er komen kale getallen binnen van een machine die je niet kent. Wat wil je geregeld hebben voordat een ander systeem ermee werkt?',
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk signaal aan de manier waarop je het het best vastlegt.",
+          "q": "Je sluit een machine aan om er gegevens uit te halen. Hoe vaak leg je elk signaal vast?",
           "kind": "match",
           "pairs": [
             [
-              "Machinestatus: draaien of stilstaan",
-              "Als event, op het moment dat hij verandert"
+              "Of de machine draait of stilstaat",
+              "Op het moment dat het verandert"
             ],
             [
-              "Temperatuur van een oven",
-              "Een waarde elke paar seconden"
+              "De temperatuur van een oven",
+              "Elke paar seconden één waarde"
             ],
             [
-              "Trillingen van een reductor",
-              "Duizenden samples per seconde"
+              "De trillingen van een tandwielkast",
+              "Duizenden keren per seconde"
             ]
           ],
-          "why": "Een status vang je het best op het moment dat hij verandert. Een trage temperatuur vraagt om een meting elke paar seconden. Trillingen bewegen zo snel dat je meer dan twee keer de hoogste frequentie nodig hebt."
+          "why": "Een oven warmt langzaam op, dus vaker meten levert vooral volle schijven op. Trillingen gaan honderden keren per seconde heen en weer; meet je te weinig, dan mis je ze. En draaien of stilstaan verandert maar af en toe: dan wil je juist het exacte moment."
         }
       ],
       "situation": {
@@ -618,9 +618,9 @@ export default {
           "q": "Het productiesysteem (MES) berekent of een machine te langzaam draait. Het vergelijkt de echte tijd per stuk met een ideale tijd, die jij moet invullen. Waar haal je die tijd vandaan?",
           "options": [
             "Van het typeplaatje, of de beste snelheid die de machine ooit bewees",
-            "Uit de kostprijs, want die cyclustijd gebruikt de financiële afdeling al",
-            "Uit de gemiddelde cyclustijd van vorig jaar, want die is echt gemeten",
-            "Van de planner, want die heeft een cyclustijd met de lijnleider afgesproken"
+            "Uit de kostprijs, want met die tijd rekent de financiële afdeling al",
+            "Uit de gemiddelde snelheid van vorig jaar, want die is echt gemeten",
+            "Van de planner, want die heeft de tijd met de lijnleider afgesproken"
           ],
           "answer": "Van het typeplaatje, of de beste snelheid die de machine ooit bewees",
           "why": "Je wilt zien hoeveel snelheid je verliest vergeleken met wat de machine kan. In een gemiddelde of een afgesproken tijd zit het langzame draaien al verwerkt. Dan haalt de lijn netjes 100% en blijft het verlies onzichtbaar."
@@ -854,7 +854,7 @@ export default {
             "Opgeschoonde data laden altijd trager dan de ruwe data"
           ],
           "answer": "De oorzaak blijft; elk rapport moet het opnieuw doen",
-          "why": "De foute records blijven ontstaan, en elk rapport heeft zijn eigen kopie van de reparatie nodig."
+          "why": "Herstel je een fout getal in het rapport, dan staat het in de bron nog steeds fout. Morgen komt er weer zo een bij, en een collega met een ander rapport ziet de oude fout. Zoek dus uit waar het getal verkeerd wordt ingevoerd, en los het daar één keer op."
         },
         {
           "q": "Een temperatuursensor bevriest en blijft 72,0 °C sturen, wat binnen het geldige bereik valt. Welke controle vangt dat?",
@@ -865,7 +865,7 @@ export default {
             "Een uniciteitscontrole: komt een rij niet dubbel voor?"
           ],
           "answer": "Een versheidscontrole: veranderde de waarde onlangs?",
-          "why": "Een bevroren waarde is geldig en binnen het bereik; alleen een controle op verandering in de tijd ziet hem."
+          "why": "72,0 °C is een nette waarde: een getal, binnen de grenzen, en niet dubbel. Aan één meting zie je dus niets. Pas als je naar de tijd kijkt, valt het op: een echte temperatuur beweegt altijd een beetje. Blijft hij een uur exact gelijk, dan is de sensor verdacht."
         },
         {
           "q": "Je koopt een bestand met gegevens over onderdelen: naam, maat, materiaal. De leverancier zegt dat het ISO 8000 volgt, een norm voor de kwaliteit van data. Wat heeft de fabriek daar vooral aan?",
@@ -879,7 +879,7 @@ export default {
           "why": "Schrijft de ene partij “roestvast staal” en de andere “RVS 304”, dan herkent een systeem niet dat het hetzelfde is. De norm legt vast hoe je zoiets beschrijft en uitwisselt. Of de ingevulde maat klopt, moet je nog steeds zelf controleren."
         },
         {
-          "q": "Welke van deze dingen maken een scorekaart datakwaliteit nuttig in plaats van decoratie? Kies alle juiste.",
+          "q": "Een scorekaart laat zien hoe goed de data van een fabriek zijn. Wat zorgt dat mensen er ook echt iets aan hebben? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Hij wordt één keer per jaar bekeken tijdens de audit",
@@ -895,7 +895,7 @@ export default {
             "Hij toont slagingspercentages per regel, per lijn en per week",
             "Hij laat lezers zien hoeveel ze het rapport kunnen vertrouwen"
           ],
-          "why": "Een scorekaart werkt als lezers hem bij het rapport zien, de cijfers genoeg zijn opgesplitst om een oorzaak aan te wijzen, en een eigenaar handelt. Eén keer per jaar kijken komt te laat om te sturen."
+          "why": "De lezer van een rapport wil weten: kan ik dit vertrouwen? Daarom staat de scorekaart ernaast. Zie je de score per regel, lijn en week, dan weet je ook waar het misgaat. En zonder eigenaar gebeurt er niets met een slechte score. Eén keer per jaar kijken komt te laat om nog bij te sturen."
         }
       ],
       "practice": [
@@ -1095,14 +1095,14 @@ export default {
             "De belangrijkste getallen in één oogopslag volgen"
           ],
           "answer": "De belangrijkste getallen in één oogopslag volgen",
-          "why": "Few scheidt volgen, waar een dashboard voor is, van analyseren, dat in rapporten hoort."
+          "why": "Denk aan het dashboard van een auto: één blik en je weet of alles goed is. Wil je weten waaróm iets fout gaat, dan heb je meer tijd en meer detail nodig. Dat hoort volgens Few in een apart rapport, want op één vol scherm vind je geen van beide snel terug."
         },
         {
-          "q": "Welke van deze vragen horen thuis voordat je een dashboard bouwt? Kies alle juiste.",
+          "q": "Je gaat een dashboard bouwen. Welke vragen stel je daarvóór? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Wie kijkt ernaar, en in welk overleg?",
-            "Welke data zijn het makkelijkst uit het MES te halen?",
+            "Welke data zijn het makkelijkst uit de machines te halen?",
             "Wat gaan ze ermee beslissen?",
             "Hoeveel metertjes passen er op één scherm?",
             "Welke getallen ondersteunen die beslissing?"
@@ -1112,7 +1112,7 @@ export default {
             "Wat gaan ze ermee beslissen?",
             "Welke getallen ondersteunen die beslissing?"
           ],
-          "why": "Een dashboard dient een beslissing: wie, in welk overleg, welke getallen. Wat makkelijk te halen is en hoeveel metertjes er passen zijn de verkeerde startpunten."
+          "why": "Begin bij de mensen: wie zit er in het overleg en wat moeten zij daar beslissen? Dan weet je welke getallen nodig zijn. Begin je bij de data die toevallig makkelijk te halen zijn, dan krijg je een vol scherm waar niemand iets mee beslist. Hoeveel metertjes erop passen, zegt ook niets over het nut."
         }
       ],
       "practice": [
@@ -1435,7 +1435,7 @@ export default {
             "Een lijnscherm: plan tegen werkelijk voor dit uur"
           ],
           "answer": "Een lijnscherm: plan tegen werkelijk voor dit uur",
-          "why": "Hij moet het nu weten, in de dienst, zodat hij nog kan bijsturen. De andere weergaven komen te laat en tonen te veel."
+          "why": "Hij wil nu weten of hij achterloopt, zodat hij nog iemand kan bijzetten of een storing kan laten oplossen. Dan heb je genoeg aan twee getallen: hoeveel hadden het er dit uur moeten zijn, en hoeveel zijn het er? Een rapport van de week of de maand komt pas als de dienst voorbij is."
         }
       ],
       "parts": [
@@ -1561,18 +1561,18 @@ export default {
             "Schermen kunnen rood en groen niet tegelijk tonen"
           ],
           "answer": "Veel mannen zien rood en groen slecht uit elkaar",
-          "why": "Grofweg 1 op de 12 mannen heeft een rood-groene kleurzienstoornis; voeg een symbool of tekst toe."
+          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Zet er daarom een woord of een teken bij, zoals een vinkje of een kruis. Dan kan iedereen het lezen."
         },
         {
           "q": "Boven de lijn hangt een lamp waarmee een operator laat zien dat er hulp nodig is. Welk hulpmiddel is dat?",
           "options": [
             "Een prestatiebord dat het plan per dienst toont",
             "Een pareto: de grootste verliesoorzaken op een rij",
-            "Een andon: een signaal om hulp te roepen",
+            "Een andon, met een koord of knop bij de werkplek",
             "Een kort overleg bij de lijn als de dienst begint"
           ],
-          "answer": "Een andon: een signaal om hulp te roepen",
-          "why": "Een andon, vaak een lamp of geluid, roept direct hulp op als er een probleem is."
+          "answer": "Een andon, met een koord of knop bij de werkplek",
+          "why": "Andon is Japans voor lantaarn. De operator trekt aan een koord of drukt op een knop, de lamp gaat aan en iemand komt helpen. Zo hoeft hij zijn plek niet te verlaten en blijft een probleem niet liggen. Een bord of pareto laat alleen zien hoe het gaat, het roept niemand."
         },
         {
           "q": "Een fabrieksmanager wil het nieuwe Power BI-rapport, met acht filters, voor de operators boven lijn 3 hangen. Wat is het grootste probleem?",
@@ -1672,7 +1672,7 @@ export default {
             "Het aantal storingen in de fabriek daalt sterk"
           ],
           "answer": "Mensen filteren ze naar een map en lezen ze niet meer",
-          "why": "Te veel alerts leren mensen ze te negeren, ook die ene die ertoe doet."
+          "why": "Driehonderd per week zijn er zo’n zestig per werkdag. Bij de meeste hoeft niemand iets te doen, dus leert het team dat je ze kunt overslaan. Dan mis je ook die ene die wel telt. Minder meldingen, met bij elke een duidelijke actie, helpt beter dan nog een kleur erbij."
         }
       ],
       "parts": [
@@ -1778,15 +1778,15 @@ export default {
           "answer": "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt"
         },
         {
-          "q": "Een systeem stuurt een melding naar het onderhoudsteam. Wanneer is dat een alert die echt om actie vraagt?",
+          "q": "Een systeem kan het onderhoudsteam een alert sturen: een melding die mensen in hun werk onderbreekt. Wanneer is dat terecht?",
           "options": [
-            "Hij gaat naar zo veel mogelijk mensen op de lijst tegelijk",
-            "Hij is rood gemarkeerd en klinkt luid op het scherm van de lijn",
-            "Hij toont een KPI vergeleken met het doel",
-            "Iemand kan en moet er nu iets mee doen"
+            "Als zo veel mogelijk mensen hem tegelijk krijgen",
+            "Als de melding rood is en hard klinkt",
+            "Als hij een KPI naast het doel laat zien",
+            "Als iemand er nu iets mee kan en moet doen"
           ],
-          "answer": "Iemand kan en moet er nu iets mee doen",
-          "why": "Een alert waar niemand iets mee kan, is informatie; die hoort op een dashboard."
+          "answer": "Als iemand er nu iets mee kan en moet doen",
+          "why": "Vraag bij elke melding: wat moet iemand nu doen? Is er geen antwoord, dan is het informatie en hoort het op een dashboard, waar je kijkt als het uitkomt. Rood of luid maakt een melding niet belangrijker, en meer ontvangers maakt dat iedereen denkt dat een ander het oppakt."
         },
         {
           "q": "Het team stelt de drempel voor een nieuwe alert in. Waar hoort die waarde meestal vandaan te komen?",
@@ -1797,7 +1797,7 @@ export default {
             "De waarde die de leverancier in de handleiding adviseert"
           ],
           "answer": "Uit de normale schommelingen van het proces zelf",
-          "why": "Normale variatie laat zien wanneer er echt iets veranderd is; een doel zegt alleen waar je wilt zijn."
+          "why": "Een proces schommelt altijd een beetje. Leg je de drempel binnen die schommeling, dan gaat de alert de hele dag af. Leg je hem er net buiten, dan betekent een alert dat er echt iets anders is. Een doel zegt waar je heen wilt, niet wat er vandaag normaal is."
         },
         {
           "q": "Een systeem stuurde een team vorige maand 240 waarschuwingen. Bij 12 daarvan deed het team iets; bij de rest was er niets aan de hand. Wat zegt dat?",
@@ -1825,7 +1825,7 @@ export default {
             "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
             "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
           ],
-          "why": "Groeperen snijdt ruis weg, escaleren zorgt dat iemand reageert, en een maandelijkse beoordeling snoeit de regels. Een verzendlijst betekent dat niemand eigenaar is, en ongecontroleerde nieuwe regels vermenigvuldigen."
+          "why": "Eén storing kan tien meldingen geven; samengevoegd is dat er één. Reageert de eigenaar niet, dan gaat hij naar de volgende, zodat hij niet blijft liggen. En elke maand ruim je op wat niemand gebruikte. Een verzendlijst lijkt veilig, maar dan denkt iedereen dat een ander het doet."
         }
       ],
       "practice": [
@@ -2013,7 +2013,7 @@ export default {
             "Een herstart kan de lijn stilleggen of onveilig zijn"
           ],
           "answer": "Een herstart kan de lijn stilleggen of onveilig zijn",
-          "why": "OT zet beschikbaarheid en veiligheid voorop, dus elke wijziging wordt gepland en getest."
+          "why": "Een kantoor-pc start tijdens de lunch even opnieuw op. Doet de computer van een oven dat, dan staat de lijn stil of is even niemand de baas over het proces. Daarom test je elke update eerst en wacht je op een geplande stop. Patches zijn er dus wel, ze komen alleen later."
         },
         {
           "q": "Een dataproject wil signalen direct uit de besturing (PLC) van een machine lezen. Wie moet je er als eerste bij halen?",
@@ -2024,7 +2024,7 @@ export default {
             "De leverancier van het dataplatform, want die kent de signalen"
           ],
           "answer": "De besturingsengineer of machinebouwer, en de OT-beveiliging",
-          "why": "Zij zijn eigenaar van de PLC en het netwerk; een onzorgvuldige koppeling kan de PLC belasten of een beveiligingsgat openen."
+          "why": "Een PLC heeft het druk met de machine. Vraag je er te veel of te vaak gegevens aan, dan kan hij trager worden. En elke nieuwe verbinding is een mogelijke ingang voor een aanvaller. De besturingsengineer weet wat de PLC aankan, de OT-beveiliging hoe je hem veilig aansluit. De leverancier van het platform komt daarna."
         },
         {
           "q": "Een manager wil een scherm dat de output van lijn 2 van dit uur toont. Welke bron kan dat op tijd leveren?",
@@ -2594,7 +2594,7 @@ export default {
             "Doorlopende kosten: integratie, licenties, support, tijd"
           ],
           "answer": "Doorlopende kosten: integratie, licenties, support, tijd",
-          "why": "Hardware is zichtbaar en goedkoop; de terugkerende kosten en de moeite om data en mensen erbij te houden niet."
+          "why": "Een sensor koop je één keer en hij staat op de offerte. Maar daarna betaal je elk jaar voor licenties, voor iemand die de koppelingen werkend houdt en voor de tijd van mensen die met de cijfers werken. Dat staat op geen enkele offerte. Vraag dus: wat kost dit in jaar drie?"
         }
       ],
       "parts": [
@@ -2719,7 +2719,7 @@ export default {
             "Een apart testnetwerk dat later niet gebruikt wordt"
           ],
           "answer": "Een nulmeting en succescriteria, vooraf afgesproken",
-          "why": "Zonder nulmeting en afgesproken criteria is elke pilot een succes te noemen en wordt er niets besloten."
+          "why": "Stel dat de stilstand na drie maanden 8% is. Is dat goed? Dat weet je alleen als je de stand van vóór de pilot kent en vooraf hebt afgesproken welke daling genoeg is. Anders kan iedereen de uitkomst een succes noemen, en beslist er niemand. De makkelijkste machine zegt weinig over de rest."
         },
         {
           "q": "Een project wil gegevens uit de machinebesturingen (PLC’s) naar de cloud sturen. Niemand mag daardoor vanaf internet bij de machines kunnen komen. Hoe leg je die verbinding?",
@@ -2733,7 +2733,7 @@ export default {
           "why": "De machines zetten hun gegevens in het tussennetwerk (een DMZ) en de cloud haalt ze daar op. Zo is er geen rechtstreekse weg van internet naar een besturing. Een 4G-router maakt juist zo’n weg, en op het kantoornetwerk kan één besmette laptop al bij de machines."
         },
         {
-          "q": "Welke van deze dingen helpen een uitrol van machinedata op de vloer te slagen? Kies alle juiste.",
+          "q": "Een fabriek gaat op de vloer met machinedata werken. Wat helpt om dat te laten slagen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Operators zien minder papierwerk of minder discussie over de cijfers",
@@ -2747,7 +2747,7 @@ export default {
             "Een dagelijks overleg dat de data gebruikt",
             "Iemand kan zeggen wie er maandag anders gaat handelen, en in welk overleg"
           ],
-          "why": "Mensen nemen data aan die hen helpen, in een overleg dat ze gebruikt. Mensen beschuldigen en alles aansluiten voor er een resultaat is duwen de vloer allebei weg."
+          "why": "Operators doen mee als het hun iets oplevert, zoals minder schrijfwerk. En data doen pas iets als er een overleg is waar iemand er een besluit op neemt. Gebruik je ze om te zien wie fouten maakte, dan vult niemand meer eerlijk iets in. Sluit je eerst alles aan, dan ziet de vloer maandenlang geen resultaat."
         }
       ],
       "practice": [
@@ -2980,7 +2980,7 @@ export default {
             "Een model leert uit gelabelde beelden welke stukken gekrast zijn",
             "Een model leert uit eerdere storingen welke sensorpatronen eraan voorafgaan"
           ],
-          "why": "Machine learning vindt een patroon uit voorbeelden. Een regel die een mens schreef, zoals een grens, is niet geleerd."
+          "why": "Vraag je af wie de grens bedacht. Heeft een mens gezegd “boven 10,05 mm is fout”, dan voert de computer alleen een regel uit. Krijgt hij duizenden voorbeelden en vindt hij zelf waar het verschil zit, dan is het machine learning. Dat is handig als je de regel zelf niet kunt opschrijven, zoals bij krassen."
         }
       ],
       "practice": [
@@ -3178,7 +3178,7 @@ export default {
           "why": "Een model dat storingen moet herkennen, heeft veel storingen nodig om van te leren. Die zijn er hier niet. Gewone draaiuren zijn er wel volop. Het model leert daarvan en waarschuwt als iets afwijkt. Nadeel: het zegt niet wat er kapotgaat, dus een monteur moet nog gaan kijken."
         },
         {
-          "q": "Een model markeert een lagerschade drie dagen vooraf. Het reservelager is twee weken onderweg. Wat zegt dat?",
+          "q": "Een model ziet een lagerschade aankomen: over drie dagen gaat het lager stuk. Een nieuw lager heeft twee weken levertijd. Wat is hier het probleem?",
           "options": [
             "Het model is perfect en hoeft niet te veranderen",
             "De lagerschade moet nu direct worden hersteld",
@@ -3186,35 +3186,35 @@ export default {
             "Te laat gewaarschuwd om de reparatie te plannen"
           ],
           "answer": "Te laat gewaarschuwd om de reparatie te plannen",
-          "why": "De waarschuwingstijd moet langer zijn dan de tijd om onderdelen te krijgen en de klus te plannen; anders houd je een reserve op voorraad of waarschuw je eerder."
+          "why": "Het model kan best gelijk hebben, maar je hebt er weinig aan: over drie dagen is het nieuwe lager er nog lang niet. De waarschuwing moet eerder komen dan de levertijd plus de tijd om de klus te plannen. Lukt dat niet, leg dan een reservelager op voorraad. Dan is drie dagen wel genoeg."
         },
         {
-          "q": "Welke onderhoudsstrategie grijpt in als de trilling een ingestelde grens passeert?",
+          "q": "Een sensor meet de trilling van een lager. Komt die boven een ingestelde grens, dan plant de monteur een nieuw lager in. Welke soort onderhoud is dit?",
           "options": [
-            "Toestandsafhankelijk onderhoud",
-            "Preventief onderhoud op vaste intervallen",
-            "Correctief onderhoud na een storing",
-            "Doordraaien tot het faalt"
+            "Onderhoud op basis van de toestand",
+            "Onderhoud op vaste momenten",
+            "Onderhoud na een storing",
+            "Het lager laten draaien tot het stukgaat"
           ],
-          "answer": "Toestandsafhankelijk onderhoud",
+          "answer": "Onderhoud op basis van de toestand",
           "why": "Er is nog niets kapot, dus het is geen onderhoud na een storing. De kalender speelt ook geen rol: de meting zegt dat het tijd is. Zo vervang je een lager niet te vroeg en meestal ook niet te laat, zolang de grens goed gekozen is."
         },
         {
-          "q": "Welke beweringen over het voorspellen van de resterende levensduur kloppen? Kies alle juiste.",
+          "q": "Een model voorspelt hoe lang een machine nog meegaat voordat ze kapotgaat. Welke beweringen kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Het is gesuperviseerd: het heeft veel storingen nodig met de data die eraan voorafgingen",
-            "Het werkt op data van normaal draaien, zoals anomaliedetectie",
+            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
+            "Data van normaal draaien zijn genoeg om het model te laten leren",
             "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
             "Het werkt goed op installaties die lang voor uitval worden gerepareerd",
             "Series van gelijke installaties kunnen genoeg storingsdata geven"
           ],
           "answers": [
-            "Het is gesuperviseerd: het heeft veel storingen nodig met de data die eraan voorafgingen",
+            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
             "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
             "Series van gelijke installaties kunnen genoeg storingsdata geven"
           ],
-          "why": "De tijd tot uitval voorspellen is een gesuperviseerde taak die storingen met hun aanloop nodig heeft. Vroeg repareren haalt precies die voorbeelden weg, daarom helpen series van gelijke installaties."
+          "why": "Om te leren hoe lang iets nog meegaat, moet het model vaak hebben gezien hoe het kapotging. Eén fabriek heeft daar meestal te weinig voorbeelden van, zeker als alles op tijd wordt gerepareerd. Veel gelijke machines samen geven er meer. Afwijkingen zoeken (anomaliedetectie) kan wel met alleen normale data."
         },
         {
           "q": "Een fabriek hangt trillingssensoren aan twaalf tandwielkasten. Trilt er een anders dan gewoonlijk, dan gaat er een bericht uit. Niemand heeft afgesproken wie dat bericht bekijkt. Wat gebeurt er het waarschijnlijkst?",
@@ -3479,7 +3479,7 @@ export default {
             "Inspecteurs die het oneens zijn over grensgevallen",
             "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
           ],
-          "why": "Het model kan alleen kopiëren wat het te zien kreeg: te weinig beelden, inconsistente labels en onbekend materiaal verzwakken het. Gevarieerde trainingsbeelden en afgesproken labels helpen."
+          "why": "Het model doet na wat het heeft gezien. Zag het een fout maar vijf keer, dan herkent het die slecht. Noemt de ene inspecteur een kras goed en de andere fout, dan leert het allebei. En nieuw materiaal kent het niet. Foto’s met veel verschil in licht en afspraken over de grens maken het juist beter."
         }
       ],
       "practice": [

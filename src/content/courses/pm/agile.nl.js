@@ -119,7 +119,7 @@ export default {
           why: '33 − 6 = 27 weken aan iteraties, en 27 / 3 = 9. Elk van die 9, ook de eerste, is een kans om bij te sturen op wat gebruikers zeggen.',
         },
         {
-          q: 'Welke waarde staat in het Agile Manifesto?',
+          q: 'In het Agile Manifesto uit 2001 staat waar agile teams meer waarde aan hechten: “dit boven dat”. Welke van deze zinnen staat er echt in?',
           options: [
             'Een plan volgen boven inspelen op verandering',
             'Uitgebreide documentatie boven werkende software',
@@ -246,7 +246,7 @@ export default {
             'Het team moet een tempo houden dat het onbeperkt kan volhouden',
           ],
           answer: 'Het team moet een tempo houden dat het onbeperkt kan volhouden',
-          why: 'Principe 8 vraagt een duurzaam tempo. Wie maandenlang overwerkt, maakt meer fouten en raakt mensen kwijt.',
+          why: 'Na drie maanden zonder weekend maken mensen fouten, en die kosten later weer tijd. Sommigen vertrekken. Eén keer doorwerken kan, maar niet als gewoonte. Een duurzaam tempo is het achtste van de twaalf principes.',
         },
       ],
       parts: [
@@ -327,15 +327,15 @@ export default {
       said: 'Wat engineers zeggen: “Die velden kunnen we er altijd nog bij bouwen. Laten we eerst kijken wat ze echt gebruiken.”',
       recall: [
         {
-          q: 'Wat is volgens het Agile Manifesto de belangrijkste maat voor voortgang?',
+          q: '“We zijn op 80%”, zegt een softwareteam al twee maanden. Jij wilt weten hoe ver het echt is. Waar let je volgens het Agile Manifesto vooral op?',
           options: [
             'Het aantal uren dat het team werkt',
             'Het percentage gereed in het statusrapport',
-            'Werkende software',
+            'Software die je al kunt gebruiken en die werkt',
             'Het aantal geschreven regels code',
           ],
-          answer: 'Werkende software',
-          why: 'Principe 7. Iets wat gebruikers nu kunnen gebruiken zegt meer dan elk percentage op papier.',
+          answer: 'Software die je al kunt gebruiken en die werkt',
+          why: '“80% klaar” kun je maanden blijven zeggen. Laat je een scherm zien dat werkt, dan ziet iedereen hoe ver je bent, en hoor je meteen wat er nog niet klopt. Dit is het zevende van de twaalf principes.',
         },
         {
           q: 'Een softwareteam wil voor de zekerheid een extra functie bouwen die niemand heeft gevraagd. Een collega wijst op de principes achter agile werken. Welk principe pleit tegen die extra functie?',
@@ -350,16 +350,16 @@ export default {
         },
         {
           lintOk: 'Schuld letterlijk als geld lezen dat doorschuift is de fout die deze begripsvraag test.',
-          q: 'Wat is technische schuld?',
+          q: 'Een programmeur zegt: “Dit scherm werkt, maar er zit veel technische schuld in.” Wat bedoelt hij?',
           hint: 'Wat zou in deze vergelijking de lening zijn en wat de rente?',
           options: [
-            'Geld dat IT een leverancier nog schuldig is voor software',
-            'Overuren die het team nog moet opnemen',
-            'Budgetoverschrijding die naar volgend jaar doorschuift',
-            'Snelle, rommelige oplossingen die later extra werk kosten',
+            'Er staat nog een rekening open bij de softwareleverancier',
+            'Het team maakte overuren die het nog moet opnemen',
+            'Het scherm werd duurder, en dat schuift door naar volgend jaar',
+            'Het is snel en rommelig gebouwd, en dat kost later extra werk',
           ],
-          answer: 'Snelle, rommelige oplossingen die later extra werk kosten',
-          why: 'Net als rente op een lening: hoe langer je het laat staan, hoe meer elke volgende aanpassing kost.',
+          answer: 'Het is snel en rommelig gebouwd, en dat kost later extra werk',
+          why: 'Je bent nu snel klaar, maar bij elke volgende wijziging moet iemand eerst om de rommel heen werken. Dat lijkt op rente: hoe langer je wacht met opruimen, hoe meer je betaalt. Met echt geld van een leverancier heeft het niets te maken.',
         },
         {
           q: 'Een softwareteam plant zijn werk in rondes van twee weken, sprints. Het krijgt dat werk alleen af met overwerk op vrijdagavond. Wat is de logischste maatregel?',
@@ -716,7 +716,7 @@ export default {
             'Eerst een jaar onderzoek naar printertypes',
           ],
           answer: 'Een plan op volgorde met een vaste uitrolplanning',
-          why: 'Wat er moet gebeuren en hoe is bekend en herhaalt zich 20 keer. Daar voegen korte leerrondes weinig toe.',
+          why: 'Je weet welke printer er komt en hoe je hem aansluit. Na lijn 1 is lijn 2 bijna hetzelfde. Elke twee weken opnieuw bekijken wat je gaat doen, kost dan vooral overleg. Een lijst met data per lijn is genoeg.',
         },
       ],
       parts: [
@@ -819,7 +819,7 @@ export default {
             'Als het team groot is en veel afspraken heeft',
           ],
           answer: 'Als er veel onzeker is over wat je maakt of hoe',
-          why: 'Korte feedbacklussen betalen zich terug als je moet leren. Bij bekend werk zijn ze vooral extra overleg.',
+          why: 'Weet je nog niet precies wat gebruikers nodig hebben, dan laat je iets kleins zien en pas je het aan. Zo ontdek je een fout na twee weken. Weet je alles al, dan kost al dat overleg alleen tijd.',
         },
         {
           q: 'Een team werkt in vaste rondes van twee weken, heeft een bord en overlegt elke ochtend staand. Gebruikers krijgen pas na een jaar iets te zien. Wat is hier aan de hand?',
@@ -882,7 +882,7 @@ export default {
             'Hetzelfde type besturing wordt in 12 kasten vervangen, de ene na de andere',
             'Wat nodig is en hoe je het bouwt, is allebei bekend',
           ],
-          why: 'Als zowel het wat als het hoe bekend is, is een vast plan sneller en duidelijker. Een onbekend wat, een onbekend hoe of gebruikers die het pas weten als ze iets zien, zijn waar korte feedbacklussen lonen.',
+          why: 'Na de eerste kast weet je hoe de andere elf gaan, dus je kunt alles van tevoren inplannen. Is de techniek nieuw of weet niemand wat er op het scherm moet, dan klopt zo’n plan na een maand niet meer.',
         },
       ],
       situation: {
@@ -1872,7 +1872,7 @@ export default {
             '“Verbeter de stilstandsrapportage zodat die beter en sneller is dan nu”',
           ],
           answer: '“Als ploegleider wil ik de top 3 stopoorzaken, zodat de overdracht kort blijft”',
-          why: 'Het zegt wie het nodig heeft, wat die wil en waarom. “Verbeter de stilstandsrapportage” heeft wel een “zodat”, maar “beter en sneller” is geen reden die iemand kan controleren.',
+          why: 'Weet de bouwer dat de overdracht kort moet blijven, dan maakt hij drie regels en geen rapport van tien pagina’s. “Beter en sneller” klinkt als een reden, maar niemand weet wanneer dat gelukt is.',
         },
       ],
       parts: [
@@ -1973,7 +1973,7 @@ export default {
             'Het “zodat”: waarom het nodig is',
           ],
           answer: 'Het “zodat”: waarom het nodig is',
-          why: 'Het waarom helpt het team kiezen tussen oplossingen en schrappen wat niet bijdraagt.',
+          why: 'Weet je waarom iemand het wil, dan vind je misschien iets eenvoudigers dat ook helpt. Staat er alleen wat er gebouwd moet worden, dan bouwt het team precies dat, ook als het niemand helpt.',
         },
         {
           q: 'Een collega schrijft een wens op een kaartje en geeft het aan de programmeurs: “Dan weten jullie genoeg.” Volgens Ron Jeffries heeft een wens drie dingen nodig, met drie Engelse C’s. Welke zijn dat?',
@@ -1998,7 +1998,7 @@ export default {
           why: 'Ze maken duidelijk wanneer de story af is, nog voordat het team begint. Zonder die voorwaarden denkt de bouwer dat hij klaar is, terwijl de gebruiker nog iets mist. Hoeveel uren het kost of wat het eerst komt, staat er niet in.',
         },
         {
-          q: 'Wat is een epic?',
+          q: 'Een Scrum Team schrijft wensen van gebruikers op als stories. Van één story zeggen ze: “Dat is een epic.” Wat bedoelen ze?',
           hint: 'Vergelijk het met een story: waarom zou een team iets een andere naam geven?',
           options: [
             'Een story die af is en in de review is getoond',
@@ -2007,7 +2007,7 @@ export default {
             'De stories die in één sprint worden afgerond',
           ],
           answer: 'Een story te groot voor één sprint, die je later knipt',
-          why: 'Epics houden het overzicht op hoofdlijnen; de kleinere stories zijn wat het team echt oppakt.',
+          why: 'Bijvoorbeeld: “Ploegleiders kunnen stilstand bijhouden.” Dat is te veel voor een paar weken, dus het team knipt er later kleinere stories uit, zoals alleen de top 3 oorzaken tonen. Voor wat pas over maanden komt, is het grove idee genoeg.',
         },
         {
           kind: 'all',
@@ -2468,22 +2468,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Teams meten hun velocity, het aantal story points dat per sprint af komt. Koppel elke situatie aan de uitleg die erbij past.',
+          q: 'Een team schat elke klus in punten. Velocity is het aantal punten dat het per sprint afmaakt. Wat zeg je in elke situatie?',
           pairs: [
             [
-              'De velocity stijgt, maar er is niet meer af',
-              'Een doel op de maat zet teams aan tot ruimer schatten',
+              'De punten per sprint stijgen, maar er komt niet meer werk af',
+              '“We zijn dezelfde klussen hoger gaan schatten”',
             ],
             [
-              'Een team plant op zijn beste sprint van 30 punten, terwijl de sprints van 18 tot 30 liepen',
-              'Gebruik de spreiding van de velocity, geen enkel getal',
+              'De sprints gaven 18 tot 30 punten, en het team plant er nu 30',
+              '“Reken met die hele spreiding, niet met de beste sprint”',
             ],
             [
-              'Een team telt gewoon de afgemaakte items',
-              'Dat voorspelt even goed als de items klein en ongeveer even groot zijn',
+              'De klussen zijn klein en ongeveer even groot',
+              '“Dan kun je de klussen net zo goed gewoon tellen”',
             ],
           ],
-          why: 'Velocity als doel wordt een sturing op het getal. Punten zijn per team geijkt, en tellen van items werkt bij kleine, gelijke items even goed.',
+          why: 'Reken je een team af op punten, dan geeft het dezelfde klus gewoon een hoger cijfer. Plan je op de beste ronde ooit, dan kom je bijna altijd tekort. En zijn de klussen even groot, dan kun je ze net zo goed tellen.',
         },
       ],
       practice: [
@@ -2678,7 +2678,7 @@ export default {
             'De beste gok van de Product Owner, gecorrigeerd voor vakanties',
           ],
           answer: 'Een datum met een kans erbij, zoals 85% vóór 1 maart',
-          why: 'De opdrachtgever ziet de onzekerheid en kiest zelf hoeveel zekerheid nodig is.',
+          why: 'Zo ziet de stuurgroep dat het ook later kan worden. Is 85% te weinig, dan kiezen ze een latere datum of minder werk. Een datum zonder kans klinkt zeker, maar niemand kan beloven dat er niets tegenzit.',
         },
         {
           q: 'Teams geven hun klussen punten voor de grootte. De manager beloont teams die meer punten per ronde halen. De punten stijgen, maar gebruikers krijgen niet meer dan eerst. Wat is er waarschijnlijk gebeurd?',
@@ -3155,16 +3155,16 @@ export default {
           why: 'Van de 30 uur gaat 60% verloren, dus er blijft 40% over: 0,4 × 30 = 12 uur. Verdeeld over 4 projecten is dat 3 uur elk.',
         },
         {
-          q: 'Wat is een WIP-limiet?',
+          q: 'Boven de kolom Testen op een takenbord staat een 3: de WIP-limiet. Er hangen nu drie kaarten in. Wat betekent dat voor het team?',
           hint: 'Kijk wat elke optie telt, en over welke daarvan de afkorting gaat.',
           options: [
-            'Een afgesproken maximum aan items tegelijk in een stap',
-            'Een maximum aan werkuren per week',
-            'Een deadline waaraan een werkitem moet voldoen',
-            'Het aantal mensen dat in het team mag',
+            'Er mag pas een kaart bij als er een klaar is',
+            'Aan een kaart mag drie uur gewerkt worden',
+            'Een kaart moet binnen drie dagen klaar zijn',
+            'Er mogen drie mensen aan het testen zijn',
           ],
-          answer: 'Een afgesproken maximum aan items tegelijk in een stap',
-          why: 'Staat de stap vol, dan begin je niets nieuws. Dat maakt het bord een pullsysteem. Een limiet kan ook op het hele systeem staan in plaats van per stap.',
+          answer: 'Er mag pas een kaart bij als er een klaar is',
+          why: 'WIP is work in progress: werk dat loopt. De 3 telt kaarten, geen uren, dagen of mensen. Is de stap vol, dan help je eerst iets afmaken, en blijft er minder half werk liggen. Een limiet kan ook op het hele bord staan in plaats van per stap.',
         },
         {
           q: 'Een team spreekt af hoeveel kaarten er tegelijk in elke kolom van zijn bord mogen liggen (een WIP-limiet). De kolom “controle” zit vol. Jij bent net klaar met een ontwerp. Wat doe je?',

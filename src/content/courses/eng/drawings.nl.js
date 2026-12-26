@@ -99,15 +99,15 @@ export default {
           why: 'Een print is een kopie die kan krimpen of rekken, dus een liniaalmeting is niet beter dan het papier. Lees de maat af, en als die ontbreekt, vraag je de ontwerper.',
         },
         {
-          q: 'Wat betekent arcering (dunne schuine lijntjes) in een aanzicht?',
+          q: 'Op een tekening is een deel van het onderdeel gevuld met dunne schuine lijntjes. Wat betekent dat?',
           options: [
-            'Een deel van het materiaal dat nog nabewerkt moet worden',
-            'Materiaal dat in een doorsnede is doorgesneden',
-            'Een gebied dat aan beide kanten van de naad gelast is',
-            'Een rand die achter het zichtbare materiaal ligt',
+            'Daar moet nog materiaal af',
+            'Daar is het materiaal doorgesneden getekend',
+            'Daar is het aan beide kanten gelast',
+            'Dat deel zit verstopt achter iets anders',
           ],
-          answer: 'Materiaal dat in een doorsnede is doorgesneden',
-          why: 'De tekenaar doet alsof het onderdeel is doorgezaagd, zodat je erin kunt kijken. Waar de zaag door materiaal gaat, komen schuine lijntjes. Een holte blijft wit, want daar is niets om door te zagen.',
+          answer: 'Daar is het materiaal doorgesneden getekend',
+          why: 'De tekenaar doet alsof het onderdeel is doorgezaagd, zodat je erin kunt kijken. Waar de zaag door materiaal gaat, komen schuine lijntjes: de arcering. Een holte blijft wit, want daar is niets om door te zagen. Een verstopte rand teken je met streepjes.',
         },
         {
           q: 'Een tekening toont een onderdeel in drie aanzichten: van voren, van boven en van opzij. In Europa liggen die anders op het blad dan in Amerika. Waaraan zie je welke indeling is gebruikt?',
@@ -137,7 +137,7 @@ export default {
             ['Isometrisch aanzicht', 'Een 3D-achtig plaatje, alleen voor de oriëntatie'],
             ['Schaal 2:1', 'Het onderdeel is op dubbele grootte getekend'],
           ],
-          why: 'Een doorsnede kijkt in het onderdeel, een detail vergroot, een isometrisch plaatje dient alleen voor de oriëntatie en 2:1 is dubbele grootte.',
+          why: 'Een detail neem je als iets op de gewone tekening te klein is om te lezen. Bij een schaal staat de tekening voorop: 2:1 is twee keer zo groot als echt, 1:2 is half zo groot. Meet nooit in het 3D-plaatje, want dat vertekent.',
         },
         {
           q: 'Rechtsonder op een tekening staat een vak met gegevens over het onderdeel: de stempel. Welke gegevens vind je daarin? Kies alle juiste antwoorden.',
@@ -270,14 +270,14 @@ export default {
           why: 'Een samenstellingstekening toont hoe delen in elkaar gaan en heeft weinig maten. Een onderdeeltekening heeft elke maat die je nodig hebt om het deel te maken.',
         },
         {
-          q: 'Wat laat een dunne streeplijn in een aanzicht zien?',
+          q: 'Op een tekening zie je binnen een onderdeel een dunne lijn van losse streepjes. Wat laat die lijn zien?',
           options: [
-            'De hartlijn van een gat of as',
-            'Een rand achter materiaal',
-            'Een naastgelegen onderdeel ter oriëntatie',
+            'Het hart van een gat of as',
+            'Een rand die achter materiaal zit',
+            'De omtrek van het deel ernaast',
             'Een lijn waar een maat op staat',
           ],
-          answer: 'Een rand achter materiaal',
+          answer: 'Een rand die achter materiaal zit',
           why: 'De streepjes betekenen: deze rand is er wel, maar er zit materiaal voor. Voor een hartlijn wisselen streepjes en puntjes elkaar af. Een lijn met telkens twee puntjes toont een onderdeel dat ernaast zit.',
         },
         {
@@ -367,15 +367,15 @@ export default {
       title: 'Aanduidingen: schroefdraad, gaten, ruwheid en lassen',
       pre: [
         {
-          q: 'Bij een gat staat “M10”, zonder iets erachter. Wat is de spoed, de afstand tussen twee draadtoppen?',
+          q: 'Op een tekening staat bij een gat “M10”, meer niet. Je zoekt een bout die past. Wat is de spoed, de afstand tussen twee draadtoppen?',
           options: [
-            'De grove spoed voor M10: 1,5 mm',
-            '1,0 mm, want zonder spoed is het fijne draad',
-            'Dat zie je niet zonder de tolerantieklasse erbij',
+            '1,5 mm, de gewone grove draad',
+            '1,0 mm, de fijne draad',
+            'De spoed ontbreekt, dus je vraagt het de tekenaar',
             'Dat hangt af van het materiaal van het deel',
           ],
-          answer: 'De grove spoed voor M10: 1,5 mm',
-          why: 'Metrische draad zonder spoed is de grove reeks; fijne draad wordt uitgeschreven, zoals M10×1,25.',
+          answer: '1,5 mm, de gewone grove draad',
+          why: 'Bij metrische draad is grof de gewone keuze, dus die schrijft niemand erbij. Wijkt de tekenaar daarvan af, dan staat de spoed achter de maat: M10×1,25 is fijne draad. Een bout met fijne draad past niet in een gat met grove draad.',
         },
       ],
       parts: [
@@ -459,15 +459,15 @@ export default {
       said: 'Wat lassers zeggen: “Is dat een z of een a? Want een z-zes is eigenlijk een a-vier, en ik leg de hele ochtend al zessen.”',
       recall: [
         {
-          q: 'Een platkopschroef moet vlak met het oppervlak komen te zitten. Welk gat vraagt de tekening?',
+          q: 'Een platkopschroef heeft een kop die naar onderen schuin toeloopt. De kop mag niet boven de plaat uitsteken. Welk gat vraagt de tekening?',
           options: [
-            'Een kamerboring: een verwijding met een vlakke bodem',
-            'Een verzinking: een kegelvormige verwijding',
-            'Een tapgat met een kernboring van Ø6,8',
-            'Een doorgaand gat met draad over de hele diepte',
+            'Een kamerboring, met een vlakke bodem',
+            'Een verzinking, die naar boven breder wordt',
+            'Een tapgat, met schroefdraad tot bovenaan',
+            'Een gewoon gat in de plaat, net zo wijd als de kop',
           ],
-          answer: 'Een verzinking: een kegelvormige verwijding',
-          why: 'Een platkopschroef heeft een kegelvormige kop, dus past hij in een verzinking. Een kamerboring is voor een kop met rechte zijkanten, zoals van een inbusbout.',
+          answer: 'Een verzinking, die naar boven breder wordt',
+          why: 'De schuine kop moet overal steunen, en dat kan in een gat met dezelfde schuine wand. In een kamerboring rust hij op een rand: die is voor een kop met rechte zijkanten, zoals van een inbusbout. Is het hele gat zo wijd als de kop, dan valt de schroef erdoor.',
         },
         {
           q: 'Een las in een hoek heeft een driehoekige doorsnede. De tekening zegt a6: het dunste stuk is 6 mm. De lasser maakt in plaats daarvan de zijkanten van de driehoek 6 mm lang. Wat is het gevolg?',
@@ -512,7 +512,7 @@ export default {
             'Een dunner gat is nodig omdat fijne draad kleiner is dan grove draad',
           ],
           answer: 'De draad wordt in de wand gesneden, dus het gat moet dunner zijn dan de draad',
-          why: 'Een tap snijdt de draad in het materiaal rond het gat. De boor maakt daarom een kern die kleiner is dan de nominale diameter, zodat er materiaal overblijft voor de draadflanken.',
+          why: 'Een tap is een gereedschap dat de draad in de wand van het gat snijdt. Daarvoor moet er nog materiaal zitten. Boor je het gat meteen 8 mm, dan is er niets over om draad in te snijden en valt de bout erdoorheen.',
         },
       ],
       practice: [
@@ -566,14 +566,14 @@ export default {
       title: 'Tekeningbeheer: wijzigingen, ingangsmoment en het 3D-model',
       pre: [
         {
-          q: 'Een technische wijziging maakt een gat iets groter; het nieuwe deel past nog overal waar het oude zat. Wat krijgt het meestal?',
+          q: 'Een gat in een onderdeel wordt iets groter gemaakt. Het nieuwe deel past nog overal waar het oude zat. Hoe leg je die wijziging meestal vast?',
           options: [
-            'Een gloednieuw artikelnummer in het ERP-systeem',
-            'Niets: kleine wijzigingen hoeven niet vastgelegd',
-            'Een nieuwe revisie op hetzelfde artikelnummer',
-            'Een nieuw serienummer voor de gewijzigde delen',
+            'Met een gloednieuw artikelnummer in het ERP-systeem',
+            'Niet: een kleine wijziging hoeft niet vastgelegd',
+            'Met een nieuwe revisie op hetzelfde artikelnummer',
+            'Met een nieuw serienummer voor de gewijzigde delen',
           ],
-          answer: 'Een nieuwe revisie op hetzelfde artikelnummer',
+          answer: 'Met een nieuwe revisie op hetzelfde artikelnummer',
           why: 'Past het nieuwe deel overal waar het oude zat, dan maakt het niet uit welk van de twee iemand uit de bak pakt. Eén nummer is dan genoeg. Past het niet meer overal, dan krijgt het een nieuw nummer, zodat niemand ze verwisselt.',
         },
       ],
@@ -1041,12 +1041,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke tolerantie aan wat hij begrenst.',
+          q: 'Op de tekening van een draaiend deel staan vier eisen. Wat begrenst elke eis?',
           kind: 'match',
           pairs: [
-            ['Vlakheid', 'Het vlak ligt tussen twee vlakken'],
-            ['Haaksheid', 'Haaks op een referentie'],
-            ['Positie', 'Het hart van een gat binnen een ronde zone'],
+            ['Vlakheid', 'Hoe groot de bulten en kuilen in een vlak zijn'],
+            ['Haaksheid', 'Of een vlak recht op een ander vlak staat'],
+            ['Positie', 'Waar het hart van een gat zit'],
             ['Slag', 'Hoeveel een vlak slingert als het deel draait'],
           ],
           why: 'Een vlak kan mooi vlak zijn en toch scheef staan: daarom zijn vlakheid en haaksheid twee eisen. De positie gaat over waar een gat zit. Slag zie je pas als je het deel ronddraait met een meetklok ertegen.',
@@ -1091,14 +1091,14 @@ export default {
       title: 'De GD&T-symbolen verdiept: vorm, slag en profiel',
       pre: [
         {
-          q: 'Een vlak heeft een vlakheidstolerantie van 0,05 mm. Hoeveel mag het vlak in totaal uit het vlak zijn?',
+          q: 'Op een tekening staat bij een oppervlak een vlakheidstolerantie van 0,05 mm. Hoeveel hoogteverschil mag er hooguit zijn tussen het laagste en het hoogste punt?',
           options: [
-            '0,10 mm in totaal, want het is ±0,05',
-            '0,025 mm aan beide kanten van het vlak',
+            '0,10 mm, want een punt mag 0,05 omhoog en 0,05 omlaag',
+            '0,025 mm, want je verdeelt het over twee kanten',
             'Zoveel als de tolerantie op de maat toestaat',
-            '0,05 mm in totaal: de bandbreedte',
+            '0,05 mm, want dat getal is de hele ruimte',
           ],
-          answer: '0,05 mm in totaal: de bandbreedte',
+          answer: '0,05 mm, want dat getal is de hele ruimte',
           why: 'Stel je twee vlakke glasplaten voor, 0,05 mm uit elkaar. Het hele vlak moet daartussen passen. Dat getal is dus de volle ruimte, van de laagste tot de hoogste plek, en geen afwijking naar twee kanten.',
         },
       ],
@@ -1205,7 +1205,7 @@ export default {
           why: 'Het getal is de hele breedte van de band, en die ligt standaard netjes verdeeld om de ideale vorm. Lees je 0,6 als “aan elke kant”, dan keur je delen goed die twee keer zo ver afwijken als mag.',
         },
         {
-          q: 'Het hart van een gat mag 0,1 mm van de ideale plek liggen, in welke richting dan ook. Hoe zet je dat op de tekening?',
+          q: 'Een gat hoort op één ideale plek te zitten. Het hart mag daar 0,1 mm naast liggen, naar elke kant. Samen is dat een rond gebied van 0,2 mm breed. Hoe zet je dat op de tekening?',
           options: [
             'Als eis aan de plaats, met Ø voor de 0,2',
             'Als eis aan de vlakheid, met ± voor de 0,2',
@@ -1631,7 +1631,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke klep aan wat hij doet.',
+          q: 'Op het leidingschema van een fabriek staan vier soorten kleppen. Wat doet elk?',
           kind: 'match',
           pairs: [
             ['Regelklep', 'Wordt door een regelaar open en dicht gestuurd'],
@@ -1866,7 +1866,7 @@ export default {
       title: 'Een elektrisch schema lezen',
       pre: [
         {
-          q: 'In welke toestand staan de contacten van een relais getekend in een stroomloopschema?',
+          q: 'Een relais is een schakelaar die omgaat als er stroom door zijn spoel loopt. In welke stand staan zijn contacten getekend in een elektrisch schema?',
           hint: 'Een tekening moet één vaste stand kiezen. Welke stand kan iedereen zich zonder uitleg voorstellen?',
           options: [
             'In rust: spoel uit, niets ingedrukt',
@@ -1875,7 +1875,7 @@ export default {
             'Bekrachtigd: spoel aan, zodat je de werking ziet',
           ],
           answer: 'In rust: spoel uit, niets ingedrukt',
-          why: 'Stroomloopschema’s tonen contacten spanningsloos en niet bediend, zodat je van rust naar bedrijf kunt redeneren.',
+          why: 'Iedereen tekent dezelfde stand: geen stroom, en niemand drukt ergens op. Van daaruit volg je wat er gebeurt als iemand op start drukt. Een contact dat open getekend is, kan in de draaiende machine dus gesloten zijn.',
         },
       ],
       parts: [
@@ -2010,7 +2010,7 @@ export default {
           why: 'Het aansluitschema noemt elke klem met de draad die erop zit. Het stroomloopschema laat zien hoe de schakeling werkt, de kastindeling waar elk apparaat zit en de stuklijst wat je moet bestellen.',
         },
         {
-          q: 'Een schema toont dat klem X1:12 spanning moet voeren. Wie meet dat in de kast?',
+          q: 'Volgens een elektrisch schema moet er spanning staan op een aansluiting in de schakelkast. Je wilt weten of dat klopt. Wie mag dat meten?',
           options: [
             'Iedere engineer die het schema kan lezen',
             'De operator van de machine, want die kent de kast het best',
@@ -2380,12 +2380,12 @@ export default {
           why: 'Harder sturen dan helemaal open kan niet, dus anders instellen helpt niet. Kijk waarom de warmte tekortschiet: een klep die blijft hangen, te weinig stoom, of een klep die te klein is voor deze tank.',
         },
         {
-          q: 'Bij open sturing wordt niet gemeten wat het resultaat is. Welke hiervan is open sturing?',
+          q: 'Open sturing betekent: iets doen zonder te meten of het gelukt is. Welk apparaat werkt zo?',
           hint: 'Vraag bij elk voorbeeld: kijkt het ergens naar wat het resultaat is?',
           options: [
-            'Een thermostaat die de temperatuur meet en de verwarming schakelt',
-            'Cruise control in een auto',
-            'Een regelaar die het niveau in een buffertank op 60% houdt',
+            'Een thermostaat die de verwarming schakelt op temperatuur',
+            'De cruisecontrol van een auto op de snelweg',
+            'Een regelaar die een tank op 60% gevuld houdt',
             'Een timer die een pomp 10 minuten laat draaien',
           ],
           answer: 'Een timer die een pomp 10 minuten laat draaien',

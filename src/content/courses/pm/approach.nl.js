@@ -112,7 +112,7 @@ export default {
           why: 'Aan het eind van Define weet iedereen welk probleem je oplost, en dat staat in een projectopdracht. De meting komt in Measure, de geteste oplossing in Improve en het bewezen resultaat in Control.',
         },
         {
-          q: 'Waarom maak je geen planning vóór het probleem is afgesproken?',
+          q: 'Een sponsor wil morgen een planning zien, maar iedereen noemt een ander probleem. Waarom spreek je eerst het probleem af?',
           options: [
             'Een planning kost in het begin te veel tijd en de data ontbreken nog',
             'Je plant dan mogelijk het verkeerde en merkt dat pas laat',
@@ -466,6 +466,7 @@ export default {
       parts: [
         {
           id: 'size',
+          model: { id: 'pm.approach.tailor.size', after: 1 },
           title: 'Hoeveel route past hierbij',
           teach: [
             'Twee projecten bij één klant, een maakbedrijf. Het eerste is een klus van twee weken: de etiketprinter van lijn 2 anders inrichten, met drie mensen en weinig risico. Het tweede is een zesmaands programma: een productielijn verhuizen, met drie leveranciers. Dezelfde route met twaalf documenten zou het eerste verstikken en het tweede te weinig sturing geven.\n\nOp maat maken (tailoring) is bepalen hoeveel van de route een project nodig heeft.',
@@ -878,7 +879,7 @@ export default {
             'Dat het project met DMAIC in vijf fasen wordt verbeterd',
           ],
           answer: 'Dat er een methode is, niet hoe strak die wordt gevolgd',
-          why: 'PRINCE2 is een methode; hoe streng ze wordt toegepast, moet je navragen. Sprints horen bij agile, een diploma bewijst kennis en DMAIC is een andere familie.',
+          why: 'Bij de ene klant beslist er echt iemand na elke fase, bij de andere ligt het handboek in de kast. Vraag dus wat ze in hun laatste project deden. Sprints horen bij agile, en DMAIC is weer een andere aanpak.',
         },
       ],
       parts: [
@@ -969,6 +970,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'pm.approach.families.example', after: 'example' },
           title: 'Eén probleem, alle aanpakken',
           example: {
             kind: 'worked',
@@ -1500,7 +1502,7 @@ export default {
             'Een lichte aanpak past bij een klein team, ook als de sponsor er anders over denkt',
           ],
           answer: 'Een lichte aanpak die mensen gebruiken, werkt beter dan een zware die niemand volgt',
-          why: 'De beste methode is die waar sponsor en team zich aan houden. Een zware aanpak die niemand volgt, levert minder op dan een lichte die wel wordt gebruikt.',
+          why: 'Moet het team elke week drie formulieren invullen, dan doet het dat na een maand niet meer. Eén pagina die iedereen bijhoudt, helpt de sponsor meer. Alleen “goedkoper” overtuigt niet, want hij wil weten of het project slaagt.',
         },
         {
           kind: 'match',
@@ -2622,11 +2624,11 @@ export default {
             'Het team, door te stemmen welke tool het prettigst werkt',
           ],
           answer: 'De beveiligingsfunctionaris van de klant, en jij schrijft het antwoord op',
-          why: 'Het gaat om de regels van de klant over zijn data. Dat is geen juridisch advies van jou en geen keuze op gemak: je vraagt het en legt het antwoord vast.',
+          why: 'Het zijn gegevens van de klant, dus hij bepaalt waar ze mogen staan. Heb je zijn antwoord op papier, dan is er later geen discussie. Dat je bord prettig werkt, zegt niets over of het veilig genoeg is.',
         },
         {
           kind: 'all',
-          q: 'Welke twee dingen wijzen op toolwildgroei bij een klant? Kies alle juiste antwoorden.',
+          q: 'Bij een klant staan de projecten in steeds meer verschillende programma’s: toolwildgroei. Aan welke twee dingen herken je dat? Kies alle juiste antwoorden.',
           options: [
             'Een team vervangt zijn oude tool door een nieuwe en sluit de oude af',
             'Na een jaar vier borden en niemand weet welk het plan is',
@@ -3471,7 +3473,7 @@ export default {
             'De sponsor vragen bij de leverancier te lobbyen voor een jaar extra ondersteuning',
           ],
           answer: 'Opschrijven welke functie je nodig hebt en een verhuisdatum plannen',
-          why: 'Een geplande verhuizing is goedkoper dan een noodverhuizing; leg de benodigde functie en het verhuismoment vast. Wachten of lobbyen laat je plan van één product afhangen.',
+          why: 'Nu heb je nog vier maanden om rustig iets anders te kiezen. Weet je welke functie je echt nodig hebt, dan zoek je gericht. Een spreadsheet rekent niet uit wat er opschuift, en wachten maakt het straks een haastklus.',
         },
         {
           q: 'In een fabriek veranderen ontwerpers soms de tekening van een onderdeel. Dan komt het later binnen, en jij hoort dat pas als de monteur er al staat. Welke vraag helpt je plan het meest?',

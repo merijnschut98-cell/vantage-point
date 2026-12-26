@@ -184,9 +184,9 @@ export default {
       pre: [
         {
           q: 'You often say “um” when you think. What does a listener hear when you simply stay quiet at that spot?',
-          options: ['Someone who sounds calm and sure', 'Someone who has lost the thread and is quiet', 'Someone who is quiet and getting bored', 'Someone who has nothing to say in that pause'],
-          answer: 'Someone who sounds calm and sure',
-          why: 'A short silence usually reads as calm and control. A filler sounds like searching.',
+          options: ['Someone who sounds calm and sure of themselves', 'Someone who has lost the thread and is quiet', 'Someone who is quiet and getting bored', 'Someone who has nothing to say in that pause'],
+          answer: 'Someone who sounds calm and sure of themselves',
+          why: 'To you such a silence feels long, but the listener gets a moment to let your sentence sink in. He thinks you are choosing your words. An “um” in the same spot sounds like searching, and with many of them he starts to notice those instead of your story.',
         },
       ],
       parts: [
@@ -280,7 +280,7 @@ export default {
           why: 'The bar is your sign to be quiet. You replace the filler, you frame the key point, and you use the breath silence to stay calm.',
         },
         {
-          q: 'What is a good replacement for “um” at the spot where you think?',
+          q: 'You often say “um” while you think about your next sentence. You want to stop doing that. What do you do at that moment instead?',
           options: [
             'Repeating the previous sentence once more, to buy time',
             'Another filler word, such as “so” or “you know”',
@@ -288,7 +288,7 @@ export default {
             'Mouth closed and breathing calmly through your nose',
           ],
           answer: 'Mouth closed and breathing calmly through your nose',
-          why: 'A silence keeps your turn without a sound. Another filler word is still a filler.',
+          why: 'A short silence keeps your turn, and meanwhile you can breathe and think. Another filler word or a repeated sentence still fills the silence with something the listener doesn’t need. If you talk faster, you have even less time to think.',
         },
         {
           q: 'Daan records his weekly update twice. He talks just as fast and pauses just as often. Yet it is the second recording that makes colleagues remember that the delivery comes on Friday. What did he probably do differently?',
@@ -299,7 +299,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Where does a pause fit well? Pick every correct answer.',
+          q: 'You practise pauses in your talk, so that your key point sticks better. Where do you put a pause? Select all that apply.',
           kind: 'all',
           options: ['Right before your key point', 'In the middle of a word in your key point', 'Between single words of a sentence', 'Directly after your key point'],
           answers: ['Right before your key point', 'Directly after your key point'],
@@ -334,10 +334,10 @@ export default {
       title: 'Varying your pace',
       pre: [
         {
-          q: 'Your update has context, a decision you need and a question for the team. Which part do you say the slowest?',
+          q: 'Your update has context, a decision you need and a question for the team. Without that decision the work stops tomorrow. Which part do you say the slowest?',
           options: ['The same calm pace throughout', 'The context of what happened', 'The question you put to the team', 'The decision you need'],
           answer: 'The decision you need',
-          why: 'The decision is what they must know afterwards. You say what counts slower, the context can go brisker.',
+          why: 'You need that decision from them today, so everyone has to hear it well. If you say it more slowly than the rest, it stands out. The context can go faster, because it only helps them understand the decision.',
         },
       ],
       parts: [
@@ -495,7 +495,7 @@ export default {
       title: 'Silence as an instrument',
       pre: [
         {
-          q: 'A director unexpectedly asks you about the cause of a breakdown in a meeting. How fast do you answer?',
+          q: 'A director unexpectedly asks you about the cause of a breakdown in a meeting. You know the cause, but not at once how to say it. How fast do you answer?',
           options: [
             'After a short moment to think, even if it feels long',
             'Within a second, because otherwise you come across as unsure',
@@ -671,10 +671,10 @@ export default {
       title: 'What pitch is',
       pre: [
         {
-          q: 'Two colleagues read out the same update. One stays on one note, the other moves up and down. Whose update do you think sticks best?',
-          options: ['The colleague who speaks the softest', 'The colleague who stays on one note, because that sounds calm', 'The colleague with the highest voice', 'The colleague whose voice moves'],
-          answer: 'The colleague whose voice moves',
-          why: 'Movement in your voice shows what matters. A voice on one note gives the listener nothing to hold on to.',
+          q: 'Two colleagues read out the same update. Anna keeps her voice at one height. Bram goes up at an important figure and down at the end of a sentence. Whom do you remember best?',
+          options: ['Both equally well: it is about the figure, not the voice', 'Anna: a voice at one height is calmer to hear', 'Both equally badly: what someone reads out does not stick', 'Bram: you hear from his voice what matters'],
+          answer: 'Bram: you hear from his voice what matters',
+          why: 'With Bram the important figure stands out, so that is what you hold on to. Anna sounds calm, but with her every word sounds equally important: you have to work out for yourself what counts, and then your mind wanders sooner.',
         },
       ],
       parts: [
@@ -759,7 +759,7 @@ export default {
           why: 'Pitch is how high you sound at one moment, melody is how that changes while you talk. If your voice goes up on a word, that word stands out. If it falls at the end, your sentence sounds finished.',
         },
         {
-          q: 'What is your comfortable pitch?',
+          q: 'A voice coach asks you to start an exercise at your comfortable pitch. Which note does he mean?',
           options: [
             'The highest note you can reach with your voice',
             'The note where your voice works easily',
@@ -767,10 +767,10 @@ export default {
             'The lowest note you can still reach',
           ],
           answer: 'The note where your voice works easily',
-          why: 'What matters is what works relaxed for you, not high or low. That note is your starting point.',
+          why: 'On that note you make no effort, so you can keep it up for long. If you look for your lowest or highest note, you tense your throat. What is comfortable for someone else may be too high or too low for you.',
         },
         {
-          q: 'Your update sounds flat. What is the best first step?',
+          q: 'A colleague says your update sounds dull: every word has the same pitch. What is best to try first?',
           options: [
             'Let your voice move on the word that matters',
             'Speak louder from start to finish, to grab attention',
@@ -969,7 +969,7 @@ export default {
             'If everything gets stress, nothing stands out',
           ],
           answer: 'If everything gets stress, nothing stands out',
-          why: 'Stress is a contrast. Without calm words around it there is nothing to stand out from.',
+          why: 'A word stands out because the words around it sound calm. If you stress everything, the listener has to work out what matters.',
         },
         {
           q: 'Lotte reads a message twice. The second time she stresses the key words, and the app shows that her pitch moved more. What can she conclude from that?',
@@ -1096,7 +1096,7 @@ export default {
       said: 'What colleagues say: “As soon as your voice drops at the end, I know you mean it.”',
       recall: [
         {
-          q: 'You announce a decision to your team. Which ending of your sentence fits that best?',
+          q: 'You announce a decision to your team. It is final, and you want them to hear that too. Which ending of your sentence fits that best?',
           options: [
             'It makes no difference to the listener',
             'Rising: that keeps it friendly',
@@ -1104,10 +1104,10 @@ export default {
             'Falling: the last word lands lower',
           ],
           answer: 'Falling: the last word lands lower',
-          why: 'A falling end sounds finished and sure. A rise turns your decision into a question.',
+          why: 'If your voice drops on the last word, it sounds finished. If it goes up, it seems like a question, and people may start discussing something that is already settled.',
         },
         {
-          q: 'When does a rising end fit well? Choose all that apply.',
+          q: 'Sometimes your voice goes up at the end of a sentence. With which sentences does that fit well? Select all that apply.',
           kind: 'all',
           options: [
             'With a real question',
@@ -1119,7 +1119,7 @@ export default {
           why: 'A rise says: more is coming, or I want an answer. It makes a decision or a firm request sound unsure.',
         },
         {
-          q: 'You state a decision with a falling end. Which addition turns it back into a question?',
+          q: 'You announce a decision and let your voice drop at the end, so that it sounds settled. What turns it back into a question?',
           options: [
             'A short silence directly after the sentence ends',
             'A small word like “I think” or “okay?” tacked on',
@@ -1154,7 +1154,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You hear a colleague say a sentence where the voice rises at the end. How does it sound?',
+          q: 'A colleague tells you something, but his voice goes up at the end of the sentence. How does that sentence usually sound?',
           options: [
             'Like a question or doubt',
             'Like a finished decision',
@@ -1162,7 +1162,7 @@ export default {
             'Like a joke',
           ],
           answer: 'Like a question or doubt',
-          why: 'A rise tells the listener that more is coming or that you want an answer.',
+          why: 'With a question your voice often goes up at the end. If people hear that in an ordinary sentence, they think you want an answer or are not sure. With a decision you let your voice drop instead.',
         },
       ],
       situation: {
@@ -1301,7 +1301,7 @@ export default {
             'Your direct tone can sound distant',
             'A rise can mean something different in English than in Dutch',
           ],
-          why: 'Every language has its own melody. Whoever brings their own melody along sometimes sounds different to others than intended.',
+          why: 'Every language has its own melody. In British English the voice moves up and down more on average, and a rise is not always a question. With your Dutch melody you can sound flat or distant, even when you mean it kindly. It does not make your key words stand out by themselves.',
         },
         {
           q: 'You practise one message twice: first with weight, as if it were bad news, then with energy, as if you were kicking off something fun. What do you do differently the second time?',
@@ -1328,7 +1328,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which melody fits the news that the night shift is one week longer?',
+          q: 'You tell your team that they have one more week of night shifts. Nobody is happy about that. How do you make your voice sound?',
           options: [
             'Lower, slower, with a falling end',
             'High and cheerful, like a kick-off',
@@ -1336,7 +1336,7 @@ export default {
             'With a rising end, like a question',
           ],
           answer: 'Lower, slower, with a falling end',
-          why: 'Bad news asks for weight. Cheerful sounds false and a rise sounds like doubt.',
+          why: 'That way your team hears that you take it seriously too. If you sound cheerful, you seem to miss their disappointment. And if your voice goes up at the end, they think it is still open for discussion.',
         },
       ],
       situation: {
@@ -1673,11 +1673,11 @@ export default {
             'Read the whole text more softly',
           ],
           answer: 'Add a breathing place at a sentence boundary in the long stretch',
-          why: 'An extra breathing place solves the real problem: the stretch is too long for one breath. Breathing in more deeply hardly lengthens it.',
+          why: 'The stretch is too long for one breath. With an extra breathing point at the end of a sentence you breathe where nobody notices. Breathing in extra deeply at the start helps only a little, and speaking louder and faster costs you even more air.',
         },
         {
           hint: 'Think of a good intention you gave up on. What did it ask of you each day?',
-          q: 'What makes a daily warm-up easy to keep up?',
+          q: 'You want to warm up your voice every day, but after a week you keep forgetting. What helps you keep it up?',
           options: [
             'Keeping it short and tying it to a fixed place and time',
             'Making it as long as possible',
@@ -1685,7 +1685,7 @@ export default {
             'Switching to a different warm-up now and then',
           ],
           answer: 'Keeping it short and tying it to a fixed place and time',
-          why: 'What is short and attached to a fixed moment, you do more often than a long exercise you have to schedule.',
+          why: 'If you do it every morning in the car or at the coffee machine, that place reminds you. And something short always fits. A long exercise for when it suits you keeps being put off.',
         },
         {
           q: 'Fatma puts marks in her weekly update where she wants to breathe. Then she reads it aloud. What does each of these tell her?',
@@ -1816,7 +1816,7 @@ export default {
             'You mainly breathe out for a long time through your mouth',
           ],
           answer: 'You breathe higher, faster and shorter, and your sentences get shorter',
-          why: 'Tension puts your body on alert, and that makes you breathe higher and shorter. Your voice gets less steady air as a result.',
+          why: 'Tension makes you breathe high in your chest, and briefly. That leaves you less air for a long sentence, so you stop sooner.',
         },
         {
           q: 'You are tense before a presentation and do a breathing exercise: the long exhale. Put the steps in the right order.',
@@ -2008,10 +2008,10 @@ export default {
             'Talking on until your voice drops out completely, then resting',
           ],
           answer: 'Short rest moments without talking and regular water',
-          why: 'Rest lets your voice muscles recover. Clearing your throat and pushing on until the voice drops out load them extra.',
+          why: 'Your voice gets tired from talking for a long time, like a muscle. With short silences and sips of water you last the whole day. If you clear your throat, or go on until your voice is gone, you make it worse.',
         },
         {
-          q: 'Which signs show that your voice may be overloaded? Choose all that apply.',
+          q: 'You have been talking a lot for a few days. How can you tell that you may be straining your voice? Select all that apply.',
           kind: 'all',
           options: [
             'A voice that sounds normal again after coffee',
@@ -2117,7 +2117,7 @@ export default {
             'Shouting until the back row hears you',
             'Aiming your voice at the back row, calmly and with clear consonants',
             'Speaking very softly, so the hall goes quiet by itself and listens better',
-            'Speaking faster, so your consonants get lost',
+            'Speaking faster, so the people at the back have no time to drift off',
           ],
           answer: 'Aiming your voice at the back row, calmly and with clear consonants',
           why: 'A voice that carries comes more from clarity than from force. Shouting costs your voice a lot and often makes words less clear.',
@@ -2217,7 +2217,7 @@ export default {
           why: 'The tickle at your lips and nose is the feeling you steer by. A tight throat or a hum as loud as possible does not belong.',
         },
         {
-          q: 'A colleague speaks loudly but is hard to understand. What is the best tip?',
+          q: 'A colleague speaks loudly enough, but mumbles: nobody can make out his words. What is the best tip?',
           options: [
             'Suggest letting the jaw go loose and making consonants sharp',
             'Suggest speaking even louder, so it rises above the noise around you',
@@ -2225,7 +2225,7 @@ export default {
             'Suggest pronouncing the words faster',
           ],
           answer: 'Suggest letting the jaw go loose and making consonants sharp',
-          why: 'Someone who speaks loudly but unclearly usually lacks a loose jaw and sharp consonants. Speaking even louder does not change that.',
+          why: 'When someone mumbles, the mouth hardly opens and the consonants disappear. With a loose jaw and a clear p, t and k you hear again where a word starts and ends. If he speaks louder, you just get louder mumbling.',
         },
         {
           q: 'What helps you make consonants clear? Choose all that apply.',
@@ -2515,7 +2515,7 @@ export default {
       title: 'Fitting the room',
       pre: [
         {
-          q: 'You have to give a short instruction next to a loud machine. What works best?',
+          q: 'You have to give a short instruction next to a loud machine. The other person has to hear it all correctly, because a mistake is dangerous. What works best?',
           options: [
             'Standing at a distance and shouting louder',
             'Standing close, speaking briefly and asking for a repeat',
@@ -2624,7 +2624,7 @@ export default {
           why: 'With a plug your own voice often sounds louder, so you easily speak too softly. The other person also hears you muffled, so check that you are understood.',
         },
         {
-          q: 'You give a presentation in a hall with a lot of echo. What is the best approach for your voice?',
+          q: 'You give a presentation in a hall with a lot of echo: every sound hangs in the air for a moment. How do you make sure the people at the back can follow you too?',
           options: [
             'Going through your text as fast as you can',
             'Speaking more softly, so the echo bounces back less loudly in the hall',
@@ -2790,7 +2790,7 @@ export default {
             'Mostly the pace matters to a listener',
           ],
           answer: 'They influence each other, so you adjust them together',
-          why: 'What you change in one pulls the others along. That is why you adjust them together, fitting what you want to say.',
+          why: 'If you speak faster, your voice often goes up too and you sound flatter. If you slow down again, your pitch and volume often follow by themselves. So practising them apart helps less.',
         },
         {
           q: 'You are in the third hour of a workshop and your voice is flattening. What helps your energy? Choose all that apply.',
@@ -2842,7 +2842,7 @@ export default {
           why: 'First a calm breath, so your first sentence doesn’t sound rushed. Once people know why the project exists, they also understand the goal and the tasks. Your key point comes last, because that is what stays. You can listen back once it is all recorded.',
         },
         {
-          q: 'After six weeks Marcel picks just two points of attention to work on. Why is that sensible?',
+          q: 'Marcel practises with his voice for six weeks. In his recordings he hears all sorts of things to improve. Still he picks just two points to work on. Why is that sensible?',
           options: [
             'Because the app shows at most two points of attention at a time',
             'Because that is the norm',
@@ -2850,13 +2850,13 @@ export default {
             'Because he cannot cope with more than two points',
           ],
           answer: 'Because two points are easy to remember and practise',
-          why: 'Whoever tries to improve everything at once dilutes their attention. Two points you keep practising daily.',
+          why: 'If you watch five things at once while you speak, none of them goes well. Two points you can remember and practise for a moment every day. Once those stick, you pick the next.',
         },
       ],
       practice: [
         {
           hint: 'What can be different when you record on another day?',
-          q: 'After a week of practice Marcel records once: his endings are stronger. “Done, fixed”, he says. What is the best reply?',
+          q: 'Marcel practised for a week to make the last words of his sentences easier to hear. In a new recording they sound clear. “Done, fixed”, he says. What is the best reply?',
           options: [
             'Hold on: see whether you keep hearing this over the coming weeks',
             'Great: your endings are stronger now, so you have the habit',

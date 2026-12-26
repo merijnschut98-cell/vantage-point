@@ -113,17 +113,17 @@ export default {
           why: 'A centrifugal pump gives the same head for any thin liquid; pressure = density × g × head, so it rises with density: 1,200 / 1,000 = 20% more.',
         },
         {
-          q: 'Why does a thick sauce heat up slowly in a tube heat exchanger?',
-          options: ['It flows calmly in layers and mixes little near the wall', 'A thick sauce has a lower specific heat, so it warms up more slowly', 'The flow is too fast, so the sauce spends too little time in the tube', 'The tube wall conducts the heat to the sauce too poorly'],
-          answer: 'It flows calmly in layers and mixes little near the wall',
-          why: 'The sauce at the wall gets warm but stays there. The cold sauce in the middle hardly reaches the wall, so the heat has to creep through slowly. Flowing in layers is called laminar. That is why mixing helps far more than a better tube wall.',
+          q: 'A factory heats a thick sauce by pumping it through a hot tube. The sauce at the wall is already hot, that in the middle still cold. Why?',
+          options: ['It flows calmly in layers that hardly mix with each other', 'Thick sauce can take up less heat than thin sauce', 'The sauce goes through the tube too fast to take up heat', 'The wall of the tube lets too little heat through'],
+          answer: 'It flows calmly in layers that hardly mix with each other',
+          why: 'The hot sauce stays along the wall. The cold sauce in the middle hardly gets there, so the heat has to creep through slowly. Flowing in layers is called laminar. That is why mixing helps far more than a better wall.',
         },
         {
-          q: 'Which statements about pipe size and velocity are right? Choose all that apply.',
+          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Choose all that apply.',
           kind: 'all',
-          options: ['For water-like liquids designers often aim for 1 to 3 m/s', 'DN50 means an inside diameter of 50 mm, whatever the wall thickness', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle', 'The faster the flow, the less friction there is'],
-          answers: ['For water-like liquids designers often aim for 1 to 3 m/s', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle'],
-          why: 'Both too fast and too slow have a price, which is why 1 to 3 m/s is the usual design velocity. DN is a nominal size: the real bore depends on the wall thickness. More velocity gives more friction, not less.',
+          options: ['For water he often picks a speed of 1 to 3 metres per second', 'The size “DN50” means that the pipe is 50.0 mm inside', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom', 'The faster it flows, the less friction the pump has to overcome'],
+          answers: ['For water he often picks a speed of 1 to 3 metres per second', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom'],
+          why: 'Too fast and too slow both have a price, which is why 1 to 3 metres per second is usual. Flowing faster gives more friction. DN is a round name: the real inside size depends on how thick the wall is.',
         },
         {
           q: 'A line does not deliver the flow you expect. Put the steps of the approach in the right order.',
@@ -281,11 +281,11 @@ export default {
           why: 'What slows the water is the path it takes, not whether the valve is open. Through a gate valve it runs almost straight. In a globe valve it goes up and down again, and that easily costs 25 times as much pressure. On the other hand, a globe valve is much better for controlling the flow.',
         },
         {
-          q: 'Which statements about wall roughness and old pipes are right? Choose all that apply.',
+          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Choose all that apply.',
           kind: 'all',
-          options: ['New stainless steel is rougher than new carbon steel', 'Rust and scale make the wall rougher', 'At the same flow an old pipe has the same drop as a new one', 'Scale also narrows the pipe', 'Roughness matters mainly when a liquid flows calmly in layers'],
-          answers: ['Rust and scale make the wall rougher', 'Scale also narrows the pipe'],
-          why: 'Rust and scale make the wall bumpy and the opening smaller; both cost pressure. New stainless steel is smoother than new carbon steel. And roughness matters mainly when water swirls (turbulent): then the bumps stick out into the flow. In calm layers the still liquid at the wall covers them.',
+          options: ['Steel gets smoother over the years, and that costs pressure', 'Rust and scale make the wall rougher', 'Water gets heavier when it flows in the same pipe for long', 'Scale makes the opening smaller', 'Water flowing calmly in layers suffers most from a rough wall'],
+          answers: ['Rust and scale make the wall rougher', 'Scale makes the opening smaller'],
+          why: 'A rough wall and a smaller opening both slow the water down, so the pump has to push harder. A rough wall matters mainly when the water swirls. If it flows in calm layers, the still water along the wall covers the bumps.',
         },
         {
           q: 'A calculation gives 0.5 bar pressure drop for a line; a measurement at the same flow gives 0.9 bar. What is the best response?',
@@ -618,12 +618,12 @@ export default {
           why: 'Two equal lines each carry half the flow, so the drop falls to about a quarter. A larger line does the same but needs a stop. A smaller line costs more pumping energy, not less.',
         },
         {
-          q: 'A project is choosing between a cheaper thin line and a dearer thick one. What is the best question?',
+          q: 'There are two plans for a new cooling water pipe. The thin pipe is cheaper, but the pump has to work harder for it. The thick one is dearer. What is the best question for choosing?',
           kind: 'best',
-          options: ['What does each option cost over its lifetime, pumping energy included?', 'Which option is cheapest to buy?', 'Which option keeps the velocity between 1 and 3 m/s?', 'Which option needs the least support?'],
-          answer: 'What does each option cost over its lifetime, pumping energy included?',
-          close: 'Which option keeps the velocity between 1 and 3 m/s?',
-          why: 'Here purchase price and pump energy pull in opposite directions, and only the lifetime cost adds them up. A velocity between 1 and 3 m/s is a rule of thumb: fine for a quick first size, but both lines may meet it. Whoever looks only at the purchase price leaves production with a pumping bill.',
+          options: ['What does each pipe cost over all the years, with the power for the pump added?', 'Which pipe is cheapest to buy and install?', 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?', 'Which pipe is lightest and needs the fewest supports?'],
+          answer: 'What does each pipe cost over all the years, with the power for the pump added?',
+          close: 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?',
+          why: 'The thin one wins on purchase, the thick one on power. Only the cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
         },
       ],
       practice: [
@@ -776,11 +776,11 @@ export default {
           why: 'The pump is shaped for much more water. At 40% the water collides and swirls inside, and that keeps pushing the shaft sideways. Bearings and seals wear because of it. A larger share of the energy also becomes heat instead of flow. So less water does not mean less wear here.',
         },
         {
-          q: 'Which statements about a centrifugal pump are right? Choose all that apply.',
+          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Choose all that apply.',
           kind: 'all',
-          options: ['Its flow drops as the pressure against it rises', 'It flings the liquid outward with a turning impeller', 'Its flow barely changes with pressure', 'It is simple and suits thin liquids and large flows', 'Against a closed valve it needs a relief valve'],
-          answers: ['Its flow drops as the pressure against it rises', 'It flings the liquid outward with a turning impeller', 'It is simple and suits thin liquids and large flows'],
-          why: 'A centrifugal pump flings the liquid outward, so its flow drops as the pressure against it rises, and against a closed valve the pressure does not climb further. A fixed flow and a relief valve belong to the positive displacement pump.',
+          options: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It delivers the same amount of water, however high the pressure is', 'It suits large amounts of thin liquid, such as water', 'It suits small amounts of something very thick, such as paste'],
+          answers: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It suits large amounts of thin liquid, such as water'],
+          why: 'The wheel flings, but does not lock the water in. So with more pressure against it, water slips back and less comes out. A pump that traps a fixed bite each time and pushes it on, a positive displacement pump, does deliver a fixed amount and suits thick products better.',
         },
         {
           q: 'You want to know how much water a pump will deliver in your pipe. Put the steps in the right order.',
@@ -926,10 +926,10 @@ export default {
           why: 'Flow follows the speed, head follows the speed squared and power the cube. A small cut in speed therefore cuts the pressure about twice as much, in percent, as the flow, and the nozzles run short first.',
         },
         {
-          q: 'Where does a variable speed drive on a pump usually save the least energy?',
-          options: ['On a closed circulation loop with no height difference', 'On a pump that mostly lifts water against a large fixed height', 'On a ventilation fan that runs at part load for most of the day', 'On a circulation pump with a lot of friction and a control valve almost closed'],
-          answer: 'On a pump that mostly lifts water against a large fixed height',
-          why: 'The water has to go up anyway, and that takes the same per litre. If the pump runs much slower, it no longer reaches that height and the flow stops. So it can only slow down a little. If the pressure goes into friction, that is different: friction falls fast along with the speed.',
+          q: 'A variable speed drive lets a pump or fan run slower when less is needed. A factory has money for three drives and four machines. Where does the drive bring in the least?',
+          options: ['A pump that moves water round in a closed loop', 'A pump that brings water to a high tank on the roof', 'A fan that has to give less air for most hours', 'A pump with a valve that is almost fully closed'],
+          answer: 'A pump that brings water to a high tank on the roof',
+          why: 'The water has to go up anyway, and if the pump runs much slower, it no longer reaches the roof. So it can only slow down a little. With the other three the power goes into friction, and that falls fast when you run slower.',
         },
         {
           q: 'A variable speed drive makes a pump run slower when less water is needed. You want to estimate how much electricity that saves a year. What do you need to know above all?',
@@ -959,10 +959,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for proving the saving of a speed drive in the right order.',
+          q: 'A pump always runs flat out, and a valve throttles the water. You want to show what a drive saves that lets the pump run slower. Put the steps in order.',
           kind: 'order',
-          items: ['Record how many hours a year the pump runs at which flow', 'Work out the power at each flow with a valve and with speed control', 'Turn the difference into kWh and euros a year', 'After installation, check the speed and valve position over a normal week'],
-          why: 'Without a load profile there is no saving to calculate, and without a check afterwards the valve may simply keep throttling.',
+          items: ['Measure for how many hours a year much or little water is needed', 'Find the power for those situations: now with the valve, later with the drive', 'Turn that difference into euros a year', 'After fitting, check that the pump really runs slower and the valve is open'],
+          why: 'A pump that is needed flat out all year gains nothing from a drive. So you start with the hours. Then you compare now and later for each situation, and only then do you have euros. After fitting you check that the old valve is not still throttling.',
         },
       ],
       situation: {
@@ -1415,7 +1415,7 @@ export default {
           q: 'Which of these materials conducts heat worst?',
           options: ['Carbon steel', 'Stainless steel', 'Water', 'Mineral wool'],
           answer: 'Mineral wool',
-          why: 'Mineral wool, about 0.04 W per m per °C, traps still air; water is 0.6, stainless steel about 16, carbon steel about 50.',
+          why: 'Mineral wool is full of small pockets of still air, and that passes on heat very badly: about 0.04 W per m per °C. Water is at 0.6, stainless steel at about 16 and carbon steel at about 50. That is why you wrap a hot pipe in wool, and why a bare steel pipe burns your hand.',
         },
         {
           q: 'A thick, slow sauce flows through tubes. Hot water around the tubes warms it, but too slowly. Where can you best make the heat pass through faster?',
@@ -1437,9 +1437,9 @@ export default {
         {
           q: 'Which statements about insulation are right? Choose all that apply.',
           kind: 'all',
-          options: ['The DOE advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          answers: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          why: 'Insulation works by trapping still air in fibres or foam, and it also protects people from burns. The other three are what you meet on a walk through a plant.',
+          options: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
+          answers: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
+          why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water instead of air and it stops working; the metal under it starts to rust. It also protects your hands. And valves often stay bare, because nobody wraps them again after a repair.',
         },
       ],
       practice: [
@@ -1475,10 +1475,10 @@ export default {
       title: 'Heat exchangers',
       pre: [
         {
-          q: 'In a counterflow heat exchanger, hot and cold streams move in opposite directions. Can the cold stream leave hotter than the hot stream leaves?',
-          options: ['No, heat flows from hot to cold, so the cold outlet stays below the hot outlet', 'No, that happens in parallel flow, where both streams enter at the same end', 'No, unless steam is the heating medium', 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters'],
-          answer: 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters',
-          why: 'The cold stream leaves at the end where the hot stream enters, so it can approach the hot inlet temperature.',
+          q: 'In a heat exchanger hot and cold water flow past each other in opposite directions, with a metal wall between them. The hot water cools from 80 to 40 degrees. Can the cold water come out at 60 degrees?',
+          options: ['No, because the cold water stays below the 40 degrees at which the hot water leaves', 'No, because for that the two have to flow in the same direction', 'No, because for that you have to heat the cold water with steam', 'Yes, because the cold water leaves where the hot water of 80 degrees comes in'],
+          answer: 'Yes, because the cold water leaves where the hot water of 80 degrees comes in',
+          why: 'Over the last metres the cold water flows past water of almost 80 degrees, so there it can still warm up a lot. If they flow the same way, they move towards one temperature together and the cold water stays below 40 degrees. That is why plants usually choose counterflow.',
         },
       ],
       parts: [
@@ -1573,9 +1573,9 @@ export default {
           why: 'The heat duty is mass flow × specific heat × temperature rise. At the same duty and a rise three times as large, a third of the water is enough.',
         },
         {
-          q: 'Which flow arrangement transfers the most heat per m² of exchanger area?',
-          options: ['Parallel flow, both streams in the same direction', 'Counterflow, the streams in opposite directions', 'Cross flow, the streams at right angles', 'It makes no difference: with equal area they transfer the same'],
-          answer: 'Counterflow, the streams in opposite directions',
+          q: 'Hot water has to warm cold water. They flow past each other with a thin wall in between. The wall cannot be bigger. How do you let them flow to pass on the most heat?',
+          options: ['Both in the same direction', 'Against each other, from two sides', 'At right angles, one flow across the other', 'That does not matter, the wall is the same size'],
+          answer: 'Against each other, from two sides',
           why: 'Heat passes as long as there is a difference. If they flow the same way, the difference is large at first and then almost gone: the last part does little. If they flow against each other, the cold water keeps meeting warmer liquid. That way the whole area does its share.',
         },
         {
@@ -1585,11 +1585,11 @@ export default {
           why: 'Everything that goes in is the same, so the cooler itself passes on less heat. Deposits on the plates work like a blanket; engineers say that the U-value drops. Colder water or a larger cooler would make the product colder instead.',
         },
         {
-          q: 'Which statements about a plate and a shell-and-tube heat exchanger are right? Choose all that apply.',
+          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Choose all that apply.',
           kind: 'all',
-          options: ['A plate exchanger is compact and easy to open and clean', 'A plate exchanger has a bundle of tubes inside a large shell', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles', 'A shell-and-tube exchanger is compact and easy to clean'],
-          answers: ['A plate exchanger is compact and easy to open and clean', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles'],
-          why: 'The plate exchanger is a stack of thin plates with gaskets: compact, but limited in pressure. The shell-and-tube exchanger, with its tubes in a shell, is sturdier and common in chemicals and refineries.',
+          options: ['The pack of plates is small and easy to open for cleaning', 'The pack of plates can take the highest pressure', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates', 'The bundle of tubes takes up the least space'],
+          answers: ['The pack of plates is small and easy to open for cleaning', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates'],
+          why: 'You take a pack of plates apart easily, but the rubber in between cannot take high pressure and the gaps are narrow. Tubes in a shell are bigger and stronger, and dirt passes through more easily.',
         },
         {
           q: 'A heat exchanger heats product. It no longer reaches the temperature you want. What do you want to know first?',
@@ -1961,10 +1961,10 @@ export default {
       title: 'Steam and condensate',
       pre: [
         {
-          q: 'Why do many plants heat with steam rather than hot water?',
-          options: ['Steam costs nothing once the boiler itself has been paid for', 'Steam is heavier than water and so carries more heat per m³ of pipe', 'Hot water flows slowly through pipes, so the heat arrives later', 'Condensing steam gives much heat at a fixed temperature'],
-          answer: 'Condensing steam gives much heat at a fixed temperature',
-          why: 'When steam turns back into water, a lot of heat is released at once: the latent heat. The temperature stays the same while that happens. Hot water can only give heat by cooling down itself. So it gets ever cooler along the way, and you have to pump round far more of it.',
+          q: 'A factory can heat its vessels with hot water or with steam from a boiler. Many factories choose steam. What is the big advantage?',
+          options: ['Steam is free once the boiler has been paid for', 'Steam is heavier than water and so carries more heat along', 'Steam does not need pipes, water does', 'Steam turning back into water gives off much heat at once'],
+          answer: 'Steam turning back into water gives off much heat at once',
+          why: 'On top of that, the temperature stays the same. Hot water can only give heat by cooling down itself. It gets ever cooler along the way, and you have to pump round far more of it.',
         },
       ],
       parts: [
@@ -2058,10 +2058,10 @@ export default {
           why: 'The water covers more and more of the wall where steam should condense, so less heat passes. Steam can also drag the water along and slam it through the pipe: water hammer. Live steam blowing through belongs to a trap that is stuck open instead.',
         },
         {
-          q: 'Why do plants return condensate to the boiler?',
+          q: 'A plant heats with steam from a boiler. The steam gives off its heat and turns back into water: condensate. Why does that water go back to the boiler?',
           hint: 'Think about what the boiler would otherwise have to take in: what was already done to this water, and what does it carry?',
-          options: ['Dutch law requires plants to return their condensate', 'It is hot, clean water: it saves fuel, water and chemicals', 'Condensate is too dirty to use in the boiler, so it is reprocessed', 'Returned condensate raises the steam pressure in the boiler'],
-          answer: 'It is hot, clean water: it saves fuel, water and chemicals',
+          options: ['The law requires plants to reuse that water themselves', 'It is still hot and clean: that saves fuel and chemicals', 'It has become dirty, and boiling in the boiler cleans it again', 'It raises the pressure in the boiler, so more steam comes out'],
+          answer: 'It is still hot and clean: that saves fuel and chemicals',
           why: 'That water is still almost as hot as boiling, so the boiler has less heating to do than with cold mains water. It has also been treated already: there is hardly any limescale in it. So whatever you throw away, you pay for again. The pressure in the boiler does not change because of it.',
         },
         {
@@ -2078,9 +2078,9 @@ export default {
           why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
         },
         {
-          q: 'Put the steps of an approach to failed steam traps in the right order.',
+          q: 'Steam pipes contain steam traps: valves that let water through and hold steam back. Some are broken and leak costly steam. You tackle that. Put the steps in order.',
           kind: 'order',
-          items: ['Test each trap with an ultrasound tester or by measuring the temperature on both sides', 'Estimate the loss of each failed-open trap in kg of steam per hour', 'Convert it to tonnes of steam and euros a year', 'Replace the failed traps with the line isolated, depressurised and cooled down', 'Set up a regular test, so it does not creep back'],
+          items: ['Test each trap, with sound or by measuring the temperature on both sides', 'Estimate for the broken traps how much steam they let through per hour', 'Turn that steam into euros a year and ask for money for the repair', 'Replace them, with the line isolated, without pressure and cooled down', 'Have the traps tested again every year after that'],
           why: 'First you must know which traps leak and how much steam that costs. With an amount in euros you get the repair arranged. The line holds hot steam under pressure, so you work on it only once it is isolated, depressurised and cooled down. Without a regular test, new ones fail again unnoticed.',
         },
       ],
@@ -2126,7 +2126,7 @@ export default {
           hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
           options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
-          why: 'Evaporating water takes a lot of heat, so a small share that evaporates cools the rest.',
+          why: 'It is the same as with sweat: when water evaporates, it takes heat with it. In the tower the warm water falls through a stream of air. A small part evaporates, which cools the rest. That is why you have to keep topping up water, and why such a tower can make colder water than a dry cooler.',
         },
       ],
       parts: [
@@ -2211,7 +2211,7 @@ export default {
           q: 'A cooling tower cools its circulating water by 12 °C instead of 6 °C, at the same flow. What happens to the evaporation?',
           options: ['It stays the same: it follows the flow, not the cooling', 'It doubles: twice the cooling, twice the heat to evaporate', 'It halves: a bigger range needs less water', 'It rises a little: most of the heat leaves with the air'],
           answer: 'It doubles: twice the cooling, twice the heat to evaporate',
-          why: 'Evaporating 1 kg takes about 2,400 kJ, and a tower loses roughly 1% of its water per 6 °C of cooling. Twice the range removes twice the heat, so twice the water evaporates.',
+          why: 'Twice as many degrees colder means taking away twice as much heat. In a cooling tower evaporation does most of that work, so twice as much evaporates too. As a rule of thumb about 1% of the water disappears per 6 °C, so here about 2%. You have to keep topping that up.',
         },
         {
           q: 'A cooling tower drains water (blowdown), or it gets too salty. The cycles of concentration say how many times saltier the tower water is than fresh water. Blowdown = evaporation divided by (cycles − 1). The cycles go from 2 to 4. What happens to the blowdown?',
@@ -2229,7 +2229,7 @@ export default {
           q: 'A process needs cooling water at about 30 °C but is cooled with 6 °C chilled water. Where is the waste?',
           options: ['Nowhere: colder is the safer choice for the process', 'The pump energy needed for the extra flow of chilled water', 'Chiller power for cold a cooling tower makes far cheaper', 'The insulation that the chilled water pipes need'],
           answer: 'Chiller power for cold a cooling tower makes far cheaper',
-          why: 'A chiller makes cold with electricity; tower water at 30 °C costs only fan and pump energy.',
+          why: 'A chiller works like a fridge: the colder, the more electricity. A cooling tower can also supply water at 30 °C, and it only uses electricity for a fan and a pump. So you pay for cold the process does not need. Ask of every user of chilled water what temperature is really needed.',
         },
         {
           q: 'Match each cooling method with what it does.',
@@ -2243,11 +2243,11 @@ export default {
           why: 'Each way has its price. Using water once takes a lot of water. An open tower evaporates a small part and so cools deeper than air alone. A dry cooler saves that water, but falls short on a hot day. A chiller gets lower, but takes the most electricity.',
         },
         {
-          q: 'Which statements about chillers, cooling towers and Legionella are right? Choose all that apply.',
+          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Choose all that apply.',
           kind: 'all',
-          options: ['Legionella grows mainly in cold water', 'A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A chiller makes cold without using electricity', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
-          answers: ['A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
-          why: 'The COP says how much cooling you get per kWh; if the water need not be so cold, the machine works less hard. A dry cooler only blows air, so it cannot get colder than that air. A wet tower has lukewarm water and mist: legionella can grow and spread there. Hence the plan and the logbook.',
+          options: ['The bacterium Legionella grows mainly in ice-cold water', 'A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'A chiller makes cold without using electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
+          answers: ['A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
+          why: 'A chiller is a kind of fridge: the colder it has to be, the harder it works. The cooling tower holds lukewarm water that turns into mist. Legionella can grow and spread in it, and that makes people ill. Hence the plan and the logbook.',
         },
       ],
       practice: [
@@ -2287,9 +2287,9 @@ export default {
       pre: [
         {
           q: 'Where does a typical gas-fired steam boiler lose most of its heat?',
-          options: ['With the hot flue gas up the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
-          answer: 'With the hot flue gas up the stack',
-          why: 'The flue gas loss, heat leaving with the exhaust gases, is usually the largest boiler loss; casing and blowdown losses are smaller.',
+          options: ['With the hot flue gas, up through the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
+          answer: 'With the hot flue gas, up through the stack',
+          why: 'A boiler is like a big kettle on the gas: the flame heats the water, but the hot air goes up past it. The hotter the smoke, the more gas you burn for nothing. The casing is insulated, and blowdown takes away only a little water. So look at the flue gas temperature first.',
         },
       ],
       parts: [
@@ -2376,7 +2376,7 @@ export default {
           q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
           options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
           answer: 'Heat added per kg, boiler efficiency and fuel price',
-          why: 'The cost follows from the heat the water must gain (heat in the steam minus heat in the feed water), the boiler efficiency and the fuel price: about 2,445 MJ per tonne, or 2,780 MJ of gas at 88%.',
+          why: 'Follow the euro. First: how much heat has to go into each kilo of water? Then: how much is lost in the boiler, because you have to burn extra gas for that. That is the efficiency. And then: what does that gas cost? Steam traps and running hours decide how much steam you need, not what a tonne costs.',
         },
         {
           q: 'A plant has 400 steam traps that nobody has tested for four years. Roughly how many failed traps do you expect?',

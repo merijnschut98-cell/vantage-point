@@ -7,7 +7,7 @@ export default {
       title: 'Picture first, then the term',
       pre: [
         {
-          q: 'At the coffee table Fatma from admin asks: “What do you lot mean by ‘first time right’?” How do you start?',
+          q: 'At the coffee table Fatma from admin asks: “What do you lot mean by ‘first time right’?” You want her to picture it at once, with something from her own work. How do you start?',
           hint: 'What was she busy with at her own desk yesterday?',
           options: [
             '“It’s the share of the work that goes well without anything being repaired.”',
@@ -85,7 +85,7 @@ export default {
           why: 'Paying up front and waiting for your money is her world. The mechanic is a picture too, but from the workshop, not from her desk. The forty orders are good to mention next: they don’t yet say why that is bad.',
         },
         {
-          q: 'You used a pit stop to show why the line stands still between two products, and he nods. What do you do with the word “changeover”?',
+          q: 'You used a pit stop to show why the line stands still between two products, and he nods. From tomorrow he will be out on the floor himself. What do you do with the word “changeover”?',
           hint: 'Where will this colleague run into that word this week?',
           options: [
             'Leave it out, because the pit stop was already enough for him',
@@ -266,7 +266,7 @@ export default {
           why: 'He wants to know what he has to do himself, and now he can start with the next bag. The aim comes when he asks why. “Keep a close eye” sounds like a task too, but then he doesn’t know what to write down.',
         },
         {
-          q: 'From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. What do you tell him?',
+          q: 'From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. He has already heard that something is changing, and asks what he should do. What do you tell him?',
           hint: 'After your sentence, what does he want to know: do I have to do anything?',
           options: [
             '“This will touch the whole chain, so keep a bit of an eye on the planning.”',
@@ -476,7 +476,7 @@ export default {
           why: 'These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
         },
         {
-          q: 'You explained a control chart to Fatma, a graph of measurements with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” What is the best answer?',
+          q: 'You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?',
           kind: 'best',
           hint: 'Whose slip is it that she thinks this now, and what does she need?',
           options: [
@@ -525,7 +525,7 @@ export default {
             ['“A dashboard is like the one in a car.”', '“In the car you look every minute, here once a week.”'],
             ['“A bottleneck is like a narrow bridge.”', '“The bridge stays where it is, a bottleneck can move.”'],
           ],
-          why: 'Each picture helps part of the way, and the extra sentence stops the other person stretching it.',
+          why: 'A comparison helps up to a point. If you don’t say where it stops, someone may think he can change a work instruction to taste, just like a recipe.',
         },
       ],
       situation: {

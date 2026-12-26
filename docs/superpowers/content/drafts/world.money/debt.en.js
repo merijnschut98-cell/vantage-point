@@ -640,9 +640,9 @@ export default {
           why: 'Blanchard warned of it himself: borrowing can get expensive again, and then the debt weighs heavily. The work of Reinhart and Rogoff had a calculation error and left-out years; those who rechecked it found no sharp limit. And at low inflation the link between money and prices is almost gone.',
         },
         {
-          q: 'Fill in: moving old pension entitlements into the new system is called ___.',
+          q: 'You built up a pension for years. Now your fund switches to the new system, and that old pension moves along. Which Dutch word goes with that?',
           kind: 'gap',
-          text: 'Moving old entitlements over: ___.',
+          text: 'Moving your old pension over to the new system is called ___.',
           accept: ['invaren', 'conversion', 'converting'],
           hint: 'The Dutch word is normally used for ships, not for money.',
           why: 'With invaren, the pension you already built up moves to your own share in the new system. If that does not happen, the old pension stays under the old rules. Employers and unions decide on it.',

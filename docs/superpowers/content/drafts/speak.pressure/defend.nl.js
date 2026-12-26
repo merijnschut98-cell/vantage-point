@@ -366,7 +366,7 @@ export default {
       title: 'Geef een punt toe',
       pre: [
         {
-          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne, hoofd van de ziekenhuiskeuken: “Dan weet ik de aantallen later.” Dat klopt, en je hebt er een oplossing voor. Wat doe je?',
+          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne, hoofd van de ziekenhuiskeuken: “Dan weet ik de aantallen later.” Dat klopt, en je hebt er een oplossing voor. Je wilt dat ze met je mee blijft denken. Wat doe je?',
           hint: 'Ze zegt iets waars. Wat gebeurt er met haar vertrouwen als je daaromheen praat?',
           options: [
             'Je zegt “klopt” en vertelt wat je daarvoor wilt regelen',
@@ -468,7 +468,7 @@ export default {
           why: 'Tien minuten later is waar maar geen probleem, dus dat geef je gewoon toe. Dat alles opgaat klopt niet: jij zag de volle bakjes. De medicijnronde kan niet schuiven, jouw plan wel. En over oudere patiënten weet je nog niets, dus zoek je dat uit.',
         },
         {
-          q: 'Je telde op één ziekenhuisafdeling hoeveel lunches terugkomen. Nu wil je daar twee weken iets nieuws proberen. Sander, de teamleider, zegt: “Je telde op één van de vier afdelingen.” Dat is zo. Wat zeg je?',
+          q: 'Je telde op één ziekenhuisafdeling hoeveel lunches terugkomen. Vanaf maandag wil je daar twee weken iets nieuws proberen. Sander, de teamleider, zegt: “Je telde op één van de vier afdelingen.” Dat is zo. Wat zeg je?',
           hint: 'Heeft zijn punt gevolgen voor wat je nu vraagt?',
           options: [
             '“Op de andere afdelingen zie je vast hetzelfde beeld.”',
@@ -477,7 +477,7 @@ export default {
             '“Klopt. Daarom begin ik klein, met twee weken op die ene.”',
           ],
           answer: '“Klopt. Daarom begin ik klein, met twee weken op die ene.”',
-          why: 'Hij heeft gelijk, en je vraagt ook maar iets voor die ene afdeling. Hoe het op de andere drie is, weet je niet, dus beweer dat ook niet. Daar eerst een maand tellen is pas nodig als je het overal wilt invoeren.',
+          why: 'Hij heeft gelijk, en je vraagt ook maar iets voor die ene afdeling. Hoe het op de andere drie is, weet je niet, dus beweer dat ook niet. Daar eerst een maand tellen klinkt zorgvuldig, maar je proef ligt dan stil. Dat is pas nodig als je het overal wilt invoeren.',
         },
         {
           q: 'Door jouw voorstel moet de ziekenhuiskeuken anders gaan werken. Yvonne, die daar de leiding heeft, zegt: “Dan moet ik de hele koelcel anders indelen.” Dat klopt. Met welke zinnen geef je haar echt gelijk? Kies alle juiste antwoorden.',
@@ -509,7 +509,7 @@ export default {
           why: 'Je hebt een week, dus je kunt het antwoord meenemen. Wacht je af en begint iemand erover, dan beslissen ze misschien voordat jij iets weet. Zeg je alleen dat het duurder kan zijn, dan maak je hun twijfel groter zonder antwoord.',
         },
         {
-          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne van de keuken zegt dat ze de aantallen dan later weet. Jij zei net: “Klopt, de keuken hoort de aantallen later.” Met welke zin eindig je het best?',
+          q: 'Je stelt voor dat patiënten pas ’s ochtends hun lunch kiezen. Yvonne van de keuken zegt dat ze de aantallen dan later weet. Je zei al: “Dat klopt.” Je wilt dat ze vandaag ergens ja op kan zeggen. Met welke zin eindig je het best?',
           hint: 'Wat moet ze straks nog weten: haar punt, of iets anders?',
           options: [
             '“Die aantallen zijn dus iets waar we goed naar moeten kijken.”',
@@ -518,7 +518,7 @@ export default {
             '“Daarom wil ik twee weken proberen, met de aantallen om tien uur.”',
           ],
           answer: '“Daarom wil ik twee weken proberen, met de aantallen om tien uur.”',
-          why: 'Je voorstel staat er weer, en haar punt zit erin verwerkt: ze hoort wanneer ze de aantallen krijgt. “Goed naar moeten kijken” eindigt bij het bezwaar. “Veel te veel lunches” herhaalt je reden en laat haar ochtend liggen.',
+          why: 'Je voorstel staat er weer, met haar punt erin: ze hoort wanneer ze de aantallen krijgt. “Goed naar moeten kijken” eindigt bij het bezwaar, en “veel te veel lunches” lost haar ochtend niet op. Vragen hoe zij het zou doen past als je nog geen voorstel hebt. Vandaag kan ze daar geen ja op zeggen.',
         },
         {
           q: 'Je wilt een proef waarin patiënten hun lunch op de dag zelf kiezen, niet een dag eerder op een lijst. Sander, de teamleider, zegt: “Bij dieetpatiënten kan dat niet.” Zet je antwoord in de goede volgorde.',
@@ -678,7 +678,7 @@ export default {
           why: 'Die drie kun je nakijken, en ze veranderen iets aan de reden voor je advies: er staat dan niemand voor nodig, of het lag niet aan bezoekers. Dat Ingrid het niet ziet zitten, zegt niets over de bak. En een “goed verhaal” is nog geen feit.',
         },
         {
-          q: 'Op zaterdag wordt veel oud karton afgekeurd. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Iets nieuws noemt ze niet. Wat doe je?',
+          q: 'Je telde dat er op zaterdag veel oud karton wordt afgekeurd. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Je wilt samen verder komen. Wat doe je?',
           hint: 'Is er iets veranderd aan het probleem, of aan wat kan?',
           options: [
             'Toegeven: drie keer nee van de regiomanager is duidelijk genoeg',

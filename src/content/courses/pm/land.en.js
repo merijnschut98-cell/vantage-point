@@ -16,7 +16,7 @@ export default {
             'The number of people who attended the session',
           ],
           answer: 'How people do the task on the job a week later',
-          why: 'What people do on the job counts. Satisfaction, a test straight after the session and attendance say little about it.',
+          why: 'Training is there to change how the work is done. You only see that when people do the task themselves again, without a trainer beside them. A test shows that they know it, a smiley that it was a nice day.',
         },
       ],
       parts: [
@@ -39,6 +39,7 @@ export default {
         },
         {
           id: 'twi',
+          model: { id: 'pm.land.training.twi', after: 0 },
           title: 'Learning a skill by doing',
           teach: [
             'The method comes from TWI, Training Within Industry, an American programme from 1940 that had to produce experienced workers fast during the war. Its Job Instruction method teaches a task in four steps: prepare the learner, show and explain, let them try while you correct, and check later how it goes.\n\nIts motto: if the worker has not learned, the instructor has not taught. Toyota adopted the method in the 1950s.',
@@ -73,6 +74,7 @@ export default {
         },
         {
           id: 'check',
+          model: { id: 'pm.land.training.check', after: 1 },
           title: 'Check that it sticks',
           teach: [
             'A week after the training you look at how people do the task without help. Not to judge them, but to see whether the instruction or the training needs to be better. If eight of twelve operators skip the same step, it is the instruction or the training, not the people.',
@@ -104,7 +106,7 @@ export default {
             'On the job: show, do together, let them do it, check',
           ],
           answer: 'On the job: show, do together, let them do it, check',
-          why: 'A skill needs practice on the real equipment, with feedback. The classroom is good for the why, not for the doing.',
+          why: 'You learn a changeover with your hands. The operator first sees it, then does it himself, and you correct him at once if it goes wrong. From slides or an email he knows how it is done, but he can’t do it yet.',
         },
         {
           q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. What does that point to most?',
@@ -223,12 +225,6 @@ export default {
             'Think of an orchestra. Every musician plays the same piece at the same tempo and in the same order. Only then do you hear at once when someone drifts out of time.',
             'Think of the building plan of a house. Without the contractor’s pace, the order of the jobs and the materials on site, it is a nice picture and not a plan.',
           ],
-          pictures: [
-            {
-              id: 'pm.land.standardwork.elements',
-              alt: 'Tree of standardised work with the three elements: takt time, work sequence and standard work-in-process.',
-            },
-          ],
           ask: ['r1'],
         },
         {
@@ -267,6 +263,7 @@ export default {
         },
         {
           id: 'wip',
+          model: { id: 'pm.land.standardwork.wip', after: 0 },
           title: 'The work in process',
           teach: [
             'The standard work-in-process is the smallest number of pieces that must be in the process to keep working smoothly. That is one in each machine, plus the pieces that first have to cool, dry or cure. If there is much more, the stock hides problems. If there is less, someone waits.',
@@ -434,6 +431,7 @@ export default {
         },
         {
           id: 'iluo',
+          model: { id: 'pm.land.skills.iluo', after: 0 },
           title: 'Four levels: ILUO',
           teach: [
             'Many plants use ILUO, a scale from Japanese industry with four letters. I: in training, only under supervision. L: does it alone to the standard. U: also meets the standard time and solves normal problems. O: can teach it to others.',
@@ -446,12 +444,6 @@ export default {
           simpler: [
             'Think of driving lessons. First you drive with an instructor beside you. Then you drive alone, later also in traffic and when something breaks. Only at the very end can you teach someone else to drive.',
             'Think of a swimming diploma. It does not say how many hours you spent in the pool, but what you can do. An instructor watches whether you really do it.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.skills.iluo',
-              alt: 'The four ILUO levels in order: in training, works alone, meets the standard time and solves problems, can teach others.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -557,7 +549,7 @@ export default {
           why: 'Between L and U lie the pace and the solving of problems. Between U and O lies the explaining: someone can work fast and well and still not be able to teach it to another. So the board shows you who can train a new colleague.',
         },
         {
-          q: 'A cell keeps a board showing who can do which station (the skills matrix). Only Kees can do station 4 on his own, and he is on holiday. You want this never to happen again. Select all that apply.',
+          q: 'A cell keeps a board showing who can do which station (the skills matrix). Only Kees can do station 4 on his own, and he is on holiday. You want this never to happen again. What helps? Select all that apply.',
           kind: 'all',
           options: [
             'Kees teaches two other operators the work step by step',
@@ -614,7 +606,7 @@ export default {
       title: 'Keeping the standard alive',
       pre: [
         {
-          q: 'An operator has found a faster way to set up a mould and already does it that way in their own shift. What is the best reaction?',
+          q: 'An instruction sheet says how all shifts set up a mould. An operator has found a faster way and already does it that way in their own shift. What is the best reaction?',
           options: [
             'The shift lead asks them to go back to the sheet until management decides',
             'Test it with a measurement, adapt the sheet if it works and train the shifts',
@@ -628,6 +620,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'pm.land.sdca.two', after: 1 },
           title: 'Maintaining and improving',
           teach: [
             'A project used PDCA to bring a press brake’s changeover time from 40 to 30 minutes. Three months later it is back at 38 minutes, because shifts fall back on their own way. Masaaki Imai, who made kaizen known in the West, therefore splits a manager’s work into two tasks: maintenance (making sure the current standard is followed) and improvement (raising the standard).',
@@ -825,6 +818,7 @@ export default {
         },
         {
           id: 'models',
+          model: { id: 'pm.land.change.models', after: 0 },
           title: 'Two views of change',
           teach: [
             'Two models you will keep meeting. Kotter’s eight steps (John Kotter, Leading Change, 1996) are for the organisation: create urgency, form a group to pull it, make the picture clear, communicate it, remove obstacles, win quick visible successes (quick wins), keep going, and anchor it in how things work. ADKAR, from the firm Prosci (Jeff Hiatt), looks at one person instead: what they go through to really work differently.',
@@ -839,6 +833,7 @@ export default {
         },
         {
           id: 'adkar',
+          model: { id: 'pm.land.change.adkar', after: 0 },
           title: 'ADKAR: where is someone stuck?',
           teach: [
             'ADKAR describes what one person goes through: Awareness (I know it changes), Desire (I want to), Knowledge (I know how), Ability (I can do it in practice) and Reinforcement (it keeps being rewarded). An operator who knows the new process and wants it, but cannot yet do it fast enough on a busy shift, is stuck at Ability.',
@@ -851,12 +846,6 @@ export default {
           simpler: [
             'Think of someone starting to exercise. First they must know they need to move, then feel like it, then know how, then really be able, and afterwards keep it up. They can get stuck on any step.',
             'Think of a doctor who first asks where it hurts before any medicine. The same complaint, “I do not use it”, has different causes and so different treatments.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.change.adkar',
-              alt: 'The five ADKAR steps of one person, each with what that person says: Awareness, Desire, Knowledge, Ability, Reinforcement.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -955,23 +944,23 @@ export default {
           why: 'Each reason needs its own fix: hearing the news from the boss, understanding the loss, explanation and practice at the workplace. The ADKAR model calls these steps awareness, desire, knowledge and ability.',
         },
         {
-          q: 'A new terminal is only half used. Which actions help adoption? Select all the right answers.',
+          q: 'Operators have to enter downtime on a new screen, thirty metres away. They are trained and know how it works, but half still take the paper form. What helps to get everyone to use the screen? Select all that apply.',
           kind: 'all',
           options: [
-            'Move the terminal closer to the line',
-            'At shift start the shift leader shows what happens with the entries',
-            'Hang posters with an explanation of the terminal',
-            'Remove the paper form as soon as the terminal is live',
-            'Send a reminder email explaining the training',
-            'Ask a few operators what makes it hard',
+            'Move the screen closer to the line',
+            'The shift leader shows what happens with their data',
+            'Hang posters that explain the screen',
+            'Take away the paper form',
+            'Send an email with the training explanation',
+            'Ask a few operators what makes the screen hard to use',
           ],
           answers: [
-            'Move the terminal closer to the line',
-            'At shift start the shift leader shows what happens with the entries',
-            'Remove the paper form as soon as the terminal is live',
-            'Ask a few operators what makes it hard',
+            'Move the screen closer to the line',
+            'The shift leader shows what happens with their data',
+            'Take away the paper form',
+            'Ask a few operators what makes the screen hard to use',
           ],
-          why: 'Making it easier, showing that something happens with it, removing the fallback and collecting the cause from the operators themselves help. Posters and a reminder email do not change the effort.',
+          why: 'They already know how to do it, so more explanation on posters or in an email changes nothing. People switch when the new way takes less effort, when something happens with their data and when the old way is gone. What is still in the way, the operators can tell you themselves.',
         },
       ],
       situation: {
@@ -1144,21 +1133,21 @@ export default {
           why: 'Open resistance is the quickest to work with: you know what someone thinks and can talk about it. With the other two it looks as if people agree. Passive is doing nothing, hidden is quietly keeping to the old way. You notice that once you go and look at the work.',
         },
         {
-          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. Select all the good reactions.',
+          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. You want to keep their trust. What do you do? Select all that apply.',
           kind: 'all',
           options: [
             'Say it is true and why you still think it is right',
             'Describe them to management as a troublemaker',
-            'Offer a coffee, one-on-one, and ask about earlier changes',
-            'Promise they will earn the same in the long run',
+            'Ask them in private how earlier changes turned out for them',
+            'Promise that the overtime pay will come back in time',
             'Involve them in designing the board rules',
           ],
           answers: [
             'Say it is true and why you still think it is right',
-            'Offer a coffee, one-on-one, and ask about earlier changes',
+            'Ask them in private how earlier changes turned out for them',
             'Involve them in designing the board rules',
           ],
-          why: 'Being honest, listening and letting them help design keeps trust intact. A label sticks and a promise about later cannot be kept.',
+          why: 'Being honest, listening and letting them help design keeps trust intact. Perhaps they lost something in an earlier change too, and you only hear that if you ask. A label sticks and a promise about later cannot be kept.',
         },
       ],
       situation: {
@@ -1303,7 +1292,7 @@ export default {
             'Let them decide for themselves what to say; they know their planners better',
           ],
           answer: 'Answer their own questions and give three key messages and expected questions',
-          why: 'They can only explain what they understand and support themselves. A thick plan or a steering group visit gives background, but no words for Monday.',
+          why: 'On Monday the planners won’t ask about the project plan, but whether they have to work longer. If the team leader knows the answer to that, he stands firm. If you let him make something up, every shift hears a different story.',
         },
         {
           q: 'Three weeks ago planners heard about a new rule from their team leaders. You want to know whether the message reached the planners. How do you check?',
@@ -1580,6 +1569,7 @@ export default {
       parts: [
         {
           id: 'dip',
+          model: { id: 'pm.land.sustain.dip', after: 1 },
           title: 'The three-month dip',
           teach: [
             'A project brought on-time delivery from 72% to 90%. At the follow-up after three months it is 81%. Expect the three-month dip: results often slide a few months after the project ends. It is a practitioner rule of thumb, not a law.',
@@ -1679,7 +1669,7 @@ export default {
             'Short weekly checks by the supervisor and a monthly KPI review',
           ],
           answer: 'Short weekly checks by the supervisor and a monthly KPI review',
-          why: 'Often a little attention catches drift before it becomes a habit. One big audit a year comes too late; a report or poster keeps nothing moving.',
+          why: 'If the manager asks about it every week, he notices when someone goes back to the old way, and then it is still small. A yearly audit only sees it after months. A report or poster asks nobody anything.',
         },
       ],
       practice: [
@@ -1946,11 +1936,11 @@ export default {
             'Think of a postal worker who sees a broken letterbox. They report it to their team leader, who raises it with the council. So the problem quickly reaches whoever can fit a new letterbox.',
             'Think of your car’s dashboard. Nothing lights up as long as everything is fine. Only when a lamp comes on do you look. A dashboard that makes everything blink all the time is useless.',
           ],
-          pictures: [{ id: 'pm.land.tiered.tiers', alt: 'The three tiers of tiered meetings from bottom to top, with who sits in each.' }],
           ask: ['r0', 'r1', 'c0'],
         },
         {
           id: 'escalate',
+          model: { id: 'pm.land.tiered.escalate', after: 0 },
           title: 'Up, and back down',
           teach: [
             'The heart of the system is the escalation rule: an agreement on when a problem goes up a level. For example: anything the team cannot solve itself within 24 hours, or that needs another department, goes to tier 2 the same morning.\n\nJust as important is the way back: the answer must be on the team board the next day. Otherwise the team learns that raising things is pointless.',
@@ -2113,6 +2103,7 @@ export default {
       parts: [
         {
           id: 'design',
+          model: { id: 'pm.land.audits.design', after: 0 },
           title: 'A good audit question',
           teach: [
             'The layered process audit is a fixed round of short checks by several layers of management, to see whether the process still runs as agreed. The car industry set it down in CQI-8, a guideline from the AIAG, the American car industry body. CQI-8 leaves frequency and questions to the company itself, based on risk. Lower layers audit often and in detail, higher layers less often and more broadly: for example team leaders daily, supervisors weekly and the plant manager monthly.',
@@ -2306,11 +2297,11 @@ export default {
             'Think of new running shoes you get as a present. The present alone doesn’t make you fitter. Only when you go running every week do you notice a difference. The shoes are what you got, the running is what you do differently.',
             'Think of a canteen that puts a new, healthier range in the fridge. It is there, but as long as nobody takes it, nothing changes. Only when people buy it does anything change, and the sales the canteen counts are the measurable result.',
           ],
-          pictures: [{ id: 'pm.land.benefits.chain', alt: 'Chain from output via outcome to benefit, with an example at each step.' }],
           ask: ['r1', 'c0'],
         },
         {
           id: 'owner',
+          model: { id: 'pm.land.benefits.owner', after: 0 },
           title: 'Baseline and owner',
           teach: [
             'Every benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. Without a starting point every claim is an opinion. Benefits usually come after go-live and grow slowly: a new changeover method is still awkward in week one; only after a few months do you see the full gain.',
@@ -2575,7 +2566,7 @@ export default {
             'So that the controller can include the saving in their own budget',
           ],
           answer: 'So that the figure is credible when someone in the steering group probes',
-          why: 'A figure that the finance side has approved survives critical questions; a figure from your own spreadsheet becomes a discussion about assumptions.',
+          why: 'If someone asks where the amount comes from, the controller can say that it is right. If it is only in your own spreadsheet, the whole meeting is about your assumptions.',
         },
         {
           q: 'Thanks to an improvement (a kaizen) two operators are no longer needed on a line. The controller wants the saving to become real money. What do you do with the two if you work the Lean way?',
@@ -2667,6 +2658,7 @@ export default {
       parts: [
         {
           id: 'aar',
+          model: { id: 'pm.land.hansei.aar', after: 1 },
           title: 'Four questions afterwards',
           teach: [
             'A project nearly reaches its goal and the client is satisfied. Still, looking at what could have been better is hansei, Japanese for reflection. It is honestly looking at what you yourself could have done better, even when it went well. In The Toyota Way (2004) Jeffrey Liker describes it as a core of a learning organisation, next to kaizen. At Toyota it is often said that “no problem” is itself a problem.',
@@ -2680,7 +2672,6 @@ export default {
             'Think of a rowing crew that wins a race but still looks back at the times afterwards. Even in a won race things went wrong that the opponent can still use. Whoever does not look, does not notice.',
             'Think of a captain who goes through the logbook after a crossing. What was the route, what was actually sailed, why does it not match, and what do we do differently next trip? Most of the time goes to that last one.',
           ],
-          pictures: [{ id: 'pm.land.hansei.review', alt: 'The four questions of an after-action review, in order.' }],
           ask: ['r0', 'c0'],
         },
         {
@@ -2851,6 +2842,7 @@ export default {
       parts: [
         {
           id: 'copy',
+          model: { id: 'pm.land.yokoten.copy', after: 1 },
           title: 'Copy and improve',
           teach: [
             'Line 1 has a changeover method that works. How do you get it to lines 2, 3 and 4? Yokoten is a Japanese word the Lean Enterprise Institute describes as spreading ideas and improvements horizontally across a company. Horizontally means: from line to line and site to site, between peers, not only from the top down. At Toyota it mainly means teams going to look at each other.',

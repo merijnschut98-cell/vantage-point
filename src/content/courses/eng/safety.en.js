@@ -7,11 +7,11 @@ export default {
       title: 'Hazard, risk and the hierarchy of controls',
       pre: [
         {
-          q: 'What is the difference between a hazard and a risk?',
-          hint: 'Think of a hot oven that nobody can reach. What is still there, and what is almost absent?',
-          options: ['Nothing: both words mean whatever can hurt you', 'A risk is a hazard that has already caused an accident', 'A hazard is a broken rule; a risk is the fine that follows', 'A hazard can cause harm; risk adds how likely and how bad'],
-          answer: 'A hazard can cause harm; risk adds how likely and how bad',
-          why: 'The same hazard, such as 400 volts, carries little risk behind a closed cover and a lot during maintenance, with the cover off.',
+          q: 'Behind a closed cover there is 400 volts. Someone takes the cover off while the power is still on. What changes then: the hazard or the risk?',
+          hint: 'What was already there, and what can suddenly happen now?',
+          options: ['Neither, because the voltage does not change', 'The hazard gets bigger, the risk stays the same', 'Both get bigger, because they are two words for the same thing', 'The risk gets bigger, the hazard stays the same'],
+          answer: 'The risk gets bigger, the hazard stays the same',
+          why: 'A hazard is something that can do harm: those 400 volts were already there. Risk is about how likely it is and how badly it ends. Without the cover someone can touch live parts, so the chance rises. That is why the power goes off first, with a lock on it, and only then the cover.',
         },
         {
           q: 'Operators get headaches from a solvent (a liquid that dissolves grease and gives off vapour) used to clean a machine. Which measure is strongest?',
@@ -264,7 +264,7 @@ export default {
           q: 'Just before a job the crew goes through the questions of the LMRA, a short safety check. The answer to one question is unclear. What do you do?',
           options: ['Start and keep an eye on it', 'Don’t start until it is clear', 'Write it on the card and start', 'Ask a colleague to start first'],
           answer: 'Don’t start until it is clear',
-          why: 'An unclear answer is a reason to stop and sort it out, not to take the risk.',
+          why: 'What you do not know may be the very danger: is that pipe still under pressure, is the power off? Finding out takes a few minutes. Do not let a colleague start first either, because then they run the risk instead of you.',
         },
         {
           q: 'An operator sees that someone could be badly injured at any moment. Article 29 of the Arbowet, the Dutch Working Conditions Act, then gives him a right. Which one?',
@@ -292,7 +292,7 @@ export default {
           kind: 'all',
           options: ['What does this job cost, and who pays for a new work order?', 'What can go wrong here and now?', 'Have the measures from the work order and the permit been taken?', 'Who made the planning?', 'Do I have the right tools and protective equipment?'],
           answers: ['What can go wrong here and now?', 'Have the measures from the work order and the permit been taken?', 'Do I have the right tools and protective equipment?'],
-          why: 'The LMRA is about the situation on the spot: what can go wrong, are the measures taken, and do you have the right tools. Cost and planning do not belong in it.',
+          why: 'The check is about you, this place and this moment. A measure that is on paper may have been forgotten, and the tool in your hand may be the wrong one. Who planned the job and what it costs changes nothing about the danger.',
         },
         {
           q: 'You look at how stopping work goes in a crew, including at the LMRA (the short safety check before a job). What follows from each situation?',
@@ -576,11 +576,11 @@ export default {
           why: 'Different work brings different risks, and then the old assessment (the RI&E) is no longer right. Updating a work instruction is often wise too, but this article is not about that. Start before the change, because then you can still prevent a new hazard.',
         },
         {
-          q: 'Why are temporary changes in a plant especially risky, compared with permanent ones?',
+          q: 'A broken pipe gets a bypass, “for a few weeks”. Why is such a temporary change often more dangerous than a permanent one?',
           hint: 'A quick fix feels small and short-lived. What does that feeling do to how carefully people treat it?',
-          options: ['They often skip the review, then stay', 'They are usually larger than permanent ones', 'The law forbids temporary changes', 'They are checked more strictly than permanent changes'],
-          answer: 'They often skip the review, then stay',
-          why: 'Flixborough’s temporary bypass pipe is the classic example. An end date and an owner keep “temporary” honest.',
+          options: ['Nobody checks it properly, and after that it stays', 'A temporary change is usually bigger than a permanent one', 'A temporary change is forbidden in a plant', 'There is less time and money for it than for a permanent one'],
+          answer: 'Nobody checks it properly, and after that it stays',
+          why: 'In Flixborough (1974) such a temporary pipe gave way, and 28 people died. “It is just for a while” feels small, so the check gets skipped. So agree a review, an end date and an owner beforehand.',
         },
         {
           q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence. Now comes the pre-startup review. What does it involve?',
@@ -599,7 +599,7 @@ export default {
           q: 'A team leader wants to connect a rented pump for a trial with a temporary hose, “just two weeks”. What do you ask for?',
           options: ['Nothing special: after two weeks the hose is gone again anyway', 'A new label on the rented pump with the name of the rental firm', 'Whether the hose has a CE marking and a data sheet from the supplier', 'A short check beforehand, an end date and an owner for the hose'],
           answer: 'A short check beforehand, an end date and an owner for the hose',
-          why: 'Temporary changes skip the review and often stay. A check beforehand, an end date and an owner keep “temporary” honest.',
+          why: 'A hose can come loose within two weeks too. Can it take the pressure and the liquid? That is the check. Without an end date it will still hang there next year, and without an owner nobody removes it. A CE marking says nothing about this spot.',
         },
       ],
       practice: [
@@ -724,16 +724,16 @@ export default {
           why: 'An emergency stop is meant for stopping quickly, not for working safely. A colleague who knows nothing about it can start the machine again. And a heavy ram can still come down. So the energy goes off, your own lock goes on and you check that nothing moves any more.',
         },
         {
-          q: 'Which of these is stored energy that you must release or block when locking out a machine?',
+          q: 'The power of a press is off and a lock hangs on the switch. What do you still have to block or depressurise before you work in it?',
           hint: 'The power is off and locked. What could still move by itself?',
-          options: ['The speed the operator has set on the panel', 'A press ram held up by hydraulic pressure', 'The production schedule loaded in the machine', 'The lighting above the machine in the hall'],
-          answer: 'A press ram held up by hydraulic pressure',
-          why: 'If the pressure drops or a valve moves, the ram falls. It needs a mechanical block and the pressure bled off.',
+          options: ['The panel, because it remembers how fast the press was set', 'The ram, which is held up by the pressure of the oil', 'The start button, because it is not behind the lock', 'The emergency stop, because it can spring back by itself'],
+          answer: 'The ram, which is held up by the pressure of the oil',
+          why: 'There is still energy in the ram, even without power. If the oil pressure drops or a valve moves, it comes down. Put a support block under it and let the pressure off. Buttons and panel do nothing as long as the power is off.',
         },
         { q: 'You have isolated, locked and tagged the energy sources, and released the stored energy. What is the next step?',
           options: ['Start the work, because the sources are locked', 'Verify zero energy: try a start and read the gauges', 'Give the key of your lock to the team leader', 'Sign the logbook so the next shift knows'],
           answer: 'Verify zero energy: try a start and read the gauges',
-          why: 'You prove it is dead instead of assuming it. A wrong switch or a second source shows up here, even with the locks on. You keep the key of your own lock yourself.',
+          why: 'Perhaps you locked the wrong switch, or there is a second source. You cannot see that from the locks. So try to start, put the controls back to off and measure whether all is at zero. Only then do you begin. You keep the key of your lock yourself.',
         },
         {
           lintOk: '"The team leader is responsible, so he locks" is the real misconception that personal locks are meant to prevent.', q: 'Four mechanics are working in a line. The power is off and locked. The key to that lock is in a box, on which people can hang a lock of their own. Who puts a lock on that box?',
@@ -746,7 +746,7 @@ export default {
           q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
           options: ['Cut the lock off at once, since the supervisor is responsible for the machine and the crew', 'A colleague hangs their own lock over the first lock and then starts the work on the machine', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again as soon as somebody has found the spare key to that lock'],
           answer: 'The written procedure: try to reach the technician, check the machine, the supervisor decides',
-          why: 'Only the owner removes a lock. If they are gone, a strict procedure follows: reach them, check the machine is safe and let a supervisor decide.',
+          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide.',
         },
         {
           q: 'A technician locks the main switch of an extruder with their own lock, but leaves the compressed air valve open: “that has nothing to do with the motor”. What is wrong here?',
@@ -905,7 +905,7 @@ export default {
           hint: 'One is skilled, the other instructed. What do you expect of a tradesperson, and what of someone with only instructions?',
           options: ['A VOP has more experience than a VP and may do more', 'A VP can judge the risks; a VOP does defined tasks', 'They are two names for the same role in another standard', 'A VP works on high voltage, a VOP on low'],
           answer: 'A VP can judge the risks; a VOP does defined tasks',
-          why: 'A VOP does a fixed task well; a VP can assess a situation that isn’t standard.',
+          why: 'A VOP has been instructed in a few tasks and sticks to those. If it looks different from what was explained, they stop and ask. A VP has enough training and experience to decide for themselves whether and how it can be done safely.',
         },
         {
           q: 'You are at a substation, a small building where power is switched, to record switching times. During the break the switch room is empty and the door is open. What do you do?',
@@ -1239,9 +1239,9 @@ export default {
           why: 'The clothing does not remove the hazard. It helps one person, and only if they wear it and it is thick enough. Taking the voltage off or switching from a distance is stronger. Personal protective equipment (PPE) comes after that.',
         },
         {
-          q: 'A label on a switch cabinet shows how much heat an arc flash, a kind of electrical explosion, would release. It was calculated last year. Since then, the time after which the protection cuts the power has changed. What has to happen with the label?',
-          options: ['Nothing, because a label like this should last for years', 'Nothing, because the cabinet itself has not changed', 'It needs a new calculation, because it may no longer be right', 'Nothing, if the crew wears the thickest suit and carries on'],
-          answer: 'It needs a new calculation, because it may no longer be right',
+          q: 'A label on a switchboard shows how much heat an arc flash, a kind of electrical explosion, would release. It was calculated last year. Since then, the time after which the protection cuts the power has changed. What has to happen with the label?',
+          options: ['Leave it, because the cabinet itself has not changed', 'Renew the date, because the label is already a year old', 'Calculate the heat again, because the arc can now burn longer', 'Leave it, and wear thicker clothing to be on the safe side'],
+          answer: 'Calculate the heat again, because the arc can now burn longer',
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',
         },
         {
@@ -1395,10 +1395,10 @@ export default {
           why: 'The machine runs again, but it no longer stops for a hand either. That is not a repair: the cause of the needless stops is still there. Some curtains do have a built-in pause (muting), but that is for a fixed situation and has been tested.',
         },
         {
-          q: 'What does a defeated guard usually tell you?',
+          q: 'Operators have put the guard of their machine out of action. What does that usually tell you?',
           options: ['The operators do not care about safety', 'The guard is too old and must be replaced', 'The guard gets in the way of the work', 'The operators do not know how the guard works'],
           answer: 'The guard gets in the way of the work',
-          why: 'People defeat guards to get the job done. Fix the reason, and keep the guard.',
+          why: 'If someone has to unscrew a cover ten times a day for a jam, one day that cover stays open. Let the machine run again only when the guard is back, and find out what was in the way. Getting angry alone does not solve that.',
         },
         {
           q: 'At every changeover of a machine, operators take a guard off, and somebody wants to warn them all once more. Which question gets you further?',
@@ -1567,10 +1567,10 @@ export default {
           why: 'A longer stopping time means the safety device may sit too close for the machine to stop in time.',
         },
         {
-          q: 'A safety officer writes the risk assessment of a machine at a desk alone. What are they likely to miss?',
-          options: ['Tasks like setting and cleaning, which operators know', 'The year of build and the type of the machine', 'The dimensions of the hall the machine stands in', 'The delivery terms of the machine'],
-          answer: 'Tasks like setting and cleaning, which operators know',
-          why: 'The risk is in the tasks, above all when guards are open. You only learn that by talking to the people who do the work.',
+          q: 'A safety officer assesses the risks of a machine at a desk, with the manual at hand. What are they likely to miss?',
+          options: ['How operators clean the machine and set it up', 'How fast the machine can run according to its maker', 'Which guards were on it when it was delivered', 'Which warnings the maker itself gives'],
+          answer: 'How operators clean the machine and set it up',
+          why: 'The other three are in the manual. But the danger is often in the jobs in between, with the guard open. How that really goes is known by the people who do it. So walk along with them.',
         },
         {
           q: 'A light curtain stops a press when a hand goes through it. A department wants to move the curtain closer to the press, because floor space is tight. What do you ask first?',
@@ -2031,17 +2031,17 @@ export default {
       said: 'What engineers say: “Thanks for reporting it. Let’s go and look at where it happened.”',
       recall: [
         {
-          lintOk: 'A breakdown is the other unwanted event people report, easily mixed up with a near miss.', q: 'What is a near miss?',
+          lintOk: 'A breakdown is the other unwanted event people report, easily mixed up with a near miss.', q: 'Which of these four events is a near miss?',
           hint: 'Look at the word near. What did happen, and what only just did not?',
-          options: ['An accident that caused a minor injury, like a cut', 'An event that could have caused harm but didn’t', 'An accident that damaged equipment but hurt nobody', 'A breakdown that stopped production for an hour'],
-          answer: 'An event that could have caused harm but didn’t',
-          why: 'It carries the same lessons as an accident, without anyone getting hurt. In a near miss things only just ended well; in this lesson damage to equipment counts as harm too.',
+          options: ['Someone cuts themselves on a sheet and puts on a plaster', 'A spanner falls from a scaffold, just beside a colleague', 'A forklift wrecks a rack, nobody is hurt', 'A pump stops and production is down for an hour'],
+          answer: 'A spanner falls from a scaffold, just beside a colleague',
+          why: 'Someone could have been hurt, but it ended well. You learn as much from it as from an accident, so report it. A cut is an injury. A wrecked rack is damage, so there it really went wrong. A stopped pump put nobody in danger.',
         },
         {
-          q: 'Why are low minor-injury numbers no proof that serious accidents won’t happen?',
-          options: ['Because minor injuries count per department, serious ones per site', 'Because serious accidents often have other causes', 'Because injury figures are not reviewed until a year later', 'Because serious accidents cannot be prevented'],
+          q: 'A plant has counted few cuts and bruises for years. The director says: “Then nothing serious will happen here either.” Why is that not right?',
+          options: ['Because minor injuries are often counted per department', 'Because serious accidents often have other causes', 'Because such figures are looked at after a year', 'Because serious accidents cannot be prevented'],
           answer: 'Because serious accidents often have other causes',
-          why: 'The Texas City refinery had good personal injury figures, and still had a major explosion in 2005. Serious risks need their own attention.',
+          why: 'The refinery in Texas City had good figures for personal injury, and still had a major explosion in 2005. Gloves stop a cut, but not an overfilled vessel. So look separately at what can cost someone their life.',
         },
         {
           q: 'Which work accident must an employer in the Netherlands report to the Netherlands Labour Authority immediately?',
@@ -2189,11 +2189,11 @@ export default {
       said: 'What safety engineers say: “Don’t ask why he did something stupid. Ask why it made sense to him at that moment.”',
       recall: [
         {
-          q: 'In an accident investigation the term local rationality comes up. What does it mean?',
+          q: 'An operator removed a guard and got hurt. The investigator assumes local rationality. What does he start with, then?',
           hint: 'Afterwards the choice looks strange. What did the person know and want at that moment?',
-          options: ['People act on what makes sense to them at the time', 'A department sets its own safety rules and targets', 'Rules are adapted to local and national law', 'Investigations are done by local staff on site'],
-          answer: 'People act on what makes sense to them at the time',
-          why: 'Understanding why an action made sense shows what in the system pushed people that way.',
+          options: ['Understanding why it seemed logical at that moment', 'Checking which rules apply to that operator', 'Comparing the guard with what national law asks', 'Letting the colleagues of that shift do the investigation'],
+          answer: 'Understanding why it seemed logical at that moment',
+          why: 'People do what makes sense to them at that moment: the line jammed, there was a rush, it had always gone well. If you understand that, you see what has to change in the work. Otherwise somebody else faces the same choice tomorrow.',
         },
         {
           q: 'After an accident an investigator says: “They should have noticed that vibration.” A colleague calls that hindsight. What does the colleague mean?',
@@ -2246,7 +2246,7 @@ export default {
             'Months later somebody checks whether the change still works',
           ],
           answers: ['An action gets an owner and a date', 'The people involved hear what has changed', 'Months later somebody checks whether the change still works'],
-          why: 'The loop is closed with an owner and a date, feedback to those involved and a check later. Posters and a person as the cause are the weakest outcomes.',
+          why: 'Without a name and a date an action is left undone. If people hear nothing back, they report less next time. And only after months do you see whether the change has lasted. If you point at one person, the situation that led to the accident simply remains.',
         },
       ],
       situation: {
@@ -2370,7 +2370,7 @@ export default {
           hint: 'Look at the letters: the R in TRIR and the LT in LTIF. Which injuries fall under each?',
           options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
           answer: 'The TRIR also counts injuries without lost time',
-          why: 'The TRIR counts recordable injuries that need more than first aid, with or without lost time. The LTIF only counts injuries that cause lost time.',
+          why: 'A cut that needs stitches counts for the TRIR, even if the person works as usual the next day. For the LTIF it does not count then: for that someone has to stay at home. A plaster is first aid and counts in neither.',
         },
         {
           q: 'At a press someone can be badly crushed. You are looking for a figure that warns you before anything happens. Which figure is best for that?',
@@ -2461,7 +2461,7 @@ export default {
           hint: 'Safety-I looks at what goes wrong. What else happens on an ordinary working day that you could study?',
           options: ['The accidents that had the most serious outcome', 'The differences between the procedures of two departments', 'How normal work goes right under varying conditions', 'The personality traits of employees who are careful'],
           answer: 'How normal work goes right under varying conditions',
-          why: 'Safety-II looks at everyday work and how people adapt to make it succeed, alongside learning from failures.',
+          why: 'Almost every day things go well, even if someone is ill or material comes late. People solve that along the way. If you know how, you can make it easier. You learn from accidents too, but those are rare.',
         },
       ],
       parts: [
@@ -2544,7 +2544,7 @@ export default {
           hint: 'Restorative comes from restoring. What would such a question be aimed at?',
           options: ['Which rule was broken, and by whom?', 'What penalty fits the seriousness of the damage?', 'Which department pays for the damage?', 'Who was hurt, and what do they need?'],
           answer: 'Who was hurt, and what do they need?',
-          why: 'Rules broken and sanctions are retributive questions. Restorative looks at harm, needs and obligations.',
+          why: 'First you look at the people who suffered from it and what has to be put right, and only then at what must change. Questions about blame, rule and penalty belong to the usual, punishing approach. That makes people go quiet.',
         },
         {
           q: 'A manager wants to drop a few barriers, measures that stop an accident. “Safety-II says people adapt anyway.” What is wrong with that?',

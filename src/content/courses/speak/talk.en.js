@@ -7,7 +7,7 @@ export default {
    "title": "Silence first, then sum up",
    "pre": [
     {
-     "q": "A colleague tells you about an order that went wrong. After two sentences he goes quiet. You already have an idea how to solve it. What do you do?",
+     "q": "A colleague tells you in two sentences about an order that went wrong, and then goes quiet. You already have an idea, but you don’t know whether it fits. First you want to hear what matters to him in this. What do you do?",
      "hint": "How much of his story have you heard so far?",
      "options": [
       "You give him your idea, so he is rid of it at once",
@@ -16,7 +16,7 @@ export default {
       "You wait a few counts, there may be something more to come"
      ],
      "answer": "You wait a few counts, there may be something more to come",
-     "why": "Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself."
+     "why": "Two sentences are often just the beginning. If you wait a moment, he will often go on by himself, and you hear what is bothering him. If you ask at once when the order came in, you choose what the talk is about. Your idea can still come after that."
     }
    ],
    "parts": [
@@ -118,16 +118,16 @@ export default {
    "said": "What you may hear after a good summary: “Yes. And do you know what else?”",
    "recall": [
     {
-     "q": "Wilma from the boatyard comes in. “The varnish has been rejected.” She leafs through her papers, as if she is still looking for something. You know who deals with varnish. What do you do first?",
+     "q": "Wilma from the boatyard comes in. “The varnish has been rejected.” She leafs through her papers, looking for something she wants to show you. You want to know her whole story first. What do you do now?",
      "hint": "Look at what she is doing with those papers.",
      "options": [
-      "You tell her who to call, so that she loses no time",
+      "You tell her who deals with varnish, so she can call them",
       "You ask how many boats have been done with that varnish",
       "You look at her and wait until she has found what it is",
-      "You sum up: “The varnish has been rejected. Is that it?”"
+      "You sum up: “The varnish has been rejected. Is that right?”"
      ],
      "answer": "You look at her and wait until she has found what it is",
-     "why": "She is still looking for something, so her story isn’t finished. If you talk now, you may never hear what she wanted to show you. Asking how many boats is a good question for later. With a name to call, you solve something you only half know."
+     "why": "She is still looking for something, so her story isn’t finished. If you talk now, you may never hear what she wanted to show you. Asking how many boats and summing up are good for later. With a name to call, you solve something you only half know."
     },
     {
      "q": "A sailmaker tells you: “I get the sizes by mail, by app and on a scrap of paper. Yesterday I cut a sail to the old size.” Which summary gives back what he said?",
@@ -160,7 +160,7 @@ export default {
      "why": "These three may well be true, but you added them yourself. Perhaps he does not want the old brushes at all, and finds the picking restful. If you want to know, ask him."
     },
     {
-     "q": "You sum up: “You think the meeting is too long. Is that it?” Freek shakes his head. “The time is fine. I just never hear what happens with it.” What do you say?",
+     "q": "You sum up: “You think the meeting is too long. Is that it?” Freek shakes his head. “The time is fine. I just never hear what happens with it.” He didn’t say how he would like it. What do you say?",
      "hint": "He has just told you something new. What do you do with a piece like that?",
      "options": [
       "“Sorry, I got that wrong. Tell me again right from the start.”",
@@ -172,7 +172,7 @@ export default {
      "why": "He corrected you, and you show that it has now arrived. A report may be a fine solution, but you do not know yet whether he wants paper or an answer. No need to start again: you have just heard the main thing."
     },
     {
-     "q": "A colleague tells you about a customer. Halfway through you were thinking about your own schedule, so you did not hear the last part. He looks at you. What do you say?",
+     "q": "A colleague tells you about a customer. Halfway through you were thinking about your own schedule, so you did not hear the last part. He looks at you. You want to be able to help him with that customer later. What do you say?",
      "hint": "Which sentence can you say without guessing or pretending?",
      "options": [
       "“I know the feeling. And how did it go on after that?”",
@@ -424,7 +424,7 @@ export default {
      "why": "Both sentences look from his seat, and you say nothing about the screen. “You’re right” you would not mean. That it is handy for new drivers is true, but then you defend the screen before he has finished."
     },
     {
-     "q": "A colleague: “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” She throws her bag on the table. You have no say over the rota. What is the best first sentence?",
+     "q": "A colleague: “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” She throws her bag on the table. You have no say over the rota. You want her to notice that you take in what she says. What is the best first sentence?",
      "kind": "best",
      "hint": "One sentence says what happened. Which one also says why that bag landed so hard?",
      "options": [
@@ -605,7 +605,7 @@ export default {
      "why": "His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask."
     },
     {
-     "q": "You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. What do you say?",
+     "q": "You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. Otherwise he just sounds curious. What do you say?",
      "hint": "What do you hear here, apart from a question?",
      "options": [
       "“The planner. He goes through it every Friday.”",
@@ -643,7 +643,7 @@ export default {
      "why": "First the stand-in, then the silence, then “twenty years”. Getting used to it is a real worry with labels, but then he would not have gone quiet at that stand-in. It is still a hunch. So ask: “Does it play a part that soon everyone can do it?”"
     },
     {
-     "q": "A meeting with six people. You ask a colleague about her part of the plan. “I’ve got other things on my mind at home right now.” She looks at her hands. Her part can wait until tomorrow. What do you say?",
+     "q": "A meeting with six people. You ask a colleague about her part of the plan. “I’ve got other things on my mind at home right now.” She looks at her hands. Her part can wait until tomorrow. You don’t want to embarrass her. What do you say?",
      "hint": "Who is sitting at the table?",
      "options": [
       "“That sounds tough. Do you want to tell us what’s going on at home?”",
@@ -655,7 +655,7 @@ export default {
      "why": "She can carry on without explaining anything, and later she chooses what she tells. “Do you want to tell us what’s going on?” is kindly meant, but now five others are waiting for the answer. Then it is quite hard to say no."
     },
     {
-     "q": "You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. What can you say? Select all that apply.",
+     "q": "You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. Which sentences take his worry seriously and stay honest? Select all that apply.",
      "kind": "all",
      "hint": "First cross out what you cannot live up to.",
      "options": [
@@ -663,14 +663,14 @@ export default {
       "“Nothing will be done with it. I promise you that.”",
       "“Who do you think should not read it?”",
       "“What happened the last time someone wrote something down?”",
-      "“Everyone writes down something wrong now and then, right?”"
+      "“Mistakes do get made now and then, don’t they?”"
      ],
      "answers": [
       "“You don’t want it to be used against you later.”",
       "“Who do you think should not read it?”",
       "“What happened the last time someone wrote something down?”"
      ],
-     "why": "You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. That everyone gets something wrong now and then is true, but it doesn’t take his worry away."
+     "why": "You show that you understand his worry, or you ask where it comes from. Promising that nothing will be done with it sounds nicest, but that is not up to you. “Mistakes do get made now and then” is true, but it doesn’t take his worry away."
     }
    ],
    "practice": [
@@ -699,7 +699,7 @@ export default {
      "why": "First see what it is, and then answer. Most misunderstandings here are the wrong way round: an explanation for someone who is angry, and a deep talk for someone who just wanted to know about spare engines."
     },
     {
-     "q": "It is 28 degrees, and your friend won’t come to the beach. First it was too far, but you are driving. Then he had no towel, but you have two. “And where do we park?” What do you say?",
+     "q": "It is 28 degrees, and your friend won’t come to the beach. First it was too far, but you are driving. Then he had no towel, but you have two. “And where do we park?” You want to know what is really behind it. What do you say?",
      "hint": "How many more towels do you have to buy?",
      "options": [
       "“I know a street there with plenty of space.”",
@@ -709,7 +709,7 @@ export default {
      ],
      "answer": "“Suppose we’re lying there. What would spoil it?”",
      "lintOk": "a light case outside work; the train answers his next objection",
-     "why": "The car, the towel and the parking were not the point. Perhaps he burns within ten minutes. Perhaps his ex is lying there too. With the train you solve objection three and get objection four."
+     "why": "He keeps coming up with a new objection, so you haven’t heard the real one yet. If you imagine the practical things away, he has to say what is left. Perhaps he burns within ten minutes. Perhaps his ex is lying there. With the train you solve objection three and get objection four."
     }
    ],
    "situation": {
@@ -852,7 +852,7 @@ export default {
    "said": "What you may hear afterwards, over coffee: “What I didn’t say just now…”",
    "recall": [
     {
-     "q": "Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first rolls his trolley back and forth a little and says nothing. You have ten minutes on the floor later. What do you do?",
+     "q": "Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first rolls his trolley back and forth a little and says nothing. You have ten minutes on the floor later. You want to know what he thinks of the trolley. What do you do?",
      "hint": "What is different about him from other days?",
      "options": [
       "You tell Loes that he doesn’t think much of the new trolleys",
@@ -876,7 +876,7 @@ export default {
      "why": "There is time, so he can hear it calmly and put it right himself. Saying it now is right if the decision is taken today. Asking the group looks proper, but everyone knows who chose the week, so you mostly hear “sure”. In the minutes he reads past it."
     },
     {
-     "q": "A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. None of the people there came up with that count. What do you say?",
+     "q": "A crew discusses why parcels leave too late. It keeps being about the lift. You saw that the four o’clock count costs an hour every day, and nobody mentions it. You want them to look at it together, without blaming anyone. What do you say?",
      "hint": "With which sentence can someone simply pick it up?",
      "options": [
       "“Why is it that nobody here brings up that four o’clock count?”",
@@ -1213,7 +1213,7 @@ export default {
    "title": "Hook onto their words",
    "pre": [
     {
-     "q": "Vera, from a sewing workshop, says: “That new fabric is a disaster under the needle.” You have a list of five questions. What do you ask?",
+     "q": "Vera, from a sewing workshop, says: “That new fabric is a disaster under the needle.” You have a list of five questions. You want to know what is bothering her. What do you ask?",
      "hint": "Which of her words asks to be unpacked?",
      "options": [
       "“What makes that new fabric such a disaster for you?”",
@@ -1324,7 +1324,7 @@ export default {
    "said": "What you may hear after a good hook: “Yes, that’s exactly what I mean.”",
    "recall": [
     {
-     "q": "A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” What do you ask?",
+     "q": "A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” You want him to go on about what is on his mind now. What do you ask?",
      "hint": "Where is his voice, and where is your list’s?",
      "options": [
       "“What is going well about the new coats?”",
@@ -1411,7 +1411,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "At a birthday an uncle says: “I bought a caravan. From 1978.” You have no idea what to do with a caravan. What do you ask?",
+     "q": "At a birthday an uncle says: “I bought a caravan. From 1978.” You have no idea what to do with a caravan. You want to let him enjoy telling you about it. What do you ask?",
      "hint": "Which bit of his sentence sounds the proudest?",
      "options": [
       "“Isn’t an old caravan like that expensive to keep up?”",
@@ -1631,11 +1631,11 @@ export default {
      "why": "Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there."
     },
     {
-     "q": "Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Which sentences take you further on the birds? Select all that apply.",
+     "q": "Stefan prepares the feed in a zoo. He tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.",
      "kind": "all",
      "hint": "What do you not know exactly yet about the birds?",
      "options": [
-      "“What else is going on in the kitchen?”",
+      "“What else is going on in the kitchen, besides the birds?”",
       "“What time did the birds get their feed yesterday?”",
       "“So the cold room has to go back where it was. Is that right?”",
       "“Which cart gets to the birds last?”",
@@ -1691,15 +1691,15 @@ export default {
    "title": "A hard question upwards",
    "pre": [
     {
-     "q": "The sponsor of your project has said nothing about the budget for three weeks. The team keeps asking you. You have just got her alone. How do you start?",
+     "q": "The sponsor of your project has said nothing about the budget for three weeks. The team keeps asking you about it. You have just got her alone. You want a clear answer and no quarrel. How do you start?",
      "hint": "What does she not know about why you are asking?",
      "options": [
       "“Has the budget been scrapped or not?”",
       "“Some people are worried about money.”",
       "“Shall I just estimate the budget myself?”",
-      "“The team keeps asking: where’s the budget?”"
+      "“The team asks me: what about the budget?”"
      ],
-     "answer": "“The team keeps asking: where’s the budget?”",
+     "answer": "“The team asks me: what about the budget?”",
      "why": "She first hears why you are asking, and then the question itself. “Scrapped or not?” sounds like an attack. If you say that people are worried, you ask nothing, and you may get no answer either."
     }
    ],
@@ -1801,7 +1801,7 @@ export default {
    "said": "What you may hear after a good question upwards: “I hadn’t thought about that one myself.”",
    "recall": [
     {
-     "q": "The director has decided on new opening hours without saying why. You have to explain it to residents. Which sentence fits first?",
+     "q": "The director has chosen new opening hours without saying why. You have to explain it to residents, so you drop by her office. She should not think you are criticising. What do you say first?",
      "hint": "Which one tells her what you will do with the answer?",
      "options": [
       "“I have to explain it to residents. What is the reason?”",
@@ -1830,7 +1830,7 @@ export default {
      "why": "What was told in confidence you don’t bring into the group. She would rather not discuss a rejected proposal with everyone there. The builder, the phone and the day off are for the whole team, and she can simply answer them."
     },
     {
-     "q": "You ask your director: “Do we get the extra person in January?” She looks out of the window and says nothing for five seconds. What do you do?",
+     "q": "You ask your director: “Do we get the extra person in January?” She looks out of the window and says nothing for five seconds. You really need that person in January. What do you do?",
      "hint": "What happens to her answer if you talk now?",
      "options": [
       "You add that the person could also start in February",
@@ -1842,7 +1842,7 @@ export default {
      "why": "She is probably thinking about your question. If you wait, an answer will come. Mention February yourself, or say you understand, and you give January away before she has said anything. And with more explaining you interrupt her thinking."
     },
     {
-     "q": "You ask the director about the budget. She says: “I don’t want to get ahead of that now.” What is the best next sentence?",
+     "q": "You ask the director about the budget. She says: “I don’t want to get ahead of that now.” Your team is waiting for it, so you don’t want to leave empty-handed. What is the best next sentence?",
      "kind": "best",
      "hint": "What can you still get from her?",
      "options": [
@@ -1882,7 +1882,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. What do you ask her?",
+     "q": "Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. This year you want to serve something she enjoys. What do you ask her?",
      "hint": "After which sentence does she know what you will do with her answer?",
      "options": [
       "“They say turkey is rather expensive this year.”",
@@ -2051,7 +2051,7 @@ export default {
      "why": "A small story of your own and one question. “Fine” is polite and that ends it. Your career is a long story for a cup of tea. Three questions at once sound like a form."
     },
     {
-     "q": "You tell Nel the soup looks good. She says “Mm” and looks at her phone again. What do you do?",
+     "q": "You tell Nel the soup looks good. She says “Mm” and looks at her phone again. You want to keep things pleasant between you. What do you do?",
      "hint": "What do you really know now about what she thinks of you?",
      "options": [
       "You leave it, and greet her just as cheerfully tomorrow",
@@ -2064,7 +2064,7 @@ export default {
      "why": "One “mm” says little: she may be reading something annoying. Another question now costs her effort, and “am I bothering you?” forces her to reassure you. Silence for ever is a big result of one bowl of soup."
     },
     {
-     "q": "By the lift you ask Nel how things are. “Busy,” she says, without looking up. Which reactions fit? Choose all the correct answers.",
+     "q": "By the lift you ask Nel how things are. “Busy,” she says, without looking up. You want to stay friendly and not hold her up. What do you do? Select all that apply.",
      "kind": "all",
      "hint": "Which reactions leave her nothing more to do?",
      "options": [
@@ -2150,16 +2150,16 @@ export default {
    "title": "Keep talking, stop nicely",
    "pre": [
     {
-     "q": "You have been talking to someone at a drinks do for ten minutes. Your train leaves in a quarter of an hour. What do you do?",
+     "q": "You have been talking to someone at a drinks do for ten minutes. Your train leaves in a quarter of an hour. You want to say goodbye properly. What do you do?",
      "hint": "After you have done it, what does he know about why you left?",
      "options": [
       "You wait for a silence and then quietly drift away",
-      "You say you are just getting a drink and then do not come back",
+      "You say you still need a quick word with a colleague",
       "You say you have a train to catch and that you enjoyed it",
       "You look at your phone a few times, so he gets the idea"
      ],
      "answer": "You say you have a train to catch and that you enjoyed it",
-     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. If you don’t come back with your drink, or keep looking at your phone, he has to guess what is wrong."
+     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. The colleague sounds polite too, but then he sees you walk out with your coat on a moment later. If you keep looking at your phone, he has to guess what is wrong."
     }
    ],
    "parts": [
@@ -2268,7 +2268,7 @@ export default {
      "why": "One floating mattress makes you want to know more. “Nice and quiet” is kind and dead. The whole route is a travel report with no gap to jump into. “Back to work” closes it."
     },
     {
-     "q": "Pieter says: “Quiet weekend. Just Saturday on a steam train with the kids.” What do you say?",
+     "q": "Pieter says: “Quiet weekend. Just Saturday on a steam train with the kids.” You want to turn it into a nice chat. What do you say?",
      "hint": "Which of his words is the liveliest?",
      "options": [
       "“How nice. We went to the DIY store on Saturday.”",
@@ -2280,7 +2280,7 @@ export default {
      "why": "You stay with what he put on the table himself. The DIY store moves it to you, the readings move it to work. And “anything else” says the train was not enough."
     },
     {
-     "q": "At a drinks do you have been talking to a man about his sailing boat for twenty minutes. Nobody is waiting for you, but you want to see the rest of the room. What do you say?",
+     "q": "At a drinks do you have been talking to a man about his sailing boat for twenty minutes. Nobody is waiting for you, but you want to see the rest of the room. You want to be honest and not offend him. What do you say?",
      "hint": "Which sentence will still stand up tomorrow?",
      "options": [
       "“Lovely boat. I am going to do a round of the room. Fair winds!”",
@@ -2293,7 +2293,7 @@ export default {
      "why": "Doing a round of the room is allowed, that is what drinks are for. The drink and the waving colleague are made up, and he can see that. With “nearly six” he has to guess what you mean."
     },
     {
-     "q": "In the corridor your client is telling you about her building work. Your meeting starts in three minutes, and she does not know that. What is best?",
+     "q": "In the corridor your client is telling you about her building work. Your meeting starts in three minutes, and she does not know that. You want to be on time, and she should not feel brushed off. What is best?",
      "kind": "best",
      "hint": "What does she know after your sentence, and what doesn’t she?",
      "options": [
@@ -2324,7 +2324,7 @@ export default {
      "why": "The umpire and the soup raise a question by themselves. “And you?” hands back the turn with nothing attached, so the other person starts from scratch."
     },
     {
-     "q": "Pieter has told you about the catfish in his aquarium. The repair shop with your bike closes at five. Which closing line fits?",
+     "q": "At work Pieter has told you about the catfish in his aquarium. You have to go: the repair shop with your bike closes at five. You want to leave in a friendly way, and he shouldn’t think you are making up an excuse. What do you say?",
      "hint": "Hold each sentence against the two things you know.",
      "options": [
       "“I have to go, I have still got loads to do. See you soon!”",
@@ -2544,7 +2544,7 @@ export default {
      "why": "These three are about his work and his skill. The other two ask for a verdict on people who are not there, from someone who does not know where it will end up."
     },
     {
-     "q": "An operator asked how you like it here, and you said: nice people, gloomy canteen. In the afternoon the director asks the same. What is the best answer?",
+     "q": "An operator asked how you like it here, and you said: nice people, gloomy canteen. In the afternoon the director asks the same. She and the operators talk to each other regularly. What is the best answer?",
      "kind": "best",
      "hint": "What if she and the operator talk to each other later?",
      "options": [
@@ -2571,7 +2571,7 @@ export default {
      "why": "One question about the line-up and he is stuck. Swearing and time can be discussed, but the real risk is that after that they also stop believing his interest in the work."
     },
     {
-     "q": "An operator has just stopped her machine and is pulling off her gloves. She does not know you and looks at you. Which opening fits?",
+     "q": "An operator has just stopped her machine and is pulling off her gloves. She does not know you and looks at you. You want to ask her something about her work. Which opening fits?",
      "hint": "What does she want to know first about someone with a folder?",
      "options": [
       "“Hi, I’m here this week with the consultancy. Is now all right?”",
@@ -2649,7 +2649,7 @@ export default {
    "title": "From small talk to business",
    "pre": [
     {
-     "q": "At a reception someone from another company tells you about a problem you know a lot about. What do you want to do first?",
+     "q": "At a reception someone from another company tells you about a problem you know a lot about. You may want to help her, but it should not feel like selling. What do you do first?",
      "hint": "She is there with a glass in her hand. What do you not know yet?",
      "options": [
       "Say that you do that, before the moment has passed",
@@ -2772,7 +2772,7 @@ export default {
      "why": "He asks nothing and is already looking elsewhere. Offering help at once turns a sigh into a sales talk. Changing the subject quickly is odd too: he is welcome to go on."
     },
     {
-     "q": "At a reception a client tells you for the third time about her machine that keeps stopping. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What fits?",
+     "q": "At a reception a client tells you for the third time about her machine that keeps stopping. Now she takes you to a quiet corner and asks: “How do you people tackle something like that?” What do you do?",
      "hint": "Count the signs she is giving.",
      "options": [
       "You keep it light: a reception is not meant for work",
@@ -3045,7 +3045,7 @@ export default {
      "why": "A vote, a trial and a colour build on the cup. Asking who pays is fair, but it brakes. Stickers are a different idea with “yes, and” in front."
     },
     {
-     "q": "After your “yes, and” Corrie says happily: “Great, I’ll tell my shift it’s on.” That isn’t yours to decide. What do you say?",
+     "q": "After your “yes, and” Corrie says happily: “Great, I’ll tell my shift it’s on.” That isn’t yours to decide. You want to be honest, and she should not lose her pleasure in the idea. What do you say?",
      "hint": "What did you say, and what did you not say?",
      "options": [
       "“Yes, and do tell them that they get to choose.”",
@@ -3281,7 +3281,7 @@ export default {
      "why": "The problem is on the table and he gets to think along. “Are you quite sure” is a verdict with a question mark. Solving it yourself turns his idea into your job."
     },
     {
-     "q": "A member of staff wants a fire pit at every field. The council has banned open fires on campsites this summer. What do you say?",
+     "q": "A member of staff wants a fire pit at every field. The council has banned open fires on campsites this summer. You want to be honest, and he should keep coming with ideas. What do you say?",
      "hint": "What can he do with each of these answers?",
      "options": [
       "“Nice idea, I’ll put it to head office and we’ll see.”",
@@ -3614,7 +3614,7 @@ export default {
      "why": "If they talk over each other, taking turns helps. If someone doesn’t feel heard, you show that you are listening. If it goes round in circles, only some distance helps. And if someone threatens violence, the talk is over and safety comes first."
     },
     {
-     "q": "You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year. What do you say?",
+     "q": "You are driving to your holiday. On the back seat two children are fighting over the window. After five minutes it is about who started last year, and they are shouting right through you. You want the quarrel to really stop. What do you say?",
      "hint": "Is anything new still coming out of this round?",
      "options": [
       "“Who did start it last year, actually? Tell me.”",
@@ -3623,7 +3623,7 @@ export default {
       "“Surely you both want to have a nice holiday?”"
      ],
      "answer": "“At the next petrol station we are going to stop.”",
-     "why": "The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment, and after that they start again more calmly. Asking who started keeps the fight going. And they won’t believe that you are going home."
+     "why": "The fight stopped being about the window long ago, so an answer solves nothing. A short stop separates them for a moment. “A nice holiday” is a good line once they can listen again; now they shout right over it. And they won’t believe that you are going home."
     }
    ],
    "situation": {
@@ -3821,7 +3821,7 @@ export default {
      "why": "It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out."
     },
     {
-     "q": "Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. What do you say?",
+     "q": "Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?",
      "hint": "Who speaks if you say nothing now?",
      "options": [
       "“Right, then let’s just carry on with it again.”",
@@ -3846,7 +3846,7 @@ export default {
      "why": "He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn."
     },
     {
-     "q": "Your meeting is about the keys. You have just parked the broken printer: you will take it up with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” What is the best reaction?",
+     "q": "Your meeting is about the keys. You have just parked the broken printer: you will raise it with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard, but the keys must be settled today. What is the best reaction?",
      "kind": "best",
      "hint": "What is new in his second sentence?",
      "options": [

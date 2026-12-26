@@ -101,7 +101,7 @@ export default {
           why: 'Staat het in de offerte, dan plant de klant het in. Staat het er niet, dan wacht je in week drie nog op data en lijkt het alsof jij traag bent. Juridische dekking is bijzaak: je wilt dat het werk op tijd doorgaat.',
         },
         {
-          q: 'Je biedt een groot project aan in fases. Hoe maak je de eerste fase meestal?',
+          q: 'Een klant kent je nog niet goed. Je biedt een groot project aan in fases, zodat hij niet alles in één keer hoeft te kopen. Hoe maak je de eerste fase?',
           options: [
             'Kort en goedkoop, met aan het eind de keuze: doorgaan of stoppen',
             'Het hele werk, met korting om de opdracht te winnen',
@@ -115,12 +115,12 @@ export default {
           q: 'Je schrijft de eerste alinea van een offerte voor een netbeheerder met veel afgezegde klussen. Welke opening past het best?',
           options: [
             '“Vantage helpt al jaren organisaties hun prestaties te verbeteren.”',
-            '“14% van jullie geplande klussen wordt afgezegd en elke afzegging kost een ploegdag.”',
+            '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
             '“Wij werken met een beproefd model in vijf fases.”',
             '“Onze referenties zijn drie netbeheerders en twee fabrikanten.”',
           ],
-          answer: '“14% van jullie geplande klussen wordt afgezegd en elke afzegging kost een ploegdag.”',
-          why: 'De opening laat zien dat je het probleem kent, in de getallen van de klant. De andere drie gaan over jou en je methode, en daarover beslist een sponsor pas later.',
+          answer: '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
+          why: 'De klant leest zijn eigen probleem, met zijn eigen getal, en wil weten hoe het verdergaat. De andere drie zinnen gaan over jou. Wie je bent en hoe je werkt, wil hij pas weten als hij merkt dat je zijn probleem snapt.',
         },
         {
           q: 'Je schrijft een offerte voor een klant die veel te laat levert. In welke volgorde zet je de onderdelen erin?',
@@ -296,7 +296,7 @@ export default {
           why: 'Je weigert niet, je zegt wat het kost en de klant kiest. Doe je het gratis, dan volgt er snel nog een vraag. Zet je de dagen stil op de factuur, dan voelt de klant zich terecht verrast.',
         },
         {
-          q: 'Als je korting geeft, wat moet je er dan voor terugkrijgen?',
+          q: 'Een klant vraagt korting, en je wilt die wel geven. Hij moet daarna nog steeds geloven dat je eerste prijs klopte. Wat vraag je ervoor terug?',
           options: ['Iets van waarde, zoals een referentie of minder scope', 'Niks; het is een gebaar van goodwill naar de klant', 'Een mondelinge hint dat er later meer werk komt', 'Een betere sfeer in het project en minder druk op je tarief'],
           answer: 'Iets van waarde, zoals een referentie of minder scope',
           why: 'Vraag je niets terug, dan denkt de klant dat je prijs eerst te hoog was, en vraagt hij de volgende keer weer korting. Doe je minder werk of krijg je een referentie, dan klopt je prijs nog. Een vage belofte van later werk is niets waard: daar kun je hem niet aan houden.',
@@ -326,7 +326,7 @@ export default {
             'Een vaste prijs voor fase 2 pas stellen als je de data hebt gezien, met opslag',
             'Een waardeoptie aanbieden: lagere vaste fee plus een bonus op het resultaat',
           ],
-          why: 'Je prijst de onzekerheid af (een korte fase 1, daarna een prijs op basis van wat je vond) en je legt de keuze bij de klant. Naar het bedrag van de concurrent zakken zonder hun scope te kennen is blind.',
+          why: 'Bekijk eerst zijn data voor een kleine vaste prijs. Daarna weet je hoeveel werk de rest is en kun je dat bedrag ook noemen. Reken je nu op 30 dagen of zak je naar € 30.000, dan betaal jij elke tegenvaller zelf.',
         },
       ],
       situation: {
@@ -488,7 +488,7 @@ export default {
             'De offerte wordt er te lang van voor inkoop',
           ],
           answer: 'Je inkomen hangt dan af van een getal dat je zelf helpt meten',
-          why: 'Als je verdient aan een hoger besparingscijfer, is je analyse van dat cijfer niet meer neutraal.',
+          why: 'Komt er een hogere besparing uit, dan verdien jij meer. Je kijkt dan minder streng naar een getal dat goed uitkomt, ook als je dat zelf niet merkt. Laat daarom de controller van de klant meten.',
         },
         {
           lintOk: 'Betaalafspraken horen ook bij een gesprek over de fee; ze komen na de waarde, niet ervoor.',
@@ -860,7 +860,7 @@ export default {
             'Het voor je houden en alleen meenemen in je eigen aanpak',
           ],
           answer: 'Het voor je houden en alleen meenemen in je eigen aanpak',
-          why: 'Een vertrouwen dat je bewaart, maakt het volgende vertrouwen mogelijk. Zo groeit nabijheid: de klant durft je te vertellen wat er speelt.',
+          why: 'Hoort ze dat jij het hebt doorverteld, dan vertelt ze je nooit meer wat er echt speelt. Ook navragen bij de plantmanager verraadt haar. Houd je het voor je, dan kun je er in je aanpak wel rekening mee houden.',
         },
         {
           q: 'Je wilt dat een klant je vertrouwt. Waaraan merkt hij het duidelijkst dat je vooral met je eigen belang bezig bent?',
@@ -891,11 +891,11 @@ export default {
           why: 'Houdt een klant iets achter, dan kun je zo zien waar het aan ligt. Meer kennis laten zien helpt niet als je je afspraken vergeet. En denkt hij dat je er vooral voor jezelf zit, dan maken de andere drie weinig verschil: dat weegt in de formule het zwaarst.',
         },
         {
-          q: 'Welke gewoontes bouwen betrouwbaarheid op? Kies alle juiste antwoorden.',
+          q: 'Een klant moet merken dat hij op je kan rekenen: je doet wat je zegt. Welke gewoontes laten dat zien? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De notulen dezelfde dag sturen', 'Een briljante analyse van 25 pagina’s leveren', 'Woensdag bellen als je het getal donderdag niet haalt', 'Je kennis laten zien in de presentatie', 'Komen met de getallen die je beloofde'],
           answers: ['De notulen dezelfde dag sturen', 'Woensdag bellen als je het getal donderdag niet haalt', 'Komen met de getallen die je beloofde'],
-          why: 'Notulen dezelfde dag, de beloofde getallen en een telefoontje als je een afspraak niet haalt zijn kleine beloftes die je nakomt. Een briljante analyse of in elk overleg je kennis laten zien bouwt geloofwaardigheid, niet betrouwbaarheid.',
+          why: 'Je belooft iets kleins en je doet het, of je belt op tijd als het niet lukt. Zo leert de klant dat je woord klopt (betrouwbaarheid). Een briljante analyse laat zien dat je veel weet. Dat is geloofwaardigheid, en die heb je ook nodig.',
         },
       ],
       situation: {
@@ -1087,7 +1087,7 @@ export default {
             'Hij vraagt je nu als extra handen: jij bouwt, hij bepaalt',
             'Bouw je het samen met een teamleider, dan kan die er zelf mee verder',
           ],
-          why: 'De vraag is om extra handen, en een dashboard alleen zorgt niet dat iemand de cijfers bespreekt. Bouw je het samen, dan kan de teamleider het overleg zelf leiden. De prijs verandert nauwelijks.',
+          why: 'Er zijn al cijfers en niemand praat erover, dus een nieuw scherm verandert daar niets aan. Bouwt een teamleider mee, dan snapt hij het dashboard en kan hij het in zijn overleg gebruiken. Veel duurder wordt het daar niet van.',
         },
       ],
       situation: {
@@ -1248,13 +1248,13 @@ export default {
           why: 'Je zegt alleen wat er steeds gebeurt, en vraagt wat er speelt. Daar kan hij op antwoorden zonder zich te verdedigen. Noem je hem defensief of zeg je dat hij het toch weet, dan gaat het gesprek over hem en niet meer over wat hem dwarszit.',
         },
         {
-          q: 'Welke vorm van weerstand lijkt het meest op steun, zodat je hem pas merkt als er na het overleg niets gebeurt?',
-          options: ['Aanval: openlijke kritiek op je methode en je data', 'Moraliseren over hoe anderen zich horen te gedragen', 'Een stroom details over hoe het proces echt werkt', 'Jaknikken: overal ja op, en er verandert niks'],
-          answer: 'Jaknikken: overal ja op, en er verandert niks',
-          why: 'Iedereen knikt, dus je denkt dat het besluit gedragen is. Pas weken later zie je dat er niets is gebeurd. Openlijke kritiek is vervelender om te horen, maar die kun je meteen bespreken. Vraag bij snel instemmen dus wie wat doet, en wanneer.',
+          q: 'Je legt een nieuwe werkwijze uit. Vier collega’s reageren. Bij wie is de kans het grootst dat je denkt dat het goed zit, terwijl er straks niets verandert?',
+          options: ['Anja, die denkt dat je cijfers niet kloppen', 'Bram, die vindt dat de leiding eerst zelf moet veranderen', 'Carla, die lang uitlegt hoe het werk nu gaat', 'Dirk, die zegt: “Prima plan, doen we”'],
+          answer: 'Dirk, die zegt: “Prima plan, doen we”',
+          why: 'Dirk zegt ja, dus je denkt dat het rond is. Pas weken later zie je dat er niets is gebeurd. Zo’n snelle ja kan ook weerstand zijn: jaknikken. Wat Anja, Bram en Carla zeggen is lastiger, maar dat kun je meteen bespreken. Vraag bij een snelle ja dus wie wat doet, en wanneer.',
         },
         {
-          q: 'Welke vorm van weerstand hoort bij welke uitspraak?',
+          q: 'Een klant ziet op tegen een verandering, maar zegt dat niet gewoon. Je merkt het aan andere dingen. Welke vorm van weerstand hoort bij wat hij zegt of doet?',
           kind: 'match',
           pairs: [
             ['“Nu even niet”', 'Tijd'],
@@ -1404,7 +1404,7 @@ export default {
             'Dan kun je de diagnose helemaal overslaan',
           ],
           answer: 'Klanten vertellen je dan eerder wat er echt speelt',
-          why: 'In een persoonlijke relatie met vertrouwen komt het echte probleem eerder boven. Artsen kennen het als het deurknopfenomeen: de echte klacht komt met de hand al op de klink.',
+          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Hoor je het echte probleem eerder, dan los je niet het verkeerde op.',
         },
         {
           q: 'Bij een klant hangen de problemen zo door elkaar dat je vooraf geen heel plan kunt maken. Wat is dan een goede volgende zet?',
@@ -1416,7 +1416,7 @@ export default {
             'Een kleine stap samen, waarvan je samen het effect bekijkt',
           ],
           answer: 'Een kleine stap samen, waarvan je samen het effect bekijkt',
-          why: 'In zo’n warboel kun je niet alles plannen, dus elke stap leert je ook wat de volgende moet zijn. Schein noemt dit een adaptieve stap.',
+          why: 'Verander je één ding, dan zie je hoe de rest reageert, en dan weet je pas wat verstandig is om daarna te doen. Een volledig plan is dan al na een maand achterhaald. Schein noemt zo’n kleine stap een adaptieve stap.',
         },
         {
           q: 'Sommige problemen zijn een puzzel, andere een warboel. Je klant noemt het zijne “ingewikkeld”. Waaraan zie je dat het een warboel is?',
@@ -1464,7 +1464,7 @@ export default {
             'Iets van jezelf laten zien en interesse tonen in hem als mens',
             'Een kleine stap voorstellen, zoals twee overleggen bijwonen',
           ],
-          why: 'Volgens Schein vraag je uit nieuwsgierigheid, laat je iets van jezelf zien en stel je een kleine stap voor. Direct een systeem verkopen volgt de vraag letterlijk en laat het echte probleem liggen.',
+          why: 'Je weet nog niet waarom het nu misgaat, dus je vraagt door en laat merken wie je bent. Zit je daarna bij twee overleggen, dan zie je zelf wat er gebeurt. Verkoop je meteen KPI’s, dan blijft het echte probleem misschien liggen.',
         },
       ],
       situation: {
@@ -1594,7 +1594,7 @@ export default {
       said: 'Wat je hoort in projecten: “We willen eigenlijk alleen dat je bevestigt wat we al besloten hebben.”',
       recall: [
         {
-          q: 'Wanneer meld je een band met een leverancier die je misschien gaat aanraden?',
+          q: 'Je gaat een klant misschien een leverancier aanraden, en je hebt zelf een band met dat bedrijf. Wanneer vertel je dat aan de klant?',
           options: ['Schriftelijk, vóór je adviseert', 'Pas als de klant ernaar vraagt', 'Nadat het advies is overgenomen', 'Niet, als het advies toch klopt'],
           answer: 'Schriftelijk, vóór je adviseert',
           why: 'Weet de klant het vooraf, dan kan hij je advies wegen of een tweede mening vragen. Ontdekt hij het later, dan vraagt hij zich af wat je nog meer verzweeg, ook als je advies goed was.',
@@ -1608,7 +1608,7 @@ export default {
             'Via de projectmanager van de klant, die het kan doorvertellen',
           ],
           answer: 'Onder vier ogen, vóór welke groep dan ook',
-          why: 'Zo heeft de sponsor ruimte om te reageren en te bepalen hoe hij het verder brengt, zonder gezichtsverlies.',
+          why: 'Hoort de sponsor het pas in de groep, dan staat hij voor iedereen voor verrassing en gaat hij zich misschien verdedigen. Onder vier ogen kan hij rustig vragen stellen en bedenken hoe jullie het samen aan de rest vertellen.',
         },
         {
           q: 'Soms trekt je eigen belang aan je advies, bijvoorbeeld omdat je aan één keuze meer verdient. Welke vraag aan jezelf helpt je het best om dat te merken?',
@@ -1695,8 +1695,8 @@ export default {
       title: 'Klantdata en vertrouwelijkheid',
       pre: [
         {
-          q: 'De stoptijden van een operator, gekoppeld aan zijn naam, zijn…',
-          options: ['Machinedata van de operator, dus niet gevoelig voor de AVG', 'Vertrouwelijk zodra hij erom vraagt', 'Eigendom van de operator, die ze zelf mag vrijgeven', 'Persoonsgegevens, die onder de AVG vallen'],
+          q: 'Je krijgt van een fabriek een lijst met stoptijden. Bij elke tijd staat de naam van de operator. Wat voor gegevens zijn dit?',
+          options: ['Machinedata van de operator, dus niet gevoelig voor de AVG', 'Vertrouwelijk zodra de operator erom vraagt', 'Eigendom van de operator, die ze zelf mag vrijgeven', 'Persoonsgegevens, die onder de AVG vallen'],
           answer: 'Persoonsgegevens, die onder de AVG vallen',
           why: 'Je kunt zien om wie het gaat, dus het is een persoonsgegeven, ook al komt het uit een machine. Een cijfer over iemands werk kan hem schade doen, bijvoorbeeld in een ranglijst van de traagste mensen. Daarom geldt de privacywet (AVG), of hij er nu om vraagt of niet.',
         },
@@ -1794,7 +1794,7 @@ export default {
           why: 'Met zo’n dashboard kan de werkgever mensen volgen. De ondernemingsraad vertegenwoordigt het personeel en moet daar vaak eerst mee instemmen. Bouw je het voor die tijd, dan kan de raad het tegenhouden en is je werk voor niets. Details en techniek komen daarna.',
         },
         {
-          q: 'Waar bewaar je de data van een klant tijdens het project?',
+          q: 'Een klant geeft je bestanden met vertrouwelijke cijfers. Waar bewaar je die tijdens het project?',
           options: ['Op je eigen laptop, zodat je ook offline kunt werken', 'In een gratis cloudtool die makkelijk te delen is', 'In een mailmap, gesorteerd per klant', 'Waar afgesproken, bijvoorbeeld in de systemen van de klant'],
           answer: 'Waar afgesproken, bijvoorbeeld in de systemen van de klant',
           why: 'In je contract staat waar de data mag staan. Op je eigen laptop, in je mail of in een gratis tool kan een bestand kwijtraken zonder dat de klant het merkt. Let ook op je stem: noem je in de trein hardop de klant en zijn cijfers, dan luistert de hele coupé mee.',
@@ -1994,7 +1994,7 @@ export default {
             'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
             'Snel helpen tegenover onafhankelijk blijven',
           ],
-          why: 'Loyaliteit tegenover eerlijkheid en snel helpen tegenover onafhankelijk blijven zijn dilemma’s. Data vervalsen of een fout verzwijgen is gewoon fout, dus geen dilemma.',
+          why: 'Bij een echt dilemma is er voor beide kanten iets te zeggen: trouw én eerlijk zijn, snel helpen én onafhankelijk blijven. Voor vervalste data of een verzwegen fout is geen goede reden. Dat is alleen moeilijk omdat het je iets kost om het juiste te doen.',
         },
         {
           q: 'Je zit met een ethisch dilemma: twee goede dingen botsen, en je wilt een besluit nemen dat je kunt uitleggen. Zet de stappen in de goede volgorde.',
@@ -2169,7 +2169,7 @@ export default {
           why: 'Zonder zo’n grens kan één fout je meer kosten dan je in jaren verdient. In de voorwaarden staat bijvoorbeeld dat je hooguit het bedrag van de opdracht vergoedt. Bij grove nalatigheid beschermt dat je meestal niet, dus zorgvuldig werken blijft nodig.',
         },
         {
-          q: 'Welke redenen zijn een goede grond om terug te treden? Kies alle juiste antwoorden.',
+          q: 'Je denkt erover om midden in een opdracht te stoppen. Welke redenen zijn daar goed genoeg voor? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De klant blijft eisen dat je data verkeerd voorstelt',
@@ -2243,7 +2243,7 @@ export default {
           q: 'Waar komt het meeste nieuwe werk van een gevestigde zelfstandige adviseur vandaan?',
           options: ['Bestaande klanten en wie zij naar je doorverwijzen', 'Koude acquisitie bij bedrijven waar je niet eerder werkte', 'Je eigen website, waar nieuwe klanten je zelf vinden', 'LinkedIn-posts en andere berichten op sociale media'],
           answer: 'Bestaande klanten en wie zij naar je doorverwijzen',
-          why: 'Mensen huren in wie ze hebben zien werken, of wie iemand die ze vertrouwen heeft zien werken.',
+          why: 'Een adviseur kun je vooraf niet uitproberen, dus kiest een klant liever iemand die hij al bezig heeft gezien. Of hij vraagt een collega die hij vertrouwt. Je website of een bericht helpt vooral als hij je naam al eens heeft gehoord.',
         },
       ],
       parts: [
@@ -2557,12 +2557,12 @@ export default {
           q: 'Een collega zegt dat hij 200 dagen per jaar factureert, want zo veel werkt hij. Wat mist hij in zijn rekensom?',
           options: [
             'Feestdagen en vakantie tellen niet als werkdagen',
-            'Acquisitie en administratie kosten dagen die niet declarabel zijn',
+            'Klanten zoeken en administratie kan hij niet factureren',
             'Een zelfstandige maakt meer dagen dan een werknemer',
             'Zijn dagtarief is te laag voor 200 dagen',
           ],
-          answer: 'Acquisitie en administratie kosten dagen die niet declarabel zijn',
-          why: 'Acquisitie, administratie, schrijven en bijleren kosten 30 tot 40% van zijn werkdagen, dus een deel van die 200 dagen is niet declarabel.',
+          answer: 'Klanten zoeken en administratie kan hij niet factureren',
+          why: 'Ook een gesprek met een nieuwe klant, een offerte, de boekhouding en bijleren kosten werkdagen, maar daar stuur je geen rekening voor. Samen is dat al gauw 30 tot 40%. Rekent hij met 200 betaalde dagen, dan kiest hij zijn tarief te laag.',
         },
         {
           q: 'Je begint als zelfstandig adviseur. Je wilt dat mensen na een kort gesprek nog weten waarvoor ze je kunnen bellen. Welke zin over jezelf werkt dan het best?',
@@ -2815,7 +2815,7 @@ export default {
         },
         {
           term: 'Vrijgevigheid',
-          def: 'Je ideeën vrij weggeven, omdat klanten je inhuren om ze toe te passen.',
+          def: 'Alles wat je weet gewoon publiceren, omdat klanten je toch inhuren om het toe te passen.',
         },
       ],
     },

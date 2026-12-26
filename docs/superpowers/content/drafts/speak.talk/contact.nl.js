@@ -122,7 +122,7 @@ export default {
           why: 'Een klein verhaal van jezelf en één vraag. “Prima” is netjes en daarmee is het op. Je loopbaan is een lang verhaal voor een kopje thee. Drie vragen tegelijk klinken als een formulier.',
         },
         {
-          q: 'Je zegt tegen Nel dat de soep er goed uitziet. Ze zegt “Mm” en kijkt weer op haar telefoon. Wat doe je?',
+          q: 'Je zegt tegen Nel dat de soep er goed uitziet. Ze zegt “Mm” en kijkt weer op haar telefoon. Je wilt de sfeer tussen jullie goed houden. Wat doe je?',
           hint: 'Wat weet je nu echt over wat ze van je vindt?',
           options: [
             'Je laat het zo, en groet haar morgen weer net zo vrolijk',
@@ -135,7 +135,7 @@ export default {
           why: 'Eén “mm” zegt weinig: ze leest misschien iets vervelends. Nog een vraag kost haar nu moeite, en “stoor ik?” dwingt haar om jou gerust te stellen. Voor altijd zwijgen is veel gevolg voor één kom soep.',
         },
         {
-          q: 'Je vraagt Nel bij de lift hoe het gaat. “Druk,” zegt ze, zonder op te kijken. Wat past hierbij? Kies alle juiste antwoorden.',
+          q: 'Je vraagt Nel bij de lift hoe het gaat. “Druk,” zegt ze, zonder op te kijken. Je wilt vriendelijk blijven en haar niet ophouden. Wat doe je? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Bij welke reacties hoeft zij niets meer te doen?',
           options: [
@@ -201,17 +201,17 @@ export default {
       title: 'Doorpraten en netjes stoppen',
       pre: [
         {
-          q: 'Je staat tien minuten met iemand te praten op een borrel. Over een kwartier gaat je trein. Wat doe je?',
+          q: 'Je staat tien minuten met iemand te praten op een borrel. Over een kwartier gaat je trein. Je wilt netjes afscheid nemen. Wat doe je?',
           hint: 'Wat weet de ander na jouw actie over waarom je weggaat?',
           options: [
             'Je wacht op een stilte en schuift dan ongemerkt op',
-            'Je zegt dat je even iets te drinken haalt en dan niet terugkomt',
+            'Je zegt dat je nog even een collega moet spreken',
             'Je zegt dat je de trein moet halen en dat je het leuk vond',
             'Je kijkt een paar keer op je telefoon, dan snapt hij het',
           ],
           answer: 'Je zegt dat je de trein moet halen en dat je het leuk vond',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. Blijf je weg na een drankje, of kijk je steeds op je telefoon, dan moet hij raden wat er is.',
+          why: 'Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. De collega klinkt ook netjes, maar dan ziet hij je even later met je jas aan naar buiten lopen. Kijk je steeds op je telefoon, dan moet hij raden wat er is.',
         },
       ],
       parts: [
@@ -299,7 +299,7 @@ export default {
           why: 'Van één drijvend matras wil je meer weten. “Lekker rustig” is aardig en dood. De hele route is een reisverslag, daar zit geen plek in om in te springen. “Weer aan de slag” sluit af.',
         },
         {
-          q: 'Pieter zegt: “Rustig weekend. Alleen zaterdag met de kinderen in een stoomtrein gezeten.” Wat zeg je?',
+          q: 'Pieter zegt: “Rustig weekend. Alleen zaterdag met de kinderen in een stoomtrein gezeten.” Je wilt er een leuk praatje van maken. Wat zeg je?',
           hint: 'Welk woord van hem is het levendigst?',
           options: [
             '“Wat leuk. Wij zijn zaterdag naar de bouwmarkt geweest.”',
@@ -311,7 +311,7 @@ export default {
           why: 'Je blijft bij wat hij zelf op tafel legde. De bouwmarkt haalt het naar jou, de metingen halen het naar werk. En met “nog iets anders” zeg je dat die trein niet genoeg was.',
         },
         {
-          q: 'Op een borrel praat je al twintig minuten met een man over zijn zeilboot. Niemand wacht op je, maar je wilt ook de rest van de zaal nog zien. Welke zin zeg je?',
+          q: 'Op een borrel praat je al twintig minuten met een man over zijn zeilboot. Niemand wacht op je, maar je wilt ook de rest van de zaal nog zien. Je wilt eerlijk zijn en hem niet beledigen. Welke zin zeg je?',
           hint: 'Welke zin kun je morgen nog waarmaken?',
           options: [
             '“Mooie boot. Ik ga nog even de zaal rond. Behouden vaart!”',
@@ -324,7 +324,7 @@ export default {
           why: 'Even de zaal rond mag gewoon, daar is een borrel voor. Het drankje en de zwaaiende collega zijn verzonnen, en hij kan het zien. Bij “bijna zes uur” moet hij raden wat je bedoelt.',
         },
         {
-          q: 'Je klant vertelt in de gang over haar verbouwing. Over drie minuten begint jouw overleg, en dat weet zij niet. Wat is het beste?',
+          q: 'Je klant vertelt in de gang over haar verbouwing. Over drie minuten begint jouw overleg, en dat weet zij niet. Je wilt op tijd komen, en zij mag zich niet weggestuurd voelen. Wat is het beste?',
           kind: 'best',
           hint: 'Wat weet zij na jouw zin, en wat niet?',
           options: [
@@ -356,7 +356,7 @@ export default {
           why: 'De scheidsrechter en de soep roepen vanzelf een vraag op. “En jij?” geeft de beurt terug zonder iets erbij, dus de ander begint weer van voren.',
         },
         {
-          q: 'Pieter vertelde over de meervallen in zijn aquarium. De fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Welke slotzin past?',
+          q: 'Pieter vertelde je op het werk over de meervallen in zijn aquarium. Jij moet weg: de fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Je wilt vriendelijk weggaan, en hij mag niet denken dat je een smoes verzint. Wat zeg je?',
           hint: 'Leg elke zin naast de twee dingen die je weet.',
           options: [
             '“Ik moet gaan, ik heb nog een hoop te doen. Tot gauw weer!”',
@@ -546,7 +546,7 @@ export default {
           why: 'Deze drie gaan over zijn werk en zijn vak. De andere twee vragen een oordeel over mensen die er niet bij zijn, aan iemand die niet weet waar dat terechtkomt.',
         },
         {
-          q: 'Een operator vroeg hoe je het hier vindt, en je zei: leuke mensen, sombere kantine. ’s Middags vraagt de directeur hetzelfde. Wat is het beste antwoord?',
+          q: 'Een operator vroeg hoe je het hier vindt, en je zei: leuke mensen, sombere kantine. ’s Middags vraagt de directeur hetzelfde. Zij en de operators spreken elkaar geregeld. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wat als zij en de operator elkaar straks spreken?',
           options: [
@@ -573,7 +573,7 @@ export default {
           why: 'Eén vraag over de opstelling en hij staat met zijn mond vol tanden. Vloeken en tijd zijn te bespreken, maar het echte risico is dat ze daarna ook zijn belangstelling voor het werk niet meer geloven.',
         },
         {
-          q: 'Een operator heeft net haar machine stilgezet en trekt haar handschoenen uit. Ze kent je niet en kijkt je aan. Welke opening past?',
+          q: 'Een operator heeft net haar machine stilgezet en trekt haar handschoenen uit. Ze kent je niet en kijkt je aan. Jij wilt haar iets vragen over haar werk. Welke opening past?',
           hint: 'Wat wil zij eerst weten over iemand met een map?',
           options: [
             '“Hoi, ik kijk hier deze week mee voor het bureau. Kom ik gelegen?”',
@@ -633,7 +633,7 @@ export default {
       title: 'Van praatje naar werk',
       pre: [
         {
-          q: 'Op een receptie vertelt iemand van een ander bedrijf over een probleem waar jij veel van weet. Wat wil je als eerste?',
+          q: 'Op een receptie vertelt iemand van een ander bedrijf over een probleem waar jij veel van weet. Je wilt haar misschien helpen, maar het mag niet voelen als verkopen. Wat doe je als eerste?',
           hint: 'Zij is daar met een glas in haar hand. Wat weet je nog niet?',
           options: [
             'Zeggen dat jullie dat doen, voor het moment voorbij is',
@@ -737,7 +737,7 @@ export default {
           why: 'Hij vraagt niets en kijkt al verder. Meteen hulp aanbieden maakt van een zucht een verkoopgesprek. Snel van onderwerp wisselen is ook raar: hij mag er best over doorgaan.',
         },
         {
-          q: 'Op een receptie vertelt een klant al voor de derde keer over haar machine die steeds stilvalt. Nu neemt ze je mee naar een rustige hoek en vraagt: “Hoe pakken jullie zoiets aan?” Wat past?',
+          q: 'Op een receptie vertelt een klant al voor de derde keer over haar machine die steeds stilvalt. Nu neemt ze je mee naar een rustige hoek en vraagt: “Hoe pakken jullie zoiets aan?” Wat doe je?',
           hint: 'Tel de tekenen die ze geeft.',
           options: [
             'Je houdt het gezellig: een receptie is niet voor werk bedoeld',

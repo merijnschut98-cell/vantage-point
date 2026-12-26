@@ -329,7 +329,7 @@ export default {
           why: 'Dit is gebeurd en jij was erbij. “Iedereen” kun je niet waarmaken, en over de sfeer of een klant die misschien weggaat kan hij met je in discussie.',
         },
         {
-          q: 'Je hoort jezelf terug: “Het gaat om de vrachtwagen van gisteren. Je tekende de vrachtbrief zonder te tellen. We kwamen vanmorgen zes dozen tekort. Dat gaat bij jou eigenlijk al maanden zo. Tel je de lading van vanmiddag voordat je tekent?” Welke zin haal je eruit?',
+          q: 'Je hoort jezelf terug: “Je tekende de vrachtbrief zonder te tellen. We kwamen vanmorgen zes dozen tekort. Dat gaat bij jou eigenlijk al maanden zo. Tel je de lading van vanmiddag voordat je tekent?” Je wilt dat hij luistert en niet in de verdediging schiet. Welke zin haal je eruit?',
           hint: 'Over welke zin gaat hij waarschijnlijk met je in discussie?',
           options: [
             '“Je tekende de vrachtbrief zonder te tellen.”',
@@ -390,7 +390,7 @@ export default {
       title: 'Vragen of zeggen',
       pre: [
         {
-          q: 'Je collega Hidde plant een meting op vrijdagmiddag. Jij weet dat de lijn dan stilstaat. Wat zeg je tegen hem?',
+          q: 'Je collega Hidde plant een meting op vrijdagmiddag. Jij weet dat de lijn dan stilstaat. Hij kan het vandaag nog verzetten. Wat zeg je tegen hem?',
           hint: 'Wie van jullie twee heeft iets wat de ander niet heeft?',
           options: [
             '“Vrijdagmiddag staat de lijn stil, dus dan meet je niets.”',
@@ -476,7 +476,7 @@ export default {
       said: 'Wat leerlingen zeggen: “Ik hoor liever wat je denkt dan dat ik het moet raden uit je vragen.”',
       recall: [
         {
-          q: 'Een nieuwe collega laat je een offerte zien en vraagt: “Zal ik dit zo naar de klant sturen?” Je ziet dat het totaal niet klopt. Wat zeg je?',
+          q: 'Een nieuwe collega laat je een offerte zien en vraagt: “Zal ik dit zo naar de klant sturen?” Je ziet dat het totaal niet klopt. De klant wacht erop, dus hij wil hem nu versturen. Wat zeg je?',
           hint: 'Wat weet jij al, en wat vraagt hij van je?',
           options: [
             '“Wat vind je zelf van de bedragen die erin staan?”',
@@ -500,7 +500,7 @@ export default {
           why: 'Hij heeft kennis die jij mist en hij moet er zelf mee verder. In de andere drie weet jij iets wat nu nodig is, of er wordt om je mening gevraagd.',
         },
         {
-          q: 'Een collega wil morgen een nieuwe looproute invoeren. Jij vindt dat de operators er eerst naar moeten kijken, en dat is niet gebeurd. Wat zeg je?',
+          q: 'Een collega wil morgen een nieuwe looproute invoeren. Jij vindt dat de operators er eerst naar moeten kijken, en dat is niet gebeurd. Je wilt dat hij meteen weet wat jij vindt. Wat zeg je?',
           hint: 'Stel dat jij die collega bent. Na welke zin hoef je niet te raden wat er bedoeld wordt?',
           options: [
             '“Denk je niet dat de operators hier iets van gaan vinden?”',
@@ -512,7 +512,7 @@ export default {
           why: 'Je hebt al een mening, dus zeg die met je reden. In de drie vragen hoort hij dat er iets mis is, en moet hij raden wat jij wilt.',
         },
         {
-          q: 'Je zei tegen Wouter: “Ik vind je planning te krap.” Hij legt nu al twee minuten uit waarom alles klopt, en jullie komen niet verder. Wat zeg je?',
+          q: 'Je zei tegen Wouter: “Ik vind je planning te krap.” Hij legt nu al twee minuten uit waarom alles klopt, en jullie komen niet verder. Je wilt dat hij weer naar de planning kijkt in plaats van naar jou. Wat zeg je?',
           hint: 'Zeggen leverde verdediging op. Wat heb je nog niet geprobeerd?',
           options: [
             '“Tel de dagen maar na, dan zie je zelf dat het niet past.”',
@@ -549,7 +549,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je bespreekt met een collega een stilstand aan station 3. Welke zinnen zijn echte vragen? Kies alle juiste antwoorden.',
+          q: 'Je bespreekt met een collega een stilstand aan station 3 en wilt weten wat er gebeurde. Sommige vragen zijn eigenlijk een oordeel met een vraagteken erachter. Welke zinnen zijn echte vragen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Kun je bij de vraag met elk antwoord iets, of hoop je op één antwoord?',
           options: [
@@ -586,7 +586,7 @@ export default {
       title: 'Slecht nieuws voorop',
       pre: [
         {
-          q: 'Je moet teamleider Ilse vertellen dat haar nieuwe heftafel zes weken later komt. Waarmee begin je?',
+          q: 'Je moet teamleider Ilse vertellen dat haar nieuwe heftafel zes weken later komt. Zij moet er haar planning op aanpassen. Waarmee begin je?',
           hint: 'Na welke zin weet ze wat er voor haar verandert?',
           options: [
             '“We zijn hier de afgelopen weken heel druk mee geweest.”',
@@ -687,7 +687,7 @@ export default {
           why: 'Dit is wat er voor hem verandert. De zieke trainer is de oorzaak: waar, en die komt daarna. Bij het voorstel en de goede scanners hoort hij nog niet eens dat er iets vervalt.',
         },
         {
-          q: 'Bij welk slecht nieuws past één waarschuwende zin vooraf? Kies alle juiste antwoorden.',
+          q: 'Soms zeg je vóór slecht nieuws eerst: “Ik heb minder leuk nieuws voor je.” Dan kan de ander zich even schrap zetten. Bij welk nieuws past dat? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Vraag je bij elk geval af: raakt het de ander zelf, en moet er nu meteen iets gebeuren?',
           options: [
@@ -701,7 +701,7 @@ export default {
           why: 'Een contract, een genoemde datum en een afgewezen voorstel raken de persoon zelf. Bij de losse afscherming kan iemand gewond raken: zeg het direct. Een planning die een dag later hangt is lastig, maar gaat niet over hem.',
         },
         {
-          q: 'Je vertelde Ilse net dat haar heftafel zes weken later komt. Er valt nog veel uit te leggen, over de oorzaak en over haar planning. Je was eerst even stil. Ze kijkt je aan en zegt nog niets. Wat zeg je?',
+          q: 'Je vertelde Ilse net dat haar heftafel zes weken later komt. Je kunt nog veel uitleggen, over de oorzaak en over haar planning. Je bent even stil, en zij zegt ook niets. Je wilt dat ze nu hoort wat voor haar het belangrijkst is. Wat zeg je?',
           hint: 'Wie weet op dit moment het best wat zij nodig heeft?',
           options: [
             '“De maker van je heftafel wacht op een onderdeel.”',

@@ -79,7 +79,7 @@ export default {
       said: 'What you hear managers say: “Yes or no? You can tell me the rest in a minute.”',
       recall: [
         {
-          q: 'A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. What do you say?',
+          q: 'A colleague from sales asks: “Can my client come and see the line on Wednesday?” There is maintenance that day and no visitors are allowed. He will pass on your answer straight away, and the client must not come for nothing. What do you say?',
           hint: 'He has the client on the other line. What can he pass on after your first words?',
           options: [
             '“No, not Wednesday. The line runs again on Thursday.”',
@@ -105,7 +105,7 @@ export default {
           why: 'He gets his time, and he can say what is going on. Giving your readings as the reason is a good answer too, if all he wants is the time. But you don’t know that here. Ask first whether you’re in the way, and he is still waiting for his answer.',
         },
         {
-          q: 'Your manager rings: “Do those new pallets fit in our rack?” You haven’t measured it yet. What do you say?',
+          q: 'Your manager rings: “Do those new pallets fit in our rack?” You haven’t measured it yet. She has to decide the day after tomorrow whether to order the pallets. What do you say?',
           hint: 'She has to tell the supplier something soon. What helps her with that?',
           options: [
             '“Probably. The supplier says it’s a fairly common size.”',
@@ -503,7 +503,7 @@ export default {
       ],
       practice: [
         {
-          q: 'At her birthday your gran asks: “So what do you actually do all day?” Which answer do you give?',
+          q: 'At her birthday your gran asks: “So what do you actually do all day?” You want her to picture it, and to be able to tell her neighbour. Which answer do you give?',
           hint: 'Tomorrow she wants to be able to tell the neighbour.',
           options: [
             '“I look at the work in factories and find handier ways with the people there.”',
@@ -688,7 +688,7 @@ export default {
           why: 'They have heard nothing for months, so you first say again what this is about. Then they hear what goes wrong: the day shift borrows him. Now they can decide on your request. How the trial came about and who helped doesn’t change their decision.',
         },
         {
-          q: 'At your second sentence the finance director asks: “And what will that cost?” All you have is one quote of 8,000 euros. The second comes on Friday. What do you say?',
+          q: 'At your second sentence the finance director asks: “And what will that cost?” You have one quote, of 8,000 euros. The second comes on Friday, and you do not know how high it will be. You want to answer now without making anything up. What do you say?',
           hint: 'What does she write on her notepad after your answer?',
           options: [
             '“Around 8,000 euros. I’ll have the second quote on Friday.”',
@@ -714,7 +714,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You’re updating the management team on the workload in dispatch. The head of dispatch says quietly: “Two of my people are already off sick.” What is the best answer?',
+          q: 'You’re updating the management team on the workload in dispatch. The head of dispatch says quietly: “Two of my people are already off sick.” Your decision can also wait until next week. What is the best answer?',
           kind: 'best',
           hint: 'Look up from your notes for a moment, and look at her.',
           options: [

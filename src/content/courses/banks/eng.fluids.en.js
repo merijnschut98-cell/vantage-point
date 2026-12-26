@@ -288,21 +288,21 @@ export default {
         quote: 'On systems that are mostly friction, such as circulation loops, ventilation and cooling circuits, speed control usually saves far more.'
       },
       kind: 'all',
-      q: 'A site considers speed drives for six machines. Which are good candidates? Tick all that apply.',
+      q: 'A variable speed drive lets a pump or fan run slower. That pays if less is often needed and the water does not have to go up. For which machines does it pay? Tick all that apply.',
       options: [
-        'A 75 kW chilled water pump in a closed loop with no height difference, 8,000 hours a year, flow between 40 and 100%',
-        'A 30 kW boiler feed pump that pushes into a drum at 25 bar at an almost constant flow',
-        'A 45 kW cooling water pump in a friction-dominated circuit, throttled to about 60% flow most of the year',
-        'A 90 kW fire water pump that is run for a test of 20 hours a year',
-        'A 37 kW ventilation fan in a duct system, at 50% airflow at night and 100% by day',
-        'A 22 kW pump that lifts water 50 m to a header tank, at a flow between 80 and 100%'
+        'Cooling pump in a closed loop, 8,000 hours a year, often needed at less than full',
+        'Boiler pump that pushes the same amount of water against high pressure day and night',
+        'Cooling pump with a valve that throttles the water almost all year',
+        'Fire pump that runs 20 hours a year for testing',
+        'Fan that needs to give just half the air at night',
+        'Pump that brings water to a tank 50 metres up, usually flat out'
       ],
       answers: [
-        'A 75 kW chilled water pump in a closed loop with no height difference, 8,000 hours a year, flow between 40 and 100%',
-        'A 45 kW cooling water pump in a friction-dominated circuit, throttled to about 60% flow most of the year',
-        'A 37 kW ventilation fan in a duct system, at 50% airflow at night and 100% by day'
+        'Cooling pump in a closed loop, 8,000 hours a year, often needed at less than full',
+        'Cooling pump with a valve that throttles the water almost all year',
+        'Fan that needs to give just half the air at night'
       ],
-      why: 'A drive pays when the system is mostly friction and the machine runs many hours at a lower flow: the chilled water pump, the cooling water pump and the fan. The boiler pump delivers a constant flow against a high pressure. The fire pump hardly runs. The pump to the high tank mainly has to reach the height.'
+      why: 'Two cooling pumps and the fan run many hours at less than full. The boiler pump delivers the same amount against a high pressure. The fire pump hardly runs. The last pump mainly has to reach the height, and it cannot if it runs slowly.'
     },
     {
       id: 'b16',
@@ -625,15 +625,15 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'That makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature.'
       },
-      q: 'A heater warms fruit puree, which burns onto the wall above 125 °C. Assume the wall is as hot as the condensing steam. Saturated steam can be set at 0.5, 1, 1.5 or 2 bar(g), with saturation temperatures of 111, 120, 127 and 134 °C. The plant wants the fastest heating without burning. Which steam pressure do you set?',
+      q: 'You heat fruit puree with steam, through a metal wall as hot as the steam. Above 125 °C the puree burns onto the wall. You want to heat as fast as possible without burning. Which steam do you choose?',
       options: [
-        '0.5 bar(g) at 111 °C, the safest setting, with enough heat for the puree',
-        '1 bar(g) at 120 °C, the hottest steam that keeps the wall below 125 °C',
-        '1.5 bar(g) at 127 °C, because a wall 2 °C above the limit will not burn the puree',
-        '2 bar(g) at 134 °C, because a higher pressure gives more heat per kg of steam'
+        'Steam at 111 °C: that keeps you well below it',
+        'Steam at 120 °C: that keeps you just below it',
+        'Steam at 127 °C: the puree itself stays cooler anyway',
+        'Steam at 134 °C: the hotter, the faster it goes'
       ],
-      answer: '1 bar(g) at 120 °C, the hottest steam that keeps the wall below 125 °C',
-      why: 'The steam pressure sets the heating temperature. Heating speed grows with the temperature difference between steam and product, so you want the highest steam temperature that stays under the limit of 125 °C: 1 bar(g), 120 °C. At 0.5 bar(g) the heater works but slower. At 1.5 and 2 bar(g) the wall passes the burning limit and the puree scorches onto it, which fouls the heater and costs a cleaning stop.'
+      answer: 'Steam at 120 °C: that keeps you just below it',
+      why: 'The hotter the steam, the faster the heat goes to the puree. So you choose the hottest steam that keeps the wall below 125 °C. With 111 °C it works too, but slower. At 127 °C the puree in the middle is still cooler, but the layer against the wall already burns on.'
     },
     {
       id: 'b34',
@@ -738,15 +738,15 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Avoid double counting between projects that claim the same kWh.'
       },
-      q: 'A compressor house uses 1,000,000 kWh a year. Project A repairs leaks and is written up as saving 20%. Project B fits a speed-controlled compressor and is written up as saving 15%, also on today’s use. The energy manager adds them and reports a saving of 35%. What is the best view?',
+      q: 'A plant wants to save on compressed air. First it fixes leaks: that saves 20%. Then a more efficient compressor: that saves 15%, worked out on today’s use. The energy manager promises 35% together. Is that right?',
       options: [
-        'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
-        'Right: both claims are a percentage of the same yearly use, so they can simply be added up to a total saving of 35%',
-        'Too low: the two projects strengthen one another, so the combined saving is more than the 35% that was reported',
-        'Right, once both projects have run for a full year, since then the claims have been confirmed by the bills'
+        'No, too high: the compressor saves 15% of what is left after the leaks',
+        'Yes: both are about today’s use, so you may simply add them',
+        'No, too low: the two strengthen one another, so together it is over 35%',
+        'Yes, once both have run for a full year and the bill confirms it'
       ],
-      answer: 'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
-      why: 'After project A the use is still 800,000 kWh. Project B saves 15% of that: 120,000 kWh, not 150,000. Together that is 320,000 kWh, so 32% and not 35%. Calculate the second project from the situation after the first, or the report promises more than the bill will show. Waiting a year does not change that.'
+      answer: 'No, too high: the compressor saves 15% of what is left after the leaks',
+      why: 'Suppose today’s use is 100. Without the leaks it is 80. The compressor saves 15% of that: 12, not 15. Together that is 32% and not 35%. So work out the second project from the situation after the first, or the report promises more than the bill will show.'
     },
     {
       id: 'b40',

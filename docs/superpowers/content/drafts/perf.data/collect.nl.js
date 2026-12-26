@@ -526,7 +526,7 @@ export default {
       title: 'Als registreren een last wordt',
       pre: [
         {
-          q: 'In een werkplaats liggen elf formulieren, en er verdwijnt er zelden één. Wat is de gewoonste verklaring?',
+          q: 'Een werkplaats gebruikt elf formulieren. Af en toe komt er een formulier bij, maar er wordt bijna nooit een oud formulier afgeschaft. Wat is meestal de reden?',
           options: ['Wetten en klanten stellen de meeste ervan gewoon verplicht', 'Monteurs leggen graag uitgebreid vast wat ze die dag hebben gedaan', 'Toevoegen is makkelijk en niemand is aangewezen om te schrappen', 'Papier is goedkoop, dus een formulier kost het bedrijf niets'],
           answer: 'Toevoegen is makkelijk en niemand is aangewezen om te schrappen',
           why: 'Een nieuw veld voelt zorgvuldig; weghalen voelt als risico en is zelden iemands taak. Een deel kan verplicht zijn, maar zelden alles.',
@@ -641,7 +641,7 @@ export default {
           q: 'Je schat wat een inspectieformulier aan werktijd kost. Wat tel je mee? Kies alle juiste antwoorden.',
           options: ['Hoeveel minuten het per keer kost', 'Hoe vaak het per week wordt ingevuld', 'Hoe lang het formulier al bestaat', 'Hoeveel mensen het invullen', 'Hoe netjes het formulier is opgemaakt'],
           answers: ['Hoeveel minuten het per keer kost', 'Hoe vaak het per week wordt ingevuld', 'Hoeveel mensen het invullen'],
-          why: 'Tijd per keer, hoe vaak en door hoeveel mensen geven samen de last. Leeftijd en opmaak zeggen daar niets over.',
+          why: 'Vier minuten, tien keer per week, door vijf mensen: dat is ruim drie uur. Hoe oud een formulier is of hoe netjes het eruitziet, kost niemand tijd.',
         },
         {
           kind: 'match',

@@ -112,7 +112,7 @@ export default {
           why: 'At the end of Define everyone knows which problem you solve, and it is written in a project charter. The measurement comes in Measure, the tested solution in Improve and the proven result in Control.',
         },
         {
-          q: 'Why do you not draw up a schedule before the problem is agreed?',
+          q: 'A sponsor wants to see a schedule tomorrow, but everyone names a different problem. Why do you agree on the problem first?',
           options: [
             'A schedule takes too much time at the start and the data are not there yet',
             'You may plan the wrong thing and notice it late',
@@ -462,6 +462,7 @@ export default {
       parts: [
         {
           id: 'size',
+          model: { id: 'pm.approach.tailor.size', after: 1 },
           title: 'How much route fits this',
           teach: [
             'Two projects at one client, a manufacturer. The first is a two-week job: setting up the label printer on line 2 differently, with three people and little risk. The second is a six-month programme: moving a production line, with three suppliers. The same route with twelve documents would smother the first and give the second too little steering.\n\nTailoring means deciding how much of the route a project needs.',
@@ -874,7 +875,7 @@ export default {
             'That the project is improved with DMAIC in five phases',
           ],
           answer: 'That there is a method, not how strictly it is followed',
-          why: 'PRINCE2 is a method; how strictly it is applied, you have to ask. Sprints belong to agile, a diploma proves knowledge and DMAIC is another family.',
+          why: 'At one client someone really decides after each stage, at another the manual sits in a cupboard. So ask what they did in their last project. Sprints belong to agile, and DMAIC is yet another approach.',
         },
       ],
       parts: [
@@ -965,6 +966,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'pm.approach.families.example', after: 'example' },
           title: 'One problem, every approach',
           example: {
             kind: 'worked',
@@ -1505,7 +1507,7 @@ export default {
             'A light approach fits a small team, even if the sponsor thinks otherwise',
           ],
           answer: 'A light approach people use works better than a heavy one they ignore',
-          why: 'The best method is the one that sponsor and team stick to. A heavy approach that nobody follows delivers less than a light one that is used.',
+          why: 'If the team has to fill in three forms every week, it stops doing so after a month. One page that everyone keeps up to date helps the sponsor more. Just “cheaper” doesn’t convince, because he wants to know whether the project will succeed.',
         },
         {
           kind: 'match',
@@ -2625,11 +2627,11 @@ export default {
             'The team, by voting on which tool works best',
           ],
           answer: 'The client’s security officer, and you write down the answer',
-          why: 'It concerns the client’s rules on its data. That is not legal advice from you and not a choice on convenience: you ask and record the answer.',
+          why: 'It is the client’s data, so the client decides where it may be kept. If you have the answer in writing, there is no discussion later. That your board is pleasant to use says nothing about whether it is safe enough.',
         },
         {
           kind: 'all',
-          q: 'Which two things point to tool sprawl at a client? Select all that apply.',
+          q: 'At a client the projects sit in more and more different programs: tool sprawl. By which two things do you recognise it? Select all that apply.',
           options: [
             'One team replaces its old tool by a new one and closes the old one',
             'After a year four boards and nobody knows which is the plan',
@@ -3462,7 +3464,7 @@ export default {
             'Ask the sponsor to lobby the supplier for one more year of support',
           ],
           answer: 'Write down the function you need and plan a date to move',
-          why: 'A planned move is cheaper than an emergency move; fix the function you need and the moving date. Waiting or lobbying leaves your plan hanging on one product.',
+          why: 'Now you still have four months to choose something else calmly. If you know which function you really need, you can search with a purpose. A spreadsheet doesn’t work out what shifts, and waiting turns it into a rush job later.',
         },
         {
           q: 'In a factory, designers sometimes change the drawing of a part. Then it arrives later, and you find out when the fitter is already there. Which question helps your plan most?',

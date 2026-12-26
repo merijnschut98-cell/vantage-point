@@ -919,10 +919,10 @@ export default {
           why: 'With order entry only, the goal is out of reach, so a change is justified: the credit check must come into scope. You ask the steering group beforehand, with a new plan. More weeks for order entry do not touch the waiting. Working on it on the side, or swapping with someone who does not decide, moves the scope unnoticed.',
         },
         {
-          q: 'A department head at the client asks for a substantial extension of the project. Who takes the decision?',
+          q: 'A department head at the client wants to extend your project considerably. That takes extra time and money. Who takes the decision?',
           options: ['The consultant, because they know the schedule best', 'The department head who asks, because they know what their department needs', 'The sponsor, who weighs time, cost and goal against each other', 'The team, because the team has to do the extra work'],
           answer: 'The sponsor, who weighs time, cost and goal against each other',
-          why: 'Scope has to be weighed against time, cost and goal, and that is up to the sponsor. Not you, and not whoever asks.',
+          why: 'The sponsor pays and knows what the project is meant for. He can say whether the extra work is worth a later end date. The department head looks mainly at his own department, and you work out what it costs.',
         },
         {
           q: 'A client asks whether you will take on line 4 too. That is not part of the project. You answer: “We can, and this is what it costs in time and money.” What do you achieve?',
@@ -1595,13 +1595,13 @@ export default {
           hint: 'Imagine reading the minutes a month later. Which part would you go looking for?',
           options: ['Who said what, so it can be traced later how the decision came about', 'The slides and the figures that were shown in the meeting', 'The decisions and the actions, with an owner and a date', 'The agenda of the next meeting with the preparation per person'],
           answer: 'The decisions and the actions, with an owner and a date',
-          why: 'Short minutes with decisions and actions with owner and date get read and carried out. A full record of who said what is too long to read.',
+          why: 'Tomorrow everyone wants to know just one thing: what was decided and what do I have to do? If that takes five lines, people read it. In a report of who said what, nobody will look for it.',
         },
         {
           q: 'For the steering group you have three information items and one decision. Where do the information items belong?',
           options: ['As a warm-up to open the steering group, so everyone is up to date', 'In a written update, so the meeting time goes to the decision', 'In any other business at the end, if there is time left', 'In the team’s stand-up, where they will be heard fastest'],
           answer: 'In a written update, so the meeting time goes to the decision',
-          why: 'Meeting time is for discussing and deciding; everyone can read on their own. Any other business or a stand-up gives the items no place where they achieve anything.',
+          why: 'Everyone can read beforehand, whenever it suits them. You need to sit at the table together for the decision, because that has to be discussed. If you save the points for the end, time has often run out.',
         },
         {
           q: 'The sponsor cancels the steering group for the second time. What do you do?',
@@ -1614,7 +1614,7 @@ export default {
           hint: 'Picture the team standing at the board. What can they settle there in passing?',
           options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months in detail with the whole project team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
           answer: 'Checking in fifteen minutes what is done, what is next and what is blocked',
-          why: 'Short and often, so blockers surface within days instead of weeks. Planning and decisions belong in the weekly meeting and the steering group.',
+          why: 'If someone says on Monday that he is waiting for a key, he has it on Tuesday. If you only hear it in the steering group, the work has been idle for weeks. Planning and deciding take more time and belong in another meeting.',
         },
       ],
       practice: [
@@ -1681,7 +1681,7 @@ export default {
           q: 'A maintenance engineer at the client misses a deadline in your project for the second time. What do you think of first?',
           options: ['Their motivation, because the first time was already a warning', 'Their capacity: their day job probably takes priority', 'Their skills, because they may not understand the task', 'A talk with their line manager, before you ask them anything'],
           answer: 'Their capacity: their day job probably takes priority',
-          why: 'Client staff do projects next to their job; when it gets busy, the project loses. Start from capacity, not attitude.',
+          why: 'The project comes on top of his normal work. If a machine breaks down, that goes first. So first ask how full his week is. If you think of motivation straight away, you may be unfair to him.',
         },
       ],
       parts: [
@@ -1754,13 +1754,13 @@ export default {
           hint: 'Think about when you yourself find a promise hardest to drop.',
           options: ['A small, specific task that they name themselves, out loud in the meeting', 'An email with the agreement, with their line manager in cc', 'A large task with a generous deadline, so they have plenty of time to deliver it', 'A phone agreement that you later include in the minutes'],
           answer: 'A small, specific task that they name themselves, out loud in the meeting',
-          why: 'People keep specific promises they made themselves in public. An email from you or a big task with a distant deadline does not make the promise theirs.',
+          why: 'What you say out loud yourself in front of colleagues, you want to live up to. And something small is easier to start on. With a big task and plenty of time he thinks: that can wait.',
         },
         {
           q: 'A team member has not got round to the project for three weeks because their day job comes first. You want to ask their line manager for four hours a week. What do you do first?',
           options: ['Go straight to the line manager, the hours were agreed, remember', 'Send the line manager an email with the team member in cc', 'Wait for the next steering group and raise it there', 'Tell the team member that you are going to do this, and why'],
           answer: 'Tell the team member that you are going to do this, and why',
-          why: 'Going around someone destroys trust; telling them first keeps it whole. The email with cc or the steering group come afterwards.',
+          why: 'If he hears through his boss that you asked for hours, it looks as if you are complaining about him. If you tell him first, he can say himself how busy it is, and you are on the same side.',
         },
         {
           q: 'A planner has delivered the fault list. How do you make their contribution visible to the senior people?',
@@ -1927,7 +1927,7 @@ export default {
           q: 'Two team members clash in the weekly meeting about who gets priority on line 1; both have good arguments. What do you do first?',
           options: ['Continue the meeting and let both sides finish until they find a line', 'Pick the side with the strongest arguments, otherwise it stays talk', 'Stop the meeting and talk to them separately about what they need', 'Ask the sponsor to decide the priority for both team members'],
           answer: 'Stop the meeting and talk to them separately about what they need',
-          why: 'First you listen to both sides separately and take no side, even if one of them is right. Then you bring the interests together.',
+          why: 'In the group neither wants to be the first to give in. Apart they tell you what is really behind it, such as a customer coming on Friday. Then you bring them back together. If you pick a side now, you lose the other one.',
         },
         {
           kind: 'best',
@@ -2002,7 +2002,7 @@ export default {
           q: 'A project team grows from 4 to 8 people. By how much does the number of possible communication channels between two people grow?',
           options: ['It doubles, in line with the size of the team', 'It becomes almost three times as large as before', 'It becomes almost five times as large as before', 'It stays about the same, as the people work together'],
           answer: 'It becomes almost five times as large as before',
-          why: 'With 4 people there are 6 pairs, with 8 people 28. The number of channels grows much faster than the team.',
+          why: 'With 4 people there are 6 pairs, with 8 people 28. Each new team member can talk to all the others, so the number of lines grows much faster than the team.',
         },
       ],
       parts: [
@@ -2086,7 +2086,7 @@ export default {
           options: ['6 person-hours', '18 person-hours', '192 person-hours', '144 person-hours'],
           answer: '144 person-hours',
           hint: 'Count the people, the length in hours and the number of weeks.',
-          why: '8 × 0.75 = 6 person-hours a week; 6 × 24 = 144 person-hours.',
+          why: '8 people times 0.75 hours is 6 person-hours a week. Times 24 weeks that is 144: almost four working weeks for one person. So ask yourself whether everyone has to be there every week.',
         },
         {
           q: 'Your programme has three workstreams and the leads’ meeting lasts 90 minutes with the details of each stream. What should the weekly meeting of the workstream leads mainly be about?',
@@ -2125,7 +2125,7 @@ export default {
             ['Steering group', 'The sponsor and the senior managers'],
             ['Written update', 'Everyone else involved, by email'],
           ],
-          why: 'Each level gets its own meeting, so not everyone sits in everything.',
+          why: 'That way everyone attends only the meeting that is useful to them. The workstream leaders pass on what the others need to know. Those who only want to stay informed read the update.',
         },
         {
           q: 'In a programme the workstreams (sub-projects) wait for each other’s work. You track those dependencies on one board. What belongs on it? Select all that apply.',
@@ -2219,7 +2219,7 @@ export default {
           q: 'The sensor supplier says the delivery will come two weeks late. Is that a risk or an issue?',
           options: ['A risk, because the schedule may still absorb it', 'An issue, because it is happening now and needs action', 'A change request, because the schedule has to change now', 'A risk, as long as the supplier can still reverse the delay'],
           answer: 'An issue, because it is happening now and needs action',
-          why: 'A risk may happen; an issue has already happened or is happening now. This delay is a fact.',
+          why: 'The delay is certain, so you no longer have to think about the chance. Now someone has to work out how the project can carry on for two weeks without sensors. A change request may follow from that later.',
         },
       ],
       parts: [
@@ -2296,16 +2296,16 @@ export default {
       said: 'What you hear in projects: “We’ve known about that problem for months. It’s being worked on.”',
       recall: [
         {
-          q: 'What is the difference between a risk and an issue?',
-          options: ['A risk is a big problem, an issue is a small problem', 'A risk may still happen, an issue is happening now and needs action', 'A risk is in the issue log, an issue in the risk register', 'A risk is about money and schedule, an issue about people and behaviour'],
-          answer: 'A risk may still happen, an issue is happening now and needs action',
-          why: 'The difference is in time: maybe later against now. A risk that comes true moves from the risk register to the issue log, not the other way round.',
+          q: 'On Monday a supplier says: “I may not make Friday.” On Friday the delivery really isn’t there. Was this a risk or an issue?',
+          options: ['On Monday an issue, as it was still small; on Friday a risk', 'On Monday a risk, as it might still happen; on Friday an issue', 'On both days a risk, because it is about the schedule', 'On both days an issue, because the supplier causes it'],
+          answer: 'On Monday a risk, as it might still happen; on Friday an issue',
+          why: 'The difference is in time: a risk may still happen, an issue is happening now and needs action. So on Friday this point moves from the risk register to the issue log, with an owner. How big it is or who causes it makes no difference to that.',
         },
         {
           q: 'An issue about wrong readings from a filling machine needs an owner. Who becomes the owner?',
           options: ['The project team, because the whole team is affected', 'The IT department, because it manages the systems', 'The consultant, because they are the one who keeps the log', 'One named person, such as the technical manager'],
           answer: 'One named person, such as the technical manager',
-          why: 'An issue has one owner with a name; if the whole team owns it, nobody does. Whoever keeps the log is not automatically the owner.',
+          why: 'If you ask next week how it is going, one person has to answer. With “the team” or “IT” everyone thinks someone else is doing it. The owner doesn’t have to solve it himself, but makes sure it happens.',
         },
         {
           q: 'The issue log has 50 lines: 20 are closed and 30 are open. Of the open issues, 18 are past their date. What percentage of the open issues is past the date?',
@@ -2483,7 +2483,7 @@ export default {
           q: 'In a decision note you write: “If there is no decision on the 15th, we carry on with option A.” What is this for?',
           options: ['It shows what happens if nobody decides before the deadline', 'It replaces a decision by the sponsor, so they do not have to do anything', 'It keeps the note shorter, because the other options then drop out', 'It records who is responsible if option A turns out badly'],
           answer: 'It shows what happens if nobody decides before the deadline',
-          why: 'A default keeps the project moving and makes delay visible. It does not replace the decision and does not point to anyone to blame.',
+          why: 'If nobody says anything, the project doesn’t stand still. And anyone who doesn’t want option A knows he has to respond before the 15th. The sponsor can still choose something else.',
         },
         {
           q: 'Which decision do you best take fast and as low in the organisation as possible?',
@@ -2494,7 +2494,7 @@ export default {
             'A decision with large consequences for the project’s schedule',
           ],
           answer: 'A two-way door: a decision you can easily undo',
-          why: 'With a reversible decision a mistake costs little, so speed wins. Decisions that are hard to reverse deserve more care.',
+          why: 'You can undo a different layout of the board tomorrow. No director needs to think about that. Take your time for decisions you can’t go back on, such as ordering a machine.',
         },
       ],
       practice: [

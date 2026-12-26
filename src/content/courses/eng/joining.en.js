@@ -165,21 +165,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Which signs point to too little shielding gas in MAG welding? Pick all correct answers.',
+          q: 'In MAG welding the torch blows gas over the weld, so that no air reaches the liquid steel. Which things tell you there is too little gas? Pick all correct answers.',
           kind: 'all',
           options: [
-            'The arc pops and a lot of spatter flies',
-            'Gas bubbles (porosity) in the weld',
-            'The arc crackles evenly, like bacon in a pan',
-            'A weld made brittle by oxygen and nitrogen',
-            'A tungsten electrode that melts away',
+            'The welding bangs and spatters',
+            'There are gas bubbles in the weld',
+            'The welding crackles evenly, like bacon in a pan',
+            'The weld breaks easily, because air got into the steel',
+            'The welding gives a smooth seam of even width',
           ],
           answers: [
-            'The arc pops and a lot of spatter flies',
-            'Gas bubbles (porosity) in the weld',
-            'A weld made brittle by oxygen and nitrogen',
+            'The welding bangs and spatters',
+            'There are gas bubbles in the weld',
+            'The weld breaks easily, because air got into the steel',
           ],
-          why: 'Air at the liquid steel is the problem. Gas from that air freezes in as bubbles and makes the weld brittle, and the arc becomes restless. An even sound goes with a good setting. A tungsten electrode is found only in a TIG torch.',
+          why: 'Without gas, air reaches the liquid steel. It freezes in as bubbles and makes the weld brittle, and the arc becomes restless. An even sound and a smooth, evenly wide weld go with a good setting instead.',
         },
       ],
       situation: {
@@ -322,10 +322,10 @@ export default {
           why: 'Part of the heat is lost to the air. For MAG, the standard EN 1011-1 therefore uses 80 percent of the arc energy. With TIG even more is lost: there it is 60 percent.',
         },
         {
-          q: 'The welder slows from 400 to 200 mm per minute at the same volts and amps. What happens to the heat input?',
+          q: 'A welder moves along the seam half as fast: from 400 to 200 mm per minute. The current and the voltage stay the same. What happens to the heat each millimetre of weld gets?',
           options: ['It halves', 'It stays the same', 'It doubles', 'It goes up four times'],
           answer: 'It doubles',
-          why: 'Heat input is inversely proportional to travel speed: half as fast is twice the heat per mm.',
+          why: 'The arc gives as much heat per second, but stays twice as long at each millimetre. So the plate gets hotter and warps sooner. Welding slower looks careful, but is not better by itself.',
         },
         {
           q: 'A welder has to weld sheet just 1.5 mm thick, upright against a wall. The molten metal can sink through the sheet or run down. Which arc does he choose?',
@@ -605,14 +605,14 @@ export default {
       title: 'What heat does to the steel: HAZ, preheat and difficult metals',
       pre: [
         {
-          q: 'Why does thick plate get hard, crack-prone welds sooner than thin plate, at the same heat input?',
+          q: 'You weld a thick and a thin plate of the same steel, with the same settings. The weld in the thick plate gets hard and cracks sooner. Why is that?',
           options: [
-            'The mass draws heat away, so the weld cools faster',
-            'Thick plate is usually made of lower-grade steel',
-            'Thick plate needs a higher current, which hardens it',
-            'Thick plate soaks up more hydrogen from the air',
+            'The thick plate draws the heat away, so the weld cools too fast',
+            'Thick plate contains more dirt, and that is released in welding',
+            'The weld in thick plate stays hot longer and gets hard that way',
+            'Thick plate takes up more moisture from the air during welding',
           ],
-          answer: 'The mass draws heat away, so the weld cools faster',
+          answer: 'The thick plate draws the heat away, so the weld cools too fast',
           why: 'All that cold metal around the weld draws the heat away, like cold water shocking a hot pan. When steel cools that fast it turns hard and brittle, and then it cracks more easily.',
         },
       ],
@@ -928,14 +928,14 @@ export default {
           why: 'The current is the same, but now passes through a larger face. So there is less heat per mm² and less metal melts. That is why you dress the tips in time or raise the current step by step.',
         },
         {
-          q: 'A robot weld gun throws heavy sparks of molten metal on every weld. What is the likely cause?',
+          q: 'A welding robot squeezes two sheets in a gun and sends current through them: spot welding. At every weld, liquid metal sprays out between the sheets. What is the likely cause?',
           options: [
-            'Too little current through the gun',
-            'Too much current or too little force',
-            'Tips that were just dressed and are still new',
-            'Sheets that are too thick for the gun',
+            'Too little current runs through the gun',
+            'Too much current, or too soft a squeeze',
+            'The tips of the gun have just been cleaned',
+            'The sheets are too thick for this gun',
           ],
-          answer: 'Too much current or too little force',
+          answer: 'Too much current, or too soft a squeeze',
           why: 'With too much current the metal gets so hot that it squirts out between the sheets. If the gun squeezes too softly, nothing holds the liquid metal in. Too little current gives a weld that is too small instead.',
         },
         {
@@ -977,7 +977,7 @@ export default {
             ['Stepper', 'Gives more current as the tip wears'],
             ['Tip dresser', 'Cuts the tip back into shape'],
           ],
-          why: 'Too little heat gives a small lens or stick weld, too much gives spatter and dents. The stepper compensates wear with more current and the dresser cuts the tip back into shape.',
+          why: 'Too little heat hardly melts the metal, too much makes it spurt out. Welding makes the copper tip flatter and flatter, and then the current spreads over a larger area. So the stepper gives more current, until the dresser shapes the tip again.',
         },
       ],
       situation: {
@@ -1376,7 +1376,7 @@ export default {
             'Which spots are critical, such as at belts and seats',
             'How often a gun is measured',
           ],
-          why: 'A plan decides which spots are critical, how often you measure per gun and what happens to a spot that is too small. You do not skip checks because the line is behind.',
+          why: 'You can break open only a small part, so you choose where to look: first the spots that have to protect someone. Each gun wears at its own pace, so you measure per gun. When the line is behind, people rush. That is when skipping a check is most dangerous.',
         },
       ],
       practice: [
@@ -1433,15 +1433,15 @@ export default {
       title: 'The weld lobe and difficult materials',
       pre: [
         {
-          q: 'Why does spot welding aluminium need so much more current than steel?',
+          q: 'In spot welding, current makes the metal so hot that two sheets melt together. A car factory switches from steel to aluminium and suddenly needs far more current. Why?',
           options: [
-            'Aluminium conducts so well that it heats up less',
-            'Aluminium is much thicker than steel sheet',
-            'Aluminium melts at a higher temperature than steel',
-            'Aluminium is lighter, so the tips press less hard',
+            'Current runs easily through aluminium, so it gets less hot',
+            'Aluminium is softer, so the gun squeezes the sheets too thin',
+            'Aluminium melts at a higher temperature than steel does',
+            'Aluminium is lighter, so the gun presses on it less hard',
           ],
-          answer: 'Aluminium conducts so well that it heats up less',
-          why: 'A spot weld gets hot because the metal resists the current. Aluminium resists little, so the same current gives little heat. You need roughly two to three times the current of steel. Aluminium in fact melts at a lower temperature.',
+          answer: 'Current runs easily through aluminium, so it gets less hot',
+          why: 'Metal gets hot because it resists the current. Aluminium resists little, so the same current gives little heat. You need roughly two to three times the current of steel. Aluminium in fact melts at a lower temperature.',
         },
       ],
       parts: [
@@ -1531,17 +1531,17 @@ export default {
           q: 'The weld window is the range of current in which a spot weld is big enough without spattering. A new coating makes it narrower. What does that mean? Select all that apply.',
           kind: 'all',
           options: [
-            'There is less margin against tip wear',
+            'There is less margin against wear of the copper welding tips',
             'There is more room to set the current high',
-            'There is less margin against poor fit-up',
+            'There is less margin against a gap between the sheets (poor fit-up)',
             'A small deviation reaches the edge of the window sooner',
           ],
           answers: [
-            'There is less margin against tip wear',
-            'There is less margin against poor fit-up',
+            'There is less margin against wear of the copper welding tips',
+            'There is less margin against a gap between the sheets (poor fit-up)',
             'A small deviation reaches the edge of the window sooner',
           ],
-          why: 'A narrow window means less margin against tip wear, poor fit-up and variation, so a deviation reaches the edge faster. You do not gain room to set the current high.',
+          why: 'With too little current the weld is too small, with too much it spatters. A narrow window means those two lie close together. A worn tip or a gap between the sheets is then enough to fall outside it. So check more often.',
         },
         {
           q: 'In spot welding the heat comes from the resistance between the two sheets. On zinc-coated steel a welder has to set more current than on bare steel. Why?',
@@ -1580,15 +1580,15 @@ export default {
       ],
       practice: [
         {
-          q: 'You are going to spot weld. What applies to each material?',
+          q: 'A welding robot joins sheets at single points: a gun squeezes them together and sends current through. What must you do differently, or expect, with each kind of sheet?',
           kind: 'match',
           pairs: [
-            ['Uncoated steel', 'The most room in the settings'],
-            ['Galvanised steel', 'More current needed and a narrower window'],
-            ['Very strong steel (AHSS)', 'More gun force and often several pulses'],
-            ['Aluminium', 'Very high current and fast-wearing tips'],
+            ['Plain steel without a coating', 'The easiest: current and time are not so critical'],
+            ['Steel with a layer of zinc', 'More current, because the layer melts and spreads it'],
+            ['Extra strong steel', 'Let the gun squeeze harder, because the sheet springs back'],
+            ['Aluminium', 'The most current, and the tips of the gun wear fast'],
           ],
-          why: 'Zinc melts between the sheets and makes the path for the current too easy, so more is needed. Very strong steel springs back and asks for force. Aluminium conducts well and is therefore hard to heat. Bare steel has none of these problems.',
+          why: 'Zinc melts between the sheets and makes the path for the current too easy, so more is needed. Strong steel springs back and asks for force. Aluminium conducts so well that it is hard to heat. Plain steel has none of these problems.',
         },
       ],
       situation: {
@@ -1636,7 +1636,7 @@ export default {
             'Lack of fusion (weld not melted into the part)',
           ],
           answer: 'Lack of fusion (weld not melted into the part)',
-          why: 'The weld can look perfect while inside it never bonded to the base metal.',
+          why: 'With lack of fusion the weld metal lies on the plate as a smooth bead, but it is not attached to it. From outside all looks well, until a load comes on it. Spatter, discoloration and a groove you can at least see, so you can repair those.',
         },
       ],
       parts: [
@@ -1734,15 +1734,15 @@ export default {
           why: 'If the torch points away from the side, that edge does not get hot enough to melt. The weld metal then only rests against it. That is called lack of fusion, and from outside the weld can still look good.',
         },
         {
-          q: 'What typically causes porosity (gas bubbles) in MAG welding?',
+          q: 'In a workshop the welding torch blows gas over the weld to keep the air away. Yet today there are gas bubbles in the welds time after time. What is the most likely cause?',
           options: [
-            'Shielding gas blown away, for example by a draught',
-            'A travel speed that is too low at the same current',
-            'Preheating the steel before the welding starts',
-            'Using a thicker wire in the torch',
+            'A draught blows the gas away, for example from an open door',
+            'The welder moves too slowly, so that the weld gets too wide',
+            'The steel was warmed up first, before the welding',
+            'There is a thicker welding wire in the torch than yesterday',
           ],
-          answer: 'Shielding gas blown away, for example by a draught',
-          why: 'If air reaches the weld pool, gas dissolves in it. When the metal freezes, that gas is trapped as bubbles. So close the door, put up a screen or clean the nozzle. Turning up the gas often does not help: it starts to swirl.',
+          answer: 'A draught blows the gas away, for example from an open door',
+          why: 'If air reaches the liquid steel, gas dissolves in it. When the metal freezes, that gas is trapped as bubbles. So close the door, put up a screen or clean the nozzle. Turning up the gas often does not help: it starts to swirl.',
         },
         {
           q: 'A weld in very strong steel looked good after welding. A day later there is a crack right next to the weld. What is it most likely?',
@@ -1782,17 +1782,17 @@ export default {
           why: 'Only the designer knows how much force comes on the weld and what happens if it breaks. That is why the level is fixed beforehand. With a crane a break can cost lives, so B belongs there. The standard is ISO 5817.',
         },
         {
-          q: 'Lack of fusion mostly occurs on the night shift, since a new welding program started running. What is the best first proposal?',
+          q: 'In many welds of the night shift the weld metal is not properly attached to the plate. That began when the welding robots got a new program. What is the best first proposal?',
           kind: 'best',
           options: [
             'Send the night shift on a welding course',
-            'Compare the new program settings with the WPS',
+            'Compare the new settings with the tested welding recipe',
             'Lower the quality requirement for those night welds',
             'Add more welders to keep up with the repairs',
           ],
-          answer: 'Compare the new program settings with the WPS',
+          answer: 'Compare the new settings with the tested welding recipe',
           close: 'Send the night shift on a welding course',
-          why: 'The defects arrived together with the new program, so the settings are the first suspect. Comparing them with the WPS is quickly done. A course for the night shift is the best step only if the settings are right and the defects stay with a few welders.',
+          why: 'The defects arrived together with the new program, so you look there first. Comparing with the welding recipe (the WPS) is quickly done. A course for the night shift is the best step only if the settings are right and the defects stay with a few welders.',
         },
       ],
       practice: [
@@ -1949,15 +1949,15 @@ export default {
       said: 'What engineers say: “Is there a WPS, the welding recipe, for that joint, and is that welder qualified for vertical-up, welding upwards on an upright joint? Because the auditor will ask both.”',
       recall: [
         {
-          q: 'Why does destructive testing get much more expensive as there are more robots and shifts?',
+          q: 'A plant checks spot welds by pulling a part open now and then (a peel test). More robots and shifts are added. Why does that testing then get much more expensive?',
           options: [
-            'A peel test needs a more expensive probe than ultrasonic',
-            'Peel tests wear out the tips of the robot faster',
-            'A peel test has to be done by an outside lab',
-            'The tested part is destroyed and can no longer be sold',
+            'A peel test needs its own probe for a robot',
+            'The tips of the robot wear faster through a peel test',
+            'An outside lab has to carry out the peel test',
+            'The tested parts are broken and cannot be sold',
           ],
-          answer: 'The tested part is destroyed and can no longer be sold',
-          why: 'In a peel test the tested part is lost. The more robots and shifts there are, the more parts you sacrifice per day, and those costs add up.',
+          answer: 'The tested parts are broken and cannot be sold',
+          why: 'You test per robot and per shift. If more are added, you pull more good parts to pieces every day. That is why plants with large numbers often move to measuring with sound, because that leaves the part whole.',
         },
         {
           q: 'You are looking for a very fine crack that starts at the surface of a weld. The weld is in stainless steel that is not magnetic. Which method suits best?',
@@ -1977,15 +1977,15 @@ export default {
           why: 'Sound travels through the steel and bounces back where the metal is not joined. That is how you find a flaw inside. Looking and dye find what reaches the surface, and a chisel ruins the part.',
         },
         {
-          q: 'Two documents go with a welding procedure: the WPQR and the WPS. What is the difference?',
+          q: 'A company wants to start welding a new kind of joint. That takes two documents: a WPQR and a WPS. What is each one for?',
           hint: 'One of the two comes from the lab, the other lies at the workplace. Which question does each answer?',
           options: [
-            'The WPS is the test report; the WPQR is the instruction',
-            'The WPQR proves the method; the WPS instructs the welder',
-            'The WPS qualifies the welder; the WPQR qualifies the robot',
-            'The WPQR is needed for robots, the WPS for people',
+            'The WPS proves that the method works; the WPQR tells the welder what to do',
+            'The WPQR proves that the method works; the WPS tells the welder what to do',
+            'The WPS proves the welder can do it; the WPQR proves the robot can',
+            'The WPQR is for welding robots; the WPS is for people who weld by hand',
           ],
-          answer: 'The WPQR proves the method; the WPS instructs the welder',
+          answer: 'The WPQR proves that the method works; the WPS tells the welder what to do',
           why: 'First someone welds a test piece and a lab tests it: that is the WPQR, the proof that the method works. Then you write the WPS, the recipe for the welder. Without the proof the recipe is just an idea.',
         },
         {
@@ -2165,15 +2165,15 @@ export default {
           why: 'The designer or customer knows how heavily the weld is loaded and what it costs if it breaks. So that person puts the level on the drawing, before any welding. The welder and the tester then work to it.',
         },
         {
-          q: 'You are looking for lack of fusion in a 25 mm thick butt weld. Which method fits best?',
+          q: 'Two steel plates 25 mm thick have been welded together. You fear that deep inside, along the sloping side, the weld is not attached to the plate. How do you best examine that?',
           options: [
-            'Radiography with a radiation source',
-            'Magnetic testing with a yoke',
-            'Ultrasonic testing with an angle probe',
-            'Dye penetrant with red liquid',
+            'With an X-ray, straight down through the steel',
+            'With a magnet and iron powder on the weld',
+            'With sound sent into the steel at a slant',
+            'With red liquid that seeps into cracks',
           ],
-          answer: 'Ultrasonic testing with an angle probe',
-          why: 'Lack of fusion is a flat face along the sloping side of the weld. An angle probe sends sound into the steel at a slant, straight onto that face, and then it bounces back. An X-ray often misses such a thin face, and magnet and dye work at the surface.',
+          answer: 'With sound sent into the steel at a slant',
+          why: 'The flaw is a flat face along the sloping side of the weld. Sound that hits it straight on bounces back: ultrasonic testing. An X-ray often misses such a thin face. Magnet and liquid work at the surface.',
         },
         {
           q: 'A weld in a bridge is checked with ultrasound. The screen shows peaks that you must learn to read well. Who may do this check and say whether the weld is good?',
@@ -2215,13 +2215,13 @@ export default {
       ],
       practice: [
         {
-          q: 'These terms belong to ultrasonic testing of welds. What does each mean?',
+          q: 'With sound you can look inside a weld: a flaw in the steel bounces it back. What goes with each part of such a test?',
           kind: 'match',
           pairs: [
-            ['A peak on the screen (A-scan)', 'The echo of a flaw in the steel'],
-            ['A calibration block', 'Reference for the height of the echo'],
-            ['ISO 9712 level 2', 'Performs and assesses the test'],
-            ['ISO 9712 level 3', 'Writes the test procedures'],
+            ['A peak on the screen', 'Something in the steel bounces the sound back'],
+            ['A calibration block, a piece of steel with a known flaw', 'With this you compare how large the echo is'],
+            ['An inspector at level 2', 'Does the test and judges the result'],
+            ['An inspector at level 3', 'Writes down how the test must be done'],
           ],
           why: 'An echo only says something once you can compare it. So you first measure a calibration block with a known flaw. The assessing is done by someone at level 2, following a procedure that someone at level 3 wrote.',
         },
@@ -2267,15 +2267,15 @@ export default {
       title: 'Recurring weld defects, distortion and residual stress',
       pre: [
         {
-          q: 'Lack of fusion is spread over all welders, but almost only in vertical-up welds. Where do you look for the cause first?',
+          q: 'In many welds the weld metal is not properly attached to the plate. It happens with all welders, but almost only when they weld from bottom to top. Where do you look for the cause first?',
           options: [
-            'In the technique or WPS for that position',
-            'At one weak welder',
+            'In the technique or recipe for that position',
+            'At one weak welder in one of the shifts',
             'At the batch of wire from the wire supplier',
             'At the shielding gas supplier',
           ],
-          answer: 'In the technique or WPS for that position',
-          why: 'When the defect follows the position and not the person, the cause is in how that position is welded.',
+          answer: 'In the technique or recipe for that position',
+          why: 'If it were a welder, the wire or the gas, you would see the defect in other welds too. Now it follows the position. So look at how people weld upwards, and whether the recipe (the WPS) gives the right settings for that.',
         },
       ],
       parts: [
@@ -2593,15 +2593,15 @@ export default {
           why: 'The grooves of the thread cut away steel, so the bolt is thinnest there and breaks there first. If you use the thicker shank, the bolt seems stronger than it is. The size in the thread is called the stress area.',
         },
         {
-          q: 'What best keeps a nut in place under vibration?',
+          q: 'A vibrating machine has a nut that keeps working loose. What best keeps it in place?',
           options: [
-            'A split spring washer under the nut',
-            'Adding a second washer under the nut',
-            'Tightening until the bolt starts to yield',
-            'Enough preload, maybe with thread locker',
+            'Putting a spring washer under the nut',
+            'Putting a second flat washer under the nut',
+            'Tightening the nut again with a spanner at fixed times',
+            'Tightening the bolt firmly enough, maybe with glue',
           ],
-          answer: 'Enough preload, maybe with thread locker',
-          why: 'If the bolt clamps hard enough, the parts cannot slide along each other, and without sliding the nut does not turn loose. Thread-locking adhesive adds certainty. Spring washers look handy, but in vibration tests they do nothing.',
+          answer: 'Tightening the bolt firmly enough, maybe with glue',
+          why: 'If the bolt clamps hard enough, the parts cannot slide along each other, and without sliding the nut does not turn loose. Adhesive in the thread adds certainty. Tightening it regularly helps only briefly: the cause remains. Spring washers look handy, but in vibration tests they do nothing.',
         },
         {
           q: 'To work out what a bolt can carry, an engineer uses the tensile stress area. Which statements about it are true? Select all that apply.',
@@ -2868,15 +2868,15 @@ export default {
       ],
       practice: [
         {
-          q: 'These can play a part when a bolted joint is tightened and used. What is the effect of each?',
+          q: 'You tighten bolts with a torque wrench, each time at the same setting. Yet one bolt clamps harder than another. What happens in each of these cases?',
           kind: 'match',
           pairs: [
-            ['Oil on the thread', 'More preload at the same torque'],
-            ['Rust on the thread', 'Less preload at the same torque'],
-            ['The surfaces bed down a little (settlement)', 'Preload that slowly sinks away'],
-            ['The parts slide back and forth', 'The nut turns back'],
+            ['There is oil on the thread', 'The bolt clamps harder than intended'],
+            ['There is rust on the thread', 'The bolt clamps too weakly right away'],
+            ['The faces under the bolt are pressed a little flatter later', 'The bolt clamps well at first, and slowly less and less'],
+            ['The parts keep sliding back and forth', 'The nut turns itself loose'],
           ],
-          why: 'Oil lets the thread slide, so more of your torque stretches the bolt. Rust does the opposite. If the faces settle later, the bolt springs back a bit. And if the parts slide, the thread loses its grip for a moment time after time.',
+          why: 'Oil lets the thread slide, so more force goes into clamping. Rust does the opposite. If the faces get flatter, the bolt springs back a bit. And if the parts slide, the thread loses its grip for a moment time after time.',
         },
       ],
       situation: {
@@ -3035,16 +3035,16 @@ export default {
           why: 'The nut runs along the thread like on a ramp: each turn moves it the same distance. That distance stretches the bolt and compresses the parts a little. With torque, most of it goes into friction; with the angle, friction hardly matters.',
         },
         {
-          q: 'Why may a bolt that was tightened past its yield point usually not be reused?',
+          q: 'Some bolts are tightened so hard that they stretch for good. That is intended: they then clamp very evenly. Why may you usually not reuse such a bolt after undoing it?',
           hint: 'Think of a paperclip you have bent once before. Is it still as new?',
           options: [
-            'The thread of the nut is damaged by the tightening',
-            'The head of the bolt is pressed in too far',
-            'The coating of the bolt has worn off',
-            'It is permanently stretched and now has less stretch left',
+            'The thread of the nut was damaged when the bolt was tightened',
+            'The head of the bolt has been pressed too far into the metal',
+            'The protective layer has worn off the bolt',
+            'It has already got longer and can stretch just a little further',
           ],
-          answer: 'It is permanently stretched and now has less stretch left',
-          why: 'Past the yield point a bolt gets longer for good. Each time you do that, less stretch is left, like a paperclip you bend back and forth. At some point it breaks, during tightening or later in use.',
+          answer: 'It has already got longer and can stretch just a little further',
+          why: 'Each time you stretch such a bolt, less stretch is left, like a paperclip you bend back and forth. At some point it breaks, during tightening or later in use.',
         },
         {
           q: 'Two identical bolts are tightened to the same torque. Yet one clamps a good deal harder than the other. What is usually the reason?',
@@ -3674,15 +3674,15 @@ export default {
           why: 'The cross-section of a round bead grows with the square of the diameter. A slightly thicker bead therefore holds much more adhesive, and a slightly thinner one much less.',
         },
         {
-          q: 'An adhesive test piece is pulled apart until it breaks. How does the shear strength follow from that?',
+          q: 'Two strips of metal are glued together. A lab pulls until the adhesive breaks and measures the force. You want to know how strong the adhesive is, whatever the area glued. What do you calculate?',
           options: [
-            'Breaking force divided by the bond area',
-            'Breaking force times the width of the strip',
-            'Breaking force divided by the thickness of the adhesive layer',
+            'The force divided by the area that was glued',
+            'The force times the width of the strip',
+            'The force divided by the thickness of the adhesive',
             'The length of the strip divided by the force',
           ],
-          answer: 'Breaking force divided by the bond area',
-          why: 'Strength is force per area. Breaking force divided by bond area gives the stress in MPa at which the adhesive broke. Strongest is not always best. In 1968 Spencer Silver of 3M set out to make a strong adhesive for aircraft and got one you can simply peel off. Years later it ended up on the Post-it note.',
+          answer: 'The force divided by the area that was glued',
+          why: 'A glued area twice as large holds about twice as much. Only per square millimetre can you compare adhesives. Strongest is not always best. In 1968 Spencer Silver of 3M was after a strong adhesive for aircraft and got one you can simply peel off. Years later it was on the Post-it note.',
         },
         {
           q: 'An adhesive consists of two parts that only come together in the mixer. After that it stays usable for 20 minutes. The line has stood still for 40 minutes. What do you do before you start again?',
@@ -3796,15 +3796,15 @@ export default {
       title: 'Riveting and clinching in series: process monitoring',
       pre: [
         {
-          q: 'In production, how do you know a self-piercing rivet is right without sawing it open?',
+          q: 'A machine presses rivets through two sheets without drilling a hole first. You want to know of every rivet whether it sits right, without sawing anything open. What do you look at?',
           options: [
-            'From the colour of the rivet head',
-            'By pulling on the rivet with pliers',
-            'By counting how many rivets the tool has set today',
-            'From the force-displacement curve of each rivet',
+            'At the colour of the head of the rivet',
+            'At how many rivets the machine has set today',
+            'At how long the machine took over the rivet',
+            'At the force the machine measures while pressing',
           ],
-          answer: 'From the force-displacement curve of each rivet',
-          why: 'While pressing, the tool measures how much force is needed at each step. A good rivet gives the same pattern time after time. If one rivet differs, the sheet is too thick, the rivet is wrong or the die is worn.',
+          answer: 'At the force the machine measures while pressing',
+          why: 'While pressing, the machine measures how much force is needed at each step. A good rivet gives the same pattern time after time. If one rivet differs, the sheet is too thick, the rivet is wrong or the tool is worn.',
         },
       ],
       parts: [
@@ -3952,15 +3952,15 @@ export default {
       ],
       practice: [
         {
-          q: 'You inspect cut-through rivets and clinched sheets. What does each size tell you?',
+          q: 'You saw a rivet open to see whether it holds two sheets well. You also look at a clinch: a button pressed into the sheets without a rivet. What does each size tell you?',
           kind: 'match',
           pairs: [
-            ['Head height', 'How far the head lies above or below the sheet'],
-            ['Interlock', 'How far the leg hooks into the bottom sheet'],
-            ['Remaining thickness', 'The thickness of the bottom sheet under the rivet'],
-            ['Bottom thickness', 'How thin the clinch button is pressed'],
+            ['Head height', 'Whether the head lies neatly level with the sheet'],
+            ['Interlock', 'How firmly the rivet hooks into the bottom sheet'],
+            ['Remaining thickness', 'How much sheet is left under the rivet'],
+            ['Bottom thickness', 'How flat the button without a rivet is pressed'],
           ],
-          why: 'The interlock says whether the rivet holds. Head height and remaining thickness mainly say whether water can get in. A clinch has no rivet, so there you measure just how thin the button was pressed: too thick hooks badly, too thin may crack.',
+          why: 'The interlock says whether the rivet holds. Head height and remaining thickness mainly say whether water can get in. With a clinch you just measure how flat the button was pressed: too thick hooks badly, too thin may crack.',
         },
       ],
       situation: {
@@ -4121,13 +4121,13 @@ export default {
           why: 'A smelter wants aluminium with aluminium and steel with steel. If they are glued together, one ends up in the furnace with the other and the metal loses value. Taking them apart costs a lot of time.',
         },
         {
-          q: 'Which joint on a repairable vehicle floor can a mechanic not take apart again?',
-          options: ['A bolt and nut through the floor', 'A flow drill screw set in from one side', 'A screw in a threaded insert', 'A seam bonded with structural adhesive'],
-          answer: 'A seam bonded with structural adhesive',
+          q: 'A maker wants a mechanic to be able to replace the floor of a van later. The designer suggests four ways to fasten the floor. Which one does not fit that wish?',
+          options: ['Bolts with nuts, right through the floor', 'Screws that go into the sheet from one side', 'Bolts in fixed threaded inserts', 'A seam of strong adhesive along the whole edge'],
+          answer: 'A seam of strong adhesive along the whole edge',
           why: 'A screw or bolt can be turned back out and leaves the parts whole. A bonded seam is one solid joint across the whole area and cannot be undone without damage.',
         },
         {
-          q: 'What helps against galvanic corrosion between aluminium and steel? Pick all correct answers.',
+          q: 'If aluminium touches steel and water gets to it, the aluminium soon corrodes (galvanic corrosion). What helps against that? Select all that apply.',
           kind: 'all',
           options: [
             'Pressing the metals directly against one another',
@@ -4139,7 +4139,7 @@ export default {
             'Putting an insulating adhesive layer between them',
             'Keeping the design dry and sealed',
           ],
-          why: 'An insulating layer and a dry, sealed design remove the moisture or the contact. A small aluminium rivet in a large steel sheet is precisely the worst case.',
+          why: 'Two things are needed: contact between the metals and moisture. Take one away and it stops. A small aluminium rivet in a large steel sheet is the worst case: all the attack then lands on that small piece.',
         },
         {
           q: 'A designer adds structural adhesive to a rivet joint for stiffness and sealing. Which costs does that bring besides the adhesive itself?',
@@ -4220,7 +4220,7 @@ export default {
       pre: [
         {
           lintOk: 'Much about robot cells is fixed by safety standards, so a rule sounds likely; the reason is time.',
-          q: 'Why do many robot welding cells have two stations?',
+          q: 'Many welding robots have a table with two places for a workpiece. Why are there two?',
           options: [
             'For two different welding processes at the same time',
             'Because the machinery standard requires two',
@@ -4228,7 +4228,7 @@ export default {
             'Loading one side while the robot welds the other',
           ],
           answer: 'Loading one side while the robot welds the other',
-          why: 'Then loading and welding happen at the same time, and the robot does not wait for the person.',
+          why: 'While the robot welds, the operator removes the finished part on the other side and puts the next one ready. Then the table turns. That way the robot does not wait for the person, and hardly the other way round either.',
         },
       ],
       parts: [
@@ -4302,7 +4302,7 @@ export default {
       said: 'What operators say: “I’m done loading before he’s done welding. In those minutes I do the finishing on the last frame.”',
       recall: [
         {
-          q: 'A cell with two stations welds longer per part than the operator needs to load. What sets the cycle time per part?',
+          q: 'A welding robot has two stations: the operator loads on one side while the robot welds on the other. Then the table turns. Welding takes longer than loading. How long does one part take?',
           options: [
             'The loading time minus the welding time of the cell',
             'The welding time plus the loading time of the operator',
@@ -4757,7 +4757,7 @@ export default {
             'Labour and machine time per metre',
           ],
           answer: 'Labour and machine time per metre',
-          why: 'Paid time per metre is arc time divided by the operating factor, and it weighs far more than wire or gas.',
+          why: 'A welder is paid by the hour, but the arc burns for only part of that hour. The rest is laying out, measuring and grinding. That is where most of the money goes. So cheaper wire saves little; keeping the arc burning more saves a lot.',
         },
         {
           q: 'A welding machine gets hot and has to cool now and then. Its plate says: 60% duty cycle at 300 amps. That percentage goes for a block of ten minutes. What does it mean?',
@@ -4946,15 +4946,15 @@ export default {
       said: 'What engineers say: “EXC3 isn’t just a stricter drawing. It’s 3834-2, an IWE behind the scenes and an auditor who goes through all your paperwork.”',
       recall: [
         {
-          q: 'A steel fabricator hires more welders. Why does the work of the welding coordinator grow with it?',
+          q: 'At a steel fabricator, the welding coordinator makes sure that welding follows the rules. More welders join. Why does that give him more work?',
           options: [
-            'Each welder certificate needs a regular confirmation',
-            'The coordinator has to carry out the welds',
-            'More welders require a higher execution class',
-            'The coordinator has to train the welders in the shift',
+            'He has to sign off their certificates regularly',
+            'He has to do the difficult welding himself',
+            'Stricter rules apply to more welders',
+            'He has to train the welders in the shift',
           ],
-          answer: 'Each welder certificate needs a regular confirmation',
-          why: 'The coordinator confirms the welders’ certificates at fixed intervals, so more welders means more signatures. Welding or training people is not part of that role.',
+          answer: 'He has to sign off their certificates regularly',
+          why: 'A welder may only make the welds his certificate covers. The coordinator confirms at fixed intervals that each welder still really does that work. Without that signature the certificate lapses. Welding or training people is not part of his role.',
         },
         {
           q: 'A fabricator wants to help build a stadium and picks a part of ISO 3834, the standard for welding quality. Which part sets the strictest requirements?',
@@ -4991,19 +4991,19 @@ export default {
           why: 'From outside you cannot see whether a weld is joined on the inside, and testing with sound or X-rays misses defects too. So each step has to be right beforehand: a tested welding recipe, a certified welder and the right material.',
         },
         {
-          q: 'Which statements about the welding coordinator are true? Pick all correct answers.',
+          q: 'A steel builder has to appoint someone as welding coordinator. The director wants to take his best welder. What is true about this role? Pick all correct answers.',
           kind: 'all',
           options: [
-            'The coordinator must be the welder with the neatest work',
-            'The coordinator is responsible for the welding processes in the company',
-            'The level of a beginning welder is enough',
-            'The level needed depends on class, steel grade and plate thickness',
+            'It must be the welder who delivers the neatest work',
+            'This person is responsible for everything around welding in the company',
+            'The knowledge of a beginning welder is enough',
+            'How much knowledge is needed depends on the kind of structure, the steel and the thickness',
           ],
           answers: [
-            'The coordinator is responsible for the welding processes in the company',
-            'The level needed depends on class, steel grade and plate thickness',
+            'This person is responsible for everything around welding in the company',
+            'How much knowledge is needed depends on the kind of structure, the steel and the thickness',
           ],
-          why: 'The coordinator is responsible for everything to do with welding, and the level follows from class, steel grade and plate thickness. The coordinator does not have to be the best welder.',
+          why: 'The coordinator makes sure that method, welders and checks are right. That takes knowledge of welding, not necessarily the steady hand of the best welder. The heavier the structure and the thicker or stronger the steel, the higher the level asked for.',
         },
         {
           q: 'A steel fabricator wants to quote for a stadium. Strict requirements apply to such a job. What is the best first step?',

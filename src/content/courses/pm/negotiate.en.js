@@ -116,10 +116,10 @@ export default {
             "“If I get to seven weeks, will you agree?”"
           ],
           "answer": "“What happens on your side if it isn’t six weeks?”",
-          "why": "It asks for the reason behind the demand. The others only test the position."
+          "why": "He may tell you that his own client wants to start sooner. Then you can think of something else too, such as delivering half early. The other replies only talk about the number of weeks, and you still don’t know why he asks."
         },
         {
-          "q": "Why are differences in interests useful in a negotiation?",
+          "q": "You are negotiating with a client. You mainly want to start soon, he mainly wants a low price. Why are differences like that useful?",
           "options": [
             "They show which side is right and which side should give way",
             "They allow trades: give what is cheap for you and valuable to them",
@@ -127,7 +127,7 @@ export default {
             "They prove that the other side is being unreasonable about what it demands"
           ],
           "answer": "They allow trades: give what is cheap for you and valuable to them",
-          "why": "If both sides value the same things equally, every gain is the other’s loss. Differences create room for deals."
+          "why": "You can take something off the price and he can bring the start forward. Then each of you gets what matters most to you. If you both want exactly the same thing, one loses what the other gains."
         },
         {
           "q": "A client and you disagree on how many days a site analysis should take. Which is a fair standard to settle it?",
@@ -138,7 +138,7 @@ export default {
             "The number of days the client has set aside for it in this year’s budget"
           ],
           "answer": "The actual days spent on three similar analyses last year",
-          "why": "Past data is a standard both sides can check, independent of who pushes hardest."
+          "why": "You can both check those days, so it is no longer about who pushes hardest. If the highest rank or the client’s budget decides, one of you feels overruled. The middle is quickly chosen, but says nothing about how much work it is."
         }
       ],
       "practice": [
@@ -356,7 +356,7 @@ export default {
           "why": "With everything else equal you end up worse off at €1,040 than with your alternative of €1,100. Your BATNA sets your walk-away point."
         },
         {
-          "q": "Your alternative is weak. What is the best thing to do before the negotiation?",
+          "q": "You will negotiate with a client in a few weeks. Your alternative is weak: if you can’t agree, you have no other work. What is the best thing to do until then?",
           "options": [
             "Keep your alternative quiet and open with a very high offer",
             "Bluff about a better offer that you say you already have",
@@ -364,7 +364,7 @@ export default {
             "Accept the first offer they make, so you are not left empty-handed"
           ],
           "answer": "Improve it, for example by getting a second real option",
-          "why": "Your strength comes from what you can actually do without a deal. A bluff can be called; a real option can’t."
+          "why": "If you really have another job lined up, you can calmly say no to a bad offer. If you bluff, the client only has to ask one more question and he no longer believes you."
         },
         {
           "q": "A buyer threatens: “Then we’ll simply switch to the competitor.” What do you look at to see how strong that alternative really is?",
@@ -598,7 +598,7 @@ export default {
             "“What will you need to report to your manager after this?”"
           ],
           "answer": "“What will you need to report to your manager after this?”",
-          "why": "It uncovers a constraint on their side that you can help solve. The others test their position."
+          "why": "He may have to show that he saved something. If you know that, you can help him, for example with a lower total for less work. The other questions are only about the price, and he can answer them with a quick yes or no."
         }
       ],
       "practice": [
@@ -792,7 +792,7 @@ export default {
             "The discount you give at the very end to close the deal"
           ],
           "answer": "What you offer that he can’t easily get elsewhere, in his own terms",
-          "why": "It moves the comparison from price alone to what replacing you would cost them."
+          "why": "The client now compares only the price. If you show what he loses by switching, for example that you already know his line, he compares more. With a discount you admit that you were too expensive."
         },
         {
           "q": "You know the client has to show his board a proposal next week. How do you use that in an honest way to stand stronger?",
@@ -1030,7 +1030,7 @@ export default {
           "why": "Even an arbitrary first number shifts what people see as reasonable. A wheel of fortune is enough. Tversky and Kahneman had people watch a wheel stop on 10 or 65 and then estimate what share of UN countries are African. The median guess was 25% after a 10 and 45% after a 65."
         },
         {
-          "q": "What makes a good first offer?",
+          "q": "In a fee talk you are going to name an amount first. How high is it best to set that first offer?",
           "options": [
             "As extreme as possible, so there is plenty of room to give",
             "Ambitious and backed by a reason you can explain",
@@ -1038,10 +1038,10 @@ export default {
             "Just under what you think the other side’s budget is"
           ],
           "answer": "Ambitious and backed by a reason you can explain",
-          "why": "Ambition leaves room; the reason keeps your credibility. An extreme offer without a basis can end the talk."
+          "why": "With a high offer you keep room to give something away. If you can explain where it comes from, the other side takes it seriously. If it is extreme and has no reason, the talk may stop right there."
         },
         {
-          "q": "The other side opens with a number you think is unreasonable. What should you do?",
+          "q": "The other side names an amount first, and you find it far too low. You want to keep talking, but not end up too cheap. What do you do?",
           "options": [
             "Counter with a number just above theirs, to show goodwill",
             "Argue point by point why their number is wrong, unrealistic and unfair",
@@ -1061,7 +1061,7 @@ export default {
           ],
           "answer": "€450 per week",
           "hint": "Use the length of this contract, in the unit the question asks for.",
-          "why": "€10,800 / 24 weeks = €450 per week."
+          "why": "€10,800 divided by 24 weeks is €450 per week. It is still the same contract, but per week the client sees more easily what he gets for his money."
         }
       ],
       "practice": [
@@ -1248,7 +1248,7 @@ export default {
       "said": "What you hear in projects: “I can move on that, if you can move on this.”",
       "recall": [
         {
-          "q": "What makes a concession conditional?",
+          "q": "A colleague advises you to make only conditional concessions in a fee talk. How do you recognise such a concession?",
           "options": [
             "It is valid until the end of this particular meeting",
             "It stays open as an offer for later, as long as the client doesn’t object",
@@ -1256,7 +1256,7 @@ export default {
             "It is phrased as “if you…, then I…”"
           ],
           "answer": "It is phrased as “if you…, then I…”",
-          "why": "The condition ties your step to one of theirs, so nothing is given for free."
+          "why": "You say, for example: “If you sign this week, then I can look at the fee.” If the other side does nothing, you don’t have to do anything either. That way you give nothing away for free."
         },
         {
           "q": "You offer a job of 30 days of work. In the talk you give ground three times: 4 days, then 2 and then 1 more. How many days are left?",
@@ -1306,21 +1306,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which of these statements are conditional concessions? Select all that apply.",
+          "q": "A client wants you to give something up. You only want to do that if you get something in return. Which sentences fit that? Select all that apply.",
           "kind": "all",
           "options": [
             "I’ll take 3% off the total so we can move on",
             "If you sign today, I can bring the start forward",
-            "If you deliver the data on day one, I’ll work a day less",
+            "If you deliver the data on day one, I’ll charge a day less",
             "I’ll see what I can do and let you know",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
           "answers": [
             "If you sign today, I can bring the start forward",
-            "If you deliver the data on day one, I’ll work a day less",
+            "If you deliver the data on day one, I’ll charge a day less",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
-          "why": "A conditional concession has the form “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back."
+          "why": "Such a sentence is called a conditional concession: “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back. Then the client learns that asking is enough."
         },
         {
           "q": "In a price talk you give ground step by step. Which explanation goes with which term?",
@@ -1402,7 +1402,7 @@ export default {
             "Put the issues together, so you can trade one against another"
           ],
           "answer": "Put the issues together, so you can trade one against another",
-          "why": "Settled one by one, every issue is a fight over one number. Together, a give on one can buy a gain on another."
+          "why": "If you discuss one issue at a time, it becomes a tug of war over one number each time. With all three on the table, you can for example lower the fee if you may start later."
         }
       ],
       "parts": [
@@ -1493,7 +1493,7 @@ export default {
             "You agree the fee now and leave the start date open for later"
           ],
           "answer": "You give something on the fee and ask for a faster start in return",
-          "why": "Because the sides value issues differently, both can end up with their top priority."
+          "why": "You get the quick start and he gets the lower fee: each of you wins on what matters most. If you give in on everything first and only then ask, he no longer has to do anything."
         },
         {
           "q": "You want to learn what the client values most without asking him directly. What can you best do?",
@@ -1520,15 +1520,15 @@ export default {
           "why": "A = 40 + 20 + 10 = 70 points. B needs 70 − 30 − 25 = 15 points from the start date."
         },
         {
-          "q": "Why can it hurt you to share your priorities too freely?",
+          "q": "You tell a client exactly which point in the negotiation matters most to you. Why can that hurt you?",
           "options": [
             "The client sees you as less professional once you name your preferences aloud",
             "The deal takes a lot longer to close because of it",
-            "A hard counterpart can use them to claim more",
+            "A hard counterpart can use that to demand more from you",
             "You can no longer offer packages to the other side afterwards"
           ],
-          "answer": "A hard counterpart can use them to claim more",
-          "why": "If they know what you care about most, they can make you pay for it. Share enough to trade, not everything."
+          "answer": "A hard counterpart can use that to demand more from you",
+          "why": "If he knows that you badly want to start soon, he can ask for a discount in return. Tell enough to be able to trade, but not how badly you need something."
         }
       ],
       "practice": [
@@ -1627,7 +1627,7 @@ export default {
             "Walk out yourself to show that you can’t be pressured like that"
           ],
           "answer": "Name the tactic calmly and test whether the deadline is real",
-          "why": "Many tactics lose their force once named. A real deadline can be explained; an invented one often moves."
+          "why": "Say, for example: “That is a hard deadline. What happens at five?” If it is real, the other side can explain it. If it is made up, there is often suddenly more time."
         }
       ],
       "parts": [
@@ -1962,7 +1962,7 @@ export default {
             "To build a file that proves the client is difficult to work with"
           ],
           "answer": "So the talk is about facts: what was asked, how much work, what was decided",
-          "why": "A log shows how small requests add up, without it turning personal."
+          "why": "A request of one hour seems like nothing, but ten of them cost more than a day. In the log you see them together. Then you talk with the client about what was asked, not about who is being difficult."
         },
         {
           "q": "A client asks for extra work in the same time and budget. What is the best response?",
@@ -2188,7 +2188,7 @@ export default {
             "“What rate would you accept, then?”"
           ],
           "answer": "“Too high compared with what?”",
-          "why": "It tells you what the comparison is: a budget, another quote, or a target. The others give ground or pressure before you know."
+          "why": "Perhaps another firm is cheaper but does less work. Or his budget has simply run out. Each needs a different answer. If you ask about a discount or a lower fee straight away, you have already half given in."
         },
         {
           "q": "A client wants a lower total. You want to keep your day rate, and you only lower the total if you get something in return. What can you ask for?",
@@ -2645,7 +2645,7 @@ export default {
             "When you ask for something in return at the next deal"
           ],
           "answer": "When you name it: “These two days are on us”",
-          "why": "A gesture the client does not see cannot be valued. Naming it turns it into a visible favour."
+          "why": "If the client doesn’t know that you worked two extra days, he thinks all went to plan. If you say it briefly, he sees that you did something for him. If you ask for something back later, it was not goodwill but a trade."
         }
       ],
       "practice": [
@@ -2732,7 +2732,7 @@ export default {
       "title": "Saying no and offering a trade",
       "pre": [
         {
-          "q": "Which reply is the clearest “no” that still protects the relationship?",
+          "q": "A colleague asks for an analysis this week, but your week is full. Which reply is a clear no and still protects the relationship?",
           "options": [
             "“I’ll see what I can do this week, and I’ll try to fit it in somewhere between the other things I have on.”",
             "“No, that’s impossible this week. Everyone knows the steering report is due on Friday, so I really can’t.”",
@@ -2833,7 +2833,7 @@ export default {
           "why": "Ury builds it in three parts: yes to what you protect (the report), a clear no, and yes to something that is possible (Monday). Your colleague understands why and can move on. Saying yes first and cancelling later is worse: by then he was counting on you."
         },
         {
-          "q": "Why give one real reason for a no instead of several?",
+          "q": "You say no to a request and give one real reason. You have three more. Why do you still stick to that one?",
           "options": [
             "Several reasons take too long to explain in a busy meeting",
             "More reasons give the other person more to argue with",
@@ -2841,7 +2841,7 @@ export default {
             "It doesn’t matter how many reasons you give, as long as they are true"
           ],
           "answer": "More reasons give the other person more to argue with",
-          "why": "Each extra reason is a new point to contest, and weak ones undermine the strong one."
+          "why": "People often pick your weakest reason and start arguing about it. If they knock that one down, your whole no seems wrong. With one good reason there is little to pick from."
         },
         {
           "q": "Your week is full and your manager asks you to take on another job. You say: “I can, if something else drops out. What can go?” What do you achieve with that?",
@@ -3049,16 +3049,16 @@ export default {
       "said": "What you hear in projects: “Thanks for the quick turnaround. Here’s what we can do, and by when.”",
       "recall": [
         {
-          "q": "What is assertiveness?",
+          "q": "A colleague asks whether you will finish his report tonight. You already have plans. Which reaction is assertive?",
           "hint": "Check for each option who gets something out of it, and who gives something up.",
           "options": [
-            "Getting your own way while keeping the other side calm and friendly",
-            "Giving way politely to avoid friction with more senior people",
-            "Pushing your view firmly and steadily until the other side agrees",
-            "Standing up for your view and needs while respecting the other’s"
+            "“How nice of you to ask me! Sanne must be better at this.”",
+            "“Oh, fine then. I’ll move my plans for you.”",
+            "“No. That report is your problem, not mine.”",
+            "“I can’t tonight. Tomorrow at nine I’ll help you.”"
           ],
-          "answer": "Standing up for your view and needs while respecting the other’s",
-          "why": "You say what you think and need, and you listen to the other person too. If you keep giving in politely, nobody knows what you want. If you push until the other agrees, you may get your way, but next time he won’t be keen to help."
+          "answer": "“I can’t tonight. Tomorrow at nine I’ll help you.”",
+          "why": "You stand up for what you need and take the other person into account. If you give in, he does not know it is too much for you. If you snap, he won’t be keen to help you next time. And passing it on sounds friendly, but does not say what you want."
         },
         {
           "q": "In a meeting you calmly said no to an extra job. In the evening you think: “Was I too harsh?” Many people make the same mistake at that point. What is probably going on?",
@@ -3108,7 +3108,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which of these lines are examples of apologetic hedging? Select all that apply.",
+          "q": "Sometimes you take the force out of your own sentence by apologising or hesitating. In which sentences does that happen? Select all that apply.",
           "kind": "all",
           "options": [
             "“Sorry to bother you, but could I just ask something?”",
@@ -3313,7 +3313,7 @@ export default {
             "Carry on quietly and do it your own way anyway"
           ],
           "answer": "Accept the decision, commit to it, and note what you advised",
-          "why": "He has the right to decide. Committing keeps trust; writing down your advice keeps you honest."
+          "why": "This is his decision to make, even if you see it differently. If you carry it out well, he will listen to you again next time. If you wrote down your advice, everyone knows later what you said."
         },
         {
           "q": "Someone senior to you makes a decision that you disagree with. Usually you say so and then accept it. When do you take it to someone above him after all?",
@@ -3535,7 +3535,7 @@ export default {
             "You repeat the other side’s view word for word, out of respect"
           ],
           "answer": "You calmly repeat the same short sentence instead of new arguments",
-          "why": "New arguments give the other side more to push against. One calm line holds the ground."
+          "why": "For example: “I understand, and the price stays as it is.” If you bring a new argument, the client has something to push against again. If you get louder each time, it turns into a fight."
         },
         {
           "q": "You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?",
@@ -3543,11 +3543,11 @@ export default {
           "options": [
             "You present it together, with one shared description of both options",
             "You put it to your own sponsor first, and the other side follows the same day",
-            "You put both managers in cc from now on on any email about this issue",
+            "You put both managers in cc from now on on emails about this issue",
             "The sponsor and you decide together, without the other side present"
           ],
           "answer": "You present it together, with one shared description of both options",
-          "why": "Neither side loses face, and the decider sees both options fairly."
+          "why": "The sponsor gets one fair account with both options. If you go to him alone first, the other side feels bypassed, and the sponsor has to work out who is right."
         },
         {
           "q": "A manager at the client told his team that your proposal will not go ahead. Now he likes it after all, but he does not dare to back down. How do you build a “golden bridge” for him?",
