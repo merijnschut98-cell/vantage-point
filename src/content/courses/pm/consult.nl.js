@@ -1347,9 +1347,9 @@ export default {
         },
         {
           id: 'levels',
-          title: 'Twee niveaus van relatie',
+          title: 'Niveaus van relatie',
           teach: [
-            'Schein beschrijft niveaus van relaties. Een niveau 1-relatie (Level 1 relationship) is rolgebonden en zakelijk, met professionele afstand: de klassieke adviseur. Een niveau 2-relatie is persoonlijk: je ziet elkaar als hele mensen en bent open en vol vertrouwen.\n\nHij pleit ervoor niveau 2 vanaf het allereerste contact op te bouwen, omdat klanten je dan eerder vertellen wat er echt speelt.',
+            'Edgar en Peter Schein beschrijven vier niveaus van relaties (Humble Leadership, 2018). Niveau -1 is dwang, niveau 3 is heel hecht, zoals goede vrienden. Voor jou tellen vooral de twee ertussen. Een niveau 1-relatie (Level 1 relationship) is rolgebonden en zakelijk, met professionele afstand: de klassieke adviseur. Een niveau 2-relatie is persoonlijk: je ziet elkaar als hele mensen en bent open en vol vertrouwen.\n\nEdgar Schein pleit ervoor niveau 2 vanaf het allereerste contact op te bouwen, omdat klanten je dan eerder vertellen wat er echt speelt.',
           ],
           why: [
             'Mensen praten openhartig tegen iemand die hen als mens ziet, niet als rol. Wat ze je dan vertellen, is vaak precies het stuk dat in een zakelijk gesprek wegblijft.',

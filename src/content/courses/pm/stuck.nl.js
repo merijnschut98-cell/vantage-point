@@ -1754,7 +1754,7 @@ export default {
           "id": "intro",
           "title": "Aanpak past bij probleem",
           "teach": [
-            "Projecten lopen vaak vast omdat de aanpak niet past bij het soort probleem. Het Cynefin-raamwerk (spreek uit: kuh-NEV-in, Welsh voor “leefgebied”) van Dave Snowden helpt dat te zien. Het werd bekend door een artikel van Snowden en Mary Boone in Harvard Business Review (2007).\n\nHet onderscheidt vier soorten situaties, plus een vijfde: wanorde (disorder), als je niet weet in welke je zit."
+            "Projecten lopen vaak vast omdat de aanpak niet past bij het soort probleem. Het Cynefin-raamwerk (spreek uit: kuh-NEV-in, Welsh voor “leefgebied”) van Dave Snowden helpt dat te zien. Het werd bekend door een artikel van Snowden en Mary Boone in Harvard Business Review (2007).\n\nHet onderscheidt vier soorten situaties, plus een vijfde: wanorde (disorder, nu ook “confused” genoemd), als je niet weet in welke je zit."
           ],
           "why": [
             "Een aanpak werkt alleen als die past bij hoe oorzaak en gevolg zich verhouden. Kies je de verkeerde, dan werk je hard op een manier die het probleem niet raakt."
@@ -1770,7 +1770,7 @@ export default {
           "id": "known",
           "title": "Eenvoudig en gecompliceerd",
           "teach": [
-            "Eenvoudig (simple, later “obvious” en daarna “clear” genoemd): oorzaak en gevolg zijn voor iedereen duidelijk. Je herkent de situatie, ordent haar en past de bekende werkwijze toe.\n\nGecompliceerd (complicated): er is een antwoord, maar je hebt een expert of een analyse nodig. Je onderzoekt, analyseert en handelt dan. Een trillende pomp of een OEE-berekening die niet klopt, is meestal gecompliceerd: zoek de specialist."
+            "Eenvoudig (simple, later “obvious” en daarna “clear” genoemd): oorzaak en gevolg zijn voor iedereen duidelijk. Je herkent de situatie, ordent haar en past de bekende werkwijze toe (waarnemen, ordenen, reageren).\n\nGecompliceerd (complicated): er is een antwoord, maar je hebt een expert of een analyse nodig. Je onderzoekt en analyseert, en handelt dan (waarnemen, analyseren, reageren). Een trillende pomp of een OEE-berekening die niet klopt, is meestal gecompliceerd: zoek de specialist."
           ],
           "why": [
             "Als de relatie tussen oorzaak en gevolg vaststaat, is het antwoord al ergens aanwezig: in een procedure of bij een expert. Zoeken bij die bron bespaart veel experimenteren."
@@ -1804,7 +1804,7 @@ export default {
           "id": "chaos",
           "title": "Chaos en de typische fout",
           "teach": [
-            "Chaotisch (chaotic): geen tijd om te begrijpen. Eerst handelen om te stabiliseren, zoals bij een grote storing of een veiligheidsincident; daarna pas analyseren.\n\nDe typische fout in een vastgelopen project: een complex probleem behandelen als gecompliceerd. Het team blijft analyseren en wacht op het ene juiste antwoord, terwijl dat er vooraf niet is. Het omgekeerde gebeurt ook: experimenteren waar een expert het antwoord gewoon weet."
+            "Chaotisch (chaotic): geen tijd om te begrijpen. Eerst handelen om te stabiliseren, zoals bij een grote storing of een veiligheidsincident; daarna pas analyseren (handelen, waarnemen, reageren).\n\nDe typische fout in een vastgelopen project: een complex probleem behandelen als gecompliceerd. Het team blijft analyseren en wacht op het ene juiste antwoord, terwijl dat er vooraf niet is. Het omgekeerde gebeurt ook: experimenteren waar een expert het antwoord gewoon weet."
           ],
           "why": [
             "Als er geen tijd is om te begrijpen, groeit de schade terwijl je analyseert; eerst stabiliseren geeft ruimte om daarna na te denken. Analyseren bij een complex probleem houdt je team juist in cirkels."
