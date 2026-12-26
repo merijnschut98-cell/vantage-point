@@ -109,7 +109,7 @@ export default {
       q: 'A planner chooses a station that can cope with 19 out of 20 winters. A councillor is alarmed: “So one winter in twenty it is too small. You are gambling with our residents.” What is the best answer?',
       options: ['“You are right, we will build for the harshest winter imaginable”', '“One winter in twenty is rare, so we forget about that risk”', '“We take that risk knowingly, and we have a plan for it”', '“In that one winter the station is big enough too”'],
       answer: '“We take that risk knowingly, and we have a plan for it”',
-      why: 'Building for any imaginable winter costs a lot and opens up streets years too early. A small risk is fine if you say so honestly and are prepared. For example: measure the station, step in on time and have an emergency solution ready. Waving it away is what makes it a gamble, and denying that one winter is untrue.',
+      why: 'Building for any imaginable winter costs a lot and opens up streets years too early. A small risk is fine if you say so honestly and are prepared. For example: measure the station, step in on time and have an emergency solution ready. Waving it away is what makes it a gamble, and in that one winter the station really is too small.',
     },
     // ---- design: Network design and redundancy ----
     {
@@ -207,7 +207,7 @@ export default {
       q: 'A hospital gets its power through one cable. A second one costs €150,000 a year. A planner works out that the risk of an outage is worth €60,000 a year. “So no second cable,” he says. What do you advise him?',
       options: ['Put the decision to someone who is allowed to take this risk', 'Take a higher amount per hour of outage, until the cable pays off', 'Stick to the sum, because it weighs customers equally', 'Make the hospital itself pay part of the second cable'],
       answer: 'Put the decision to someone who is allowed to take this risk',
-      why: 'The sum is useful, but human lives do not fit neatly into euros. That is why someone with that authority has to choose knowingly. Sharing the bill moves the costs, but does not say who takes the risk. Also look at something cheaper, such as an emergency generator. Turning the numbers until you like the answer is no longer a calculation.',
+      why: 'The sum is useful, but human lives do not fit neatly into euros. That is why someone with that authority has to choose knowingly. Sharing the bill moves the costs, but does not say who takes the risk. Also look at something cheaper, such as an emergency generator. Changing the numbers until you like the answer is not calculating.',
     },
     {
       id: 'b20',

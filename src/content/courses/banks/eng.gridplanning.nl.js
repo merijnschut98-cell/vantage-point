@@ -109,7 +109,7 @@ export default {
       q: 'Een planner kiest een station dat 19 van de 20 winters aankan. Een wethouder schrikt: “Dus eens in de twintig winters is het te klein. U gokt met onze inwoners.” Wat is het beste antwoord?',
       options: ['“U heeft gelijk, we bouwen voor de zwaarst denkbare winter”', '“Eens in de twintig winters is zeldzaam, dat risico vergeten we”', '“Dat risico nemen we bewust, en we hebben er een plan voor”', '“Ook in die ene winter is het station groot genoeg”'],
       answer: '“Dat risico nemen we bewust, en we hebben er een plan voor”',
-      why: 'Bouwen voor elke denkbare winter kost veel geld en legt straten jaren te vroeg open. Een klein risico nemen mag, zolang je het eerlijk zegt en voorbereid bent. Bijvoorbeeld: het station meten, op tijd ingrijpen en een noodoplossing klaar hebben. Wegwuiven maakt het pas een gok, en de laatste winter ontkennen klopt niet.',
+      why: 'Bouwen voor elke denkbare winter kost veel geld en legt straten jaren te vroeg open. Een klein risico nemen mag, zolang je het eerlijk zegt en voorbereid bent. Bijvoorbeeld: het station meten, op tijd ingrijpen en een noodoplossing klaar hebben. Wegwuiven maakt het pas een gok, en in die ene winter is het station echt te klein.',
     },
     // ---- design: Netontwerp en redundantie ----
     {
