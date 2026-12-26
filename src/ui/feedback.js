@@ -567,8 +567,9 @@ export function renderFeedback(app, params, root) {
   add(t('fixTitle'), fixCard.el);
   add(t('lbAskTitle'), askRecord);
 
-  // The last card: what he did better than before, the things a swipe cannot do, and the way on.
-  const onward = h('button', { type: 'button', class: 'btn btn-ghost round-next', 'data-back': '', onclick: onNext },
+  // The last card: what he did better than before, the things a swipe cannot do, and the way on. That one comes where the
+  // arrow of the card before was, so the second of two quick taps there does nothing.
+  const onward = h('button', { type: 'button', class: 'btn btn-quiet round-next', 'data-back': '', onclick: (e) => { if (!(e.detail > 0) || Date.now() - endAt >= DOUBLE_MS) onNext(); } },
     toLesson ? t('drillBack') : app.session && app.session.index + 1 >= app.session.prompts.length ? t('finish') : t('next'));
   if (!key && !shadowRound) renderCoach('nokey');
   add(t('roundEnd'), h('h2', { class: 'card-title round-end' }, t('roundEnd')), pbCard,
@@ -576,11 +577,10 @@ export function renderFeedback(app, params, root) {
     h('div', { class: 'round-acts' },
       h('button', { type: 'button', class: 'btn btn-ghost say-again', onclick: sayAgain }, ico('repeat'), ' ', t('sayItAgain')),
       shadowRound ? null : challengeBtn(),
-      shadowRound ? null : friendBtn(),
-      onward));
+      shadowRound ? null : friendBtn()));
 
   cards.forEach((el, i) => {
-    if (i) el.append(h('div', { class: 'reel-row' }, arrow('prev'), i < cards.length - 1 ? arrow('next') : null));
+    if (i) el.append(h('div', { class: 'reel-row' }, arrow('prev'), i < cards.length - 1 ? arrow('next') : onward)); // on the last card the way on stands where the arrow was, always in sight
   });
   const firstRow = () => roundEl.append(h('div', { class: 'reel-row' }, arrow('next')));
   mount();

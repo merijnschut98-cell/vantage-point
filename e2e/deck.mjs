@@ -19,7 +19,9 @@ export async function toCard(page, selector) {
 
 // To the last card and on: the next round, the lesson or the done screen.
 export async function goOn(page) {
-  await (await toCard(page, '.round-next')).click();
+  const next = await toCard(page, '.round-next');
+  await page.waitForTimeout(600); // it takes no tap in the first half second
+  await next.click();
 }
 
 // The self-rating (1 to 5), on its card.

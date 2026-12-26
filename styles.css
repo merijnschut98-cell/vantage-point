@@ -1469,7 +1469,8 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .fb-card .fc-back .fc-title { font-size: var(--text-lg); }
 .fb-card .round-acts { margin-top: auto; padding-bottom: 8px; }
 .fb-card .turn-change { align-self: flex-start; min-height: 44px; padding-left: 0; color: var(--muted); }
-.fb-card .btn.small, .fb-card summary { min-height: 44px; }
+.fb-card .btn.small, .fb-card summary { min-height: 44px; min-width: 44px; }
+.reel-card.fb-card > .reel-row .round-next { width: auto; min-width: 44px; margin-left: auto; padding: 0 12px; white-space: nowrap; }
 .fb-card .stronger-text, .fb-card .self-fix, .fb-card .coach-line { overflow-wrap: anywhere; }
 .fb-card .fc-face .row { flex-wrap: wrap; }
 @media (max-width: 479px) {

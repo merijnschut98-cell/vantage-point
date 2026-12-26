@@ -1539,6 +1539,37 @@ await step('state persisted after reload', async () => {
   await shot('06-home-after');
 });
 
+await step('the app closed on a card after a take, and a second tab: the round counts once, with its rating', async () => {
+  const c = await browser.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: 'block' });
+  await c.addInitScript(() => { try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true, swipeSeen: true }, settings: { lang: 'nl', mode: 'type' } })); } catch { /* a frame */ } });
+  const start = async () => { const p = await c.newPage(); await p.goto(BASE); await p.locator('#app[data-started]').waitFor(); return p; };
+  const p = await start();
+  const take = () => p.evaluate(async () => {
+    const { drillPrompt } = await import('./src/core/lessondrill.js');
+    window.__app.session = null;
+    window.__app.go('feedback', { prompt: drillPrompt({ id: 'real', promptId: 'work:w01' }, window.__app.content), transcript: 'ik denk dat het plan goed is en we beginnen morgen met de eerste stap', durationS: 30, targetS: 60, mode: 'type', audio: null });
+  });
+  const stored = (q) => q.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); return [s.history.length, s.history[0]?.rating ?? null, s.xp, !!s.ui.pendingRound].join(); });
+  const is = async (q, want, where) => { const got = await stored(q); if (got !== want) throw new Error(`${where}: ${got}, not ${want}`); };
+  await take();
+  await rate(p, 4);
+  await is(p, '0,,0,true', 'on the card');
+  await p.reload();
+  await p.locator('#app[data-started]').waitFor();
+  const [n, rating, xp] = (await stored(p)).split(',');
+  if (n !== '1' || rating !== '4' || !(Number(xp) > 0)) throw new Error(`after the start: ${await stored(p)}`);
+  await p.reload();
+  await p.locator('#app[data-started]').waitFor();
+  await is(p, `1,4,${xp},false`, 'after a second start');
+  await take();
+  const q = await start(); // this one counts the waiting round
+  if (!(await stored(q)).startsWith('2,')) throw new Error(`second tab: ${await stored(q)}`);
+  await rate(p, 2);
+  await goOn(p);
+  if (!(await stored(p)).startsWith('2,2,') || (await stored(p)).endsWith('true')) throw new Error(`first tab after it: ${await stored(p)}`);
+  await c.close();
+});
+
 await step('mic denied falls back to typing', async () => {
   await page.evaluate(() => { window.__speechMode = 'deny'; });
   await page.locator('.drill-minute').click();

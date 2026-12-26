@@ -365,10 +365,21 @@ test('the end card holds what a swipe cannot do; one Next, and no filled button'
   const w = world();
   const end = w.to(t('roundEnd'));
   assert.ok(w.find(t('sayItAgain'), end));
-  assert.ok(w.find(t('next'), end));
+  assert.ok(w.find(t('next'), end.querySelector('.reel-row')), 'in the row that stays in sight, also when the card is longer than the screen');
   assert.equal(end.querySelectorAll('.btn-primary').length, 0);
   assert.equal(end.querySelector('.reel-next'), null);
   w.leave();
+});
+
+test('the way on takes the place of the arrow: the second of two quick taps there does not leave', async () => {
+  const w = world();
+  w.to(t('roundEnd'));
+  const tap = () => w.onward().dispatch('click', { detail: 1 });
+  tap();
+  assert.deepEqual(w.app.calls, []);
+  await tick(550);
+  tap();
+  assert.equal(w.app.ended.length, 1);
 });
 
 test('a swipe past the end takes a moment: the second of two quick swipes does not leave', async () => {
