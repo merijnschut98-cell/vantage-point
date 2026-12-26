@@ -88,7 +88,7 @@ export default {
           q: 'Je zit in een rijdende trein en een foto bij een nieuwsbericht laadt heel traag. Om je heen kijken veel reizigers video. Waardoor kan dat komen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Volg de foto van de server tot in je hand. Welk stuk verandert er doordat je rijdt?',
-          options: ['Je rijdt steeds verder weg van de server met de foto', 'Je telefoon stapt telkens over op een andere zendmast', 'De wanden en ramen houden een deel van het signaal tegen', 'De foto begint bij elke nieuwe mast weer van voren af aan', 'Veel reizigers gebruiken tegelijk dezelfde zendmast'],
+          options: ['Je rijdt weg van de server waar de foto op staat', 'Je telefoon stapt telkens over op een andere zendmast', 'De wanden en ramen houden een deel van het signaal tegen', 'De foto begint bij een nieuwe mast weer van voren af aan', 'Veel reizigers gebruiken tegelijk dezelfde zendmast'],
           answers: ['Je telefoon stapt telkens over op een andere zendmast', 'De wanden en ramen houden een deel van het signaal tegen', 'Veel reizigers gebruiken tegelijk dezelfde zendmast'],
           why: 'Het zit in het draadloze stuk: overstappen tussen masten, een trein die het signaal tegenhoudt en een mast die je deelt. De afstand tot de server doet er weinig toe. En door de pakketjes hoeft alleen opnieuw te komen wat ontbreekt.',
         },
@@ -223,8 +223,9 @@ export default {
         },
         {
           q: 'In een smalle straat ontvangt je telefoon het signaal van maar twee navigatiesatellieten. Dat is te weinig om je plek te vinden. Waarom?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Elke satelliet geeft je een afstand. Wat weet je met weinig afstanden nog niet?',
-          options: ['Het signaal van twee satellieten is samen te zwak', 'De een stuurt de tijd en de ander de kaart, je plek ontbreekt', 'Je telefoon heeft er uit elke windrichting één nodig', 'Met twee afstanden blijven er nog veel plekken mogelijk'],
+          options: ['Het signaal van twee satellieten is samen te zwak', 'De een stuurt de tijd en de ander de kaart, je plek ontbreekt', 'Er moet er één uit het noorden en één uit het zuiden komen', 'Met twee afstanden blijven er nog veel plekken mogelijk'],
           answer: 'Met twee afstanden blijven er nog veel plekken mogelijk',
           why: 'Elke afstand sluit plekken uit. Met twee zijn er nog heel veel over, en de fout van de klok in je telefoon is ook onbekend. Daarom zijn er minstens vier nodig. Er hoeft er niet één uit elke windrichting te komen.',
         },
@@ -402,12 +403,13 @@ export default {
           q: 'Een autofabriek staat stil omdat er te weinig chips zijn. De directeur vraagt waarom dat niet in een paar weken is opgelost. Wat kun je antwoorden? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Denk aan de fabriek, het maken zelf en het ontwerp.',
-          options: ['Voor elke chip in een auto is een EUV-machine nodig', 'Een nieuwe chipfabriek opzetten duurt jaren', 'Een chip gaat door honderden stappen, dat kan maanden duren', 'ASML verdeelt de chips en laat telefoonmakers voorgaan', 'Een chip van een andere maker past niet zomaar in de auto'],
+          options: ['Zonder EUV-machine kun je de chips in een auto niet maken', 'Een nieuwe chipfabriek opzetten duurt jaren', 'Een chip gaat door honderden stappen, dat kan maanden duren', 'ASML verdeelt de chips en laat telefoonmakers voorgaan', 'Een chip van een andere maker past niet zomaar in de auto'],
           answers: ['Een nieuwe chipfabriek opzetten duurt jaren', 'Een chip gaat door honderden stappen, dat kan maanden duren', 'Een chip van een andere maker past niet zomaar in de auto'],
           why: 'Een fabriek bouwen, een chip maken en een ander type inpassen kosten alle drie tijd. EUV is voor de fijnste lagen; veel chips in een auto kunnen zonder. ASML verkoopt machines en gaat niet over wie de chips krijgt.',
         },
         {
           q: 'Je werkt bij een Nederlandse maker van chipmachines. Een klant buiten de EU wil er een kopen en vraagt om snelle levering. De machine staat op de lijst waarvoor een vergunning nodig is. Wat vertel je de klant?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Wie beslist hier, en op welk moment?',
           options: ['We vragen eerst een vergunning aan, en het antwoord kan nee zijn', 'Het mag niet, machines op die lijst blijven binnen de EU', 'We leveren nu en melden de verkoop daarna bij de overheid', 'Het mag, zodra u schriftelijk belooft er geen wapens mee te maken'],
           answer: 'We vragen eerst een vergunning aan, en het antwoord kan nee zijn',
@@ -426,9 +428,9 @@ export default {
           q: 'Je klant bouwt machine-onderdelen met tientallen soorten chips en is bang voor een nieuw chiptekort. Er is tijd voor één eerste stap, en geld komt er pas als duidelijk is waarvoor. Wat is de beste stap?',
           kind: 'best',
           hint: 'Wat moet je weten voordat je geld uitgeeft aan een oplossing?',
-          options: ['Een jaar voorraad kopen van alle onderdelen met een chip', 'Voor elke chip een tweede leverancier contracteren', 'Uitzoeken welke chips het moeilijkst te vervangen zijn', 'Afwachten tot er meer chipfabrieken in Europa draaien'],
+          options: ['Een jaar voorraad kopen van onderdelen met een chip', 'Voor de duurste chips een tweede leverancier contracteren', 'Uitzoeken welke chips het moeilijkst te vervangen zijn', 'Afwachten tot er meer chipfabrieken in Europa draaien'],
           answer: 'Uitzoeken welke chips het moeilijkst te vervangen zijn',
-          close: 'Een jaar voorraad kopen van alle onderdelen met een chip',
+          close: 'Een jaar voorraad kopen van onderdelen met een chip',
           why: 'Met dat overzicht weet de klant waar het geld heen moet. Zonder koop je dure voorraad van chips die je overal kunt krijgen. Een jaar voorraad is wel de beste stap als al bekend is welke chip kritiek is en er maar één maker van is.',
         },
         {
@@ -459,6 +461,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: een chatbot die niet op internet kan, geeft je de openingstijden van een kleine werkplaats in jouw dorp. Netjes per dag, zonder twijfel. Hoe komt hij daar waarschijnlijk aan?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Denk aan wat zo’n programma doet als het iets niet weet.',
           options: ['Hij zocht ze op in een database met adressen', 'Iemand bij de aanbieder voerde ze vooraf in', 'Hij bedacht tijden die geloofwaardig klinken', 'Hij haalde ze uit de kaarten-app op je telefoon'],
           answer: 'Hij bedacht tijden die geloofwaardig klinken',
@@ -543,7 +546,7 @@ export default {
         {
           q: 'Je vraagt een chatbot twee keer om een openingszin voor dezelfde mail. Je krijgt twee verschillende zinnen. Wat verklaart dat?',
           hint: 'Hoe komt zo’n zin tot stand, in één keer of stap voor stap?',
-          options: ['Hij pakt steeds de volgende zin uit een vaste lijst', 'Hij merkte dat je de eerste zin niet goed vond', 'Hij kreeg tussen je twee vragen nieuwe kennis erbij', 'Hij bouwt de zin woord voor woord en kan anders kiezen'],
+          options: ['Hij pakt de volgende zin uit een vaste lijst', 'Hij merkte dat je de eerste zin niet goed vond', 'Hij kreeg tussen je twee vragen nieuwe kennis erbij', 'Hij bouwt de zin woord voor woord en kan anders kiezen'],
           answer: 'Hij bouwt de zin woord voor woord en kan anders kiezen',
           why: 'Bij elk volgend woord zijn er meer kandidaten die passen, en het model hoeft niet steeds dezelfde te kiezen. Een andere keuze vroeg in de zin geeft een heel andere zin. Er is geen vaste lijst met antwoorden.',
         },
@@ -566,6 +569,7 @@ export default {
         {
           q: 'Je team wil een chatbot vaker gebruiken, maar niemand heeft tijd om de uitkomst na te kijken. Welke klussen kun je hem dan toch geven? Kies alle juiste antwoorden.',
           kind: 'all',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
           hint: 'Stel je bij elke klus voor dat er één fout in zit. Wat gebeurt er dan?',
           options: ['Uit een tabel halen hoeveel een hijsband mag dragen', 'Twintig vragen bedenken voor een rondgang in de fabriek', 'Uit meetrapporten halen welke onderdelen zijn afgekeurd', 'De klant mailen hoeveel uitval er vorige maand was', 'Ideeën geven voor de naam van een verbeterproject'],
           answers: ['Twintig vragen bedenken voor een rondgang in de fabriek', 'Ideeën geven voor de naam van een verbeterproject'],
