@@ -70,9 +70,9 @@ Basis: branddriehoek, brandstof, koolmonoxide. Werkkennis: rendement, kilowattuu
 
 ## Model cards
 
-`world.how.burn.triangle` (shape `blocks` with `under`, which is on branch next-814), `world.how.convert.chain` (shape `shrink`), `world.how.claim.ladder` (shape `steps`), all `own: true`. A real triangle is better; until it exists `blocks` is right in meaning.
+`world.how.burn.triangle` (shape `triangle`, `src/ui/modelworld.js`), `world.how.convert.chain` (shape `shrink`), `world.how.claim.ladder` (shape `steps`), all `own: true`.
 
-Triangle shape to build (`shape: 'triangle'`, `draw: { inside, sides: [3 labels] }`): an equal-sided triangle, about 220 wide and 190 high, in the 300 wide drawing. Three thick sides of the same colour and weight, small gaps at the corners, so that each side reads as a part you can take away. No arrows and no numbers. `inside` in the middle ("Vuur"). The labels stand outside: the first left of the left side, the second right of the right side, both level with the middle and wrapped at 70 wide, the third centred under the base. Exactly three sides. The card changes to it by replacing `draw`; the back stays.
+Triangle, built 2026-12-26: three loose sides of the same length and colour with a gap at every corner, a flame in the middle, no arrows. Checked against the NIPV handbook (chapter 2: three sides, together a fire). It names the third side temperature; the lesson says heat, which means the same here.
 
 Fridge with the door open (convert r4): own reasoning from the heat pump card and conservation of energy; no source page.
 

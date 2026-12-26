@@ -2,18 +2,16 @@
 const L = (nl, en) => ({ nl, en });
 
 export default {
-  // Three equal conditions without an order, so no steps shape. `blocks` with `under` is on branch next-814. A real triangle
-  // (three sides with their names, the fire in the middle) would be the known picture: see README-pattern.md.
   'world.how.burn.triangle': {
-    shape: 'blocks',
+    shape: 'triangle',
     name: L('Branddriehoek', 'Fire triangle'),
     own: true,
-    alt: L('Eén blok vuur, gedragen door drie gelijke blokken: brandstof, zuurstof en warmte, elk met een voorbeeld.', 'One block, fire, carried by three equal blocks: fuel, oxygen and heat, each with an example.'),
+    alt: L('Driehoek van drie losse zijden met een vlam in het midden: links brandstof, rechts zuurstof, onder warmte.', 'Triangle of three separate sides with a flame in the middle: fuel on the left, oxygen on the right, heat below.'),
     draw: {
-      note: L('drie dingen tegelijk', 'three things at the same time'),
-      top: L('Vuur', 'Fire'),
-      points: [L('brandstof', 'fuel'), L('zuurstof', 'oxygen'), L('warmte', 'heat')],
+      inside: L('Vuur', 'Fire'),
+      sides: [L('brandstof', 'fuel'), L('zuurstof', 'oxygen'), L('warmte', 'heat')],
       under: [L('hout, gas, vet, papier', 'wood, gas, fat, paper'), L('uit de lucht', 'from the air'), L('genoeg om te branden', 'enough to burn')],
+      note: L('haal één zijde weg en het vuur dooft', 'take one side away and the fire goes out'),
     },
     parts: [
       [L('Brandstof', 'Fuel'), L('Wat er brandt: hout, gas, vet, papier. Is het op, dan stopt het vuur.', 'What burns: wood, gas, fat, paper. When it runs out, the fire stops.')],
@@ -63,7 +61,55 @@ export default {
     ],
     work: L('Een fabriek bespaart 2 GWh per jaar. Op de ladder is dat het verbruik van zo’n 800 huishoudens: veel voor een fabriek, weinig voor Nederland.', 'A factory saves 2 GWh a year. On the ladder that is what about 800 households use: a lot for a factory, little for the Netherlands.'),
   },
-  // Weather. The cards for a front and for the plume wait for a drawing of their own: see README-weather.md.
+  // Weather.
+  'world.how.sky.front': {
+    shape: 'fronts',
+    name: L('Een front van opzij', 'A front from the side'),
+    own: true,
+    alt: L('Doorsnede van een lagedrukgebied: links een steil koufront met een hoge wolk en buien, rechts een flauw warmtefront met sluierwolken en motregen.', 'Cross-section of a low: on the left a steep cold front with a tall cloud and showers, on the right a shallow warm front with thin cloud and drizzle.'),
+    draw: {
+      clear: L('opklaring', 'clearing'),
+      high: L('sluierwolken', 'high, thin cloud'),
+      cold: L('koude lucht', 'cold air'),
+      warm: L('warme lucht', 'warm air'),
+      coldFront: L('koufront', 'cold front'),
+      warmFront: L('warmtefront', 'warm front'),
+      showers: L('buien', 'showers'),
+      drizzle: L('motregen', 'drizzle'),
+      move: L('het weer trekt naar rechts', 'the weather moves to the right'),
+    },
+    parts: [
+      [L('Warmtefront', 'Warm front'), L('Lichte, warme lucht glijdt langzaam over de koude lucht: sluierwolken, dan motregen.', 'Light, warm air slides slowly over the cold air: high, thin cloud, then drizzle.')],
+      [L('Koufront', 'Cold front'), L('Koude lucht duwt de warme lucht steil omhoog: felle buien.', 'Cold air pushes the warm air up steeply: heavy showers.')],
+      [L('Opklaring', 'Clearing'), L('Achter het koufront klaart het meestal op.', 'Behind the cold front it usually clears.')],
+      [L('Let op', 'Note'), L('Een echt warmtefront is veel flauwer.', 'A real warm front is far less steep.')],
+    ],
+    work: L('Je tent staat rechts in de tekening, en het weer trekt naar rechts. De opklaring komt dus als laatste bij je aan.', 'Your tent stands on the right of the drawing, and the weather moves to the right. So the clearing is the last to reach you.'),
+  },
+  'world.how.chaos.plume': {
+    shape: 'plume',
+    name: L('De pluim', 'The plume'),
+    own: true,
+    alt: L('Grafiek van de temperatuur over twee weken: een middelste lijn met een binnenste en een buitenste band, die naar rechts steeds breder worden.', 'Graph of the temperature over two weeks: a middle line with an inner and an outer band, which get wider and wider to the right.'),
+    draw: {
+      y: L('temperatuur', 'temperature'),
+      from: L('vandaag', 'today'),
+      to: L('over twee weken', 'in two weeks'),
+      narrow: L('smal is zekerder', 'narrow is more certain'),
+      wide: L('breed is onzeker', 'wide is uncertain'),
+      line: L('middelste uitkomst', 'middle result'),
+      half: L('de helft van de uitkomsten', 'half of the results'),
+      most: L('90 procent van de uitkomsten', '90 percent of the results'),
+      days: [[46, 47, 48, 49, 50], [46, 50, 52, 54, 57], [35, 43, 49, 55, 63], [29, 42, 54, 65, 77], [18, 36, 51, 67, 86], [13, 34, 52, 70, 93]],
+    },
+    parts: [
+      [L('Lijn', 'Line'), L('De middelste uitkomst van ongeveer vijftig berekeningen. Geen belofte.', 'The middle result of about fifty calculations. Not a promise.')],
+      [L('Binnenste band', 'Inner band'), L('Hier ligt de helft van de uitkomsten. Bij het KNMI donker.', 'Here lies half of the results. The KNMI draws it dark.')],
+      [L('Buitenste band', 'Outer band'), L('Hier ligt 90 procent van de uitkomsten. Bij het KNMI licht.', 'Here lie 90 percent of the results. The KNMI draws it light.')],
+      [L('Breedte', 'Width'), L('Smal is zekerder, breed is onzeker.', 'Narrow is more certain, wide is uncertain.')],
+    ],
+    work: L('Vandaag plan je een klus: over twee weken de schutting verven. De band voor de temperatuur is dan breed. Koop de verf gerust, maar kies de dag later.', 'Today you plan a job: paint the fence in two weeks. The band for the temperature is wide by then. Do buy the paint, but pick the day later.'),
+  },
   // The arrow of `stairs` points at the lowest step, so the note names that step.
   'world.how.forecast.codes': {
     shape: 'stairs',

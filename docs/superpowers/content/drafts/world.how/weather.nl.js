@@ -45,6 +45,7 @@ export default {
           why: ['Warme lucht is lichter dan koude. Waar de twee elkaar raken, gaat de warme dus omhoog, koelt af en maakt wolken en regen.'],
           simpler: ['Stel je een schuine helling van koude lucht voor. De warme lucht glijdt er langzaam tegenop. Ver vooruit zie je al de hoogste, dunste wolken.'],
           ask: ['r2', 'c1'],
+          model: { id: 'world.how.sky.front', after: 0 },
         },
         {
           id: 'place',
@@ -89,11 +90,11 @@ export default {
           why: 'Warme lucht is licht en stijgt. Hogerop koelt ze af en kan ze minder waterdamp vasthouden. Waterdamp zelf zie je niet: een wolk bestaat uit druppeltjes of ijs. Lucht die zakt, wordt juist warmer en droger.',
         },
         {
-          q: 'Je werkt buiten op een bouwplaats. Vanmorgen zag je dunne sluierwolken, en nu motregent het al uren. Volgens het weerbericht trekt er een warmtefront over. Wat volgt daarna meestal?',
-          hint: 'Een front is een grens tussen warme en koude lucht. Welke lucht komt er na de warme?',
-          options: ['Dagenlang motregen, want zo’n front blijft hangen', 'Een koufront met fellere buien, daarna opklaringen', 'Een strakblauwe lucht, direct na de motregen', 'Een hogedrukgebied, met dagen zon en weinig wind'],
-          answer: 'Een koufront met fellere buien, daarna opklaringen',
-          why: 'Na een warmtefront komt meestal een koufront. Dat geeft stevigere buien. Pas daarna klaart het op en zie je verder. Een front kan vertragen, maar dat is de uitzondering. Laat het zeil dus nog even liggen als de motregen stopt.',
+          q: 'Je repareert een dak, en een zeil houdt de regen tegen. Na uren motregen is het droog en zachter. Op de weerkaart is het warmtefront voorbij, maar het koufront nog niet. Een collega wil het zeil weghalen. Wat zeg je?',
+          hint: 'In welke lucht zit je nu, en wat doet het front dat nog komt daarmee?',
+          options: ['Haal maar weg, na een warmtefront blijft het dagen droog', 'Laat liggen, het koufront brengt nog fellere buien', 'Haal maar weg, het koufront brengt juist droge lucht', 'Laat liggen, straks motregent het weer urenlang'],
+          answer: 'Laat liggen, het koufront brengt nog fellere buien',
+          why: 'Je zit nu in de warme lucht tussen de twee fronten. Het koufront duwt die lucht steil omhoog, en dat geeft meestal felle buien. De urenlange motregen hoorde bij het warmtefront, en dat is voorbij. Klaart het na de buien op, dan kan het zeil weg.',
         },
         {
           q: 'Je collega uit Den Helder zegt dat het bij haar in oktober veel buiiger is dan in Midden-Limburg. Ze wil weten hoe dat komt. Wat leg je uit?',
@@ -124,11 +125,11 @@ export default {
           lintOk: 'offtopic: de kaart noemt de dug-out, maar de lint herkent de optie niet als woord uit de les',
         },
         {
-          q: 'Een lagedrukgebied trekt over Nederland: eerst met een warmtefront, daarna met een koufront. Zet wat je meestal ziet in de juiste volgorde.',
+          q: 'Een vriendin kampeert en stuurt je vier berichten over het weer. Die dag trekt er eerst een warmtefront over de camping en daarna een koufront. In welke volgorde kwamen haar berichten waarschijnlijk binnen?',
           kind: 'order',
           hint: 'Wat zie je al van ver, en wat pas als de koude lucht er is?',
-          items: ['Hoge, dunne sluierwolken', 'Lichte regen of motregen', 'Fellere buien', 'Opklaringen en beter zicht'],
-          why: 'De dunne hoge wolken lopen voor het warmtefront uit. Daarna zakt de bewolking en motregent het. Het koufront brengt de stevige buien, en erachter klaart het meestal op.',
+          items: ['De zon schijnt door een dun, wit waas', 'Het miezert al uren en alles is klam', 'Ineens een stortbui, we schuilen in het washok', 'Het is droog en ik zie de kerktoren weer scherp'],
+          why: 'Het witte waas is hoge sluierbewolking, die ver voor het warmtefront uit loopt. Het warmtefront zelf geeft vaak uren motregen. De stortbui hoort bij het koufront, en daarachter klaart het meestal op en wordt het zicht beter.',
         },
         {
           q: 'Je legt een nieuwe collega uit waar wind en regen vandaan komen. Welke oorzaak hoort bij welk weer?',
@@ -351,6 +352,7 @@ export default {
           why: ['Eén lijn verbergt hoe ver de uitkomsten uit elkaar liggen. De band laat zien wat er nog meer kan gebeuren.'],
           simpler: ['Zie de pluim als rook die uitwaaiert. Dicht bij de schoorsteen is hij smal en weet je waar hij is. Verder weg kan hij alle kanten op.'],
           ask: ['r2'],
+          model: { id: 'world.how.chaos.plume', after: 0 },
         },
         {
           id: 'vary',
