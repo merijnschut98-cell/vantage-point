@@ -100,7 +100,7 @@ export default {
     },
     parts: [
       [L('Gelijk in waarde', 'Equal in value'), L('Elke keuze is voor jou prima.', 'Any choice is fine for you.')],
-      [L('Tegelijk', 'At once'), L('Optie C: andere mix, tegelijk.', 'Option C: other mix, at once.')],
+      [L('Derde keuze', 'Third choice'), L('Optie C: een andere mix.', 'Option C: the other mix.')],
       [L('Hun keuze', 'Their choice'), L('Laat zien wat zij waarderen.', 'Shows what they value.')],
     ],
     work: L('Onderhoud: A goedkoop en trager, B snel en duurder, C per jaar.', 'Maintenance: A cheap and slower, B fast and dearer, C yearly.'),
