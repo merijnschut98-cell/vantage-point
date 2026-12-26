@@ -57,6 +57,7 @@ test('fronts: the cold front is steep, the warm front shallow, the warm air lies
   assert.ok(slope < 1);
   const [, x0, x1, y1] = ofClass(list, 'mc-cold', 'path')[0].attrs.d.match(/H(\d+)C.* (\d+) (\d+)H2Z/).map(Number);
   assert.ok(Math.abs((230 - y1) / (x1 - x0)) > 2 * slope);
+  assert.equal(ofClass(list, 'mc-run', 'path').length, 2, 'both fronts have a line, not only a colour');
   // the showers fall at the cold front, the drizzle ahead of the warm one
   const xs = (c) => ofClass(list, c, 'line').map((n) => n.attrs.x1);
   assert.ok(Math.max(...xs('mc-rain')) < warmSide[0][0] && Math.min(...xs('mc-drizzle')) > warmSide[0][0]);

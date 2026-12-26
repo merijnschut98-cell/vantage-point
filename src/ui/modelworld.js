@@ -39,6 +39,8 @@ export function fronts(m, L) {
   const g = 230;
   const out = [rect(2, 30, 296, g - 30, 'mc-warm', 0)];
   out.push(path(`M2 ${g}H88C92 190 74 110 52 30H2Z`, 'mc-cold'), poly([[150, g], [298, 100], [298, g]], 'mc-cold'));
+  // the two fronts themselves: a line, because the two tones differ in colour and hardly in lightness
+  out.push(path(`M88 ${g}C92 190 74 110 52 30`, 'mc-run'), path(`M150 ${g}L298 100`, 'mc-run'));
   // the tower at the cold front, the layer on the slope, and the thin veil far ahead of the rain
   out.push(path('M60 128C44 128 44 110 56 106C46 96 52 80 64 80C58 62 72 48 86 54C96 42 116 50 112 66C124 72 122 90 112 94C122 104 116 128 102 128Z', 'mc-cloud'));
   out.push(path('M178 118C166 118 166 100 180 100C184 88 202 88 208 94C218 86 236 90 238 100C250 100 250 118 238 118Z', 'mc-cloud'));
