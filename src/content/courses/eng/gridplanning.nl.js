@@ -130,10 +130,10 @@ export default {
           why: '100 gedeeld door 1.000 is 0,1. Boven de 1 kan niet: de groep kan nooit meer gebruiken dan alle huizen samen kunnen. En bij meer huizen daalt de factor juist, want hoe groter de groep, hoe meer de pieken over de avond verspreid raken.',
         },
         {
-          q: 'Een planner weet hoeveel stroom een huis in een oude wijk op gas op het drukste moment nodig heeft. Dat getal gebruikt hij ook voor een nieuwe wijk met warmtepompen. Wat kan een collega het beste zeggen?',
-          options: ['“Laat dat getal staan, en tel er een kwart bij op voor de zekerheid”', '“Reken met minder huizen, zodat de uitkomst weer klopt”', '“Behandel de hele wijk in je som als één grote klant”', '“Reken apart uit wat de warmtepompen en laadpalen samen vragen”'],
-          answer: '“Reken apart uit wat de warmtepompen en laadpalen samen vragen”',
-          why: 'Op gas kookt of wast iedereen op zijn eigen moment. Warmtepompen draaien op een koude avond bijna allemaal samen, dus het oude getal is veel te laag. Een kwart erbij is een gok. Per soort apparaat rekenen laat zien waar de piek echt vandaan komt.',
+          q: 'Een planner weet hoeveel stroom een huis in een oude wijk op het drukste moment vraagt. Dat getal wil hij ook gebruiken voor een nieuwe wijk zonder gas. Wat kan een collega het beste zeggen?',
+          options: ['“Goed, maar tel een kwart op bij dat getal, voor de zekerheid.”', '“Goed, want nieuwe huizen zijn juist zuiniger met stroom.”', '“Neem liever het gemiddelde van een paar oude wijken.”', '“Reken apart uit wat de warmtepompen samen vragen.”'],
+          answer: '“Reken apart uit wat de warmtepompen samen vragen.”',
+          why: 'Zonder gas verwarmt iedereen met stroom. Koken en wassen doet elk huis op zijn eigen moment, maar op een koude avond draaien bijna alle warmtepompen samen. Een oud getal is dan veel te laag, en een kwart erbij is een gok. Per soort apparaat rekenen laat zien waar de piek vandaan komt.',
         },
       ],
       practice: [

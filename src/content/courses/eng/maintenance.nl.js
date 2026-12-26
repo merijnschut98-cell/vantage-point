@@ -1958,10 +1958,10 @@ export default {
         },
         {
           lintOk: 'Vaker vervangen verlaagt het aantal storingen, dus de MTBF; het verwarren met de MTTR is wat deze vraag test.',
-          q: 'Een belangrijke machine staat bij een storing gemiddeld vier uur stil. Drie daarvan wacht de monteur op een onderdeel uit een ander gebouw. Wat maakt de stilstand per storing het meest korter?',
-          options: ['Een langere garantie van de machinebouwer', 'De machine rustiger laten draaien', 'De belangrijkste onderdelen naast de machine leggen', 'De onderdelen die slijten vaker vervangen'],
-          answer: 'De belangrijkste onderdelen naast de machine leggen',
-          why: 'Het wachten verdwijnt, dus van vier uur blijft er ongeveer één over. Rustiger draaien of vaker vervangen kan zorgen dat er minder storingen komen, maar elke storing duurt dan nog even lang. De gemiddelde duur heet de MTTR.',
+          q: 'Een storing aan een machine duurt gemiddeld vier uur: een kwartier voordat de monteur er is, drie uur om het onderdeel te halen en drie kwartier repareren. Wat maakt de stilstand per storing het meest korter?',
+          options: ['De monteurs trainen, zodat ze sneller repareren', 'De machine rustiger laten draaien, dan slijt ze minder', 'Onderdelen die vaak stukgaan bij de machine leggen', 'Onderdelen die slijten vaker vervangen, op vaste tijden'],
+          answer: 'Onderdelen die vaak stukgaan bij de machine leggen',
+          why: 'Het halen verdwijnt bijna, dus van vier uur blijft er ongeveer één over. Sneller repareren kan hooguit drie kwartier schelen. Rustiger draaien of vaker vervangen kan zorgen dat er minder storingen komen, maar elke storing duurt dan nog even lang. De gemiddelde duur heet de MTTR.',
         },
         {
           q: 'Een leverancier zegt over zijn lagers: “gemiddeld 10.000 draaiuren tussen twee storingen”. Vier collega’s trekken daar een conclusie uit. Wie heeft het mis?',

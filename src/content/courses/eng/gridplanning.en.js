@@ -128,10 +128,10 @@ export default {
           why: '100 divided by 1,000 is 0.1. Above 1 is impossible: the group can never use more than all the homes together can. And with more homes the factor drops, because the bigger the group, the more the peaks are spread over the evening.',
         },
         {
-          q: 'A planner knows how much power a home in an old neighbourhood on gas needs at the busiest moment. He uses that number for a new neighbourhood with heat pumps too. What is the best thing a colleague can say?',
-          options: ['“Keep that number, and add a quarter to be on the safe side”', '“Calculate with fewer homes, so that the result is right again”', '“Treat the whole neighbourhood in your sum as one big customer”', '“Work out separately what the heat pumps and charge points need”'],
-          answer: '“Work out separately what the heat pumps and charge points need”',
-          why: 'In a neighbourhood on gas everyone cooks or does the washing at their own moment. Heat pumps almost all run together on a cold evening, so the old number is much too low. Adding a quarter is a guess. Calculating per kind of device shows where the peak really comes from.',
+          q: 'A planner knows how much power a home in an old neighbourhood needs at the busiest moment. He wants to use that number for a new neighbourhood without gas too. What is the best thing a colleague can say?',
+          options: ['“Good, but add a quarter to that number, to be safe.”', '“Good, because new homes use power more economically.”', '“Rather take the average of a few old neighbourhoods.”', '“Work out separately what the heat pumps need together.”'],
+          answer: '“Work out separately what the heat pumps need together.”',
+          why: 'Without gas everyone heats with electricity. Homes cook and do the washing at their own moments, but on a cold evening almost all heat pumps run together. An old number is then much too low, and adding a quarter is a guess. Calculating per kind of device shows where the peak comes from.',
         },
       ],
       practice: [

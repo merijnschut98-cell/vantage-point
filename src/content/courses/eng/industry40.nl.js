@@ -1994,15 +1994,15 @@ export default {
           "why": "De machine telt elke beweging, ook als er een slecht stuk uitkomt of helemaal niets. In het bedrijfssysteem staan de stuks die geboekt zijn, meestal de goede. Allebei kunnen dus kloppen. Voor snelheid gebruik je het eerste getal, voor voorraad het tweede."
         },
         {
-          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar worden zulke metingen meestal bewaard?",
+          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar vind je dat dan meestal?",
           "options": [
-            "In een historian, een archief van metingen",
-            "In het ERP, bij de voorraad en de kosten",
-            "In de PLC, de besturing van de oven zelf",
-            "In het MES, bij de gegevens van de order"
+            "In de historian, gemaakt voor lange reeksen waarden",
+            "In het ERP, waar ook de kosten van de oven staan",
+            "In de PLC, de besturing die de temperatuur zelf leest",
+            "In het MES, waar ook de order van dat moment staat"
           ],
-          "answer": "In een historian, een archief van metingen",
-          "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian is gemaakt om zulke reeksen klein op te slaan en snel terug te zoeken. De PLC heeft er te weinig geheugen voor, en het MES en ERP bewaren gegevens per order, niet per seconde."
+          "answer": "In de historian, gemaakt voor lange reeksen waarden",
+          "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian slaat zulke reeksen klein op en zoekt ze snel terug. De PLC leest de temperatuur wel, maar heeft te weinig geheugen voor een jaar. MES en ERP bewaren gegevens per order, niet per seconde."
         },
         {
           "q": "Besturingssystemen van machines (OT) krijgen veel minder vaak updates dan kantoorcomputers (IT). Waarom?",

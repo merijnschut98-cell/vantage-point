@@ -4333,16 +4333,16 @@ export default {
           why: 'De cyclustijd bestaat uit lassen, laden, wachten en verplaatsen. Brandt de boog maar een klein deel daarvan, dan gaat de rest van de cyclus op aan stappen waarin de robot niet last.',
         },
         {
-          q: 'Na veel lassen zit de toorts van een lasrobot vol spatten, en het beschermgas stroomt er niet goed meer uit. Daarom rijdt de robot af en toe naar een vast station in de cel. Wat gebeurt daar?',
-          hint: 'Wat verstopt er na veel lassen, en wat moet daarna weer kunnen stromen?',
+          q: 'Een lasrobot rijdt om de paar stukken even naar een vast station in zijn cel. Slaat hij dat een dag over, dan komen er gasbelletjes in de las. Wat gebeurt er op dat station?',
+          hint: 'Gasbelletjes ontstaan als het beschermgas de las niet goed bedekt. Waar kan dat aan liggen?',
           options: [
             'De robot wordt opnieuw ingemeten',
-            'De spatten worden weggehaald',
-            'De lasrook wordt afgezogen',
-            'De robot krijgt een nieuw werkstuk',
+            'Het mondstuk wordt schoongemaakt',
+            'De lasrook wordt daar afgezogen',
+            'De robot krijgt een nieuwe gasfles',
           ],
-          answer: 'De spatten worden weggehaald',
-          why: 'Een draaiende frees haalt de spatten uit het mondstuk, zodat het gas de las weer goed bedekt. Zonder die beurt krijg je gasbelletjes in de las. De draad op lengte knippen zorgt dat de volgende las goed start.',
+          answer: 'Het mondstuk wordt schoongemaakt',
+          why: 'Bij het lassen spatten er druppels metaal in het mondstuk. Daardoor stroomt het beschermgas slecht, en komt er lucht bij de las. Op het station haalt een draaiende frees de spatten eruit. Een gasfles gaat veel langer mee dan een paar stukken, en rook afzuigen gebeurt tijdens het lassen zelf.',
         },
         {
           q: 'Naast een lasrobot staat een positioner. Het product zit daarop vast, en het heeft naden aan alle kanten. Waarvoor dient die positioner?',

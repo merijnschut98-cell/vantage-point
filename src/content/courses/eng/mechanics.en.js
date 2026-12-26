@@ -1904,15 +1904,15 @@ export default {
           why: 'The force has to go round the corner and crowds together there, like water at a sharp bend. The stress is a few times higher than in a smooth stretch. That is why a radius in that corner makes the shaft much stronger against vibration.',
         },
         {
-          q: 'A shaft in a vibrating machine keeps cracking in the same sharp corner. A shaft of stronger steel was already fitted, and that one cracked again after a few months. What is the best next step?',
+          q: 'A rotating shaft keeps cracking at the place where it goes from thick to thin. A shaft of stronger steel was already fitted, and that one cracked again after a few months. What is the best next step?',
           options: [
             'Choose even stronger steel and leave the shape of the shaft',
-            'Round off the corner and make the machine vibrate less',
-            'Paint the shaft, so that no crack begins on the outside',
+            'Make the transition rounder and reduce the vibration',
+            'Grease the shaft more often, so that the steel wears less',
             'Leave the shape and replace the shaft twice as often',
           ],
-          answer: 'Round off the corner and make the machine vibrate less',
-          why: 'The crack grows because stress piles up in the sharp corner and changes all the time. A radius and less vibration take those two away. Replacing more often can be safe for a while if you know when it cracks, but the cause stays.',
+          answer: 'Make the transition rounder and reduce the vibration',
+          why: 'In a sharp transition the stress piles up, and with rotation it changes all the time. That is how a crack grows, in strong steel too. A radius and less vibration take those two away. Replacing more often can be safe for a while if you know when it cracks, but the cause stays.',
         },
         {
           q: 'A lab makes test bars vibrate until they break, and turns that into a graph: the Wöhler curve. What do you learn from it? Select all that apply.',

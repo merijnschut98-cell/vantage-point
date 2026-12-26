@@ -1800,10 +1800,10 @@ export default {
           why: 'A regional operator is a regulated monopoly, so customers cannot switch. The ACM sets how much income it may earn through tariffs. Your supplier only sells energy.',
         },
         {
-          q: 'A street is without power for an hour. The wiring inside the houses is fine. Where does the cause most likely lie?',
-          options: ['At the power plants that generate it', 'In TenneT’s 380 kV grid', 'In the wiring of one of the houses itself', 'In the cables of the area or the street'],
-          answer: 'In the cables of the area or the street',
-          why: 'Cable damage, failing joints and blown fuses in the cables of the area and the street cause most outages. The national grid and the power plants are much less often the cause.',
+          q: 'In one street the power fails, for an hour. A few streets away the lights are simply on. What is the most likely cause?',
+          options: ['A power plant somewhere that has failed', 'A fault in TenneT’s national grid', 'Too much power use in the rest of the country', 'A broken cable or fuse in the area'],
+          answer: 'A broken cable or fuse in the area',
+          why: 'If something fails nationally, many more people notice than one street. Most outages start close by: a digger hits a cable, an old joint gives up or a fuse blows. The national grid and the power plants are much less often the cause.',
         },
         {
           q: 'A private fund wants to buy a regional grid operator. Who owns it today, and can the owners sell it?',

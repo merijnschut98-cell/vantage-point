@@ -120,10 +120,10 @@ export default {
           why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht. Eerst was er alleen een zuiger, als in een injectiespuit (patent van de broers Hyatt, 1872). De schroef die smelt én inspuit, kwam pas rond de jaren vijftig.',
         },
         {
-          q: 'Een matrijs is alleen vrijgegeven op pers 4, en steeds meer orders willen daar draaien. Wat verwacht je?',
-          options: ['De andere persen nemen de matrijs zonder vrijgave over', 'De matrijs slijt minder, want één pers is genoeg', 'Pers 4 wordt een knelpunt waar orders op wachten', 'Pers 4 krijgt vanzelf een grotere sluitkracht'],
-          answer: 'Pers 4 wordt een knelpunt waar orders op wachten',
-          why: 'Alles wat alleen op pers 4 kan, moet in de rij voor die pers, ook als andere persen stilstaan.',
+          q: 'Een spuitgieterij heeft zes persen. Eén matrijs is op pers 4 goedgekeurd en op de andere niet. Er komen veel meer orders voor dat product. De planner zegt: “Met zes persen lukt dat wel.” Wat antwoord je?',
+          options: ['“Klopt, bij drukte kan een andere pers het overnemen.”', '“Klopt, de orders verdelen zich vanzelf over de persen.”', '“Nee, deze orders komen in de rij voor pers 4.”', '“Nee, we moeten er een zevende pers bij kopen.”'],
+          answer: '“Nee, deze orders komen in de rij voor pers 4.”',
+          why: 'Een matrijs mag alleen draaien op een pers waarop hij is goedgekeurd. De andere vijf kunnen dus stilstaan terwijl pers 4 overloopt: die is het knelpunt. Laat de matrijs daarom op tijd ook op een tweede pers goedkeuren. Dat is veel goedkoper dan een nieuwe pers.',
         },
         {
           q: 'Hoeveel sluitkracht een product vraagt, hangt af van zijn “geprojecteerd oppervlak”: de schaduw als je er vanuit de openingsrichting van de matrijs op schijnt. Een bak van 15 × 20 cm wordt 5 mm hoger, in die richting. Wat gebeurt er met dat oppervlak?',
@@ -2082,10 +2082,10 @@ export default {
           why: 'De krimpende kern laat ruimte over. Pers je kunststof bij zolang de ingang nog open is, dan vult die ruimte zich en trekt de buitenkant niet naar binnen. Dat bijpersen heet nadruk, het deukje een inzakplek.',
         },
         {
-          q: 'Bij het vullen van een matrijs moet de lucht eruit, door smalle sleufjes in het staal. Vorige maand raakten de producten vol, nu ontbreekt steeds een stukje aan het eind. Wat is een waarschijnlijke oorzaak?',
-          options: ['De kunststof is te heet en te dun geworden', 'De matrijs wordt te zwak dichtgehouden', 'De sleufjes zijn in een maand dichtgeslibd', 'De pers perst na het vullen te lang bij'],
-          answer: 'De sleufjes zijn in een maand dichtgeslibd',
-          why: 'Aanslag van de kunststof maakt de sleufjes langzaam dicht. De lucht kan dan niet weg en houdt de kunststof tegen, vooral aan het eind. Zo’n onvol product heet een short shot. Hetere, dunnere kunststof vult de holte juist beter.',
+          q: 'Vorige maand kwamen de producten goed vol uit een matrijs. Nu ontbreekt er steeds een stukje, aan het eind van de vorm. Aan de instellingen is niets veranderd. Wat is een waarschijnlijke oorzaak?',
+          options: ['De kunststof is te heet en te dun geworden', 'De matrijs wordt te zwak dichtgehouden', 'De lucht kan niet meer goed uit de matrijs', 'Het product koelt te lang in de matrijs af'],
+          answer: 'De lucht kan niet meer goed uit de matrijs',
+          why: 'Als de kunststof binnenkomt, moet de lucht eruit, door heel smalle sleufjes in het staal. Die slibben langzaam dicht. De lucht houdt de kunststof dan tegen, vooral aan het eind. Zo’n onvol product heet een short shot. Hetere, dunnere kunststof vult de vorm juist beter.',
         },
         {
           q: 'Achter een gat in een product stroomt de kunststof aan twee kanten omheen en komt weer samen. Wat laat dat achter?',
@@ -3460,10 +3460,10 @@ export default {
           why: 'Een eerste proef laat zien wat er nog niet klopt. Correcties en nieuwe proeven (T2, T3) volgen tot de producten goed zijn.',
         },
         {
-          q: 'De klant is eigenaar van de matrijs, maar die draait in de fabriek van de spuitgieter en slijt daar. Wat moet daarom in het contract staan?',
-          options: ['Wie betaalt als een onderdeel van de matrijs slijt of breekt', 'Welke kleur de matrijs krijgt als de klant hem meeneemt', 'Hoeveel persen de klant zelf in zijn fabriek heeft', 'Welke operator bij de spuitgieter de matrijs bedient'],
-          answer: 'Wie betaalt als een onderdeel van de matrijs slijt of breekt',
-          why: 'De een bezit de matrijs, de ander gebruikt hem. Zonder afspraak wijzen ze naar elkaar zodra er iets slijt, en intussen ligt de productie stil. Wie de pers bedient, regelt de spuitgieter zelf.',
+          q: 'Een klant is eigenaar van een dure matrijs, maar die draait in de fabriek van de spuitgieter. Waarover ontstaat het eerst ruzie als het niet in het contract staat?',
+          options: ['Over wie een kapot deel van de matrijs betaalt', 'Over op welke pers de matrijs het beste draait', 'Over wie de operators van de pers inroostert', 'Over hoeveel persen de fabriek nog erbij koopt'],
+          answer: 'Over wie een kapot deel van de matrijs betaalt',
+          why: 'De een bezit de matrijs, de ander gebruikt hem elke dag, en hij slijt. Zonder afspraak wijzen ze naar elkaar zodra er iets breekt, en intussen ligt de productie stil. Over persen en operators beslist de spuitgieter zelf: die zijn van hem.',
         },
       ],
       practice: [

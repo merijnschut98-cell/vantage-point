@@ -1936,10 +1936,10 @@ export default {
           why: 'A machine that is being changed over is not broken, but it makes nothing either. So both figures can be right. Maintenance uses MTBF and MTTR, production the availability from the OEE. So always say which standstill you count.',
         },
         {
-          q: 'An important machine stands still for four hours on average when it breaks down. For three of those the technician waits for a part from another building. What shortens the standstill per breakdown the most?',
-          options: ['A longer warranty from the machine builder', 'Running the machine more gently', 'Keeping the main parts next to the machine', 'Replacing the parts that wear more often'],
-          answer: 'Keeping the main parts next to the machine',
-          why: 'The waiting disappears, so of the four hours about one is left. Running more gently or replacing more often may give fewer breakdowns, but each breakdown then still takes just as long. The average length is called the MTTR.',
+          q: 'A breakdown of a machine takes four hours on average: a quarter of an hour before the technician arrives, three hours to fetch the part and three quarters of an hour to repair. What shortens the standstill per breakdown most?',
+          options: ['Training the technicians, so that they repair faster', 'Running the machine more gently, so that it wears less', 'Keeping parts that often fail next to the machine', 'Replacing parts that wear more often, at fixed times'],
+          answer: 'Keeping parts that often fail next to the machine',
+          why: 'The fetching almost disappears, so of the four hours about one is left. Repairing faster can save three quarters of an hour at most. Running more gently or replacing more often may give fewer breakdowns, but each breakdown then still takes just as long. The average length is called the MTTR.',
         },
         {
           q: 'A supplier says about his bearings: “on average 10,000 running hours between two failures”. Four colleagues draw a conclusion from that. Who is wrong?',

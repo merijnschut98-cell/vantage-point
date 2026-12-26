@@ -1951,15 +1951,15 @@ export default {
         },
         {
           hint: 'Denk aan je eigen geld: welke uitgave is na het betalen op, en welke laat iets achter dat van jou is?',
-          q: "Een fabriek heeft twee potjes: één voor wat ze elke maand uitgeeft (opex) en één voor dingen die jaren meegaan (capex). Welke uitgave hoort in het tweede potje?",
+          q: "Een fabriek heeft twee potjes: één voor lopende kosten (opex) en één voor dingen die ze koopt en jaren bezit (capex). Welke uitgave hoort in het tweede potje?",
           options: [
-            "De stroomrekening van een heel jaar voor de lakstraat",
-            "Een abonnement op planningssoftware, per maand betaald",
-            "Het loon voor extra mensen in een drukke maand",
-            "Een nieuwe lasersnijder die 12 jaar meegaat",
+            "De stroom voor de lakstraat, € 300.000 per jaar",
+            "Een abonnement op software, voor vijf jaar getekend",
+            "Het loon van drie monteurs met een vast contract",
+            "Een lasersnijder van € 40.000, in één keer betaald",
           ],
-          answer: "Een nieuwe lasersnijder die 12 jaar meegaat",
-          why: "De lasersnijder koop je één keer en je hebt er jaren wat aan. Stroom, loon en een abonnement zijn op zodra je ze hebt gebruikt, hoe hoog de rekening ook is. Daarom vraagt een machine meestal een apart besluit van de directie.",
+          answer: "Een lasersnijder van € 40.000, in één keer betaald",
+          why: "De lasersnijder is daarna van de fabriek, en ze heeft er jaren wat aan. Stroom, loon en een abonnement zijn op zodra je ze hebt gebruikt, ook als het bedrag groot is of het contract lang loopt. Daarom vraagt een machine meestal een apart besluit van de directie.",
         },
         {
           q: "Vorig jaar is €150.000 uitgegeven aan een studie voor een nieuwe lijn. Nu besluit de directie of het doorgaat. Hoe telt die €150.000 mee?",

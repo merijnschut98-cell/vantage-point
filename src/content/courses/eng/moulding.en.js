@@ -120,10 +120,10 @@ export default {
           why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut. At first there was only a plunger, as in a syringe (patented by the Hyatt brothers, 1872). The screw that both melts and injects only arrived around the 1950s.',
         },
         {
-          q: 'A mould is released for press 4 only, and more and more orders want to run there. What do you expect?',
-          options: ['Other presses take the mould over without a release', 'The mould wears less, because one press is enough', 'Press 4 becomes a bottleneck that orders wait for', 'Press 4 gets more clamp force on its own'],
-          answer: 'Press 4 becomes a bottleneck that orders wait for',
-          why: 'Everything that only fits press 4 has to queue for that press, even when other presses stand still.',
+          q: 'A moulder has six presses. One mould is approved on press 4 and not on the others. Many more orders are coming in for that product. The planner says: “With six presses we will manage.” What do you answer?',
+          options: ['“True, another press can take over when it is busy.”', '“True, the orders spread over the presses by themselves.”', '“No, these orders will queue up for press 4.”', '“No, we have to buy a seventh press as well.”'],
+          answer: '“No, these orders will queue up for press 4.”',
+          why: 'A mould may only run on a press on which it is approved. So the other five can stand still while press 4 overflows: that is the bottleneck. So have the mould approved on a second press in good time. That is much cheaper than a new press.',
         },
         {
           q: 'How much clamp force a part needs depends on its “projected area”: its shadow when you shine a light along the direction the mould opens. A 15 × 20 cm tray becomes 5 mm taller, in that direction. What happens to that area?',
@@ -2081,10 +2081,10 @@ export default {
           why: 'The shrinking core leaves room. If you pack in plastic while the entrance is still open, that room fills up and the outside is not pulled in. The packing is called holding pressure, the dent a sink mark.',
         },
         {
-          q: 'When a mould fills, the air has to get out through narrow slits in the steel. Last month the parts filled up; now a bit is always missing at the far end. What is a likely cause?',
-          options: ['The plastic has become too hot and too thin', 'The mould is being held shut too weakly', 'The slits have clogged up over the month', 'The press packs for too long after filling'],
-          answer: 'The slits have clogged up over the month',
-          why: 'Deposits from the plastic slowly close the slits. The air cannot escape and holds the plastic back, mostly at the end. A part that is not full is called a short shot. Hotter, thinner plastic fills the cavity better, not worse.',
+          q: 'Last month the parts came out of a mould nicely filled. Now a bit is always missing, at the far end of the shape. The settings have not changed. What is a likely cause?',
+          options: ['The plastic has become too hot and too thin', 'The mould is being held shut too weakly', 'The air can no longer get out of the mould well', 'The part cools down in the mould for too long'],
+          answer: 'The air can no longer get out of the mould well',
+          why: 'When the plastic comes in, the air has to get out, through very narrow slits in the steel. Those slowly clog up. The air then holds the plastic back, mostly at the end. A part that is not full is called a short shot. Hotter, thinner plastic fills the shape better, not worse.',
         },
         {
           q: 'Behind a hole in a part the plastic flows round both sides and meets again. What does that leave?',
@@ -3459,10 +3459,10 @@ export default {
           why: 'A first trial shows what is still wrong. Corrections and new trials (T2, T3) follow until the parts are good.',
         },
         {
-          q: 'The customer owns the mould, but it runs in the moulder’s factory and wears out there. What must the contract therefore say?',
-          options: ['Who pays when a part of the mould wears out or breaks', 'What colour the mould gets when the customer takes it', 'How many presses the customer has in its own factory', 'Which operator at the moulder runs the mould'],
-          answer: 'Who pays when a part of the mould wears out or breaks',
-          why: 'One company owns the mould, the other uses it. Without an agreement they point at each other as soon as something wears out, and meanwhile production stands still. Who runs the press is up to the moulder.',
+          q: 'A customer owns an expensive mould, but it runs in the moulder’s factory. What will they argue about first if it is not in the contract?',
+          options: ['About who pays for a broken part of the mould', 'About which press the mould runs best on', 'About who puts the press operators on the rota', 'About how many more presses the factory buys'],
+          answer: 'About who pays for a broken part of the mould',
+          why: 'One company owns the mould, the other uses it daily, and it wears out. Without an agreement they point at each other as soon as something breaks, and meanwhile production stands still. Presses and operators are for the moulder to decide: they are his own.',
         },
       ],
       practice: [

@@ -2446,16 +2446,16 @@ export default {
       said: "What operators say: “Another kaizen week? Last time they moved everything and three months later it was all back.”",
       recall: [
         {
-          q: "A team is going to improve the packing department for three days. The manager says: “They can just work their shifts and join in when the line allows it.” What is the best reply?",
+          q: "A team is going to improve the packing department in three days. The manager says: “They just work their shifts and join in when it is quiet.” What is the best reply?",
           options: [
-            "Take an extra week, then it fits in between the orders",
-            "Let engineers do it, then the operators stay on the line",
-            "Arrange cover, then the team is off the line for those days",
-            "Free the team on day one, after that it works its shifts again",
+            "“Then we will improve for a week, in between the orders.”",
+            "“Then we will leave improving it to a few engineers.”",
+            "“Put others in their place on the line for three days.”",
+            "“Then we will split the three days into six half days.”",
           ],
-          answer: "Arrange cover, then the team is off the line for those days",
+          answer: "“Put others in their place on the line for three days.”",
           hint: "Think about what the team has to do on each of those days.",
-          why: "Looking, trying and adjusting have to follow one another. Anyone who keeps going back to the line finishes nothing. One free day is enough for something small, but not for a whole department. And without the operators you miss the people who know the work. Such days are called a kaizen event.",
+          why: "Looking, trying and adjusting have to follow one another. In loose hours or half days you keep starting again, and it stays half finished. Without the operators you miss the people who know the work. So you free the team completely. Such days are called a kaizen event.",
         },
         {
           q: "A plant improves in two ways: simply every day, and now and then with a special event. What is the difference?",

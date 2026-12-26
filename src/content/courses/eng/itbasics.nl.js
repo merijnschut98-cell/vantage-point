@@ -109,15 +109,15 @@ export default {
         },
         {
           hint: 'Denk aan de contacten in je telefoon: je tikt op een persoon, niet op cijfers. Welke taak in een netwerk lijkt daarop?',
-          "q": "Jij opent een programma via de naam van de server, maar computers vinden elkaar met een nummer, het IP-adres. Daar komt DNS bij kijken. Wat doet dat?",
+          "q": "Een programma opent als je het nummer van de server intikt, zijn IP-adres. Met de naam van de server lukt het niet. Waar zoek je de fout het eerst?",
           "options": [
-            "Het zoekt bij de naam van een server het juiste IP-adres",
-            "Het geeft een laptop automatisch een vrij IP-adres",
-            "Het houdt verkeer tussen twee delen van het netwerk tegen",
-            "Het verbindt de computers van twee gebouwen met een kabel"
+            "Bij DNS, dat bij een naam het nummer opzoekt",
+            "Bij DHCP, dat een laptop een vrij nummer geeft",
+            "Bij de firewall, die verkeer kan tegenhouden",
+            "Bij de server, die misschien is uitgevallen"
           ],
-          "answer": "Het zoekt bij de naam van een server het juiste IP-adres",
-          "why": "DNS is het telefoonboek van het netwerk: naam erin, nummer eruit. Krijgt de server een nieuw adres, dan pas je dat op één plek aan en blijft de naam werken. Een vrij adres uitdelen aan een laptop is het werk van een ander systeem, DHCP."
+          "answer": "Bij DNS, dat bij een naam het nummer opzoekt",
+          "why": "Met het nummer werkt het, dus de server staat aan en het verkeer komt erdoor. Alleen de stap van naam naar nummer gaat mis. DNS is het telefoonboek van het netwerk. Krijgt een server een nieuw nummer, dan pas je dat daar aan en blijft de naam werken."
         },
         {
           "q": "Een apparaat heeft adres 10.20.5.17/24, een ander 10.20.6.10/24. De /24 betekent dat de eerste drie getallen aangeven in welk deelnetwerk een apparaat zit. Wat is nodig om de twee met elkaar te laten praten?",
@@ -1810,15 +1810,15 @@ export default {
       "title": "Tabellen, rijen en sleutels",
       "pre": [
         {
-          "q": "In het MES (het productiesysteem) staat een stilstand met alleen de machinenaam “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had dat voorkomen?",
+          "q": "In het productiesysteem (MES) staat een stilstand van “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had deze verwarring voorkomen?",
           "options": [
-            "Een snellere database op een nieuwe server",
-            "Meer kolommen in de tabel met stilstanden",
+            "Een vaste lijst met namen om uit te kiezen",
+            "Een extra kolom met de duur van de stilstand",
             "Een dagelijkse back-up van de hele database",
-            "Een eigen, uniek nummer voor elke machine"
+            "Een eigen nummer dat bij één machine hoort"
           ],
-          "answer": "Een eigen, uniek nummer voor elke machine",
-          "why": "Namen kunnen dubbel voorkomen en veranderen. Een uniek nummer, de primaire sleutel, wijst altijd precies één machine aan."
+          "answer": "Een eigen nummer dat bij één machine hoort",
+          "why": "Uit een vaste lijst kies je nog steeds “Pers 3”, zonder te weten welke. Namen kunnen dubbel voorkomen en ook veranderen. Een uniek nummer per machine, de primaire sleutel, wijst er altijd één aan. De duur en een back-up zeggen niets over welke pers het was."
         }
       ],
       "parts": [
@@ -2709,15 +2709,15 @@ export default {
       "title": "Client, server en de lagen van een applicatie",
       "pre": [
         {
-          "q": "Een operator ziet op de terminal “Verbinding met server verbroken”. De terminal zelf werkt nog. Waar zit het probleem waarschijnlijk?",
+          "q": "Op de terminals langs de lijn staat ineens allemaal “Geen verbinding”. De terminals zelf staan aan en reageren, en de machines draaien door. Waar zit het probleem waarschijnlijk?",
           "options": [
-            "Tussen de terminal en de server, of in de server zelf",
-            "In het scherm of de grafische kaart van de terminal",
-            "In de PLC (de besturing) van de machine waar de terminal naast staat op de lijn",
-            "In het toetsenbord of de scanner van de operator"
+            "In de server, of in het netwerk ernaartoe",
+            "In de terminals, die een update missen",
+            "In de besturing van een van de machines",
+            "In het wachtwoord van de operators"
           ],
-          "answer": "Tussen de terminal en de server, of in de server zelf",
-          "why": "De terminal is alleen het venster. Het echte werk gebeurt op de server, en die is niet bereikbaar."
+          "answer": "In de server, of in het netwerk ernaartoe",
+          "why": "Een terminal is een venster: het echte werk gebeurt op één server. Is die niet bereikbaar, dan merken alle terminals dat op hetzelfde moment. Een oude terminal of een fout wachtwoord raakt er meestal één. En met een kapotte besturing zou een machine stilstaan."
         }
       ],
       "parts": [

@@ -106,11 +106,11 @@ export default {
           why: 'Vermogen is spanning maal stroom. Wordt de spanning 25 keer kleiner en blijft het vermogen gelijk, dan moet de stroom 25 keer groter worden. Daarom zitten er aan de kant van 400 volt veel dikkere koperen staven.',
         },
         {
-          q: 'Uit een accu komt gelijkstroom, die niet op en neer gaat zoals de stroom uit een stopcontact. Iemand sluit een accu aan op een transformator om een lagere spanning te krijgen. Wat komt er aan de andere kant uit?',
-          options: ['Niets: de koperdraden van beide kanten raken elkaar niet', 'Niets: een transformator werkt met stroom die op en neer gaat', 'Een lagere spanning: de verhouding tussen de draden blijft gelijk', 'Een lagere spanning: het magneetveld blijft in het ijzer hangen'],
-          answer: 'Niets: een transformator werkt met stroom die op en neer gaat',
+          q: 'Een transformator maakt van 230 volt uit het stopcontact 23 volt. Iemand sluit er een accu van 12 volt op aan, die gelijkstroom geeft. Wat komt er aan de andere kant uit?',
+          options: ['Niets, want de draden van beide kanten raken elkaar niet', 'Niets, want bij gelijkstroom staat het magneetveld stil', '1,2 volt, want de verhouding tussen de draden blijft gelijk', '1,2 volt, want het ijzer geeft de stroom van de accu door'],
+          answer: 'Niets, want bij gelijkstroom staat het magneetveld stil',
           hint: 'Bedenk wat er in de kern moet gebeuren voordat de tweede wikkeling spanning krijgt.',
-          why: 'De ene kant maakt een magneetveld, en pas als dat verandert wekt het aan de andere kant spanning op. De draden hoeven elkaar daarvoor niet te raken. Doe dit niet na: de stroom kan hoog oplopen, en bij het losmaken kan een gevaarlijke spanningspiek ontstaan.',
+          why: 'Pas als het magneetveld verandert, komt er aan de andere kant spanning. Stroom uit het stopcontact gaat op en neer, een accu niet. De draden hoeven elkaar niet te raken. Doe dit niet na, het is gevaarlijk: de stroom kan hoog oplopen, en bij het losmaken kan een spanningspiek ontstaan.',
         },
         {
           q: 'Op een transformator staat “ONAN”: Oil Natural, Air Natural. Dat zegt hoe hij gekoeld wordt. Hoe raakt deze transformator zijn warmte kwijt?',

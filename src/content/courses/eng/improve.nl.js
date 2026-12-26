@@ -2449,16 +2449,16 @@ export default {
       said: "Wat operators zeggen: “Weer een kaizenweek? Vorige keer zetten ze alles om en drie maanden later stond alles weer terug.”",
       recall: [
         {
-          q: "Een team gaat drie dagen lang de inpakafdeling verbeteren. De manager zegt: “Ze kunnen gewoon diensten draaien en aanschuiven als de lijn het toelaat.” Wat antwoord je het best?",
+          q: "Een team gaat in drie dagen de inpakafdeling verbeteren. De manager zegt: “Ze draaien gewoon hun diensten en schuiven aan als het rustig is.” Wat antwoord je het best?",
           options: [
-            "Neem een week extra, dan past het tussen de orders door",
-            "Laat engineers het doen, dan blijven de operators aan de lijn",
-            "Regel vervanging, dan is het team die dagen vrij van de lijn",
-            "Maak het team op dag één vrij, daarna draait het weer mee",
+            "“Dan verbeteren we een week lang, tussen de orders door.”",
+            "“Dan laten we het verbeteren over aan een paar engineers.”",
+            "“Zet die drie dagen andere mensen op hun plek aan de lijn.”",
+            "“Dan verdelen we de drie dagen over zes halve dagen.”",
           ],
-          answer: "Regel vervanging, dan is het team die dagen vrij van de lijn",
+          answer: "“Zet die drie dagen andere mensen op hun plek aan de lijn.”",
           hint: "Bedenk wat het team op elk van die dagen moet doen.",
-          why: "Kijken, proberen en aanpassen moet achter elkaar. Wie steeds terug moet naar de lijn, maakt niets af. Eén dag vrij is genoeg voor iets kleins, maar niet voor een hele afdeling. En zonder de operators mis je de mensen die het werk kennen. Zulke dagen heten een kaizen-event.",
+          why: "Kijken, proberen en aanpassen moet achter elkaar. In losse uren of halve dagen begin je telkens opnieuw, en blijft het half af. Zonder de operators mis je de mensen die het werk kennen. Daarom maak je het team helemaal vrij. Zulke dagen heten een kaizen-event.",
         },
         {
           q: "Een fabriek verbetert op twee manieren: gewoon elke dag, en af en toe met een speciaal event. Wat is het verschil?",

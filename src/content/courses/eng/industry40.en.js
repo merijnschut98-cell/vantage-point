@@ -1994,15 +1994,15 @@ export default {
           "why": "The machine counts each movement, even if a bad part comes out or nothing at all. The business system holds the parts that were booked, usually the good ones. So both can be right. For speed you use the first number, for stock the second."
         },
         {
-          "q": "An oven measures its temperature every second. A year from now you still want to see how hot it was at a certain moment. Where are such readings usually kept?",
+          "q": "An oven measures its temperature every second. A year from now you still want to see how hot it was at a certain moment. Where do you usually find that?",
           "options": [
-            "In a historian, a database for series of readings",
-            "In the ERP, with the stock and the costs",
-            "In the PLC, the controller of the oven itself",
-            "In the MES, with the readings of the order"
+            "In the historian, made for long series of values",
+            "In the ERP, where the costs of the oven are too",
+            "In the PLC, the controller that reads the temperature",
+            "In the MES, where the order of that moment is too"
           ],
-          "answer": "In a historian, a database for series of readings",
-          "why": "One temperature per second is already more than 86,000 values a day. A historian is made to store such series compactly and look them up fast. The PLC has too little memory for that, and the MES and ERP keep data per order, not per second."
+          "answer": "In the historian, made for long series of values",
+          "why": "One temperature per second is already more than 86,000 values a day. A historian stores such series compactly and looks them up fast. The PLC does read the temperature, but has too little memory for a year. MES and ERP keep data per order, not per second."
         },
         {
           "q": "The control systems of machines (OT) get updates far less often than office computers (IT). Why?",

@@ -102,9 +102,9 @@ export default {
         {
           q: 'In a switchgear panel sits a disconnector: a switch you must not open while current is flowing. What is it there for, then?',
           hint: 'This switch cannot put out an arc. So what must already have happened before you open it?',
-          options: ['To make a reliable safe gap once the current is already off', 'To stop the current when there is a short circuit', 'To switch homes on and off while they are using power', 'To melt when the current gets too large'],
-          answer: 'To make a reliable safe gap once the current is already off',
-          why: 'Pull a disconnector open while current flows and an arc (a spark that keeps burning) forms between the contacts. A disconnector cannot put it out, which is deadly. So another switch stops the current first; the disconnector then keeps the part safely apart.',
+          options: ['To keep a part safely apart where someone is going to work', 'To break the current quickly when there is a short circuit', 'To switch homes off when too much current is flowing', 'To melt when a cable threatens to get too hot'],
+          answer: 'To keep a part safely apart where someone is going to work',
+          why: 'Another switch stops the current first. Then the disconnector opens and makes a reliable gap. Open it while current flows and an arc forms, a spark that keeps burning, which it cannot put out. That is deadly. After that, always test that there is really no voltage.',
         },
         {
           q: 'In a secondary substation (transformer kiosk) a fuse has stopped a short circuit. The cause has been found and fixed. What has to happen to the fuse before the power can go back on?',
@@ -1442,10 +1442,10 @@ export default {
           why: 'At 280 or 300 amps the neighbourhood can go dark on a busy day, with nothing broken. At 1,000 amps the relay does not see the weakest short circuit. So you have to be in between. This is called overcurrent protection.',
         },
         {
-          q: 'A power cable has three phases (wires). When all is well, the three currents cancel out: together they are zero. Because of damage, current now leaks into the ground. How does the protection notice?',
-          options: ['The voltage between two of the phases is zero', 'The current in the busiest wire is too high', 'The three currents together are no longer zero', 'The resistance of the ground has changed'],
-          answer: 'The three currents together are no longer zero',
-          why: 'What leaks into the ground does not come back through the other phases. So the sum no longer adds up. That way this earth fault protection also sees a small leak, too small to stand out as “too much current”.',
+          q: 'A power cable with three wires is damaged and leaks a little current into the ground. The current in each wire stays far below the limit. How can the protection still notice the leak?',
+          options: ['It measures whether there is still voltage between two wires', 'It measures how warm the cable gets on the outside', 'It adds up the three currents and does not get zero', 'It measures the resistance of the ground around the cable'],
+          answer: 'It adds up the three currents and does not get zero',
+          why: 'When all is well, the three currents cancel out: together they are zero. What leaks into the ground does not come back through the other wires, so the sum no longer adds up. That way this earth fault protection also finds a leak too small to stand out as too much current.',
         },
         {
           q: 'For years a power cable has been fed from one side, the substation. The protection is set for that. Now a solar farm is connected halfway. What has to happen to the protection?',

@@ -4324,16 +4324,16 @@ export default {
           why: 'Cycle time is the sum of welding, loading, waiting and moving. If the arc burns for only a small part of it, most of the cycle goes to steps in which the robot is not welding.',
         },
         {
-          q: 'After many welds the torch of a welding robot is full of spatter, and the shielding gas no longer flows out well. So now and then the robot drives to a fixed station in the cell. What happens there?',
-          hint: 'What gets blocked after many welds, and what must be able to flow again?',
+          q: 'Every few parts a welding robot briefly drives to a fixed station in its cell. If it skips that for a day, there are gas bubbles in the weld. What happens at that station?',
+          hint: 'Gas bubbles form when the shielding gas does not cover the weld well. What could cause that?',
           options: [
-            'The robot is measured in',
-            'The spatter is removed',
+            'The robot is measured in again',
+            'The nozzle is cleaned there',
             'The welding fume is extracted',
-            'The robot gets a new workpiece',
+            'The robot gets a new gas bottle',
           ],
-          answer: 'The spatter is removed',
-          why: 'A spinning cutter takes the spatter out of the nozzle, so that the gas covers the weld well again. Without that service you get gas bubbles in the weld. Cutting the wire to length makes the next weld start well.',
+          answer: 'The nozzle is cleaned there',
+          why: 'During welding, drops of metal spatter into the nozzle. So the shielding gas flows badly, and air gets to the weld. At the station a spinning cutter takes the spatter out. A gas bottle lasts much longer than a few parts, and fume is extracted during the welding itself.',
         },
         {
           q: 'Next to a welding robot stands a positioner. The workpiece is fixed to it and has seams on every side. What is the positioner for?',

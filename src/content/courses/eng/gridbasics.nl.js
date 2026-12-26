@@ -1800,10 +1800,10 @@ export default {
           why: 'Een regionale netbeheerder is een gereguleerd monopolie, dus klanten kunnen niet overstappen. De ACM bepaalt hoeveel inkomsten hij via de tarieven mag halen. Je leverancier verkoopt alleen energie.',
         },
         {
-          q: 'Een straat zit een uur zonder stroom. De bedrading in de huizen is in orde. Waar ligt de oorzaak het waarschijnlijkst?',
-          options: ['Bij de centrales die de stroom opwekken', 'In het 380 kV-net van TenneT', 'In de bedrading van een van de huizen zelf', 'In de kabels van de wijk of de straat'],
-          answer: 'In de kabels van de wijk of de straat',
-          why: 'Kabelschade, kapotte moffen en doorgeslagen zekeringen in de kabels van de wijk en de straat veroorzaken de meeste storingen. Het landelijke net en de centrales zijn veel minder vaak de oorzaak.',
+          q: 'In één straat valt de stroom uit, een uur lang. Een paar straten verder brandt het licht gewoon. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['Een centrale die geen stroom meer maakt', 'Een storing in het landelijke net van TenneT', 'Te veel stroomgebruik in de rest van het land', 'Een kapotte kabel of zekering in de buurt'],
+          answer: 'Een kapotte kabel of zekering in de buurt',
+          why: 'Valt er landelijk iets uit, dan merken veel meer mensen het dan één straat. De meeste storingen ontstaan dichtbij: een graafmachine raakt een kabel, een oude verbinding begeeft het of een zekering slaat door. Het landelijke net en de centrales zijn veel minder vaak de oorzaak.',
         },
         {
           q: 'Een particulier fonds wil een regionale netbeheerder kopen. Wie is nu eigenaar, en mogen die verkopen?',

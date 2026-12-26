@@ -636,11 +636,11 @@ export default {
       title: 'Frezen: het bewerkingscentrum',
       pre: [
         {
-          q: 'Een blok staal moet gefreesd, geboord en getapt worden. Op de gewone freesmachine wisselt de operator telkens het gereedschap. Een bewerkingscentrum doet alles achter elkaar. Hoe kan dat?',
-          hint: 'Een centrum doet in één opspanning wat anders meer handwerk vraagt. Wat maakt dat mogelijk?',
-          options: ['Hij is kleiner en goedkoper, gemaakt voor licht werk', 'Hij is CNC-gestuurd en wisselt zelf van gereedschap', 'Het werkstuk draait terwijl het gereedschap blijft staan', 'Hij heeft geen spil, want de tafel doet het snijden'],
-          answer: 'Hij is CNC-gestuurd en wisselt zelf van gereedschap',
-          why: 'Een bewerkingscentrum is een CNC-freesmachine met een automatische gereedschapswisselaar. Daardoor kan één programma vlakken, kamers frezen, boren en tappen zonder dat iemand ingrijpt.',
+          q: 'Een blok staal moet gefreesd, geboord en getapt worden. Een bewerkingscentrum doet dat achter elkaar, terwijl de operator iets anders doet. Hoe kan dat?',
+          hint: 'Frezen, boren en tappen vragen elk iets anders. Wie regelt dat als de operator weg is?',
+          options: ['Eén gereedschap kan er frezen, boren en tappen', 'De machine pakt zelf telkens een ander gereedschap', 'Het blok schuift vanzelf door naar een volgende machine', 'De tafel snijdt het blok, dus er is geen gereedschap nodig'],
+          answer: 'De machine pakt zelf telkens een ander gereedschap',
+          why: 'Voor frezen, boren en tappen heb je verschillend gereedschap nodig. Op een gewone freesmachine wisselt de operator dat. Een bewerkingscentrum heeft een magazijn vol gereedschap en wisselt in een paar seconden, volgens het programma. Het blok blijft al die tijd vastzitten.',
         },
       ],
       parts: [

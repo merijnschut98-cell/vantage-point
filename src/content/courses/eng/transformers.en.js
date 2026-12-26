@@ -106,11 +106,11 @@ export default {
           why: 'Power is voltage times current. If the voltage gets 25 times smaller and the power stays the same, the current must get 25 times bigger. That is why the copper bars on the 400-volt side are much thicker.',
         },
         {
-          q: 'A battery gives direct current, which does not go up and down like the current from a socket. Someone connects a battery to a transformer to get a lower voltage. What comes out on the other side?',
-          options: ['Nothing: the copper wires of the two sides do not touch', 'Nothing: a transformer works with current that goes up and down', 'A lower voltage: the ratio between the wires stays the same', 'A lower voltage: the magnetic field stays in the iron'],
-          answer: 'Nothing: a transformer works with current that goes up and down',
+          q: 'A transformer turns 230 volts from the socket into 23 volts. Someone connects a 12-volt battery to it, which gives direct current. What comes out on the other side?',
+          options: ['Nothing, because the wires on both sides of it do not connect', 'Nothing, because with direct current the magnetic field stands still', '1.2 volts, because the ratio between the wires stays the same', '1.2 volts, because the iron passes on the current of the battery'],
+          answer: 'Nothing, because with direct current the magnetic field stands still',
           hint: 'Think about what has to happen in the core before the second winding gets a voltage.',
-          why: 'One side makes a magnetic field, and it takes a change in that field to create a voltage on the other side. The wires do not need to touch for that. Do not try this: the current can climb high, and disconnecting can cause a dangerous voltage spike.',
+          why: 'It takes a changing magnetic field to create a voltage on the other side. Current from the socket goes up and down, a battery does not. The wires do not need to touch. Do not try this, it is dangerous: the current can climb high, and disconnecting can cause a voltage spike.',
         },
         {
           q: 'A transformer says “ONAN”: Oil Natural, Air Natural. That tells you how it is cooled. How does this transformer get rid of its heat?',

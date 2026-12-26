@@ -1951,15 +1951,15 @@ export default {
         },
         {
           hint: 'Think of your own money: which spending is used up once paid, and which leaves you with a thing you own?',
-          q: "A factory has two budgets: one for what it spends every month (opex) and one for things that last for years (capex). Which expense belongs in the second budget?",
+          q: "A factory has two budgets: one for running costs (opex) and one for things it buys and owns for years (capex). Which expense belongs in the second budget?",
           options: [
-            "The electricity bill for a whole year of the paint line",
-            "A subscription to planning software, paid per month",
-            "The wages for extra people in a busy month",
-            "A new laser cutter that will last for 12 years",
+            "The power for the paint line, € 300,000 a year",
+            "A subscription to software, signed for five years",
+            "The wages of three technicians with a permanent contract",
+            "A laser cutter of € 40,000, paid for in one go",
           ],
-          answer: "A new laser cutter that will last for 12 years",
-          why: "You buy the laser cutter once and use it for years. Power, wages and a subscription are gone as soon as you have used them, however high the bill is. That is why a machine usually needs a separate decision by management.",
+          answer: "A laser cutter of € 40,000, paid for in one go",
+          why: "After that the laser cutter belongs to the factory, which uses it for years. Power, wages and a subscription are gone as soon as you have used them, even if the amount is large or the contract is long. That is why a machine usually needs a separate decision by management.",
         },
         {
           q: "Last year €150,000 was spent on a study for a new line. Now management decides whether to go ahead. How does the €150,000 count?",

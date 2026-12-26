@@ -109,15 +109,15 @@ export default {
         },
         {
           hint: 'Think of the contacts in your phone: you tap a person, not digits. Which job in a network is like that?',
-          "q": "You open a program through the name of the server, but computers find each other with a number, the IP address. That is where DNS comes in. What does it do?",
+          "q": "A program opens if you type in the number of the server, its IP address. With the name of the server it does not work. Where do you look for the fault first?",
           "options": [
-            "It looks up the right IP address for a server name",
-            "It gives a laptop a free IP address automatically",
-            "It stops traffic between two parts of the network",
-            "It connects the computers of two buildings with a cable"
+            "At DNS, which looks up the number for a name",
+            "At DHCP, which gives a laptop a free number",
+            "At the firewall, which can hold back traffic",
+            "At the server, which may have gone down"
           ],
-          "answer": "It looks up the right IP address for a server name",
-          "why": "DNS is the phone book of the network: name in, number out. If the server gets a new address, you change it in one place and the name keeps working. Handing a free address to a laptop is the work of another system, DHCP."
+          "answer": "At DNS, which looks up the number for a name",
+          "why": "With the number it works, so the server is on and the traffic gets through. Just the step from name to number goes wrong. DNS is the phone book of the network. If a server gets a new number, you change it there and the name keeps working."
         },
         {
           "q": "One device has address 10.20.5.17/24, another 10.20.6.10/24. The /24 means that the first three numbers show which part of the network a device is in. What is needed to let the two talk to each other?",
@@ -1810,15 +1810,15 @@ export default {
       "title": "Tables, rows and keys",
       "pre": [
         {
-          "q": "In the MES (the production system) a downtime record carries only the machine name “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this?",
+          "q": "In the production system (MES) there is a stop of “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this confusion?",
           "options": [
-            "A faster database on a new server",
-            "More columns in the downtime table",
+            "A fixed list of names to choose from",
+            "An extra column with the length of the stop",
             "A daily backup of the whole database",
-            "A unique number for each machine"
+            "A number that belongs to one machine"
           ],
-          "answer": "A unique number for each machine",
-          "why": "Names can repeat and change. A unique number, the primary key, always points to exactly one machine."
+          "answer": "A number that belongs to one machine",
+          "why": "From a fixed list you still choose “Press 3”, without knowing which. Names can occur twice and can change too. A unique number per machine, the primary key, always points to one. The length and a backup say nothing about which press it was."
         }
       ],
       "parts": [
@@ -2709,15 +2709,15 @@ export default {
       "title": "Client, server and the layers of an application",
       "pre": [
         {
-          "q": "An operator sees “Connection to server lost” on the terminal. The terminal itself still works. Where is the problem most likely?",
+          "q": "The terminals along the line suddenly all say “No connection”. The terminals themselves are on and respond, and the machines keep running. Where is the problem most likely?",
           "options": [
-            "Between the terminal and the server, or in the server itself",
-            "In the screen or graphics card of the terminal",
-            "In the PLC (the controller) of the machine the terminal stands next to on the line",
-            "In the operator’s keyboard or scanner"
+            "In the server, or in the network leading to it",
+            "In the terminals, which are missing an update",
+            "In the controller of one of the machines",
+            "In the password of the operators"
           ],
-          "answer": "Between the terminal and the server, or in the server itself",
-          "why": "The terminal is only the window. The real work happens on the server, and that can’t be reached."
+          "answer": "In the server, or in the network leading to it",
+          "why": "A terminal is a window: the real work happens on one server. If that cannot be reached, all terminals notice at the same moment. An old terminal or a wrong password usually affects one. And with a broken controller a machine would stand still."
         }
       ],
       "parts": [

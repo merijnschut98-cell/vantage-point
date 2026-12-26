@@ -100,11 +100,11 @@ export default {
           why: 'De schakelaar moet de zwaarste kortsluiting stoppen die daar kan ontstaan. Dat heet het kortsluitvermogen van die plek. De stroom op een gewone dag is veel kleiner: kies je daarop, dan kan de schakelaar bij een kortsluiting kapotgaan.',
         },
         {
-          q: 'In een schakelinstallatie (schakelkast) zit een scheider: een schakelaar die je niet mag openen zolang er stroom loopt. Waarvoor zit hij er dan?',
+          q: 'In een schakelkast zit een scheider: een schakelaar die je niet mag openen zolang er stroom loopt. Waarvoor zit hij er dan?',
           hint: 'Deze schakelaar kan geen vlamboog doven. Wat moet er dus al gebeurd zijn voordat je hem opent?',
-          options: ['Om een betrouwbare, veilige opening te maken als de stroom al uit is', 'Om de stroom te stoppen als er kortsluiting is', 'Om huizen aan en uit te schakelen terwijl ze stroom gebruiken', 'Om door te smelten als de stroom te groot wordt'],
-          answer: 'Om een betrouwbare, veilige opening te maken als de stroom al uit is',
-          why: 'Trek je een scheider open terwijl er stroom loopt, dan ontstaat er een vlamboog (een vonk die blijft staan) tussen de contacten. Een scheider kan die niet doven, en dat is levensgevaarlijk. Een andere schakelaar stopt dus eerst de stroom; de scheider houdt het deel daarna veilig los.',
+          options: ['Om een deel veilig los te houden waar iemand gaat werken', 'Om bij een kortsluiting de stroom snel te onderbreken', 'Om huizen af te schakelen als er te veel stroom loopt', 'Om door te smelten voordat een kabel te heet wordt'],
+          answer: 'Om een deel veilig los te houden waar iemand gaat werken',
+          why: 'Een andere schakelaar stopt eerst de stroom. Daarna gaat de scheider open en maakt hij een betrouwbare opening. Open je hem terwijl er stroom loopt, dan ontstaat een vlamboog, een vonk die blijft staan, en die kan hij niet doven. Dat is levensgevaarlijk. Meet daarna altijd of er echt geen spanning is.',
         },
         {
           q: 'In een netstation (transformatorhuisje) heeft een zekering een kortsluiting gestopt. De oorzaak is gevonden en opgelost. Wat moet er met de zekering gebeuren voordat de stroom weer aan kan?',
@@ -1447,10 +1447,10 @@ export default {
         },
         {
           lintOk: 'De aardingsweerstand wordt echt gemeten, bij een inspectie; het woord aarde leidt je erheen, maar het relais kijkt naar stroom.',
-          q: 'Een stroomkabel heeft drie aders (draden). Als alles goed is, heffen de drie stromen elkaar op: samen zijn ze nul. Door een beschadiging lekt er nu stroom weg naar de grond. Waaraan merkt de beveiliging dat?',
-          options: ['De spanning tussen twee van de aders is nul', 'De stroom in de drukste draad is te hoog', 'De drie stromen samen zijn niet meer nul', 'De weerstand van de grond is veranderd'],
-          answer: 'De drie stromen samen zijn niet meer nul',
-          why: 'Wat naar de grond weglekt, komt niet via de andere aders terug. Daarom klopt de som niet meer. Zo ziet deze aardfoutbeveiliging ook een klein lek, dat te klein is om op te vallen als “te veel stroom”.',
+          q: 'Een stroomkabel met drie draden is beschadigd en lekt een klein beetje stroom naar de grond. De stroom in elke draad blijft ver onder de grens. Hoe kan de beveiliging het lek toch merken?',
+          options: ['Ze meet of er tussen twee draden nog spanning staat', 'Ze meet hoe warm de kabel aan de buitenkant wordt', 'Ze telt de drie stromen bij elkaar op en vindt geen nul', 'Ze meet de weerstand van de grond om de kabel heen'],
+          answer: 'Ze telt de drie stromen bij elkaar op en vindt geen nul',
+          why: 'Als alles goed is, heffen de drie stromen elkaar op: samen zijn ze nul. Wat naar de grond weglekt, komt niet via de andere draden terug, dus klopt de som niet meer. Zo vindt deze aardfoutbeveiliging ook een lek dat te klein is om als te veel stroom op te vallen.',
         },
         {
           q: 'Een stroomkabel krijgt al jaren stroom vanuit één kant, het onderstation. De beveiliging is daarop ingesteld. Nu wordt halverwege een zonnepark aangesloten. Wat moet er met de beveiliging gebeuren?',

@@ -1909,15 +1909,15 @@ export default {
           why: 'De kracht moet om de hoek heen en propt zich daar samen, zoals water bij een scherpe bocht. De spanning is er een paar keer zo hoog als in een glad stuk. Een ronding in die hoek maakt de as daarom veel sterker tegen trillen.',
         },
         {
-          q: 'Een as in een trillende machine scheurt steeds in dezelfde scherpe hoek. Er kwam al een as van sterker staal in, en die scheurde na een paar maanden weer. Wat is de beste volgende stap?',
+          q: 'Een draaiende as scheurt steeds op de plek waar hij van dik naar dun gaat. Er kwam al een as van sterker staal in, en die scheurde na een paar maanden weer. Wat is de beste volgende stap?',
           options: [
             'Nog sterker staal kiezen en de vorm van de as zo laten',
-            'De hoek rond maken en zorgen dat de machine minder trilt',
-            'De as verven, zodat er aan de buitenkant geen scheur begint',
+            'De overgang ronder maken en trillingen verminderen',
+            'De as vaker smeren, zodat het staal minder slijt',
             'De vorm zo laten en de as twee keer zo vaak vervangen',
           ],
-          answer: 'De hoek rond maken en zorgen dat de machine minder trilt',
-          why: 'De scheur groeit doordat de spanning zich in de scherpe hoek ophoopt en de hele tijd wisselt. Een ronding en minder trillen halen die twee weg. Vaker vervangen kan tijdelijk veilig zijn als je weet wanneer hij scheurt, maar de oorzaak blijft.',
+          answer: 'De overgang ronder maken en trillingen verminderen',
+          why: 'In een scherpe overgang hoopt de spanning zich op, en bij draaien wisselt die de hele tijd. Zo groeit een scheur, ook in sterk staal. Een ronding en minder trillen halen die twee weg. Vaker vervangen kan tijdelijk veilig zijn als je weet wanneer hij scheurt, maar de oorzaak blijft.',
         },
         {
           q: 'Een lab laat staafjes trillen tot ze breken, en maakt daar een grafiek van: de Wöhlerkromme. Wat leer je daarvan? Kies alle juiste antwoorden.',

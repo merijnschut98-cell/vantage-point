@@ -636,11 +636,11 @@ export default {
       title: 'Milling: the machining centre',
       pre: [
         {
-          q: 'A block of steel has to be milled, drilled and tapped. On the plain milling machine the operator changes the tool every time. A machining centre does it all in one go. How is that possible?',
-          hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
-          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and changes its own tools', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
-          answer: 'It is CNC-controlled and changes its own tools',
-          why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
+          q: 'A block of steel has to be milled, drilled and tapped. A machining centre does that in one go, while the operator does something else. How is that possible?',
+          hint: 'Milling, drilling and tapping each need something else. Who takes care of that when the operator is away?',
+          options: ['One tool can do the milling, drilling and tapping', 'The machine keeps picking up another tool by itself', 'The block moves on to a next machine by itself', 'The table cuts the block, so no tool is needed'],
+          answer: 'The machine keeps picking up another tool by itself',
+          why: 'Milling, drilling and tapping need different tools. On a plain milling machine the operator changes them. A machining centre has a magazine full of tools and changes them in a few seconds, following the program. The block stays clamped all that time.',
         },
       ],
       parts: [
