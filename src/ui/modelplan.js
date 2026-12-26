@@ -190,7 +190,7 @@ export function overload(m, L) {
     const w = pitch - 16;
     out.push(rect(x, base - Math.min(h, m.available) * unit, w, Math.min(h, m.available) * unit, 'mc-cell', 0));
     if (h > m.available) out.push(rect(x, base - h * unit, w, (h - m.available) * unit, 'mc-node-on', 0));
-    out.push(...text(x + w / 2, base - h * unit - 10, `${h} ${L(m.unit)}`, { width: w + 12, cls: 'mc-b' }));
+    out.push(...text(x + w / 2, base - h * unit + (h > m.available ? -10 : 15), `${h} ${L(m.unit)}`, { width: w + 12, cls: 'mc-b' }));
     out.push(...text(x + w / 2, base + 16, `${L(m.week)} ${i + 1}`, { width: w + 12 }));
   });
   out.push(line(2, base, 298, base, 'mc-axis'), line(2, y, 298, y, 'mc-stop'));
@@ -222,17 +222,17 @@ export function horizon(m, L) {
 // One risk and five ways to answer it, around it. ways: { name, does }, clockwise from the top.
 export function fivefold(m, L) {
   need(m.ways.length === 5, 'five responses');
-  const C = [150, 172];
-  const at = [[150, 40], [235, 128], [222, 284], [78, 284], [65, 128]];
+  const C = [150, 200];
+  const at = [[150, 38], [235, 124], [222, 298], [78, 298], [65, 124]];
   const out = at.flatMap(([x, y]) => {
     const [dx, dy] = [x - C[0], y - C[1]];
     const l = Math.hypot(dx, dy);
-    return [line(C[0] + (dx / l) * 34, C[1] + (dy / l) * 34, C[0] + (dx / l) * 58, C[1] + (dy / l) * 58, 'mc-arc'), arrow(C[0] + (dx / l) * 66, C[1] + (dy / l) * 66, dx, dy)];
+    return [line(C[0] + (dx / l) * 34, C[1] + (dy / l) * 34, C[0] + (dx / l) * 46, C[1] + (dy / l) * 46, 'mc-arc'), arrow(C[0] + (dx / l) * 54, C[1] + (dy / l) * 54, dx, dy)];
   });
-  out.push(poly([[126, 156], [146, 142], [170, 148], [182, 172], [168, 198], [138, 200], [118, 180]], 'mc-stone'), ...text(150, 172, '!', { cls: 'mc-big mc-on' }));
+  out.push(poly([[126, 184], [146, 170], [170, 176], [182, 200], [168, 226], [138, 228], [118, 208]], 'mc-stone'), ...text(150, 200, '!', { cls: 'mc-big mc-on' }));
   at.forEach(([x, y], i) => {
     out.push(rect(x - 63, y - 38, 126, 76, 'mc-cell', 8), ...text(x, y - 20, L(m.ways[i].name), { width: 120, cls: 'mc-b' }));
     out.push(...small(x, y + 12, L(m.ways[i].does), { width: 116 }));
   });
-  return [out, 326];
+  return [out, 340];
 }

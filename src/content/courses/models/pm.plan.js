@@ -12,7 +12,7 @@ export default {
     by: L('Beschreven door het Amerikaanse ministerie van Defensie en NASA, 1962', 'Described by the US Department of Defense and NASA, 1962'),
     alt: L('Een boom: bovenaan het project, daaronder drie resultaten, en onder elk resultaat drie werkpakketten.', 'A tree: the project at the top, three deliverables below it, and three work packages under each deliverable.'),
     draw: {
-      note: L('de resultaten daaronder', 'the deliverables below it'),
+      note: L('de resultaten in een boom', 'the deliverables in a tree'),
       top: L('Het project', 'The project'),
       points: [L('nieuwe indeling', 'new layout'), L('werkende kassa', 'working till'), L('nieuw menu', 'new menu')],
       facts: L('onderaan de werkpakketten', 'at the bottom the work packages'),
@@ -161,7 +161,7 @@ export default {
     own: true,
     alt: L('Drie treden van onder naar boven: analoog, parametrisch en bottom-up. Hoger is trager en nauwkeuriger.', 'Three steps from bottom to top: analogous, parametric and bottom-up. Higher is slower and more accurate.'),
     draw: {
-      note: L('van snel en grof', 'from quick and rough'),
+      note: L('snel en grof', 'quick and rough'),
       steps: [
         { mark: '1', label: L('Analoog schatten', 'Analogous estimating') },
         { mark: '2', label: L('Parametrisch schatten', 'Parametric estimating') },
@@ -171,7 +171,7 @@ export default {
     parts: [
       P('Analoog', 'Analogous', 'Vergelijk met een eerder project dat echt lijkt, en met hoe lang het werkelijk duurde.', 'Compare with an earlier project that really is alike, and how long it actually took.'),
       P('Parametrisch', 'Parametric', 'Een normgetal maal een aantal. Vraag waar het getal vandaan komt.', 'A norm figure times a quantity. Ask where the figure comes from.'),
-      P('Bottom-up', 'Bottom-up', 'Wie het werk doet, schat elk werkpakket; daarna tel je op. Dat kost de meeste tijd.', 'Whoever does the work estimates each work package; then you add up. It takes the most time.'),
+      P('Bottom-up', 'Bottom-up', 'Wie het werk doet, schat elk werkpakket; daarna tel je op. Het nauwkeurigst, maar het traagst.', 'Whoever does the work estimates each work package; then you add up. The most accurate, but the slowest.'),
     ],
     work: L('Lockers laten schilderen: kijk hoe lang de vorige keer duurde, reken uren per locker, of laat de schilder elke stap schatten.', 'Painting lockers: look how long it took last time, use hours per locker, or let the painter estimate every step.'),
   },
@@ -244,10 +244,10 @@ export default {
       legend: [L('doet het werk', 'does the work'), L('is eigenaar', 'owns the result'), L('geeft vooraf input', 'gives input before'), L('hoort het achteraf', 'hears it after')],
     },
     parts: [
-      P('R: Responsible', 'R: Responsible', 'Doet het werk.', 'Does the work.'),
-      P('A: Accountable', 'A: Accountable', 'Is eigenaar van het resultaat en zegt dat het klaar is. Precies één persoon.', 'Owns the result and says it is done. Exactly one person.'),
-      P('C: Consulted', 'C: Consulted', 'Geeft vooraf input, in een gesprek.', 'Gives input before, in a two-way talk.'),
-      P('I: Informed', 'I: Informed', 'Hoort het achteraf.', 'Hears it after the decision.'),
+      P('R: Responsible', 'R: Responsible', 'Deze persoon doet het werk.', 'This person does the work.'),
+      P('A: Accountable', 'A: Accountable', 'Deze persoon is eigenaar van het resultaat en zegt dat het klaar is. Het is er precies één.', 'This person owns the result and says it is done. There is exactly one.'),
+      P('C: Consulted', 'C: Consulted', 'Deze persoon geeft vooraf input, in een gesprek.', 'This person gives input before, in a two-way talk.'),
+      P('I: Informed', 'I: Informed', 'Deze persoon hoort het achteraf.', 'This person hears it after the decision.'),
     ],
     work: L('Jij maakt het meetplan, de chef is A en de monteur denkt mee. Zet ook bij het rooster of de handleiding nooit ‘het team’ onder A.', 'You make the measuring plan, the manager is A and the fitter is consulted. For the roster or the manual, too, never put “the team” under A.'),
   },
@@ -282,12 +282,12 @@ export default {
       ],
     },
     parts: [
-      P('Vermijden', 'Avoid', 'Het plan veranderen zodat het risico verdwijnt.', 'You change the plan so the risk disappears.'),
+      P('Vermijden', 'Avoid', 'Je gaat het plan veranderen zodat het risico verdwijnt.', 'You change the plan so the risk disappears.'),
       P('Overdragen', 'Transfer', 'Een ander draagt de schade, via een contract of verzekering.', 'Someone else carries the damage, through a contract or insurance.'),
       P('Verminderen', 'Mitigate', 'Je maakt de kans of schade kleiner.', 'You make the chance or damage smaller.'),
-      P('Accepteren', 'Accept', 'Het risico zelf dragen, vaak met reserve voor als het gebeurt.', 'You carry it yourself, often with a reserve in case it happens.'),
-      P('Escaleren', 'Escalate', 'Het valt buiten jouw bevoegdheid en gaat naar de sponsor of het programma.', 'It is outside your authority and goes to the sponsor or the programme.'),
+      P('Accepteren', 'Accept', 'Je gaat het zelf dragen, met reserve.', 'You carry it yourself, often with a reserve.'),
+      P('Escaleren', 'Escalate', 'Dit mag jij niet beslissen: ga ermee naar de sponsor.', 'You may not decide this: take it to the sponsor.'),
     ],
-    work: L('Het dak van een kantine kan lekken tijdens het schilderen. Vermijden is eerst het dak doen; verminderen is een zeil spannen.', 'A canteen roof may leak during the painting. Avoiding is doing the roof first; mitigating is hanging a sheet.'),
+    work: L('Lekt het dak van een kantine tijdens het schilderen? Vermijden is eerst het dak doen; verminderen is een zeil spannen.', 'A canteen roof may leak during the painting. Avoiding is doing the roof first; mitigating is hanging a sheet.'),
   },
 };
