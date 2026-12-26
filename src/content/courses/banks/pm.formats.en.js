@@ -388,7 +388,7 @@ export default {
       options: ['“Do you see anything that is not right about it yet?”', '“So you can live with it if we start using it tomorrow?”', '“What appeals to you most about this new board?”', '“You start with it tomorrow: where do you get stuck?”'],
       answer: '“You start with it tomorrow: where do you get stuck?”',
       close: '“Do you see anything that is not right about it yet?”',
-      why: '“Nice thing” is polite, and asked about faults a polite person soon says “no, fine”. That open question wins with somebody who is already critical. Have him picture the morning, and the obstacles come by themselves. Asking what appeals to him, or if he can live with it, gets you another compliment.',
+      why: '“Nice thing” is polite, and asked about faults a polite person soon says “no, fine”. That open question wins with somebody who is already critical. Have him picture the morning, and the obstacles come by themselves. Ask what appeals to him and you get another compliment, and to “can you live with it” a polite yes.',
     },
     {
       id: 'b37',
@@ -428,7 +428,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.formats.kaizenevent', quote: 'give no orders on the spot except for safety and tell people afterwards what you learned' },
       q: 'A director walks a round past a line to see how the work really goes. He asks the operators questions and sees six things that could be better, nothing dangerous. What is best for him to tell them afterwards?',
-      options: ['Which of the six points they should take up first', 'That the line looked tidy and that he is satisfied', 'What he learned from them on the line today', 'That he would like a plan from them for the six points'],
+      options: ['Which of the six points they should take up first', 'That the line looked tidy and that he is satisfied', 'What he learned from them on the line today', 'That he wants a plan from the line for the six points'],
       answer: 'What he learned from them on the line today',
       why: 'He came to learn, not to inspect. If the operators get a list or a verdict afterwards, it was an inspection, and next time they show him only the nice things. He discusses the six points with the leader of the line. If there is danger, he does step in at once.',
     },

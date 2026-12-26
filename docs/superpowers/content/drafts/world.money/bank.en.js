@@ -350,7 +350,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.burden', quote: 'In their corrected figures those countries still grew slowest, but the deep drop was gone.' },
       kind: 'mc',
-      q: 'A study said: countries with debt above 90 percent of GDP shrink. Without errors that was 2.2 percent growth, and with debt of 60 to 90 percent 3.2. Your uncle says: “So debt does not matter for growth.” What do you answer?',
+      q: 'A study said: countries with debt above 90 percent of GDP shrink. Without the errors they grow 2.2 percent, and countries with a little less debt 3.2. Your uncle says: “So debt does not matter for growth.” What do you answer?',
       options: [
         'Right, because without the error those countries grow just as fast',
         'No, the error did not matter, so the old conclusion stands',
@@ -358,7 +358,7 @@ export default {
         'No, it has now been proven that debt slows growth',
       ],
       answer: 'No, the gap is smaller than people thought, but not gone',
-      why: 'The study by Reinhart and Rogoff (2010) arrived at a shrinkage of 0.1 percent a year. In 2013 Herndon, Ash and Pollin found the errors. The gap is now still a point: 2.2 against 3.2. Whether debt is the cause, nobody knows for sure: a country that grows little also has to borrow more.',
+      why: 'The study by Reinhart and Rogoff (2010) found that these countries shrank 0.1 percent a year. In 2013 Herndon, Ash and Pollin found the errors. The gap is still one point: 2.2 against 3.2 with debt of 60 to 90 percent. Whether debt is the cause, nobody knows for sure: a country that grows little also has to borrow more.',
     },
     {
       id: 'b23',
@@ -532,7 +532,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.geo', quote: 'On balance: 0.2 to 0.3 million fewer jobs up to 2007, and roughly even up to 2011.' },
       kind: 'best',
-      q: 'A laid-off American from a factory town reads: “Imports from China cost our country no jobs.” One study also counts jobs from exports: 0.2 to 0.3 million lost on balance up to 2007, about none up to 2011. What is your best answer to him?',
+      q: 'A laid-off American from a factory town reads: “Imports from China cost our country no jobs.” A study also counted the jobs that exports brought: a small loss up to 2007, about none up to 2011. What is your best answer to him?',
       options: [
         'That is wrong, because the jobs from exports were not counted',
         'That depends on the years, and some areas did lose many jobs',

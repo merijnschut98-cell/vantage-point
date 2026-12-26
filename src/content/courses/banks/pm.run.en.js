@@ -377,7 +377,7 @@ export default {
       topic: 'issues',
       level: 3,
       source: { lesson: 'pm.run.tiers', quote: 'Then nobody escalates any more and problems go into hiding' },
-      q: 'Teams take problems they cannot solve themselves to the director. He keeps asking: “Why did you not do this yourselves?” Now hardly anything comes in. He says: “They solve it themselves.” How do you test that best?',
+      q: 'Teams take problems they cannot solve themselves to the director. He keeps asking: “Why did you not do this yourselves?” Now hardly anything comes in. He says: “They solve it themselves.” What is the best way to check that?',
       options: ['Count how often the teams come together', 'Ask the director which problems are gone', 'Ask the teams which problems are stuck now', 'See how many are still on his list'],
       answer: 'Ask the teams which problems are stuck now',
       why: 'If you are blamed for reporting a problem, next time you keep quiet. So a short list can also mean that problems stay hidden. The director does not see that, because he knows only what he was told. Whether something is still stuck, the teams know.',

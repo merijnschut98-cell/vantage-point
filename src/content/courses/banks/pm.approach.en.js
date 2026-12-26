@@ -104,7 +104,7 @@ export default {
       source: { lesson: "pm.approach.clientroute", quote: "A sensible way out is to make the first phase a separate, short assignment with a new decision afterwards" },
       kind: "order",
       q: "A grid operator wants a fixed price for an improvement project. But nobody knows yet where it goes wrong. You want a fair agreement. In which order do you say this to them?",
-      items: ["“For €8,000 we will find out in three weeks where it goes wrong.”", "“Most goes wrong in the planning, and hardly anything on site.”", "“Is that big enough to go on together?”", "“Then we will tackle the planning for €30,000.”"],
+      items: ["“For €8,000 we will find out in three weeks where it goes wrong.”", "“Most goes wrong in the planning, and hardly anything on site.”", "“Is that problem big enough to go on together?”", "“You want to go on? Then we will tackle the planning for €30,000.”"],
       why: "A fixed price for unknown work is a gamble. The first phase is small enough to name a price for, and after it you know what is needed. Stopping can also be a good decision, if the problem turns out smaller than expected.",
     },
     {
@@ -200,8 +200,8 @@ export default {
       level: 4,
       source: { lesson: "pm.approach.translate", quote: "Show your craft in their words and show results alongside" },
       kind: "match",
-      q: "Your client works with PRINCE2, a fixed project method. You take part, and leave out a few parts that add nothing. Four things happen. How do you react to each?",
-      pairs: [["The project office asks about your certificates", "Show them, along with a result"], ["A required form is filled in, but nobody reads it", "Ask which decision somebody takes with it"], ["A colleague says: “You leave out too much, this is no longer PRINCE2”", "Ask what an auditor will want to check later"], ["The client wants a final report after each phase", "Write down what was decided in that phase, and why"]],
+      q: "Your client works with PRINCE2, a fixed project method. You leave out a few parts that add nothing. How do you react to each of these four things?",
+      pairs: [["The project office asks about your certificates", "Show them, along with a result"], ["Nobody reads a form that is required", "Ask which decision somebody takes with it"], ["A colleague says: “You leave out too much, this is no longer PRINCE2”", "Ask what an auditor will want to check later"], ["The client wants a final report after each phase", "Write down what was decided in that phase, and why"]],
       why: "Behind each request is something different. The project office wants to know whether it can trust you. With an unread form you find out whether it is still of use. Whether you may leave something out depends on what someone must be able to check later. And a report without decisions helps nobody.",
     },
     {
@@ -322,8 +322,8 @@ export default {
       source: { lesson: "pm.approach.toolcost", quote: "there are four boards and nobody knows which is the plan" },
       kind: "all",
       q: "A client with four teams says: “Just bring your own task board.” That is handy for you, but may cause the client trouble later. What do you find out first? Select all that apply.",
-      options: ["How many places with tasks there already are", "Whether its data may be in your tool", "Whether someone will have to retype figures", "Who runs and pays for the board when you are gone", "Whether your tool can do more than the client’s", "Whether you work faster in your own tool"],
-      answers: ["How many places with tasks there already are", "Whether its data may be in your tool", "Whether someone will have to retype figures", "Who runs and pays for the board when you are gone"],
+      options: ["How many other task boards are already in use", "Whether client data may be stored in your tool", "Whether someone will have to retype figures", "Who runs and pays for the board when you are gone", "Whether your tool can do more than the client’s", "Whether you work faster in your own tool"],
+      answers: ["How many other task boards are already in use", "Whether client data may be stored in your tool", "Whether someone will have to retype figures", "Who runs and pays for the board when you are gone"],
       why: "Four teams each with a board of their own, and then yours as well: after a year nobody knows which plan counts (tool sprawl). The client decides about the data, so ask its security officer. That your tool can do more and works faster is a benefit for you and no trouble for the client.",
     },
     {
@@ -377,7 +377,7 @@ export default {
       options: ["“We are on schedule: 70% of the work is done.”", "“We are halfway, with the work and with the hours.”", "“Just over a third of the work is done, but 70% of the hours are used.”", "“We are nearly there: there are just 6 of the 48 tasks still stuck.”"],
       answer: "“Just over a third of the work is done, but 70% of the hours are used.”",
       hint: "Compare what share of the tasks is done with what share of the hours is used.",
-      why: "Of the 48 tasks 18 are done: just over a third. Of the hours 420 of the 600 are used: 70%. So your hours go faster than the work moves on. Report it now, and the sponsor can still choose: more hours, less work or another approach.",
+      why: "Of the 48 tasks 18 are done: just over a third. Of the hours 420 of the 600 are used: 70%. So you use up hours faster than the work progresses. Report it now, and the sponsor can still choose: more hours, less work or another approach.",
     },
     {
       id: "b36",
@@ -410,7 +410,7 @@ export default {
       options: ["“Fine, I will work in it for just 9 weeks.”", "“No, I will work in it for 10 weeks, a third of the time.”", "“No, I will work in it for 20 weeks, two thirds of the time.”", "“Fine, by week 21 most of the work is done.”"],
       answer: "“No, I will work in it for 10 weeks, a third of the time.”",
       hint: "Count the weeks from 21 to 30, with the first and the last included.",
-      why: "Week 21 counts, and so does week 30: that makes 10 weeks. If you take 21 from 30, you miss one. Against 10 weeks of work one day of learning is little. Also make sure your schedule and hours come across well.",
+      why: "Week 21 counts, and so does week 30: that makes 10 weeks. If you take 21 from 30, you miss one. Against 10 weeks of work one day of learning is little. Also make sure your schedule and hours are moved over correctly.",
     },
     {
       id: "b39",

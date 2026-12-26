@@ -388,7 +388,7 @@ export default {
       options: ['“Zie je nog iets wat er niet goed aan is?”', '“Dus je kunt ermee leven als we morgen beginnen?”', '“Wat spreekt je het meest aan op dit nieuwe bord?”', '“Je begint er morgen mee: waar loop je dan op vast?”'],
       answer: '“Je begint er morgen mee: waar loop je dan op vast?”',
       close: '“Zie je nog iets wat er niet goed aan is?”',
-      why: '“Mooi ding” is beleefd, en op een vraag naar fouten zegt een beleefd mens snel “nee hoor”. Die open vraag wint bij iemand die al kritiek geeft. Laat hem de ochtend voor zich zien, dan komen de hindernissen vanzelf. Vragen wat hem aanspreekt of of hij ermee kan leven, levert weer een compliment op.',
+      why: '“Mooi ding” is beleefd, en op een vraag naar fouten zegt een beleefd mens snel “nee hoor”. Die open vraag wint bij iemand die al kritiek geeft. Laat hem de ochtend voor zich zien, dan komen de hindernissen vanzelf. Vraag je wat hem aanspreekt, dan krijg je weer een compliment, en op “kun je ermee leven” een beleefd ja.',
     },
     {
       id: 'b37',
@@ -428,7 +428,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.formats.kaizenevent', quote: 'geef ter plekke geen opdrachten behalve bij veiligheid en vertel achteraf wat je leerde' },
       q: 'Een directeur loopt een ronde langs een lijn om te zien hoe het werk echt gaat. Hij stelt de operators vragen en ziet zes dingen die beter kunnen, niets gevaarlijks. Wat vertelt hij hun na afloop het best?',
-      options: ['Welk punt van de zes ze eerst moeten oppakken', 'Dat de lijn er netjes uitzag en dat hij tevreden is', 'Wat hij vandaag op de lijn van hen heeft geleerd', 'Dat hij een plan wil van de mensen op de lijn'],
+      options: ['Welk punt van de zes ze eerst moeten oppakken', 'Dat de lijn er netjes uitzag en dat hij tevreden is', 'Wat hij vandaag op de lijn van hen heeft geleerd', 'Dat hij van de lijn een plan wil voor de zes punten'],
       answer: 'Wat hij vandaag op de lijn van hen heeft geleerd',
       why: 'Hij kwam om te leren, niet om te keuren. Krijgen de operators na afloop een lijst of een oordeel, dan is het een inspectie geweest, en de volgende keer laten ze hem alleen de mooie dingen zien. De zes punten bespreekt hij met de leider van de lijn. Bij gevaar grijpt hij wel meteen in.',
     },

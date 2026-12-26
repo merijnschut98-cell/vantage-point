@@ -350,7 +350,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.burden', quote: 'In hun herstelde cijfers groeiden die landen nog steeds het traagst, maar de diepe val was weg.' },
       kind: 'mc',
-      q: 'Een studie zei: landen met een schuld boven 90 procent van het bbp krimpen. Zonder rekenfouten bleek dat 2,2 procent groei, en bij een schuld van 60 tot 90 procent 3,2. Je oom zegt: “Schuld doet er dus niet toe voor groei.” Wat antwoord je?',
+      q: 'Een studie zei: landen met een schuld boven 90 procent van het bbp krimpen. Zonder de rekenfouten groeien ze 2,2 procent, en landen met iets minder schuld 3,2. Je oom zegt: “Schuld doet er dus niet toe voor groei.” Wat antwoord je?',
       options: [
         'Klopt, want zonder de fout groeien die landen net zo hard mee',
         'Nee, de fout deed er niet toe, dus de oude conclusie staat',
@@ -358,7 +358,7 @@ export default {
         'Nee, nu is juist bewezen dat schuld de groei afremt',
       ],
       answer: 'Nee, het verschil is kleiner dan gedacht, maar niet weg',
-      why: 'De studie van Reinhart en Rogoff (2010) kwam op 0,1 procent krimp per jaar. Herndon, Ash en Pollin vonden in 2013 de fouten. Het verschil is nu nog een punt: 2,2 tegen 3,2. Of schuld de oorzaak is, weet niemand zeker: een land dat weinig groeit, moet ook meer lenen.',
+      why: 'De studie van Reinhart en Rogoff (2010) kwam op 0,1 procent krimp per jaar. Herndon, Ash en Pollin vonden in 2013 de fouten. Het verschil is nu nog een punt: 2,2 tegen 3,2 bij een schuld van 60 tot 90 procent. Of schuld de oorzaak is, weet niemand zeker: een land dat weinig groeit, moet ook meer lenen.',
     },
     {
       id: 'b23',
@@ -532,7 +532,7 @@ export default {
       level: 4,
       source: { lesson: 'world.money.geo', quote: 'Per saldo: 0,2 tot 0,3 miljoen banen minder tot 2007, en tot 2011 ongeveer in evenwicht.' },
       kind: 'best',
-      q: 'Een ontslagen Amerikaan uit een fabrieksstad leest: “Invoer uit China kostte ons land geen banen.” Eén studie telt ook banen door uitvoer: tot 2007 per saldo 0,2 tot 0,3 miljoen banen weg, tot 2011 ongeveer nul. Wat antwoord je hem het beste?',
+      q: 'Een ontslagen Amerikaan uit een fabrieksstad leest: “Invoer uit China kostte ons land geen banen.” Een studie telde ook de banen die uitvoer opleverde: tot 2007 een klein verlies, tot 2011 ongeveer nul. Wat antwoord je hem het beste?',
       options: [
         'Dat klopt niet, want de banen door uitvoer zijn niet meegeteld',
         'Dat hangt van de jaren af, en sommige streken verloren veel banen',
