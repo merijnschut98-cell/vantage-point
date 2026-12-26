@@ -353,7 +353,7 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A system counts every stop of a machine. Only for stops longer than five minutes does it ask the operator for the reason. The weekly total is much higher than the stops with a reason together. A manager suspects a measuring error. What do you say?",
+          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
           "options": [
             "You are right: the sensors missed the stops without a reason",
             "You are right: a stop without a reason also loses its length",
@@ -615,10 +615,10 @@ export default {
         },
         {
           hint: 'The standard must show what the machine can really do. Where do you get that: from wishes, averages or something else?',
-          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real speed with an ideal time per part, which you have to fill in. Where do you get that time?",
+          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real time per part with an ideal time, which you have to fill in. Where do you get that ideal time?",
           "options": [
             "From the nameplate, or the best speed the machine has proven",
-            "From the cost price, because finance already works with it",
+            "From the cost price, because finance already works with that time",
             "From last year’s average, because that was really measured",
             "From the planner, who agreed it with the line leader"
           ],

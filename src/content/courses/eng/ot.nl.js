@@ -1568,21 +1568,21 @@ export default {
       "said": "Wat de SAP-consultant zegt: “Het ERP rekent met wat teruggemeld is. Als het MES niets stuurt, kan ik niets boeken.”",
       "recall": [
         {
-          "q": "Het productiesysteem (MES), het bedrijfssysteem (ERP) of de koppeling ertussen kan uitvallen. Wat hoort in een plan daarvoor? Kies alle juiste antwoorden.",
+          "q": "In een fabriek meldt het productiesysteem (MES) aan het bedrijfssysteem (ERP) wat er gemaakt is. Elk systeem kan uitvallen, en berichten kunnen blijven hangen. Wat hoort in een plan daarvoor? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De stuks een voor een naar het ERP sturen",
-            "Het MES bewaart terugmeldingen als het ERP plat ligt en stuurt ze later",
-            "Het MES mag de stamdata in de koppeling herschrijven als die afwijkt",
-            "Een papieren of lokale terugval als het MES plat ligt",
-            "Een foutwachtrij die iemand dagelijks bekijkt"
+            "Het MES stuurt elk gemaakt stuk apart naar het ERP",
+            "Ligt het ERP plat, dan bewaart het MES de berichten voor later",
+            "Wijken artikelen in het ERP af, dan past het MES ze daar aan",
+            "Ligt het MES plat, dan schrijft de vloer op papier verder",
+            "Iemand kijkt elke dag welke berichten zijn blijven hangen"
           ],
           "answers": [
-            "Het MES bewaart terugmeldingen als het ERP plat ligt en stuurt ze later",
-            "Een papieren of lokale terugval als het MES plat ligt",
-            "Een foutwachtrij die iemand dagelijks bekijkt"
+            "Ligt het ERP plat, dan bewaart het MES de berichten voor later",
+            "Ligt het MES plat, dan schrijft de vloer op papier verder",
+            "Iemand kijkt elke dag welke berichten zijn blijven hangen"
           ],
-          "why": "Een goed plan bewaart berichten zolang een systeem uitvalt, geeft de vloer een terugval en zet vastgelopen berichten waar iemand kijkt. Elk stuk apart sturen of beide systemen stamdata laten wijzigen maakt het erger."
+          "why": "Zo raakt er niets kwijt en kan de vloer doorwerken. De lijst met vastgelopen berichten heet een foutwachtrij: kijkt niemand erin, dan lopen de systemen ongemerkt uiteen. Elk stuk apart melden geeft veel meer berichten die kunnen vastlopen. Artikelgegevens wijzig je in één systeem, meestal het ERP. Anders weet niemand welke kloppen."
         },
         {
           "q": "De stuklijst (welke materialen) en de routing (welke bewerkingen) van een product staan in meer dan één systeem. In welk systeem hoor je een wijziging meestal te doen, zodat de rest volgt?",

@@ -1287,11 +1287,11 @@ export default {
           why: 'Euro’s per jaar kun je alleen vergelijken met euro’s per jaar. Daarom moet eerst het risico worden omgerekend. Zonder de eerste schatting heb je niets om om te rekenen, en wie met de kosten begint, zoekt vaak een risico dat erbij past.',
         },
         {
-          q: '“Reserve voor dit station kost € 300.000 per jaar en het risico is maar € 200.000 waard, dus weg ermee”, zegt een planner. Wat klopt er niet aan die redenering? Kies alle juiste antwoorden.',
+          q: 'Een tweede kabel naar een ziekenhuis en een woonwijk kost € 300.000 per jaar. Een planner schat de schade door uitval op € 200.000 per jaar: kans maal gevolg. “Dus niet doen”, zegt hij. Wat klopt daar niet aan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij kijkt te veel naar de wet, want het risico in euro’s is klein', 'Met een hoger bedrag per gemiste megawattuur kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag lijkt zekerder dan het is', 'Een storing die zelden voorkomt, had hij helemaal niet mogen meetellen', 'Aan het station zit een ziekenhuis, en dat past niet in een bedrag'],
-          answers: ['Met een hoger bedrag per gemiste megawattuur kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag lijkt zekerder dan het is', 'Aan het station zit een ziekenhuis, en dat past niet in een bedrag'],
-          why: 'Eén bedrag verbergt hoeveel gokwerk erin zit. Laat dus ook zien wat er uitkomt met een andere kans of een andere waarde. Een zeldzame, lange storing telt gewoon mee. En eist de wet reserve, dan helpt geen enkele rekensom.',
+          options: ['Hij kijkt te veel naar de wet en te weinig naar geld', 'Schat je de schade per uitval hoger, dan kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag is niet zeker', 'Een storing die zelden voorkomt, had hij niet mogen meetellen', 'Wat uitval voor het ziekenhuis betekent, past niet in een bedrag'],
+          answers: ['Schat je de schade per uitval hoger, dan kan de uitkomst omslaan', 'De kans op uitval is geschat, dus het bedrag is niet zeker', 'Wat uitval voor het ziekenhuis betekent, past niet in een bedrag'],
+          why: 'De € 200.000 rust op twee schattingen: hoe vaak het misgaat en wat dat kost. Kies je die anders, dan kan de kabel wel lonen. In het ziekenhuis gaat het om patiënten, en die weeg je apart, naast het geld. Een zeldzame storing telt gewoon mee, want de schade kan groot zijn.',
         },
       ],
       practice: [
@@ -1588,10 +1588,10 @@ export default {
           why: 'Een startdatum volgt uit de datum waarop iets klaar moet zijn, min de doorlooptijd. Bij 5 tot 10 jaar voor een onderstation ligt de start ruim voor de datum waarop de vraag zeker is.',
         },
         {
-          q: 'Wat is het nadeel van bouwen voordat de vraag zeker is?',
-          options: ['Als de vraag uitblijft, staat er een station dat niet wordt benut', 'De netbeheerder verliest dan de goedkeuring van de ACM voor het plan', 'Het net wordt door te vroeg bouwen minder betrouwbaar', 'De doorlooptijd van het project wordt langer door vroeg te starten'],
-          answer: 'Als de vraag uitblijft, staat er een station dat niet wordt benut',
-          why: 'Het geld en de ploegen zijn dan al besteed, terwijl ergens anders klanten wachten. Daarom begint een planner liever met iets dat altijd van pas komt, zoals grond kopen of een vergunning aanvragen, en bouwt hij pas als de groei er echt is.',
+          q: 'Een netplanner verwacht dat een dorp over vijf jaar veel meer stroom gebruikt, maar zeker is dat niet. Hij kan nu al een extra station bouwen. Wat is daarvan het grootste risico?',
+          options: ['Het geld is uitgegeven en het station wordt bijna niet gebruikt', 'De toezichthouder keurt de volgende plannen niet meer goed', 'De stroom in het dorp valt vaker uit door het extra station', 'Het bouwen duurt langer dan wanneer hij nog even wacht'],
+          answer: 'Het geld is uitgegeven en het station wordt bijna niet gebruikt',
+          why: 'Blijft de groei uit, dan zijn geld en ploegen besteed aan een leeg station, terwijl ergens anders klanten wachten. Wachten tot het zeker is kan ook niet, want bouwen duurt jaren. Daarom begint een planner vaak met de grond en de vergunning: die komen bijna altijd van pas.',
         },
         {
           lintOk: 'Geen spijt wordt vaak gelezen als weinig geld kwijt; de les bedoelt nuttig in elk scenario.',
@@ -1840,7 +1840,7 @@ export default {
           q: 'Een netbeheerder verdubbelt zijn budget voor netuitbreiding, maar bouwt daarna niet twee keer zoveel net. Wat houdt dat in Nederland het meest tegen?',
           options: ['Er zijn te weinig mensen en ploegen voor het werk', 'Aannemers verhogen hun tarieven als er meer werk is', 'De ACM geeft het extra geld pas na een jaar vrij', 'Koper en aluminium worden door de vraag schaarser'],
           answer: 'Er zijn te weinig mensen en ploegen voor het werk',
-          why: 'Het budget bepaalt niet hoeveel er gebouwd wordt; mensen en ploegen zijn de beperking, en die groeien niet mee met het geld.',
+          why: 'Elke klus heeft mensen nodig die hem voorbereiden en uitvoeren, en die zijn in Nederland al jaren schaars. Met twee keer zoveel geld heb je niet ineens twee keer zoveel monteurs. Hogere tarieven en duur koper maken een klus duurder, maar zonder ploeg ligt hij helemaal stil.',
         },
       ],
       parts: [
@@ -2141,15 +2141,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een kabelstreng kan 12 MW opgewekte stroom aan en draagt al 4 MW. Een zonnepark van 10 MW en een windpark van 6 MW willen erbij. Hoe zoek je een oplossing die past? Zet de stappen op volgorde.',
+          q: 'Een kabel kan 12 MW stroom aan en draagt al 4 MW. Een zonnepark van 10 MW en een windpark van 6 MW willen er ook op. Hoe zoek je een oplossing die past? Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Alles optellen: 20 MW, dus zo past het niet op de streng',
-            'Het zonnepark aftoppen op 70%, dus 7 MW',
-            'Het afgetopte zonnepark en het windpark samen hooguit 8 MW laten leveren',
-            'Opnieuw optellen: 4 + 8 = 12 MW, precies wat de streng aankan',
+            'Alles optellen: 4 + 10 + 6 = 20 MW, dat is te veel',
+            'Het zonnepark beperken van 10 tot 7 MW',
+            'Dat kleinere zonnepark en het windpark samen hooguit 8 MW laten leveren',
+            'Opnieuw optellen: 4 + 8 = 12 MW, dat past',
           ],
-          why: 'Eerst blijkt dat gewoon aansluiten niet past. Aftoppen kost het zonnepark weinig. Zon en wind pieken zelden samen, dus aan één gedeelde aansluiting van 8 MW hebben ze samen bijna altijd genoeg. Met de 4 MW die er al was, wordt dat 12 MW.',
+          why: 'Gewoon aansluiten past niet. Een zonnepark haalt zijn volle vermogen zelden, dus beperken tot 7 MW kost weinig stroom. Zon en wind pieken ook bijna nooit tegelijk, dus aan 8 MW samen hebben ze meestal genoeg. Met de 4 MW die er al was, kom je op 12 MW.',
         },
       ],
       situation: {

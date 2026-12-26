@@ -359,7 +359,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.drawings.gdt` | 1/4 frame | Feature control frame | The frame cut open: symbol, value, datums | ASME Y14.5, ISO 1101 | yes | - | new card |
 | `eng.drawings.sis` | 1/5 layers | Layers of protection | Onion of control, alarm, trip, relief | CCPS | yes | - | new card |
 | `eng.drawings.pid_control` | 1/5 p | PID: now, past, coming | Own: one error line; P looks at now, I at the area behind, D at the slope ahead | our own | own | - | new card |
-| `eng.flow.takt` | 3/5 cycle | Takt, cycle and lead time | Own: three rulers on one product: the customer's beat, the station's beat, the whole way | our own | own | - | new card |
+| `eng.flow.takt` | 4/5 lead | Takt, cycle and lead time | Own: three rulers on one product: the customer's beat, the station's beat, the whole way | our own | own | - | new card |
 | `eng.flow.balance` | 5/5 yamazumi | Yamazumi chart | Stacked bars per operator under the takt line | Toyota practice | yes | - | new card |
 | `eng.flow.toc` | 1/5 steps | Five focusing steps | Five steps in a ring, back to the first | Goldratt | yes | - | new card |
 | `eng.flow.toc` | 3/5 subordinate | Drum, buffer, rope | Drum at the narrow step, buffer before it, rope to the start | Goldratt | yes | - | new card |
@@ -375,8 +375,8 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.gridbasics.balance` | 1/5 frequency | Supply, demand and 50 Hz | A balance with the frequency as its pointer | grid operators | yes | - | new card |
 | `eng.improve.whys` | 1/4 chain | 5 whys | Steps down to the root; therefore back up | Ohno, Toyota | yes | - | new card |
 | `eng.improve.fishbone` | 1/4 bones | Fishbone (Ishikawa) | Head is the problem, six bones | Ishikawa, 1960s | yes | - | new card |
-| `eng.improve.isisnot` | 1/5 lines | Is / is-not | Four rows, two columns, the gap between them | Kepner and Tregoe | first | - | new card |
-| `eng.improve.breakdown` | 1/4 tbp | Problem breakdown funnel | Big vague cloud to one point of cause; eight steps on the back | Toyota Business Practices | first | - | new card |
+| `eng.improve.isisnot` | 2/5 distinction | Is / is-not | Four rows, is, is not and the distinction between them; one row filled in | Kepner and Tregoe | first | - | new card |
+| `eng.improve.breakdown` | 2/4 gap | Problem breakdown funnel | Large, vague problem to the point of cause, 5 whys below it to the root cause | Liker, The Toyota Way | first | - | new card |
 | `eng.improve.pdca` | 1/4 cycle | PDCA | Wheel of four with the prediction between P and C | Shewhart and Deming | yes | - | new card |
 | `eng.improve.a3` | 1/4 sheet | A3 report | The sheet with its boxes, left and right | Toyota | yes | - | new card |
 | `eng.improve.vsm` | 2/5 symbols | Value stream map | Boxes, stock triangles and the time ladder below | Rother and Shook | yes | - | new card |
@@ -672,7 +672,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.drawings.sis` | 2/5 sif | Safety function chain | Sensor, logic, final element | IEC 61511 | yes | - | new card |
 | `eng.drawings.sis` | 3/5 ce | Cause and effect matrix | Rows of causes, columns of actions, crosses | process industry | first | - | new card |
 | `eng.drawings.tuning` | 1/5 bump | Bump test | Step in, S-shaped answer: dead time, gain, time constant | Ziegler and Nichols era | yes | - | new card |
-| `eng.flow.precedence` | 1/5 diagram | Precedence diagram | Circles with task times and arrows | assembly line balancing | first | - | new card |
+| `eng.flow.precedence` | 1/5 diagram | Precedence diagram | Boxes with task times and arrows | assembly line balancing | first | - | new card |
 | `eng.flow.teep` | 3/5 teep | TEEP | OEE bar inside the whole calendar | TPM practice | yes | - | new card |
 | `eng.flow.wheel` | 3/5 matrix | Changeover matrix | From-to grid with minutes | scheduling practice | first | - | new card |
 | `eng.fluids.flow` | 4/5 laminar | Laminar and turbulent | Layers sliding against swirling flow | Reynolds, 1883 | yes | - | new card |
@@ -691,7 +691,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.gridplanning.criteria` | 1/5 checks | Four design checks | Own: four gates on one cable | our own | own | - | new card |
 | `eng.gridplanning.investment` | 5/5 noregret | No-regret step | Own: three futures as roads with one shared first stretch | our own | own | - | new card |
 | `eng.gridplanning.deferral` | 1/5 value | Value of deferral | Own: flex cost rises until it crosses the yearly gain | our own | own | - | new card |
-| `eng.improve.8d` | 1/4 steps | 8D | D0 to D8 with containment as a bandage | Ford | yes | - | new card |
+| `eng.improve.8d` | 1/4 steps | 8D | D0 to D8, containment as a dashed, temporary box beside D3 to D6 | Ford | yes | - | new card |
 | `eng.improve.kaizen` | 2/5 shape | Kaizen event week | Weeks before, five days, weeks after | Lean practice | yes | - | new card |
 | `eng.improve.system` | 1/5 rules | Four rules of the Toyota system | Four small scenes: work, link, path, improve | Spear and Bowen, 1999 | first | - | new card |
 | `eng.industry40.dimensions` | 2/5 complete | Six data quality dimensions | Six gauges on one record | DAMA UK, 2013 | yes | - | new card |

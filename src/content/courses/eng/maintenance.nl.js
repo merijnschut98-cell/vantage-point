@@ -1656,10 +1656,10 @@ export default {
           why: 'Schaduwvoorraden groeien als het magazijn vaak leeg of traag is; ze maken de voorraad ook minder nauwkeurig. Loopafstand los je openlijk op, met geboekte voorraad bij het werk; verstoppen in een kluisje wijst op wantrouwen.',
         },
         {
-          q: 'Voor een voorbereide klus reserveert de werkvoorbereider de onderdelen en pakt het magazijn ze in een zak met label voordat de klus begint. Wat haalt dit uit de klus?',
-          options: ['De loop naar het magazijn en het zoeken naar onderdelen', 'De vergunning en de veiligheidsstappen van de klus', 'De noodzaak om de onderdelen uit voorraad te boeken', 'Het opzoeken van de artikelnummers door de werkvoorbereider'],
-          answer: 'De loop naar het magazijn en het zoeken naar onderdelen',
-          why: 'Kitting haalt de loop naar het magazijn en het zoeken uit de klus, zodat de monteur begint met alles bij de hand. De werkvoorbereider zoekt de artikelnummers nog steeds op, maar vooraf.',
+          q: 'Het magazijn legt voortaan alle onderdelen voor een klus vooraf klaar, in één zak met een label. De klussen zelf blijven hetzelfde. Wat levert dat op?',
+          options: ['De monteur hoeft niet meer te lopen en te zoeken', 'De fabriek heeft minder onderdelen op voorraad nodig', 'Het magazijn heeft minder werk aan een klus', 'De werkvoorbereider hoeft geen nummers op te zoeken'],
+          answer: 'De monteur hoeft niet meer te lopen en te zoeken',
+          why: 'Monteurs zijn tijdens een klus vaak veel tijd kwijt aan halen en zoeken. Dat gebeurt nu vooraf, dus ze kunnen meteen beginnen. Het werk verdwijnt niet: het magazijn pakt de zak in, en de werkvoorbereider zoekt nog steeds de artikelnummers op. De voorraad wordt er ook niet kleiner van.',
         },
       ],
       practice: [

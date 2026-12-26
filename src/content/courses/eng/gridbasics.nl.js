@@ -1442,11 +1442,11 @@ export default {
           why: 'Grote generatoren draaien door als er een centrale uitvalt, zoals een zwaar vliegwiel. Dat geeft de reserves een paar seconden om bij te springen. Een zonnepaneel heeft niets wat draait. Omvormers kunnen dat remmen nadoen, maar dan moeten ze er wel voor gemaakt en ingesteld zijn.',
         },
         {
-          q: 'Op een zonnige zondag maken zonnepanelen meer stroom dan verwacht. Er is in het hele land te veel. De stroomprijs wordt negatief: wie stroom afneemt, krijgt geld toe. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Op een zonnige zondag wordt er in heel Nederland meer stroom gemaakt dan gebruikt. Wie stroom gebruikt, krijgt zelfs geld toe. Wat helpt op dat moment tegen het overschot? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['TenneT zet reserves in om minder stroom te laten maken', 'Door die prijs loont het om meer te gebruiken of minder te maken', 'De frequentie van het Europese net zakt scherp', 'Een batterij die nu laadt naast een zonnepark ontlast de volle kabel daar', 'Een batterij die pas om 18:00 laadt in een drukke wijk ontlast het net daar'],
-          answers: ['TenneT zet reserves in om minder stroom te laten maken', 'Door die prijs loont het om meer te gebruiken of minder te maken', 'Een batterij die nu laadt naast een zonnepark ontlast de volle kabel daar'],
-          why: 'Er is te veel stroom, dus alles wat meer gebruikt of minder maakt, helpt. De frequentie gaat bij een overschot omhoog, niet omlaag, en maar een klein beetje, want heel Europa vangt het samen op. Voor de kabels telt het moment: om 18:00 zijn de panelen klaar en is een woonwijk al druk.',
+          options: ['TenneT laat centrales minder stroom maken', 'Een fabriek zet juist nu haar grote ovens aan', 'Een zonnepark levert zoveel het kan, want de zon schijnt', 'Een batterij gaat nu laden', 'Een batterij wacht met laden tot het avond is'],
+          answers: ['TenneT laat centrales minder stroom maken', 'Een fabriek zet juist nu haar grote ovens aan', 'Een batterij gaat nu laden'],
+          why: 'Stroom moet meteen worden gebruikt. Bij een overschot helpt dus alles wat nu meer gebruikt of minder maakt: de ovens, de batterij die laadt en de centrales die lager gaan. Een zonnepark op vol vermogen maakt het overschot groter. En ’s avonds is de zon weg, dus dan komt de batterij te laat.',
         },
       ],
       practice: [
@@ -1821,7 +1821,7 @@ export default {
           kind: 'all',
           options: ['Een nieuw huis heeft een aansluiting nodig', 'De bewoner wil een lagere prijs per kWh', 'Een straat zit zonder stroom nadat een graafmachine een kabel raakte', 'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt', 'De bewoner wil een vast contract voor twee jaar'],
           answers: ['Een nieuw huis heeft een aansluiting nodig', 'Een straat zit zonder stroom nadat een graafmachine een kabel raakte', 'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt'],
-          why: 'Aansluiten, storingen verhelpen en het net onderhouden zijn taken van de netbeheerder. De prijs per kWh en het contract horen bij de energieleverancier, die de energie verkoopt en die je zelf kiest.',
+          why: 'De netbeheerder gaat over de kabels: hij legt ze aan, onderhoudt ze en repareert ze. Stroom verkoopt hij niet. Voor een lagere prijs of een vast contract moet de bewoner dus bij een energieleverancier zijn. Die kan ze zelf kiezen, de netbeheerder niet: er ligt maar één net in de straat.',
         },
         {
           q: 'Een nieuwe woning aansluiten duurt bij een netbeheerder nu 12 weken, tegen 8 eerder, en monteurs zijn schaars. Jij krijgt de klus dit te verbeteren. Wat is de beste eerste vraag?',

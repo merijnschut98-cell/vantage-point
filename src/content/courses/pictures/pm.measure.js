@@ -1,8 +1,7 @@
 // Pictures of the Measure module (D3a). Plain data, drawn by src/ui/picture.js; every label is
-// { nl, en } and occurs in the text of the lesson that shows it (tests/picture.test.js). Four static
+// { nl, en } and occurs in the text of the lesson that shows it (tests/picture.test.js). Three static
 // structures (rule 5.2 of the v18 design): the eight wastes with an office example each, the seven
-// steps of a connection request with their process time, the columns of a data collection plan and
-// the three kinds of measure of a project. The film candidates (the queue that explodes, Little's law
+// steps of a connection request with their process time, and the columns of a data collection plan. The film candidates (the queue that explodes, Little's law
 // as the pile fills) are left for the film pass.
 const L = (en, nl) => ({ en, nl });
 
@@ -45,17 +44,6 @@ export default {
       [L('lead time', 'doorlooptijd'), L('planning system stamps', 'stempels van het planningssysteem'), L('planner on duty', 'dienstdoende planner')],
       [L('request type', 'aanvraagtype'), L('request form', 'aanvraagformulier'), L('planner on duty', 'dienstdoende planner')],
       [L('region', 'regio'), L('postcode in the system', 'postcode in het systeem'), L('nobody', 'niemand')],
-    ],
-  },
-
-  // pm.measure.metrics: the three kinds of measure of the quote project
-  'pm.measure.metrics.set': {
-    kind: 'table',
-    head: [L('Measure', 'Maat'), L('Example', 'Voorbeeld')],
-    rows: [
-      [L('outcome measure', 'uitkomstmaat'), L('share of quotes sent within 10 working days', 'het aandeel offertes dat binnen 10 werkdagen is verstuurd')],
-      [L('process measure', 'procesmaat'), L('% complete and accurate at the check', '% compleet en juist bij de controle')],
-      [L('balancing measure', 'tegenmaat'), L('share of quotes revised after sending', 'het aandeel offertes dat na verzending is herzien')],
     ],
   },
 };

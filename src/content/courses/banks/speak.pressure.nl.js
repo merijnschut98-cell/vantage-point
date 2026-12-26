@@ -373,7 +373,7 @@ export default {
       level: 1,
       source: {"lesson":"speak.pressure.claim","quote":"hoef je niet te bewijzen. Een mening over hoe anderen moeten werken wel."},
       kind: "all",
-      q: "Je zegt op één dag vijf dingen bij een kunststoffabriek. Bij welke moet je een reden en bewijs klaar hebben? Kies alle juiste antwoorden.",
+      q: "Bij een klant zeg je vijf dingen. Vind je iets over hoe anderen werken, dan vragen ze vaak: “Waaraan zie je dat?” Bij welke zinnen moet je op die vraag voorbereid zijn? Kies alle juiste antwoorden.",
       options: ["“Ik kan er deze week geen tweede workshop bij doen.”","“De nachtploeg kan de mal beter zelf wisselen.”","“Dinsdag ben ik er niet, dan zit ik bij een klant.”","“De overdracht hoort aan de lijn, niet in het kantoor.”","“Dit overleg kan met de helft van de mensen.”"],
       answers: ["“De nachtploeg kan de mal beter zelf wisselen.”","“De overdracht hoort aan de lijn, niet in het kantoor.”","“Dit overleg kan met de helft van de mensen.”"],
       why: "Drie keer vind je iets over het werk van anderen, en dan mogen ze vragen waaraan je dat ziet. Je nee tegen een workshop klinkt net zo stellig, en toch hoef je het niet te bewijzen: het gaat over je eigen tijd. Dat je er dinsdag niet bent, is een mededeling.",

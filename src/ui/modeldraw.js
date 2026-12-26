@@ -1,7 +1,9 @@
-// The pencil for the model cards: lines, boxes, arrows and wrapped text as a plain tree, for modelshapes.js and modelscenes.js.
+// The pencil for the model cards: lines, boxes, arrows and wrapped text as a plain tree, for modelshapes.js, modelscenes.js and modelcharts.js.
 export const W = 300;
 export const MAX_HEIGHT = 370;
 export const NS = 'http://www.w3.org/2000/svg';
+// Data that would draw something false is refused; the card checker shows the message.
+export const need = (ok, message) => { if (!ok) throw new Error(message); };
 export const r1 = (x) => Math.round(x * 10) / 10;
 
 export const el = (tag, attrs, kids = []) => ({ tag, attrs, kids });

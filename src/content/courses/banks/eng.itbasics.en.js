@@ -20,9 +20,9 @@ export default {
       level: 1,
       source: { lesson: "eng.itbasics.ipaddress", quote: "When you hear “it can’t reach it”, the first question is: are they in the same subnet, and if not, is traffic between them allowed through?" },
       kind: "match",
-      q: "A /24 after an address means that devices with the same first three numbers are in the same network (subnet). A PC cannot reach another device. Match each situation with what you check first.",
-      pairs: [["The PC is 192.168.40.12/24 and the other device 192.168.40.230/24","The cables and the switch they are both connected to"],["The PC is 192.168.40.12/24 and the other device 192.168.41.12/24","Whether the router or firewall lets the traffic between them through"],["The PC reaches nothing outside its own subnet, and the PC next to it does","The default gateway that is set on this PC"]],
-      why: "In the same subnet the traffic goes through the switch alone. If the third number differs, it has to go through a router or firewall, which can stop it. If the PC next to it succeeds, the router works. Then the default gateway on this PC is probably wrong: the address that traffic to the outside goes to.",
+      q: "A plant has a few separate networks, and a router connects them. Three times someone reports that a PC cannot reach something. What do you check first in each situation?",
+      pairs: [["The PC cannot reach a printer in its own network","The cables and the switch they are both connected to"],["None of the PCs can reach a server in another network","Whether the router or firewall lets the traffic through"],["One PC cannot get out of its network, the PC next to it can","The router address that is set on that PC"]],
+      why: "Within one network the traffic only passes cables and a switch. To another network it has to pass the router or firewall, which can stop it. If the PC next to it succeeds, the router works. Then the router address (the default gateway) is probably set wrong on that one PC.",
     },
     {
       id: "b3",

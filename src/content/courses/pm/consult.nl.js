@@ -1248,10 +1248,10 @@ export default {
           why: 'Je zegt alleen wat er steeds gebeurt, en vraagt wat er speelt. Daar kan hij op antwoorden zonder zich te verdedigen. Noem je hem defensief of zeg je dat hij het toch weet, dan gaat het gesprek over hem en niet meer over wat hem dwarszit.',
         },
         {
-          q: 'Welke vorm van weerstand lijkt het meest op steun, zodat je hem pas merkt als er na het overleg niets gebeurt?',
-          options: ['Aanval: openlijke kritiek op je methode en je data', 'Moraliseren over hoe anderen zich horen te gedragen', 'Een stroom details over hoe het proces echt werkt', 'Jaknikken: overal ja op, en er verandert niks'],
-          answer: 'Jaknikken: overal ja op, en er verandert niks',
-          why: 'Iedereen knikt, dus je denkt dat het besluit gedragen is. Pas weken later zie je dat er niets is gebeurd. Openlijke kritiek is vervelender om te horen, maar die kun je meteen bespreken. Vraag bij snel instemmen dus wie wat doet, en wanneer.',
+          q: 'Je legt een nieuwe werkwijze uit. Vier collega’s reageren. Bij wie is de kans het grootst dat je denkt dat het goed zit, terwijl er straks niets verandert?',
+          options: ['Anja, die denkt dat je cijfers niet kloppen', 'Bram, die vindt dat de leiding eerst zelf moet veranderen', 'Carla, die lang uitlegt hoe het werk nu gaat', 'Dirk, die zegt: “Prima plan, doen we”'],
+          answer: 'Dirk, die zegt: “Prima plan, doen we”',
+          why: 'Dirk zegt ja, dus je denkt dat het rond is. Pas weken later zie je dat er niets is gebeurd. Zo’n snelle ja kan ook weerstand zijn: jaknikken. Wat Anja, Bram en Carla zeggen is lastiger, maar dat kun je meteen bespreken. Vraag bij een snelle ja dus wie wat doet, en wanneer.',
         },
         {
           q: 'Een klant ziet op tegen een verandering, maar zegt dat niet gewoon. Je merkt het aan andere dingen. Welke vorm van weerstand hoort bij wat hij zegt of doet?',

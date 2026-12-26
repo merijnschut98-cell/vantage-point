@@ -123,7 +123,7 @@ export default {
           q: 'In the copper wire of a transformer energy is lost as heat. Today it supplies half the current it can handle. How much is lost in the copper, compared with full use?',
           options: ['The same amount', 'Half', 'A quarter', 'Twice as much'],
           answer: 'A quarter',
-          why: 'The loss in the copper grows with the current times itself. Half times half is a quarter. It works the other way too: at twice the current the loss is four times as big. That is why a busy transformer gets hot so quickly.',
+          why: 'The loss in the copper (the load loss) grows with the current times itself. Half times half is a quarter. It works the other way too: at twice the current the loss is four times as big. That is why a busy transformer gets hot so quickly.',
         },
         {
           q: 'The data sheet of a transformer has four words on it. What do they mean?',
@@ -137,7 +137,7 @@ export default {
           why: '“No load” means nobody is using power; the iron core still costs energy then. “Load” is what customers use: the busier, the more heat in the copper. Dyn5 is a code that has to match when you connect two transformers to each other.',
         },
         {
-          q: 'In a kiosk along the street a transformer turns 10,000 volts into 400 volts for the homes. What is true about it? Choose all the right answers.',
+          q: 'In a secondary substation (transformer kiosk) along the street a transformer turns 10,000 volts into 400 volts for the homes. What is true about it? Choose all the right answers.',
           kind: 'all',
           options: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'At night, with no use, it loses no energy', 'Its core is solid copper, not iron', 'It hums softly, even when nothing is wrong'],
           answers: ['On the 400-volt side much more current flows', 'Almost as much power comes out as goes in', 'It hums softly, even when nothing is wrong'],
@@ -146,7 +146,7 @@ export default {
       ],
       practice: [
         {
-          q: 'At the end of a long street the voltage is too low on winter evenings. The transformer can go one step higher, but has to be switched off briefly for that. What do you do first?',
+          q: 'At the end of a long street the voltage is too low on winter evenings. The transformer can go one step higher (with the tap changer), but has to be switched off briefly for that. What do you do first?',
           options: ['Measure how low it gets, then plan the step and warn the customers', 'Set it one step higher today: it is done in no time', 'Install a bigger transformer, because that gives a higher voltage', 'Ask the customers to use less power on winter evenings'],
           answer: 'Measure how low it gets, then plan the step and warn the customers',
           why: 'One step higher also applies in summer, when solar panels already push the voltage up. Without measuring you may swap one problem for another. And because the transformer has to be off, all its customers are briefly without power. You announce that.',
@@ -269,7 +269,7 @@ export default {
       said: 'What engineers say: “Put a 630 in, Dyn5, four percent. The LV rack takes six cables.”',
       recall: [
         {
-          q: 'A kiosk along the street gets a transformer with 2.5 times as much power. The voltage to the homes stays 400 volts. What does that mean for the cables and fuses to the homes?',
+          q: 'A secondary substation (transformer kiosk) along the street gets a transformer with 2.5 times as much power. The voltage to the homes stays 400 volts. What does that mean for the cables and fuses to the homes?',
           options: ['2.5 times more current can flow, so check that they can handle it', 'Nothing, because those cables depend on the 10,000-volt side', 'The voltage gets 2.5 times higher, so they need thicker insulation', 'Less current flows, because the power is shared over more cables'],
           answer: '2.5 times more current can flow, so check that they can handle it',
           hint: 'The voltage stays 400 V. Ask what else has to change for more power to get through.',
@@ -279,7 +279,7 @@ export default {
           q: 'A transformer is replaced by a bigger one of the same kind. A short circuit occurs right behind it. How much current flows then, compared with the old transformer?',
           options: ['The same, because the voltage stays 400 volts', 'Less, because a bigger one has more resistance', 'The same, because both are of the same kind', 'More, because a bigger one can supply more'],
           answer: 'More, because a bigger one can supply more',
-          why: 'The bigger the transformer, the more current it drives through the fault in a short circuit. From 400 to 630 kVA that is more than one and a half times as much. So check that the fuses and switches can break that higher current.',
+          why: 'The bigger the transformer, the more current it drives through the fault, if the uk (short-circuit impedance) is the same. From 400 to 630 kVA that is more than one and a half times as much. So check that the fuses and switches can break that higher current.',
         },
         {
           q: 'A transformer for a residential area says “Dyn5”. That is a code for how it is connected inside. The letter n stands for “neutral”. What does that n mean for the homes?',
@@ -291,10 +291,10 @@ export default {
           q: 'A planner decides how big the transformer for a new neighbourhood should be. He does not add up the most that each home may use. Why not?',
           options: ['A home uses less than 1 kVA even on the busiest evening', 'What a home may use is set too high in the law', 'A transformer can supply double for days', 'The homes do not use a lot of power at the same moment'],
           answer: 'The homes do not use a lot of power at the same moment',
-          why: 'When you are cooking, your neighbour may be in the shower and nobody is charging a car. So at the busiest moment the neighbourhood uses much less than all the maximums together. If you calculate with the sum, you buy a transformer that is far too big.',
+          why: 'When you are cooking, your neighbour may be in the shower and nobody is charging a car. So at the busiest moment the neighbourhood uses much less than all the maximums together. This is called diversity. If you calculate with the sum, you buy a transformer that is far too big.',
         },
         {
-          q: 'A transformer kiosk along the street has four parts. What does each part do?',
+          q: 'A secondary substation (transformer kiosk) along the street has four parts. What does each part do?',
           kind: 'match',
           pairs: [
             ['Switchgear (RMU)', 'Switches the 10,000-volt cables on and off'],
@@ -305,9 +305,9 @@ export default {
           why: 'The power follows this route: in through the switchgear, through the transformer, and via the rack to the streets. If one street has a short circuit, that one fuse blows and the rest stays on. The grilles are needed because a transformer gets warm.',
         },
         {
-          q: 'You walk past a transformer kiosk in a residential area. What suggests that something is not right? Choose all the right answers.',
+          q: 'You walk past a secondary substation (transformer kiosk) in a residential area. What suggests that something is not right? Choose all the right answers.',
           kind: 'all',
-          options: ['The transformer hums softly and steadily day and night', 'The ventilation grilles have been closed off', 'On cold evenings fuses blow', 'It is a grey kiosk with grilles in the door'],
+          options: ['The transformer hums softly and steadily day and night', 'The ventilation grilles have been closed off', 'On cold evenings fuses blow', 'It is a small grey building with grilles in the door'],
           answers: ['The ventilation grilles have been closed off', 'On cold evenings fuses blow'],
           why: 'Without air the transformer cannot get rid of its heat and wears faster. Fuses that blow on cold evenings mean the street asks for more power than the kiosk can handle. Humming is normal: that is the magnetic field.',
         },
@@ -352,7 +352,7 @@ export default {
           q: 'A transformer is on day and night, but usually supplies a quarter of what it can handle. Where is most energy lost over a whole year?',
           options: ['In the switch that adjusts the transformer’s voltage', 'In the iron core of the transformer', 'In the fans that cool the transformer', 'In the copper of the transformer'],
           answer: 'In the iron core of the transformer',
-          why: 'The core costs the same day and night. The copper mainly costs energy when it is busy: at a quarter of the current just a sixteenth of the loss at full power. So in a quiet street it pays to buy an efficient core.',
+          why: 'The core costs the same day and night (no-load loss). The copper mainly costs energy when it is busy (load loss): at a quarter of the current just a sixteenth of the loss at full power. So in a quiet street it pays to buy an efficient core.',
         },
       ],
       parts: [
@@ -449,7 +449,7 @@ export default {
           q: 'Many heat pumps come to a street. Twice as much current now runs through the transformer. It loses energy in its iron core and in its copper wire. What happens to those losses?',
           options: ['The core stays the same, the copper loses four times as much', 'Core and copper both lose twice as much', 'The core loses twice as much, the copper stays the same', 'Core and copper stay the same, it gets a bit warmer'],
           answer: 'The core stays the same, the copper loses four times as much',
-          why: 'The core works on the voltage, and that does not change. In the copper the loss grows with the current times itself: two times two is four. That heat has to go somewhere, and that is why a busier street is hard on a transformer.',
+          why: 'The core works on the voltage, and that does not change: that is the no-load loss. In the copper the load loss grows with the current times itself: two times two is four. That heat has to go somewhere, and that is why a busier street is hard on a transformer.',
         },
         {
           q: 'A buyer compares two transformers. One is cheaper, but loses more energy day and night. To compare fairly he uses an “A value”, in euros per kW. What is that?',
@@ -460,9 +460,9 @@ export default {
         },
         {
           q: 'A factory wants to sell a new type of transformer in the Netherlands. It is cheap, but loses a lot of energy. Which limit on that loss must it meet?',
-          options: ['The limit that the grid operator picks itself', 'The first, milder European demand (Tier 1)', 'No limit, but an energy label is required', 'The stricter European demand of 2021 (Tier 2)'],
-          answer: 'The stricter European demand of 2021 (Tier 2)',
-          why: 'The EU made the demand stricter in two steps; “tier” means step. Since July 2021 the second step applies to new transformers. A grid operator may demand more than that, but not less.',
+          options: ['The limit that the grid operator picks itself', 'The first, milder European requirement (Tier 1)', 'No limit, but an energy label is required', 'The stricter European requirement of 2021 (Tier 2)'],
+          answer: 'The stricter European requirement of 2021 (Tier 2)',
+          why: 'The EU made the requirement stricter in two steps; “tier” means step. Since July 2021 the second step applies to new transformers. A grid operator may demand more than that, but not less.',
         },
         {
           q: 'Two suppliers offer a transformer. You want the cheapest over its whole life, so including the energy it loses. Put the steps in order.',
@@ -480,7 +480,7 @@ export default {
           kind: 'all',
           options: ['Choosing on the lowest purchase price after all', 'Calculating the loss of the core over a whole year', 'Calculating with an energy price from years ago', 'Checking that the winner also wins if energy gets dearer', 'Counting loss in the copper as heavily as in the core'],
           answers: ['Choosing on the lowest purchase price after all', 'Calculating with an energy price from years ago', 'Counting loss in the copper as heavily as in the core'],
-          why: 'The core loses energy each hour, the copper mainly in the busy hours. Count them equally and the copper looks too expensive. An old price makes loss look too cheap. And if you choose on purchase price, you pay the difference later for decades.',
+          why: 'The core loses energy each hour (no-load loss), the copper mainly in the busy hours (load loss). Count them equally and the copper looks too expensive. An old price makes loss look too cheap. And if you choose on purchase price, you pay the difference later for decades.',
         },
       ],
       practice: [
@@ -609,7 +609,7 @@ export default {
           why: 'The busier the street and the longer or thinner the cable, the more is lost on the way. So there are two ways to do something about it: less current through the cable at once, or a thicker or shorter cable.',
         },
         {
-          q: 'In a street full of solar panels the voltage is too high in summer. A technician sets the transformer one step lower. That setting stays like that all year. What is the risk?',
+          q: 'In a street full of solar panels the voltage is too high in summer. A technician sets the transformer’s tap changer one step lower. That setting stays like that all year. What is the risk?',
           options: ['On sunny afternoons the voltage gets even higher', 'On winter evenings the voltage at the end gets too low', 'The transformer loses more energy without use', 'The voltage in the three phases gets out of step'],
           answer: 'On winter evenings the voltage at the end gets too low',
           why: 'In winter it is the other way round: heat pumps and lamps draw power, and the voltage drops towards the end of the street. If you then start one step lower, it can fall below the limit of 207 volts. So look at summer and winter.',
@@ -631,7 +631,7 @@ export default {
           kind: 'match',
           pairs: [
             ['A thicker cable', 'Gives the current less resistance over the same distance'],
-            ['An extra transformer kiosk closer by', 'Makes the distance shorter that the current must travel'],
+            ['An extra secondary substation closer by', 'Makes the distance shorter that the current must travel'],
             ['A transformer that adjusts itself', 'Sets the voltage higher or lower for all streets at once'],
             ['Solar panels that help steer (Q(U) control)', 'Pushes the voltage down a little when it gets too high'],
           ],
@@ -645,7 +645,7 @@ export default {
           why: 'In winter the current runs into the street and voltage is lost on the way. In summer it runs out and the voltage rises instead. The voltage may differ by 10%. To leave room for the loss on the way a transformer starts a bit higher, at about 240 volts.',
         },
         {
-          q: 'In a street solar panels switch themselves off because the voltage is too high. A technician wants to set the transformer one step lower, for the whole year. What should you measure first?',
+          q: 'In a street solar panels switch themselves off because the voltage is too high. A technician wants to set the transformer one step (tap) lower, for the whole year. What should you measure first?',
           options: ['The voltage at the end of the street, for a whole year', 'The voltage at the transformer, on one sunny afternoon', 'The power of the solar panels in the street', 'The power use of the street in a year'],
           answer: 'The voltage at the end of the street, for a whole year',
           why: 'The new setting also applies on winter evenings, when the voltage is low instead. So you want to know the highest and the lowest point of the year, at the place where it is worst: the end of the street. Measure each phase separately there, because they can differ.',
@@ -653,12 +653,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In a long street full of solar panels the voltage gets too high. A thicker cable is expensive. A colleague wants the solar panels to steer it themselves with reactive power (Q(U) control). What is the best response?',
+          q: 'In a street full of solar panels the voltage gets too high. The panels can lower it with “reactive power”, which works better on some cables. A colleague wants to switch it on here. What is the best response?',
           kind: 'best',
-          options: ['That helps just a little in a street: first work out if it is enough', 'Do it at once, and see after one summer if it helped enough', 'Do not do it, because solar panels may not do that in a street', 'Rather set the transformer two steps lower'],
-          answer: 'That helps just a little in a street: first work out if it is enough',
-          close: 'Do it at once, and see after one summer if it helped enough',
-          why: 'A street cable mainly has resistance, and reactive power does little there. In this long, full street it may be too little, so calculate first. Trying at once is right if the voltage gets just slightly too high. Two steps lower gives too little voltage in winter.',
+          options: ['First work out whether it helps enough in this street', 'Switch it on at once, and see after one summer if it helped', 'Do not do it, because panels may not control the voltage', 'Rather set the transformer lower, for the whole year'],
+          answer: 'First work out whether it helps enough in this street',
+          close: 'Switch it on at once, and see after one summer if it helped',
+          why: 'Reactive power usually does little on a street cable, because such a cable mainly has resistance. So calculate first, or the voltage may still be too high. Switching it on at once is right if the voltage is just slightly too high. Set the transformer lower all year, and the voltage is too low in winter.',
         },
       ],
       situation: {
@@ -780,13 +780,13 @@ export default {
           options: ['Right: the paper lies in the oil, so it is just as warm as the oil', 'Right: on a cool day the copper stays as cool as the outside', 'Wrong: the copper is hotter than the oil, and the paper is there', 'Wrong: the paper wears from the vibration, and does so in cool oil too'],
           answer: 'Wrong: the copper is hotter than the oil, and the paper is there',
           hint: 'Think about where the paper is and what the dial measures.',
-          why: 'The heat arises in the copper and goes to the oil after that. So it is hottest close to the copper, and that is just where the paper is. The thermometer in the oil does not see that. So ask how hot the hottest point is.',
+          why: 'The heat forms in the copper and goes to the oil after that. So it is hottest close to the copper, and that is just where the paper is. The thermometer in the oil does not see that. So ask how hot the hottest point is, the hotspot.',
         },
         {
-          q: 'A big spark jumps inside a transformer. The heat creates gas in the oil. A lab technician can measure that. Which gas gives such a spark away?',
+          q: 'Current jumps across inside a transformer: an arc (a spark that keeps burning). The heat creates gas in the oil. A lab technician can measure that. Which gas gives such an arc away?',
           options: ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Acetylene'],
           answer: 'Acetylene',
-          why: 'Acetylene arises at extreme heat, as in a big spark. That way you know something is wrong inside without opening the transformer. The other three gases are also in ordinary air, so they say nothing about sparks.',
+          why: 'Acetylene forms at extreme heat, as in an arc. That way you know something is wrong inside without opening the transformer. The other three gases are also in ordinary air, so they say nothing about an arc.',
         },
         {
           q: 'A transformer supplies 20% more than it was built for. For one hour that usually does little harm, for weeks on end it does. Why?',
@@ -803,7 +803,7 @@ export default {
         {
           q: 'A transformer has been in the same street for thirty years. It now gets warm more often and for longer than before. What can cause that? Choose all the right answers.',
           kind: 'all',
-          options: ['The oil and steel inside warm up slowly', 'The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening', 'A bigger transformer was put in the kiosk'],
+          options: ['The oil and steel inside warm up slowly', 'The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening', 'A bigger transformer was put in the secondary substation'],
           answers: ['The homes got a heat pump, which runs on cold evenings', 'There are solar panels that send a lot back on sunny afternoons', 'Electric cars are charged in the street in the evening'],
           why: 'Whatever sends extra current through the transformer makes it warmer, even if that current goes the other way, as with solar panels. That oil and steel warm up slowly helps instead. And a bigger transformer has it easier and stays cooler.',
         },
@@ -823,8 +823,8 @@ export default {
         {
           q: 'A grid operator wants to know which of its 30,000 small transformers must be replaced first. It knows how old they are and how much power they supply. How does it sort them best?',
           kind: 'best',
-          options: ['By age, hours above their power and faults per type', 'By age, because the oldest transformer fails first', 'By rust and leaks that you see on the outside of the transformer', 'By the number of smart meters connected to it'],
-          answer: 'By age, hours above their power and faults per type',
+          options: ['By age, hours above their rating and faults per type', 'By age, because the oldest transformer fails first', 'By rust and leaks that you see on the outside of the transformer', 'By the number of smart meters connected to it'],
+          answer: 'By age, hours above their rating and faults per type',
           close: 'By age, because the oldest transformer fails first',
           why: 'A young transformer that often got too hot can be worse off than an old one that had it easy. Here it has been measured how hard they work, so use that. Sorting by age alone is right if you have no measurements and no fault figures.',
         },
@@ -854,10 +854,10 @@ export default {
       title: 'How far can you load a transformer?',
       pre: [
         {
-          q: 'A transformer says how much it can supply: its power. On a cold evening it supplies 20% more for two hours, and much less the rest of the day. Is that allowed?',
-          options: ['Yes, if it does not get too hot inside', 'No, above its power is not allowed, not even briefly', 'Yes, as long as the oil is fresh', 'Yes, if it is younger than ten years'],
+          q: 'A transformer says how much it can supply: its rated power. On a cold evening it supplies 20% more for two hours, and much less the rest of the day. Is that allowed?',
+          options: ['Yes, if it does not get too hot inside', 'No, above its rated power is not allowed, not even briefly', 'Yes, as long as the oil is fresh', 'Yes, if it is younger than ten years'],
           answer: 'Yes, if it does not get too hot inside',
-          why: 'A transformer breaks from heat, not from a number on a plate. On a cold evening it gets rid of its heat well, and in two hours it warms up just partly. The international guide allows this, as long as you keep an eye on the temperature.',
+          why: 'A transformer breaks from heat, not from a number on a rating plate. On a cold evening it gets rid of its heat well, and in two hours it warms up just partly. The international guide allows this, as long as you keep an eye on the temperature.',
         },
       ],
       parts: [
@@ -950,7 +950,7 @@ export default {
           options: ['On nothing: if it stays cool inside, the rest is allowed', 'On its age, and how often its voltage has been adjusted', 'On how much current flows, and how hot the oil gets', 'On the temperature outside, and how damp the air is'],
           answer: 'On how much current flows, and how hot the oil gets',
           hint: 'The hottest place is hard to measure. What can you watch more easily?',
-          why: 'You cannot see the hottest place, but you can measure the current and the oil. For a daily peak the limit is 1.5 times the normal current and 105 degrees for the oil at the top. In an emergency it may go higher for a while.',
+          why: 'You cannot see the hottest place (the hotspot), but you can measure the current and the oil. For a daily peak the limit is 1.5 times the normal current and 105 degrees for the oil at the top. In an emergency it may go higher for a while.',
         },
         {
           q: 'A transformer has two peaks of the same height: a long one on hot summer afternoons from solar panels, and a short one on winter evenings. Why is the summer peak harder on it?',
@@ -960,8 +960,8 @@ export default {
         },
         {
           q: 'Because of a fault a transformer gets far too much to handle. Inside it gets hotter than 140 °C. Why is that dangerous, even if it lasts just a short time?',
-          options: ['The oil turns thick and stops flowing round', 'The switch for the voltage gets stuck', 'The iron core loses more energy for good', 'Gas bubbles form, and a spark jumps through'],
-          answer: 'Gas bubbles form, and a spark jumps through',
+          options: ['The oil turns thick and stops flowing round', 'The switch for the voltage gets stuck', 'The iron core loses more energy for good', 'Gas bubbles form, and current jumps through them'],
+          answer: 'Gas bubbles form, and current jumps through them',
           why: 'There is always some moisture in the paper. At that heat it turns to gas, and a gas bubble holds back voltage much worse than oil. So a short circuit can occur at once. That is different from wear, which goes slowly.',
         },
         {
@@ -970,10 +970,10 @@ export default {
           pairs: [
             ['98 °C inside', 'This is what it was built for, day and night'],
             ['120 °C inside', 'The limit for a daily peak of a few hours'],
-            ['1.8 times the normal current', 'The most that is allowed in an emergency'],
+            ['1.8 times the normal current', 'The limit in an emergency that lasts longer'],
             ['140 °C inside', 'Immediate danger: gas bubbles can form in the oil'],
           ],
-          why: 'Think of a rev counter: up to 98 degrees is the green part. Up to 120 is allowed, but it costs lifetime. In an emergency, when a neighbouring station fails, more current may pass for a while. At 140 a short circuit can occur at once.',
+          why: 'Think of a rev counter: up to 98 degrees at the hottest place (the hotspot) is the green part. Up to 120 is allowed, but it costs lifetime. In an emergency, when a neighbouring station fails, more current may pass for a while. At 140 a short circuit can occur at once.',
         },
         {
           q: 'A transformer says 400 kVA. What is true about that number? Choose all the right answers.',
@@ -983,8 +983,8 @@ export default {
           why: 'The number assumes a steady load at a normal outside temperature. In reality it is sometimes colder and sometimes warmer. So in frost it can do more, in a heatwave less. Too long above it costs lifetime, but it does not suddenly break.',
         },
         {
-          q: 'A grid operator wants to calculate how hot a transformer gets inside. There is no thermometer at the hottest place. Which information does it need?',
-          options: ['How much current it supplies per quarter-hour, and the air temperature', 'What it cost, and in which year it was built', 'How many customers are connected to it, and how big their fuses are', 'How it is connected inside, and what its plate says'],
+          q: 'A grid operator wants to calculate how hot a transformer gets inside. There is no thermometer at the hottest place (the hotspot). Which information does it need?',
+          options: ['How much current it supplies per quarter-hour, and the air temperature', 'What it cost, and in which year it was built', 'How many customers are connected to it, and how big their fuses are', 'How it is connected inside, and what its rating plate says'],
           answer: 'How much current it supplies per quarter-hour, and the air temperature',
           why: 'The current makes the heat, and the outside air decides how well it can get away. Per quarter-hour, because a short peak hardly warms the oil and a long one does. If you also measure the oil, the calculation gets more accurate.',
         },
@@ -996,7 +996,7 @@ export default {
           options: ['How old is the transformer, and when was it last inspected?', 'Which bigger transformer is available soon, and what does it cost?', 'Can its voltage go one step higher, so that the current drops?', 'How long does that peak last, and how hot does it then get inside?'],
           answer: 'How long does that peak last, and how hot does it then get inside?',
           close: 'How old is the transformer, and when was it last inspected?',
-          why: 'It can easily take a short peak on a cold evening. It becomes urgent if the peak lasts long and it gets too hot inside. Age is a good second question: if the peak does harm, an old one goes first. Another setting changes the voltage, not how busy it is.',
+          why: 'It can easily take a short peak on a cold evening. It becomes urgent if the peak lasts long and it gets too hot inside. Age is a good second question: if the peak does harm, an old one goes first. Another tap setting changes the voltage, not how busy it is.',
         },
       ],
       situation: {
@@ -1024,10 +1024,10 @@ export default {
       title: 'Reading the oil: DGA and paper tests',
       pre: [
         {
-          q: 'Gas in the oil gives away what is going wrong in a transformer. A lab sees the gas of overheating rise, and also a bit more gas from heated paper. There is hardly any gas from big sparks. What is probably going on?',
-          options: ['Big sparks are jumping in a switch', 'There is moisture in the oil, and that gives small sparks', 'Nothing is wrong: gas in the oil is simply part of it', 'Something is getting too hot, and the paper is heated with it'],
+          q: 'Gas in the oil gives away what is going wrong in a transformer. A lab sees the gas of overheating rise, and also a bit more gas from heated paper. There is hardly any gas from an arc (a spark that keeps burning). What is probably going on?',
+          options: ['There is an arc in a switch', 'There is moisture in the oil, and that gives partial discharges', 'Nothing is wrong: gas in the oil is simply part of it', 'Something is getting too hot, and the paper is heated with it'],
           answer: 'Something is getting too hot, and the paper is heated with it',
-          why: 'One gas says little, the combination tells the story. Ethylene points to heat, carbon monoxide to warm paper, and acetylene to sparks. There is almost none of the last. So look for a hot place, such as a bad contact, and measure again soon.',
+          why: 'One gas says little, the combination tells the story. Ethylene points to heat, carbon monoxide to warm paper, and acetylene to an arc. There is almost none of the last. So look for a hot place, such as a bad contact, and measure again soon. Partial discharges are small sparks in the insulation.',
         },
       ],
       parts: [
@@ -1111,24 +1111,24 @@ export default {
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
-          q: 'There are three gases in the oil of a transformer. Almost all of it is methane, which arises at moderate heat. There is little ethylene (from great heat) and almost no acetylene (from big sparks). What is wrong inside?',
-          options: ['Small sparks are jumping in the insulation', 'Big sparks are jumping between the wires', 'Something is getting too warm, but below 300 °C', 'Something is getting red-hot, above 700 °C'],
+          q: 'There are three gases in the oil of a transformer. Almost all of it is methane, which forms at moderate heat. There is little ethylene (from great heat) and almost no acetylene (from an arc, a spark that keeps burning). What is wrong inside?',
+          options: ['Small sparks are jumping (partial discharges)', 'There is an arc between the wires', 'Something is getting too warm, but below 300 °C', 'Something is getting red-hot, above 700 °C'],
           answer: 'Something is getting too warm, but below 300 °C',
           why: 'You look at which gas is the biggest part. Here that is the gas of moderate heat, so you look for a place that gets too warm. At 700 degrees ethylene would be the largest. The method with these three gases is called the Duval triangle.',
         },
         {
-          q: 'Acetylene in the oil of a transformer points to sparks. In two months it rose from 2 to 8. The alarm goes off at a higher value. What do you do?',
+          q: 'Acetylene in the oil of a transformer points to an arc or heavy sparks. In two months it rose from 2 to 8 ppm (parts per million). The alarm goes off at a higher value. What do you do?',
           options: ['Take action, because four times as much in two months is fast', 'Wait until the alarm goes off, because 8 is still a low value', 'Throw the sample away, because a gas cannot rise that fast', 'Have the paper checked, because acetylene comes from old paper'],
           answer: 'Take action, because four times as much in two months is fast',
           hint: 'One measurement is a photo, two are a film. What do you see in this film?',
-          why: 'A value can be low and still be bad news. If the gas has been at 2 for years, nothing is going on. If it jumps to 8 in two months, something is sparking now. So have it measured again soon and look for the cause.',
+          why: 'A value can be low and still be bad news. If the gas has been at 2 ppm for years, nothing is going on. If it jumps to 8 in two months, something is sparking now. So have it measured again soon and look for the cause.',
         },
         {
           lintOk: 'Water in oil is a real test on the same oil sample, so it tempts; furans come from the paper.',
           q: 'A transformer is 35 years old. The owner wants to know how long it can still last. A lab looks for furans in the oil. What do those substances give away?',
-          options: ['How far the paper inside has broken down', 'Whether sparks are now jumping in the transformer', 'How much water the oil can still take up', 'At which temperature the oil catches fire'],
+          options: ['How far the paper inside has broken down', 'Whether there is an arc in the transformer now', 'How much water the oil can still take up', 'At which temperature the oil catches fire'],
           answer: 'How far the paper inside has broken down',
-          why: 'The paper decides how old a transformer can get, but you cannot reach it without opening it. Furans arise when paper falls apart, and they end up in the oil. That way you read the state of the paper from a small bottle of oil.',
+          why: 'The paper decides how old a transformer can get, but you cannot reach it without opening it. Furans form when paper falls apart, and they end up in the oil. That way you read the state of the paper from a small bottle of oil. An arc is given away by something else: acetylene.',
         },
         {
           q: 'A grid operator has the oil of a transformer tested every year for gases that can point to a fault. Why does a rise between two samples often say more than one high value?',
@@ -1137,15 +1137,15 @@ export default {
           why: 'One transformer naturally has more gas in its oil than another, sometimes from an old fault that has stopped. So one high value can be harmless. If gas is added fast, something is happening now.',
         },
         {
-          q: 'If something goes wrong in a transformer, gas arises in the oil. Which gas it is tells you what is going wrong. What goes with what?',
+          q: 'If something goes wrong in a transformer, gas forms in the oil. Which gas it is tells you what is going wrong. What goes with what?',
           kind: 'match',
           pairs: [
-            ['Hydrogen', 'Small sparks in the insulation'],
+            ['Hydrogen', 'Small sparks in the insulation (partial discharges)'],
             ['Methane and ethane', 'Something is getting a bit too warm'],
             ['Ethylene', 'Something is getting much too hot'],
             ['Carbon monoxide and carbon dioxide', 'Paper is being heated'],
           ],
-          why: 'The hotter it gets, the more the oil falls apart: first methane and ethane, then ethylene. Paper contains oxygen and carbon, so carbon monoxide and carbon dioxide come from it. A fifth gas, acetylene, goes with big sparks.',
+          why: 'The hotter it gets, the more the oil falls apart: first methane and ethane, then ethylene. Paper contains oxygen and carbon, so carbon monoxide and carbon dioxide come from it. A fifth gas, acetylene, goes with an arc, a spark that keeps burning.',
         },
         {
           q: 'There is more gas in the oil of a transformer than last year. That can point to a fault. Put the steps in a sensible order.',
@@ -1161,10 +1161,10 @@ export default {
       ],
       practice: [
         {
-          q: 'A transformer is 40 years old. The gas in the oil is normal. Another test gives the paper around the copper a 250. New paper has more than 1,000, at 200 it is used up. What do you conclude?',
+          q: 'A transformer is 40 years old. The gas in the oil is normal. Another test gives the paper around the copper a DP value of 250. New paper has more than 1,000, at 200 it is used up. What do you conclude?',
           options: ['Simply keep measuring: without extra gas nothing is going on in the oil', 'The paper is almost used up: plan a new one, and load it lightly', 'Trust the gas in the oil: a test of the paper says little about its age', 'Have the oil dried: then the paper slowly gets strong again by itself'],
           answer: 'The paper is almost used up: plan a new one, and load it lightly',
-          why: 'Gas gives away a fault that is happening now, such as a spark. Worn paper often gives no alarm, but it may not survive a heavy short circuit. Paper does not get strong again. A new one takes long to arrive, so start in time.',
+          why: 'Gas gives away a fault that is happening now, such as an arc. Worn paper often gives no alarm, but it may not survive a heavy short circuit. Paper does not get strong again. A new one takes long to arrive, so start in time. DP (degree of polymerisation) says how long the fibres still are.',
         },
       ],
       situation: {
@@ -1309,7 +1309,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Health index', 'A score for how bad a transformer’s condition is'],
-            ['CNAIM', 'A British method for calculating such a score'],
+            ['CNAIM', 'A British method for calculating the condition and risk of grid equipment'],
             ['NTA 8120', 'Dutch agreements on how to manage a power grid'],
             ['Nestor', 'A list of faults at the Dutch grid operators'],
           ],
@@ -1365,9 +1365,9 @@ export default {
       pre: [
         {
           q: 'Kilometres of power cable lie under the streets. Sometimes one breaks without anyone digging into it. Where is the fault usually?',
-          options: ['In the middle of a length of cable', 'In the copper wire of the cable', 'Where two lengths of cable are joined', 'Where the cable enters the transformer kiosk'],
+          options: ['In the middle of a length of cable', 'In the copper wire of the cable', 'Where two lengths of cable are joined', 'Where the cable enters the secondary substation'],
           answer: 'Where two lengths of cable are joined',
-          why: 'A cable comes from a factory, but a technician makes such a connection by hand, in a pit beside the road. A little moisture, a small mistake or sinking ground, and it fails years later. The jargon for such a connection is a joint.',
+          why: 'A cable comes from a factory, but a technician makes the link between two lengths by hand, in a pit beside the road. A little moisture, a small mistake or sinking ground, and it fails years later. That link is called a joint.',
         },
       ],
       parts: [
@@ -1449,11 +1449,11 @@ export default {
       said: 'What engineers say: “It’s PILC to XLPE there, so you need a transition joint. Make sure someone qualified does it.”',
       recall: [
         {
-          q: 'For a long route three reels of power cable arrive. In the ground it has to become one cable, from station to station. What do the technicians have to make?',
-          options: ['One connection, at the first reel, and nothing else', 'Three connections, and nothing at the ends', 'No connections, because it stays one long piece', 'Two connections, and a termination at both ends'],
-          answer: 'Two connections, and a termination at both ends',
+          q: 'For a long route three reels of power cable arrive. In the ground it has to become one cable, from station to station. A joint connects two lengths. What do the technicians have to make?',
+          options: ['One joint, at the first reel, and nothing else', 'Three joints, and nothing at the ends', 'No joints, because it stays one long piece', 'Two joints, and a termination at both ends'],
+          answer: 'Two joints, and a termination at both ends',
           hint: 'Draw three dashes in a row and count the places in between.',
-          why: 'Three pieces in a row have two seams, just as three train carriages have two couplings. And at both ends the cable has to be connected to a cabinet. So fewer and longer pieces mean fewer weak spots.',
+          why: 'Three pieces in a row have two seams, just as three train carriages have two couplings. And at both ends the cable has to be connected to a cabinet, with a termination. So fewer and longer pieces mean fewer weak spots.',
         },
         {
           q: 'Technicians dig up a power cable that is 50 years old. Around the copper wires there is paper with oil, and around that a layer of lead. What is that lead for?',
@@ -1490,21 +1490,21 @@ export default {
         {
           q: 'A power cable in the ground has failed. Which of these things can be the cause? Choose all the right answers.',
           kind: 'all',
-          options: ['Someone hit the cable while digging', 'A connection was made in a hurry, in a wet pit', 'While a connection was made, a tent stood over the pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
-          answers: ['Someone hit the cable while digging', 'A connection was made in a hurry, in a wet pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
+          options: ['Someone hit the cable while digging', 'A joint between two cables was made in a hurry, in a wet pit', 'While a joint was made, a tent stood over the pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
+          answers: ['Someone hit the cable while digging', 'A joint between two cables was made in a hurry, in a wet pit', 'Too much current ran through it for long, making it hot', 'Moisture got into the plastic of an older cable'],
           why: 'Moisture and heat are the great enemies of insulation: they slowly attack it, until the voltage breaks through. A tent keeps the pit dry. Digging damage is different: you often notice that at once.',
         },
         {
-          q: 'Technicians make connections between power cables by hand, outside in a pit. One has failed after just three years. You want to stop it happening more often. What do you ask?',
-          options: ['Who made it, what was the weather like, and do we record that?', 'Which supplier made the cable, and what did it cost?', 'How many customers were without power, and for how long?', 'How old was the cable on both sides of the connection?'],
+          q: 'Technicians make joints between power cables by hand, outside in a pit. One has failed after just three years. You want to stop it happening more often. What do you ask?',
+          options: ['Who made it, what was the weather like, and do we record that?', 'Which supplier made the cable, and what did it cost?', 'How many customers were without power, and for how long?', 'How old was the cable on both sides of the joint?'],
           answer: 'Who made it, what was the weather like, and do we record that?',
-          why: 'Such a connection should last for decades, so something probably went wrong when it was made. If you know who, where and in what weather, you can look up other connections from that week. If it is written nowhere, you learn nothing from it.',
+          why: 'A joint should last for decades, so something probably went wrong when it was made. If you know who, where and in what weather, you can look up other joints from that week. If it is written nowhere, you learn nothing from it.',
         },
       ],
       practice: [
         {
-          q: 'A technician is making a connection between two power cables in the rain. He wants to finish it, because tomorrow his crew has to be elsewhere. What do you say?',
-          options: ['Carry on, but test the connection extra long afterwards', 'Stop, put a tent over it and dry the pit first', 'Carry on: once the sleeve is around it, it is watertight', 'Have another technician finish it in the rain'],
+          q: 'A technician is making a joint between two power cables in the rain. He wants to finish it, because tomorrow his crew has to be elsewhere. What do you say?',
+          options: ['Carry on, but test the joint extra long afterwards', 'Stop, put a tent over it and dry the pit first', 'Carry on: once the sleeve is around it, it is watertight', 'Have another technician finish it in the rain'],
           answer: 'Stop, put a tent over it and dry the pit first',
           why: 'Water that gets in now will be inside the sleeve and cannot get out. A test today usually does not see that, and in a few years it fails. Then the street has to be opened again. A day of delay is cheaper.',
         },
@@ -1536,7 +1536,7 @@ export default {
       pre: [
         {
           q: 'A power cable breaks and 2,000 customers are in the dark. Most of them can also get power from another side. What helps them fastest?',
-          options: ['Switching over to that other side', 'Repairing the broken spot in the cable', 'Placing generators in their streets', 'Finding the broken spot, and switching over after that'],
+          options: ['Switching over to that other side', 'Repairing the broken spot in the cable', 'Placing generators in their streets', 'First digging up the exact broken spot, then switching over'],
           answer: 'Switching over to that other side',
           why: 'Switching over is a matter of a few switches: that takes minutes to a few hours. Searching, digging and repairing takes much longer. You do not need to know exactly where the cable is broken either, as long as you know in which section.',
         },
@@ -1620,8 +1620,8 @@ export default {
       said: 'What engineers say: “Customers are back on, the faulty section is switched out. We’ll thump it tomorrow and get it fixed.”',
       recall: [
         {
-          q: 'A technician sends a pulse through a broken cable. It bounces back at the break. He knows how fast the pulse travels and after how much time the echo comes. Why does he divide his result by two?',
-          options: ['The pulse goes half as fast through connections', 'The pulse has gone there and back through the cable', 'The echo comes from the other end of the cable', 'The pulse goes twice as fast on the way back'],
+          q: 'With a reflectometer a technician sends a pulse through a broken cable. It bounces back at the break. He knows how fast the pulse travels and after how much time the echo comes. Why does he divide his result by two?',
+          options: ['The pulse goes half as fast through joints', 'The pulse has gone there and back through the cable', 'The echo comes from the other end of the cable', 'The pulse goes twice as fast on the way back'],
           answer: 'The pulse has gone there and back through the cable',
           hint: 'Think which way the pulse has travelled when the echo arrives.',
           why: 'Just like your echo against a mountainside: your voice goes there and comes back, so the wall is half as far as the time suggests. If you forget that, you dig twice as far away as needed.',
@@ -1650,12 +1650,12 @@ export default {
           kind: 'order',
           items: [
             'The protection switches the cable off, and the control room sees that',
-            'Technicians find between which two transformer kiosks the fault is',
+            'Technicians find between which two secondary substations the fault is',
             'They isolate that section, and the rest gets power again',
             'With measuring equipment they find the precise spot',
             'They dig, take out the broken piece and put in new cable',
           ],
-          why: 'The customers come before the cable. If you know between which two kiosks it is, you can already switch the rest on. After that you take the time to find the spot and dig. The other way round everyone would sit in the dark for hours longer.',
+          why: 'The customers come before the cable. If you know between which two secondary substations (transformer kiosks) it is, you can already switch the rest on. After that you take the time to find the spot and dig. The other way round everyone would sit in the dark for hours longer.',
         },
         {
           q: 'A power cable is broken and technicians start searching. What does each device do?',
@@ -1669,7 +1669,7 @@ export default {
           why: 'They work from coarse to fine. The breaker makes it safe, the indicators point out the section, the reflectometer gives a distance and the microphone the spot to dig. For that last one another device has to make the fault bang.',
         },
         {
-          q: 'A power cable runs in a ring past the transformer kiosks of a neighbourhood. At one point the ring is always open, so that each half gets power from one side. What good is that in a fault?',
+          q: 'A power cable runs in a ring past the secondary substations (transformer kiosks) of a neighbourhood. At one point, the open point, the ring is always open, so that each half gets power from one side. What good is that in a fault?',
           hint: 'Picture the ring as a loop that is open in one place. When could it help to move that opening?',
           options: ['The open point shows you where in the cable the fault is', 'Twice as much current can go through the other half', 'You close it, and the power then comes from the other side', 'The customers get a higher voltage in the meantime'],
           answer: 'You close it, and the power then comes from the other side',
@@ -1714,7 +1714,7 @@ export default {
           q: 'A grid operator wants to know which old power cables are about to fail, without digging them up. What gives the best clue?',
           options: ['Walking along the route above ground and looking', 'Looking up in the records how old they are', 'Measuring how well the copper conducts the current', 'Measuring whether small sparks jump in the insulation'],
           answer: 'Measuring whether small sparks jump in the insulation',
-          why: 'A cable usually fails because the insulation gives way, not the copper. Long before it breaks through, sparks already jump in weak spots. It is the cracking of ice before it breaks. Age says little: some old cables are still fine.',
+          why: 'A cable usually fails because the insulation gives way, not the copper. Long before it breaks through, sparks already jump in weak spots: partial discharges (PD). It is the cracking of ice before it breaks. Age says little: some old cables are still fine.',
         },
       ],
       parts: [
@@ -1798,7 +1798,7 @@ export default {
       said: 'What engineers say: “The monitor puts the PD at 660 metres. There’s a 2008 joint at 650. That’s our candidate; we cut it out before it goes.”',
       recall: [
         {
-          q: 'At both ends of a power cable hangs a sensor that hears small sparks in the insulation. A spark arrives at end A sooner than at end B. Where in the cable is it?',
+          q: 'At both ends of a power cable hangs a sensor that hears small sparks in the insulation (partial discharges). A spark arrives at end A sooner than at end B. Where in the cable is it?',
           options: ['Closer to B, because it arrives there last', 'Closer to A, because it has less far to go there', 'In the middle, because the difference is a measuring error', 'Nowhere, because such pulses come from a switch'],
           answer: 'Closer to A, because it has less far to go there',
           why: 'A spark sends a pulse to both sides, equally fast. Whoever hears it first is closest. From the time difference the system works out how many metres it is. That way a crew knows where to dig before the cable fails.',
@@ -1808,31 +1808,31 @@ export default {
           options: ['The regulator has prescribed those 100 kilometres', 'A reel of cable is usually 100 kilometres long', 'That way you can compare a long and a short grid fairly', 'That way you know which station a fault belongs to'],
           answer: 'That way you can compare a long and a short grid fairly',
           hint: 'Ten faults: is that a lot? What else do you need to know?',
-          why: '90 faults is a lot in a small grid and few in a large one. Per 100 kilometres you can put them side by side. If you also do that per kind of cable and connection, you see which kind fails more often than the rest.',
+          why: '90 faults is a lot in a small grid and few in a large one. Per 100 kilometres you can put them side by side. If you also do that per kind of cable and joint, you see which kind fails more often than the rest.',
         },
         {
           q: 'A crew measures how much energy leaks away in the insulation of an old cable, over the whole length together. It is much more than normal. What does that point to?',
           hint: 'Compare an old raincoat that lets a bit through everywhere with a coat with one hole.',
-          options: ['There is one bad connection in a known place', 'The insulation is wet over long stretches', 'The end of the cable is badly fixed to the cabinet', 'Too much energy goes through the copper'],
+          options: ['There is one bad joint in the cable', 'The insulation is wet over long stretches', 'The end of the cable is badly fixed to the cabinet', 'Too much energy goes through the copper'],
           answer: 'The insulation is wet over long stretches',
           why: 'Good insulation leaks almost nothing. The measurement gives one number for the whole cable, so one bad spot disappears in it. A high number means it is a little wrong everywhere. The measurement is called tan delta. You look for single spots in another way.',
         },
         {
           q: 'A grid operator wants to test an old power cable by putting more voltage on it than normal. A colleague is against it. What is his best argument?',
-          options: ['The test can wreck a weak connection that still works now', 'The test dries the cable, so that it looks better than it is', 'The test works on plastic, but not on paper with oil', 'The test takes longer than the repair of a fault'],
-          answer: 'The test can wreck a weak connection that still works now',
-          why: 'Extra voltage is extra hard on the insulation. A spot that could have lasted for years may give way now. Supporters turn it round: then rather during a test, with a crew present, than one evening with customers in the dark.',
+          options: ['The test can wreck a weak joint that still works now', 'The test dries the cable, so that it looks better than it is', 'The test works on plastic, but not on paper with oil', 'The test takes longer than the repair of a fault'],
+          answer: 'The test can wreck a weak joint that still works now',
+          why: 'Extra voltage is extra hard on the insulation. A joint that could have lasted for years may give way now. Supporters turn it round: then rather during a test, with a crew present, than one evening with customers in the dark.',
         },
         {
           q: 'You want to know how good an old power cable still is. There are four kinds of measurement. What does each one do?',
           kind: 'match',
           pairs: [
-            ['Measuring sparks (PD test)', 'Points out single weak spots'],
+            ['Measuring partial discharges (PD test)', 'Points out single weak spots'],
             ['Tan delta', 'Gives one verdict on the insulation of the whole cable'],
             ['VLF test', 'Puts voltage on a long cable with a small device'],
             ['Online measuring', 'Listens while the cable simply supplies power'],
           ],
-          why: 'Choose what fits your question. If you want to know where to dig, measure sparks. If you want to know whether the whole cable must go, tan delta fits. For most tests the cable has to be off; online measuring works without anyone losing power.',
+          why: 'Choose what fits your question. If you want to know where to dig, measure partial discharges (small sparks). If you want to know whether the whole cable must go, tan delta fits. For most tests the cable has to be off; online measuring works without anyone losing power.',
         },
         {
           q: 'A power cable has been switched off and earthed. A test crew is going to test it with high voltage. Put the steps in order.',
@@ -1841,14 +1841,14 @@ export default {
             'Ask permission from the person in charge of the installation',
             'Disconnect the cable from the switchgear',
             'Tell the control room that test voltage is about to go on the cable',
-            'Put the test voltage on from the test van',
+            'Take the earthing off the cable and put the test voltage on',
             'Read off how good the insulation still is',
           ],
-          why: 'Without permission nothing starts. The call comes just before the voltage, when nobody is near the cable ends any more. After the test a cable still holds charge. It is first discharged and earthed again before anyone touches it.',
+          why: 'Without permission nothing starts. The call comes just before the voltage. The earthing comes off once nobody is near the cable ends any more. After the test a cable still holds charge: it is first discharged and earthed again before anyone touches it.',
         },
         {
-          q: 'Small sparks in an old power cable are an early sign of damage. A grid operator measures them. What is a mistake that is often made with that?',
-          options: ['Measuring once and filing the result', 'Measuring while the cable supplies power', 'Digging after a warning to take a look', 'Replacing a bad kind of connection everywhere'],
+          q: 'Small sparks in an old power cable (partial discharges) are an early sign of damage. A grid operator measures them. What is a mistake that is often made with that?',
+          options: ['Measuring once and filing the result', 'Measuring while the cable supplies power', 'Digging after a warning to take a look', 'Replacing a bad kind of joint everywhere'],
           answer: 'Measuring once and filing the result',
           why: 'One measurement just says how it is today. If you measure more often, you see whether it gets worse and how fast, and then you can step in on time. Digging after a warning is good: that is how you learn which warnings are right.',
         },
@@ -1975,7 +1975,7 @@ export default {
       recall: [
         {
           q: 'A power cable must not get too hot. The better it can lose its heat to the ground, the more current it can handle. What helps it with that?',
-          options: ['That a stretch lies deeper in the ground', 'That a district heating pipe lies next to it', 'That the ground around it has dried out', 'That the ground around it is moist'],
+          options: ['That it lies deeper in the ground', 'That a district heating pipe lies next to it', 'That the ground around it has dried out', 'That the ground around it is moist'],
           answer: 'That the ground around it is moist',
           why: 'Moist ground carries heat away much better than dry sand. The other three make it worse: a warm neighbour, a thicker layer of ground above, or dry ground that works like a blanket.',
         },
@@ -1996,9 +1996,9 @@ export default {
         {
           q: 'Next to a busy power cable a grid operator lays an optical fibre that measures the temperature metre by metre. Why is one thermometer not enough?',
           hint: 'One place decides what the whole cable can handle. How do you find it?',
-          options: ['You do not know beforehand where the cable gets hottest', 'One thermometer does not hear sparks in the insulation', 'One thermometer cannot switch the cable off by itself', 'One thermometer is no backup if the cable breaks'],
+          options: ['You do not know beforehand where the cable gets hottest', 'One thermometer does not hear partial discharges', 'One thermometer cannot switch the cable off by itself', 'One thermometer is no backup if the cable breaks'],
           answer: 'You do not know beforehand where the cable gets hottest',
-          why: 'The hottest place decides how much current may go through the whole cable. That place can be a dry stretch of sand, or a crossing with another cable. If you measure in the wrong place, you think all is well. Such a system is called DTS.',
+          why: 'The hottest place (the hotspot) decides how much current may go through the whole cable. That place can be a dry stretch of sand, or a crossing with another cable. If you measure in the wrong place, you think all is well. Such a system is called DTS.',
         },
         {
           q: 'You want to know how much current may go through a cable in the ground. What does each of these things mean for that?',
@@ -2058,8 +2058,8 @@ export default {
       pre: [
         {
           q: 'A company asks for a new power connection and waits for months. Which part of the work usually takes longest?',
-          options: ['Opening the street and laying the cable', 'Reading the company’s application and checking the papers', 'The preparation: arranging permits and materials', 'Installing the meter, testing and switching on'],
-          answer: 'The preparation: arranging permits and materials',
+          options: ['Opening the street and laying the cable', 'Checking the customer’s application and its papers', 'Arranging the permits and the materials', 'Installing the meter, testing and switching on'],
+          answer: 'Arranging the permits and the materials',
           why: 'The crew in the street is often done after a few days. But before it may start, municipality, supplier and planning have to be settled, and they wait for each other. So whoever wants to connect faster should not start with the shovel.',
         },
       ],
@@ -2162,8 +2162,8 @@ export default {
         },
         {
           q: 'Companies wait months for a power connection, while the digging takes just a few days. What usually shortens the wait the most?',
-          options: ['Applying for permits while the design is being drawn', 'Hiring more crews that dig and lay cables', 'Laying a thicker cable than is needed', 'Asking the companies for a later date'],
-          answer: 'Applying for permits while the design is being drawn',
+          options: ['Applying for permits during the design', 'Hiring more crews that dig and lay cables', 'Laying a thicker cable than is needed', 'Asking the companies for a later date'],
+          answer: 'Applying for permits during the design',
           why: 'Most of the time is waiting, and often that is for a permit. If you do two things at once instead of one after the other, you gain weeks. More crews help once there is work ready for them. And agreeing a later date makes nothing faster.',
         },
         {
@@ -2224,7 +2224,7 @@ export default {
       title: 'Standardisation',
       pre: [
         {
-          q: 'A grid operator had each transformer kiosk designed separately. Now it chooses from a few fixed types. What does that usually gain most?',
+          q: 'A grid operator had each secondary substation (transformer kiosk) designed separately. Now it chooses from a few fixed types. What does that usually gain most?',
           options: ['It can draw, buy and build faster', 'A kiosk fits the place where it goes better', 'Fewer customers need a kiosk', 'The transformers stay cooler and last longer'],
           answer: 'It can draw, buy and build faster',
           why: 'The thinking has been done once. The factory can make a whole series, and after a few times the crew knows just what to do. Such a fixed type fits the place slightly less well. That is the price you pay.',
@@ -2309,14 +2309,14 @@ export default {
       said: 'What engineers say: “Just put a standard 630 in. It’s faster to build, and in five years you’ll need it anyway.”',
       recall: [
         {
-          q: 'A new business park gets a standard transformer kiosk. It is bigger than needed now, but the companies want to move off gas and diesel. “A waste of money”, says a colleague. What do you answer?',
+          q: 'A new business park gets a standard secondary substation (transformer kiosk). It is bigger than needed now, but the companies want to move off gas and diesel. “A waste of money”, says a colleague. What do you answer?',
           options: ['True: the cheapest kiosk per place is also the cheapest in total', 'True: room that stands empty now is not earned back later', 'Not true: you save drawing work, and that room may still fill up', 'Not true: a bigger transformer loses less energy without customers'],
           answer: 'Not true: you save drawing work, and that room may still fill up',
           hint: 'Think about where the work behind a station design goes.',
           why: 'Drawing once and repeating often saves on each next kiosk. That usually outweighs some extra room in one place. And if the companies start driving and heating on electricity, a small kiosk is soon too small again.',
         },
         {
-          q: 'A grid operator builds the same transformer kiosk everywhere, instead of designing each one separately. That is faster. What is the biggest drawback?',
+          q: 'A grid operator builds the same secondary substation (transformer kiosk) everywhere, instead of designing each one separately. That is faster. What is the biggest drawback?',
           options: ['Maintenance gets more expensive because of it', 'In some places it is bigger than needed', 'More design hours are needed per kiosk', 'A kiosk can supply fewer customers with power'],
           answer: 'In some places it is bigger than needed',
           why: 'One size never fits everywhere precisely. So in a quiet street you pay for room that nobody uses. Usually that is worth it, because you save drawing work and time. Maintenance gets easier: the same parts everywhere.',
@@ -2334,11 +2334,11 @@ export default {
           why: 'Each exception seems reasonable by itself, but needs its own design and its own parts. If you must request a deviation with a reason, it stays with the cases where there really is no other way.',
         },
         {
-          q: 'A grid operator is going to build the same transformer kiosks everywhere. The plan contains four words. What do they mean?',
+          q: 'A grid operator is going to build the same secondary substations (transformer kiosks) everywhere. The plan contains four words. What do they mean?',
           kind: 'match',
           pairs: [
             ['Prefab kiosk', 'Comes ready-made from the factory'],
-            ['Framework agreement', 'A contract for years, with fixed demands and prices'],
+            ['Framework agreement', 'A contract for years, with fixed requirements and prices'],
             ['Series production', 'Making the same thing over and over, in large numbers'],
             ['Exception process', 'How you ask to deviate from the standard'],
           ],
@@ -2360,7 +2360,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A project manager has to fit a transformer kiosk into a very tight spot in the city centre. The standard type fits badly there. He asks for a smaller model. What do you do?',
+          q: 'A project manager has to fit a secondary substation (transformer kiosk) into a very tight spot in the city centre. The standard type fits badly there. He asks for a smaller model. What do you do?',
           options: ['Approve: in a city centre the standard does not apply', 'Refuse: you do not deviate from a standard', 'Have him request an exception, with the reason', 'Let the technicians think of something on the spot'],
           answer: 'Have him request an exception, with the reason',
           why: 'Sometimes there really is no other way, and then an exception is fine. But record why. If after a year you see that ten city centres asked for the same, maybe a small standard type should be added. Without those requests you never notice.',
@@ -2479,8 +2479,8 @@ export default {
       recall: [
         {
           q: 'A grid operator uses the same number of transformers each week. From now on the factory delivers after 52 weeks instead of 30. How many transformers must it have on order?',
-          options: ['Fewer, because with more time the factory can plan better', 'The same, because it uses no more per week', 'More, in the same proportion as the longer wait', 'Many more: twice as long is four times as many'],
-          answer: 'More, in the same proportion as the longer wait',
+          options: ['Fewer, because with more time the factory can plan better', 'The same, because it uses no more per week', 'More, in the same proportion as the longer delivery time', 'Many more: twice as long is four times as many'],
+          answer: 'More, in the same proportion as the longer delivery time',
           hint: 'Think of lorries on the road: you need the same number per week, but each lorry drives for longer.',
           why: 'If you use 10 a week, at 30 weeks 300 must be on their way, and at 52 weeks 520. If you do not do that, you are without for a few months later. So you have to order now for jobs of next year.',
         },
@@ -2513,7 +2513,7 @@ export default {
             'See in the factory whether the transformers pass the test',
             'Bring the transformers to the site',
           ],
-          why: 'Without a list of demands a factory does not know what to bid on. And you test in the factory, not in the street: if something is wrong, it is still next to the people who can solve it.',
+          why: 'Without a list of requirements a factory does not know what to bid on. And you test in the factory, not in the street: if something is wrong, it is still next to the people who can solve it.',
         },
         {
           q: 'You buy a series of transformers, and the factory tests them. What does each term mean?',
@@ -2562,7 +2562,7 @@ export default {
       title: 'The replacement wave and the build-out',
       pre: [
         {
-          q: 'Many transformer kiosks in the Netherlands were built in the sixties and seventies. Why does that make planning so hard now?',
+          q: 'Many secondary substations (transformer kiosks) in the Netherlands were built in the sixties and seventies. Why does that make planning so hard now?',
           options: ['Their permits expire in the same years', 'They need replacing in the same years', 'There is no oil in their transformers', 'They were built for a different voltage'],
           answer: 'They need replacing in the same years',
           why: 'Replacing one old kiosk is no problem, thousands at once is. And that comes on top of the work for heat pumps, charge points and new neighbourhoods, with the same technicians. That is why a grid operator would rather start too early than too late.',
@@ -2649,8 +2649,8 @@ export default {
       said: 'What engineers say: “Don’t replace that 1972 station like for like. The street needs reinforcing in three years; put the 630 in now.”',
       recall: [
         {
-          q: 'A grid operator has thousands of transformer kiosks. By far the most date from the sixties and seventies. A manager wants to replace the same number each year. Why is that probably not enough?',
-          options: ['The law demands that a kiosk is replaced after 50 years', 'Kiosks from that time are stronger and last longer than others', 'There will be years in which many are worn out at once', 'New kiosks wear faster, so there are more and more of them'],
+          q: 'A grid operator has thousands of secondary substations (transformer kiosks). By far the most date from the sixties and seventies. A manager wants to replace the same number each year. Why is that probably not enough?',
+          options: ['The law requires that a kiosk is replaced after 50 years', 'Kiosks from that time are stronger and last longer than others', 'There will be years in which many are worn out at once', 'New kiosks wear faster, so there are more and more of them'],
           answer: 'There will be years in which many are worn out at once',
           hint: 'Look at how many assets were installed in each year.',
           why: 'The same number each year works if the same number was built each year too. But back then very many were put up in a short time. Those will also be used up in a short time. So you have to speed up now, before the rush begins.',
@@ -2662,7 +2662,7 @@ export default {
           why: 'Money does not buy you an experienced technician, and a permit takes time. Also, a cable can be switched off just at times when customers can spare it. So whatever saves people time helps, such as fixed designs and doing jobs together.',
         },
         {
-          q: 'A grid operator replaces old transformer kiosks. For each job the street is opened and the power goes off. Which approach makes that happen least often?',
+          q: 'A grid operator replaces old secondary substations (transformer kiosks). For each job the street is opened and the power goes off. Which approach makes that happen least often?',
           hint: 'When is a street open anyway?',
           options: ['Ordering transformers ten at a time', 'Doing it when a thicker cable is coming anyway', 'Replacing kiosks of the same age in one year', 'Spreading the customers over the kiosks nearby'],
           answer: 'Doing it when a thicker cable is coming anyway',
@@ -2676,7 +2676,7 @@ export default {
           why: 'People live above a basement, so fire counts most. Vegetable oil burns above 300 °C. And if there is a leak after all, the damage to the ground is smaller. It is dearer, though. The jargon is natural ester.',
         },
         {
-          q: 'A grid operator has to build many transformer kiosks in a short time, with too few people. What does each measure help with most?',
+          q: 'A grid operator has to build many secondary substations (transformer kiosks) in a short time, with too few people. What does each measure help with most?',
           kind: 'match',
           pairs: [
             ['Choosing one fixed type of kiosk', 'Less drawing work per job'],
@@ -2691,7 +2691,7 @@ export default {
           kind: 'all',
           options: ['Building fast with new crews can give faults later', 'Doing jobs together makes permits unnecessary', 'That many stations grow old at once solves itself', 'If it waits too long, the grid can fill up', 'With fixed designs you need not train technicians'],
           answers: ['Building fast with new crews can give faults later', 'If it waits too long, the grid can fill up'],
-          why: 'A connection made in a hurry by an inexperienced crew can fail after a few years. But waiting is not safe either: building takes years, so whoever starts too late has to refuse customers. Doing jobs together saves digging, not permission.',
+          why: 'A cable joint made in a hurry by an inexperienced crew can fail after a few years. But waiting is not safe either: building takes years, so whoever starts too late has to refuse customers. Doing jobs together saves digging, not permission.',
         },
       ],
       practice: [

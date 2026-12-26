@@ -1636,10 +1636,10 @@ export default {
         },
         {
           lintOk: 'Preparing a job also covers permits, so it seems part of the kit; kitting is about parts.',
-          q: 'For a planned job the planner reserves the parts and the store packs them in a labelled bag before the job starts. What does this take out of the job?',
-          options: ['The walk to the store and the search for parts', 'The permit and the safety steps of the job', 'The need to book the parts out of stock', 'The planner’s work of looking up the part numbers'],
-          answer: 'The walk to the store and the search for parts',
-          why: 'Kitting removes the walk to the store and the search from the job, so the technician starts with everything at hand. The planner still looks up the part numbers, but beforehand.',
+          q: 'From now on the store lays out all the parts for a job beforehand, in one labelled bag. The jobs themselves stay the same. What does that gain?',
+          options: ['The technician no longer has to walk and search', 'The plant needs to keep fewer parts in stock', 'The store has less work on a job', 'The planner need not look up any part numbers'],
+          answer: 'The technician no longer has to walk and search',
+          why: 'Technicians often lose a lot of time during a job on fetching and searching. That now happens beforehand, so they can start at once. The work does not disappear: the store packs the bag, and the planner still looks up the part numbers. Nor does the stock get any smaller.',
         },
       ],
       practice: [

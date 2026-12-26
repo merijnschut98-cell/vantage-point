@@ -203,7 +203,7 @@ export default {
       topic: 'condition',
       level: 4,
       source: { lesson: 'eng.transformers.health', quote: 'Calibration turns a score into a probability of failure per year.' },
-      q: 'A grid operator gives each transformer a score for its condition. Of the 1,000 with the worst score, 12 failed last year. Of the 1,000 oldest, 11 did. What does that say about the score?',
+      q: 'A grid operator gives each transformer a score for its condition. On average 3 in 1,000 fail per year. Of the 1,000 with the worst score, 12 failed last year. Of the 1,000 oldest, 11 did. What does that say about the score?',
       options: ['It works well: replace by this score from now on, and no longer by age', 'It is wrong: poor transformers should fail much more often than old ones', 'It adds little so far: whoever picks the oldest finds almost as many', 'It says nothing: 1,000 transformers are too few to see anything'],
       answer: 'It adds little so far: whoever picks the oldest finds almost as many',
       why: 'The score does find bad transformers, but looking at age alone does so almost as well: 11 against 12. So all the measurements behind the score have not proved their use yet. Ask what they add before you base millions in replacements on them.',

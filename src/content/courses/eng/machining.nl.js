@@ -2599,10 +2599,10 @@ export default {
           why: 'Een dun gereedschap buigt en krijgt klappen, vooral bij tappen. HSS geeft dan een beetje mee. Hardmetaal is harder maar bros: het knapt meteen af, en het stuk blijft in het gat zitten. Voor grotere gaten in serie wint hardmetaal wel, want dat boort veel sneller.',
         },
         {
-          q: 'Een insteller moet een serie roestvast staal draaien, maar vindt alleen wisselplaten van groep P, bedoeld voor gewoon staal. Wat doet hij?',
-          options: ['Hij gebruikt de P-soort, de plaat is toch hardmetaal', 'Hij zet de snijsnelheid hoger voor het roestvast staal', 'Hij pakt een beitel van snelstaal (HSS)', 'Hij zoekt een doos met een soort voor roestvast staal'],
-          answer: 'Hij zoekt een doos met een soort voor roestvast staal',
-          why: 'Een P-soort werkt wel in rvs maar slijt snel. De soort moet bij de materiaalgroep passen, dus zoek je een plaat voor rvs.',
+          q: 'Een insteller draait een serie in roestvast staal. Hij gebruikt snijplaatjes (wisselplaten) van groep P, die voor gewoon staal zijn. Ze snijden wel. Wat merkt hij na een tijdje?',
+          options: ['Niets bijzonders: hardmetaal is hardmetaal', 'Het roestvast staal gaat later toch roesten', 'De plaatjes gaan los zitten in de houder', 'De plaatjes zijn veel sneller bot dan anders'],
+          answer: 'De plaatjes zijn veel sneller bot dan anders',
+          why: 'Een P-plaatje is gemaakt voor gewoon staal. In roestvast staal slijt het snel, dus de insteller moet vaker stoppen om te wisselen. Hardmetaal is er in soorten, en elke soort past bij een groep materiaal. Voor roestvast staal is dat groep M, met geel op de doos.',
         },
       ],
       practice: [
@@ -3743,7 +3743,7 @@ export default {
           q: 'Op een machine is de spreiding ’s ochtends en ’s middags gelijk, maar de Cpk (hoe veilig de maten binnen de tolerantie blijven) is ’s middags lager. Wat helpt het meest?',
           options: ['Een nauwkeurigere machine kopen met een kleinere spreiding', 'Het gemiddelde op zijn plek houden: opwarmen en meten', 'De tolerantie van de maat verkleinen', 'De spreiding van het proces verder verkleinen'],
           answer: 'Het gemiddelde op zijn plek houden: opwarmen en meten',
-          why: 'De spreiding is niet het probleem, het gemiddelde loopt weg. Alleen maatregelen die het gemiddelde op zijn plek houden, helpen.',
+          why: 'De maten liggen ’s middags even dicht bij elkaar, maar allemaal een stukje dichter bij een grens. Dat komt doordat de machine warm wordt en het gereedschap slijt. Opwarmen, en tussendoor meten en bijstellen, zet het midden terug. Een machine met minder spreiding verloopt net zo goed, en een krappere tolerantie maakt de ruimte alleen kleiner.',
         },
       ],
       practice: [

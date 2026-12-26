@@ -1223,10 +1223,10 @@ export default {
           why: 'You say only what keeps happening, and ask what is going on. He can answer that without defending himself. If you call him defensive or say that he knows it anyway, the talk is about him and no longer about what bothers him.',
         },
         {
-          q: 'Which form of resistance sounds most like agreement, and only shows itself when the follow-up never happens?',
-          options: ['Attack: open criticism of your method and your data', 'Moralising about how other people ought to behave', 'A flood of detail about how the process really works', 'Nodding along: yes to everything, then nothing changes'],
-          answer: 'Nodding along: yes to everything, then nothing changes',
-          why: 'Everyone nods, so you think the decision has support. Only weeks later do you see that nothing has happened. Open criticism is less pleasant to hear, but you can discuss it at once. So when people agree quickly, ask who will do what, and when.',
+          q: 'You explain a new way of working. Four colleagues respond. With whom are you most likely to think all is well, while nothing will change later on?',
+          options: ['Anja, who thinks your figures are wrong', 'Bram, who thinks management should change first', 'Carla, who explains at length how the work goes now', 'Dirk, who says: “Great plan, we’ll do it”'],
+          answer: 'Dirk, who says: “Great plan, we’ll do it”',
+          why: 'Dirk says yes, so you think it is settled. Only weeks later do you see that nothing has happened. A quick yes can be resistance too: nodding along. What Anja, Bram and Carla say is harder to hear, but you can discuss it at once. So after a quick yes, ask who will do what, and when.',
         },
         {
           q: 'A client dreads a change but doesn’t simply say so. You notice it in other things. Which form of resistance goes with what he says or does?',

@@ -1239,7 +1239,7 @@ export default {
           why: 'The clothing does not remove the hazard. It helps one person, and only if they wear it and it is thick enough. Taking the voltage off or switching from a distance is stronger. Personal protective equipment (PPE) comes after that.',
         },
         {
-          q: 'A label on a switch cabinet shows how much heat an arc flash, a kind of electrical explosion, would release. It was calculated last year. Since then, the time after which the protection cuts the power has changed. What has to happen with the label?',
+          q: 'A label on a switchboard shows how much heat an arc flash, a kind of electrical explosion, would release. It was calculated last year. Since then, the time after which the protection cuts the power has changed. What has to happen with the label?',
           options: ['Leave it, because the cabinet itself has not changed', 'Renew the date, because the label is already a year old', 'Calculate the heat again, because the arc can now burn longer', 'Leave it, and wear thicker clothing to be on the safe side'],
           answer: 'Calculate the heat again, because the arc can now burn longer',
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',

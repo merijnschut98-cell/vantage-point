@@ -71,6 +71,7 @@ export default {
           simpler: [
             'Think of a parcel travelling through sorting centres and depots. It is scanned and loaded in moments, and then lies waiting until the next van leaves. The journey takes days, the actual handling of the parcel almost nothing.',
           ],
+          model: { id: 'eng.flow.takt.lead', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -108,10 +109,10 @@ export default {
           why: 'Takt is the available time divided by what the customer asks for. Fewer parts in the same hours gives more time per part. The machine itself does not get faster or slower because of that.',
         },
         {
-          q: 'A plant makes metal parts. For one part, which of these four times is usually by far the longest?',
-          options: ['Cycle time', 'Lead time', 'Takt time', 'Machine time'],
-          answer: 'Lead time',
-          why: 'Lead time includes all the waiting between the steps. Processing often takes minutes, waiting takes days. Cycle time and machine time are about one step. Takt time is the pace at which the customer needs a product.',
+          q: 'A customer asks how long a part is on its way in your plant: from the steel that comes in to the box that goes out of the door. Which time do you look up for him?',
+          options: ['The cycle time', 'The lead time', 'The takt time', 'The processing time'],
+          answer: 'The lead time',
+          why: 'Between the steel and the box a part mostly lies waiting, and only the lead time counts that: often days. The processing time is the few minutes of work on it. Cycle time and takt say how often one is finished or should be, not how long one part is on its way.',
         },
         {
           q: 'The customer needs a product every 60 seconds. One workstation takes 70 seconds. What does that mean?',
@@ -250,6 +251,7 @@ export default {
             kind: 'worked',
             text: 'An assembly line for e-bike motors with a takt of 72 seconds. Stations: 65, 80, 50 and 70 seconds, 265 in total. Station 2 is above takt, so the line cycle is 80 seconds: 3,600 / 80 = 45 motors per hour instead of the 50 needed.\n\nMinimum number of stations: 265 / 72 = 3.7, so 4 is enough. Move 12 seconds of cable laying from station 2 to station 3: 65, 68, 62, 70. The slowest is now 70 seconds, under takt: the line makes the 50 motors per hour and the waiting has become much shorter.',
           },
+          model: { id: 'eng.flow.balance.yamazumi', after: 0 },
           ask: ['r4', 'c1'],
         },
       ],
@@ -359,6 +361,7 @@ export default {
           simpler: [
             'Think of house building. The roof tiles can only go on the roof beams, and those only on the walls. You draw such an order with arrows. Tasks with no arrow between them, like painting the garden gates, you do whenever it suits.',
           ],
+          model: { id: 'eng.flow.precedence.diagram', after: 0 },
           ask: ['r4'],
         },
         {
@@ -452,10 +455,10 @@ export default {
           why: '6 metres there and back easily costs more than 4 seconds. First the real time, then decide.',
         },
         {
-          q: 'In a diagram of an assembly line every task is a box, and some boxes are linked by arrows. No arrow links task D and task E, not even through other boxes. What does that mean for D and E?',
-          options: ['D must come before E, or it will not fit', 'D and E may go in any order or at the same time', 'D and E have to be done at the same station', 'D and E may not sit directly beside one another on the line'],
-          answer: 'D and E may go in any order or at the same time',
-          why: 'An arrow means “must come before”. With no arrow no order is agreed, so the tasks can go at any moment or on different stations at the same time.',
+          q: 'On an assembly line a cable and a fan must go in before the cover is closed. In the precedence diagram no arrow links the cable and the fan, not even through other tasks. The station that does both has too much work. What may you do?',
+          options: ['Move the cable to a station after the cover', 'Give the fan to another station, before the cover', 'Nothing, because the cable must go in before the fan', 'Close the cover earlier, so there is more time'],
+          answer: 'Give the fan to another station, before the cover',
+          why: 'With no arrow no order is agreed, so the cable and the fan need not stay together. Both do have an arrow to the cover: that one always comes last.',
         },
         {
           q: 'You divide the tasks over a line and only watch the order: which task must come before which. It works on paper, but on the floor you cannot set the line up like that. What else should you have watched? Select all that apply.',
@@ -1028,6 +1031,7 @@ export default {
           simpler: [
             'Think of the bicycle chain and its weakest link. That is where the chain breaks, so that is where you begin. You clean and tighten that link, and only if that is not enough do you buy new parts.',
           ],
+          model: { id: 'eng.flow.toc.steps', after: 0 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1056,6 +1060,7 @@ export default {
           simpler: [
             'Think of the carnival parade. The float at the front sets the pace and the rest walks behind it at the same speed. New groups join only when there is room in the parade.',
           ],
+          model: { id: 'eng.flow.toc.subordinate', after: 0 },
           ask: ['r2', 'c1'],
         },
         {
@@ -1129,21 +1134,21 @@ export default {
       ],
       practice: [
         {
-          q: 'One machine is slower than the rest and holds up the whole plant. You want more output, and to spend money only when you really must. In what order do you go about it?',
+          q: 'In a bakery everything is faster than the oven. The baker wants to make more bread and only spend money if she really has to. Put her steps in the right order.',
           kind: 'order',
-          items: ['Find out which machine holds up the rest', 'Without spending, keep that machine running as much as possible', 'Have all the other machines follow its pace', 'If that is not enough, buy extra capacity', 'See which machine is now the slowest, and start again'],
-          why: 'First you get out what is already in there. Then you make sure the rest supplies it with work without building piles. Only then do you know whether you really have to buy. After that, another machine is often the slowest. These are the five focusing steps.',
+          items: ['See that dough is always waiting for the oven', 'Let the oven bake during the break as well', 'Make no more dough than the oven can bake without a break', 'Buy a second oven, because the first is really full', 'Notice that packing is now too slow, and start there'],
+          why: 'First you get out of the oven what is already in it, which costs nothing. Then you match the dough to it, or only the pile grows. Only when that is not enough do you buy something. After that another step is often the slowest. These are the five focusing steps.',
         },
         {
-          q: 'With drum-buffer-rope you arrange all the work around the slowest machine in the plant. Which explanation goes with which word?',
+          q: 'In a plant the welding robot is the slowest machine. The work around it is arranged with drum-buffer-rope. Which word belongs to which situation?',
           kind: 'match',
           pairs: [
-            ['Drum', 'The pace of the bottleneck'],
-            ['Time buffer', 'Work that is ready in front of the bottleneck'],
-            ['Rope', 'The signal that releases new work'],
-            ['Exploit', 'More output without investing'],
+            ['Drum', 'The robot welds 12 parts an hour, so the plant plans 12'],
+            ['Time buffer', 'Three hours of welding work always lie ready for the robot'],
+            ['Rope', 'The saw only gets steel when the robot has room again'],
+            ['Exploit', 'A colleague loads the robot during the break as well'],
           ],
-          why: 'The slowest machine decides what is possible, so its pace is the rhythm for everyone. A bit of work in front keeps it going during a breakdown. The signal prevents too much work from entering the floor and the queue from growing.',
+          why: 'The robot decides how much is possible, so its pace holds for everyone. The work that lies ready covers a breakdown at the saw. Without a signal to the saw, the pile before the robot grows. Running through the break is not planning, but getting more out of what you have.',
         },
       ],
       situation: {
@@ -1709,6 +1714,7 @@ export default {
           simpler: [
             'Think of the shop that is closed in the evening and on Sundays. Even when the till is busy during opening hours, the rest of the week stays unused. You only see that when you look at the whole week.',
           ],
+          model: { id: 'eng.flow.teep.teep', after: 0 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1783,15 +1789,15 @@ export default {
       ],
       practice: [
         {
-          q: 'OEE is a score for the good parts a machine makes in the time planned for it. There are more measures like that. What does each of these terms mean?',
+          q: 'A plant wants to know how well it uses its machines. Four colleagues each ask a different question. Which measure gives the answer?',
           kind: 'match',
           pairs: [
-            ['TEEP', 'Score over all hours of the week, nights and weekends too'],
-            ['Calendar utilisation', 'Share of all hours in which production is planned'],
-            ['Line OEE', 'Score for all the machines in a row together'],
-            ['Ideal cycle time', 'The fastest time per part that was really achieved'],
+            ['TEEP', '“Can we make more at night, or do we need another machine?”'],
+            ['Calendar utilisation', '“What share of the week is this machine on the schedule?”'],
+            ['Line OEE', '“How much good output comes from the whole row of machines?”'],
+            ['Ideal cycle time', '“How fast can one part be made if all goes well?”'],
           ],
-          why: 'A machine can score well in its planned hours and still stand idle all weekend. You see that in the TEEP: OEE times calendar utilisation. For a line, what counts is what comes out good at the end. The ideal cycle time is the yardstick for speed.',
+          why: 'TEEP looks at all hours, so also at nights and weekends where there is still room. Calendar utilisation only says what is planned, not how well it runs. For a row of machines, what counts is what comes out good at the end. And the fastest time per part is the yardstick for speed.',
         },
         {
           q: 'TEEP shows what a machine achieves out of all hours in the week, nights and weekend included. You want to know it before you buy a machine. Put the steps in the right order.',
@@ -2331,6 +2337,7 @@ export default {
           simpler: [
             'Think of supplying the mountain hut by helicopter. When each flight is expensive, you order a lot per trip. When the flight gets cheaper, you order smaller loads, though not exactly in proportion.',
           ],
+          model: { id: 'eng.flow.batch.eoq', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2498,6 +2505,7 @@ export default {
           simpler: [
             'Think of the fixed route of the refuse lorry. General waste is collected weekly, old paper every other week. That way the route fits in the day and everything stays covered.',
           ],
+          model: { id: 'eng.flow.wheel.wheel', after: 0 },
           ask: ['r3'],
         },
         {
@@ -2512,6 +2520,7 @@ export default {
           simpler: [
             'Think of painting the rooms. Start with light, then dark: the brush hardly needs cleaning. The other way round the roller must be cleaned thoroughly, or the dark paint shows through.',
           ],
+          model: { id: 'eng.flow.wheel.matrix', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -2564,16 +2573,16 @@ export default {
           why: 'A short turn means changing over often, and there is only so much time for that. A long turn means you need a lot of stock of each product until it comes round again. You choose between those. Such a fixed turn is called a product wheel.',
         },
         {
-          q: 'A plant plans a product wheel on a line with colourants and cleaning between products. Why do you put light before dark in it?',
-          options: ['Dark products sell better when they are ready at the end of the week', 'Light colourant is cheaper in large batches', 'Light to dark needs less cleaning than the other way round', 'The machine runs faster on light colours'],
-          answer: 'Light to dark needs less cleaning than the other way round',
-          why: 'A trace of light disappears in dark. A trace of dark in white is scrap straight away.',
+          q: 'A line fills mild, hot and extra hot sauce every week. At every change you clean the line. Nobody tastes a trace of mild in hot, but they do taste a trace of hot in mild. Which fixed order takes the least cleaning time?',
+          options: ['Mild, extra hot, hot, and then mild again', 'Extra hot, hot, mild, and then extra hot again', 'Mild, hot, extra hot, and then mild again', 'The order makes no difference: three changes a week'],
+          answer: 'Mild, hot, extra hot, and then mild again',
+          why: 'From mild to hotter a short clean is enough. Now you go back only once a week, from extra hot to mild. In the other orders you go back to a milder one twice, and that means two long cleans.',
         },
         {
-          q: 'A machine makes its products in a fixed repeating order, a product wheel. One product sells only in small numbers. How do you usually plan that product?',
-          options: ['Every second or fourth turn, with a bit more stock', 'A batch every turn, however small', 'Never in the wheel; you plan that product separately outside it', 'Only when a rush order comes in for it'],
-          answer: 'Every second or fourth turn, with a bit more stock',
-          why: 'That way it doesn’t cost a changeover every turn, and a slightly bigger stock covers the longer gap.',
+          q: 'A machine makes six colours of paint every week in a fixed order. The plant sells only 40 tins of purple a week, and changing over to purple takes two hours. Customers do want to get purple right away. How do you plan purple?',
+          options: ['Every other week 80 tins, with a bit more stock', '40 tins a week, just like the other colours', 'Once a year 2,000 tins, and put them in storage', 'Change over once a customer asks for purple'],
+          answer: 'Every other week 80 tins, with a bit more stock',
+          why: 'That way you lose the two hours only half as often, and there is enough for the week in between. Every week is possible too, but costs much changeover time for few tins. A year of stock ties up money and space, and making to order leaves the customer waiting.',
         },
         {
           q: 'EPEI is the time in which a machine makes each of its products once. You make that time shorter. What happens to batches and stock?',

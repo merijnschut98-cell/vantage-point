@@ -9,7 +9,7 @@ export default {
       level: 1,
       source: { lesson: "eng.mechanics.forces", quote: "Torque is a turning force: force × lever arm, the distance from the turning point to where the force acts." },
       kind: "gap",
-      q: 'A forklift picks up the same pallet twice. The second time its load centre is further from the mast. The pallet is just as heavy, but now the truck wants to tip forward. What has grown?',
+      q: 'A forklift picks up the same pallet twice. The second time its load centre is further from the mast. The pallet is just as heavy, but now the truck wants to tip forward. Which word is missing below?',
       text: 'What has grown, measured about the front wheels: ___',
       accept: ["moment","torque"],
       choices: ["moment","mass","density","friction"],

@@ -34,6 +34,7 @@ export default {
             "Think of a small child who keeps asking why. Every answer brings a new question, until no answers are left and you know the real reason behind it all. That is all this tool is.",
             "Think of a blocked kitchen sink. Scooping out the water makes it look fine for the moment, but the sink fills up again until you clear the drain trap underneath.",
           ],
+          model: { id: "eng.improve.whys.chain", after: 1 },
           ask: ["r0"],
         },
         {
@@ -423,6 +424,7 @@ export default {
           simpler: [
             "Think of the spot-the-difference puzzle. You do not study each picture on its own; you hold the pictures side by side and see what differs. That difference, and the moment it appeared, is your trail.",
           ],
+          model: { id: "eng.improve.isisnot.distinction", after: 0 },
           ask: ["r3"],
         },
         {
@@ -1024,6 +1026,7 @@ export default {
             "Think of a household budget that ends the month in the red. “We spend too much” helps nobody. Split the shortfall by category and you see that most of it sits in the energy bill.",
             "Think of finding your seat in a big stadium. “Somewhere in the stadium” is useless. You go from stand to row to seat, and only there do you start looking around.",
           ],
+          model: { id: "eng.improve.breakdown.gap", after: 1 },
           ask: ["r1", "r0", "r4"],
         },
         {
@@ -1784,6 +1787,7 @@ export default {
             "Think of a boarding pass. On the left is where you depart and when, on the right where you are going and which seat you get. Everything you need sits on that card.",
             "Think of the plan for a mountain hike: why you go, where you stand now, which summit you want to reach by sunset and what blocks the path. Only then do you choose a route.",
           ],
+          model: { id: "eng.improve.a3.sheet", after: 1 },
           ask: ["r1", "r4"],
         },
         {
@@ -1977,6 +1981,7 @@ export default {
             "Think of a hospital emergency room. The patient is stabilised, the problem is described, the cause is diagnosed, the treatment is chosen, and only after that does the patient go home. Skipping a step puts the patient at risk.",
             "Think of a lifeguard. The swimmer is pulled out of the water straight away, which protects them. It does not explain why they got into trouble, and without that the same thing happens on the next swim.",
           ],
+          model: { id: "eng.improve.8d.steps", after: 1 },
           ask: ["r4", "r3", "r0"],
         },
         {
@@ -2064,27 +2069,27 @@ export default {
           why: "Everyone makes a mistake sometimes. Retrain or replace the operator and the next one can make the same mistake. So look for what in the process made the error possible, and why no check found it. That is something you can change.",
         },
         {
-          q: "After the complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?",
+          q: "A customer received bad parts. Since then you check every part by hand and take out the bad ones. The customer wants you to keep doing that. Why does that not solve the problem?",
           options: [
-            "Customers in automotive do not accept sorting as a measure",
-            "It misses some defects and leaves the cause in place",
-            "Sorting is too expensive to keep up for long",
-            "It needs its own separate 8D report to be approved",
+            "The customer then has to check the parts as well",
+            "You always miss a few, and the cause is still there",
+            "It is not solved until the customer is happy again",
+            "There must first be a report the customer approves",
           ],
-          answer: "It misses some defects and leaves the cause in place",
-          why: "Sorting holds back bad parts, but the process keeps making them. And people who sort never see everything. It is a good first step to protect the customer, until the cause is gone.",
+          answer: "You always miss a few, and the cause is still there",
+          why: "You take out bad parts, but the process keeps making them. And people who check by eye never see everything. So now and then one slips through to the customer, however happy he is now. Checking is a good first step, until the cause is gone.",
         },
         {
-          q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",
+          q: "A customer reports that lids sit crooked on your jars. You handle it with an 8D, a fixed series of steps. Put what happens in the right order.",
           kind: "order",
           items: [
-            "Describe the problem in numbers",
-            "Keep the described bad parts away from the customer",
-            "With the customer protected, find the cause",
-            "Choose and prove an action against that cause",
-            "Update documents and similar processes to match it",
+            "Establish that it is 60 jars, all of them from line 2",
+            "Block all jars from line 2, at the customer too",
+            "Discover that a worn gripper puts the lid on crooked",
+            "Choose a new type of gripper and prove that it works",
+            "Have that type fitted on the other lines as well",
           ],
-          why: "Without figures you do not know which parts to hold back. Once the customer is protected, you have the calm to look for the cause. You only choose a measure when you know that cause. And you only record it, for similar processes too, when it is proven to work.",
+          why: "First you want to know how big it is and which jars it concerns. Then you protect the customer, because finding the cause takes time. You only choose another gripper once you know the old one did it. The other lines follow when the solution is proven.",
         },
         {
           q: "A customer received bad parts. The cause in the process has been found and removed. How do you make sure such a thing does not happen again? Select all that apply.",
@@ -2387,6 +2392,7 @@ export default {
           simpler: [
             "Think of a theatre rehearsal week. Before it starts the play is chosen and the cast is free. During the week there is reading, trying scenes and polishing, and loose ends go on a note for the director.",
           ],
+          model: { id: "eng.improve.kaizen.shape", after: 0 },
           ask: ["r0", "r4"],
         },
         {
@@ -2486,16 +2492,16 @@ export default {
           why: "You do not move machines in between other work: many people have to join in at once and the line stops for a while. A bolt, a printer or a hook can be dealt with in a normal week. A few days together like this is called a kaizen event.",
         },
         {
-          q: "A plant is going to improve one area intensively over a few days (a kaizen event). Put what happens in order.",
+          q: "In a warehouse the packing takes too long. A team is going to improve it together in one week, with a kaizen event. Put what happens in order.",
           kind: "order",
           items: [
-            "Choose the area and set a target from data",
-            "Teach the team the method and go and look together",
-            "Work out why things run the way the team saw",
-            "Try changes against those causes on the floor",
-            "Write down what worked and present it",
+            "Time how long the packing of 80 parcels takes",
+            "Go and look at the packing table together, with those times",
+            "Work out why packers walk to the boxes so often",
+            "Put the boxes beside the table and see if that helps",
+            "Record the new place of the boxes as the standard",
           ],
-          why: "Without a chosen area and a target the team does not know what to look out for. What it sees you must understand first, or you tackle the wrong thing. And what you record is what really worked when you tried it out.",
+          why: "The timing is done in the weeks before, so that the team can go and look on day 1 with those times. What it sees you must understand first, or you move the wrong thing. And you only record something when the trial really made it faster.",
         },
         {
           q: "A plant is about to start kaizen events, a few days of intensive improvement in one area. What does each term that comes up mean?",
@@ -3027,6 +3033,7 @@ export default {
           simpler: [
             "Think of the rules of a board game. The pieces and the board can be copied anywhere, but the game only works when everybody plays by the same rules.",
           ],
+          model: { id: "eng.improve.system.rules", after: 0 },
           ask: ["r1"],
         },
         {

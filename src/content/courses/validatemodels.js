@@ -12,7 +12,7 @@ const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).lengt
 // Every { nl, en } pair in a piece of data.
 const pairs = (o) => (!o || typeof o !== 'object' ? [] : 'nl' in o || 'en' in o ? [o] : Object.values(o).flatMap(pairs));
 // The lists a shape draws at fixed places: any other length leaves a hole or draws one part over another.
-const EXACT = { loop: ['steps', 4], quad: ['cells', 4], fishbone: ['bones', 6], columns: ['columns', 5], blocks: ['points', 3], stopbars: ['bars', 4] };
+const EXACT = { loop: ['steps', 4, 5], quad: ['cells', 4], fishbone: ['bones', 6], columns: ['columns', 5], blocks: ['points', 3], stopbars: ['bars', 4], tiles: ['tiles', 8], fork: ['pair', 2], scatter: ['panels', 2] };
 const nodesOf = (nodes) => nodes.flatMap((n) => [n, ...nodesOf(n.kids || [])]);
 
 // Where a text lands, on the same estimated width as the wrapping in modelshapes.js. The browser check (e2e/look.mjs)
@@ -44,8 +44,8 @@ export function checkModelData(m, at, errs) {
   if (holes.length) { errs.push(`${at}: needs both languages: ${holes.join(', ')}`); return; }
   if (!m.by && m.own !== true) errs.push(`${at}: no maker (by) and not our own (own: true)`);
   if (m.by && m.own !== true && !/^https:\/\/\S+$/.test(m.source || '')) errs.push(`${at}: a maker without a source`);
-  const [list, n] = EXACT[m.shape] || [];
-  if (list && ((m.draw || {})[list] || []).length !== n) { errs.push(`${at}: the data does not fit shape ${m.shape} (${list}: exactly ${n})`); return; }
+  const [list, ...n] = EXACT[m.shape] || [];
+  if (list && !n.includes(((m.draw || {})[list] || []).length)) { errs.push(`${at}: the data does not fit shape ${m.shape} (${list}: exactly ${n.join(' or ')})`); return; }
   if (labels.length > LIMITS.labels) errs.push(`${at}: ${labels.length} labels (max ${LIMITS.labels})`);
   if (parts.length < LIMITS.partsMin || parts.length > LIMITS.partsMax) errs.push(`${at}: ${parts.length} parts on the back (${LIMITS.partsMin} to ${LIMITS.partsMax})`);
   for (const lang of LANGS) {

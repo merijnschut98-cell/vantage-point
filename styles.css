@@ -812,12 +812,12 @@ details.finder summary::-webkit-details-marker { display: none; }
 .prog-stop { margin-top: 8px; }
 
 /* Subjects and courses */
-/* Four subjects. Phones: the icon above its word, four in a row, each tab as wide as its word needs. When the
-   words do not fit (large text on a narrow phone) the second pair moves down, so no word is ever cut. */
+/* Five subjects. Phones: the icon above its word, two above and three below, equally wide in a row; a longer word
+   takes the room it needs, so no word is ever cut. All five in one row where they fit. */
 .subject-bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 16px 0; max-width: 560px; margin: 0 auto; width: 100%; }
 .subject-pair { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px; }
 .subject-tab {
-  flex: 1 1 auto; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; border: 1px solid var(--border-subtle); background: transparent; color: var(--muted);
+  flex: 1 1 0; min-width: max-content; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; border: 1px solid var(--border-subtle); background: transparent; color: var(--muted);
   border-radius: var(--radius-sm); font: inherit; font-weight: 500; font-size: var(--text-sm); line-height: 1.2; cursor: pointer;
   transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
 }
@@ -1020,7 +1020,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 }
 .start-next { position: relative; margin-top: -76px; display: flex; flex-direction: column; gap: 4px; }
 /* The subject is the largest word on the card. */
-.start-subject { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15; color: var(--heading); overflow-wrap: anywhere; }
+.start-subject { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15; color: var(--heading); overflow-wrap: anywhere; hyphens: auto; }
 .start-subject .ico { width: 24px; height: 24px; color: var(--heading); }
 /* The title and the module line, with room for a two-line title: the twin in the same cell is unseen. */
 .start-text { display: grid; }
@@ -1031,14 +1031,21 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 .start-module, .start-room-line { margin: 0; line-height: 1.4; }
 .start-go { width: 100%; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .start-done-card p { margin: 0; }
-/* A round picture and one word each; a fifth subject, or large text, slides sideways. */
-.start-subjects { display: flex; gap: 8px; overflow-x: auto; margin: 4px -16px 0; padding: 4px 16px; scrollbar-width: none; }
+/* A round picture and one name each. Five fit in one row from 360 px; a narrower phone, or large text, slides
+   sideways with the next one showing. A name of two words ("World knowledge") may take two lines. */
+.start-subjects { display: flex; gap: 4px; overflow-x: auto; margin: 4px -16px 0; padding: 4px 8px; scrollbar-width: none; }
 .start-subjects::-webkit-scrollbar { display: none; }
 .start-tile {
-  flex: 1 0 auto; min-width: 72px; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0;
+  flex: 1 1 0; min-width: min-content; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0; text-align: center; line-height: 1.2;
   border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; border-radius: var(--radius);
 }
-.start-tile img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); }
+.start-tile img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); }
+/* Large text: two names never touch (4 px between them; 8 would not fit five in 360 px). */
+.start-tile span { border: solid transparent; border-width: 0 2px; }
+@media (max-width: 399px) {
+  .start-subjects { gap: 0; }
+  .start-tile { font-size: var(--text-xs); }
+}
 
 /* Lesson step indicator: Guess · Read · Example · Check. */
 .steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 4px; }
@@ -1099,7 +1106,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .welcome-skip { min-width: 44px; }
 .welcome-slide .welcome-count { margin: 16px 0 0; font-size: var(--text-xs); }
 .welcome-slide .welcome-count + h1 { margin-top: 8px; }
-.welcome-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.welcome-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; text-align: left; }
 .welcome-list li { display: flex; gap: 12px; align-items: flex-start; padding: 4px 0; } /* plain list: not tappable, so no card look */
 .welcome-list b { color: var(--heading); }
 .welcome-list .muted { font-size: var(--text-base); }
@@ -1655,6 +1662,9 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* The Prestaties zones; "people" takes the colour of the Projects zone with that name. */
 .course-perf .z-direction { --zone: var(--accent); }
 .course-perf .z-data { --zone: var(--zone-better); }
+/* The World knowledge zones. */
+.course-world .z-works { --zone: var(--accent); }
+.course-world .z-society { --zone: var(--zone-better); }
 /* v273: the phone layout (map.phone, drawn by subjectMap when the card is under 460 px): a 300-unit sheet, so 12.4 units
    are 13.4 px at 390, 12.2 px at 360 and 10.5 px at 320 (UI phase 5; a row of three holds short titles only). These rules start with .subject-map-wrap, so the films do not carry them. */
 .subject-map-wrap .subject-map-phone { max-width: 400px; margin: 0 auto; }
@@ -1700,8 +1710,8 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .tour-zone:focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
 .tour-zone-dot { width: 14px; height: 14px; border-radius: 4px; flex: none; background: var(--zone, var(--line)); }
 .tour-zone-name { flex: 1; }
-.zd-run, .zd-lifecycle, .zd-direction { --zone: var(--accent); }
-.zd-better, .zd-data { --zone: var(--zone-better); }
+.zd-run, .zd-lifecycle, .zd-direction, .zd-works { --zone: var(--accent); }
+.zd-better, .zd-data, .zd-society { --zone: var(--zone-better); }
 .zd-making, .zd-portfolio { --zone: var(--primary); }
 .zd-energy, .zd-people { --zone: var(--ok); }
 .zd-digital, .zd-it { --zone: var(--secondary-fill); }
@@ -1785,7 +1795,8 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
    that turn over to their modules, and quiet under them the rest. Speaking: its modules are the cards. */
 .screen.subject-page { padding-top: 20px; }
 .subject-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.subject-head h1 { flex: 1; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.2; }
+/* The count moves under a name that needs the whole line; a name longer than that (large text) breaks with a hyphen. */
+.subject-head h1 { flex: 1 1 auto; max-width: 100%; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
 .subject-head h1:focus, .theme-back h2:focus { outline: none; }
 /* These bars stand on their own, without a line of text at the same height: thicker, and an empty one can be seen, dark too. */
 .subject-page { --bar-track: color-mix(in srgb, var(--ink) 22%, var(--card)); }
@@ -2004,7 +2015,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* The model card of a lesson (src/ui/modelcard.js): the drawing on the front, what it means on the back. Every colour is a
    token, so light and dark both work. */
 .model-card { cursor: pointer; }
-.fc.mc { flex: 1 0 auto; perspective: 2400px; }
+/* No perspective of its own: the whole card turns (.card-turn-in), and with one Chrome left the back painted askew after the turn. */
+.fc.mc { flex: 1 0 auto; perspective: none; }
 .mc-face { flex: 1 0 auto; gap: 12px; }
 .mc-title:focus { outline: none; }
 .mc-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
@@ -2024,8 +2036,9 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-work-title { margin: 0 0 4px; font: 600 var(--text-sm)/1.4 var(--font-read); letter-spacing: normal; }
 .mc-by { margin: 0; font-size: var(--text-sm); color: var(--muted); }
 /* the once-only hint between the arrows, in the place of the deck's own .swipe-tip */
-.reel-card > .reel-row .mc-tip { flex: 1; align-self: center; margin: 0; padding: 0 4px; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
+.reel-card > .reel-row .mc-tip { flex: 1; min-width: 0; align-self: center; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
 .reel-card > .reel-row .mc-tip[hidden] { display: none; }
+@media (max-width: 399px) { .reel-card > .reel-row .mc-tip { font-size: var(--text-xs); } } /* whole on its one line, also with large text, as .swipe-tip */
 /* the drawings (src/ui/modelshapes.js) */
 .mc-t { font: 400 14px var(--font-read); fill: var(--ink); }
 .mc-b { font-weight: 600; }
@@ -2055,6 +2068,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-rule { stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
 .mc-lost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .mc-ext { fill: var(--card); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.mc-ext-solid { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.mc-lane { fill: none; stroke: var(--hairline); stroke-width: 1; }
+.mc-run { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.mc-run-dot { fill: var(--ink); }
 .mc-stop { stroke: var(--ink); stroke-width: 2; }
 .mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
 .mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }

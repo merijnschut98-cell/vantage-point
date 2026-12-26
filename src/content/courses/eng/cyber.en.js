@@ -108,7 +108,7 @@ export default {
       "said": "What the security manager says: “Secret recipes are nice, but what really hurts us is a line standing still for three days.”",
       "recall": [
         {
-          "q": "Ransomware encrypts the production system (MES), and nobody can book orders any more. Which property of information security is mainly hit?",
+          "q": "Ransomware encrypts the production system (MES), and nobody can report orders as finished any more. Which property of information security is mainly hit?",
           "options": [
             "The confidentiality of the order data in the MES",
             "The availability of data and systems",

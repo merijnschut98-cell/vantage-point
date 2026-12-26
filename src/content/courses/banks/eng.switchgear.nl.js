@@ -372,7 +372,7 @@ export default {
       id: 'b35',
       topic: 'switching',
       level: 3,
-      source: { lesson: 'eng.switchgear.bei', quote: 'mag een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, alleen door iemand die ervoor is opgeleid en aangewezen' },
+      source: { lesson: 'eng.switchgear.bei', quote: 'Een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, mag alleen iemand doen die ervoor is opgeleid en aangewezen' },
       q: 'Een monteur is op papier aangewezen voor werk aan laagspanning. Op een klus vraagt men hem een schakelaar van 10 kV uit de kast te rijden. Dat is gevaarlijk werk, maar bij zijn vorige werkgever deed hij het vaker. Mag hij het doen?',
       options: ['Ja, want hij heeft dit gevaarlijke werk vaker gedaan en weet dus hoe het moet', 'Nee, want zijn aanwijzing bij dit bedrijf geldt niet voor werk aan 10 kV', 'Ja, als het bedrijfsvoeringscentrum de opdracht door de telefoon herhaalt', 'Nee, want dit werk doet de verantwoordelijke voor de installatie zelf'],
       answer: 'Nee, want zijn aanwijzing bij dit bedrijf geldt niet voor werk aan 10 kV',

@@ -133,13 +133,13 @@ export default {
       level: 1,
       source: { lesson: 'pm.formats.workshop', quote: 'The facilitator leads the process and does not steer the content.' },
       kind: 'match',
-      q: 'Match each role in a session to what it does.',
+      q: 'In a workshop some people have a fixed role. Three things happen. Who has to do something then?',
       pairs: [
-        ['Facilitator', 'Leads the process and does not steer the content'],
-        ['Outcome owner', 'Will use the result and decide about it'],
-        ['Scribe', 'Writes visibly and photographs the result'],
+        ['Facilitator', 'Two people keep talking over each other'],
+        ['Outcome owner', 'One of two plans has to be chosen'],
+        ['Scribe', 'A good idea is not up on the wall yet'],
       ],
-      why: 'The facilitator leads the process, the outcome owner uses the result and decides about it, and the scribe writes visibly and photographs. Facilitator and owner are never the same person.',
+      why: 'The facilitator leads the conversation and makes sure everyone gets a turn, but does not join in the choice. The outcome owner chooses, because that person has to work with it later. The scribe writes ideas down where everyone sees them. If the owner leads the conversation, it soon goes towards the owner’s own plan.',
     },
     {
       id: 'b14',
