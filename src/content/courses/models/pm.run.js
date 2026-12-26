@@ -33,10 +33,10 @@ export default {
     draw: { teams: [3, 6], people: L('mensen', 'people'), lines: L('lijnen', 'lines'), formula: L('n × (n − 1) / 2', 'n × (n − 1) / 2') },
     parts: [
       [L('Lijnen', 'Lines'), L('Elke lijn is een tweetal dat met elkaar moet afstemmen.', 'Each line is a pair who have to keep each other informed.')],
-      [L('n × (n − 1) / 2', 'n × (n − 1) / 2'), L('Met n mensen. Verdubbel je de groep, dan komen er veel meer dan twee keer zoveel lijnen.', 'With n people. Double the group and you get far more than twice as many lines.')],
+      [L('n × (n − 1) / 2', 'n × (n − 1) / 2'), L('Met n mensen: iedereen heeft een lijn met alle anderen, en elke lijn tel je één keer.', 'With n people: everyone has a line to all the others, and you count each line once.')],
       [L('De wet', 'The law'), L('Extra mensen op een laat softwareproject maken het later: inwerken en afstemmen kost tijd.', 'Adding people to a late software project makes it later: training them and keeping in step takes time.')],
     ],
-    work: L('Het testwerk loopt uit en iemand wil er drie mensen bij zetten. Vraag eerst wie hen inwerkt, en welk los stuk werk zij alleen kunnen doen.', 'Testing is running late and someone wants to add three people. First ask who will train them, and which separate piece of work they can do on their own.'),
+    work: L('Het testwerk loopt uit en iemand wil er drie mensen bijzetten. Vraag eerst wie hen inwerkt, en welk los stuk werk zij alleen kunnen doen.', 'Testing is running late and someone wants to add three people. First ask who will train them, and which separate piece of work they can do on their own.'),
   },
 
   // Earned value: https://en.wikipedia.org/wiki/Earned_value_management
@@ -61,7 +61,7 @@ export default {
       [L('Werkelijke kosten (AC)', 'Actual cost (AC)'), L('Wat er echt is uitgegeven.', 'What has really been spent.')],
       [L('SPI en CPI', 'SPI and CPI'), L('Vandaag: EV gedeeld door PV voor tempo, EV gedeeld door AC voor kosten. Onder 1 is slecht.', 'Today: EV divided by PV for pace, EV divided by AC for cost. Below 1 is bad.')],
     ],
-    work: L('Een verhuizing van servers: de helft van het budget is op, een derde van de servers staat over. Zet die twee naast elkaar in je weekrapport.', 'A server move: half the budget is gone, a third of the servers have been moved. Put those two side by side in your weekly report.'),
+    work: L('Een verhuizing van servers: de helft van het budget is op, een derde van de servers is overgezet. Zet die twee naast elkaar in je weekrapport.', 'A server move: half the budget is gone, a third of the servers have been moved. Put those two side by side in your weekly report.'),
   },
 
   // Management by exception: https://en.wikipedia.org/wiki/PRINCE2
@@ -93,13 +93,13 @@ export default {
     alt: L('Een boom wordt eerst rondom de wortels uitgegraven en dan verplant. Daaronder: spreek elk lid vooraf, dan pas de vergadering.', 'A tree is first dug around its roots, then moved. Below: talk to each member first, only then the meeting.'),
     draw: {
       members: 4,
-      dig: L('eerst rond de wortels', 'dig around the roots'), move: L('dan de boom verplanten', 'then move the tree'),
+      dig: L('eerst rond de wortels', 'dig around the roots'), move: L('pas dan verplanten', 'only then move it'),
       talk: L('spreek elk lid vooraf', 'talk to each member first'), then: L('dan pas de vergadering', 'only then the meeting'),
     },
     parts: [
       [L('Het woord', 'The word'), L('根回し: ne is wortel, mawashi is rondgaan. Een tuinman groef eerst rond de wortels.', '根回し: ne is root, mawashi is going around. A gardener would dig around the roots first.')],
-      [L('Waarom dat hielp', 'Why it helped'), L('Dan de boom verplanten: door het graven waren er kleine wortels gegroeid, zodat hij aansloeg.', 'Then move the tree: the digging had made small roots grow, so it took hold.')],
-      [L('Op het werk', 'At work'), L('Spreek elk lid vooraf, pas je voorstel aan, en dan pas de vergadering.', 'Talk to each member first, adjust your proposal, and only then the meeting.')],
+      [L('Waarom dat hielp', 'Why it helped'), L('Pas dan verplanten: door het graven waren er kleine wortels gegroeid, zodat de boom aansloeg.', 'Only then move it: the digging had made small roots grow, so the tree took hold.')],
+      [L('Bij een voorstel', 'With a proposal'), L('Spreek elk lid vooraf, pas je voorstel aan, en dan pas de vergadering.', 'Talk to each member first, adjust your proposal, and only then the meeting.')],
     ],
     work: L('Je wilt de dagstart naar een ander tijdstip verzetten. Vraag eerst de drie ploegleiders apart wat er dan misgaat, en breng daarna één aangepast plan.', 'You want to move the daily stand-up to another time. First ask the three shift leads one by one what would go wrong, then bring one adjusted plan.'),
   },
@@ -114,7 +114,7 @@ export default {
     parts: [
       [L('Afgesproken werk', 'Agreed work'), L('Wat het project volgens afspraak oplevert.', 'What the project delivers as agreed.')],
       [L('Klein verzoek', 'Small request'), L('Er komt steeds een klein verzoek erbij. Elk pakje is redelijk, dus je zegt makkelijk ja.', 'It is one small request after another. Each is reasonable, so you easily say yes.')],
-      [L('De hele kar', 'The whole cart'), L('Opgeteld past de planning niet meer, al niemand besloot dat de kar zo vol moest.', 'Added up, the plan no longer fits, though nobody decided the cart should be this full.')],
+      [L('De hele kar', 'The whole cart'), L('Opgeteld past de planning niet meer. Toch: niemand besloot dat de kar zo vol moest.', 'Added up, the plan no longer fits, though nobody decided the cart should be this full.')],
     ],
     work: L('Je maakt een nieuw werkrooster voor het magazijn. Iemand vraagt ook de vakantieplanning, en later het sleutelbeheer. Schrijf elk verzoek op, met de uren.', 'You are drawing up a new warehouse rota. Someone also asks for holiday planning, later for key management. Write down each request, with the hours.'),
   },

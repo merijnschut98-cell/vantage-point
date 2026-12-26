@@ -36,11 +36,11 @@ export function earned(m, L) {
   const Y = (v) => y0 - ((y0 - y1) * v) / top;
   const run = (v, cls) => path(through(v.map((n, w) => [X(w), Y(n)])), cls);
   const out = [line(x0, y0, x1, y0, 'mc-axis'), line(x0, y0, x0, y1 - 8, 'mc-axis')];
-  out.push(line(X(now), y1, X(now), y0, 'mc-thin'), run(pv, 'mc-dash'), run(ac, 'mc-spine'), run(ev, 'mc-curve'));
+  out.push(line(X(now), y1, X(now), y0, 'mc-thin'), run(pv, 'mc-dash'), run(ac, 'mc-run'), run(ev, 'mc-curve'));
   for (const v of [p, a, e]) out.push(dot(X(now), Y(v), 5, v === e ? 'mc-head-on' : 'mc-head'));
   [['PV', p], ['AC', a], ['EV', e]].forEach(([k, v]) => out.push(...text(X(now) + 12, Y(v) + 2, `${k} ${v}`, { width: 90, anchor: 'start', cls: 'mc-b' })));
   out.push(...text(x0 + 8, 14, `${L(m.y)} ↑`, { width: 200, anchor: 'start', cls: 'mc-m' }), ...text(X(now), 248, L(m.today), { width: 80, cls: 'mc-m' }), ...text(x1, 248, `${L(m.x)} →`, { width: 80, anchor: 'end', cls: 'mc-m' }));
-  [[m.planned, 'mc-dash'], [m.earned, 'mc-curve'], [m.spent, 'mc-spine']].forEach(([l, cls], i) => { const y = 270 + i * 18; out.push(line(10, y, 44, y, cls), ...text(56, y, L(l), { width: 240, anchor: 'start', ...S })); });
+  [[m.planned, 'mc-dash'], [m.earned, 'mc-curve'], [m.spent, 'mc-run']].forEach(([l, cls], i) => { const y = 270 + i * 18; out.push(line(10, y, 44, y, cls), ...text(56, y, L(l), { width: 240, anchor: 'start', ...S })); });
   out.push(...text(10, 328, `SPI = ${e} / ${p} = ${num(L, e / p)}: ${L(m.behind)}`, { width: 290, anchor: 'start', cls: 'mc-b' }));
   out.push(...text(10, 350, `CPI = ${e} / ${a} = ${num(L, e / a)}: ${L(m.over)}`, { width: 290, anchor: 'start', cls: 'mc-b' }));
   return [out, 362];
@@ -70,7 +70,7 @@ export function transplant(m, L) {
   need(Number.isInteger(m.members) && m.members >= 2 && m.members <= 6, 'members: from 2 to 6');
   const tree_ = (x) => [el('ellipse', { class: 'mc-cell', cx: x, cy: 44, rx: 38, ry: 34 }), rect(x - 5, 74, 10, 40, 'mc-head', 2), ...['M0 114q-10 10-30 12', 'M0 114q10 12 30 14', 'M0 114q-2 14-8 22', 'M0 114q4 14 14 20'].map((d) => path(d.replace('M0 ', `M${x} `), 'mc-arc'))];
   const out = [line(2, 114, 298, 114, 'mc-thin'), ...tree_(66), ...tree_(234)];
-  for (const s of [-1, 1]) out.push(path(`M${66 + s * 36} 114q${s * 0} 30 ${s * 14} 34`, 'mc-stop'), path(`M${66 + s * 36} 114v30q0 6 ${-s * 8} 8`, 'mc-stop'));
+  out.push(path('M14 114Q14 150 66 150Q118 150 118 114', 'mc-dash'));
   out.push(line(128, 62, 158, 62, 'mc-spine'), arrow(172, 62, 1, 0, 'mc-head', 14));
   out.push(...text(66, 172, L(m.dig), { width: 126, cls: 'mc-b' }), ...text(234, 172, L(m.move), { width: 120, cls: 'mc-b' }));
   out.push(line(2, 208, 298, 208, 'mc-thin'), ...text(150, 226, L(m.talk), { width: 290, cls: 'mc-b' }));
@@ -156,7 +156,7 @@ export function doubleloop(m, L) {
   const out = [...box(4, m.rule, 'mc-cell-on', 'mc-b mc-on'), ...box(104, m.action, 'mc-cell', 'mc-b'), ...box(204, m.result, 'mc-cell', 'mc-b')];
   for (const y of [58, 158]) out.push(line(144, y, 144, y + 34, 'mc-arc'), arrow(144, y + 44, 0, 1));
   out.push(path('M212 222Q262 222 262 176Q262 134 226 134', 'mc-arc'), arrow(214, 134, -1, 0, 'mc-head', 12));
-  out.push(path('M76 240Q6 240 6 135Q6 30 62 30', 'mc-spine'), arrow(75, 30, 1, 0, 'mc-head', 14));
+  out.push(path('M76 240Q6 240 6 135Q6 30 62 30', 'mc-ladder'), arrow(75, 30, 1, 0, 'mc-head', 14));
   out.push(...text(298, 248, L(m.single), { width: 90, anchor: 'end', cls: 'mc-b' }), ...text(2, 272, L(m.double), { width: 110, anchor: 'start', cls: 'mc-b' }));
   return [out, 286];
 }
@@ -185,7 +185,7 @@ export function did(m, L) {
 export function sunk(m, L) {
   need(m.ways.length === 2, 'ways: two ways ahead');
   const out = [path('M2 178q19 -8 37 0t37 0t37 0t37 0t37 0t37 0t37 0t37 0', 'mc-wave')];
-  out.push(rect(36, 198, 228, 66, 'mc-zone', 8), ...[64, 88, 112].map((x) => dot(x, 248, 9, 'mc-head')), ...text(150, 216, L(m.spent), { width: 220, cls: 'mc-b' }), ...text(150, 278, L(m.gone), { width: 290, cls: 'mc-m', from: 'top' }));
+  out.push(rect(36, 198, 228, 66, 'mc-zone', 8), ...[64, 88, 112].map((x) => dot(x, 248, 9, 'mc-head')), ...text(150, 216, L(m.spent), { width: 220, cls: 'mc-b' }), ...text(150, 284, L(m.gone), { width: 290, cls: 'mc-m', from: 'top' }));
   out.push(dot(150, 140, 11, 'mc-node-on'), path('M134 172a16 20 0 0 1 32 0z', 'mc-head'), ...text(150, 108, L(m.today), { width: 90, cls: 'mc-b' }));
   m.ways.forEach((w, i) => {
     const s = i ? 1 : -1;
@@ -193,7 +193,7 @@ export function sunk(m, L) {
     out.push(rect(i ? 154 : 2, 24, 144, 58, i ? 'mc-cell' : 'mc-cell-on'), ...text(i ? 226 : 74, 53, L(w), { width: 134, cls: i ? 'mc-b' : 'mc-b mc-on' }));
   });
   out.push(...text(150, 10, L(m.choose), { width: 290, cls: 'mc-b' }));
-  return [out, 280 + 17 * wrap(L(m.gone), 290).length];
+  return [out, 286 + 17 * wrap(L(m.gone), 290).length];
 }
 
 // The 4L: four questions in a square, no order between them.
@@ -212,7 +212,7 @@ export function nps(m, L) {
   need(m.groups.length === 3 && JSON.stringify(m.groups.map((g) => [g.from, g.to])) === '[[0,6],[7,8],[9,10]]', 'groups: 0-6, 7-8 and 9-10');
   const w = 26.5;
   const out = [];
-  const cls = ['mc-cell', 'mc-gap', 'mc-cell-on'];
+  const cls = ['mc-cell', 'mc-wait', 'mc-cell-on'];
   m.groups.forEach((g, i) => {
     for (let v = g.from; v <= g.to; v++) {
       const x = 3 + v * w;

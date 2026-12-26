@@ -41,7 +41,7 @@ export default {
       [L('Mediaan', 'Median'), L('De middelste waarde van de nulmeting, doorgetrokken naar de weken daarna.', 'The middle value of the baseline, drawn on into the weeks after.')],
       [L('Verschuiving', 'Shift'), L('Zes of meer punten op rij aan dezelfde kant. Toeval doet dat zelden.', 'Six or more points in a row on the same side. Chance rarely does that.')],
     ],
-    work: L('Je telt per week de fouten in leveringen. Teken eerst de oude weken met hun mediaan; zet daarna elke nieuwe week erbij, ook de tegenvallers.', 'You count delivery errors each week. First draw the old weeks with their median; then add every new week, the disappointing ones too.'),
+    work: L('Na een nieuwe paklijst heb je één topweek met weinig foute leveringen. Eén stip is nog geen verschuiving: houd de grafiek bij en wacht.', 'After a new packing list you have one great week with few wrong deliveries. One dot is not yet a shift: keep the chart going and wait.'),
   },
 
   // Single and double loop: https://en.wikipedia.org/wiki/Double-loop_learning
@@ -162,6 +162,6 @@ export default {
       [L('De uitkomst', 'The result'), L('Een getal van −100 tot +100, geen percentage van tevreden mensen.', 'A number from −100 to +100, not a share of satisfied people.')],
       [L('Wees voorzichtig', 'Be careful'), L('Onderzoek bevestigde niet dat dit groei beter voorspelt dan andere maten.', 'Research did not confirm that it predicts growth better than other measures.')],
     ],
-    work: L('Een sportschool krijgt veel zevens. De score blijft laag, al klaagt niemand. Vraag die leden wat er mist om het aan vrienden aan te raden.', 'A gym gets lots of sevens. The score stays low, though nobody complains. Ask those members what is missing for them to recommend it.'),
+    work: L('Een sportschool krijgt vooral zevens en achten. De leden klagen niet, maar de score komt uit rond nul: niemand telt als promotor.', 'A gym gets mostly sevens and eights. The members do not complain, yet the score ends up around zero: nobody counts as a promoter.'),
   },
 };

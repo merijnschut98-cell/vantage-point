@@ -277,7 +277,7 @@ test('earned: planned, earned and spent are three lines from the data, and SPI a
   const m = await live('pm.run.earned.read');
   const { pv, ev, ac, now } = m.draw;
   const nodes = drawn(m);
-  const [p, e, a] = ['mc-dash', 'mc-curve', 'mc-spine'].map((c) => ofClass(nodes, c, 'path')[0]);
+  const [p, e, a] = ['mc-dash', 'mc-curve', 'mc-run'].map((c) => ofClass(nodes, c, 'path')[0]);
   const last = (n) => Number(n.attrs.d.split(/[ML]/).pop().split(' ')[1]);
   const y0 = Number(ofClass(nodes, 'mc-axis', 'line')[0].attrs.y1);
   assert.equal(a.attrs.d.split('L').length, now + 1);
@@ -320,8 +320,8 @@ test('did: the effect is the gap after minus the gap before, the same as the two
 test('nps: eleven boxes from 0 to 10 in the groups 0-6, 7-8 and 9-10, promoters minus detractors', async () => {
   const m = await live('pm.close.evaluation.limits');
   const nodes = drawn(m);
-  const boxes = nodes.filter((n) => n.tag === 'rect' && /mc-(cell|cell-on|gap)$/.test(n.attrs.class));
-  assert.deepEqual(['mc-cell', 'mc-gap', 'mc-cell-on'].map((c) => boxes.filter((b) => b.attrs.class === c).length), [7, 2, 2]);
+  const boxes = nodes.filter((n) => n.tag === 'rect' && /mc-(cell|cell-on|wait)$/.test(n.attrs.class));
+  assert.deepEqual(['mc-cell', 'mc-wait', 'mc-cell-on'].map((c) => boxes.filter((b) => b.attrs.class === c).length), [7, 2, 2]);
   assert.deepEqual(m.draw.groups.map((g) => [g.from, g.to]), [[0, 6], [7, 8], [9, 10]]);
   assert.match(texts(nodes).join(' '), /% promotors − % critici/);
 });
