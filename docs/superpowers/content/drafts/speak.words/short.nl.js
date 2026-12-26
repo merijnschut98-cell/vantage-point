@@ -670,15 +670,15 @@ export default {
           hint: 'Wat zou je zelf willen weten als iemand dit tegen je zei, en wat gaat je niet aan?',
         },
         {
-          q: 'Een operator vraagt voor de derde keer of zijn werkplek verdwijnt. Jouw antwoord was steeds: “Daar kan ik nu niets over zeggen.” Wat doe je?',
+          q: 'Een operator vraagt voor de derde keer of zijn werkplek verdwijnt. Jij zei steeds: “Daar kan ik niets over zeggen.” Vrijdag beslist de directeur. Wat het wordt, weet je niet. Wat doe je?',
           options: [
-            'Hetzelfde zinnetje herhalen, zodat je niets belooft wat niet klopt',
-            'Hem geruststellen dat het vast wel meevalt, dan stopt het vragen',
-            'Zeggen dat je snapt dat het hem bezighoudt, en wie wanneer beslist',
-            'Hem zeggen wat jij zelf verwacht, zodat hij iets in handen heeft',
+            'Zeggen dat je erop terugkomt zodra je iets meer weet',
+            'Vragen waar hij bij dit besluit het meest over inzit',
+            'Zeggen dat je zijn zorg ziet, en wie vrijdag beslist',
+            'Zeggen wat jij verwacht, zodat hij zich kan instellen',
           ],
-          answer: 'Zeggen dat je snapt dat het hem bezighoudt, en wie wanneer beslist',
-          why: 'Dat hij blijft vragen, laat zien dat je korte antwoord als ontwijken klinkt. Met wie er beslist en wanneer heeft hij houvast, zonder dat je iets belooft. Jouw eigen verwachting klinkt voor hem al snel als een toezegging.',
+          answer: 'Zeggen dat je zijn zorg ziet, en wie vrijdag beslist',
+          why: 'Dat hij blijft vragen, laat zien dat je korte antwoord ontwijkend klinkt. Wie er beslist en wanneer geeft houvast, zonder belofte. “Ik kom erop terug” past als je geen dag weet, maar die weet je. Jouw verwachting hoort hij al snel als een toezegging.',
           hint: 'Wat vertelt die derde keer over hoe je antwoord aankwam?',
         },
         {

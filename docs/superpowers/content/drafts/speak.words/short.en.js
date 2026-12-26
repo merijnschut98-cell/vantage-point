@@ -673,15 +673,15 @@ export default {
           hint: 'What would you want to know if someone said this to you, and what is none of your business?',
         },
         {
-          q: 'For the third time an operator asks whether his workstation is going. Each time you have said: “I can’t comment on that right now.” What do you do?',
+          q: 'For the third time an operator asks whether his workstation is going. You kept saying: “I can’t comment on that.” The director decides on Friday. You do not know what it will be. What do you do?',
           options: [
-            'Repeat the same line, so you promise nothing that is untrue',
-            'Reassure him that it will surely be fine, so the asking stops',
-            'Say you see it is on his mind, and tell him who decides and when',
-            'Tell him what you expect yourself, so he has something to go on',
+            'Say that you will come back to it once you know more',
+            'Ask what worries him most about Friday’s decision',
+            'Say you see his worry, and who decides on Friday',
+            'Say what you expect yourself, so he can prepare',
           ],
-          answer: 'Say you see it is on his mind, and tell him who decides and when',
-          why: 'His asking again shows that your short answer sounds like dodging. Knowing who decides and when gives him something to hold on to, without a promise from you. Your own expectation soon sounds like a commitment to him.',
+          answer: 'Say you see his worry, and who decides on Friday',
+          why: 'His asking again shows that your short answer sounds like dodging. Who decides and when gives him something to hold on to, without a promise. “I’ll come back to it” fits when you have no date, but you do. Your own expectation soon sounds like a commitment to him.',
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
