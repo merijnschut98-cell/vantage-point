@@ -47,9 +47,9 @@ export default {
       topic: 'prepare',
       level: 2,
       source: { lesson: 'pm.negotiate.batna', quote: 'Veelgemaakte fout: je eigen BATNA overschatten, of vergeten wat het kost om er te komen.' },
-      q: 'Een freelancer kan over acht weken beginnen aan een klus voor €800 per dag. Tot die tijd heeft ze geen werk. Een andere klant wil haar vanaf maandag, voor €740. Welk tarief moet ze minstens hebben om ja te zeggen?',
-      options: ['€800, want dat verdient de freelancer straks bij de andere klus', '€740, want dat is het eerste bedrag dat iemand haar biedt', 'Meer dan €800, zodat ze nog wat van haar tarief af kan doen', 'Minder dan €800, want anders zit ze acht weken thuis'],
-      answer: 'Minder dan €800, want anders zit ze acht weken thuis',
+      q: 'Een freelancer kan over acht weken beginnen aan een klus voor €800 per dag. Tot die tijd heeft ze geen werk. Een andere klant wil haar vanaf maandag, voor €740. Waar ligt het laagste tarief waarvoor ze ja zegt?',
+      options: ['Op €800, want dat verdient ze straks bij de andere klus', 'Op €740, want dat is het eerste bedrag dat iemand haar biedt', 'Boven €800, zodat ze nog iets van haar tarief af kan doen', 'Onder €800, want anders verdient ze acht weken niets'],
+      answer: 'Onder €800, want anders verdient ze acht weken niets',
       why: 'Zegt ze nee, dan verdient ze straks €800, maar eerst acht weken niets. Samen is dat minder waard dan €800 per dag vanaf maandag. Dus kan €740 een goede keuze zijn. Ruimte om te zakken hoort bij wat ze vraagt, niet bij haar ondergrens.',
     },
     {

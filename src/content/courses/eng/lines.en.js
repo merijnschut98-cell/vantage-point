@@ -2425,10 +2425,10 @@ export default {
           why: 'When the recipe hangs on the order, the machine picks the right one itself and the human choice drops out.',
         },
         {
-          q: 'On a line a motor (servo axis) can set the width of the guides itself from the recipe. When does that pricier set-up pay back?',
-          options: ['When changeovers are rare', 'When changeovers are frequent, despite higher cost up front', 'When the change parts already sit on locating pins in the line', 'When the line runs a single variant'],
-          answer: 'When changeovers are frequent, despite higher cost up front',
-          why: 'Servo axes cost more up front and pay off with frequent changeovers: a changeover becomes loading a recipe plus a first-product check.',
+          q: 'On a packaging line a motor sets the guides (the rails the product runs between) to the right width by itself. That costs more than adjusting by hand. On which line does it pay back fastest?',
+          options: ['A line that changes product once a month', 'A line that changes product a few times a day', 'A line where adjusting by hand already takes seconds', 'A line that makes the same product day and night'],
+          answer: 'A line that changes product a few times a day',
+          why: 'Each change without manual work saves time. The more often you change over, the sooner the dearer motor (a servo axis) has paid for itself. If adjusting already takes seconds, there is little to gain.',
         },
       ],
       practice: [

@@ -2425,10 +2425,10 @@ export default {
           why: 'Als het recept aan de order hangt, kiest de machine vanzelf het goede en valt de menselijke keuze weg.',
         },
         {
-          q: 'Op een lijn kan een motor (servo-as) de breedte van de geleiders zelf instellen uit het recept. Wanneer verdient zo’n duurdere opzet zich terug?',
-          options: ['Als er zelden wordt omgesteld', 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf', 'Als de formaatdelen toch al aan paspennen zitten in de lijn', 'Als de lijn maar een variant draait'],
-          answer: 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf',
-          why: 'Servo-assen kosten meer vooraf en lonen bij frequente omstellingen: dan is omstellen een recept laden plus een eerste-productcheck.',
+          q: 'Op een verpakkingslijn zet een motor de geleiders (de randen waar het product tussen loopt) zelf op de goede breedte. Dat is duurder dan verstellen met de hand. Bij welke lijn verdient het zich het snelst terug?',
+          options: ['Een lijn die een keer per maand van product wisselt', 'Een lijn die een paar keer per dag van product wisselt', 'Een lijn waar verstellen met de hand al in seconden gaat', 'Een lijn die dag en nacht hetzelfde product maakt'],
+          answer: 'Een lijn die een paar keer per dag van product wisselt',
+          why: 'Elke wissel zonder handwerk spaart tijd. Hoe vaker je wisselt, hoe sneller de duurdere motor (een servo-as) is terugverdiend. Gaat verstellen nu al in seconden, dan valt er weinig te winnen.',
         },
       ],
       practice: [

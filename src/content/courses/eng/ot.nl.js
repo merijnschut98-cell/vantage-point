@@ -1388,15 +1388,15 @@ export default {
           "why": "Die tijd heet de brontijdstempel. Neem je de aankomsttijd, dan lijkt de machine tien minuten later te hebben stilgestaan dan in het echt. De klokken van de besturing (PLC) en het MES moeten dan wel gelijk lopen."
         },
         {
-          "q": "Een PLC meldt een stuk aan het MES en wacht op bevestiging. Wat voorkomt zo’n handshake tussen PLC en MES?",
+          "q": "Een machinebesturing (PLC) stuurt de gegevens van elk gemaakt stuk naar het productiesysteem (MES). Pas na een ontvangstbevestiging stuurt ze de volgende. Wat voorkomt zo’n handshake?",
           "options": [
-            "Dat iemand zonder wachtwoord bij de PLC kan",
-            "Dat twee PLC’s dezelfde teller tegelijk bijwerken",
+            "Dat iemand zonder wachtwoord bij de besturing kan",
+            "Dat het MES en de besturing tegelijk een teller bijwerken",
             "Dat de machine sneller draait dan het recept toestaat",
-            "Dat een stuk verloren gaat als het MES even traag is"
+            "Dat er iets kwijtraakt als het MES even traag is"
           ],
-          "answer": "Dat een stuk verloren gaat als het MES even traag is",
-          "why": "Een handshake werkt als een ontvangstbewijs. De PLC zet de gegevens van een stuk klaar en laat ze staan tot het MES zegt: ik heb ze. Pas dan komt het volgende stuk. Zonder dat antwoord zou de PLC de gegevens overschrijven terwijl het MES nog bezig was, en mis je een stuk."
+          "answer": "Dat er iets kwijtraakt als het MES even traag is",
+          "why": "Een handshake werkt als een ontvangstbewijs. De besturing laat de gegevens staan tot het MES zegt: ik heb ze. Pas dan komen de volgende. Zonder dat antwoord overschrijft ze de gegevens terwijl het MES nog bezig is, en mis je een stuk in je cijfers."
         },
         {
           "q": "Een waarde komt bij het MES aan met de kwaliteitsvlag “slecht”. Wat moet het MES doen?",

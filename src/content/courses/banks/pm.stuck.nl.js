@@ -51,8 +51,8 @@ export default {
       source: { lesson: 'pm.stuck.facts', quote: 'Tel per week hoeveel toezeggingen er gedaan zijn en hoeveel er echt af zijn.' },
       kind: 'all',
       q: 'Een nieuw klantsysteem wordt nauwelijks gebruikt. Jij zoekt uit waarom de invoering vastloopt. Met welke stappen kom je aan feiten waar je op kunt bouwen? Kies alle juiste antwoorden.',
-      options: ['Per week tellen hoeveel beloofde acties echt af zijn', 'Het overzicht van de leverancier van het systeem volgen', 'Een dienst meelopen op de servicedesk van het systeem', 'Praten met de drie mensen die het systeem voorstelden', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
-      answers: ['Per week tellen hoeveel beloofde acties echt af zijn', 'Een dienst meelopen op de servicedesk van het systeem', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
+      options: ['Per week tellen hoeveel afspraken erover zijn nagekomen', 'Het overzicht van de leverancier van het systeem volgen', 'Een dienst meelopen op de servicedesk van het systeem', 'Praten met de drie mensen die het systeem voorstelden', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
+      answers: ['Per week tellen hoeveel afspraken erover zijn nagekomen', 'Een dienst meelopen op de servicedesk van het systeem', 'Gebruikers apart vragen wat ze doen in plaats van het systeem'],
       why: 'Tellen, zelf kijken en vragen zijn drie losse bronnen. Zeggen ze hetzelfde, dan sta je stevig. De leverancier en de bedenkers weten veel, maar zij willen graag dat het goed gaat. Praat gerust met ze, alleen niet als enige.',
     },
     {

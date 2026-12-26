@@ -3236,15 +3236,15 @@ export default {
           why: 'T6 gets its strength from a careful heat treatment. Welding undoes that beside the weld. So do not put a weld where the stress is highest. The soft version is called O. The W is for wrought: rolled or extruded, not cast.',
         },
         {
-          q: 'A buyer searches the stock system for 42CrMo4 and finds nothing under that name. Why does the material number 1.7225 help more?',
+          q: 'A buyer searches the stock system for steel 42CrMo4 and finds nothing. A supplier uses another name for it. Why might material number 1.7225 find it after all?',
           options: [
-            'The number is short and unambiguous, so easy to search',
-            'The number also tells the delivery condition and the size',
-            'The number is a price code of the steel dealer',
-            'The number replaces the quality grade',
+            'Suppliers use the same number for this steel',
+            'The number also gives the condition and the size',
+            'The number is a price code of the steel trade',
+            'The number states the strength, not the name',
           ],
-          answer: 'The number is short and unambiguous, so easy to search',
-          why: 'EN 10027-2 gives each steel a short, unambiguous number that is easy to search, while names differ per standard or supplier. The condition and size are not in it.',
+          answer: 'Suppliers use the same number for this steel',
+          why: 'EN 10027-2 gives each steel one short number, while names differ per standard or supplier. The delivery condition, the size and the strength are not in it. So he has to ask for those separately.',
         },
       ],
       practice: [

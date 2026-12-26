@@ -1875,14 +1875,14 @@ export default {
         },
         {
           q: "A plan affects three departments. Before the meeting you visit each department, hear their objections and adjust the plan. What do you gain by that?",
-          hint: 'Think of a meeting where nobody is surprised. What happened before it?',
+          hint: 'When do you hear the objections now, and when would you have heard them otherwise?',
           options: [
-            "The manager no longer has to approve the plan",
-            "You need not check later whether the plan works",
-            "The decision goes quickly, and people stand behind it",
-            "You know at once what the cause of the problem is",
+            "The departments no longer have to come to the meeting",
+            "You can then introduce the plan without testing it first",
+            "The decision comes faster, because objections are settled",
+            "The departments take over the work on the plan from you",
           ],
-          answer: "The decision goes quickly, and people stand behind it",
+          answer: "The decision comes faster, because objections are settled",
           why: "Objections come up while you can still change the plan. In the meeting nobody is surprised and the decision can be made quickly. The Japanese name is nemawashi: loosening the soil around the roots of a tree before you move it.",
         },
         {

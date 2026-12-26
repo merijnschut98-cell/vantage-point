@@ -1966,10 +1966,10 @@ export default {
       title: 'Defects and their causes',
       pre: [
         {
-          q: 'A part shows a small dent on the outside, right above a thick rib (a stiffening wall) on the inside. What is it called?',
-          options: ['A sink mark (a dent in the surface)', 'Flash (a thin fin at the edge)', 'A short shot (a part not completely filled)', 'A weld line (a hairline where two flows of plastic meet)'],
-          answer: 'A sink mark (a dent in the surface)',
-          why: 'A thick section keeps shrinking after the surface has set, and pulls the surface inwards.',
+          q: 'A plastic part has a small dent, right above a thick rib (a stiffening wall) on the inside. This is called a sink mark. How does it form?',
+          options: ['The thick section goes on shrinking longer than the rest', 'Plastic runs into a gap in the mould near the rib', 'The mould does not fill completely at the thick rib', 'Two flows of plastic come together at the rib'],
+          answer: 'The thick section goes on shrinking longer than the rest',
+          why: 'A thick section keeps shrinking after the surface has set, and pulls the surface inwards. Plastic in a gap gives a thin fin (flash), a mould that does not fill gives an incomplete part (short shot), and two flows give a hairline (weld line).',
         },
       ],
       parts: [

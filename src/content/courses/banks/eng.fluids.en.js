@@ -324,16 +324,16 @@ export default {
         quote: 'Impeller trimming follows the affinity laws for diameter: flow scales with it, head with its square, power roughly with its cube.'
       },
       kind: 'best',
-      q: 'A cooling pump delivers a quarter too much water. The need will never change again. A variable-speed drive costs ten times as much as making the impeller smaller. What is the best choice?',
+      q: 'A cooling pump delivers a quarter too much water all year, and that will stay so. What is the best way to save electricity there for little money?',
       options: [
         'Close the valve after the pump a bit more',
         'Put a variable-speed drive on the pump',
-        'Trim the impeller to the size that fits',
-        'Trim the impeller as small as possible'
+        'Trim the impeller (the spinning wheel)',
+        'Put a smaller motor on the same pump'
       ],
-      answer: 'Trim the impeller to the size that fits',
+      answer: 'Trim the impeller (the spinning wheel)',
       close: 'Put a variable-speed drive on the pump',
-      why: 'A smaller impeller saves about as much electricity here as a drive, for a tenth of the price. A drive is better when the need varies, for example by season. A valve costs little, but the pump keeps making pressure that you throw away. With an impeller that is too small, too little water comes through.'
+      why: 'A smaller impeller saves about as much electricity here as a drive, for far less money. A drive is better when the need varies, for example by season. With a valve the pump keeps making pressure that you throw away. A smaller motor gets overloaded, because the pump still needs just as much power.'
     },
     {
       id: 'b20',

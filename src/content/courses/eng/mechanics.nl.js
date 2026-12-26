@@ -3241,15 +3241,15 @@ export default {
           why: 'T6 krijgt zijn sterkte van een zorgvuldige warmtebehandeling. Lassen maakt die naast de las ongedaan. Leg een las dus niet waar de spanning het hoogst is. De zachte uitvoering heet O. De W is van wrought: gewalst of geperst, niet gegoten.',
         },
         {
-          q: 'Een inkoper zoekt 42CrMo4 in het voorraadsysteem en vindt niets onder die naam. Waarom helpt het materiaalnummer 1.7225 dan beter?',
+          q: 'Een inkoper zoekt staal 42CrMo4 in het voorraadsysteem en vindt niets. Een leverancier gebruikt er een andere naam voor. Waarom vindt hij het met materiaalnummer 1.7225 misschien wel?',
           options: [
-            'Het nummer is kort en eenduidig, dus makkelijk te zoeken',
-            'Het nummer vertelt ook de leveringstoestand en de maat',
+            'Dat nummer is bij elke leverancier hetzelfde',
+            'Het nummer geeft bij dit staal ook de levertoestand en de maat',
             'Het nummer is een prijscode van de staalhandel',
-            'Het nummer vervangt de kwaliteitsklasse',
+            'Het nummer noemt de sterkte in plaats van de naam',
           ],
-          answer: 'Het nummer is kort en eenduidig, dus makkelijk te zoeken',
-          why: 'EN 10027-2 geeft elk staal een kort, eenduidig nummer dat makkelijk te zoeken is, terwijl namen per norm of leverancier verschillen. De toestand en de maat staan er niet in.',
+          answer: 'Dat nummer is bij elke leverancier hetzelfde',
+          why: 'EN 10027-2 geeft elk staal één kort nummer, terwijl namen per norm of leverancier verschillen. De levertoestand, de maat en de sterkte staan er niet in. Die moet hij er dus apart bij vragen.',
         },
       ],
       practice: [

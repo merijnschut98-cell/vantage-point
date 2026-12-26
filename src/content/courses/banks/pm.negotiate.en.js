@@ -47,9 +47,9 @@ export default {
       topic: 'prepare',
       level: 2,
       source: { lesson: 'pm.negotiate.batna', quote: 'Common failure: overrating your own BATNA, or forgetting what reaching it costs.' },
-      q: 'A freelancer can start a job for €800 a day in eight weeks. Until then she has no work. Another client wants her from Monday, for €740. What rate does she need at least to say yes?',
-      options: ['€800, because she will earn that later at the other job', '€740, because that is the first amount someone offers her', 'More than €800, so that she can take a bit off her rate', 'Less than €800, because otherwise she earns nothing until then'],
-      answer: 'Less than €800, because otherwise she earns nothing until then',
+      q: 'A freelancer can start a job for €800 a day in eight weeks. Until then she has no work. Another client wants her from Monday, for €740. Where is the lowest rate she should say yes to?',
+      options: ['At €800, because she will earn that later at the other job', 'At €740, because that is the first amount someone offers her', 'Above €800, so that she can still come down a bit for the client', 'Below €800, because otherwise she earns nothing for eight weeks'],
+      answer: 'Below €800, because otherwise she earns nothing for eight weeks',
       why: 'If she says no, she will earn €800 later, but first eight weeks of nothing. Together that is worth less than €800 a day from Monday. So €740 can be a good choice. Room to come down belongs to what she asks, not to her lower limit.',
     },
     {

@@ -409,10 +409,10 @@ export default {
           why: 'If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway.',
         },
         {
-          q: 'A team looks at waiting times to choose which work goes first. The data of one whole crew is missing, and it will not come any more. What do you do with the figure?',
-          options: ['Stop showing it, and tell the team why it is gone', 'Keep using it, since figures for some crews beat nothing', 'Show the figure with a footnote, and keep setting the order by it', 'Fill in an estimate yourself for the crew that is missing'],
+          q: 'A team chooses which work goes first from an overview of waiting time per crew. The data of one crew is missing and will not come any more. What do you do with the overview?',
+          options: ['Stop showing it, and tell the team why it is gone', 'Keep using it, since figures for some crews beat nothing', 'Show the overview with a footnote, and keep choosing by it', 'Fill in an estimate yourself for the crew that is missing'],
           answer: 'Stop showing it, and tell the team why it is gone',
-          why: 'The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the figure and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly.',
+          why: 'The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the overview and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly.',
         },
         {
           q: 'The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?',

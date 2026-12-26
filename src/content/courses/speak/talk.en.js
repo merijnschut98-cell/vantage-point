@@ -1324,16 +1324,16 @@ export default {
    "said": "What you may hear after a good hook: “Yes, that’s exactly what I mean.”",
    "recall": [
     {
-     "q": "A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” You want him to go on about what is on his mind now. What do you ask?",
+     "q": "A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” Which question is best to keep him talking?",
      "hint": "Where is his voice, and where is your list’s?",
      "options": [
       "“What is going well about the new coats?”",
-      "“How many coats were made last week?”",
-      "“You’ve had it, you said. What do those buttons do?”",
+      "“How many buttons are there on a coat?”",
+      "“What is the matter with those buttons?”",
       "“How long have you been working on these coats?”"
      ],
-     "answer": "“You’ve had it, you said. What do those buttons do?”",
-     "why": "He offered the buttons as a hook himself. “What is going well” is on your list and can wait; right now he is telling you something else."
+     "answer": "“What is the matter with those buttons?”",
+     "why": "The buttons are on his mind, so that is what he has most to say about. How many there are takes just one number to answer. The question on your list and the one about his work can wait."
     },
     {
      "q": "A seamstress says: “The fabric delivery is always a drama.” Which question lets her say for herself what is in that word?",

@@ -464,7 +464,7 @@ export default {
           hint: 'Can he answer it with just “yes”?',
           options: [
             '“Say this bin is empty. What do you do?”',
-            '“Could you explain this to your crew like that?”',
+            '“Is this enough for you to start tomorrow?”',
             '“Which card do you hang up first tomorrow?”',
             '“Which part of my explanation was still hard?”',
             '“Do you see now why we do it this way?”',
@@ -473,7 +473,7 @@ export default {
             '“Say this bin is empty. What do you do?”',
             '“Which card do you hang up first tomorrow?”',
           ],
-          why: 'These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
+          why: 'These two can only be answered by using your explanation. For “is this enough” a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
         },
         {
           q: 'You explained a control chart to Fatma: a graph with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” You want her to get it and to keep thinking aloud. What is the best answer?',

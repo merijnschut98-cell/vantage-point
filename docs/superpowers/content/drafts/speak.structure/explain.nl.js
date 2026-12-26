@@ -464,7 +464,7 @@ export default {
           hint: 'Kan hij erop antwoorden met alleen “ja”?',
           options: [
             '“Stel dat deze bak leeg is. Wat doe jij dan?”',
-            '“Zou jij je ploeg deze uitleg kunnen geven?”',
+            '“Heb je hier genoeg aan om morgen te beginnen?”',
             '“Welk kaartje hang jij morgen als eerste op?”',
             '“Welk stuk van mijn uitleg was nog lastig?”',
             '“Snap je nu waarom we dit zo doen?”',
@@ -473,7 +473,7 @@ export default {
             '“Stel dat deze bak leeg is. Wat doe jij dan?”',
             '“Welk kaartje hang jij morgen als eerste op?”',
           ],
-          why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. “Zou jij deze uitleg kunnen geven” lijkt erop, maar een beleefd ja is genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
+          why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. Op “heb je hier genoeg aan” is een beleefd ja genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
         },
         {
           q: 'Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?',

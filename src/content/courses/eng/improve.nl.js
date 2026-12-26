@@ -1878,14 +1878,14 @@ export default {
         },
         {
           q: "Een plan raakt drie afdelingen. Vóór de vergadering loop je bij elke afdeling langs, hoor je hun bezwaren en pas je het plan aan. Wat win je daarmee?",
-          hint: 'Denk aan een vergadering waar niemand verrast wordt. Wat is daarvóór gebeurd?',
+          hint: 'Wanneer hoor je de bezwaren nu, en wanneer had je ze anders gehoord?',
           options: [
-            "De manager hoeft het plan niet meer goed te keuren",
-            "Je hoeft later niet na te gaan of het plan werkt",
-            "Het besluit gaat snel, en mensen staan erachter",
-            "Je weet meteen wat de oorzaak van het probleem is",
+            "De afdelingen hoeven niet meer naar de vergadering te komen",
+            "Je kunt het plan daarna invoeren zonder het eerst te testen",
+            "Het besluit valt sneller, want de bezwaren zijn al besproken",
+            "De afdelingen nemen het werk aan het plan van je over",
           ],
-          answer: "Het besluit gaat snel, en mensen staan erachter",
+          answer: "Het besluit valt sneller, want de bezwaren zijn al besproken",
           why: "Bezwaren komen zo op tafel als je het plan nog kunt veranderen. In de vergadering wordt niemand verrast en kan het besluit snel vallen. De Japanse naam is nemawashi: de grond rond de wortels van een boom losmaken voor je hem verplant.",
         },
         {

@@ -1335,16 +1335,16 @@ export default {
           "kind": "all",
           "options": [
             "One table holds the events, such as stops and parts made",
-            "Messy tables are harmless as long as the charts look neat",
+            "A chart gets a table of its own with its figures",
             "Separate tables describe the machines, products, dates and shifts",
             "One big table repeats the data of machine and product on the rows",
-            "The charts matter more than the tables underneath"
+            "The figures of a month sit in a separate table"
           ],
           "answers": [
             "One table holds the events, such as stops and parts made",
             "Separate tables describe the machines, products, dates and shifts"
           ],
-          "why": "This is called a star schema: the events in the middle (fact table), the descriptions around them (dimension tables). The name of machine 3 then sits in one place. In one big table it appears thousands of times, and spelling errors creep in. A messy model gives wrong figures in a pretty chart too."
+          "why": "This is called a star schema: the events in the middle, the descriptions around them. The name of machine 3 then sits in one place. In one big table it appears thousands of times, and errors creep in. With loose tables per chart or per month, figures start to drift apart."
         },
         {
           "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",

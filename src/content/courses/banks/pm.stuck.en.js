@@ -51,8 +51,8 @@ export default {
       source: { lesson: 'pm.stuck.facts', quote: 'Count per week how many commitments were made and how many are really done.' },
       kind: 'all',
       q: 'A new customer system is hardly used. You are finding out why the introduction is stuck. Which steps give you facts that you can build on? Select all that apply.',
-      options: ['Count per week how many promised actions are really done', 'Follow the overview from the supplier of the system', 'Work a shift alongside the service desk for the system', 'Talk to the three people who proposed the system', 'Ask users in private what they do instead of using the system'],
-      answers: ['Count per week how many promised actions are really done', 'Work a shift alongside the service desk for the system', 'Ask users in private what they do instead of using the system'],
+      options: ['Count per week how many agreements about it were kept', 'Follow the overview from the supplier of the system', 'Work a shift alongside the service desk for the system', 'Talk to the three people who proposed the system', 'Ask users in private what they do instead of using the system'],
+      answers: ['Count per week how many agreements about it were kept', 'Work a shift alongside the service desk for the system', 'Ask users in private what they do instead of using the system'],
       why: 'Counting, looking yourself and asking are three separate sources. If they say the same, you are on firm ground. The supplier and the people who thought of it know a lot, but they want it to go well. Do talk to them, just not to them alone.',
     },
     {

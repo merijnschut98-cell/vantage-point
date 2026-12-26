@@ -81,7 +81,7 @@ export default {
       level: 3,
       source: {"lesson":"speak.pressure.blank","quote":"Take your last point and say it in other words"},
       kind: "best",
-      q: "You are saying: “On Tuesdays there are three lorries at the door at once.” Then you forget what you wanted to say next. Nobody has noticed. What is the best sentence now?",
+      q: "You are saying: “On Tuesdays there are three lorries at the door at once.” Then you forget what came next. Nobody has noticed. Which sentence is best for finding your thread again without skipping anything?",
       options: ["“So on Tuesdays there’s soon a driver who has to wait.”","“One moment, I’ll just check on my sheet where I was.”","“What it comes down to: there has to be another door.”","“That was the first point. Any questions up to here?”"],
       answer: "“So on Tuesdays there’s soon a driver who has to wait.”",
       close: "“One moment, I’ll just check on my sheet where I was.”",

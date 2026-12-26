@@ -1386,15 +1386,15 @@ export default {
           "why": "That time is called the source timestamp. If you take the arrival time, the machine seems to have stopped ten minutes later than it really did. The clocks of the controller (PLC) and the MES must then run in step, though."
         },
         {
-          "q": "A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?",
+          "q": "A machine controller (PLC) sends the data of each part made to the production system (MES). It sends the next set once receipt is confirmed. What does such a handshake prevent?",
           "options": [
-            "Someone reaching the PLC without a password",
-            "Two PLCs updating the same counter at once",
+            "Someone reaching the controller without a password",
+            "Two machines updating the same counter at once",
             "The machine running faster than the recipe allows",
-            "A part being lost when the MES is briefly slow"
+            "Data being lost when the MES is briefly slow"
           ],
-          "answer": "A part being lost when the MES is briefly slow",
-          "why": "A handshake works like a receipt. The PLC puts the data of a part ready and leaves them there until the MES says: I have them. Only then comes the next part. Without that answer the PLC would overwrite the data while the MES was still busy, and you would miss a part."
+          "answer": "Data being lost when the MES is briefly slow",
+          "why": "A handshake works like a receipt. The controller leaves the data in place until the MES says: I have them. Only then come the next ones. Without that answer it overwrites the data while the MES is still busy, and a part is missing from your figures."
         },
         {
           "q": "A value arrives at the MES with the quality flag “bad”. What should the MES do?",

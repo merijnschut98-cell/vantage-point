@@ -1967,10 +1967,10 @@ export default {
       title: 'Fouten en hun oorzaken',
       pre: [
         {
-          q: 'Een product heeft aan de buitenkant een klein deukje, precies boven een dikke rib (een verstevigingswandje) aan de binnenkant. Hoe heet dat?',
-          options: ['Een inzakplek (een deuk in het oppervlak)', 'Braam (een dun vliesje aan de rand)', 'Een short shot (een niet helemaal gevuld product)', 'Een bindnaad (een haarlijn waar twee stromen kunststof samenkomen)'],
-          answer: 'Een inzakplek (een deuk in het oppervlak)',
-          why: 'Een dik deel blijft krimpen nadat de buitenkant al vast is, en trekt het oppervlak naar binnen.',
+          q: 'Een kunststof product heeft een klein deukje, precies boven een dikke rib (een verstevigingswandje) aan de binnenkant. Dat heet een inzakplek. Hoe ontstaat die?',
+          options: ['Het dikke deel krimpt langer door dan de rest', 'Er loopt kunststof in een kier van de matrijs', 'De matrijs raakt bij de rib niet helemaal vol', 'Twee stromen kunststof komen bij de rib samen'],
+          answer: 'Het dikke deel krimpt langer door dan de rest',
+          why: 'Een dik deel blijft krimpen nadat de buitenkant al vast is, en trekt het oppervlak naar binnen. Kunststof in een kier geeft een dun randje (braam), een matrijs die niet vol raakt een onvolledig product (short shot), en twee stromen een haarlijn (bindnaad).',
         },
       ],
       parts: [
