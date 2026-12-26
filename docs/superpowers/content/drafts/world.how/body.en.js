@@ -167,7 +167,7 @@ export default {
           why: 'After the first time memory cells remained that know this one virus. They quickly bring many antibodies, so you notice nothing. The virus can still get in. An adult who never had measles or the shot against it can simply fall ill.',
         },
         {
-          q: 'You sprint five times in a row. Your leg muscles suddenly ask for a lot of oxygen. What does your body do to give it to them? Select all correct answers.',
+          q: 'You sprint five times in a row. Your leg muscles suddenly ask for a lot of oxygen. What does your body do to give it to them? Select all that apply.',
           kind: 'all',
           hint: 'Your body can work faster and share out differently, but it cannot make something from nothing.',
           options: [
@@ -181,7 +181,7 @@ export default {
           why: 'You take in more oxygen, your heart takes it round faster and more blood goes to the muscles that need it. Your gut gets less for a while. Making new blood takes much longer than a training session.',
         },
         {
-          q: 'After training a teammate has a pressing feeling on her chest. She feels sick and her jaw hurts. It does not ease now she is sitting. ‘My arm does not hurt, so it is not my heart’, she says. What do you do?',
+          q: 'After training a teammate has a pressing feeling on her chest. She feels sick and her jaw hurts. It does not ease now she is sitting. “My arm does not hurt, so it is not my heart”, she says. What do you do?',
           hint: 'Does everyone with a heart attack have pain in the arm?',
           options: [
             'Drive her to the hospital yourself at once',
@@ -205,7 +205,7 @@ export default {
           why: 'His throat can close within minutes, so the pen cannot wait for the ambulance. A tablet does not replace the pen. Walking or standing up is dangerous, because his blood pressure can suddenly drop: let him lie down, or sit if he is short of breath.',
         },
         {
-          q: 'At the bar a clubmate suddenly speaks unclearly and one corner of his mouth droops. After five minutes it is completely gone. ‘I was just tired’, he says. What do you do?',
+          q: 'At the bar a clubmate suddenly speaks unclearly and one corner of his mouth droops. After five minutes it is completely gone. “I was just tired”, he says. What do you do?',
           hint: 'Can something serious in the brain also pass by itself?',
           options: [
             'Call 112 and say what time it began',
@@ -316,7 +316,7 @@ export default {
           title: 'The afternoon dip and coffee',
           teach: [
             'In mid-afternoon many people’s attention sags. That can happen even if you skip lunch, because your internal clock plays a part. A lunch heavy in carbohydrates can make the dip stronger, and so can a short night.',
-            'Caffeine blocks the adenosine in your brain, so for a while you do not notice your sleep pressure. After half an hour to 2 hours nearly all the caffeine is in your blood. If you drink it a few hours before bed, you often fall asleep later and sleep less soundly.\n\nAlcohol works differently: you sometimes fall asleep faster, but you sleep less deeply and wake up tired.',
+            'Caffeine blocks the adenosine in your brain, so for a while you do not notice your sleep pressure. After half an hour to 2 hours nearly all the caffeine is in your blood. If you drink coffee a few hours before bed, you often fall asleep later and sleep less soundly.\n\nAlcohol works differently: you sometimes fall asleep faster, but you sleep less deeply and wake up tired.',
           ],
           why: [
             'So a dip is no sign that you are doing something wrong. If you can choose, do not plan a hard decision around that hour.',
@@ -401,7 +401,7 @@ export default {
           why: 'While you are awake, your sleep pressure builds up. A nap takes part of it away, so at eleven too little is left to fall asleep. Your clock does not shift that fast. If you do want a nap, keep it short and not late in the day.',
         },
         {
-          q: 'Your colleague has done a night shift. In the canteen his eyes have already closed twice. He still has a half-hour drive home. ‘With the window open I will manage’, he says. What do you advise him?',
+          q: 'Your colleague has done a night shift. In the canteen his eyes have already closed twice. He still has a half-hour drive home. “With the window open I will manage”, he says. What do you advise him?',
           hint: 'Which solution takes away the sleep, or takes him from behind the wheel?',
           options: [
             'Drink a cup of strong coffee and then drive at once',
@@ -413,7 +413,7 @@ export default {
           why: 'He is already almost falling asleep, and then it can happen at any moment behind the wheel. Caffeine needs time and does not remove the sleep. A phone call, an open window or a slow road do not keep a sleepy brain awake. Sleeping at work first is fine too.',
         },
         {
-          q: 'At half past two the attention of your whole team sags during a meeting. What can explain that afternoon dip or make it worse? Select all correct answers.',
+          q: 'At half past two the attention of your whole team sags during a meeting. What can explain that afternoon dip or make it worse? Select all that apply.',
           kind: 'all',
           hint: 'The dip can be there even if you skip lunch.',
           options: [
@@ -427,7 +427,7 @@ export default {
           why: 'Your clock gives a dip around that hour, a lunch heavy in carbohydrates makes it stronger, and after a short night your sleep pressure was already high. Your lungs simply take in enough oxygen. Sitting still does not use up your glycogen.',
         },
         {
-          q: 'A team leader has been under peak pressure for four months and sleeps badly. ‘Stress keeps me sharp, I notice it in every match’, he says. What is he overlooking?',
+          q: 'A team leader has been under peak pressure for four months and sleeps badly. “Stress keeps me sharp, I notice it in every match”, he says. What is he overlooking?',
           hint: 'Compare how long a match lasts with how long his busy period lasts.',
           options: [
             'That stress helps once you eat well with it',
@@ -451,7 +451,7 @@ export default {
           why: 'Bread, rice and pasta are full of carbohydrates, and those become glycogen. Fish, beans and yoghurt supply protein: mainly building material, and only a little fuel. If you leave one out, the other three work less well.',
         },
         {
-          q: 'You are captain. A teammate gets a stick against her head, but stays on her feet. ‘I am fine’, she says. You ask what the score is. She thinks for a long time and gets it wrong. What do you do?',
+          q: 'You are captain. A teammate gets a stick against her head, but stays on her feet. “I am fine”, she says. You ask what the score is. She thinks for a long time and gets it wrong. What do you do?',
           hint: 'What can happen if she takes another blow today?',
           options: [
             'Let her play on, because she did not lose consciousness',
@@ -615,7 +615,7 @@ export default {
           why: 'A virus has hardly any parts of its own. It uses those of your cells, so a drug that stops the work soon hits your cells too. A virus has no wall. Against some viruses there is a drug, so too small or gone too soon is not the reason.',
         },
         {
-          q: 'You are in bed with flu. Your neighbour says: ‘Ask for antibiotics. Last year I had pneumonia and I was rid of it in no time.’ Why could it help him and does it not help you?',
+          q: 'You are in bed with flu. Your neighbour says: “Ask for antibiotics. Last year I had pneumonia and I was rid of it in no time.” Why could it help him and does it not help you?',
           hint: 'Look at what causes the illness, not at how ill someone is.',
           options: [
             'His pneumonia came from a bacterium, flu does not',
@@ -639,7 +639,7 @@ export default {
           why: 'The vaccine itself need not be there any more. What stays are antibodies and memory cells for this one disease. The intruder can still get in, but usually you are ahead of it. Against other diseases this shot does not help.',
         },
         {
-          q: 'Three days after the flu shot a colleague gets a cold. ‘That is from the shot’, he says. Suppose researchers want to know whether the shot really causes colds. What must they compare?',
+          q: 'Three days after the flu shot a colleague gets a cold. “That is from the shot”, he says. Suppose researchers want to know whether the shot really causes colds. What must they compare?',
           hint: 'You sometimes catch a cold without a shot too.',
           options: [
             'How ill people feel before and after their flu shot',
@@ -663,7 +663,7 @@ export default {
           why: 'People who are protected pass the disease on less often. So it reaches him less often. Immunity does not jump from person to person, so it does not make a disease milder in him. He is not completely safe: he meets people outside work too.',
         },
         {
-          q: 'Antibiotics work less and less well because bacteria become resistant. Which of these make that worse? Select all correct answers.',
+          q: 'Antibiotics work less and less well because bacteria become resistant. Which of these make that worse? Select all that apply.',
           kind: 'all',
           hint: 'Where do resistant bacteria gain a lead, without anyone getting better?',
           options: [
@@ -677,7 +677,7 @@ export default {
           why: 'A course for flu does not help you and gives resistant bacteria room. With old pills you do not know whether they fit what you have now. Washing hands and shots do the opposite: fewer people ill, so fewer courses. Paracetamol is not an antibiotic.',
         },
         {
-          q: 'A neighbour often took antibiotics. Now a course no longer works. ‘My body is used to it’, he says. That is wrong: the bacteria that can stand the drug are left. Which word belongs here?',
+          q: 'A neighbour often took antibiotics. Now a course no longer works. “My body is used to it”, he says. That is wrong: the bacteria that can stand the drug are left. Which word belongs here?',
           kind: 'gap',
           hint: 'It is about the bacterium, not about his defences.',
           text: 'It is not his body that has changed, but his bacteria. That is called ___.',
@@ -688,32 +688,32 @@ export default {
       ],
       practice: [
         {
-          q: 'A colleague has a heavy cold and wants to play a tournament on Saturday. He still has half a strip of antibiotics. ‘It cannot hurt to try’, he says. He mainly thinks of Saturday. What is the best thing to say to change his mind?',
+          q: 'A colleague has a heavy cold and wants to play a tournament on Saturday. He still has half a strip of antibiotics. “It cannot hurt to try”, he says. He mainly thinks of Saturday. What is the best thing to say to change his mind?',
           kind: 'best',
           hint: 'Which argument is about what he himself wants?',
           options: [
-            '‘That strip is a year old, so it no longer works that well’',
-            '‘Half a strip is too little, you need a whole course’',
-            '‘This is a virus, they will not make you play better’',
-            '‘You help resistant bacteria with it, and that hurts everybody’',
+            '“That strip is a year old, so it no longer works that well”',
+            '“Half a strip is too little, you need a whole course”',
+            '“This is a virus, they will not make you play better”',
+            '“You help resistant bacteria with it, and that hurts everybody”',
           ],
-          answer: '‘This is a virus, they will not make you play better’',
-          close: '‘You help resistant bacteria with it, and that hurts everybody’',
+          answer: '“This is a virus, they will not make you play better”',
+          close: '“You help resistant bacteria with it, and that hurts everybody”',
           why: 'He wants to be fit on Saturday, and antibiotics do nothing for that. Resistance is true as well, and wins with someone who thinks of others. The other two really say that a fresh, whole course would help. If he gets worse or has a fever for more than 3 days, he rings the GP.',
         },
         {
-          q: 'A healthy teammate who takes no medicines is getting the flu shot tomorrow. She asks you: ‘What might I notice? Be honest.’ She wants to know something now. Which answer is best?',
+          q: 'A healthy teammate who takes no medicines is getting the flu shot tomorrow. She asks you: “What might I notice? Be honest.” She wants to know something now. Which answer is best?',
           kind: 'best',
           hint: 'She asks what is common and whether something bad can happen too.',
           options: [
-            '‘Often a sore arm or some fever. Something serious can happen, but is very rare.’',
-            '‘A shot is well tested and safe, so you will not notice anything from it.’',
-            '‘I had no trouble with it myself, so it will be fine with you as well.’',
-            '‘You had better ask the GP. The GP knows far more about it than I do.’',
+            '“Often a sore arm or some fever. Something serious can happen, but is very rare.”',
+            '“A shot is well tested and safe, so you will not notice anything from it.”',
+            '“I had no trouble with it myself, so it will be fine with you as well.”',
+            '“You had better ask the GP. The GP knows far more about it than I do.”',
           ],
-          answer: '‘Often a sore arm or some fever. Something serious can happen, but is very rare.’',
-          close: '‘You had better ask the GP. The GP knows far more about it than I do.’',
-          why: 'This answer is true, complete and helps her now. Referring wins if she is ill or pregnant, takes medicines or reacted strongly to a shot before. ‘You notice nothing’ is often untrue, and then she will not believe the rest either. How it went with you says little about her.',
+          answer: '“Often a sore arm or some fever. Something serious can happen, but is very rare.”',
+          close: '“You had better ask the GP. The GP knows far more about it than I do.”',
+          why: 'This answer is true, complete and helps her now. Referring wins if she is ill or pregnant, takes medicines or reacted strongly to a shot before. “You notice nothing” is often untrue, and then she will not believe the rest either. How it went with you says little about her.',
         },
       ],
       situation: {
@@ -845,16 +845,16 @@ export default {
           why: 'The story has no comparison. Someone who chooses a brace may be more careful, or already had a weak knee. Drawing lots largely takes out that difference. Ten studies together depend less on chance than one.',
         },
         {
-          q: 'In a factory the shifts that drink the most coffee also call in sick most often. Suppose the coffee has nothing to do with it. What can explain the link then?',
+          q: 'In a factory the shifts that drink the most coffee also call in sick most often. Suppose coffee does not make you ill, and being ill does not make you drink more coffee. How can the two still go together?',
           hint: 'Look for something that pushes up both the coffee and the absence.',
           options: [
             'A lot of coffee makes those shifts sleep badly',
             'Those shifts are on nights more often than others',
-            'People who have been ill drink more coffee',
-            'They pass on germs at the coffee machine',
+            'After a bout of flu those shifts need more coffee',
+            'So much coffee weakens their immune system',
           ],
           answer: 'Those shifts are on nights more often than others',
-          why: 'Night work makes you reach for coffee and can also harm your health. Then they rise together, without one causing the other. In the other three explanations the coffee does play a part. That is possible too, but it was not the question here.',
+          why: 'Night work makes you reach for coffee and can also harm your health. Then they rise together, without one causing the other. In the other three explanations coffee makes you ill, or illness makes you drink more coffee. In real life you should check that too, but here it was ruled out.',
         },
         {
           q: 'A company tests 40 herbs against headaches. For one herb the difference from a dummy drug is “significant”. The press release mentions just that one herb. Why is that misleading?',
@@ -881,7 +881,7 @@ export default {
           why: 'With the small study next to nothing fits, but so does a halving. With the big one it is close to 30 percent. Splitting fairly is done by drawing lots, not by adding people. And it stays an average: what the ointment does for you or how it works, you still do not know.',
         },
         {
-          q: 'Say a teammate sends an article headed ‘Sports spray halves muscle pain, new study proves’. 24 people took part, split by lot into two groups. What would you most like to know now before you believe it?',
+          q: 'Say a teammate sends an article headed “Sports spray halves muscle pain, new study proves”. 24 people took part, split by lot into two groups. What would you most like to know now before you believe it?',
           hint: 'What often happens to the result of one small study?',
           options: [
             'Whether it was done at a well-known university',
@@ -893,7 +893,7 @@ export default {
           why: 'With 24 people chance can matter a lot, and small studies are often not confirmed later. If others find the same, it stands stronger. Chance can strike at a well-known university too. New is not better, and satisfied people are not a comparison yet.',
         },
         {
-          q: 'A bottle of sports drink says: ‘Scientifically proven: faster recovery’. You e-mail the maker. Which questions help you judge how strong that evidence is? Select all correct answers.',
+          q: 'A bottle of sports drink says: “Scientifically proven: faster recovery”. You e-mail the maker. Which questions help you judge how strong that evidence is? Select all that apply.',
           kind: 'all',
           hint: 'Which answers are about the study, and which about the sales?',
           options: [
@@ -910,21 +910,21 @@ export default {
       ],
       practice: [
         {
-          q: 'For 900 euros your club can buy a warm-up programme that ‘halves the number of injuries’. You want to know how much your team would really gain. You may ask the salesman one question. Which one is best?',
+          q: 'For 900 euros your club can buy a warm-up programme that “halves the number of injuries”. You want to know how much your team would really gain. You may ask the salesman one question. Which one is best?',
           kind: 'best',
           hint: 'Halving sounds big. What do you need to put it in players?',
           options: [
-            '‘How many clubs in our league already work with it?’',
-            '‘Have other researchers found the same result?’',
-            '‘How many minutes per training does it take us?’',
-            '‘How many players got hurt with and without it?’',
+            '“How many clubs in our league already work with it?”',
+            '“Have other researchers found the same result?”',
+            '“How many minutes per training does it take us?”',
+            '“How many players got hurt with and without it?”',
           ],
-          answer: '‘How many players got hurt with and without it?’',
-          close: '‘Have other researchers found the same result?’',
+          answer: '“How many players got hurt with and without it?”',
+          close: '“Have other researchers found the same result?”',
           why: 'From 20 to 10 injuries is worth it, from 2 to 1 perhaps not. You will hear that with this question. Asking whether others found the same wins if you doubt that the programme works at all. How many clubs join in or how much time it takes says nothing about the gain.',
         },
         {
-          q: 'Half of a hall has new, cheap lamps. After a month the shift there says it is more alert. You want to know whether that is because of the lamps before you convert the whole hall. What is the best next step?',
+          q: 'Half of a hall has new lamps. Rehanging them takes an hour. After a month the shift there says it is more alert. Is that because of the lamps? You want to know before converting the whole hall. What is the best next step?',
           kind: 'best',
           hint: 'That shift knows it has new lamps. What can that do to its answer?',
           options: [
@@ -935,11 +935,11 @@ export default {
           ],
           answer: 'Move the lamps to the other half and count errors',
           close: 'Find out what earlier studies say about such lamps',
-          why: 'Moving them shows whether the difference goes along with the lamp. Counting errors is less open to expectation than an opinion. It stays weak evidence: everyone can see the lamps. Looking for earlier research wins if the conversion is costly or risky. Waiting longer or asking more people repeats the same weakness.',
+          why: 'Moving them shows whether the difference goes along with the lamp. Counting errors is less open to expectation than an opinion. It stays weak evidence: everyone can see the lamps. Looking for earlier research wins if rehanging is impossible or costs a lot. Waiting longer or asking more people repeats the same weakness.',
         },
       ],
       situation: {
-        scene: 'In the canteen a colleague shows you a headline: a new sleeping drink is said to double the chance of waking up dizzy. ‘That stuff should be banned’, he says.',
+        scene: 'In the canteen a colleague shows you a headline: a new sleeping drink is said to double the chance of waking up dizzy. “That stuff should be banned”, he says.',
         ask: 'Which four questions do you ask before you agree with him?',
         model: 'How many people wake up dizzy without that drink, and how many with it? Were lots drawn for who got it, or did people choose themselves? Do the people who buy it perhaps sleep badly anyway? And have other researchers found the same?',
         rubric: ['Asks for the numbers with and without', 'Asks about drawing lots or about another explanation', 'Asks whether others found the same'],

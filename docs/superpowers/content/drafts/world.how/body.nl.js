@@ -56,7 +56,7 @@ export default {
             'Daardoor krijg je sommige ziekten maar één keer: de tweede keer is je afweer de ziekteverwekker voor.',
           ],
           simpler: [
-            'Zie een club met een portier en beveiligers. De portier houdt de meeste ongewenste gasten buiten. Glipt er toch iemand door, dan grijpen de beveiligers meteen in en zetten hem eruit.',
+            'Denk aan een club met een portier en beveiligers. De portier houdt de meeste ongewenste gasten buiten. Glipt er toch iemand door, dan grijpen de beveiligers meteen in en zetten hem eruit.',
             'Na zo’n avond hangt de foto van die gast bij de deur. Komt hij nog eens, dan herkennen de beveiligers hem direct en staat hij snel weer buiten.',
           ],
           ask: ['r3'],
@@ -181,7 +181,7 @@ export default {
           why: 'Je haalt meer zuurstof binnen, je hart brengt die sneller rond en er gaat meer bloed naar de spieren die het nodig hebben. Je darmen krijgen juist even minder. Nieuw bloed maken duurt veel langer dan een training.',
         },
         {
-          q: 'Na de training heeft een teamgenote een drukkend gevoel op haar borst. Ze is misselijk en haar kaak doet pijn. Het zakt niet nu ze zit. ‘Mijn arm doet geen pijn, dus het is mijn hart niet’, zegt ze. Wat doe je?',
+          q: 'Na de training heeft een teamgenote een drukkend gevoel op haar borst. Ze is misselijk en haar kaak doet pijn. Het zakt niet nu ze zit. “Mijn arm doet geen pijn, dus het is mijn hart niet”, zegt ze. Wat doe je?',
           hint: 'Heeft iedereen met een hartinfarct pijn in de arm?',
           options: [
             'Haar meteen zelf naar het ziekenhuis rijden',
@@ -205,7 +205,7 @@ export default {
           why: 'Zijn keel kan binnen minuten dichtgaan, dus de pen kan niet wachten op de ambulance. Een tablet vervangt de pen niet. Lopen of opstaan is gevaarlijk, want zijn bloeddruk kan ineens zakken: laat hem liggen, of zitten als hij benauwd is.',
         },
         {
-          q: 'Aan de bar praat een clubgenoot opeens onduidelijk en zijn mondhoek hangt. Na vijf minuten is het helemaal over. ‘Ik was gewoon moe’, zegt hij. Wat doe je?',
+          q: 'Aan de bar praat een clubgenoot opeens onduidelijk en zijn mondhoek hangt. Na vijf minuten is het helemaal over. “Ik was gewoon moe”, zegt hij. Wat doe je?',
           hint: 'Kan iets ernstigs in de hersenen ook vanzelf weer overgaan?',
           options: [
             '112 bellen en zeggen hoe laat het begon',
@@ -320,7 +320,7 @@ export default {
           title: 'De middagdip en koffie',
           teach: [
             'Halverwege de middag zakt bij veel mensen de aandacht in. Dat kan ook als je de lunch overslaat, want je inwendige klok speelt mee. Een lunch met veel koolhydraten kan de dip sterker maken, en een korte nacht ook.',
-            'Cafeïne blokkeert de adenosine in je hersenen, dus je merkt je slaapdruk even niet. Na een half uur tot 2 uur zit bijna alle cafeïne in je bloed. Drink je haar een paar uur voor het slapen, dan slaap je vaak later in en onrustiger.\n\nAlcohol werkt anders: je valt soms sneller in slaap, maar je slaapt minder diep en wordt vermoeid wakker.',
+            'Cafeïne blokkeert de adenosine in je hersenen, dus je merkt je slaapdruk even niet. Na een half uur tot 2 uur zit bijna alle cafeïne in je bloed. Drink je koffie een paar uur voor het slapen, dan slaap je vaak later in en onrustiger.\n\nAlcohol werkt anders: je valt soms sneller in slaap, maar je slaapt minder diep en wordt vermoeid wakker.',
           ],
           why: [
             'Een dip is dus geen teken dat je iets fout doet. Plan rond dat uur liever geen lastige beslissing als je kunt kiezen.',
@@ -405,7 +405,7 @@ export default {
           why: 'Zolang je wakker bent, loopt je slaapdruk op. Een dutje haalt een deel weg, dus om elf uur is er te weinig over om in slaap te vallen. Je klok verschuift niet zo snel. Wil je toch een dutje, houd het dan kort en doe het niet laat op de dag.',
         },
         {
-          q: 'Je collega heeft een nachtdienst gehad. In de kantine zakten zijn ogen al twee keer dicht. Hij moet nog een half uur naar huis rijden. ‘Met het raam open red ik het wel’, zegt hij. Wat raad je hem aan?',
+          q: 'Je collega heeft een nachtdienst gehad. In de kantine zakten zijn ogen al twee keer dicht. Hij moet nog een half uur naar huis rijden. “Met het raam open red ik het wel”, zegt hij. Wat raad je hem aan?',
           hint: 'Welke oplossing haalt de slaap weg, of haalt hem achter het stuur weg?',
           options: [
             'Een kop sterke koffie drinken en dan meteen rijden',
@@ -431,7 +431,7 @@ export default {
           why: 'Je klok geeft rond dat uur een dip, een lunch met veel koolhydraten maakt hem sterker en na een korte nacht was je slaapdruk al hoog. Je longen halen gewoon genoeg zuurstof binnen. Van stilzitten raakt je glycogeen niet op.',
         },
         {
-          q: 'Een teamleider draait al vier maanden op piekdrukte en slaapt slecht. ‘Stress houdt me scherp, dat merk ik bij elke wedstrijd’, zegt hij. Wat ziet hij over het hoofd?',
+          q: 'Een teamleider draait al vier maanden op piekdrukte en slaapt slecht. “Stress houdt me scherp, dat merk ik bij elke wedstrijd”, zegt hij. Wat ziet hij over het hoofd?',
           hint: 'Vergelijk hoe lang een wedstrijd duurt met hoe lang zijn drukte duurt.',
           options: [
             'Dat stress pas helpt als je er goed bij eet',
@@ -455,7 +455,7 @@ export default {
           why: 'Brood, rijst en pasta zitten vol koolhydraten, en die worden glycogeen. Vis, bonen en yoghurt leveren eiwit: vooral bouwstof, en maar een beetje brandstof. Laat je er één weg, dan werken de andere drie minder goed.',
         },
         {
-          q: 'Je bent aanvoerder. Een teamgenote krijgt een stick tegen haar hoofd, maar blijft staan. ‘Niks aan de hand’, zegt ze. Je vraagt wat de stand is. Ze denkt lang na en zegt iets verkeerds. Wat doe je?',
+          q: 'Je bent aanvoerder. Een teamgenote krijgt een stick tegen haar hoofd, maar blijft staan. “Niks aan de hand”, zegt ze. Je vraagt wat de stand is. Ze denkt lang na en zegt iets verkeerds. Wat doe je?',
           hint: 'Wat kan er gebeuren als ze vandaag nog een klap krijgt?',
           options: [
             'Haar laten doorspelen, want ze is niet bewusteloos geweest',
@@ -624,7 +624,7 @@ export default {
           why: 'Een virus heeft bijna geen eigen onderdelen. Het gebruikt die van jouw cellen, dus een middel dat het werk stillegt, raakt al snel jouw cellen mee. Een wand heeft een virus niet. Tegen sommige virussen bestaat wel een middel, dus te klein of te snel weg is niet de reden.',
         },
         {
-          q: 'Je ligt met griep op bed. Je buurman zegt: ‘Vraag om antibiotica. Vorig jaar had ik longontsteking en toen was ik er zo vanaf.’ Waarom kon het bij hem helpen en helpt het bij jou niet?',
+          q: 'Je ligt met griep op bed. Je buurman zegt: “Vraag om antibiotica. Vorig jaar had ik longontsteking en toen was ik er zo vanaf.” Waarom kon het bij hem helpen en helpt het bij jou niet?',
           hint: 'Kijk naar wat de ziekte veroorzaakt, niet naar hoe ziek iemand is.',
           options: [
             'Zijn longontsteking kwam door een bacterie, griep niet',
@@ -648,7 +648,7 @@ export default {
           why: 'Het vaccin zelf hoeft er niet meer te zijn. Wat blijft, zijn antistoffen en geheugencellen voor deze ene ziekte. De indringer kan nog wel binnenkomen, maar je bent hem meestal voor. Tegen andere ziekten helpt deze prik niet.',
         },
         {
-          q: 'Een collega wordt drie dagen na de griepprik verkouden. ‘Dat komt door die prik’, zegt hij. Stel dat onderzoekers willen weten of de prik echt verkoudheid geeft. Wat moeten ze vergelijken?',
+          q: 'Een collega wordt drie dagen na de griepprik verkouden. “Dat komt door die prik”, zegt hij. Stel dat onderzoekers willen weten of de prik echt verkoudheid geeft. Wat moeten ze vergelijken?',
           hint: 'Je wordt ook weleens verkouden zonder prik.',
           options: [
             'Hoe ziek mensen zich voor en na hun griepprik voelen',
@@ -686,7 +686,7 @@ export default {
           why: 'Een kuur tegen griep helpt je niet en geeft resistente bacteriën ruimte. Bij oude pillen weet je niet of ze passen bij wat je nu hebt. Handen wassen en prikken doen het omgekeerde: minder zieken, dus minder kuren. Paracetamol is geen antibioticum.',
         },
         {
-          q: 'Een buurman slikte vaak antibiotica. Nu werkt een kuur niet meer. ‘Mijn lichaam is eraan gewend’, zegt hij. Dat klopt niet: de bacteriën die tegen het middel kunnen, zijn overgebleven. Welk woord hoort hier?',
+          q: 'Een buurman slikte vaak antibiotica. Nu werkt een kuur niet meer. “Mijn lichaam is eraan gewend”, zegt hij. Dat klopt niet: de bacteriën die tegen het middel kunnen, zijn overgebleven. Welk woord hoort hier?',
           kind: 'gap',
           hint: 'Het gaat om de bacterie, niet om zijn afweer.',
           text: 'Niet zijn lichaam is veranderd, maar zijn bacteriën. Dat heet ___.',
@@ -697,32 +697,32 @@ export default {
       ],
       practice: [
         {
-          q: 'Een collega is verkouden en wil zaterdag een toernooi spelen. Hij heeft nog een halve strip antibiotica. ‘Baat het niet, dan schaadt het niet’, zegt hij. Hij denkt vooral aan zaterdag. Wat kun je het beste zeggen om hem om te praten?',
+          q: 'Een collega is verkouden en wil zaterdag een toernooi spelen. Hij heeft nog een halve strip antibiotica. “Baat het niet, dan schaadt het niet”, zegt hij. Hij denkt vooral aan zaterdag. Wat kun je het beste zeggen om hem om te praten?',
           kind: 'best',
           hint: 'Welk argument gaat over wat hij zelf wil?',
           options: [
-            '‘Die strip is een jaar oud, dus hij werkt niet zo goed meer’',
-            '‘Een halve strip is te weinig, je hebt een hele kuur nodig’',
-            '‘Dit komt door een virus, je speelt er niet beter door’',
-            '‘Je helpt er resistente bacteriën mee, daar lijdt iedereen onder’',
+            '“Die strip is een jaar oud, dus hij werkt niet zo goed meer”',
+            '“Een halve strip is te weinig, je hebt een hele kuur nodig”',
+            '“Dit komt door een virus, je speelt er niet beter door”',
+            '“Je helpt er resistente bacteriën mee, daar lijdt iedereen onder”',
           ],
-          answer: '‘Dit komt door een virus, je speelt er niet beter door’',
-          close: '‘Je helpt er resistente bacteriën mee, daar lijdt iedereen onder’',
+          answer: '“Dit komt door een virus, je speelt er niet beter door”',
+          close: '“Je helpt er resistente bacteriën mee, daar lijdt iedereen onder”',
           why: 'Hij wil zaterdag fit zijn, en daar doen antibiotica niets voor. Resistentie klopt ook, en wint bij iemand die aan anderen denkt. De andere twee zeggen eigenlijk dat een verse, hele kuur wel zou helpen. Wordt hij zieker of houdt hij meer dan 3 dagen koorts, dan belt hij de huisarts.',
         },
         {
-          q: 'Een gezonde teamgenote zonder medicijnen krijgt morgen de griepprik. Ze vraagt jou: ‘Wat kan ik ervan merken? Zeg het eerlijk.’ Ze wil nu iets weten. Welk antwoord is het beste?',
+          q: 'Een gezonde teamgenote zonder medicijnen krijgt morgen de griepprik. Ze vraagt jou: “Wat kan ik ervan merken? Zeg het eerlijk.” Ze wil nu iets weten. Welk antwoord is het beste?',
           kind: 'best',
           hint: 'Ze vraagt wat vaak voorkomt en of er ook iets ergs kan gebeuren.',
           options: [
-            '‘Vaak een zere arm of wat koorts. Iets ernstigs kan, maar is heel zeldzaam.’',
-            '‘Een prik is goed getest en veilig, dus je zult er niets van merken.’',
-            '‘Ik had er zelf totaal geen last van, dus dat komt bij jou ook wel goed.’',
-            '‘Dat vraag je beter aan de huisarts. Die weet er veel meer van dan ik.’',
+            '“Vaak een zere arm of wat koorts. Iets ernstigs kan, maar is heel zeldzaam.”',
+            '“Een prik is goed getest en veilig, dus je zult er niets van merken.”',
+            '“Ik had er zelf totaal geen last van, dus dat komt bij jou ook wel goed.”',
+            '“Dat vraag je beter aan de huisarts. Die weet er veel meer van dan ik.”',
           ],
-          answer: '‘Vaak een zere arm of wat koorts. Iets ernstigs kan, maar is heel zeldzaam.’',
-          close: '‘Dat vraag je beter aan de huisarts. Die weet er veel meer van dan ik.’',
-          why: 'Dit antwoord is waar, volledig en helpt haar nu. Doorverwijzen wint als ze ziek of zwanger is, medicijnen slikt of eerder heftig op een prik reageerde. ‘Je merkt niets’ klopt vaak niet, en dan gelooft ze de rest ook niet meer. Hoe het bij jou ging, zegt weinig over haar.',
+          answer: '“Vaak een zere arm of wat koorts. Iets ernstigs kan, maar is heel zeldzaam.”',
+          close: '“Dat vraag je beter aan de huisarts. Die weet er veel meer van dan ik.”',
+          why: 'Dit antwoord is waar, volledig en helpt haar nu. Doorverwijzen wint als ze ziek of zwanger is, medicijnen slikt of eerder heftig op een prik reageerde. “Je merkt niets” klopt vaak niet, en dan gelooft ze de rest ook niet meer. Hoe het bij jou ging, zegt weinig over haar.',
         },
       ],
       situation: {
@@ -854,16 +854,16 @@ export default {
           why: 'Bij het verhaal ontbreekt een vergelijking. Wie zelf een brace kiest, is misschien voorzichtiger, of had al een zwakke knie. Loten haalt dat verschil er grotendeels uit. Tien studies samen hangen minder af van toeval dan één.',
         },
         {
-          q: 'In een fabriek melden de ploegen die de meeste koffie drinken zich ook het vaakst ziek. Stel dat de koffie er niets mee te maken heeft. Wat kan het verband dan verklaren?',
+          q: 'In een fabriek melden de ploegen die de meeste koffie drinken zich ook het vaakst ziek. Stel: van koffie word je niet ziek, en wie ziek is, drinkt er niet meer koffie door. Hoe kunnen de twee dan toch samengaan?',
           hint: 'Zoek iets dat zowel de koffie als het verzuim omhoog duwt.',
           options: [
             'Van veel koffie slapen die ploegen slechter',
             'Die ploegen draaien vaker nachtdiensten',
-            'Wie ziek is geweest, drinkt meer koffie',
-            'Bij de koffieautomaat steken ze elkaar aan',
+            'Na een griep hebben die ploegen meer koffie nodig',
+            'Door al die koffie werkt hun afweer slechter',
           ],
           answer: 'Die ploegen draaien vaker nachtdiensten',
-          why: 'Nachtwerk maakt dat je naar koffie grijpt en kan ook je gezondheid schaden. Dan gaan ze samen op, zonder dat het een het ander veroorzaakt. In de andere drie verklaringen speelt de koffie juist wel een rol. Dat kan ook, maar dat was hier niet de vraag.',
+          why: 'Nachtwerk maakt dat je naar koffie grijpt en kan ook je gezondheid schaden. Dan gaan ze samen op, zonder dat het een het ander veroorzaakt. In de andere drie verklaringen maakt koffie ziek, of ga je door ziekte meer koffie drinken. In het echt moet je dat ook nakijken, maar hier was het uitgesloten.',
         },
         {
           q: 'Een bedrijf test 40 kruiden tegen hoofdpijn. Bij één kruid is het verschil met een nepmiddel “significant”. In het persbericht staat alleen dat ene kruid. Waarom is dat misleidend?',
@@ -890,7 +890,7 @@ export default {
           why: 'Bij de kleine studie past bijna niets, maar ook een halvering. Bij de grote ligt het dicht bij 30 procent. Eerlijk verdelen doe je met loten, niet met meer mensen. En het blijft een gemiddelde: wat de zalf bij jou doet of hoe hij werkt, weet je dan nog niet.',
         },
         {
-          q: 'Stel: een teamgenoot stuurt een bericht met de kop ‘Sportspray halveert spierpijn, bewijst nieuw onderzoek’. Er deden 24 mensen mee, geloot in twee groepen. Wat wil je nu het liefst weten voordat je het gelooft?',
+          q: 'Stel: een teamgenoot stuurt een bericht met de kop “Sportspray halveert spierpijn, bewijst nieuw onderzoek”. Er deden 24 mensen mee, geloot in twee groepen. Wat wil je nu het liefst weten voordat je het gelooft?',
           hint: 'Wat gebeurt er vaak met de uitkomst van één klein onderzoek?',
           options: [
             'Of het aan een bekende universiteit is gedaan',
@@ -902,7 +902,7 @@ export default {
           why: 'Bij 24 mensen kan toeval veel uitmaken, en kleine onderzoeken worden later vaak niet bevestigd. Vinden anderen hetzelfde, dan staat het sterker. Ook aan een bekende universiteit kan toeval toeslaan. Nieuw is niet beter, en tevreden mensen zijn nog geen vergelijking.',
         },
         {
-          q: 'Op een flesje sportdrank staat: ‘Wetenschappelijk bewezen: sneller herstel’. Je mailt de maker. Welke vragen helpen je om te beoordelen hoe sterk dat bewijs is? Kies alle juiste antwoorden.',
+          q: 'Op een flesje sportdrank staat: “Wetenschappelijk bewezen: sneller herstel”. Je mailt de maker. Welke vragen helpen je om te beoordelen hoe sterk dat bewijs is? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Welke antwoorden gaan over het onderzoek, en welke over de verkoop?',
           options: [
@@ -924,21 +924,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Je club kan voor 900 euro een warming-upprogramma kopen dat ‘het aantal blessures halveert’. Je wilt weten hoeveel jullie team er echt mee opschiet. Je mag de verkoper één vraag stellen. Welke is de beste?',
+          q: 'Je club kan voor 900 euro een warming-upprogramma kopen dat “het aantal blessures halveert”. Je wilt weten hoeveel jullie team er echt mee opschiet. Je mag de verkoper één vraag stellen. Welke is de beste?',
           kind: 'best',
           hint: 'Halveren klinkt groot. Wat heb je nodig om het in spelers uit te drukken?',
           options: [
-            '‘Hoeveel clubs in onze competitie werken er al mee?’',
-            '‘Hebben andere onderzoekers hetzelfde gevonden?’',
-            '‘Hoeveel minuten kost het ons per training?’',
-            '‘Hoeveel blessures waren er met en zonder programma?’',
+            '“Hoeveel clubs in onze competitie werken er al mee?”',
+            '“Hebben andere onderzoekers hetzelfde gevonden?”',
+            '“Hoeveel minuten kost het ons per training?”',
+            '“Hoeveel blessures waren er met en zonder programma?”',
           ],
-          answer: '‘Hoeveel blessures waren er met en zonder programma?’',
-          close: '‘Hebben andere onderzoekers hetzelfde gevonden?’',
+          answer: '“Hoeveel blessures waren er met en zonder programma?”',
+          close: '“Hebben andere onderzoekers hetzelfde gevonden?”',
           why: 'Van 20 naar 10 blessures is de moeite waard, van 2 naar 1 misschien niet. Dat hoor je alleen met deze vraag. Vragen of anderen hetzelfde vonden, wint als je twijfelt of het programma wel werkt. Hoeveel clubs meedoen of hoeveel tijd het kost, zegt niets over de winst.',
         },
         {
-          q: 'In de helft van een hal hangen nieuwe, goedkope lampen. Na een maand zegt de ploeg daar dat ze alerter is. Jij wilt weten of dat door de lampen komt voordat je de hele hal ombouwt. Wat is de beste volgende stap?',
+          q: 'In de helft van een hal hangen nieuwe lampen. Omhangen kost een uur. Na een maand zegt de ploeg daar dat ze alerter is. Jij wilt weten of dat door de lampen komt voordat je de hele hal ombouwt. Wat is de beste volgende stap?',
           kind: 'best',
           hint: 'Die ploeg weet dat ze nieuwe lampen heeft. Wat kan dat doen met haar antwoord?',
           options: [
@@ -949,11 +949,11 @@ export default {
           ],
           answer: 'De lampen naar de andere helft verhuizen en fouten tellen',
           close: 'Uitzoeken wat eerdere onderzoeken over zulke lampen zeggen',
-          why: 'Verhuizen laat zien of het verschil met de lamp meegaat. Fouten tellen is minder gevoelig voor verwachting dan een mening. Zwak bewijs blijft het: iedereen ziet de lampen hangen. Eerder onderzoek zoeken wint als de ombouw duur of riskant is. Langer wachten of meer mensen vragen herhaalt dezelfde zwakte.',
+          why: 'Verhuizen laat zien of het verschil met de lamp meegaat. Fouten tellen is minder gevoelig voor verwachting dan een mening. Zwak bewijs blijft het: iedereen ziet de lampen hangen. Eerder onderzoek zoeken wint als omhangen niet kan of veel kost. Langer wachten of meer mensen vragen herhaalt dezelfde zwakte.',
         },
       ],
       situation: {
-        scene: 'In de kantine laat een collega een kop zien: een nieuw slaapdrankje zou de kans op duizelig wakker worden verdubbelen. ‘Dat spul moet verboden worden’, zegt hij.',
+        scene: 'In de kantine laat een collega een kop zien: een nieuw slaapdrankje zou de kans op duizelig wakker worden verdubbelen. “Dat spul moet verboden worden”, zegt hij.',
         ask: 'Welke vier vragen stel je voordat je hem gelijk geeft?',
         model: 'Hoeveel mensen worden duizelig wakker zonder dat drankje, en hoeveel ermee? Is er geloot wie het kreeg, of kozen mensen zelf? Slapen de mensen die het kopen misschien sowieso al slecht? En hebben andere onderzoekers hetzelfde gevonden?',
         rubric: ['Vraagt naar de aantallen met en zonder', 'Vraagt naar loting of naar een andere verklaring', 'Vraagt of anderen hetzelfde vonden'],
