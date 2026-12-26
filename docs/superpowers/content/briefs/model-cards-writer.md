@@ -91,3 +91,28 @@ Every name is a label `{ nl, en }` unless it says otherwise. What is drawn to sc
 | `polder` | Cut from sea to river with NAP | `sea`, `dune`, `polder`, `peat`, `pump`, `dike`, `river`, `nap` | `world.earth.delta.soft` |
 | `searise` | Two ranges on a ruler of 250 cm | `bars` (2 of [low, high]); `title`, `unit`, `low`, `high`, `to`, `chance` | `world.earth.delta.rise` |
 | `sorts` | Three kinds of statement with a sign | `three` (3 of { `sign` measured, expected or chosen, `head`, `how`, `ask` }) | `world.earth.outlook.sort` |
+
+## Data of the shapes in `modelresources.js` and `modelpeople.js` (world.earth)
+
+Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses wrong data.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `reserve` | What is in the ground, the part that pays, the output | `ground`, `reserve`, `pays`, `rest`, `shift`, `output`, `note`; sizes say nothing | `world.earth.sources.reserve` |
+| `digproc` | Two bars per material, mined and processed | `dig`, `proc`, `more`, `china`, `guinea`; `rows` (4) of `name`, `land` ('china' or 'guinea'), `year`, `dig`, `proc` (0 to 100), `over` | `world.earth.critical.where` |
+| `chain` | Four steps with a share each | `head`, `none`; `links` (4) of `name`, `share` (0 to 100 or null), `year`, `pre` | `world.earth.critical.why` |
+| `faultcut` | The ground before and after extraction | `before`, `after`, `other`, `salt`, `sand`, `depth`, `fault`, `less`, `note` | `world.earth.scarcity.close` |
+| `barrels` | Two barrels, the used part to scale | `nature`, `used`, `left`; `barrels` (2) of `name`, `used` (0 to 100) | `world.earth.scarcity.water` |
+| `stockgap` | Stock against switching time, four questions | `stock`, `switch` (longer, at most 26 weeks); `stockName`, `switchName`, `stop`, `weeks`, `made`; `ask` (4) | `world.earth.curse.risk` |
+| `knockon` | Five boxes in a row and one side effect | `steps` (5), `side` | `world.earth.curse.curse` |
+| `split` | One bar in pieces to scale | `head`; `parts` (2 to 7) of `name`, `n` (percentages make 100; with `count: true` thousands of people) | `world.earth.curse.manage`, `world.earth.migration.kinds` |
+| `grid` | Town and city in cells of 1 km² | `cells` (6 strings of 8: S city, T town), `cityPer`, `townPer`; `city`, `town`, `rural`, `border`, `cell`, `cityN`, `townN` | `world.earth.population.define` |
+| `transition` | Births and deaths in four periods, a sketch | `births`, `deaths` (9 numbers, 0 to 10); `birth`, `death`, `growth`, `time`, `note` | `world.earth.ageing.why` |
+| `pushpull` | Here and there, three hurdles, scales | `here`, `there`, `weigh`; `plus` (2), `minus` (2), `barriers` (3) | `world.earth.migration.paradox` |
+| `departed` | Four percentage bars | `head`, `who`; `rows` (4) of `name`, `pct` | `world.earth.migration.both` |
+| `stacks` | Two years by age group | `old`, `mid`, `young`, `per`; `years` (2) of `year` (text), `old`, `mid`, `young` in millions | `world.earth.demography.ratio` |
+| `homes` | One household or as many as there are people | `people` (2 to 4); `left`, `right`, `leftN`, `rightN` | `world.earth.demography.births` |
+| `variants` | Three equal columns | `net`, `ratio`, `people`; `cols` (3) of numbers `net`, `ratio`, `people` | `world.earth.demography.places` |
+| `fan` | Counted line and forecast with margins | `past` [year, millions]; `ahead` [year, middle, 67% low, high, 95% low, high]; `unit`, `counted`, `expected`, `inner`, `outer` | `world.earth.demography.forecast` |
+
+`lenses` (map) takes an optional `note` under its four boxes; `who` may then be `''`.

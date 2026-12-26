@@ -1688,6 +1688,7 @@ export default {
         {
           id: 'reserve',
           title: 'Production and reserve',
+          model: { id: 'world.earth.sources.reserve', after: 0 },
           teach: [
             'Two words you often hear. Production is what comes out of the ground each year. The reserve is the part in the ground that can be extracted, so taken out, at a profit today.\n\nA reserve is not a fixed amount. If the price rises or the technology improves, more pays off and the reserve grows.',
           ],
@@ -1843,6 +1844,7 @@ export default {
         {
           id: 'where',
           title: 'Digging is not processing',
+          model: { id: 'world.earth.critical.where', after: 0 },
           teach: [
             'For rare earths China did over 70 percent of the digging and 87 percent of the processing in 2024.\n\nWith aluminium the gap is even wider. Guinea digs about a third of all bauxite but makes almost no alumina, the white powder between bauxite and aluminium. China makes about 60 percent of it. So digging and processing are two separate questions, often with two different countries as the answer.',
             'What does the country with the mine get out of it? In Guinea bauxite brings in tax and thousands of jobs. But in 2018 Human Rights Watch, a human rights organisation, spoke to farmers who lost their land and to villages with less clean water.\n\nSo the government wants more than digging alone. It wants mining firms to build plants in Guinea too. In 2025, after a dispute about this, it withdrew one firm’s licences.',
@@ -1854,6 +1856,7 @@ export default {
         {
           id: 'why',
           title: 'Why so much in China',
+          model: { id: 'world.earth.critical.why', after: 0 },
           teach: [
             'Around 1985 China gave firms tax back when they exported rare earths. Wages were low and environmental rules were loose, writes the American think tank CSIS. Producers elsewhere moved their work there. That is how the know-how and the big plants grew there.\n\nChina adds its own side. In a 2012 report the government wrote that the price had been too low for years, and that its own water and farmland were badly polluted. With stricter rules and limits on production it wanted to repair that.',
             'So why does another country not quickly build its own plant? Such a plant is expensive and has to run for years to earn the money back. Meanwhile the price can fall hard.\n\nIn the US, lithium averaged about 64,000 dollars a tonne in 2022. In 2025 it was about 9,000. Whoever counted on the high price in 2022 faced a very different sum three years later.',
@@ -2001,6 +2004,7 @@ export default {
         {
           id: 'close',
           title: 'Closing the tap',
+          model: { id: 'world.earth.scarcity.close', after: 0 },
           teach: [
             'From 2014 production went down step by step, and since October 2023 no gas has come out of the field. A law has banned production since April 2024.\n\nFor residents this ends the cause of the quakes, although more may follow for years. For the country as a whole it has a price. In 2015, 70 percent of Dutch energy came from abroad; in 2025 it was 77. Statistics Netherlands says Groningen is the main reason.',
             'Can the tap be opened again? There is still a lot of gas down there. But parliament would first have to change the law, and every year more wells are filled with cement.\n\nThe government says the field stays closed: the people of Groningen were promised this, and it is about their safety. In 2026 gas experts at the research institute TNO argued for keeping a few wells open, in case a crisis leaves too little gas. NAM advises against it, because of the risk of quakes.',
@@ -2012,6 +2016,7 @@ export default {
         {
           id: 'water',
           title: 'Water stress',
+          model: { id: 'world.earth.scarcity.water', after: 0 },
           teach: [
             'Every year a region gets new fresh water, from rain and rivers. Part of it has to stay for nature, and people can use the rest. Water stress says what percentage of that rest they already use. The higher it is, the tighter things are.\n\nOf all the fresh water people take from nature worldwide, about 72 percent goes to farming. Water stress is about 18 percent worldwide, but much higher in Western Asia and Northern Africa. So that world figure says little about your region.',
           ],
@@ -2022,6 +2027,7 @@ export default {
         {
           id: 'food',
           title: 'Food security',
+          model: { id: 'world.earth.scarcity.food', after: 0 },
           teach: [
             'Food security has four sides. Is there enough food: availability. Can people reach it and pay for it: access. Can their bodies use it, so are they healthy and is the water clean: utilisation. And does it stay that way, even in a bad year: stability.\n\nAll four have to be right. So a country with full shops can still know hunger.',
             'In the summer of 2023 India restricted its rice exports. It wanted to keep enough rice at a fair price for its own people. There was also worry about the harvest because of El Niño, a warm phase of the Pacific Ocean that changes the weather.\n\nThat year rice on the world market reached its highest price in fifteen years. What is protection for one country feels like a shortage to a country that buys rice.',
@@ -2153,6 +2159,7 @@ export default {
         {
           id: 'risk',
           title: 'Where you are stuck',
+          model: { id: 'world.earth.curse.risk', after: 0 },
           teach: [
             'How dependent are you on a part? Ask four questions. From how many places can it come? Is there a substitute? How long does switching take? And how much stock do you have?\n\nLook further than your own supplier. You may not buy rare earths, but you may buy motors with magnets in them. The risk then sits a few links back, at a plant whose name you do not know.',
           ],
@@ -2184,6 +2191,7 @@ export default {
         {
           id: 'curse',
           title: 'Is wealth a curse',
+          model: { id: 'world.earth.curse.curse', after: 1 },
           teach: [
             'In 1995 the economists Sachs and Warner compared a large number of countries. Countries that exported many raw materials in 1971, relative to their economy, grew more slowly on average until 1989. That link is called the resource curse.\n\nIt is no law of nature. A 2016 review of 43 studies showed that about 40 percent of the research finds less growth, 40 percent no link and 20 percent more growth.',
             'Why do the results differ so much? Mehlum, Moene and Torvik point to institutions: a country’s rules, courts and government. If those are strong, rich soil helps. If they are weak, it pays to grab the money.\n\nBrunnschweiler and Bulte doubt the measure. A country that exports many raw materials and little else was often poor already. When they look at what is in the ground, they see more growth instead.',
@@ -2195,6 +2203,7 @@ export default {
         {
           id: 'manage',
           title: 'What a country does with it',
+          model: { id: 'world.earth.curse.manage', after: 0 },
           teach: [
             'Norway puts its oil money into a fund that invests abroad. That way the economy swings less with the oil price, and later generations benefit too.\n\nBotswana’s diamonds paid for decades of progress. Yet its economy shrank in 2024 and 2025: there was less demand, and diamonds made in a laboratory compete with them. So handling the money well helps, but leaning on one product stays a risk.',
           ],

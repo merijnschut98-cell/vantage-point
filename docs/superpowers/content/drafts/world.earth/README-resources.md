@@ -154,3 +154,13 @@ Scratchkopie met de nagekeken `map` (f0fbccc31) en `resources` samen aangesloten
 Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 13 gaven zich weg; bij 2 was een tweede antwoord verdedigbaar. Herschreven: 28 vragen helemaal (sources 3, critical 7, scarcity 9, curse 9), 11 deels. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf.
 
 Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met klimaat): 40 vragen, 38 duidelijk, 2 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord. Hersteld: scarcity r3 ("het nieuwe water") en c2 (de oorzaak "weggenomen" was te betwisten; nu dat de kans op zware bevingen afneemt), critical r2 (een tweede verdedigbaar antwoord) en curse r2 (te makkelijk voor Expert). Zeven kaartteksten herschreven, waaronder waterstress. De herstelde vragen zijn geschud en zonder sleutel herlezen.
+
+## Modelkaarten: extra bronnen (geopend 2026-12-26)
+
+- Gasbevingen (zandsteen op 3 km, compactie, breuk, ondiep, slappe klei en veen): https://www.knmi.nl/kennis-en-datacentrum/uitleg/aardbevingen-door-gaswinning
+- Zoutlaag boven de zandsteen (Zechstein boven het reservoir): Fugro, KEM-24 literatuurstudie voor EZK, 2022, https://zoek.officielebekendmakingen.nl/blg-1063513.pdf . Het KNMI noemt het zout niet.
+- Magneten uit zeldzame aardmetalen, China ongeveer 94%: CRS IF13171, juni 2026, https://www.everycrsreport.com/files/2026-06-12_IF13171_6112ed094acff02757899b8be5938cf8e51478e6.pdf (andere reeks dan USGS; jaar staat per stap op de kaart)
+- Bauxiet en aluminiumoxide 2025: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf (China 87.000 van 440.000 en 93.000 van 150.000; Guinee 150.000 en 360). Koper 2025: mcs2026-copper.pdf (1.800 van 23.000; 14.000 van 29.000).
+- Voedselzekerheid, vier kanten (1996): https://www.worldbank.org/en/topic/agriculture/brief/food-security-update/what-is-food-security
+- Grondstoffenvloek, 40/40/20: https://econpapers.repec.org/RePEc:eee:wdevel:v:88:y:2016:i:c:p:134-151
+- Hollandse ziekte: Corden en Neary 1982, https://doi.org/10.2307/2232670

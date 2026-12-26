@@ -1696,6 +1696,7 @@ export default {
         {
           id: 'reserve',
           title: 'Productie en reserve',
+          model: { id: 'world.earth.sources.reserve', after: 0 },
           teach: [
             'Twee woorden die je vaak hoort. Productie is wat er per jaar uit de grond komt. De reserve is het deel in de grond dat je nu met winst kunt winnen, dus eruit halen.\n\nDie reserve is geen vaste hoeveelheid. Wordt de prijs hoger of de techniek beter, dan loont meer en groeit de reserve.',
           ],
@@ -1851,6 +1852,7 @@ export default {
         {
           id: 'where',
           title: 'Graven is niet verwerken',
+          model: { id: 'world.earth.critical.where', after: 0 },
           teach: [
             'Bij zeldzame aardmetalen deed China in 2024 ruim 70 procent van het graven en 87 procent van het verwerken.\n\nBij aluminium is het verschil nog groter. Guinee graaft ongeveer een derde van al het bauxiet op, maar maakt bijna geen aluminiumoxide, het witte poeder tussen bauxiet en aluminium. China maakt daarvan ongeveer 60 procent. Graven en verwerken zijn dus twee aparte vragen, met vaak twee verschillende landen als antwoord.',
             'Wat heeft het land met de mijn er zelf aan? In Guinee levert bauxiet belasting en duizenden banen op. Maar Human Rights Watch, een organisatie voor mensenrechten, sprak in 2018 boeren die hun land kwijtraakten en dorpen met minder schoon water.\n\nDe regering wil daarom meer dan graven alleen. Ze wil dat mijnbedrijven in Guinee ook fabrieken bouwen. In 2025 trok ze na een ruzie daarover vergunningen van een bedrijf in.',
@@ -1862,6 +1864,7 @@ export default {
         {
           id: 'why',
           title: 'Waarom zo veel in China',
+          model: { id: 'world.earth.critical.why', after: 0 },
           teach: [
             'Rond 1985 gaf China bedrijven belasting terug als ze zeldzame aardmetalen uitvoerden. Lonen waren laag en milieuregels soepel, schrijft de Amerikaanse denktank CSIS. Producenten elders verplaatsten hun werk erheen. Zo groeiden daar de kennis en de grote fabrieken.\n\nChina vertelt er iets bij. In een rapport uit 2012 schreef de regering dat de prijs jarenlang te laag was en dat eigen water en landbouwgrond zwaar vervuild raakten. Met strengere regels en grenzen aan de productie wilde ze dat herstellen.',
             'Waarom bouwt een ander land dan niet snel zelf een fabriek? Zo’n fabriek is duur en moet jaren draaien om het geld terug te verdienen. Intussen kan de prijs hard zakken.\n\nLithium kostte in de VS in 2022 gemiddeld zo’n 64.000 dollar per ton. In 2025 was dat zo’n 9.000. Wie in 2022 rekende op de hoge prijs, zat drie jaar later met een heel andere som.',
@@ -2009,6 +2012,7 @@ export default {
         {
           id: 'close',
           title: 'De kraan dicht',
+          model: { id: 'world.earth.scarcity.close', after: 0 },
           teach: [
             'Vanaf 2014 ging de winning stap voor stap omlaag, en sinds oktober 2023 komt er geen gas meer uit het veld. Een wet verbiedt de winning sinds april 2024.\n\nVoor bewoners stopt daarmee de oorzaak van de bevingen, al kunnen er nog jaren bevingen nakomen. Voor het hele land heeft het een prijs. In 2015 kwam 70 procent van onze energie uit het buitenland, in 2025 was dat 77. Volgens het Centraal Bureau voor de Statistiek (CBS) komt dat vooral door Groningen.',
             'Kan de kraan weer open? Er zit nog veel gas in. Maar eerst zou het parlement de wet moeten veranderen, en elk jaar worden er meer putten met cement gevuld.\n\nDe regering zegt dat het veld dicht blijft: dat is de Groningers beloofd en het gaat om hun veiligheid. Gasdeskundigen van onderzoeksinstituut TNO pleitten in 2026 voor een paar open putten, voor als er in een crisis te weinig gas is. De NAM raadt dat af, vanwege het risico op bevingen.',
@@ -2020,6 +2024,7 @@ export default {
         {
           id: 'water',
           title: 'Waterstress',
+          model: { id: 'world.earth.scarcity.water', after: 0 },
           teach: [
             'Elk jaar komt er in een streek nieuw zoet water bij, uit regen en rivieren. Een deel daarvan moet blijven voor de natuur, de rest kunnen mensen gebruiken. Waterstress zegt hoeveel procent van die rest ze al gebruiken. Hoe hoger, hoe krapper.\n\nVan al het zoete water dat mensen uit de natuur halen, gaat wereldwijd ongeveer 72 procent naar de landbouw. De waterstress is wereldwijd zo’n 18 procent, maar in West-Azië en Noord-Afrika veel hoger. Dat wereldcijfer zegt dus weinig over jouw streek.',
           ],
@@ -2030,6 +2035,7 @@ export default {
         {
           id: 'food',
           title: 'Voedselzekerheid',
+          model: { id: 'world.earth.scarcity.food', after: 0 },
           teach: [
             'Voedselzekerheid heeft vier kanten. Is er genoeg eten: beschikbaarheid. Kunnen mensen eraan komen en het betalen: toegang. Kan hun lichaam er iets mee, dus zijn ze gezond en is het water schoon: gebruik. En blijft het zo, ook in een slecht jaar: stabiliteit.\n\nHet moet op alle vier goed zitten. Een land met volle winkels kan dus toch honger kennen.',
             'In de zomer van 2023 beperkte India de uitvoer van rijst. Zo wilde het genoeg rijst en een redelijke prijs houden voor de eigen bevolking. Ook was er zorg over de oogst door El Niño, een warme fase van de Stille Oceaan die het weer verandert.\n\nRijst op de wereldmarkt bereikte dat jaar de hoogste prijs in vijftien jaar. Wat voor het ene land bescherming is, voelt voor een land dat rijst koopt als een tekort.',
@@ -2161,6 +2167,7 @@ export default {
         {
           id: 'risk',
           title: 'Waar zit je vast',
+          model: { id: 'world.earth.curse.risk', after: 0 },
           teach: [
             'Hoe afhankelijk ben je van een onderdeel? Stel vier vragen. Uit hoeveel plekken kan het komen? Bestaat er een vervanger? Hoelang duurt overstappen? En hoeveel voorraad heb je?\n\nKijk daarbij verder dan je eigen leverancier. Je koopt misschien geen zeldzame aardmetalen, maar wel motoren met magneten erin. Het risico zit dan een paar schakels terug, bij een fabriek waarvan je de naam niet kent.',
           ],
@@ -2192,6 +2199,7 @@ export default {
         {
           id: 'curse',
           title: 'Is rijkdom een vloek',
+          model: { id: 'world.earth.curse.curse', after: 1 },
           teach: [
             'In 1995 vergeleken de economen Sachs en Warner een groot aantal landen. Landen die in 1971 veel grondstoffen uitvoerden, in verhouding tot hun economie, groeiden tot 1989 gemiddeld langzamer. Dat verband heet de grondstoffenvloek.\n\nHet is geen natuurwet. Een overzicht van 43 studies uit 2016 liet zien dat ongeveer 40 procent van de onderzoeken minder groei vindt, 40 procent geen verband en 20 procent juist meer groei.',
             'Waarom loopt het zo uiteen? Mehlum, Moene en Torvik wijzen op instituties: de regels, de rechtspraak en het bestuur van een land. Zijn die sterk, dan helpt een rijke bodem. Zijn ze zwak, dan loont het om het geld te pakken.\n\nBrunnschweiler en Bulte twijfelen aan de meting. Wie veel grondstoffen uitvoert en verder weinig, was vaak al arm. Kijken ze naar wat er in de grond zit, dan zien ze juist meer groei.',
@@ -2203,6 +2211,7 @@ export default {
         {
           id: 'manage',
           title: 'Wat doet een land ermee',
+          model: { id: 'world.earth.curse.manage', after: 0 },
           teach: [
             'Noorwegen zet zijn oliegeld in een fonds dat in het buitenland belegt. Zo schommelt de economie minder mee met de olieprijs, en ook latere generaties hebben er iets aan.\n\nBotswana betaalde met zijn diamanten tientallen jaren van vooruitgang. Toch kromp de economie in 2024 en 2025: er was minder vraag, en diamanten uit het laboratorium concurreren. Goed omgaan met het geld helpt dus, maar leunen op één product blijft een risico.',
           ],

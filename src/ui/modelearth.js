@@ -95,7 +95,7 @@ export function onezone(m, L) {
     // the sun moves 15 degrees an hour; before the highest point it stands to the left (east, for who looks south)
     const a = rad(((720 - noon) / 60) * 15);
     out.push(path(`M${cx - 40} 100A40 40 0 0 1 ${cx + 40} 100`, 'mc-lost'), line(cx, 53, cx, 62, 'mc-axis'));
-    out.push(el('circle', { class: 'mc-wait', cx: r1(cx + 40 * Math.sin(a)), cy: r1(100 - 40 * Math.cos(a)), r: 10 }));
+    out.push(el('circle', { class: 'mc-sun', cx: r1(cx + 40 * Math.sin(a)), cy: r1(100 - 40 * Math.cos(a)), r: 10 }));
     out.push(el('circle', { class: 'mc-stop', cx: r1(cx + 40 * Math.sin(a)), cy: r1(100 - 40 * Math.cos(a)), r: 10, fill: 'none' }));
     out.push(line(cx - 46, 100, cx + 46, 100, 'mc-axis'));
     out.push(el('circle', { class: 'mc-node', cx, cy: 142, r: 30 }));
@@ -135,10 +135,11 @@ export function latitude(m, L) {
   return [out, base + 32];
 }
 
-// Four questions to one map, side by side: none first, none wins. who is a name and a year, the same in both languages.
+// Four questions side by side: none first, none wins. who is a name and a year, the same in both languages, or ''.
+// note: a line under all four.
 export function lenses(m, L) {
   need(m.four.length === 4, 'exactly four questions');
-  const [w, h] = [146, 164];
+  const [w, h] = [146, m.note ? 152 : 164];
   const out = [];
   m.four.forEach((q, i) => {
     const x = 2 + (i % 2) * (w + 4);
@@ -147,7 +148,9 @@ export function lenses(m, L) {
     out.push(rect(x, y, w, h, 'mc-cell'), rect(x + 8, y + 52, w - 16, 1.5, 'mc-bank', 0));
     out.push(...text(cx, y + 28, L(q.head), { width: w - 8, cls: 'mc-b' }));
     out.push(...text(cx, y + 80, L(q.ask), { width: w - 14 }));
-    out.push(...text(cx, y + 136, q.who, { width: w - 12, cls: 'mc-m mc-s', ...S }));
+    if (q.who) out.push(...text(cx, y + 136, q.who, { width: w - 12, cls: 'mc-m mc-s', ...S }));
   });
-  return [out, 2 * h + 10];
+  if (!m.note) return [out, 2 * h + 10];
+  out.push(rect(2, 2 * h + 14, 296, 30, 'mc-zone'), ...text(150, 2 * h + 29, L(m.note), { width: 290, cls: 'mc-b' }));
+  return [out, 2 * h + 46];
 }

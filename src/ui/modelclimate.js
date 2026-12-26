@@ -17,7 +17,7 @@ export function tilt(m, L) {
   const [R, cy] = [40, 126];
   const n = [Math.sin(rad(m.tilt)), -Math.cos(rad(m.tilt))];
   const eq = [-n[1], n[0]];
-  const out = [dot(150, cy, 17, 'mc-wait'), el('circle', { class: 'mc-stop', cx: 150, cy, r: 17, fill: 'none' })];
+  const out = [dot(150, cy, 17, 'mc-sun'), el('circle', { class: 'mc-stop', cx: 150, cy, r: 17, fill: 'none' })];
   for (const d of [-1, 1]) out.push(line(150 + d * 22, cy, 150 + d * 46, cy, 'mc-run'), arrow(150 + d * 52, cy, d, 0, 'mc-head', 9));
   [[54, 1], [246, -1]].forEach(([cx, sun], i) => {
     out.push(dot(cx, cy, R, 'mc-node'));
@@ -59,7 +59,7 @@ export function aircell(m, L) {
   out.push(line(b - 12, 224, a + 18, 224, 'mc-arc'), arrow(a + 6, 224, -1, 0, 'mc-head', 14));
   out.push(path('M46 108C34 108 34 92 46 90C40 78 56 68 66 76C70 62 94 64 96 78C110 76 114 100 98 108Z', 'mc-cloud'));
   for (const x of [56, 70, 84]) out.push(line(x, 116, x - 5, 134, 'mc-rain'));
-  out.push(dot(236, 76, 16, 'mc-wait'), el('circle', { class: 'mc-stop', cx: 236, cy: 76, r: 16, fill: 'none' }));
+  out.push(dot(236, 76, 16, 'mc-sun'), el('circle', { class: 'mc-stop', cx: 236, cy: 76, r: 16, fill: 'none' }));
   for (let k = 0; k < 8; k++) out.push(line(236 + 22 * Math.cos(rad(k * 45)), 76 + 22 * Math.sin(rad(k * 45)), 236 + 30 * Math.cos(rad(k * 45)), 76 + 30 * Math.sin(rad(k * 45)), 'mc-veil'));
   out.push(...text(46, 176, L(m.up), { width: 96, anchor: 'start', cls: 'mc-b' }), ...text(b + 12, 176, L(m.down), { width: 104, anchor: 'start', cls: 'mc-b' }));
   out.push(...text(a, 296, L(m.equator), { width: 70, cls: 'mc-m' }), ...text(b, 296, L(m.thirty), { width: 90, cls: 'mc-m' }));

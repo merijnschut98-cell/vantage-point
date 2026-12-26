@@ -59,3 +59,10 @@ test('bath: the drain stream is half the tap stream, and wrong data is refused',
   const m = models['world.earth.greenhouse.bath'];
   assert.throws(() => drawing({ ...m, draw: { ...m.draw, drain: 3 } }, 'nl'));
 });
+
+test('the sun has a colour of its own, in both themes', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.equal(css.match(/^\s*--sun:/gm).length, 3);
+  for (const id of ['zones.seasons', 'projection.time']) assert.ok(ofClass(of(id).nodes, 'mc-sun', 'circle').length, id);
+});
