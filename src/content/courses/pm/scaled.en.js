@@ -3190,7 +3190,7 @@ export default {
           id: 'nexus',
           title: 'Nexus: events added',
           teach: [
-            'Nexus keeps the teams more separate and adds events. In Cross-Team Refinement the teams refine the work together and look for dependencies before they turn up in the sprint. Nexus Sprint Planning aligns the work. In the Nexus Daily Scrum representatives look at the integrated result.\n\nOne Nexus Sprint Review shows the whole instead of three separate pieces.',
+            'Nexus keeps the teams more separate and adds events. In Cross-Team Refinement the teams refine the work together and look for dependencies before they turn up in the sprint. Nexus Sprint Planning aligns the work. In the Nexus Daily Scrum representatives look at the integrated result.\n\nOne Nexus Sprint Review shows the whole and replaces the teams’ own reviews. In the Nexus Sprint Retrospective they then discuss together what can be better.',
           ],
           why: [
             'Teams that stay apart discover dependencies late. Extra events let them look ahead together and look at the result together, so a bottleneck does not first appear during the sprint.',

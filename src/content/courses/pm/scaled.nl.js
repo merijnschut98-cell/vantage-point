@@ -3190,7 +3190,7 @@ export default {
           id: 'nexus',
           title: 'Nexus: events erbij',
           teach: [
-            'Nexus houdt de teams meer los van elkaar en voegt events toe. In Cross-Team Refinement verfijnen de teams samen het werk en zoeken ze afhankelijkheden vóórdat die in de sprint opduiken. Nexus Sprint Planning stemt het werk af. In de Nexus Daily Scrum kijken vertegenwoordigers naar het geïntegreerde resultaat.\n\nÉén Nexus Sprint Review laat het geheel zien in plaats van drie losse stukken.',
+            'Nexus houdt de teams meer los van elkaar en voegt events toe. In Cross-Team Refinement verfijnen de teams samen het werk en zoeken ze afhankelijkheden vóórdat die in de sprint opduiken. Nexus Sprint Planning stemt het werk af. In de Nexus Daily Scrum kijken vertegenwoordigers naar het geïntegreerde resultaat.\n\nEén Nexus Sprint Review laat het geheel zien en vervangt de reviews van de teams. In de Nexus Sprint Retrospective bespreken ze daarna samen wat beter kan.',
           ],
           why: [
             'Teams die los blijven, ontdekken afhankelijkheden pas laat. Extra events laten ze samen vooruitkijken en samen naar het resultaat kijken, zodat een knelpunt niet pas in de sprint opduikt.',
