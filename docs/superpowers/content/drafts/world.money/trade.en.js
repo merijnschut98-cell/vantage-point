@@ -590,17 +590,17 @@ export default {
           why: 'The US had earlier restricted the export of chips and chip machines to China, so many saw this as an answer to that. China itself did not say so: it named security. Keep apart what a government says and what others read into it.',
         },
         {
-          q: 'A client buys 98 percent of a metal in one country. He wants to lower the risk without breaking the relationship. Which approach fits what the EU calls de-risking?',
+          q: 'A client buys 98 percent of a metal in one country. He wants to be less vulnerable, but keep the relationship. Approving a new supplier takes a year. What fits de-risking, as the EU calls it?',
           hint: 'Test each option against both of the client’s wishes.',
-          options: ['Stop trade with that country at once', 'Build a second source and stock and keep trading', 'Tackle the risk once deliveries from that country stall', 'Order the same amount from the same country at a fixed price'],
-          answer: 'Build a second source and stock and keep trading',
-          why: 'De-risking means: becoming less vulnerable and still trading. With a second source and stock you can carry on if that country stops delivering. A fixed price does not help then, because you still have no other address. Stopping the trade would break the relationship.',
+          options: ['Switch over completely to another country in a year', 'Keep buying there and build up a second source now', 'Keep buying there and find another country if supply fails', 'Keep buying there and fix the price for a full year'],
+          answer: 'Keep buying there and build up a second source now',
+          why: 'De-risking is becoming less vulnerable and still trading. Looking for another country once supply fails is too late, because approval takes a year. A fixed price helps when the price is the risk, not when nothing arrives. Switching over completely is called decoupling.',
         },
         {
-          q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What does that national figure not show you?',
+          q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What can you not tell from that national figure?',
           hint: 'Think about where new jobs arise and who gets them.',
-          options: ['That a loss in one place is not made good in another by itself', 'That the study of the region gave exports far too much weight', 'That in reality no jobs were lost anywhere in the country', 'That cheap imports also brought new factories to the region itself'],
-          answer: 'That a loss in one place is not made good in another by itself',
+          options: ['Whether those who lost a job also got one of the new ones', 'Whether exports brought any new jobs to the country', 'Whether the country lost jobs to trade on balance', 'Whether the new jobs roughly made up for the loss'],
+          answer: 'Whether those who lost a job also got one of the new ones',
           why: 'A new job in a port city does not help someone who lost his work in another town. Not everyone can move or learn another trade. In a national total, losses and gains cancel out, so it does not show you that.',
         },
         {
@@ -613,11 +613,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Your client makes chips and hears in 2023 that China is introducing a licence for gallium. He thinks nothing will be delivered any more. What do you explain?',
+          q: 'It is summer 2023. Your Dutch client makes chips and needs gallium from China. China introduces an export licence for that metal, aimed, it says, at no particular country. What do you explain to your client?',
           hint: 'Compare a licence with a ban.',
-          options: ['Exports can go on, but the exporter must ask permission', 'Exports to countries outside China are banned', 'Exports are free as long as the buyer is not from the US', 'Exports now have to run through a trader in the EU'],
-          answer: 'Exports can go on, but the exporter must ask permission',
-          why: 'A licence requirement is not a ban. Exports can still be delayed or refused though, so a second source and some stock remain wise.',
+          options: ['Delivery can go on, but it depends on permission', 'Delivery stops, because a licence is really a ban', 'Delivery simply continues: the licence is a formality', 'Delivery goes on as before, as this is aimed at the US'],
+          answer: 'Delivery can go on, but it depends on permission',
+          why: 'With a licence the metal may leave if China says yes. That is not a ban, but the yes can come late or not at all. So it is no formality either. The rule covers exports to any country, so your client too. A second source and some stock remain wise.',
         },
         {
           q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Select all that apply.',

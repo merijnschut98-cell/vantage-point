@@ -589,17 +589,17 @@ export default {
           why: 'Eerder had Amerika de uitvoer van chips en chipmachines naar China beperkt, dus velen zagen dit als antwoord daarop. China zelf zei dat niet: het noemde veiligheid. Houd uit elkaar wat een regering zegt en wat anderen erin lezen.',
         },
         {
-          q: 'Een klant koopt 98 procent van een metaal bij één land. Hij wil de risico’s verkleinen zonder de relatie te breken. Welke aanpak past bij wat de EU de-risking noemt?',
+          q: 'Een klant koopt 98 procent van een metaal in één land. Hij wil minder kwetsbaar zijn, maar de relatie houden. Een nieuwe leverancier goedkeuren duurt een jaar. Wat past bij de-risking, zoals de EU dat noemt?',
           hint: 'Toets elke optie aan allebei de wensen van de klant.',
-          options: ['De handel met dat land per direct stoppen', 'Een tweede bron en voorraad opbouwen en blijven handelen', 'Het risico aanpakken zodra de levering uit dat land stokt', 'Dezelfde hoeveelheid bij hetzelfde land tegen een vaste prijs bestellen'],
-          answer: 'Een tweede bron en voorraad opbouwen en blijven handelen',
-          why: 'De-risking betekent: minder kwetsbaar worden en toch blijven handelen. Met een tweede bron en voorraad kun je door als dat land stopt met leveren. Een vaste prijs helpt dan niet, want je hebt nog steeds geen ander adres. Stoppen met de handel zou juist de relatie breken.',
+          options: ['In een jaar helemaal overstappen naar een ander land', 'Daar blijven kopen en nu een tweede bron opbouwen', 'Daar blijven kopen en bij een tekort een ander land zoeken', 'Daar blijven kopen en de prijs voor een jaar vastleggen'],
+          answer: 'Daar blijven kopen en nu een tweede bron opbouwen',
+          why: 'De-risking is minder kwetsbaar worden en toch blijven handelen. Pas bij een tekort een ander land zoeken is te laat, want goedkeuren duurt een jaar. Een vaste prijs helpt als de prijs het risico is, niet als er niets meer komt. Helemaal overstappen heet ontkoppeling.',
         },
         {
-          q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat zie je niet aan dat landelijke cijfer?',
+          q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat kun je uit dat landelijke cijfer niet halen?',
           hint: 'Denk aan waar de nieuwe banen ontstaan en wie ze krijgt.',
-          options: ['Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere', 'Dat de studie over de regio de uitvoer veel te zwaar heeft meegeteld', 'Dat er in werkelijkheid in het hele land geen banen verloren gingen', 'Dat goedkope invoer ook in de regio zelf nieuwe fabrieken meebracht'],
-          answer: 'Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere',
+          options: ['Of wie zijn baan verloor, ook een van de nieuwe kreeg', 'Of er door de uitvoer ook nieuwe banen bij kwamen', 'Of het land door de handel onder de streep banen verloor', 'Of de nieuwe banen het verlies ongeveer goedmaakten'],
+          answer: 'Of wie zijn baan verloor, ook een van de nieuwe kreeg',
           why: 'Een nieuwe baan in een havenstad helpt iemand niet die in een ander dorp zijn werk verloor. Verhuizen of een ander vak leren lukt niet iedereen. In een landelijk totaal vallen verlies en winst tegen elkaar weg, dus dat zie je er niet aan.',
         },
         {
@@ -612,11 +612,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Je klant maakt chips en hoort in 2023 dat China een vergunning invoert voor gallium. Hij denkt dat er niets meer geleverd wordt. Wat leg je uit?',
+          q: 'Het is zomer 2023. Je Nederlandse klant maakt chips en heeft gallium uit China nodig. China voert voor dat metaal een exportvergunning in, naar eigen zeggen tegen geen bepaald land. Wat leg je je klant uit?',
           hint: 'Vergelijk een vergunning met een verbod.',
-          options: ['Uitvoer kan nog, maar de exporteur moet toestemming vragen', 'Uitvoer naar landen buiten China is verboden', 'Uitvoer kan vrij, zolang de klant niet uit de VS komt', 'Uitvoer loopt voortaan via een tussenhandelaar in de EU'],
-          answer: 'Uitvoer kan nog, maar de exporteur moet toestemming vragen',
-          why: 'Een vergunningplicht is geen verbod. Wel kan de uitvoer later of niet doorgaan, dus een tweede bron en wat voorraad blijven verstandig.',
+          options: ['Levering kan doorgaan, maar hangt af van toestemming', 'Levering stopt, want een vergunning is in feite een verbod', 'Levering loopt gewoon door, want dit is een formaliteit', 'Levering loopt gewoon door, want dit gaat om de VS'],
+          answer: 'Levering kan doorgaan, maar hangt af van toestemming',
+          why: 'Met een vergunning mag het metaal weg als China ja zegt. Dat is geen verbod, maar het ja kan later komen of uitblijven. Daarom is het ook geen formaliteit. De regel geldt voor de uitvoer naar elk land, dus ook voor jouw klant. Een tweede bron en wat voorraad blijven verstandig.',
         },
         {
           q: 'Een regering denkt erover de uitvoer van een machine naar een bepaald land te verbieden. Welke vragen helpen om te wegen of dat verstandig is? Kies alle juiste.',
