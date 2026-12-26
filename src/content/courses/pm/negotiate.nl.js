@@ -22,6 +22,7 @@ export default {
         {
           "id": "position",
           "title": "Standpunt en belang",
+          "model": { "id": "pm.negotiate.interests.position", "after": 0 },
           "teach": [
             "Een standpunt is wat iemand zegt te willen: “We moeten het rapport vrijdag hebben”, “De prijs moet 10% omlaag”. Een belang is waarom hij dat wil: een directieoverleg op maandag, een bezuiniging die hij moet laten zien.\n\nRoger Fisher en William Ury noemen hun methode principieel onderhandelen, ook wel de Harvard-methode (Getting to Yes, 1981): wie over standpunten onderhandelt, graaft zich in; wie naar belangen kijkt, ziet ruimte voor opties."
           ],
@@ -264,6 +265,7 @@ export default {
         {
           "id": "theirs",
           "title": "Het alternatief van de ander",
+          "model": { "id": "pm.negotiate.batna.theirs", "after": 0 },
           "teach": [
             "Schat ook die van hen in. Wat gebeurt er met hen zonder deal: een andere leverancier, het zelf doen, wachten?\n\nDe ruimte tussen jouw ondergrens en die van hen is de ZOPA, de zone waarin een akkoord mogelijk is. Is die er niet, dan maakt geen enkele slimme formulering een deal; verander dan wat er op tafel ligt."
           ],
@@ -481,6 +483,7 @@ export default {
         {
           "id": "sheet",
           "title": "Het voorbereidingsblad",
+          "model": { "id": "pm.negotiate.prepare.sheet", "after": 1 },
           "teach": [
             "Op dit niveau bereid je voor op papier, niet in je hoofd. Deepak Malhotra en Max Bazerman (Negotiation Genius, 2007) stellen dat veel fouten vóór het gesprek ontstaan: mensen bereiden hun eigen verhaal voor en gokken naar dat van de ander.\n\nEen voorbereidingsblad heeft per kant vijf regels: de onderhandelpunten (issues), de prioriteiten, de BATNA, de ondergrens en het streefpunt (target point), de uitkomst waar je op mikt. Vul de kant van de ander in als schatting, en markeer wat je nog moet uitzoeken.",
             "Onderhandelpunten zijn de losse dingen waarover je afspraken kunt maken: tarief, dagen, startdatum, scope, betaaltermijn, wie de data aanlevert. Zet ze allemaal op een rij, niet alleen de prijs.\n\nRangschik ze dan: welke drie zijn voor jou het belangrijkst, en welke denk je voor hen? Waar de volgorde verschilt, kun je later ruilen. Waar die gelijk is, verwacht je een stevig gesprek en bereid je een eerlijke maatstaf voor, een meetlat die beide partijen kunnen checken."
@@ -944,6 +947,7 @@ export default {
         {
           "id": "anchor",
           "title": "Het eerste getal trekt",
+          "model": { "id": "pm.negotiate.anchor.anchor", "after": 0 },
           "teach": [
             "Verankering (Tversky en Kahneman, 1974): het eerste getal in de kamer trekt ieders schatting naar zich toe, zelfs als iedereen weet dat het willekeurig is. Bij onderhandelen voorspelt het eerste bod sterk waar de deal uitkomt (Galinsky en Mussweiler, 2001). Ken je de markt goed, dan loont het meestal om zelf het eerste getal op tafel te leggen."
           ],
@@ -1189,6 +1193,7 @@ export default {
         {
           "id": "pattern",
           "title": "Je concessiepatroon",
+          "model": { "id": "pm.negotiate.concede.pattern", "after": 0 },
           "teach": [
             "De grootte en het ritme van je stappen zenden een boodschap. Je concessiepatroon (concession pattern) is dat ritme. Stappen die kleiner worden, van 2 dagen naar 1 naar een halve, vertellen de ander dat je dicht bij je grens zit. Stappen die gelijk blijven of groeien, vertellen dat er nog genoeg ruimte is. Dat is gangbaar advies van onderhandeltrainers, geen wet.\n\nGeef ook langzaam: een grote concessie in de eerste minuten laat je openingsbod lijken alsof je het nooit meende."
           ],
@@ -1409,6 +1414,7 @@ export default {
         {
           "id": "value",
           "title": "Waarde claimen en creëren",
+          "model": { "id": "pm.negotiate.package.value", "after": 1 },
           "teach": [
             "In de meeste deals zitten twee soorten waarde. Waarde claimen is verdelen wat er is: elke euro van het tarief af is van jou of van hen. Dat is verdelend onderhandelen (distributive). Waarde creëren is het geheel groter maken, door punten te ruilen die de twee kanten verschillend waarderen: integratief onderhandelen (integrative).\n\nDe meeste echte deals hebben allebei. De fout is een deal met vijf punten behandelen als vijf losse gevechten.",
             "Uitruilen (logrolling) is ruilen tussen punten: jij geeft toe op wat voor jou minder belangrijk is en voor hen meer, en zij omgekeerd. De onderhandelingsonderzoeker Dean Pruitt beschreef het in de jaren tachtig; het is de motor van elke pakketdeal.\n\nVoorbeeld: de klant vindt de startdatum het belangrijkst, jij de scope. Je start vroeg; zij houden de volledige scope. Allebei krijgen ze hun hoogste prioriteit."
@@ -1428,6 +1434,7 @@ export default {
         {
           "id": "meso",
           "title": "MESO’s: meerdere pakketten",
+          "model": { "id": "pm.negotiate.package.meso", "after": 0 },
           "teach": [
             "MESO’s, multiple equivalent simultaneous offers, zijn twee of drie pakketten die voor jou evenveel waard zijn en die je tegelijk aanbiedt: “Optie A: 20 dagen, start in maart. Optie B: 18 dagen, start in mei, en jullie planner haalt de data op.” Hun keuze laat zien wat zij waarderen.\n\nOnderzoek van Geoffrey Leonardelli, Adam Galinsky en collega’s (2019) wijst erop dat MESO’s kunnen helpen: ze verankeren, komen over als een oprechtere en coöperatievere poging om eruit te komen, en kunnen tot een grotere gezamenlijke winst leiden."
           ],
@@ -2749,6 +2756,7 @@ export default {
         {
           "id": "yesnoyes",
           "title": "Ja, nee, ja",
+          "model": { "id": "pm.negotiate.no.yesnoyes", "after": 0 },
           "teach": [
             "Als je overal ja op zegt, is je ja minder waard en is je werk te laat. William Ury’s “positieve nee” (2007) heeft drie delen: ja, nee, ja.\n\nEerst het ja tegen wat je beschermt, zoals een belofte aan een klant of de kwaliteit van het werk. Dan een duidelijk nee. Dan een ja tegen iets anders: een optie, een ruil, een later moment."
           ],
@@ -2996,6 +3004,7 @@ export default {
         {
           "id": "modes",
           "title": "Vijf conflictstijlen",
+          "model": { "id": "pm.negotiate.assert.modes", "after": 0 },
           "teach": [
             "Kenneth Thomas en Ralph Kilmann (1974) beschrijven vijf conflictstijlen (conflict modes) op twee assen, assertiviteit en coöperativiteit: concurreren, samenwerken, compromis sluiten, vermijden en toegeven. Geen ervan is altijd goed. Geef toe op wat jou weinig kan schelen, werk samen op wat voor allebei telt, en concurreer alleen op je rode lijnen.\n\nHet risico voor een junior is overal standaard vermijden of toegeven, zodat je ja en je stilte als vanzelfsprekend worden gezien."
           ],
@@ -3219,6 +3228,7 @@ export default {
         {
           "id": "fvr",
           "title": "Feit, visie, verzoek",
+          "model": { "id": "pm.negotiate.senior.fvr", "after": 1 },
           "teach": [
             "Het oneens zijn met wie boven je staat, hoort bij waar klanten je voor betalen. Ze huren geen consultant in om hun eigen mening terug te horen.\n\nHet onderzoek van Amy Edmondson naar psychologische veiligheid (1999), het gedeelde gevoel dat je veilig je mond kunt opendoen, vragen kunt stellen en het oneens kunt zijn, laat zien dat teams met meer daarvan meer leren. Jij helpt dat op gang door het zelf goed te doen.",
             "Gebruik feit-visie-verzoek: bereid drie dingen voor en houd ze uit elkaar, het feit, je visie en je verzoek.\n\n“De data van de laatste 12 weken laat X zien” is het feit. “Ik denk dat dat Y betekent” is je visie. “Ik wil voorstellen Z te checken voordat we besluiten” is je verzoek.\n\nEen helder verzoek maakt van onenigheid een volgende stap."
@@ -3488,6 +3498,7 @@ export default {
         {
           "id": "bridge",
           "title": "Een gouden brug bouwen",
+          "model": { "id": "pm.negotiate.escalate.bridge", "after": 0 },
           "teach": [
             "Bouw een gouden brug (golden bridge), een beeld dat Ury in Getting Past No (1991) gebruikt: maak het de ander makkelijk om ja te zeggen zonder gezichtsverlies. Erken hun zorgen, laat ze een manier om van mening te veranderen (“met de nieuwe data is het logisch om er opnieuw naar te kijken”), en laat hen het besluit aankondigen.\n\nNa het besluit: de cirkel sluiten (close the loop). Bedank ze, voer het volledig uit, en speel de discussie niet opnieuw af."
           ],

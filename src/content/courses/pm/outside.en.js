@@ -286,6 +286,7 @@ export default {
         {
           "id": "trap",
           "title": "The Dunning-Kruger trap",
+          "model": { "id": "pm.outside.humility.trap", "after": 0 },
           "teach": [
             "The trap is the Dunning-Kruger effect: in experiments by David Dunning and Justin Kruger (1999), people with the least skill in a task tended to overestimate their score the most. Later researchers argue about how big the effect is, and some think part of it is a statistical artefact, but the warning holds for you: after three weeks in a new field you feel you understand it, and that is exactly when you start making confident mistakes."
           ],
@@ -774,6 +775,7 @@ export default {
         {
           "id": "three",
           "title": "Goal, risks and decisions stay yours",
+          "model": { "id": "pm.outside.keep.three", "after": 0 },
           "teach": [
             "You can hand over a lot of the content, but three things stay with you: the goal, the risks and the decisions. Hand those over and you’re no longer leading the project; you’re reporting on it.\n\nThe project goal is the one-line result the project exists for, with a number and a date. Experts optimise their part; only you keep asking whether the parts still add up to the goal."
           ],
@@ -1294,6 +1296,7 @@ export default {
         {
           "id": "premortem",
           "title": "The premortem",
+          "model": { "id": "pm.outside.fail.premortem", "after": 0 },
           "teach": [
             "A premortem is a structured version of the first question. Gary Klein described it in Harvard Business Review (2007): the team imagines the project has already failed and each person writes down why, before anyone speaks.\n\nKlein cites a study (Mitchell, Russo and Pennington, 1989) in which people who imagined an event had already happened came up with about 30% more reasons for it. It counted reasons, not their quality, but more candidates is what you want here. Writing first stops the senior voice from setting the tone."
           ],
@@ -1565,6 +1568,7 @@ export default {
         {
           "id": "reference",
           "title": "Reference classes",
+          "model": { "id": "pm.outside.estimates.reference", "after": 0 },
           "teach": [
             "A reference class is a group of similar past projects you use as a yardstick. Kahneman and Bent Flyvbjerg recommend it: instead of reasoning from the plan, ask “how long did the last five interfaces like this take?”\n\nFlyvbjerg and Gardner (How Big Things Get Done, 2023) report from a database of about 16,000 projects, mostly large ones, that only 8.5% hit both budget and schedule, and only 0.5% also delivered the promised benefits. A base rate like that beats a confident plan."
           ],
@@ -2566,6 +2570,7 @@ export default {
         {
           "id": "drivers",
           "title": "Autonomy, mastery, purpose",
+          "model": { "id": "pm.outside.time.drivers", "after": 0 },
           "teach": [
             "Motivation. Daniel Pink (Drive, 2009), building on self-determination theory by the psychologists Edward Deci and Richard Ryan, names three drivers for knowledge work: autonomy, mastery and purpose.\n\nAutonomy is control over how they do the work. Mastery is getting better at something that matters to them. Purpose is seeing what the work is for."
           ],
@@ -3289,6 +3294,7 @@ export default {
         {
           "id": "doors",
           "title": "One-way and two-way doors",
+          "model": { "id": "pm.outside.decide.doors", "after": 0 },
           "teach": [
             "Outside your field you will rarely have certainty. The skill is deciding well with what you have, and knowing when it isn’t your decision to make.\n\nFirst ask: is it a reversible decision, one you can undo at low cost, or not? Jeff Bezos (shareholder letter for 2015, published in 2016) called irreversible ones one-way doors: walk through and you can’t come back. Reversible ones are two-way doors."
           ],
@@ -3843,6 +3849,7 @@ export default {
         {
           "id": "contribute",
           "title": "Days 61–90: contribute",
+          "model": { "id": "pm.outside.learnfast.contribute", "after": 0 },
           "teach": [
             "Days 61–90: contribute. By now you should be able to explain the project in plain words to an outsider, name the three biggest technical risks and why, and ask questions experts find useful.\n\nTest yourself: explain the system to someone outside the project in five minutes. Where you stumble is what to learn next."
           ],
