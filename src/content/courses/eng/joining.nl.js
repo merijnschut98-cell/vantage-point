@@ -4125,13 +4125,13 @@ export default {
         {
           q: 'Een autofabrikant lijmt aluminium delen op staal. Over vijftien jaar gaan die auto’s naar de sloop. Welk probleem krijgt de sloper met die delen?',
           options: [
-            'De delen zijn te zwaar om te recyclen',
+            'Aluminium kan maar één keer worden gerecycled',
             'De twee metalen zijn lastig te scheiden',
             'De lijm wordt met de jaren giftig',
-            'Ze roesten niet en blijven te lang goed',
+            'De lijm is dan vergaan en de delen vallen los',
           ],
           answer: 'De twee metalen zijn lastig te scheiden',
-          why: 'Een smelterij wil aluminium bij aluminium en staal bij staal. Zitten ze aan elkaar gelijmd, dan komt het een bij het ander in de oven en wordt het metaal minder waard. Losmaken kost veel tijd.',
+          why: 'Een smelterij wil aluminium bij aluminium en staal bij staal. Zitten ze aan elkaar gelijmd, dan komt het een bij het ander in de oven en wordt het metaal minder waard. De lijm is gemaakt om de hele levensduur te houden, dus losmaken kost veel tijd.',
         },
         {
           q: 'Een fabrikant wil dat een monteur de vloer van een busje later kan vervangen. De ontwerper stelt vier manieren voor om de vloer vast te zetten. Welke past niet bij die wens?',
@@ -4168,10 +4168,10 @@ export default {
             'Lassen is te duur voor grote series',
             'Lassers mogen volgens de norm niet met kunststof werken',
             'De materialen smelten bij te verschillende temperaturen',
-            'Lassen werkt het best op staalplaat met een deklaag',
+            'Een las kan niet tegen het dichtslaan van de deur',
           ],
           answer: 'De materialen smelten bij te verschillende temperaturen',
-          why: 'Smelten werkt alleen als de materialen op elkaar lijken. Bij staal naast aluminium of kunststof ontstaan brosse verbindingen of smelt het ene al ver voordat het andere warm wordt.',
+          why: 'Smelten werkt alleen als de materialen op elkaar lijken. Bij staal naast aluminium ontstaan brosse verbindingen, en kunststof is al gesmolten ver voordat het metaal warm genoeg is. Staal op staal kan wel: een auto heeft duizenden laspunten, dus de grote serie of het dichtslaan is niet het probleem.',
         },
       ],
       practice: [

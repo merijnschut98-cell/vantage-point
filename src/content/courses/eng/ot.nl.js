@@ -1626,10 +1626,10 @@ export default {
             "60 stuks, omdat de nachtdienst nog niet is teruggemeld",
             "40 stuks, omdat lijn 3 de late dienst pas om tien uur meldt",
             "25 stuks, evenveel als er bij de ploegwissel zijn getest",
-            "12 stuks; vorige week waren het er 8, en niemand weet waarom"
+            "12 stuks; eergisteren 4 en gisteren 8, en niemand weet waarom"
           ],
-          "answer": "12 stuks; vorige week waren het er 8, en niemand weet waarom",
-          "why": "Voor drie verschillen is er een verklaring, ook al zijn ze groter. Een klein verschil dat groeit zonder verklaring wijst op een koppeling die berichten kwijtraakt zonder foutmelding. Wacht je, dan kloppen je voorraad en je planning steeds minder."
+          "answer": "12 stuks; eergisteren 4 en gisteren 8, en niemand weet waarom",
+          "why": "Voor de drie grotere verschillen is er een verklaring: die lossen op of zijn bekend. Een klein verschil dat elke dag groeit en dat niemand kan verklaren, wijst op een koppeling die berichten kwijtraakt zonder foutmelding. Wacht je, dan kloppen je voorraad en je planning steeds minder."
         }
       ],
       "practice": [
@@ -3147,13 +3147,13 @@ export default {
         {
           "q": "Een programmeur heeft het programma van een machine aangepast, ook het stuk voor het lichtscherm dat hem moet stoppen. De ploeg wil weer starten. Wat moet eerst gebeuren?",
           "options": [
-            "Niets extra’s, als de machine bij een proefronde goed draait",
-            "De operator vragen om deze week extra op te letten",
+            "Een proefronde draaien; loopt die goed, dan mag hij aan",
+            "Een reservekopie van het nieuwe programma maken",
             "Testen of het lichtscherm de machine nog stopt",
             "Voor de machine een nieuwe CE-markering aanvragen"
           ],
           "answer": "Testen of het lichtscherm de machine nog stopt",
-          "why": "Een lichtscherm dat niet meer stopt, is levensgevaarlijk, en aan een draaiende machine zie je dat niet. Daarom wordt een veiligheidsfunctie na een wijziging opnieuw getest: valideren. Opletten vervangt dat niet. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine."
+          "why": "Een lichtscherm dat niet meer stopt, is levensgevaarlijk, en in een gewone proefronde zie je dat niet. Daarom wordt een veiligheidsfunctie na een wijziging opnieuw getest: valideren. Een reservekopie is ook nodig, maar beschermt niemand. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine."
         },
         {
           "q": "Een storing dwingt tot een snelle aanpassing van een PLC-programma. Wat is het verschil tussen zo’n spoedwijziging en een gewone wijziging?",

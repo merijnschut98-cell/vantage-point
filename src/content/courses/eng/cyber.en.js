@@ -1710,13 +1710,13 @@ export default {
         {
           "q": "The machine builder sometimes has to get into your machine from his office, to solve a fault. Hackers often come in through such a connection. Which arrangement is safest?",
           "options": [
-            "A standing account with a strong password, that stays open",
+            "One account with two-step login, that stays open for convenience",
             "An account per technician with two-step login, that you open each time",
             "Support software on the operator screen that stays on, for quick help",
             "A separate 4G modem in the cabinet, outside the plant network"
           ],
           "answer": "An account per technician with two-step login, that you open each time",
-          "why": "That way you know who is in, when and what the technician did, and the door is only open when needed. A standing account, support software that stays on or a separate modem is also open when nobody has asked for help. IT often does not even know that a modem in the cabinet is there."
+          "why": "That way you know who is in, when and what the technician did, and the door is only open when needed. An account that stays open, support software that stays on or a separate modem is also a way in when nobody has asked for help. IT often does not even know that a modem in the cabinet is there."
         },
         {
           hint: 'You can only patch a few flaws this quarter and many score high. What would help you choose?',

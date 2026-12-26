@@ -1624,10 +1624,10 @@ export default {
             "60 pieces, because the night shift has not been confirmed yet",
             "40 pieces, because line 3 confirms the late shift at ten o’clock",
             "25 pieces, as many as were tested at the shift change",
-            "12 pieces; last week it was 8, and nobody knows why"
+            "12 pieces; it was 4, then 8 yesterday, and nobody knows why"
           ],
-          "answer": "12 pieces; last week it was 8, and nobody knows why",
-          "why": "Three differences have an explanation, even though they are larger. A small difference that grows without an explanation points to an interface that loses messages without an error. If you wait, your stock and your planning get less and less right."
+          "answer": "12 pieces; it was 4, then 8 yesterday, and nobody knows why",
+          "why": "The three larger differences have an explanation: they clear up or are known. A small difference that grows daily and that nobody can explain points to an interface that loses messages without an error. If you wait, your stock and your planning get less and less right."
         }
       ],
       "practice": [
@@ -3142,13 +3142,13 @@ export default {
         {
           "q": "A programmer has changed the program of a machine, including the part for the light curtain that has to stop it. The crew wants to start again. What has to happen first?",
           "options": [
-            "Nothing extra, if the machine runs well in a trial",
-            "Ask the operator to watch the machine extra closely this week",
+            "Do a trial run; if it goes well, the machine may start",
+            "Make a backup copy of the new program",
             "Test whether the light curtain still stops the machine",
             "Ask the supplier for a new CE marking for the machine"
           ],
           "answer": "Test whether the light curtain still stops the machine",
-          "why": "A light curtain that no longer stops the machine can kill, and you cannot see that on a running machine. That is why a safety function is tested again after a change: validation. Paying attention does not replace it. A new CE marking only comes into play with a substantial change of the machine."
+          "why": "A light curtain that no longer stops the machine can kill, and you do not see that in a normal trial run. That is why a safety function is tested again after a change: validation. A backup copy is needed too, but protects nobody. A new CE marking only comes into play with a substantial change of the machine."
         },
         {
           "q": "A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?",

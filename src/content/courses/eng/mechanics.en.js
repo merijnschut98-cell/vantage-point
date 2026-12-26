@@ -609,13 +609,13 @@ export default {
           q: 'A supplier wants to make the steel bracket under a motor longer. You cannot check the calculation. Which questions help you hear whether it stays strong enough? Select all that apply.',
           kind: 'all',
           options: [
-            '“Will the bracket be painted again?”',
+            '“How many of these brackets have you sold so far?”',
             '“Where is the load on it heaviest?”',
-            '“Which brand are the bolts in the bracket?”',
+            '“Will the motor still sit at the same height?”',
             '“How is the section turned?”',
           ],
           answers: ['“Where is the load on it heaviest?”', '“How is the section turned?”'],
-          why: 'A bracket has it hardest where the bending moment is largest, usually at the wall. If you make it longer, that gets heavier. The way the section is turned says how well it copes: much better on its tall side than flat. With those two questions you find most mistakes.',
+          why: 'A bracket is loaded hardest where the bending moment is largest, usually where it is fixed. If you make it longer, that moment grows. The way the section is turned says how well it copes: much better on its tall side than flat. That many have been sold says nothing about this length and this motor.',
         },
       ],
       practice: [
@@ -1468,7 +1468,7 @@ export default {
           q: 'A crane hook must not break suddenly when it takes a blow. The supplier says: “Our steel is very hard, so that is fine.” You ask for an impact test. What do you explain to him? Select all that apply.',
           kind: 'all',
           options: [
-            'Hard and tough mean the same thing',
+            'A hard hook visibly bends first before it breaks',
             'In that test a pendulum smashes a small bar with a notch',
             'The test shows how hard the steel is',
             'Very hard steel is often strong, but not tough',
@@ -1479,7 +1479,7 @@ export default {
             'Very hard steel is often strong, but not tough',
             'The test measures how much energy the breaking takes',
           ],
-          why: 'The pendulum loses energy when it breaks the bar. The less high it swings on afterwards, the tougher the steel. Glass is a good example of hard but not tough: it is difficult to scratch and easy to break.',
+          why: 'The pendulum loses energy when it breaks the bar. The less high it swings on afterwards, the tougher the steel. Glass is a good example of hard but not tough. In the same way a hook that is too hard can snap at once, without bending first. That is dangerous: the load falls without warning.',
         },
         {
           q: 'Metal can snap in two all at once without bending: a brittle fracture. Four parts each have their own conditions. Which part is most at risk?',

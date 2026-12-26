@@ -613,8 +613,8 @@ export default {
         {
           q: 'Een waterleiding in een fabriek is te krap: er gaat te veel druk verloren. Vijf collega’s hebben een idee. Wie heeft gelijk? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['“Een tweede, gelijke leiding ernaast helpt niet, want er stroomt evenveel”', '“Een tweede leiding ernaast verdeelt het water en scheelt drukverlies”', '“Een dikkere leiding scheelt drukverlies, maar legt de productie stil”', '“Een dunnere leiding kost de pomp minder stroom”', '“Meet eerst per stuk leiding waar de druk verloren gaat”'],
-          answers: ['“Een tweede leiding ernaast verdeelt het water en scheelt drukverlies”', '“Een dikkere leiding scheelt drukverlies, maar legt de productie stil”', '“Meet eerst per stuk leiding waar de druk verloren gaat”'],
+          options: ['“Een tweede, gelijke leiding ernaast helpt niet, want er stroomt evenveel”', '“Een tweede leiding ernaast verdeelt het water en scheelt drukverlies”', '“Een dikkere leiding scheelt drukverlies, maar vervangen kost stilstand”', '“Een dunnere leiding kost de pomp minder stroom”', '“Meet eerst per stuk leiding waar de druk verloren gaat”'],
+          answers: ['“Een tweede leiding ernaast verdeelt het water en scheelt drukverlies”', '“Een dikkere leiding scheelt drukverlies, maar vervangen kost stilstand”', '“Meet eerst per stuk leiding waar de druk verloren gaat”'],
           why: 'Door twee gelijke leidingen gaat elk de helft van het water. Het drukverlies zakt dan naar ongeveer een kwart. Een dikkere leiding helpt ook, maar vraagt stilstand. In een dunnere leiding moet de pomp juist harder werken. Meten voorkomt dat je het verkeerde stuk vervangt.',
         },
         {

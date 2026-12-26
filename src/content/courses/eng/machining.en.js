@@ -1815,9 +1815,9 @@ export default {
         {
           q: 'An inspector measures a batch of steel plates. The holes sit a little away from the place on the drawing. Where do you look for the cause? Select all that apply.',
           kind: 'all',
-          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A demand on the drawing that is too tight', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
+          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A tolerance on the drawing that is too tight', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
           answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
-          why: 'A drill can slide sideways at the start, a tool that sticks out far bends, a wrong zero point shifts everything, and in a poor fixture the part lies askew. A tight demand moves nothing. It just leaves less room for these mistakes.',
+          why: 'A drill can slide sideways at the start, a tool that sticks out far bends, a wrong zero point shifts everything, and in a poor fixture the part lies askew. A tight tolerance moves nothing. It just leaves less room for these mistakes.',
         },
       ],
       situation: {

@@ -3072,10 +3072,10 @@ export default {
           why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt.',
         },
         {
-          q: 'Een fabriek stuurt versleten motoren naar een werkplaats. Als ze terugkomen, gaan ze weer op de plank. Bij welke groep reservedelen horen ze?',
-          options: ['Verbruiksdelen: die gebruik je op en bestel je weer bij', 'Revisiedelen: die laat je opknappen en gebruik je opnieuw', 'Verzekeringsdelen: die liggen klaar voor een zeldzame ramp', 'Dode voorraad: die ligt er zonder dat iemand ze nodig heeft'],
-          answer: 'Revisiedelen: die laat je opknappen en gebruik je opnieuw',
-          why: 'Een motor opknappen is veel goedkoper dan een nieuwe kopen. Hij gaat dus steeds rond: van de machine naar de werkplaats en terug op de plank. Zorg dat er een klaarligt terwijl de andere weg is.',
+          q: 'Een fabriek stuurt versleten motoren naar een werkplaats en legt ze daarna weer op de plank. Bij welke groep reservedelen horen ze?',
+          options: ['Verbruiksdelen: je bestelt nieuwe bij zodra er weinig liggen', 'Revisiedelen: er ligt er een klaar terwijl de andere weg is', 'Verzekeringsdelen: je hebt ze zelden nodig, maar dan meteen', 'Dode voorraad: de machine waar ze bij horen is weg'],
+          answer: 'Revisiedelen: er ligt er een klaar terwijl de andere weg is',
+          why: 'Een versleten motor laat je opknappen, vaak goedkoper dan een nieuwe kopen. Hij gaat dus rond: van de machine naar de werkplaats en terug op de plank. Een verbruiksdeel, zoals een filter, gooi je weg en bestel je opnieuw. Een verzekeringsdeel ligt er vooral voor een zeldzame, dure storing.',
         },
         {
           q: 'In een magazijn ligt vaak dode voorraad: delen die geld en ruimte kosten en waar niemand nog iets aan heeft. Welke van deze horen daarbij? Kies alle juiste antwoorden.',

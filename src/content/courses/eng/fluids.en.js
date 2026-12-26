@@ -613,8 +613,8 @@ export default {
         {
           q: 'A water pipe in a plant is too tight: too much pressure is lost. Five colleagues have an idea. Who is right? Select all that apply.',
           kind: 'all',
-          options: ['“A second, equal pipe does not help, because the same water flows”', '“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but stops production”', '“A narrower pipe costs the pump less electricity”', '“First measure per section where the pressure is lost”'],
-          answers: ['“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but stops production”', '“First measure per section where the pressure is lost”'],
+          options: ['“A second, equal pipe does not help, because the same water flows”', '“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but replacing it means downtime”', '“A narrower pipe costs the pump less electricity”', '“First measure per section where the pressure is lost”'],
+          answers: ['“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but replacing it means downtime”', '“First measure per section where the pressure is lost”'],
           why: 'With two equal pipes, half the water goes through each. The pressure loss then falls to about a quarter. A wider pipe helps too, but needs a stop. In a narrower pipe the pump has to work harder. Measuring keeps you from replacing the wrong section.',
         },
         {
@@ -2124,7 +2124,7 @@ export default {
         {
           q: 'A white plume comes out of a factory’s cooling tower. Warm water falls from top to bottom through a stream of air. How does the water lose most of its heat there?',
           hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
-          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
+          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that cools with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
           why: 'It is the same as with sweat: when water evaporates, it takes heat with it. In the tower the warm water falls through a stream of air. A small part evaporates, which cools the rest. That is why you have to keep topping up water, and why such a tower can make colder water than a dry cooler.',
         },

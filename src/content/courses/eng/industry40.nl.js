@@ -1556,12 +1556,12 @@ export default {
           "q": "Op een scherm boven de lijn is een vak groen als het goed gaat en rood als het fout gaat. Een collega wil er ook een vinkje of een kruis in. Waarom is dat een goed idee?",
           "options": [
             "Veel mannen zien rood en groen slecht uit elkaar",
-            "Rode en groene schermen slijten sneller",
-            "Rood en groen zijn verboden in ISO-normen",
-            "Schermen kunnen rood en groen niet tegelijk tonen"
+            "Een kruis laat ook zien hoe ernstig de storing is",
+            "Rood en groen mogen van de norm niet naast elkaar",
+            "Een vinkje of kruis laat zien waardoor het misgaat"
           ],
           "answer": "Veel mannen zien rood en groen slecht uit elkaar",
-          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Zet er daarom een woord of een teken bij, zoals een vinkje of een kruis. Dan kan iedereen het lezen."
+          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Met een vinkje of een kruis kan iedereen het lezen. Meer dan “goed” of “fout” zegt zo’n teken niet: hoe erg het is en waardoor het komt, moet je er nog bij zetten."
         },
         {
           "q": "Boven de lijn hangt een lamp waarmee een operator laat zien dat er hulp nodig is. Welk hulpmiddel is dat?",

@@ -553,11 +553,11 @@ export default {
           "options": [
             "Een update voor een machine duurt een paar dagen",
             "Een update vraagt vaak stilstand en raakt soms de garantie",
-            "IT-afdelingen mogen volgens de wet niet in fabrieken werken",
+            "Voor zulke computers maken leveranciers geen updates",
             "Deze apparaten hebben geen beveiligingsupdates nodig, want ze hangen niet aan internet"
           ],
           "answer": "Een update vraagt vaak stilstand en raakt soms de garantie",
-          "why": "Een kantoor-pc start ’s avonds even opnieuw op, maar een lijn staat daarvoor stil. En installeer je iets wat de machinebouwer niet heeft getest, dan geeft hij soms geen garantie meer. Omdat updates dus laat komen, scherm je de machines af met een eigen netwerkdeel en een firewall."
+          "why": "Een kantoor-pc start ’s avonds even opnieuw op, maar een lijn staat daarvoor stil. Er zijn wel updates, maar installeer je iets wat de machinebouwer niet heeft getest, dan geeft hij soms geen garantie meer. Omdat updates dus laat komen, scherm je de machines af met een eigen netwerkdeel en een firewall."
         },
         {
           hint: 'Denk aan een doorgeefluik tussen keuken en restaurant. Waar dient het voor, en wie blijft aan welke kant?',
@@ -597,17 +597,17 @@ export default {
           "q": "IT maakt een apart, afgeschermd netwerk voor alles wat machines bestuurt (OT). De rest blijft op het kantoornetwerk. Wat zet je op het nieuwe netwerk? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Het ERP-systeem van kantoor",
+            "Het ERP-systeem, waar de orders vandaan komen",
             "Een PLC die een machine bestuurt",
-            "De laptops van kantoor",
+            "De laptop waarop de planner het weekplan maakt",
             "Een bedieningsscherm (HMI) bij een machine",
-            "De e-mailserver van kantoor"
+            "De server met de maandrapporten over stilstand"
           ],
           "answers": [
             "Een PLC die een machine bestuurt",
             "Een bedieningsscherm (HMI) bij een machine"
           ],
-          "why": "Vraag je af: beweegt er iets in de fabriek als dit systeem een opdracht geeft? Bij een PLC en het bedieningsscherm van een machine wel, dus dat is OT. Het ERP, de laptops en de e-mail verwerken gegevens. Valt e-mail uit, dan is dat lastig, maar er gaat geen machine anders door bewegen."
+          "why": "Vraag je af: beweegt er iets in de fabriek als dit systeem een opdracht geeft? Bij een PLC en het bedieningsscherm van een machine wel, dus dat is OT. Het ERP, het weekplan en de rapporten gaan wel over productie, maar verwerken alleen gegevens. Valt zo’n rapport uit, dan is dat lastig, maar er beweegt geen machine anders."
         }
       ],
       "practice": [
@@ -1744,7 +1744,7 @@ export default {
           "kind": "all",
           "options": [
             "Orders op papier gebruiken",
-            "Bij de lijn wachten tot IT de storing heeft verholpen",
+            "Doordraaien zonder te tellen en de aantallen later schatten",
             "Etiketten printen op een lokale printer",
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
@@ -1755,7 +1755,7 @@ export default {
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
           ],
-          "why": "Als het systeem uitvalt, moet de lijn verder kunnen met wat er dan nog is: papier, een printer die niet van het netwerk afhangt en een formulier. Oefenen hoort erbij, want tijdens een storing is er geen tijd om uit te zoeken hoe het werkt. Wachten tot IT klaar is, betekent gewoon stilstand."
+          "why": "Als het systeem uitvalt, moet de lijn verder kunnen met wat er dan nog is: papier, een printer die niet van het netwerk afhangt en een formulier. Oefen het vooraf, want tijdens een storing is er geen tijd om uit te zoeken hoe het werkt. Schat je de aantallen achteraf, dan klopt je voorraad niet meer."
         }
       ],
       "practice": [
@@ -2180,14 +2180,14 @@ export default {
           "q": "Een rapport telt minder stops dan de ploeg zelf zag. IT stuurt je de SQL-query achter het rapport. Je schrikt, want je bent geen programmeur. Wat klopt er? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "SQL is al sinds 1986 een standaard",
+            "SQL is al sinds 1986 een standaard, dus veel mensen kunnen hem lezen",
             "De query is de vraag die het rapport aan de database stelt",
             "Je moet SQL kunnen schrijven om hier met IT over te praten",
             "In de query kun je lezen welke stops zijn meegeteld",
             "In een ander databasesysteem kan de query er iets anders uitzien"
           ],
           "answers": [
-            "SQL is al sinds 1986 een standaard",
+            "SQL is al sinds 1986 een standaard, dus veel mensen kunnen hem lezen",
             "De query is de vraag die het rapport aan de database stelt",
             "In de query kun je lezen welke stops zijn meegeteld",
             "In een ander databasesysteem kan de query er iets anders uitzien"
@@ -2386,13 +2386,13 @@ export default {
         {
           "q": "Productie meldt een machinescore (OEE) van 78%, financiën meldt 64%. Ze gebruiken elk een eigen formule, en ieder overleg gaat over welk cijfer klopt. Wat is de beste oplossing?",
           "options": [
-            "Het rapport van de hoogste baas in het overleg voortaan leidend maken",
+            "Voortaan het cijfer van financiën gebruiken en dat van productie schrappen",
             "Eén leidende definitie per cijfer; varianten krijgen een andere naam",
             "Beide rapporten afschaffen en iedereen de ruwe data zelf laten analyseren",
             "Een tweede datawarehouse bouwen zodat beide afdelingen een eigen hebben"
           ],
           "answer": "Eén leidende definitie per cijfer; varianten krijgen een andere naam",
-          "why": "Beide formules kunnen goed zijn, maar onder één naam gaat elk overleg over welk cijfer klopt. Spreek dus af wat OEE betekent en geef de andere berekening een eigen naam. Een tweede datawarehouse of een baas die kiest, laat de twee betekenissen gewoon naast elkaar bestaan."
+          "why": "Beide formules kunnen goed zijn, maar onder één naam gaat elk overleg over welk cijfer klopt. Spreek dus af wat OEE betekent en geef de andere berekening een eigen naam. Schrap je het cijfer van productie, dan verliest de ploeg het zicht op haar verliezen. Een tweede datawarehouse laat de twee betekenissen gewoon bestaan."
         },
         {
           "q": "Twee rapporten geven dezelfde machine over dezelfde week een andere score. Jij zoekt uit hoe dat komt. Wat zijn waarschijnlijke verklaringen? Kies alle juiste antwoorden.",
@@ -3575,7 +3575,7 @@ export default {
             "De bouwers maken de update in de ontwikkelomgeving",
             "De lijn draait in de testomgeving alvast op de nieuwe versie",
             "Gebruikers controleren hem in acceptatie, die op productie lijkt",
-            "De update gaat meteen naar productie, want hij is klein",
+            "Na de test door IT gaat hij meteen naar productie, want hij is klein",
             "De lijn draait op de versie die in productie staat"
           ],
           "answers": [
@@ -3583,7 +3583,7 @@ export default {
             "Gebruikers controleren hem in acceptatie, die op productie lijkt",
             "De lijn draait op de versie die in productie staat"
           ],
-          "why": "In ontwikkeling bouwen ze, in test controleert IT, in acceptatie controleren de gebruikers, en op productie draait de lijn. Ook een kleine update kan de lijn stilleggen. Daarom gaat hij nooit rechtstreeks naar productie."
+          "why": "In ontwikkeling bouwen ze, in test controleert IT, in acceptatie controleren de gebruikers, en op productie draait de lijn. IT ziet of het programma werkt; de gebruikers zien of het in hun werk klopt. Ook een kleine update kan de lijn stilleggen, dus die stap sla je niet over."
         }
       ],
       "practice": [

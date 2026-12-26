@@ -553,11 +553,11 @@ export default {
           "options": [
             "An update for a machine takes a few days",
             "An update often needs a shutdown and can touch the warranty",
-            "IT departments are not allowed in plants by law",
-            "These devices need no security updates, because they aren’t on the internet"
+            "Suppliers do not make updates for such computers",
+            "These devices need no security updates, as they are not on the internet"
           ],
           "answer": "An update often needs a shutdown and can touch the warranty",
-          "why": "An office PC simply restarts in the evening, but a line has to stop for it. And if you install something the machine builder has not tested, the warranty may lapse. Because updates come late, you shield the machines with a network part of their own and a firewall."
+          "why": "An office PC simply restarts in the evening, but a line has to stop for it. There are updates, but if you install something the machine builder has not tested, the warranty may lapse. Because updates come late, you shield the machines with a network part of their own and a firewall."
         },
         {
           hint: 'Think of a serving hatch between a kitchen and a dining room. What is it for, and who stays on which side?',
@@ -597,17 +597,17 @@ export default {
           "q": "IT makes a separate, shielded network for everything that controls machines (OT). The rest stays on the office network. What do you put on the new network? Select all that apply.",
           "kind": "all",
           "options": [
-            "The office ERP system",
+            "The ERP system, where the orders come from",
             "A PLC that controls a machine",
-            "The laptops in the office",
+            "The laptop on which the planner makes the weekly plan",
             "An operator screen (HMI) at a machine",
-            "The email server of the office"
+            "The server with the monthly downtime reports"
           ],
           "answers": [
             "A PLC that controls a machine",
             "An operator screen (HMI) at a machine"
           ],
-          "why": "Ask yourself: does something in the plant move when this system gives a command? With a PLC and the operating screen of a machine it does, so that is OT. The ERP, the laptops and email process data. If email fails that is a nuisance, but no machine will move differently because of it."
+          "why": "Ask yourself: does something in the plant move when this system gives a command? With a PLC and the operator screen of a machine it does, so that is OT. The ERP, the weekly plan and the reports are about production, but only process data. If such a report fails that is a nuisance, but no machine moves differently."
         }
       ],
       "practice": [
@@ -1744,7 +1744,7 @@ export default {
           "kind": "all",
           "options": [
             "Using orders on paper",
-            "Waiting at the line until IT has fixed the failure",
+            "Running on without counting and estimating the numbers later",
             "Printing labels on a local printer",
             "Counts on a form that is entered later",
             "Practising the procedure with the people who use it"
@@ -1755,7 +1755,7 @@ export default {
             "Counts on a form that is entered later",
             "Practising the procedure with the people who use it"
           ],
-          "why": "If the system fails, the line has to go on with what is left: paper, a printer that does not depend on the network, and a form. Practising is part of it, because during a failure there is no time to find out how it works. Waiting until IT is done simply means downtime."
+          "why": "If the system fails, the line has to go on with what is left: paper, a printer that does not depend on the network, and a form. Practise it beforehand, because during a failure there is no time to find out how it works. If you estimate the numbers afterwards, your stock is no longer right."
         }
       ],
       "practice": [
@@ -2180,14 +2180,14 @@ export default {
           "q": "A report counts fewer stops than the crew saw. IT sends you the SQL query behind the report. You are startled, because you are not a programmer. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "SQL has been a standard since 1986",
+            "SQL has been a standard since 1986, so many people can read it",
             "The query is the question the report asks the database",
             "You have to write SQL yourself to talk to IT about this",
             "In the query you can read which stops were counted",
             "In another database system the query can look slightly different"
           ],
           "answers": [
-            "SQL has been a standard since 1986",
+            "SQL has been a standard since 1986, so many people can read it",
             "The query is the question the report asks the database",
             "In the query you can read which stops were counted",
             "In another database system the query can look slightly different"
@@ -2386,13 +2386,13 @@ export default {
         {
           "q": "Production reports a machine score (OEE) of 78%, finance reports 64%. Each uses its own formula, and every meeting is about which figure is right. What is the best fix?",
           "options": [
-            "Make the report of the most senior boss in the meeting the leading one from now on",
+            "Use the finance figure from now on and drop the production one",
             "One leading definition per number; variants get a different name",
             "Scrap both reports and let people analyse the raw data themselves",
             "Build a second data warehouse so both departments have their own"
           ],
           "answer": "One leading definition per number; variants get a different name",
-          "why": "Both formulas can be sound, but under one name every meeting is about which figure is right. So agree what OEE means and give the other calculation a name of its own. A second data warehouse, or a boss who picks one, leaves the two meanings side by side."
+          "why": "Both formulas can be sound, but under one name every meeting is about which figure is right. So agree what OEE means and give the other calculation a name of its own. If you drop the production figure, the crew loses sight of its losses. A second data warehouse leaves the two meanings side by side."
         },
         {
           "q": "Two reports give the same machine a different score over the same week. You find out how that happens. What are likely explanations? Select all that apply.",
@@ -3575,7 +3575,7 @@ export default {
             "The builders make the update in the development environment",
             "The line already runs on the new version in the test environment",
             "Users check it in acceptance, which resembles production",
-            "The update goes to production at once, because it is small",
+            "After the test by IT it goes straight to production, as it is small",
             "The line runs on the version that is in production"
           ],
           "answers": [
@@ -3583,7 +3583,7 @@ export default {
             "Users check it in acceptance, which resembles production",
             "The line runs on the version that is in production"
           ],
-          "why": "In development they build, in test IT checks, in acceptance the users check, and the line runs on production. A small update can stop the line too. So it never goes straight to production."
+          "why": "In development they build, in test IT checks, in acceptance the users check, and the line runs on production. IT sees whether the program works; the users see whether it fits their work. A small update can stop the line too, so you do not skip that step."
         }
       ],
       "practice": [

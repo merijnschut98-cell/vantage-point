@@ -2696,9 +2696,9 @@ export default {
         {
           q: 'Een netbeheerder kan nu snel veel stations bouwen, of wachten tot klanten een contract tekenen. De directie wil de risico’s van allebei horen. Wat vertel je haar? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Dat veel stations tegelijk oud worden, lost zichzelf op', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren', 'Met vaste ontwerpen hoef je monteurs niet op te leiden'],
+          options: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Bouw je nu veel tegelijk, dan is de vervanging later vanzelf gespreid', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren', 'Met vaste ontwerpen kan een nieuwe ploeg meteen zelfstandig werken'],
           answers: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren'],
-          why: 'Een mof (kabelverbinding) die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan. Maar wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Samen klussen doen scheelt graafwerk, geen toestemming.',
+          why: 'Een mof (kabelverbinding) die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan, ook bij een vast ontwerp. Wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Wat je tegelijk bouwt, wordt tegelijk oud. En samen klussen doen scheelt graafwerk, geen toestemming.',
         },
       ],
       practice: [

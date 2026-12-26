@@ -3358,9 +3358,9 @@ export default {
         {
           q: 'An automatic line very often stands still for a few seconds. The shift lead says that costs nothing. You want to show how big the loss is and where it arises. What do you do? Select all that apply.',
           kind: 'all',
-          options: ['Estimate the loss as low, because the stops are short', 'Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Look them up in the report on long breakdowns', 'Check whether parts jam in the feeder'],
+          options: ['Estimate the loss as low, because the stops are short', 'Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Have the operator write down a reason per stop', 'Check whether parts jam in the feeder'],
           answers: ['Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Check whether parts jam in the feeder'],
-          why: 'These are micro-stops. A hundred times ten seconds is more than a quarter of an hour. Yet nobody writes such a stop down, so you do not see them in a report on breakdowns. The controller does keep track. So count how often the line stops, and then look where.',
+          why: 'These are micro-stops. A hundred times ten seconds is more than a quarter of an hour. Writing down the reason takes longer than the stop itself, so soon nobody does it. The controller does keep track. So count how often the line stops, and then look where.',
         },
       ],
       situation: {
@@ -3504,7 +3504,7 @@ export default {
           why: 'A ten-second hitch that comes a hundred times disappears by minutes, but ranks high by count. It also needs a different solution from the motor. What costs most production is exactly what minutes show. So look at both.',
         },
         {
-          q: 'A line stops dozens of times per shift, for half a minute each. A manager wants the operator to tap a reason on the screen after every stop. What will probably come of it?',
+          q: 'A line stops dozens of times per shift, for half a minute each. A manager wants the operators to tap a reason on the screen after every stop. What will probably come of it?',
           options: ['The OEE rises because stops are registered', 'You get a true picture of the causes of the stops', 'They pick any reason to get going, so the data is unreliable', 'After a few weeks the data gets better, because everyone knows the list'],
           answer: 'They pick any reason to get going, so the data is unreliable',
           why: 'Operators want to get going, so even someone who knows the list well taps the first item. Short stops are better classified automatically from the alarm code.',
@@ -3971,7 +3971,7 @@ export default {
         },
         {
           q: 'A factory installs a new robot cell. The plan shows the full saving from the first week. Why does that usually disappoint in practice?',
-          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The robots use so much extra power in the first months that the saving disappears', 'The payback is calculated with the wrong formula'],
+          options: ['The saving starts to count once the cell is paid off', 'Ramp-up takes months and operators are still needed', 'The cell uses a lot of extra power at first', 'The payback is calculated with the wrong formula'],
           answer: 'Ramp-up takes months and operators are still needed',
           why: 'At first a cell often jams and does not reach its target output yet. Operators then step in, so their wages keep running. Count those months in, or you promise a saving that comes later.',
         },

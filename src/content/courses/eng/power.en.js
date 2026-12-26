@@ -2481,9 +2481,9 @@ export default {
         {
           q: 'You must be able to work safely on a compressed-air machine and start it safely afterwards. On the air supply sit a dump valve and a soft-start valve. What do these two do? Select all that apply.',
           kind: 'all',
-          options: ['The soft-start valve puts full pressure on the machine at once', 'The dump valve can be locked with a padlock', 'The dump valve lets the air behind it escape', 'The soft-start valve protects the air dryer', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          options: ['The soft-start valve puts full pressure on the machine at once', 'The dump valve can be locked with a padlock', 'The dump valve lets the air behind it escape', 'The soft-start valve replaces the lock during maintenance', 'The soft-start valve stops cylinders slamming to their end position on restart'],
           answers: ['The dump valve can be locked with a padlock', 'The dump valve lets the air behind it escape', 'The soft-start valve stops cylinders slamming to their end position on restart'],
-          why: 'The valve shuts the supply and lets the air behind it escape. After a stop the soft-start valve builds pressure slowly, so cylinders that moved do not slam.',
+          why: 'The dump valve shuts the supply and lets the air behind it escape. After a stop the soft-start valve builds pressure slowly, so cylinders that moved do not slam. Do not rely on that soft-start valve instead of a lock during maintenance: air can then reach the machine while you work on it, and that is dangerous.',
         },
       ],
       practice: [
@@ -2492,7 +2492,7 @@ export default {
           kind: 'all',
           options: ['The oil level in the tank of the press', 'A pressure vessel (accumulator) that is still under pressure', 'Pressure trapped in a cylinder', 'A load that stays up through pressure', 'A spring under tension'],
           answers: ['A pressure vessel (accumulator) that is still under pressure', 'Pressure trapped in a cylinder', 'A load that stays up through pressure', 'A spring under tension'],
-          why: 'Switching off does not remove stored energy. A pressure vessel, trapped pressure, a raised load and a tensioned spring can suddenly move. That is dangerous: release the pressure, support the load and check that everything is at zero before you start. The oil level is not energy.',
+          why: 'Switching off does not remove stored energy. A pressure vessel, trapped pressure, a raised load and a tensioned spring can suddenly move. That is dangerous. So support the load first, only then release the pressure, and check that everything is at zero before you start. The oil level is not energy.',
         },
       ],
       situation: {

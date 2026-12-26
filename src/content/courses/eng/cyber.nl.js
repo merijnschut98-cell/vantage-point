@@ -1710,13 +1710,13 @@ export default {
         {
           "q": "De machinebouwer moet soms vanaf zijn kantoor in jullie machine kunnen, om een storing op te lossen. Hackers komen vaak via zo’n verbinding binnen. Welke afspraak is het veiligst?",
           "options": [
-            "Een vast account met een sterk wachtwoord, dat open blijft staan",
+            "Eén account met tweestapsinlog, dat voor het gemak open blijft staan",
             "Een account per monteur met tweestapsinlog, dat jullie per keer openzetten",
             "Hulpsoftware op het bedieningsscherm die aan blijft, voor snelle hulp",
             "Een eigen 4G-modem in de schakelkast, buiten het fabrieksnetwerk om"
           ],
           "answer": "Een account per monteur met tweestapsinlog, dat jullie per keer openzetten",
-          "why": "Zo weet je wie er binnen is, wanneer en wat de monteur deed, en staat de deur alleen open als het nodig is. Een vast account, hulpsoftware die aan blijft staan of een eigen modem is ook open als niemand hulp vraagt. Van een modem in de kast weet IT vaak niet eens dat hij er is."
+          "why": "Zo weet je wie er binnen is, wanneer en wat de monteur deed, en staat de deur alleen open als het nodig is. Een account dat open blijft, hulpsoftware die aan blijft of een eigen modem is ook een ingang als niemand hulp vraagt. Van een modem in de kast weet IT vaak niet eens dat hij er is."
         },
         {
           hint: 'Je kunt dit kwartaal maar een paar lekken dichten en veel scoren hoog. Wat helpt je kiezen?',

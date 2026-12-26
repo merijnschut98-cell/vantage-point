@@ -2587,13 +2587,13 @@ export default {
           kind: 'all',
           options: [
             'Zoek uit wie er slordig werkt en spreek die mensen aan',
-            'Kijk er niet van op: geen dag loopt zoals gepland',
+            'Zie het als een teken dat procedure en werk niet goed passen',
             'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan',
             'Start een campagne: “Volg de procedure”',
             'Vraag hoe de klus echt gaat, ook als er niets misging',
           ],
-          answers: ['Kijk er niet van op: geen dag loopt zoals gepland', 'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan', 'Vraag hoe de klus echt gaat, ook als er niets misging'],
-          why: 'Wie de procedure schreef, kende niet iedere situatie. Mensen passen zich aan om het werk af te krijgen. Straf of een campagne verandert de situatie niet; je hoort er alleen minder over. Door ernaar te vragen ontdek je wat er aan de procedure of het werk beter moet.',
+          answers: ['Zie het als een teken dat procedure en werk niet goed passen', 'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan', 'Vraag hoe de klus echt gaat, ook als er niets misging'],
+          why: 'Wie de procedure schreef, kende niet iedere situatie. Straf of een campagne verandert die niet; je hoort er alleen minder over. Vraag je ernaar, dan ontdek je wat er beter moet. Slaan ze een veiligheidsstap over, dan stopt dat wel meteen: dat is gevaarlijk. Zoek uit welk risico die stap beheerst en maak hem uitvoerbaar.',
         },
         {
           q: 'Hudsons ladder is een model voor veiligheidscultuur in een bedrijf. Welke houding of werkwijze hoort bij elke trede?',

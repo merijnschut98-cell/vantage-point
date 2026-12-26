@@ -4112,13 +4112,13 @@ export default {
         {
           q: 'A car maker bonds aluminium parts to steel. In fifteen years those cars go to the scrapyard. What problem do these parts give there?',
           options: [
-            'The parts are too heavy to recycle',
+            'Aluminium can be recycled one time at most',
             'The two metals are hard to separate',
             'The adhesive becomes toxic over the years',
-            'The parts do not rust and last too long',
+            'The adhesive has perished and the parts fall apart',
           ],
           answer: 'The two metals are hard to separate',
-          why: 'A smelter wants aluminium with aluminium and steel with steel. If they are glued together, one ends up in the furnace with the other and the metal loses value. Taking them apart costs a lot of time.',
+          why: 'A smelter wants aluminium with aluminium and steel with steel. If they are glued together, one ends up in the furnace with the other and the metal loses value. The adhesive is made to hold for the whole life of the car, so taking them apart costs a lot of time.',
         },
         {
           q: 'A maker wants a mechanic to be able to replace the floor of a van later. The designer suggests four ways to fasten the floor. Which one does not fit that wish?',
@@ -4158,10 +4158,10 @@ export default {
             'Welding is too expensive for large series',
             'The standard does not allow welders to work with plastic',
             'The materials melt at temperatures too far apart',
-            'Welding works best on steel sheet with a coating',
+            'A weld cannot stand the slamming of the door',
           ],
           answer: 'The materials melt at temperatures too far apart',
-          why: 'Melting only works if the materials resemble each other. With steel next to aluminium or plastic, brittle compounds form or one melts long before the other gets warm.',
+          why: 'Melting only works if the materials resemble each other. With steel next to aluminium, brittle compounds form, and plastic has melted long before the metal is hot enough. Steel on steel is fine: a car has thousands of spot welds, so the large series or the slamming is not the problem.',
         },
       ],
       practice: [

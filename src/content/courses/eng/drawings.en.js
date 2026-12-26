@@ -707,15 +707,15 @@ export default {
           kind: 'all',
           options: [
             'Measure one product and approve the whole batch with it',
-            'Give every demand a number on a copy of the drawing',
+            'Give every requirement a number on a copy of the drawing',
             'Measure the dimensions with a tolerance under 0.1 mm, not the rest',
             'Measure again what may differ because of the change',
           ],
           answers: [
-            'Give every demand a number on a copy of the drawing',
+            'Give every requirement a number on a copy of the drawing',
             'Measure again what may differ because of the change',
           ],
-          why: 'This is called a first article inspection. The numbers show that each demand has been measured. One product says nothing yet about the whole batch, and a wide dimension can be wrong too. What the change cannot have altered was proven before.',
+          why: 'This is called a first article inspection. The numbers show that each requirement has been measured. One product says nothing yet about the whole batch, and a dimension with a wide tolerance can be wrong too. What the change cannot have altered was proven before.',
         },
       ],
       situation: {

@@ -2483,9 +2483,9 @@ export default {
         {
           q: 'Aan een machine op perslucht moet je veilig kunnen werken en hem daarna veilig kunnen starten. Op de luchttoevoer zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Wat doen die twee? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het softstartventiel zet meteen de volle druk op de machine', 'Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          options: ['Het softstartventiel zet meteen de volle druk op de machine', 'Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel vervangt het slot bij onderhoud', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
           answers: ['Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
-          why: 'Het ventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen.',
+          why: 'Het ontluchtingsventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen. Vertrouw bij onderhoud niet op dat softstartventiel in plaats van een slot: dan kan er lucht op de machine komen terwijl je eraan werkt, en dat is gevaarlijk.',
         },
       ],
       practice: [
@@ -2494,7 +2494,7 @@ export default {
           kind: 'all',
           options: ['Het oliepeil in de tank van de pers', 'Een drukvat (accumulator) dat nog onder druk staat', 'Druk die in een cilinder is opgesloten', 'Een last die door druk omhoog blijft', 'Een veer die gespannen staat'],
           answers: ['Een drukvat (accumulator) dat nog onder druk staat', 'Druk die in een cilinder is opgesloten', 'Een last die door druk omhoog blijft', 'Een veer die gespannen staat'],
-          why: 'Uitschakelen haalt opgeslagen energie niet weg. Een drukvat, opgesloten druk, een geheven last en een gespannen veer kunnen plotseling bewegen. Dat is gevaarlijk: laat de druk af, ondersteun de last en controleer dat alles op nul staat voordat je begint. Het oliepeil is geen energie.',
+          why: 'Uitschakelen haalt opgeslagen energie niet weg. Een drukvat, opgesloten druk, een geheven last en een gespannen veer kunnen plotseling bewegen. Dat is gevaarlijk. Ondersteun daarom eerst de last, laat dan pas de druk af en controleer dat alles op nul staat voordat je begint. Het oliepeil is geen energie.',
         },
       ],
       situation: {

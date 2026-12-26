@@ -1769,8 +1769,8 @@ export default {
           why: 'Komt er ergens ruimte vrij, dan bepaalt de lijst wie die mag gebruiken. Welke kabel het eerst wordt gelegd, kiest de netbeheerder zelf. En wie op drukke uren minder gebruikt, wordt apart afgesproken, tegen betaling.',
         },
         {
-          q: 'Een netbeheerder zet zijn projecten niet meer op volgorde van wat ze kosten, maar van hoeveel ontwerpers en monteurs ze vragen. Waarom doet hij dat?',
-          options: ['Mensen zijn nu krapper dan budget', 'De ACM verbiedt projecten op geld te rangschikken', 'Mensen zijn de grootste kostenpost', 'Geld telt pas mee na de bouw'],
+          q: 'Een netbeheerder zette zijn projecten altijd op volgorde van kosten. Nu kijkt hij eerst hoeveel ontwerpers en monteurs elk project vraagt. Wat is daar de beste reden voor?',
+          options: ['Mensen zijn nu krapper dan budget', 'Projecten met weinig mensen zijn ook het goedkoopst', 'Mensen zijn de grootste kostenpost', 'Met weinig mensen gaat er minder mis'],
           answer: 'Mensen zijn nu krapper dan budget',
           why: 'Er is de laatste jaren veel geld bij gekomen, maar een ontwerper of monteur opleiden duurt jaren. Kies je het goedkoopste project en vraagt dat de meeste mensen, dan blijven er meer andere liggen.',
         },

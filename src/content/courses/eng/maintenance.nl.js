@@ -564,9 +564,9 @@ export default {
         {
           q: 'Twee monteurs controleren dezelfde machine en melden iets heel anders. De taken in het onderhoudsplan zijn vaak vaag. Welke taken zijn duidelijk genoeg om zo te laten staan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Pomp inspecteren en bijzonderheden melden bij de ploegleider', 'Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Tandwielkast regelmatig controleren op slijtage en lekkage', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C', 'Transportband nalopen en zo nodig bijstellen'],
+          options: ['Pomp controleren op lekkage en trilling, bijzonderheden melden', 'Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Om de 500 uur de tandwielkastolie controleren op slijtage', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C', 'Riemspanning van de transportband meten en zo nodig bijstellen'],
           answers: ['Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C'],
-          why: 'Een goede taak noemt wat je meet, waar, en bij welke waarde je moet handelen. Dan doet iedereen hetzelfde. “Bijzonderheden melden”, “regelmatig” en “zo nodig” laten dat open: elke monteur vult het anders in.',
+          why: 'Een goede taak noemt wat je meet, waar, en bij welke waarde je moet handelen. Dan doet iedereen hetzelfde. “Om de 500 uur” zegt wanneer je kijkt, maar niet hoeveel slijtage te veel is. “Zo nodig” en “bijzonderheden” vult elke monteur anders in.',
         },
         {
           lintOk: 'De winst meteen incasseren is wat een directie vaak vraagt; het laat niet zien of er een verkeerde taak is geschrapt.',

@@ -1556,12 +1556,12 @@ export default {
           "q": "On a screen above the line a box is green when things go well and red when they go wrong. A colleague wants to add a tick or a cross. Why is that a good idea?",
           "options": [
             "Many men cannot tell red from green well",
-            "Red and green screens wear out faster",
-            "Red and green are banned by ISO standards",
-            "Screens cannot show red and green at once"
+            "A cross also shows how serious the fault is",
+            "The standard bans red and green side by side",
+            "A tick or a cross shows what causes the trouble"
           ],
           "answer": "Many men cannot tell red from green well",
-          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. So add a word or a sign, such as a tick or a cross. Then everyone can read it."
+          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. With a tick or a cross everyone can read it. Such a sign says no more than “good” or “bad”: how serious it is and what causes it, you still have to add."
         },
         {
           "q": "Above the line hangs a lamp with which an operator shows that help is needed. Which tool is that?",

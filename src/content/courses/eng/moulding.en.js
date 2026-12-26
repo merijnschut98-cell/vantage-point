@@ -1882,9 +1882,9 @@ export default {
       recall: [
         {
           q: 'A plastic lid with short glass fibres warps. Under the microscope nearly all the fibres point the same way. What made them lie like that?',
-          options: ['The speed of the screw', 'The thickness of the fibres', 'The temperature of the mould', 'The flow of the melt'],
+          options: ['The turning screw', 'The shrinkage during cooling', 'Their own weight', 'The flow of the melt'],
           answer: 'The flow of the melt',
-          why: 'The melt flows through the cavity and drags the short fibres along, so they point with the flow. That orientation is why the shrinkage differs by direction.',
+          why: 'The melt flows through the cavity and drags the short fibres along, so they point with the flow. The shrinkage only comes afterwards. It is smaller along the fibres than across them, and that is why the lid warps.',
         },
         {
           q: 'Two plastics are both suitable for your product. Plastic A is the cheapest per kilo. Still, the engineer first works out what one part costs. Why?',
@@ -1908,9 +1908,9 @@ export default {
         },
         {
           q: 'A moulder makes brackets from plain plastic. The client wants glass fibre in them, because that makes them stiffer. What problem does the moulder get with his machines?',
-          options: ['The barrel cools down, because glass holds back the heat', 'The fibres melt and stick to the mould', 'The screw rusts, because glass draws moisture from the air', 'The hard fibres grind down the screw and the mould'],
+          options: ['The barrel cools down, because glass holds back the heat', 'The fibres melt and stick to the mould', 'The mould gets too tight, because glass expands a lot in the heat', 'The hard fibres grind down the screw and the mould'],
           answer: 'The hard fibres grind down the screw and the mould',
-          why: 'Glass fibres are hard and scrape along the steel like sandpaper. So these grades run on hardened barrels and need mould maintenance more often.',
+          why: 'Glass fibres are hard and scrape along the steel like sandpaper. So these grades run on hardened barrels and need mould maintenance more often. The fibres do not melt: glass only softens above 800 °C, and plastic is never processed that hot.',
         },
         {
           q: 'You and an engineer choose a grade of plastic (a variant with its own properties). Which question is about risk and not only about price?',

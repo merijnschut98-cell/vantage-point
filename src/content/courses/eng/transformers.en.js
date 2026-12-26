@@ -2689,9 +2689,9 @@ export default {
         {
           q: 'A grid operator can build many stations fast now, or wait until customers sign a contract. The board wants to hear the risks of both. What do you tell them? Select all that apply.',
           kind: 'all',
-          options: ['Rushed work by new crews can give faults later', 'Doing jobs together makes permits unnecessary', 'That many stations grow old at once solves itself', 'If you wait too long, the grid is full and you refuse customers', 'With fixed designs you need not train technicians'],
+          options: ['Rushed work by new crews can give faults later', 'Doing jobs together makes permits unnecessary', 'If you build many at once now, replacement later is spread by itself', 'If you wait too long, the grid is full and you refuse customers', 'With fixed designs a new crew can work alone right away'],
           answers: ['Rushed work by new crews can give faults later', 'If you wait too long, the grid is full and you refuse customers'],
-          why: 'A cable joint made in a hurry by an inexperienced crew can fail after a few years. But waiting is not safe either: building takes years, so whoever starts too late has to refuse customers. Doing jobs together saves digging, not permission.',
+          why: 'A cable joint made in a hurry by an inexperienced crew can fail after a few years, with a fixed design too. Waiting is not safe either: building takes years, so whoever starts too late has to refuse customers. What you build at once grows old at once. And doing jobs together saves digging, not permission.',
         },
       ],
       practice: [

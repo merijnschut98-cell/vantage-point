@@ -1766,8 +1766,8 @@ export default {
           why: 'When room comes free somewhere, the list decides who may use it. Which cable is laid first is up to the grid operator. And who uses less at busy hours is agreed separately, in return for payment.',
         },
         {
-          q: 'A grid operator no longer ranks its projects by what they cost, but by how many designers and technicians they need. Why does it do that?',
-          options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money counts after building'],
+          q: 'A grid operator used to rank its projects by cost. Now it first looks at how many designers and technicians each project needs. What is the best reason for that?',
+          options: ['People are now scarcer than budget', 'Projects with few people are also the cheapest', 'People are the largest cost item', 'With few people less goes wrong'],
           answer: 'People are now scarcer than budget',
           why: 'A lot of money has been added in recent years, but training a designer or technician takes years. If you choose the cheapest project and it takes the most people, more others are left undone.',
         },

@@ -557,9 +557,9 @@ export default {
           lintOk: 'Written like a real line from a PM plan; it lacks a place, a tool and a limit, which is what the question tests.',
           q: 'Two technicians check the same machine and report very different things. The tasks in the maintenance plan are often vague. Which tasks are clear enough to leave as they are? Select all that apply.',
           kind: 'all',
-          options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
+          options: ['Check the pump for leaks and vibration, report oddities', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox oil for wear at 500-hour intervals', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Measure the belt tension of the conveyor and adjust if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],
-          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “Report oddities”, “regularly” and “if needed” leave that open: every technician reads them differently.',
+          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “At 500-hour intervals” says when to look, but not how much wear is too much. “If needed” and “oddities” mean something different to every technician.',
         },
         {
           q: 'You have deleted a good number of preventive jobs from a plant’s plan. What do you do to keep that safe?',

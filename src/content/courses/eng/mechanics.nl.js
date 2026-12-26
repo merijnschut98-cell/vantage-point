@@ -614,13 +614,13 @@ export default {
           q: 'Een leverancier wil de stalen beugel onder een motor langer maken. Jij kunt dat niet narekenen. Welke vragen helpen om te horen of hij sterk genoeg blijft? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            '“Wordt de beugel opnieuw geverfd?”',
+            '“Hoeveel van deze beugels heeft u al verkocht?”',
             '“Waar wordt hij het zwaarst belast?”',
-            '“Van welk merk zijn de bouten in de beugel?”',
+            '“Komt de motor nog op dezelfde hoogte?”',
             '“Hoe is het profiel gedraaid?”',
           ],
           answers: ['“Waar wordt hij het zwaarst belast?”', '“Hoe is het profiel gedraaid?”'],
-          why: 'Een beugel krijgt het zwaar waar het buigend moment het grootst is, meestal bij de muur. Maak je hem langer, dan wordt dat zwaarder. De stand van het profiel zegt hoe goed hij daartegen kan: op zijn hoge kant veel beter dan plat. Met die twee vragen vind je de meeste fouten.',
+          why: 'Een beugel krijgt het zwaarst waar het buigend moment het grootst is, meestal waar hij vastzit. Maak je hem langer, dan wordt dat moment groter. De stand van het profiel zegt hoe goed hij daartegen kan: op zijn hoge kant veel beter dan plat. Dat er al veel verkocht zijn, zegt niets over deze lengte en deze motor.',
         },
       ],
       practice: [
@@ -1473,7 +1473,7 @@ export default {
           q: 'Een kraanhaak mag bij een klap niet plotseling breken. De leverancier zegt: “Ons staal is heel hard, dus dat zit goed.” Jij vraagt om een kerfslagproef. Wat leg je hem uit? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Hard en taai betekenen hetzelfde',
+            'Een harde haak buigt eerst zichtbaar door voordat hij breekt',
             'Een slinger slaat bij die proef een staafje met een inkeping stuk',
             'De proef laat zien hoe hard het staal is',
             'Heel hard staal is vaak sterk, maar niet taai',
@@ -1484,7 +1484,7 @@ export default {
             'Heel hard staal is vaak sterk, maar niet taai',
             'De proef meet hoeveel energie het breken kost',
           ],
-          why: 'De slinger verliest energie als hij het staafje breekt. Hoe minder hoog hij daarna doorzwaait, hoe taaier het staal. Glas is een goed voorbeeld van hard maar niet taai: het krast moeilijk en breekt makkelijk.',
+          why: 'De slinger verliest energie als hij het staafje breekt. Hoe minder hoog hij daarna doorzwaait, hoe taaier het staal. Glas is een goed voorbeeld van hard maar niet taai. Zo kan ook een te harde haak ineens breken, zonder eerst te buigen. Dat is gevaarlijk: de last valt zonder waarschuwing.',
         },
         {
           q: 'Metaal kan zonder te buigen ineens doormidden knappen: een brosse breuk. Vier onderdelen hebben elk hun eigen omstandigheden. Bij welk onderdeel is de kans daarop het grootst?',

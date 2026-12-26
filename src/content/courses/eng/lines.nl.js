@@ -3357,9 +3357,9 @@ export default {
         {
           q: 'Een automatische lijn staat heel vaak een paar seconden stil. De ploegleider zegt dat dit niets kost. Jij wilt laten zien hoe groot het verlies is en waar het ontstaat. Wat doe je? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het verlies laag schatten, want de stops zijn kort', 'Tellen hoe vaak de lijn per uur stopt', 'De gegevens uit de besturing (PLC) bekijken', 'Ze opzoeken in het rapport over lange storingen', 'Kijken of er onderdelen vastlopen in de toevoer'],
+          options: ['Het verlies laag schatten, want de stops zijn kort', 'Tellen hoe vaak de lijn per uur stopt', 'De gegevens uit de besturing (PLC) bekijken', 'De operator bij iedere stop de reden laten opschrijven', 'Kijken of er onderdelen vastlopen in de toevoer'],
           answers: ['Tellen hoe vaak de lijn per uur stopt', 'De gegevens uit de besturing (PLC) bekijken', 'Kijken of er onderdelen vastlopen in de toevoer'],
-          why: 'Dit zijn microstops. Honderd keer tien seconden is ruim een kwartier. Toch schrijft niemand zo’n stopje op, dus in een rapport over storingen zie je ze niet. De besturing houdt ze wel bij. Tel daarom hoe vaak de lijn stopt, en kijk dan waar.',
+          why: 'Dit zijn microstops. Honderd keer tien seconden is ruim een kwartier. De reden opschrijven duurt langer dan de stop zelf, dus dat doet al snel niemand meer. De besturing houdt ze wel bij. Tel daarom hoe vaak de lijn stopt, en kijk dan waar.',
         },
       ],
       situation: {
@@ -3503,9 +3503,9 @@ export default {
           why: 'Een hapering van tien seconden die honderd keer komt, valt op minuten weg, maar staat op aantal hoog. Ze vraagt ook een andere oplossing dan de motor. Wat de meeste productie kost, zie je juist op minuten. Kijk dus naar allebei.',
         },
         {
-          q: 'Een lijn stopt per dienst tientallen keren een halve minuut. Een manager wil dat de operator na iedere stop een reden aantikt op het scherm. Wat komt daar waarschijnlijk van?',
-          options: ['De OEE stijgt doordat stops worden vastgelegd', 'Je krijgt zo de echte oorzaken van de stops in beeld', 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet', 'Na een paar weken wordt de data beter, omdat iedereen de lijst kent'],
-          answer: 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet',
+          q: 'Een lijn stopt per dienst tientallen keren een halve minuut. Een manager wil dat de operators na iedere stop een reden aantikken op het scherm. Wat komt daar waarschijnlijk van?',
+          options: ['De OEE stijgt doordat stops worden vastgelegd', 'Je krijgt zo de echte oorzaken van de stops in beeld', 'Ze kiezen maar iets om door te kunnen, dus de data klopt niet', 'Na een paar weken wordt de data beter, omdat iedereen de lijst kent'],
+          answer: 'Ze kiezen maar iets om door te kunnen, dus de data klopt niet',
           why: 'Operators willen door, dus ook wie de lijst goed kent, tikt het eerste item aan. Korte stops kun je beter automatisch indelen op de alarmcode.',
         },
         {
@@ -3972,7 +3972,7 @@ export default {
         },
         {
           q: 'Een fabriek zet een nieuwe robotcel neer. In het plan staat de volle besparing vanaf de eerste week. Waarom valt dat in de praktijk meestal tegen?',
-          options: ['Robots moeten volgens de wet langzaam worden ingereden', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De robots verbruiken in de eerste maanden zoveel extra stroom dat de besparing wegvalt', 'De terugverdientijd wordt met de verkeerde formule berekend'],
+          options: ['De besparing telt pas mee als de cel is afbetaald', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De cel verbruikt in het begin veel extra stroom', 'De terugverdientijd wordt met de verkeerde formule berekend'],
           answer: 'De opstartfase duurt maanden en operators zijn nog nodig',
           why: 'In het begin loopt een cel vaak vast en haalt hij de doeloutput nog niet. Operators springen dan bij, dus hun loon loopt door. Reken die maanden mee, anders beloof je een besparing die later komt.',
         },

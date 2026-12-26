@@ -1883,9 +1883,9 @@ export default {
       recall: [
         {
           q: 'Een kunststof deksel met korte glasvezels trekt krom. Onder de microscoop liggen de vezels bijna allemaal dezelfde kant op. Waardoor zijn ze zo gaan liggen?',
-          options: ['Door de snelheid van de schroef', 'Door de dikte van de vezels', 'Door de temperatuur van de matrijs', 'Door de stroming van de smelt'],
+          options: ['Door het draaien van de schroef', 'Door het krimpen bij het afkoelen', 'Door hun eigen gewicht in de smelt', 'Door de stroming van de smelt'],
           answer: 'Door de stroming van de smelt',
-          why: 'De smelt stroomt door de holte en sleept de korte vezels mee, zodat ze met de stroming meewijzen. Door die oriëntatie verschilt de krimp per richting.',
+          why: 'De smelt stroomt door de holte en sleept de korte vezels mee, zodat ze met de stroming meewijzen. De krimp komt pas daarna. Die is langs de vezels kleiner dan dwars erop, en daardoor trekt het deksel krom.',
         },
         {
           q: 'Twee kunststoffen zijn allebei geschikt voor jouw product. Kunststof A is per kilo het goedkoopst. Toch rekent de engineer eerst uit wat één product kost. Waarom?',
@@ -1909,9 +1909,9 @@ export default {
         },
         {
           q: 'Een spuitgieter maakt beugels van gewone kunststof. De klant wil er glasvezel in, want dan worden ze stijver. Welk probleem krijgt de spuitgieter daardoor met zijn machines?',
-          options: ['De cilinder koelt af, omdat glas de warmte tegenhoudt', 'De vezels smelten en plakken vast aan de matrijs', 'De schroef roest, omdat glas vocht uit de lucht trekt', 'De harde vezels slijpen de schroef en de matrijs af'],
+          options: ['De cilinder koelt af, omdat glas de warmte tegenhoudt', 'De vezels smelten en plakken vast aan de matrijs', 'De matrijs wordt te krap, omdat glas sterk uitzet in de warmte', 'De harde vezels slijpen de schroef en de matrijs af'],
           answer: 'De harde vezels slijpen de schroef en de matrijs af',
-          why: 'Glasvezels zijn hard en schuren als schuurpapier langs het staal. Daarom draaien deze typen op geharde cilinders en is er vaker matrijsonderhoud.',
+          why: 'Glasvezels zijn hard en schuren als schuurpapier langs het staal. Daarom draaien deze typen op geharde cilinders en is er vaker matrijsonderhoud. Smelten doen de vezels niet: glas wordt pas zacht bij ruim 800 °C, en zo heet wordt kunststof niet verwerkt.',
         },
         {
           q: 'Je kiest met een engineer een type kunststof (een variant met eigen eigenschappen). Welke vraag gaat over het risico en niet alleen over de prijs?',
