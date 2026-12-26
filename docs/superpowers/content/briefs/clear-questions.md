@@ -265,3 +265,9 @@ Fifty bank questions per sample is few, and each sample has another reader, so r
 - So: measure first, find the weak group, repair that group, measure again. Do not read everything once more.
 - What is left sits in the banks. Their cards hold 85 to 105 words on average, against 50 to 65 in the banks that read well. Rewriting sentences does not help there; the card has to become smaller. A pilot with five banks (power, reliability, fluids, joining, machining) is compared blind with the old version before the others follow.
 - Replacing a technical term by a plain word goes too far for a learner who works with engineers. The term stays, with the plain meaning beside it once.
+
+## Sample 5, 26 December: the ruler moved, not the questions
+
+189 of 200 clear against 175 in sample 4, but the same reader also finds 95 percent of sample 4 clear. So no gain can be shown. From now on every measuring reader first marks the fixed sheet in `clear-yardstick.md`, and samples are compared only between readers with about the same count there.
+
+The larger fault now is a question that gives itself away: 18 of 100 lesson questions, 11 of 32 in Projects. The method against it: read the options without the question first; if the right one can be picked, better wrong options are needed.

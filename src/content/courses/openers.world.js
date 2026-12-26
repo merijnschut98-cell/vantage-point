@@ -113,4 +113,60 @@ export default {
       en: 'Language models run on a great many chips, and Expert is about those models. You weigh what may go in, who checks it and what it costs. That way you can say at work when it is better not to use AI.',
     },
   },
+  'world.earth/map': {
+    2: {
+      nl: 'Op Werkkennis lees je de kaart zelf. Je ziet waarom Groenland zo groot lijkt, hoe tijdzones gekozen worden en waarom sommige grenzen kaarsrecht zijn. Daarna kun je een wereldkaart in een presentatie met een kritisch oog bekijken.',
+      en: 'At Working knowledge you read the map itself. You see why Greenland looks so big, how time zones are chosen and why some borders are dead straight. Afterwards you can look at a world map in a presentation with a critical eye.',
+    },
+    3: {
+      nl: 'Met Gevorderd ga je naar de smalle doorgangen op zee. Je ziet wat er gebeurt als er een dichtgaat en waarom de prijs niet vanzelf stijgt. Daarna kun je een klant drie goede vragen stellen.',
+      en: 'With Advanced you go to the narrow passages at sea. You see what happens when one closes and why the price does not rise by itself. Afterwards you can ask a client three good questions.',
+    },
+    4: {
+      nl: 'Bij Expert gebruik je de kaart als bril op macht en welvaart. Je weegt kust, buren en bufferzones en je hoort wie daar bezwaar tegen heeft. Dan kun je zeggen wat de ligging wel en niet verklaart.',
+      en: 'With Expert you use the map as a lens on power and prosperity. You weigh coast, neighbours and buffer zones and you hear who objects to that. Then you can say what location does and does not explain.',
+    },
+  },
+  'world.earth/climate': {
+    2: {
+      nl: 'Werkkennis begint bij de lucht zelf. Je ziet hoe een paar gassen warmte vasthouden en waar de CO2 vandaan komt. Zo kun je uitleggen waarom het peil stijgt, ook als de uitstoot gelijk blijft.',
+      en: 'Working knowledge starts with the air itself. You see how a few gases hold heat and where the CO2 comes from. That way you can explain why the level rises even when emissions stay the same.',
+    },
+    3: {
+      nl: 'Met Gevorderd kom je thuis, in de delta. Je ziet hoe ijs en water Nederland maakten, waarom de bodem zakt en welke keuzes er zijn tegen een hogere zee. Daarna kun je meepraten over meer dan dijken.',
+      en: 'With Advanced you come home, to the delta. You see how ice and water made the Netherlands, why the ground sinks and which choices there are against a higher sea. Afterwards you can talk about more than dikes.',
+    },
+    4: {
+      nl: 'Bij Expert leer je een klimaatcijfer lezen. Je ziet wie de grote rapporten schrijft, wat een scenario is en hoe je met een twijfelaar praat. Dan houd je meting, verwachting en keuze uit elkaar.',
+      en: 'With Expert you learn to read a climate figure. You see who writes the major reports, what a scenario is and how to talk with a doubter. Then you keep measurement, projection and choice apart.',
+    },
+  },
+  'world.earth/resources': {
+    2: {
+      nl: 'Op Werkkennis kijk je naar lithium en zeldzame aardmetalen. Je ziet waarom graven en verwerken in verschillende landen gebeurt. Daarna kun je bij “wij hangen niet van China af” de goede vraag stellen.',
+      en: 'At Working knowledge you look at lithium and rare earths. You see why digging and processing happen in different countries. Afterwards you can ask the right question when someone says “we do not depend on China”.',
+    },
+    3: {
+      nl: 'Gevorderd begint bij de vraag wanneer een grondstof een probleem wordt. Je gaat langs het gas in Groningen, waterstress en voedselzekerheid. Zo kun je beide kanten van een lastige keuze noemen.',
+      en: 'Advanced starts with the question of when a resource becomes a problem. You look at Groningen gas, water stress and food security. That way you can name both sides of a hard choice.',
+    },
+    4: {
+      nl: 'Bij Expert weeg je de afhankelijkheid van de Europese industrie. En je vraagt wanneer rijke grond een land helpt en wanneer niet. Dan zie je waarom “dat land heeft olie, dus het is rijk” te snel is.',
+      en: 'At Expert you weigh how dependent European industry is. And you ask when rich soil helps a country and when it does not. Then you see why “that country has oil, so it is rich” is too quick.',
+    },
+  },
+  'world.earth/people': {
+    2: {
+      nl: 'Op Werkkennis kijk je naar de geboorten. Je ziet waarom eerst de sterfte daalt, later de geboorte, en waarom een land dan vergrijst. Daarna kun je op een verjaardag uitleggen wat er speelt.',
+      en: 'At Working knowledge you look at births. You see why deaths fall first and births later, and why a country then ages. Afterwards you can explain at a birthday what is going on.',
+    },
+    3: {
+      nl: 'Met Gevorderd ga je naar migratie. Je ziet waarom mensen komen en weer gaan, wat er in Nederland geteld wordt en wat niet, en wat beide kanten aanvoeren. Daarna kun je een cijfer rustig nakijken.',
+      en: 'With Advanced you move on to migration. You see why people come and go again, what is counted in the Netherlands and what is not, and what both sides argue. Afterwards you can check a figure calmly.',
+    },
+    4: {
+      nl: 'Op Expert leg je de cijfers naast werk, pensioen en wonen. Je leert vragen wat een kopcijfer telt, over welke jaren en met welke marge. Zo kun je een klant die vooruit plant goed tegenspreken.',
+      en: 'At Expert you set the figures next to work, pensions and housing. You learn to ask what a headline number counts, over which years and with what margin. That way you can push back well on a client who plans ahead.',
+    },
+  },
 };

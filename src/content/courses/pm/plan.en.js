@@ -42,6 +42,7 @@ export default {
         {
           id: 'tree',
           title: 'A tree of the work',
+          model: { id: 'pm.plan.wbs.tree', after: 1 },
           teach: [
             'You hang the deliverables in a tree: the project at the top, the deliverables below it, and at the bottom the work packages, the small pieces of work that make them. Such a tree is called a WBS (work breakdown structure). It is not a schedule: it has no order or dates yet.',
             'One rule helps you check that the tree is complete: the 100% rule of the PMI (the Project Management Institute, the large professional body for project managers). Together, the branches must cover all the work, and nothing outside the project. If something has to happen and it is not in the tree, nobody does it.',
@@ -280,6 +281,7 @@ export default {
         {
           id: 'a4',
           title: 'The scope on one page',
+          model: { id: 'pm.plan.scope.a4', after: 1 },
           teach: [
             'A director hears you will shorten the lead time and thinks of the whole factory. You meant only the CNC department, where computer-controlled machines work metal. As long as that is not on paper, you are talking about two different projects.',
             'The scope is what the project delivers and what it does to get there. Anything not in it is not part of the project. A scope statement puts that on one page: the goal, the deliverables, what is out of scope, the assumptions and how you will know it’s done. The breakdown into work packages, small pieces of work, follows afterwards.',
@@ -603,6 +605,7 @@ export default {
         {
           id: 'external',
           title: 'Products from outside',
+          model: { id: 'pm.plan.products.external', after: 1 },
           teach: [
             'An external product is something the project needs but does not make itself: the drawing from the machine builder, IT access, the advice of the works council (the elected group of employees that has a say in decisions). In the diagram it gets a different shape, usually an oval.',
             'Precisely those products from outside often decide the schedule, and nobody in the team controls them. Put an owner on each, and the date by which you need it at the latest.',
@@ -866,6 +869,7 @@ export default {
         {
           id: 'rolling',
           title: 'Planning in waves',
+          model: { id: 'pm.plan.control.rolling', after: 1 },
           teach: [
             'Rolling wave planning is the opposite of fixing everything up front: you only detail what is close. The coming six to eight weeks are work packages with an owner and an estimate; further away are rough blocks.',
             'Such a planning package has a goal, rough size and budget, but no tasks yet. At a fixed moment, such as a phase change, you work out the next wave. That is not a scope change: only the detail comes later.',
@@ -1610,6 +1614,7 @@ export default {
         {
           id: 'backward',
           title: 'Backward pass and total float',
+          model: { id: 'pm.plan.network.backward', after: 1 },
           teach: [
             'The backward pass goes from right to left. The latest finish of the last activity is the project duration; the latest start is the latest finish minus the duration. If an activity has more successors, you take the smallest latest start.',
             'Total float is the latest start minus the earliest start: how much an activity may slip without moving the end date. Activities with zero total float form the critical path.',
@@ -1840,6 +1845,7 @@ export default {
         {
           id: 'two',
           title: 'Two ways to speed up',
+          model: { id: 'pm.plan.compress.two', after: 1 },
           teach: [
             'The preparation for moving a packing line takes 20 weeks, but the summer shutdown already starts in 17. You have to win three weeks. You then have two classic levers, both only useful on the critical path. Crashing: putting extra people, overtime or money into making an activity shorter. Fast-tracking: doing activities that were planned one after the other partly at the same time.',
             'Crashing costs mostly money. Fast-tracking mainly costs risk, because you start something before its input is final. For example training the operators while the last changes to the machine are still going on, or ordering a part before the drawing is fixed. So always ask: “What has to be redone if the input still changes, and what does that cost?”',
@@ -2091,6 +2097,7 @@ export default {
         {
           id: 'range',
           title: 'A range, not a point',
+          model: { id: 'pm.plan.estimate.range', after: 1 },
           teach: [
             'A maintenance engineer says: “That data analysis takes three days.” One figure sounds certain, but it is not. Give a range, not a point: “six to ten weeks” is more honest than “eight weeks”, and shows where the uncertainty is.',
             'A three-point estimate asks for three figures: optimistic (O, everything goes well), most likely (M, an ordinary course of events) and pessimistic (P, things go against you). The PERT average (Program Evaluation and Review Technique), from 1958, is (O + 4M + P) / 6. For O = 4, M = 6, P = 14 days that gives 7 days, more than the “most likely” 6, because far more can go wrong than right.',
@@ -2424,6 +2431,7 @@ export default {
         {
           id: 'bottomup',
           title: 'Bottom-up: adding it all up',
+          model: { id: 'pm.plan.techniques.bottomup', after: 1 },
           teach: [
             'Bottom-up estimating: have each work package from the breakdown (the tree from deliverables to small pieces of work) estimated by whoever does it, and add up. It is the most accurate, but takes time and can only be done once the breakdown exists.',
             'Pitfall: everyone quietly puts reserve into their own package, and added up the project becomes too heavy. Or everyone estimates the best case and forgets the waiting between packages, and then it becomes too light. So ask for a range per package.',
@@ -2669,6 +2677,7 @@ export default {
         {
           id: 'confidence',
           title: 'A date with a confidence',
+          model: { id: 'pm.plan.spread.confidence', after: 0 },
           teach: [
             'With an average and a spread you can state a confidence level. If you assume the project duration is roughly normally distributed, you have about a 50% chance at the average, and about 84% at the average plus one standard deviation.\n\nMany organisations plan at P80: the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
           ],
@@ -2915,6 +2924,7 @@ export default {
         {
           id: 'buffer',
           title: 'One shared project buffer',
+          model: { id: 'pm.plan.chain.buffer', after: 1 },
           teach: [
             'Goldratt’s idea: remove the hidden reserve from every task. Estimate each task at a duration you meet about half the time, and put the removed reserve together at the end as a project buffer. A common rule of thumb is half of the time removed; others calculate it statistically.',
             'Pooled reserve can be smaller than separate reserves together, for the same reason as with variances: not everything overruns at once. A setback in one task is absorbed by the shared buffer, while a windfall elsewhere does not drain it.',
@@ -2955,6 +2965,7 @@ export default {
         {
           id: 'fever',
           title: 'Steering with the fever chart',
+          model: { id: 'pm.plan.chain.fever', after: 1 },
           teach: [
             'You steer with a fever chart: on one axis the percentage of the critical chain that is done, on the other the percentage of the project buffer used. Green, amber and red tell you to do nothing, make a plan or act.',
             'A buffer that runs out faster than the work progresses is the signal. Many organisations also keep a management reserve apart for the unforeseen, outside the project manager’s control.',
@@ -3408,6 +3419,7 @@ export default {
         {
           id: 'letters',
           title: 'The four letters of RACI',
+          model: { id: 'pm.plan.raci.letters', after: 1 },
           teach: [
             'At a cable manufacturer you improve the weekly production planning. Who does what, and who decides? RACI is a table of roles per deliverable, with four letters.\n\nResponsible: who does the work. Accountable: who owns the result and says “this is done”, exactly one person. Consulted: who gives input before, in a two-way talk. Informed: who hears after, one way.',
             'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.\n\nAnd “the team” under A? Ask “the team” to bring the balls in after training, and count how many stay on the pitch.',
@@ -3688,6 +3700,7 @@ export default {
         {
           id: 'histogram',
           title: 'The resource histogram',
+          model: { id: 'pm.plan.capacity.histogram', after: 1 },
           teach: [
             'A resource histogram is a bar chart with the planned hours of a person or role per week, with a line for what they have available. Bars above the line are overallocation: more work planned than there are hours.',
             'Availability is rarely 40 hours a week. After meetings, breakdowns and normal work a shift leader often has only 4 to 8 hours left for the project. Ask, and plan with that number.',
@@ -3952,6 +3965,7 @@ export default {
         {
           id: 'respons',
           title: 'Five responses to threats',
+          model: { id: 'pm.plan.riskvalue.respons', after: 1 },
           teach: [
             'For each risk you choose a risk response. For threats, PMI’s PMBOK Guide (6th edition, 2017) names five: avoid (change the plan so the risk disappears), transfer (for example through a contract or insurance), mitigate, accept and escalate.',
             'To escalate means the risk is outside your authority and goes to the sponsor or the programme, because only they can do something about it.',
