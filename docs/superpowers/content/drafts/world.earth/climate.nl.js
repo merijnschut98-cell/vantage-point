@@ -55,7 +55,7 @@ export default {
           id: 'belts',
           title: 'Regenwoud en woestijn',
           teach: [
-            'Boven de evenaar stijgt warme, vochtige lucht op. Ze koelt af en het regent hard: daar groeit regenwoud.\n\nDie lucht stroomt hoog in de atmosfeer naar het noorden en zuiden en zakt rond de 30ste breedtegraad weer omlaag. Dalende lucht wordt warmer, en dan vormen zich weinig wolken.\n\nDaarom liggen er op die hoogte grote woestijnen, zoals de Sahara.',
+            'Boven de evenaar stijgt warme, vochtige lucht op. Ze koelt af en het regent hard: daar groeit regenwoud.\n\nDie lucht stroomt hoog in de atmosfeer naar het noorden en zuiden en zakt rond de 30ste breedtegraad weer omlaag. Dalende lucht wordt warmer, en dan vormen zich weinig wolken.\n\nDaarom liggen er rond die breedtegraad grote woestijnen, zoals de Sahara.',
           ],
           why: ['Stijgende lucht koelt af en verliest water als regen. Wat daarna elders daalt, is droog.'],
           simpler: [
@@ -124,12 +124,12 @@ export default {
           q: 'Eind juni zijn de dagen op hun langst. Toch is het in Nederland gemiddeld pas eind juli op zijn warmst. Waardoor komt die vertraging?',
           hint: 'Denk aan hoe lang een grote pan water nodig heeft.',
           options: [
-            'Vooral de zee warmt traag op en loopt achter op de zon',
+            'Vooral de zee heeft weken nodig om warm te worden',
             'De aarde staat eind juli het dichtst bij de zon',
             'In juni houden meestal dikke wolken de meeste zon tegen',
             'De zon staat eind juli hoger aan de hemel dan eind juni',
           ],
-          answer: 'Vooral de zee warmt traag op en loopt achter op de zon',
+          answer: 'Vooral de zee heeft weken nodig om warm te worden',
           lintOk: 'offtopic: aannemelijke misvattingen',
           why: 'Na de langste dag komt er nog steeds meer warmte binnen dan er weggaat. Vooral de zee warmt traag op, dus de piek komt weken later.',
         },
@@ -240,7 +240,7 @@ export default {
           options: ['Ongeveer 0,04 procent', 'Ongeveer 1 procent', 'Ongeveer 4 procent', 'Ongeveer 20 procent'],
           answer: 'Ongeveer 0,04 procent',
           lintOk: 'offtopic: vier schattingen',
-          why: 'In 2025 zaten er gemiddeld 427 deeltjes CO2 in elk miljoen deeltjes lucht (WMO). Dat is ongeveer 0,04 procent.',
+          why: 'In 2025 zaten er gemiddeld 427 deeltjes CO2 in elk miljoen deeltjes lucht, volgens de weerorganisatie van de VN (WMO). Dat is ongeveer 0,04 procent.',
         },
       ],
       parts: [
@@ -248,7 +248,7 @@ export default {
           id: 'trap',
           title: 'Warmte die blijft hangen',
           teach: [
-            'Zonlicht gaat grotendeels door de lucht heen en verwarmt de grond. De warme grond straalt die warmte weer uit, als onzichtbare warmtestraling.\n\nEen paar gassen in de lucht vangen die op en sturen een deel terug. Dat heet het broeikaseffect.\n\nHet is van nature al nodig. Zonder zou het aan de grond gemiddeld ongeveer 18 graden vriezen, in plaats van ongeveer 15 graden boven nul.',
+            'Zonlicht gaat grotendeels door de lucht heen en verwarmt de grond. De warme grond straalt die warmte weer uit, als onzichtbare warmtestraling.\n\nEen paar gassen in de lucht vangen die op en sturen een deel terug. Dat heet het broeikaseffect.\n\nDat effect is er ook zonder mensen, en we hebben het nodig. Anders zou het aan de grond gemiddeld ongeveer 18 graden vriezen, in plaats van ongeveer 15 graden boven nul.',
           ],
           why: [
             'Zonlicht en warmtestraling gedragen zich anders: het ene gaat erdoor, het andere wordt deels tegengehouden.',
@@ -276,7 +276,7 @@ export default {
           id: 'more',
           title: 'Meer deken, meer warmte',
           teach: [
-            'Warmte ontsnapt pas echt naar de ruimte vanaf een hoogte waar weinig broeikasgas meer boven zit.\n\nKomt er CO2 bij, dan schuift die hoogte op. Daar is het kouder, en een koude laag straalt minder warmte weg. Er komt evenveel zon binnen, maar er gaat minder uit. De aarde warmt op tot het weer klopt.\n\nIn 2025 zat er ongeveer anderhalf keer zoveel CO2 in de lucht als rond 1750.',
+            'Warmte ontsnapt pas echt naar de ruimte vanaf een hoogte waar weinig broeikasgas meer boven zit.\n\nKomt er CO2 bij, dan schuift die hoogte omhoog. Daar is het kouder, en een koude laag straalt minder warmte weg. Er komt evenveel zon binnen, maar er gaat minder uit. De aarde warmt op tot er weer evenveel uit gaat als erin komt.\n\nIn 2025 zat er ongeveer anderhalf keer zoveel CO2 in de lucht als rond 1750.',
           ],
           why: ['Zolang er meer warmte binnenkomt dan eruit gaat, blijft de temperatuur oplopen.'],
           simpler: [
@@ -448,7 +448,7 @@ export default {
     },
     {
       id: 'world.earth.delta',
-      gist: 'IJs, zee en rivieren maakten de delta, ontwateren liet hem zakken, en tegen een hogere zee zijn er meer keuzes dan alleen een hogere dijk.',
+      gist: 'IJs, zee en rivieren maakten de delta, ontwateren liet hem zakken, en tegen een hogere zee kun je beschermen, meebewegen of allebei.',
       title: 'Een land op slappe grond',
       pre: [
         {
@@ -506,7 +506,7 @@ export default {
           id: 'hold',
           title: 'Het water buiten houden',
           teach: [
-            'Aan zee zijn duinen de dijk. Stroming neemt steeds zand mee, dus Rijkswaterstaat brengt gemiddeld 10 miljoen kubieke meter per jaar terug: zandsuppletie.\n\nBij de Oosterschelde was een dichte dam gepland. Voor natuur en visserij werd het een stormvloedkering: schuiven die alleen bij heel hoog water dichtgaan (1986). De Maeslantkering (1997) sluit de weg naar Rotterdam af met twee enorme deuren.',
+            'Aan zee doen de duinen het werk van een dijk. Stroming neemt steeds zand mee, dus Rijkswaterstaat brengt gemiddeld 10 miljoen kubieke meter per jaar terug: zandsuppletie.\n\nBij de Oosterschelde was een dichte dam gepland. Voor natuur en visserij werd het een stormvloedkering: schuiven die alleen bij heel hoog water dichtgaan (1986). De Maeslantkering (1997) sluit bij storm de vaarweg naar Rotterdam af met twee enorme deuren.',
           ],
           why: ['Een kering met bewegende schuiven vraagt veel onderhoud, maar houdt eb, vloed en zout water in stand.'],
           simpler: [
@@ -523,7 +523,7 @@ export default {
           ],
           why: [
             'Onderzoek kan laten zien wat elke richting kost en oplevert. Welke je kiest, hangt af van wat mensen het zwaarst vinden wegen.',
-            'Een dijk houdt de golven tegen, maar zout water sijpelt onder de grond door en komt via riviermondingen binnen.',
+            'Een dijk houdt de golven tegen, maar zout water sijpelt eronderdoor en komt via riviermondingen binnen.',
           ],
           simpler: [
             'Je kunt een lek dak dichten of de meubels hoger zetten. Vaak doe je van allebei iets. Het een houdt water tegen, het ander beperkt schade.',
@@ -595,17 +595,17 @@ export default {
           why: 'Door de open schuiven bleven eb, vloed, zout water en visserij bestaan. Daar staat iets tegenover: tientallen schuiven moeten bij storm echt dichtgaan en vragen steeds onderhoud. Een dichte dam heeft dat niet, maar had het water afgesloten van de zee.',
         },
         {
-          q: 'Een gemeente wil huizen bouwen in een lage polder. Eén groep wil de dijk versterken. Een andere groep wil hoger bouwen, zodat er minder schade is als er water komt. Jij vat beide kanten eerlijk samen. Welke zin klopt?',
+          q: 'Een gemeente wil huizen bouwen in een lage polder. Eén groep wil de dijk versterken. Een andere groep wil hoger bouwen, dan is er minder schade als er water komt. Welke samenvatting doet beide groepen recht?',
           hint: 'Noem je bij elke groep het sterkste punt?',
           options: [
-            'De dijk volgt uit de cijfers, hoger bouwen vooral uit het gevoel',
-            'De dijk kost veel geld, hoger bouwen vraagt weinig van bewoners',
-            'De dijk helpt nog een tijd, daarna blijft alleen verhuizen over',
-            'De dijk helpt ook wie er al woont, een hoge vloer helpt als hij breekt',
+            'Hoger bouwen beperkt de schade echt, een dijk stelt die maar uit',
+            'De dijk beschermt de polder, hoger bouwen maar een paar huizen',
+            'Beide groepen willen veilig wonen, dus het verschil is maar klein',
+            'De dijk helpt wie er al woont, een hoge vloer als de dijk breekt',
           ],
-          answer: 'De dijk helpt ook wie er al woont, een hoge vloer helpt als hij breekt',
+          answer: 'De dijk helpt wie er al woont, een hoge vloer als de dijk breekt',
           lintOk: 'offtopic: scheve samenvattingen',
-          why: 'Zo staat bij elke groep het sterkste punt: een dijk beschermt ook alle bestaande huizen, en een hoge vloer helpt juist als er toch water komt. De andere zinnen maken een kant kleiner. Welke kant zwaarder weegt, is een keuze.',
+          why: 'Zo staat bij elke groep het sterkste punt: een dijk beschermt ook alle bestaande huizen, en een hoge vloer helpt juist als er toch water komt. Twee andere zinnen maken één kant klein. En wie zegt dat ze hetzelfde willen, laat weg waarover ze verschillen. Welke kant zwaarder weegt, is een keuze.',
         },
         {
           q: 'Een tuinder in het westen geeft zijn planten water uit de sloot. Stel dat de zee een halve meter stijgt en dat de dijken sterk genoeg zijn. Waar kan hij zich het beste als eerste op voorbereiden?',
@@ -655,18 +655,18 @@ export default {
           hint: 'Wat laat het water buiten stijgen, en wat laat het land binnen zakken?',
           options: [
             'Boeren laten het water in de sloten lager zetten',
-            'Het veen groeit aan doordat er lucht bij komt',
+            'De rivier legt zand en klei neer in de polder',
             'De zee stijgt en houdt het rivierwater langer tegen',
             'Zout water sijpelt onder de dijk door naar binnen',
-            'In natte winters voert de rivier meer water aan',
+            'Droog veen klinkt in en verteert door de lucht',
           ],
           answers: [
             'Boeren laten het water in de sloten lager zetten',
             'De zee stijgt en houdt het rivierwater langer tegen',
-            'In natte winters voert de rivier meer water aan',
+            'Droog veen klinkt in en verteert door de lucht',
           ],
           lintOk: 'offtopic: aannemelijke oorzaken',
-          why: 'Lager slootwater maakt het veen droog, en dan zakt het land. Een hogere zee en meer rivierwater laten het water buiten stijgen. Zout water onder de dijk is een ander probleem: het maakt het land niet lager. En veen met lucht erbij verteert juist.',
+          why: 'Lager slootwater maakt het veen droog, en dan zakt het land. Door een hogere zee stijgt het water buiten. Zout water onder de dijk is een ander probleem: het maakt het land niet lager. En zand en klei van de rivier zouden de polder juist hoger maken, maar de dijk houdt ze buiten.',
         },
       ],
       situation: {
@@ -777,7 +777,7 @@ export default {
           id: 'talk',
           title: 'Praten met een twijfelaar',
           teach: [
-            'Luister waar iemand precies aan twijfelt: aan de meting, de oorzaak, de verwachting of de keuze die eruit volgt? Elk vraagt een ander gesprek. Wie boos is over een maatregel, twijfelt niet per se aan de metingen.\n\nTwijfel raakt vaak iets echts. Het klimaat veranderde vroeger ook. Tegelijk is dit volgens het IPCC de snelste opwarming in zeker 2000 jaar. Wat vaststaat over de oorzaak, staat in de les ‘Klimaat en extreem weer’.',
+            'Luister waar iemand precies aan twijfelt: aan de meting, de oorzaak, de verwachting of de keuze die eruit volgt? Elk vraagt een ander gesprek. Wie boos is over een maatregel, twijfelt niet per se aan de metingen.\n\nIn twijfel zit vaak iets wat klopt: het klimaat veranderde vroeger ook. Tegelijk is dit volgens het IPCC de snelste opwarming in zeker 2000 jaar. Wat vaststaat over de oorzaak, staat in de les ‘Klimaat en extreem weer’.',
           ],
           why: ['Zo voorkom je dat je een vraag beantwoordt die de ander helemaal niet stelde.'],
           simpler: [
@@ -792,12 +792,12 @@ export default {
           q: 'Je klant leest dat regeringen de samenvatting van het IPCC, het klimaatpanel van de VN, moeten goedkeuren. Hij zegt: “Dan bepaalt de politiek de uitkomst.” Wat is het eerlijkste antwoord?',
           hint: 'Waarover gaat de goedkeuring, en waarover niet?',
           options: [
-            'Ze beslissen nergens over mee, de wetenschappers staan er los van',
-            'Ze stemmen over de cijfers, en wetenschappers voeren dat uit',
-            'Ze praten mee over de samenvatting, niet over het onderzoek eronder',
-            'Ze zien de tekst pas als die gedrukt is, dus invloed is er niet',
+            'Ze kiezen de onderzoeken uit, wetenschappers schrijven het rapport',
+            'Ze stemmen over de cijfers, wetenschappers schrijven de tekst',
+            'Ze keuren de samenvatting goed, wetenschappers schrijven het rapport',
+            'Ze lezen de tekst pas als die af is, zonder invloed',
           ],
-          answer: 'Ze praten mee over de samenvatting, niet over het onderzoek eronder',
+          answer: 'Ze keuren de samenvatting goed, wetenschappers schrijven het rapport',
           lintOk: 'offtopic: andere werkwijzen',
           why: 'Je klant heeft een punt: regeringen gaan regel voor regel door de korte samenvatting. Maar wetenschappers schrijven het rapport eronder, en de hoofdauteurs bewaken dat de samenvatting daarbij past. Wie twijfelt, kan het hele rapport ernaast leggen.',
         },
@@ -807,7 +807,7 @@ export default {
           options: [
             'Het kan wel, er blijft een kleinere kans buiten die marge over',
             'Klopt, want de marge loopt van het laagste tot het hoogste getal',
-            'Het kan wel, want zo’n marge is niet meer dan een ruwe gok',
+            'Het kan wel, want zo’n marge is maar een ruwe gok',
             'Klopt, want 66 procent is ruim genoeg om zeker te zijn',
           ],
           answer: 'Het kan wel, er blijft een kleinere kans buiten die marge over',
@@ -821,13 +821,13 @@ export default {
           options: [
             '“Ongeveer 3,3 graden, het midden van de twee paden”',
             '“4,9 graden, als de uitstoot nog lang blijft stijgen”',
-            '“1,7 graad, want landen nemen al veel maatregelen”',
+            '“Hooguit 4,9 graden, want hoger rekent het KNMI niet”',
             '“Tussen 1,7 en 4,9 graden, afhankelijk van de uitstoot”',
           ],
           answer: '“Tussen 1,7 en 4,9 graden, afhankelijk van de uitstoot”',
           close: '“4,9 graden, als de uitstoot nog lang blijft stijgen”',
           lintOk: 'offtopic: aannemelijke dia-teksten',
-          why: 'Zo ziet de zaal beide randen en waar het verschil vandaan komt. Alleen 4,9 met de voorwaarde erbij klopt ook, en past als de dia over het zwaarste geval gaat. Het midden is door niemand berekend als verwachting.',
+          why: 'Zo ziet de zaal beide randen en waar het verschil vandaan komt. Alleen 4,9 met de voorwaarde erbij klopt ook, en past als de dia over het zwaarste geval gaat. Een bovengrens is 4,9 niet: het is de uitkomst van één pad. En het midden heeft niemand als verwachting berekend.',
         },
         {
           q: 'De aarde was in 2025 ongeveer 1,4 graad warmer dan eind 19e eeuw. Nederland is sinds 1901 al ongeveer 2 graden warmer. Een collega vindt dat raar. Wat is de belangrijkste verklaring?',
@@ -843,17 +843,17 @@ export default {
           why: 'Ruim twee derde van de aarde is zee, en zee warmt trager op dan land. Een land ligt daarom vaak boven het wereldcijfer. Uitstoot verspreidt zich over de hele wereld: waar die vandaan komt, maakt voor de warmte daar weinig uit.',
         },
         {
-          q: 'Aan de lunch zegt iemand: “De wetenschap zegt dat we kerncentrales moeten bouwen.” Je wilt duidelijk maken wat onderzoek wel en niet kan zeggen. Wat antwoord je?',
+          q: 'Aan de lunch zegt iemand: “De wetenschap zegt dat we kerncentrales moeten bouwen.” Wat is het eerlijkste antwoord, of je nu voor of tegen bent?',
           hint: 'Waar houdt het rekenen op en begint het kiezen?',
           options: [
             '“Klopt, want ze stoten bij het draaien bijna geen CO2 uit.”',
-            '“Onderzoek kan kosten en gevolgen tonen, niet wat we moeten willen.”',
-            '“Dat is een mening, dus onderzoek heeft daar niets over te zeggen.”',
+            '“Onderzoek toont de kosten en gevolgen, de keuze blijft aan ons.”',
+            '“Dat weten we pas als er meer onderzoek naar is gedaan.”',
             '“Nee, want volgens onderzoek kan het ook met zon en wind.”',
           ],
-          answer: '“Onderzoek kan kosten en gevolgen tonen, niet wat we moeten willen.”',
+          answer: '“Onderzoek toont de kosten en gevolgen, de keuze blijft aan ons.”',
           lintOk: 'offtopic: aannemelijke reacties',
-          why: 'Onderzoek kan elke weg doorrekenen: kosten, tijd, uitstoot, risico. Hoe zwaar je elk daarvan laat wegen, is een keuze. Van een feit over kernstroom of zon naar “dus moet het” of “dus hoeft het niet” zit altijd die stap.',
+          why: 'Onderzoek kan elke weg doorrekenen: kosten, tijd, uitstoot, risico. Meer onderzoek maakt dat scherper, maar hoe zwaar je elk punt laat wegen, blijft een keuze. Van een feit over kernstroom of zon naar “dus moet het” of “dus hoeft het niet” zit altijd die stap.',
         },
         {
           q: 'Een klant zegt: “Ik heb niks met dat klimaatverhaal.” Je vraagt door. Hij gelooft de metingen wel, maar vindt het oneerlijk dat zijn bedrijf voor een nieuwe regel moet betalen. Wat is het beste vervolg?',
@@ -880,7 +880,7 @@ export default {
             '“Er zit nu meer CO2 in de lucht dan rond 1750.”',
             '“In 2100 staat de zee bij ons een meter hoger.”',
             '“2024 was wereldwijd warmer dan 2025.”',
-            '“Nieuwe huizen horen op hoge grond.”',
+            '“De nieuwe klimaatregels zijn te streng voor bedrijven.”',
             '“De industrie moet haar uitstoot sneller verlagen.”',
           ],
           answers: [
@@ -888,7 +888,7 @@ export default {
             '“2024 was wereldwijd warmer dan 2025.”',
           ],
           lintOk: 'offtopic: drie soorten uitspraken',
-          why: 'CO2 en temperatuur van voorbije jaren zijn gemeten. De zee van 2100 is een verwachting: daar hoort een marge bij. “Horen” en “moet” wijzen op een keuze. Die zinnen mogen best in een toespraak, maar dan als zijn eigen standpunt.',
+          why: 'CO2 en temperatuur van voorbije jaren zijn gemeten. De zee van 2100 is een verwachting: daar hoort een marge bij. “Te streng” en “moet” laten zien wat iemand vindt, de ene of de andere kant op. Die zinnen mogen best in een toespraak, maar dan als zijn eigen standpunt.',
         },
         {
           q: 'Het ene rapport noemt 50 centimeter zeestijging voor onze kust, het andere 100. Beide rapporten zijn goed gemaakt. Waardoor kan het verschil komen? Kies alle juiste antwoorden.',

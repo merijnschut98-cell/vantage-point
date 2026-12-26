@@ -20,7 +20,7 @@ Verwijzingen, niet herhaald: doorgangen (onderwerp map); de 65-procentgrens, de-
 - `index.js`, world.earth: `coming` eraf, `topics` met `map` en `resources` (samen 2, genoeg voor de validator), `lessons`, `questions: 6` per les, `parts` uit de bestanden. Openers in `openers.world.js`; `SHELL`, `tests/fixtures/micro-parts-pins.json`, `SIMPLER_MODULES`.
 - De topictitel is "Grondstoffen en water" / "Raw materials and water"; in `comingTopics` staat nu nog "Resources and water".
 - Voorstel `checkBy: '2027-03-01'` (USGS MCS verschijnt elk jaar rond februari).
-- Elke term staat letterlijk in de lestekst (`tests/coursecontent.test.js`). Bij `map` mist nog `world.earth.globe` [nl] "Werelddeel": daar valt die test op zodra de module aangesloten is.
+- Elke term staat letterlijk in de lestekst (`tests/coursecontent.test.js`). Dat geldt nu voor alle 16 lessen, in beide talen.
 - Geen practice-testbank: die is nog niet geschreven.
 
 ## Gedateerde cijfers
@@ -80,6 +80,7 @@ Verwijzingen, niet herhaald: doorgangen (onderwerp map); de 65-procentgrens, de-
 | Slochteren 1959, Hollandse ziekte, productie omlaag vanaf 2014 | https://www.cbs.nl/nl-nl/visualisaties/tijdlijn-historische-energie/1959-aardgas |
 | Bevingen: oorzaak, diepte, Huizinge 3,6 | https://www.knmi.nl/kennis-en-datacentrum/uitleg/aardbevingen-door-gaswinning , https://www.knmi.nl/over-het-knmi/nieuws/magnitude-beving-huizinge-wordt-3-6 |
 | Enquête: 363 en 66 miljard, schades, conclusie, naschokken | https://www.tweedekamer.nl/nieuws/persberichten/belangen-van-groningers-structureel-genegeerd-bij-gaswinning , https://www.tweedekamer.nl/sites/default/files/2023-02/Groningers-boven-gas_boek1.pdf |
+| Na de sluiting blijven bevingen mogelijk, de kans op zware en het aantal nemen af (SodM, KNMI) | https://www.sodm.nl/sectoren/gaswinning-groningen , https://www.knmi.nl/kennis-en-datacentrum/uitleg/aardbevingen-door-gaswinning |
 | Wet: verbod sinds 19 april 2024 | https://www.rijksoverheid.nl/onderwerpen/gaswinning-in-groningen/nieuws/2024/04/18/wet-sluiting-groningenveld-gaat-per-19-april-in (Stb. 2024, 95; toelichting en Raad van State: Kamerstukken 36441, nr. 3 en 4) |
 | Heropenen: TNO en NAM; kabinet | https://nos.nl/l/2602361 , https://www.tweedekamer.nl/downloads/document?id=2026D45398 |
 | Energie uit het buitenland | https://www.cbs.nl/nl-nl/nieuws/2026/27/nederland-meest-afhankelijk-van-energie-uit-vs |
@@ -150,4 +151,6 @@ Nakijken voor het uploaden: geen leesbare tekst, ook niet op schip of machine; h
 
 Scratchkopie met de nagekeken `map` (f0fbccc31) en `resources` samen aangesloten: `validate.js` slaagt, `lintquestions.js` niets open voor world.earth, `cardwords.mjs` niets te lang. Eigen script: vragen hooguit 45 woorden, opties hooguit 12, sleutellengte binnen 15 procent, getallen en sleutelplaats van nl gelijk aan en. Sleutelpositie 6/7/6/6 (15 vragen hebben een andere vorm).
 
-Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 13 gaven zich weg; bij 2 was een tweede antwoord verdedigbaar. Herschreven: 28 vragen helemaal (sources 3, critical 7, scarcity 9, curse 9), 11 deels. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf; een lezing door iemand die ze niet kent staat nog open.
+Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 13 gaven zich weg; bij 2 was een tweede antwoord verdedigbaar. Herschreven: 28 vragen helemaal (sources 3, critical 7, scarcity 9, curse 9), 11 deels. De herstelde vragen zijn daarna geschud en zonder sleutel herlezen, maar door de nakijker zelf.
+
+Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met klimaat): 40 vragen, 38 duidelijk, 2 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord. Hersteld: scarcity r3 ("het nieuwe water") en c2 (de oorzaak "weggenomen" was te betwisten; nu dat de kans op zware bevingen afneemt), critical r2 (een tweede verdedigbaar antwoord) en curse r2 (te makkelijk voor Expert). Zeven kaartteksten herschreven, waaronder waterstress. De herstelde vragen zijn geschud en zonder sleutel herlezen.

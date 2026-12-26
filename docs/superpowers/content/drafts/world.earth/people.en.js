@@ -49,7 +49,7 @@ export default {
           id: 'cities',
           title: 'The largest cities',
           teach: [
-            'According to the UN, Jakarta has nearly 42 million people, Dhaka in Bangladesh 37 million and Tokyo 33 million. Cities of 10 million or more are called megacities. There are 33.\n\nYet most cities are small. Of the roughly 12,000 cities on Earth, 96 percent have fewer than 1 million people.',
+            'According to the UN, Jakarta has nearly 42 million people, Dhaka in Bangladesh 37 million and Tokyo 33 million. A city of 10 million people or more is called a megacity. There are 33.\n\nYet most cities are small. Of the roughly 12,000 cities on Earth, 96 percent have fewer than 1 million people.',
           ],
           why: ['A few giants stand out. Most city dwellers in fact live in small and medium-sized cities, and many of those are growing fast.'],
           simpler: ['In a street the two biggest houses catch your eye. Count everyone in the street and most live in ordinary houses.'],
@@ -231,7 +231,7 @@ export default {
           id: 'ageing',
           title: 'A country grows older',
           teach: [
-            'A country ages when the share of people aged 65 and over grows. That comes from fewer children and from longer lives. In the Netherlands the large group born after the war also reached old age.\n\nIn 1980 there were 4.4 million people under 20 and 1.6 million aged 65 and over. At the start of 2025 there were for the first time more over-65s (3.76 million) than people under 20 (3.72 million).',
+            'Ageing means that the share of people aged 65 and over grows. That comes from fewer children and from longer lives. In the Netherlands the large group born after the war also reached old age.\n\nIn 1980 there were 4.4 million people under 20 and 1.6 million aged 65 and over. At the start of 2025 there were for the first time more over-65s (3.76 million) than people under 20 (3.72 million).',
           ],
           why: ['See the population as a stack, with the youngest at the bottom. Fewer children narrow the bottom, longer lives widen the top.'],
           simpler: ['Think of a club that hardly anyone leaves and that gets fewer young members every year. The average age then goes up by itself.'],

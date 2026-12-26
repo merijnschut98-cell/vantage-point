@@ -98,14 +98,15 @@ Besluiten over de overlap (nagekeken naast `world.how.sky`, `.forecast`, `.chaos
 | Waarschijnlijk 66 tot 100, zeer waarschijnlijk 90 tot 100 procent (rapport van 2021); 1,09 graad over 2011-2020; land 1,59 en zee 0,88 | https://www.energy.gov/sites/default/files/2023-05/Attachment%20FF%20-%20IPCC%2C%20AR6%20Physical%20Science%20Summary%20for%20Policymakers.pdf (kopie van de samenvatting) |
 | Nederland ongeveer 2 graden warmer sinds 1901 | https://www.knmi.nl/over-het-knmi/nieuws/verbeterde-homogene-temperatuurreeksen/ |
 
-Eigen redenering (geen bron): de beelden (zaklamp, dekbed, bad, lasagne, auditrapport), dalende lucht warmt op, de rekenloze uitleg van de stuwende ijsrand, de scenes in de vragen (klant in Marokko, fabriek in de polder, gesprekken), de vraag waar een twijfel over gaat (oefening, geen onderzocht recept), dat schuiven meer onderhoud vragen dan een dichte dam, dat zand en grind nauwelijks zakken naast veen, de twee rapporten met 50 en 100 centimeter en de uitspraken van collega’s (verzonnen).
+Eigen redenering (geen bron): de beelden (zaklamp, dekbed, bad, lasagne, auditrapport), dalende lucht warmt op, de rekenloze uitleg van de stuwende ijsrand, de scenes in de vragen (klant in Marokko, fabriek in de polder, gesprekken), de vraag waar een twijfel over gaat (oefening, geen onderzocht recept), dat schuiven meer onderhoud vragen dan een dichte dam, dat zand en grind nauwelijks zakken naast veen, dat een hogere zee het rivierwater langer tegenhoudt, de twee rapporten met 50 en 100 centimeter en de uitspraken van collega’s (verzonnen).
 
 ## Neutraliteit en houdbaarheid
 
 - **Gemeten, verwacht en gekozen** staan overal los van elkaar. Bij elke verwachting staat de marge of de voorwaarde.
 - **Beschermen en meebewegen** krijgen elk hun sterkste punt en hun prijs, in ongeveer evenveel woorden. De overheid ziet er in 2026 vier richtingen (ook zeewaarts en meegroeien); de les zegt daarom "twee hoor je het meest". Ze noemt verhuizen de laatste optie; dat oordeel staat niet in de les.
-- **De vraag over huizen in een polder** (delta r4) had één "beste" beleid. Hij vraagt nu welke zin beide kanten eerlijk samenvat.
+- **De vraag over huizen in een polder** (delta r4) had één "beste" beleid. Hij vraagt nu welke samenvatting beide groepen recht doet; de foute zetten elk een kant lager of poetsen het verschil weg.
 - **Kernenergie** (outlook r4) is alleen een voorbeeld van een keuze. De foute antwoorden trekken elk een andere kant op.
+- **Een toespraak met metingen** (outlook c0): de twee zinnen die een keuze zijn, wijzen elk een andere kant op (sneller verlagen, te strenge regels).
 - **De twijfelaar** heeft in elke scène een punt (goedkeuring door regeringen, hoge scenario, wie betaalt), en geen vraag laat hem verliezen. In r5 is het beste antwoord een vraag naar wat hij eerlijk vindt, zonder partij te kiezen.
 - Geen partijen, geen personen, geen rampen met slachtoffers. 1953 is bewust niet genoemd.
 
@@ -166,6 +167,8 @@ Nakijken voor het uploaden: geen leesbare tekst of cijfers, ook niet op krant of
 
 ## Controles
 
-Kladkopie met `map` en `climate` samen als `world.earth` in `index.js`: `validate.js` schoon, `lintquestions.js` niets, geen te lange kaarten, `tests/simpler.test.js` en `tests/questionlint.test.js` groen. In `tests/coursecontent.test.js` blijven twee punten over die bij het aansluiten horen: de bestanden staan nog niet in `sw.js`, en in `map.nl.js` staat de term "Werelddeel" alleen als "werelddelen" in de lestekst van `globe` (één keer het enkelvoud gebruiken). Alle termen van klimaat staan in beide talen in hun eigen lestekst. Vragen hooguit 45 woorden, plaats van het goede antwoord 6/8/7/7.
+Kladkopie met `map` en `climate` samen als `world.earth` in `index.js`: `validate.js` schoon, `lintquestions.js` niets, geen te lange kaarten, `tests/simpler.test.js` en `tests/questionlint.test.js` groen. In `tests/coursecontent.test.js` blijven twee punten over die bij het aansluiten horen: de bestanden staan nog niet in `sw.js`, en in `map.nl.js` staat de term "Werelddeel" alleen als "werelddelen" in de lestekst van `globe` (inmiddels hersteld). Alle termen van klimaat staan in beide talen in hun eigen lestekst. Vragen hooguit 45 woorden, plaats van het goede antwoord 6/8/7/7.
 
-Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 9 gaven zich weg; alle 40 goed beantwoord. Herschreven: 23 vragen (zones 3, greenhouse 4, delta 7, outlook 9), en de uitleg bij p0 van delta. De herstelde vragen zijn geschud en zonder sleutel herlezen door de nakijker zelf; daarna zijn nog zes zinnen aangepast. Een lezing door iemand die ze niet kent staat nog open.
+Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 een tweede keer lezen, 0 vaag; 9 gaven zich weg; alle 40 goed beantwoord. Herschreven: 23 vragen (zones 3, greenhouse 4, delta 7, outlook 9), en de uitleg bij p0 van delta. De herstelde vragen zijn geschud en zonder sleutel herlezen door de nakijker zelf; daarna zijn nog zes zinnen aangepast.
+
+Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met grondstoffen): 40 vragen, 39 duidelijk, 1 een tweede keer lezen, 0 vaag; 2 gaven zich weg; alle 40 goed beantwoord. Hersteld: delta c2 (meer rivierwater stond niet in de les en had geen bron, nu wat er met droog veen gebeurt), delta r4 en outlook r4 (gaven zich weg), outlook r0, r2 en c0 en zones r2. Zeven kaartteksten herschreven. De herstelde vragen zijn geschud en zonder sleutel herlezen.

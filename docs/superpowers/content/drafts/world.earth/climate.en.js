@@ -122,12 +122,12 @@ export default {
           q: 'In late June the days are at their longest. Yet in the Netherlands it is on average warmest only in late July. What causes that delay?',
           hint: 'Think of how long a big pan of water takes.',
           options: [
-            'Above all the sea warms slowly and runs late',
+            'Above all the sea needs weeks to warm up',
             'The Earth is closest to the sun in late July',
             'In June thick clouds usually block most of the sun',
             'The sun is higher in late July than in June',
           ],
-          answer: 'Above all the sea warms slowly and runs late',
+          answer: 'Above all the sea needs weeks to warm up',
           lintOk: 'offtopic: aannemelijke misvattingen',
           why: 'After the longest day more heat still comes in than goes out. The sea in particular warms slowly, so the peak comes weeks later.',
         },
@@ -229,7 +229,7 @@ export default {
     },
     {
       id: 'world.earth.greenhouse',
-      gist: 'A few gases hold heat; people add mostly CO2, and as long as more goes in than comes out, the level rises.',
+      gist: 'A few gases hold heat, and as long as more CO2 goes into the air than comes out, the level rises.',
       title: 'The blanket around the Earth',
       pre: [
         {
@@ -238,7 +238,7 @@ export default {
           options: ['About 0.04 percent', 'About 1 percent', 'About 4 percent', 'About 20 percent'],
           answer: 'About 0.04 percent',
           lintOk: 'offtopic: vier schattingen',
-          why: 'In 2025 there were on average 427 CO2 particles in every million particles of air (WMO). That is about 0.04 percent.',
+          why: 'In 2025 there were on average 427 CO2 particles in every million particles of air, says the UN weather organisation (WMO). That is about 0.04 percent.',
         },
       ],
       parts: [
@@ -246,7 +246,7 @@ export default {
           id: 'trap',
           title: 'Heat that lingers',
           teach: [
-            'Most sunlight passes through the air and warms the ground. The warm ground sends that heat back out as invisible heat radiation.\n\nA few gases in the air catch it and send part of it back. This is called the greenhouse effect.\n\nIt is needed by nature. Without it the ground would average about 18 degrees below zero instead of about 15 degrees above.',
+            'Most sunlight passes through the air and warms the ground. The warm ground sends that heat back out as invisible heat radiation.\n\nA few gases in the air catch it and send part of it back. This is called the greenhouse effect.\n\nThat effect is there without people too, and we need it. Without it the ground would average about 18 degrees below zero instead of about 15 degrees above.',
           ],
           why: ['Sunlight and heat radiation behave differently: one passes through, the other is partly held back.'],
           simpler: [
@@ -270,7 +270,7 @@ export default {
           id: 'more',
           title: 'More blanket, more heat',
           teach: [
-            'Heat only really escapes to space from a height with little greenhouse gas left above it.\n\nAdd CO2 and that height moves up. It is colder there, and a cold layer radiates less heat away. As much sun comes in, but less goes out. The Earth warms until it balances again.\n\nIn 2025 there was about one and a half times as much CO2 in the air as around 1750.',
+            'Heat only really escapes to space from a height with little greenhouse gas left above it.\n\nAdd CO2 and that height moves higher. It is colder there, and a cold layer radiates less heat away. As much sun comes in, but less goes out. The Earth warms until as much goes out as comes in again.\n\nIn 2025 there was about one and a half times as much CO2 in the air as around 1750.',
           ],
           why: ['As long as more heat comes in than goes out, the temperature keeps rising.'],
           simpler: [
@@ -442,7 +442,7 @@ export default {
     },
     {
       id: 'world.earth.delta',
-      gist: 'Ice, sea and rivers made the delta, drainage made it sink, and against a higher sea there are more choices than just a higher dike.',
+      gist: 'Ice, sea and rivers made the delta, drainage made it sink, and against a higher sea you can protect, move along or do both.',
       title: 'A country on soft ground',
       pre: [
         {
@@ -498,7 +498,7 @@ export default {
           id: 'hold',
           title: 'Keeping the water out',
           teach: [
-            'On the coast the dunes are the dike. Currents keep taking sand away, so the government water agency puts back on average 10 million cubic metres a year: sand nourishment.\n\nA closed dam was planned for the Eastern Scheldt. For nature and fishing it became a storm surge barrier: gates that only shut at very high water (1986). The Maeslant barrier (1997) closes the way to Rotterdam with two huge doors.',
+            'On the coast the dunes do the work of a dike. Currents keep taking sand away, so the government water agency puts back on average 10 million cubic metres a year: sand nourishment.\n\nA closed dam was planned for the Eastern Scheldt. For nature and fishing it became a storm surge barrier: gates that only shut at very high water (1986). The Maeslant barrier (1997) closes the shipping route to Rotterdam in a storm, with two huge doors.',
           ],
           why: ['A barrier with moving gates needs a lot of upkeep but keeps the tides and the salt water.'],
           simpler: [
@@ -559,7 +559,7 @@ export default {
           why: 'Drained peat shrinks and rots. The ground sinks, after a while the water is high again and the level must be lowered once more.',
         },
         {
-          q: 'A client is building something on the coast that must last until 2100. He assumes 26 centimetres of sea level rise. The KNMI, the Dutch weather institute, gives 26 to 73 with low emissions, 59 to 124 with high. What is the best advice?',
+          q: 'A client’s building on the coast must last until 2100. He assumes 26 centimetres of sea level rise. The Dutch weather institute gives 26 to 73 with low emissions, 59 to 124 with high. What is the best advice?',
           kind: 'best',
           hint: 'What does it cost him if the sea ends up higher than he assumed?',
           options: [
@@ -587,17 +587,17 @@ export default {
           why: 'With the gates open the tides, salt water and fishing remained. There is a price: dozens of gates really have to shut in a storm and need constant upkeep. A closed dam does not, but would have cut the water off from the sea.',
         },
         {
-          q: 'A town wants to build homes in a low polder. One group wants to strengthen the dike. Another wants to build higher, so there is less damage if water comes. You sum up both sides fairly. Which sentence is right?',
+          q: 'A town wants to build homes in a low polder. One group wants to strengthen the dike. Another wants to build higher, so there is less damage if water comes. Which summary does justice to both groups?',
           hint: 'Do you give the strongest point of each group?',
           options: [
-            'The dike follows from the figures, building higher from feeling',
-            'The dike costs a lot of money, building higher asks little of residents',
-            'The dike helps for a while, after that only moving is left',
-            'The dike also helps those there now, a high floor helps if it fails',
+            'Building higher really limits damage, a dike only delays it',
+            'The dike protects the polder, building higher just a few homes',
+            'Both groups want safe homes, so the difference is only small',
+            'The dike helps those there now, a high floor if the dike fails',
           ],
-          answer: 'The dike also helps those there now, a high floor helps if it fails',
+          answer: 'The dike helps those there now, a high floor if the dike fails',
           lintOk: 'offtopic: scheve samenvattingen',
-          why: 'This gives each group its strongest point: a dike also protects all existing homes, and a high floor helps precisely when water does come. The other sentences belittle one side. Which side weighs more is a choice.',
+          why: 'This gives each group its strongest point: a dike also protects all existing homes, and a high floor helps precisely when water does come. Two other sentences make one side look small. And saying they want the same leaves out what they disagree on. Which side weighs more is a choice.',
         },
         {
           q: 'A grower in the west waters his plants from the ditch. Suppose the sea rises half a metre and the dikes are strong enough. What is best for him to prepare for first?',
@@ -647,18 +647,18 @@ export default {
           hint: 'What makes the water outside rise, and what makes the land inside sink?',
           options: [
             'Farmers have the water in the ditches set lower',
-            'The peat grows because air gets to it',
+            'The river drops sand and clay in the polder',
             'The sea rises and holds the river water back longer',
             'Salt water seeps in underneath the dike',
-            'In wet winters the river carries more water',
+            'Dry peat shrinks, and rots because of the air',
           ],
           answers: [
             'Farmers have the water in the ditches set lower',
             'The sea rises and holds the river water back longer',
-            'In wet winters the river carries more water',
+            'Dry peat shrinks, and rots because of the air',
           ],
           lintOk: 'offtopic: aannemelijke oorzaken',
-          why: 'Lower ditch water dries the peat, and then the land sinks. A higher sea and more river water make the water outside rise. Salt water under the dike is a different problem: it does not lower the land. And peat with air in it rots instead.',
+          why: 'Lower ditch water dries the peat, and then the land sinks. A higher sea makes the water outside rise. Salt water under the dike is a different problem: it does not lower the land. And sand and clay from the river would raise the polder, but the dike keeps them out.',
         },
       ],
       situation: {
@@ -769,7 +769,7 @@ export default {
           id: 'talk',
           title: 'Talking with a doubter',
           teach: [
-            'Listen for what exactly someone doubts: the measurement, the cause, the projection or the choice that follows? Each needs a different conversation. Someone angry about a policy does not necessarily doubt the measurements.\n\nDoubt often touches something real. The climate did change before. At the same time, according to the IPCC, this is the fastest warming in at least 2000 years. What is certain about the cause is in the lesson ‘Climate and extreme weather’.',
+            'Listen for what exactly someone doubts: the measurement, the cause, the projection or the choice that follows? Each needs a different conversation. Someone angry about a policy does not necessarily doubt the measurements.\n\nThere is often some truth in a doubt: the climate did change before. At the same time, according to the IPCC, this is the fastest warming in at least 2000 years. What is certain about the cause is in the lesson ‘Climate and extreme weather’.',
           ],
           why: ['That way you avoid answering a question the other person never asked.'],
           simpler: [
@@ -784,22 +784,22 @@ export default {
           q: 'Your client reads that governments have to approve the summary of the IPCC, the UN climate panel. He says: “So politics decides the outcome.” What is the most honest answer?',
           hint: 'What does the approval cover, and what does it not?',
           options: [
-            'They have no say in anything, the scientists stand apart from it',
-            'They vote on the figures, and scientists carry that out',
-            'They have a say in the summary, not in the research behind it',
-            'They only see the text once it is printed, so there is no influence',
+            'They pick the studies, and scientists write the report',
+            'They vote on the figures, and scientists write the text',
+            'They approve the summary, but scientists write the report',
+            'They read it only when it is finished, without influence',
           ],
-          answer: 'They have a say in the summary, not in the research behind it',
+          answer: 'They approve the summary, but scientists write the report',
           lintOk: 'offtopic: andere werkwijzen',
           why: 'Your client has a point: governments go through the short summary line by line. But scientists write the report behind it, and the lead authors make sure the summary fits. Anyone in doubt can put the full report beside it.',
         },
         {
-          q: 'A climate report says: “With twice as much CO2 it will likely get 2.5 to 4 degrees warmer.” In these reports ‘likely’ stands for a chance of at least 66 percent. Your manager says: “So more than 4 is impossible.” What do you answer?',
+          q: 'A climate report says: “With twice as much CO2 it will likely get 2.5 to 4 degrees warmer.” ‘Likely’ there means a chance of at least 66 percent. Your manager says: “So over 4 is impossible.” What do you answer?',
           hint: 'What happens to the rest of the 100 percent?',
           options: [
             'It is possible, a smaller chance remains outside that range',
             'Right, since the range runs from the lowest to the highest figure',
-            'It is possible, since such a range is no more than a rough guess',
+            'It is possible, since such a range is just a rough guess',
             'Right, since 66 percent is more than enough to be certain',
           ],
           answer: 'It is possible, a smaller chance remains outside that range',
@@ -813,13 +813,13 @@ export default {
           options: [
             '“About 3.3 degrees, the middle of the two paths”',
             '“4.9 degrees, if emissions keep rising for a long time”',
-            '“1.7 degrees, because countries are already taking measures”',
+            '“At most 4.9 degrees, as the KNMI goes no higher”',
             '“Between 1.7 and 4.9 degrees, depending on emissions”',
           ],
           answer: '“Between 1.7 and 4.9 degrees, depending on emissions”',
           close: '“4.9 degrees, if emissions keep rising for a long time”',
           lintOk: 'offtopic: aannemelijke dia-teksten',
-          why: 'This way the room sees both edges and where the difference comes from. Only 4.9 with its condition is also correct, and fits if the slide is about the most severe case. Nobody worked out the middle as an expectation.',
+          why: 'This way the room sees both edges and where the difference comes from. Only 4.9 with its condition is also correct, and fits if the slide is about the most severe case. 4.9 is no upper limit: it is the outcome of one path. And nobody worked out the middle as an expectation.',
         },
         {
           q: 'In 2025 the Earth was about 1.4 degrees warmer than in the late 19th century. The Netherlands is already about 2 degrees warmer than in 1901. A colleague finds that odd. What is the main explanation?',
@@ -835,17 +835,17 @@ export default {
           why: 'Over two thirds of the Earth is sea, and sea warms more slowly than land. So a country is often above the world figure. Emissions spread across the whole world: where they come from matters little for the warming there.',
         },
         {
-          q: 'At lunch someone says: “Science says we have to build nuclear power stations.” You want to make clear what research can and cannot tell us. What do you answer?',
+          q: 'At lunch someone says: “Science says we have to build nuclear power stations.” What is the most honest answer, whether you are for or against?',
           hint: 'Where does calculating stop and choosing begin?',
           options: [
             '“Right, since they emit almost no CO2 while running.”',
-            '“Research can show costs and effects, not what we should want.”',
-            '“That is an opinion, so research has nothing to say about it.”',
+            '“Research shows the costs and effects, the choice stays with us.”',
+            '“We will only know that once more research has been done.”',
             '“No, since according to research sun and wind can do it too.”',
           ],
-          answer: '“Research can show costs and effects, not what we should want.”',
+          answer: '“Research shows the costs and effects, the choice stays with us.”',
           lintOk: 'offtopic: aannemelijke reacties',
-          why: 'Research can work out every route: costs, time, emissions, risk. How heavily you weigh each of them is a choice. That step always lies between a fact about nuclear or solar power and “so we must” or “so we need not”.',
+          why: 'Research can work out every route: costs, time, emissions, risk. More research makes that sharper, but how heavily you weigh each point stays a choice. That step always lies between a fact about nuclear or solar power and “so we must” or “so we need not”.',
         },
         {
           q: 'A client says: “That climate story does nothing for me.” You ask on. He does believe the measurements, but finds it unfair that his company has to pay for a new rule. What is the best way to continue?',
@@ -872,7 +872,7 @@ export default {
             '“There is more CO2 in the air now than around 1750.”',
             '“In 2100 the sea here will be a metre higher.”',
             '“Worldwide, 2024 was warmer than 2025.”',
-            '“New homes belong on high ground.”',
+            '“The new climate rules are too strict for companies.”',
             '“Industry must cut its emissions faster.”',
           ],
           answers: [
@@ -880,7 +880,7 @@ export default {
             '“Worldwide, 2024 was warmer than 2025.”',
           ],
           lintOk: 'offtopic: drie soorten uitspraken',
-          why: 'CO2 and the temperature of past years have been measured. The sea of 2100 is a projection: it needs a range. “Belong” and “must” point to a choice. Those sentences are fine in a speech, but then as his own position.',
+          why: 'CO2 and the temperature of past years have been measured. The sea of 2100 is a projection: it needs a range. “Too strict” and “must” show what someone thinks, one way or the other. Those sentences are fine in a speech, but then as his own position.',
         },
         {
           q: 'One report gives 50 centimetres of sea level rise for the Dutch coast, another 100. Both reports are well made. What can explain the difference? Select all that apply.',
