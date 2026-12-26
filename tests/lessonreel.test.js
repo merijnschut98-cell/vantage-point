@@ -56,6 +56,8 @@ const at = (root) => cardsOf(root).findIndex((c) => c.getAttribute('aria-hidden'
 const cur = (root) => cardsOf(root)[at(root)];
 const key = (k) => document.dispatchEvent('keydown', { key: k });
 const hint = (root) => root.querySelector('.reel-hint').textContent;
+// A voice or drill card turns at once for the rest of the test (afterEach puts the motion back).
+function turnsAtOnce() { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); stops.push(() => { window.matchMedia = mm; }); }
 // Every direct .opt click on a question card runs under reduced motion: the flip is then immediate.
 const still = (fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); try { return fn(); } finally { window.matchMedia = mm; } };
 const frontQ = (card) => { const n = card.querySelector('.fc-front .quiz-q'); return n ? all.find((x) => x.q === n.textContent) : null; };
@@ -164,6 +166,7 @@ test('Focus 2: a passed lesson starts at the top and its question cards can be a
 });
 
 test('Focus 3: leaving a voice card ends it; coming back gives a fresh one', async () => {
+  turnsAtOnce();
   const voiced = normaliseModule(sampleModule('nl', (l) => {
     l.parts[0].voice = { kind: 'read', text: 'Hallo | wereld', seconds: 30, measure: ['pauses'], check: ['pauseAtMarks'], compare: 'none' };
   }));
@@ -186,6 +189,7 @@ test('Focus 3: leaving a voice card ends it; coming back gives a fresh one', asy
 });
 
 test('a voice card of a micro lesson he already did never locks, also when he records again and stops halfway', async () => {
+  turnsAtOnce();
   const voiced = normaliseModule(sampleModule('nl', (l) => {
     l.parts[0].voice = { kind: 'read', text: 'Hallo | wereld', seconds: 30, measure: ['pauses'], check: ['pauseAtMarks'], compare: 'none' };
   }));
@@ -660,7 +664,7 @@ test('deck: no word buttons on a card: two arrows named for a screen reader; the
   const row = cur(root).querySelector('.reel-row');
   for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
   assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
-  assert.equal(row.textContent, '', 'no word');
+  assert.equal(row.textContent, '', 'no word on the arrows');
   assert.equal(row.querySelector('.reel-next').getAttribute('aria-label'), 'Volgende kaart');
   assert.equal(row.querySelector('.reel-prev').getAttribute('aria-label'), 'Vorige kaart');
   const last = await finishLast(fakeApp(withParts(done('push', 'kwh', 'phases'))).app);

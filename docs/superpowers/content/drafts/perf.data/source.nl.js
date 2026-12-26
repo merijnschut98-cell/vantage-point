@@ -230,11 +230,11 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald. Welke vraag aan de planner is het beste?',
-          options: ['Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb', 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status', 'Een uitdraai van mei met per week het percentage niet gehaalde afspraken', 'De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet'],
-          answer: 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status',
-          close: 'Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb',
-          why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
+          q: 'Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald, en dat ook kunnen narekenen. Welke vraag aan de planner is het beste?',
+          options: ['Alles over de afspraken in mei, met alle kolommen', 'Alle afspraken in mei: geplande datum, echte datum, status', 'De gemiste afspraken in mei: geplande datum, echte datum, reden', 'Het aantal gehaalde en gemiste afspraken in mei, per week'],
+          answer: 'Alle afspraken in mei: geplande datum, echte datum, status',
+          close: 'Alles over de afspraken in mei, met alle kolommen',
+          why: 'Je weet precies wat je wilt tellen, dus regels, periode, velden en filter kunnen vast. Alle kolommen vragen past als je nog niet weet wat je zoekt, maar laat open welke datum telt en wat meedoet. Een getal, of een lijst met de gemiste, is al gefilterd: je ziet niet wat eruit is gelaten.',
         },
         {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
@@ -411,10 +411,10 @@ export default {
           why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien.',
         },
         {
-          q: 'De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?',
-          options: ['De werkorder, want dat is de officiële administratie', 'De bron met de vroegste tijd, want dan was de klant het eerst geholpen', 'Het gemiddelde van de twee, want dan krijgt geen van beide ploegen gelijk', 'De meting in het net, want die legt vast waar de vraag over gaat'],
-          answer: 'De meting in het net, want die legt vast waar de vraag over gaat',
-          why: 'De vraag gaat over stroom bij de klant. De werkorder zegt wanneer de klus is afgemeld.',
+          q: 'Na een storing wil de directie weten hoe laat klanten weer stroom hadden. De meter in het net zegt 14:10. De werkorder is om 15:05 op “klaar” gezet. Welke tijd geef je door?',
+          options: ['15:05, want de werkorder is de officiële administratie', '15:05, want pas toen was de storing helemaal klaar', 'Allebei, met erbij dat de twee systemen elkaar tegenspreken', '14:10, want die tijd is in het net zelf gemeten'],
+          answer: '14:10, want die tijd is in het net zelf gemeten',
+          why: 'De directie vraagt wanneer klanten weer stroom hadden, en dat zie je in het net. De monteur ruimde daarna misschien nog op en vulde toen pas de werkorder in. Die zegt dus wanneer de klus is afgemeld; voor de rekening van de aannemer is dat juist de goede bron. De systemen spreken elkaar niet tegen: ze meten iets anders.',
         },
         {
           q: 'Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?',

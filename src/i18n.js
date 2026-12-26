@@ -19,7 +19,7 @@ const STRINGS = {
     group_basics: 'Basics', group_structure: 'Structure', group_conversation: 'Conversation and listening', group_pressure: 'Under pressure',
     groupProgress: (owned, total) => `${owned}/${total} owned`,
     // Speaking modules: the voice part (record or say it aloud, look at the take, check yourself)
-    voiceRecord: 'Record', voiceStop: 'Stop', voiceAgain: 'Record again', voiceYes: 'Yes', voiceNotYet: 'Not yet',
+    voiceBackTake: 'Your take', voiceBackSaid: 'You said it out loud', voiceRecord: 'Record', voiceStop: 'Stop', voiceAgain: 'Record again', voiceSayAgain: 'Say it again', voiceYes: 'Yes', voiceNotYet: 'Not yet',
     voicePrivacy: 'The recording stays on this phone. Nothing is sent anywhere, and it is gone when you leave this step.',
     voiceNoMic: 'The microphone is not available here. Say it out loud and check yourself.',
     voiceTooShort: 'That take was too short to look at. Try again.',
@@ -312,7 +312,7 @@ const STRINGS = {
     filmWatch: 'Watch the film', filmAlso: 'Watch the film too', filmSpeed: 'Playback speed', filmClose: 'Close the film', filmTitle: 'Explainer film with narration',
     filmReadAlong: 'Read along', filmKeep: 'Keep offline', filmKept: 'Kept offline', filmKeepFailed: 'Could not keep it; try again', filmCaptions: 'English captions', filmVideo: 'Explainer film', filmFallback: 'The video is not available right now; here is the animated version.', filmTextFallback: 'The film is not available right now; here is the text.',
     preHint: 'Guess, even if you don’t know. Guessing first makes the lesson stick.', preGuessed: (o) => `Your guess: ${o}. Keep it in mind while you read.`,
-    whyLabel: 'Why does it work this way?', helpUnclear: "I don't get it", helpSimplerLabel: 'Put more simply', helpNoSimpler: 'There is no simpler explanation for this part yet.', helpMeanwhile: 'Tip: tap an underlined word for its explanation.', quizNext: 'Next', quizBack: 'Previous question', lessonBack: 'Back', guessTitle: 'Your guesses at the start', guessYours: (v) => `You guessed: ${v}`, stepGoTo: (s) => `Back to ${s}`, quizAgain: 'Again', quizReview: 'How it went', quizClean: 'All correct', quizYours: (v) => `Your answer: ${v}`,
+    whyLabel: 'Why is that?', helpUnclear: "I don't get it", helpSimplerLabel: 'Put more simply', helpNoSimpler: 'There is no simpler explanation for this part yet.', helpMeanwhile: 'Tip: tap an underlined word for its explanation.', quizNext: 'Next', quizBack: 'Previous question', lessonBack: 'Back', guessTitle: 'Your guesses at the start', guessYours: (v) => `You guessed: ${v}`, stepGoTo: (s) => `Back to ${s}`, quizAgain: 'Again', quizReview: 'How it went', quizClean: 'All correct', quizYours: (v) => `Your answer: ${v}`,
     quizRetry: (n) => `Try the ${n === 1 ? 'miss' : `${n} misses`} again`, quizFinish: 'Finish', numericPh: 'Your answer',
     chartNumbers: 'The numbers in this chart', chartInQuestion: 'Chart for this question. The numbers follow as text.', chartAgain: 'See the chart again', chartType_line: 'line chart', chartType_bars: 'bar chart', chartType_columns: 'column chart', chartType_dots: 'dot chart, one dot per case',
     chartLook_solid: 'filled', chartLook_outline: 'outlined', chartLook_hatched: 'dashed or hatched', chartLook_light: 'faint',
@@ -794,7 +794,7 @@ const STRINGS = {
     group_basics: 'Basis', group_structure: 'Structuur', group_conversation: 'Gesprek en luisteren', group_pressure: 'Onder druk',
     groupProgress: (owned, total) => `${owned}/${total} beheerst`,
     // Spreekmodules: het stemdeel (opnemen of hardop zeggen, je opname bekijken, jezelf nakijken)
-    voiceRecord: 'Opnemen', voiceStop: 'Stop', voiceAgain: 'Opnieuw opnemen', voiceYes: 'Ja', voiceNotYet: 'Nog niet',
+    voiceBackTake: 'Jouw opname', voiceBackSaid: 'Je zei het hardop', voiceRecord: 'Opnemen', voiceStop: 'Stop', voiceAgain: 'Opnieuw opnemen', voiceSayAgain: 'Zeg het nog eens', voiceYes: 'Ja', voiceNotYet: 'Nog niet',
     voicePrivacy: 'De opname blijft op deze telefoon. Er wordt niets verstuurd en ze is weg als je deze stap verlaat.',
     voiceNoMic: 'De microfoon is hier niet beschikbaar. Zeg het hardop en kijk jezelf na.',
     voiceTooShort: 'Die opname was te kort om te bekijken. Probeer het nog eens.',

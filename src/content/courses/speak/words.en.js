@@ -89,10 +89,10 @@ export default {
           hint: 'For each sentence, check what the team leader can do with it tomorrow.',
         },
         {
-          q: 'Which of these sentences are a message rather than just a topic? Choose all that apply.',
+          q: 'In the weekly meeting people briefly name their point. After one sentence you want to know what is going on. Which sentences are a message, and not just a topic? Select all that apply.',
           kind: 'all',
           options: [
-            'The changeovers around next month’s maintenance stop',
+            'The changeover times around the maintenance stop',
             'The stop will not fit into one weekend, so an order moves',
             'Something about the complaints of the past weeks',
             'The complaints come mostly from one department',
@@ -325,7 +325,7 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Select all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
@@ -476,7 +476,7 @@ export default {
           hint: 'How much is at stake for this man?',
         },
         {
-          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
+          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Select all that apply.',
           kind: 'all',
           options: [
             'That someone can get hurt: a safety guard is switched off',
@@ -662,7 +662,7 @@ export default {
           hint: 'What do you know for certain, and what will the sponsor wonder after your sentence?',
         },
         {
-          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
+          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Select all that apply.',
           kind: 'all',
           options: [
             'Who on the evening shift brought it up',
@@ -687,7 +687,7 @@ export default {
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Select all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -705,7 +705,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour a day. Asked whether it worked, you want to say: “Partly. It’s faster. Evenings must get used to it, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',
@@ -901,7 +901,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -1034,7 +1034,7 @@ export default {
           why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
-          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',
+          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
@@ -1072,18 +1072,18 @@ export default {
           why: 'He did ask early, so you can say so. “I would really have loved to” sounds warm, but it isn’t true, and he will ask you again. That tours aren’t your thing is honest, but it is a second reason, and there is nothing kind in it.',
         },
         {
-          q: 'As captain, you pick the team. A player wants to skip training for a month but still play every match. You won’t allow that, but you do want to keep him in the team. What is the best answer in one sentence?',
+          q: 'As captain, you pick the team. A player wants to skip training for a month but still play every match. That is not possible in your team. What is the best answer in one sentence?',
           kind: 'best',
           hint: 'Imagine he repeats your sentence to a teammate tonight. What does he say?',
           options: [
-            '“Tricky, could you make half of the sessions instead, and we’ll see how it goes?”',
-            '“I get it, but I don’t think the others will find skipping training very fair.”',
-            '“I’d love to have you there, but I don’t pick anyone who misses a month of training.”',
-            '“No, that won’t work, because with us, if you don’t train, you don’t play either.”',
+            '“Tricky, could you come once a fortnight, and we’ll see how it goes?”',
+            '“I get it, but I think the others won’t find that very fair.”',
+            '“I’d love to have you there, but whoever skips a month, I don’t pick.”',
+            '“No, that won’t work, because with us, if you don’t train, you don’t play.”',
           ],
-          answer: '“I’d love to have you there, but I don’t pick anyone who misses a month of training.”',
-          close: '“No, that won’t work, because with us, if you don’t train, you don’t play either.”',
-          why: 'Two answers are a clear no. In the best one he also hears that you want him there, and that was your aim. The short no fits when he keeps pushing. With “the others” you pass your decision off on the team.',
+          answer: '“I’d love to have you there, but whoever skips a month, I don’t pick.”',
+          close: '“No, that won’t work, because with us, if you don’t train, you don’t play.”',
+          why: 'Two answers are a clear no. In the best one he also hears that you want him there, so he is more likely to stay. The short no fits when he keeps pushing. With “the others” you pass your decision off on the team.',
         },
       ],
       practice: [
@@ -1232,16 +1232,16 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now the data turns out to exist, so you do want to do it. But he should not learn that pushing works with you. What do you say?',
+          q: 'You said no to an extra analysis, because collecting the data takes two days. Your colleague kept asking. Now the data turns out to exist, so you will do it. He should not think pushing works. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
-            '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-            '“Go on then, because it’s you. But this really is the last time I’m doing it this way.”',
-            '“Okay, you win. I shouldn’t have made such a fuss about it in the first place, sorry.”',
-            '“Fine, I’ll do the analysis. You’ve asked a few times now, so it must be important.”',
+            '“The data is already there, I didn’t know. Then I’ll do it.”',
+            '“I’ve given it some more thought. Fine, I’ll do it.”',
+            '“Okay, you were right. Sorry I said no at first.”',
+            '“Fine, I’ll do it. But this really is the last time.”',
           ],
-          answer: '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-          why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
+          answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
+          why: 'He hears that a fact changed your answer. Say that you gave it more thought, and it looks as if his asking helped. With “the last time” you also gave in without a reason. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
           q: 'Your manager wants you to take on an extra client. You said no, because your week is full. He says: “But I promised that client someone would come by on Monday.” What does that change about your no?',
@@ -1409,7 +1409,7 @@ export default {
           why: 'He asks and you already know, so he gets the answer. “Like everyone else” sounds fair, but it leaves him waiting for something that is settled. “Probably not” gives him hope that isn’t there.',
         },
         {
-          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Pick every correct answer.',
+          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Select all that apply.',
           kind: 'all',
           hint: 'With each sentence, look at which of the two of you it is really about.',
           options: [
@@ -1462,16 +1462,16 @@ export default {
       ],
       practice: [
         {
-          q: 'You snapped at a teammate who had forgotten to wash the shirts. You want to put that right, but the shirts do have to be clean on Sunday and that is still his job. What do you say?',
+          q: 'You snapped at a teammate because he had forgotten to wash the shirts. They are needed on Sunday, and washing them is his job. You bring it up with him. What do you say?',
           hint: 'You have two things to sort out: how you acted and what is needed on Sunday. Check that both survive.',
           options: [
-            '“Sorry for how I acted, but you did forget them. They need to be clean on Sunday.”',
-            '“Sorry, just leave the shirts. I’ll quickly wash them myself on Sunday morning.”',
-            '“I’m sorry you experienced it that way. I’m counting on clean shirts on Sunday.”',
-            '“Sorry, I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
+            '“Sorry I snapped, but you did forget them. Will you wash them for Sunday?”',
+            '“Sorry I snapped. Just leave the shirts, I’ll wash them myself on Sunday.”',
+            '“Sorry if that came across as harsh. Will you make sure the shirts are clean?”',
+            '“Sorry, I snapped, and that wasn’t okay. Will you wash the shirts for Sunday?”',
           ],
-          answer: '“Sorry, I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
-          why: 'You say sorry for what you did, without a “but”, and your request still stands. With “but you did forget them” your sorry never reaches him. “You experienced it that way” makes it his problem.',
+          answer: '“Sorry, I snapped, and that wasn’t okay. Will you wash the shirts for Sunday?”',
+          why: 'You say sorry for what you did, and your request still stands. With “but you did forget them” your sorry never reaches him. “If that came across as harsh” puts it on him. And if you take over the washing out of regret, you give away your request too.',
         },
       ],
       situation: {
@@ -1718,11 +1718,11 @@ export default {
           why: 'A detour becomes a plain verb, asking questions is no mistake and gets thanks, the trailing tail becomes silence, and a real mistake keeps its sorry.',
         },
         {
-          q: 'You want to say: “Maybe we could just kind of sort the moulds by size?” Which sentence drops the softeners and keeps your idea?',
+          q: 'You think: “Maybe we could just kind of sort the moulds by size?” But then nobody will listen. What is the strongest way to say it in the meeting?',
           hint: 'Say the team agrees. Does everyone know what is going to happen?',
-          options: ['The moulds are a mess and that has to change.', 'I suggest we sort the moulds by size.', 'Could we do something about the moulds?', 'I’d like to talk about the moulds, if I may.'],
-          answer: 'I suggest we sort the moulds by size.',
-          why: 'Your idea stays whole, with a plain verb. “That has to change” sounds firm but does not say what you want; the other two go vague or ask permission first.',
+          options: ['The moulds are a mess and that really has to change.', 'I suggest that from now on we sort the moulds by size.', 'Could we perhaps sort the moulds by size some time?', 'I think something has to be done about the moulds now.'],
+          answer: 'I suggest that from now on we sort the moulds by size.',
+          why: 'Your idea stays whole, without maybe or kind of. “That really has to change” and “something has to be done” sound firmer, but then nobody knows what you want. Say what you suggest, and stop.',
         },
         {
           q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
@@ -1833,7 +1833,7 @@ export default {
       said: 'What you hear: “Just tell me what you do know and what you don’t.”',
       recall: [
         {
-          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
+          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Select all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
           options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it works differently. What did you see?”'],
@@ -1841,11 +1841,11 @@ export default {
           why: 'Those three say something true: you do not know, you want input, or you keep the talk open. So “I think” is not wrong in itself. You do know whether you measured it, and the sorry adds nothing.',
         },
         {
-          q: 'Your team lead needs to know today whether the pilot works. Lead time fell, but you have only measured for four days. You don’t want to talk nonsense, or hold anything back. What do you say?',
+          q: 'Today your team lead has to tell management whether your pilot works. Lead time has fallen, but you have only been measuring for four days. What do you say?',
           hint: 'Which parts of what you know are solid, and which are not?',
-          options: ['I think it’s maybe sort of working a bit, right?', 'It works, lead time is down and it will stay down.', 'I can’t say anything until the pilot is finished.', 'The time fell; after four days I can’t tell if it holds.'],
-          answer: 'The time fell; after four days I can’t tell if it holds.',
-          why: 'The fact stands firm and the hedge sits on what is open. Waiting for the end holds back four days of information your lead can use now.',
+          options: ['Lead time is going the right way, but don’t hold me to it.', 'The pilot works: lead time has already fallen in four days.', 'I won’t know until the pilot is finished, then I’ll report back.', 'Lead time fell; after four days I can’t tell if that holds.'],
+          answer: 'Lead time fell; after four days I can’t tell if that holds.',
+          why: 'Your lead hears what is solid, what is open and why. “Don’t hold me to it” shows doubt too, but not about what: that is no use in front of management. “The pilot works” turns four days into a result too soon. And waiting for the end holds back a fall in lead time that is needed today.',
         },
         {
           q: 'You have an idea for your department. You can put it firmly (“We are going to do it this way”) or openly (“What do you think?”). When is there most reason to be firm?',
@@ -1871,13 +1871,13 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
+          q: 'An operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
-          options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
+          options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Good idea. Shall we have a look at supply as well?'],
           answer: 'My data points to supply. Can you help me see what I’m missing?',
           close: 'That doesn’t tackle the waiting, the data points to supply.',
-          why: 'Your judgement stays and there is room for what they know and you do not. The flat no is clear and may suit a rush, but it shuts their knowledge out. Just trying it sounds kind, but hides your measurement.',
+          why: 'Your judgement stays and there is room for what he knows and you do not. The flat no is clear and may suit a rush, but it shuts his knowledge out. “Good idea” or just trying it sounds kind, but hides your measurement.',
         },
       ],
       situation: {
@@ -2359,16 +2359,16 @@ export default {
           why: 'This happened and you were there. You can’t back up “everyone”, and he can argue with you about the mood or a client who might leave.',
         },
         {
-          q: 'You play yourself back: “You signed the delivery note without counting. This morning we were six boxes short. It has been like this with you for months. Will you count this afternoon’s load before you sign?” He should listen, not get defensive. Which sentence do you take out?',
+          q: 'You want to tell a colleague: “You signed without counting. We were six boxes short. It has been like this for months. Will you count before you sign this afternoon?” He should not get defensive. Which sentence do you drop?',
           hint: 'Which sentence is he likely to argue with you about?',
           options: [
-            '“You signed the delivery note without counting.”',
-            '“This morning we were six boxes short.”',
-            '“It has been like this with you for months.”',
-            '“Will you count this afternoon’s load before you sign?”',
+            '“You signed without counting.”',
+            '“We were six boxes short.”',
+            '“It has been like this for months.”',
+            '“Will you count before you sign this afternoon?”',
           ],
-          answer: '“It has been like this with you for months.”',
-          why: 'With this sentence it is suddenly about months, and he will start defending himself. The other sentences say what he did yesterday, what came of it this morning and what you ask of him. He can use those this afternoon.',
+          answer: '“It has been like this for months.”',
+          why: 'With this sentence it is suddenly about months, and he will start defending himself. The other sentences say what he did, what came of it and what you ask of him. He can use those this afternoon.',
         },
         {
           q: 'A colleague shows you his improvement plan on one sheet (an A3). You say: “You drew a new tool cart, but it doesn’t say why fitters walk so much now. Because of that I couldn’t follow the step.” Which request do you end with?',
@@ -2506,40 +2506,40 @@ export default {
       said: 'What learners say: “I’d rather hear what you think than have to guess it from your questions.”',
       recall: [
         {
-          q: 'A new colleague shows you a quote and asks: “Shall I send this to the client like this?” You see that the total is wrong. The client is waiting for it, so he wants to send it now. What do you say?',
+          q: 'A new colleague shows you a quote: “Shall I send it like this? The client is waiting for it.” You see that the total is wrong. What do you say?',
           hint: 'What do you already know, and what is he asking you for?',
           options: [
-            '“What do you yourself think of the amounts that are in it?”',
-            '“Could you read through it calmly once more before sending?”',
-            '“Looks tidy for the client, I’ll fix any details myself.”',
-            '“Not yet: the total at the bottom isn’t the sum of the lines.”',
+            '“What do you yourself think of the total at the bottom?”',
+            '“Will you go through the total once more before sending?”',
+            '“Let me do the total for you, then it can go out right away.”',
+            '“Not yet: the total is wrong. Add up the lines once more.”',
           ],
-          answer: '“Not yet: the total at the bottom isn’t the sum of the lines.”',
-          why: 'He asks if it is right, and you see an error that will soon be with the client. So say what is wrong. If you ask what he thinks of it himself, he has to guess what you already know.',
+          answer: '“Not yet: the total is wrong. Add up the lines once more.”',
+          why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks, he has to guess what you already know. If you take it over, he won’t know where it went wrong. A question fits when there is time.',
         },
         {
-          q: 'In which situation does a question fit best, better than saying straight away what you think?',
+          q: 'Sometimes asking works better than saying at once what you think. In which situation does a question fit best?',
           hint: 'Where does the other person know more than you, with room left to think?',
           options: [
-            'A team leader knows the breakdowns on his line better than you and will have to carry the plan',
-            'A trainee is about to spend a whole day measuring at the wrong location',
-            'Your manager asks which of two set-ups you would choose for the project',
-            'The presentation starts in ten minutes and there is a wrong figure on the second slide',
+            'A team leader knows the breakdowns on his line better than you',
+            'A trainee thinks he can measure here today, but it is the wrong place',
+            'Your manager asks which of two plans you would choose',
+            'You see a wrong figure, and the presentation starts in ten minutes',
           ],
-          answer: 'A team leader knows the breakdowns on his line better than you and will have to carry the plan',
-          why: 'He has knowledge you lack and has to take it further himself. In the other three you know something that is needed now, or you are asked for your view.',
+          answer: 'A team leader knows the breakdowns on his line better than you',
+          why: 'He has knowledge you lack, so ask for it. In the other three you know something that is needed now, or you are asked for your view. Then you just say it.',
         },
         {
-          q: 'A colleague wants to bring in a new walking route tomorrow. You think the operators should look at it first, and that hasn’t happened. You want him to know at once what you think. What do you say?',
+          q: 'A colleague wants to bring in a new walking route tomorrow. The operators have not seen it yet, and you think that has to come first. What do you say?',
           hint: 'Imagine you are that colleague. After which sentence don’t you have to guess what is meant?',
           options: [
             '“Don’t you think the operators will have views on this?”',
-            '“Did you actually get the operators involved in this?”',
-            '“I’d let the operators look first, because they walk it.”',
-            '“How do you think the operators will react tomorrow?”',
+            '“Fine, though I would have asked the operators first myself.”',
+            '“Show it to the operators first, because they walk it.”',
+            '“How do you think the operators will react to it tomorrow?”',
           ],
-          answer: '“I’d let the operators look first, because they walk it.”',
-          why: 'You already have a view, so say it with your reason. The three questions tell him something is wrong and leave him guessing what you want.',
+          answer: '“Show it to the operators first, because they walk it.”',
+          why: 'You have a view, so say it, with your reason. The two questions tell him something is wrong and leave him guessing what. With “fine, though I would have…” he mostly hears fine, and the route simply starts tomorrow.',
         },
         {
           q: 'You told Wouter: “I think your schedule is too tight.” He has been explaining for two minutes why it all adds up, and you are getting nowhere. You want him to look at the schedule again instead of at you. What do you say?',
@@ -2731,7 +2731,7 @@ export default {
           why: 'A contract, an announced date and a rejected proposal touch the person. With the loose guard someone can get hurt: say it directly. A schedule that goes up a day late is a nuisance, but it isn’t about him.',
         },
         {
-          q: 'You have just told Ilse that her lifting table arrives six weeks late. You could still explain a lot, about the cause and about her planning. You pause, and she says nothing either. You want her to hear now what matters most to her. What do you say?',
+          q: 'You have just told Ilse that her lifting table arrives six weeks late. You could still explain a lot. You pause, and she says nothing either. You want to say what matters most to her now. What do you say?',
           hint: 'Who knows best at this moment what she needs?',
           options: [
             '“The maker of the table is still waiting for a part.”',

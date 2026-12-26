@@ -7,6 +7,8 @@ import { STRINGS } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
 
 installFakeDom();
+// Reduced motion: the card of the part turns at once (ui/voicepart.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 const { voicePart, captureEnv, voiceTextNodes } = await import('../src/ui/voicepart.js');
 
 const t = (k, ...a) => (typeof STRINGS.nl[k] === 'function' ? STRINGS.nl[k](...a) : STRINGS.nl[k]);

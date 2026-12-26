@@ -283,7 +283,7 @@ export default {
       said: 'What an experienced trainer might tell you: “Learn your first sentence. You already know the rest.”',
       recall: [
         {
-          q: 'You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Pick every correct answer.',
+          q: 'You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Select all that apply.',
           kind: 'all',
           hint: 'Say them out loud, in one breath. What do you picture?',
           options: [
@@ -312,16 +312,16 @@ export default {
           why: 'First your hands empty and your feet still. You breathe out before you look at someone, because your sentence comes right after that. If you look at her first and then calmly breathe out, she’ll wonder if something is wrong.',
         },
         {
-          q: 'You meant to say: “By four o’clock the new roster is on the wall.” It came out as: “By four o’clock we have… it hangs…” You want everyone to hear it, and to simply carry on. What do you say now?',
+          q: 'Your first sentence was meant to be: “By four o’clock the new roster is on the wall.” It came out as: “By four o’clock we have… it hangs…” They are all looking at you. What do you say now?',
           hint: 'Which sentence are they actually waiting for?',
           options: [
             '“Sorry, let me start again. I’m still warming up.”',
-            '“What I mean is: today is about the new roster.”',
+            '“So, the roster. It’s new, and it will be up soon.”',
             '“By four o’clock the new roster is on the wall.”',
             '“Anyway, I’m sure you know what I mean.”',
           ],
           answer: '“By four o’clock the new roster is on the wall.”',
-          why: 'A short silence, and then the whole sentence. That’s all they need. “Sorry, let me start again” is polite, but then your second start is about what went wrong. And “today is about the new roster” turns your good sentence into a subject.',
+          why: 'A short silence, and then the whole sentence. That’s all they need. Saying sorry is polite, but then your second start is about what went wrong. With “it will be up soon” you carry on, but nobody has properly heard four o’clock.',
         },
         {
           q: 'You’re two sentences into your opening. Someone comes in and drags a chair across the floor. No one can hear you any more. You want the whole group to hear your opening. What do you do?',
@@ -502,27 +502,27 @@ export default {
           why: 'You make the same point again, and thick paint leads you to what the crew does next. Asking for questions buys you time. If no one speaks, you’re in the same place, except that everyone is now waiting for you.',
         },
         {
-          q: 'The chair says: “One more minute, then we’ll choose.” You’ve lost everything, your last point as well. All you know is what you came to ask for: a one-month trial with new paint. What do you say?',
+          q: 'You are asking management for a one-month trial with new paint. Halfway through you lose your thread completely. The chair says: “One more minute, then we’ll choose.” What do you say?',
           hint: 'Suppose this is your last sentence. What must they have heard?',
           options: [
-            '“One moment, let me look up what I had on the trial.”',
-            '“What matters is this: I want to trial the new paint for a month.”',
-            '“Let me briefly remind you why we started on the paint.”',
-            '“My time is nearly up. I’ll send you the rest in an email.”',
+            '“One moment, let me just look up where I was.”',
+            '“What matters is this: I want to trial this paint for a month.”',
+            '“Briefly how it began: the old paint kept coming off, and so…”',
+            '“Then I’ll leave it here. I’ll email you the rest today.”',
           ],
-          answer: '“What matters is this: I want to trial the new paint for a month.”',
-          why: 'Now they can choose, even if they missed part of your story. “One moment, let me look up” is fine when there is time. Here your last minute goes on turning pages, and they still don’t know what you’re asking.',
+          answer: '“What matters is this: I want to trial this paint for a month.”',
+          why: 'Now they can choose, even if they missed part of your story. Looking up where you were is fine when there is time, but here your last minute goes on turning pages. And with the start of the story they still don’t know what you are asking.',
         },
         {
-          q: 'In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?',
+          q: 'The finance director asks how many cupboards a week go through the paint shop twice. This morning you knew. It’s somewhere in the folder in front of you. She is taking notes and needs it now. What do you say?',
           hint: 'What does she write down, and will it still be right later?',
           options: [
             '“About forty, I think. It might be a few more or fewer.”',
             '“I’ll email it this afternoon. Then you know it’s right.”',
-            '“Let me look that up. It’s here in my folder.”',
+            '“One moment, and I’ll give you the right figure.”',
             '“What matters to me now is the cause, not the number.”',
           ],
-          answer: '“Let me look that up. It’s here in my folder.”',
+          answer: '“One moment, and I’ll give you the right figure.”',
           why: 'Ten seconds of turning pages, and she has the right figure. Emailing it is careful, but why wait for something that is in front of you? “About forty” sounds cautious, and still she writes down 40.',
         },
         {
@@ -537,16 +537,16 @@ export default {
           why: 'If you still have your last sentence, that’s the shortest way back. If time is nearly up, the core goes first. And once everyone can see it, one ordinary sentence is calmer than pretending.',
         },
         {
-          q: 'You lost your thread and went straight to your main point. The steering group is about to say yes. Then you remember what you skipped: your plan stops the paint shop for two days. There is one minute left. What do you say?',
+          q: 'The steering group is about to say yes to your plan. Then you remember what you skipped: it stops the paint shop for two days. There is one minute left. What do you say?',
           hint: 'What exactly are they saying yes to now?',
           options: [
-            '“Great. What it means for the paint shop, I’ll email you today.”',
-            '“Before you choose, let me take you through the plan once more.”',
-            '“There’s a small detail for the paint shop, but we’ll sort that out.”',
+            '“Great. I’ll email you today what it means for the paint shop.”',
+            '“Before you choose, let me take you through the whole plan once more.”',
+            '“It does have some effects on the paint shop, but I’ll sort that out.”',
             '“I left one thing out: the paint shop will be down for two days.”',
           ],
           answer: '“I left one thing out: the paint shop will be down for two days.”',
-          why: 'They hear it before they say yes, in one sentence. Email it afterwards, and they said yes to something they didn’t know. “A small detail” also says there is something, but leaves them guessing what.',
+          why: 'They hear it before they say yes, in one sentence. Email it afterwards, and they said yes to something they didn’t know. “Some effects” sounds honest, but leaves them guessing how big it is, and if they find out later, you have lost their trust.',
         },
         {
           q: 'Coffee came in, and you’ve lost your place. The chair asks: “Where were you?” You remember talking about dust from the saw room. You had not finished yet. What do you say?',
@@ -575,7 +575,7 @@ export default {
           why: 'He keeps the penguin at the bar, and meanwhile he looks for the punchline. Starting all over can help too, but then he’ll soon be stuck in exactly the same spot. The punchline was never found.',
         },
         {
-          q: 'Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Choose all that apply.',
+          q: 'Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Select all that apply.',
           kind: 'all',
           hint: 'Say the sentence out loud. Does the room know afterwards that you’ll go on?',
           options: [
@@ -738,7 +738,7 @@ export default {
           why: 'If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little.',
         },
         {
-          q: 'In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Pick every correct answer.',
+          q: 'In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences do you not want to have to search?',
           options: [
@@ -755,15 +755,15 @@ export default {
           why: 'Your first sentence and your request will certainly come, and there you don’t want to search. You don’t know if or how he will ask about the price, so just remember the figure. Your explanation depends on what he wants to know. And a joke read out isn’t funny.',
         },
         {
-          q: 'The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. It keeps going through your head, and you want your attention on the client. What do you do?',
+          q: 'In eight minutes you have a client. Before five you must send the director a figure that takes half an hour to work out. It stays on your mind, but soon the client needs your attention. What do you do?',
           hint: 'What fits in eight minutes, and what gets it out of your head?',
           options: [
             'You start working it out, so there is less to do later on',
             'You ask the client to start half an hour later than agreed',
             'You keep it in mind and read through your first sentence',
-            'You write down that you’ll do it at three, and where to start',
+            'You write down that you will work it out at three',
           ],
-          answer: 'You write down that you’ll do it at three, and where to start',
+          answer: 'You write down that you will work it out at three',
           why: 'With a time and a starting point on paper you no longer have to hold on to it, and you’ll easily make five o’clock. Starting now feels useful, but you’d walk in to the client halfway through a sum. And keeping it in mind is what your head has been doing all along.',
         },
         {

@@ -1430,3 +1430,38 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-26 | Fresh reading of five speaking banks, 202 items | opus | - | - | - | 186 clear (92%); 44 repaired, seven were a matter of taste |
 | 2026-12-26 | Last cold reading of 44 speaking questions and 14 light voice items | opus | - | - | - | 41 clear; 8 repaired, 8 made harder |
 | 2026-12-26 | Version 816 checked and pushed | integrator | - | - | - | all suites 0, smoke 194 ok |
+| 2026-12-26 | Honest cold sample of 200 questions (version 817) | opus | 14 | 6 min | 201k | 87.5% clear; rewritten banks 91%, eleven banks not yet rewritten 64% |
+| 2026-12-26 | Review of the Quality model cards | opus | - | - | - | ready; pre-control rule for two yellows put right, five more repairs |
+| 2026-12-26 | Short test banks pm.intake, approach, plan, measure, analyse | opus | - | - | - | 213 rewritten; fresh reader next |
+| 2026-12-26 | Short test banks pm.run, land, close, formats; world.money and perf.data trimmed | opus | - | - | - | 194 of 247 changed; fresh reader next |
+| 2026-12-26 | Lesson questions that give their answer away: search script and first repairs | opus | - | - | - | 300 real of 1031 found; 108 lesson and 7 bank items repaired; 223 left |
+| 2026-12-26 | Fresh reading of six banks (projects, money, data), 247 items | opus | - | - | - | 237 clear (96%); no wrong key; 47 repaired; penalty question checked against the law |
+| 2026-12-26 | Fresh reading of five Projects banks, 213 items | opus | - | - | - | 200 clear (94%); no key mismatch; five errors of fact or logic and 62 items repaired |
+| 2026-12-26 | Fresh reading of 101 repaired lesson questions and 7 bank items | opus | - | - | - | 104 of 108 clear, keys right; 32 repaired; giveaway script and apply script tested |
+| 2026-12-26 | Model cards pm.consult and pm.stuck (14) | sonnet | 129 | 142 min | 163k | done; opus review running |
+| 2026-12-26 | Last cold reading of 110 repaired bank items | opus | - | - | - | 106 clear; one second good answer; two sums made simpler; 39 repaired |
+| 2026-12-26 | Compact lesson card merged up, switch removed, answer painted straight after a turn | opus | - | - | - | done; opus review running |
+| 2026-12-26 | Lesson questions that give their answer away, round two (223) | opus | - | - | - | all rewritten; two fresh readers next |
+| 2026-12-26 | Cards step 8: recordings, replies and drill inside lessons turn | sonnet | - | - | - | done; 120 random runs store the same as before; opus review running |
+| 2026-12-26 | Review of the 14 cards for consulting and stuck projects | opus | 75 | 43 min | 295k | ready; order of acting in Cynefin, open gate and source lines repaired; two lessons completed |
+| 2026-12-26 | Fresh reading of 105 Engineering lesson questions, round two | opus | - | - | - | 103 clear, key matched on all; 24 repaired |
+| 2026-12-26 | Fresh reading of 118 lesson questions of the other subjects, round two | opus | - | - | - | 111 clear; seven second good answers and two feedback errors repaired; 24 changed |
+| 2026-12-26 | Last cold reading of 55 lesson questions | opus | - | - | - | 51 clear, 19 repaired, 15 of them made less easy |
+| 2026-12-26 | world.earth, topic The map (four lessons, 40 questions), draft | sonnet | - | - | - | written; opus review running |
+| 2026-12-26 | Lesson questions that ask a bare rule or list: 124 got a situation | opus | - | - | - | 308 found, 79 fine as they were, 100 left (levels 2 and 1); fresh reader next |
+| 2026-12-26 | Review of world.earth topic The map | opus | - | - | - | 37 of 40 clear but 13 gave themselves away; 19 rewritten; Hormuz 2026 moved out, sources replaced |
+| 2026-12-26 | Fresh reading of 124 questions with a situation | opus | - | - | - | 118 clear; one unsafe order (release before support) caught before it went live; 48 repaired |
+| 2026-12-26 | world.earth, topic Raw materials and water (four lessons, 40 questions), draft | sonnet | - | - | - | written; opus review running |
+| 2026-12-26 | world.earth, topic People and cities (four lessons, 40 questions), draft | sonnet | - | - | - | written; opus review running |
+| 2026-12-26 | Review of cards step 8 (recordings, replies, drills in lessons) | opus | - | - | - | one serious fault (microphone on without a Stop button), four small ones, all repaired |
+| 2026-12-26 | Review of world.earth topic People and cities | opus | - | - | - | 11 of 40 gave themselves away; 28 new stems; migration card made even-handed, commission's advice out |
+| 2026-12-26 | Review of world.earth topic Raw materials and water | opus | - | - | - | 13 of 40 gave themselves away; 28 rewritten; oil order, Groningen, waste figures corrected |
+| 2026-12-26 | world.earth, topic Climate (four lessons, 40 questions), draft | sonnet | - | - | - | written; opus review running |
+| 2026-12-26 | Cold reading of world.earth The map and People (80 questions) | opus | - | - | - | 76 clear; 12 repaired; four places that leaned to one side made even |
+| 2026-12-26 | Last 121 lesson questions that asked a bare rule or were too easy | opus | - | - | - | all repaired; fresh reader running |
+| 2026-12-26 | Review of world.earth topic Climate | opus | - | - | - | 23 rewritten; sector share, warming figures and sea defence conditions corrected; polder question no longer picks a policy |
+| 2026-12-26 | Fresh reading of the last 121 lesson questions | opus | - | - | - | 114 clear, 0 vague; 43 changed, eight too close to a test question, four safety texts sharper |
+| 2026-12-26 | Cold reading of world.earth Raw materials and Climate (80 questions) | opus | - | - | - | 77 clear; 12 repaired; three terms and four one-sided sentences set right |
+| 2026-12-26 | Cold sample 5 (200 random questions) | opus | - | - | - | 189 clear, but this reader is milder: same reader gives sample 4 95% too, so no measurable gain since then; 23 give themselves away |
+| 2026-12-26 | Practice-test bank of world.earth (48 questions) | opus | - | - | - | written; fresh reader running |
+| 2026-12-26 | Review of the compact lesson card | opus | - | - | - | one middle fault (card slid under the header), four small, repaired; ready |

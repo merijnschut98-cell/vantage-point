@@ -316,7 +316,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke gegevens staan in een onderdelenlijst op een samenstellingstekening? Kies alle juiste antwoorden.',
+          q: 'Een monteur gaat een pomp in elkaar zetten. Hij heeft alleen de samenstellingstekening met de onderdelenlijst erop. Wat kan hij in die lijst opzoeken? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Het positienummer',
@@ -470,15 +470,15 @@ export default {
           why: 'De schuine kop moet overal steunen, en dat kan in een gat met dezelfde schuine wand. In een kamerboring rust hij op een rand: die is voor een kop met rechte zijkanten, zoals van een inbusbout. Is het hele gat zo wijd als de kop, dan valt de schroef erdoor.',
         },
         {
-          q: 'Een las in een hoek heeft een driehoekige doorsnede. De tekening zegt a6: het dunste stuk is 6 mm. De lasser maakt in plaats daarvan de zijkanten van de driehoek 6 mm lang. Wat is het gevolg?',
+          q: 'Een las in een hoek is van opzij een driehoek. Op de tekening staat a6: 6 mm dik op het dunste punt. De lasser maakt in plaats daarvan de zijkanten 6 mm. Wat is het gevolg?',
           options: [
-            'De las is goed, want beide maten zijn 6 mm',
-            'De las bevat te veel metaal, en het deel trekt krom',
-            'De las is te klein: op het dunste stuk zo’n 4 mm',
-            'De las zit aan de andere kant van de naad dan bedoeld',
+            'Geen: met zulke zijkanten is de las ook 6 mm dik',
+            'De las wordt dikker, dus er is meer lasmetaal nodig',
+            'De las wordt dunner, dus zwakker dan de tekening vraagt',
+            'De las wordt even sterk, want het gaat om 6 mm staal',
           ],
-          answer: 'De las is te klein: op het dunste stuk zo’n 4 mm',
-          why: 'In zo’n driehoek is de dikte altijd kleiner dan de zijkant, ongeveer 0,7 keer. De las is dus zwakker dan berekend. Voor de zijkant bestaat een eigen letter, de z. Daarom staat er altijd een letter bij de maat.',
+          answer: 'De las wordt dunner, dus zwakker dan de tekening vraagt',
+          why: 'In zo’n driehoek is de dikte ongeveer 0,7 keer de zijkant, hier dus zo’n 4 mm in plaats van 6. De las kan de berekende kracht dan niet dragen. Voor de zijkant bestaat een eigen letter, de z. Andersom, z lezen als a, wordt de las juist te dik.',
         },
         {
           q: 'Een ruwheidssymbool is een vinkje met een waarde. Bij dit symbool sluit een streepje de bovenkant van het vinkje af, zodat er een driehoekje staat. Wat vraagt dat streepje?',
@@ -528,17 +528,17 @@ export default {
           why: 'Het driehoekje lijkt op de doorsnede van zo’n las in een hoek. Het rondje zegt dat de las helemaal om het deel heen loopt. De a is de dikte van de las. Een vlaggetje is van belang voor de planning: die las maak je pas op de plek zelf.',
         },
         {
-          q: 'Een las staat op een tekening als een schuine pijl die vastzit aan een liggende lijn. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Op een Europese lastekening wijst een pijl naar de hoek tussen twee platen. De pijl zit vast aan een liggende, doorgetrokken lijn. Daarop staan een driehoekje en “a5”. Wat vertel je een nieuwe lasser? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De maat van de las staat op de schuine pijl',
-            'De liggende lijn betekent dat je op locatie last',
-            'De pijl wijst naar de naad die je moet lassen',
-            'De pijl is versiering: het symbool wijst de naad aan',
-            'Bij de liggende lijn staan het symbool en de maat',
+            'De 5 is de lengte van de las langs de plaat, de beenlengte',
+            'Dit las je pas als het onderdeel op locatie staat',
+            'De las komt aan de kant waar de pijl naar wijst',
+            'Het driehoekje zegt dat je de rand eerst schuin moet slijpen',
+            'De las komt in de hoek en is 5 mm dik op het dunste punt',
           ],
-          answers: ['De pijl wijst naar de naad die je moet lassen', 'Bij de liggende lijn staan het symbool en de maat'],
-          why: 'De pijl zegt waar, de liggende lijn zegt wat. Die lijn heet de referentielijn: daar lees je welke las en hoe groot. Moet je op locatie lassen, dan staat er een vlaggetje bij.',
+          answers: ['De las komt aan de kant waar de pijl naar wijst', 'De las komt in de hoek en is 5 mm dik op het dunste punt'],
+          why: 'De pijl zegt waar, de liggende lijn zegt wat. Op de doorgetrokken lijn betekent: aan de pijlzijde. Het driehoekje is een hoeklas en “a” is de dikte. Voor de beenlengte schrijf je een z: verwissel je die twee, dan wordt de las te dun. Lassen op locatie herken je aan een vlaggetje.',
         },
       ],
       situation: {
@@ -680,15 +680,15 @@ export default {
           why: 'Een pdf of foto kan een mens lezen, maar het programma heeft gegevens nodig die vastzitten aan de vlakken en gaten van het model. Dat heet PMI: product and manufacturing information. Overtypen, en de fouten daarbij, vervalt dan.',
         },
         {
-          q: 'In het tekeningensysteem heeft een nieuwe tekening de status “in review”: collega’s kijken hem nog na. De productie wil alvast beginnen. Mag dat met deze tekening?',
+          q: 'Een nieuwe tekening staat in het systeem op “in review”. Twee collega’s moeten hem nakijken. De eerste is klaar en vond niets. De productie heeft vandaag tijd over en wil beginnen. Wat zeg je?',
           options: [
-            'Ja, zodra één collega de tekening bekeken heeft',
-            'Ja, want wat in het systeem staat, is geldig',
-            'Ja, als het maar een kleine wijziging is',
-            'Nee, de productie wacht tot hij is vrijgegeven',
+            'Begin maar, want de eerste collega vond geen fouten',
+            'Maak vast één stuk, dan zien we of de tekening klopt',
+            'Wacht tot de klant de tekening ook heeft gezien',
+            'Wacht tot de tekening in het systeem is vrijgegeven',
           ],
-          answer: 'Nee, de productie wacht tot hij is vrijgegeven',
-          why: 'Wie nakijkt, kan nog een fout vinden, en dan verandert de tekening. Delen die al gemaakt zijn, kloppen dan niet meer. Vrijgegeven betekent: gecontroleerd en goedgekeurd.',
+          answer: 'Wacht tot de tekening in het systeem is vrijgegeven',
+          why: 'De tweede collega kan nog een fout vinden, en dan verandert de tekening. Wat al gemaakt is, klopt dan niet meer. Een proefstuk laat zien of je het kunt maken, niet of de maten goed zijn. Vrijgegeven betekent: gecontroleerd en goedgekeurd. Vraag de tweede collega dus of het vandaag kan.',
         },
         {
           q: 'Een gat op een tekening moet groter. Zet de stappen van die wijziging in de goede volgorde.',
@@ -704,17 +704,17 @@ export default {
       ],
       practice: [
         {
-          q: 'Een tekening is gewijzigd. Je meet het eerste product van de nieuwe versie na, om te bewijzen dat het klopt met de tekening. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'De tekening van een deel is gewijzigd: één gat zit op een andere plek. Je meet het eerste nieuwe product na, als bewijs voor de klant. Hoe pak je dat aan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Je meet één deel en die uitkomst geldt voor de hele serie',
-            'Elke eis krijgt een nummer op een kopie van de tekening',
-            'Je meet de maten met een tolerantie onder 0,1 mm, de rest niet',
-            'Je hoeft alleen opnieuw te meten wat er veranderd kan zijn',
+            'Eén product meten en daarmee de hele serie goedkeuren',
+            'Op een kopie van de tekening elke eis een nummer geven',
+            'De maten met een tolerantie onder 0,1 mm meten, de rest niet',
+            'Opnieuw meten wat door de wijziging anders kan zijn',
           ],
           answers: [
-            'Elke eis krijgt een nummer op een kopie van de tekening',
-            'Je hoeft alleen opnieuw te meten wat er veranderd kan zijn',
+            'Op een kopie van de tekening elke eis een nummer geven',
+            'Opnieuw meten wat door de wijziging anders kan zijn',
           ],
           why: 'Dit heet een eerste-artikelinspectie. Met de nummers zie je dat elke eis een meting heeft gekregen. Eén product zegt nog niets over de hele serie, en ook een ruime maat kan fout zijn. Wat door de wijziging niet veranderd kan zijn, is al eerder bewezen.',
         },
@@ -2010,15 +2010,15 @@ export default {
           why: 'Het aansluitschema noemt elke klem met de draad die erop zit. Het stroomloopschema laat zien hoe de schakeling werkt, de kastindeling waar elk apparaat zit en de stuklijst wat je moet bestellen.',
         },
         {
-          q: 'Volgens een elektrisch schema moet er spanning staan op een aansluiting in de schakelkast. Je wilt weten of dat klopt. Wie mag dat meten?',
+          q: 'Volgens het schema staat er 230 volt op een klem in de schakelkast. Jij wilt weten of dat klopt, en je weet precies waar er gemeten moet worden. Wie meet het?',
           options: [
-            'Iedere engineer die het schema kan lezen',
-            'De operator van de machine, want die kent de kast het best',
-            'Een daartoe aangewezen vakbekwaam persoon, volgens NEN 3140',
-            'De leverancier van het schema, vanaf zijn kantoor',
+            'Jij, want je kunt het schema goed lezen',
+            'De operator, als jij hem de klem aanwijst',
+            'Een vakman die daarvoor is aangewezen',
+            'Een ingehuurde elektricien, vanwege zijn diploma',
           ],
-          answer: 'Een daartoe aangewezen vakbekwaam persoon, volgens NEN 3140',
-          why: 'Meten in een kast onder spanning kan een elektrisch ongeval geven. Wie het schema leest, weet waar gemeten moet worden, maar meet daarom nog niet zelf: dat doet een aangewezen vakbekwaam persoon.',
+          answer: 'Een vakman die daarvoor is aangewezen',
+          why: 'Meten in een kast onder spanning kan je een schok of een vlamboog opleveren. Jij of de operator is dus gevaarlijk, ook met het juiste schema. Een diploma alleen is niet genoeg: volgens NEN 3140 moet iemand voor dit werk zijn aangewezen. Jouw deel is zeggen welke klem het is.',
         },
       ],
       practice: [
@@ -2034,7 +2034,7 @@ export default {
           why: 'De S is van schakelaar en de M van motor. K en Q lijken op elkaar: allebei schakelen ze. K doet het lichte werk in de besturing, Q voert de zware stroom naar de motor. Die zware heet een magneetschakelaar.',
         },
         {
-          q: 'Een transportband start met een startknop. Daarna houdt de motorschakelaar zichzelf vast, zolang hij stroom krijgt. De motor wordt te zwaar belast en de overbelastingsbeveiliging onderbreekt die stroom. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Na een druk op start houdt de motorschakelaar van een transportband zichzelf vast, zolang hij stroom krijgt. De motor raakt overbelast en een beveiliging onderbreekt die stroom. Wat gebeurt er nu en daarna? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De band loopt door tot iemand op stop drukt',

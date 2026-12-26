@@ -241,10 +241,10 @@ export default {
           why: 'De telefoonlijst ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
         },
         {
-          q: 'Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?',
-          options: ['De stilstand op het bord is vooral te laag, door gemiste korte stops', 'Het cijfer op het bord klopt niet, dus daar sturen we niet op', 'Vier stops te weinig en één dubbel, dus per saldo valt het wel mee', 'Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken'],
-          answer: 'De stilstand op het bord is vooral te laag, door gemiste korte stops',
-          why: 'De teamleider moet weten welke kant het cijfer op wijkt, en waardoor. Dan kan hij er iets mee: korte stops makkelijker laten invoeren. Streep je de dubbele tegen een gemiste weg, dan lijkt het mee te vallen en blijft het probleem bestaan.',
+          q: 'Je vergelijkt een ochtend lang wat je ziet met het bord. Vier korte stops staan er niet op, en één stop staat er dubbel op. Wat meld je het beste aan de teamleider?',
+          options: ['De stilstand is waarschijnlijk hoger dan het bord laat zien', 'Het bord klopt niet, dus we kunnen het voorlopig niet gebruiken', 'Er staan er vier te weinig en één te veel op, dus het valt mee', 'De operators voeren stops slordig in, dus daar moeten we iets van zeggen'],
+          answer: 'De stilstand is waarschijnlijk hoger dan het bord laat zien',
+          why: 'Er missen vier stops en er is er maar één te veel, dus het bord is te gunstig. Weet hij welke kant het op wijkt, dan kan hij het bord nog steeds gebruiken en korte stops makkelijker laten invoeren. Verwijten maken levert alleen minder meldingen op.',
         },
         {
           q: 'In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?',
@@ -409,10 +409,10 @@ export default {
           why: 'Is het cijfer twee punten te hoog, dan is het echt 94 en moet het team ingrijpen. De fout kan het besluit dus omdraaien. Had er 80 gestaan, dan maakten een paar punten niets uit: dan grijp je toch in.',
         },
         {
-          q: 'Een team kijkt naar de wachttijden om te kiezen welk werk eerst gaat. Van één hele ploeg ontbreken de gegevens, en die komen ook niet meer. Wat doe je met het cijfer?',
-          options: ['Niet meer laten zien, en het team vertellen waarom het weg is', 'Gewoon blijven gebruiken, want een deel van de cijfers is beter dan niets', 'Het cijfer laten zien met een voetnoot, en er de volgorde mee blijven bepalen', 'Zelf een schatting invullen voor de ploeg die ontbreekt'],
+          q: 'Een team kiest welk werk eerst gaat met een overzicht van de wachttijd per ploeg. Van één ploeg ontbreken de gegevens, en die komen ook niet meer. Wat doe je met het overzicht?',
+          options: ['Niet meer laten zien, en het team vertellen waarom het weg is', 'Blijven gebruiken, want een deel van de cijfers is beter dan niets', 'Laten zien met een voetnoot, en er de volgorde mee blijven bepalen', 'Zelf een schatting invullen voor de ploeg die ontbreekt'],
           answer: 'Niet meer laten zien, en het team vertellen waarom het weg is',
-          why: 'Het team ziet niet hoelang het werk van die ploeg wacht, dus dat komt achteraan te liggen terwijl het misschien haast heeft. Een voetnoot lost dat niet op: mensen lezen het cijfer en kiezen er toch mee. Een eigen schatting ziet eruit als een meting en stuurt net zo goed verkeerd.',
+          why: 'Het team ziet niet hoelang het werk van die ploeg wacht, dus dat komt achteraan te liggen terwijl het misschien haast heeft. Een voetnoot lost dat niet op: mensen lezen het overzicht en kiezen er toch mee. Een eigen schatting ziet eruit als een meting en stuurt net zo goed verkeerd.',
         },
         {
           q: 'Op het bord komt te staan hoeveel uur de lijn deze week stilstond. Korte stops voert niemand in. Welke zin zet je bij het cijfer, zodat de lezer het goed begrijpt?',

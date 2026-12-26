@@ -656,17 +656,17 @@ export default {
       said: 'Wat iemand na een toost kan zeggen: “Dat van die regen wist ik niet. Mooi dat je dat onthield.”',
       recall: [
         {
-          q: 'Op een borrel gaat het over een monteur die weggaat. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je en heeft nog niets gezegd. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
+          q: 'Op een borrel neemt een monteur afscheid. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Wie heeft hier iets te vertellen?',
           options: [
             '“Hij heeft hier jarenlang voor iedereen klaargestaan.”',
             '“Ik ken hem niet zo goed, maar ik doe mijn best.”',
             '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-            '“Zijn ploegchef zegt dat hij nooit te laat kwam.”',
+            '“Ik hoorde dat hij een heel fijne collega was. Proost!”',
           ],
           answer: '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen.',
+          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. En “een fijne collega” kun je van iedereen zeggen, dus dat gaat niet echt over hem. Je best doen is aardig, maar je hebt niets om te vertellen.',
         },
         {
           q: 'Je collega Wim neemt afscheid en jij zegt iets over hem. Je wilt vertellen over een moment dat je zelf met hem meemaakte. Welke zinnen doen dat? Kies alle juiste antwoorden.',
@@ -711,16 +711,16 @@ export default {
           why: 'Ze zijn aan het afhaken, dus de wens nu, niet later. Harder praten houdt niemand vast. “Bijna klaar” belooft een einde dat je niet geeft.',
         },
         {
-          q: 'Op een afscheidsborrel zeg je iets over een collega. Je eindigt met: “Ik wens je een baas die net zo goed luistert als jij.” Daarna zeg je nog: “Nou ja, dat wilde ik even zeggen.” Wat is daar jammer aan?',
-          hint: 'Wat was de laatste zin die ze onthouden?',
+          q: 'Op een afscheidsborrel sluit je je praatje af met: “Ik wens je een baas die net zo goed luistert als jij.” Het wordt stil, en iedereen kijkt naar je. Wat doe je?',
+          hint: 'Welke zin wil je dat ze onthouden?',
           options: [
-            'Het klinkt te formeel voor een borrel',
-            'Nu eindig je niet meer met je wens',
-            'Het maakt je praatje langer dan een minuut',
-            'Het moet eigenlijk een vraag zijn',
+            'Je zegt nog: “Nou ja, dat wilde ik even kwijt.”',
+            'Je heft je glas en zegt niets meer',
+            'Je geeft nog een voorbeeld van hoe goed hij luistert',
+            'Je vraagt wie er ook iets wil zeggen',
           ],
-          answer: 'Nu eindig je niet meer met je wens',
-          why: 'Wat je als laatste zegt, blijft hangen. Dat was een mooie wens voor hem, en nu is het een zinnetje over jezelf. Stop dus na de wens en hef je glas.',
+          answer: 'Je heft je glas en zegt niets meer',
+          why: 'Wat je als laatste zegt, blijft hangen, en dit was een mooie wens. De stilte betekent dat hij aankomt. Vul je die op, dan eindig je met iets kleiners: een zinnetje over jezelf, of een voorbeeld dat eigenlijk vóór de wens hoorde.',
         },
       ],
       practice: [

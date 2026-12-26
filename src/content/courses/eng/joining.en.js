@@ -117,10 +117,10 @@ export default {
           why: 'The more heat goes in per millimetre, the wider the strip of steel that gets hot. As it cools, that whole strip shrinks and pulls the plate crooked. Welding faster or with less current keeps the strip narrow.',
         },
         {
-          q: 'Which process is the usual choice for stainless steel pipe in a dairy, where the inside of the weld must be smooth and clean?',
-          options: ['MAG welding', 'TIG welding', 'Spot welding', 'Flux-cored wire welding'],
-          answer: 'TIG welding',
-          why: 'With TIG the welder controls the heat and the filler wire separately. That is slow, but it does not spatter and the inside stays smooth. So no milk stays behind for bacteria to grow in. MAG is faster, but it spatters.',
+          q: 'A dairy has a stainless steel milk pipe welded. There must be no spatter on the inside, because milk stays behind there. Which way of welding do you choose?',
+          options: ['MAG: the wire feeds itself and it goes fast', 'TIG: slow, with a separate filler rod in the hand', 'Spot welding: two sheets joined at one spot', 'Flux-cored wire: with a powder that protects the weld'],
+          answer: 'TIG: slow, with a separate filler rod in the hand',
+          why: 'With TIG the welder controls the heat and the filler rod separately. That takes time, but it does not spatter and the inside becomes smooth. So bacteria find no place to grow. MAG and flux-cored wire are faster, but give spatter. Spot welding is for sheets, not for a tight pipe.',
         },
         {
           q: 'While a welder works, gas flows out of the torch around the arc. What is the main job of that gas?',
@@ -165,7 +165,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In MAG welding the torch blows gas over the weld, so that no air reaches the liquid steel. Which things tell you there is too little gas? Pick all correct answers.',
+          q: 'In MAG welding the torch blows gas over the weld, so that no air reaches the liquid steel. Which things tell you there is too little gas? Select all that apply.',
           kind: 'all',
           options: [
             'The welding bangs and spatters',
@@ -411,15 +411,15 @@ export default {
       title: 'Welding on paper: WPS, WPQR and qualified welders',
       pre: [
         {
-          q: 'A welding procedure was qualified on a 12 mm test plate. Can you simply use it on 30 mm plate?',
+          q: 'A way of welding was tested on a 12 mm plate and approved. Now you want to weld 30 mm plates with it. The steel and the welder are the same. Is that allowed without a new test?',
           options: [
-            'Yes, a welding procedure covers any thickness',
-            'No: 30 mm is outside the qualified thickness range',
-            'Yes, as long as the welder is experienced',
-            'Yes, if you switch to a different filler material',
+            'Yes, because the steel and the welder have not changed',
+            'No, because 30 mm is too far from the tested thickness',
+            'Yes, if you weld the thicker plate in more layers',
+            'No, because any thickness needs a test of its own',
           ],
-          answer: 'No: 30 mm is outside the qualified thickness range',
-          why: 'A test proves something for thicknesses near the test piece, up to about twice as thick. A much thicker plate draws the heat away faster, and then the weld can turn hard and crack. So that needs a new test.',
+          answer: 'No, because 30 mm is too far from the tested thickness',
+          why: 'A test covers a range around the test plate, up to about twice as thick. So a 20 mm plate would still have been fine. A much thicker plate draws the heat away faster, and then the weld can turn hard and crack. That is why a new test is needed here, even with the same welder.',
         },
       ],
       parts: [
@@ -511,15 +511,15 @@ export default {
           why: 'More heat makes the grains in the steel coarser, and then it breaks sooner in the cold. So with a toughness requirement ISO 15614-1 allows at most about 25% above the test. Go beyond that and the weld is not proven safe.',
         },
         {
-          q: 'A welding certificate stays valid only if the company confirms every six months that the welder still uses that process. A welder has not welded that way for eight months. The end date has not passed yet. What does that mean?',
+          q: 'A welder\'s certificate still runs for a year. Because of illness he has not welded for eight months. Tomorrow he has to make a weld that needs this certificate. Is that allowed?',
           options: [
-            'He may simply weld, because the end date counts',
-            'He may still tack, but not make full welds',
-            'He may weld as soon as the welding coordinator signs now',
-            'He may not weld this process until he passes again',
+            'Yes, because the certificate still runs for a year',
+            'No, he first has to weld alongside a colleague for a week',
+            'Yes, as soon as the welding coordinator signs it off',
+            'No, he first has to pass a new test with a trial weld',
           ],
-          answer: 'He may not weld this process until he passes again',
-          why: 'Without practice skill declines, and you cannot see that on paper. So after more than six months without this process he first welds a new test piece. The rule is in ISO 9606-1.',
+          answer: 'No, he first has to pass a new test with a trial weld',
+          why: 'Without practice skill declines, and a date does not show that. So the company has to confirm every six months that the welder still does this work. After eight months without welding nobody can confirm that, not even the coordinator, and the certificate lapses. The rule is in ISO 9606-1.',
         },
         {
           q: 'A welding procedure was approved with argon and 18% CO₂ as shielding gas. Production now wants to use pure CO₂. What does the welding engineer check?',
@@ -1628,15 +1628,15 @@ export default {
       title: 'Weld defects and their causes',
       pre: [
         {
-          q: 'Which weld defect is the most dangerous because it’s often invisible from the outside?',
+          q: 'A weld will soon have to carry a heavy load. You inspect it with the naked eye. Which defect is the most dangerous then?',
           options: [
-            'Spatter (metal drops stuck next to the weld)',
-            'Discoloration (a colour change beside the weld)',
-            'Undercut (a groove along the weld edge)',
-            'Lack of fusion (weld not melted into the part)',
+            'Metal drops stuck to the plate next to the weld',
+            'A discoloured edge in the steel beside the weld',
+            'A small groove along the edge of the weld',
+            'Weld metal that lies on the plate but is not attached',
           ],
-          answer: 'Lack of fusion (weld not melted into the part)',
-          why: 'With lack of fusion the weld metal lies on the plate as a smooth bead, but it is not attached to it. From outside all looks well, until a load comes on it. Spatter, discoloration and a groove you can at least see, so you can repair those.',
+          answer: 'Weld metal that lies on the plate but is not attached',
+          why: 'This is called lack of fusion: the weld looks smooth and neat, but has not melted together with the plate. You notice it only when a load comes on it. Drops, discoloration and a groove you can at least see, so you can have those assessed and repaired.',
         },
       ],
       parts: [
@@ -1767,7 +1767,7 @@ export default {
           why: 'If you weld by turns, the shrinkage pulls equally hard both ways. What is left you absorb by setting the parts a little the other way beforehand. More heat, or finishing one side first, makes it worse.',
         },
         {
-          q: 'How small weld flaws must be is laid down in a standard with three levels: from D (mild) to B (strict). What is true about choosing such a level? Pick all correct answers.',
+          q: 'How small weld flaws must be is laid down in a standard with three levels: from D (mild) to B (strict). What is true about choosing such a level? Select all that apply.',
           kind: 'all',
           options: [
             'The welder picks the level while welding',
@@ -1989,7 +1989,7 @@ export default {
           why: 'First someone welds a test piece and a lab tests it: that is the WPQR, the proof that the method works. Then you write the WPS, the recipe for the welder. Without the proof the recipe is just an idea.',
         },
         {
-          q: 'What does an inspector check in the visual testing of a weld? Pick all correct answers.',
+          q: 'A steel staircase has been welded. The inspector looks at the welds with the naked eye and a small gauge. What can he judge that way? Select all that apply.',
           kind: 'all',
           options: [
             'The porosity deep in the middle of the weld',
@@ -2187,7 +2187,7 @@ export default {
           why: 'A peak can be a flaw, but also simply the edge of the weld. Whoever mixes those up passes a dangerous weld. That is why the standard (ISO 9712) asks for an exam: with level 2 you may test and assess.',
         },
         {
-          q: 'A company takes X-ray pictures of welds. The radiation goes through the metal and makes an image on film. A hollow lets more radiation through. What is true about it? Pick all correct answers.',
+          q: 'A company takes X-ray pictures of welds. The radiation goes through the metal and makes an image on film. A hollow lets more radiation through. What is true about it? Select all that apply.',
           kind: 'all',
           options: [
             'It is best at showing a flat crack across the beam',
@@ -2202,15 +2202,15 @@ export default {
           why: 'You can still look at the picture years later, but radiation is dangerous, so the surroundings must be empty. A flat crack across the beam takes away hardly any metal, so it does not stand out. Ultrasound is better for that.',
         },
         {
-          q: 'In very strong steel a weld can still crack up to days later. A colleague tested such a weld with ultrasound right after welding. He has no certificate for that test. What do you do?',
+          q: 'Very strong steel can still crack days after welding. A colleague without a certificate tested such a weld with ultrasound at once and found nothing. A certified tester can come in three days. What do you do?',
           options: [
-            'Let the test count, because the colleague has experience',
-            'Have the weld tested later by someone with a certificate',
-            'Make the demands on the weld stricter and carry on',
-            'Approve the weld, because the test found no crack',
+            'Let the colleague test again tomorrow, to be on the safe side',
+            'Wait three days and then have that tester test the weld',
+            'Approve it now, and let the tester do a sample check later',
+            'Approve it now, as such a test would have shown a crack',
           ],
-          answer: 'Have the weld tested later by someone with a certificate',
-          why: 'Two things are wrong. A crack from hydrogen may not have been there yet, and without training you easily misread the peaks. Only a test after the waiting time by someone certified says enough.',
+          answer: 'Wait three days and then have that tester test the weld',
+          why: 'A crack may not have been there yet, and without training you easily misread the measurement. Testing again tomorrow does not solve the second point, and three days later there may still be a crack. Approving and checking later is dangerous: the weld is then already in use.',
         },
       ],
       practice: [
@@ -2604,19 +2604,19 @@ export default {
           why: 'If the bolt clamps hard enough, the parts cannot slide along each other, and without sliding the nut does not turn loose. Adhesive in the thread adds certainty. Tightening it regularly helps only briefly: the cause remains. Spring washers look handy, but in vibration tests they do nothing.',
         },
         {
-          q: 'To work out what a bolt can carry, an engineer uses the tensile stress area. Which statements about it are true? Select all that apply.',
+          q: 'An engineer works out at which pulling force a bolt breaks. The bolt has a smooth shank and below it a screw thread. Which advice is right? Select all that apply.',
           kind: 'all',
           options: [
-            'It is larger than the cross-section of the smooth shank',
-            'It is listed in a table per thread size',
-            'It applies to the head of the bolt',
-            'It is the cross-section the thread really carries',
+            '“Take the smooth shank, because the force runs through it”',
+            '“Look up the tensile stress area in a table, per thread size”',
+            '“Take the head, because that is where the bolt pulls”',
+            '“Work with the threaded part, that has the least material”',
           ],
           answers: [
-            'It is listed in a table per thread size',
-            'It is the cross-section the thread really carries',
+            '“Look up the tensile stress area in a table, per thread size”',
+            '“Work with the threaded part, that has the least material”',
           ],
-          why: 'The stress area is smaller than that of the shank and applies to the thread, where the bolt breaks. You look it up in a table per size.',
+          why: 'The force runs through the whole bolt, but it breaks where it is thinnest: in the thread. The stress area is the surface that really carries there. If you use the smooth shank, you think the bolt can carry more than is true, and that is dangerous.',
         },
         {
           q: 'The drawing asks for a steel bolt of class 8.8 (800 MPa). A fitter finds one stamped A2-70. That is stainless steel of 700 MPa. What does that mean for the joint?',
@@ -2798,14 +2798,14 @@ export default {
           why: 'Most of the torque is lost to friction under the head and in the thread, and that friction differs per bolt. So the same torque can leave very different preloads.',
         },
         {
-          q: 'Why do bolted joints loosen under vibration?',
+          q: 'The bolts of a vibrating screen are loose again after a few weeks. The mechanic keeps tightening them. What is probably making them come loose?',
           options: [
             'The metal of the bolt gets tired',
-            'Sideways slip turns the nut back',
-            'The lock washers under the nut wear out',
-            'Torque wrenches lose calibration',
+            'The parts slide back and forth and turn the nut back',
+            'The lock washers under the nuts are worn',
+            'The mechanic’s torque wrench goes out of adjustment',
           ],
-          answer: 'Sideways slip turns the nut back',
+          answer: 'The parts slide back and forth and turn the nut back',
           why: 'If the bolt clamps too weakly, the parts slide back and forth a little with each vibration. With each slide the thread briefly loses its grip and the nut turns back a little. Enough preload prevents the sliding.',
         },
         {
@@ -3263,17 +3263,17 @@ export default {
           why: 'The first thread under the nut carries the largest part of the force, and the groove of the thread is a sharp notch. Force and notch meet there, so that is where the crack starts.',
         },
         {
-          q: 'A bolted joint in a machine has to clamp better. Every solution has a price or a risk. Which statements are true? Select all that apply.',
+          q: 'A bolted joint in a vibrating machine clamps too weakly. In the meeting four engineers say something about a possible solution. Who is right? Select all that apply.',
           kind: 'all',
           options: [
-            'A stronger class helps against fatigue',
-            'A better tightening method costs tools and trials',
-            'A bigger bolt costs weight and space',
-            'Galvanising makes a bolt of class 12.9 stronger',
+            '“A stronger bolt class also helps against fatigue”',
+            '“Better tightening needs other tools and trials”',
+            '“A bigger bolt costs weight and space”',
+            '“Galvanising makes a very strong bolt even stronger”',
           ],
           answers: [
-            'A better tightening method costs tools and trials',
-            'A bigger bolt costs weight and space',
+            '“Better tightening needs other tools and trials”',
+            '“A bigger bolt costs weight and space”',
           ],
           why: 'A better tightening method needs other tools and trials, a bigger bolt weight and space. A stronger class does not help against fatigue, and a very strong class 12.9 bolt can turn brittle when galvanised: hydrogen gets in.',
         },
@@ -3451,15 +3451,15 @@ export default {
           why: 'Pulling one end away is peel: the load sits on a thin line at the edge being opened, so extra length behind that line hardly helps. A longer bond mainly helps in shear, where the whole area carries together.',
         },
         {
-          q: 'In which type of loading is an adhesive joint weakest?',
+          q: 'Two thin metal strips are stuck together with strong adhesive. You want to get them apart by hand. Which way gives you the best chance?',
           options: [
-            'Shear (parts sliding along one another)',
-            'Compression (pushed together)',
-            'Peel (one edge pulled open)',
-            'Uniform tension over the whole area',
+            'Sliding one strip along the other',
+            'Pressing the strips hard together',
+            'Bending one strip up at the end',
+            'Pulling the strips straight apart',
           ],
-          answer: 'Peel (one edge pulled open)',
-          why: 'With peel you pull on one thin line of adhesive at the edge, just like pulling off sticky tape. With sliding, pressing or a straight pull the whole face shares the load, and then adhesive holds far more.',
+          answer: 'Bending one strip up at the end',
+          why: 'If you bend one edge up, the force comes on a thin line of adhesive, as with sticky tape. That is called peel. With sliding, pressing or a straight pull the whole face shares the load, and then adhesive holds far more. So a designer makes sure nobody can pull an edge open.',
         },
         {
           lintOk: 'Rivets are often thought of as removable, like bolts; a self-piercing rivet is not made to come out.',
@@ -3497,16 +3497,16 @@ export default {
           why: 'A crack starts where the stress peaks. If the adhesive spreads the force over the area, those peaks are smaller and it takes much longer for a crack to grow.',
         },
         {
-          q: 'Clinching is a way of joining two thin sheets. Which statements about it are true? Select all that apply.',
+          q: 'A factory makes ventilation ducts from thin, galvanised sheet. It joins the parts by clinching: a punch presses the two sheets into each other in a die. What is true? Select all that apply.',
           kind: 'all',
           options: [
-            'It is stronger than a spot weld',
-            'No extra part is needed for it',
-            'It needs a pre-drilled hole',
-            'It is done without heat',
+            'Such a joint is stronger than a spot weld',
+            'No screws or rivets are needed',
+            'First someone drills a hole through the sheets',
+            'The zinc layer does not burn off, because no heat is involved',
           ],
-          answers: ['No extra part is needed for it', 'It is done without heat'],
-          why: 'Clinching presses the sheets into each other, without an extra part, hole or heat. It is usually weaker than a spot weld, but cheap and fast.',
+          answers: ['No screws or rivets are needed', 'The zinc layer does not burn off, because no heat is involved'],
+          why: 'The sheets hook into each other, like two paper cups you press together. That is cheap and fast. It is usually weaker than a spot weld, though. For a ventilation duct that is enough, for a part that has to carry a lot it often is not.',
         },
         {
           q: 'Two brackets of the same high-strength steel must be joined cheaply and carry a heavy load. They never have to come apart and need no sealing. What is the best usual choice?',
@@ -3674,15 +3674,15 @@ export default {
           why: 'The cross-section of a round bead grows with the square of the diameter. A slightly thicker bead therefore holds much more adhesive, and a slightly thinner one much less.',
         },
         {
-          q: 'Two strips of metal are glued together. A lab pulls until the adhesive breaks and measures the force. You want to know how strong the adhesive is, whatever the area glued. What do you calculate?',
+          q: 'A lab pulls glued strips apart. With adhesive A a glued area of 400 mm² held up to 4,000 newtons. With adhesive B an area of 200 mm² held up to 3,000 newtons. Which adhesive is stronger?',
           options: [
-            'The force divided by the area that was glued',
-            'The force times the width of the strip',
-            'The force divided by the thickness of the adhesive',
-            'The length of the strip divided by the force',
+            'Adhesive B, because it holds more per square millimetre',
+            'Adhesive A, because it broke later, at 4,000 newtons',
+            'Adhesive A, because a larger area makes it stronger',
+            'You cannot tell until you know how thick the adhesive is',
           ],
-          answer: 'The force divided by the area that was glued',
-          why: 'A glued area twice as large holds about twice as much. Only per square millimetre can you compare adhesives. Strongest is not always best. In 1968 Spencer Silver of 3M was after a strong adhesive for aircraft and got one you can simply peel off. Years later it was on the Post-it note.',
+          answer: 'Adhesive B, because it holds more per square millimetre',
+          why: 'Adhesive A holds 10 newtons per mm², adhesive B 15. An area twice as large holds about twice as much, so a fair comparison is per square millimetre. A larger area does not make the adhesive itself stronger, but it does strengthen the joint. That is also a way to save a weak joint.',
         },
         {
           q: 'An adhesive consists of two parts that only come together in the mixer. After that it stays usable for 20 minutes. The line has stood still for 40 minutes. What do you do before you start again?',
@@ -4110,15 +4110,15 @@ export default {
           why: 'All that steel works on one small piece of aluminium. So the rivet is soon gone and the sheets come loose. The other way round, the attack spreads over a large sheet and goes much more slowly, though that is not ideal either.',
         },
         {
-          q: 'Why are bonded aluminium-steel joints a problem at end of life?',
+          q: 'A car maker bonds aluminium parts to steel. In fifteen years those cars go to the scrapyard. What problem do these parts give there?',
           options: [
-            'The joints are too heavy to recycle',
-            'They are hard to separate and contaminate scrap',
-            'The adhesive is toxic for the people in the plant',
-            'The joints do not rust and last too long',
+            'Aluminium can be recycled one time at most',
+            'The two metals are hard to separate',
+            'The adhesive becomes toxic over the years',
+            'The adhesive has perished and the parts fall apart',
           ],
-          answer: 'They are hard to separate and contaminate scrap',
-          why: 'A smelter wants aluminium with aluminium and steel with steel. If they are glued together, one ends up in the furnace with the other and the metal loses value. Taking them apart costs a lot of time.',
+          answer: 'The two metals are hard to separate',
+          why: 'A smelter wants aluminium with aluminium and steel with steel. If they are glued together, one ends up in the furnace with the other and the metal loses value. The adhesive is made to hold for the whole life of the car, so taking them apart costs a lot of time.',
         },
         {
           q: 'A maker wants a mechanic to be able to replace the floor of a van later. The designer suggests four ways to fasten the floor. Which one does not fit that wish?',
@@ -4153,15 +4153,15 @@ export default {
           why: 'Adhesive has to cure before the joint is strong, which takes an oven or waiting time and floor space, and its bead must be checked in production. Those costs come on top of the price of the adhesive itself.',
         },
         {
-          q: 'Why does a designer usually not choose welding for a mix of steel, aluminium and plastic?',
+          q: 'In a car door steel, aluminium and plastic sit against each other. The welding department has time left. Still, the designer does not have the parts welded. Why not?',
           options: [
-            'It is too expensive for small series of a product',
-            'Welders are not allowed by the standard to work with plastic',
-            'They melt at too different temperatures',
-            'Welding works best on coated steel sheet',
+            'Welding is too expensive for large series',
+            'The standard does not allow welders to work with plastic',
+            'The materials melt at temperatures too far apart',
+            'A weld cannot stand the slamming of the door',
           ],
-          answer: 'They melt at too different temperatures',
-          why: 'Melting only works if the materials resemble each other. With steel next to aluminium or plastic, brittle compounds form or one melts long before the other gets warm.',
+          answer: 'The materials melt at temperatures too far apart',
+          why: 'Melting only works if the materials resemble each other. With steel next to aluminium, brittle compounds form, and plastic has melted long before the metal is hot enough. Steel on steel is fine: a car has thousands of spot welds, so the large series or the slamming is not the problem.',
         },
       ],
       practice: [
@@ -4324,16 +4324,16 @@ export default {
           why: 'Cycle time is the sum of welding, loading, waiting and moving. If the arc burns for only a small part of it, most of the cycle goes to steps in which the robot is not welding.',
         },
         {
-          q: 'After many welds the torch of a welding robot is full of spatter, and the shielding gas no longer flows out well. So now and then the robot drives to a fixed station in the cell. What happens there?',
-          hint: 'What gets blocked after many welds, and what must be able to flow again?',
+          q: 'Every few parts a welding robot briefly drives to a fixed station in its cell. If it skips that for a day, there are gas bubbles in the weld. What happens at that station?',
+          hint: 'Gas bubbles form when the shielding gas does not cover the weld well. What could cause that?',
           options: [
-            'The robot is measured in',
-            'The spatter is removed',
+            'The robot is calibrated again',
+            'The nozzle is cleaned there',
             'The welding fume is extracted',
-            'The robot gets a new workpiece',
+            'The robot gets a new gas bottle',
           ],
-          answer: 'The spatter is removed',
-          why: 'A spinning cutter takes the spatter out of the nozzle, so that the gas covers the weld well again. Without that service you get gas bubbles in the weld. Cutting the wire to length makes the next weld start well.',
+          answer: 'The nozzle is cleaned there',
+          why: 'During welding, drops of metal spatter into the nozzle. So the shielding gas flows badly, and air gets to the weld. At the station a spinning cutter takes the spatter out. A gas bottle lasts much longer than a few parts, and fume is extracted during the welding itself.',
         },
         {
           q: 'Next to a welding robot stands a positioner. The workpiece is fixed to it and has seams on every side. What is the positioner for?',
@@ -4348,16 +4348,16 @@ export default {
           why: 'Flat welding is easiest and fastest, because the liquid metal does not run away. The positioner turns every seam to that position.',
         },
         {
-          q: 'Which provisions belong to the safety of a welding robot cell? Pick all correct answers.',
+          q: 'At a welding robot the operator loads parts on one side while the robot welds on the other. What protects him from the moving arm? Select all that apply.',
           kind: 'all',
           options: [
-            'An extra power source next to the robot',
-            'A fence with doors that stop the robot',
-            'A welding curtain without a switch',
-            'A light curtain at the loading station',
+            'A colleague who stays beside the robot’s emergency stop',
+            'A fence with doors that stop the robot when they open',
+            'A curtain against the bright light of the welding',
+            'A light curtain that stops the movement when someone reaches through',
           ],
-          answers: ['A fence with doors that stop the robot', 'A light curtain at the loading station'],
-          why: 'A fence with door switches and a light curtain stop the robot when someone comes near. An extra power source or a curtain without a switch protects nobody from the robot arm.',
+          answers: ['A fence with doors that stop the robot when they open', 'A light curtain that stops the movement when someone reaches through'],
+          why: 'The cell has to stop by itself as soon as someone comes too close. Relying on a colleague with a button is dangerous: the arm is faster than his reaction. A welding curtain is needed too, but it protects the eyes and does not stop a robot.',
         },
         {
           q: 'A welding robot has two fixture stations: while it welds at one, the operator loads the other. The operator is always done first. Which change is best for making more parts per hour?',
@@ -4530,16 +4530,16 @@ export default {
           why: 'A robot follows the programmed points and does not see the seam unless there is a sensor. If the seam lies more than half a wire diameter off, the arc misses.',
         },
         {
-          q: 'A welding fixture has fixed rest points (stops) and clamps. What does each of the two do?',
-          hint: 'Each part has to lie in the same place and stay there. Which one takes care of what?',
+          q: 'An operator clamps a part in the welding fixture, but it does not rest against the stop: a fixed rest point. “Never mind,” he says, “it can’t move.” The welding robot has no camera. What do you answer?',
+          hint: 'Suppose the part lies 3 mm off and is held tight. Where does the robot weld then?',
           options: [
-            'Stops set the place, clamps hold the part there',
-            'Stops heat the parts, clamps cool them down',
-            'Stops steer the robot, clamps measure the weld seam',
-            'Stops hold the wire, clamps the torch',
+            '“The clamp holds it, but the stop sets the place”',
+            '“Tighten the clamp, then the part slides into place”',
+            '“True, the robot notices where the part lies”',
+            '“True, the stop is there to carry the weight”',
           ],
-          answer: 'Stops set the place, clamps hold the part there',
-          why: 'A part that rests against the fixed stops lies in the same place each time. The clamp pushes it there, so it does not move during welding. Often six stops are enough: three, two and one. That is called the 3-2-1 principle.',
+          answer: '“The clamp holds it, but the stop sets the place”',
+          why: 'The robot drives to fixed points. If the part lies 3 mm wrong, it welds 3 mm beside the seam, however tightly it is held. So first lay it against the stops and then clamp it. Six rest points fix a part completely: the 3-2-1 principle.',
         },
         {
           q: 'A welding robot can first find the seam on every part by touching it with the wire (seam finding). Why does an engineer prefer a better fixture that holds each part in place?',
@@ -4991,7 +4991,7 @@ export default {
           why: 'From outside you cannot see whether a weld is joined on the inside, and testing with sound or X-rays misses defects too. So each step has to be right beforehand: a tested welding recipe, a certified welder and the right material.',
         },
         {
-          q: 'A steel builder has to appoint someone as welding coordinator. The director wants to take his best welder. What is true about this role? Pick all correct answers.',
+          q: 'A steel builder has to appoint someone as welding coordinator. The director wants to take his best welder. What is true about this role? Select all that apply.',
           kind: 'all',
           options: [
             'It must be the welder who delivers the neatest work',

@@ -324,16 +324,16 @@ export default {
         quote: 'De waaier afdraaien (impeller trimming) volgt de affiniteitswetten voor de diameter: debiet met de diameter, opvoerhoogte met het kwadraat, vermogen ruwweg met de derde macht.'
       },
       kind: 'best',
-      q: 'Een koelpomp levert een kwart te veel water. De behoefte verandert nooit meer. Een frequentieregelaar kost tien keer zoveel als het kleiner maken van de waaier. Wat is de beste keuze?',
+      q: 'Een koelpomp levert het hele jaar een kwart te veel water, en dat blijft zo. Wat is de beste manier om daar voor weinig geld stroom te besparen?',
       options: [
         'De klep na de pomp verder dichtdraaien',
         'Een frequentieregelaar op de pomp zetten',
-        'De waaier passend kleiner maken',
-        'De waaier zo klein mogelijk maken'
+        'De waaier (het draaiende wiel) kleiner maken',
+        'Een kleinere motor op dezelfde pomp zetten'
       ],
-      answer: 'De waaier passend kleiner maken',
+      answer: 'De waaier (het draaiende wiel) kleiner maken',
       close: 'Een frequentieregelaar op de pomp zetten',
-      why: 'Een kleinere waaier spaart hier ongeveer evenveel stroom als een regelaar, voor een tiende van de prijs. Een regelaar is beter als de behoefte wisselt, bijvoorbeeld per seizoen. Een klep kost weinig, maar de pomp blijft dan druk maken die je weggooit. Met een te kleine waaier komt er te weinig water.'
+      why: 'Een kleinere waaier spaart hier ongeveer evenveel stroom als een regelaar, voor veel minder geld. Een regelaar is beter als de behoefte wisselt, bijvoorbeeld per seizoen. Met een klep blijft de pomp druk maken die je weggooit. Een kleinere motor raakt overbelast, want de pomp vraagt nog evenveel vermogen.'
     },
     {
       id: 'b20',

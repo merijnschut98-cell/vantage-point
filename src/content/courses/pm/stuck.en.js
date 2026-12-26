@@ -132,15 +132,15 @@ export default {
           "why": "Without a goal you do not know which work is needed, and so not how many hours either. If the team gets more time now, it goes to work that may not be needed. Once the goal is clear, some work may drop out."
         },
         {
-          "q": "What is a useful early signal that you yourself are stuck?",
+          "q": "Your project is not getting anywhere and you wonder whether that is down to you. What tells you early that you yourself are stuck?",
           "options": [
-            "You’ve been “about to” do it for two weeks",
-            "Your calendar is full of meetings about the project",
-            "The team asks questions you can’t answer yet",
+            "For two weeks you’ve been “about to” call the sponsor",
+            "You spend whole days in meetings about the project",
+            "The team asks questions you cannot answer yet",
             "A team member disagrees with your approach"
           ],
-          "answer": "You’ve been “about to” do it for two weeks",
-          "why": "If you have been saying for two weeks that you are “about to” do it, something is holding you back: perhaps you dread the talk or don’t know how to start. A full diary or a team member who disagrees is just part of the job."
+          "answer": "For two weeks you’ve been “about to” call the sponsor",
+          "why": "If you keep putting off the same thing, something is holding you back: perhaps you dread the talk or don’t know how to start. See that early, and you can ask for help. Full days, open questions and a team member who sees it differently are part of the job."
         },
         {
           "q": "You ask the team to write the goal in one sentence and everyone writes the same. Then you ask for the next three steps and nobody can name them. What is your diagnosis?",
@@ -405,7 +405,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which sources do you put side by side to understand a stuck project? Tick all that apply.",
+          "q": "A project at a client has been at a standstill for weeks. Everyone has their own story about the cause. Which sources do you put side by side to see what is really going on? Select all that apply.",
           "kind": "all",
           "options": [
             "The action list with what is really done",
@@ -626,13 +626,13 @@ export default {
         {
           "q": "You have asked “why” four times on a stalling project. When do you stop digging for the cause?",
           "options": [
-            "At something concrete that someone can change",
-            "After five whys, even if you have nothing concrete yet",
-            "When you arrive at the company’s culture",
-            "When someone says they don’t know"
+            "At something someone can do differently this week",
+            "After five times, as that is how the method is meant",
+            "At something the whole team agrees on",
+            "At something that goes wrong in several places at once"
           ],
-          "answer": "At something concrete that someone can change",
-          "why": "At “the manager only signs on Fridays” you can stop: someone can change that tomorrow. Nobody can change “the culture” next week, so then you ask why once more. The number five is only a rule of thumb."
+          "answer": "At something someone can do differently this week",
+          "why": "At “the manager only signs on Fridays” you can stop: someone can change that tomorrow. A team also quickly agrees on “the culture”, but nobody can change that next week. If something goes wrong in several places, you do not know yet what causes it. And five is only a rule of thumb."
         },
         {
           "q": "Deming estimated that about 94% of problems come from how the work is set up, and not from the people. Your sponsor likes to quote that figure. How do you best use it?",
@@ -739,13 +739,13 @@ export default {
         {
           "q": "A sponsor asks you to review a colleague’s stuck project. What makes such a review most credible?",
           "options": [
-            "That you have known the project manager well for years",
-            "That the review is finished within one day",
-            "That you limit yourself to reading the documents",
-            "That you are independent and use several sources"
+            "That you know the project, because you worked on it before",
+            "That the project manager may tell what went wrong",
+            "That you recalculate the schedule and figures in detail",
+            "That you gain nothing from the outcome and talk to many people"
           ],
-          "answer": "That you are independent and use several sources",
-          "why": "With no stake in the outcome and more than one source, your verdict is hard to dismiss."
+          "answer": "That you gain nothing from the outcome and talk to many people",
+          "why": "If you have no stake in the outcome and hear the same from several sides, your verdict is hard to dismiss. Having worked on it gives knowledge, but then you also judge your own work. Recalculating is useful, but it is just one source."
         }
       ],
       "parts": [
@@ -1078,15 +1078,15 @@ export default {
       "recall": [
         {
           "lintOk": "Putting it in writing seems reliable; the lesson says trust comes from a specific moment you keep, not from the channel.",
-          "q": "You promise a client you will come back with the answer. What makes that promise worth trusting?",
+          "q": "A client asks a question. You do not know the answer yet and promise to come back to it. Which sentence gives him the most confidence?",
           "options": [
-            "You keep the timing vague, so you keep room to move",
-            "You name a specific moment and keep to it",
-            "You answer within an hour and copy your manager",
-            "You put it in writing and not by phone"
+            "“You will hear from me as soon as I can.”",
+            "“You will hear on Thursday at ten.”",
+            "“I will ask my manager about it today.”",
+            "“I will put the answer on paper for you.”"
           ],
-          "answer": "You name a specific moment and keep to it",
-          "why": "A kept promise builds trust; a vague one sounds like avoidance. “We should grab a coffee some time” is a promise nobody has to keep. “Thursday at ten” is one you do."
+          "answer": "“You will hear on Thursday at ten.”",
+          "why": "With a day and a time he can see whether you keep your promise. “As soon as I can” sounds quick, but he does not know when he may chase you. Asking today is nice, but does not say when he hears something. Then do call at ten, even if you know nothing yet."
         },
         {
           "lintOk": "Apologising with a promise, or reassuring, are the usual first messages; the lesson asks for facts and a next moment.",
@@ -1230,15 +1230,15 @@ export default {
       "title": "Asking for help well",
       "pre": [
         {
-          "q": "When do senior consultants most want a junior to ask for help?",
+          "q": "A junior consultant is stuck on an analysis. His senior is busy, and he does not want to look weak. When would the senior most like him to ask for help?",
           "options": [
-            "Once the project is in serious trouble",
+            "Once the project really gets into trouble",
             "At the monthly review, with the facts in hand",
-            "Early, after trying one or two things",
-            "When you can no longer solve it yourself"
+            "Early, after one or two attempts of his own",
+            "When he is still stuck after a few weeks"
           ],
-          "answer": "Early, after trying one or two things",
-          "why": "In week 2 a question is often answered in ten minutes. If you wait until the project is in trouble, it costs everyone days. Do try it yourself first, because then you know exactly what to ask."
+          "answer": "Early, after one or two attempts of his own",
+          "why": "Early in the project a question is often answered in ten minutes. If you wait until the project is in trouble, it costs everyone days. Do try it yourself first, because then you know exactly what to ask."
         }
       ],
       "parts": [
@@ -1333,15 +1333,15 @@ export default {
       "said": "What you hear in projects: “Why didn’t you come to me two weeks ago? This was a ten-minute question.”",
       "recall": [
         {
-          "q": "Which request to a busy senior is easiest to answer?",
+          "q": "You have been stuck for three days on two figures that do not match. Your manager is very busy. What do you send him, so that he can help quickly?",
           "options": [
-            "A question whether there is ever time to look together",
-            "Context, what you tried, your question, your deadline",
-            "A long e-mail with the whole history of the project",
-            "A request to take the problem over for a while"
+            "The question whether he can look along for half an hour this week",
+            "Four lines: context, what you tried, your question, your deadline",
+            "The two files, asking whether he sees where it goes wrong",
+            "The request to take the whole problem over from you for a while"
           ],
-          "answer": "Context, what you tried, your question, your deadline",
-          "why": "Then the senior has nothing to work out and can see right away whether a short reply is enough."
+          "answer": "Four lines: context, what you tried, your question, your deadline",
+          "why": "Then your manager has nothing to work out and can see right away whether a short reply is enough. If you only send the files, he has to redo your three days. And if you only ask for half an hour, he doesn’t know what it is about or how urgent it is."
         },
         {
           "q": "You need to know how the client’s organisation really decides on budgets. Whom do you ask first?",
@@ -1370,23 +1370,23 @@ export default {
           "q": "A senior colleague gave you advice and it helped. You want them to be glad to help you again next time. What do you do?",
           "options": [
             "Tell them what you did and how it went",
-            "Nothing, because they are busy enough already",
-            "Ask them for more advice right away",
+            "Thank them for their time straight away",
+            "Help them with something too next time",
             "Mention it in your next annual review"
           ],
           "answer": "Tell them what you did and how it went",
-          "why": "They then hear that their time was worth it. Many people ask for advice and are not heard from again. A message of two sentences is enough. Asking for more right away feels as if it is never done."
+          "why": "They then hear that their time was worth it. Saying thanks is polite, but then they still do not know whether it worked. Many people ask for advice and are not heard from again. A message of two sentences is enough."
         },
         {
           "q": "You have been stuck for two days joining two data files, and you have tried two approaches. What do you do?",
           "options": [
             "Send a short request for help with what you tried",
-            "Keep digging alone for days, so you do not look weak",
-            "Wait for the review day and mention it there",
-            "Quietly leave it and pick up something else"
+            "Try a third approach before you bother someone",
+            "Mention it in next week’s team meeting",
+            "Do other work first, and look at it fresh later"
           ],
           "answer": "Send a short request for help with what you tried",
-          "why": "Each day stuck costs project time, while a short question puts someone on the track quickly. Waiting only lets the problem grow."
+          "why": "After two days and two approaches you know enough for a good question, and someone else may see it in ten minutes. A third approach feels diligent, but costs another day. If you leave it or wait for the meeting, the project stands still in the meantime."
         }
       ],
       "practice": [
@@ -1482,15 +1482,15 @@ export default {
       "pre": [
         {
           "lintOk": "Rolling out and watching is what many teams really do; the lesson asks for a small test with a measure first.",
-          "q": "You’re not sure whether a new planning rule will help. Which approach is usually best?",
+          "q": "Twelve planners work with the same schedule. You have thought of a new rule, but are not sure whether it helps. What is the best approach?",
           "options": [
-            "Analyse more data until you are sure",
-            "Roll it out everywhere and see what happens",
-            "Let the most senior person decide for the team",
-            "Try it small with a clear measure, then decide"
+            "Collect figures for another month, until you are sure",
+            "Introduce the rule to the whole group and look at the figures after a month",
+            "Let the planner with the most experience decide whether it is a good rule",
+            "Have two planners try the rule for two weeks and count what changes"
           ],
-          "answer": "Try it small with a clear measure, then decide",
-          "why": "Let two planners use the rule for two weeks and count what changes. That tells you more than another month of talking. If it doesn’t work, you only have to undo it for two people."
+          "answer": "Have two planners try the rule for two weeks and count what changes",
+          "why": "A small trial says more than another month of figures about the old way. If you introduce it to the whole group and it does not work, you have to undo something for twelve people. Even someone with a lot of experience has never seen this rule at work."
         }
       ],
       "parts": [
@@ -1643,15 +1643,15 @@ export default {
           "why": "When two things change together, you cannot assign the effect to one cause, so you cannot decide which one to keep."
         },
         {
-          "q": "A team wants to undo a small change after the trial, but finds it hard. Why is that often so?",
+          "q": "In the trial a small change did not do what you had hoped. Undoing it takes an hour, but the team has been putting it off for three weeks. What is the most likely reason?",
           "options": [
-            "Small changes are more expensive than large ones",
-            "People get used to it, and going back costs trust",
-            "The sponsor has to approve a change first",
-            "An experiment cannot be stopped once it is running"
+            "The team is too busy with the ordinary work",
+            "People are used to it, and going back feels like a loss",
+            "The team is waiting for the sponsor to approve undoing it",
+            "The team no longer quite knows how it went before"
           ],
-          "answer": "People get used to it, and going back costs trust",
-          "why": "A new habit quickly becomes the norm. Reverting then feels like a loss, even if it was officially a trial."
+          "answer": "People are used to it, and going back feels like a loss",
+          "why": "A new habit quickly becomes the norm. Whoever has to give it up feels they are losing something, even though it was a trial. Being busy sounds logical, but in three weeks you can find an hour. And someone who forgot the old way or needed permission would have asked. So say beforehand when a trial stops."
         }
       ],
       "practice": [
@@ -1754,7 +1754,7 @@ export default {
           "id": "intro",
           "title": "Fit the approach",
           "teach": [
-            "Projects often get stuck because the approach does not fit the kind of problem. The Cynefin framework (pronounced kuh-NEV-in, Welsh for “habitat”) by Dave Snowden helps you see that. It became known through an article by Snowden and Mary Boone in Harvard Business Review (2007).\n\nIt distinguishes four kinds of situation, plus a fifth: disorder, when you do not know which one you are in."
+            "Projects often get stuck because the approach does not fit the kind of problem. The Cynefin framework (pronounced kuh-NEV-in, Welsh for “habitat”) by Dave Snowden helps you see that. It became known through an article by Snowden and Mary Boone in Harvard Business Review (2007).\n\nIt distinguishes four kinds of situation, plus a fifth: disorder (now also called “confused”), when you do not know which one you are in."
           ],
           "why": [
             "An approach only works if it fits how cause and effect relate. Pick the wrong one and you work hard in a way that does not touch the problem."
@@ -1770,7 +1770,7 @@ export default {
           "id": "known",
           "title": "Simple and complicated",
           "teach": [
-            "Simple (later renamed “obvious”, then “clear”): cause and effect are obvious to everyone. You recognise the situation, categorise it and apply the known way of working.\n\nComplicated: there is an answer, but you need an expert or an analysis. You investigate, analyse and then act. A vibrating pump or an OEE calculation that does not add up is usually complicated: find the specialist."
+            "Simple (later renamed “obvious”, then “clear”): cause and effect are obvious to everyone. You recognise the situation, categorise it and apply the known way of working (sense, categorise, respond).\n\nComplicated: there is an answer, but you need an expert or an analysis. You investigate and analyse, and then act (sense, analyse, respond). A vibrating pump or an OEE calculation that does not add up is usually complicated: find the specialist."
           ],
           "why": [
             "When the link between cause and effect is fixed, the answer already exists somewhere: in a procedure or with an expert. Looking at that source saves a lot of experimenting."
@@ -1804,7 +1804,7 @@ export default {
           "id": "chaos",
           "title": "Chaos and the typical mistake",
           "teach": [
-            "Chaotic: no time to understand. Act first to stabilise, as in a major breakdown or a safety incident; analyse only afterwards.\n\nThe typical mistake in a stuck project: treating a complex problem as complicated. The team keeps analysing and waits for the one right answer, while there is none in advance. The reverse happens too: experimenting where an expert simply knows the answer."
+            "Chaotic: no time to understand. Act first to stabilise, as in a major breakdown or a safety incident; analyse only afterwards (act, sense, respond).\n\nThe typical mistake in a stuck project: treating a complex problem as complicated. The team keeps analysing and waits for the one right answer, while there is none in advance. The reverse happens too: experimenting where an expert simply knows the answer."
           ],
           "why": [
             "When there is no time to understand, damage grows while you analyse; stabilising first gives room to think afterwards. Analysing a complex problem instead keeps your team going in circles."
@@ -2373,37 +2373,37 @@ export default {
           "why": "More risk or less result changes what was agreed with the sponsor, so the sponsor gets to choose. The team and you supply the information for it. If you decide it yourselves, the sponsor can reverse it later."
         },
         {
-          "q": "The client threatens to call your partner, the senior co-owner of your firm. What do you do?",
+          "q": "An angry client says: “Tomorrow I am calling your partner.” Your partner is a co-owner of your firm and knows nothing about it yet. What do you do first today?",
           "options": [
-            "Hope they don’t actually make the call",
-            "Tell your partner first, with the facts",
-            "Give in to the demand to calm things",
-            "Ask the client not to call your partner"
+            "Ask the client what bothers them most",
+            "Call your partner and tell them what is going on",
+            "Give the client one point, so that they do not call",
+            "Write down the facts, in case your partner asks for them"
           ],
-          "answer": "Tell your partner first, with the facts",
-          "why": "If your partner first hears it from an angry client, that is the only story he knows. If he knows what is going on, he can answer calmly. Asking the client not to call only looks suspicious."
+          "answer": "Call your partner and tell them what is going on",
+          "why": "If your partner first hears it from an angry client, that is the only story they know. If they know what is going on, they can answer calmly tomorrow. After that you go on talking to the client: still needed, but it may not stop the call. If you give something away to prevent it, they learn threats work."
         },
         {
           "q": "A client wants a full go-live on Monday. Which approach fits best?",
           "options": [
-            "Say a full no, since the plan is fixed",
-            "Say a full yes and adjust later",
-            "Two or three options with the risk and your advice",
-            "Present one option you are sure the client will accept"
+            "Say no, and explain why the plan is fixed",
+            "Say yes, and ask the team to work on the go-live at the weekend",
+            "Put forward two or three options, with the risk and your advice",
+            "Propose one middle way the client will surely accept"
           ],
-          "answer": "Two or three options with the risk and your advice",
-          "why": "A demand looks like all or nothing. Options show the middle ground, so the client chooses with the risk in view."
+          "answer": "Put forward two or three options, with the risk and your advice",
+          "why": "A demand looks like all or nothing, but there is a lot in between. With options the client chooses and knows the risk. One middle way seems handy, but then you choose for them. And a weekend of work does not by itself make a go-live safe."
         },
         {
           "q": "The client is right: you have slipped. What do you do?",
           "options": [
-            "Admit it plainly and say what you will do",
-            "First list the reasons it was not your fault",
-            "Wait until the client brings it up themselves",
-            "Put the blame for the delay on the client"
+            "Admit it straight away, and say what you will do",
+            "First explain how it came about, and then admit it",
+            "Admit it, and promise it will not happen again",
+            "Respond once you have the new schedule ready"
           ],
-          "answer": "Admit it plainly and say what you will do",
-          "why": "A quick admission removes the fight the client is braced for, and a concrete fix gives them something to trust."
+          "answer": "Admit it straight away, and say what you will do",
+          "why": "The client expects an argument, and you take that away by admitting it quickly. With a plan alongside they have something to trust. If you start with the explanation, they hear an excuse. And “it will not happen again” does not say how you solve this."
         }
       ],
       "practice": [
@@ -2592,16 +2592,16 @@ export default {
       "said": "What you hear on projects: “Yes, yes, fine, we’ll do it. Just send me the details.”",
       "recall": [
         {
-          "q": "A manager says in the meeting “yes, I’ll sort that”. What makes that commitment specific?",
+          "q": "In a meeting four managers promise you something. Which commitment is specific enough to check later?",
           "hint": "Think of a promise that was left vague. What could the person still say later?",
           "options": [
-            "That it is written word for word in the minutes",
-            "That the room agreed with it",
-            "That the sponsor was present at the time",
-            "Who, what, by when, and how you will see it"
+            "“I’ll sort that this week. Just put it in the minutes.”",
+            "“My department will send you the list as soon as possible.”",
+            "“Karin and I will look at it together on Thursday.”",
+            "“Karin will send you the completed list on Thursday.”"
           ],
-          "answer": "Who, what, by when, and how you will see it",
-          "why": "“Yes, I will sort that” can mean anything. “Karin sends the list on Thursday” you can check on Thursday. Putting it in the minutes only helps if all of that is there."
+          "answer": "“Karin will send you the completed list on Thursday.”",
+          "why": "Here you know who does it, what is coming and when, so on Thursday you can check it. “Karin and I will look at it” has names and a day too, but you do not know what will be there then. “I’ll sort that” does not say what, and “as soon as possible” does not say when."
         },
         {
           "lintOk": "Asking whether someone agrees produces the yes that later becomes a pocket veto; the question tests that difference.",
@@ -2616,15 +2616,15 @@ export default {
           "why": "It brings the hidden price of the decision to the table before anyone says yes."
         },
         {
-          "q": "A manager committed to something but does not do it, even after a one-on-one talk. You now bring it to the steering group, the managers who steer the project. How do you do that?",
+          "q": "The steering group, the managers who steer the project, took a decision. The manager who has to carry it out does not do so, even after a one-on-one talk. You bring it back to the group. How?",
           "options": [
-            "As an accusation, so the room sees who is stopping it",
-            "You don’t raise it there, you solve it outside the meeting",
+            "With their name, so the group knows where it is stuck",
+            "You ask the chair to raise it with that manager in the group",
             "As a fact with its effect, asking whether the decision stands",
-            "Through a colleague of that person, so you spare them"
+            "As a general point: some managers do not carry out decisions"
           ],
           "answer": "As a fact with its effect, asking whether the decision stands",
-          "why": "That keeps it about the decision, not the person, and lets the steering group choose."
+          "why": "“The list is not there, so the trial starts later. Does the decision stand?” That way it is about the decision and the steering group can choose. If you name them, or have the chair raise it with them, it is about blame. If you keep it general, nobody knows what has to happen."
         },
         {
           "q": "A colleague thinks every conversation behind the scenes about a decision is dirty politics. Which rule draws the line between ordinary work and a dirty game?",
@@ -2638,26 +2638,26 @@ export default {
           "why": "Conversations in advance are open work; games behind someone’s back cost you your credibility."
         },
         {
-          "q": "A manager nods in the steering group and then does nothing. What is the most useful first thought?",
+          "q": "The director asks the steering group whether anyone objects. One manager looks at the table and nods. After that they do nothing. What is the most useful first thought?",
           "options": [
-            "This is ill will and must be tackled right away",
-            "Perhaps the other person dares not say no in public",
-            "The decision apparently was not important enough",
-            "This will sort itself out if you wait"
+            "Perhaps they have too few people to carry it out",
+            "Perhaps they do not dare to say no in public",
+            "Perhaps they do not know it is their department’s turn",
+            "Perhaps they simply forgot about it in a busy week"
           ],
-          "answer": "Perhaps the other person dares not say no in public",
-          "why": "Assuming ill will starts a fight. Looking for the reason often turns up an objection that can be discussed."
+          "answer": "Perhaps they do not dare to say no in public",
+          "why": "They looked away when objections were asked for. That fits someone who has something on their mind but will not say it in front of the group. Forgetting or too few people is possible too, but they could simply have said that. Ask in private what is holding them back."
         },
         {
           "q": "In the steering group a manager said yes. You then suspect they will quietly block the decision anyway, without saying no. Which signal fits that best?",
           "options": [
-            "A commitment without name and date, with new questions after it",
-            "An open objection with arguments, made during the steering group",
-            "Minutes that reflect what was decided in the room",
-            "A manager who names a date and a person at the decision"
+            "They name no date, and keep coming up with a new question",
+            "They say in the group that they find the schedule too tight",
+            "They want to know which work their team has to drop for it",
+            "They say the list comes on Friday, and it arrives on Monday"
           ],
-          "answer": "A commitment without name and date, with new questions after it",
-          "why": "Without a name and a date nobody can hold them to it. And because they keep asking something new, no decision comes without them having to say no. Someone who objects out loud hides nothing: you can talk about that."
+          "answer": "They name no date, and keep coming up with a new question",
+          "why": "Without a date nobody can hold them to it, and with a new question each time the decision stays put without them saying no. Someone who objects out loud or asks what will be dropped hides nothing: you can talk about that. Being late once is not yet a pattern."
         },
         {
           "q": "Someone nods in the steering group, but you suspect their own boss thinks differently. Which question to that person helps most?",
@@ -3003,15 +3003,15 @@ export default {
       "title": "What you need from your sponsor",
       "pre": [
         {
-          "q": "According to surveys by the consulting firm Prosci, which sponsor activity contributes most to a change succeeding?",
+          "q": "A plant is going to work in a new way. The director pays for the project and asks how he can help best. What makes the most difference, according to surveys?",
           "options": [
-            "Taking part actively and visibly",
-            "Approving the budget on time",
-            "Choosing the right project manager",
-            "Giving the final presentation in person"
+            "Showing up often and talking about the change",
+            "Approving the budget on time, without fuss",
+            "Picking an experienced project lead who decides himself",
+            "Giving the final presentation to the whole company"
           ],
-          "answer": "Taking part actively and visibly",
-          "why": "In the Prosci reports, active and visible sponsorship usually ranks first."
+          "answer": "Showing up often and talking about the change",
+          "why": "Consulting firm Prosci has asked people in change projects since 1998 what decides success. A sponsor who visibly takes part usually comes first. Staff then see that the boss means it. A budget and a good project lead are needed too, but nobody sees those on the floor."
         }
       ],
       "parts": [
@@ -3155,13 +3155,13 @@ export default {
         {
           "q": "Your project is at a standstill, because two departments each want something different. The sponsor is the one who can choose, but is busy. What do you do?",
           "options": [
-            "Ask the team to go around the sponsor",
-            "Wait until the sponsor asks how things are going",
-            "Mention it in the weekly report and wait",
-            "Ask them now which choice they make, and by when"
+            "Look for a middle way with the two departments that suits both",
+            "Put the choice on the agenda of the next steering group",
+            "Show the sponsor in the weekly report that it is at a standstill",
+            "Ask the sponsor now what they choose, and by when"
           ],
-          "answer": "Ask them now which choice they make, and by when",
-          "why": "You cannot make this choice, so waiting solves nothing. A busy sponsor is helped most by one clear question with a date: they can answer that in two minutes. They may not read a line in a report."
+          "answer": "Ask the sponsor now what they choose, and by when",
+          "why": "A busy sponsor is helped most by one clear question with a date: they can answer that in two minutes. They may not read a line in a report, and until the steering group you stand still. A middle way does not help, because the departments may not decide this."
         },
         {
           "q": "Your project is not going well. You want the sponsor, the manager who backs and pays for the project, to be able to help you in time. What should you not do then?",
@@ -3383,14 +3383,14 @@ export default {
           "why": "16 − 10 = 6 metres per reel; 6 × 25 = 150 metres a week."
         },
         {
-          "q": "When is a step well chosen to get a stuck team moving again?",
+          "q": "A team has been stuck for two months and no longer believes in the project. Together you choose a first step to get going again. Which step works best?",
           "options": [
-            "Big enough to impress the steering group",
-            "So easy that it certainly cannot fail",
-            "Small, quick, and important to the team",
-            "Chosen by the sponsor, not by the team"
+            "A big step that impresses the steering group",
+            "A very easy step that certainly cannot fail",
+            "A small step, soon done, that the team finds important",
+            "A step that the sponsor would like to see first"
           ],
-          "answer": "Small, quick, and important to the team",
+          "answer": "A small step, soon done, that the team finds important",
           "why": "Then the team notices within a few days that something is getting better, and that makes them want to take the next step. A step that only the sponsor likes doesn’t do that. If it is too easy, nobody feels progress."
         },
         {
@@ -3416,15 +3416,15 @@ export default {
           "why": "Energy comes from noticing the work moves forward. A plan only promises that, while a visible step shows it."
         },
         {
-          "q": "Which pitfall can undo a small win?",
+          "q": "A stuck team has finally simplified one form. You want this win to help the team forward. What had you better not do?",
           "options": [
-            "Making it bigger than it is, so people see through it",
-            "Showing it on the board for the whole team",
-            "Choosing it together with the people who actually do the work",
-            "Celebrating it and then setting the next step"
+            "Tell the steering group that the project is running again",
+            "Show it on the board for the whole team",
+            "Name the people who made the form",
+            "Celebrate it and then set the next step right away"
           ],
-          "answer": "Making it bigger than it is, so people see through it",
-          "why": "An inflated win is found out, and afterwards people believe even a real win less."
+          "answer": "Tell the steering group that the project is running again",
+          "why": "One form does not get the project running, and the team knows that too. An inflated win is found out, and afterwards people believe even a real win less. Just show it, name who did it and choose the next step."
         }
       ],
       "practice": [
@@ -3650,11 +3650,11 @@ export default {
           "options": [
             "Stopping the project at once and handing over the work",
             "Making the project smaller and keeping what matters most",
-            "Asking the sponsor for more resources",
-            "Changing nothing and hoping it will still work out"
+            "Asking the sponsor for extra people and hours",
+            "Working on as planned, and seeing whether it catches up"
           ],
-          "answer": "Changing nothing and hoping it will still work out",
-          "why": "This way you do not have to have a difficult conversation, and that is why it happens often. But meanwhile the time and money run out. If you say it now, the sponsor can still choose between making it smaller, giving help or stopping."
+          "answer": "Working on as planned, and seeing whether it catches up",
+          "why": "This way you do not have to have a difficult conversation, and that is why it happens often. But meanwhile the time and money run out. Asking for help feels less pleasant, but at least the sponsor knows. The sponsor can then still choose: make it smaller, give help or stop."
         },
         {
           "q": "Your project’s status report has been green for weeks. Meanwhile the delivery date has moved three times. What do you do first?",
@@ -3668,15 +3668,15 @@ export default {
           "why": "If the report stays green while the goal slips away, you have a watermelon: green outside, red inside. Red is more honest, but without a cause nobody knows what has to be done. And a new or later date changes the report, not the problem."
         },
         {
-          "q": "Your project will no longer reach its goal. You have to tell the sponsor that things must change, but you are ashamed and put off the talk. What is the strongest argument to have it now?",
+          "q": "Your project will no longer reach its goal. You put off the talk with the sponsor, because you are ashamed. In two weeks they order the machines for the next phase. What is the strongest argument to talk now?",
           "options": [
-            "The team expects a new project lead to be appointed",
-            "The sponsor likes it when you drop by as often as possible",
-            "The longer you wait, the less there is left to choose",
-            "Your firm prescribes such a talk when a project goes badly"
+            "Then the team knows sooner where it stands",
+            "Then the sponsor hears it from you and not from someone else",
+            "Then the sponsor still has the most choices left",
+            "Then you have the difficult talk behind you"
           ],
-          "answer": "The longer you wait, the less there is left to choose",
-          "why": "Each week of delay costs money and time. Now the sponsor can still make the project smaller or free up people. In two months stopping may be all that is left. They will also ask why you waited so long."
+          "answer": "Then the sponsor still has the most choices left",
+          "why": "The other reasons are true too, but they change nothing about the project. This does: before the order the sponsor can still make it smaller, postpone it or stop. After that they are tied to the machines. Hearing it from you matters for trust, but it does not give them a choice back."
         }
       ],
       "practice": [
@@ -3883,24 +3883,24 @@ export default {
           "q": "The project has stalled and you are writing a recovery plan. What goes into a good recovery plan?",
           "hint": "Think about what a team that has lost faith would still believe.",
           "options": [
-            "A new vision for the next two years",
-            "A list of what went wrong",
-            "A few weeks of work with weekly milestones",
+            "A complete new schedule up to the end",
+            "An analysis of what went wrong in the project",
+            "A few weeks of work, with something to finish weekly",
             "A new end date with the same approach as before"
           ],
-          "answer": "A few weeks of work with weekly milestones",
-          "why": "A stuck team can’t look far ahead. With a few weeks and something to finish each week, you soon see whether things are moving again. Only a new date with the same approach gets stuck again."
+          "answer": "A few weeks of work, with something to finish weekly",
+          "why": "A stuck team can’t look far ahead. With a few weeks and something to finish each week, you soon see whether things are moving again. A complete schedule is out of date within a month. And an analysis tells what was, but not yet what has to happen on Monday."
         },
         {
           "q": "With MoSCoW you sort wishes into must, should, could and not now. A sponsor marks every wish “must have”. What does that say about the plan?",
           "options": [
-            "That more budget is needed",
-            "That the team is ambitious",
-            "That the project is well prepared",
-            "That no choice has been made"
+            "That the budget is too small for this project",
+            "That the team must steer more tightly on the date",
+            "That the requirements were worked out well",
+            "That nothing can be dropped when things go wrong"
           ],
-          "answer": "That no choice has been made",
-          "why": "MoSCoW only works if a large part is not a must; that is the room for setbacks."
+          "answer": "That nothing can be dropped when things go wrong",
+          "why": "The list is meant for choosing. If everything is a must, there is nothing to drop at the first setback, and the date moves. The usual advice is to give at most 60% of the time to such work. Whether the budget is too small you know once choices have been made."
         },
         {
           "lintOk": "Slipping in a small wish is the usual temptation during recovery; the lesson puts it on a list for later.",

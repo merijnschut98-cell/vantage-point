@@ -135,16 +135,16 @@ export default {
           why: 'Eerst wat ze krijgen, dan het punt, dan ruimte voor vragen en als laatste je vraag. Zo is de zin die blijft hangen de jouwe.',
         },
         {
-          q: 'Je oefent een praatje voor monteurs. Je wilt dat ze vanaf maandag iets anders doen. In je opname hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Hoe eindig je de tweede keer?',
+          q: 'Je oefent een praatje voor monteurs over een nieuwe checklist. In je opname hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Hoe eindig je de tweede keer het best?',
           hint: 'Waar gaan de monteurs straks mee naar buiten?',
           options: [
-            'Met je verzoek: wie doet wat, en vanaf wanneer',
-            'Met je drie punten, samengevat in één korte zin',
-            'Met hun vragen, want dan is het besproken',
-            'Met een bedankje, want na drie punten willen ze weg',
+            'Met je verzoek: gebruik de lijst vanaf maandag',
+            'Met je drie punten, kort samengevat in één zin',
+            'Met hun vragen, want dan is het goed besproken',
+            'Met een bedankje aan de monteurs, voor hun aandacht',
           ],
-          answer: 'Met je verzoek: wie doet wat, en vanaf wanneer',
-          why: 'Wat ze het laatst horen, nemen ze mee. Dat moet dus je verzoek zijn. Een samenvatting helpt onthouden, maar zegt niet wat ze maandag doen. Vragen beantwoord je vlak vóór je slot, anders onthouden ze die vragen en niet je verzoek.',
+          answer: 'Met je verzoek: gebruik de lijst vanaf maandag',
+          why: 'Wat ze het laatst horen, nemen ze mee. Een samenvatting helpt onthouden, maar zegt niet wat ze maandag moeten doen. Vragen beantwoord je vlak vóór je slot, anders onthouden ze die laatste vraag en niet je verzoek.',
         },
       ],
       practice: [
@@ -449,18 +449,18 @@ export default {
       said: 'Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”',
       recall: [
         {
-          q: 'Je wilt bij een netbeheerder een digitale werkbon proberen. Je praat met het hoofd administratie, die elke maand te laat de uren binnen heeft. Wat is de beste eerste zin?',
+          q: 'Je wilt bij een netbeheerder een digitale werkbon proberen. Bij het hoofd administratie loopt de maandafsluiting vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin om haar te laten luisteren?',
           kind: 'best',
           hint: 'Wie staat er tegenover je, en waar heeft zij last van?',
           options: [
-            '“Jij wacht elke maand op de uren van de monteurs.”',
+            '“Jij zit elke maand op de laatste uren te wachten.”',
             '“De monteurs vinden die papieren bon erg onhandig.”',
-            '“Ik wil graag een proef doen met een digitale bon.”',
-            '“De planning hoort nu pas laat welke klus klaar is.”',
+            '“Met een digitale bon is jouw maandafsluiting straks op tijd.”',
+            '“Een digitale bon scheelt het hele bedrijf veel papier.”',
           ],
-          answer: '“Jij wacht elke maand op de uren van de monteurs.”',
+          answer: '“Jij zit elke maand op de laatste uren te wachten.”',
           close: '“De monteurs vinden die papieren bon erg onhandig.”',
-          why: 'Zij zit met de late uren, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider, en de late klussen tegen de planner. De proef vraag je als ze haar probleem heeft herkend.',
+          why: 'Zij herkent haar eigen maand, dus ze luistert. “Straks op tijd” klinkt sterker, maar dan verkoop je al een oplossing, en je belooft wat de proef nog moet laten zien. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider. Van minder papier ligt zij niet wakker.',
         },
         {
           q: 'Tom leidt de inpakafdeling. Je stelt hem voor om de dozen in het rek op maat te zetten. Welke zin noemt een voordeel voor hem?',

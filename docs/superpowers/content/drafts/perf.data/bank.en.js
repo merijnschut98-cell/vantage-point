@@ -48,7 +48,7 @@ export default {
     }),
     q('b5', 'collect', 2, 'routine', "Choose reasons so that only one fits each stop, and so that each reason has someone who can do something about it.", {
       kind: "all",
-      q: "A hotel draws up a short list of reasons for “room not ready on time”. Which reasons belong on it? Choose all that apply.",
+      q: "A hotel draws up a short list of reasons for “room not ready on time”. Which reasons belong on it? Select all that apply.",
       options: [
         "Linen for the room not delivered",
         "Problems in the organisation",
@@ -88,7 +88,7 @@ export default {
     }),
     q('b8', 'collect', 3, 'method', "You need everything when each case asks for action, such as a safety incident, or when a customer or the law requires it.", {
       kind: "all",
-      q: "A laboratory has no time to write everything down. For which questions is it enough to look at a part now and then? Choose all that apply.",
+      q: "A laboratory has no time to write everything down. For which questions is it enough to look at a part now and then? Select all that apply.",
       options: [
         "Roughly how often does a request arrive incomplete?",
         "Which tubes were booked to the wrong patient?",
@@ -237,7 +237,7 @@ export default {
     }),
     q('b21', 'trust', 4, 'ratings', "By rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it.", {
       kind: "all",
-      q: "A chain wants to turn a hygiene score per kitchen into a target. What needs to be in place first? Choose all that apply.",
+      q: "A chain wants to turn a hygiene score per kitchen into a target. What needs to be in place first? Select all that apply.",
       options: [
         "A higher score than last year in most kitchens",
         "Two inspectors reach about the same score for one kitchen",
@@ -354,7 +354,7 @@ export default {
     }),
     q('b30', 'source', 4, 'corrections', "Agree three things: until when a week can simply be corrected, for example until the Tuesday after, who does it and who hears of it.", {
       kind: "all",
-      q: "A warehouse regularly changes its weekly stock difference figures afterwards. What do you agree up front? Choose all that apply.",
+      q: "A warehouse regularly changes its weekly stock difference figures afterwards. What do you agree up front? Select all that apply.",
       options: [
         "Until when a week may simply be corrected",
         "That a figure no longer changes after the weekly meeting",
@@ -418,7 +418,7 @@ export default {
     q('b36', 'shape', 2, 'summary', "An order that has been open for 38 days is late, even though it has not been delivered.", {
       kind: "all",
       chart: "perf.data.test.open",
-      q: "A company promises delivery within 15 days. The chart shows just delivered orders. Five are still running: they have waited 4, 9, 18, 22 and 30 days. What do you add for a fair picture? Choose all that apply.",
+      q: "A company promises delivery within 15 days. The chart shows just delivered orders. Five are still running: they have waited 4, 9, 18, 22 and 30 days. What do you add for a fair picture? Select all that apply.",
       options: [
         "The open orders as open circles, at their days so far",
         "The open orders as filled dots, as delivered today",
@@ -492,7 +492,7 @@ export default {
     }),
     q('b42', 'shape', 4, 'blindspot', "Look at the worst three, not only at the percentage.", {
       kind: "all",
-      q: "A grid operator shows an average each month. That does not show who was hit hardest, so a list of the worst cases is added. Which ones belong on that list? Choose all that apply.",
+      q: "A grid operator shows an average each month. That does not show who was hit hardest, so a list of the worst cases is added. Which ones belong on that list? Select all that apply.",
       options: [
         "A school that had to stay closed for a full day because of a fault",
         "A fault fixed 10 minutes after the target time",

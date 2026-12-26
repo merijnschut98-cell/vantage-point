@@ -85,10 +85,10 @@ export default {
           why: 'De monteur kan het zelf, maar niemand heeft het hem gevraagd. Zo betaalt het bedrijf twee keer voor dezelfde kennis. Er wordt niets te veel of te mooi gemaakt, en niemand loopt er meer door. Vraag mensen dus wat ze nog meer kunnen.',
         },
         {
-          q: 'Bij een fabriek zie je een wettelijke veiligheidscontrole die niets aan het product toevoegt. Een collega wil hem schrappen, “want de klant betaalt er niet voor”. Wat zeg je?',
-          options: ['Dat klopt: wat de klant niet betaalt, gaat eruit', 'Hij blijft staan als het team hem zelf goed vindt', 'Hij blijft staan tot de operator zelf zegt dat hij overbodig is', 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist'],
-          answer: 'Hij voegt niets toe, maar moet blijven omdat de wet hem eist',
-          why: 'Zonder die controle mag de fabriek het product niet leveren, en kan er iemand gewond raken. Wel kun je kijken of hij sneller of op een beter moment kan. Zo spaar je tijd zonder de wet te overtreden.',
+          q: 'Voordat een product de fabriek uit mag, moet volgens de wet iemand controleren of het veilig is. Een collega wil die stap schrappen: “De klant betaalt er niet voor.” Wat zeg je?',
+          options: ['“Goed, dan gaat die tijd voortaan naar het echte werk.”', '“Vraag eerst aan het team of zij de controle nuttig vinden.”', '“Goed idee, maar houd één steekproef per week.”', '“Die blijft. We kunnen wel kijken of het sneller kan.”'],
+          answer: '“Die blijft. We kunnen wel kijken of het sneller kan.”',
+          why: 'Zonder die controle kan er iemand gewond raken, en mag de fabriek niet leveren. Schrappen of af en toe controleren is dus gevaarlijk, wat het team er ook van vindt. Je collega heeft wel gelijk dat de stap niets aan het product toevoegt. Maak hem daarom zo kort en handig mogelijk.',
         },
       ],
       practice: [
@@ -144,10 +144,10 @@ export default {
       title: 'Een proceskaart met tijden',
       pre: [
         {
-          q: 'In een proces met zeven stappen kost elke stap minder dan twee uur werk, maar een aanvraag heeft van begin tot eind negen werkdagen nodig. Wat laat een kaart met tijden per stap je als eerste zien?',
-          options: ['Welke medewerker het langzaamst is bij zijn stap', 'Dat de stappen naast elkaar uitgevoerd moeten worden om de wachttijd te verkorten', 'Dat het grootste deel van de negen dagen wachten tussen de stappen is', 'Welke stap de meeste mensen nodig heeft'],
-          answer: 'Dat het grootste deel van de negen dagen wachten tussen de stappen is',
-          why: 'Als elke stap minder dan twee uur kost, kunnen zeven stappen geen negen dagen werk zijn. De rest is wachten tussen de stappen. Wie langzaam is of welke stap de meeste mensen heeft zegt daar niets over.',
+          q: 'Een aanvraag gaat langs zeven mensen. Ieder is er minder dan twee uur mee bezig. Na negen werkdagen krijgt de klant antwoord, en dat moet sneller. Wat levert de meeste tijd op?',
+          options: ['Een extra collega op de stap die het meeste werk kost', 'De langzaamste collega’s leren om sneller te werken', 'Zorgen dat de volgende collega er eerder aan begint', 'Een formulier waarmee de stappen een half uur korter duren'],
+          answer: 'Zorgen dat de volgende collega er eerder aan begint',
+          why: 'Zeven keer twee uur is nog geen twee werkdagen. De andere zeven dagen ligt de aanvraag te wachten tot de volgende eraan begint. Sneller werken, een extra collega of een handig formulier raakt vooral die eerste twee dagen. Op een kaart met werktijd en wachttijd per stap zie je dat meteen.',
         },
       ],
       parts: [
@@ -833,10 +833,10 @@ export default {
           why: 'Met vier dagen en een harde einddatum haal je een paar cijfers uit het oude systeem, controleer je ze en laat je ze vóór de overstap aftekenen. Naast elkaar draaien is de beste tweede: kies dat als beide systemen tegelijk live kunnen en op dezelfde manier tellen.',
         },
         {
-          q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners naast het oude systeem een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Niemand had dat genoemd. Wat doe je?',
-          options: ['De spreadsheet naar de leverancier sturen, zodat die hem in het nieuwe systeem nabouwt', 'De spreadsheet laten vervallen bij de overgang, zodat het team in het nieuwe systeem werkt en er één bron van waarheid is', 'De systeemgetallen gebruiken en de spreadsheet laten liggen, omdat die niet door de proceseigenaar is goedgekeurd', 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen'],
-          answer: 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen',
-          why: 'Misschien laat die spreadsheet zien welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk vast op de eerste dag. Weet je waarvoor ze hem gebruiken, dan kun je beslissen wat er echt in moet.',
+          q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners al jaren een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Die staat niet in de eisen. Wat doe je het eerst?',
+          options: ['De leverancier vragen de spreadsheet in het systeem na te bouwen', 'De planners vertellen dat de spreadsheet straks vervalt', 'De proceseigenaar vragen of de spreadsheet mag blijven', 'De planners laten zien waar ze de spreadsheet voor nodig hebben'],
+          answer: 'De planners laten zien waar ze de spreadsheet voor nodig hebben',
+          why: 'Misschien zien ze daarin welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk op de eerste dag vast. Weet je dat, dan maak je er een eis van. Nabouwen kan daarna nog, maar zonder te kijken bouw je ook na wat niemand gebruikt.',
         },
       ],
       practice: [
@@ -1642,9 +1642,9 @@ export default {
       pre: [
         {
           q: 'Drie planners geven dezelfde 20 aanvragen een vertragingsreden. Ze zijn het eens over 12. Wat doe je?',
-          options: ['De meerderheidscode per aanvraag gebruiken en doorgaan met de analyse op die codes', 'De planners die afwijken vervangen door anderen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
+          options: ['Per aanvraag de reden nemen die de meesten kozen, en doorgaan', 'De planner met de meeste ervaring de andere 8 laten beslissen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
           answer: 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen',
-          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. Zoek samen uit waar jullie verschillen, en probeer het nog een keer. Met nog meer codes wordt kiezen alleen lastiger.',
+          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. De meerderheid volgen of één planner laten beslissen verbergt dat, en bij de volgende aanvragen begint het opnieuw. Met nog meer codes wordt kiezen alleen lastiger.',
         },
       ],
       parts: [
@@ -1922,8 +1922,8 @@ export default {
       pre: [
         {
           q: 'Een leverancier zegt op zijn dashboard dat hij 98% op tijd levert. Jij controleert 20 leveringen: 15 kwamen op de dag die jij had gevraagd. Wat doe je eerst?',
-          options: ['De sponsor vertellen dat het cijfer van de leverancier niet waar is', 'Jouw 75% gebruiken, want het zijn je eigen data', 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen', 'De leverancier om een grotere steekproef leveringen vragen om het verschil tussen de twee cijfers te beslechten'],
-          answer: 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen',
+          options: ['De sponsor melden dat het cijfer van de leverancier niet klopt', 'Met jouw 75% verdergaan, want die heb je zelf gecontroleerd', 'Vragen wanneer hij een levering op tijd noemt, en dat vergelijken', 'Samen een veel groter aantal leveringen tellen'],
+          answer: 'Vragen wanneer hij een levering op tijd noemt, en dat vergelijken',
           why: 'Misschien telt hij de datum die hij later zelf heeft bevestigd, en jij de datum die je vroeg. Dan hebben jullie allebei goed geteld. Zeg je meteen dat hij liegt, dan praat hij niet meer. Meer leveringen tellen verandert niets aan dat verschil.',
         },
       ],

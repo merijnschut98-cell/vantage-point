@@ -1098,14 +1098,14 @@ export default {
           why: "“Te veel uitval” zijn waarschijnlijk tien problemen door elkaar. Pas als je weet welke fout op welke machine zit, kun je zoeken waardoor die komt. Het doel zegt wanneer je klaar bent. Bij Toyota zijn dit de eerste drie van acht stappen: verhelderen, opsplitsen, een doel stellen.",
         },
         {
-          q: "Waarom knip je een groot probleem op voordat je oorzaken zoekt?",
+          q: "Een fabriek wil minder uitval. Het team wil meteen oorzaken op een bord schrijven. Jij wilt eerst uitzoeken op welke machine en bij welk product de meeste uitval zit. Wat is je beste argument?",
           options: [
-            "Elk klein probleem heeft weinig oorzaken die je kunt testen",
-            "Het management wil per afdeling een eigen aparte grafiek",
-            "Een groot probleem komt meestal door één enkele machine",
-            "Zo verdeel je het werk gelijk over de verbeterteams",
+            "Een klein probleem heeft weinig oorzaken, die kun je testen",
+            "Het management wil per afdeling een eigen grafiek zien",
+            "Uitval in een fabriek komt meestal door één machine",
+            "Zo kun je het werk gelijk over de teams verdelen",
           ],
-          answer: "Elk klein probleem heeft weinig oorzaken die je kunt testen",
+          answer: "Een klein probleem heeft weinig oorzaken, die kun je testen",
           why: "Vraag je “waarom hebben we uitval?”, dan krijg je tientallen antwoorden. Vraag je “waarom zit er sinds maandag een kras op delen van machine 3?”, dan blijven er een paar over. Die kun je deze week nog nagaan.",
         },
         {
@@ -1763,15 +1763,15 @@ export default {
       title: "Het A3-rapport",
       pre: [
         {
-          q: "Een team werkt een probleem uit op één blad. Rechts staat een stevig plan. Links, bij “hoe gaat het nu?”, staat: “De prestaties zijn slecht.” Wat is er mis?",
+          q: "Een team werkt een probleem uit op één blad. Rechts staat een plan met namen en data. Links, bij “hoe gaat het nu?”, staat: “De prestaties zijn slecht.” Wat is het grootste bezwaar?",
           options: [
-            "Het plan had links moeten staan, vóór de situatie",
-            "Er is niets mis, zolang het plan uiteindelijk werkt",
-            "Het plan is te groot en hoort in een apart document",
-            "Je kunt niet nagaan of het plan bij het probleem past",
+            "Het team is te negatief, en dat motiveert niet",
+            "Het plan is te groot voor één blad met een probleem",
+            "Bij de situatie links staat niet wie hem opschreef",
+            "Niemand kan zien of het plan bij het probleem past",
           ],
-          answer: "Je kunt niet nagaan of het plan bij het probleem past",
-          why: "Wat is er slecht, hoeveel en waar? Zolang dat er niet staat, rust het plan op een mening. Misschien werkt het team hard aan iets wat het probleem niet raakt. Op zo’n blad, een A3, volgt elk vak uit het vorige.",
+          answer: "Niemand kan zien of het plan bij het probleem past",
+          why: "Wat is er slecht, hoeveel en waar? Zolang dat er niet staat, rust het plan op een mening. Misschien werkt het team hard aan iets wat het probleem niet raakt. De toon of een naam erbij verandert dat niet. Op zo’n blad, een A3, volgt elk vak uit het vorige.",
         },
       ],
       parts: [
@@ -1878,15 +1878,15 @@ export default {
         },
         {
           q: "Een plan raakt drie afdelingen. Vóór de vergadering loop je bij elke afdeling langs, hoor je hun bezwaren en pas je het plan aan. Wat win je daarmee?",
-          hint: 'Denk aan een vergadering waar niemand verrast wordt. Wat is daarvóór gebeurd?',
+          hint: 'Wanneer hoor je de bezwaren nu, en wanneer had je ze anders gehoord?',
           options: [
-            "De manager hoeft het plan niet meer goed te keuren",
-            "Je hoeft later niet na te gaan of het plan werkt",
-            "Het besluit gaat snel, en mensen staan erachter",
-            "Je weet meteen wat de oorzaak van het probleem is",
+            "De afdelingen zijn het daarna met het hele plan eens",
+            "Het plan is dan zo goed dat een proef niet meer nodig is",
+            "Het besluit valt sneller, want niemand wordt nog verrast",
+            "De vergadering kan vervallen, want iedereen kent het plan",
           ],
-          answer: "Het besluit gaat snel, en mensen staan erachter",
-          why: "Bezwaren komen zo op tafel als je het plan nog kunt veranderen. In de vergadering wordt niemand verrast en kan het besluit snel vallen. De Japanse naam is nemawashi: de grond rond de wortels van een boom losmaken voor je hem verplant.",
+          answer: "Het besluit valt sneller, want niemand wordt nog verrast",
+          why: "Bezwaren komen zo op tafel als je het plan nog kunt veranderen. Het met alles eens zijn hoeven ze niet, en het besluit valt nog steeds in de vergadering. Maar daar hoor je geen nieuwe bezwaren meer. De Japanse naam is nemawashi: de grond rond de wortels van een boom losmaken voor je hem verplant.",
         },
         {
           q: "Te veel delen uit een fabriek zijn fout. Een team werkt dat uit op één blad. Welke zin hoort in welk vak?",
@@ -2449,16 +2449,16 @@ export default {
       said: "Wat operators zeggen: “Weer een kaizenweek? Vorige keer zetten ze alles om en drie maanden later stond alles weer terug.”",
       recall: [
         {
-          q: "Een team gaat drie dagen lang de inpakafdeling verbeteren. De manager zegt: “Ze kunnen gewoon diensten draaien en aanschuiven als de lijn het toelaat.” Wat antwoord je het best?",
+          q: "Een team gaat in drie dagen de inpakafdeling verbeteren. De manager zegt: “Ze draaien gewoon hun diensten en schuiven aan als het rustig is.” Wat antwoord je het best?",
           options: [
-            "Neem een week extra, dan past het tussen de orders door",
-            "Laat engineers het doen, dan blijven de operators aan de lijn",
-            "Regel vervanging, dan is het team die dagen vrij van de lijn",
-            "Maak het team op dag één vrij, daarna draait het weer mee",
+            "“Dan verbeteren we een week lang, tussen de orders door.”",
+            "“Dan laten we het verbeteren over aan een paar engineers.”",
+            "“Zet die drie dagen andere mensen op hun plek aan de lijn.”",
+            "“Dan verdelen we de drie dagen over zes halve dagen.”",
           ],
-          answer: "Regel vervanging, dan is het team die dagen vrij van de lijn",
+          answer: "“Zet die drie dagen andere mensen op hun plek aan de lijn.”",
           hint: "Bedenk wat het team op elk van die dagen moet doen.",
-          why: "Kijken, proberen en aanpassen moet achter elkaar. Wie steeds terug moet naar de lijn, maakt niets af. Eén dag vrij is genoeg voor iets kleins, maar niet voor een hele afdeling. En zonder de operators mis je de mensen die het werk kennen. Zulke dagen heten een kaizen-event.",
+          why: "Kijken, proberen en aanpassen moet achter elkaar. In losse uren of halve dagen begin je telkens opnieuw, en blijft het half af. Zonder de operators mis je de mensen die het werk kennen. Daarom maak je het team helemaal vrij. Zulke dagen heten een kaizen-event.",
         },
         {
           q: "Een fabriek verbetert op twee manieren: gewoon elke dag, en af en toe met een speciaal event. Wat is het verschil?",

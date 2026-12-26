@@ -112,15 +112,15 @@ export default {
           why: 'De klant kent je nog niet goed en zegt makkelijker ja tegen iets kleins. Jij ziet intussen hoe zijn data en zijn mensen echt zijn. Daarna kun je de rest beter schatten, en kunnen jullie allebei zonder ruzie stoppen als het niet past.',
         },
         {
-          q: 'Je schrijft de eerste alinea van een offerte voor een netbeheerder met veel afgezegde klussen. Welke opening past het best?',
+          q: 'Je schrijft een offerte voor een netbeheerder. In het gesprek mopperde de manager vooral over klussen die op het laatste moment niet doorgaan, en hij gaf je de cijfers. Met welke zin begin je?',
           options: [
-            '“Vantage helpt al jaren organisaties hun prestaties te verbeteren.”',
-            '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
-            '“Wij werken met een beproefd model in vijf fases.”',
-            '“Onze referenties zijn drie netbeheerders en twee fabrikanten.”',
+            '“Wij helpen al tien jaar netbeheerders met hun planning.”',
+            '“14% van uw klussen valt uit, en dat kost steeds een ploegdag.”',
+            '“Met onze aanpak in vijf fases krijgt u grip op de planning.”',
+            '“Hartelijk dank voor het prettige gesprek van vorige week.”',
           ],
-          answer: '“14% van jullie klussen wordt afgezegd, en dat kost elke keer een ploegdag.”',
-          why: 'De klant leest zijn eigen probleem, met zijn eigen getal, en wil weten hoe het verdergaat. De andere drie zinnen gaan over jou. Wie je bent en hoe je werkt, wil hij pas weten als hij merkt dat je zijn probleem snapt.',
+          answer: '“14% van uw klussen valt uit, en dat kost steeds een ploegdag.”',
+          why: 'De manager leest zijn eigen probleem, met zijn eigen getal, en wil weten hoe het verdergaat. Een bedankje is beleefd, maar past beter in de mail erbij. Wie je bent en hoe je werkt, wil hij pas weten als hij merkt dat je zijn probleem snapt.',
         },
         {
           q: 'Je schrijft een offerte voor een klant die veel te laat levert. In welke volgorde zet je de onderdelen erin?',
@@ -281,20 +281,20 @@ export default {
         },
         {
           q: 'Bij een waardegebaseerde prijs hangt je beloning af van wat je werk de klant oplevert, niet van je dagen. Wanneer past zo’n prijs goed?',
-          options: ['Als de scope nog vaag is en waarschijnlijk later gaat veranderen', 'Als je zelf geen risico wilt dragen', 'Als de klant klein is en een krap budget heeft', 'Als je de opbrengst kunt meten en er zelf veel invloed op hebt'],
+          options: ['Als de scope nog vaag is en waarschijnlijk later gaat veranderen', 'Als je meer ervaring hebt dan je dagtarief laat zien', 'Als de klant weinig budget heeft en veel verwacht', 'Als je de opbrengst kunt meten en er zelf veel invloed op hebt'],
           answer: 'Als je de opbrengst kunt meten en er zelf veel invloed op hebt',
           why: 'Kun je de opbrengst niet meten, dan krijg je ruzie over het bedrag. Heb je er weinig invloed op, dan krijg je misschien niets voor goed werk. Is de opdracht nog vaag, dan weten jullie ook niet welke opbrengst je moet afspreken.',
         },
         {
           q: 'Halverwege een project vraagt de klant om “nog één analyse”. Die hoort niet bij wat jullie hebben afgesproken. Wat is de beste reactie?',
           options: [
-            'Gratis doen: “Natuurlijk, dat passen we wel ergens in, dan ben je tevreden.”',
-            'Zeggen: “Dat kost drie dagen extra. Betaal je bij, of laten we iets weg?”',
-            'Weigeren: “Scope is scope. We spraken de lijst af, en dit staat er niet op.”',
-            'Het stilletjes doen en de dagen zonder iets te zeggen op de eindfactuur zetten',
+            'Doen zonder kosten, en erbij zeggen dat het eenmalig is',
+            'Zeggen dat het drie dagen kost, en de klant laten kiezen',
+            'Zeggen dat het niet kan, want het staat niet in de afspraak',
+            'Doen, en de drie dagen later op de eindfactuur uitleggen',
           ],
-          answer: 'Zeggen: “Dat kost drie dagen extra. Betaal je bij, of laten we iets weg?”',
-          why: 'Je weigert niet, je zegt wat het kost en de klant kiest. Doe je het gratis, dan volgt er snel nog een vraag. Zet je de dagen stil op de factuur, dan voelt de klant zich terecht verrast.',
+          answer: 'Zeggen dat het drie dagen kost, en de klant laten kiezen',
+          why: 'Vraag bijvoorbeeld: “Betaal je bij, of laten we iets weg?” Je weigert niet en geeft niets weg. Doe je het “eenmalig” gratis, dan volgt er snel nog een vraag. En hoort de klant de prijs pas op de factuur, dan voelt hij zich terecht verrast.',
         },
         {
           q: 'Een klant vraagt korting, en je wilt die wel geven. Hij moet daarna nog steeds geloven dat je eerste prijs klopte. Wat vraag je ervoor terug?',
@@ -382,10 +382,10 @@ export default {
       title: 'Prijzen op waarde, en de kritiek erop',
       pre: [
         {
-          q: 'Een klant vraagt wat je project kost. Je wilt geen dagtarief rekenen, maar een waardegebaseerde fee: een prijs die niet van je dagen afhangt. Wat moet je dan als eerste weten?',
-          options: ['Hoeveel dagen je aan het project denkt te werken', 'Wat je concurrenten voor zulk werk vragen', 'Hoeveel geld het resultaat de klant oplevert', 'Hoe hoog je eigen kosten zijn, met een marge erbij'],
-          answer: 'Hoeveel geld het resultaat de klant oplevert',
-          why: 'Bespaart je werk de klant € 300.000 per jaar, dan is dat het begin van het gesprek over je prijs, ook als je er maar 15 dagen aan werkt. Je kosten en dagen vertellen alleen of het voor jou uit kan. Spreek de waarde dus af voordat je een prijs noemt.',
+          q: 'Een klant vraagt wat je project kost. Je wilt geen dagtarief rekenen, maar een prijs die past bij de waarde van je werk. Wat moet je als eerste van hem weten?',
+          options: ['Hoeveel dagen hij je per week nodig denkt te hebben', 'Hoeveel hij de vorige adviseur voor zulk werk betaalde', 'Hoeveel het hem per jaar scheelt als het project lukt', 'Hoeveel budget hij voor dit project heeft vrijgemaakt'],
+          answer: 'Hoeveel het hem per jaar scheelt als het project lukt',
+          why: 'Scheelt het hem € 300.000 per jaar, dan is dat het begin van het gesprek over je prijs, ook als je er maar 15 dagen aan werkt. Zijn budget en de vorige rekening vertellen wat hij gewend is te betalen, niet wat het resultaat waard is.',
         },
       ],
       parts: [
@@ -481,15 +481,15 @@ export default {
           why: 'De machines en het rooster veranderen hetzelfde cijfer als zijn werk. Aan het eind praten hij en de klant dan over wie de besparing heeft gemaakt. Bij een dagtarief speelt die discussie niet, want dan telt het werk.',
         },
         {
-          q: 'Een deel van je fee hangt af van de gemeten besparing bij de klant. Waarom kan dat je onafhankelijkheid onder druk zetten?',
+          q: 'Je krijgt een bonus als je project de klant meer dan € 100.000 bespaart. Jij berekent de besparing en komt op € 101.000. Volgens jou klopt dat. Wat doe je het best met dat getal?',
           options: [
-            'Je inkomen hangt dan af van een getal dat je zelf helpt meten',
-            'De klant mag het resultaat dan niet meer zelf controleren',
-            'De klant betaalt dan meer dan het werk eigenlijk waard is',
-            'De offerte wordt er te lang van voor inkoop',
+            'De controller van de klant de besparing zelf laten bepalen',
+            'Je berekening meesturen, zodat de klant die kan inzien',
+            'De besparing nog eens narekenen, en dan pas opsturen',
+            'Het naar € 100.000 afronden, en de bonus laten lopen',
           ],
-          answer: 'Je inkomen hangt dan af van een getal dat je zelf helpt meten',
-          why: 'Komt er een hogere besparing uit, dan verdien jij meer. Je kijkt dan minder streng naar een getal dat goed uitkomt, ook als je dat zelf niet merkt. Laat daarom de controller van de klant meten.',
+          answer: 'De controller van de klant de besparing zelf laten bepalen',
+          why: 'Jij verdient aan dit getal, dus je kijkt er minder streng naar, ook als je dat zelf niet merkt. Nog een keer narekenen helpt daar niet tegen. Meesturen is netjes, maar wie controleert het dan? Iemand zonder belang bij de bonus wel. Afronden maakt van een meting een verzonnen getal.',
         },
         {
           lintOk: 'Betaalafspraken horen ook bij een gesprek over de fee; ze komen na de waarde, niet ervoor.',
@@ -579,10 +579,10 @@ export default {
       title: 'Het risico prijzen in een vaste prijsofferte',
       pre: [
         {
-          q: 'Je geeft klanten vaak één vaste prijs. Voor tegenvallers tel je daar bij ieder project 20% bij op. Wat is de zwakte daarvan?',
-          options: ['Het is voor inkoop meestal te hoog om te accepteren', 'Klanten zien het meteen in de prijstabel staan', 'Het mag bij een vaste prijs niet in de offerte staan', 'Het kijkt niet naar de risico’s van dit ene project'],
-          answer: 'Het kijkt niet naar de risico’s van dit ene project',
-          why: 'Bij een klus zonder verrassingen vraag je zo te veel, en dan gaat het werk misschien naar een ander. Bij een riskante klus is 20% te weinig en betaal je zelf bij. Schat dus per project welke tegenvallers er kunnen komen en wat die kosten.',
+          q: 'Je geeft klanten één vaste prijs. Voor tegenvallers tel je er bij ieder project 20% bij op; gemiddeld is dat genoeg. De klant ziet alleen het totaal en vergelijkt het met andere bureaus. Wat gaat er na een tijd mis?',
+          options: ['Je houdt geld over, want de meeste projecten vallen mee', 'Je komt geld tekort, want de meeste projecten vallen tegen', 'Klanten strepen die 20% weg zodra ze de offerte lezen', 'Je verliest makkelijke klussen en wint de riskante'],
+          answer: 'Je verliest makkelijke klussen en wint de riskante',
+          why: 'Voor een makkelijke klus ben je te duur, dus die gaat naar een ander. Voor een riskante klus ben je juist goedkoop, dus die krijg jij, en daar is 20% te weinig. Het gemiddelde klopt dan niet meer. Schat dus per project welke tegenvallers er kunnen komen en wat die kosten.',
         },
       ],
       parts: [
@@ -759,10 +759,10 @@ export default {
       title: 'De vertrouwde adviseur',
       pre: [
         {
-          q: 'Wat bouwt in de eerste maanden het snelst vertrouwen op bij een nieuwe klant?',
-          options: ['In elk overleg je expertise laten zien', 'Kleine beloftes die je elke keer nakomt', 'Vragen van de klant binnen een uur beantwoorden', 'Een sterke referentie van een andere klant'],
-          answer: 'Kleine beloftes die je elke keer nakomt',
-          why: 'In het begin weet de klant nog niet of je goed bent, maar hij ziet wel of je doet wat je zegt. Stuur je drie keer iets op de dag die je noemde, dan rekent hij op je. Kennis laten zien kan iedere adviseur, en een referentie gaat over een ander project.',
+          q: 'Je begint bij een klant die je nog niet kent. Hij kan nog niet beoordelen of je goed bent in je vak. Waardoor gaat hij je de eerste weken het snelst vertrouwen?',
+          options: ['Je laat in het overleg merken hoeveel je weet', 'Je levert kleine dingen op de dag die je noemde', 'Je antwoordt de klant binnen een uur, ook als je het nog uitzoekt', 'Je laat een tevreden klant van vroeger hem bellen'],
+          answer: 'Je levert kleine dingen op de dag die je noemde',
+          why: 'Of je advies goed is, weet hij pas later. Of je doet wat je zegt, ziet hij meteen. Stuur je drie keer iets op de dag die je noemde, dan rekent hij op je. Kennis tonen doet iedere adviseur, en een oude klant praat over een ander project.',
         },
       ],
       parts: [
@@ -1024,9 +1024,9 @@ export default {
       recall: [
         {
           q: 'Een klant wil dat je alleen uitvoert wat hij heeft bedacht, en hij houdt zelf de regie. Wat is het grootste risico als je die rol aanneemt?',
-          options: ['Je neemt de beslissingen van de klant over', 'De klant moet te veel tegelijk leren', 'Je wordt extra capaciteit met weinig invloed', 'Het werk wordt te duur voor de klant'],
+          options: ['Je krijgt de schuld als zijn plan te veel geld kost', 'Je leert de organisatie van de klant niet goed kennen', 'Je wordt extra capaciteit met weinig invloed', 'Je hebt geen werk meer zodra de klant zijn plan heeft'],
           answer: 'Je wordt extra capaciteit met weinig invloed',
-          why: 'Dit heet de rol van extra handen. De klant houdt de regie en gebruikt je tijd; je advies weegt weinig.',
+          why: 'Dit heet de rol van extra handen. De klant houdt de regie en gebruikt je tijd. Zie je dat zijn plan niet klopt, dan weegt je advies weinig. De organisatie leer je zo juist wel kennen. Soms past deze rol, maar kies hem dan bewust.',
         },
         {
           q: 'Edgar Schein, die over helpen schreef, raadt aan in een eerste gesprek vooral te vragen en nog niet te vertellen wat de klant moet doen. Waarom?',
@@ -1241,15 +1241,15 @@ export default {
           why: 'Wie echt met een vraag zit, kan na een goed antwoord verder. Bij weerstand is het bezwaar niet de reden, dus na ieder antwoord komt er een nieuw. Aan volume zie je het niet: weerstand kan heel vriendelijk en stil zijn.',
         },
         {
-          q: 'De sponsor vraagt voor de vierde keer om dezelfde data. Welke zin benoemt de weerstand in neutrale taal, zonder verwijt?',
+          q: 'De sponsor vraagt voor de vierde keer om dezelfde data. Je denkt dat er iets anders speelt. Welke zin benoemt wat er gebeurt, zonder verwijt?',
           options: [
-            '“Je bent defensief omdat het over je eigen overleg gaat.”',
-            '“Met alle respect, de data is glashelder en dat weet je.”',
+            '“Volgens mij wil je niet horen wat de data zegt.”',
+            '“Zal ik de data nog één keer rustig met je doorlopen?”',
             '“We gaan steeds terug naar de data. Zit je iets dwars?”',
-            '“Als je deze bevinding niet accepteert, mislukt het hele project.”',
+            '“Je vraagt dit voor de vierde keer. Vertrouw je mij niet?”',
           ],
           answer: '“We gaan steeds terug naar de data. Zit je iets dwars?”',
-          why: 'Je zegt alleen wat er steeds gebeurt, en vraagt wat er speelt. Daar kan hij op antwoorden zonder zich te verdedigen. Noem je hem defensief of zeg je dat hij het toch weet, dan gaat het gesprek over hem en niet meer over wat hem dwarszit.',
+          why: 'Je zegt alleen wat er steeds gebeurt, en vraagt wat er speelt. Daar kan hij rustig op antwoorden. Nog eens doorlopen is vriendelijk, maar dan blijft het onder tafel. Vul je zelf in wat hij denkt of voelt, dan gaat hij zich verdedigen.',
         },
         {
           q: 'Je legt een nieuwe werkwijze uit. Vier collega’s reageren. Bij wie is de kans het grootst dat je denkt dat het goed zit, terwijl er straks niets verandert?',
@@ -1347,9 +1347,9 @@ export default {
         },
         {
           id: 'levels',
-          title: 'Twee niveaus van relatie',
+          title: 'Niveaus van relatie',
           teach: [
-            'Schein beschrijft niveaus van relaties. Een niveau 1-relatie (Level 1 relationship) is rolgebonden en zakelijk, met professionele afstand: de klassieke adviseur. Een niveau 2-relatie is persoonlijk: je ziet elkaar als hele mensen en bent open en vol vertrouwen.\n\nHij pleit ervoor niveau 2 vanaf het allereerste contact op te bouwen, omdat klanten je dan eerder vertellen wat er echt speelt.',
+            'Edgar en Peter Schein beschrijven vier niveaus van relaties (Humble Leadership, 2018). Niveau -1 is dwang, niveau 3 is heel hecht, zoals goede vrienden. Voor jou tellen vooral de twee ertussen. Een niveau 1-relatie (Level 1 relationship) is rolgebonden en zakelijk, met professionele afstand: de klassieke adviseur. Een niveau 2-relatie is persoonlijk: je ziet elkaar als hele mensen en bent open en vol vertrouwen.\n\nEdgar Schein pleit ervoor niveau 2 vanaf het allereerste contact op te bouwen, omdat klanten je dan eerder vertellen wat er echt speelt.',
           ],
           why: [
             'Mensen praten openhartig tegen iemand die hen als mens ziet, niet als rol. Wat ze je dan vertellen, is vaak precies het stuk dat in een zakelijk gesprek wegblijft.',
@@ -1401,27 +1401,27 @@ export default {
       said: 'Wat je hoort in projecten: “Ik hoef geen praatje. Ik wil een plan.”',
       recall: [
         {
-          q: 'Schein raadt aan om een klant vanaf het eerste contact als mens te benaderen, en ook iets van jezelf te laten zien. Waarom?',
+          q: 'Schein raadt aan om een klant al in het eerste gesprek als mens te benaderen, en ook iets van jezelf te laten zien. Je weet dan nog niet wat zijn probleem is. Wat levert het je op dat moment het meest op?',
           options: [
-            'Klanten vertellen je dan eerder wat er echt speelt',
-            'De klant betaalt dan voor de relatie in plaats van voor het werk',
-            'Dan wordt de klant sneller afhankelijk van jouw oordeel',
-            'Dan kun je de diagnose helemaal overslaan',
+            'De klant vertelt dan eerder wat er echt speelt',
+            'De klant kiest dan eerder voor jouw bureau',
+            'De klant neemt je advies dan sneller over',
+            'Je merkt dan sneller of de klant bij je past',
           ],
-          answer: 'Klanten vertellen je dan eerder wat er echt speelt',
-          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Hoor je het echte probleem eerder, dan los je niet het verkeerde op.',
+          answer: 'De klant vertelt dan eerder wat er echt speelt',
+          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Dat hij je sneller kiest of volgt, is mooi meegenomen, maar je hebt nog geen advies. Zonder het echte probleem los je straks het verkeerde op.',
         },
         {
-          q: 'Bij een klant hangen de problemen zo door elkaar dat je vooraf geen heel plan kunt maken. Wat is dan een goede volgende zet?',
+          q: 'Bij een klant hangen de problemen zo door elkaar dat je niet kunt voorspellen wat een verandering doet. Wat is dan een goede volgende zet?',
           hint: 'Vraag bij elke optie wat er gebeurt als je eerste inschatting niet klopt.',
           options: [
-            'Een volledig veranderplan, aangepast aan het budget van de klant',
-            'Een plotselinge wissel van adviseur halverwege',
-            'Je slides aanpassen aan de huisstijl van de klant',
-            'Een kleine stap samen, waarvan je samen het effect bekijkt',
+            'Een volledig plan, met extra ruimte voor tegenvallers',
+            'Eerst langer onderzoeken, tot je de verbanden kent',
+            'De aanpak die bij een vergelijkbare klant goed werkte',
+            'Samen iets kleins veranderen en kijken wat er gebeurt',
           ],
-          answer: 'Een kleine stap samen, waarvan je samen het effect bekijkt',
-          why: 'Verander je één ding, dan zie je hoe de rest reageert, en dan weet je pas wat verstandig is om daarna te doen. Een volledig plan is dan al na een maand achterhaald. Schein noemt zo’n kleine stap een adaptieve stap.',
+          answer: 'Samen iets kleins veranderen en kijken wat er gebeurt',
+          why: 'Verander je één ding, dan zie je hoe de rest reageert, en dan weet je pas wat verstandig is om daarna te doen. Langer onderzoeken klinkt grondig, maar intussen verschuift de situatie. Schein noemt zo’n kleine stap een adaptieve stap.',
         },
         {
           q: 'Sommige problemen zijn een puzzel, andere een warboel. Je klant noemt het zijne “ingewikkeld”. Waaraan zie je dat het een warboel is?',
@@ -1600,9 +1600,9 @@ export default {
       recall: [
         {
           q: 'Je gaat een klant misschien een leverancier aanraden, en je hebt zelf een band met dat bedrijf. Wanneer vertel je dat aan de klant?',
-          options: ['Schriftelijk, vóór je adviseert', 'Pas als de klant ernaar vraagt', 'Nadat het advies is overgenomen', 'Niet, als het advies toch klopt'],
-          answer: 'Schriftelijk, vóór je adviseert',
-          why: 'Weet de klant het vooraf, dan kan hij je advies wegen of een tweede mening vragen. Ontdekt hij het later, dan vraagt hij zich af wat je nog meer verzweeg, ook als je advies goed was.',
+          options: ['Voordat je advies geeft, en op papier', 'Zodra de klant voor die leverancier kiest', 'In het gesprek waarin je het advies toelicht', 'Als je er geld aan verdient, en anders niet'],
+          answer: 'Voordat je advies geeft, en op papier',
+          why: 'Weet de klant het vooraf, dan kan hij je advies wegen of een tweede mening vragen. Vertel je het pas bij de toelichting, dan ligt je advies er al. En ook zonder geld kan een band je advies kleuren. Ontdekt hij het later, dan vraagt hij zich af wat je nog meer verzweeg.',
         },
         {
           q: 'Je hebt slecht nieuws over de voortgang voor de sponsor van de klant. Waar zeg je het als eerste?',
@@ -1965,15 +1965,15 @@ export default {
           why: 'Neem je de kaartjes aan, dan wil je de leverancier misschien niet teleurstellen, ook als je dat zelf niet merkt. En hoort de klant ervan, dan vertrouwt hij je advies niet meer. Leg je uit waarom je weigert, dan snapt de leverancier dat het niet om hem gaat.',
         },
         {
-          q: 'Waarom praat je met een vakgenoot voordat je over een dilemma beslist?',
+          q: 'De directeur vraagt je onder vier ogen welke teamleider weg kan. Je wilt gewoon antwoorden. Toch leg je de vraag eerst, zonder namen, voor aan een collega-adviseur. Wat heb je daar het meest aan?',
           options: [
-            'Een vakgenoot kan het besluit van je overnemen',
-            'Dan kan de klant je besluit later niet meer aanvechten',
-            'Dan draagt de vakgenoot de verantwoordelijkheid voor je besluit mee',
-            'Hardop uitleggen toont je blinde vlekken',
+            'Je collega weet welke regel er voor zulke gevallen geldt',
+            'Met twee adviseurs sta je sterker tegenover de directeur',
+            'Je collega kan de directeur neutraler antwoord geven',
+            'Je collega vraagt naar iets waar jij overheen keek',
           ],
-          answer: 'Hardop uitleggen toont je blinde vlekken',
-          why: 'In je hoofd klinkt je eigen verhaal al snel goed. Moet je het hardop uitleggen, dan hoor je waar het niet klopt, en een vakgenoot vraagt wat jij oversloeg. Het besluit en de gevolgen blijven wel van jou. Vertel het zonder namen, want het gaat om vertrouwelijke zaken.',
+          answer: 'Je collega vraagt naar iets waar jij overheen keek',
+          why: 'In je hoofd klinkt je eigen verhaal al snel goed. Een vakgenoot vraagt naar wat je oversloeg, zoals wat de teamleiders je in vertrouwen vertelden. Een regel die precies zegt wat je moet doen, is er vaak niet. Het antwoord aan de directeur blijft dus van jou.',
         },
         {
           q: 'Tijdens een lijnstudie zie je operators een machinebeveiliging omzeilen. Is dit een dilemma?',
@@ -1987,19 +1987,19 @@ export default {
           why: 'Iemand kan vandaag gewond raken. Je zegt dus meteen dat het moet stoppen en meldt het bij de leidinggevende op de vloer. Je hoeft geen belangen af te wegen, en wachten op de klant duurt te lang.',
         },
         {
-          q: 'Welke situaties zijn een echt dilemma, waarin twee goede waarden botsen? Kies alle juiste antwoorden.',
+          q: 'Vier dingen houden je deze week bezig bij een klant. Bij een echt dilemma is er voor beide kanten een goede reden. Bij welke is dat zo? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
-            'Data vervalsen om de sponsor tevreden te houden',
-            'Snel helpen tegenover onafhankelijk blijven',
-            'Een fout in je eigen rekenwerk verzwijgen',
+            'Het team vraagt naar een plan waarover je de sponsor zwijgen beloofde',
+            'De sponsor wil dat je een slecht cijfer mooier maakt',
+            'Je kunt snel meehelpen, maar dan oordeel je niet meer onafhankelijk',
+            'Je ontdekt een fout in je eigen rekenwerk en wilt zwijgen',
           ],
           answers: [
-            'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
-            'Snel helpen tegenover onafhankelijk blijven',
+            'Het team vraagt naar een plan waarover je de sponsor zwijgen beloofde',
+            'Je kunt snel meehelpen, maar dan oordeel je niet meer onafhankelijk',
           ],
-          why: 'Bij een echt dilemma is er voor beide kanten iets te zeggen: trouw én eerlijk zijn, snel helpen én onafhankelijk blijven. Voor vervalste data of een verzwegen fout is geen goede reden. Dat is alleen moeilijk omdat het je iets kost om het juiste te doen.',
+          why: 'Bij de vraag van het team botsen trouw en eerlijkheid. Bij het meehelpen botsen snelheid en onafhankelijkheid. Voor een vervalst cijfer of een verzwegen fout is geen goede reden. Dat is alleen moeilijk omdat het je iets kost om het juiste te doen.',
         },
         {
           q: 'Je zit met een ethisch dilemma: twee goede dingen botsen, en je wilt een besluit nemen dat je kunt uitleggen. Zet de stappen in de goede volgorde.',
@@ -2053,9 +2053,9 @@ export default {
       pre: [
         {
           q: 'In een opdracht gaat niet alles zoals je wilt. In welk geval is stoppen met de opdracht de juiste stap?',
-          options: ['Als je je naam moet zetten onder cijfers die niet kloppen', 'Als de sponsor het oneens is met een van je bevindingen', 'Als er een interessantere opdracht voorbijkomt', 'Als het project een week achterloopt op schema'],
+          options: ['Als je je naam moet zetten onder cijfers die niet kloppen', 'Als de sponsor je belangrijkste advies niet overneemt', 'Als je een fout in je eigen eerdere cijfers vindt', 'Als de klant het onderzoek halverwege kleiner maakt'],
           answer: 'Als je je naam moet zetten onder cijfers die niet kloppen',
-          why: 'Een meningsverschil of een week vertraging los je op door te praten of anders te plannen. Met je naam onder foute cijfers nemen anderen besluiten op iets waarvan jij weet dat het niet waar is. Wil de klant ze ook na een gesprek niet aanpassen, dan stop je.',
+          why: 'De klant mag je advies naast zich neerleggen of het werk kleiner maken, en een eigen fout herstel je. Met je naam onder foute cijfers nemen anderen besluiten op iets waarvan jij weet dat het niet waar is. Wil de klant ze ook na een gesprek niet aanpassen, dan stop je.',
           hint: 'Verdeel de situaties in wat je kunt bespreken en oplossen, en wat niet.',
         },
       ],
@@ -2141,9 +2141,9 @@ export default {
       recall: [
         {
           q: 'Je overweegt een opdracht te beëindigen omdat de klant je advies blijft negeren. Wat komt er meestal eerst, voordat je terugtreedt?',
-          options: ['Een publieke verklaring met je redenen voor het vertrek', 'Een formele klacht bij de Ooa over de klant', 'Meteen stoppen met het werk, zonder waarschuwing vooraf', 'Het eerst onder vier ogen inbrengen, dan op papier'],
-          answer: 'Het eerst onder vier ogen inbrengen, dan op papier',
-          why: 'Misschien weet de klant niet hoe ernstig jij het vindt. Zeg je het rustig onder vier ogen, dan kan hij nog iets veranderen. Op papier staat daarna wat je hebt gezegd. Stop je zonder waarschuwing, dan had het probleem misschien opgelost kunnen worden.',
+          options: ['De opdracht opzeggen, met de afgesproken opzegtermijn', 'Het voorleggen aan de baas van de sponsor', 'Je advies nog één keer sturen, met een betere onderbouwing', 'Er onder vier ogen over praten, en het daarna opschrijven'],
+          answer: 'Er onder vier ogen over praten, en het daarna opschrijven',
+          why: 'Misschien weet de klant niet hoe ernstig jij het vindt. Zeg je het onder vier ogen, dan kan hij nog iets veranderen, en op papier staat daarna wat je zei. Stuur je je advies nog eens, dan hoort hij niet dat je wilt stoppen. Opzeggen komt pas later, en via zijn baas passeer je hem.',
         },
         {
           q: 'Een klant beweert dat je je in Nederland niet zomaar organisatieadviseur mag noemen. Is dat een beschermde titel?',
@@ -2159,19 +2159,19 @@ export default {
         {
           q: 'Je besluit een opdracht halverwege te beëindigen. Wat beschermt de klant op dat moment het meest?',
           options: [
-            'Je analyse bewaren tot de klant een nieuwe adviseur heeft gevonden',
-            'Het gedane werk overdragen, zodat niets verloren gaat',
-            'Een brief waarin je uitlegt wat de klant fout deed',
-            'Het rapport onder je eigen naam afmaken',
+            'Een andere adviseur aanbevelen die het werk kan afmaken',
+            'Je analyses, bestanden en afspraken nu overdragen',
+            'Een brief waarin je uitlegt waarom je stopt',
+            'Het deel van de opdracht waar je aan werkt nog gratis afmaken',
           ],
-          answer: 'Het gedane werk overdragen, zodat niets verloren gaat',
-          why: 'De mensen bij de klant moeten verder zonder jou. Krijgen ze je analyses, bestanden en afspraken, dan hoeft een ander niet opnieuw te beginnen. Houd je iets achter tot er een opvolger is, dan ligt het werk stil. Een brief over wat fout ging, helpt hen nu niet.',
+          answer: 'Je analyses, bestanden en afspraken nu overdragen',
+          why: 'De mensen bij de klant moeten verder zonder jou. Krijgen ze wat je hebt, dan hoeft een ander niet opnieuw te beginnen. Een opvolger aanbevelen is netjes, maar die heeft jouw werk ook nodig. Eén af onderdeel helpt weinig als de rest nog op jouw laptop staat.',
         },
         {
-          q: 'Een klant claimt na afloop €200.000 schade door een fout in je analyse. Wat doet een aansprakelijkheidsbeperking in je algemene voorwaarden?',
-          options: ['Het begrenst wat de klant van je kan claimen', 'Het begrenst het aantal dagen dat je mag factureren', 'Het legt vast hoeveel de klant je maximaal betaalt', 'Het geldt ook voor schade door grove nalatigheid van jou'],
-          answer: 'Het begrenst wat de klant van je kan claimen',
-          why: 'Zonder zo’n grens kan één fout je meer kosten dan je in jaren verdient. In de voorwaarden staat bijvoorbeeld dat je hooguit het bedrag van de opdracht vergoedt. Bij grove nalatigheid beschermt dat je meestal niet, dus zorgvuldig werken blijft nodig.',
+          q: 'Een klant wil €200.000 van je, omdat er een fout in je analyse zat. In je algemene voorwaarden staat een aansprakelijkheidsbeperking. Wat betekent die meestal voor jou?',
+          options: ['Je betaalt hooguit een bedrag dat vooraf vaststaat', 'Je betaalt niets, want de klant keurde je werk goed', 'Je mag de fout herstellen in plaats van te betalen', 'Je verzekering betaalt, ook bij grove nalatigheid'],
+          answer: 'Je betaalt hooguit een bedrag dat vooraf vaststaat',
+          why: 'Zonder zo’n grens kan één fout je meer kosten dan je in jaren verdient. Vaak staat er dat je hooguit het bedrag van de opdracht vergoedt. Helemaal vrij ben je dus niet. Bij grove nalatigheid beschermt de grens je meestal niet, dus zorgvuldig werken blijft nodig.',
         },
         {
           q: 'Je denkt erover om midden in een opdracht te stoppen. Welke redenen zijn daar goed genoeg voor? Kies alle juiste antwoorden.',
@@ -2326,21 +2326,21 @@ export default {
           why: 'Bij de afsluiting ligt je resultaat er, dus de klant weet dat je iets kunt en het leidt niet af van het werk. Zeg je niets, dan mist hij iets nuttigs. Begin je er steeds weer over, dan denkt hij dat het je om een nieuwe opdracht gaat.',
         },
         {
-          q: 'Waarom bel je een klant 3 en 6 maanden na het einde van een project nog eens op?',
+          q: 'Je project bij een klant is drie maanden klaar en de rekening is betaald. Je belt de sponsor op. Waar begin je over?',
           options: [
-            'Om een factuur te sturen voor de extra ondersteuning sindsdien',
-            'Om te horen of het resultaat blijft; vaak komt er dan een nieuwe vraag',
-            'Omdat de meeste adviescontracten het op dat moment voorschrijven',
-            'Om de klant te herinneren aan de extra projecten die je kunt doen',
+            'Over een nieuw project dat goed bij hem zou passen',
+            'Over het resultaat: is het gebleven of zakt het terug?',
+            'Over een aanbeveling van hem voor je volgende klant',
+            'Over de uren die je na het project nog hebt geholpen',
           ],
-          answer: 'Om te horen of het resultaat blijft; vaak komt er dan een nieuwe vraag',
-          why: 'Een verbetering zakt vaak weg als niemand er meer naar kijkt, en daar help je de klant eerst mee. In dat gesprek hoor je ook wat er nu speelt. Begin je zelf over nieuwe projecten, dan voelt je belletje als verkopen.',
+          answer: 'Over het resultaat: is het gebleven of zakt het terug?',
+          why: 'Een verbetering zakt vaak weg als niemand er meer naar kijkt, en daar help je hem het eerst mee. In zo’n gesprek vertelt hij vaak vanzelf wat er nu speelt. Begin je zelf over een nieuw project, dan voelt je belletje als verkopen.',
         },
         {
-          q: 'Je enige contact bij een klant is de sponsor. Wat is het risico?',
-          options: ['Geen risico; de sponsor is toch degene die beslist', 'Het project wordt duurder omdat zij het druk heeft', 'De klant raakt uitgekeken op hetzelfde gezicht', 'De klantrelatie stopt als zij vertrekt of wisselt'],
-          answer: 'De klantrelatie stopt als zij vertrekt of wisselt',
-          why: 'Krijgt ze een andere baan, dan kent niemand daar jou of je werk, en begin je weer bij nul. Zorg dus dat je ook haar baas en de mensen op de werkvloer kent, en dat zij zien wat het project oplevert.',
+          q: 'Je enige contact bij een klant is de sponsor. Wat is het grootste risico voor de relatie met die klant?',
+          options: ['Zij vertelt je vooral wat goed gaat in het project', 'Zij vraagt je vaker om er iets extra’s bij te doen', 'Zij heeft te weinig tijd om je vragen te beantwoorden', 'Zij krijgt een andere baan bij een ander bedrijf'],
+          answer: 'Zij krijgt een andere baan bij een ander bedrijf',
+          why: 'Vertrekt ze, dan kent niemand je en begin je weer bij nul. Dat ze het druk heeft, extra werk vraagt of een te mooi beeld geeft is lastig, maar daar kun je met haar over praten. Zorg dus dat je ook haar baas en de mensen op de werkvloer kent, en dat zij zien wat het project oplevert.',
         },
         {
           q: 'Aan het eind van een project wil je de klant wijzen op een “aangrenzend probleem”. Wat voor probleem is dat?',
@@ -2355,17 +2355,17 @@ export default {
           why: 'Terwijl je het ene probleem oploste, zag je het andere met eigen ogen. Je kunt dus precies zeggen waar het zit en wat het kost. Dat maakt het nuttig advies en geen verkooppraatje, ook al kan er een nieuwe opdracht uit komen.',
         },
         {
-          q: 'Waarom is een tweede project bij een bekende klant aantrekkelijker dan een nieuwe klant zoeken? Kies alle juiste antwoorden.',
+          q: 'Je zoekt als adviseur een nieuwe opdracht. Je kunt een oude, tevreden klant bellen of een bedrijf dat je niet kent. Wat pleit voor de oude klant? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Een tweede project kost een paar uur praten',
-            'Een bestaande klant vergelijkt je niet met anderen',
-            'De klant kent je werk al',
-            'Een tweede project is meestal groter dan het eerste',
-            'Een nieuwe klant kost maanden aan gesprekken en offertes',
+            'Met een paar gesprekken kan een opdracht al rond zijn',
+            'Hij kan je offerte niet meer met andere vergelijken',
+            'Hij heeft gezien hoe je werkt',
+            'Een tweede opdracht is meestal groter dan de eerste',
+            'Bij een onbekend bedrijf ben je vaak maanden bezig',
           ],
-          answers: ['Een tweede project kost een paar uur praten', 'De klant kent je werk al', 'Een nieuwe klant kost maanden aan gesprekken en offertes'],
-          why: 'De klant weet al hoe je werkt, dus een paar gesprekken zijn vaak genoeg. Een nieuwe klant moet je eerst leren kennen en vraagt een offerte. Toch kan ook een oude klant je met anderen vergelijken, en een tweede project is niet vanzelf groter.',
+          answers: ['Met een paar gesprekken kan een opdracht al rond zijn', 'Hij heeft gezien hoe je werkt', 'Bij een onbekend bedrijf ben je vaak maanden bezig'],
+          why: 'Een onbekend bedrijf moet eerst leren wie je bent, en dat kost gesprekken en offertes. Een oude klant weet het al. Hij kan je nog steeds met anderen vergelijken, en een tweede opdracht is niet vanzelf groter.',
         },
         {
           q: 'Vorig jaar maakte je bij een voedselfabriek het ombouwen van de lijnen sneller. Je zag toen ook dat machines vaak onverwacht stuk gingen. Je contactpersoon is net plantdirecteur geworden en je wilt weer contact. Zet de stappen in volgorde.',
@@ -2748,10 +2748,10 @@ export default {
           why: 'Je wilt weten of het je praktijk helpt, en werk komt van klanten. Wie uit zichzelf over je artikel begint, is al met je in gesprek. Uitnodigingen om te spreken tonen dat vakgenoten je kennen; dat is de beste maat als je vooral bekendheid in je vak zoekt.',
         },
         {
-          q: 'Je hebt drie projecten afgerond en schrijft er een artikel over. Wat kun je daarin eerlijk beweren?',
-          options: ['Hoe prestatiemanagement bij bedrijven in het algemeen werkt', 'Wat er bij je volgende projecten waarschijnlijk zal gebeuren', 'Wat je in die projecten zag, en waar dat misschien niet geldt', 'Dat je methode bij andere bedrijven net zo goed zal werken'],
-          answer: 'Wat je in die projecten zag, en waar dat misschien niet geldt',
-          why: 'Drie projecten laten zien wat daar gebeurde, niet hoe het overal gaat. Zeg er dus bij wat bijzonder was, bijvoorbeeld dat het kleine fabrieken waren. Beloof je meer, dan hoeft een lezer maar één ander voorbeeld te kennen en hij gelooft de rest ook niet meer.',
+          q: 'Je hebt drie projecten bij kleine fabrieken afgerond en schrijft er een artikel over. Wat kun je daarin eerlijk beweren?',
+          options: ['Dat je aanpak goed werkt bij kleine fabrieken', 'Dat bedrijven met jouw aanpak vaker hun doel halen', 'Wat je daar zag, en waar het misschien niet geldt', 'Wat een fabriek die zo begint, kan verwachten'],
+          answer: 'Wat je daar zag, en waar het misschien niet geldt',
+          why: 'Drie projecten laten zien wat daar gebeurde, niet hoe het bij kleine fabrieken in het algemeen gaat. Zeg er dus bij wat bijzonder was aan die drie. Beloof je meer, dan hoeft een lezer maar één ander voorbeeld te kennen en hij gelooft de rest ook niet meer.',
         },
         {
           q: 'Je zoekt een openingszin voor een artikel. Je wilt een standpunt waar klanten het mee oneens kunnen zijn. Welke zinnen zijn geschikt? Kies alle juiste antwoorden.',
@@ -2937,11 +2937,11 @@ export default {
           why: 'Zeg je nee en stopt deze klant, dan ben je meer dan de helft van je inkomen kwijt. Dat weet je ook als je slecht nieuws moet brengen of een verzoek wilt weigeren. Je advies wordt dan voorzichtiger, terwijl de klant juist een eerlijk oordeel wil kopen.',
         },
         {
-          q: 'Bij schijnzelfstandigheid ben je op papier ondernemer, maar werk je alsof je in dienst bent. Welke manier van werken maakt dat risico groter?',
+          q: 'Bij schijnzelfstandigheid ben je op papier ondernemer, maar in de praktijk een werknemer. Bij welke opdracht is dat risico het grootst?',
           hint: 'Denk aan wat ondernemen onderscheidt van een baan hebben.',
-          options: ['Lang voor één klant werken en doen wat zijn manager zegt', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Ieder project tegen een vaste prijs doen', 'Je eigen laptop en methodes voor de klant gebruiken'],
-          answer: 'Lang voor één klant werken en doen wat zijn manager zegt',
-          why: 'Een ondernemer bepaalt zelf hoe hij werkt en heeft meer klanten. Wie jarenlang bij één klant doet wat de manager zegt, heeft in feite een baan. Een vaste prijs per project en je eigen spullen wijzen juist op ondernemen.',
+          options: ['Een jaar bij één klant, waar de teamleider je taken verdeelt', 'Twee jaar voor één klant, met een prijs per resultaat', 'Drie klanten tegelijk, met vaste dagen op hun kantoor', 'Een jaar op kantoor bij één klant, met je eigen mensen'],
+          answer: 'Een jaar bij één klant, waar de teamleider je taken verdeelt',
+          why: 'Verdeelt een teamleider van de klant jouw taken, dan is hij in feite je baas. Lang voor één klant werken is ook een signaal, maar met een prijs per resultaat of eigen mensen bepaal je zelf hoe het werk gebeurt. De regels veranderen steeds, dus vraag het na bij een belastingadviseur.',
         },
         {
           q: 'David Maister onderscheidt denkwerk (nieuw) en procedurewerk (routine). Steeds meer bureaus bieden dezelfde analyse aan en klanten kennen haar goed. Wat gebeurt er meestal met dat werk en de prijs?',

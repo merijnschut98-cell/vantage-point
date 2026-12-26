@@ -119,16 +119,16 @@ export default {
           "why": "The data is still there, but nobody can get at it, and so the work stops. That is availability. Confidentiality is hit if someone can read the orders, integrity if someone changes them unnoticed. In a plant standing still is often what costs most, so talks about security usually start there."
         },
         {
-          "q": "A vendor offers a monitoring service for the plant at a yearly price far below the damage of one ransomware stop. A colleague says: “Then it pays for itself.” What is the right reply?",
+          "q": "A supplier offers a monitoring service against hackers. The yearly price is far below the damage of one big attack. A colleague says: “Then it pays for itself.” What do you answer?",
           "options": [
-            "Agreed: one stop costs far more than the service, so it saves money",
-            "Agreed: the service takes away the expected yearly loss, which is far larger than its price",
-            "Not yet: it pays if it takes more off the expected yearly loss than it costs",
-            "Not yet: it pays once the plant has had a stop that the service would have prevented"
+            "Right, because one attack costs far more than the service",
+            "Right, because with that service no attack will come",
+            "That depends on how much damage a year the service saves",
+            "You will know once there has been an attack"
           ],
-          "answer": "Not yet: it pays if it takes more off the expected yearly loss than it costs",
+          "answer": "That depends on how much damage a year the service saves",
           "hint": "What is different about the plant’s risk once the service is running?",
-          "why": "The price is set against what the measure takes off the expected loss (chance times damage per year), not against the damage of one stop. A service that hardly changes chance or damage can cost more than it saves, however large one stop is."
+          "why": "Compare the price with what the service takes off the expected loss: the chance times the damage per year. If the service changes little about the chance or the damage, it costs more than it brings, however expensive one attack is."
         },
         {
           "q": "A server in the plant has a known flaw that has not been fixed for two years. What do you call that flaw?",
@@ -369,20 +369,20 @@ export default {
           "why": "Every minute counts. IT can end your sessions, check login attempts and warn colleagues. Changing it yourself leaves the rest open."
         },
         {
-          "q": "Which of these are signs of a phishing email? Select all that apply.",
+          "q": "You get an unexpected mail. Which things point to phishing, so to a scammer who wants you to do something? Select all that apply.",
           "kind": "all",
           "options": [
-            "It pushes you to act today, before you can check",
-            "It is an email from a colleague about the meeting you both attended this morning",
-            "The sender address is almost, but not quite, the real supplier’s",
-            "The link’s real address differs from the text shown"
+            "You have to do something today",
+            "The mail is about this morning’s meeting",
+            "The sender’s address is not quite right",
+            "The link goes to another address than it shows"
           ],
           "answers": [
-            "It pushes you to act today, before you can check",
-            "The sender address is almost, but not quite, the real supplier’s",
-            "The link’s real address differs from the text shown"
+            "You have to do something today",
+            "The sender’s address is not quite right",
+            "The link goes to another address than it shows"
           ],
-          "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about something you know happened is not suspicious by itself."
+          "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about a meeting you attended yourself is not suspicious in itself."
         },
         {
           "q": "Attackers try to fool you in different ways. Which name fits each situation best?",
@@ -448,14 +448,14 @@ export default {
       "title": "Passwords and MFA",
       "pre": [
         {
-          "q": "Which form of two-step verification is hardest to get around with a copied login page?",
+          "q": "A fraudster copies your login page and lures a colleague there. She enters her password. Which second login step stops the fraudster best?",
           "options": [
-            "A code you receive by text message and type into the login page",
-            "A push notification you approve on your phone",
-            "A physical security key, or a passkey on your device",
-            "An extra password that you enter next to your normal password"
+            "A code from a text message, which she types on the page",
+            "A notification on her phone, which she approves",
+            "A physical security key, or a passkey on her device",
+            "A second password, which she enters next to the first"
           ],
-          "answer": "A physical security key, or a passkey on your device",
+          "answer": "A physical security key, or a passkey on her device",
           "why": "A key or passkey (FIDO2) is tied to the real web address. A fake site gets nothing usable. Text codes and push approvals can be handed to a fraudster."
         }
       ],
@@ -1036,15 +1036,15 @@ export default {
           "why": "The supplier makes the PLCs, screens and software, and must make sure there are no holes in them. The plant is the owner, and an integrator builds the parts into a line. The standard is not a law, so the supplier does not check anyone on behalf of the government either."
         },
         {
-          "q": "A line from 2012 has HMIs on Windows 7, for which free support ended in January 2020. The line must run until 2032. What does that mean for its security?",
+          "q": "The screens that operators use to run a line work on Windows 7. Free updates for it stopped in 2020. The line has to last until 2032. What does that mean for its security?",
           "options": [
-            "It runs for years without free updates, so shielding with zones and firewalls matters even more",
-            "Nothing special: an HMI on old Windows is not a security target for attackers",
-            "The line must be replaced at once, because Windows 7 may not legally run any more in a production line",
-            "The supplier of the line has to keep the Windows 7 HMIs up to date"
+            "The line must be shielded extra well from other networks",
+            "Little: an old system is no target for attackers",
+            "The line must stop, because Windows 7 is forbidden",
+            "The supplier of the line must update Windows 7"
           ],
-          "answer": "It runs for years without free updates, so shielding with zones and firewalls matters even more",
-          "why": "After the end of support the flaws that are found stay open. In OT you often cannot replace the HMI quickly, so shielding the line becomes the main defence."
+          "answer": "The line must be shielded extra well from other networks",
+          "why": "New holes are no longer closed. In a plant you often cannot replace such screens quickly. Then shielding becomes the main defence: the line in its own part of the network, with a firewall in front."
         },
         {
           hint: 'Why would the builders of a castle add a moat and a keep, instead of only making the wall higher?',
@@ -1136,15 +1136,15 @@ export default {
       "title": "Dividing into zones and conduits",
       "pre": [
         {
-          "q": "Where does an installation’s safety system (SIS), which shuts it down safely in danger, belong in a zone layout?",
+          "q": "A factory divides its network into shielded parts: zones. One system shuts the installation down when there is danger. In which zone do you put that safety system?",
           "options": [
-            "In the same zone as the PLCs, because it belongs to the same machine",
+            "In that of the normal control system, as it belongs to the same machine",
             "In a zone of its own, separate from the normal control system",
-            "In the buffer zone (DMZ), so that the office can monitor it",
-            "Nowhere: a safety system does not belong on a network"
+            "In the zone between office and factory, so the office can monitor it",
+            "In the office zone, where IT can update it quickly"
           ],
           "answer": "In a zone of its own, separate from the normal control system",
-          "why": "If something goes wrong in the control system, this system must still be able to stop the installation safely. If it sits in the same part of the network, one attack can hit both. So it gets a part of its own with stricter guarding, and not a place where the office looks in."
+          "why": "If something goes wrong in the control system, this system must still be able to stop the installation safely. If it sits in the same part of the network, one attack can hit both, and that is dangerous. So it gets a part of its own with stricter guarding, not a place the office can reach."
         }
       ],
       "parts": [
@@ -1459,7 +1459,7 @@ export default {
       "recall": [
         {
           hint: 'The supplier states this number before the component is in your plant. What can the supplier know at that moment, and what not?',
-          "q": "A supplier says that its PLC can handle security level 2. The IEC 62443 standard calls that the capability level (SL-C). What do you then know about your installation?",
+          "q": "A supplier says that its machine controller (PLC) can handle security level 2. The IEC 62443 standard calls that the capability level (SL-C). What do you then know about your installation?",
           "options": [
             "Which level your part of the network really reaches now",
             "How many attacks on the installation it stops a year",
@@ -1493,15 +1493,15 @@ export default {
           "why": "Level 2 is the first step above a mistake: someone really wants to get in, but uses ordinary tools and knows little about plants. If he knows the technology of the plant, you are at level 3. If he also has a great deal of money and time, like a state, it is level 4."
         },
         {
-          "q": "A supplier says: “Our PLC is certified for security level 2, so your zone now reaches level 2 as well.” What is wrong with that?",
+          "q": "A supplier says: “Our machine controller is certified for security level 2, so your part of the network now reaches level 2 as well.” What is wrong with that?",
           "options": [
-            "PLCs cannot be certified under IEC 62443",
-            "What one component can do is not yet what the whole zone reaches",
-            "A PLC is outside IEC 62443: the standard is about zones and conduits",
-            "Level 2 is too low for a zone in a plant"
+            "A supplier may not judge a product of its own",
+            "One component does not speak for the whole part",
+            "The standard is for networks and not for devices",
+            "The controller has to be tested again at your plant"
           ],
-          "answer": "What one component can do is not yet what the whole zone reaches",
-          "why": "The PLC is one device. Whether the whole part of the network reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
+          "answer": "One component does not speak for the whole part",
+          "why": "The controller (PLC) is one device, and its certificate may well be right. Whether the whole part of the network, a zone, reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
         },
         {
           "q": "A plant chooses for each part of its network how strongly it must be secured: from 1 (against mistakes) to 4 (against attackers with very large means). What is sensible? Select all that apply.",
@@ -1708,15 +1708,15 @@ export default {
           "why": "A compensating control, such as a stricter firewall rule, makes abuse harder while the flaw is still there. Without an end date everyone forgets that an update still has to come. Updating while the line runs can make the machine stop or move unexpectedly."
         },
         {
-          "q": "Which set-up of remote access for a machine builder is best?",
+          "q": "The machine builder sometimes has to get into your machine from his office, to solve a fault. Hackers often come in through such a connection. Which arrangement is safest?",
           "options": [
-            "A standing account with a strong password that stays open permanently",
-            "Personal account with two-step login, released per session and logged",
-            "Remote support software on the HMI that stays on permanently, for quick help",
-            "A 4G modem in the cabinet, so the plant network is not touched"
+            "One account with two-step login, that stays open for convenience",
+            "An account per technician with two-step login, that you open each time",
+            "Support software on the operator screen that stays on, for quick help",
+            "A separate 4G modem in the cabinet, outside the plant network"
           ],
-          "answer": "Personal account with two-step login, released per session and logged",
-          "why": "That way you know who is in, when and what the technician did, and the door is only open when needed. A standing account, support software that stays on or a separate modem is also open when nobody has asked for help. IT often does not even know that a modem in the cabinet is there."
+          "answer": "An account per technician with two-step login, that you open each time",
+          "why": "That way you know who is in, when and what the technician did, and the door is only open when needed. An account that stays open, support software that stays on or a separate modem is also a way in when nobody has asked for help. IT often does not even know that a modem in the cabinet is there."
         },
         {
           hint: 'You can only patch a few flaws this quarter and many score high. What would help you choose?',
@@ -1969,20 +1969,20 @@ export default {
           "why": "You can only sign up once you know that you fall under the act. After that someone must be responsible, otherwise nobody checks what is missing. And you practise the reporting route only when you know what you already have, or you would be practising a plan that still has gaps."
         },
         {
-          "q": "What does the Cybersecurity Act require of the organisations it covers? Select all that apply.",
+          "q": "A machine factory hears that it falls under the Dutch Cybersecurity Act. The director asks you what he is now obliged to arrange. What do you say? Select all that apply.",
           "kind": "all",
           "options": [
-            "A duty of care: appropriate measures",
-            "A duty to certify the OT components of the organisation",
-            "Registration with the NCSC",
-            "Reporting of serious incidents"
+            "Take appropriate measures to secure the systems",
+            "Get the control systems of the machines certified",
+            "Register the factory with the NCSC, the national cyber centre",
+            "Report serious incidents quickly"
           ],
           "answers": [
-            "A duty of care: appropriate measures",
-            "Registration with the NCSC",
-            "Reporting of serious incidents"
+            "Take appropriate measures to secure the systems",
+            "Register the factory with the NCSC, the national cyber centre",
+            "Report serious incidents quickly"
           ],
-          "why": "The three duties follow logically. Through registration the government knows you exist. Through the duty of care you prevent as much as you can. And if it still goes seriously wrong, you report it. The supervisor checks this. How you arrange it is up to you: the act demands no certificates for components."
+          "why": "These are the duty to register, the duty of care and the duty to report. That way the government knows you exist, you prevent as much as you can and it hears when things still go seriously wrong. A supervisor checks this. How you arrange security is up to you: the act does not demand a certificate for your controls."
         }
       ],
       "situation": {
@@ -2158,15 +2158,15 @@ export default {
           "why": "Medical devices, machinery and electrical equipment are listed. A painting company and an architecture company make none of those products, although they may supply a customer that is covered."
         },
         {
-          "q": "The Cybersecurity Act has two lists of sectors. A large company on the first list, such as energy or drinking water, is as a rule ‘essential’; one on the second list ‘important’. Food is on the second. What is a food plant with 500 employees as a rule?",
+          "q": "The Cybersecurity Act has two lists of sectors. Energy is on the first, food on the second. A food plant with 500 employees asks: “Will the supervisor come and check us without a reason?” What do you answer?",
           "options": [
-            "An essential entity, because with 500 employees it is large",
-            "Neither, because a plant does not provide a service to citizens",
-            "An essential entity, because food is vital to everyone",
-            "An important entity, because the second list outweighs its size"
+            "“Yes, because with 500 employees you are a large company.”",
+            "“No, because a food plant does not fall under this act.”",
+            "“Yes, because food is of vital importance to everyone.”",
+            "“Usually not, that happens mainly after an incident.”"
           ],
-          "answer": "An important entity, because the second list outweighs its size",
-          "why": "Being large does not as a rule make a company on the second list (Annex II) essential. The duties are largely the same, but the supervision differs: an important entity is mainly checked after an incident or a signal, an essential one also without a reason."
+          "answer": "“Usually not, that happens mainly after an incident.”",
+          "why": "Large companies on the first list are as a rule essential: those are also checked without a reason. On the second list you are important, even if you are large. Then the supervisor usually comes after an incident or a signal. The duties are largely the same, though."
         },
         {
           "q": "The finance director says: “Our Dutch subsidiary has 48 employees, so the Cybersecurity Act does not cover us.” It belongs to a German group with 600 employees. What do you say?",
@@ -2379,16 +2379,16 @@ export default {
           "why": "Proportionality is in the law: a mid-sized plant does not have to do what a bank does, but must manage its own risks."
         },
         {
-          "q": "For your kind of company the cyber act names two limits for the highest fine for poor security: €7 million, and 1.4% of worldwide annual turnover. A director says: “Our turnover is modest, so our maximum is low.” Is that right?",
+          "q": "For poor security the cyber act names two amounts as the highest fine for your kind of company: € 7 million, or 1.4% of annual turnover. Your turnover is € 100 million. A director says: “So € 1.4 million.” Right?",
           "options": [
-            "Yes: the percentage counts, and 1.4% of a modest turnover is not much",
-            "Yes: the €7 million is meant for large companies, not for yours",
-            "No: the higher of the two counts, so for you that is €7 million",
-            "No: the two are added, so it is €7 million plus the percentage"
+            "Yes, because a percentage fits the size of a company",
+            "Yes, because the € 7 million is for much larger companies",
+            "No, because the higher of the two applies, so € 7 million",
+            "No, because together it is € 8.4 million for you"
           ],
-          "answer": "No: the higher of the two counts, so for you that is €7 million",
+          "answer": "No, because the higher of the two applies, so € 7 million",
           "hint": "Think about why a fixed figure stands next to the percentage.",
-          "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a very large turnover does 1.4% rise above €7 million. It remains a maximum: how high a fine really is depends on what was wrong."
+          "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a turnover above € 500 million does 1.4% rise above € 7 million. It remains a maximum: how high a fine really is depends on what was wrong."
         },
         {
           "q": "A board member asks what the Cybersecurity Act demands of the board itself, besides the work of the IT department. What do you say?",
@@ -2862,15 +2862,15 @@ export default {
           "why": "Containing means making sure the attack gets no further. With the connection closed, the malware cannot move from the office to the machines. A contact list is made beforehand, a review is held afterwards, and next year’s antivirus does not help today."
         },
         {
-          "q": "Ransomware spreads through a plant’s PCs. Why does detecting it after two hours instead of ten hours cut the recovery work?",
+          "q": "Ransomware spreads through a plant’s PCs. Why does it save a lot of recovery work if you find out after two hours and not after ten?",
           "options": [
-            "Fewer PCs are infected by then, so fewer have to be rebuilt",
-            "The ransom is lower when the ransomware is detected early",
-            "A PC takes less time to rebuild when it is found early, as the damage is smaller",
-            "The insurer then rebuilds the infected PCs for the plant"
+            "Fewer PCs are infected by then",
+            "The ransom for a plant is lower by then",
+            "An infected PC then needs less recovery work",
+            "The insurer then pays for the recovery work"
           ],
-          "answer": "Fewer PCs are infected by then, so fewer have to be rebuilt",
-          "why": "Every hour the malware spreads to more PCs, and each one needs recovery work. Early detection keeps the number of infected machines small."
+          "answer": "Fewer PCs are infected by then",
+          "why": "Every hour more PCs get infected, and each one needs recovery work. Finding out early keeps the number small. One infected PC takes just as much work, early or late."
         },
         {
           "q": "A PC in the planning office turns out to have a virus. A colleague wants to switch it off at once. Why do you say: leave it on?",
@@ -3064,14 +3064,14 @@ export default {
       "said": "What the crisis manager says: “The plan is on paper in the gatehouse safe. If Teams is down, we use the phone tree.”",
       "recall": [
         {
-          "q": "Why should the crisis team’s contact list also be on paper?",
+          "q": "A factory makes a plan for when it gets hacked. The phone numbers of the crisis team are neatly in a file. Why should there also be a list on paper?",
           "options": [
-            "Because the insurer makes it a condition of the cyber policy",
-            "Because paper is easier to secure than a file",
-            "Because email and Teams may be down or read by the attacker",
-            "Because the law bans digital contact lists"
+            "The insurer asks for that in the policy",
+            "Paper is easier to secure than a file",
+            "The file and the email may be out of reach then",
+            "The law prescribes paper lists for a crisis team"
           ],
-          "answer": "Because email and Teams may be down or read by the attacker",
+          "answer": "The file and the email may be out of reach then",
           "why": "Just when you need the list, the file may be on a locked server. And if you email each other about the approach, the attacker may be reading along. With a paper list you can phone. Do print it again when a number changes."
         },
         {
@@ -3318,15 +3318,15 @@ export default {
           "why": "Without the first step you do not know which flaw or account to close. That is why many companies keep logs for at least several months."
         },
         {
-          "q": "Why do you restore backups only after the way in has been closed?",
+          "q": "A hacker got into a factory with the password of a maintenance company. The infected PCs have now been wiped and the backups are clean. What do you do first, before you restore the backups?",
           "options": [
-            "Because otherwise it all gets infected again",
-            "Because backups are otherwise restored far too slowly to be useful",
-            "Because the insurer will otherwise not pay out",
-            "Because the reporting obligation prescribes it"
+            "Changing that password and closing that access",
+            "Updating the virus scanner on the wiped PCs",
+            "Keeping the backups in a second place as well",
+            "Starting the factory by hand in order to save time"
           ],
-          "answer": "Because otherwise it all gets infected again",
-          "why": "Restoring without closing the hole is mopping with the tap running. The attacker still has the leak or the stolen password and walks straight back in, now into your fresh systems. So first find out how they came in, close it, and change the passwords. Only then comes the backup."
+          "answer": "Changing that password and closing that access",
+          "why": "Wiping PCs removes the malware, but not the way in. With the same password the hacker walks straight back in, now into your clean systems. A virus scanner often does not see someone with a valid password. A second copy is sensible, but it does not close the door."
         },
         {
           "q": "In 2017 the NotPetya malware made computers unusable at many companies. The screen showed a ransom message. One company considered paying to get its data back. Why was there no point?",
@@ -3549,15 +3549,15 @@ export default {
           "why": "During an attack you earn less and spend more: on investigators and on overtime to catch up. What the insurance pays out makes the loss smaller. The meter does not stop at the restart either, because a customer may still walk away later."
         },
         {
-          "q": "Why do you compare PLC programs with a known good version before restarting a line after an attack?",
+          "q": "After a cyber attack the servers are clean again and the line shows no error. The production manager wants to start. The engineer first wants to compare the machine programs with a version from before the attack. Who is right?",
           "options": [
-            "Because PLCs may lose their program after a stop",
-            "Because the attacker may have changed logic or recipes",
-            "Because the machine builder demands it by contract at a restart",
-            "Because the program otherwise no longer fits the new servers"
+            "The production manager: from a clean server the line is safe",
+            "The engineer: a changed setting does not give an error",
+            "The production manager: scrap soon shows you a wrong recipe",
+            "The engineer: after a stop, machines have often lost their program"
           ],
-          "answer": "Because the attacker may have changed logic or recipes",
-          "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The line then simply runs, but makes scrap or becomes dangerous. You cannot see that on the screen. If you compare with a version from before the attack, every difference stands out."
+          "answer": "The engineer: a changed setting does not give an error",
+          "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
           "q": "In 2017 the NotPetya malware took down the systems of food company Mondelez. The insurer, Zurich, did not want to pay: the policy excluded acts of war. Mondelez went to court. What is the lesson for your own insurance?",

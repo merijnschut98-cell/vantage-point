@@ -561,15 +561,15 @@ export default {
       said: "What engineers say: “The specials look great because the high runners pay for their setups. Put the setups where they happen and the picture flips.”",
       recall: [
         {
-          q: "In activity-based costing (ABC) all setup costs sit in one cost pool. Next year it costs the same, but there are twice as many setups. What happens to the rate per setup?",
+          q: "A plant divides the cost of setups by the number of setups. Next year the cost stays the same, but there are twice as many setups. Product A is set up once every year. What does product A notice?",
           options: [
-            "It halves, as the pool is shared over more setups",
-            "It doubles, as twice the work costs twice as much",
-            "It stays the same, as the pool itself did not change",
-            "It rises a little, as the setters have to work faster",
+            "It gets half as much setup cost as this year",
+            "It gets the same, because it is set up just as often",
+            "It gets double, because there is more setup work",
+            "It gets nothing any more, because the other products pay",
           ],
-          answer: "It halves, as the pool is shared over more setups",
-          why: "The rate is the pool cost per driver event. The same pool over twice the events gives half the rate per event.",
+          answer: "It gets half as much setup cost as this year",
+          why: "The same amount is spread over twice as many setups, so one setup costs half. Product A itself does not change, and still gets a different amount. So with a new cost price also look at what changed elsewhere in the plant. This way of sharing costs is called activity-based costing (ABC).",
         },
         {
           hint: 'A rate is a division, and the name says of what. What goes above the line, and what below it?',
@@ -1025,7 +1025,7 @@ export default {
           why: "If €5 is left per unit and you sell 1,000 units, you have €5,000. If the line’s fixed people and machines cost €8,000, there is a loss. What is left per unit is called the contribution margin.",
         },
         {
-          q: "After material and other costs per unit, an amount is left from each unit sold. It pays a factory’s fixed costs, such as the rent. Now the price goes up and the costs per unit stay the same. How many units must the factory sell to break even?",
+          q: "After the costs per unit, an amount is left from each unit sold. It pays a factory’s fixed costs, such as rent. Now just the price goes up. How many units must it sell to break even?",
           options: [
             "More, as a higher price comes with higher fixed costs",
             "The same, as nothing has changed in the fixed costs",
@@ -1036,15 +1036,15 @@ export default {
           why: "The rent stays the same, but each unit now pays a bigger share of it. So you get there sooner. What is left per unit is the contribution margin, and the number at which you break even is the break-even volume.",
         },
         {
-          q: "A bottleneck is fully booked, and demand for both products exceeds what the bottleneck can make. Product A earns a lot per unit but occupies the bottleneck for a long time. Product B earns less per unit and occupies it briefly. What do you rank on to decide which gets priority?",
+          q: "One machine holds back the whole plant and is full. Customers want more of A and B than it can make. A earns a lot but takes long; B earns less and is quick. What do you compare?",
           options: [
-            "Contribution per unit, as the customer pays per unit and not per minute",
-            "Contribution per bottleneck minute, as the minute is what is scarce",
-            "Lowest cost price per unit, as making things cheaply is sensible",
-            "The product that occupies the bottleneck shortest, as that gives the most units",
+            "What is left per unit after the costs per unit",
+            "What is left per minute on that machine",
+            "Which product has the lowest costs per unit",
+            "Which product takes up the machine for less time",
           ],
-          answer: "Contribution per bottleneck minute, as the minute is what is scarce",
-          why: "On a full bottleneck the minute there is the scarce thing. So rank on contribution per bottleneck minute: what a minute there earns, not what a unit earns.",
+          answer: "What is left per minute on that machine",
+          why: "Time on that full machine, the bottleneck, is scarce. So look at what each minute there earns: the contribution per bottleneck minute. A unit that earns a lot but takes long can then lose. And the quickest product may earn just a little per minute.",
         },
         {
           hint: 'Suppose the order does not happen. Which spending would then not occur, and which would you have anyway?',
@@ -1142,15 +1142,15 @@ export default {
       title: "Make or buy",
       pre: [
         {
-          q: "A supplier offers a part for less than your own cost price. Part of that cost price is allocated overhead that stays if you buy, and your own capacity has nothing else to do. What do you compare with the supplier’s price?",
+          q: "Making a part yourself costs € 12 on paper, of which € 4 is for the building and the office. A supplier asks € 10. The machine and the people have no other work. What do you advise?",
           options: [
-            "The full own cost price, as that shows what the part costs",
-            "The material cost of the part, as the rest is paid anyway",
-            "The own cost price minus the overhead that stays anyway",
-            "The price the part is sold at to the customer, minus the margin",
+            "Buy, because that saves € 2 per part",
+            "Buy, because then the € 4 for the building goes too",
+            "Make it, because buying leaves you € 2 worse off",
+            "Make it, but then it first has to get below € 10",
           ],
-          answer: "The own cost price minus the overhead that stays anyway",
-          why: "Only the costs that disappear if you buy are relevant: the own cost price without the overhead that stays, against the supplier’s price.",
+          answer: "Make it, because buying leaves you € 2 worse off",
+          why: "You pay for the building and the office even if you buy. So making it costs at most € 8 extra per part, against € 10 at the supplier. Compare only costs that really disappear. If the machine did have other work, you would also count what that work would bring in.",
         },
       ],
       parts: [
@@ -1480,12 +1480,12 @@ export default {
         {
           q: "Sales says: “We want a 25% margin, so we add 25% to the cost price.” What is wrong with that?",
           options: [
-            "Nothing is wrong, as 25% on top of the cost is a 25% margin",
-            "That is a mark-up on cost; the margin on the price comes out below 25%",
-            "The quote is too high, as margin is counted on cost and not on price",
-            "It is a 25% margin on cost, so the margin on price is even higher",
+            "Nothing, as a 25% margin is 25% of the cost price",
+            "The margin on the price is then below 25%",
+            "The quote gets too high, as margin is about cost",
+            "The margin on the price is then above 25%",
           ],
-          answer: "That is a mark-up on cost; the margin on the price comes out below 25%",
+          answer: "The margin on the price is then below 25%",
           why: "Take a cost price of €100. With 25% added you ask €125, and the profit is €25. That is 25 out of 125, so 20% of the price. So always say what a percentage is of: of the cost or of the price.",
         },
         {
@@ -1951,15 +1951,15 @@ export default {
         },
         {
           hint: 'Think of your own money: which spending is used up once paid, and which leaves you with a thing you own?',
-          q: "A factory has two budgets: one for what it spends every month (opex) and one for things that last for years (capex). Which expense belongs in the second budget?",
+          q: "A factory has two budgets: one for running costs (opex) and one for things it buys and owns for years (capex). Which expense belongs in the second budget?",
           options: [
-            "The electricity bill for a whole year of the paint line",
-            "A subscription to planning software, paid per month",
-            "The wages for extra people in a busy month",
-            "A new laser cutter that will last for 12 years",
+            "The power for the paint line, € 300,000 a year",
+            "A subscription to software, signed for five years",
+            "The wages of three technicians with a permanent contract",
+            "A laser cutter of € 40,000, paid for in one go",
           ],
-          answer: "A new laser cutter that will last for 12 years",
-          why: "You buy the laser cutter once and use it for years. Power, wages and a subscription are gone as soon as you have used them, however high the bill is. That is why a machine usually needs a separate decision by management.",
+          answer: "A laser cutter of € 40,000, paid for in one go",
+          why: "After that the laser cutter belongs to the factory, which uses it for years. Power, wages and a subscription are gone as soon as you have used them, even if the amount is large or the contract is long. That is why a machine usually needs a separate decision by management.",
         },
         {
           q: "Last year €150,000 was spent on a study for a new line. Now management decides whether to go ahead. How does the €150,000 count?",
@@ -2066,15 +2066,15 @@ export default {
       title: "Payback, NPV and the investment case",
       pre: [
         {
-          q: "Two projects both pay back in three years. Project A keeps saving for ten years, project B stops saving after the three years. What does the payback time tell you about this difference?",
+          q: "Two projects cost the same and both pay back in three years. “Then it does not matter which one we choose”, says the director. What do you find out first?",
           options: [
-            "That project A is better, as it keeps on saving for longer",
-            "Nothing about it: payback time ignores what happens afterwards",
-            "That project B is better, as it carries less risk afterwards",
-            "That the two earn the same total over their whole life",
+            "How much each project saves per year in those three years",
+            "How long each project goes on saving money after that",
+            "Which project can start the soonest next year",
+            "Which project has the most support on the shop floor",
           ],
-          answer: "Nothing about it: payback time ignores what happens afterwards",
-          why: "Payback time counts only the years until the money is back. What happens after that, where the two projects differ, does not enter the figure.",
+          answer: "How long each project goes on saving money after that",
+          why: "Payback time stops counting as soon as the money is back. If one project goes on saving for seven years and the other saves nothing more, the first is far better, while the figure is the same. In the first three years they save the same in total; you already know that.",
         },
       ],
       parts: [
@@ -2387,7 +2387,7 @@ export default {
       said: "What engineers say: “Forty-one percent looks great on a slide, but the robot cell adds four times the value. Pick on NPV, then test the robot’s saving hard.”",
       recall: [
         {
-          q: "A machine costs €400,000 and saves €100,000 a year for 8 years. Later money counts for less: €1 a year for 8 years is worth €5.75 today in total. How do you work out what the machine is worth to the company today?",
+          q: "A machine costs €400,000 and saves €100,000 a year for 8 years. Later money counts for less: €1 a year for 8 years is worth €5.75 today. How do you work out what the machine brings in, in today’s money?",
           options: [
             "€100,000 times 8 years, and take off €400,000",
             "€400,000 divided by €100,000 a year",
@@ -2409,11 +2409,11 @@ export default {
           why: "With money you have now, you can earn something for two years. For later money you have to wait. At 10% a year the two amounts together are worth about €86,000 today. Counting back like this is called discounting.",
         },
         {
-          q: "You can choose only one project. Project A gives a 35% return and brings in €80,000, in today’s money, on top of the investment. Project B gives 18% and brings in €250,000. The company requires 8% and has the money. Which project is best for the company?",
+          q: "You can choose one project. A gives a 35% return and brings in €80,000 extra in today’s money. B gives 18% and brings in €250,000. The company requires 8% and has the money. Which project is best?",
           options: [
             "B, as it brings the company more money",
             "A, as it gives more return per euro",
-            "Neither, as the investment is not paid back in time",
+            "Neither project, as the percentages are too far apart",
             "They are equally good, as they both meet the required 8%",
           ],
           answer: "B, as it brings the company more money",
@@ -2505,15 +2505,15 @@ export default {
       title: "Defending a case at the investment board",
       pre: [
         {
-          q: "Engineering asks for money for a new investment. Their last five requests delivered on average 65% of the promised saving. What does a sensible controller do?",
+          q: "Engineering asks for money for an investment. Their last five requests delivered on average 65% of the promised saving. They say: “This time we calculated better.” What do you do as the controller?",
           options: [
-            "Approve it as presented; past cases say nothing about this one",
-            "Reject it until engineering proves its track record",
-            "Test it at about 65% of the promised saving too",
-            "Add 35% to the investment instead of cutting savings",
+            "Approve it, if they explain how they calculate better now",
+            "Reject it, until an earlier request still reaches its goal",
+            "Check whether it still works out if two thirds is delivered",
+            "Add 35% to the investment they ask for, as a buffer",
           ],
-          answer: "Test it at about 65% of the promised saving too",
-          why: "The track record is the best evidence of realism. If the case still clears the hurdle at 65%, it is robust.",
+          answer: "Check whether it still works out if two thirds is delivered",
+          why: "A better calculation is still their own estimate. What really happened five times is the strongest evidence. If the investment is still good enough with two thirds of the saving, you can say yes with confidence. A buffer on the amount does not help: the costs were not the problem, the saving was.",
         },
       ],
       parts: [
@@ -2972,15 +2972,15 @@ export default {
       title: "Putting a price on waste",
       pre: [
         {
-          q: "A factory counts which parts are rejected most often. Cheap bolts are at the top. Now it makes the same list again, but by the money the rejects cost. What can change?",
+          q: "This year a factory rejected 1,000 bolts at € 0.05 and two cabinets at € 400. The team wants to tackle the most faults first: the bolts. What do you say?",
           options: [
-            "The order stays the same, as more rejects cost more money",
-            "A few expensive parts can end up above the bolts",
-            "The list gets shorter, as small amounts do not count",
-            "The bolts rank even higher, as they are rejected most often",
+            "“Good, because a thousand faults together cost the most.”",
+            "“Start with the cabinets, because more money is lost there.”",
+            "“Good, because bolts are something you can improve quickly.”",
+            "“Tackle them both, because any fault counts just as much.”",
           ],
-          answer: "A few expensive parts can end up above the bolts",
-          why: "A thousand bolts at 5 cents cost €50; two cabinets at €400 cost €800. If you only count pieces, you may be working on the bolts while the money leaks away at the cabinets. A list from large to small like this is called a Pareto.",
+          answer: "“Start with the cabinets, because more money is lost there.”",
+          why: "A thousand bolts at 5 cents cost € 50; two cabinets at € 400 cost € 800. If you only count pieces, you work on the bolts while the money leaks away at the cabinets. A quick result is nice, but brings in € 50 at most. So make such a list, a Pareto, in euros too.",
         },
       ],
       parts: [
@@ -3074,15 +3074,15 @@ export default {
       said: "What engineers say: “Scrap at cost price is a nice big number. Scrap at variable cost is the one finance will sign.”",
       recall: [
         {
-          q: "A plant scraps 2,000 parts a year at a step with spare capacity, and each scrapped part carried €8.50 of variable cost. How do you find the cash cost of this scrap per year?",
+          q: "A machine has time to spare. One part costs € 8.50 in material and power, plus € 4 for building and machine. It sells for € 20. One part is rejected and made again. What does that cost?",
           options: [
-            "2,000 times the full cost price, with fixed costs and overhead included",
-            "2,000 times the selling price the customer would have paid",
-            "2,000 times the €8.50 of variable cost the part carried",
-            "2,000 times €8.50 of variable cost plus a share of fixed costs",
+            "€ 12.50, because that is the full cost price",
+            "€ 20, because the customer would have paid that",
+            "€ 8.50, because you pay the rest anyway",
+            "€ 11.50, because that is what one part leaves you",
           ],
-          answer: "2,000 times the €8.50 of variable cost the part carried",
-          why: "At a step with spare capacity only the variable cost put in is really lost, here €8.50 a part, so about €17,000 a year. The full cost price includes fixed costs that are paid anyway.",
+          answer: "€ 8.50, because you pay the rest anyway",
+          why: "There is time to spare, so you simply make a new part and the customer still pays. Only the material and the power are really lost. Building and machine cost the same, with or without rejects. If the machine has no time to spare, you also miss a sale and it gets much more expensive.",
         },
         {
           q: "Rework takes 6 hours a week, all on overtime, at a wage of €38 an hour. The engineer prices it at €38 an hour. What is wrong?",
@@ -3097,15 +3097,15 @@ export default {
         },
         {
           hint: 'Check all four: is this money to prevent a fault, to find it, or because it happened? And who notices it?',
-          q: "Mistakes are dearest when the customer finds them. What they cost then is called external failure cost. Which of these is an example?",
+          q: "Mistakes are dearest when the product is already out of the door. What they cost then is called external failure cost. Which of these is an example?",
           options: [
-            "Refunding a buyer for pumps that turn out to leak",
-            "Checking a suspect batch before shipping it",
-            "Repairing mistakes that the in-house test found",
-            "Teaching operators to spot mistakes earlier",
+            "Pumps that leak at the customer’s are swapped for free",
+            "Pumps for a regular customer get an extra careful check",
+            "A pump that leaks on your test is repaired before it leaves",
+            "Operators learn what customers often complain about",
           ],
-          answer: "Refunding a buyer for pumps that turn out to leak",
-          why: "The pumps were at the customer’s already. Then you also pay for transport, investigation and lost trust. Repair in-house is cheaper: that is internal failure cost. Checking belongs to the cost of inspection, and training prevents the mistake.",
+          answer: "Pumps that leak at the customer’s are swapped for free",
+          why: "The pumps had already left. Then you also pay for transport, investigation and lost trust. A pump that leaks on your own test is cheaper: that is internal failure cost. An extra check belongs to the cost of inspection, and training prevents mistakes.",
         },
         {
           q: "Rework is done in normal hours by operators who would otherwise wait for material. What cash saving does stopping the rework bring?",
@@ -3314,7 +3314,7 @@ export default {
       said: "What controllers say: “Your stock cut is real cash. It also takes three hundred thousand out of this year’s profit. Let’s tell the board now.”",
       recall: [
         {
-          q: "A factory adds €30 to each unit for fixed costs, such as rent. For units in stock it only counts that €30 as a cost in the year of sale. This year it makes 4,000 units more than it sells. What happens to this year’s profit?",
+          q: "A factory counts €30 of rent in each unit. For units in stock that €30 becomes a cost in the year of sale. This year it makes 4,000 units more than it sells. What happens to this year’s profit?",
           options: [
             "It looks higher, as part of the rent moves to a later year",
             "It looks lower, as the extra units are booked as a loss",
@@ -3325,7 +3325,7 @@ export default {
           why: "That puts 4,000 times €30, so €120,000 of rent, into the stock instead of into this year’s costs. The profit looks better, while not one extra euro came in. Counting this way is called absorption costing.",
         },
         {
-          q: "The steps for a product family, together a value stream, cost €180,000 a week. 4,500 units are shipped, so €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit?",
+          q: "A production line costs €180,000 a week and ships 4,500 units: €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit shipped?",
           options: [
             "It falls to €36, as the line can now make more",
             "It rises, as the extra capacity costs money too",
@@ -3333,7 +3333,7 @@ export default {
             "It stays €40, as no more units are shipped",
           ],
           answer: "It stays €40, as no more units are shipped",
-          why: "Average cost per unit is the cost of the value stream divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
+          why: "The average cost is the cost of the line (the value stream) divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
         },
         {
           q: "In many factories part of the rent counts in the value of the stock. That rent only lowers the profit when the units are sold. Why does a Lean accountant criticise this?",

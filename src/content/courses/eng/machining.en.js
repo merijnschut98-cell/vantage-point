@@ -301,7 +301,7 @@ export default {
           why: 'Fast past the edge gives heat, so wear. More feed puts the grooves further apart. A thin shaft has a short circumference and must turn more often for the same speed. And a deeper cut takes a thicker layer.',
         },
         {
-          q: 'You hear and see the following while turning. Which things point to a problem with the cut? Choose all that apply.',
+          q: 'You hear and see the following while turning. Which things point to a problem with the cut? Select all that apply.',
           kind: 'all',
           options: ['A steady hiss', 'A high whine or screech', 'Chips that break into short curls', 'Long strings of chips wrapping around the part', 'A wavy surface after the cut'],
           answers: ['A high whine or screech', 'Long strings of chips wrapping around the part', 'A wavy surface after the cut'],
@@ -479,10 +479,10 @@ export default {
       title: 'Turn-mill centres: everything in one setup',
       pre: [
         {
-          q: 'A flange is turned on a lathe today, and then gets its bolt holes on a milling machine. What is the biggest gain if one machine does both?',
-          options: ['A lower hour rate, because one simpler machine does both jobs', 'One setup: less waiting, and the holes sit true to the part', 'No CNC program is needed for the second operation', 'The tools last longer when they stay in one machine'],
-          answer: 'One setup: less waiting, and the holes sit true to the part',
-          why: 'Every time a part is clamped again it costs time and shifts a little. In one setup everything stays on the same reference.',
+          q: 'A flange is turned on a lathe and then gets its bolt holes on a milling machine. There is a machine that can do both, but it costs more per hour. Why can it still pay off?',
+          options: ['Drilling the holes goes much faster on such a machine', 'The flange is clamped once and does not have to wait', 'You no longer have to program the place of the holes', 'The tools wear less, because they stay in one machine'],
+          answer: 'The flange is clamped once and does not have to wait',
+          why: 'Every time a part is clamped again it costs time and shifts a little. It also often sits waiting for the next machine. Clamped once, the holes sit true to the turned faces. The drilling itself takes just as long, and programming is still needed.',
         },
       ],
       parts: [
@@ -636,11 +636,11 @@ export default {
       title: 'Milling: the machining centre',
       pre: [
         {
-          q: 'A block of steel has to be milled, drilled and tapped. On the plain milling machine the operator changes the tool every time. A machining centre does it all in one go. How is that possible?',
-          hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
-          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and changes its own tools', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
-          answer: 'It is CNC-controlled and changes its own tools',
-          why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
+          q: 'A block of steel has to be milled, drilled and tapped. A machining centre does that in one go, while the operator does something else. How is that possible?',
+          hint: 'Milling, drilling and tapping each need something else.',
+          options: ['One tool can do the milling, drilling and tapping', 'The machine keeps picking up another tool by itself', 'The block moves on to a next machine by itself', 'Three tools are turning in the block at the same time'],
+          answer: 'The machine keeps picking up another tool by itself',
+          why: 'Milling, drilling and tapping need different tools, and these take their turn one after another. On a plain milling machine the operator changes them. A machining centre has a magazine full of tools and changes them itself in a few seconds, following the program. The block stays clamped all that time.',
         },
       ],
       parts: [
@@ -715,11 +715,11 @@ export default {
           why: 'A round cutter cannot fit into an inside corner, but on an outline it goes around the outside of the corner. Both straight sides are cut right to the end, so they meet in a sharp edge.',
         },
         {
-          q: 'Which tool do you use to make the large top face of a block flat in a few passes?',
+          q: 'A rough steel block of 20 by 20 centimetres has to be made flat on top, in a few passes. Which tool does the machinist put in the machine?',
           hint: 'For each tool, think what shape it leaves on a part.',
-          options: ['A reamer', 'A face mill', 'A tap', 'A lathe tool'],
-          answer: 'A face mill',
-          why: 'A face mill is a wide disc with inserts all around, made for milling flat faces.',
+          options: ['A reamer: it brings a hole in a block to size', 'A face mill: a wide disc with inserts all around', 'A tap: it cuts a screw thread in a hole', 'An end mill: a narrow rod for slots and sides'],
+          answer: 'A face mill: a wide disc with inserts all around',
+          why: 'A face mill takes a wide strip, so after a few passes the face is done. An end mill can do it too, but it is narrow: then you need many more passes and you see the ridges in between. A reamer and a tap work in a hole.',
         },
         {
           q: 'A milling machine with an upright spindle moves along three axes. X and Y usually shift the table: left-right and front-back. What does Z do?',
@@ -897,7 +897,7 @@ export default {
           why: 'You first choose the bite per tooth (fz), and from it follows how fast the table moves (vf). The two a’s say how big the cut is: ap along the length of the cutter, ae sideways. Mix those up and the cutter may break.',
         },
         {
-          q: 'An operator lets a cutter spin faster, but does not change how fast the part moves underneath it. What can go wrong? Choose all that apply.',
+          q: 'An operator lets a cutter spin faster, but does not change how fast the part moves underneath it. What can go wrong? Select all that apply.',
           kind: 'all',
           options: ['The cutting edge breaks because the chip is too thick', 'The cutting edge scrapes instead of cutting', 'The cutting edge stays sharp for longer', 'The cutting edge gets warmer', 'The cutting edge wears faster'],
           answers: ['The cutting edge scrapes instead of cutting', 'The cutting edge gets warmer', 'The cutting edge wears faster'],
@@ -1033,7 +1033,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In climb milling each tooth starts with a thick chip and ends thin. What does that bring on a modern CNC machine? Choose all that apply.',
+          q: 'In climb milling each tooth starts with a thick chip and ends thin. What does that bring on a modern CNC machine? Select all that apply.',
           kind: 'all',
           options: ['The tooth rubs first and then starts to cut', 'Less heat arises at the tooth', 'The cutter lasts longer', 'The chip stays stuck to the tooth', 'The table jerks forward because of play'],
           answers: ['Less heat arises at the tooth', 'The cutter lasts longer'],
@@ -1343,10 +1343,10 @@ export default {
           why: 'A twist drill has no sharp edge in the middle of its point, so on a smooth face it slides sideways first. That is walking. A short, stiff centre drill makes a dimple beforehand, and there the cone point finds its grip.',
         },
         {
-          q: 'Put the steps for making an ordinary bolt hole in order.',
+          q: 'A steel plate needs a hole for a pin that fits tightly. The hole may be off by one hundredth of a millimetre at most. In what order do you make it?',
           kind: 'order',
-          items: ['Make a starting dimple with a spot drill', 'Drill the hole with the twist drill', 'If needed, make the hole accurate with a second tool'],
-          why: 'First the dimple so the drill does not walk, then drilling, and only if the drawing asks for a tight tolerance does a second tool follow.',
+          items: ['Make a dimple in the right place with a short, stiff drill', 'Drill a slightly undersized hole in that dimple with a twist drill', 'Bring that hole to the right size with a reamer'],
+          why: 'Without a dimple the twist drill walks away over the smooth steel. A drilled hole is soon off by a few hundredths, and that is too coarse for this pin. The reamer takes off one more thin layer. It follows the hole that is there, so it does not straighten a crooked one.',
         },
       ],
       situation: {
@@ -1506,7 +1506,7 @@ export default {
           why: 'The capital letter belongs to the hole, the small letter to the pin. The hole stays H7 and you choose the pin to go with it: g6 comes out just smaller and slides, p6 comes out bigger and grips. A gauge quickly feels whether the hole is right.',
         },
         {
-          q: 'You cut a thread in a hole that does not go through the part. You do that with a tap, a thin tool shaped like a screw. What can go wrong? Choose all that apply.',
+          q: 'You cut a thread in a hole that does not go through the part. You do that with a tap, a thin tool shaped like a screw. What can go wrong? Select all that apply.',
           kind: 'all',
           options: ['The tap breaks', 'The hole gets much deeper because of the tap', 'The chips cannot get out', 'An almost finished part is scrapped', 'The distance between the threads changes'],
           answers: ['The tap breaks', 'The chips cannot get out', 'An almost finished part is scrapped'],
@@ -1540,10 +1540,10 @@ export default {
       title: 'Deep-hole drilling: getting the chips out',
       pre: [
         {
-          q: 'Why is a hole 20 mm deep at Ø2 much harder than a hole 20 mm deep at Ø20?',
-          options: ['Because thin drills cost more and the machine must slow down a lot', 'Because the coolant is thinner in small holes', 'Because the spindle has to turn slower for thin drills', 'Because the hole is ten times as deep as wide, so chips cannot escape'],
-          answer: 'Because the hole is ten times as deep as wide, so chips cannot escape',
-          why: 'The thin hole is 20 / 2 = 10 times as deep as wide, the thick one just once. In a narrow, deep shaft the grooves of the drill fill up with chips. Then it gets hot and breaks. So the depth in millimetres says little.',
+          q: 'A drill 20 mm thick makes a hole 20 mm deep without trouble. A drill 2 mm thick, at the right speed, keeps breaking at the same depth. What probably helps most?',
+          options: ['Pushing harder, so the drill is in the hole for less time', 'Taking a drill of harder steel, which wears less quickly', 'Using thicker coolant, which sticks better', 'Pulling the drill back now and then, so the metal curls come out'],
+          answer: 'Pulling the drill back now and then, so the metal curls come out',
+          why: 'The thin hole is ten times as deep as it is wide, the thick one just once. In such a narrow shaft the grooves of the drill fill up with chips (metal curls). It jams and breaks. Pushing harder makes more chips, and harder steel breaks sooner.',
         },
       ],
       parts: [
@@ -1813,11 +1813,11 @@ export default {
           why: 'The distance follows from the deviation sideways and upwards together, so measure first. That distance is a radius, but the tolerance on the drawing is a diameter. That is why you double it, or you accept too much.',
         },
         {
-          q: 'What can make the position of a hole shift? Choose all that apply.',
+          q: 'In a batch of steel plates the holes have the right size, but they sit a little off their place. Which causes do you check? Select all that apply.',
           kind: 'all',
-          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A demand on the drawing that is too tight', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
-          answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
-          why: 'A drill can slide sideways at the start, a tool that sticks out far bends, a wrong zero point shifts everything, and in a poor fixture the part lies askew. A tight demand moves nothing. It just leaves less room for these mistakes.',
+          options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A blunt reamer, which brings the drilled hole to size', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
+          answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the plate does not sit well'],
+          why: 'A drill can slide away at the start, a long tool bends sideways, a wrong zero point shifts everything and in a poor fixture the plate lies askew. A reamer follows the hole that is already there. If it is blunt, the size or the wall gets worse, but the place stays the same.',
         },
       ],
       situation: {
@@ -1975,10 +1975,10 @@ export default {
           why: 'It is mainly G00 and G01 that you must keep apart. G01 cuts calmly, G00 goes at full speed and is meant for air. If G00 slips in where there is metal, the tool crashes.',
         },
         {
-          q: 'Put in the right order what a careful setter does after a changeover.',
+          q: 'A setter has changed the milling machine over for an order of 200 parts. He wants no crash and no 200 bad parts. In what order does he work?',
           kind: 'order',
-          items: ['Measure and enter the zero point and the tool lengths', 'Let the program run slowly, line by line', 'Measure the first part in full', 'Start the series'],
-          why: 'With wrong zero points the tool crashes on its first move, so those come before the trial run. Only then is there a part to measure. And only when that part is good do you know that the rest of the batch can be good too.',
+          items: ['Enter the zero point and the lengths of the tools', 'Let the program make the first part, line by line', 'Measure that first part in full', 'Let the machine make the other 199 parts'],
+          why: 'With a wrong zero point the tool crashes on its first move, so that comes first. Line by line he can still stop in time. Only then is there a part to measure. And only when that is good may the rest of the batch follow.',
         },
       ],
       situation: {
@@ -2433,10 +2433,10 @@ export default {
           why: 'The file in CAM is the original, and the mistake is still in there. For a new order the company makes code from it again. So always pass a fix at the machine on to the programmer.',
         },
         {
-          q: 'Each new program first runs slowly on the machine as a trial. A company sees that this takes hours for most programs. What does that point to most?',
-          options: ['That mistakes in the programs are found too late', 'That the machine cannot run fast enough after programming', 'That a faster operator is needed for the trial run', 'That the tools in the machine do not last long enough'],
-          answer: 'That mistakes in the programs are found too late',
-          why: 'If you trust a program, you let it run smoothly. Hours of step by step mean that mistakes are only found at the expensive machine. Better simulation and fixed templates move that work to the computer.',
+          q: 'Each new program first runs step by step on the milling machine as a trial. That takes hours, while the machine makes nothing. The operators are experienced, but keep finding mistakes in it. Where is the most time to be won?',
+          options: ['On the computer: simulate the program and the whole machine', 'At the machine: teach the operators to fix mistakes faster', 'In the trial run: go straight to full speed the first time', 'In the planning: do the trial runs of new programs at night'],
+          answer: 'On the computer: simulate the program and the whole machine',
+          why: 'The mistakes are already in the program, but only show at the expensive machine. A simulation finds them earlier, while the machine keeps working. Fixing faster shortens the search, but the mistakes keep coming. Trial runs at night just move the hours. Going straight to full speed is dangerous: a mistake then becomes a crash.',
         },
         {
           q: 'A workshop mostly makes small batches, with new parts all the time. For each one somebody has to make a program and carefully try it out. What makes that cheapest per program?',
@@ -2447,10 +2447,10 @@ export default {
       ],
       practice: [
         {
-          q: 'From drawing to machine: put the steps of a new program in the right order.',
+          q: 'A programmer gets the drawing of a new product for the milling machine. A crash on the machine costs an expensive spindle. In what order does he work?',
           kind: 'order',
-          items: ['Create the path in CAM', 'Translate the path into the machine’s G-code', 'Check that G-code on a digital model', 'Trial run on the real machine'],
-          why: 'Without a path there is nothing to translate. You simulate only after translating, because then you check the code the machine really gets. And the trial run comes last: a crash on the screen is free, on the machine it is not.',
+          items: ['Choose in CAM software which path the cutter follows', 'Let a postprocessor translate that path into code for this machine', 'Simulate the translated code, with the clamps in view', 'Trial run the checked code line by line on the machine'],
+          why: 'You simulate only after translating, because then you check the code the machine really gets; something can go wrong in translation too. The trial run comes last. A crash on the screen is free, on the machine it is not. If the clamp is wrong in the model, the simulation misses it.',
         },
         {
           q: 'You often make a program for a CNC machine on the computer, with CAM software. You come across these words there. What does each mean?',
@@ -2490,10 +2490,10 @@ export default {
       title: 'Cutting tools: materials, inserts and holders',
       pre: [
         {
-          q: 'Why do most CNC shops cut with carbide tools rather than tool steel (HSS)?',
-          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts at least three to four times faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
-          answer: 'Carbide stays hard when hot, so it cuts at least three to four times faster',
-          why: 'Fast cutting makes heat. HSS then goes soft and is soon blunt, carbide does not. In plain steel an HSS drill runs at about 20 to 30 metres per minute, a carbide one at about 80 to 120. That saves machine time, which costs more than the tool.',
+          q: 'A carbide drill is much more expensive than a drill of tool steel (HSS). Still, most CNC shops work with carbide. What is the main reason?',
+          options: ['It takes knocks better, so it breaks less quickly', 'It stays hard when it gets hot, so it cuts much faster', 'It is easier to sharpen on the shop floor', 'It is needed because tool steel is too soft for steel'],
+          answer: 'It stays hard when it gets hot, so it cuts much faster',
+          why: 'Fast cutting makes heat. HSS then goes soft and blunt, carbide does not. In plain steel a carbide drill may run three to four times as fast. That saves machine time, which costs more than the drill. Carbide takes knocks worse, in fact: it is brittle.',
         },
       ],
       parts: [
@@ -2735,9 +2735,9 @@ export default {
       recall: [
         {
           q: 'A CNC machine counts how many minutes a tool has been cutting. The workshop has set a limit. What does the machine do when that limit is reached?',
-          options: ['Carry on until the tool breaks', 'Take a spare tool or stop for a change', 'Count from zero again, without changing anything', 'Go on cutting more slowly with the same tool'],
+          options: ['Cut on until the size of a part is no longer right', 'Take a spare tool or stop for a change', 'Correct the size for the wear and then carry on', 'Go on cutting more slowly with the same tool'],
           answer: 'Take a spare tool or stop for a change',
-          why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. If a spare tool is ready, the machine simply runs on.',
+          why: 'The limit is set on purpose a little before the moment the edge usually gives out. So you change in time, and not only when a part is scrapped or a tool has broken. Correcting the size or cutting more slowly does not make a worn edge sharp. If a spare tool is ready, the machine simply runs on.',
         },
         {
           q: 'A milling machine has run the same program with the same cutter for hours. What tells you the cutter is getting dull?',
@@ -2777,7 +2777,7 @@ export default {
           why: 'The wear shows you what to change. An even dull strip is normal. A crater points to too much heat: go slower. Chipping points to knocks or vibration: clamp more rigidly. Material welded on points to cutting too slowly.',
         },
         {
-          q: 'Put the steps of tool management for the next order in the right order.',
+          q: 'A milling machine stands still for a long time at each order, because the setter is still looking for his tools and measuring them. In what order does he work, so that the machine waits as briefly as possible?',
           kind: 'order',
           items: ['Collect the tools for the order', 'Measure length and radius on the presetter', 'Load the tools with their sizes into the magazine', 'Start the order'],
           why: 'Collecting and measuring happen outside the machine, then you load everything, and only then does the order start, so the spindle does not have to wait.',
@@ -2926,7 +2926,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You turn the same shaft, but let the metal move past the cutting edge faster. What happens? Choose all that apply.',
+          q: 'You turn the same shaft, but let the metal move past the cutting edge faster. What happens? Select all that apply.',
           kind: 'all',
           options: ['The cutting time per part becomes shorter', 'The cutting edge lasts longer', 'The cutting edge lasts much shorter', 'The size of the shaft gets smaller by itself', 'The cutting edge stays just as cool'],
           answers: ['The cutting time per part becomes shorter', 'The cutting edge lasts much shorter'],
@@ -3428,7 +3428,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A hole must be accurate to a hundredth of a millimetre. Which instruments can you use for it? Choose all that apply.',
+          q: 'A hole must be accurate to a hundredth of a millimetre. Which instruments can you use for it? Select all that apply.',
           kind: 'all',
           options: ['A steel ruler', 'A tape measure', 'A bore gauge with small measuring pins', 'A plug that does or does not fit in', 'A micrometer that closes round a pin'],
           answers: ['A bore gauge with small measuring pins', 'A plug that does or does not fit in'],
@@ -3600,7 +3600,7 @@ export default {
           why: 'If one person differs from himself, it is often the gauge. If people differ from each other, it is the way of measuring. A fine display solves neither. A gauge R&R shows which part is the largest.',
         },
         {
-          q: 'You measure parts with a gauge that shows something different time after time. What can that lead to in practice? Choose all that apply.',
+          q: 'You measure parts with a gauge that shows something different time after time. What can that lead to in practice? Select all that apply.',
           kind: 'all',
           options: ['A process that improves by itself', 'Good parts are rejected', 'Bad parts get through', 'A tolerance that automatically becomes wider', 'The figure for your process (the Cpk) says little'],
           answers: ['Good parts are rejected', 'Bad parts get through', 'The figure for your process (the Cpk) says little'],

@@ -390,15 +390,15 @@ export default {
           "why": "A shift is six or more points in a row on one side of the median. Five falling points are a trend, one striking point is an outlier and a lower average can be noise."
         },
         {
-          "q": "A chart shows downtime per week, with a line at the old middle value. Six or more points in a row on one side suggest a real change. You see five weeks below it, one week exactly on the line and two more below. What do you conclude?",
+          "q": "A chart shows downtime per week, with a line at the old middle value. After your improvement five weeks lie below the line, then one exactly on it, and then two more below. What do you conclude?",
           "options": [
-            "There is nothing to see: the point on the line breaks the run, so you start counting again",
-            "It is too early: you need at least ten points below the line before you can say anything",
-            "There is a downward trend, because the points are low and they stay low as well",
-            "Something has really changed: you skip the point on the line, so it is seven in a row"
+            "Nothing yet, because the run stops after five weeks",
+            "Nothing yet, because you need ten weeks below the line",
+            "A downward trend, because the weeks stay low",
+            "A real change, because there are seven in a row"
           ],
-          "answer": "Something has really changed: you skip the point on the line, so it is seven in a row",
-          "why": "A point exactly on the line picks no side. It does not count and it does not break the run either. Five and two make seven, more than six. Such a run is called a shift. A trend is different: each point is then lower than the one before."
+          "answer": "A real change, because there are seven in a row",
+          "why": "The week on the line picks no side: you skip it, so five and two make seven in a row. From six on, chance is unlikely. Such a run is called a shift. In a trend each point is lower than the one before, and you don’t see that here."
         },
         {
           "q": "Three months after your project you look at weekly downtime in a chart. For the last five weeks each point has been slightly higher than the one before. All points are still below the middle value from before the project (the median). What do you do?",
@@ -696,13 +696,13 @@ export default {
         {
           "q": "Breakdowns on a line rose from 12 to 15 a month, but the line also ran many more hours. How do you make the comparison fair?",
           "options": [
-            "Keep counting breakdowns per month, because a breakdown is a breakdown",
-            "Calculate breakdowns per 100 running hours, in the baseline and after",
-            "Take the month with the most breakdowns as the yardstick",
-            "Leave the running hours out of the comparison, so the breakdowns stand on their own"
+            "Count breakdowns per month, but over a longer period",
+            "Count breakdowns per 100 running hours, before and after",
+            "Compare the two months with the most breakdowns",
+            "Leave the months with extra running hours out of it"
           ],
-          "answer": "Calculate breakdowns per 100 running hours, in the baseline and after",
-          "why": "More running hours give more chances for a breakdown, even if the process got better. Per 100 running hours you compare the chance per hour rather than the total."
+          "answer": "Count breakdowns per 100 running hours, before and after",
+          "why": "More running hours give more chances for a breakdown, even if the process got better. Per 100 running hours you compare the chance per hour rather than the total. Counting longer does not help, because those extra hours still weigh in. And if you leave out the busy months, you throw your measurements away."
         }
       ],
       "practice": [
@@ -759,15 +759,15 @@ export default {
           "why": "The method needs the same course before the project. A different course calls for another line, the same course gives confidence, and a difference in level is no objection."
         },
         {
-          "q": "A maintenance project that also reduces downtime ran on your line at the same time. Downtime fell. What is the fairest thing to do?",
+          "q": "Downtime on a line fell by 20 hours a month. Your project ran there, and at the same time a maintenance project with the same goal. What do you put in your final report?",
           "options": [
-            "Claim the whole effect, because your project reported it first",
-            "Claim nothing, because the effect cannot be separated cleanly",
-            "Claim the effect together, or split it with a justification, such as a measurement per measure",
-            "Give half to the one and half to the other, because that is easy to explain"
+            "“Our project has saved 20 hours of downtime a month.”",
+            "“It is impossible to say what our project saved.”",
+            "“Together with maintenance we saved 20 hours.”",
+            "“Both projects saved 10 hours a month.”"
           ],
-          "answer": "Claim the effect together, or split it with a justification, such as a measurement per measure",
-          "why": "Two measures give one measured result. Claiming together or splitting with a justification can be defended; a split by feeling cannot, and claiming nothing leaves a gain on the table."
+          "answer": "“Together with maintenance we saved 20 hours.”",
+          "why": "This is what you really know: two projects, one result. Half for each sounds fair, but nobody measured those 10 hours. If you want to split it, you need a justification, such as a measurement per measure. Claiming nothing sells your own work short."
         }
       ],
       "situation": {
@@ -953,15 +953,15 @@ export default {
           "why": "Net per month: 5,500 − 1,000 = 4,500 euro. 36,000 / 4,500 = 8 months. 6.5 divides by the gross benefit, 5.5 adds the ongoing cost to it and 36 divides by the ongoing cost."
         },
         {
-          "q": "After eight weeks the sponsor asks for a yearly amount. The plant runs 46 weeks a year and those eight weeks fell in a quiet summer. What is the best way to convert the effect?",
+          "q": "For eight weeks you measured how many euros an improvement saves per week. It was a quiet summer. The plant runs 46 weeks a year. The sponsor asks for the amount per year. What is the best calculation?",
           "options": [
-            "The median of the best four weeks times 46, because they show what the line can do",
-            "The median of all eight weeks times 46, with a correction for the quiet season",
-            "The average of the eight weeks times 52, because that gives you a whole year",
-            "The median of all eight weeks times 46, without saying anything about the season"
+            "The median of the best four weeks times 46, as they show what is possible",
+            "The median of the eight weeks times 46, corrected for how busy it is",
+            "The average of the eight weeks times 52, as that is a whole year",
+            "The median of the eight weeks times 46, as the plant runs that long"
           ],
-          "answer": "The median of all eight weeks times 46, with a correction for the quiet season",
-          "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. Saying nothing about the season stretches the quiet summer weeks without correction, so the yearly amount is off."
+          "answer": "The median of the eight weeks times 46, corrected for how busy it is",
+          "why": "The median, the middle week, does not shift with one outlier, and 46 is the real number of running weeks. But a quiet summer is not like the rest of the year. Without a correction you carry that quiet over into the busy months, and the amount is off."
         },
         {
           "q": "The controller asks how sure your yearly amount is. The effect is measured at about 60,000 euro, but it depends on the busy autumn and the ramp-up. How do you present it?",
@@ -1126,15 +1126,15 @@ export default {
       "title": "Formal acceptance",
       "pre": [
         {
-          "q": "When do you agree acceptance criteria, the measurable conditions that say the project is done?",
+          "q": "You start a project that has to cut the number of cancelled jobs. When do you agree with the client which figure makes the project a success?",
           "options": [
-            "At the end of the project, once you know what has actually been achieved",
-            "At the start of the project, written down in the project charter",
-            "Halfway, as soon as the team knows the details of the delivery",
-            "At sign-off, together with the sponsor in the closing meeting"
+            "At the end, once it is clear what was feasible",
+            "At the start, and you put it in the written assignment",
+            "Halfway, as soon as the first results are in",
+            "In the last meeting, just before the client signs"
           ],
-          "answer": "At the start of the project, written down in the project charter",
-          "why": "Criteria agreed at the end become a negotiation; at the start they are a goal. The project charter is the short written agreement on goal, scope and roles."
+          "answer": "At the start, and you put it in the written assignment",
+          "why": "If you agree it later, it becomes a negotiation: you name a figure you have already reached, the client wants more. At the start it is a goal you work towards together. Such agreements are called acceptance criteria."
         }
       ],
       "parts": [
@@ -1724,16 +1724,16 @@ export default {
           "why": "Template: 14,000 − 8,000 = 6,000. Order screen: 7,000 − 2,000 = 5,000. The rack loses 3,000, so you leave it, whatever is already in it. 8,000 finishes the rack too, 21,000 leaves out the costs and 27,000 adds up every return."
         },
         {
-          "q": "You stop a project in the middle of a changeover of four lines, after the steering group has decided so. Which end state of that changeover is a safe stopping point?",
+          "q": "The steering group stops your project halfway. Two of the four lines already work the new way, and the operators often switch lines. You have two weeks left. How do you best leave the lines behind?",
           "hint": "Picture the first shift after you have gone. What could confuse them in each state?",
           "options": [
-            "Two lines on the new standard and two on the old one, with a plan for later",
-            "The state at the last invoiced milestone, even if the lines differ from one another because of it",
-            "The state in which the budget has run out and the stop decision is official",
-            "A recorded state in which the lines run on one way of working, without the project"
+            "As they are now, with a plan for the other two",
+            "As they are now, with a clear explanation at each line",
+            "Each crew chooses for itself which way it goes on with",
+            "All four on one way, if need be the old one again"
           ],
-          "answer": "A recorded state in which the lines run on one way of working, without the project",
-          "why": "A safe stopping point is a stable, recorded state in which the line can run without you. Two ways of working side by side confuse the line as soon as you are gone."
+          "answer": "All four on one way, if need be the old one again",
+          "why": "Without you the work has to carry on by itself. Someone who switches lines mixes up two ways, even with a good explanation. Going back to the old way feels like a loss, but everybody knows it. And nobody carries out a plan without a project. This is called a safe stopping point."
         },
         {
           "q": "The client wants to finish the half-built cell “because half is already paid for”. The steering group has stopped the project. What do you say?",
@@ -1851,15 +1851,15 @@ export default {
       "title": "Handing over registers and residual risks",
       "pre": [
         {
-          "q": "At the close of a line move one risk is still open: the cleaning validation after an allergen changeover, the check that no traces of, say, nuts remain, has not been repeated at the new location. What do you do with it?",
+          "q": "You are closing a line move. Nobody has checked whether traces of nuts remain after cleaning. Until that check the line only makes products with nuts. The line team can do the check. What do you do with this risk?",
           "options": [
-            "Close it with the project, because the risk belongs to the move and the move is done",
-            "Mention it in the final report, so the sponsor knows if they read it",
-            "Hand it to the line’s risk register, with an owner and a date",
-            "Keep the project open until the validation at the new location has been repeated"
+            "Close it with the project, as the line team knows the check is still due",
+            "Put it in the final report, with advice to the sponsor",
+            "Put it on the line’s risk list, with an owner and a date",
+            "Keep the project open until the check at the new location is done"
           ],
-          "answer": "Hand it to the line’s risk register, with an owner and a date",
-          "why": "A risk does not disappear when the project stops. In the line’s register it has an owner who is still there after you."
+          "answer": "Put it on the line’s risk list, with an owner and a date",
+          "why": "A risk does not disappear when the project stops. On the line’s list it has an owner who is still there after you. The measure must go with it: no products without nuts until the check is passed. Keeping the project open sounds safe, but the line team does the check anyway. Advice in a report has no owner."
         }
       ],
       "parts": [
@@ -2003,15 +2003,15 @@ export default {
           "why": "A risk lapses when it can no longer happen. The crane has left, so it cannot fail during the lift any more. An application that is in, a contract still running or a healthy year so far leaves the risk possible."
         },
         {
-          "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the client may cut the aftercare budget next year” go?",
+          "q": "You are handing a project over to the client. The controller says: “Management will talk about the aftercare budget next month. It may be scrapped.” On which list do you put that?",
           "options": [
-            "In the issue log, because it is a problem with the budget",
-            "In the risk register, because it may still happen",
-            "In the decision log, because someone decided to set the budget",
-            "In the closing report, because it does not belong on a list"
+            "On the issue log, because people are already talking about it",
+            "On the risk register, because for now the money is still there",
+            "On the decision log, because management will decide on it",
+            "On no list, because your project will be over by then"
           ],
-          "answer": "In the risk register, because it may still happen",
-          "why": "A risk may still happen; an issue is already happening. Cutting the budget is a possibility, so it is a risk, and the list with owner and measure is the register."
+          "answer": "On the risk register, because for now the money is still there",
+          "why": "An issue is a problem that is already there; a risk may still come. Talking about money is not the same as losing it, and nothing has been decided yet. If you leave it out because you are going, nobody watches it any more. Add an owner who keeps an eye on it."
         }
       ],
       "practice": [
@@ -2099,15 +2099,15 @@ export default {
       "title": "A retrospective people learn from",
       "pre": [
         {
-          "q": "What happens in practice to most “lessons learned” documents, the write-ups of what a project taught you?",
+          "q": "At the end of a project the team writes down what it learned. The report goes into a shared folder. A year later a new project starts. What has probably happened to those lessons?",
           "options": [
-            "They are fetched and used at the start of the next project",
-            "They are barely read after the project and change nothing",
-            "They are summarised by the board into policy for later projects",
-            "They are turned by the line into actions with an owner"
+            "The new team went through them at the start",
+            "Hardly anyone has looked at them since",
+            "Senior management turned them into rules",
+            "The departments turned them into actions themselves"
           ],
-          "answer": "They are barely read after the project and change nothing",
-          "why": "Lessons only change something when they become actions someone owns. A write-up without an owner ends up in the drawer."
+          "answer": "Hardly anyone has looked at them since",
+          "why": "A report in a folder asks nobody to do anything, so it is forgotten. A lesson works only when it gives someone a task: this person does this, at that moment."
         }
       ],
       "parts": [
@@ -2199,15 +2199,15 @@ export default {
       "said": "What you hear in projects: “Lessons learned? We wrote those last time too. Nothing ever happens with them.”",
       "recall": [
         {
-          "q": "Which of these lessons from a retro has become an action?",
+          "q": "After a look back there are four lessons on the board. Tomorrow everyone goes back to their normal work. Which lesson will probably lead to something?",
           "options": [
-            "“Communication between the shifts could be better next time.”",
-            "“Next time we should plan more time for IT in a project like this, as it often takes much longer.”",
-            "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
-            "“The planners should be involved earlier in the design next time.”"
+            "“The shifts have to talk more to one another; we will keep an eye on it.”",
+            "“Next time we plan more time for IT, because that often runs late.”",
+            "“The test team leader books the test room in week 1 of the next rollout.”",
+            "“For the next design we bring in the planners earlier.”"
           ],
-          "answer": "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
-          "why": "Here someone knows what to do and when. With the other three everyone nods, but nobody feels addressed. In six months it will go the same way again."
+          "answer": "“The test team leader books the test room in week 1 of the next rollout.”",
+          "why": "Here one person knows what to do and when. With the other three everyone nods, but nobody feels it is up to them. “We” is not a name, and “next time” is not a date."
         },
         {
           "q": "You lead a retrospective with the client’s team. You notice that nobody dares to say what they did wrong themselves. What is the best thing to do as leader of the conversation?",
@@ -2256,15 +2256,15 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the parts of a retrospective in the right order.",
+          "q": "Your project is finished. You look back with the team, so that the next project goes better. In what order do you do this?",
           "kind": "order",
           "items": [
-            "Draw a timeline of the project and let people mark highs and lows",
-            "Ask the three questions: what went well, what didn’t, what do we do differently",
-            "Turn the lessons into two or three actions, with owner and moment",
-            "Check later whether the actions were used"
+            "Put on a timeline together what happened when",
+            "Ask at those moments what went well and what did not",
+            "Turn the main lessons into a few actions, each with an owner",
+            "Check whether the owners have carried out their action"
           ],
-          "why": "Without the timeline everyone talks about their own memory. The three questions draw lessons from it. A lesson without an owner and a moment stays a nice sentence, so you turn it into actions. And only when there are actions is there something to check later."
+          "why": "Without a timeline everyone talks about their own memory. The questions draw lessons from it. A lesson without an owner stays a nice sentence, so you turn it into two or three actions. And only when there are actions is there something to check later."
         },
         {
           "q": "After a retrospective there are five actions on the board. You want them to really happen in the next project. Which are written down well enough for that? Select all that apply.",
@@ -2734,15 +2734,15 @@ export default {
           "why": "These four questions are about the experience itself. The other sets already contain a question about changing things, and then the talk jumps to solutions. Together the four are called the 4Ls: liked, learned, lacked, longed for."
         },
         {
-          "q": "Sales and planning distrust each other and you lead the retrospective. What do you do when gathering data?",
+          "q": "Sales and planning distrust each other and you lead the retrospective. How do you gather what happened in the project?",
           "options": [
-            "Have people write anonymously first and hang the notes mixed together",
-            "Have the departments present separately, so the other hears it",
-            "Have the team leader summarise the situation for the group",
-            "Skip the gathering and go straight to dot voting"
+            "Have it written down anonymously, and hang the notes mixed",
+            "Have it written down per department, and hang the lists side by side",
+            "Have the two department heads make one list together beforehand",
+            "Go round the table, with people naming something in turn"
           ],
-          "answer": "Have people write anonymously first and hang the notes mixed together",
-          "why": "Anonymous writing collects the real views and hanging them mixed makes one picture instead of two camps."
+          "answer": "Have it written down anonymously, and hang the notes mixed",
+          "why": "Without a name people dare to write what they really thought, and hung up mixed it is one story. Two lists side by side seem fair, but then you see two camps again. In a round nobody says anything difficult about the other side, and a list by the bosses misses the rest."
         }
       ],
       "practice": [
@@ -2958,15 +2958,15 @@ export default {
           "why": "While starting up you can still act on what someone else learned: a different schedule, an extra check. Once things go wrong or the project is over, the same lesson comes too late. That is why PRINCE2 makes it a fixed step at the start."
         },
         {
-          "q": "A firm with a knowledge base of 300 lessons wants to buy a more expensive search system because nobody looks in it. What is the core of the problem?",
+          "q": "A firm has a knowledge base with 300 lessons from projects. Colleagues know it, but under time pressure hardly anyone opens it. The newest reads: “Communicate better.” The firm wants a better search system. What is probably the real problem?",
           "options": [
-            "The search system is not good enough, so a better and faster search function solves it",
-            "The lessons are vague, not maintained and nobody searches them under time pressure",
-            "The lessons are confidential and may not be shared outside the project",
-            "Seniors write in it, so the lessons of juniors do not get in"
+            "Searching is too slow, so people give up halfway",
+            "The lessons are vague, and nobody starts searching",
+            "The lessons are too old to still fit the work",
+            "There are too few lessons in it to find something useful"
           ],
-          "answer": "The lessons are vague, not maintained and nobody searches them under time pressure",
-          "why": "A lesson has to come to the work, not the other way round. Building it into templates works better than looking it up, even with a better search function."
+          "answer": "The lessons are vague, and nobody starts searching",
+          "why": "People do not even open the knowledge base, so faster searching helps little. Age is not the problem either: even whoever finds the newest lesson still does not know what to do. A lesson has to be concrete and come to the work. So put it in the template or checklist that people use anyway."
         },
         {
           "q": "After a construction project your team has eighteen lessons on post-its. The firm has a start template, a closing checklist and a monthly knowledge session. What is the best approach?",
@@ -3077,15 +3077,15 @@ export default {
       "title": "Closing report and presentation",
       "pre": [
         {
-          "q": "What comes first in a closing presentation for the management team, the group of senior managers who run the company?",
+          "q": "You have worked on a project for six months. Today you tell senior management how it turned out. What do you start with?",
           "options": [
-            "The background of the project and the approach chosen",
-            "A thank-you to everyone who took part in the project",
-            "The planning of the project, phase by phase",
-            "The result against the agreed goal, in one sentence"
+            "The reason why this project was started back then",
+            "A thank-you to the people who worked on it",
+            "Your approach, so that they trust the figures later on",
+            "The result, next to the goal you started with"
           ],
-          "answer": "The result against the agreed goal, in one sentence",
-          "why": "They want to know whether it worked. Once they have heard that, they listen calmly to how you did it. If you start with the background or a thank-you, they sit waiting for the answer."
+          "answer": "The result, next to the goal you started with",
+          "why": "Senior managers want to know whether it worked. If they hear that at once, they then listen calmly to how you did it. If you start with the background or the approach, everyone sits waiting for the answer."
         }
       ],
       "parts": [
@@ -3208,15 +3208,15 @@ export default {
           "why": "If the advice earns you nothing, the client has no reason to doubt your motive. And because it comes from what you saw on site, they can check it. A follow-on project may be needed, but then also say what they can do themselves."
         },
         {
-          "q": "A director asks a detail in the closing presentation that you don’t know. What do you do?",
+          "q": "You are giving the closing presentation on your own. A director asks for a number that you do not know and that is not in your documents either. What do you do?",
           "options": [
-            "Bring your best guess as a fact, so you stay credible in the room",
-            "Say it is in the appendix and carry on with your story",
-            "Say it is probably fine and let the detail rest for the remainder of the presentation",
-            "Say you are not sure and send it the next day"
+            "Estimate the number, and add that it is an estimate",
+            "Say that it is in the appendix, and carry on with your story",
+            "Name a number from a comparable project",
+            "Say that you will check, and send it the next day"
           ],
-          "answer": "Say you are not sure and send it the next day",
-          "why": "If your guess turns out wrong later, the director will doubt the rest of your figures too. If you say honestly that you will check and really send it tomorrow, they see that they can rely on your answers."
+          "answer": "Say that you will check, and send it the next day",
+          "why": "If you say that you will check and really send it tomorrow, they see that they can rely on your answers. An estimate seems helpful, but in a closing presentation it is soon written down as a figure. If it is wrong, they doubt the rest too."
         },
         {
           "q": "You tell the closing to the management as a story. Which structure fits?",
@@ -3242,20 +3242,20 @@ export default {
           "why": "A busy director sometimes reads only the beginning. If your message is at the top, they already have the most important thing. If they doubt it, they read the points below, and if they want to check, they find the evidence at the bottom."
         },
         {
-          "q": "What belongs on the A4 of the closing report? Select all that apply.",
+          "q": "Your project is finished. The client’s director reads one page of your closing report; he has no time for the rest. What do you put on that page? Select all that apply.",
           "kind": "all",
           "options": [
-            "The analyses and raw data of the project",
-            "The goal as agreed and the result against it in numbers",
-            "A week-by-week account of the project",
-            "What is still open with owners, and the next step",
-            "The slides of the presentation in miniature"
+            "The analyses with the raw figures, so that he can check them",
+            "What the goal was and which figure you reached",
+            "What the team did in which month",
+            "What is still open, who finishes it and what you advise now",
+            "How the project method works, in brief"
           ],
           "answers": [
-            "The goal as agreed and the result against it in numbers",
-            "What is still open with owners, and the next step"
+            "What the goal was and which figure you reached",
+            "What is still open, who finishes it and what you advise now"
           ],
-          "why": "The A4 gives whoever reads only this enough to know what the project delivered. Analyses and data belong in an appendix."
+          "why": "After this page he has to know whether it worked and what he still has to do. How you worked and where the figures come from is for people who want to check. That goes in an appendix."
         }
       ],
       "situation": {
@@ -3310,7 +3310,7 @@ export default {
       "title": "Follow-up and the next project",
       "pre": [
         {
-          "q": "Where do most new consulting projects come from?",
+          "q": "You start a consulting firm of your own and have a few hours a week to find new projects. Where do most new projects come from at consulting firms?",
           "options": [
             "Cold calling: phoning and mailing new companies",
             "Quotes for new clients, where the lowest price usually wins",
@@ -3416,15 +3416,15 @@ export default {
           "why": "Proposals for a problem the client recognises are welcome. A problem you named is selling, even if it is free."
         },
         {
-          "q": "The project is closed and you want to stay in touch with the client in a natural way. What do you do?",
+          "q": "The project is closed and there is a follow-up in three months. The client is busy. Until then you want to stay in touch in a natural way. What do you do?",
           "options": [
-            "Send a short sales e-mail about your firm’s services a few times a month, to stay visible",
-            "Phone monthly to ask whether there is new work coming up that you can help with",
-            "Wait until the client calls you themselves, so you do not seem pushy or needy",
-            "Do the agreed follow-ups, plus now and then something useful for their problem"
+            "Send the client your firm’s monthly newsletter",
+            "Call once a month to ask how it goes and about new work",
+            "Propose an extra meeting with the client to catch up",
+            "Send something now and then that fits their problem"
           ],
-          "answer": "Do the agreed follow-ups, plus now and then something useful for their problem",
-          "why": "If you send, for example, an article about exactly the problem they mentioned, they are glad to hear from you. A sales mail or a monthly request for work soon gets annoying. And if you wait, they forget you."
+          "answer": "Send something now and then that fits their problem",
+          "why": "An article about the problem the client mentioned is useful and takes little time. A newsletter is about you, and asking for work each month gets annoying. An extra meeting is kindly meant, but without a topic it costs a busy client time. It does fit when the client wants to discuss something."
         },
         {
           "q": "You close a project and want to know where the next project probably starts. Where do you look?",
@@ -3440,13 +3440,13 @@ export default {
         {
           "q": "After closing you don’t know whether the client has a next challenge. What do you do?",
           "options": [
-            "Assume the client has no next challenge and let the contact rest",
-            "Send a standard quote for a next project, so the client can respond",
+            "Let the contact rest until the client gets in touch",
+            "Send an idea for a next project, with a price",
             "Simply ask: “What is on your plate next year?”, and listen",
-            "Ask your manager to phone the client with a proposal for your firm"
+            "Ask your manager to call, as they know the management"
           ],
           "answer": "Simply ask: “What is on your plate next year?”, and listen",
-          "why": "You do not know yet what is going on, so you cannot offer anything that fits either. With an open question the client tells you. A quote on a guess feels like selling, and if you stay silent you will never hear."
+          "why": "You do not know yet what is going on, so you cannot offer anything that fits either. With an open question the client tells you. An idea with a price is a guess and feels like selling. And you know the client from the project, your manager does not."
         }
       ],
       "practice": [
@@ -3685,13 +3685,13 @@ export default {
         {
           "q": "You want to put the project on the website as a client case, with the client’s name. What do you arrange?",
           "options": [
-            "Nothing: the result belongs to the firm, so the client does not need to sign",
-            "A verbal agreement from the project manager at the client, recorded in a conversation note",
-            "Leave the name out; then no permission is needed any more",
+            "Approval from your own manager, as the result belongs to the firm",
+            "A spoken yes from the client’s project manager, put in your notes",
+            "An email to the client with the link, once the text is online",
             "Written permission, and the client approves the text"
           ],
           "answer": "Written permission, and the client approves the text",
-          "why": "Client data and results are often confidential. Written permission and an approved text prevent problems."
+          "why": "Client data and results are often confidential, even if your firm did the work. A spoken yes seems enough, but later nobody remembers what it was about. And once the text is online, it is too late to take something out."
         },
         {
           "q": "The sponsor asks what the client evaluation is actually about. What do you answer?",
@@ -3912,15 +3912,15 @@ export default {
       "said": "What you hear on projects: “Can’t you just stay a few more months? Then we know for sure it’s going well.”",
       "recall": [
         {
-          "q": "You have been leading the daily stop meeting at a client for six weeks. Which sign points to the work depending on you as the adviser?",
+          "q": "Six weeks ago you set up a daily meeting about breakdowns at a client. You still support it. Which sign shows that it depends on you?",
           "options": [
-            "The client asks critical questions about the daily planning and your approach",
-            "The daily meeting falls over when you are not there for a day",
-            "The client wants a final report with the analyses attached",
-            "The sponsor wants a follow-up three months after closing"
+            "The team leader runs the meeting differently from you",
+            "On your day off the meeting did not take place",
+            "The team leader asks you for tips after the meeting",
+            "The meeting takes longer when the team leader runs it"
           ],
-          "answer": "The daily meeting falls over when you are not there for a day",
-          "why": "If the work only runs with you there, the capability has not landed at the client. Critical questions, a report and a follow-up are just normal client behaviour."
+          "answer": "On your day off the meeting did not take place",
+          "why": "The work runs without you once it also goes on when you are not there. Running it their own way is in fact a good sign: the team leader is making it their own. Asking for tips and taking longer at first are part of learning."
         },
         {
           "q": "You advise a follow-on project that your firm would deliver. How do you handle the conflict of interest?",
@@ -3970,21 +3970,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which signs point to dependency on you as an adviser? Select all that apply.",
+          "q": "In a month you finish at a client. After that the work has to run without you. What shows you that the client still leans on you too much? Select all that apply.",
           "kind": "all",
           "options": [
-            "The client asks critical questions about your approach",
-            "The daily meeting drops when you are ill",
+            "The client changes the board without asking you",
+            "The daily meeting is cancelled when you are ill",
             "Nobody else understands the spreadsheet",
             "The sponsor wants a follow-up three months later",
             "The client calls you instead of their own owner"
           ],
           "answers": [
-            "The daily meeting drops when you are ill",
+            "The daily meeting is cancelled when you are ill",
             "Nobody else understands the spreadsheet",
             "The client calls you instead of their own owner"
           ],
-          "why": "Signs of dependency are that the work only runs with you. Critical questions and a follow-up are just good client behaviour."
+          "why": "In these cases the work only runs because you are there. Hand the meeting, the spreadsheet and the questions to someone at the client now, so you can still help if it falters. If the client changes the board himself, it has become his. An appointment for later is simply a good way to say goodbye."
         },
         {
           "q": "Your assignment at a client is ending and you choose together what happens next. Match each choice to what it means.",

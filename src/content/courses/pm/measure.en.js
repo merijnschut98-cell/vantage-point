@@ -85,10 +85,10 @@ export default {
           why: 'The mechanic can do it himself, but nobody has asked him. So the company pays twice for the same knowledge. Nothing is made too much or too well, and nobody walks further because of it. So ask people what else they can do.',
         },
         {
-          q: 'At a factory you see a legal safety check that adds nothing to the product. A colleague wants to drop it, “because the customer does not pay for it”. What do you say?',
-          options: ['Right: what the customer does not pay for goes', 'It stays if the team itself thinks it is good', 'It stays until the operator says it is unnecessary', 'It adds nothing, but has to stay as the law requires it'],
-          answer: 'It adds nothing, but has to stay as the law requires it',
-          why: 'Without that check the factory may not deliver the product, and someone could get hurt. You can see whether it can be done faster or at a better moment. That way you save time without breaking the law.',
+          q: 'Before a product may leave the factory, the law says someone must check that it is safe. A colleague wants to drop that step: “The customer does not pay for it.” What do you say?',
+          options: ['“Fine, then from now on that time goes to the real work.”', '“First ask the team whether they find the check useful.”', '“Good idea, but keep one sample a week.”', '“It stays. We can see whether it can be done faster, though.”'],
+          answer: '“It stays. We can see whether it can be done faster, though.”',
+          why: 'Without that check someone can get hurt, and the factory may not deliver. So dropping it or checking now and then is dangerous, whatever the team thinks. Your colleague is right that the step adds nothing to the product. So make it as short and handy as possible.',
         },
       ],
       practice: [
@@ -144,10 +144,10 @@ export default {
       title: 'A process map with times',
       pre: [
         {
-          q: 'In a seven-step process every step takes under two hours of work, yet a request needs nine working days from start to end. What does a map with times per step show you first?',
-          options: ['Which employee is the slowest at their step', 'That the steps should be done in parallel to cut the waiting', 'That most of the nine days is waiting between steps', 'Which step needs the most people'],
-          answer: 'That most of the nine days is waiting between steps',
-          why: 'If each step takes under two hours, seven steps cannot make nine days of work. The rest is waiting between steps. Who is slow or which step has most people says nothing about that.',
+          q: 'A request passes seven people. Each works on it for less than two hours. After nine working days the customer gets an answer, and that has to be faster. What gains the most time?',
+          options: ['An extra colleague at the step that takes the most work', 'Teaching the slowest colleagues to work faster', 'Making sure that the next colleague starts on it sooner', 'A form that makes the steps half an hour shorter'],
+          answer: 'Making sure that the next colleague starts on it sooner',
+          why: 'Seven times two hours is less than two working days. The other seven days the request lies waiting until the next person starts. Working faster, an extra colleague or a handy form mostly touches those first two days. On a map with work time and waiting time per step you see that at once.',
         },
       ],
       parts: [
@@ -833,10 +833,10 @@ export default {
           why: 'With four days and a hard end date, you take a few figures from the old system, check them and have them signed off before the switch. Side by side is the runner-up: choose it when both systems can be live at once and count the same way.',
         },
         {
-          q: 'A new system will replace the old one. You discover that next to the old system the planners keep a spreadsheet of their own with queues per type of request. Nobody had mentioned it. What do you do?',
-          options: ['Send the spreadsheet to the supplier, so that they rebuild it in the new system', 'Let the spreadsheet lapse at the cut-over, so that the team works in the new system and there is one source of truth', 'Use the system numbers and leave the spreadsheet, because it was not approved by the process owner', 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery'],
-          answer: 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery',
-          why: 'Perhaps that spreadsheet shows which request is urgent, and the new system can’t. Then the work gets stuck on the first day. If you know what they use it for, you can decide what really has to go in.',
+          q: 'A new system will replace the old one. You discover that for years the planners have kept their own spreadsheet with queues per type of request. It is not in the requirements. What do you do first?',
+          options: ['Ask the supplier to rebuild the spreadsheet in the system', 'Tell the planners that the spreadsheet will soon lapse', 'Ask the process owner whether the spreadsheet may stay', 'Have the planners show you what they need the spreadsheet for'],
+          answer: 'Have the planners show you what they need the spreadsheet for',
+          why: 'Perhaps it shows them which request is urgent, and the new system can’t. Then the work gets stuck on the first day. Once you know that, you make it a requirement. Rebuilding can still come after that, but without looking you also rebuild what nobody uses.',
         },
       ],
       practice: [
@@ -1642,9 +1642,9 @@ export default {
       pre: [
         {
           q: 'Three planners assign a delay reason to the same 20 requests. They agree on 12. What do you do?',
-          options: ['Use the majority code for the requests and continue with the analysis on those codes', 'Replace the planners who disagree with the others', 'Add five more codes, so that everybody finds a fit', 'Sharpen the definitions of the reason codes where they differ, and test again'],
+          options: ['Take the reason most of them chose per request, and go on', 'Let the planner with the most experience decide the other 8', 'Add five more codes, so that everybody finds a fit', 'Sharpen the definitions of the reason codes where they differ, and test again'],
           answer: 'Sharpen the definitions of the reason codes where they differ, and test again',
-          why: 'For 8 of the 20 they choose something different, so “late because of the client” doesn’t mean the same to everyone. Work out together where you differ, and try again. More codes only make choosing harder.',
+          why: 'For 8 of the 20 they choose something different, so “late because of the client” doesn’t mean the same to everyone. Following the majority or letting one planner decide hides that, and with the next requests it starts again. More codes only make choosing harder.',
         },
       ],
       parts: [
@@ -1922,8 +1922,8 @@ export default {
       pre: [
         {
           q: 'A supplier’s dashboard says that it delivers 98% on time. You check 20 deliveries: 15 arrived on the day you had asked for. What do you do first?',
-          options: ['Tell the sponsor that the supplier’s figure is not true', 'Use your 75%, because it is your own data', 'Ask how the supplier defines on time, and compare the definitions on the same 20 deliveries', 'Ask the supplier for a larger sample of deliveries, to settle the difference between the two figures'],
-          answer: 'Ask how the supplier defines on time, and compare the definitions on the same 20 deliveries',
+          options: ['Report to the sponsor that the supplier’s figure is wrong', 'Go on with your 75%, because you checked that yourself', 'Ask when he calls a delivery on time, and compare that', 'Count a much larger number of deliveries together'],
+          answer: 'Ask when he calls a delivery on time, and compare that',
           why: 'Perhaps he counts the date he later confirmed himself, and you the date you asked for. Then you both counted correctly. If you say at once that he is lying, he stops talking. Counting more deliveries doesn’t change that difference.',
         },
       ],

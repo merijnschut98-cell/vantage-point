@@ -266,16 +266,16 @@ export default {
           why: 'Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven.',
         },
         {
-          q: 'De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Hij heeft al gehoord dat er iets verandert, en vraagt wat hij moet doen. Wat zeg je tegen hem?',
+          q: 'Vanaf maandag krijgt de planner de orders een dag eerder. Aan de lijn blijft het werk hetzelfde, ook later. Wouter, die daar werkt, heeft iets gehoord en vraagt: “Moet ik straks iets anders doen?” Wat zeg je?',
           hint: 'Wat wil hij na jouw zin weten: moet ik iets doen?',
           options: [
-            '“Dit raakt straks de hele keten, dus houd de planning een beetje in de gaten.”',
-            '“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”',
-            '“Vanaf maandag komen de orders een dag eerder binnen. Dan weet je dat alvast.”',
-            '“Voor jou verandert er voorlopig weinig. Je hoort het als dat anders wordt.”',
+            '“Nee, maar houd de orders de komende weken wel een beetje in de gaten.”',
+            '“Nee, voor jou blijft alles gelijk. De planner krijgt de orders eerder.”',
+            '“Vanaf maandag komen de orders een dag eerder binnen, dan weet je dat.”',
+            '“Nee, voorlopig niet. Je hoort het van mij als dat straks verandert.”',
           ],
-          answer: '“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”',
-          why: 'Nu weet hij dat hij gewoon kan doorwerken. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig weinig” wacht hij op iets wat niet komt.',
+          answer: '“Nee, voor jou blijft alles gelijk. De planner krijgt de orders eerder.”',
+          why: 'Nu weet hij dat hij gewoon kan doorwerken, en wat er dan wel verandert. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig niet” wacht hij op iets wat niet komt.',
         },
         {
           q: 'Je wilt een operator filmen terwijl hij zijn machine ombouwt voor een ander product. In een minuut leg je uit wat omstellen is en wat er gaat gebeuren. Welke zinnen houd je? Kies alle juiste antwoorden.',
@@ -309,16 +309,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je vertelt een operator wat snel omstellen is, waar de methode vandaan komt, hoe het op lijn 4 ging en hoe lang hij zelf met zijn matrijs bezig is. De minuut is om, en wat hij vandaag doet, heb je nog niet gezegd. Wat haal je eruit?',
+          q: 'Je hebt één minuut om een operator uit te leggen wat snel omstellen is en wat hij vandaag doet. Je verhaal is te lang. Welke twee stukken haal je eruit?',
           hint: 'Welke stukken gaan over zijn eigen machine of heeft hij nodig om die te begrijpen?',
           options: [
-            'Wat snel omstellen is, en hoe het op lijn 4 ging',
-            'De herkomst van de methode, en zijn tijd met de matrijs',
-            'De herkomst van de methode, en hoe het op lijn 4 ging',
-            'Wat snel omstellen is, en zijn tijd met de matrijs',
+            'Wat het is, en hoe het op lijn 4 ging',
+            'Waar het vandaan komt, en zijn eigen omsteltijd nu',
+            'Waar het vandaan komt, en hoe het op lijn 4 ging',
+            'Wat het is, en zijn eigen omsteltijd nu',
           ],
-          answer: 'De herkomst van de methode, en hoe het op lijn 4 ging',
-          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. De tijd met zijn eigen matrijs houd je juist: daaraan ziet hij waarom het over hem gaat.',
+          answer: 'Waar het vandaan komt, en hoe het op lijn 4 ging',
+          why: 'Hij moet weten wat het is, wat hij er zelf van merkt en wat hij vandaag doet. Lijn 4 lijkt een mooi bewijs, maar daar werkt hij niet. Zijn eigen omsteltijd houd je juist: daaraan ziet hij waarom het over hem gaat.',
         },
       ],
       situation: {
@@ -464,7 +464,7 @@ export default {
           hint: 'Kan hij erop antwoorden met alleen “ja”?',
           options: [
             '“Stel dat deze bak leeg is. Wat doe jij dan?”',
-            '“Zou jij je ploeg deze uitleg kunnen geven?”',
+            '“Heb je hier genoeg aan om morgen te beginnen?”',
             '“Welk kaartje hang jij morgen als eerste op?”',
             '“Welk stuk van mijn uitleg was nog lastig?”',
             '“Snap je nu waarom we dit zo doen?”',
@@ -473,10 +473,10 @@ export default {
             '“Stel dat deze bak leeg is. Wat doe jij dan?”',
             '“Welk kaartje hang jij morgen als eerste op?”',
           ],
-          why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. “Zou jij deze uitleg kunnen geven” lijkt erop, maar een beleefd ja is genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
+          why: 'Op deze twee kan hij alleen antwoorden door je uitleg te gebruiken. Op “heb je hier genoeg aan” is een beleefd ja genoeg. En bij “welk stuk was lastig” hoor je wat hij ervan vindt, niet wat hij ermee kan.',
         },
         {
-          q: 'Je legde Fatma een regelkaart uit, een grafiek van metingen met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik die partij af.” Je wilt dat ze het snapt en ook de volgende keer hardop meedenkt. Wat is het beste antwoord?',
+          q: 'Je legde Fatma een grafiek uit, met grenslijnen die uit het proces zelf komen. Ze zegt: “Dus bij een punt boven de lijn keur ik de partij af.” Je wilt dat ze hardop blijft meedenken. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?',
           options: [

@@ -100,11 +100,11 @@ export default {
           why: 'De schakelaar moet de zwaarste kortsluiting stoppen die daar kan ontstaan. Dat heet het kortsluitvermogen van die plek. De stroom op een gewone dag is veel kleiner: kies je daarop, dan kan de schakelaar bij een kortsluiting kapotgaan.',
         },
         {
-          q: 'In een schakelinstallatie (schakelkast) zit een scheider: een schakelaar die je niet mag openen zolang er stroom loopt. Waarvoor zit hij er dan?',
+          q: 'In een schakelkast zit een scheider: een schakelaar die je niet mag openen zolang er stroom loopt. Waarvoor zit hij er dan?',
           hint: 'Deze schakelaar kan geen vlamboog doven. Wat moet er dus al gebeurd zijn voordat je hem opent?',
-          options: ['Om een betrouwbare, veilige opening te maken als de stroom al uit is', 'Om de stroom te stoppen als er kortsluiting is', 'Om huizen aan en uit te schakelen terwijl ze stroom gebruiken', 'Om door te smelten als de stroom te groot wordt'],
-          answer: 'Om een betrouwbare, veilige opening te maken als de stroom al uit is',
-          why: 'Trek je een scheider open terwijl er stroom loopt, dan ontstaat er een vlamboog (een vonk die blijft staan) tussen de contacten. Een scheider kan die niet doven, en dat is levensgevaarlijk. Een andere schakelaar stopt dus eerst de stroom; de scheider houdt het deel daarna veilig los.',
+          options: ['Om een deel veilig los te houden waar iemand gaat werken', 'Om bij een kortsluiting de stroom snel te onderbreken', 'Om huizen af te schakelen als er te veel stroom loopt', 'Om door te smelten voordat een kabel te heet wordt'],
+          answer: 'Om een deel veilig los te houden waar iemand gaat werken',
+          why: 'Een andere schakelaar stopt eerst de stroom. Daarna gaat de scheider open en maakt hij een betrouwbare opening. Open je hem terwijl er stroom loopt, dan ontstaat een vlamboog, een vonk die blijft staan, en die kan hij niet doven. Dat is levensgevaarlijk. Meet daarna altijd of er echt geen spanning is.',
         },
         {
           q: 'In een netstation (transformatorhuisje) heeft een zekering een kortsluiting gestopt. De oorzaak is gevonden en opgelost. Wat moet er met de zekering gebeuren voordat de stroom weer aan kan?',
@@ -267,10 +267,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is een installatie van 16 kA op een plek van 14 kA. Prima vandaag, maar nog één trafo erbij en we zitten erboven.”',
       recall: [
         {
-          q: 'Een schakelinstallatie (schakelkast) kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. Maar de allereerste piek, in de eerste fractie van een seconde, is hoger dan de stroom daarna. Welke piek moet de kast volgens de norm in een net van 50 Hz aankunnen?',
-          options: ['Ook 25 kA: een kortsluiting blijft even groot', 'Zo’n 12 kA: een piek duurt maar kort', 'Zo’n 250 kA: de eerste piek is tien keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
+          q: 'Een schakelkast kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. De allereerste piek is nog hoger dan de stroom daarna. Welke piek moet de kast volgens de norm aankunnen, in een net van 50 Hz?',
+          options: ['Ook 25 kA: daar is de kast een seconde lang op getest', 'Zo’n 35 kA: de top van wisselstroom is 1,4 keer zo hoog', 'Zo’n 50 kA: de eerste piek is twee keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
           answer: 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog',
-          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63.',
+          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63. De 1,4 geldt voor gewone wisselstroom, zonder die uitschieter.',
         },
         {
           q: 'Op de typeplaat van een schakelinstallatie (schakelkast) staat “toegekende stroom 630 A”. Een collega denkt dat dit de stroom is die de kast bij kortsluiting aankan. Wat zegt het getal echt?',
@@ -923,10 +923,10 @@ export default {
           why: 'Op afstand schakelen kan alleen in netstations (transformatorhuisjes) met een motor op de schakelaar. In de andere moet een monteur het met de hand doen. En zolang de kabel stuk is, is er geen reserve als er nog iets misgaat.',
         },
         {
-          q: 'Op een kabel met tien netstations (transformatorhuisjes) zit kortsluiting. In elk station zit een kortsluitverklikker: een lampje dat gaat branden als er een heel grote stroom langskomt. In station 1 tot en met 5 brandt het, in 6 tot en met 10 niet. Waar zoek je?',
-          options: ['In station 1, waar het eerste lampje brandt', 'In station 10, aan het eind van de kabel', 'In de kabel tussen station 5 en station 6', 'In de kabel tussen station 1 en station 5'],
-          answer: 'In de kabel tussen station 5 en station 6',
-          why: 'De grote stroom loopt van het onderstation naar de kortsluiting en niet verder. Tot en met station 5 kwam hij langs, bij 6 niet meer. Zo hoeft de monteur niet elk station na te lopen.',
+          q: 'Een kabel met tien transformatorhuisjes heeft kortsluiting. In elk huisje brandt een lampje als er een heel grote stroom langskwam. In huisje 1 tot en met 5 brandt het, in 6 tot en met 10 niet. Waar zoek je?',
+          options: ['In huisje 1, waar het eerste lampje brandt', 'In huisje 10, aan het eind van de kabel', 'In de kabel tussen huisje 5 en huisje 6', 'In de kabel tussen huisje 1 en huisje 5'],
+          answer: 'In de kabel tussen huisje 5 en huisje 6',
+          why: 'De grote stroom loopt van het onderstation naar de kortsluiting en niet verder. Tot en met huisje 5 kwam hij langs, bij 6 niet meer. Zo hoeft de monteur niet elk huisje na te lopen. Zo’n lampje heet een kortsluitverklikker, en zo’n huisje een netstation.',
         },
         {
           lintOk: 'Afstand klinkt als de reden om iets op afstand te bedienen; het gaat om plekken die de ring goed verdelen.',
@@ -1101,9 +1101,9 @@ export default {
         },
         {
           lintOk: 'Een verouderde instelling is een echte verborgen fout uit deze module, maar de bewaking kijkt naar de bedrading.',
-          q: 'Een relais (meetkastje) in een onderstation moet bij kortsluiting via een draad een vermogensschakelaar openen. Door die draad stuurt men dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, terwijl er geen kortsluiting is. Wat is er aan de hand?',
+          q: 'Bij kortsluiting moet een meetkastje (relais) via een draad een grote schakelaar openen. Door die draad loopt dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, zonder kortsluiting. Wat is er aan de hand?',
           hint: 'Het kleine stroompje loopt niet meer. Wat kan er dan met de draad zijn?',
-          options: ['De huizen gebruiken te veel stroom, dus de schakelaar gaat zo open', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het relais voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
+          options: ['De huizen gebruiken te veel stroom voor de schakelaar', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het relais voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
           answer: 'De draad is ergens los, dus de schakelaar zou niet opengaan',
           why: 'Een losse draad merk je anders pas als het misgaat: bij een kortsluiting blijft de schakelaar dan dicht. Het kleine stroompje loopt niet meer, en dat geeft het alarm. Zo kun je de draad op tijd maken. Dit heet uitschakelcircuitbewaking.',
         },
@@ -1447,10 +1447,10 @@ export default {
         },
         {
           lintOk: 'De aardingsweerstand wordt echt gemeten, bij een inspectie; het woord aarde leidt je erheen, maar het relais kijkt naar stroom.',
-          q: 'Een stroomkabel heeft drie aders (draden). Als alles goed is, heffen de drie stromen elkaar op: samen zijn ze nul. Door een beschadiging lekt er nu stroom weg naar de grond. Waaraan merkt de beveiliging dat?',
-          options: ['De spanning tussen twee van de aders is nul', 'De stroom in de drukste draad is te hoog', 'De drie stromen samen zijn niet meer nul', 'De weerstand van de grond is veranderd'],
-          answer: 'De drie stromen samen zijn niet meer nul',
-          why: 'Wat naar de grond weglekt, komt niet via de andere aders terug. Daarom klopt de som niet meer. Zo ziet deze aardfoutbeveiliging ook een klein lek, dat te klein is om op te vallen als “te veel stroom”.',
+          q: 'Een stroomkabel met drie draden is beschadigd en lekt een klein beetje stroom naar de grond. De stroom in elke draad blijft ver onder de grens. Hoe kan de beveiliging het lek toch merken?',
+          options: ['Ze meet of er tussen twee draden nog spanning staat', 'Ze meet hoe warm de kabel aan de buitenkant wordt', 'Ze telt de drie stromen bij elkaar op en vindt geen nul', 'Ze meet de weerstand van de grond om de kabel heen'],
+          answer: 'Ze telt de drie stromen bij elkaar op en vindt geen nul',
+          why: 'Als alles goed is, heffen de drie stromen elkaar op: samen zijn ze nul. Wat naar de grond weglekt, komt niet via de andere draden terug, dus klopt de som niet meer. Zo vindt deze aardfoutbeveiliging ook een lek dat te klein is om als te veel stroom op te vallen.',
         },
         {
           q: 'Een stroomkabel krijgt al jaren stroom vanuit één kant, het onderstation. De beveiliging is daarop ingesteld. Nu wordt halverwege een zonnepark aangesloten. Wat moet er met de beveiliging gebeuren?',
@@ -1592,11 +1592,11 @@ export default {
           why: 'Bij een kortsluiting vooraan ziet alleen de voorste beveiliging hem, en die is juist traag ingesteld. Kabels en kasten krijgen daar dus de zwaarste stroom én de langste tijd. Dat is de prijs van deze manier van instellen, tijdselectiviteit.',
         },
         {
-          q: 'Langs een stroomkabel zitten meerdere beveiligingen achter elkaar. Bij een kortsluiting moet zo min mogelijk uitvallen. Daarom stel je ze in met tijdselectiviteit. Wat betekent dat?',
-          hint: 'Schakelt de beveiliging vooraan uit, dan valt de hele kabel uit. Welke wil je dus als eerste?',
-          options: ['Ze schakelen op hetzelfde moment af, zodat het net snel veilig is', 'Ze schakelen na een kortsluiting vanzelf om naar een andere kabel', 'Ze meten hoe ver weg de kortsluiting zit en geven dat door aan de controlekamer', 'Die het dichtst bij de fout schakelt eerst af, de volgende wacht iets langer'],
-          answer: 'Die het dichtst bij de fout schakelt eerst af, de volgende wacht iets langer',
-          why: 'Is de fout al weg, dan hoeft de volgende niets te doen en houden de huizen daar stroom. Weigert de eerste, dan schakelt de volgende even later alsnog uit. Dat wachten, de tijdtrap, is meestal 0,3 tot 0,4 seconde.',
+          q: 'Aan het begin van een stroomkabel zit een beveiliging, en halverwege nog een. Achter de tweede ontstaat kortsluiting. Hoe stel je ze in, zodat er zo min mogelijk huizen uitvallen?',
+          hint: 'Volg de stroom van het begin naar de fout. Wie zit er zonder stroom als je op elke plek afschakelt?',
+          options: ['Allebei meteen, want dan is het gevaar het snelst weg', 'Die aan het begin meteen, die halverwege iets later', 'Allebei iets later, want vaak gaat de fout vanzelf weg', 'Die halverwege meteen, die aan het begin iets later'],
+          answer: 'Die halverwege meteen, die aan het begin iets later',
+          why: 'Schakelt de beveiliging halverwege af, dan houden de huizen daarvoor stroom. Weigert ze, dan schakelt die aan het begin even later alsnog uit; meestal is dat 0,3 tot 0,4 seconde. Gaan ze allebei meteen, dan valt de hele kabel uit. Zelf laten weggaan is gevaarlijk: een kortsluiting kan brand geven. Dit heet tijdselectiviteit.',
         },
         {
           q: 'In een netstation (transformatorhuisje) slaat steeds dezelfde zekering door. Een monteur wil er een grotere in zetten, dan is het gezeur voorbij. Waarom is dat riskant?',
@@ -1900,10 +1900,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is geen fout op die streng, het is onterecht afschakelen. Dat relais moet richtingsgevoelig worden nu het park erop zit.”',
       recall: [
         {
-          q: 'Een kabel wordt in het onderstation uitgezet omdat er iets kapot is. Maar aan die kabel hangt een zonnepark, en dat blijft stroom leveren. Wat is het gevaar, en wat voorkomt het?',
-          options: ['De beveiliging in het station ziet te weinig stroom; een gevoeligere instelling voorkomt dat', 'Het park gaat te vroeg uit; een regel dat het moet aanblijven voorkomt dat', 'Er staat nog spanning op de kabel als er monteurs komen; het park zelf laten uitschakelen voorkomt dat', 'Het park trekt te veel stroom uit het net; een grotere zekering voorkomt dat'],
-          answer: 'Er staat nog spanning op de kabel als er monteurs komen; het park zelf laten uitschakelen voorkomt dat',
-          why: 'Zo’n stuk net dat op zichzelf doordraait, heet een eiland (eilandbedrijf). Levensgevaarlijk voor wie denkt dat de kabel dood is. De netontkoppelbeveiliging in het park merkt dat de verbinding met het net weg is en stopt binnen seconden. Meten blijft altijd verplicht voordat iemand eraan werkt.',
+          q: 'Een kapotte kabel wordt in het onderstation uitgezet. Er hangen huizen aan, en ook een zonnepark. De eigenaar van het park zegt: “Laat ons aanblijven, dan houden de huizen stroom.” Wat antwoord je?',
+          options: ['“Dat kan, zolang de huizen niet meer vragen dan jullie leveren.”', '“Dat kan, als wij de monteurs melden dat het park aanstaat.”', '“Nee, monteurs rekenen erop dat zo’n kabel geen spanning heeft.”', '“Nee, dan loopt er te veel stroom terug naar het onderstation.”'],
+          answer: '“Nee, monteurs rekenen erop dat zo’n kabel geen spanning heeft.”',
+          why: 'Zo’n stuk net dat op zichzelf doordraait, heet een eiland, en dat is levensgevaarlijk voor wie aan de kabel komt. Een bericht aan de monteurs is niet genoeg. De beveiliging in het park schakelt het daarom binnen seconden zelf uit. Meten of er spanning staat, blijft altijd verplicht. Terug naar het station kan niets, want daar is de kabel los.',
         },
         {
           q: 'Halverwege een lange kabel staat een zonnepark. Helemaal aan het eind ontstaat kortsluiting. De beveiliging in het onderstation schakelt niet uit, terwijl ze dat vóór de komst van het park wel deed. Hoe kan dat?',
@@ -1922,9 +1922,9 @@ export default {
         {
           q: 'Voor een groot zonnepark gelden twee regels. Zakt de spanning even, dan moet het aanblijven. Is de verbinding met het net helemaal weg, dan moet het uit. Waarom zijn die regels tegengesteld?',
           hint: 'Wat gebeurt er als alle parken bij een korte dip tegelijk stoppen? En als een los stuk net blijft doordraaien?',
-          options: ['Omdat de ene regel voor grote zonneparken geldt en de andere voor windparken', 'Omdat de ene regel ouder is en nog niet op zonneparken is aangepast', 'Omdat het park anders bij een korte dip te weinig geld verdient', 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is'],
-          answer: 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is',
-          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is. In de eerste tel lijken die twee op elkaar, dus de instelling luistert nauw.',
+          options: ['Bij een dip blijft het park heel, zonder net gaat het kapot', 'Bij een dip is er vraag naar stroom, op een los stuk net niet', 'Het park verdient anders te weinig bij een korte dip', 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk'],
+          answer: 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk',
+          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is, terwijl het park hem onder spanning houdt. De regels beschermen dus het net en de mensen, niet het park zelf.',
         },
         {
           q: 'Een zonnepark wordt aangesloten op een stroomkabel. Een engineer onderzoekt wat er bij een storing kan misgaan. Welke uitleg hoort bij welk woord?',
@@ -2404,10 +2404,10 @@ export default {
           why: 'Bij het uitrijden sta je vlak bij delen onder spanning. Gaat dat mis, dan sta je naast een vlamboog (een vonk die blijft staan). Lezen en kijken verandert niets. Let op: volgens de BEI vraagt bij netbeheerders ook schakelen op afstand een aanwijzing. En het station in mag je alleen met iemand die daar bevoegd is.',
         },
         {
-          q: 'Een kabel is veilig gemaakt. De installatieverantwoordelijke (IV) geeft de werkplek nu op papier over aan de werkverantwoordelijke (WV), die de ploeg leidt. Wat moet er zeker op dat papier staan?',
-          options: ['Wie de kabel repareert en hoe laat de ploeg klaar wil zijn', 'Wat uit staat, waar sloten en aardingen zitten en tot waar het veilig is', 'Welke schakelaars er in het hele stroomnet zijn en wat de laatste keuring vond', 'Hoeveel volt de controlekamer nu op de andere kabels meet'],
-          answer: 'Wat uit staat, waar sloten en aardingen zitten en tot waar het veilig is',
-          why: 'De ploeg moet precies weten wat veilig is en waar dat ophoudt: één kast verder kan er nog spanning op staan. Bij zo’n overdracht op papier kun je dat nalezen. Bij een telefoontje onthoudt iedereen net iets anders.',
+          q: 'Een kabel is uitgezet, op slot gedaan en geaard. De installatieverantwoordelijke belt de leider van de ploeg: “Alles is uit, jullie kunnen aan het werk.” Wat doet de ploegleider?',
+          options: ['Beginnen, want de installatieverantwoordelijke gaat hierover', 'Wachten tot op papier staat wat uit is en waar het veilig is', 'Zelf de sloten nalopen, en beginnen als ze dicht zijn', 'Zelf de kabel nameten, en beginnen als er niets op staat'],
+          answer: 'Wachten tot op papier staat wat uit is en waar het veilig is',
+          why: 'Eén kast verder kan nog spanning staan. Op papier staat wat uit is, waar sloten en aardingen zitten en waar het veilige gebied ophoudt. Na een telefoontje onthoudt iedereen net iets anders. Sloten bekijken of meten moet ook, maar alleen daarop beginnen is gevaarlijk: je kent de grens nog niet.',
         },
         {
           q: 'Bij een netbeheerder is één persoon, de IV (installatieverantwoordelijke), verantwoordelijk voor de veiligheid van een installatie. Iemand stelt voor om die taak over vier mensen te verdelen. De norm zegt: doe dat alleen waar het echt nodig is. Waarom?',

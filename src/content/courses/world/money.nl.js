@@ -243,11 +243,11 @@ export default {
       said: 'Wat je hoort: “De inflatie is maar 3 procent? Bij mij voelt het als veel meer.”',
       recall: [
         {
-          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat met de CPI, het cijfer voor de inflatie?',
+          q: 'Benzine wordt dit jaar 10 procent duurder, en de kapper ook. Wat doet dat met de CPI, het cijfer voor de inflatie?',
           hint: 'Kijk naar wat naast de prijsstijging nodig is om het gemiddelde te berekenen.',
-          options: ['Beide tellen even zwaar, want de stijging is gelijk', 'De kapper telt zwaarder, want dat is arbeid', 'Benzine duwt het gemiddelde harder omhoog dan de kapper', 'Geen van beide telt, want losse prijzen wegen niet mee'],
-          answer: 'Benzine duwt het gemiddelde harder omhoog dan de kapper',
-          why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan kwijt zijn. Bij dezelfde stijging trekt benzine het cijfer dus harder omhoog dan de kapper.',
+          options: ['Ze duwen de CPI even hard omhoog, want 10 procent is 10 procent', 'De kapper duwt harder, want lonen tellen zwaarder dan spullen', 'Benzine duwt harder, want huishoudens zijn daar meer geld aan kwijt', 'De CPI verandert niet, want die volgt geen losse prijzen'],
+          answer: 'Benzine duwt harder, want huishoudens zijn daar meer geld aan kwijt',
+          why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan uitgeven. Bij de meeste gaat er per jaar veel meer naar de pomp dan naar de kapper. Dezelfde stijging trekt het cijfer bij benzine dus harder omhoog.',
         },
         {
           q: 'De hypotheekrente stijgt fors, maar huren en huizenprijzen blijven gelijk. De CPI meet de inflatie. Voor een eigen huis telt daarin een huurbedrag mee, de toegerekende huur. Wat doet die hogere rente rechtstreeks met de CPI?',
@@ -2052,19 +2052,19 @@ export default {
           why: 'In de 4 uur voor één analyse had Priya 4 offertes kunnen schrijven. Tom doet 5 uur over een analyse en schrijft in die tijd nog geen 2 offertes. Doet Tom de analyses, dan blijft er dus minder werk liggen, ook al is hij trager. Dit heet comparatief voordeel.',
         },
         {
-          q: 'Een model voorspelt hoeveel landen met elkaar handelen. Het kijkt naar de grootte van hun economieën en naar de afstand. Twee landen zijn even groot: het ene grenst aan Nederland, het andere ligt aan de andere kant van de wereld. Hoeveel handelt Nederland met die twee, volgens het model?',
+          q: 'Een model voorspelt de handel tussen landen uit de grootte van hun economie en de afstand. Twee landen zijn even groot: één is een buurland, het andere ligt heel ver weg. Met welk land handelt Nederland volgens het model meer?',
           hint: 'Twee dingen tellen in het model. Eén is hier gelijk.',
-          options: ['Met beide landen evenveel, want hun economieën zijn even groot', 'Met het verre land meer, want daar is minder aanbod uit de buurt', 'Met het buurland meer, want de afstand remt de handel af', 'Met beide weinig, want het model geldt niet voor kleine landen'],
-          answer: 'Met het buurland meer, want de afstand remt de handel af',
+          options: ['Met beide evenveel, want ze zijn even groot', 'Met het verre land, want daar is minder aanbod in de buurt', 'Met het buurland, want afstand remt de handel af', 'Met geen van beide veel, want ze zijn te klein'],
+          answer: 'Met het buurland, want afstand remt de handel af',
           why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {
-          q: 'Welke uitspraken over winst en verlies door handel kloppen? Kies alle juiste.',
+          q: 'Een land haalt de belasting op schoenen uit het buitenland weg. Miljoenen mensen betalen iets minder voor hun schoenen. In één streek sluiten drie schoenfabrieken. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Houd het land als geheel en de afzonderlijke mensen uit elkaar.',
-          options: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Een overschot op de handelsbalans bewijst dat iedereen in het land wint', 'Verlies van werk kan zich op een paar plekken ophopen', 'Is de winst groter dan het verlies, dan krijgen verliezers vanzelf hun deel'],
-          answers: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Verlies van werk kan zich op een paar plekken ophopen'],
-          why: 'Kopers zijn goedkoper uit, maar wie in een getroffen fabriek werkte, raakt zijn baan kwijt. Vaak gebeurt dat in een paar streken tegelijk. Verliezers krijgen pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
+          options: ['Het land als geheel kan erop vooruitgaan, ook met die sluitingen', 'Verkoopt het land meer dan het koopt, dan gaan de mensen er allemaal op vooruit', 'De winst is dun verspreid, het verlies zit op één plek', 'Is de winst groter dan het verlies, dan krijgen ontslagen mensen vanzelf hun deel'],
+          answers: ['Het land als geheel kan erop vooruitgaan, ook met die sluitingen', 'De winst is dun verspreid, het verlies zit op één plek'],
+          why: 'Al die kleine voordelen samen kunnen meer zijn dan het verlies. Toch raakt één streek haar banen kwijt. Wie daar werkte, krijgt pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
         },
         {
           q: 'Een collega zegt: “Nederland verkoopt meer goederen dan het koopt, dus handel is voor iedereen hier goed.” Wat is de beste reactie?',
@@ -2357,11 +2357,11 @@ export default {
       said: 'Wat je hoort: “We moeten alles terughalen, dan gebeurt ons zoiets niet meer.”',
       recall: [
         {
-          q: 'Jouw klant houdt één dag voorraad van een afdichting die over zee uit Azië komt. De route is nu geblokkeerd. Wat gebeurt er eerst?',
+          q: 'Je fabriek maakt pompen, elk met een motor van € 900 en een speciale afdichting van € 2. Het schip met de nieuwe lading ligt drie weken vast. Je hebt nog motoren voor zes weken, en afdichtingen voor één. Wat verwacht je?',
           hint: 'Vergelijk de voorraad met de tijd die het onderdeel langer onderweg is.',
-          options: ['De leverancier in Azië verhoogt meteen zijn prijs', 'De lijn valt stil zodra de dag voorraad op is', 'De klant haalt het onderdeel dezelfde dag dichterbij', 'De andere onderdelen worden vanzelf sneller geleverd'],
-          answer: 'De lijn valt stil zodra de dag voorraad op is',
-          why: 'Zonder buffer en zonder tweede adres wacht de hele lijn op het kleinste onderdeel. Een nieuwe leverancier keuren kost tijd.',
+          options: ['De productie gaat door, maar de pompen worden flink duurder', 'De lijn valt over een week stil, door de afdichtingen', 'De lijn draait zes weken door, want motoren zijn het duurst', 'De lijn draait door, want iets van € 2 koop je zo ergens anders'],
+          answer: 'De lijn valt over een week stil, door de afdichtingen',
+          why: 'Zonder afdichting is geen pomp af, ook al liggen er motoren genoeg. Niet de prijs telt, maar hoelang je voorraad reikt. Een ander bedrijf heeft zo’n speciale afdichting meestal niet klaarliggen, en jij moet hem eerst goedkeuren. Een paar weken extra voorraad van iets van € 2 had hier veel gescheeld.',
         },
         {
           q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',

@@ -70,4 +70,4 @@ Hybrid: R. G. Cooper, “Agile–Stage-Gate Hybrids”, Research-Technology Mana
 - Answer options were rebalanced: answer positions 15/14/17/18 over 64 multiple-choice questions; in nl the correct option is never the longest, in en in 8 of 64.
 - Some terms (Epic, Stage-gate, Product Owner, Lean) are also defined in pm.agile; the once-per-module rule is per module.
 
-Uncertain: exact current wording of SAFe articles behind the login (guardrails, WSJF scale, Portfolio Kanban states, predictability band) — taken from the public v5 article and consistent secondary sources and hedged in the text; the Nexus Sprint Review replacement sentence was not in the fetched part of the guide.
+Uncertain: exact current wording of SAFe articles behind the login (guardrails, WSJF scale, Portfolio Kanban states, predictability band) — taken from the public v5 article and consistent secondary sources and hedged in the text; the Nexus Sprint Review replacement sentence, open at first, was read in the guide on 26 Dec 2026 (https://www.scrum.org/resources/online-nexus-guide), as was the fifth event, the Nexus Sprint Retrospective.

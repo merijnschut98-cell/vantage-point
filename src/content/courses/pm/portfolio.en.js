@@ -8,11 +8,11 @@ export default {
       title: 'Programme or project',
       pre: [
         {
-          q: 'What turns a set of projects into a programme, rather than just a list of projects?',
-          hint: 'Ask why an organisation would bother to manage them as one.',
-          options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
-          answer: 'Together they deliver an outcome none of them achieves alone',
-          why: 'Such an outcome is for example that 92% of orders arrive on time: that takes a new system and a different way of working. One sponsor or one budget is handy, but they can still be separate projects.',
+          q: 'Four projects are running at a plant. The director wants to steer them as one programme from now on, with a meeting of its own. When is that worth the trouble?',
+          hint: 'Steering together costs a meeting every month. When do you get something back for that?',
+          options: ['If they are paid from the same budget', 'If they have the same sponsor, who approves them', 'If together they achieve what they cannot separately', 'If they are similar and use the same method'],
+          answer: 'If together they achieve what they cannot separately',
+          why: 'Take “92% of orders on time”: that needs a new system and a different way of working. Then someone has to match the projects to each other. If they share a sponsor, a budget or a method, that is handy, but each project can still do its work separately.',
         },
       ],
       parts: [
@@ -610,9 +610,9 @@ export default {
       pre: [
         {
           q: 'A plant has 12 improvement projects and capacity for about 6. Nobody says no. What usually happens?',
-          options: ['The 6 best projects get done', 'All 12 move slowly and few finish', 'People work harder and finish 10', 'The sponsor quietly stops the weakest ones'],
+          options: ['The 6 key projects get priority by themselves', 'All 12 move slowly and few finish', 'Most finish, but some months later', 'The 6 smallest are finished, the big ones are left'],
           answer: 'All 12 move slowly and few finish',
-          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other. They do not automatically pick the best six, and working harder does not turn six places into twelve.',
+          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other, and that switching costs time too. So it is not just finished a bit later. And nobody gives priority to the most important or the smallest by itself.',
         },
       ],
       parts: [
@@ -685,10 +685,10 @@ export default {
           why: 'A project of €500,000 that costs 100 days yields less per day than one of €200,000 that costs 10 days. So in those 100 days you had better do other projects. If you look just at the total value, you do not see that.',
         },
         {
-          q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
-          options: ['“No, we don’t have the capacity for it this year, sorry about that.”', '“We’ll try to squeeze it in next to the other projects.”', '“Yes, if the team is willing to work some weekends for it.”', '“We can start it; then project B slips three months. Your choice?”'],
-          answer: '“We can start it; then project B slips three months. Your choice?”',
-          why: 'The CEO now sees what his new project costs: something else finishes later. That is his choice to make. If you just say there is no room, he looks for a way round. If you say yes and squeeze it in, everything overruns and nobody chose that.',
+          q: 'The CEO decides on all projects and wants to add a new one now. The people who could do it are already fully booked. What do you answer?',
+          options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, as soon as one of the other projects is finished.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
+          answer: '“We can; then project B slips three months. Which do you choose?”',
+          why: 'This is how you say no at portfolio level: the CEO sees what the new project costs and makes the choice. If you say there is no room or that it has to wait, you choose for the CEO, who then looks for a way round. People from outside have to be trained by the same busy colleagues.',
         },
         {
           lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
@@ -841,15 +841,15 @@ export default {
           why: 'A department can have enough people on paper while that one engineer is booked twice. You see that when you look per person. Count the days he really has left, so without holidays and his normal work.',
         },
         {
-          q: 'Which way of solving a resource conflict hides the real cost?',
+          q: 'Two projects need the same expert in the same month, and he has too little time. With which solution does management not see what it really costs?',
           options: ['Showing the owner two options with their consequences', 'Delaying the start of one of the projects', 'Asking the expert to work evenings', 'Hiring a contractor for part of the work'],
           answer: 'Asking the expert to work evenings',
           why: 'On paper the planning is right, so nobody steps in. Meanwhile your best person gets tired, makes mistakes or leaves. Delaying, hiring or showing two options costs something too, but then everyone sees it and someone can decide about it.',
         },
         {
-          q: 'Why run fewer projects in parallel with the same experts?',
-          options: ['The experts spend less travel time between sites', 'Most managers simply prefer a shorter list', 'It mainly saves meetings, and lead times stay the same', 'Less switching and waiting, so each finishes sooner'],
-          answer: 'Less switching and waiting, so each finishes sooner',
+          q: 'The same three experts now work on six projects at once. You propose doing two at a time and starting the rest later. What is the best argument for that?',
+          options: ['The experts spend less travel time between sites', 'Most managers find a short list more pleasant', 'It saves meetings, though the projects take just as long', 'Less switching and waiting, so projects finish sooner'],
+          answer: 'Less switching and waiting, so projects finish sooner',
           why: 'If an expert finishes project A first and then B, A is ready much sooner, and B usually no later. He also has to work out less often where he was. That it saves some meetings is pleasant, but not the main reason.',
         },
       ],
@@ -905,10 +905,10 @@ export default {
       title: 'Cost of delay: what waiting costs',
       pre: [
         {
-          q: 'Two capex projects each need 3 months of the same engineering team. Project A saves €40k a month once live, project B €10k a month. Which order loses the least money?',
-          options: ['B first, because it is the smaller and safer project', 'Either order, because the total savings end up the same', 'A first, because waiting costs the most per month there', 'Both at half speed, so both start earning sooner'],
-          answer: 'A first, because waiting costs the most per month there',
-          why: 'Whatever waits loses its monthly saving for 3 months: B waiting costs €30k, A waiting costs €120k.',
+          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month, but the sponsor has been waiting for it for a year. What is the cheapest approach?',
+          options: ['B first, because the sponsor has waited a year for it', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
+          answer: 'A first, because there each month later costs the most',
+          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long the sponsor has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
         },
       ],
       parts: [
@@ -1050,9 +1050,9 @@ export default {
       pre: [
         {
           q: 'A plant’s list has 22 open projects. Seven have not moved in six months, but nobody stopped them. What are they costing?',
-          options: ['Attention and time, and they hide how full the portfolio is', 'Nothing, because nobody is actually working on them now', 'The budget that was already spent on them before', 'They save money, because they are officially on hold'],
-          answer: 'Attention and time, and they hide how full the portfolio is',
-          why: 'Stalled projects still take meeting time, reporting and people’s attention, and make the list look like work that will happen.',
+          options: ['Meeting time and attention, as they are still on the agenda', 'Hardly anything: nobody works on them, so people are free', 'Mainly the money already put in, as that is now lost', 'Mainly the later benefits, as the projects can restart any time'],
+          answer: 'Meeting time and attention, as they are still on the agenda',
+          why: 'Stalled projects still take a line in the reports and time in the meetings. They also make the list look fuller than the work is. The money that was already spent does not come back, and keeping them on the list does not change that.',
         },
       ],
       parts: [
@@ -1289,10 +1289,10 @@ export default {
           why: 'The steering group can still choose now, for example to cut something or give extra money. If he waits until it happens or until the meeting, the money has already been spent and he can only report that it went wrong.',
         },
         {
-          q: 'One steering group member never commits to anything, not even to proposals they like. What is the most likely reason?',
-          options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
-          answer: 'They lack a mandate from their own boss',
-          why: 'He likes the proposal, so that is not the reason. Probably his boss does not allow him to commit to anything, and he does not want to say so aloud. Agree with that boss what he may decide, or ask for someone who can.',
+          q: 'One steering group member never commits to anything, not even to proposals they like. They then say: “I will take it back to my department.” What is the most likely reason?',
+          options: ['They have not read the papers and do not dare to say so', 'They want to see first what the other members think', 'They doubt whether the project will reach its goal', 'Their own boss does not allow them to commit'],
+          answer: 'Their own boss does not allow them to commit',
+          why: 'They like the proposal, and still they take it back first. Probably their boss does not allow them to commit to anything, and they do not want to say so aloud. If they were waiting for the others, they would have said yes after them. Agree with that boss what they may decide.',
         },
       ],
       practice: [
@@ -1505,7 +1505,7 @@ export default {
       pre: [
         {
           q: 'You have 20 minutes on the management team (MT) agenda. When do you say which decision you need?',
-          options: ['At the end, after the evidence, so the conclusion follows logically', 'When someone asks, so as not to steer', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
+          options: ['At the end, after the evidence, so the conclusion follows logically', 'During the questions, so you first notice what they think', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
           answer: 'In the first minute, before you show the evidence',
           why: 'If the MT knows what it is about, it listens with that question in mind and asks better questions. If you save the decision for the end, people guess what you want, and time sometimes runs out before you ask.',
         },
@@ -1582,10 +1582,10 @@ export default {
           why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
-          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. Why do you do that?',
-          options: ['Then you no longer have to present it in the meeting itself', 'Then you have their signature and the proposal is approved', 'Then your paper can be much shorter and needs to say less', 'Then you hear their objections now, and not in the meeting'],
-          answer: 'Then you hear their objections now, and not in the meeting',
-          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he dares to voice his objection and you can still adapt your proposal. So you do not ask for a signature, but for an honest conversation.',
+          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. What is the main reason to do that?',
+          options: ['Then they know the content, and the meeting is shorter', 'Then they promise you their vote, and the decision is certain', 'Then the board members notice you take them seriously', 'Then you hear their objections while you can still adapt'],
+          answer: 'Then you hear their objections while you can still adapt',
+          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he simply says his objection, and you can still improve your proposal. So you do not ask for his vote, but for an honest conversation. A shorter meeting is a bonus.',
         },
         {
           q: 'You ask the board for money for your project. A board member says: “Is this really the priority right now?” You know he would rather have a new ERP system. What do you say?',
@@ -1729,10 +1729,10 @@ export default {
           why: 'People who work on the programme often see it too brightly. Someone from outside can say that it is not ready yet, while there is still something to choose. It is not a rating of the programme manager: he would then start hiding problems.',
         },
         {
-          q: 'Why is a programme manager’s own green status not enough assurance?',
-          options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'Programme managers do not know the details well enough to judge the programme', 'The board wants the status in a fixed format from the finance team'],
-          answer: 'Whoever does the work and reports on it has a stake in the outcome',
-          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So also have someone look who has nothing to gain from it. He can simply keep reporting himself.',
+          q: 'A programme manager has reported for three months that everything is green. Still, the board has someone from outside the programme take a look. Why is that wise?',
+          options: ['Whoever judges their own work has a stake in good news', 'A programme manager may not report on status himself', 'Three months of green proves that he is hiding problems', 'Someone from outside knows the content better than he does'],
+          answer: 'Whoever judges their own work has a stake in good news',
+          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So green proves nothing, good or bad. That is why someone with nothing to gain also looks, even if they know the content less well. He can simply keep reporting.',
         },
         {
           q: 'A data-migration test checks 8,000 customer records and 1,100 of them fail. The go-live criterion is at most 3% failing. How many records, at minimum, must be fixed?',
@@ -1795,10 +1795,10 @@ export default {
       title: 'From output to benefit',
       pre: [
         {
-          q: 'When are most project benefits lost?',
-          options: ['During the design, when the scope is adjusted', 'In the year after the project closes', 'During the pilot, when the first setbacks appear', 'When the business case (costs and benefits on paper) is written'],
-          answer: 'In the year after the project closes',
-          why: 'By then the team is gone and nobody looks at the number any more. People slowly go back to what they were used to. So agree before the project closes who keeps an eye on it, and when you measure again.',
+          q: 'A project brings better planning and overtime drops by a fifth. A year after the project closed, overtime is almost as high as it used to be. What is the most likely cause?',
+          options: ['During the design the project’s scope was changed too much', 'Once the team was gone, nobody followed the figure any more', 'The pilot was too small to prove the benefits', 'The gain had been estimated too high on paper beforehand'],
+          answer: 'Once the team was gone, nobody followed the figure any more',
+          why: 'The drop was real, so the design, the trial and the sums were not the problem. But once the team was gone, nobody asked about it any more and people went back to what they were used to. So agree before the project closes who keeps watching, and when you measure again.',
         },
       ],
       parts: [
@@ -1863,10 +1863,10 @@ export default {
       recall: [
         {
           lintOk: 'Seeing the consultant who designed it as owner is a real mistake, especially for a consultant; the lesson puts it in the line.',
-          q: 'A new planning tool should give a factory less overtime. Someone has to keep an eye on whether that really happens, also after the project. Who can do that best?',
-          options: ['The project leader who introduced the tool', 'The consultant who came up with the solution', 'The manager who pays the overtime from his budget', 'The finance department, which books the costs monthly'],
-          answer: 'The manager who pays the overtime from his budget',
-          why: 'The project leader leaves when the project is finished, and the saving still has to come. The line manager is still there and can make sure people keep working differently. Finance can count the money, but cannot change the work.',
+          q: 'A new planning tool should give a factory less overtime. In a month the project is finished. Who can best make sure after that that the overtime really falls?',
+          options: ['The project leader, because he knows the tool and the plan', 'The planner, because he works with it every day', 'The production manager, because he pays for the overtime', 'The finance department, because it sees the costs per month'],
+          answer: 'The production manager, because he pays for the overtime',
+          why: 'He notices it in his own budget and can divide the work differently. The project leader is gone in a month. The planner uses the tool, but does not decide on overtime. Finance can count the money, but change nothing about the work. Such a person is called the benefit owner.',
         },
         {
           q: 'A readiness check brings wasted crew-days down from 130 to 80 a month. A crew-day costs €650. What is the yearly benefit?',

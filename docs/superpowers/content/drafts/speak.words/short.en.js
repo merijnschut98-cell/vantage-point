@@ -87,10 +87,10 @@ export default {
           hint: 'For each sentence, check what the team leader can do with it tomorrow.',
         },
         {
-          q: 'Which of these sentences are a message rather than just a topic? Choose all that apply.',
+          q: 'In the weekly meeting people briefly name their point. After one sentence you want to know what is going on. Which sentences are a message, and not just a topic? Select all that apply.',
           kind: 'all',
           options: [
-            'The changeovers around next month’s maintenance stop',
+            'The changeover times around the maintenance stop',
             'The stop will not fit into one weekend, so an order moves',
             'Something about the complaints of the past weeks',
             'The complaints come mostly from one department',
@@ -323,7 +323,7 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Select all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
@@ -474,7 +474,7 @@ export default {
           hint: 'How much is at stake for this man?',
         },
         {
-          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
+          q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Select all that apply.',
           kind: 'all',
           options: [
             'That someone can get hurt: a safety guard is switched off',
@@ -660,7 +660,7 @@ export default {
           hint: 'What do you know for certain, and what will the sponsor wonder after your sentence?',
         },
         {
-          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
+          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Select all that apply.',
           kind: 'all',
           options: [
             'Who on the evening shift brought it up',
@@ -685,7 +685,7 @@ export default {
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Select all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -703,7 +703,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour a day. Asked whether it worked, you want to say: “Partly. It’s faster. Evenings must get used to it, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',

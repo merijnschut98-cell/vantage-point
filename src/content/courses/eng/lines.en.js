@@ -114,10 +114,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put these stations in order, from the least to the most automation.',
+          q: 'A factory wants to automate, step by step, a station where covers are screwed on. Put the three forms in order, from the least to the most automation.',
           kind: 'order',
-          items: ['A person with hand tools does the work', 'A person loads, a machine does the work', 'A robot or machine does everything'],
-          why: 'Look at who does the work and who loads. With hand tools the person does both. Semi-automatic means the machine does the work but waits for a person. Fully automatic means the loading happens by itself too.',
+          items: ['A person places the cover and drives the screws by hand', 'A person places the cover, a machine drives the screws', 'A robot places the cover, a machine drives the screws'],
+          why: 'Look at who places the part and who does the work. By hand, the person does both. Semi-automatic means the machine still waits for a person. Fully automatic means the placing happens by itself too, and the station can keep running when nobody is there for a moment.',
         },
         {
           q: 'You walk along an assembly line with an engineer. What do the words he uses mean?',
@@ -474,10 +474,10 @@ export default {
           why: 'Blocked and starved describe the two kinds of waiting, spare capacity is what refills a buffer, and WIP is everything that is inside the line.',
         },
         {
-          q: 'Which statements about a buffer between two stations are right? Select all that apply.',
+          q: 'Two stations on a line often wait for each other. An engineer wants to make room for a short row of products between them: a buffer. What can you expect from it? Select all that apply.',
           kind: 'all',
-          options: ['It removes the cause of the stops', 'It lets one station keep working for a while when the other stops', 'It makes a breakdown of two hours harmless', 'It refills when the station before it runs faster than the one after it', 'The first few places in the buffer bring the most'],
-          answers: ['It lets one station keep working for a while when the other stops', 'It refills when the station before it runs faster than the one after it', 'The first few places in the buffer bring the most'],
+          options: ['The cause of the stops disappears', 'One station can keep working for a while when the other stops', 'You no longer notice a breakdown of two hours', 'The buffer fills up when the first station works faster', 'The first few places help most'],
+          answers: ['One station can keep working for a while when the other stops', 'The buffer fills up when the first station works faster', 'The first few places help most'],
           why: 'The first places absorb the short stops, and those happen most often. Each further place helps less. The cause of a stop simply stays, and no buffer is big enough for a two-hour breakdown.',
         },
       ],
@@ -812,10 +812,10 @@ export default {
           why: 'The arm itself can just move. Fit a welding torch and it welds; with a gripper it picks up parts. That is why the question “what is on the wrist?” is more useful than “which brand of robot is it?”',
         },
         {
-          q: 'Where do the computer and the drives that move a robot arm sit?',
-          options: ['In the gripper on the wrist', 'In the teach pendant on its long cable', 'In the fence around the cell and its door', 'In the controller cabinet next to the arm'],
-          answer: 'In the controller cabinet next to the arm',
-          why: 'The cabinet holds the computer, which runs the program, and the drives, which feed the motors in the arm. The tablet on the cable (teach pendant) is only there to operate the robot and teach it positions.',
+          q: 'A robot arm stands still. The screen says that a drive has failed: the part that feeds power to a motor in the arm. Where does the technician have to be?',
+          options: ['At the gripper, on the wrist of the arm', 'At the hand tablet, on the long cable', 'At the fence, in the switch that stops the robot', 'At the controller cabinet, next to the arm'],
+          answer: 'At the controller cabinet, next to the arm',
+          why: 'The cabinet holds the drives and the computer that runs the program. The motors themselves are in the arm. Before touching anything, the technician switches the power off and locks the switch. Then he waits as long as the manual says, because dangerous voltage remains for a while, and measures that it is gone.',
         },
         {
           q: 'A robot crashes and its tool gets bent. Since then every taught position is slightly off. What does the setter check?',
@@ -1173,11 +1173,11 @@ export default {
           why: 'With two grippers the robot only has to go to the machine once. The bowl feeder makes sure each part lies the same way. The stopping time decides how far the light curtain must be from the robot: longer braking means more distance.',
         },
         {
-          q: 'A light curtain stops a robot when someone steps through it. It stands at a safe distance. Which statements about that distance are right? Select all that apply.',
+          q: 'A light curtain stops a robot when someone steps through it. The factory wants to put it as close as is safe. How do you decide that distance? Select all that apply.',
           kind: 'all',
-          options: ['You measure the stopping time with the real gripper on the robot', 'A finer curtain, which also sees fingers, must stand further away', 'The stopping time from the datasheet is good enough, measuring is not needed', 'If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop'],
-          answers: ['If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop', 'You measure the stopping time with the real gripper on the robot'],
-          why: 'The robot must stand still before you can reach it. So what counts is how long your robot really needs, with its own gripper, load and speed. A finer curtain notices you at a finger instead of an arm, and may therefore stand closer.',
+          options: ['Measure the stopping time with the real gripper on the robot', 'Put a finer curtain, which also sees fingers, further away', 'Use the stopping time from the datasheet instead of measuring', 'Put the curtain further away if the robot stops more slowly', 'Allow more stopping time at high speed or with a heavy load'],
+          answers: ['Put the curtain further away if the robot stops more slowly', 'Allow more stopping time at high speed or with a heavy load', 'Measure the stopping time with the real gripper on the robot'],
+          why: 'If the curtain is too close, the robot hits you before it stands still. That can kill. So what counts is how long your robot really needs, with its own gripper, load and speed; the datasheet does not know those. A finer curtain already notices a finger and may therefore stand closer.',
         },
       ],
       situation: {
@@ -1476,10 +1476,10 @@ export default {
       said: 'What engineers say: “Don’t retrain, poka-yoke it. If it can go wrong, sooner or later it will.”',
       recall: [
         {
-          q: 'Why does a tiny chance of a mistake still matter on a line that repeats the same task?',
-          options: ['Operators get sloppier as the shift goes on', 'Small errors are invisible to inspectors', 'The chance of a mistake grows with each repeat of the same task on the line', 'Hundreds of repeats a day still add up to faulty products every week'],
-          answer: 'Hundreds of repeats a day still add up to faulty products every week',
-          why: 'Suppose it goes wrong one time in a thousand. If an operator does the same task 400 times a day, that is two faulty products per working week on average. The chance per time does not grow; the number of times does the work.',
+          q: 'An experienced operator fits a bracket 400 times a day. One time in a thousand it goes wrong. The team leader thinks that is too little to act on. What do you answer?',
+          options: ['“True, with his experience that chance drops to zero by itself”', '“Operators get sloppy at the end of the shift, so watch out then”', '“The more brackets, the bigger the chance per bracket gets”', '“Together that is about two faulty products a week”'],
+          answer: '“Together that is about two faulty products a week”',
+          why: 'In a working week he fits 2,000 brackets. The chance per time does not grow; the number of times does the work. Paying more attention or more experience never makes the chance zero. So change something at the station, so that the bracket does not fit the wrong way.',
         },
         {
           hint: 'Think of someone picking the wrong screw, and of the pump that then comes off the line. Which word fits which?',
@@ -1864,17 +1864,17 @@ export default {
           why: 'Water affects such a sensor much more than the thin wall, so it notices the difference between full and empty. You know it from a phone screen, which reacts to your finger. You do have to adjust it to the bottle.',
         },
         {
-          hint: 'A presence sensor only says whether something is there. What more can you read if you measure during the whole pressing stroke?',
-          q: 'A press pushes two parts together. A sensor already sees whether both parts are there. Now the press also measures how much force it takes at each point while pushing. What extra does that tell you?',
-          options: ['Whether the sensor on the press still works well', 'Whether the parts were pushed together properly', 'Whether the next product is lying ready', 'Whether the parts were laid straight in the fixture'],
-          answer: 'Whether the parts were pushed together properly',
-          why: 'If a part is cracked, too big or too small, pushing takes more or less force than normal. The sensor does not see that: it only sees that something is there. This measurement is called force-displacement monitoring.',
+          hint: 'Go through the pressing from start to end. What does the sensor see, and what not?',
+          q: 'A press pushes a bearing into a housing. A sensor sees whether both parts are there. Yet now and then a housing cracks during pressing, and nobody notices. What do you add?',
+          options: ['A second sensor, in case the first one misses the bearing', 'A measurement of the force the press needs along the way', 'A camera that inspects the loose parts before they go in', 'A higher press force, so that the bearing surely goes in well'],
+          answer: 'A measurement of the force the press needs along the way',
+          why: 'If the housing cracks, the press suddenly needs less force than normal at that point. The measurement shows that. A sensor or camera beforehand only sees that the parts are there and whole. More force causes more cracks. This measurement is called force-displacement monitoring.',
         },
         {
-          q: 'A sensor has to check that a clip is pushed in properly. Before relying on it, you test the check with sample parts. Which set do you take?',
-          options: ['Good parts with a clip, and a lot of them per shift', 'One bad part without a clip, run once through the check', 'Good parts, parts without a clip and a half-seated clip', 'The first 100 parts that pass the clip check'],
-          answer: 'Good parts, parts without a clip and a half-seated clip',
-          why: 'You must prove that every failure mode, including the borderline one, is rejected, and that good parts pass.',
+          q: 'A sensor has to check that a clip is pushed in properly. Before relying on it, you run the same sample parts past it again and again. Which parts do you take?',
+          options: ['A hundred good parts, to see that it rejects nothing wrongly', 'Good parts and parts without a clip, at least ten times', 'Good parts, parts without a clip and parts with a half-fixed clip', 'A hundred parts just as they normally come off the line'],
+          answer: 'Good parts, parts without a clip and parts with a half-fixed clip',
+          why: 'Almost any sensor sees a missing clip. The half-fixed clip is the hard case, and that is the one that comes loose later. On the normal line such a fault may not come by in a hundred parts. So test each way in which it can go wrong, next to good parts.',
         },
         {
           q: 'A sensor that sends out light and picks up the reflection must see a plastic clip. A shiny steel bracket sits behind it. What helps to ignore the bracket?',
@@ -2245,16 +2245,16 @@ export default {
           why: 'You switch less often, so that saves time. But of each version you now make enough to last until its next turn, and that lies waiting. A customer who wants a different version just then waits longer.',
         },
         {
-          q: 'What decides how much output a line loses to changeovers over a shift?',
-          options: ['How often products switch and how long each switch takes', 'How many variants the customer can choose from', 'The takt of the line and the number of operators', 'The size of the buffers between the stations in the line'],
-          answer: 'How often products switch and how long each switch takes',
-          why: 'Four changeovers of fifteen minutes cost as much as two of half an hour. So you can do two things: switch less often, or make the switch shorter. How many versions are in the brochure only matters if you really alternate them.',
+          q: 'A line makes four versions of a product and changes over four times a shift, fifteen minutes each time. Together that costs an hour. Which plan makes that loss smaller?',
+          options: ['Making orders of the same version one after another', 'Running the line faster in between the changeovers', 'Putting an extra operator at the slowest station', 'Making bigger buffers between the stations'],
+          answer: 'Making orders of the same version one after another',
+          why: 'The loss is how often you change over, times how long it takes. If you put the same versions one after another, you change over less often. Making the changeover itself shorter works too. Running faster may win back output, but the changeovers still cost an hour.',
         },
         {
-          q: 'Why build all variants on one line instead of a line per variant?',
-          options: ['It makes changeovers unnecessary', 'It saves floor space and investment', 'It lowers the number of parts at the line', 'It makes the takt shorter'],
-          answer: 'It saves floor space and investment',
-          why: 'A shared line saves floor space and investment, but every difference must be absorbed somewhere on the line.',
+          q: 'A factory makes a pump in four versions. It can set up four lines, or one line that the versions go over in turn. What is the biggest advantage of one line?',
+          options: ['Changeovers are no longer needed', 'Less space and fewer machines are needed', 'Fewer kinds of parts lie along the line', 'The line may take longer over a pump'],
+          answer: 'Less space and fewer machines are needed',
+          why: 'Four lines ask for four times the floor and four times the machines, and they often stand still. One line shares that. There is a price: you have to change over, there are in fact more kinds of parts along the line, and the chance that someone picks the wrong one gets bigger.',
         },
         {
           q: 'You walk along a line. At each station a screen shows which version is coming next, and the parts bins each have their own colour. What does that tell you about the line?',
@@ -2322,7 +2322,7 @@ export default {
       pre: [
         {
           hint: 'Follow the standstill from the last good old product to the first good new one. Which part is hardest to plan beforehand?',
-          q: 'On an automated line, which part of a changeover often takes the longest?',
+          q: 'An automated packing line changes from small to large boxes and stands still for three quarters of an hour. You want to know where most of the time goes. Which part often takes the longest?',
           options: ['Selecting the new variant on the screen and confirming the order', 'Unscrewing and swapping the change parts', 'Running the old variant off the line', 'Adjusting and running trial products until a good one'],
           answer: 'Adjusting and running trial products until a good one',
           why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time.',
@@ -2425,10 +2425,10 @@ export default {
           why: 'When the recipe hangs on the order, the machine picks the right one itself and the human choice drops out.',
         },
         {
-          q: 'On a line a motor (servo axis) can set the width of the guides itself from the recipe. When does that pricier set-up pay back?',
-          options: ['When changeovers are rare', 'When changeovers are frequent, despite higher cost up front', 'When the change parts already sit on locating pins in the line', 'When the line runs a single variant'],
-          answer: 'When changeovers are frequent, despite higher cost up front',
-          why: 'Servo axes cost more up front and pay off with frequent changeovers: a changeover becomes loading a recipe plus a first-product check.',
+          q: 'On a packaging line a motor sets the guides (the rails the product runs between) to the right width by itself. That costs more than adjusting by hand. On which line does it pay back fastest?',
+          options: ['A line that changes once a month, by hand in four hours', 'A line that changes three times a day, by hand in half an hour', 'A line that changes eight times a day, by hand in five seconds', 'A line that changes once a week, by hand in one hour'],
+          answer: 'A line that changes three times a day, by hand in half an hour',
+          why: 'Count the time you lose by hand. Three times half an hour a day is over seven hours in a working week. The other lines lose a few hours a month or an hour a week at most. So changing often only counts if each change also takes time. Such a motor is called a servo axis.',
         },
       ],
       practice: [
@@ -2655,10 +2655,10 @@ export default {
           why: 'The weighted average counts the mix, the floater absorbs peaks, the sequencing rule spreads heavy work and the kit brings only what is needed.',
         },
         {
-          q: 'A line builds light and heavy versions mixed together, in a fixed rhythm per product. An engineer divides the work over the stations and uses an average. Which statements are right? Select all that apply.',
+          q: 'A line builds light and heavy versions mixed together. On average the work fits the time per product. Still, one station often runs over. The planner does not understand that. What do you explain? Select all that apply.',
           kind: 'all',
-          options: ['If the average fits, the line really will keep up', 'A version that occurs more often counts for more in the average', 'The heaviest version can still take too long at a station', 'If the average fits, the order of the versions does not matter', 'Doing part of the extra work beforehand, beside the line, helps with a heavy version'],
-          answers: ['A version that occurs more often counts for more in the average', 'The heaviest version can still take too long at a station', 'Doing part of the extra work beforehand, beside the line, helps with a heavy version'],
+          options: ['If the average fits, it is down to the pace of the operator', 'A version that occurs often counts for more in the average', 'The heaviest version can take too long at that station', 'If the average fits, the order of the versions does not matter', 'Doing extra work beforehand, beside the line, helps with a heavy version'],
+          answers: ['A version that occurs often counts for more in the average', 'The heaviest version can take too long at that station', 'Doing extra work beforehand, beside the line, helps with a heavy version'],
           why: 'The average says whether there is enough time in total. But an operator gets the versions one by one: a heavy one can overrun, and three in a row certainly will. So you also look at the heaviest version and the order, and take extra work off the line.',
         },
       ],
@@ -3139,10 +3139,10 @@ export default {
           why: 'What counts is the day the machine is placed on the market, not the day of ordering. The directive (2006/42/EC) applies until that date, and then regulation 2023/1230. So put the right rules in the contract, or you get a machine with the wrong papers.',
         },
         {
-          q: 'Why is an emergency stop never enough on its own?',
-          options: ['An emergency stop costs too much to fit', 'Someone has to reach the emergency stop in time', 'An emergency stop is fitted to robots, not to presses', 'An emergency stop cannot work without a PLC'],
-          answer: 'Someone has to reach the emergency stop in time',
-          why: 'It is an extra measure for when something goes wrong; guarding is what prevents the danger.',
+          q: 'At a press you can get your hand between the moving parts. The boss says: “It has an emergency stop, so it is safe.” Why is that wrong?',
+          options: ['An emergency stop may be used once it has had a yearly inspection', 'By the time someone presses, the hand may already be crushed', 'An emergency stop belongs on a robot, on a press it is too slow', 'After an emergency stop the press can start again by itself'],
+          answer: 'By the time someone presses, the hand may already be crushed',
+          why: 'An emergency stop helps only when something is already going wrong and someone reaches the button in time. So relying on the button is dangerous. First you use a guard to make sure no hand can get in. The emergency stop comes on top, and resetting it must not start anything.',
         },
         {
           q: 'ISO 13849-1 uses a decision tree (the risk graph) to set how reliable a safety function must be. Which questions do you go through in that tree?',
@@ -3218,10 +3218,10 @@ export default {
       title: 'OEE on automated lines',
       pre: [
         {
-          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'On automated lines, which loss of production time is most often underestimated?',
-          options: ['Micro-stops of seconds up to a few minutes', 'Planned maintenance', 'Long breakdowns', 'Changeovers to another product on the same line'],
-          answer: 'Micro-stops of seconds up to a few minutes',
-          why: 'Short jams are reset quickly and rarely written down, but they add up to a large share of lost time.',
+          q: 'An automatic line makes less than planned. The crew writes down breakdowns from five minutes, maintenance and changeovers. Still, an hour per shift stays unexplained. Where is that hour, most likely?',
+          options: ['In jams of half a minute, which are quickly cleared', 'In planned maintenance that took longer than expected', 'In a few long breakdowns that someone did not understand well', 'In changeovers, which take longer for one product than another'],
+          answer: 'In jams of half a minute, which are quickly cleared',
+          why: 'Maintenance, changeovers and long breakdowns are on the list, even when they overrun. A product that sticks for a moment, the operator taps loose and does not write down. If that costs half a minute and happens 120 times a shift, an hour is gone. Such short stops are called micro-stops.',
         },
       ],
       parts: [
@@ -3356,11 +3356,11 @@ export default {
           why: 'Only with faulted do you need to go to this station itself. With starved you look before it on the line, with blocked after it. If you send a mechanic to the station that stands still each time, he is often in the wrong place.',
         },
         {
-          q: 'An automatic line often stands still for a few seconds. These are called micro-stops. Which statements about them are right? Select all that apply.',
+          q: 'An automatic line very often stands still for a few seconds. The shift lead says that costs nothing. You want to show how big the loss is and where it arises. What do you do? Select all that apply.',
           kind: 'all',
-          options: ['They cost little output, because they are short', 'You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'They stand out in the report on long breakdowns', 'A part that jams in the feeder can be the cause'],
-          answers: ['You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'A part that jams in the feeder can be the cause'],
-          why: 'A hundred times ten seconds is more than a quarter of an hour. Yet nobody writes such a stop down, so you do not see them in a report on breakdowns. The controller does keep track. So count how often the line stops, and then look where.',
+          options: ['Estimate the loss as low, because the stops are short', 'Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Have the operator write down a reason per stop', 'Check whether parts jam in the feeder'],
+          answers: ['Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Check whether parts jam in the feeder'],
+          why: 'These are micro-stops. A hundred times ten seconds is more than a quarter of an hour. Writing down the reason takes longer than the stop itself, so soon nobody does it. The controller does keep track. So count how often the line stops, and then look where.',
         },
       ],
       situation: {
@@ -3498,22 +3498,22 @@ export default {
           why: 'If one product gets stuck, the belt, the next machine and the robot also report that something is wrong. Solving those reports changes nothing. So start with the first alarm of the row: the others then often disappear by themselves.',
         },
         {
-          q: 'A team puts the stops of a line in a bar chart from largest to smallest (Pareto). Why make one by count and one by lost minutes?',
-          options: ['Count is the real measure, minutes just double-check it', 'Count shows the frequent short stops, minutes the lost time', 'Minutes also include the quality losses of the line', 'The MES system requires both views'],
-          answer: 'Count shows the frequent short stops, minutes the lost time',
-          why: 'A ten-second stop that comes a hundred times ranks high by count and low by minutes. A motor that fails once is the other way round. With one chart you miss one of the two, and they need different solutions.',
+          q: 'You put the stops of a line in a bar chart by lost minutes. At the top is a motor that failed once, for a long time. A colleague also wants one by number of stops. What does that add?',
+          options: ['You check that the lost minutes were added up correctly', 'You see the sensor that keeps stopping briefly at the top too', 'You see what costs most production, because often is costly', 'You see which repairs take too long and could be shorter'],
+          answer: 'You see the sensor that keeps stopping briefly at the top too',
+          why: 'A ten-second hitch that comes a hundred times disappears by minutes, but ranks high by count. It also needs a different solution from the motor. What costs most production is exactly what minutes show. So look at both.',
         },
         {
-          q: 'What usually happens when operators must enter a reason for every short stop?',
+          q: 'A line stops dozens of times per shift, for half a minute each. A manager wants the operators to tap a reason on the screen after every stop. What will probably come of it?',
           options: ['The OEE rises because stops are registered', 'You get a true picture of the causes of the stops', 'They pick any reason to get going, so the data is unreliable', 'After a few weeks the data gets better, because everyone knows the list'],
           answer: 'They pick any reason to get going, so the data is unreliable',
           why: 'Operators want to get going, so even someone who knows the list well taps the first item. Short stops are better classified automatically from the alarm code.',
         },
         {
-          q: 'Why does a raw alarm log of a line give a misleading picture of the real causes of the stops?',
-          options: ['The PLC does not record the big faults in the log', 'Alarms reach the log with a delay of a week', 'The log holds the operator’s alarms, not the machine’s', 'One fault can set off a whole row of alarms'],
+          q: 'You are finding out why a line stops so often. The machine stored 300 alarms yesterday. Your colleague wants to write down the most frequent alarm as the cause. Why can that mislead?',
+          options: ['The machine does not store big faults as an alarm', 'Alarms reach the list with a delay of a week', 'The list holds the operator’s alarms, not the machine’s', 'One fault can set off a whole row of alarms'],
           answer: 'One fault can set off a whole row of alarms',
-          why: 'One jam can fire five alarms in a row, so the raw log shows many entries for a single cause.',
+          why: 'One jam can give five alarms in a row. The raw list, the alarm log, then shows many lines for a single cause. So check which alarm in such a row came first.',
         },
         {
           q: 'For months a line has recorded why it stops. The figures are right, but nothing changes. What makes the line really get better from them?',
@@ -3577,10 +3577,10 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automate or not: labour, volume, variation and quality',
       pre: [
-        { q: 'Which task is the best first candidate for a robot?',
-          options: ['A heavy job that comes up once a week', 'Loading the same metal blank into a press, all day', 'Delicate assembly work with 40 variants in small batches', 'Judging scratches that operators often disagree about'],
-          answer: 'Loading the same metal blank into a press, all day',
-          why: 'It is repetitive, high in volume and always the same product. Heavy work that is rare, many variants or work that needs judgement make a first robot difficult.',
+        { q: 'Four departments ask for a robot, but there is money for one. It will be the plant’s first robot. Which job does it best choose?',
+          options: ['Moving a heavy machine, once a week', 'Putting the same bottle into a box, all day long', 'Assembling small batches, with 40 variants', 'Judging scratches that operators often disagree about'],
+          answer: 'Putting the same bottle into a box, all day long',
+          why: 'A robot is good at the same movement, very often. A job of once a week does not pay it back. With 40 versions you keep needing another program. And where people do not agree, a robot does not know either.',
         },
       ],
       parts: [
@@ -3660,10 +3660,10 @@ export default {
           why: 'Multiply those three and you have the number per year. That number tells you whether there is enough work for a machine. The cycle time alone is not enough: you do not know yet how many hours the line runs.',
         },
         {
-          q: 'Which makes a task the hardest to automate?',
-          options: ['Many variants and soft, bendable parts', 'A high production volume', 'A heavy but repetitive task in one fixed position', 'Running in two shifts'],
-          answer: 'Many variants and soft, bendable parts',
-          why: 'A robot repeats a fixed movement. A soft part, such as a hose or a rubber ring, lies slightly differently every time, so it misses. Many variants keep asking for another program or another gripper. Heavy, many and always the same is what suits it.',
+          q: 'A supplier looks at four jobs a robot could do. Which job will be the hardest?',
+          options: ['Pushing rubber hoses in 30 sizes onto a pump', 'Screwing two million identical caps a year onto bottles', 'Picking up heavy parts that lie in a fixed place', 'Putting identical crates on a belt, also in the evening and at night'],
+          answer: 'Pushing rubber hoses in 30 sizes onto a pump',
+          why: 'A robot repeats a fixed movement. A floppy hose lies slightly differently each time, so it misses. And 30 sizes keep asking for another program or another gripper. Heavy, very often or at night is no problem for a robot.',
         },
         {
           hint: 'A robot maker only delivers the arm. What still has to happen before a working cell stands there, and who does it?',
@@ -3875,10 +3875,10 @@ export default {
       title: 'The business case for automation',
       pre: [
         {
-          q: 'In a typical robot cell (a robot with its gripper, guarding and conveyors), what share of the total cost is the robot itself?',
-          options: ['Often well under half, sometimes a quarter', 'Around 90%', 'About three quarters', 'A small fixed fee, because robots are leased'],
-          answer: 'Often well under half, sometimes a quarter',
-          why: 'Grippers, guarding, integration, engineering and programming usually cost more than the robot.',
+          q: 'A director wants a robot cell. The robot itself costs 60,000 euros. A gripper, a fence, conveyors, design and programming come on top. How much does all that usually cost together?',
+          options: ['More than the robot, sometimes triple the price', 'Roughly a tenth of the price of the robot', 'Roughly a quarter of the price of the robot', 'Roughly half of the price of the robot'],
+          answer: 'More than the robot, sometimes triple the price',
+          why: 'The robot is often well under half of the whole cell, sometimes just a quarter. You buy a robot ready-made, but the rest is designed, built and tested for your product. So ask for a price for the whole cell, not for the arm.',
         },
       ],
       parts: [
@@ -3958,9 +3958,9 @@ export default {
       said: 'What engineers say: “Don’t automate a mess. Get the process stable first, then we talk robots.” Stable means it makes good parts in a predictable way, without frequent scrap or breakdowns.',
       recall: [
         {
-          q: 'An engineer proposes a cell that takes about eight years to earn back its cost. The product will be made for a very long time yet, so she expects an easy yes. What do you tell her?',
-          options: ['Expect pushback, as a plant will want its money back a good deal sooner', 'Expect a yes, as the cell will have paid for itself long before the product ends', 'Expect a yes, as the saving on labour runs on for years after the cost is back', 'Expect pushback, as a long product life makes any payback figure too uncertain'],
-          answer: 'Expect pushback, as a plant will want its money back a good deal sooner',
+          q: 'A new machine earns back its cost in eight years. The product will be made for a very long time yet. So the engineer expects an easy yes from the company. What do you tell her?',
+          options: ['Expect pushback: companies want their money back sooner', 'Expect a yes: the money is back before the product ends', 'Expect a yes: the saving runs on for years after that', 'Expect pushback: you know too little about such a long product'],
+          answer: 'Expect pushback: companies want their money back sooner',
           why: 'Earning the cost back before the product ends is not enough. Plants often want their money back within a few years: a lot can change in eight, and the same money could go to something that pays off sooner. The long product life does help, but does not take that objection away.',
         },
         {
@@ -3970,8 +3970,8 @@ export default {
           why: 'Automation multiplies the problems of an unstable process, and no one is there to react. A cell that costs a few times as much as the robot is normal, and you discuss operators’ worries beforehand.',
         },
         {
-          q: 'Why do new automated cells usually not deliver their full savings in the first months?',
-          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The robots use so much extra power in the first months that the saving disappears', 'The payback is calculated with the wrong formula'],
+          q: 'A factory installs a new robot cell. The plan shows the full saving from the first week. Why does that usually disappoint in practice?',
+          options: ['The saving starts to count once the cell is paid off', 'Ramp-up takes months and operators are still needed', 'The cell uses a lot of extra power at first', 'The payback is calculated with the wrong formula'],
           answer: 'Ramp-up takes months and operators are still needed',
           why: 'At first a cell often jams and does not reach its target output yet. Operators then step in, so their wages keep running. Count those months in, or you promise a saving that comes later.',
         },
@@ -4037,10 +4037,10 @@ export default {
       title: 'Risk and value: NPV, ramp-up loss and why automation projects fail',
       pre: [
         {
-          q: 'Why can a cell with a 3-year payback still be a bad investment?',
-          options: ['Because the cell runs on three shifts', 'Because the cell costs a large sum in one go', 'Because the product ends before the cell has paid back', 'Because a cobot in the cell works more slowly than a normal robot'],
-          answer: 'Because the product ends before the cell has paid back',
-          why: 'Payback says nothing about whether the savings last long enough. How fast the robot works and what the cell costs are already in those three years.',
+          q: 'A robot cell is built for one product. According to the plan it pays back in three years. The director calls that safe. Which question touches the weakest point of the plan?',
+          options: ['“How many products does the cell make if it also runs at night?”', '“Can we pay the investment in the cell in parts?”', '“How long does the client still want this product?”', '“Is there a robot that makes the product even faster?”'],
+          answer: '“How long does the client still want this product?”',
+          why: 'Paying back in three years works only if the product also keeps running for three years. If the client stops after two, the saving stops and part of the cell is never paid back. The other questions can improve the result, but do not take away that danger.',
         },
       ],
       parts: [
@@ -4159,11 +4159,11 @@ export default {
           why: 'The NPV is the outcome. Ramp-up loss makes it lower and residual value higher. The sensitivity analysis shows which of those estimates moves the outcome most, and so which one to look into most carefully.',
         },
         {
-          q: 'Which reasons can make an automation project fail? Select all that apply.',
+          q: 'Before you order a robot cell, you talk to the supplier and the plant. Which answers are a warning that the project may fail? Select all that apply.',
           kind: 'all',
-          options: ['The cycle time was tested before the cell was built', 'The process was not stable', 'The parts varied more than assumed', 'The cycle time came from a datasheet instead of a test', 'Nobody in-house can maintain the programs', 'The cell could be reused for the next product'],
-          answers: ['The process was not stable', 'The parts varied more than assumed', 'The cycle time came from a datasheet instead of a test', 'Nobody in-house can maintain the programs'],
-          why: 'A machine does the same thing every time. So if the parts or the process vary, it goes wrong. A datasheet promises more than you will get, and without someone who knows the program a small fault stays unsolved. Testing beforehand and reuse make a project safer.',
+          options: ['“We measured the cycle time with your own parts”', '“That station still has a different problem every week”', '“The holes in the plates are not always in the same place”', '“The cycle time comes from the robot’s datasheet”', '“Making another program is something nobody here can do”', '“The next product can go in the cell too, with a new gripper”'],
+          answers: ['“That station still has a different problem every week”', '“The holes in the plates are not always in the same place”', '“The cycle time comes from the robot’s datasheet”', '“Making another program is something nobody here can do”'],
+          why: 'A robot does the same thing each time, so an unsteady process or varying parts give stops. A datasheet often promises more than you get. If nobody can change the program, you wait for the supplier at a small fault. Measuring beforehand and a cell you can reuse make the risk smaller.',
         },
       ],
       situation: {

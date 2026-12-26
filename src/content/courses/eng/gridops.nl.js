@@ -4,7 +4,7 @@ export default {
     // ── Onderwerp 1: Van aanvraag tot aansluiting ──
     {
       id: 'eng.gridops.request',
-      gist: 'Na een complete aanvraag volgt een offerte (kleinverbruik: 10 werkdagen); eenvoudige en middelzware grote aansluitingen krijgen 26 of 52 weken plus regionale wachttijd.',
+      gist: 'Na een aanvraag volgt een offerte (tot 10 MVA binnen 10 werkdagen); eenvoudige en middelzware grote aansluitingen krijgen 26 of 52 weken plus regionale wachttijd.',
       title: 'Een aansluiting aanvragen: offerte en termijnen',
       pre: [
         {
@@ -33,7 +33,7 @@ export default {
           id: 'offer',
           title: 'Offerte en realisatie',
           teach: [
-            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
+            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor aansluitingen tot 10 MVA, klein of groot, moet die er volgens de code van de ACM binnen 10 werkdagen zijn.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
           ],
           why: [
             'Voor een offerte moet de netbeheerder eerst een ontwerp en een prijs maken, en dat lukt alleen met alle gegevens van de klant. Ontbreekt er iets, dan kan dat werk niet beginnen en gaat de aanvraag terug.',
@@ -321,10 +321,10 @@ export default {
       title: 'Netdata en digital twins',
       pre: [
         {
-          q: 'Welk deel van het net van een netbeheerder wordt het minst gemeten?',
-          options: ['De onderstations van hoog- naar middenspanning', 'De MS-kabels (middenspanning) uit het onderstation', 'De aansluitingen van grote bedrijven', 'De laagspanningskabels in de straat'],
-          answer: 'De laagspanningskabels in de straat',
-          why: 'In een onderstation zitten overal meters, want een storing daar raakt een hele stad. In de straat was meten lang niet nodig: het net had ruimte genoeg. Met warmtepompen en zonnepanelen is dat anders, en daar weet je dus het minst.',
+          q: 'Een netbeheerder wil op een scherm zien hoe druk het nu is op zijn net. Op één plek hangen zo weinig meters dat hij het grotendeels moet berekenen. Waar is dat waarschijnlijk?',
+          options: ['In de onderstations, want die zijn vaak tientallen jaren oud', 'Op de middenspanningskabels, want die liggen onder de grond', 'Bij grote bedrijven, want die regelen hun meters zelf', 'Op de kabels in de straat, want daar was lang ruimte genoeg'],
+          answer: 'Op de kabels in de straat, want daar was lang ruimte genoeg',
+          why: 'Een onderstation wordt goed bewaakt, ook als het oud is, want een storing daar raakt een hele stad. Van grote bedrijven krijgt de netbeheerder meetgegevens. In de straat was meten lang niet nodig. Met warmtepompen en zonnepanelen is dat veranderd, en juist daar weet hij dus het minst.',
         },
       ],
       parts: [
@@ -408,10 +408,10 @@ export default {
       said: 'Wat engineers zeggen: “GIS zegt GPLK, de ploeg vond XLPE en een mof die niemand had geregistreerd. Schakelplan kan opnieuw.”',
       recall: [
         {
-          q: 'Een ploeg repareert een stroomkabel en ontdekt dat er een ander type kabel ligt dan op de digitale kaart staat. De reparatie lukt gewoon. Wat moet de ploeg aan het eind nog doen, zodat een collega later niet verrast wordt?',
-          options: ['Een collega laten controleren of er veilig is afgeschakeld', 'De kabel op de lijst zetten voor de volgende inspectieronde', 'Opnieuw laten berekenen hoeveel stroom de kabel aankan', 'De kaart bijwerken met de kabel die er echt ligt'],
-          answer: 'De kaart bijwerken met de kabel die er echt ligt',
-          why: 'Wie later een klus voorbereidt, kijkt op de digitale kaart (het GIS) en niet in de grond. Staat daar nog de oude kabel, dan bestelt hij het verkeerde materiaal. De ploeg die de kabel ziet liggen, kan de fout in een paar minuten herstellen.',
+          q: 'Een ploeg repareert een stroomkabel en ziet dat er een ander type ligt dan op de digitale kaart staat. De reparatie lukt, en de volgende klus wacht al. Wat doet de ploeg?',
+          options: ['Doorgaan, en het morgen op kantoor aan de planner vertellen', 'Doorgaan, en de kabel op de lijst voor de inspectie zetten', 'Eerst uitzoeken waarom de kaart niet klopt, dan doorgaan', 'Eerst het type en een foto in de app zetten, dan doorgaan'],
+          answer: 'Eerst het type en een foto in de app zetten, dan doorgaan',
+          why: 'Wie later een klus voorbereidt, kijkt op de kaart (het GIS) en niet in de grond. Staat daar de oude kabel nog, dan bestelt hij verkeerd materiaal. Morgen vertellen gaat vaak mis: de helft is dan vergeten. Nu, met de kabel in zicht, kost het een paar minuten. Waarom de kaart fout was, kan kantoor uitzoeken.',
         },
         {
           q: 'Volgende week gaat een ploeg een stroomkabel vervangen. Nu blijkt dat er een heel ander type kabel in de grond ligt dan op de kaart staat. Wat betekent dat meestal voor de klus?',
@@ -878,16 +878,16 @@ export default {
           why: 'Zonder slot kan een collega na jouw meting weer inschakelen. Test de spanningzoeker vlak voor én na het meten. In vaktaal: vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen. Daarna komen regel 4, aarden en kortsluiten, en regel 5, afschermen wat ernaast onder spanning blijft. Pas dan begint het werk.',
         },
         {
-          q: 'Een monteur zet in het veld een schakelaar van het stroomnet open, zoals in het plan staat. Hij vergeet dat door te bellen naar het bedrijfsvoeringscentrum, waar collega’s het hele net bewaken. Wat is het gevaar?',
-          options: ['Die collega’s denken dat de schakelaar nog dicht is, en beslissen daarop', 'De klus telt niet mee als afgerond, en wordt de week erna opnieuw gepland', 'De monteur moet de stap overdoen, terwijl een collega met hem meekijkt', 'Het plan vervalt, en iemand moet het eerst helemaal opnieuw goedkeuren'],
-          answer: 'Die collega’s denken dat de schakelaar nog dicht is, en beslissen daarop',
-          why: 'De mensen in het centrum zien niet overal zelf hoe een schakelaar staat. Ze vertrouwen op wat er gemeld wordt. Klopt hun beeld niet, dan kunnen ze een volgende stap goedkeuren die in het echt gevaarlijk is. Zo ontstaan ongelukken en bijna-ongevallen.',
+          q: 'Een monteur zet in het veld een schakelaar van het stroomnet open, zoals in het plan staat. Hij vergeet dat te melden aan het bedrijfsvoeringscentrum, dat het net bewaakt. Wat is het gevaar?',
+          options: ['Het centrum keurt straks een stap goed die niet veilig is', 'Het centrum kan de schakelaar nu niet meer dichtzetten', 'Het centrum plant de klus volgende week nog een keer in', 'Het centrum krijgt een alarm en schakelt de wijk uit'],
+          answer: 'Het centrum keurt straks een stap goed die niet veilig is',
+          why: 'De mensen in het centrum zien niet overal zelf hoe een schakelaar staat. Ze vertrouwen op wat er gemeld wordt. Denken zij dat hij nog dicht is, dan kunnen ze een volgende stap goedkeuren die in het echt gevaarlijk is. Een dubbele planning is vervelend, maar daar raakt niemand gewond van.',
         },
         {
-          q: 'Aan één stroomkabel moeten tien klussen gebeuren. Voor elke klus moet de stroom eraf, en er zijn weinig monteurs die dat mogen doen. De planner zet zoveel mogelijk klussen op dezelfde dag. Waarom?',
-          options: ['Dan is er voor die dag geen plan nodig om veilig af te schakelen', 'Dan hoeven de klanten vooraf geen bericht te krijgen', 'Dan hoeft de stroom er maar één keer af in plaats van tien keer', 'Dan werkt de ploeg voor een lager uurtarief'],
-          answer: 'Dan hoeft de stroom er maar één keer af in plaats van tien keer',
-          why: 'Elke keer afschakelen kost de schaarse monteur een dagdeel, en de klanten zitten zonder stroom. Eén keer afschakelen voor meer klussen spaart allebei. Het plan en het bericht aan de klanten blijven gewoon nodig.',
+          q: 'Aan één stroomkabel staan tien klussen gepland, op tien dagen. Voor elke klus moet de stroom eraf. Ploegen zijn er genoeg, maar monteurs die mogen schakelen zijn schaars. Wat helpt het meest?',
+          options: ['Een ploeg extra inzetten, zodat de klussen sneller gaan', 'De klussen over meer weken spreiden, dan is het rustiger', 'De klussen op dezelfde dag zetten, op één schakelplan', 'De ploeg zelf laten schakelen, dan is er geen monteur nodig'],
+          answer: 'De klussen op dezelfde dag zetten, op één schakelplan',
+          why: 'Nu gaat de stroom er tien keer af, straks één keer. Dat spaart de schaarse monteur, en de klanten zitten één keer zonder stroom. Extra ploegen helpen niet: ze wachten op dezelfde monteur. Zelf schakelen zonder bevoegdheid is levensgevaarlijk. Het plan en het bericht aan de klanten blijven nodig.',
         },
         {
           q: 'Een ploeg werkt aan een stroomkabel in de straat. Verschillende mensen hebben met dat werk te maken. Wie is tijdens het werk verantwoordelijk voor de veiligheid van de ploeg?',
@@ -1195,9 +1195,9 @@ export default {
         },
         {
           q: 'Een netbeheerder laat op willekeurige momenten noteren wat monteurs doen. Ze blijken veel tijd kwijt te zijn aan rijden tussen klussen. Wat helpt het meest?',
-          options: ['Langere diensten, zodat er meer uren overblijven', 'Klussen per gebied bundelen in de planning', 'Een snellere bus voor de monteurs', 'De dagstart schrappen zodat ploegen eerder vertrekken'],
-          answer: 'Klussen per gebied bundelen in de planning',
-          why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een snellere bus of een langere dienst laat de afstand zoals die is. De oplossing zit dus in de planning, niet bij de monteur.',
+          options: ['Een app die tussen twee klussen de snelste weg kiest', 'In de planning klussen uit dezelfde buurt samenvoegen', 'De monteurs thuis laten starten in plaats van op het depot', 'Een uur vroeger beginnen, zodat ze vóór de files rijden'],
+          answer: 'In de planning klussen uit dezelfde buurt samenvoegen',
+          why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een app of een vroege start maakt dezelfde rit iets korter. Thuis starten scheelt alleen in de eerste en de laatste rit, niet tussen de klussen. De oplossing zit dus in de planning, niet bij de monteur.',
         },
         {
           q: 'De regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn, een multimomentopname. Monteurs zien dat als controle. Hoe pak je het aan?',
@@ -1515,11 +1515,11 @@ export default {
       said: 'Wat engineers zeggen: “Veertig zijn terug via de andere kabel. De laatste twintig worden een nachtje; dat gaat over de vier uur, dus die krijgen compensatie.”',
       recall: [
         {
-          q: 'Vannacht waren er twee storingen. Bij de ene zaten 500 klanten 10 minuten zonder stroom, bij de andere 50 klanten 5 uur. De netbeheerder vergelijkt ze op klantminuten, en niet op het aantal klanten. Waarom?',
+          q: 'Vannacht waren er twee storingen. Bij de eerste zaten 500 klanten 10 minuten zonder stroom, bij de tweede 50 klanten 5 uur. Welke was erger, als je telt in klantminuten?',
           hint: 'Vergelijk een straat die een dag donker is met een stad die een minuut donker is. Wat moet je van elk weten?',
-          options: ['Dan tellen het aantal klanten en de duur allebei mee', 'Dan telt een ziekenhuis zwaarder mee dan een woning', 'Dan ziet hij hoe snel de monteur er was', 'Dan weet hij hoeveel geld een klant terugkrijgt'],
-          answer: 'Dan tellen het aantal klanten en de duur allebei mee',
-          why: 'De eerste storing kostte 500 × 10 = 5.000 klantminuten, de tweede 50 × 300 = 15.000. Op het aantal klanten leek de eerste tien keer zo erg, maar samen zaten de mensen bij de tweede storing drie keer zo lang in het donker.',
+          options: ['De tweede, want die paar klanten zaten er heel lang in', 'De eerste, want die trof tien keer zoveel klanten', 'Ze zijn gelijk, want veel en kort is als weinig en lang', 'Dat weet je pas als je weet wat voor klanten het zijn'],
+          answer: 'De tweede, want die paar klanten zaten er heel lang in',
+          why: 'Klantminuten zijn het aantal klanten maal de duur. De eerste storing kostte 500 × 10 = 5.000, de tweede 50 × 300 = 15.000. Op aantal klanten leek de eerste tien keer zo erg, maar de tweede woog drie keer zo zwaar. Wat voor klanten het zijn, telt in deze maat niet mee.',
         },
         {
           q: 'De meldkamer krijgt tegelijk drie meldingen: een uitval met 800 klanten in een woonwijk, een uitval met 40 klanten waar een zorginstelling tussen zit, en een bloot liggende kabel bij een speeltuin. Welke gaat voor?',
@@ -1696,10 +1696,10 @@ export default {
           why: 'Voedt de ene een ziekenhuis en de andere een paar garages, dan is een storing bij de eerste veel erger. De kans is gelijk, maar het gevolg niet. En risico is kans maal gevolg, dus vervang je de eerste eerder.',
         },
         {
-          q: 'Kabels zitten aan elkaar met verbindingsstukken: moffen. Eén soort mof gaat in de hele regio opvallend vaak stuk. Er liggen er nog duizend van in de grond. Hoe pakt de netbeheerder dat het beste aan?',
-          options: ['Per storing de kapotte mof repareren, zoals bij andere storingen', 'Er dikkere kabels aan leggen, zodat de moffen minder heet worden', 'Een plan maken voor de hele duizend, want het soort is zwak', 'Vaker langsgaan om de duizend moffen van buiten te bekijken'],
-          answer: 'Een plan maken voor de hele duizend, want het soort is zwak',
-          why: 'Het is geen toeval en ook geen slijtage van één stuk: het ontwerp is zwak. Elk van de duizend kan dus de volgende zijn. Repareer je ze één voor één, dan loop je achter de storingen aan.',
+          q: 'Kabels zitten aan elkaar met moffen. Dit jaar gingen er in een regio negen stuk. Acht daarvan zijn van één model, dat weinig wordt gebruikt en door allerlei monteurs is geplaatst. Wat is je conclusie?',
+          options: ['De negen zijn vervangen, dus het probleem is nu opgelost', 'De monteurs hebben betere training in moffen nodig', 'De moffen van dat model die nog liggen, zijn ook verdacht', 'De kabels in deze regio worden te zwaar belast'],
+          answer: 'De moffen van dat model die nog liggen, zijn ook verdacht',
+          why: 'Komt een model weinig voor en gaat het toch het vaakst stuk, dan is het model zwak. De moffen die nog liggen, kunnen dus ook falen. Maak een plan voor allemaal, in plaats van per storing te repareren. Slecht monteren of te veel stroom zou je ook bij andere modellen terugzien.',
         },
         {
           q: 'Een netbeheerder wil zijn kabels en stations beheren volgens ISO 55000, een internationale norm voor het beheer van bezit. Wat vraagt die norm in de kern?',
@@ -2174,11 +2174,11 @@ export default {
       said: 'Wat engineers zeggen: “Het onderzoek leverde tien megawatt op, zes gaan op aan het gat dat er al was. Vier kunnen we vrijgeven.”',
       recall: [
         {
-          q: 'Een transformatorstation wordt nu voor 60% gebruikt. Toch krijgt een nieuw bedrijf te horen dat het station vol is. Andere bedrijven hebben al een plek beloofd gekregen, maar moeten nog bouwen. Waarom kan dat kloppen?',
-          hint: 'Denk aan een restaurant met weinig gasten maar elke tafel gereserveerd. Wat zegt de eigenaar tegen iemand zonder reservering?',
-          options: ['De netbeheerder telt wat er nu gebruikt wordt, en dat stijgt ’s avonds', 'De netbeheerder telt ook mee wat er al is beloofd en wat er nog bij groeit', 'De netbeheerder telt een belofte pas mee als het gebouw er staat', 'De netbeheerder houdt 40% van een station vrij voor nieuwe huizen'],
-          answer: 'De netbeheerder telt ook mee wat er al is beloofd en wat er nog bij groeit',
-          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Zouden straks alle bedrijven tegelijk draaien, dan is er geen 40% meer over. Kijk je alleen naar de meter van vandaag, dan lijkt er ruimte die in werkelijkheid al vergeven is.',
+          q: 'Een nieuw bedrijf krijgt te horen dat het transformatorstation vol is. Op het drukste uur wordt er maar 60% gebruikt. “Er is 40% over!”, zegt de directeur boos. Welk antwoord klopt?',
+          hint: 'De directeur kijkt naar wat er vandaag wordt gebruikt. Naar welk moment moet een netbeheerder ook kijken?',
+          options: ['“Overdag is er ruimte, maar ’s avonds zit het station vol.”', '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”', '“Volgens de wet mag een station voor hooguit 60% vol zitten.”', '“De meters in het station lopen vaak een jaar achter.”'],
+          answer: '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”',
+          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is die 40% op. Op het hoogspanningsnet moet er bovendien reserve zijn, voor als er een onderdeel uitvalt. Het station is ’s avonds niet voller: 60% is het drukste uur.',
         },
         {
           q: 'Bij een vol net vraagt de netbeheerder bedrijven om op drukke uren minder te gebruiken. Heel grote bedrijven moeten daar altijd aan meedoen, ook waar het net nog ruimte heeft. Vanaf hoeveel vermogen in het contract geldt dat?',

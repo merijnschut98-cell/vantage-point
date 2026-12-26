@@ -525,20 +525,20 @@ export default {
           why: 'For both, 1 means: as planned. With an SPI of 1.1 more is done than planned. With a CPI of 0.8 each euro spent delivered just 80 cents of budgeted work. So it is going fast, but it is expensive.',
         },
         {
-          q: 'A project is nearly finished, but months late. The SPI compares the work that is done with the work that should have been done, and stands at 1.0. Someone says all is well. Which statements are correct? Select all that apply.',
+          q: 'A project is almost finished, two months late. The SPI (work done, divided by work that should be done by now) stands at 1.0. A manager says: “So we are on schedule.” What do you answer? Select all that apply.',
           kind: 'all',
           options: [
-            'At the end of a project the SPI goes to 1, even with months of delay',
-            'An SPI of 1 at the end proves the project was finished on time',
-            'You also have to look at the end date, besides the SPI',
-            'The SPI measures how much of the planned work is done, not when it was finished',
+            '“At the end the SPI comes to 1, even for a late project”',
+            '“True, an SPI of 1.0 means the project has caught up”',
+            '“Besides the SPI, look at the end date too”',
+            '“The SPI counts how much is done, not when it was finished”',
           ],
           answers: [
-            'At the end of a project the SPI goes to 1, even with months of delay',
-            'You also have to look at the end date, besides the SPI',
-            'The SPI measures how much of the planned work is done, not when it was finished',
+            '“At the end the SPI comes to 1, even for a late project”',
+            '“Besides the SPI, look at the end date too”',
+            '“The SPI counts how much is done, not when it was finished”',
           ],
-          why: 'At the end all the planned work is done. You then divide two equal numbers, so the SPI is 1, however late it was finished. Whether the project is on time shows in the date.',
+          why: 'At the end almost all the planned work is done. You then divide two nearly equal numbers, so the SPI comes to 1, however late it was finished. The delay is still there. You see it in the date.',
         },
         {
           q: 'You want to measure honestly whether a project is on pace. You compare the value of the work that is done (EV) with that of the work that should have been done (PV). The result is called SPI. Put the steps in order.',
@@ -602,10 +602,10 @@ export default {
       title: 'Management by exception',
       pre: [
         {
-          q: 'The steering group accepts that the project costs at most 10% more than budgeted. You are now 4% over budget, but you expect to end up at 12%. When do you report this?',
-          options: ['When the spending is really more than 10% above budget', 'Now, because the expected 12% falls outside what was agreed', 'In the next progress report, because 4% is within the agreement', 'At the end, when you know whether the forecast comes true'],
-          answer: 'Now, because the expected 12% falls outside what was agreed',
-          why: 'Now the steering group can still choose: adjust, give more money or do less. If you wait until the money has really been spent, most of those choices are gone. That is why what you expect counts, and not just what you have already spent.',
+          q: 'The steering group accepts that your project costs at most 10% more than budgeted. You are at 4% now, but by your own calculation you will end at 12%. When do you tell them?',
+          options: ['As soon as the spending really passes 10%', 'Right away, even though you are still under the limit', 'In the next monthly report, with a plan attached', 'As soon as you are sure your calculation is right'],
+          answer: 'Right away, even though you are still under the limit',
+          why: 'Now the steering group can still choose: adjust, give more money or do less. Each week you wait makes that choice smaller. Looking for certainty first sounds proper, but you will not be certain until the money is gone. A plan is welcome, but the news does not have to wait for it.',
         },
       ],
       parts: [
@@ -783,13 +783,13 @@ export default {
         {
           q: 'The expected final cost of a stage is just above the limit agreed by the steering group. The project manager wants to “adjust” a number in the calculation so that it falls just below. What do you say?',
           options: [
-            'That is fine, as long as you back the adjustment in the report with an extra sentence',
-            'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
-            'Wait until the spending really reaches the limit, then there is no discussion about the forecast',
-            'Let the steering group pick the number it finds most plausible',
+            'That is fine, if you write down why you changed that number',
+            'Report the amount as it is now, with your advice',
+            'First ask a colleague whether the calculation is too strict',
+            'Wait a month, as the costs may still turn out lower',
           ],
-          answer: 'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
-          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. If you adjust the number until it fits, they hear about it once the money is gone.',
+          answer: 'Report the amount as it is now, with your advice',
+          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. Waiting or adjusting the number costs them that choice, even with an explanation. A second check is allowed, but now you are looking for someone to make it lower.',
         },
       ],
       situation: {
@@ -1005,10 +1005,10 @@ export default {
       title: 'Controlling changes',
       pre: [
         {
-          q: 'The project manager may approve changes up to two days alone; above five days in total the sponsor decides. In a month they approve four changes of two days each. What do you watch?',
-          options: ['Nothing, because their authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded with number and date', 'The total: eight days is above the sponsor’s limit'],
-          answer: 'The total: eight days is above the sponsor’s limit',
-          why: 'Small changes add up. What falls within the authority separately may together need a decision from the sponsor.',
+          q: 'A project manager may approve changes of up to two days of work alone. If more than five days are added to a project, the sponsor decides. This month he approved four two-day changes in one project. Was that allowed?',
+          options: ['Yes, because no change took more than two days', 'Yes, as long as the end date of the project stays put', 'No, because four changes in a month is too many', 'No, because together they cost the project eight days'],
+          answer: 'No, because together they cost the project eight days',
+          why: 'In fact he should have gone to the sponsor at the third: by then the counter stood at six. Small changes look innocent, but they add up. So you look at each change and at the total. A list of all changes shows that counter.',
         },
       ],
       parts: [
@@ -1252,10 +1252,10 @@ export default {
           why: 'The second task can start while the first is still running. That wins time without extra money. If something still changes in the first task, you do have to redo work. Extra technicians cost money you do not have, and with a new plan the project is just as late.',
         },
         {
-          q: 'A project has a contingency reserve for known risks and a management reserve for what nobody saw coming. The contingency reserve has been used up. Now an unexpected problem costs 10 thousand euros. Who decides whether that comes out of the management reserve?',
-          options: ['The sponsor, because the management reserve sits outside the project manager’s budget', 'The project manager, because they manage the contingency reserve and this falls under their budget', 'The steering group, but after a new baseline plan is approved', 'The supplier, through a claim for the late deliveries'],
-          answer: 'The sponsor, because the management reserve sits outside the project manager’s budget',
-          why: 'The project manager is in charge of the project budget, and the contingency reserve is part of that. The management reserve sits outside it, because nobody could say beforehand what the money would be needed for. That is why the sponsor decides about it case by case.',
+          q: 'The reserve for known risks is used up. Now a problem nobody saw coming costs 10,000 euros. The management reserve, a pot for surprises outside the project budget, still holds enough. What does the project manager do?',
+          options: ['Ask the sponsor whether that reserve may be used', 'Pay it from that reserve and mention it in the report', 'Make a new plan, with a higher budget for risks', 'Take the amount from the budget of a later phase'],
+          answer: 'Ask the sponsor whether that reserve may be used',
+          why: 'The project manager decides on the project’s own reserve, for known risks. The management reserve sits outside that budget, because nobody could say beforehand what the money would be needed for. So the sponsor decides about it case by case. Reporting afterwards is too late, even if the money is there.',
         },
         {
           q: 'A project stays two weeks behind and the steering group therefore chooses another approach. You still compare progress with the baseline plan, the plan approved at the start. What do you do with that baseline plan?',
@@ -1431,10 +1431,10 @@ export default {
           why: 'People who have put months of time and money into their own plan easily carry on, even when stopping is better. That is called escalation of commitment. At the start it does not play a part yet. Kill criteria do not guarantee a budget and do not replace the business case.',
         },
         {
-          q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
+          q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor first, in private?',
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Which part pays off soonest, so that we go on with that?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
-          why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
+          why: 'That question looks ahead, without the weight of earlier choices. If you ask how much has been spent, you look back. If you ask about extra people or the part that pays off soonest, you already assume that you will carry on. That can be the next question, if the answer is yes.',
         },
       ],
       practice: [
@@ -1502,10 +1502,10 @@ export default {
       title: 'A meeting rhythm that works',
       pre: [
         {
-          q: 'Which steering group agenda item, the meeting where the sponsor takes the big decisions, is most likely to produce a decision?',
-          options: ['“Pilot in region North: how are progress and schedule going?”', '“Pilot: what results do we have so far and what do we make of them?”', '“Pilot: extend to region North from week 12, yes or no?”', '“What does the pilot mean for the next phase of the project?”'],
-          answer: '“Pilot: extend to region North from week 12, yes or no?”',
-          why: 'Only an item that asks for a yes or no produces a decision; an open question about progress, results or the next phase produces a conversation.',
+          q: 'Next week the sponsor and his steering group talk about your pilot in one region. You need a decision before you can go on. Which agenda item helps most with that?',
+          options: ['“Pilot: how are the progress and the schedule going?”', '“Pilot: what do we make of the results so far?”', '“Pilot: also in region North from week 12, yes or no?”', '“Pilot: what does this mean for the rest of the project?”'],
+          answer: '“Pilot: also in region North from week 12, yes or no?”',
+          why: 'With a yes-or-no question someone has to choose. With an open question about progress, results or the future, people say what they think of it. That is a useful talk, but afterwards you still don’t know whether you may go on.',
         },
       ],
       parts: [
@@ -2469,15 +2469,15 @@ export default {
         },
         {
           q: 'In month four someone asks: “Who actually decided that?” Why do you keep a decision log?',
-          options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To record who gets the blame if a decision turns out badly', 'To make the minutes of the meeting unnecessary'],
+          options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To see which decisions still have to be carried out', 'So that you no longer have to write minutes of the meeting'],
           answer: 'To stop closed discussions from being reopened later',
-          why: 'You can show what was decided, by whom and why, and which options were rejected. It is not a blame register and does not replace the minutes. By month four, everyone fondly remembers the version they wanted themselves.',
+          why: 'You can show what was decided, by whom and why, and which options were rejected. By month four, people fondly remember the version they wanted themselves. What still has to be done is on the action list. And in an audit the log is handy, but that is not why you keep it.',
         },
         {
           q: 'Two department heads cannot agree on the order of the lines and the decision is stuck. You are going to escalate. What do you do?',
-          options: ['Go to one department head’s boss and ask them to straighten out their employee', 'Let both department heads go to their own line manager', 'Wait for the next steering group and put it under any other business', 'Tell them you take the decision to the sponsor, with options and advice'],
+          options: ['Ask the sponsor to go and talk to the two department heads first', 'Let both department heads go to their own line manager', 'Put it on the agenda of next month’s steering group', 'Tell them you take the decision to the sponsor, with options and advice'],
           answer: 'Tell them you take the decision to the sponsor, with options and advice',
-          why: 'Escalate the decision, not the person: you put the open decision higher up, after informing those involved. Going to someone’s boss turns it into a complaint.',
+          why: 'You take the open decision higher up, not the people. With options and advice the sponsor can choose at once. If you have them talk to the heads first, the discussion starts again. If the heads go to their own bosses, there will soon be four people who disagree. And waiting a month costs a month.',
         },
         {
           q: 'In a decision note you write: “If there is no decision on the 15th, we carry on with option A.” What is this for?',
@@ -2486,15 +2486,15 @@ export default {
           why: 'If nobody says anything, the project doesn’t stand still. And anyone who doesn’t want option A knows he has to respond before the 15th. The sponsor can still choose something else.',
         },
         {
-          q: 'Which decision do you best take fast and as low in the organisation as possible?',
+          q: 'A project team keeps waiting for the director, even for small things. You want it to take some decisions itself, right away. For which decisions does that work best?',
           options: [
-            'A two-way door: a decision you can easily undo',
-            'A one-way door: a decision that is hard to reverse',
-            'A decision the sponsor already has a strong opinion about',
-            'A decision with large consequences for the project’s schedule',
+            'Decisions that you can easily undo again',
+            'Decisions that are hard to reverse afterwards',
+            'Decisions the sponsor has a strong opinion about',
+            'Decisions with large consequences for the schedule',
           ],
-          answer: 'A two-way door: a decision you can easily undo',
-          why: 'You can undo a different layout of the board tomorrow. No director needs to think about that. Take your time for decisions you can’t go back on, such as ordering a machine.',
+          answer: 'Decisions that you can easily undo again',
+          why: 'Such a decision is called a two-way door: you can go back. You can undo a different layout of the board tomorrow, and no director needs to think about that. Take your time for decisions you can’t go back on, such as ordering a machine.',
         },
       ],
       practice: [
@@ -2641,10 +2641,10 @@ export default {
           why: 'What is missing is an escalation rule: how long a problem may stay on a tier before it goes up. A deadline for solving it keeps the problem with the team, a fixed weekly day can add a week per tier, and a sponsor at the stand-up skips the tiers.',
         },
         {
-          q: 'Problems go first to a team’s daily stand-up (tier 1) and then to the project manager with the workstream leads (tier 2). Tier 2 goes over the stand-up points again and runs late. What is the fix?',
-          options: ['Limit tier 2 to what tier 1 could not solve', 'Drop tier 1 and discuss the points directly in tier 2', 'Extend tier 2 by half an hour, so the details also get covered', 'Hold tier 2 more often, so the points stay smaller'],
-          answer: 'Limit tier 2 to what tier 1 could not solve',
-          why: 'Otherwise tier 2 becomes a second tier 1 and only costs time. Only what the tier below could not solve goes up.',
+          q: 'Each team has a short stand-up in the morning. After that the team leads meet the project manager. That second meeting now takes an hour, because they go through all the points from the stand-ups. What do you change first?',
+          options: ['Team leads bring what their own team could not solve', 'Team leads get five minutes for their points', 'The stand-ups are dropped, and the second meeting stays', 'The second meeting becomes a mail with the points per team'],
+          answer: 'Team leads bring what their own team could not solve',
+          why: 'Then it is about the problems for which the project manager is needed. With five minutes per team it finishes sooner, but you still discuss what has already been solved, and there is too little time for the difficult point. In a mail nobody solves anything together.',
         },
         {
           q: 'A planner raised a problem in the team’s stand-up, with a proposal. It moved up all the way to the steering group, and they said no. Why must the planner still be told that “no”?',
@@ -2823,9 +2823,9 @@ export default {
         },
         {
           q: 'Plant and supplier each keep their own list of problems, an issue log. In the project meeting they give different dates for the same delivery. What changes with one joint log?',
-          options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts and talk about solutions'],
-          answer: 'Both parties start from the same facts and talk about solutions',
-          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. Who solves a problem and what the contract says do not change.',
+          options: ['The supplier delivers faster, as they see the problems sooner', 'The plant can better prove who was late', 'Fewer meetings are needed, as the problems are on paper', 'You start from one date and talk about the solution'],
+          answer: 'You start from one date and talk about the solution',
+          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. You can also point out who was at fault, but that does not bring the delivery any sooner. And meetings are still needed: a list solves nothing.',
         },
       ],
       practice: [

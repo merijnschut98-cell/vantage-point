@@ -92,7 +92,7 @@ export default {
           why: 'They now know what is coming and what it asks of them. “I’ll take you through” names the subject, but not what is in it for them. Four fields fewer is good news: your first point, after the opening.',
         },
         {
-          q: 'Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Choose all that apply.',
+          q: 'Visitors are about to go into the sorting hall and you have three minutes. What belongs in it, because they will need it inside? Select all that apply.',
           kind: 'all',
           hint: 'Imagine they are inside a minute from now. What must they already know?',
           options: [
@@ -135,16 +135,16 @@ export default {
           why: 'First what they will get, then the point, then room for questions and last your request. That way the sentence that sticks is yours.',
         },
         {
-          q: 'You practise a talk for fitters. From Monday you want them to do something differently. In your recording you hear, after point three: “Yeah, er, so that’s that. Questions?” How do you end the second time?',
+          q: 'You practise a talk for fitters about a new checklist. In your recording you hear, after point three: “Yeah, er, so that’s that. Questions?” How do you best end the second time?',
           hint: 'What will the fitters walk out with?',
           options: [
-            'On your request: who does what, and from when',
-            'On your three points, summed up in one line',
-            'On their questions, because then nothing is left open',
-            'On a thank you, because after three points they want to go',
+            'On your request: use the list from Monday on',
+            'On your three points, briefly summed up in one line',
+            'On their questions, because then it is well discussed',
+            'On a thank you to the fitters, for their attention',
           ],
-          answer: 'On your request: who does what, and from when',
-          why: 'What they hear last is what they take with them. So that should be your request. A summary helps them remember, but doesn’t say what they do on Monday. Take questions just before your close, or they remember those questions and not your request.',
+          answer: 'On your request: use the list from Monday on',
+          why: 'What they hear last is what they take with them. A summary helps them remember, but doesn’t say what they have to do on Monday. Take questions just before your close, or they remember that last question and not your request.',
         },
       ],
       practice: [
@@ -268,7 +268,7 @@ export default {
           why: 'This sentence closes the filling in and opens the start date. “First point, second point” faces both ways too, but it gives just numbers: anyone who drifted off still doesn’t know what it is about.',
         },
         {
-          q: 'Which bridge sentences let you hear what one point has to do with the other? Choose all that apply.',
+          q: 'Which bridge sentences let you hear what one point has to do with the other? Select all that apply.',
           kind: 'all',
           hint: 'After the sentence, can you explain why the second point follows the first?',
           options: [
@@ -449,18 +449,18 @@ export default {
       said: 'What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”',
       recall: [
         {
-          q: 'You want to try a digital job sheet at a grid company. You are talking to the head of admin, who gets the hours in late every month. Which first sentence is best?',
+          q: 'You want to try a digital job sheet at a grid operator. The head of admin’s month-end often runs late, because the fitters’ hours come in late. Which first sentence is best for getting her to listen?',
           kind: 'best',
           hint: 'Who is in front of you, and what bothers her?',
           options: [
-            '“You wait every month for the hours from the fitters.”',
+            '“You spend each month waiting for the last few hours.”',
             '“The fitters find that paper job sheet very awkward.”',
-            '“I’d like to run a trial with a digital job sheet.”',
-            '“Planning hears far too late which jobs are done.”',
+            '“With a digital job sheet your month-end will be on time.”',
+            '“A digital job sheet saves the company a lot of paper.”',
           ],
-          answer: '“You wait every month for the hours from the fitters.”',
+          answer: '“You spend each month waiting for the last few hours.”',
           close: '“The fitters find that paper job sheet very awkward.”',
-          why: 'She is stuck with the late hours, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader, and the late jobs for the planner. Ask for the trial once she has recognised her problem.',
+          why: 'She recognises her own month, so she listens. “Will be on time” sounds stronger, but then you are already selling a solution, and promising what the trial still has to show. The fitters’ trouble is a good first sentence for their team leader. Less paper doesn’t keep her awake at night.',
         },
         {
           q: 'Tom runs the packing department. You suggest sorting the boxes on his rack by size. Which sentence names a benefit for him?',
@@ -515,7 +515,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Choose all that apply.',
+          q: 'You propose reusable crates between two sites. Which sentences say what the warehouse manager will notice himself? Select all that apply.',
           kind: 'all',
           hint: 'What is the manager standing next to tomorrow, with his own people?',
           options: [
@@ -656,7 +656,7 @@ export default {
       said: 'What a chair may say after a good short version: “Clear. Send that page and we’ll decide.”',
       recall: [
         {
-          q: 'You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Choose all that apply.',
+          q: 'You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Select all that apply.',
           kind: 'all',
           hint: 'What must someone know to say yes? The rest can go on paper.',
           options: [

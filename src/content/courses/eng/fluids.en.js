@@ -100,11 +100,11 @@ export default {
           why: 'In turbulent flow the drop grows roughly with the flow squared: one and a half times the flow gives about 2.25 times the drop, so about 1.1 bar.',
         },
         {
-          q: 'A pump sends water through a long line with a filter and a heat exchanger into an open tank. Gauges sit at the pump inlet, at the pump outlet, after the filter and at the tank inlet. Where is the pressure highest?',
-          options: ['At the tank inlet, because the water piles up where the line comes to an end', 'At the same level on the four gauges, because water barely compresses along a line', 'At the outlet of the pump, because every part after it takes some of the push away', 'At the inlet of the pump, because the water there has not lost any pressure yet'],
-          answer: 'At the outlet of the pump, because every part after it takes some of the push away',
+          q: 'A pump pushes water through a long pipe with a filter into an open tank. There are pressure gauges at the inlet and outlet of the pump, after the filter and at the tank. Where is the pressure highest?',
+          options: ['At the tank, because the water piles up there', 'The same everywhere, because water does not compress', 'At the pump outlet, because pressure is lost after that', 'At the pump inlet, because the pipe starts there'],
+          answer: 'At the pump outlet, because pressure is lost after that',
           hint: 'Follow the water from the pump to the tank and ask what each part does to the pressure.',
-          why: 'The pump builds the pressure at its outlet. From there the pipe, the filter and the heat exchanger take it away bit by bit, so it falls along the line until the water runs into the open tank.',
+          why: 'The pump builds the pressure at its outlet. From there the pipe and the filter take it away bit by bit, until the water runs into the open tank.',
         },
         {
           q: 'The same centrifugal pump, at the same flow and speed, now pumps a thin liquid with a density of 1,200 kg/m³ instead of water (1,000 kg/m³). What changes?',
@@ -119,7 +119,7 @@ export default {
           why: 'The hot sauce stays along the wall. The cold sauce in the middle hardly gets there, so the heat has to creep through slowly. Flowing in layers is called laminar. That is why mixing helps far more than a better wall.',
         },
         {
-          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Choose all that apply.',
+          q: 'A designer chooses how thick a water pipe will be. The thinner the pipe, the faster the water has to flow. What is true? Select all that apply.',
           kind: 'all',
           options: ['For water he often picks a speed of 1 to 3 metres per second', 'The size “DN50” means that the pipe is 50.0 mm inside', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom', 'The faster it flows, the less friction the pump has to overcome'],
           answers: ['For water he often picks a speed of 1 to 3 metres per second', 'If it flows too fast, the pipe makes noise and wears', 'If it flows too slowly, dirt sinks to the bottom'],
@@ -268,30 +268,30 @@ export default {
           why: 'At the wall a thin layer of syrup almost stands still. It covers the bumps, so the rest slides over them. Speed, thickness and pipe size sit together in one number, the Reynolds number (Re). In calm flow the friction factor is 64 / Re. In swirling water the bumps do stick out into the flow.',
         },
         {
-          q: 'Water swirls through a pipe. An engineer uses a graph (the Moody chart) to look up how much friction that gives. Which two things does he need to know for it?',
-          hint: 'Picture the chart: one number runs along the bottom, and each curve stands for a property of the pipe wall.',
-          options: ['How strongly the water swirls, and how rough the wall is for that pipe size', 'How fast the pump turns, and how long the pipe is in total', 'How warm the liquid is, and how many bends there are in the pipe', 'How many m³ pass through per hour, and what the pipe has cost'],
-          answer: 'How strongly the water swirls, and how rough the wall is for that pipe size',
-          why: 'The swirling is expressed in the Reynolds number, which runs along the bottom of the chart. For the roughness you choose a line: bumps of 0.1 mm weigh more in a thin pipe than in a thick one (relative roughness). Length and bends also count for the pressure loss, but only in the sum that follows.',
+          q: 'An engineer uses a graph to look up how much friction water has in a pipe. Along the bottom he picks how strongly the water swirls. Then he picks one of the curves. What does each curve stand for?',
+          hint: 'The graph gives the friction for a straight piece of pipe. What can then still differ between two pipes?',
+          options: ['How rough the wall is, compared with the diameter', 'How long the pipe is, compared with the diameter', 'How many bends and valves there are in the pipe', 'How much water goes through the pipe per hour'],
+          answer: 'How rough the wall is, compared with the diameter',
+          why: 'Bumps of 0.1 mm slow the water more in a thin pipe than in a thick one. So roughness counts compared with the diameter. Length and bends count for the pressure loss too, but only in the sum that follows. How much water flows is already in the swirling (the Reynolds number). This is the Moody chart.',
         },
         {
-          q: 'A pipe has two valves in it, both fully open. In the gate valve a plate moves up, out of the way. In the globe valve the water has to bend through an opening inside. Which one costs the most pressure?',
-          options: ['The gate valve, because the plate stays half in the flow', 'They cost the same, because they are both fully open', 'The globe valve, because the water has to change direction there', 'Neither of them, because an open valve does not hold the water back'],
-          answer: 'The globe valve, because the water has to change direction there',
-          why: 'What slows the water is the path it takes, not whether the valve is open. Through a gate valve it runs almost straight. In a globe valve it goes up and down again, and that easily costs 25 times as much pressure. On the other hand, a globe valve is much better for controlling the flow.',
+          q: 'A valve for emergencies stays open all year. In this type, a globe valve, the water makes a sharp bend. A colleague wants a gate valve: there a plate slides up. What do you think?',
+          options: ['Do not do it, because open valves cost the same pressure', 'Do not do it, because that plate hangs half in the flow', 'Do it, because it costs the pump less pressure all year', 'Do it, because a gate valve is better for controlling flow'],
+          answer: 'Do it, because it costs the pump less pressure all year',
+          why: 'What slows the water is the path it takes, not whether the valve is open. Through an open gate valve it runs almost straight, because the plate is completely out of the way. An open globe valve easily costs 25 times as much pressure. That one is better for controlling, but that is not needed here.',
         },
         {
-          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Choose all that apply.',
+          q: 'An old steel water pipe asks for more and more pressure from the pump, while just as much water goes through. How is that possible? Select all that apply.',
           kind: 'all',
           options: ['Steel gets smoother over the years, and that costs pressure', 'Rust and scale make the wall rougher', 'Water gets heavier when it flows in the same pipe for long', 'Scale makes the opening smaller', 'Water flowing calmly in layers suffers most from a rough wall'],
           answers: ['Rust and scale make the wall rougher', 'Scale makes the opening smaller'],
           why: 'A rough wall and a smaller opening both slow the water down, so the pump has to push harder. A rough wall matters mainly when the water swirls. If it flows in calm layers, the still water along the wall covers the bumps.',
         },
         {
-          q: 'A calculation gives 0.5 bar pressure drop for a line; a measurement at the same flow gives 0.9 bar. What is the best response?',
-          options: ['Stay with the calculation: the friction chart is accurate enough', 'Trust the measurement and find where the extra loss sits', 'Take the average of the two, 0.7 bar, as the pressure drop', 'Order a bigger pump to cover the difference'],
-          answer: 'Trust the measurement and find where the extra loss sits',
-          why: 'A measured drop beats any calculation: friction factors are estimates and the real roughness after years is a guess. A gap of nearly double points to a loss you can find and fix before you spend money on a pump.',
+          q: 'According to a calculation a ten-year-old pipe loses 0.5 bar of pressure. Two measurements at the same flow both give 0.9 bar. What is the best response?',
+          options: ['Go with 0.5, because the friction chart is accurate', 'Go with 0.9, and look for where the difference comes from', 'Go with 0.7, because the real loss must lie in between', 'Go with 0.9, and order a pump that can handle that'],
+          answer: 'Go with 0.9, and look for where the difference comes from',
+          why: 'A calculation uses an estimated roughness, and nobody knows how rough a pipe is after ten years. So two equal measurements win. Nearly double points to something you can find, such as scale or a half-closed valve. A bigger pump only pushes harder against it, and that costs power every day.',
         },
       ],
       practice: [
@@ -448,10 +448,10 @@ export default {
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar. You sometimes hear it at home: the washing machine snaps a valve shut and the pipe gives a thud.',
         },
         {
-          q: 'A control valve throttles the flow of cooling water that a pump delivers. Which statements about such a valve are true? Select all that apply.',
+          q: 'A pump delivers cooling water and a control valve throttles the flow. That valve has been one third open all year. A colleague asks what is wrong with that. What do you tell him? Select all that apply.',
           kind: 'all',
-          options: ['If it is less than half open for most of the year, it is often too large', 'The more it is closed, the less pressure the valve takes away', 'If it is usually 85% open, it has been chosen too large', 'The pressure it takes away was first made by the pump, with electricity', 'The Kv value on the valve tells you how much pressure it can safely take'],
-          answers: ['If it is less than half open for most of the year, it is often too large', 'The pressure it takes away was first made by the pump, with electricity'],
+          options: ['The valve was probably chosen too large', 'Throttling more saves pressure in the valve', 'At 85% open the valve would be too large', 'The pressure the valve takes away first cost the pump electricity', 'The Kv value on the valve says how much pressure it can take'],
+          answers: ['The valve was probably chosen too large', 'The pressure the valve takes away first cost the pump electricity'],
           why: 'A valve that is too large has to close a long way to keep the flow small. The pump then makes pressure that the valve destroys again at once. At 85% open it is rather on the small side. The Kv value says how much water can pass, not how much pressure it can take.',
         },
         {
@@ -611,19 +611,19 @@ export default {
           why: 'In calm layers the friction keeps pace with the speed: 20% faster gives about 20% more drop. The 44% (1.2 × 1.2) belongs to swirling water, where the speed counts squared. So ask how a liquid flows before you calculate.',
         },
         {
-          q: 'A pipe is too tight: it loses too much pressure. Which statements about solutions are right? Choose all that apply.',
+          q: 'A water pipe in a plant is too tight: too much pressure is lost. Five colleagues have an idea. Who is right? Select all that apply.',
           kind: 'all',
-          options: ['Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'A smaller line costs less pumping energy', 'First measure the drop per section, so you tackle the real bottleneck'],
-          answers: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck'],
-          why: 'Two equal lines each carry half the flow, so the drop falls to about a quarter. A larger line does the same but needs a stop. A smaller line costs more pumping energy, not less.',
+          options: ['“A second, equal pipe does not help, because the same water flows”', '“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but replacing it means downtime”', '“A narrower pipe costs the pump less electricity”', '“First measure per section where the pressure is lost”'],
+          answers: ['“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but replacing it means downtime”', '“First measure per section where the pressure is lost”'],
+          why: 'With two equal pipes, half the water goes through each. The pressure loss then falls to about a quarter. A wider pipe helps too, but needs a stop. In a narrower pipe the pump has to work harder. Measuring keeps you from replacing the wrong section.',
         },
         {
           q: 'There are two plans for a new cooling water pipe. The thin pipe is cheaper, but the pump has to work harder for it. The thick one is dearer. What is the best question for choosing?',
           kind: 'best',
-          options: ['What does each pipe cost over all the years, with the power for the pump added?', 'Which pipe is cheapest to buy and install?', 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?', 'Which pipe is lightest and needs the fewest supports?'],
-          answer: 'What does each pipe cost over all the years, with the power for the pump added?',
-          close: 'In which pipe does the water flow at a normal speed of 1 to 3 metres per second?',
-          why: 'The thin one wins on purchase, the thick one on power. Only the cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
+          options: ['What do purchase and power cost together, over all the years?', 'What does each pipe cost to buy and install?', 'Does the water flow at a normal speed of 1 to 3 m/s?', 'How many supports does each pipe need?'],
+          answer: 'What do purchase and power cost together, over all the years?',
+          close: 'Does the water flow at a normal speed of 1 to 3 m/s?',
+          why: 'The thin one wins on purchase, the thick one on power. The cost over all the years adds those two up. A speed of 1 to 3 metres per second is a good rule of thumb for a first size, but both pipes may meet it.',
         },
       ],
       practice: [
@@ -776,7 +776,7 @@ export default {
           why: 'The pump is shaped for much more water. At 40% the water collides and swirls inside, and that keeps pushing the shaft sideways. Bearings and seals wear because of it. A larger share of the energy also becomes heat instead of flow. So less water does not mean less wear here.',
         },
         {
-          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Choose all that apply.',
+          q: 'Most water pumps are centrifugal pumps: a spinning wheel with vanes flings the water outward. What is true of such a pump? Select all that apply.',
           kind: 'all',
           options: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It delivers the same amount of water, however high the pressure is', 'It suits large amounts of thin liquid, such as water', 'It suits small amounts of something very thick, such as paste'],
           answers: ['If it has to pump against more pressure, it delivers less water', 'It has a spinning wheel, not a piston going back and forth', 'It suits large amounts of thin liquid, such as water'],
@@ -932,10 +932,10 @@ export default {
           why: 'The water has to go up anyway, and if the pump runs much slower, it no longer reaches the roof. So it can only slow down a little. With the other three the power goes into friction, and that falls fast when you run slower.',
         },
         {
-          q: 'A variable speed drive makes a pump run slower when less water is needed. You want to estimate how much electricity that saves a year. What do you need to know above all?',
-          options: ['What the nameplate says and what electricity costs', 'How many hours a year the pump runs at which flow', 'What the pump itself cost when it was bought', 'Which pressure and which flow are in the design'],
-          answer: 'How many hours a year the pump runs at which flow',
-          why: 'At full flow the drive saves nothing. The gain comes from the hours in which the pump can run slower, so those hours are what you need to know. Such a list of hours at each flow is called a load profile. You need the power price afterwards, to turn it into euros.',
+          q: 'A variable speed drive makes a pump run slower when less water is needed. You want to estimate how much electricity that saves a year. Which information do you need most?',
+          options: ['How much power the motor draws according to the nameplate', 'How the demand for water is spread over the hours of the year', 'How many m³ of water the pump moves in a whole year', 'How much water the pump can give according to the design'],
+          answer: 'How the demand for water is spread over the hours of the year',
+          why: 'At full flow the drive saves nothing. The gain comes from the hours in which the pump can run slower. The yearly total hides that: a thousand quiet hours and a few full ones can give the same total as a pump that always runs at half. Such a list of hours at each flow is called a load profile.',
         },
         {
           q: 'A pump sends water round a closed loop, where all the pressure goes into friction. From now on 70% of the flow is enough. What is the best response?',
@@ -1089,11 +1089,11 @@ export default {
           why: 'What the installation offers is called NPSHa (available), what the pump needs NPSHr (required). Exactly equal is not enough: at the stated value bubbles are already forming. Hence the margin. A narrow suction pipe adds friction, and then less pressure is left.',
         },
         {
-          q: 'The level in a pump’s suction tank goes up, at the same flow and speed. What happens to the NPSHa, which the installation offers, and the NPSHr, which the pump needs?',
-          options: ['NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself', 'NPSHa rises and NPSHr falls, because the pump asks for less with more liquid above it', 'NPSHa stays and NPSHr falls, because the need of the pump follows the level in the tank', 'NPSHa and NPSHr both stay, because the pump pulls in its liquid at whatever level'],
-          answer: 'NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself',
+          q: 'A pump needs pressure at its inlet, or vapour bubbles form. NPSHr is what the pump needs, NPSHa what the installation gives. The water in the suction tank rises; the flow stays the same. What happens?',
+          options: ['NPSHa rises, and NPSHr stays the same', 'NPSHa rises, and NPSHr falls', 'NPSHa stays the same, and NPSHr falls', 'NPSHa and NPSHr both stay the same'],
+          answer: 'NPSHa rises, and NPSHr stays the same',
           hint: 'Compare what the level changes with what the pump itself decides.',
-          why: 'NPSHa is built from the installation, and a higher level adds liquid height above the inlet. NPSHr is set by the pump at its flow, so it stays the same until the flow or the speed changes.',
+          why: 'More water above the inlet pushes harder, so the installation gives more. What the pump needs depends on the pump itself and on the flow. Nothing has changed there. So the margin gets bigger.',
         },
         {
           q: 'A pump delivers too much water. So an operator closes the suction valve, the valve before the pump, halfway. What is the result?',
@@ -1102,7 +1102,7 @@ export default {
           why: 'The pressure now drops exactly where it is already lowest: at the pump inlet. The liquid can start to boil there, and the bubbles knock pits into the impeller. That is called cavitation. If you throttle after the pump, the pressure at the inlet stays good. Better still is running the pump slower.',
         },
         {
-          q: 'A pump has cavitation: vapour bubbles form in the liquid and collapse again in the pump wheel (the impeller). What may you notice then? Choose all that apply.',
+          q: 'A pump has cavitation: vapour bubbles form in the liquid and collapse again in the pump wheel (the impeller). What may you notice then? Select all that apply.',
           kind: 'all',
           options: ['Rising head as the bubbles grow', 'A crackling noise as if gravel is going through', 'A pump churning against a closed valve', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
           answers: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
@@ -1281,7 +1281,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Choose all that apply.',
+          q: 'Which signs say a pump system deserves attention? The BEP is the flow at which the pump runs most efficiently. Select all that apply.',
           kind: 'all',
           options: ['The pump runs 30% or more away from its BEP flow', 'Two parallel pumps both run close to their BEP', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped has stayed the same for years', 'The valve after the pump is fully open', 'The kWh per m³ pumped rises month after month'],
           answers: ['The pump runs 30% or more away from its BEP flow', 'The pump gives the water over a fifth more power than is needed', 'The kWh per m³ pumped rises month after month'],
@@ -1412,10 +1412,10 @@ export default {
           why: 'Energy saved = avoided power × running hours. Half the hours gives half the saving, whatever the loss per metre.',
         },
         {
-          q: 'Which of these materials conducts heat worst?',
-          options: ['Carbon steel', 'Stainless steel', 'Water', 'Mineral wool'],
-          answer: 'Mineral wool',
-          why: 'Mineral wool is full of small pockets of still air, and that passes on heat very badly: about 0.04 W per m per °C. Water is at 0.6, stainless steel at about 16 and carbon steel at about 50. That is why you wrap a hot pipe in wool, and why a bare steel pipe burns your hand.',
+          q: 'A hot pipe loses heat. You may put one layer of 5 cm around it. Four colleagues each name a material. Which keeps the heat in best?',
+          options: ['“Steel: it is so dense that little heat gets through”', '“Stainless: it feels cold, so it stops heat”', '“Water: it takes up a lot of heat and holds it”', '“Mineral wool: it holds air that cannot move”'],
+          answer: '“Mineral wool: it holds air that cannot move”',
+          why: 'Still air passes on heat very badly. Steel and stainless steel pass it on well: stainless feels cold because it draws the heat out of your hand. Water sits in between, but still lets through far more heat than wool. That is why you wrap a hot pipe in wool.',
         },
         {
           q: 'A thick, slow sauce flows through tubes. Hot water around the tubes warms it, but too slowly. Where can you best make the heat pass through faster?',
@@ -1435,19 +1435,19 @@ export default {
           why: 'A pan on the fire shows all three. Through the bottom, heat passes from particle to particle: conduction. The water circulates and carries it along: convection. And beside the flame you feel it without touching anything: radiation. The U-value is not a fourth way, but the total for a wall.',
         },
         {
-          q: 'Which statements about insulation are right? Choose all that apply.',
+          q: 'After a repair a valve at 150 °C is left bare. The mechanic thinks wrapping it again is not needed. Which answers to him are right? Select all that apply.',
           kind: 'all',
-          options: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          answers: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water instead of air and it stops working; the metal under it starts to rust. It also protects your hands. And valves often stay bare, because nobody wraps them again after a repair.',
+          options: ['“Above about 50 °C, insulating is the advice of the US Department of Energy”', '“Just polish it: shiny metal reflects the heat, that is enough”', '“Wrap it dry: wet insulation works badly and the metal starts to rust”', '“Do it for the energy; insulation does not help against burns”', '“Without an agreement, such a valve often stays bare for years”'],
+          answers: ['“Above about 50 °C, insulating is the advice of the US Department of Energy”', '“Wrap it dry: wet insulation works badly and the metal starts to rust”', '“Without an agreement, such a valve often stays bare for years”'],
+          why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water in that place. A bare valve keeps losing heat to the air around it, even if it shines. And it is dangerous: at 150 °C you burn your hand at once.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps for estimating the heat loss of bare pipes on a walk in the right order.',
+          q: 'In a factory you see hot steam pipes without insulation. You want to show the boss what wrapping them saves per year. In what order do you work?',
           kind: 'order',
-          items: ['Count the metres of bare pipe and the number of bare valves', 'Take a loss of about 500 W per metre and roughly 0.7 to 0.9 kW per valve', 'Multiply by the running hours for the kWh of heat a year', 'Convert it to gas and euros and propose insulation'],
-          why: 'The loss is per metre and per valve, so you have to count first. Then you know the power being lost right now. Only with the running hours does that become an amount of energy, and that you can turn into money. A rough estimate is enough to see whether insulating is worth it.',
+          items: ['Count the metres of bare pipe and the bare valves', 'Estimate with a rule of thumb per metre how much power leaks away', 'Multiply that power by the running hours: the heat per year', 'Convert that heat into gas and euros'],
+          why: 'The loss is per metre and per valve, so you count first. Then you know what is leaking away right now. Only with the running hours is that an amount per year, and an amount of money goes with that. A rough estimate is enough to see whether wrapping is worth it.',
         },
       ],
       situation: {
@@ -1476,8 +1476,8 @@ export default {
       pre: [
         {
           q: 'In a heat exchanger hot and cold water flow past each other in opposite directions, with a metal wall between them. The hot water cools from 80 to 40 degrees. Can the cold water come out at 60 degrees?',
-          options: ['No, because the cold water stays below the 40 degrees at which the hot water leaves', 'No, because for that the two have to flow in the same direction', 'No, because for that you have to heat the cold water with steam', 'Yes, because the cold water leaves where the hot water of 80 degrees comes in'],
-          answer: 'Yes, because the cold water leaves where the hot water of 80 degrees comes in',
+          options: ['No, because the cold water stays below 40 degrees', 'No, because then they have to flow the same way', 'Yes, because the metal wall makes heat of its own', 'Yes, because it leaves where the hot water comes in'],
+          answer: 'Yes, because it leaves where the hot water comes in',
           why: 'Over the last metres the cold water flows past water of almost 80 degrees, so there it can still warm up a lot. If they flow the same way, they move towards one temperature together and the cold water stays below 40 degrees. That is why plants usually choose counterflow.',
         },
       ],
@@ -1585,17 +1585,17 @@ export default {
           why: 'Everything that goes in is the same, so the cooler itself passes on less heat. Deposits on the plates work like a blanket; engineers say that the U-value drops. Colder water or a larger cooler would make the product colder instead.',
         },
         {
-          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Choose all that apply.',
+          q: 'A factory chooses a device that passes heat from one liquid to another. It can be a pack of thin plates, or a bundle of tubes in a thick shell. What is true? Select all that apply.',
           kind: 'all',
           options: ['The pack of plates is small and easy to open for cleaning', 'The pack of plates can take the highest pressure', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates', 'The bundle of tubes takes up the least space'],
           answers: ['The pack of plates is small and easy to open for cleaning', 'The bundle of tubes can take high pressure and dirty liquid', 'Solid particles easily get stuck between the plates'],
           why: 'You take a pack of plates apart easily, but the rubber in between cannot take high pressure and the gaps are narrow. Tubes in a shell are bigger and stronger, and dirt passes through more easily.',
         },
         {
-          q: 'A heat exchanger heats product. It no longer reaches the temperature you want. What do you want to know first?',
-          options: ['Whether a larger heat exchanger can be delivered quickly', 'How many plates or tubes it has according to the drawing', 'Whether the product can go on warming in a larger tank', 'How well it passes heat now, compared with just after cleaning'],
-          answer: 'How well it passes heat now, compared with just after cleaning',
-          why: 'If it passes on less than when it was clean, there is probably dirt on the wall and cleaning is enough. If that is unchanged, you look further: too little flow, a heating medium that is too cold or air inside. Engineers express this in the U-value. Buying a new one does not remove the cause.',
+          q: 'A heat exchanger warms milk with hot water. Each week the milk comes out a degree cooler. The flow and the temperature of the water have not changed. What do you want to know first?',
+          options: ['How much a larger heat exchanger would cost', 'How many plates it has according to the drawing', 'Whether the hot water could be made even hotter', 'How it performed when it had just been cleaned'],
+          answer: 'How it performed when it had just been cleaned',
+          why: 'If it performs well just after cleaning and then less and less, there is probably dirt on the wall. Cleaning is then enough. Hotter water hides the problem for a while, and makes milk burn on sooner. Engineers express how well it passes heat in the U-value, and follow it over time.',
         },
       ],
       practice: [
@@ -1914,11 +1914,11 @@ export default {
           why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
         },
         {
-          q: 'In a milk pasteuriser with a plate exchanger you want to recover more heat from the pasteurised milk. Which statements about that are right? Choose all that apply.',
+          q: 'A dairy warms cold raw milk with the heat of pasteurised milk, in a plate exchanger. It wants to add plates to save energy. What must it count on? Select all that apply.',
           kind: 'all',
-          options: ['More plates mean more area and more pressure drop', 'More regeneration reduces the product held up in the plant', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'With enough plates the efficiency goes above 100%', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
-          answers: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
-          why: 'Extra regeneration saves on two sides, but costs plates, pressure drop and more product held up in the plant, and the pressure safety rule still holds. An efficiency above 100% does not exist.',
+          options: ['The milk loses more pressure between the plates', 'There will be less milk in the plant', 'A stronger pump may be needed', 'It saves on heating and on cooling too', 'With enough plates it recovers more than 100% of the heat', 'The pasteurised side must stay at the higher pressure'],
+          answers: ['The milk loses more pressure between the plates', 'A stronger pump may be needed', 'It saves on heating and on cooling too', 'The pasteurised side must stay at the higher pressure'],
+          why: 'Extra plates save on two sides, but cost pressure, and more milk stands in the plant. Recovering more than 100% is impossible. If the pressure on the pasteurised side is too low, raw milk leaks in through a pinhole. That is dangerous for whoever drinks the milk.',
         },
         {
           q: 'A plant recovers waste heat with heat exchangers in four places. Yet its gas use stays high. You walk round to see why. What is the best first question?',
@@ -2071,11 +2071,11 @@ export default {
           why: 'Under higher pressure water boils only at a higher temperature, as in a pressure cooker. Steam then also turns back into water at that higher temperature: about 144 °C at 3 bar and 165 °C at 6 bar above the outside air. The familiar 100 °C holds only without extra pressure.',
         },
         {
-          q: 'At a steam system you sometimes see puffs of vapour that are flash steam. Which statements about flash steam are right? Choose all that apply.',
+          q: 'At a tank with condensate, the hot water that forms from steam, a white, wet plume comes out of an open pipe. A colleague says: “A steam trap must have failed.” What is true? Select all that apply.',
           kind: 'all',
-          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'With flash steam you see nothing for the first few centimetres', 'Flash steam forms with steam above 20 bar, not below', 'Some often comes out of the vent of a condensate tank'],
-          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'Some often comes out of the vent of a condensate tank'],
-          why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
+          options: ['The plume proves that a steam trap is stuck open', 'Part of the hot water boils, because the pressure is lower here', 'Live steam from a leak would look just the same', 'You get such a plume once the steam is above 20 bar', 'At this tank such a plume is normal; it need not be a leak'],
+          answers: ['Part of the hot water boils, because the pressure is lower here', 'At this tank such a plume is normal; it need not be a leak'],
+          why: 'This is called flash steam. In the pipe, hot condensate is under pressure. In the open tank that pressure is gone and part of it boils off. Live steam from a failed trap is clear for the first few centimetres; flash steam is white at once, lazy and wet. Keep your hand away: both are dangerously hot.',
         },
         {
           q: 'Steam pipes contain steam traps: valves that let water through and hold steam back. Some are broken and leak costly steam. You tackle that. Put the steps in order.',
@@ -2122,9 +2122,9 @@ export default {
       title: 'Cooling water, cooling towers and chillers',
       pre: [
         {
-          q: 'In an open cooling tower, how is most of the heat removed from the water?',
+          q: 'A white plume comes out of a factory’s cooling tower. Warm water falls from top to bottom through a stream of air. How does the water lose most of its heat there?',
           hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
-          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
+          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that cools with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
           why: 'It is the same as with sweat: when water evaporates, it takes heat with it. In the tower the warm water falls through a stream of air. A small part evaporates, which cools the rest. That is why you have to keep topping up water, and why such a tower can make colder water than a dry cooler.',
         },
@@ -2232,7 +2232,7 @@ export default {
           why: 'A chiller works like a fridge: the colder, the more electricity. A cooling tower can also supply water at 30 °C, and it only uses electricity for a fan and a pump. So you pay for cold the process does not need. Ask of every user of chilled water what temperature is really needed.',
         },
         {
-          q: 'Match each cooling method with what it does.',
+          q: 'A factory needs cooling water and gets four proposals from suppliers. The director asks you what each proposal actually does. What belongs together?',
           kind: 'match',
           pairs: [
             ['Once-through cooling', 'Uses water once and drains it'],
@@ -2243,7 +2243,7 @@ export default {
           why: 'Each way has its price. Using water once takes a lot of water. An open tower evaporates a small part and so cools deeper than air alone. A dry cooler saves that water, but falls short on a hot day. A chiller gets lower, but takes the most electricity.',
         },
         {
-          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Choose all that apply.',
+          q: 'A factory cools its process with a chiller and a cooling tower on the roof, in which water evaporates. What do you need to know about that? Select all that apply.',
           kind: 'all',
           options: ['The bacterium Legionella grows mainly in ice-cold water', 'A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'A chiller makes cold without using electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
           answers: ['A chiller with a higher COP gives more cooling per kWh of electricity', 'If the cooling water need not be so cold, the machine uses less electricity', 'The cooling tower needs a Legionella plan and a logbook', 'A cooler that just blows air never cools further than the temperature of that air'],
@@ -2286,10 +2286,10 @@ export default {
       title: 'Steam system losses, from boiler to trap',
       pre: [
         {
-          q: 'Where does a typical gas-fired steam boiler lose most of its heat?',
-          options: ['With the hot flue gas, up through the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
-          answer: 'With the hot flue gas, up through the stack',
-          why: 'A boiler is like a big kettle on the gas: the flame heats the water, but the hot air goes up past it. The hotter the smoke, the more gas you burn for nothing. The casing is insulated, and blowdown takes away only a little water. So look at the flue gas temperature first.',
+          q: 'A factory makes steam with a gas boiler and the gas bill is high. Four colleagues each point to a spot where heat gets away. Which spot usually costs the most?',
+          options: ['The stack: the burnt gases leave there', 'The casing: it gives off heat day and night', 'The water inlet: cooler water goes in there', 'The blowdown: boiling boiler water runs off there'],
+          answer: 'The stack: the burnt gases leave there',
+          why: 'The flame heats the water, but the burnt gases go up the stack hot. The hotter that flue gas, the more gas you burn for nothing. The casing is insulated and only a little water goes out through the blowdown. So look at the flue gas temperature first.',
         },
       ],
       parts: [
@@ -2373,9 +2373,9 @@ export default {
       said: 'What engineers say: “We drain half our condensate because one line might carry product. Put a conductivity probe on that line and bring the rest home.”',
       recall: [
         {
-          q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
-          options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
-          answer: 'Heat added per kg, boiler efficiency and fuel price',
+          q: 'Two factories make steam with a gas boiler. One pays far more for gas per tonne of steam than the other. Which three numbers do you ask for to explain that difference?',
+          options: ['Steam pressure, pipe length and the number of traps', 'Heat per kilo of steam, boiler efficiency and gas price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
+          answer: 'Heat per kilo of steam, boiler efficiency and gas price',
           why: 'Follow the euro. First: how much heat has to go into each kilo of water? Then: how much is lost in the boiler, because you have to burn extra gas for that. That is the efficiency. And then: what does that gas cost? Steam traps and running hours decide how much steam you need, not what a tonne costs.',
         },
         {
@@ -2397,11 +2397,11 @@ export default {
           why: 'Blowing it clean is there for safety: no gas may be left behind. So you never skip it. What you can do is make the boiler start less often, for example with a smaller boiler when demand is low. The outside also keeps losing heat, however little steam you make.',
         },
         {
-          q: 'A plant sends steam to its departments and brings back the hot water that is left (condensate). Which statements are right? Choose all that apply.',
+          q: 'You walk along a factory’s steam pipes with five people, looking for heat that is lost. Who is right? Select all that apply.',
           kind: 'all',
-          options: ['An unused branch that is kept hot loses heat too', 'At lower pressure, hot condensate partly turns back into steam you can use', 'Bare pipes lose heat with wet steam, not with dry steam', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed steam traps and bare pipes cost heat along the way'],
-          answers: ['An unused branch that is kept hot loses heat too', 'At lower pressure, hot condensate partly turns back into steam you can use', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed steam traps and bare pipes cost heat along the way'],
-          why: 'A hot pipe loses heat, whether the steam is wet or dry and whether anyone uses it or not. A leaking trap loses more steam at high pressure, so the DOE advises testing weekly to monthly there; at low pressure at least yearly. Steam that forms from hot condensate is called flash steam.',
+          options: ['“Nobody uses this branch, but it is hot, so it costs money”', '“At lower pressure we can get steam from hot condensate again”', '“Dry steam flows here, so a bare pipe does no harm”', '“We have to test the steam traps on high pressure more often”', '“A failed steam trap lets through steam we have already paid for”'],
+          answers: ['“Nobody uses this branch, but it is hot, so it costs money”', '“At lower pressure we can get steam from hot condensate again”', '“We have to test the steam traps on high pressure more often”', '“A failed steam trap lets through steam we have already paid for”'],
+          why: 'A hot pipe loses heat, whether the steam is wet or dry and whether anyone uses it or not. A failed trap loses more steam at high pressure, so you test more often there. Steam that forms from hot condensate is called flash steam, and you can catch it to heat something with.',
         },
         {
           q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best way to go about it?',
@@ -2413,7 +2413,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for building up the gas cost of a tonne of steam in the right order.',
+          q: 'An energy manager wants to know how much gas money goes into a tonne of steam. He starts with the water that enters the boiler. In what order does he calculate?',
           kind: 'order',
           items: ['Take the heat in the steam and subtract the heat in the feed water', 'Divide by the boiler efficiency for the fuel energy', 'Convert the fuel energy to m³ of gas', 'Multiply by the gas price for the cost per tonne'],
           why: 'Water that enters the boiler already warm needs less heat, so you subtract that first. The boiler loses a share, so more gas has to go in than heat comes out. Only when you know how much energy that is can you convert it to m³ and then to euros.',
@@ -2560,7 +2560,7 @@ export default {
           why: 'What you do not use, you need not generate. If you buy a new boiler first, it is too large as soon as the leaks are sealed. Using less is usually the cheapest too: switching off and sealing leaks costs little.',
         },
         {
-          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Choose all that apply.',
+          q: 'A plant measures on a Saturday, with production stopped, what energy is being used. Which findings point to waste? Select all that apply.',
           kind: 'all',
           options: ['The consumption per tonne of product at full production', 'Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'The payback time of a measure', 'Chillers and tower fans still running'],
           answers: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running'],

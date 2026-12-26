@@ -353,7 +353,7 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een systeem meet bij elke stop hoelang de machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond de machine 20 uur stil, maar bij maar 12 uur staat een reden. Een manager denkt aan een meetfout. Wat zeg je?",
+          "q": "Een systeem meet hoelang een machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond ze 20 uur stil, waarvan 12 uur met een reden. Een manager denkt aan een meetfout. Wat zeg je?",
           "options": [
             "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
             "Klopt: van een stop zonder reden gaat ook de duur verloren",
@@ -846,15 +846,15 @@ export default {
           "why": "Staat er dat maar 82% van de stops een reden heeft, dan weet de manager dat hij voorzichtig moet zijn met de grafiek van stopredenen, terwijl de totale stilstand misschien wel klopt. Hoe vaak een rapport vernieuwd of geopend is, zegt niets over de vraag of de cijfers kloppen."
         },
         {
-          "q": "Waarom schiet slechte data opschonen in het rapport, in plaats van bij de bron, op de lange duur tekort?",
+          "q": "In een weekrapport staan steeds foute stopredenen. Een analist herstelt ze elke maandag in Power BI, in een kwartier. Daarna klopt het rapport. Wat helpt op de lange duur het meest?",
           "options": [
-            "Power BI kan opgeschoonde waarden niet in zijn model bewaren",
-            "ISO 8000 verbiedt opschonen binnen een rapportagetool",
-            "De oorzaak blijft; elk rapport moet het opnieuw doen",
-            "Opgeschoonde data laden altijd trager dan de ruwe data"
+            "Het herstel automatisch laten lopen, dan kost het geen tijd meer",
+            "De operators een bericht sturen over het kiezen van de reden",
+            "Uitzoeken waarom iemand aan de machine de foute reden kiest",
+            "Het herstelde rapport delen, zodat iedereen dezelfde cijfers heeft"
           ],
-          "answer": "De oorzaak blijft; elk rapport moet het opnieuw doen",
-          "why": "Herstel je een fout getal in het rapport, dan staat het in de bron nog steeds fout. Morgen komt er weer zo een bij, en een collega met een ander rapport ziet de oude fout. Zoek dus uit waar het getal verkeerd wordt ingevoerd, en los het daar één keer op."
+          "answer": "Uitzoeken waarom iemand aan de machine de foute reden kiest",
+          "why": "In de bron blijven de redenen fout, en een ander rapport laat ze gewoon weer zien. Automatisch herstellen verstopt dat alleen beter. Misschien past de lijst niet, of staat het scherm te ver weg. Los je dat één keer op, dan kloppen alle rapporten. Een bericht om op te letten helpt vaak maar even."
         },
         {
           "q": "Een temperatuursensor bevriest en blijft 72,0 °C sturen, wat binnen het geldige bereik valt. Welke controle vangt dat?",
@@ -1335,16 +1335,16 @@ export default {
           "kind": "all",
           "options": [
             "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
-            "Rommelige tabellen zijn onschuldig zolang de grafieken er netjes uitzien",
+            "Iedere grafiek krijgt een eigen tabel met zijn cijfers",
             "Aparte tabellen beschrijven de machines, producten, datums en diensten",
             "Eén grote tabel herhaalt op de rijen de gegevens van machine en product",
-            "De grafieken zijn belangrijker dan de tabellen eronder"
+            "De cijfers van iedere maand staan in een aparte tabel"
           ],
           "answers": [
             "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
             "Aparte tabellen beschrijven de machines, producten, datums en diensten"
           ],
-          "why": "Dit heet een sterschema: in het midden de gebeurtenissen (feitentabel), eromheen de omschrijvingen (dimensietabellen). De naam van machine 3 staat dan op één plek. In één grote tabel staat hij duizenden keren, en dan sluipen er schrijffouten in. Een rommelig model geeft ook in een mooie grafiek foute cijfers."
+          "why": "Dit heet een sterschema: in het midden de gebeurtenissen, eromheen de omschrijvingen. De naam van machine 3 staat dan op één plek. In één grote tabel staat hij duizenden keren, en dan sluipen er fouten in. Met losse tabellen per grafiek of per maand gaan cijfers uit elkaar lopen."
         },
         {
           "q": "Vijf analisten rekenden de OEE (hoe goed een machine wordt benut) elk op hun eigen manier uit. Nu ziet de fabrieksmanager in vijf rapporten vijf verschillende cijfers. Wat lost dit het best op?",
@@ -1553,15 +1553,15 @@ export default {
           "why": "Loopt de lijn dit uur 40 stuks achter, dan kan het team nu nog iets doen: hulp vragen of materiaal halen. Een trend over een halfjaar of de verliezen van de hele fabriek zijn ook nuttig, maar voor het management, dat over weken beslist."
         },
         {
-          "q": "Waarom moet een statusscherm niet alleen op rood en groen leunen?",
+          "q": "Op een scherm boven de lijn is een vak groen als het goed gaat en rood als het fout gaat. Een collega wil er ook een vinkje of een kruis in. Waarom is dat een goed idee?",
           "options": [
             "Veel mannen zien rood en groen slecht uit elkaar",
-            "Rode en groene schermen slijten sneller",
-            "Rood en groen zijn verboden in ISO-normen",
-            "Schermen kunnen rood en groen niet tegelijk tonen"
+            "Een kruis laat ook zien hoe ernstig de storing is",
+            "Rood en groen mogen van de norm niet naast elkaar",
+            "Een vinkje of kruis laat zien waardoor het misgaat"
           ],
           "answer": "Veel mannen zien rood en groen slecht uit elkaar",
-          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Zet er daarom een woord of een teken bij, zoals een vinkje of een kruis. Dan kan iedereen het lezen."
+          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Met een vinkje of een kruis kan iedereen het lezen. Meer dan “goed” of “fout” zegt zo’n teken niet: hoe erg het is en waardoor het komt, moet je er nog bij zetten."
         },
         {
           "q": "Boven de lijn hangt een lamp waarmee een operator laat zien dat er hulp nodig is. Welk hulpmiddel is dat?",
@@ -1586,19 +1586,19 @@ export default {
           "why": "Een managementrapport beantwoordt waar de structurele verliezen zitten. De lijn moet weten of hij nu op plan ligt, en niemand klikt filters aan vanaf de vloer."
         },
         {
-          "q": "Een lijn kan haar cijfers per uur op een automatisch scherm tonen, of de operators schrijven ze zelf op een bord. Welke uitspraken over die twee kloppen? Kies alle juiste antwoorden.",
+          "q": "De ploeg schrijft ieder uur haar aantal op een bord. De manager wil dat vervangen door een automatisch scherm en vraagt wat jij ervan vindt. Wat antwoord je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een automatisch scherm werkt zichzelf bij, zonder dat iemand schrijft",
-            "Hangt er een scherm, dan hoeven operators niet meer om hulp te roepen",
-            "Met de hand schrijven laat het team nadenken over het uur",
-            "OEE is een goed getal voor een scherm waarop het team dit uur moet handelen",
-            "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
+            "“Een scherm werkt zichzelf bij, zonder dat iemand schrijft”",
+            "“Met een scherm hoeft niemand meer om hulp te roepen”",
+            "“Wie zelf schrijft, denkt na over dat uur”",
+            "“Zet OEE op het scherm, daar kan de ploeg dit uur iets aan doen”",
+            "“Je kunt het tellen automatiseren en de redenen laten schrijven”"
           ],
           "answers": [
-            "Een automatisch scherm werkt zichzelf bij, zonder dat iemand schrijft",
-            "Met de hand schrijven laat het team nadenken over het uur",
-            "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
+            "“Een scherm werkt zichzelf bij, zonder dat iemand schrijft”",
+            "“Wie zelf schrijft, denkt na over dat uur”",
+            "“Je kunt het tellen automatiseren en de redenen laten schrijven”"
           ],
           "why": "Een scherm is altijd actueel, maar je kijkt er makkelijk langs. Wie zelf een te laag getal opschrijft, vraagt zich af waardoor het komt. Daarom combineren veel fabrieken ze. Hulp roepen blijft mensenwerk. En OEE is een optelsom van veel oorzaken: binnen een uur kan een team daar weinig mee."
         }
@@ -1811,21 +1811,21 @@ export default {
           "why": "Maar 5% van de waarschuwingen was nuttig. De andere 228 kostten aandacht en leverden niets op. Zo leert een team om niet meer te kijken, ook niet bij die ene die ertoe doet. Haal nutteloze regels dus weg en stel de rest strenger af."
         },
         {
-          "q": "Welke van deze dingen houden een alertsysteem bruikbaar? Kies alle juiste.",
+          "q": "Een fabriek krijgt 1.200 automatische meldingen per week. Een echte koelstoring bleef uren liggen, terwijl er wel een melding van was. Welke maatregelen helpen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De alerts van één machine groeperen in één bericht",
-            "Een nieuwe alertregel toevoegen als iemand erom vraagt",
-            "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
-            "De alerts naar een verzendlijst sturen zodat iemand ze ziet",
-            "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
+            "De meldingen van één machine samenvoegen tot één bericht",
+            "Een extra melding maken voor een koelstoring",
+            "De melding doorsturen als de eigenaar niet op tijd reageert",
+            "De meldingen naar meer mensen sturen, zodat iemand ze ziet",
+            "Regels nalopen waar een maand niemand iets mee deed, en ze opruimen"
           ],
           "answers": [
-            "De alerts van één machine groeperen in één bericht",
-            "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
-            "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
+            "De meldingen van één machine samenvoegen tot één bericht",
+            "De melding doorsturen als de eigenaar niet op tijd reageert",
+            "Regels nalopen waar een maand niemand iets mee deed, en ze opruimen"
           ],
-          "why": "Eén storing kan tien meldingen geven; samengevoegd is dat er één. Reageert de eigenaar niet, dan gaat hij naar de volgende, zodat hij niet blijft liggen. En elke maand ruim je op wat niemand gebruikte. Een verzendlijst lijkt veilig, maar dan denkt iedereen dat een ander het doet."
+          "why": "De melding was er, maar verdween tussen de rest. Nog een melding of meer lezers maakt de stapel groter, en dan denkt ieder dat een ander kijkt. Minder berichten en één eigenaar met een opvolger helpen wel. Haal een melding over veiligheid niet weg omdat ze zelden afgaat: dat is gevaarlijk."
         }
       ],
       "practice": [
@@ -1994,15 +1994,15 @@ export default {
           "why": "De machine telt elke beweging, ook als er een slecht stuk uitkomt of helemaal niets. In het bedrijfssysteem staan de stuks die geboekt zijn, meestal de goede. Allebei kunnen dus kloppen. Voor snelheid gebruik je het eerste getal, voor voorraad het tweede."
         },
         {
-          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar worden zulke metingen meestal bewaard?",
+          "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar vind je dat dan meestal?",
           "options": [
-            "In een historian, een archief van metingen",
-            "In het ERP, bij de voorraad en de kosten",
-            "In de PLC, de besturing van de oven zelf",
-            "In het MES, bij de gegevens van de order"
+            "In de historian, die zijn waarden van de machines krijgt",
+            "In het ERP, waar ook de kosten van de oven staan",
+            "In de PLC, de besturing die de temperatuur zelf leest",
+            "In het MES, waar ook de order van dat moment staat"
           ],
-          "answer": "In een historian, een archief van metingen",
-          "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian is gemaakt om zulke reeksen klein op te slaan en snel terug te zoeken. De PLC heeft er te weinig geheugen voor, en het MES en ERP bewaren gegevens per order, niet per seconde."
+          "answer": "In de historian, die zijn waarden van de machines krijgt",
+          "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian slaat zulke reeksen klein op en zoekt ze snel terug. De PLC leest de temperatuur wel, maar heeft te weinig geheugen voor een jaar. MES en ERP bewaren gegevens per order, niet per seconde."
         },
         {
           "q": "Besturingssystemen van machines (OT) krijgen veel minder vaak updates dan kantoorcomputers (IT). Waarom?",
@@ -2489,32 +2489,32 @@ export default {
           "why": "Personeel volgen met persoonsgegevens vraagt een rechtsgrond, en in Nederland de instemming van de ondernemingsraad."
         },
         {
-          "q": "Een adviseur stelt data mesh voor: elke afdeling zorgt zelf voor haar data en biedt die aan anderen aan, in plaats van één centraal datateam. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Een adviseur stelt jouw fabriek ‘data mesh’ voor: elke afdeling zorgt zelf voor haar data, zonder centraal datateam. De directeur vraagt wat dat betekent. Wat vertel je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Productie levert stopdata aan anderen en heeft daar een eigenaar voor",
-            "Eén centraal team wordt eigenaar van de data van de hele fabriek",
-            "Wie de data maakt, zorgt ook dat anderen ze kunnen vertrouwen",
-            "Een fabriek met één vestiging kan het zonder aanpassing invoeren",
-            "Voor één fabriek kan het te veel organisatie vragen"
+            "Productie zorgt voor de stopdata en wijst daar een eigenaar voor aan",
+            "IT bepaalt voortaan wat de stopdata betekenen",
+            "Wie de data maakt, zorgt dat anderen ze kunnen vertrouwen",
+            "Een fabriek met één vestiging heeft er het minste werk aan",
+            "Voor één fabriek kan het te veel regelwerk zijn"
           ],
           "answers": [
-            "Productie levert stopdata aan anderen en heeft daar een eigenaar voor",
-            "Wie de data maakt, zorgt ook dat anderen ze kunnen vertrouwen",
-            "Voor één fabriek kan het te veel organisatie vragen"
+            "Productie zorgt voor de stopdata en wijst daar een eigenaar voor aan",
+            "Wie de data maakt, zorgt dat anderen ze kunnen vertrouwen",
+            "Voor één fabriek kan het te veel regelwerk zijn"
           ],
           "why": "De afdeling die data maakt, kent ze het best en kan fouten het snelst herstellen. Dat idee kun je overal gebruiken. Het volledige model vraagt per afdeling mensen, afspraken en techniek: dat loont eerder bij een groot concern dan bij één fabriek."
         },
         {
-          "q": "In het productiesysteem is een nieuwe soort stop toegevoegd. Financiën telt die als geplande tijd, productie als verlies. Wie hoort te beslissen wat de nieuwe soort betekent?",
+          "q": "In het productiesysteem staat een nieuwe soort stop. Financiën telt hem als geplande tijd, productie als verlies. Ze praten er al weken over, en de rapporten verschillen nog steeds. Wie hoort te beslissen wat de nieuwe soort betekent?",
           "options": [
-            "IT, die de servers en de database beheert",
-            "De leverancier, die de nieuwe soort heeft toegevoegd",
-            "De manager in productie die over de stopgegevens gaat",
-            "De afdeling financiën, die ziet wat het kost"
+            "IT, want die beheert het systeem waarin de stop staat",
+            "Financiën en productie samen, want beide gebruiken hem",
+            "Productie, want die weet wat er bij zo’n stop gebeurt",
+            "Financiën, want die rekent uit wat zo’n stop kost"
           ],
-          "answer": "De manager in productie die over de stopgegevens gaat",
-          "why": "Productie gebruikt het gegeven elke dag en weet wat er op de lijn gebeurt. Daarom is iemand daar eigenaar van de stopgegevens. Die beslist, na overleg met financiën, en daarna rekent iedereen hetzelfde. IT houdt het systeem in de lucht, maar gaat niet over de betekenis."
+          "answer": "Productie, want die weet wat er bij zo’n stop gebeurt",
+          "why": "De betekenis hoort bij wie het gegeven maakt en elke dag gebruikt. Een manager in productie is daarom eigenaar van de stopgegevens. Hij vraagt financiën om advies, maar hakt zelf de knoop door. Samen beslissen klinkt eerlijk, alleen beslist er dan niemand zolang ze het oneens zijn."
         }
       ],
       "practice": [
@@ -2586,15 +2586,15 @@ export default {
       "title": "Business case en uitrol",
       "pre": [
         {
-          "q": "Welke kosten onderschatten teams het vaakst in de business case van een machinedataproject?",
+          "q": "Een leverancier biedt een systeem aan dat bijhoudt wanneer machines stilstaan. In de offerte staan sensoren, installatie en één jaar software. Jij rekent uit wat het over vijf jaar kost. Welke post wordt meestal het meest onderschat?",
           "options": [
-            "Sensoren, gateways en andere hardware op de machines",
-            "De eerste pilot op een paar machines, met inrichting",
-            "Adviseurskosten voor het ontwerp en het schrijven van de business case",
-            "Doorlopende kosten: integratie, licenties, support, tijd"
+            "De sensoren, want op een machine gaan die snel stuk",
+            "De installatie, want die valt vaak duurder uit",
+            "De proef vooraf, want die loopt vaak uit",
+            "Het werk na jaar één: licenties, koppelingen en eigen uren"
           ],
-          "answer": "Doorlopende kosten: integratie, licenties, support, tijd",
-          "why": "Een sensor koop je één keer en hij staat op de offerte. Maar daarna betaal je elk jaar voor licenties, voor iemand die de koppelingen werkend houdt en voor de tijd van mensen die met de cijfers werken. Dat staat op geen enkele offerte. Vraag dus: wat kost dit in jaar drie?"
+          "answer": "Het werk na jaar één: licenties, koppelingen en eigen uren",
+          "why": "Een sensor en een proef betaal je één keer, en je ziet het bedrag vooraf. Licenties, het bijhouden van koppelingen en de uren van je eigen mensen komen elk jaar terug. Een deel daarvan staat in geen offerte. Vraag dus: wat kost dit in jaar drie?"
         }
       ],
       "parts": [
@@ -3200,21 +3200,21 @@ export default {
           "why": "Er is nog niets kapot, dus het is geen onderhoud na een storing. De kalender speelt ook geen rol: de meting zegt dat het tijd is. Zo vervang je een lager niet te vroeg en meestal ook niet te laat, zolang de grens goed gekozen is."
         },
         {
-          "q": "Een model voorspelt hoe lang een machine nog meegaat voordat ze kapotgaat. Welke beweringen kloppen? Kies alle juiste antwoorden.",
+          "q": "Een leverancier wil met een model voorspellen hoelang jullie twee compressoren nog meegaan. Die worden steeds op tijd gerepareerd en zijn nog nooit stukgegaan. Wat zeg je tegen hem? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
-            "Data van normaal draaien zijn genoeg om het model te laten leren",
-            "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
-            "Het werkt goed op installaties die lang voor uitval worden gerepareerd",
-            "Series van gelijke installaties kunnen genoeg storingsdata geven"
+            "“Zo’n model moet vaak hebben gezien hoe het misgaat”",
+            "“We hebben jaren data van normaal draaien, dus dat is genoeg”",
+            "“Eén fabriek heeft daar meestal te weinig storingen voor”",
+            "“Omdat we op tijd repareren, leert het model juist snel”",
+            "“Met data van veel dezelfde compressoren kan het wel”"
           ],
           "answers": [
-            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
-            "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
-            "Series van gelijke installaties kunnen genoeg storingsdata geven"
+            "“Zo’n model moet vaak hebben gezien hoe het misgaat”",
+            "“Eén fabriek heeft daar meestal te weinig storingen voor”",
+            "“Met data van veel dezelfde compressoren kan het wel”"
           ],
-          "why": "Om te leren hoe lang iets nog meegaat, moet het model vaak hebben gezien hoe het kapotging. Eén fabriek heeft daar meestal te weinig voorbeelden van, zeker als alles op tijd wordt gerepareerd. Veel gelijke machines samen geven er meer. Afwijkingen zoeken (anomaliedetectie) kan wel met alleen normale data."
+          "why": "Om te leren hoelang iets nog meegaat, heeft het model voorbeelden nodig van machines die kapotgingen. Die hebben jullie niet, juist omdat jullie op tijd repareren. Met alleen normale data kan een model wel zien dát een compressor zich anders gedraagt. Dat heet anomaliedetectie en is een beter begin."
         },
         {
           "q": "Een fabriek hangt trillingssensoren aan twaalf tandwielkasten. Trilt er een anders dan gewoonlijk, dan gaat er een bericht uit. Niemand heeft afgesproken wie dat bericht bekijkt. Wat gebeurt er het waarschijnlijkst?",
@@ -3465,21 +3465,21 @@ export default {
           "why": "De camera legt alleen vast wat hem bereikt: verborgen zijden, gebreken onder ongeveer drie pixels en slecht licht verliezen informatie voordat software begint."
         },
         {
-          "q": "Welke van deze dingen laten een AI-inspectiesysteem slechter presteren dan verwacht? Kies alle juiste.",
+          "q": "Een AI-camera leerde van foto’s die keurders als goed of fout hadden gemarkeerd. Op de lijn mist hij nu fouten. Wat kan de oorzaak zijn? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Weinig voorbeeldbeelden van een zeldzame fout",
-            "Trainingsbeelden die de normale variatie in materiaal en licht dekken",
-            "Inspecteurs die het oneens zijn over grensgevallen",
-            "Labels waarover afspraken zijn gemaakt voordat de beelden werden gemarkeerd",
-            "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
+            "Van een zeldzame fout waren er maar een paar foto’s",
+            "Op de foto’s zat veel verschil in licht en materiaal",
+            "De keurders waren het vaak oneens over twijfelgevallen",
+            "De keurders spraken vooraf af wat ze fout noemen",
+            "Er komt nu materiaal van een nieuwe leverancier"
           ],
           "answers": [
-            "Weinig voorbeeldbeelden van een zeldzame fout",
-            "Inspecteurs die het oneens zijn over grensgevallen",
-            "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
+            "Van een zeldzame fout waren er maar een paar foto’s",
+            "De keurders waren het vaak oneens over twijfelgevallen",
+            "Er komt nu materiaal van een nieuwe leverancier"
           ],
-          "why": "Het model doet na wat het heeft gezien. Zag het een fout maar vijf keer, dan herkent het die slecht. Noemt de ene inspecteur een kras goed en de andere fout, dan leert het allebei. En nieuw materiaal kent het niet. Foto’s met veel verschil in licht en afspraken over de grens maken het juist beter."
+          "why": "Het model doet na wat het heeft gezien. Een fout die het bijna nooit zag, herkent het slecht. Noemt de ene keurder een kras goed en de andere fout, dan leert het allebei. Nieuw materiaal kent het niet. Verschil in licht op de foto’s en goede afspraken maken het juist sterker."
         }
       ],
       "practice": [

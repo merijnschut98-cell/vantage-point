@@ -1211,20 +1211,20 @@ export default {
           "why": "Each step needs the one before. Without a count the MES has nothing to collect, and without the collected figures there is nothing to report back. Only after that report does the ERP know how much to add to stock. So a counting error at the bottom ends up in the stock by itself."
         },
         {
-          "q": "What can make the stock in the business system (ERP) differ from what is really on the shelf? Select all that apply.",
+          "q": "According to the business system (ERP) there are still 400 kilos of granulate. On the shelf there is almost nothing. You find out how that can be. Which causes are possible? Select all that apply.",
           "kind": "all",
           "options": [
-            "Automatic booking (backflush) on an old bill of materials",
-            "A recipe sent to the PLC at the start",
-            "A completion report in the wrong unit",
-            "A PLC that counts the cycles",
-            "A work order planned in a good sequence"
+            "The system books off material automatically with an old bill of materials",
+            "The recipe went to the machine controller (PLC) at the start",
+            "Someone reported the production in the wrong unit",
+            "The machine controller (PLC) counts the number of cycles",
+            "The orders were planned in a clever sequence"
           ],
           "answers": [
-            "Automatic booking (backflush) on an old bill of materials",
-            "A completion report in the wrong unit"
+            "The system books off material automatically with an old bill of materials",
+            "Someone reported the production in the wrong unit"
           ],
-          "why": "Backflush does not count what was really used, it calculates: reported pieces times the amount in the bill of materials. If that list is old, too much or too little is booked off. If you report boxes where the ERP expects pieces, the stock is wrong as well. A recipe or the order sequence is not in that sum."
+          "why": "Automatic booking (backflush) does not count what was really used, it calculates: reported pieces times the amount in the bill of materials. If that list is old, too much or too little is booked off. If you report boxes where the ERP expects pieces, the stock is wrong as well. Recipes and order sequence are not in that sum."
         }
       ],
       "situation": {
@@ -1386,26 +1386,26 @@ export default {
           "why": "That time is called the source timestamp. If you take the arrival time, the machine seems to have stopped ten minutes later than it really did. The clocks of the controller (PLC) and the MES must then run in step, though."
         },
         {
-          "q": "A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?",
+          "q": "A machine controller (PLC) sends the data of each part made to the production system (MES). It sends the next set once receipt is confirmed. What does such a handshake prevent?",
           "options": [
-            "Someone reaching the PLC without a password",
-            "Two PLCs updating the same counter at once",
+            "Someone reaching the controller without a password",
+            "The MES and the controller updating a counter at once",
             "The machine running faster than the recipe allows",
-            "A part being lost when the MES is briefly slow"
+            "Data being lost when the MES is briefly slow"
           ],
-          "answer": "A part being lost when the MES is briefly slow",
-          "why": "A handshake works like a receipt. The PLC puts the data of a part ready and leaves them there until the MES says: I have them. Only then comes the next part. Without that answer the PLC would overwrite the data while the MES was still busy, and you would miss a part."
+          "answer": "Data being lost when the MES is briefly slow",
+          "why": "A handshake works like a receipt. The controller leaves the data in place until the MES says: I have them. Only then come the next ones. Without that answer it overwrites the data while the MES is still busy, and a part is missing from your figures."
         },
         {
-          "q": "A value arrives at the MES with the quality flag “bad”. What should the MES do?",
+          "q": "A sensor sends a value to the production system (MES). It carries a mark: “bad”, so the value cannot be trusted. What should the system do with it?",
           "options": [
             "Keep it, but leave it out of the calculations",
             "Throw it away, so it does not spoil the figures",
             "Replace it with the average of the last values",
-            "Stop the line until someone checks the sensor"
+            "Count it, and show the mark in the report"
           ],
           "answer": "Keep it, but leave it out of the calculations",
-          "why": "A quality flag tells you whether to trust a value. A bad value must not feed output or OEE figures. If you throw it away, you can no longer see later that something was wrong with the sensor."
+          "why": "Such a mark is called a quality flag: it tells you whether to trust a value. A bad value must not count, not even with a mark in the report, because then the total is wrong. If you throw it away, you can no longer see later that something was wrong with the sensor."
         }
       ],
       "practice": [
@@ -1608,26 +1608,26 @@ export default {
         },
         {
           "lintOk": "Owner sounds like the person who collects wishes; that is a product owner, not the one who watches the interface.",
-          "q": "An interface between the MES and the ERP has an owner. What is the main task of that interface owner?",
+          "q": "The production system (MES) and the order system (ERP) exchange messages through an interface. That interface has an owner. What is the owner’s main task?",
           "options": [
             "Writing and testing the interface software personally",
-            "Collecting the users’ wishes for the MES",
+            "Collecting the users’ wishes for the production system",
             "Keeping the interface working and handling errors",
-            "Deciding which products the plant will make"
+            "Choosing which system is right when the numbers differ"
           ],
           "answer": "Keeping the interface working and handling errors",
-          "why": "A connection can stop silently: both systems still work, but the messages do not arrive. Without an owner nobody notices, or IT and the two suppliers point at each other. The owner watches whether messages get through and arranges for someone to fix an error. The owner does not have to do all of it personally."
+          "why": "A connection can stop silently: both systems still work, but the messages do not arrive. Without an owner nobody notices, or IT and the two suppliers point at each other. The owner arranges for someone to fix an error. If the numbers differ, the owner has someone find out why, rather than picking one of them."
         },
         {
-          "q": "After the morning reconciliation of MES against ERP, which difference should worry you most?",
+          "q": "Every morning you compare the numbers in the production system with those in the business system. Today four lines differ. Which difference do you look into first?",
           "options": [
-            "A small gap because the last shift is not yet confirmed",
-            "A gap that disappears once the late shift is confirmed",
-            "A small gap that matches the test cycles at shift changes",
-            "A gap that grows every week and nobody can explain"
+            "60 pieces, because the night shift has not been confirmed yet",
+            "40 pieces, because line 3 confirms the late shift at ten o’clock",
+            "25 pieces, as many as were tested at the shift change",
+            "12 pieces; it was 4, then 8 yesterday, and nobody knows why"
           ],
-          "answer": "A gap that grows every week and nobody can explain",
-          "why": "Small explained differences are normal. A growing difference without an explanation is an interface failing silently."
+          "answer": "12 pieces; it was 4, then 8 yesterday, and nobody knows why",
+          "why": "The three larger differences have an explanation: they clear up or are known. A small difference that grows daily and that nobody can explain points to an interface that loses messages without an error. If you wait, your stock and your planning get less and less right."
         }
       ],
       "practice": [
@@ -1822,15 +1822,15 @@ export default {
           "why": "Filtering too loosely can remove the brief deviation that explains a quality problem."
         },
         {
-          "q": "Which of these measurements has to be read most often?",
+          "q": "A factory stores four measurements in a database. For each measurement you set how often it is read. Which one has to be read most often?",
           "options": [
-            "The wall temperature of an oven that heats up slowly",
-            "The pressure in a filter, where spikes last milliseconds",
-            "The level of a large storage tank that fills in hours",
-            "The outside temperature at the plant gate, stored in the historian"
+            "The temperature of an oven, because it determines the product",
+            "The pressure in a pipe where a valve suddenly slams shut",
+            "The level in a large tank, because it must not overflow",
+            "The outside temperature, because it changes during the day"
           ],
-          "answer": "The pressure in a filter, where spikes last milliseconds",
-          "why": "The interval follows the speed of the process. A spike of milliseconds needs fast reading, while slow temperatures and levels can be read far less often."
+          "answer": "The pressure in a pipe where a valve suddenly slams shut",
+          "why": "Choose the interval by how fast something changes, not by how important it is. A pressure spike lasts milliseconds: read it once a minute and you do not see it. An oven and a large tank change slowly, so with a few readings a minute you miss nothing there."
         }
       ],
       "practice": [
@@ -2029,15 +2029,15 @@ export default {
           "why": "If you keep asking, you mostly get the same answer, and when something happens between two questions you hear it later. With a subscription the machine side sends a message only when something changes. Security with certificates is still needed."
         },
         {
-          "q": "A new machine must send data to the production system, but the secured connection does not work. The technician switches security off for a moment, and then it works. What usually goes wrong next?",
+          "q": "A new machine must send data to the production system, but the secured connection does not work. The technician switches security off “until tomorrow”, and then it works. What usually goes wrong next?",
           "options": [
-            "The machine refuses to start the next day",
-            "The digital certificates expire at that same moment",
-            "The description of the data disappears from the machine",
-            "Nobody switches it back on, so the connection stays open"
+            "After that the machine sends wrong quantities",
+            "The connection drops out a few times a day",
+            "The supplier no longer gives a guarantee on the machine",
+            "It stays like that, as it works and nobody looks at it"
           ],
-          "answer": "Nobody switches it back on, so the connection stays open",
-          "why": "The machine runs, everyone is happy and nobody thinks of it again. So any computer on the network can read along or even change values. So put on the handover list that security is back on, and have someone check it."
+          "answer": "It stays like that, as it works and nobody looks at it",
+          "why": "The machine runs, everyone is happy and tomorrow there is other work. So a computer on the network can read along or even change values, and you do not see that on the machine. So put on the handover list that security is back on, and have someone check it."
         }
       ],
       "practice": [
@@ -2750,21 +2750,21 @@ export default {
           "why": "A fault on the line can belong to four parties. If the network is down, you call IT. If the controls behave oddly, OT. If a bearing is worn, maintenance. And if the design or the software of the machine is wrong, it is the builder’s turn."
         },
         {
-          "q": "A RACI table shows for each task who does what, with the letters R, A, C and I. You make one for updating line PCs. Which statements are true? Select all that apply.",
+          "q": "On Saturday the line PCs get an update. The RACI table says: IT is R, the production manager is A, the machine builder is C and the shift leader is I. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "R is whoever carries out the update",
-            "A has to carry out the update personally",
-            "C is asked for advice beforehand",
-            "I is told it will happen and has no say in it",
-            "C is the customer who pays for the update"
+            "IT carries out the update",
+            "The production manager has to carry out the update personally",
+            "The machine builder gives advice beforehand",
+            "The shift leader gets a message and has no say",
+            "The machine builder takes the decision about the update"
           ],
           "answers": [
-            "R is whoever carries out the update",
-            "C is asked for advice beforehand",
-            "I is told it will happen and has no say in it"
+            "IT carries out the update",
+            "The machine builder gives advice beforehand",
+            "The shift leader gets a message and has no say"
           ],
-          "why": "The letters divide the work: R does it, C (consulted) advises beforehand and I (informed) gets the message. A (accountable) answers for it being done well, but can leave the work to someone else. So when a PC breaks you know whom to call."
+          "why": "R (responsible) does the work. A (accountable) answers for it being done well and decides, but leaves the work to someone else. C (consulted) gives advice beforehand and I (informed) gets a message. If it goes wrong on Saturday, you know whom to call and who makes the decision."
         }
       ],
       "situation": {
@@ -3031,15 +3031,15 @@ export default {
       "title": "Change control on the shop floor",
       "pre": [
         {
-          "q": "At night a technician changes a timer in the PLC to clear a fault, while the machine is running. What is the biggest risk?",
+          "q": "At night a technician changes a waiting time in the controller of a machine (the PLC) to clear a fault. He does not write it down anywhere. What is the biggest risk?",
           "options": [
-            "The PLC overheats from the change while running",
-            "The licence of the PLC software expires at once",
-            "The machine starts using structurally more power",
-            "Nobody knows about it, and it may affect quality"
+            "The fault comes back when the machine starts again",
+            "The supplier sets the waiting time back on a visit",
+            "The machine makes somewhat fewer products that night",
+            "It affects quality, and nobody knows the cause"
           ],
-          "answer": "Nobody knows about it, and it may affect quality",
-          "why": "An undocumented change can hit a product or a safeguard, and the next technician searches endlessly for the difference."
+          "answer": "It affects quality, and nobody knows the cause",
+          "why": "A change that is recorded nowhere can hit a product or a safeguard. The next technician then searches endlessly for the difference. Less output or a fault that comes back is annoying, but you notice that at once. A fault in the product you may only notice when the customer does."
         }
       ],
       "parts": [
@@ -3117,49 +3117,49 @@ export default {
       "said": "What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”",
       "recall": [
         {
-          "q": "Four plants describe how they manage changes to their machine controllers (PLCs). Which description gives the best sign that it really works?",
+          "q": "Four plants tell you how they keep track of changes in their machine controllers (PLCs). Which plant is quickest to notice that someone changed something without reporting it?",
           "options": [
-            "A one-page form, and someone who checks each week what has changed in the PLCs",
-            "A detailed procedure, and the board’s signature under its latest version",
-            "A thick form, and a tool that saves the PLC differences to a folder at night",
-            "A one-page form, and a backup of the PLCs taken on the day of commissioning"
+            "Someone compares the PLCs with the approved version every week",
+            "Technicians fill in a detailed form for every change they make",
+            "A tool saves the differences every night, but nobody looks at them",
+            "Twice a year someone makes a backup of all the PLCs"
           ],
-          "answer": "A one-page form, and someone who checks each week what has changed in the PLCs",
+          "answer": "Someone compares the PLCs with the approved version every week",
           "hint": "Think about how you would find out what is in a PLC today.",
-          "why": "Paper shows what should happen. Someone who regularly checks where the PLCs differ finds what did happen, whether the form is short or long."
+          "why": "A form shows what was reported, and this change was not. Compare the PLC with the approved version, and you see what is really in it. A tool that does so every night is quicker still, but only if someone looks at the differences. A backup is a copy, not a comparison."
         },
         {
-          "q": "A team wants to see what changed in a PLC program after a failure. What is the baseline version they compare against?",
+          "q": "After a failure a team wants to see what has changed in the program of a machine controller (PLC). Which version do they compare it with?",
           "options": [
             "The last approved version in the archive",
-            "The very first version the machine builder ever supplied",
-            "The version the operator gets to see on the HMI screen",
-            "The version that uses the least memory"
+            "The very first version from the machine builder",
+            "The backup taken from the controller last night",
+            "The version on the laptop of whoever last worked on it"
           ],
           "answer": "The last approved version in the archive",
-          "why": "You want to know what has changed since everyone agreed on it. That is the last approved version. If the program in the PLC is different, someone changed something without recording it. The builder’s very first version lacks all the changes that were approved after it."
+          "why": "You want to know what has changed since everyone agreed on it. That is the last approved version, the baseline. Last night’s backup and the laptop may already contain the change you are looking for: then you see no difference. The builder’s first version lacks what was approved after it."
         },
         {
-          "q": "What must happen when a change touches a safety function, such as a light curtain?",
+          "q": "A programmer has changed the program of a machine, including the part for the light curtain that has to stop it. The crew wants to start again. What has to happen first?",
           "options": [
-            "Nothing extra for the safety function, as long as the machine runs again afterwards",
-            "The operator must pay extra attention at that machine",
-            "The safety function must be validated again by testing it",
-            "The machine needs a new CE marking from the supplier"
+            "Do a trial run; if it goes well, the machine may start",
+            "Make a backup copy of the new program",
+            "Test whether the light curtain still stops the machine",
+            "Ask the supplier for a new CE marking for the machine"
           ],
-          "answer": "The safety function must be validated again by testing it",
-          "why": "A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine."
+          "answer": "Test whether the light curtain still stops the machine",
+          "why": "A light curtain that no longer stops the machine can kill, and you do not see that in a normal trial run. That is why a safety function is tested again after a change: validation. A backup copy is needed too, but protects nobody. A new CE marking only comes into play with a substantial change of the machine."
         },
         {
-          "q": "A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?",
+          "q": "Because of a failure, the program of a machine controller (PLC) has to be changed quickly. Such an emergency change follows other rules than a normal one. What is the difference?",
           "options": [
-            "An emergency change goes in the log at the next audit",
-            "Assessment and records may follow, within a fixed term",
-            "An emergency change has to be carried out by the machine builder",
-            "An emergency change is an online change to the PLC"
+            "You do record it, but you no longer have to assess it",
+            "You assess and record it afterwards, within a set time",
+            "Whoever solves the failure may also approve it",
+            "You undo it as soon as the failure is over"
           ],
-          "answer": "Assessment and records may follow, within a fixed term",
-          "why": "The change may go ahead at once with an authorised person’s approval, but is still assessed and recorded afterwards."
+          "answer": "You assess and record it afterwards, within a set time",
+          "why": "An authorised person approves it, so not the technician who makes it, and then it may go ahead at once. After that the change is still assessed and recorded. That is when it turns out whether it can stay. Without that step nobody knows at the next failure what was changed in the program."
         },
         {
           "q": "A plant has a fine change procedure on paper, but technicians keep bypassing it. What is the most likely cause?",
@@ -3348,15 +3348,15 @@ export default {
           "why": "OT under IT gives one network and security policy. The risk is that the people deciding have too little feel for production."
         },
         {
-          "q": "A plant has an integrator build a system. Who is the asset owner according to IEC 62443?",
+          "q": "An integrator built the control system of your plant. Now it turns out to have a security hole, and closing it costs a day of downtime. Under IEC 62443, who decides whether you keep running with that risk?",
           "options": [
-            "The maker of the PLCs and the switches in the cabinet",
-            "The integrator who designed and built the system",
-            "The company that owns and operates the installation",
-            "The government body that checks the rules"
+            "The maker of the PLCs, because the hole is in its product",
+            "The integrator, because he designed the system",
+            "The plant, because it owns and uses the installation",
+            "The government, because it checks whether rules are followed"
           ],
-          "answer": "The company that owns and operates the installation",
-          "why": "The owner uses the installation every day and bears the damage when things go wrong, so the owner decides which risk to accept. The integrator and the manufacturer have their own duties in building and supplying, but they cannot make that choice for the owner."
+          "answer": "The plant, because it owns and uses the installation",
+          "why": "The standard calls the plant the asset owner. It bears the damage when things go wrong, so it chooses which risk it accepts. The maker supplies an update and the integrator helps install it, but they do not decide for the plant. If someone could get hurt, running on is not a choice: then you stop."
         },
         {
           hint: 'A steering group steers. Which of these four is steering, not doing the work itself?',

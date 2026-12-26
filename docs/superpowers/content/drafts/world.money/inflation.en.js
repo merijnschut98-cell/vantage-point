@@ -106,7 +106,7 @@ export default {
           why: '3.8 percent is a rise too. It comes on top of the 10.0 percent of the year before. So prices did not go back.',
         },
         {
-          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Choose all that apply.',
+          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Select all that apply.',
           kind: 'all',
           hint: 'For each line, check whether it is about how high prices are or how fast they change.',
           options: ['With deflation prices fall on average', 'With inflation of 1 percent prices fall', 'With disinflation prices rise less quickly', 'After a year of high inflation prices return by themselves'],
@@ -236,11 +236,11 @@ export default {
       said: 'What you hear: “Inflation is only 3 percent? It feels like a lot more to me.”',
       recall: [
         {
-          q: 'Petrol goes up 10 percent this year and so does a haircut. Households spend far more on petrol than on haircuts. What does that do to the CPI, the figure for inflation?',
+          q: 'Petrol gets 10 percent more expensive this year, and so does a haircut. What does that do to the CPI, the figure for inflation?',
           hint: 'Look at what you need besides the price rise to work out the average.',
-          options: ['Petrol and haircuts count equally, as the rise is equal', 'The hairdresser weighs more, because it is labour', 'Petrol pushes the average up harder than haircuts do', 'Neither counts, because single prices carry no weight'],
-          answer: 'Petrol pushes the average up harder than haircuts do',
-          why: 'The CPI is an average in which an item weighs more if households spend more money on it. So at the same rise, petrol pulls the figure up harder than haircuts do.',
+          options: ['They push the CPI up equally, because 10 percent is 10 percent', 'The haircut pushes harder, because wages weigh more than goods', 'Petrol pushes harder, because households spend more money on it', 'The CPI does not change, because it does not follow single prices'],
+          answer: 'Petrol pushes harder, because households spend more money on it',
+          why: 'The CPI is an average in which an item weighs more if households spend more money on it. Most of them spend far more a year at the pump than at the hairdresser. So with petrol the same rise pulls the figure up harder.',
         },
         {
           q: 'Mortgage rates rise sharply, but rents and house prices stay the same. The CPI measures inflation. For an owned home it counts an amount of rent, the imputed rent. What does the higher rate do to the CPI directly?',
@@ -284,7 +284,7 @@ export default {
       ],
       practice: [
         {
-          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
+          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Select all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
           options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'Living in your own home, counted as rent'],
@@ -558,7 +558,7 @@ export default {
       said: 'What you hear: “That 2 percent is made up. Why not just zero, or three?”',
       recall: [
         {
-          q: 'Who benefits, on average, from unexpectedly high inflation? Choose all that apply.',
+          q: 'Who benefits, on average, from unexpectedly high inflation? Select all that apply.',
           lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'all',
           hint: 'Ask in each case: is the amount they must pay or receive already fixed in euros?',

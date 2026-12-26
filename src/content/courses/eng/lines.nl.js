@@ -114,10 +114,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet deze stations op volgorde, van de minste naar de meeste automatisering.',
+          q: 'Een fabriek wil een station waar deksels worden vastgeschroefd stap voor stap automatiseren. Zet de drie vormen op volgorde, van de minste naar de meeste automatisering.',
           kind: 'order',
-          items: ['Een mens doet het werk met handgereedschap', 'Een mens legt in, een machine doet het werk', 'Een robot of machine doet alles'],
-          why: 'Kijk wie het werk doet en wie inlegt. Met handgereedschap doet de mens allebei. Halfautomatisch doet de machine het werk, maar wacht ze op een mens. Volledig automatisch gaat ook het inleggen vanzelf.',
+          items: ['Een mens legt het deksel neer en schroeft met de hand', 'Een mens legt het deksel neer, een machine schroeft', 'Een robot legt het deksel neer, een machine schroeft'],
+          why: 'Kijk wie het deel neerlegt en wie het werk doet. Met de hand doet de mens allebei. Halfautomatisch wacht de machine nog op een mens. Volautomatisch gaat ook het neerleggen vanzelf, en kan het station doordraaien als er even niemand bij staat.',
         },
         {
           q: 'Je loopt met een engineer langs een assemblagelijn. Wat betekenen de woorden die hij gebruikt?',
@@ -474,10 +474,10 @@ export default {
           why: 'Blocked en starved zijn de twee soorten wachten, overcapaciteit vult een buffer weer, en onderhanden werk is alles wat in de lijn zit.',
         },
         {
-          q: 'Welke uitspraken over een buffer tussen twee stations kloppen? Kies alles wat past.',
+          q: 'Twee stations op een lijn staan vaak op elkaar te wachten. Een engineer wil er plek voor een rijtje producten tussen maken: een buffer. Wat mag je daarvan verwachten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij haalt de oorzaak van de stops weg', 'Hij laat een station even doorwerken als het andere stilvalt', 'Hij maakt een storing van twee uur onschadelijk', 'Hij loopt vol als het station ervoor sneller draait dan het station erna', 'De eerste paar plekken in de buffer leveren het meeste op'],
-          answers: ['Hij laat een station even doorwerken als het andere stilvalt', 'Hij loopt vol als het station ervoor sneller draait dan het station erna', 'De eerste paar plekken in de buffer leveren het meeste op'],
+          options: ['De oorzaak van de stops verdwijnt', 'Een station kan even doorwerken als het andere stilvalt', 'Een storing van twee uur merk je niet meer', 'De buffer loopt vol als het eerste station sneller werkt', 'De eerste paar plekken helpen het meest'],
+          answers: ['Een station kan even doorwerken als het andere stilvalt', 'De buffer loopt vol als het eerste station sneller werkt', 'De eerste paar plekken helpen het meest'],
           why: 'De eerste plekken vangen de korte stops op, en die komen het vaakst voor. Elke plek daarna helpt minder. De oorzaak van een stop blijft gewoon bestaan, en voor twee uur storing is geen buffer groot genoeg.',
         },
       ],
@@ -812,10 +812,10 @@ export default {
           why: 'De arm zelf kan alleen bewegen. Zet je er een lastoorts op, dan last hij; met een grijper pakt hij onderdelen. Daarom is de vraag “wat zit er op de pols?” nuttiger dan “welk merk robot is het?”',
         },
         {
-          q: 'Waar zitten de computer en de aandrijvingen die een robotarm laten bewegen?',
-          options: ['In de grijper op de pols', 'In de teach pendant aan de lange kabel', 'In het hek rond de cel', 'In de besturingskast naast de arm'],
-          answer: 'In de besturingskast naast de arm',
-          why: 'In de kast zitten de computer, die het programma uitvoert, en de aandrijvingen, die de motoren in de arm stroom geven. De handtablet aan de kabel (teach pendant) is er alleen om de robot te bedienen en posities in te leren.',
+          q: 'Een robotarm staat stil. Op het scherm staat dat een aandrijving stuk is: het deel dat een motor in de arm stroom geeft. Waar moet de monteur zijn?',
+          options: ['Bij de grijper, aan de pols van de arm', 'Bij de handtablet, aan de lange kabel', 'Bij het hek, in de schakelaar die de robot stopt', 'Bij de besturingskast, naast de arm'],
+          answer: 'Bij de besturingskast, naast de arm',
+          why: 'In de kast zitten de aandrijvingen en de computer die het programma uitvoert. De motoren zelf zitten in de arm. Voordat de monteur iets aanraakt, zet hij de stroom uit en vergrendelt hij de schakelaar. Dan wacht hij zo lang als de handleiding zegt, want er blijft even gevaarlijke spanning staan, en meet hij of die weg is.',
         },
         {
           q: 'Een robot botst en zijn gereedschap raakt verbogen. Sindsdien zit elke ingeleerde positie er een beetje naast. Wat kijkt de insteller na?',
@@ -1173,11 +1173,11 @@ export default {
           why: 'Met twee grijpers hoeft de robot maar één keer naar de machine. De trilpot zorgt dat elk onderdeel op dezelfde manier ligt. De stoptijd bepaalt hoe ver het lichtscherm van de robot moet hangen: hoe langer remmen, hoe meer afstand.',
         },
         {
-          q: 'Een lichtscherm stopt een robot als iemand erdoor stapt. Het staat op veilige afstand. Welke uitspraken over die afstand kloppen? Kies alle juiste antwoorden.',
+          q: 'Een lichtscherm stopt een robot als iemand erdoor stapt. De fabriek wil het zo dichtbij zetten als veilig kan. Hoe bepaal je die afstand? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Je meet de stoptijd met de echte grijper op de robot', 'Een fijner scherm, dat ook vingers ziet, moet verder weg staan', 'De stoptijd uit het datablad is goed genoeg, meten is niet nodig', 'Stopt de robot trager, dan moet het scherm verder weg', 'Een snelle of zwaarbeladen robot heeft meer tijd nodig om te stoppen'],
-          answers: ['Stopt de robot trager, dan moet het scherm verder weg', 'Een snelle of zwaarbeladen robot heeft meer tijd nodig om te stoppen', 'Je meet de stoptijd met de echte grijper op de robot'],
-          why: 'De robot moet stilstaan voordat jij erbij kunt. Dus telt hoe lang jouw robot echt nodig heeft, met zijn eigen grijper, last en snelheid. Een fijner scherm merkt je al op bij een vinger in plaats van een arm, en mag daarom juist dichterbij.',
+          options: ['De stoptijd meten met de echte grijper op de robot', 'Een fijner scherm, dat ook vingers ziet, verder weg zetten', 'De stoptijd uit het datablad gebruiken in plaats van te meten', 'Het scherm verder weg zetten als de robot trager stopt', 'Meer stoptijd rekenen bij hoge snelheid of een zware last'],
+          answers: ['Het scherm verder weg zetten als de robot trager stopt', 'Meer stoptijd rekenen bij hoge snelheid of een zware last', 'De stoptijd meten met de echte grijper op de robot'],
+          why: 'Staat het scherm te dichtbij, dan raakt de robot je voordat hij stilstaat. Dat is levensgevaarlijk. Dus telt hoe lang jouw robot echt nodig heeft, met zijn eigen grijper, last en snelheid; het datablad kent die niet. Een fijner scherm merkt al een vinger op en mag daarom juist dichterbij.',
         },
       ],
       situation: {
@@ -1476,10 +1476,10 @@ export default {
       said: 'Wat engineers zeggen: “Niet opnieuw trainen, poka-yoke het. Als het fout kán gaan, gaat het vroeg of laat fout.”',
       recall: [
         {
-          q: 'Waarom telt een kleine kans op een vergissing toch mee op een lijn die steeds hetzelfde doet?',
-          options: ['Operators worden slordiger naarmate de dienst vordert', 'Kleine fouten zijn onzichtbaar voor inspecteurs', 'De kans op een vergissing groeit bij iedere herhaling van dezelfde handeling', 'Honderden herhalingen per dag tellen op tot wekelijks foute producten'],
-          answer: 'Honderden herhalingen per dag tellen op tot wekelijks foute producten',
-          why: 'Stel dat het één op de duizend keer misgaat. Doet een operator dezelfde handeling 400 keer per dag, dan zijn dat gemiddeld twee foute producten per werkweek. De kans per keer groeit niet; het aantal keren doet het werk.',
+          q: 'Een ervaren operator plaatst 400 keer per dag een beugel. Eén op de duizend keer gaat het mis. De teamleider vindt dat te weinig om iets aan te doen. Wat antwoord je?',
+          options: ['“Klopt, met zijn ervaring wordt die kans vanzelf nul”', '“Operators worden slordig aan het eind van de dienst, let dan op”', '“Hoe meer beugels, hoe groter de kans per beugel wordt”', '“Dat zijn samen zo’n twee foute producten per week”'],
+          answer: '“Dat zijn samen zo’n twee foute producten per week”',
+          why: 'In een werkweek plaatst hij 2.000 beugels. De kans per keer groeit niet; het aantal keren doet het werk. Beter opletten of meer ervaring maakt de kans nooit nul. Verander dus iets aan het station, zodat de beugel er niet verkeerd in past.',
         },
         {
           hint: 'Denk aan iemand die de verkeerde schroef pakt, en aan de pomp die daarna van de lijn komt. Welk woord past bij wat?',
@@ -1864,17 +1864,17 @@ export default {
           why: 'Water heeft veel meer invloed op zo’n sensor dan de dunne wand, dus hij merkt het verschil tussen vol en leeg. Je kent het van een telefoonscherm, dat op je vinger reageert. Je moet hem wel afstellen op de fles.',
         },
         {
-          hint: 'Een aanwezigheidssensor zegt alleen of iets er zit. Wat kun je méér aflezen als je tijdens het hele persen meet?',
-          q: 'Een pers drukt twee delen in elkaar. Een sensor ziet al of beide delen er liggen. Nu meet de pers tijdens het drukken ook hoeveel kracht er op elk punt nodig is. Wat weet je daardoor extra?',
-          options: ['Of de sensor op de pers nog wel goed werkt', 'Of de delen ook goed in elkaar zijn gedrukt', 'Of het volgende product al klaarligt', 'Of de delen recht in de houder zijn gelegd'],
-          answer: 'Of de delen ook goed in elkaar zijn gedrukt',
-          why: 'Is een deel gescheurd, te groot of te klein, dan vraagt het drukken meer of minder kracht dan normaal. De sensor ziet dat niet: die ziet alleen dát er iets ligt. Deze meting heet kracht-wegbewaking.',
+          hint: 'Loop het persen na van begin tot eind. Wat ziet de sensor wel, en wat niet?',
+          q: 'Een pers drukt een lager in een huis. Een sensor ziet of beide delen er liggen. Toch scheurt er soms een huis tijdens het persen, en niemand merkt het. Wat voeg je toe?',
+          options: ['Een tweede sensor, voor als de eerste het lager mist', 'Een meting van de kracht die de pers onderweg nodig heeft', 'Een camera die de losse delen bekijkt voordat ze erin gaan', 'Een hogere persdruk, zodat het lager er zeker goed in komt'],
+          answer: 'Een meting van de kracht die de pers onderweg nodig heeft',
+          why: 'Scheurt het huis, dan heeft de pers op dat punt opeens minder kracht nodig dan normaal. Dat zie je aan de meting. Een sensor of camera vooraf ziet alleen dat de delen er liggen en heel zijn. Meer druk geeft juist meer scheuren. Deze meting heet kracht-wegbewaking.',
         },
         {
-          lintOk: 'Taking the first 100 passing parts as proof is a real validation mistake: it never tests a bad part.', q: 'Een sensor moet controleren of een clip goed is ingedrukt. Voordat je erop vertrouwt, test je de controle met voorbeelddelen. Welke set neem je?',
-          options: ['Goede delen met een clip, en een flink aantal ervan per dienst', 'Eén fout deel zonder clip, één keer door de check', 'Goede delen, delen zonder clip en met een half ingedrukte clip', 'De eerste 100 delen die de clipcheck passeren'],
-          answer: 'Goede delen, delen zonder clip en met een half ingedrukte clip',
-          why: 'Je moet bewijzen dat elke faalwijze, ook het grensgeval, wordt afgekeurd, en dat goede delen doorgaan.',
+          lintOk: 'Taking the first 100 passing parts as proof is a real validation mistake: it never tests a bad part.', q: 'Een sensor moet controleren of een clip goed is ingedrukt. Voordat je erop vertrouwt, laat je steeds dezelfde voorbeelddelen langskomen. Welke delen neem je?',
+          options: ['Honderd goede delen, om te zien of hij niets onterecht afkeurt', 'Goede delen en delen zonder clip, minstens tien keer', 'Goede delen, delen zonder clip en delen met een half vaste clip', 'Honderd delen zoals ze normaal van de lijn komen'],
+          answer: 'Goede delen, delen zonder clip en delen met een half vaste clip',
+          why: 'Een ontbrekende clip ziet bijna elke sensor. De half vaste clip is het lastige geval, en juist die laat straks los. Op de gewone lijn komt zo’n fout misschien niet langs in honderd delen. Test dus elke manier waarop het fout kan gaan, naast goede delen.',
         },
         {
           q: 'Een sensor die licht uitstraalt en de weerkaatsing opvangt moet een kunststof clip zien. Erachter zit een glimmende stalen beugel. Wat helpt om die te negeren?',
@@ -2245,16 +2245,16 @@ export default {
           why: 'Je wisselt minder vaak, dus dat scheelt tijd. Maar van elke versie maak je nu genoeg tot de volgende beurt, en dat ligt zolang te wachten. Een klant die net een andere versie wil, wacht langer.',
         },
         {
-          q: 'Wat bepaalt hoeveel output een lijn in een dienst aan omstellen verliest?',
-          options: ['Hoe vaak producten wisselen en hoe lang elke wissel duurt', 'Uit hoeveel varianten de klant kan kiezen', 'De takt van de lijn en het aantal operators', 'De grootte van de buffers tussen de stations in de lijn zelf'],
-          answer: 'Hoe vaak producten wisselen en hoe lang elke wissel duurt',
-          why: 'Vier keer een kwartier omstellen kost evenveel als twee keer een halfuur. Je kunt dus twee dingen doen: minder vaak wisselen, of het wisselen korter maken. Hoeveel versies er in de folder staan, maakt pas uit als je ze ook echt afwisselt.',
+          q: 'Een lijn maakt vier versies van een product en stelt per dienst vier keer om, telkens een kwartier. Dat kost samen een uur. Welk plan maakt dat verlies kleiner?',
+          options: ['Orders van dezelfde versie na elkaar maken', 'De lijn tussen het omstellen door sneller laten lopen', 'Een extra operator zetten op het langzaamste station', 'Grotere buffers maken tussen de stations'],
+          answer: 'Orders van dezelfde versie na elkaar maken',
+          why: 'Het verlies is hoe vaak je omstelt, keer hoelang het duurt. Zet je dezelfde versies na elkaar, dan stel je minder vaak om. Het omstellen zelf korter maken kan ook. Sneller draaien haalt misschien output in, maar het omstellen kost nog steeds een uur.',
         },
         {
-          q: 'Waarom bouw je alle varianten op één lijn in plaats van een lijn per variant?',
-          options: ['Het maakt omstellen overbodig', 'Het scheelt vloeroppervlak en investering', 'Het verlaagt het aantal onderdelen aan de lijn', 'Het maakt de takt korter'],
-          answer: 'Het scheelt vloeroppervlak en investering',
-          why: 'Een gedeelde lijn bespaart vloeroppervlak en investering, maar elk verschil moet ergens op de lijn worden opgevangen.',
+          q: 'Een fabriek maakt een pomp in vier uitvoeringen. Ze kan vier lijnen neerzetten, of één lijn waar de uitvoeringen om de beurt overheen gaan. Wat is het grootste voordeel van één lijn?',
+          options: ['Omstellen tussen de varianten is niet meer nodig', 'Er zijn minder ruimte en minder machines nodig', 'Er liggen minder soorten onderdelen langs de lijn', 'De lijn mag langer over een pomp doen'],
+          answer: 'Er zijn minder ruimte en minder machines nodig',
+          why: 'Vier lijnen vragen vier keer vloer en vier keer machines, en ze staan vaak stil. Eén lijn deelt dat. Daar staat iets tegenover: je moet omstellen, er liggen juist meer soorten onderdelen langs de lijn, en de kans dat iemand de verkeerde pakt wordt groter.',
         },
         {
           q: 'Je loopt langs een lijn. Bij elk station staat op een scherm welke versie er zo aankomt, en de bakken met onderdelen hebben elk een eigen kleur. Wat zegt dat over de lijn?',
@@ -2322,7 +2322,7 @@ export default {
       pre: [
         {
           hint: 'Volg de stilstand van het laatste goede oude product tot het eerste goede nieuwe. Welk deel laat zich vooraf het slechtst plannen?',
-          q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
+          q: 'Een automatische inpaklijn gaat over van kleine naar grote dozen en staat daarvoor drie kwartier stil. Jij wilt weten waar de meeste tijd in zit. Welk deel duurt vaak het langst?',
           options: ['De nieuwe variant kiezen op het scherm en de order bevestigen', 'De formaatdelen losschroeven en wisselen', 'De lijn leegdraaien van de oude variant', 'Bijstellen en proefproducten maken tot een goed product'],
           answer: 'Bijstellen en proefproducten maken tot een goed product',
           why: 'Proberen en bijstellen kost vaak een groot deel van het omstellen, omdat de instellingen niet in één keer goed zijn.',
@@ -2425,10 +2425,10 @@ export default {
           why: 'Als het recept aan de order hangt, kiest de machine vanzelf het goede en valt de menselijke keuze weg.',
         },
         {
-          q: 'Op een lijn kan een motor (servo-as) de breedte van de geleiders zelf instellen uit het recept. Wanneer verdient zo’n duurdere opzet zich terug?',
-          options: ['Als er zelden wordt omgesteld', 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf', 'Als de formaatdelen toch al aan paspennen zitten in de lijn', 'Als de lijn maar een variant draait'],
-          answer: 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf',
-          why: 'Servo-assen kosten meer vooraf en lonen bij frequente omstellingen: dan is omstellen een recept laden plus een eerste-productcheck.',
+          q: 'Op een verpakkingslijn zet een motor de geleiders (de randen waar het product tussen loopt) zelf op de goede breedte. Dat is duurder dan verstellen met de hand. Bij welke lijn verdient het zich het snelst terug?',
+          options: ['Een lijn die één keer per maand wisselt, met de hand in vier uur', 'Een lijn die drie keer per dag wisselt, met de hand in een half uur', 'Een lijn die acht keer per dag wisselt, met de hand in vijf seconden', 'Een lijn die één keer per week wisselt, met de hand in een uur'],
+          answer: 'Een lijn die drie keer per dag wisselt, met de hand in een half uur',
+          why: 'Tel de tijd die je met de hand kwijt bent. Drie keer een half uur per dag is ruim zeven uur in een werkweek. De andere lijnen zijn hooguit een paar uur per maand of een uur per week kwijt. Vaak wisselen telt dus alleen als elke wissel ook tijd kost. Zo’n motor heet een servo-as.',
         },
       ],
       practice: [
@@ -2655,10 +2655,10 @@ export default {
           why: 'Het gewogen gemiddelde telt de mix, de floater vangt pieken, de volgorderegel spreidt zwaar werk en de kit brengt alleen wat nodig is.',
         },
         {
-          q: 'Een lijn bouwt lichte en zware versies door elkaar, in een vast ritme per product. Een engineer verdeelt het werk over de stations en rekent met een gemiddelde. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een lijn bouwt lichte en zware versies door elkaar. Gemiddeld past het werk in de tijd per product. Toch loopt één station vaak uit. De planner begrijpt dat niet. Wat leg je uit? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Als het gemiddelde past, houdt de lijn het ook echt bij', 'Een versie die vaker voorkomt, telt zwaarder mee in het gemiddelde', 'De zwaarste versie kan op een station toch te lang duren', 'Als het gemiddelde past, doet de volgorde van de versies er niet toe', 'Een deel van het extra werk vooraf doen, naast de lijn, helpt bij een zware versie'],
-          answers: ['Een versie die vaker voorkomt, telt zwaarder mee in het gemiddelde', 'De zwaarste versie kan op een station toch te lang duren', 'Een deel van het extra werk vooraf doen, naast de lijn, helpt bij een zware versie'],
+          options: ['Als het gemiddelde past, ligt het aan het tempo van de operator', 'Een versie die vaak voorkomt, telt zwaarder mee in het gemiddelde', 'De zwaarste versie kan op dat station te lang duren', 'Als het gemiddelde past, doet de volgorde van de versies er niet toe', 'Extra werk vooraf doen, naast de lijn, helpt bij een zware versie'],
+          answers: ['Een versie die vaak voorkomt, telt zwaarder mee in het gemiddelde', 'De zwaarste versie kan op dat station te lang duren', 'Extra werk vooraf doen, naast de lijn, helpt bij een zware versie'],
           why: 'Het gemiddelde zegt of er in totaal genoeg tijd is. Maar een operator krijgt de versies één voor één: een zware kan uitlopen, en drie zware achter elkaar zeker. Daarom kijk je ook naar de zwaarste versie en de volgorde, en haal je extra werk van de lijn af.',
         },
       ],
@@ -3138,10 +3138,10 @@ export default {
           why: 'Het gaat om de dag waarop de machine op de markt komt, niet om de dag van bestellen. De richtlijn (2006/42/EG) geldt tot die datum, daarna verordening 2023/1230. Zet de juiste regels dus in het contract, anders krijg je een machine met de verkeerde papieren.',
         },
         {
-          q: 'Waarom is een noodstop alleen nooit genoeg?',
-          options: ['Een noodstop kost te veel om te plaatsen', 'Iemand moet de noodstop op tijd bereiken', 'Een noodstop zit op robots, niet op persen', 'Een noodstop werkt niet zonder PLC'],
-          answer: 'Iemand moet de noodstop op tijd bereiken',
-          why: 'Het is een extra maatregel voor als het misgaat; afscherming voorkomt het gevaar zelf.',
+          q: 'Bij een pers kun je met je hand tussen de bewegende delen komen. De chef zegt: “Er zit een noodstop op, dus het is veilig.” Waarom klopt dat niet?',
+          options: ['Een noodstop mag pas na een jaarlijkse keuring worden gebruikt', 'Tegen de tijd dat iemand drukt, kan de hand al bekneld zijn', 'Een noodstop hoort op een robot, bij een pers werkt hij te traag', 'Na een noodstop kan de pers vanzelf weer starten'],
+          answer: 'Tegen de tijd dat iemand drukt, kan de hand al bekneld zijn',
+          why: 'Een noodstop helpt pas als er al iets misgaat en iemand op tijd bij de knop komt. Vertrouwen op de knop is dus gevaarlijk. Eerst zorg je met een afscherming dat er geen hand bij kan. De noodstop komt erbij, en mag na het resetten niets laten starten.',
         },
         {
           q: 'ISO 13849-1 bepaalt met een beslisboom (de risicograaf) hoe betrouwbaar een veiligheidsfunctie moet zijn. Welke vragen loop je in die boom af?',
@@ -3217,10 +3217,10 @@ export default {
       title: 'OEE op geautomatiseerde lijnen',
       pre: [
         {
-          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'Welk verlies aan productietijd wordt op geautomatiseerde lijnen het vaakst onderschat?',
-          options: ['Microstops van seconden tot een paar minuten', 'Gepland onderhoud', 'Lange storingen', 'Omstellen naar een ander product op dezelfde lijn'],
-          answer: 'Microstops van seconden tot een paar minuten',
-          why: 'Korte vastlopers worden snel gereset en zelden opgeschreven, maar samen zijn ze een groot deel van de verloren tijd.',
+          q: 'Een automatische lijn maakt minder dan gepland. De ploeg noteert storingen vanaf vijf minuten, het onderhoud en het omstellen. Toch blijft er per dienst een uur onverklaard. Waar zit dat uur waarschijnlijk?',
+          options: ['In vastlopers van een halve minuut, die snel verholpen zijn', 'In gepland onderhoud dat langer duurde dan was bedacht', 'In een paar lange storingen, die iemand niet goed begreep', 'In het omstellen, dat bij het ene product langer duurt'],
+          answer: 'In vastlopers van een halve minuut, die snel verholpen zijn',
+          why: 'Onderhoud, omstellen en lange storingen staan op de lijst, ook als ze uitlopen. Een product dat even klemt, tikt de operator los en schrijft hij niet op. Kost dat een halve minuut en gebeurt het 120 keer per dienst, dan ben je een uur kwijt. Zulke korte stops heten microstops.',
         },
       ],
       parts: [
@@ -3355,11 +3355,11 @@ export default {
           why: 'Alleen bij faulted moet je bij dit station zelf zijn. Bij starved zoek je ervoor op de lijn, bij blocked erna. Stuur je bij elke stilstand een monteur naar het station dat stilstaat, dan staat hij vaak op de verkeerde plek.',
         },
         {
-          q: 'Een automatische lijn staat vaak een paar seconden stil. Dat heten microstops. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Een automatische lijn staat heel vaak een paar seconden stil. De ploegleider zegt dat dit niets kost. Jij wilt laten zien hoe groot het verlies is en waar het ontstaat. Wat doe je? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Ze kosten weinig output, want ze zijn kort', 'Je merkt ze als je de stops per uur telt, niet in de uren stilstand', 'De gegevens uit de besturing (PLC) laten ze zien', 'Ze vallen op in het rapport over lange storingen', 'Een onderdeel dat vastloopt in de toevoer kan de oorzaak zijn'],
-          answers: ['Je merkt ze als je de stops per uur telt, niet in de uren stilstand', 'De gegevens uit de besturing (PLC) laten ze zien', 'Een onderdeel dat vastloopt in de toevoer kan de oorzaak zijn'],
-          why: 'Honderd keer tien seconden is ruim een kwartier. Toch schrijft niemand zo’n stopje op, dus in een rapport over storingen zie je ze niet. De besturing houdt ze wel bij. Tel daarom hoe vaak de lijn stopt, en kijk dan waar.',
+          options: ['Het verlies laag schatten, want de stops zijn kort', 'Tellen hoe vaak de lijn per uur stopt', 'De gegevens uit de besturing (PLC) bekijken', 'De operator bij iedere stop de reden laten opschrijven', 'Kijken of er onderdelen vastlopen in de toevoer'],
+          answers: ['Tellen hoe vaak de lijn per uur stopt', 'De gegevens uit de besturing (PLC) bekijken', 'Kijken of er onderdelen vastlopen in de toevoer'],
+          why: 'Dit zijn microstops. Honderd keer tien seconden is ruim een kwartier. De reden opschrijven duurt langer dan de stop zelf, dus dat doet al snel niemand meer. De besturing houdt ze wel bij. Tel daarom hoe vaak de lijn stopt, en kijk dan waar.',
         },
       ],
       situation: {
@@ -3497,22 +3497,22 @@ export default {
           why: 'Loopt er één product vast, dan melden ook de band, de volgende machine en de robot dat er iets mis is. Los je die meldingen op, dan verandert er niets. Begin dus bij het eerste alarm van de reeks: de andere verdwijnen daarna vaak vanzelf.',
         },
         {
-          lintOk: '"The system asks for it" is what people say who make both charts from habit.', q: 'Een team zet de stops van een lijn in een staafdiagram van groot naar klein (pareto). Waarom maken ze er een op aantal én een op verloren minuten?',
-          options: ['Aantal is de echte maat, minuten zijn een extra controle', 'Aantal toont de korte stops, minuten het tijdverlies', 'Minuten bevatten ook het kwaliteitsverlies van de lijn', 'Het MES-systeem vraagt om deze weergaven'],
-          answer: 'Aantal toont de korte stops, minuten het tijdverlies',
-          why: 'Een stop van tien seconden die honderd keer komt, staat hoog op aantal en laag op minuten. Een motor die één keer uitvalt juist andersom. Met één diagram mis je een van de twee, en ze vragen om een andere oplossing.',
+          q: 'Je zet de stops van een lijn in een staafdiagram op verloren minuten. Bovenaan staat een motor die één keer lang uitviel. Een collega wil er ook een op aantal stops. Wat voegt dat toe?',
+          options: ['Je controleert of de verloren minuten goed zijn opgeteld', 'Je ziet de sensor die telkens even hapert ook bovenaan', 'Je ziet wat de meeste productie kost, want vaak is duur', 'Je ziet welke reparaties te lang duren en korter kunnen'],
+          answer: 'Je ziet de sensor die telkens even hapert ook bovenaan',
+          why: 'Een hapering van tien seconden die honderd keer komt, valt op minuten weg, maar staat op aantal hoog. Ze vraagt ook een andere oplossing dan de motor. Wat de meeste productie kost, zie je juist op minuten. Kijk dus naar allebei.',
         },
         {
-          q: 'Wat gebeurt er meestal als operators bij elke korte stop een reden moeten invoeren?',
-          options: ['De OEE stijgt doordat stops worden vastgelegd', 'Je krijgt zo de echte oorzaken van de stops in beeld', 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet', 'Na een paar weken wordt de data beter, omdat iedereen de lijst kent'],
-          answer: 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet',
+          q: 'Een lijn stopt per dienst tientallen keren een halve minuut. Een manager wil dat de operators na iedere stop een reden aantikken op het scherm. Wat komt daar waarschijnlijk van?',
+          options: ['De OEE stijgt doordat stops worden vastgelegd', 'Je krijgt zo de echte oorzaken van de stops in beeld', 'Ze kiezen maar iets om door te kunnen, dus de data klopt niet', 'Na een paar weken wordt de data beter, omdat iedereen de lijst kent'],
+          answer: 'Ze kiezen maar iets om door te kunnen, dus de data klopt niet',
           why: 'Operators willen door, dus ook wie de lijst goed kent, tikt het eerste item aan. Korte stops kun je beter automatisch indelen op de alarmcode.',
         },
         {
-          q: 'Waarom geeft een rauwe alarmlog van een lijn een misleidend beeld van de echte oorzaken van de stops?',
-          options: ['De PLC legt de grote storingen niet vast in de log', 'Alarmen komen met een week vertraging in de log terecht', 'De log bevat de alarmen van de operator, niet die van de machine', 'Eén storing kan een hele rij alarmen veroorzaken'],
+          q: 'Je zoekt waarom een lijn zo vaak stilstaat. De machine bewaarde gisteren 300 alarmen. Je collega wil het alarm dat het vaakst voorkomt opschrijven als de oorzaak. Waarom kan dat misleiden?',
+          options: ['De machine legt grote storingen niet vast als alarm', 'Alarmen komen met een week vertraging in de lijst', 'De lijst bevat alarmen van de operator, niet van de machine', 'Eén storing kan een hele rij alarmen veroorzaken'],
           answer: 'Eén storing kan een hele rij alarmen veroorzaken',
-          why: 'Eén vastloper kan vijf alarmen na elkaar afvuren, dus de rauwe log toont veel regels voor één oorzaak.',
+          why: 'Eén vastloper kan vijf alarmen na elkaar geven. De ruwe lijst, de alarmlog, toont dan veel regels voor één oorzaak. Kijk daarom welk alarm in zo’n rij het eerst kwam.',
         },
         {
           q: 'Een lijn houdt al maanden bij waarom hij stilstaat. De cijfers kloppen, maar er verandert niets. Wat zorgt ervoor dat de lijn er echt beter van wordt?',
@@ -3576,10 +3576,10 @@ export default {
       figure: 'eng.lines.case',
       title: 'Automatiseren of niet: arbeid, volume, variatie en kwaliteit',
       pre: [
-        { q: 'Welke taak is de beste eerste kandidaat voor een robot?',
-          options: ['Een zware klus die één keer per week voorkomt', 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag', 'Fijn montagewerk met 40 varianten in kleine series', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
-          answer: 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag',
-          why: 'Het is repeterend, hoog in volume en altijd hetzelfde product. Zwaar werk dat zelden voorkomt, veel varianten of werk dat een oordeel vraagt, maken een eerste robot lastig.',
+        { q: 'Vier afdelingen vragen om een robot, maar er is geld voor één. Het wordt de eerste robot van de fabriek. Welke klus kiest ze het best?',
+          options: ['Een zware machine verplaatsen, één keer per week', 'Dezelfde fles in een doos zetten, de hele dag door', 'Kleine series monteren, met 40 varianten', 'Krassen beoordelen waar operators het vaak over oneens zijn'],
+          answer: 'Dezelfde fles in een doos zetten, de hele dag door',
+          why: 'Een robot is goed in steeds dezelfde beweging, heel vaak. Een klus van één keer per week verdient hem niet terug. Bij 40 uitvoeringen heb je steeds een ander programma nodig. En waar mensen het niet eens zijn, weet een robot het ook niet.',
         },
       ],
       parts: [
@@ -3659,10 +3659,10 @@ export default {
           why: 'Vermenigvuldig die drie en je hebt het aantal per jaar. Dat getal zegt of er genoeg werk is voor een machine. De cyclustijd alleen is niet genoeg: dan weet je nog niet hoeveel uren de lijn draait.',
         },
         {
-          q: 'Wat maakt een taak het lastigst om te automatiseren?',
-          options: ['Veel varianten en slappe, buigzame onderdelen', 'Een hoog productievolume', 'Een zware maar repeterende taak in één vaste stand', 'Draaien in twee diensten'],
-          answer: 'Veel varianten en slappe, buigzame onderdelen',
-          why: 'Een robot herhaalt een vaste beweging. Een slap onderdeel, zoals een slang of een rubberen ring, ligt elke keer net anders, dus hij grijpt mis. Veel varianten vragen steeds een ander programma of een andere grijper. Zwaar, veel en altijd hetzelfde is juist geschikt.',
+          q: 'Een leverancier bekijkt vier klussen die een robot zou kunnen doen. Welke klus wordt het lastigst?',
+          options: ['Rubberen slangen in 30 maten op een pomp schuiven', 'Twee miljoen gelijke doppen per jaar op flessen draaien', 'Zware onderdelen oppakken die op een vaste plek liggen', 'Gelijke kratten op een band zetten, ook ’s avonds en ’s nachts'],
+          answer: 'Rubberen slangen in 30 maten op een pomp schuiven',
+          why: 'Een robot herhaalt een vaste beweging. Een slappe slang ligt steeds net anders, dus hij grijpt mis. En 30 maten vragen steeds een ander programma of een andere grijper. Zwaar, heel vaak of ’s nachts is voor een robot juist geen probleem.',
         },
         {
           hint: 'Een robotfabrikant levert alleen de arm. Wat moet er allemaal nog gebeuren voordat er een werkende cel staat, en wie doet dat?',
@@ -3874,10 +3874,10 @@ export default {
       title: 'De businesscase voor automatisering',
       pre: [
         {
-          q: 'Welk deel van de totale kosten van een typische robotcel (robot met grijper, afscherming en transportbanden) is de robot zelf?',
-          options: ['Vaak ruim minder dan de helft, soms een kwart', 'Zo’n 90%', 'Zo’n driekwart', 'Een klein vast bedrag, want robots worden geleaset'],
-          answer: 'Vaak ruim minder dan de helft, soms een kwart',
-          why: 'Grijpers, afscherming, integratie, engineering en programmeren kosten meestal meer dan de robot.',
+          q: 'Een directeur wil een robotcel. De robot zelf kost 60.000 euro. Daar komen een grijper, een hek, transportbanden, ontwerp en programmeren bij. Hoeveel kost dat andere meestal, bij elkaar?',
+          options: ['Meer dan de robot, soms drie keer zoveel', 'Ongeveer een tiende van de prijs van de robot', 'Ongeveer een kwart van de prijs van de robot', 'Ongeveer de helft van de prijs van de robot'],
+          answer: 'Meer dan de robot, soms drie keer zoveel',
+          why: 'De robot is vaak ruim minder dan de helft van de hele cel, soms maar een kwart. Een robot koop je kant-en-klaar, maar de rest wordt voor jouw product ontworpen, gebouwd en getest. Vraag dus een prijs voor de hele cel, niet voor de arm.',
         },
       ],
       parts: [
@@ -3959,9 +3959,9 @@ export default {
       said: 'Wat engineers zeggen: “Ga geen puinhoop automatiseren. Eerst het proces stabiel, dan praten we over robots.” Stabiel betekent: het maakt voorspelbaar goede producten, zonder veel afkeur of storingen.',
       recall: [
         {
-          q: 'Een engineer stelt een cel voor die zich in ongeveer acht jaar terugverdient. Het product wordt nog heel lang gemaakt, dus ze rekent op een vlot ja. Wat zeg je haar?',
-          options: ['Reken op weerstand, want een bedrijf wil zijn geld een flink stuk eerder terugzien', 'Reken op een ja, want de cel heeft zich ruim vóór het einde van het product terugbetaald', 'Reken op een ja, want de besparing op arbeid loopt na het terugverdienen jaren door', 'Reken op weerstand, want bij een lange productlevensduur is een terugverdientijd te onzeker'],
-          answer: 'Reken op weerstand, want een bedrijf wil zijn geld een flink stuk eerder terugzien',
+          q: 'Een nieuwe machine verdient zich in acht jaar terug. Het product wordt nog heel lang gemaakt. De engineer rekent daarom op een vlot ja van het bedrijf. Wat zeg je haar?',
+          options: ['Reken op weerstand: bedrijven willen hun geld eerder terug', 'Reken op een ja: het geld komt terug voordat het product stopt', 'Reken op een ja: de besparing loopt daarna nog jaren door', 'Reken op weerstand: over zo’n lang product weet je te weinig'],
+          answer: 'Reken op weerstand: bedrijven willen hun geld eerder terug',
           why: 'Terugverdienen voordat het product stopt, is niet genoeg. Bedrijven willen hun geld vaak binnen een paar jaar terug: in acht jaar kan er veel veranderen, en met hetzelfde geld kunnen ze iets anders doen dat sneller oplevert. De lange looptijd helpt wel, maar neemt dat bezwaar niet weg.',
         },
         {
@@ -3971,8 +3971,8 @@ export default {
           why: 'Automatisering vermenigvuldigt de problemen van een instabiel proces, en er is niemand die reageert. Dat de cel een paar keer zoveel kost als de robot is normaal, en zorgen van operators bespreek je vooraf.',
         },
         {
-          q: 'Waarom leveren nieuwe geautomatiseerde cellen in de eerste maanden meestal niet de volle besparing?',
-          options: ['Robots moeten volgens de wet langzaam worden ingereden', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De robots verbruiken in de eerste maanden zoveel extra stroom dat de besparing wegvalt', 'De terugverdientijd wordt met de verkeerde formule berekend'],
+          q: 'Een fabriek zet een nieuwe robotcel neer. In het plan staat de volle besparing vanaf de eerste week. Waarom valt dat in de praktijk meestal tegen?',
+          options: ['De besparing telt pas mee als de cel is afbetaald', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De cel verbruikt in het begin veel extra stroom', 'De terugverdientijd wordt met de verkeerde formule berekend'],
           answer: 'De opstartfase duurt maanden en operators zijn nog nodig',
           why: 'In het begin loopt een cel vaak vast en haalt hij de doeloutput nog niet. Operators springen dan bij, dus hun loon loopt door. Reken die maanden mee, anders beloof je een besparing die later komt.',
         },
@@ -4043,10 +4043,10 @@ export default {
       title: 'Risico en waarde: NPV, opstartverlies en waarom automatiseringsprojecten mislukken',
       pre: [
         {
-          lintOk: 'A slower cobot is a real worry about the cell, but its output is already in the payback time; the why says so.', q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
-          options: ['Omdat de cel in drie diensten draait', 'Omdat de cel in één keer een groot bedrag kost', 'Omdat het product stopt voordat de cel is terugverdiend', 'Omdat een cobot in de cel langzamer werkt dan een gewone robot'],
-          answer: 'Omdat het product stopt voordat de cel is terugverdiend',
-          why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt. Hoe snel de robot werkt en wat de cel kost, zitten al in die drie jaar.',
+          q: 'Een robotcel wordt gebouwd voor één product. Volgens het plan is hij in drie jaar terugverdiend. De directeur noemt dat veilig. Welke vraag raakt het zwakste punt van het plan?',
+          options: ['“Hoeveel producten maakt de cel als hij ook ’s nachts draait?”', '“Kunnen we de investering voor de cel in delen betalen?”', '“Hoelang wil de klant dit product nog hebben?”', '“Is er een robot die het product nog sneller maakt?”'],
+          answer: '“Hoelang wil de klant dit product nog hebben?”',
+          why: 'Drie jaar terugverdienen lukt pas als het product ook drie jaar blijft lopen. Stopt de klant na twee jaar, dan stopt de besparing en is een deel van de cel niet betaald. De andere vragen kunnen de uitkomst beter maken, maar halen dat gevaar niet weg.',
         },
       ],
       parts: [
@@ -4165,11 +4165,11 @@ export default {
           why: 'De NPV is de uitkomst. Opstartverlies maakt hem lager en restwaarde hoger. De gevoeligheidsanalyse laat zien welke van die schattingen de uitkomst het hardst beweegt, en dus welke je het best moet uitzoeken.',
         },
         {
-          q: 'Welke redenen kunnen een automatiseringsproject laten mislukken? Kies alles wat past.',
+          q: 'Voordat jullie een robotcel bestellen, praat je met de leverancier en de fabriek. Welke antwoorden zijn een waarschuwing dat het project kan mislukken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De cyclustijd werd getest voordat de cel werd gebouwd', 'Het proces was niet stabiel', 'De onderdelen varieerden meer dan aangenomen', 'De cyclustijd kwam uit een datasheet in plaats van een test', 'Niemand in huis kan de programma’s onderhouden', 'De cel kon worden hergebruikt voor het volgende product'],
-          answers: ['Het proces was niet stabiel', 'De onderdelen varieerden meer dan aangenomen', 'De cyclustijd kwam uit een datasheet in plaats van een test', 'Niemand in huis kan de programma’s onderhouden'],
-          why: 'Een machine doet elke keer hetzelfde. Wisselen de onderdelen of het proces, dan gaat het dus mis. Een datasheet belooft meer dan je haalt, en zonder iemand die het programma kent, blijft een kleine storing liggen. Vooraf testen en hergebruik maken een project juist veiliger.',
+          options: ['“De cyclustijd hebben we gemeten met jullie eigen onderdelen”', '“Dat station heeft nu nog iedere week een ander probleem”', '“De gaten in de platen zitten niet steeds op dezelfde plek”', '“De cyclustijd komt uit de datasheet van de robot”', '“Een ander programma maken, dat kan bij ons niemand”', '“Het volgende product kan ook in de cel, met een nieuwe grijper”'],
+          answers: ['“Dat station heeft nu nog iedere week een ander probleem”', '“De gaten in de platen zitten niet steeds op dezelfde plek”', '“De cyclustijd komt uit de datasheet van de robot”', '“Een ander programma maken, dat kan bij ons niemand”'],
+          why: 'Een robot doet steeds hetzelfde, dus een onrustig proces of wisselende onderdelen geven stops. Een datasheet belooft vaak meer dan je haalt. Kan niemand het programma aanpassen, dan wacht je bij een kleine storing op de leverancier. Vooraf meten en een cel die je kunt hergebruiken, verkleinen het risico.',
         },
       ],
       situation: {

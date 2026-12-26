@@ -116,7 +116,7 @@ export default {
           why: 'This adds something he can build on. The hours are a fair point, but after “and” it is still a brake. Cheering alone adds nothing.',
         },
         {
-          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Choose all that apply.',
+          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Select all that apply.',
           kind: 'all',
           hint: 'For each sentence, look at what happens to her idea after “and”.',
           options: [
@@ -158,16 +158,16 @@ export default {
           why: 'That step up is one thing added, and it is still his staircase. Tuesday, outside, coffee: now it has become your plan. “Great idea” adds nothing, and the phone is a brake with “yes, and” in front.',
         },
         {
-          q: 'A fitter wants to take the guard off the filling machine, so that cleaning goes faster. Then someone can get a hand in the machine. What do you say?',
+          q: 'A fitter suggests: “Let’s leave the guard off the filling machine, then we finish cleaning half an hour earlier each day.” What do you say?',
           hint: 'What can happen if this idea grows?',
           options: [
             '“Yes, and then we hang a clear warning sign beside it.”',
-            '“Yes, and we try it without the guard on one line first.”',
-            '“Interesting. Let’s calmly come back to that one day.”',
-            '“No, the guard stays. How do we get cleaning faster?”',
+            '“Yes, and then we try it on one line for a week first.”',
+            '“Good point, that half hour. I’ll take it to the meeting.”',
+            '“No, the guard stays. How else can we gain that half hour?”',
           ],
-          answer: '“No, the guard stays. How do we get cleaning faster?”',
-          why: 'If someone can get hurt, you say no, at once. His goal, faster cleaning, you do take along. A sign or a trial week still leaves the hand near the machine.',
+          answer: '“No, the guard stays. How else can we gain that half hour?”',
+          why: 'Without the guard someone can get a hand in the machine. That is dangerous, so you say no, at once. A sign or a trial week does not stop a hand. With “I’ll take it to the meeting” someone may have the guard off by tomorrow. His goal, faster cleaning, you do take along.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
       ],
@@ -345,17 +345,17 @@ export default {
           why: 'The problem is on the table and he gets to think along. “Are you quite sure” is a verdict with a question mark. Solving it yourself turns his idea into your job.',
         },
         {
-          q: 'A member of staff wants a fire pit at every field. The council has banned open fires on campsites this summer. You want to be honest, and he should keep coming with ideas. What do you say?',
+          q: 'You work at a campsite. A member of staff wants a fire pit at every field, for the atmosphere. The council has banned open fires this summer. What do you say?',
           hint: 'What can he do with each of these answers?',
           options: [
-            '“Nice idea, I’ll put it to head office and we’ll see.”',
-            '“Can’t be done, the council wants no open fire. Shame.”',
-            '“The council bans fires this summer. What did you have in mind?”',
-            '“We’ll call it a barbecue spot, then the ban won’t count.”',
+            '“Nice idea. I’ll put it to head office, and we’ll hear.”',
+            '“Can’t be done, the council has banned open fires. Shame.”',
+            '“The council bans fires. How else can we get that atmosphere?”',
+            '“Great! We’ll call it a barbecue spot, that’s surely allowed.”',
           ],
-          answer: '“The council bans fires this summer. What did you have in mind?”',
+          answer: '“The council bans fires. How else can we get that atmosphere?”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
-          why: 'He knows why, and his wish stays on the table. “Can’t be done, shame” is honest, but the talk ends there. “I’ll put it to head office” leaves him waiting for something that won’t come, and a new name does not make the fire less open.',
+          why: 'He knows why it can’t be done, and his wish stays on the table. “Can’t be done, shame” is honest, but the talk ends there. “I’ll put it to head office” leaves him waiting for something that won’t come. And a new name does not make the fire less dangerous.',
         },
         {
           q: 'Someone wants to put a gas heater in the camp shop tent against the cold. It can give off carbon monoxide and make people ill. What do you do first?',
@@ -546,7 +546,7 @@ export default {
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
-          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Choose all that are right.',
+          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Select all that apply.',
           kind: 'all',
           hint: 'Which of her words do the sentences leave lying?',
           options: [
@@ -599,7 +599,7 @@ export default {
           why: 'This is a threat, and then calming is no longer your job. After a ten-minute break the other one is still in the same car park.',
         },
         {
-          q: 'Two planners are quarrelling over the rota. Then Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. What is your best sentence?',
+          q: 'Two planners are quarrelling over the rota. Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. Which sentence is best for getting to a rota that works for both?',
           kind: 'best',
           hint: 'Has Ruben solved something, or has he stopped?',
           options: [
@@ -805,16 +805,16 @@ export default {
           why: 'It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out.',
         },
         {
-          q: 'Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
+          q: 'Your meeting is about which crates have to leave first. Someone brought up something else, and you said when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
           hint: 'Who speaks if you say nothing now?',
           options: [
             '“Right, then let’s just carry on with it again.”',
             '“Are there any other points someone wants to raise?”',
             '“Evelien, which crate has to leave first, and why?”',
-            '“Well, that was about it, I think, or wasn’t it?”',
+            '“And that other point, is everyone happy with how we left it?”',
           ],
           answer: '“Evelien, which crate has to leave first, and why?”',
-          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to, and asking for other points opens a new side track.',
+          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to. Ask about the other point, or for more points, and you are away from the crates again.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
@@ -830,7 +830,7 @@ export default {
           why: 'He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn.',
         },
         {
-          q: 'Your meeting is about the keys. You have just parked the broken printer: you will raise it with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard, but the keys must be settled today. What is the best reaction?',
+          q: 'Your meeting is about the keys. You just said you will discuss the broken printer on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard. What is the best reaction?',
           kind: 'best',
           hint: 'What is new in his second sentence?',
           options: [

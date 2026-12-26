@@ -105,7 +105,7 @@ export default {
           why: 'You can check those figures, and they are about exactly this: whether Friday is the worst day. “Head already at the weekend” is a possible reason. “An extra engineer” is yet another claim.',
         },
         {
-          q: 'You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Choose all the correct answers.',
+          q: 'You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he says: “Show me.” With which sentences can you then show or point at something?',
           options: [
@@ -136,16 +136,16 @@ export default {
           why: 'It is about his man and his evening, and it really happened. The amount may well be right, and it is good evidence for whoever looks after costs. Arjan looks after his crew.',
         },
         {
-          q: 'You want the stand-up at seven, because the engineers would then leave before the traffic. You have not measured how long they sit in it now. Arjan asks for evidence. What do you say?',
+          q: 'You want the stand-up at seven, so that the engineers leave before the traffic. You have not counted yet how long they sit in it now. Arjan asks: “How much time does that save, then?” What do you say?',
           hint: 'What do you have, and what don’t you have? Say no more than that.',
           options: [
-            '“I haven’t measured it. I’ll count next week and come back.”',
-            '“Anyone who has ever driven off from here at eight knows that.”',
-            '“It easily saves half an hour per engineer per day.”',
+            '“I don’t know yet. I’ll count it next week and come back.”',
+            '“A lot. Anyone who has ever left here at eight knows that.”',
+            '“Count on half an hour per engineer, day after day.”',
             '“It’s about the traffic: whoever leaves later sits in it longer.”',
           ],
-          answer: '“I haven’t measured it. I’ll count next week and come back.”',
-          why: 'You have a reason and no evidence yet, and you say so. You made the half hour up: if someone checks it, you lose your reason as well. “Whoever leaves later sits in it longer” is your reason once more.',
+          answer: '“I don’t know yet. I’ll count it next week and come back.”',
+          why: 'You have a reason and no evidence yet, and you say so. That half hour sounds strong, but you made it up: if someone checks it, Arjan stops believing your reason as well. “Whoever leaves later sits in it longer” is your reason once more.',
         },
       ],
       practice: [
@@ -288,16 +288,16 @@ export default {
           why: 'If it is true, nobody is free for your returns in the morning and the plan cannot work like this. The draught is a real nuisance, but you solve it by moving the table. If there are people to spare in the morning, the draught is the first thing to fix.',
         },
         {
-          q: 'You want a fixed place for tape and boxes; the packers choose it themselves. Your evidence: on Tuesday, in a quiet hour, you saw one packer search fourteen times. Where is your weak spot?',
-          hint: 'Suppose Ruben says: “Come and have a look at four o’clock.”',
+          q: 'You want the packers to have a fixed place for tape and boxes, because searching costs time. On Tuesday between ten and eleven you watched Ruben, and he searched fourteen times. Where is your story weakest?',
+          hint: 'Suppose a packer says: “Come and have a look at four o’clock.”',
           options: [
-            'In your claim: you don’t say who is going to choose the places',
-            'In your reason: that searching costs time still needs proving',
+            'In your proposal: a fixed place doesn’t help against searching',
+            'In your reason: it isn’t certain that searching costs time',
             'In your number: you can’t count searching without a stopwatch',
-            'In your evidence: you don’t know about others, or a busy hour',
+            'In your evidence: you saw just one packer, and just one hour',
           ],
-          answer: 'In your evidence: you don’t know about others, or a busy hour',
-          why: 'One packer in a quiet hour is little to change a whole hall on. Who chooses the places is in your proposal. And you can count searching perfectly well with tally marks.',
+          answer: 'In your evidence: you saw just one packer, and just one hour',
+          why: 'Perhaps others search less, or it is very different at four o’clock. Someone is going to say that, so before the meeting also watch someone else, and at a busy moment. Everyone believes that searching costs time. And you can count fourteen times perfectly well with tally marks.',
         },
         {
           q: 'You counted how often packers search for tape, but only in a quiet hour. Tomorrow you use that to propose a fixed place for the tape. What can you do today to make a stronger case? Select all that apply.',
@@ -468,19 +468,19 @@ export default {
           why: 'Ten minutes later is true but no problem, so you simply admit it. That everything gets eaten isn’t so: you saw the full trays. The medicine round can’t move, but your plan can. And about older patients you know nothing yet, so you find out.',
         },
         {
-          q: 'You counted on one hospital ward how many lunches come back. From Monday you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?',
+          q: 'On one hospital ward you counted how many lunches come back. You want to try something new there for two weeks. Sander, the team lead, says: “You counted on just one of the four wards.” What do you say?',
           hint: 'Does his point change anything about what you are asking for now?',
           options: [
-            '“I’m sure a trial would show the same on the other wards.”',
-            '“True. Then I’ll count for a month on the other three first.”',
-            '“I did count properly, though: seven days on that ward, weekend included.”',
-            '“True. That’s why I’m starting small, two weeks on that one.”',
+            '“True, but on the other three it surely goes the same way.”',
+            '“True. Then I’ll count on the other three for a month first.”',
+            '“True, but I did count there for a full week.”',
+            '“True. That’s why I’m trying it on that one first.”',
           ],
-          answer: '“True. That’s why I’m starting small, two weeks on that one.”',
-          why: 'He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere.',
+          answer: '“True. That’s why I’m trying it on that one first.”',
+          why: 'He is right, and your trial can take it: you ask nothing of the other three. So don’t claim how things are there either. Counting for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere.',
         },
         {
-          q: 'Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.',
+          q: 'Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Select all that apply.',
           kind: 'all',
           hint: 'With which sentence can she think: he heard it, the way I said it?',
           options: [
@@ -535,16 +535,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Patients will soon choose their lunch on a tablet. Yvonne from the kitchen says: “Last year we let them choose too, and it failed.” You know why: they chose on paper, and the slips got lost. Which sentence shows that her objection no longer holds?',
+          q: 'Patients will soon choose their lunch on a tablet. Last year they chose on paper, and the slips got lost. Yvonne from the kitchen says: “Letting them choose already failed last year.” What do you say?',
           hint: 'Which sentence says why it can go differently now?',
           options: [
-            '“Back then the slips got lost. Now the choice is on a tablet.”',
-            '“Last year is last year, surely we’ve moved on since then.”',
-            '“I understand you’re wary of letting patients choose again.”',
-            '“Plenty of other hospitals do it this way and it works there.”',
+            '“Back then the slips got lost. On a tablet they can’t.”',
+            '“True, but now we have tablets, so it will go better.”',
+            '“I understand that after last year you’re not keen on it.”',
+            '“Other hospitals do it this way too, and it works there.”',
           ],
-          answer: '“Back then the slips got lost. Now the choice is on a tablet.”',
-          why: 'You name the cause back then and what is different now. “We’ve moved on” doesn’t say how. Showing understanding is kind, but the objection still stands. Other hospitals may never have had your paper slips.',
+          answer: '“Back then the slips got lost. On a tablet they can’t.”',
+          why: 'You name what went wrong back then, and why it can’t happen now. “We have tablets” comes close, but doesn’t say what a tablet solves. Showing understanding is kind, but the objection still stands. And other hospitals are not her kitchen.',
         },
       ],
       situation: {
@@ -660,7 +660,7 @@ export default {
       said: 'What a client might say months later: “You disagreed with me, and I could just stay in my chair.”',
       recall: [
         {
-          q: 'You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Choose all that apply.',
+          q: 'You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Select all that apply.',
           kind: 'all',
           hint: 'Which ones can you check, and which really touch the reason for your advice?',
           options: [
@@ -716,7 +716,7 @@ export default {
           why: 'It wasn’t the visitors, so someone watching won’t solve it. You say that your advice changes, and what you want to do now. A long apology doesn’t help her. And you change because of what has come out, not because she sees it that way.',
         },
         {
-          q: 'Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.',
+          q: 'Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Select all that apply.',
           kind: 'all',
           hint: 'After the change, does a reader still know what happened and how often?',
           options: [

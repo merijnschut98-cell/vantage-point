@@ -121,7 +121,7 @@ export default {
           why: 'The three ways and the sail belong together: that is his point. “In one fixed place” is a good idea, but it is your idea. With just the wrong sail, you lose how it came to that.',
         },
         {
-          q: 'A painter says: “The new brushes are fine. But after a day they lose hairs, and then I pick those out of the varnish.” Which summaries say something he did not say? Choose all correct answers.',
+          q: 'A painter says: “The new brushes are fine. But after a day they lose hairs, and then I pick those out of the varnish.” Which summaries say something he did not say? Select all that apply.',
           kind: 'all',
           hint: 'For each sentence, look for the painter’s words it rests on.',
           options: [
@@ -350,7 +350,7 @@ export default {
           why: 'A shaking voice is more than “a bit of a shame”. After a disaster he has to calm you down. And the poster surely looks great, but then you act as if you did not hear that voice.',
         },
         {
-          q: 'A forklift driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think the screen is a good idea. Which sentences show that you understand him, without pretending you agree? Choose all correct answers.',
+          q: 'A driver grumbles: “Eleven years I’ve driven here. And now a little screen tells me where to go.” You think that screen is a good idea. Which sentences show understanding and are honest too? Select all that apply.',
           kind: 'all',
           hint: 'Which sentences can you mean, while still liking that screen?',
           options: [
@@ -367,7 +367,7 @@ export default {
           why: 'Both sentences look from his seat, and you say nothing about the screen. “You’re right” you would not mean. That it is handy for new drivers is true, but then you defend the screen before he has finished.',
         },
         {
-          q: 'A colleague: “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” She throws her bag on the table. You have no say over the rota. You want her to notice that you take in what she says. What is the best first sentence?',
+          q: 'A colleague throws down her bag. “I asked for Friday off, for my daughter’s graduation. And there I am on the rota.” You don’t make the rota. Which first sentence best shows her that you understand?',
           kind: 'best',
           hint: 'One sentence says what happened. Which one also says why that bag landed so hard?',
           options: [
@@ -510,28 +510,28 @@ export default {
       said: 'What you may hear when you asked well: “Well, if you put it like that…”',
       recall: [
         {
-          q: 'A mechanic always jokes about everything. Today all he says is “okay” and “good”. His arms are crossed, as they are every day. What do you notice, and what do you do with it?',
+          q: 'A mechanic always jokes about everything. Today all he says is “okay” and “good”. His arms are crossed, as they are every day. What do you do?',
           hint: 'What is different today from yesterday?',
           options: [
-            'His arms: he is shutting himself off from you, so you keep it short today',
-            'His “okay”: he agrees with you, so you can carry on with the plan',
-            'His short sentences: he is angry about your plan, so you say sorry',
-            'That the jokes are gone: you say you notice it and ask if something is up',
+            'You keep it short, because his arms are crossed',
+            'You carry on with the plan, because he says “okay”',
+            'You say sorry, because the mechanic is angry with you',
+            'You ask if something is up, because the jokes are gone',
           ],
-          answer: 'That the jokes are gone: you say you notice it and ask if something is up',
+          answer: 'You ask if something is up, because the jokes are gone',
           why: 'His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask.',
         },
         {
-          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. Otherwise he just sounds curious. What do you say?',
+          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that, every Friday. What do you say?',
           hint: 'What do you hear here, apart from a question?',
           options: [
             '“The planner. He goes through it every Friday.”',
-            '“You’re afraid that it will land on your plate.”',
-            '“Good question. What is it that makes you ask?”',
-            '“We’ll come to that later. First the idea itself.”',
+            '“Are you afraid that it will end up with you?”',
+            '“Good question. What worries you about a schedule?”',
+            '“I’ll come to that. First more on the schedule itself.”',
           ],
           answer: '“The planner. He goes through it every Friday.”',
-          why: 'He wants to know something and takes a pen for it. Give him the answer. Asking what makes him ask sounds interested, but it turns an ordinary question into an investigation. If something new keeps coming after that, you can still do it.',
+          why: 'He wants to know something and takes a pen for it: give him the answer. Asking about his worry sounds interested, but it turns an ordinary question into an investigation. If a new objection follows each answer, there probably is something underneath, and you can still ask.',
         },
         {
           q: 'A team leader thinks your trial is a good idea. Yet he puts off the start for the third time: first a holiday, then an audit, now moving a cupboard. It is just the two of you. Which sentence gets you furthest?',
@@ -546,18 +546,18 @@ export default {
           why: 'Three reasons in three weeks: the date is probably not the point. Fixing a week sounds decisive, and in a week you hear reason four. “You don’t dare” may be true, but then he will explain that he certainly does.',
         },
         {
-          q: 'In a warehouse every part gets a fixed place with a label. The boss: “My people can find everything blindfolded.” You say that soon a stand-in can find it too. He goes quiet and then says: “Well. Twenty years.” Which explanation fits best with what you saw?',
+          q: 'In a warehouse every part gets a fixed place. “My people can find everything blindfolded,” says the boss. You say that soon a stand-in can find it too. He goes quiet. “Well. Twenty years.” Which explanation fits that best?',
           kind: 'best',
           hint: 'At which word of yours did he go quiet?',
           options: [
-            'That the labels will come off and nobody keeps them up to date',
+            'That the stand-in will put parts back in the wrong place',
             'That what they learned in twenty years will no longer count',
             'That the work will take longer, because everyone has to get used to it',
-            'That after twenty years he would rather work somewhere else',
+            'That you think his people take too long to find things now',
           ],
           answer: 'That what they learned in twenty years will no longer count',
           close: 'That the work will take longer, because everyone has to get used to it',
-          why: 'First the stand-in, then the silence, then “twenty years”. Getting used to it is a real worry with labels, but then he would not have gone quiet at that stand-in. It is still a hunch. So ask: “Does it play a part that soon everyone can do it?”',
+          why: 'First the stand-in, then the silence, then “twenty years”. If he fears a mess or getting used to it, he has no need to bring up those twenty years. And you said nothing about searching. It is still a hunch. So ask: “Does it play a part that soon everyone can do it?”',
         },
         {
           q: 'A meeting with six people. You ask a colleague about her part of the plan. “I’ve got other things on my mind at home right now.” She looks at her hands. Her part can wait until tomorrow. You don’t want to embarrass her. What do you say?',
@@ -572,7 +572,7 @@ export default {
           why: 'She can carry on without explaining anything, and later she chooses what she tells. “Do you want to tell us what’s going on?” is kindly meant, but now five others are waiting for the answer. Then it is quite hard to say no.',
         },
         {
-          q: 'You suggest that mechanics write their mistakes on a list, to learn from them. One mechanic says: “Then soon everyone will know it was me.” Who may read the list is not up to you. Which sentences take his worry seriously and stay honest? Select all that apply.',
+          q: 'You want mechanics to write down their mistakes. One mechanic says: “Then everyone will know it was me.” Who may read them is not up to you. Which sentences take him seriously and stay honest? Select all that apply.',
           kind: 'all',
           hint: 'First cross out what you cannot live up to.',
           options: [
@@ -604,7 +604,7 @@ export default {
           why: 'First see what it is, and then answer. Most misunderstandings here are the wrong way round: an explanation for someone who is angry, and a deep talk for someone who just wanted to know about spare engines.',
         },
         {
-          q: 'It is 28 degrees, and your friend won’t come to the beach. First it was too far, but you are driving. Then he had no towel, but you have two. “And where do we park?” You want to know what is really behind it. What do you say?',
+          q: 'Your friend won’t come to the beach. It was too far, but you are driving. He had no towel, but you have two. “And where do we park?” You want to know what is behind it. What do you say?',
           hint: 'How many more towels do you have to buy?',
           options: [
             '“I know a street there with plenty of space.”',
@@ -731,16 +731,16 @@ export default {
       said: 'What you may hear afterwards, over coffee: “What I didn’t say just now…”',
       recall: [
         {
-          q: 'Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first rolls his trolley back and forth a little and says nothing. You have ten minutes on the floor later. You want to know what he thinks of the trolley. What do you do?',
+          q: 'Loes asks whether people like the new trolleys. Five say yes. A picker who normally talks first says nothing and rolls his trolley back and forth. You want to know what he thinks of it. What do you do?',
           hint: 'What is different about him from other days?',
           options: [
-            'You tell Loes that he doesn’t think much of the new trolleys',
-            'You leave it, because he talks enough and will say if there is something',
+            'You ask him in the group why he is so quiet today',
+            'You wait until he brings it up himself, as he likes to talk',
             'You drop by and ask him how that trolley runs when it is full',
-            'You ask in the group who does have a complaint about it',
+            'You ask the whole group if there are complaints about the trolleys',
           ],
           answer: 'You drop by and ask him how that trolley runs when it is full',
-          why: 'Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one.',
+          why: 'Precisely because he always talks, his silence stands out. What it is, you do not know yet. In the group he has to say it in front of everyone, as the one person who did not say yes. Waiting does not work: Loes just asked, and he said nothing. Away from the group, by his trolley, he talks more easily.',
         },
         {
           q: 'A project group talks for half an hour about new racks in the warehouse. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
@@ -807,7 +807,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to invite someone to say something, and give him the room not to. Which sentences have a way out? Choose all correct answers.',
+          q: 'You want to invite someone to say something, and give him the room not to. Which sentences have a way out? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he does not want to. What can he do then, without it being noticed?',
           options: [

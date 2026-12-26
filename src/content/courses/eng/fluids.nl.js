@@ -100,11 +100,11 @@ export default {
           why: 'Bij turbulente stroming groeit de drukval ongeveer met het debiet in het kwadraat: anderhalf keer zoveel debiet geeft ongeveer 2,25 keer zoveel drukval, dus zo’n 1,1 bar.',
         },
         {
-          q: 'Een pomp stuwt water door een lange leiding met een filter en een warmtewisselaar naar een open tank. Manometers zitten bij de pompingang, de pompuitgang, na het filter en bij de tankinlaat. Waar is de druk het hoogst?',
-          options: ['Bij de tankinlaat, want het water stapelt zich daar op waar de leiding ophoudt', 'Op de vier manometers even hoog, want water laat zich in leidingen amper samendrukken', 'Bij de uitgang van de pomp, want ieder onderdeel erna haalt wat van de druk weg', 'Bij de ingang van de pomp, want het water heeft daar nog niets van zijn druk verloren'],
-          answer: 'Bij de uitgang van de pomp, want ieder onderdeel erna haalt wat van de druk weg',
+          q: 'Een pomp stuwt water door een lange leiding met een filter naar een open tank. Er zitten drukmeters bij de ingang en de uitgang van de pomp, na het filter en bij de tank. Waar is de druk het hoogst?',
+          options: ['Bij de tank, want daar hoopt het water zich op', 'Overal gelijk, want water laat zich niet samendrukken', 'Bij de uitgang van de pomp, want daarna gaat er druk verloren', 'Bij de ingang van de pomp, want daar begint de leiding'],
+          answer: 'Bij de uitgang van de pomp, want daarna gaat er druk verloren',
           hint: 'Volg het water van de pomp naar de tank en vraag je bij elk onderdeel af wat het met de druk doet.',
-          why: 'De pomp bouwt de druk op bij zijn uitgang. Vanaf daar nemen de leiding, het filter en de warmtewisselaar hem stukje bij beetje af, tot het water de open tank instroomt.',
+          why: 'De pomp bouwt de druk op bij zijn uitgang. Vanaf daar nemen de leiding en het filter hem stukje bij beetje af, tot het water de open tank instroomt.',
         },
         {
           q: 'Dezelfde centrifugaalpomp, bij hetzelfde debiet en toerental, pompt nu een dunne vloeistof met een dichtheid van 1.200 kg/m³ in plaats van water (1.000 kg/m³). Wat verandert er?',
@@ -268,17 +268,17 @@ export default {
           why: 'Bij de wand staat een laagje stroop bijna stil. Dat dekt de oneffenheden af, dus de rest schuift eroverheen. Snelheid, dikte en leidingmaat zitten samen in één getal, het getal van Reynolds (Re). Bij rustige stroming is de wrijvingsfactor 64 / Re. Bij wervelend water steken de oneffenheden wel in de stroming.',
         },
         {
-          q: 'Water stroomt wervelend door een leiding. In een grafiek (het Moody-diagram) zoekt een engineer op hoeveel wrijving dat geeft. Welke twee dingen moet hij daarvoor weten?',
-          hint: 'Stel je de grafiek voor: onderaan loopt een getal, en elke lijn staat voor een eigenschap van de buiswand.',
-          options: ['Hoe sterk het water wervelt, en hoe ruw de wand is voor die leidingmaat', 'Hoe snel de pomp draait, en hoe lang de leiding in totaal is', 'Hoe warm de vloeistof is, en hoeveel bochten er in de leiding zitten', 'Hoeveel m³ er per uur doorheen gaat, en wat de leiding heeft gekost'],
-          answer: 'Hoe sterk het water wervelt, en hoe ruw de wand is voor die leidingmaat',
-          why: 'Het wervelen druk je uit in het getal van Reynolds; dat staat onderaan de grafiek. Voor de ruwheid kies je een lijn: oneffenheden van 0,1 mm tellen zwaarder in een dunne buis dan in een dikke (relatieve ruwheid). Lengte en bochten tellen ook mee voor het drukverlies, maar pas in de som erna.',
+          q: 'Een engineer zoekt in een grafiek op hoeveel wrijving water in een leiding heeft. Onderaan kiest hij hoe sterk het water wervelt. Daarna moet hij een van de lijnen kiezen. Waar staat elke lijn voor?',
+          hint: 'De grafiek geeft de wrijving voor een recht stukje buis. Wat verschilt er dan nog tussen twee buizen?',
+          options: ['Hoe ruw de wand is, vergeleken met de diameter', 'Hoe lang de leiding is, vergeleken met de diameter', 'Hoeveel bochten en kranen er in de leiding zitten', 'Hoeveel water er per uur door de leiding gaat'],
+          answer: 'Hoe ruw de wand is, vergeleken met de diameter',
+          why: 'Oneffenheden van 0,1 mm remmen meer in een dunne buis dan in een dikke. Daarom telt de ruwheid vergeleken met de diameter. Lengte en bochten tellen ook mee voor het drukverlies, maar pas in de som erna. Hoeveel water er stroomt, zit al in het wervelen (het getal van Reynolds). Dit is het Moody-diagram.',
         },
         {
-          q: 'In een leiding zitten twee kranen die helemaal open staan. Bij de schuifafsluiter gaat een plaat omhoog, uit de weg. Bij de klepafsluiter moet het water met een knik door een opening binnenin. Welke kost de meeste druk?',
-          options: ['De schuifafsluiter, want de plaat blijft half in de stroming hangen', 'Ze kosten evenveel, want ze staan allebei helemaal open', 'De klepafsluiter, want het water moet daar van richting veranderen', 'Geen van beide, want een open kraan houdt het water niet tegen'],
-          answer: 'De klepafsluiter, want het water moet daar van richting veranderen',
-          why: 'Wat remt is de weg die het water aflegt, niet of de kraan open staat. Door een schuifafsluiter loopt het bijna rechtdoor. In een klepafsluiter gaat het omhoog en weer omlaag, en dat kost al snel 25 keer zoveel druk. Daar staat tegenover dat je met een klepafsluiter veel beter kunt regelen.',
+          q: 'Een kraan voor noodgevallen staat het hele jaar open. In dit type, een klepafsluiter, maakt het water een knik. Een collega wil een schuifafsluiter: daar schuift een plaat omhoog. Wat vind je?',
+          options: ['Niet doen, want open kranen kosten allebei evenveel druk', 'Niet doen, want die plaat hangt half in de stroming', 'Wel doen, want het kost de pomp het hele jaar minder druk', 'Wel doen, want met een plaat kun je het water beter regelen'],
+          answer: 'Wel doen, want het kost de pomp het hele jaar minder druk',
+          why: 'Wat remt is de weg die het water aflegt, niet of de kraan open staat. Door een open schuifafsluiter loopt het bijna rechtdoor, want de plaat is helemaal weg. Een open klepafsluiter kost al snel 25 keer zoveel druk. Regelen kan die juist beter, maar dat is hier niet nodig.',
         },
         {
           q: 'Een oude stalen waterleiding vraagt steeds meer druk van de pomp, terwijl er evenveel water doorheen gaat. Hoe kan dat? Kies alle juiste antwoorden.',
@@ -288,10 +288,10 @@ export default {
           why: 'Een ruwe wand en een kleinere opening remmen het water allebei af, dus de pomp moet harder duwen. Een ruwe wand telt vooral als het water wervelt. Stroomt het in rustige laagjes, dan dekt het stille water langs de wand de oneffenheden af.',
         },
         {
-          q: 'Een berekening geeft 0,5 bar drukval voor een leiding; een meting bij hetzelfde debiet geeft 0,9 bar. Wat is de beste reactie?',
-          options: ['De berekening aanhouden: de wrijvingsgrafiek is nauwkeurig genoeg', 'De meting vertrouwen en uitzoeken waar het extra verlies zit', 'Het gemiddelde van beide nemen, 0,7 bar, als drukval', 'Een grotere pomp bestellen voor het verschil'],
-          answer: 'De meting vertrouwen en uitzoeken waar het extra verlies zit',
-          why: 'Een gemeten drukval wint van elke berekening: de wrijvingsfactoren zijn schattingen en de echte ruwheid na jaren is gokwerk. Een verschil van bijna het dubbele wijst op een verlies dat je kunt vinden en verhelpen, voordat je geld uitgeeft aan een pomp.',
+          q: 'Volgens een berekening verliest een leiding van tien jaar oud 0,5 bar druk. Twee metingen bij dezelfde stroming geven allebei 0,9 bar. Wat is de beste reactie?',
+          options: ['Uitgaan van 0,5, want de wrijvingsgrafiek is nauwkeurig', 'Uitgaan van 0,9, en zoeken waar het verschil vandaan komt', 'Uitgaan van 0,7, want het verlies ligt er vast tussenin', 'Uitgaan van 0,9, en een pomp bestellen die dat aankan'],
+          answer: 'Uitgaan van 0,9, en zoeken waar het verschil vandaan komt',
+          why: 'Een berekening werkt met een geschatte ruwheid, en hoe ruw een leiding na tien jaar is, weet niemand. Twee gelijke metingen winnen dus. Bijna het dubbele wijst op iets wat je kunt vinden, zoals aanslag of een halfdichte kraan. Een grotere pomp duwt daar alleen harder tegenaan, en dat kost elke dag stroom.',
         },
       ],
       practice: [
@@ -448,10 +448,10 @@ export default {
           why: 'Snel sluiten zet de vloeistof plotseling stil; de drukstoot volgens Joukowsky kan tientallen bar halen. Thuis hoor je het soms: de wasmachine klapt een klep dicht en de leiding geeft een bonk.',
         },
         {
-          q: 'Een regelklep knijpt de stroom koelwater die een pomp levert. Welke uitspraken over zo’n klep kloppen? Kies alle juiste antwoorden.',
+          q: 'Een pomp levert koelwater en een regelklep knijpt de stroom. Die klep staat al het hele jaar voor een derde open. Een collega vraagt wat daar mis mee is. Wat vertel je hem? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Staat hij bijna het hele jaar minder dan half open, dan is hij vaak te groot', 'Hoe verder hij dicht staat, hoe minder druk er in de klep verloren gaat', 'Staat hij meestal 85% open, dan is hij te groot gekozen', 'De druk die hij wegneemt, heeft de pomp eerst met stroom gemaakt', 'De Kv-waarde op de klep is de hoogste druk die hij veilig aankan'],
-          answers: ['Staat hij bijna het hele jaar minder dan half open, dan is hij vaak te groot', 'De druk die hij wegneemt, heeft de pomp eerst met stroom gemaakt'],
+          options: ['De klep is waarschijnlijk te groot gekozen', 'Verder dichtdraaien spaart druk in de klep', 'Bij 85% open zou de klep te groot zijn', 'De druk die de klep wegneemt, kostte de pomp eerst stroom', 'De Kv-waarde op de klep zegt hoeveel druk hij aankan'],
+          answers: ['De klep is waarschijnlijk te groot gekozen', 'De druk die de klep wegneemt, kostte de pomp eerst stroom'],
           why: 'Een te grote klep moet ver dicht om de stroom klein te houden. De pomp maakt dan druk die de klep meteen weer vernietigt. Staat hij 85% open, dan is hij eerder aan de kleine kant. De Kv-waarde zegt hoeveel water erdoor kan, niet hoeveel druk hij verdraagt.',
         },
         {
@@ -611,19 +611,19 @@ export default {
           why: 'In rustige laagjes gaat de wrijving gelijk op met de snelheid: 20% sneller geeft zo’n 20% meer drukval. De 44% (1,2 × 1,2) hoort bij wervelend water, waar de snelheid in het kwadraat telt. Vraag dus eerst hoe een vloeistof stroomt voordat je rekent.',
         },
         {
-          q: 'Een leiding is te krap: hij verliest te veel druk. Welke uitspraken over oplossingen kloppen? Kies alles wat past.',
+          q: 'Een waterleiding in een fabriek is te krap: er gaat te veel druk verloren. Vijf collega’s hebben een idee. Wie heeft gelijk? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Twee gelijke parallelle leidingen verlagen de drukval niet, want het totale debiet blijft gelijk', 'Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Een dunnere leiding kost minder pompenergie', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt'],
-          answers: ['Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt'],
-          why: 'Twee gelijke leidingen dragen elk de helft van het debiet, dus de drukval zakt naar zo’n een kwart. Een dikkere leiding doet hetzelfde, maar vraagt stilstand. Een dunnere leiding kost juist meer pompenergie.',
+          options: ['“Een tweede, gelijke leiding ernaast helpt niet, want er stroomt evenveel”', '“Een tweede leiding ernaast verdeelt het water en scheelt drukverlies”', '“Een dikkere leiding scheelt drukverlies, maar vervangen kost stilstand”', '“Een dunnere leiding kost de pomp minder stroom”', '“Meet eerst per stuk leiding waar de druk verloren gaat”'],
+          answers: ['“Een tweede leiding ernaast verdeelt het water en scheelt drukverlies”', '“Een dikkere leiding scheelt drukverlies, maar vervangen kost stilstand”', '“Meet eerst per stuk leiding waar de druk verloren gaat”'],
+          why: 'Door twee gelijke leidingen gaat elk de helft van het water. Het drukverlies zakt dan naar ongeveer een kwart. Een dikkere leiding helpt ook, maar vraagt stilstand. In een dunnere leiding moet de pomp juist harder werken. Meten voorkomt dat je het verkeerde stuk vervangt.',
         },
         {
           q: 'Voor een nieuwe koelwaterleiding zijn er twee plannen. De dunne leiding is goedkoper, maar de pomp moet er harder voor werken. De dikke is duurder. Wat is de beste vraag om te kiezen?',
           kind: 'best',
-          options: ['Wat kost elke leiding in alle jaren samen, met de stroom voor de pomp erbij?', 'Welke leiding is het goedkoopst om te kopen en te plaatsen?', 'Bij welke leiding stroomt het water met een gewone snelheid van 1 tot 3 meter per seconde?', 'Welke leiding is het lichtst en heeft de minste ophangpunten nodig?'],
-          answer: 'Wat kost elke leiding in alle jaren samen, met de stroom voor de pomp erbij?',
-          close: 'Bij welke leiding stroomt het water met een gewone snelheid van 1 tot 3 meter per seconde?',
-          why: 'De dunne wint bij aanschaf, de dikke bij stroom. Alleen de kosten over alle jaren tellen die twee op. De snelheid van 1 tot 3 meter per seconde is een goede vuistregel voor een eerste maat, maar beide leidingen kunnen eraan voldoen.',
+          options: ['Wat kosten aanschaf en stroom samen, over alle jaren?', 'Wat kost elke leiding om te kopen en te plaatsen?', 'Stroomt het water met een gewone snelheid van 1 tot 3 m/s?', 'Hoeveel ophangpunten heeft elke leiding nodig?'],
+          answer: 'Wat kosten aanschaf en stroom samen, over alle jaren?',
+          close: 'Stroomt het water met een gewone snelheid van 1 tot 3 m/s?',
+          why: 'De dunne wint bij aanschaf, de dikke bij stroom. De kosten over alle jaren tellen die twee op. Een snelheid van 1 tot 3 meter per seconde is een goede vuistregel voor een eerste maat, maar beide leidingen kunnen eraan voldoen.',
         },
       ],
       practice: [
@@ -932,10 +932,10 @@ export default {
           why: 'Het water moet hoe dan ook omhoog, en draait de pomp veel langzamer, dan haalt hij het dak niet meer. Hij kan dus maar een beetje terug. Bij de andere drie gaat de kracht op aan wrijving, en die zakt snel als je langzamer draait.',
         },
         {
-          q: 'Een frequentieregelaar laat een pomp langzamer draaien als er minder water nodig is. Je wilt schatten hoeveel stroom dat per jaar bespaart. Wat moet je vooral weten?',
-          options: ['Wat er op het typeplaatje staat en wat stroom kost', 'Hoeveel uur per jaar de pomp op welk debiet draait', 'Wat de pomp zelf bij de aanschaf heeft gekost', 'Welke druk en welk debiet in het ontwerp staan'],
-          answer: 'Hoeveel uur per jaar de pomp op welk debiet draait',
-          why: 'Op vol debiet bespaart de regelaar niets. De winst komt uit de uren waarin de pomp langzamer kan, dus die uren moet je kennen. Zo’n lijst met uren per debiet heet een belastingprofiel. De stroomprijs heb je daarna nodig, om er euro’s van te maken.',
+          q: 'Een frequentieregelaar laat een pomp langzamer draaien als er minder water nodig is. Je wilt schatten hoeveel stroom dat per jaar bespaart. Welk gegeven heb je het hardst nodig?',
+          options: ['Hoeveel stroom de motor volgens het typeplaatje vraagt', 'Hoe de vraag naar water over de uren van het jaar verdeeld is', 'Hoeveel m³ de pomp per jaar bij elkaar verplaatst', 'Hoeveel water de pomp volgens het ontwerp kan geven'],
+          answer: 'Hoe de vraag naar water over de uren van het jaar verdeeld is',
+          why: 'Op vol debiet bespaart de regelaar niets. De winst komt uit de uren waarin de pomp langzamer kan. Het totaal per jaar verbergt dat: duizend rustige uren en een paar volle kunnen hetzelfde totaal geven als een pomp die altijd half draait. Zo’n lijst met uren per debiet heet een belastingprofiel.',
         },
         {
           q: 'Een pomp laat water rondgaan in een gesloten circuit, waar alle druk opgaat aan wrijving. Voortaan is 70% van het debiet genoeg. Wat is de beste reactie?',
@@ -1089,11 +1089,11 @@ export default {
           why: 'Wat de installatie biedt heet NPSHa (available), wat de pomp nodig heeft NPSHr (required). Precies gelijk is niet genoeg: bij de opgegeven waarde vormen zich al bellen. Vandaar de marge. Een nauwe zuigleiding geeft juist extra wrijving, en dan blijft er minder druk over.',
         },
         {
-          q: 'Het niveau in de zuigtank van een pomp gaat omhoog, bij hetzelfde debiet en toerental. Wat gebeurt er met de NPSHa, die de installatie biedt, en de NPSHr, die de pomp nodig heeft?',
-          options: ['NPSHa stijgt en NPSHr blijft, want de tank is veranderd en de pomp zelf niet', 'NPSHa stijgt en NPSHr daalt, want de pomp vraagt minder met meer vloeistof erboven', 'NPSHa blijft en NPSHr daalt, want de eis van de pomp volgt het niveau in de tank', 'NPSHa en NPSHr blijven allebei, want de pomp zuigt zijn vloeistof op welk niveau dan ook aan'],
-          answer: 'NPSHa stijgt en NPSHr blijft, want de tank is veranderd en de pomp zelf niet',
+          q: 'Aan de ingang van een pomp is druk nodig, anders ontstaan er dampbellen. NPSHr is wat de pomp nodig heeft, NPSHa wat de installatie geeft. Het water in de zuigtank stijgt; het debiet blijft gelijk. Wat gebeurt er?',
+          options: ['NPSHa stijgt, en NPSHr blijft gelijk', 'NPSHa stijgt, en NPSHr daalt', 'NPSHa blijft gelijk, en NPSHr daalt', 'NPSHa en NPSHr blijven allebei gelijk'],
+          answer: 'NPSHa stijgt, en NPSHr blijft gelijk',
           hint: 'Vergelijk wat het niveau verandert met wat de pomp zelf bepaalt.',
-          why: 'NPSHa komt uit de installatie, en een hoger niveau voegt vloeistofhoogte boven de ingang toe. NPSHr wordt bepaald door de pomp bij zijn debiet, dus die blijft gelijk zolang debiet of toerental niet veranderen.',
+          why: 'Meer water boven de ingang duwt harder, dus de installatie geeft meer. Wat de pomp nodig heeft, hangt af van de pomp zelf en van het debiet. Daaraan is niets veranderd. De marge wordt dus groter.',
         },
         {
           q: 'Een pomp levert te veel water. Een operator draait daarom de zuigafsluiter, de kraan vóór de pomp, half dicht. Wat is het gevolg?',
@@ -1412,10 +1412,10 @@ export default {
           why: 'Bespaarde energie = vermeden vermogen × bedrijfsuren. Half zoveel uren geeft de helft van de besparing, wat het verlies per meter ook is.',
         },
         {
-          q: 'Welk van deze materialen geleidt warmte het slechtst?',
-          options: ['Koolstofstaal', 'Rvs', 'Water', 'Minerale wol'],
-          answer: 'Minerale wol',
-          why: 'Minerale wol zit vol kleine holtes met stilstaande lucht, en die geeft warmte heel slecht door: zo’n 0,04 W per m per °C. Water zit op 0,6, rvs op zo’n 16 en koolstofstaal op zo’n 50. Daarom pak je een hete leiding met wol in, en brandt een kale stalen leiding je hand.',
+          q: 'Een hete leiding verliest warmte. Je mag er één laag van 5 cm omheen doen. Vier collega’s noemen een materiaal. Welk houdt de warmte het best binnen?',
+          options: ['“Staal: dat is zo dicht dat er weinig warmte door komt”', '“Rvs: dat voelt koud aan, dus het houdt warmte tegen”', '“Water: dat neemt veel warmte op en houdt die vast”', '“Minerale wol: daar zit lucht in die niet kan bewegen”'],
+          answer: '“Minerale wol: daar zit lucht in die niet kan bewegen”',
+          why: 'Stilstaande lucht geeft warmte heel slecht door. Staal en rvs geven warmte juist goed door: rvs voelt koud, omdat het de warmte uit je hand trekt. Water zit ertussenin, maar laat nog veel meer warmte door dan wol. Daarom pak je een hete leiding in met wol.',
         },
         {
           q: 'Door buizen stroomt een dikke, trage saus. Heet water om de buizen warmt haar op, maar dat gaat te langzaam. Waar kun je de warmte het best sneller laten doorstromen?',
@@ -1435,19 +1435,19 @@ export default {
           why: 'Een pan op het vuur laat alle drie zien. Door de bodem gaat de warmte van deeltje naar deeltje: geleiding. Het water stroomt rond en neemt haar mee: convectie. En naast de vlam voel je haar zonder iets aan te raken: straling. De U-waarde is geen vierde manier, maar het totaal voor een wand.',
         },
         {
-          q: 'Welke uitspraken over isolatie kloppen? Kies alles wat past.',
+          q: 'Na een reparatie ligt een afsluiter van 150 °C er kaal bij. De monteur vindt opnieuw inpakken niet nodig. Welke antwoorden aan hem kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het Amerikaanse energieministerie adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
-          answers: ['Het Amerikaanse energieministerie adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
-          why: 'Isolatie werkt als een dikke trui: ze houdt lucht vast die niet kan bewegen. Wordt ze nat, dan zit er water in plaats van lucht en werkt ze niet meer; het metaal eronder gaat roesten. Ze beschermt ook je handen. En afsluiters blijven vaak kaal, omdat niemand ze na een reparatie weer inpakt.',
+          options: ['“Boven zo’n 50 °C is isoleren het advies van het Amerikaanse energieministerie”', '“Poets hem maar op: glanzend metaal kaatst de warmte terug, dat is genoeg”', '“Pak hem droog in: natte isolatie werkt slecht en het metaal gaat roesten”', '“Doe het voor de energie; tegen brandwonden helpt isolatie niet”', '“Zonder afspraak blijft zo’n afsluiter vaak jaren kaal”'],
+          answers: ['“Boven zo’n 50 °C is isoleren het advies van het Amerikaanse energieministerie”', '“Pak hem droog in: natte isolatie werkt slecht en het metaal gaat roesten”', '“Zonder afspraak blijft zo’n afsluiter vaak jaren kaal”'],
+          why: 'Isolatie werkt als een dikke trui: ze houdt lucht vast die niet kan bewegen. Wordt ze nat, dan zit er water op die plek. Een kale afsluiter blijft warmte verliezen aan de lucht eromheen, ook als hij glanst. En hij is gevaarlijk: bij 150 °C verbrand je je hand meteen.',
         },
       ],
       practice: [
         {
-          q: 'Zet de stappen om het warmteverlies van kale leidingen op een rondgang te schatten in de goede volgorde.',
+          q: 'In een fabriek zie je hete stoomleidingen zonder isolatie. Je wilt de baas laten zien wat inpakken per jaar oplevert. In welke volgorde werk je?',
           kind: 'order',
-          items: ['Tel de meters kale leiding en het aantal kale afsluiters', 'Neem een verlies van zo’n 500 W per meter en ruwweg 0,7 tot 0,9 kW per afsluiter', 'Vermenigvuldig met de bedrijfsuren voor de kWh warmte per jaar', 'Reken het om naar gas en euro’s en stel isolatie voor'],
-          why: 'Het verlies geldt per meter en per afsluiter, dus je moet eerst tellen. Dan weet je het vermogen dat nu verloren gaat. Pas met de bedrijfsuren erbij wordt dat een hoeveelheid energie, en die kun je in geld omzetten. Een ruwe schatting is genoeg om te zien of isoleren de moeite waard is.',
+          items: ['De meters kale leiding en de kale afsluiters tellen', 'Met een vuistregel per meter schatten hoeveel vermogen er weglekt', 'Dat vermogen keer de bedrijfsuren doen: de warmte per jaar', 'Die warmte omrekenen naar gas en euro’s'],
+          why: 'Het verlies geldt per meter en per afsluiter, dus je telt eerst. Dan weet je wat er op dit moment weglekt. Pas met de bedrijfsuren erbij is dat een hoeveelheid per jaar, en daar hoort een bedrag bij. Een ruwe schatting is genoeg om te zien of inpakken de moeite waard is.',
         },
       ],
       situation: {
@@ -1475,9 +1475,9 @@ export default {
       title: 'Warmtewisselaars',
       pre: [
         {
-          q: 'In een warmtewisselaar stromen heet en koud water in tegengestelde richting langs elkaar, met een metalen wand ertussen. Het hete water koelt af van 80 naar 40 graden. Kan het koude water er met 60 graden uitkomen?',
-          options: ['Nee, want het koude water blijft onder de 40 graden waarmee het hete water weggaat', 'Nee, want daarvoor moeten de twee juist dezelfde kant op stromen', 'Nee, want daarvoor moet je het koude water met stoom verwarmen', 'Ja, want het koude water gaat eruit waar het hete water van 80 graden binnenkomt'],
-          answer: 'Ja, want het koude water gaat eruit waar het hete water van 80 graden binnenkomt',
+          q: 'In een warmtewisselaar stromen heet en koud water langs elkaar, in tegengestelde richting, met een metalen wand ertussen. Het hete water koelt af van 80 naar 40 graden. Kan het koude water er met 60 graden uitkomen?',
+          options: ['Nee, want het koude water blijft onder de 40 graden', 'Nee, want dan moeten ze dezelfde kant op stromen', 'Ja, want de metalen wand maakt zelf ook warmte', 'Ja, want het gaat eruit waar het hete water binnenkomt'],
+          answer: 'Ja, want het gaat eruit waar het hete water binnenkomt',
           why: 'Op de laatste meters stroomt het koude water langs water van bijna 80 graden, dus daar kan het nog flink opwarmen. Stromen ze dezelfde kant op, dan lopen ze samen naar één temperatuur toe en blijft het koude water onder de 40 graden. Daarom kiezen fabrieken meestal voor tegenstroom.',
         },
       ],
@@ -1592,10 +1592,10 @@ export default {
           why: 'Een pakket platen haal je zo uit elkaar, maar het rubber ertussen kan niet tegen hoge druk en de spleten zijn smal. Buizen in een mantel zijn groter en sterker, en vuil loopt er makkelijker doorheen.',
         },
         {
-          q: 'Een warmtewisselaar warmt product op. Dat lukt niet meer tot de gewenste temperatuur. Wat wil je als eerste weten?',
-          options: ['Of er snel een grotere warmtewisselaar geleverd kan worden', 'Hoeveel platen of buizen er volgens de tekening in zitten', 'Of het product in een grotere tank kan nawarmen', 'Hoe goed hij nu warmte doorgeeft, vergeleken met vlak na reinigen'],
-          answer: 'Hoe goed hij nu warmte doorgeeft, vergeleken met vlak na reinigen',
-          why: 'Geeft hij minder door dan toen hij schoon was, dan zit er waarschijnlijk vuil op de wand en is reinigen genoeg. Is dat gelijk gebleven, dan zoek je verder: te weinig stroming, een te koud verwarmingsmedium of lucht erin. Engineers drukken dit uit in de U-waarde. Een nieuwe kopen lost de oorzaak niet op.',
+          q: 'Een warmtewisselaar warmt melk op met heet water. De melk haalt elke week een graad minder. Aan de stroming en de temperatuur van het water is niets veranderd. Wat wil je als eerste weten?',
+          options: ['Hoeveel een grotere warmtewisselaar zou kosten', 'Hoeveel platen er volgens de tekening in zitten', 'Of het hete water misschien nog heter kan', 'Hoe hij presteerde toen hij net schoon was'],
+          answer: 'Hoe hij presteerde toen hij net schoon was',
+          why: 'Presteert hij vlak na reinigen goed en daarna steeds minder, dan zit er waarschijnlijk vuil op de wand. Reinigen is dan genoeg. Heter water verbergt het probleem even, en melk brandt er eerder door aan. Engineers drukken uit hoe goed hij warmte doorgeeft in de U-waarde, en volgen die in de tijd.',
         },
       ],
       practice: [
@@ -1914,11 +1914,11 @@ export default {
           why: 'Opslag bewaart de warmte tot de koude stroom haar nodig heeft; zonder opslag komen de stromen elkaar nooit tegen.',
         },
         {
-          q: 'In een melkpasteur met een platenwisselaar wil je meer warmte terugwinnen uit de gepasteuriseerde melk. Welke uitspraken daarover kloppen? Kies alles wat past.',
+          q: 'Een melkfabriek warmt koude rauwe melk op met de warmte van gepasteuriseerde melk, in een wisselaar met platen. Ze wil platen toevoegen om energie te besparen. Waar moet ze op rekenen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Meer platen betekent meer oppervlak en meer drukval', 'Meer regeneratie verkleint het product dat in de installatie staat', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'Met genoeg platen komt het rendement boven 100%', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt'],
-          answers: ['Meer platen betekent meer oppervlak en meer drukval', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt'],
-          why: 'Extra regeneratie bespaart op twee kanten, maar kost platen, drukval en meer product in de installatie, en de veiligheidsregel over de druk blijft gelden. Een rendement boven 100% bestaat niet.',
+          options: ['De melk verliest meer druk tussen de platen', 'Er staat straks minder melk in de installatie', 'Er kan een sterkere pomp nodig zijn', 'Ze bespaart op verwarmen en ook op koelen', 'Met genoeg platen haalt ze meer dan 100% van de warmte terug', 'De gepasteuriseerde kant moet op hogere druk blijven'],
+          answers: ['De melk verliest meer druk tussen de platen', 'Er kan een sterkere pomp nodig zijn', 'Ze bespaart op verwarmen en ook op koelen', 'De gepasteuriseerde kant moet op hogere druk blijven'],
+          why: 'Extra platen besparen aan twee kanten, maar kosten druk en er staat meer melk in de installatie. Meer dan 100% terughalen kan niet. Is de druk aan de gepasteuriseerde kant te laag, dan lekt er bij een gaatje rauwe melk bij. Dat is gevaarlijk voor wie de melk drinkt.',
         },
         {
           q: 'Een fabriek wint op vier plekken restwarmte terug met warmtewisselaars. Toch blijft het gasverbruik hoog. Je loopt een ronde om te zien hoe dat komt. Wat is de beste eerste vraag?',
@@ -2071,11 +2071,11 @@ export default {
           why: 'Onder hogere druk kookt water pas bij een hogere temperatuur, zoals in een snelkookpan. Stoom wordt dan ook bij die hogere temperatuur weer water: ongeveer 144 °C bij 3 bar en 165 °C bij 6 bar boven de buitenlucht. De bekende 100 °C geldt alleen zonder extra druk.',
         },
         {
-          q: 'Bij een stoominstallatie zie je soms wolkjes damp die flashstoom zijn. Welke uitspraken over flashstoom kloppen? Kies alles wat past.',
+          q: 'Bij een tank met condensaat, het hete water dat uit stoom ontstaat, komt een witte, natte pluim uit een open pijp. Een collega zegt: “Er is vast een condenspot stuk.” Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Flashstoom betekent dat een condenspot openstaat', 'Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Bij flashstoom zie je de eerste paar centimeter na de uitlaat niets', 'Flashstoom ontstaat bij stoom boven 20 bar', 'Uit de ontluchting van een condensaattank komt er vaak wat van'],
-          answers: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Uit de ontluchting van een condensaattank komt er vaak wat van'],
-          why: 'Van 7 bar(g) naar de buitenlucht kookt zo’n 13% van het condensaat op. Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is eerst helder, flashstoom is meteen wit, lui en nat.',
+          options: ['De pluim bewijst dat er een condenspot openstaat', 'Een deel van het hete water kookt, omdat de druk hier lager is', 'Verse stoom uit een lek zou er net zo uitzien', 'Zo’n pluim krijg je pas bij stoom boven 20 bar', 'Bij deze tank is zo’n pluim gewoon; het hoeft geen lek te zijn'],
+          answers: ['Een deel van het hete water kookt, omdat de druk hier lager is', 'Bij deze tank is zo’n pluim gewoon; het hoeft geen lek te zijn'],
+          why: 'Dit heet flashstoom. Heet condensaat staat in de leiding onder druk. In de open tank valt die druk weg en kookt een deel op. Verse stoom uit een kapotte condenspot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat. Kom er niet met je hand bij: beide zijn gevaarlijk heet.',
         },
         {
           q: 'In stoomleidingen zitten condenspotten: kleppen die water doorlaten en stoom tegenhouden. Sommige zijn kapot en lekken dure stoom. Je pakt dat aan. Zet de stappen op volgorde.',
@@ -2122,7 +2122,7 @@ export default {
       title: 'Koelwater, koeltorens en koelmachines',
       pre: [
         {
-          q: 'Hoe wordt in een open koeltoren de meeste warmte uit het water gehaald?',
+          q: 'Uit de koeltoren van een fabriek komt een witte pluim. Warm water valt er van boven naar beneden door een luchtstroom. Hoe raakt het water daar de meeste warmte kwijt?',
           hint: 'De lucht in de toren neemt maar weinig warmte op door zelf warmer te worden. Wat kan hij nog meer opnemen?',
           options: ['Door een klein deel van het water in de lucht te laten verdampen', 'Door het water door vinnenbuizen te laten stromen waar lucht overheen blaast', 'Door een koelmachine in de toren die met elektriciteit koude maakt', 'Door koude buitenlucht die het water afkoelt zonder dat er water verdampt'],
           answer: 'Door een klein deel van het water in de lucht te laten verdampen',
@@ -2232,7 +2232,7 @@ export default {
           why: 'Een koelmachine werkt als een koelkast: hoe kouder, hoe meer stroom. Water van 30 °C kan een koeltoren ook leveren, en die gebruikt alleen stroom voor een ventilator en een pomp. Je betaalt dus voor kou die het proces niet nodig heeft. Vraag bij elke gebruiker van ijswater welke temperatuur echt nodig is.',
         },
         {
-          q: 'Koppel elke koelmethode aan wat hij doet.',
+          q: 'Een fabriek heeft koelwater nodig en krijgt vier voorstellen van leveranciers. De directeur vraagt jou wat elk voorstel eigenlijk doet. Wat hoort bij elkaar?',
           kind: 'match',
           pairs: [
             ['Doorstroomkoeling', 'Gebruikt water één keer en loost het'],
@@ -2286,10 +2286,10 @@ export default {
       title: 'Verliezen in het stoomsysteem, van ketel tot condenspot',
       pre: [
         {
-          q: 'Waar verliest een gewone gasgestookte stoomketel de meeste warmte?',
-          options: ['Met het hete rookgas de schoorsteen uit', 'Via de buitenmantel en de deuren van de ketel', 'In de waterbehandeling voor het voedingswater', 'Via de spui, het aflaten van ingedikt ketelwater'],
-          answer: 'Met het hete rookgas de schoorsteen uit',
-          why: 'Een ketel lijkt op een grote fluitketel op het gas: de vlam verwarmt het water, maar de hete lucht gaat ernaast omhoog. Hoe heter de rook, hoe meer gas je voor niets verbrandt. De mantel is geïsoleerd, en met de spui gaat maar weinig water weg. Kijk dus eerst naar de rookgastemperatuur.',
+          q: 'Een fabriek maakt stoom met een gasketel en de gasrekening is hoog. Vier collega’s wijzen een plek aan waar warmte weggaat. Welke plek kost meestal het meest?',
+          options: ['De schoorsteen: daar gaan de verbrande gassen weg', 'De mantel: die geeft dag en nacht warmte af', 'De waterinlaat: daar gaat koeler water in', 'De spui: daar loopt kokend ketelwater weg'],
+          answer: 'De schoorsteen: daar gaan de verbrande gassen weg',
+          why: 'De vlam verwarmt het water, maar de verbrande lucht gaat heet de schoorsteen uit. Hoe heter de rook, hoe meer gas je voor niets verbrandt. De mantel is geïsoleerd en via de spui gaat maar weinig water weg. Kijk dus eerst naar de temperatuur van het rookgas.',
         },
       ],
       parts: [
@@ -2373,9 +2373,9 @@ export default {
       said: 'Wat engineers zeggen: “We lozen de helft van ons condensaat omdat er in één leiding product zou kunnen zitten. Zet op die leiding een geleidbaarheidsmeter en haal de rest naar huis.”',
       recall: [
         {
-          q: 'Welke drie getallen bepalen de gaskosten van een ton stoom uit een gasgestookte ketel?',
-          options: ['Stoomdruk, leidinglengte en het aantal condenspotten', 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs', 'Waterprijs, de gebruikte chemicaliën en lozingskosten', 'Ketelgrootte, bedrijfsuren en het aantal ketels'],
-          answer: 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs',
+          q: 'Twee fabrieken maken stoom met een gasketel. De ene betaalt per ton stoom veel meer aan gas dan de andere. Welke drie getallen vraag je op om dat verschil te verklaren?',
+          options: ['Stoomdruk, leidinglengte en het aantal condenspotten', 'Warmte per kilo stoom, ketelrendement en gasprijs', 'Waterprijs, de gebruikte chemicaliën en lozingskosten', 'Ketelgrootte, bedrijfsuren en het aantal ketels'],
+          answer: 'Warmte per kilo stoom, ketelrendement en gasprijs',
           why: 'Volg de euro. Eerst: hoeveel warmte moet er in elke kilo water? Dan: hoeveel gaat er in de ketel verloren, want daarvoor moet je extra gas verbranden. Dat is het rendement. En dan: wat kost dat gas? Condenspotten en draaiuren bepalen hoeveel stoom je nodig hebt, niet wat een ton kost.',
         },
         {
@@ -2397,11 +2397,11 @@ export default {
           why: 'Schoonblazen is er voor de veiligheid: er mag geen gas zijn achtergebleven. Dat sla je dus nooit over. Wel kun je zorgen dat de ketel minder vaak start, bijvoorbeeld met een kleinere ketel bij weinig vraag. Ook de buitenkant blijft warmte verliezen, hoe weinig stoom je ook maakt.',
         },
         {
-          q: 'Een fabriek stuurt stoom naar haar afdelingen en haalt het hete water dat overblijft (condensaat) terug. Welke uitspraken kloppen? Kies alles wat past.',
+          q: 'Je loopt met vijf mensen langs de stoomleidingen van een fabriek, op zoek naar warmte die verloren gaat. Wie heeft gelijk? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een ongebruikte aftakking die warm gehouden wordt, verliest ook warmte', 'Heet condensaat wordt bij lagere druk deels weer stoom, die je kunt gebruiken', 'Kale leidingen verliezen warmte bij natte stoom, niet bij droge', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte condenspotten en kale leidingen kosten onderweg warmte'],
-          answers: ['Een ongebruikte aftakking die warm gehouden wordt, verliest ook warmte', 'Heet condensaat wordt bij lagere druk deels weer stoom, die je kunt gebruiken', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte condenspotten en kale leidingen kosten onderweg warmte'],
-          why: 'Een warme leiding verliest warmte, of de stoom nu nat of droog is en of iemand hem gebruikt of niet. Een lekkende condenspot verliest bij hoge druk meer stoom, dus adviseert het DOE daar wekelijks tot maandelijks testen; bij lage druk minstens jaarlijks. Stoom die uit heet condensaat ontstaat, heet flashstoom.',
+          options: ['“Deze aftakking gebruikt niemand, maar hij is heet en kost dus geld”', '“Uit heet condensaat kunnen we bij lagere druk weer stoom halen”', '“Hier stroomt droge stoom, dus een kale leiding kan geen kwaad”', '“De condenspotten op hoge druk moeten we vaker testen”', '“Een kapotte condenspot laat stoom door die we al betaald hebben”'],
+          answers: ['“Deze aftakking gebruikt niemand, maar hij is heet en kost dus geld”', '“Uit heet condensaat kunnen we bij lagere druk weer stoom halen”', '“De condenspotten op hoge druk moeten we vaker testen”', '“Een kapotte condenspot laat stoom door die we al betaald hebben”'],
+          why: 'Een hete leiding verliest warmte, of de stoom nu nat of droog is en of iemand hem gebruikt of niet. Een kapotte condenspot verliest bij hoge druk meer stoom, dus test je daar vaker. Stoom die uit heet condensaat ontstaat, heet flashstoom en kun je opvangen om mee te verwarmen.',
         },
         {
           q: 'Een fabriek wil weten waar haar stoom blijft: er wordt veel meer geproduceerd dan er bij de afdelingen aankomt. Wat is de beste aanpak?',
@@ -2413,7 +2413,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen om de gaskosten van een ton stoom op te bouwen in de goede volgorde.',
+          q: 'Een energiemanager wil weten hoeveel gasgeld er in een ton stoom zit. Hij begint bij het water dat de ketel in gaat. In welke volgorde rekent hij?',
           kind: 'order',
           items: ['Neem de warmte in de stoom en trek de warmte in het voedingswater af', 'Deel door het ketelrendement voor de brandstofenergie', 'Reken de brandstofenergie om naar m³ gas', 'Vermenigvuldig met de gasprijs voor de kosten per ton'],
           why: 'Water dat al warm de ketel in gaat, hoeft minder warmte te krijgen: daarom trek je dat eerst af. De ketel verliest een deel, dus moet er meer gas in dan er warmte uit komt. Pas als je weet hoeveel energie dat is, kun je het omrekenen naar m³ en dan naar euro’s.',

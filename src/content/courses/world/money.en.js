@@ -107,7 +107,7 @@ export default {
           why: '3.8 percent is a rise too. It comes on top of the 10.0 percent of the year before. So prices did not go back.',
         },
         {
-          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Choose all that apply.',
+          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Select all that apply.',
           kind: 'all',
           hint: 'For each line, check whether it is about how high prices are or how fast they change.',
           options: ['With deflation prices fall on average', 'With inflation of 1 percent prices fall', 'With disinflation prices rise less quickly', 'After a year of high inflation prices return by themselves'],
@@ -243,11 +243,11 @@ export default {
       said: 'What you hear: “Inflation is only 3 percent? It feels like a lot more to me.”',
       recall: [
         {
-          q: 'Petrol goes up 10 percent this year and so does a haircut. Households spend far more on petrol than on haircuts. What does that do to the CPI, the figure for inflation?',
+          q: 'Petrol gets 10 percent more expensive this year, and so does a haircut. What does that do to the CPI, the figure for inflation?',
           hint: 'Look at what you need besides the price rise to work out the average.',
-          options: ['Petrol and haircuts count equally, as the rise is equal', 'The hairdresser weighs more, because it is labour', 'Petrol pushes the average up harder than haircuts do', 'Neither counts, because single prices carry no weight'],
-          answer: 'Petrol pushes the average up harder than haircuts do',
-          why: 'The CPI is an average in which an item weighs more if households spend more money on it. So at the same rise, petrol pulls the figure up harder than haircuts do.',
+          options: ['They push the CPI up equally, because 10 percent is 10 percent', 'The haircut pushes harder, because wages weigh more than goods', 'Petrol pushes harder, because households spend more money on it', 'The CPI does not change, because it does not follow single prices'],
+          answer: 'Petrol pushes harder, because households spend more money on it',
+          why: 'The CPI is an average in which an item weighs more if households spend more money on it. Most of them spend far more a year at the pump than at the hairdresser. So with petrol the same rise pulls the figure up harder.',
         },
         {
           q: 'Mortgage rates rise sharply, but rents and house prices stay the same. The CPI measures inflation. For an owned home it counts an amount of rent, the imputed rent. What does the higher rate do to the CPI directly?',
@@ -291,7 +291,7 @@ export default {
       ],
       practice: [
         {
-          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
+          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Select all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
           options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'Living in your own home, counted as rent'],
@@ -567,7 +567,7 @@ export default {
       said: 'What you hear: “That 2 percent is made up. Why not just zero, or three?”',
       recall: [
         {
-          q: 'Who benefits, on average, from unexpectedly high inflation? Choose all that apply.',
+          q: 'Who benefits, on average, from unexpectedly high inflation? Select all that apply.',
           lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'all',
           hint: 'Ask in each case: is the amount they must pay or receive already fixed in euros?',
@@ -758,7 +758,7 @@ export default {
           why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
         {
-          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Pick all that apply.',
+          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Select all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the bank and the borrower promise each other.',
           options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest from tax however you repay'],
@@ -1255,7 +1255,7 @@ export default {
           why: 'There is a personal pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
-          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
+          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Select all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
           options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that such a choice weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
@@ -1401,7 +1401,7 @@ export default {
           why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
-          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
+          q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Select all that apply.',
           kind: 'all',
           hint: 'Take the price change away in your head and see what is left.',
           options: ['More bikes come off the line at the same price', 'The same bikes get 10 percent more expensive', 'A hospital treats more patients', 'Petrol gets more expensive and the same amount is filled up', 'Barbers cut more customers’ hair for the same fee'],
@@ -1558,7 +1558,7 @@ export default {
           why: 'One hour of paid work a week is enough to count. She does want more hours, but that is not in the unemployment figure.',
         },
         {
-          q: 'Who counts as unemployed? Choose all that apply.',
+          q: 'Who counts as unemployed? Select all that apply.',
           kind: 'all',
           hint: 'Test each case against every part of the definition.',
           options: ['Tom lost his job, is applying and can start tomorrow', 'Ria stopped looking because she thinks there are no jobs', 'A student without a side job who wants one and can start now', 'Bas works three hours a week and wants more', 'Noor wants a job but cannot start until next year'],
@@ -1745,7 +1745,7 @@ export default {
           why: 'This is the Baumol effect. Sectors compete for the same people, even when they do not become more productive at the same pace.',
         },
         {
-          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Choose all that apply.',
+          q: 'According to the Dutch central bank (DNB), why is it so hard to find staff in the Netherlands? Select all that apply.',
           kind: 'all',
           hint: 'Ask yourself where extra people for all those vacancies would have to come from.',
           options: ['More people are reaching retirement age', 'Dutch people rarely work part-time', 'Few young people are added who can work', 'Many people who could work do not want to', 'Most who can and want to work already have a job'],
@@ -1866,7 +1866,7 @@ export default {
       said: 'What you hear: “GDP is nonsense, it is about happiness.”',
       recall: [
         {
-          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Choose all that apply.',
+          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Select all that apply.',
           kind: 'all',
           hint: 'Ask of each: does the total go up, and does anyone really gain from it?',
           options: ['More traffic jams mean more petrol is sold', 'Prices go up, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],
@@ -2051,19 +2051,19 @@ export default {
           why: 'In the 4 hours for one analysis Priya could have written 4 quotes. Tom takes 5 hours for an analysis and writes fewer than 2 quotes in that time. So if Tom does the analyses, less work is left undone, even though he is slower. This is called comparative advantage.',
         },
         {
-          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are the same size: one borders the Netherlands, the other is on the far side of the world. How much does the Netherlands trade with those two, says the model?',
+          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are equally large: one is a neighbour, the other is very far away. Which one does the Netherlands trade with more?',
           hint: 'Two things count in the model. One of them is equal here.',
-          options: ['The same with both, as their economies are equally big', 'More with the far one, as there is less on offer nearby', 'More with the neighbour, as distance holds trade back', 'Little with both, as the model fails for small countries'],
-          answer: 'More with the neighbour, as distance holds trade back',
+          options: ['The same with both, as they are equally large', 'The far one, as there is less on offer near it', 'The neighbour, as distance holds trade back', 'Not much with either country, as they are too small'],
+          answer: 'The neighbour, as distance holds trade back',
           why: 'The economies are equally large, so distance decides. Transport costs more and takes longer, and language and rules often differ more. It is called the gravity model: large countries attract each other, and distance weakens that pull.',
         },
         {
-          q: 'Which statements about gains and losses from trade are correct? Choose all that apply.',
+          q: 'A country scraps the tax on shoes from abroad. Millions of people pay a little less for their shoes. In one region three shoe factories close. What is true? Select all that apply.',
           kind: 'all',
           hint: 'Keep the country as a whole and the individual people apart.',
-          options: ['A country can be better off as a whole and some people worse off', 'A trade surplus proves that everyone in the country gains', 'Loss of work can pile up in a few places', 'If the gain is larger than the loss, losers get their share by themselves'],
-          answers: ['A country can be better off as a whole and some people worse off', 'Loss of work can pile up in a few places'],
-          why: 'Buyers pay less, but people who worked in a factory that is hit lose their jobs. Often that happens in a few regions at once. Losers get something back when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
+          options: ['The country as a whole can be better off, even with those closures', 'If the country sells more than it buys, the whole population ends up better off', 'The gain is spread thin, the loss sits in one place', 'If the gain is larger than the loss, those laid off get their share automatically'],
+          answers: ['The country as a whole can be better off, even with those closures', 'The gain is spread thin, the loss sits in one place'],
+          why: 'All those small gains together can be more than the loss. Still, one region loses its jobs. The people who worked there get something back only when politics arranges it. A surplus, selling more than you buy, does not say who gains.',
         },
         {
           q: 'A colleague says: “The Netherlands sells more goods than it buys, so trade is good for everyone here.” What is the best reply?',
@@ -2253,7 +2253,7 @@ export default {
           why: 'After the outer border it moves freely through the customs union. Italy charges nothing extra.',
         },
         {
-          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Choose all that apply.',
+          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Select all that apply.',
           kind: 'all',
           hint: 'A tariff makes imports dearer. What could you want to achieve with that?',
           options: ['Protecting jobs at home', 'Making goods cheaper for buyers', 'Raising money for the government', 'Answering state support elsewhere'],
@@ -2356,11 +2356,11 @@ export default {
       said: 'What you hear: “We have to bring everything back home, then this will not happen to us again.”',
       recall: [
         {
-          q: 'Your client holds one day of stock of a seal that comes from Asia by sea. The route is now blocked. What happens first?',
+          q: 'Your factory makes pumps, each with a motor of € 900 and a special seal of € 2. The ship with the new load is stuck for three weeks. You still have motors for six weeks, and seals for one. What do you expect?',
           hint: 'Compare the stock with how much longer the part is on its way.',
-          options: ['The supplier in Asia raises its price at once', 'The line stops as soon as the day of stock is gone', 'The client sources the part nearby the same day', 'The other parts start arriving faster on their own'],
-          answer: 'The line stops as soon as the day of stock is gone',
-          why: 'Without a buffer and a second address the whole line waits for the smallest part. Approving a new supplier takes time.',
+          options: ['Production goes on, but the pumps get more expensive', 'The line stops after a week, because of the seals', 'The line runs for six weeks, as motors cost the most', 'The line keeps running, as a € 2 part is easy to buy'],
+          answer: 'The line stops after a week, because of the seals',
+          why: 'Without a seal no pump is finished, even with plenty of motors. What counts is not the price, but how long your stock lasts. Another company usually has no such special seal on the shelf, and you have to approve it first. A few weeks of extra seals would have made a big difference.',
         },
         {
           q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop. It looks at three measures. Which danger remains with each measure?',
@@ -2388,7 +2388,7 @@ export default {
           why: 'The road gets shorter, but you still depend on one supplier. If a fire breaks out there, your factory stops just the same. With a second supplier you can then keep going.',
         },
         {
-          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Select all that apply.',
           kind: 'all',
           hint: 'Keep two things apart: doing damage, and really making a country act differently.',
           options: ['The study counted success in about a third of the cases', 'Researchers agree on how much sanctions contribute', 'A critic finds the study too positive about sanctions', 'A sanction that does damage has thereby reached its goal'],
@@ -2574,7 +2574,7 @@ export default {
           why: 'A licence requirement is not a ban. Exports can still be delayed or refused though, so a second source and some stock remain wise.',
         },
         {
-          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Choose all that apply.',
+          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Select all that apply.',
           kind: 'all',
           hint: 'Think about effect, counter-moves and costs.',
           options: ['Can that country build such a machine itself?', 'Who once invented the machine?', 'Can that country hit back with something else?', 'Do allies join the ban?'],

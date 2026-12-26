@@ -158,16 +158,16 @@ export default {
           why: 'Die tree is één ding erbij, en het blijft zijn trap. Dinsdag, buiten, koffie: dan is het jouw plan geworden. “Heel leuk” voegt niets toe, en de telefoon is een rem met “ja, en” ervoor.',
         },
         {
-          q: 'Een monteur wil de afscherming van de vulmachine weghalen, dan gaat schoonmaken sneller. Iemand kan dan met zijn hand in de machine komen. Wat zeg je?',
+          q: 'Een monteur stelt voor: “Laten we de afscherming van de vulmachine eraf laten, dan zijn we elke dag een half uur eerder klaar met schoonmaken.” Wat zeg je?',
           hint: 'Wat kan er gebeuren als dit idee groter wordt?',
           options: [
-            '“Ja, en dan hangen we er een duidelijk bordje bij.”',
-            '“Ja, en we proberen het eerst een week op één lijn.”',
-            '“Interessant. Daar komen we een keer rustig op terug.”',
-            '“Nee, die kap blijft. Hoe krijgen we schoonmaken sneller?”',
+            '“Ja, en dan hangen we er een duidelijk waarschuwingsbord bij.”',
+            '“Ja, en dan proberen we het eerst een week op één lijn.”',
+            '“Goed punt, dat half uur. Ik neem het mee naar het overleg.”',
+            '“Nee, die kap blijft. Hoe winnen we dat half uur wel?”',
           ],
-          answer: '“Nee, die kap blijft. Hoe krijgen we schoonmaken sneller?”',
-          why: 'Kan iemand gewond raken, dan zeg je nee, direct. Zijn doel, sneller schoonmaken, neem je wel mee. Een bordje of een proefweek laat de hand gewoon in de buurt van de machine.',
+          answer: '“Nee, die kap blijft. Hoe winnen we dat half uur wel?”',
+          why: 'Zonder kap kan iemand met zijn hand in de machine komen. Dat is gevaarlijk, dus je zegt nee, direct. Een bord of een proefweek houdt geen hand tegen. Met “ik neem het mee” haalt iemand de kap er morgen misschien al af. Zijn doel, sneller schoonmaken, neem je wel mee.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
       ],
@@ -345,16 +345,16 @@ export default {
           why: 'Het probleem ligt op tafel en hij mag meedenken. “Weet je wel zeker” is een oordeel met een vraagteken. Zelf oplossen maakt van zijn idee jouw klus.',
         },
         {
-          q: 'Een medewerker wil bij elk veld een vuurplaats. De gemeente heeft open vuur op campings deze zomer verboden. Je wilt eerlijk zijn, en hij moet met ideeën blijven komen. Wat zeg je?',
+          q: 'Je werkt op een camping. Een medewerker wil bij elk veld een vuurplaats, voor de sfeer. De gemeente heeft open vuur deze zomer verboden. Wat zeg je?',
           hint: 'Wat kan hij doen met elk van deze antwoorden?',
           options: [
-            '“Mooi idee, ik leg het boven neer en dan zien we wel.”',
-            '“Kan niet, de gemeente wil op de camping geen open vuur. Jammer.”',
-            '“Vuur mag deze zomer niet van de gemeente. Wat had je voor ogen?”',
-            '“We noemen het een barbecueplek, dan mag het vast wel.”',
+            '“Mooi idee. Ik leg het boven neer, en dan horen we het wel.”',
+            '“Kan niet, de gemeente heeft open vuur verboden. Jammer.”',
+            '“Vuur mag niet van de gemeente. Hoe krijgen we die sfeer wel?”',
+            '“Leuk! Dan noemen we het een barbecueplek, dat mag vast wel.”',
           ],
-          answer: '“Vuur mag deze zomer niet van de gemeente. Wat had je voor ogen?”',
-          why: 'Hij weet waarom, en zijn wens blijft op tafel. “Kan niet, jammer” is eerlijk, maar daar houdt het gesprek op. “Ik leg het boven neer” laat hem wachten op iets wat niet komt, en een andere naam maakt het vuur niet minder open.',
+          answer: '“Vuur mag niet van de gemeente. Hoe krijgen we die sfeer wel?”',
+          why: 'Hij weet waarom het niet kan, en zijn wens blijft op tafel. “Kan niet, jammer” is eerlijk, maar daar houdt het gesprek op. “Ik leg het boven neer” laat hem wachten op iets wat niet komt. En een andere naam maakt het vuur niet minder gevaarlijk.',
         },
         {
           q: 'Iemand wil een gaskachel in de tent van de kampwinkel zetten voor de kou. Dat kan koolmonoxide geven en mensen ziek maken. Wat doe je eerst?',
@@ -597,7 +597,7 @@ export default {
           why: 'Dit is een dreiging, en dan is kalmeren niet meer jouw taak. Na een pauze van tien minuten staat de ander nog steeds op dezelfde parkeerplaats.',
         },
         {
-          q: 'Twee planners ruziën over het rooster. Dan zegt Ruben: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is jouw beste zin?',
+          q: 'Twee planners ruziën over het rooster. Ruben zegt: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is de beste zin om tot een rooster voor allebei te komen?',
           kind: 'best',
           hint: 'Heeft Ruben iets opgelost, of is hij gestopt?',
           options: [
@@ -804,16 +804,16 @@ export default {
           why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien.',
         },
         {
-          q: 'Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
+          q: 'Je overleg gaat over welke kisten het eerst weg moeten. Iemand begon over iets anders, en je zei wanneer dat aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
           hint: 'Wie praat er als jij nu niets zegt?',
           options: [
             '“Goed, laten we dan maar weer verder gaan met zijn allen.”',
             '“Zijn er nog andere punten die iemand kwijt wil?”',
             '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-            '“Dan was dat het wel zo’n beetje, denk ik, of niet?”',
+            '“En dat andere punt, is dat zo voor iedereen goed geregeld?”',
           ],
           answer: '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen, en nog andere punten opent een nieuw zijspoor.',
+          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen. Vraag je naar het andere punt, of naar nog meer punten, dan ben je weer weg van de kisten.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
         {
@@ -829,7 +829,7 @@ export default {
           why: 'Hij hoort dat het telt, wanneer jij het navraagt en waar het nu over gaat. Zonder dag is het punt kwijt, zonder erkenning voelt hij zich afgekapt, en “we gaan door” geeft niemand de beurt.',
         },
         {
-          q: 'Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet merken dat je hem hoort, maar de sleutels moeten vandaag klaar. Wat is de beste reactie?',
+          q: 'Jullie overleg gaat over de sleutels. De kapotte printer bespreek je donderdag, zei je net. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet zich gehoord voelen. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat is er nieuw in zijn tweede zin?',
           options: [

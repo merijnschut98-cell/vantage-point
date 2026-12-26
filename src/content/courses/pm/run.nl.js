@@ -525,20 +525,20 @@ export default {
           why: 'Bij allebei betekent 1: volgens plan. Met een SPI van 1,1 is er meer af dan gepland. Met een CPI van 0,8 leverde elke uitgegeven euro maar 80 cent aan begroot werk op. Het gaat dus snel, maar het is duur.',
         },
         {
-          q: 'Een project is bijna klaar, maar maanden te laat. De SPI vergelijkt het werk dat af is met het werk dat af had moeten zijn, en staat op 1,0. Iemand zegt dat het dus goed gaat. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een project is bijna klaar, twee maanden te laat. De SPI (werk dat af is, gedeeld door werk dat nu af moest zijn) staat op 1,0. Een manager zegt: “Dus we liggen op schema.” Wat antwoord je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
-            'Een SPI van 1 aan het eind bewijst dat het project op tijd klaar was',
-            'Je moet naast de SPI ook naar de einddatum kijken',
-            'De SPI meet hoeveel van het geplande werk af is, niet wanneer het af kwam',
+            '“Aan het eind komt de SPI op 1 uit, ook bij een laat project”',
+            '“Klopt, met een SPI van 1,0 is het project weer bijgetrokken”',
+            '“Kijk naast de SPI ook naar de einddatum”',
+            '“De SPI telt hoeveel er af is, niet wanneer het af kwam”',
           ],
           answers: [
-            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
-            'Je moet naast de SPI ook naar de einddatum kijken',
-            'De SPI meet hoeveel van het geplande werk af is, niet wanneer het af kwam',
+            '“Aan het eind komt de SPI op 1 uit, ook bij een laat project”',
+            '“Kijk naast de SPI ook naar de einddatum”',
+            '“De SPI telt hoeveel er af is, niet wanneer het af kwam”',
           ],
-          why: 'Aan het eind is al het geplande werk af. Je deelt dan twee gelijke getallen op elkaar, dus de SPI is 1, hoe laat het ook af kwam. Of het project op tijd is, zie je alleen aan de datum.',
+          why: 'Aan het eind is bijna al het geplande werk af. Je deelt dan twee bijna gelijke getallen op elkaar, dus de SPI komt op 1 uit, hoe laat het ook af kwam. De achterstand is er nog. Je ziet die aan de datum.',
         },
         {
           q: 'Je wilt eerlijk meten of een project op tempo ligt. Daarvoor vergelijk je de waarde van het werk dat af is (EV) met die van het werk dat af had moeten zijn (PV). De uitkomst heet SPI. Zet de stappen op volgorde.',
@@ -602,10 +602,10 @@ export default {
       title: 'Sturen op uitzondering',
       pre: [
         {
-          q: 'De stuurgroep vindt het goed dat het project hooguit 10% duurder wordt dan begroot. Je zit nu 4% boven het budget, maar je verwacht aan het eind op 12% uit te komen. Wanneer meld je dit?',
-          options: ['Pas als de uitgaven echt meer dan 10% boven het budget liggen', 'Nu, want de verwachte 12% valt buiten wat is afgesproken', 'In het eerstvolgende voortgangsrapport, want 4% valt binnen de afspraak', 'Aan het eind, als je weet of de prognose uitkomt'],
-          answer: 'Nu, want de verwachte 12% valt buiten wat is afgesproken',
-          why: 'Nu kan de stuurgroep nog kiezen: bijsturen, meer geld geven of minder doen. Wacht je tot het geld echt is uitgegeven, dan zijn die keuzes grotendeels weg. Daarom telt wat je verwacht, en niet alleen wat je al kwijt bent.',
+          q: 'De stuurgroep vindt het goed dat je project hooguit 10% duurder wordt dan begroot. Je zit nu op 4%, maar volgens je eigen berekening eindig je op 12%. Wanneer vertel je dat?',
+          options: ['Zodra de uitgaven echt boven de 10% komen', 'Meteen, ook al zit je nu nog onder de grens', 'In het volgende maandrapport, met een plan erbij', 'Zodra je zeker weet dat je berekening klopt'],
+          answer: 'Meteen, ook al zit je nu nog onder de grens',
+          why: 'Nu kan de stuurgroep nog kiezen: bijsturen, meer geld geven of minder doen. Elke week die je wacht, maakt die keuze kleiner. Eerst zekerheid zoeken klinkt netjes, maar zeker weet je het pas als het geld op is. Een plan is welkom, maar het nieuws hoeft er niet op te wachten.',
         },
       ],
       parts: [
@@ -783,13 +783,13 @@ export default {
         {
           q: 'De verwachte eindkosten van een fase liggen net boven de grens die de stuurgroep heeft afgesproken. De projectleider wil een getal in de berekening wat “bijstellen”, zodat ze er net onder vallen. Wat zeg je?',
           options: [
-            'Dat kan, zolang je de aanpassing in het rapport onderbouwt met een extra zinnetje',
-            'Meld de prognose met oorzaak, opties en advies; die grens is er om op tijd te kunnen bijsturen',
-            'Wacht tot de uitgaven de grens echt raken, dan is er geen discussie meer over de prognose',
-            'Laat de stuurgroep zelf het getal kiezen dat zij het meest aannemelijk vindt',
+            'Dat kan, als je erbij schrijft waarom je dat getal hebt aangepast',
+            'Meld het bedrag zoals het nu is, met je advies erbij',
+            'Vraag eerst een collega of de berekening niet te streng is',
+            'Wacht een maand, want de kosten kunnen nog meevallen',
           ],
-          answer: 'Meld de prognose met oorzaak, opties en advies; die grens is er om op tijd te kunnen bijsturen',
-          why: 'De grens is afgesproken zodat de stuurgroep het hoort zolang er nog iets te kiezen valt. Pas je het getal aan tot het past, dan hoort ze het pas als het geld al op is.',
+          answer: 'Meld het bedrag zoals het nu is, met je advies erbij',
+          why: 'De grens is afgesproken zodat de stuurgroep het hoort zolang er nog iets te kiezen valt. Wachten of het getal aanpassen kost haar die keuze, ook met uitleg erbij. Laten narekenen mag, maar je zoekt nu iemand die het lager maakt.',
         },
       ],
       situation: {
@@ -1005,10 +1005,10 @@ export default {
       title: 'Wijzigingen beheersen',
       pre: [
         {
-          q: 'De projectleider mag wijzigingen tot twee dagen zelf goedkeuren; boven vijf dagen in totaal beslist de sponsor. In een maand keurt hij vier wijzigingen van twee dagen goed. Waar let je op?',
-          options: ['Op niets, want zijn mandaat van twee dagen is niet overschreden', 'Op de einddatum: pas als die verschuift is een besluit van de sponsor nodig', 'Op de wijzigingslog, of de vier wijzigingen met nummer en datum zijn opgeschreven', 'Op het totaal: acht dagen ligt boven de grens van de sponsor'],
-          answer: 'Op het totaal: acht dagen ligt boven de grens van de sponsor',
-          why: 'Kleine wijzigingen tellen op. Wat afzonderlijk binnen het mandaat valt, kan samen een besluit van de sponsor vragen.',
+          q: 'Een projectleider mag wijzigingen tot twee dagen werk zelf goedkeuren. Komt er bij een project meer dan vijf dagen bij, dan beslist de sponsor. Deze maand keurde hij in één project vier wijzigingen van twee dagen goed. Mocht dat?',
+          options: ['Ja, want geen wijziging kostte meer dan twee dagen', 'Ja, zolang de einddatum van het project niet verschuift', 'Nee, want vier wijzigingen in een maand is te veel', 'Nee, want samen kosten ze het project acht dagen'],
+          answer: 'Nee, want samen kosten ze het project acht dagen',
+          why: 'Eigenlijk had hij bij de derde al naar de sponsor gemoeten: toen stond de teller op zes. Kleine wijzigingen lijken onschuldig, maar tellen op. Daarom kijk je per wijziging én naar het totaal. Een lijst met alle wijzigingen laat die teller zien.',
         },
       ],
       parts: [
@@ -1252,10 +1252,10 @@ export default {
           why: 'De tweede taak kan al beginnen terwijl de eerste nog loopt. Dat wint tijd zonder extra geld. Verandert er nog iets in de eerste taak, dan moet je wel werk overdoen. Extra monteurs kosten geld dat er niet is, en met een nieuw plan is het project nog even laat.',
         },
         {
-          q: 'Een project heeft een risicoreserve voor bekende risico’s en een managementreserve voor wat niemand zag aankomen. De risicoreserve is helemaal gebruikt. Nu kost een onverwacht probleem 10 duizend euro. Wie besluit of dat uit de managementreserve komt?',
-          options: ['De sponsor, want de managementreserve valt buiten het budget van de projectleider', 'De projectleider, omdat hij de risicoreserve beheert en dit onder zijn budget valt', 'De stuurgroep, maar pas nadat er een nieuw basisplan is goedgekeurd', 'De leverancier, via een claim voor de late leveringen'],
-          answer: 'De sponsor, want de managementreserve valt buiten het budget van de projectleider',
-          why: 'De projectleider gaat over zijn eigen budget, en daar zit de risicoreserve in. De managementreserve staat daarbuiten, omdat niemand vooraf kon zeggen waar het geld voor nodig is. Daarom beslist de sponsor er per keer over.',
+          q: 'De reserve voor bekende risico’s is op. Nu kost een probleem dat niemand zag aankomen 10.000 euro. In de managementreserve, een pot voor verrassingen buiten het projectbudget, zit nog genoeg. Wat doet de projectleider?',
+          options: ['Aan de sponsor vragen of hij die reserve mag gebruiken', 'Het uit die reserve betalen en het in het rapport melden', 'Een nieuw plan maken, met een hoger budget voor risico’s', 'Het bedrag uit het budget van een latere fase halen'],
+          answer: 'Aan de sponsor vragen of hij die reserve mag gebruiken',
+          why: 'Over de eigen reserve, voor bekende risico’s, beslist de projectleider zelf. De managementreserve valt buiten zijn budget, omdat niemand vooraf kon zeggen waar het geld voor nodig is. Daarom beslist de sponsor er per keer over. Achteraf melden is dus te laat, ook als het geld er is.',
         },
         {
           q: 'Een project blijft twee weken achterlopen en de stuurgroep kiest daarom een andere aanpak. Je vergelijkt de voortgang nog met het basisplan, het plan dat bij de start is goedgekeurd. Wat doe je met dat basisplan?',
@@ -1431,10 +1431,10 @@ export default {
           why: 'Wie al maanden tijd en geld in een eigen plan stak, gaat makkelijk door, ook als stoppen beter is. Dat heet escalatie van commitment. Bij de start speelt dat nog niet. Stopcriteria garanderen geen budget en vervangen de businesscase niet.',
         },
         {
-          q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor onder vier ogen?',
-          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
+          q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor als eerste, onder vier ogen?',
+          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Welk deel levert het snelst iets op, zodat we daarmee doorgaan?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
-          why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. De uitgaven of het team uitbreiden houden de focus op het verleden of op doorgaan.',
+          why: 'Die vraag kijkt vooruit, zonder het gewicht van eerdere keuzes. Wie vraagt hoeveel er al op is, kijkt terug. Wie vraagt naar extra mensen of naar het deel dat het snelst iets oplevert, gaat er al van uit dat jullie doorgaan. Dat kan de volgende vraag zijn, als het antwoord ja is.',
         },
       ],
       practice: [
@@ -1502,10 +1502,10 @@ export default {
       title: 'Een overlegritme dat werkt',
       pre: [
         {
-          q: 'Welk agendapunt voor de stuurgroep, het overleg waarin de sponsor de grote besluiten neemt, levert het meest waarschijnlijk een besluit op?',
-          options: ['“Pilot regio Noord: hoe staat het met de voortgang en de planning?”', '“Pilot: welke resultaten hebben we tot nu toe en wat vinden we daarvan?”', '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”', '“Wat betekent de pilot voor de volgende fase van het project?”'],
-          answer: '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”',
-          why: 'Alleen een punt dat om ja of nee vraagt levert een besluit op; een open vraag over voortgang, resultaten of de volgende fase levert een gesprek op.',
+          q: 'Volgende week praat de sponsor met zijn stuurgroep over jouw proef in één regio. Jij hebt een besluit nodig om verder te kunnen. Welk agendapunt helpt daarbij het meest?',
+          options: ['“Proef: hoe staat het met de voortgang en de planning?”', '“Proef: wat vinden we van de resultaten tot nu toe?”', '“Proef: vanaf week 12 ook in regio Noord, ja of nee?”', '“Proef: wat betekent dit voor de rest van het project?”'],
+          answer: '“Proef: vanaf week 12 ook in regio Noord, ja of nee?”',
+          why: 'Op een vraag met ja of nee moet iemand kiezen. Bij een open vraag over voortgang, resultaten of de toekomst zegt ieder wat hij ervan vindt. Dat is een nuttig gesprek, maar na afloop weet jij nog niet of je verder mag.',
         },
       ],
       parts: [
@@ -2469,15 +2469,15 @@ export default {
         },
         {
           q: 'In maand vier vraagt iemand: “Wie heeft dat eigenlijk besloten?” Waarom houd je een besluitenlijst bij?',
-          options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om vast te leggen wie de schuld krijgt als een besluit verkeerd uitpakt', 'Om het verslag van het overleg overbodig te maken'],
+          options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om te zien welke besluiten nog uitgevoerd moeten worden', 'Zodat je geen verslag van het overleg meer hoeft te maken'],
           answer: 'Om te voorkomen dat afgesloten discussies later weer opengaan',
-          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. Het is geen schuldregister en geen vervanging van het verslag. In maand vier herinnert iedereen zich graag de versie die hij zelf wilde.',
+          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. In maand vier herinnert ieder zich graag de versie die hij zelf wilde. Wat er nog moet gebeuren, staat op de actielijst. En bij een audit is de lijst handig, maar daar maak je hem niet voor.',
         },
         {
           q: 'Twee afdelingshoofden komen er niet uit over de volgorde van de lijnen en het besluit loopt vast. Jij gaat escaleren. Wat doe je?',
-          options: ['Naar de baas van één afdelingshoofd gaan en hem vragen zijn medewerker bij te sturen', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Wachten tot de volgende stuurgroep en het onder de rondvraag zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
+          options: ['De sponsor vragen om eerst zelf met de twee afdelingshoofden te gaan praten', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Het op de agenda van de stuurgroep van volgende maand zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
           answer: 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt',
-          why: 'Escaleer het besluit, niet de persoon: je legt het open besluit hoger neer, nadat je de betrokkenen hebt ingelicht. Naar iemands baas gaan maakt er een klacht van.',
+          why: 'Je legt het open besluit hoger neer, niet de personen. Met opties en een advies kan de sponsor meteen kiezen. Laat je hem eerst met de hoofden praten, dan begint de discussie opnieuw. Gaan ze ieder naar hun eigen baas, dan zijn er straks vier mensen die het oneens zijn. En een maand wachten kost een maand.',
         },
         {
           q: 'Je zet in een besluitnotitie: “Als er op de 15e geen besluit is, gaan we door met optie A.” Waarvoor dient dit?',
@@ -2486,15 +2486,15 @@ export default {
           why: 'Zegt niemand iets, dan staat het project niet stil. En wie optie A niet wil, weet dat hij vóór de 15e moet reageren. De sponsor kan nog steeds iets anders kiezen.',
         },
         {
-          q: 'Welk besluit neem je het best snel en zo laag mogelijk in de organisatie?',
+          q: 'Een projectteam wacht steeds op de directeur, ook voor kleine dingen. Jij wilt dat het sommige besluiten zelf en meteen neemt. Voor welke besluiten kan dat het best?',
           options: [
-            'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
-            'Een eenrichtingsdeur: een besluit dat moeilijk terug te draaien is',
-            'Een besluit waar de sponsor al een sterke mening over heeft',
-            'Een besluit met grote gevolgen voor de planning van het project',
+            'Besluiten die je makkelijk weer ongedaan maakt',
+            'Besluiten die daarna moeilijk terug te draaien zijn',
+            'Besluiten waar de sponsor een sterke mening over heeft',
+            'Besluiten met grote gevolgen voor de planning',
           ],
-          answer: 'Een tweerichtingsdeur: een besluit dat je makkelijk ongedaan kunt maken',
-          why: 'Een andere indeling van het bord draai je morgen weer terug. Daar hoeft geen directeur voor na te denken. Neem de tijd voor besluiten waar je niet meer van terugkomt, zoals een machine bestellen.',
+          answer: 'Besluiten die je makkelijk weer ongedaan maakt',
+          why: 'Zo’n besluit heet een tweerichtingsdeur: je kunt weer terug. Een andere indeling van het bord draai je morgen terug, en daar hoeft geen directeur over na te denken. Neem de tijd voor besluiten waar je niet meer van terugkomt, zoals een machine bestellen.',
         },
       ],
       practice: [
@@ -2641,10 +2641,10 @@ export default {
           why: 'Wat ontbreekt is een escalatieregel: hoe lang een probleem op een laag mag blijven voor het omhoog gaat. Een termijn om het op te lossen houdt het bij het team, een vaste dag per week kan per laag een week toevoegen en een sponsor bij de stand-up slaat de lagen over.',
         },
         {
-          q: 'Problemen gaan eerst naar de dagelijkse stand-up van een team (tier 1) en dan naar de projectleider met de werkstroomleiders (tier 2). Tier 2 bespreekt opnieuw de punten uit de stand-ups en loopt uit. Wat is de oplossing?',
-          options: ['Tier 2 beperken tot wat tier 1 niet kon oplossen', 'Tier 1 laten vervallen en de punten direct in tier 2 bespreken', 'Tier 2 verlengen met een half uur, zodat ook de details aan bod komen', 'Tier 2 vaker houden, zodat de punten kleiner blijven'],
-          answer: 'Tier 2 beperken tot wat tier 1 niet kon oplossen',
-          why: 'Anders wordt tier 2 een tweede tier 1 en kost het alleen tijd. Alleen wat de laag eronder niet kon oplossen gaat omhoog.',
+          q: 'Elk team heeft ’s ochtends een korte stand-up. Daarna overleggen de teamleiders met de projectleider. Dat tweede overleg duurt nu een uur, want ze lopen alle punten uit de stand-ups langs. Wat verander je het eerst?',
+          options: ['Teamleiders nemen mee waar hun eigen team niet uitkwam', 'Teamleiders krijgen vijf minuten de tijd voor hun punten', 'De stand-ups vervallen, en het tweede overleg blijft', 'Het tweede overleg wordt een mail met de punten per team'],
+          answer: 'Teamleiders nemen mee waar hun eigen team niet uitkwam',
+          why: 'Dan gaat het over de problemen waar de projectleider nodig is. Met vijf minuten per team is het sneller klaar, maar je bespreekt nog steeds wat al opgelost is, en voor het lastige punt is dan te weinig tijd. In een mail lost niemand samen iets op.',
         },
         {
           q: 'Een planner meldde een probleem in de stand-up van zijn team, met een voorstel erbij. Het ging omhoog tot aan de stuurgroep, en die zei nee. Waarom moet de planner dat “nee” toch te horen krijgen?',
@@ -2823,9 +2823,9 @@ export default {
         },
         {
           q: 'Fabriek en leverancier houden elk hun eigen lijst met problemen bij, een issuelog. In het projectoverleg noemen ze voor dezelfde levering een andere datum. Wat verandert er met één gezamenlijke log?',
-          options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen'],
-          answer: 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen',
-          why: 'Met twee lijsten gaat het overleg over de vraag welke datum klopt. Met één lijst is dat duidelijk en kun je praten over de oplossing. Wie een probleem oplost en wat er in het contract staat, verandert er niet door.',
+          options: ['De leverancier levert sneller, want hij ziet de problemen eerder', 'De fabriek kan beter bewijzen wie er te laat was', 'Er is minder overleg nodig, want de problemen staan op papier', 'Jullie gaan uit van één datum en praten over de oplossing'],
+          answer: 'Jullie gaan uit van één datum en praten over de oplossing',
+          why: 'Met twee lijsten gaat het overleg over de vraag welke datum klopt. Met één lijst is dat duidelijk en kun je praten over de oplossing. Een schuldige aanwijzen kan ook, maar daar komt de levering niet eerder door. En overleg blijft nodig: een lijst lost niets op.',
         },
       ],
       practice: [

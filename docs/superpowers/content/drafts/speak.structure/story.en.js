@@ -73,7 +73,7 @@ export default {
       said: 'What a colleague may say after a long story: “Right… and then?”',
       recall: [
         {
-          q: 'A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Choose all that apply.',
+          q: 'A story has a turn when something goes differently from what the teller thought. Four colleagues talk about their morning. Who tells a story like that? Select all that apply.',
           kind: 'all',
           hint: 'Where had the speaker expected something else?',
           options: [
@@ -264,21 +264,21 @@ export default {
           why: 'This is what was asked of you. That the archive had to be empty is the situation: it held for the whole company. That nobody went without files comes close, but by then you are at the result.',
         },
         {
-          q: 'In your appraisal you talk about a new cleaning schedule. You wrote the first version and the shift improved it. You want to show what you can do, and it has to be true. What is the best thing to say?',
+          q: 'In your appraisal a new cleaning schedule comes up. You wrote the first version, the shift cut four lines from it. Your manager asks how it came about. What is the best thing to say?',
           kind: 'best',
           hint: 'In which sentence can she tell your work and the shift’s apart?',
           options: [
-            '“We made a new schedule together and then we improved it.”',
-            '“I made a new schedule, and it is now being used at the line.”',
-            '“I wrote the first version; the shift took four lines out of it.”',
-            '“The shift made the schedule work; I just helped them a bit.”',
+            '“We made a schedule together, and it now works well.”',
+            '“I made a new schedule, and it is now up at the line.”',
+            '“I wrote the first version; the shift took four lines out.”',
+            '“The shift made it work; I just helped them a bit with it.”',
           ],
-          answer: '“I wrote the first version; the shift took four lines out of it.”',
-          close: '“We made a new schedule together and then we improved it.”',
-          why: 'She now knows what you did and what the shift did. “We” is a good answer when someone asks about the project, but this conversation is about you. “Helped them a bit” sounds kind, but your first version has vanished.',
+          answer: '“I wrote the first version; the shift took four lines out.”',
+          close: '“We made a schedule together, and it now works well.”',
+          why: 'She now knows what you did and what the shift did. “We” is a good answer when someone asks about the project, but this conversation is about you. If you just say “I”, you leave out the shift, and that will come out one day.',
         },
         {
-          q: 'You helped a team with the store for spare parts. Which sentences are a result? Choose all that apply.',
+          q: 'You helped a team with the store for spare parts. Which sentences are a result? Select all that apply.',
           kind: 'all',
           hint: 'Imagine someone asks what is different now from before you came.',
           options: [
@@ -458,7 +458,7 @@ export default {
           why: 'The planner has lost the trip, whoever runs the system can have the address updated, and customer service has something to put right with the customer.',
         },
         {
-          q: 'In a cheese warehouse the work ran late this morning. You have found out why. The plant manager asks about it and has one minute. What is the best first sentence?',
+          q: 'In a cheese warehouse the work ran late this morning. The plant manager asks you how that happened. He has one minute. Which first sentence gives him the best answer?',
           kind: 'best',
           hint: 'Which detail answers his question, and which one is about the fix?',
           options: [
@@ -472,7 +472,7 @@ export default {
           why: 'He asks why the morning ran late: four hours of standstill is the answer. The lamp comes after; that sentence belongs first when he asks how to prevent it. A lamp in the night is nicely told, but he has one minute.',
         },
         {
-          q: 'Your point: the customer can’t find the manual because it is at the bottom of the box. Which details can go? Choose all that apply.',
+          q: 'Your point: the customer can’t find the manual because it is at the bottom of the box. Which details can go? Select all that apply.',
           kind: 'all',
           hint: 'Take out one at a time and say the point again.',
           options: [
@@ -490,16 +490,16 @@ export default {
           why: 'The note and the place of the manual carry the point. That it was rewritten in May is about the manual too, but not about where it is. Take that out, along with lunch and the carrier, and nothing falls over. The lunch was surely good; it just does nothing for your point.',
         },
         {
-          q: 'You told the plant manager about a night when a machine stood still for four hours. He asks: “Was that once, or does it happen more often?” You have counted four reports since September. What do you say?',
+          q: 'You tell the plant manager about a night when a machine stood still for four hours. He asks: “Does that happen more often?” In the logbook you found four since September, three at night. What do you say?',
           hint: 'What does he need in order to compare it with his other problems?',
           options: [
-            '“More often, and this time it even took four hours.”',
-            '“There was one in November too. It went like this.”',
-            '“Four times since September. Three of those at night.”',
-            '“Often enough for us to really do something about it.”',
+            '“Yes. In November it stood still that long too, and then…”',
+            '“Yes, more often than you think. We really must act on it.”',
+            '“Four times since September, and three of those at night.”',
+            '“It’s mostly at night. In the daytime it happened once.”',
           ],
-          answer: '“Four times since September. Three of those at night.”',
-          why: 'He asks how often, so a count belongs there. “More often” is an answer, but you know more than that. Add the story from November, and he has two stories and still can’t compare it.',
+          answer: '“Four times since September, and three of those at night.”',
+          why: 'He asks how often. With a number and a period he can put this next to his other problems. “In the daytime once” is true, but he has to guess the total. A second story is gripping, but are there two or twenty? And “more often than you think” is your judgement; he wants to form his own.',
         },
         {
           q: 'You want a sign put up at the entrance. So you tell about a visitor who walked around in the rain, lost. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?',

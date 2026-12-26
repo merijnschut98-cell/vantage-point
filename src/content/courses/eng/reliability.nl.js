@@ -159,7 +159,7 @@ export default {
           why: 'Wat je ziet (vastgelopen) zegt nog niet hoe het kwam. De gebroken smeerfilm vertelt hoe het metaal kapotging, en de vergeten smeerronde waarom. Los je alleen het eerste op met een nieuw lager, dan komt de storing terug.',
         },
         {
-          q: 'Machines en leidingen kunnen op allerlei manieren kapotgaan. Bij welke van deze manieren kun je vooraf meten dat het eraan komt? Selecteer alles wat past.',
+          q: 'Machines en leidingen kunnen op allerlei manieren kapotgaan. Bij welke van deze manieren kun je vooraf meten dat het eraan komt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Slijtage van een tandwiel', 'Blikseminslag op een bovenleiding', 'Corrosie van een leiding', 'Een plotselinge blokkade in een machine'],
           answers: ['Slijtage van een tandwiel', 'Corrosie van een leiding'],
@@ -499,15 +499,15 @@ export default {
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
-          q: 'Een pomp valt voor de derde keer dit jaar uit: €6.000 kosten, 3 uur stilstand, geen knelpunt, geen gewonden. De fabriek onderzoekt de grondoorzaak (RCFA) bij een veiligheidsincident, meer dan €10.000, een knelpuntstop boven vier uur of een herhaalstoring. Wat geldt?',
+          q: 'Een pomp valt voor de derde keer dit jaar uit, met dezelfde schade. Elke keer kost dat € 2.000 en een uur, en de lijn loopt door. De onderhoudschef wil hem weer repareren. Wanneer onderzoek je de grondoorzaak?',
           options: [
-            'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
-            'Geen RCFA: het kost minder dan €10.000',
-            'Geen RCFA: het legde geen knelpunt langer dan vier uur stil',
-            'Wacht op een vierde storing: de trigger vraagt er vier in een jaar',
+            'Nu, want de reparatie haalt de oorzaak blijkbaar niet weg',
+            'Later, als één storing de fabriek echt veel geld kost',
+            'Later, als de lijn door de pomp stil komt te staan',
+            'Later, als de pomp nog eens uitvalt: nu kan het nog toeval zijn',
           ],
-          answer: 'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
-          why: 'Drie keer dezelfde storing betekent dat de reparatie de oorzaak niet wegneemt. De vierde komt dus ook. Daarom staat een herhaalstoring los op de lijst: één van de voorwaarden is genoeg, ook als geld en stilstand onder hun grens blijven.',
+          answer: 'Nu, want de reparatie haalt de oorzaak blijkbaar niet weg',
+          why: 'Drie keer dezelfde schade is geen toeval meer: de vierde komt ook. Daarom zet je een herhaalstoring apart op de lijst met redenen voor onderzoek, naast veiligheid, hoge kosten en lange stilstand. Eén van die redenen is genoeg, ook als elke storing los bekeken klein is.',
         },
         {
           q: 'PROACT, een methode voor oorzakenanalyse, kent drie soorten oorzaken. Een monteur plaatst een nieuwe afdichting maar spoelt de leiding niet door, waarna vuil de afdichting beschadigt. Wat voor oorzaak is het overgeslagen doorspoelen?',
@@ -943,7 +943,7 @@ export default {
           why: 'Een indeling helpt je kiezen: welke machine krijgt de monteur, het reservedeel en het geld eerst? Als driekwart voorrang heeft, heeft niets voorrang. Leg de lat hoger, bijvoorbeeld tot 10 à 20% in A valt.',
         },
         {
-          q: 'Een fabriek deelt haar machines in op hoe erg het is als ze uitvallen. De meest kritieke staan in klasse A. Wat krijgen die machines, als de fabriek de indeling echt gebruikt? Selecteer alles wat past.',
+          q: 'Een fabriek deelt haar machines in op hoe erg het is als ze uitvallen. De meest kritieke staan in klasse A. Wat krijgen die machines, als de fabriek de indeling echt gebruikt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Gebruik tot ze stukgaan, zonder onderhoud',
@@ -1176,7 +1176,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een FMEA is een tabel met hoe een machine kan falen, waardoor, en wat er dan gebeurt. Welke fouten komen vaak voor als een team zo’n tabel maakt? Selecteer alles wat past.',
+          q: 'Een FMEA is een tabel met hoe een machine kan falen, waardoor, en wat er dan gebeurt. Welke fouten komen vaak voor als een team zo’n tabel maakt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De tabel wordt na een belangrijke storing bijgewerkt',
@@ -1363,15 +1363,15 @@ export default {
           why: 'De N staat voor alle onderdelen van het net, de 1 voor het ene dat uitvalt. Een kabel kan altijd stukgaan, dus moet er een andere weg voor de stroom zijn. Zo kun je ook een onderdeel uitzetten voor onderhoud.',
         },
         {
-          q: 'Een installatie heeft vier gelijkrichters, waarvan er drie nodig zijn voor de volle belasting. Wat voor opzet is dat?',
+          q: 'Vier gelijkrichters maken samen gelijkstroom voor een installatie. Voor de volle belasting zijn er drie nodig. Wat voor opzet is dat?',
           options: [
-            'Een 3-uit-4-opzet: een gelijkrichter mag uitvallen',
+            'Een 3-uit-4-opzet: er mag er één uitvallen',
             'Een seriesysteem: de vier moeten tegelijk werken',
-            'Een 1-uit-2-opzet met extra reserve',
-            'Een opzet zonder redundantie, want drie zijn nodig',
+            'Een 1-uit-2-opzet: er mogen er twee uitvallen',
+            'Een opzet zonder reserve: drie zijn er nodig',
           ],
-          answer: 'Een 3-uit-4-opzet: een gelijkrichter mag uitvallen',
-          why: 'Bij k-uit-n zijn er n units en zijn er k nodig. Bij drie van vier mag er één uitvallen, dus er is redundantie.',
+          answer: 'Een 3-uit-4-opzet: er mag er één uitvallen',
+          why: 'Bij k-uit-n heb je n apparaten en zijn er k nodig. Hier heb je er vier en zijn er drie nodig, dus er mag er één uitvallen. Zo’n ingebouwde reserve heet redundantie. Vallen er twee uit, dan is er te weinig stroom.',
         },
         {
           q: 'Twee pompen krijgen stroom uit dezelfde kast en worden op dezelfde dag door dezelfde monteur onderhouden. Welke vraag legt de gedeelde oorzaken het scherpst bloot?',
@@ -2010,7 +2010,7 @@ export default {
           why: 'Onderhoud moet meer opleveren dan het kost. Hier lukt dat niet, en niemand loopt gevaar, dus wachten tot het stukgaat is de goedkoopste keuze. Leg wel een onderdeel klaar als het vaak nodig is. Bij een veiligheidsrisico mag je dit niet kiezen.',
         },
         {
-          q: 'RCM is een methode die met zeven vragen bepaalt welk onderhoud een machine nodig heeft. Welke van deze vragen horen daarbij? Selecteer alles wat past.',
+          q: 'RCM is een methode die met zeven vragen bepaalt welk onderhoud een machine nodig heeft. Welke van deze vragen horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Wie heeft de machine ingekocht?',
@@ -2207,15 +2207,15 @@ export default {
           why: 'Wie meer werk vooraf plant, ziet dat meteen in dit cijfer. Minder stilstand en lagere kosten volgen pas maanden later. Zo kun je bijsturen voordat het te laat is. Een cijfer dat vooruitloopt op het resultaat heet een voorlopende indicator (leading indicator).',
         },
         {
-          q: 'Je hebt uitgezocht welke storing elke onderhoudstaak moet voorkomen. Bij één controle is er geen enkele te vinden, en ze is ook niet verplicht. Wat doe je ermee?',
+          q: 'Elke maand maakt een monteur een tandwielkast open om erin te kijken. Verplicht is het niet, en je vindt geen storing die hij ermee voorkomt. Hij zegt: “Een extra controle kan geen kwaad.” Wat doe je?',
           options: [
-            'Laten staan, want een extra controle kan geen kwaad',
-            'Schrappen, of vervangen door een taak die iets voorkomt',
-            'Voor de zekerheid twee keer zo vaak laten uitvoeren',
-            'Vanaf nu door de operators laten doen',
+            'Laten staan, want hij kent deze machine het best',
+            'Schrappen, en de uren aan een andere storing besteden',
+            'Eens per kwartaal laten doen, als veilige middenweg',
+            'Aan de operators geven, dan kost het geen monteur',
           ],
-          answer: 'Schrappen, of vervangen door een taak die iets voorkomt',
-          why: 'De controle kost elke keer tijd en levert niets op. Ze kan zelfs schade geven: een deksel dat vaak opengaat, laat vuil binnen. Die uren kun je beter besteden aan een storing die wel voorkomt.',
+          answer: 'Schrappen, en de uren aan een andere storing besteden',
+          why: 'Het kan wel kwaad: met elk openen komt er vuil in de kast. En de uren leveren niets op. Eens per kwartaal of door een operator blijft het een taak zonder doel. Een taak houd je als je kunt zeggen welke storing ze voorkomt.',
         },
         {
           q: 'Een fabriek zoekt de diepere oorzaak pas uit bij een herhaalstoring, want elke storing uitzoeken kost te veel tijd. Bij welke pomp doet ze dat?',
@@ -2674,7 +2674,7 @@ export default {
           why: 'Vijfhonderd kleppen die elk een jaar draaien geven 500 unitjaren. Vallen er 5 uit, dan is de kans 5 gedeeld door 500: 1% per jaar. Eén gedeeld door 1% geeft een MTBF van 100 jaar. Elke stap heeft het getal van de vorige nodig.',
         },
         {
-          q: 'De MTBF is de gemiddelde tijd tussen storingen: de draaitijd gedeeld door het aantal storingen. Wat maakt zo’n getal misleidend? Selecteer alles wat past.',
+          q: 'De MTBF is de gemiddelde tijd tussen storingen: de draaitijd gedeeld door het aantal storingen. Wat maakt zo’n getal misleidend? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Rekenen met een lange reeks storingen',
@@ -2824,16 +2824,16 @@ export default {
       said: 'Wat engineers zeggen: “De reparatie duurde een uur. De andere vier waren de wandeling naar het magazijn en het zoeken naar de sleutel.”',
       recall: [
         {
-          q: 'Je wilt weten welk deel van de tijd een machine echt kan draaien, met al het wachten na een storing meegerekend. Dat heet de operationele beschikbaarheid. Welke twee dingen heb je daarvoor nodig?',
+          q: 'Je wilt weten welk deel van de tijd een machine echt kan draaien, met ook het wachten na een storing meegerekend (de operationele beschikbaarheid). Welke twee gegevens heb je nodig?',
           hint: 'Teken een week als tijdlijn met blokken draaien en blokken stilstand. Waardoor verandert het beeld van die lijn?',
           options: [
-            'De aanschafprijs van de machine en hoe oud die is',
-            'Het aantal bedieners van de machine en hun ploegen',
-            'De tijd tussen inspecties en hoe lang elke inspectie duurt',
-            'De tijd tussen storingen en hoe lang elke stop duurt',
+            'De tijd tussen storingen, en hoelang het sleutelen duurt',
+            'De kosten per storing, en hoe vaak er een storing is',
+            'De draaiuren per week, en het aantal goede producten',
+            'De tijd tussen storingen, en hoelang elke stop duurt',
           ],
-          answer: 'De tijd tussen storingen en hoe lang elke stop duurt',
-          why: 'Draait een machine steeds 90 uur en staat ze dan 10 uur stil, dan kan ze 90% van de tijd draaien. Je verbetert dat dus op twee manieren: minder vaak storing, of korter stil. De prijs en het aantal bedieners veranderen die uren niet.',
+          answer: 'De tijd tussen storingen, en hoelang elke stop duurt',
+          why: 'Draait een machine steeds 90 uur en staat ze dan 10 uur stil, dan kan ze 90% van de tijd draaien. Tel je alleen het sleutelen, dan vergeet je het wachten op een monteur of een onderdeel, en lijkt het beter dan het is. Verbeteren kan dus door minder storingen én door kortere stops.',
         },
         {
           q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van de stilstand van de pers?',
@@ -2847,15 +2847,15 @@ export default {
           why: 'De lijn erachter kan het verloren uur later inhalen, dus er gaat geen verkoop verloren. Je betaalt wel extra uren om bij te komen. Bij een bottleneck is dat anders: wat je daar mist, haal je nergens meer in, en dan telt de volle marge.',
         },
         {
-          q: 'Een machine stond 24 uur stil: 4 uur sleutelen en 20 uur wachten. De inherente beschikbaarheid laat zien wat de machine zelf kan, de operationele wat de fabriek echt merkt. Welk deel van deze stop telt in de operationele mee en in de inherente niet?',
+          q: 'Een machine stond 24 uur stil: 4 uur sleutelen, en 20 uur wachten op een onderdeel. De directeur zegt: “Dit ontwerp deugt niet, we kopen een andere.” Wat stel je voor?',
           options: [
-            'De stop die vooraf voor onderhoud was gepland',
-            'De 4 uur dat de monteur echt aan het werk was',
-            'De 20 uur wachten op mensen en onderdelen',
-            'De uren waarin de machine gewoon draaide',
+            'Akkoord, want een dag stilstand komt door het ontwerp',
+            'Eerst de monteurs trainen, zodat ze sneller sleutelen',
+            'Eerst het onderdeel op voorraad leggen, dat scheelt het meest',
+            'Eerst meer onderhoud plannen, want dan telt de stop niet mee',
           ],
-          answer: 'De 20 uur wachten op mensen en onderdelen',
-          why: 'Wachten ligt aan de organisatie en niet aan de machine. Het verschil tussen de twee cijfers laat dus zien wat je met planning en voorraad kunt winnen. Hier is dat 20 van de 24 uur, veel meer dan met sneller sleutelen.',
+          answer: 'Eerst het onderdeel op voorraad leggen, dat scheelt het meest',
+          why: '20 van de 24 uur liggen aan de organisatie, niet aan de machine. Sneller sleutelen kan hooguit 4 uur schelen. Twee cijfers laten dit zien: de inherente beschikbaarheid telt alleen het sleutelen, de operationele ook het wachten. Een groot verschil daartussen los je op met voorraad en planning.',
         },
         {
           q: 'Twee assets halen allebei 99% beschikbaarheid over het jaar. De ene stond één keer lang stil, de andere vaak kort. Wat klopt?',
@@ -2880,7 +2880,7 @@ export default {
           why: 'Verloren tijd is storingen maal stilstand per storing. Het wachten verkorten verkleint de tweede factor, net zoals een hogere MTBF de eerste verkleint.',
         },
         {
-          q: 'Een machine was vorige maand 95% van de tijd beschikbaar. Je baas wil weten wat er misging. Wat meld je naast dat percentage? Selecteer alles wat past.',
+          q: 'Een machine was vorige maand 95% van de tijd beschikbaar. Je baas wil weten wat er misging. Wat meld je naast dat percentage? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Wat de machine bij aankoop kostte', 'Hoe vaak de machine stilstond', 'Hoe lang een stop duurde', 'Hoeveel klanten er zijn bediend'],
           answers: ['Hoe vaak de machine stilstond', 'Hoe lang een stop duurde'],
@@ -3044,10 +3044,10 @@ export default {
           why: 'Zonder reserve sta je bij een storing stil tot het nieuwe deel er is. Is de kans op zo’n storing 5% per jaar en kost het wachten €400.000, dan is dat €20.000 per jaar. Vergelijk dat met wat bewaren per jaar kost.',
         },
         {
-          q: 'Een reservedeel op de plank kost elk jaar geld: rente, ruimte, verzekering en waardeverlies. Hoeveel is dat volgens de vuistregel samen per jaar?',
-          options: ['Zo’n 2 tot 5% van de waarde', 'Zo’n 5 tot 10% van de waarde', 'Zo’n 50% van de waarde', 'Zo’n 15 tot 25% van de waarde'],
-          answer: 'Zo’n 15 tot 25% van de waarde',
-          why: 'Alleen de rente en de ruimte kosten al een flink deel; veroudering en verzekering komen erbij. Een reductor van €80.000 kost je zo €12.000 tot €20.000 per jaar. Zet dat naast de stilstand die hij voorkomt.',
+          q: 'Een fabriek wil een tandwielkast van 80.000 euro als reserve op de plank leggen. Finance rekent met 3.000 euro rente per jaar en verder niets. Welke schatting van de kosten per jaar is het meest compleet?',
+          options: ['Zo’n 4.000 euro: rente en een plek op de plank', 'Zo’n 7.000 euro: rente, ruimte en verzekering', 'Zo’n 40.000 euro: na twee jaar is hij niets meer waard', 'Zo’n 16.000 euro: ook de waarde die hij verliest telt mee'],
+          answer: 'Zo’n 16.000 euro: ook de waarde die hij verliest telt mee',
+          why: 'Een deel op de plank kost rente, ruimte en verzekering. Het veroudert ook, en past misschien niet meer als de machine wordt vervangen. Samen rekent men vaak 15 tot 25% van de waarde per jaar, een vuistregel: hier 12.000 tot 20.000 euro. Zet dat naast de stilstand die de kast voorkomt.',
         },
         {
           q: 'Een fabriek heeft voor €80.000 een reservereductor liggen, omdat een nieuwe negen maanden levertijd heeft. Door welke verandering kan ze zonder die reserve?',
@@ -3072,10 +3072,10 @@ export default {
           why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt.',
         },
         {
-          q: 'Motoren en pompen die voor revisie naar een werkplaats gaan en terugkomen: tot welke groep reservedelen horen ze?',
-          options: ['Verbruiksdelen: die gebruik je op en bestel je weer bij', 'Revisiedelen: die laat je opknappen en gebruik je opnieuw', 'Verzekeringsdelen: die liggen klaar voor een zeldzame ramp', 'Dode voorraad: die ligt er zonder dat iemand ze nodig heeft'],
-          answer: 'Revisiedelen: die laat je opknappen en gebruik je opnieuw',
-          why: 'Een motor opknappen is veel goedkoper dan een nieuwe kopen. Hij gaat dus steeds rond: van de machine naar de werkplaats en terug op de plank. Zorg dat er een klaarligt terwijl de andere weg is.',
+          q: 'Een fabriek stuurt versleten motoren naar een werkplaats en legt ze daarna weer op de plank. Bij welke groep reservedelen horen ze?',
+          options: ['Verbruiksdelen: je bestelt nieuwe bij zodra er weinig liggen', 'Revisiedelen: er ligt er een klaar terwijl de andere weg is', 'Verzekeringsdelen: je hebt ze zelden nodig, maar dan meteen', 'Dode voorraad: de machine waar ze bij horen is weg'],
+          answer: 'Revisiedelen: er ligt er een klaar terwijl de andere weg is',
+          why: 'Een versleten motor laat je opknappen, vaak goedkoper dan een nieuwe kopen. Hij gaat dus rond: van de machine naar de werkplaats en terug op de plank. Een verbruiksdeel, zoals een filter, gooi je weg en bestel je opnieuw. Een verzekeringsdeel ligt er vooral voor een zeldzame, dure storing.',
         },
         {
           q: 'In een magazijn ligt vaak dode voorraad: delen die geld en ruimte kosten en waar niemand nog iets aan heeft. Welke van deze horen daarbij? Kies alle juiste antwoorden.',

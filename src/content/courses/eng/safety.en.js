@@ -108,16 +108,16 @@ export default {
           why: 'RI&E is the Dutch risk inventory and evaluation. An employer has to know what could injure people or make them ill, and what is being done about it: who, what and when. That is in article 5 of the Arbowet. The inspectorate can ask for it, but does not write it.',
         },
         {
-          q: 'Fine and Kinney give a risk a score: probability × exposure × effect. People used to work beside a conveyor for hours. Now they walk past it once a shift. The chance of an accident each time and the injury stay the same. Which part of the score goes down?',
+          q: 'A risk score is probability × exposure × effect. People used to work beside a conveyor all day; now they walk past it once a shift. The conveyor itself has not been changed. Which part of the score goes down?',
           options: [
-            'The probability, since that factor counts how often people are near the conveyor',
-            'The exposure, since people now spend far less time at the conveyor',
-            'The effect, since a person passing once would be hurt less badly',
-            'No part of it, since the conveyor itself has not been changed',
+            'The probability, because they surely pay more attention now',
+            'The exposure, because they are near it for much less time',
+            'The effect, because someone walking past gets hurt less badly',
+            'No part of it, because the conveyor has not become safer',
           ],
-          answer: 'The exposure, since people now spend far less time at the conveyor',
+          answer: 'The exposure, because they are near it for much less time',
           hint: 'Look at what stays the same in the story and at what changed.',
-          why: 'Exposure is how often or how long people are near the hazard, and only that has changed. Probability is the chance that things go wrong while you are there. The conveyor itself is as dangerous as before: the score is lower, but the risk is not gone.',
+          why: 'Exposure is how often or how long people are near the hazard. Probability is the chance that things go wrong while you are there, and the effect is how bad that is; those stay the same. The conveyor is as dangerous as before: the score is lower, but the risk is not gone.',
         },
         {
           q: 'In a woodworking shop a lot of sawdust hangs in the sawing area. The director wants to act quickly and considers dust masks for everyone. Which improvement is stronger than those masks?',
@@ -139,11 +139,11 @@ export default {
           why: 'Without a ladder nobody can fall off it: the hazard is gone. Other paint is still there but does less harm. A hood dampens the noise for everyone. Hearing protection only helps the person wearing it, so that is the weakest kind.',
         },
         {
-          q: 'Many companies give a risk a score according to Fine and Kinney: likelihood × exposure × consequence. People estimate those three numbers themselves. Which statements about the score are true? Select all that apply.',
+          q: 'Two colleagues give the same job a risk score: likelihood × exposure × consequence (Fine and Kinney). One arrives at 60, the other at 240. What is true? Select all that apply.',
           kind: 'all',
-          options: ['A low score proves the task is safe', 'It puts risks in order, so you can start with the biggest', 'The line between a low and a high risk is the same in any company', 'Two people can score the same task far apart', 'It replaces the required risk assessment (RI&E)'],
-          answers: ['It puts risks in order, so you can start with the biggest', 'Two people can score the same task far apart'],
-          why: 'The numbers are estimates, so two people can end up far apart and a low score proves nothing. You do see which risk needs attention first. Companies set the line between low and high themselves. The score helps with the required risk assessment (RI&E) but does not replace it.',
+          options: ['The lowest score has proved that the job is safe', 'The score helps to choose which risk you tackle first', 'One of the two must have made a calculation error', 'Such differences are common, because these are estimates', 'With this score the mandatory risk assessment is no longer needed'],
+          answers: ['The score helps to choose which risk you tackle first', 'Such differences are common, because these are estimates'],
+          why: 'People estimate likelihood, exposure and consequence themselves, and then the results soon differ. So talk about the difference: what did the other person see? Using a low score as proof of safety is dangerous. And the mandatory risk assessment (in Dutch: RI&E) is still needed.',
         },
       ],
       situation: {
@@ -650,9 +650,9 @@ export default {
       pre: [
         {
           q: 'A packaging machine has stopped and its emergency stop (the red mushroom button) is pressed. Can a technician now safely reach in to clear a jam?',
-          options: ['Yes: the emergency stop cuts the power to the machine', 'Yes, as long as a colleague keeps watch at the button', 'No: a stop is not isolation; isolate, lock and verify', 'Yes, once the machine has had time to cool down'],
-          answer: 'No: a stop is not isolation; isolate, lock and verify',
-          why: 'An emergency stop can be reset by someone else or fail, and it does not release stored energy such as air pressure or a raised load.',
+          options: ['Yes: the emergency stop takes the energy off the machine', 'Yes: as long as a colleague stays at the button', 'No: first isolate the energy, lock it and test', 'No: the technician has to wait until it has cooled down'],
+          answer: 'No: first isolate the energy, lock it and test',
+          why: 'An emergency stop can fail or be reset by someone else. Nor does it release stored energy, such as air pressure or a raised load. Cooling down alone does not help against that. So stopping is not yet safe isolation from the energy.',
         },
       ],
       parts: [
@@ -744,9 +744,9 @@ export default {
         },
         {
           q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
-          options: ['Cut the lock off at once, since the supervisor is responsible for the machine and the crew', 'A colleague hangs their own lock over the first lock and then starts the work on the machine', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again as soon as somebody has found the spare key to that lock'],
-          answer: 'The written procedure: try to reach the technician, check the machine, the supervisor decides',
-          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide.',
+          options: ['Cut the lock off, after a colleague has looked inside the machine', 'Hang your own lock beside it, check the machine and then start', 'The fixed procedure: call them, check, the supervisor decides', 'Get the spare key from the supervisor and open the lock'],
+          answer: 'The fixed procedure: call them, check, the supervisor decides',
+          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide. Cutting, a spare key or starting with their lock still on is life-threatening.',
         },
         {
           q: 'A technician locks the main switch of an extruder with their own lock, but leaves the compressed air valve open: “that has nothing to do with the motor”. What is wrong here?',
@@ -894,11 +894,11 @@ export default {
           why: 'The person in control of the work leads one job and is on the spot. They know what was agreed and can stop or change the work. The person in control of the installation oversees the whole and gives permission beforehand. An instructed person may do a defined task, but not decide about the job.',
         },
         {
-          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'A technician is skilled, but has no written appointment from the employer for this installation. May he work on it as a VP, a skilled person?',
-          hint: 'Being skilled and holding a role are two things. Who gives the role, and how is it recorded?',
-          options: ['Yes: skill and experience are what really count', 'No: he needs the written appointment for it', 'Yes, if a colleague confirms in writing that he is skilled', 'Yes, if he holds a valid VCA safety certificate'],
-          answer: 'No: he needs the written appointment for it',
-          why: 'The employer has to check beforehand that someone knows this installation, and puts that in writing. That way everyone knows who may do what. Someone who is good at another installation may not know the dangers here. A VCA certificate is about general safety.',
+          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'An experienced electrician from another company helps out in your plant for a day. He knows this type of switch cabinet well and has a VCA safety certificate. May he work on it?',
+          hint: 'Being able to do something and being allowed to are two things. Who decides on the second?',
+          options: ['Yes, because his experience and certificate are enough', 'No, he first has to be appointed in writing', 'Yes, as long as one of your colleagues watches', 'No, he first has to take a course on this cabinet'],
+          answer: 'No, he first has to be appointed in writing',
+          why: 'The employer checks beforehand that someone knows this installation and records what he may do. A skilled person may not know the dangers here, so just starting is dangerous, even with a colleague present. A VCA certificate is about general safety. A course is not always needed, the appointment is.',
         },
         {
           q: 'In electrical work someone can be a VP (skilled person) or a VOP (instructed person). What is the difference?',
@@ -1382,11 +1382,11 @@ export default {
           why: 'Whoever goes through the door can reach the moving parts. The switch stops them by itself, without anyone having to think of it. And it keeps a colleague from starting up while someone is still inside. This is called an interlocked guard.',
         },
         {
-          q: 'A press only closes if the operator holds two buttons with both hands. A colleague stands next to it and passes the sheets. Who is protected by those two buttons?',
+          q: 'A press only closes when the operator holds a button with each hand. A colleague stands next to it and passes the sheets. Who is protected by those two buttons?',
           hint: 'Think of where the hands of the person pressing are, and where a colleague’s hands could be.',
-          options: ['Everyone who is standing around the press at that moment', 'The colleague, who does not have to touch the buttons', 'Anyone who has been trained to work with this press', 'The operator, whose hands cannot be under the press'],
-          answer: 'The operator, whose hands cannot be under the press',
-          why: 'The buttons keep two hands busy, and those are the operator’s. The colleague’s hands are free and can still get under the press. They need other protection, such as a fence or a light curtain.',
+          options: ['Both of them, because without the buttons the press stays open', 'The colleague, because he does not have to hold a button', 'Everyone who has been trained to work with this press', 'Only the operator, because his hands are kept on the buttons'],
+          answer: 'Only the operator, because his hands are kept on the buttons',
+          why: 'The colleague’s hands are free. If the operator presses while he passes a sheet, his hand can be under the press. That is extremely dangerous. He needs other protection, such as a fence or a light curtain. Training does not stop a press.',
         },
         {
           lintOk: 'The question asks for a name: resetting after a trip is the neighbouring, permitted action.', q: 'A light curtain keeps stopping a machine when nobody is there. A mechanic puts a wire in the cabinet, so the curtain can no longer stop the machine. What has he done?',
@@ -1549,16 +1549,16 @@ export default {
           why: 'No machine is completely free of risk. A blade has to stay sharp, even behind a cover. The user needs to know what can still happen, so that they can allow for it. That is why it is in the manual.',
         },
         {
-          q: 'A light curtain stands so far from a press that the press stops before your hand gets there. Now the press gets a heavier die and runs faster. The brake stays the same. What does that mean for the distance of the curtain?',
+          q: 'A light curtain stands so far from a press that the press stops before your hand gets there. Now the press gets a heavier die and runs faster. The brake stays the same. Is the distance still right?',
           options: [
-            'The distance needs a new check, since the same brake now takes longer to stop the press fully',
-            'The distance stays valid, since a brake that was not touched stops the press in the same time',
-            'The distance needs a new check, since a heavier die makes the curtain respond more slowly',
-            'The distance needs a new check, since the hand now approaches faster than the standard assumes',
+            'Check again: the press now takes longer to stop',
+            'It is still right: the brake has not changed',
+            'Check again: the light curtain now reacts more slowly',
+            'It is still right: your hand does not get there faster',
           ],
-          answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
+          answer: 'Check again: the press now takes longer to stop',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. The curtain still reacts just as quickly, and your hand does not move faster because the press does.',
+          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. Then your hand is there before the press has stopped. So working on because the brake or your hand is the same is dangerous. The curtain still reacts as quickly.',
         },
         {
           q: 'A light curtain on a press has to sit far enough away for the press to stop before a hand arrives. Why measure the stopping time of this press, rather than take it from the catalogue?',
@@ -1573,10 +1573,10 @@ export default {
           why: 'The other three are in the manual. But the danger is often in the jobs in between, with the guard open. How that really goes is known by the people who do it. So walk along with them.',
         },
         {
-          q: 'A light curtain stops a press when a hand goes through it. A department wants to move the curtain closer to the press, because floor space is tight. What do you ask first?',
-          options: ['Whether the operators are happy with the new spot for the curtain', 'Whether the curtain is not too old to still fit the press', 'How fast the press stops, and whether the distance is right', 'Whether the new spot is easy to keep clean and to reach for service'],
-          answer: 'How fast the press stops, and whether the distance is right',
-          why: 'A press that takes longer to stop needs more distance. Brakes wear, so you measure how long it takes today. Without that measurement you do not know whether a hand gets there before the stop. Space and convenience come after that.',
+          q: 'A light curtain stops a press when a hand goes through it. The department is short of floor space and wants to move the curtain much closer to the press. What do you ask first?',
+          options: ['When the light curtain was last inspected', 'Whether the operators can still reach in easily', 'How long the press moves on after the stop signal', 'How much floor space the department gains by it'],
+          answer: 'How long the press moves on after the stop signal',
+          why: 'The press does not stand still at once. The longer it keeps moving, the further away the curtain has to be; otherwise a hand gets there before the stop, and that is extremely dangerous. Brakes wear, so you measure it today. An approved curtain in the wrong place does not help.',
         },
       ],
       practice: [
@@ -1716,10 +1716,10 @@ export default {
           why: 'Say a switch on the gate gets stuck. A system that checks itself notices this and stops the machine. Without that check you only find out when someone opens the gate and the machine keeps running. The more of these faults it finds by itself, the higher the coverage.',
         },
         {
-          q: 'A robot stops as soon as someone opens the door in its fence. A contractor has changed the software for that. What has to happen before the robot runs again?',
-          options: ['The robot gets a new CE marking from the contractor', 'The change goes into the maintenance logbook of the machine', 'Someone tests that the robot still stops, even with a fault', 'The robot does a trial run while the safety manager looks on'],
-          answer: 'Someone tests that the robot still stops, even with a fault',
-          why: 'A small change in the software can knock out the stop without anyone noticing. An ordinary trial run does not show that, because nothing goes wrong in it. So you test the stop itself, with a simulated fault too. That is called validation.',
+          q: 'A robot stops as soon as someone opens the door in its fence. A contractor has changed something in that software. What has to happen before the robot runs again?',
+          options: ['The contractor states on paper that the stop still works well', 'Someone records the change and informs the operators', 'Someone tests the stop again, with a simulated fault too', 'Someone opens the door once and sees if the robot stops'],
+          answer: 'Someone tests the stop again, with a simulated fault too',
+          why: 'A small change can knock out the stop without anyone noticing. Opening the door once is too little: the stop must also work when a wire is loose or a contact sticks. Relying on paper only is dangerous. Such a test is called validation.',
         },
         {
           q: 'How surely a robot stops when its fence opens has a level: a is the lowest, e the highest. At e the chance of a dangerous failure is below one in ten million per hour. Which chance goes with the level below it, d?',
@@ -2057,10 +2057,10 @@ export default {
           why: 'People keep reporting when honest mistakes aren’t punished, while reckless behaviour is still addressed.',
         },
         {
-          q: 'A technician reports that last week a gas cylinder nearly fell off a trolley, in a place where nobody stood. The crew wants to close the report because nothing happened. What is the best response?',
-          options: ['Note the report and wait to see whether it happens again', 'Ask the technician why the cylinder was not secured better', 'Walk to the trolley together and look at why the cylinder could fall', 'Send a message about careful handling of gas cylinders'],
-          answer: 'Walk to the trolley together and look at why the cylinder could fall',
-          why: 'A near miss is a free lesson. Looking at the spot together shows what in the system made the fall possible, without a question of blame.',
+          q: 'A technician reports that a gas cylinder nearly fell off a trolley. There was nobody nearby. The shift lead wants to close the report: “Nothing happened.” What is the best response?',
+          options: ['Keep the report, in case it happens another time', 'Find out who had secured the gas cylinder, and speak to him', 'Look at the trolley together to see how this could happen', 'Send the crew a message telling them to be careful'],
+          answer: 'Look at the trolley together to see how this could happen',
+          why: 'Next time there may be someone there. At the trolley you see what is wrong, such as a broken strap. You solve that before things really go wrong. If you look for someone to blame, nobody reports anything any more. A message does not change the trolley, and waiting is dangerous.',
         },
       ],
       practice: [
@@ -2354,16 +2354,16 @@ export default {
       said: 'What safety managers say: “LTIF tells me how last year went. I want to know what’s about to go wrong.”',
       recall: [
         {
-          q: 'A group report puts two plants in order of their number of lost-time injuries. The large plant scores worse than a small workshop. How should the two be compared fairly?',
+          q: 'A large plant had more accidents that kept someone at home than a small workshop. In the workshop most people work part-time. How do you compare the two fairly?',
           options: [
-            'Per hour worked, since that shows for how long people were at risk there',
-            'Per opening hour, since a site that opens longer has more chances for harm',
-            'Per euro of turnover, since income is what both plants are there to earn',
-            'Per plant, since a count of real injuries is a fact and a rate is an estimate',
+            'Per hour worked, as that is how long people were at risk',
+            'Per opening hour, as longer hours give more chance',
+            'Per employee, as the plant has many more people',
+            'Per product made, as that shows how busy the plant is',
           ],
-          answer: 'Per hour worked, since that shows for how long people were at risk there',
+          answer: 'Per hour worked, as that is how long people were at risk',
           hint: 'Think about what differs between the two sites besides the injuries.',
-          why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and turnover do not measure how long people were exposed.',
+          why: 'A rate sets the injuries against the hours people worked. Per employee seems fair, but someone who works part-time is at risk for fewer hours and still counts just as much. Opening hours and products do not measure how long people were exposed.',
         },
         {
           q: 'TRIR and LTIF are two figures for injuries per hour worked. What does the TRIR count differently from the LTIF?',
@@ -2562,11 +2562,11 @@ export default {
       ],
       practice: [
         {
-          q: 'The procedure says how a job should be done. On the floor it often goes a little differently. Which statements about that gap are right? Select all that apply.',
+          q: 'Technicians often do a job a little differently from what the procedure says. They tell you so honestly. The plant manager asks what to do about it. What do you advise? Select all that apply.',
           kind: 'all',
-          options: ['It shows you which people work carelessly', 'It is normal, because no day goes as planned', 'If the night shift cannot follow the procedure, the procedure has to change', 'It goes away with a campaign to follow the procedure', 'Asking how the job really goes helps, even when nothing went wrong'],
-          answers: ['It is normal, because no day goes as planned', 'If the night shift cannot follow the procedure, the procedure has to change', 'Asking how the job really goes helps, even when nothing went wrong'],
-          why: 'Whoever wrote the procedure did not know every situation. People adapt to get the work done. Punishment or a campaign does not change the situation; you just hear less about it. By asking you find out what has to improve in the procedure or the work.',
+          options: ['Find out who works carelessly and speak to those people', 'See it as a sign that the procedure and the work do not fit well', 'If the night shift cannot follow the procedure, change it safely', 'Start a campaign: “Follow the procedure”', 'Ask how the job really goes, even when nothing went wrong'],
+          answers: ['See it as a sign that the procedure and the work do not fit well', 'If the night shift cannot follow the procedure, change it safely', 'Ask how the job really goes, even when nothing went wrong'],
+          why: 'Whoever wrote the procedure did not know every situation. Punishment or a campaign does not change that; you just hear less about it. If you ask, you find out what has to improve. If they skip a safety step, that does stop at once: it is dangerous. Find out which risk that step controls and make it workable.',
         },
         {
           q: 'Hudson’s ladder is a model of safety culture in a company. Which attitude or way of working goes with each rung?',

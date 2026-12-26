@@ -111,7 +111,7 @@ export default {
           why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
         {
-          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Pick all that apply.',
+          q: 'A friend is buying a first home and asks how a mortgage works. Which statements can you give as correct? Select all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the bank and the borrower promise each other.',
           options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest from tax however you repay'],
@@ -605,7 +605,7 @@ export default {
           why: 'There is a personal pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
-          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
+          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Select all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
           options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that such a choice weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],

@@ -106,11 +106,11 @@ export default {
           why: 'Vermogen is spanning maal stroom. Wordt de spanning 25 keer kleiner en blijft het vermogen gelijk, dan moet de stroom 25 keer groter worden. Daarom zitten er aan de kant van 400 volt veel dikkere koperen staven.',
         },
         {
-          q: 'Uit een accu komt gelijkstroom, die niet op en neer gaat zoals de stroom uit een stopcontact. Iemand sluit een accu aan op een transformator om een lagere spanning te krijgen. Wat komt er aan de andere kant uit?',
-          options: ['Niets: de koperdraden van beide kanten raken elkaar niet', 'Niets: een transformator werkt met stroom die op en neer gaat', 'Een lagere spanning: de verhouding tussen de draden blijft gelijk', 'Een lagere spanning: het magneetveld blijft in het ijzer hangen'],
-          answer: 'Niets: een transformator werkt met stroom die op en neer gaat',
+          q: 'Een transformator maakt van 230 volt uit het stopcontact 23 volt. Iemand sluit er een accu van 12 volt op aan, die gelijkstroom geeft. Wat komt er aan de andere kant uit?',
+          options: ['Niets, want de draden van beide kanten raken elkaar niet', 'Niets, want bij gelijkstroom staat het magneetveld stil', '1,2 volt, want de verhouding tussen de draden blijft gelijk', '1,2 volt, want het ijzer geeft de stroom van de accu door'],
+          answer: 'Niets, want bij gelijkstroom staat het magneetveld stil',
           hint: 'Bedenk wat er in de kern moet gebeuren voordat de tweede wikkeling spanning krijgt.',
-          why: 'De ene kant maakt een magneetveld, en pas als dat verandert wekt het aan de andere kant spanning op. De draden hoeven elkaar daarvoor niet te raken. Doe dit niet na: de stroom kan hoog oplopen, en bij het losmaken kan een gevaarlijke spanningspiek ontstaan.',
+          why: 'Pas als het magneetveld verandert, komt er aan de andere kant spanning. Stroom uit het stopcontact gaat op en neer, een accu niet. De draden hoeven elkaar niet te raken. Doe dit niet na, het is gevaarlijk: de stroom kan hoog oplopen, en bij het losmaken kan een spanningspiek ontstaan.',
         },
         {
           q: 'Op een transformator staat “ONAN”: Oil Natural, Air Natural. Dat zegt hoe hij gekoeld wordt. Hoe raakt deze transformator zijn warmte kwijt?',
@@ -487,9 +487,9 @@ export default {
       practice: [
         {
           q: 'Een inkoper vergelijkt transformatoren die tientallen jaren meegaan. Hij telt mee wat hun energieverlies kost. Energie is dit jaar even goedkoop, dus wil hij met die lage prijs rekenen. Wat zeg je?',
-          options: ['Laat het energieverlies weg, want de prijs schommelt toch', 'Goed idee: verlies kost nu weinig, dus dat scheelt geld', 'Reken met de prijs die je over die jaren verwacht, en probeer ook een hoge en een lage', 'Tel verlies in de kern en in het koper even zwaar, dan middelt het zich uit'],
-          answer: 'Reken met de prijs die je over die jaren verwacht, en probeer ook een hoge en een lage',
-          why: 'Hij koopt niet voor dit jaar, maar voor tientallen jaren. Met een te lage prijs lijkt een onzuinige transformator goedkoop, en betaal je later. Niemand kent de prijs van straks. Wint dezelfde transformator bij een hoge én een lage prijs, dan zit je goed.',
+          options: ['Reken met de gemiddelde prijs van de laatste jaren', 'Goed: dit is de enige prijs die je zeker weet', 'Reken met een verwachte, een hoge en een lage prijs', 'Reken met de hoogste prijs van de laatste jaren'],
+          answer: 'Reken met een verwachte, een hoge en een lage prijs',
+          why: 'Hij koopt voor tientallen jaren, en niemand kent de prijs van straks. Met een te lage prijs lijkt een onzuinige transformator goedkoop, en betaal je later. Eén prijs, ook een gemiddelde of een hoge, laat niet zien of zijn keuze omslaat. Wint dezelfde transformator bij een hoge én een lage prijs, dan zit je goed.',
         },
       ],
       situation: {
@@ -654,12 +654,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In een straat vol zonnepanelen wordt de spanning te hoog. De panelen kunnen die verlagen met “blindvermogen”, maar dat werkt op de ene kabel beter dan op de andere. Een collega wil het hier aanzetten. Wat is de beste reactie?',
+          q: 'In een straat vol zonnepanelen wordt de spanning te hoog. Panelen kunnen die verlagen met “blindvermogen”. Op lange middenspanningslijnen werkt dat goed. Een collega wil het in deze straat ook aanzetten. Wat is de beste reactie?',
           kind: 'best',
-          options: ['Reken eerst uit of het in deze straat genoeg helpt', 'Zet het meteen aan, en kijk na één zomer of het hielp', 'Doe het niet, want panelen mogen de spanning niet regelen', 'Zet liever de transformator lager, voor het hele jaar'],
-          answer: 'Reken eerst uit of het in deze straat genoeg helpt',
-          close: 'Zet het meteen aan, en kijk na één zomer of het hielp',
-          why: 'Blindvermogen doet op een straatkabel meestal weinig, want zo’n kabel heeft vooral weerstand. Reken dus eerst, anders is de spanning straks nog te hoog. Meteen aanzetten is goed als het maar om een klein beetje te veel gaat. Zet je de transformator het hele jaar lager, dan is de spanning ’s winters te laag.',
+          options: ['Laat eerst uitrekenen hoeveel het op deze kabel scheelt', 'Zet het aan, en kijk na één zomer of het genoeg hielp', 'Laat eerst uitrekenen hoeveel stroom de panelen leveren', 'Zet liever de transformator lager, voor het hele jaar'],
+          answer: 'Laat eerst uitrekenen hoeveel het op deze kabel scheelt',
+          close: 'Zet het aan, en kijk na één zomer of het genoeg hielp',
+          why: 'Een straatkabel heeft vooral weerstand, en dan doet blindvermogen veel minder dan op een lange lijn. Reken dus eerst, anders is de spanning straks nog te hoog. Meteen aanzetten is goed als het om een klein beetje te veel gaat. Zet je de transformator het hele jaar lager, dan is de spanning ’s winters te laag.',
         },
       ],
       situation: {
@@ -1027,10 +1027,10 @@ export default {
       title: 'De olie lezen: DGA en papiertests',
       pre: [
         {
-          q: 'Gas in de olie verraadt wat er in een transformator misgaat. Een lab ziet het gas van oververhitting stijgen, en ook iets meer gas van verhit papier. Gas van een vlamboog (een vonk die blijft staan) is er nauwelijks. Wat is er waarschijnlijk aan de hand?',
-          options: ['Er staat een vlamboog in een schakelaar', 'Er zit vocht in de olie, en dat geeft partiële ontladingen', 'Er is niets mis: gas in de olie hoort er gewoon bij', 'Er wordt iets te heet, en het papier wordt mee verhit'],
-          answer: 'Er wordt iets te heet, en het papier wordt mee verhit',
-          why: 'Eén gas zegt weinig, de combinatie vertelt het verhaal. Etheen wijst op hitte, koolmonoxide op warm papier, en acetyleen op een vlamboog. Dat laatste is er bijna niet. Zoek dus naar een hete plek, zoals een slecht contact, en meet snel opnieuw. Partiële ontladingen zijn kleine vonkjes in de isolatie.',
+          q: 'Hitte in een transformator maakt gas in de olie. Een vonk geeft acetyleen, een hete plek etheen. Verhit papier om de draden geeft koolmonoxide. Een lab vindt veel etheen, wat koolmonoxide en bijna geen acetyleen. Waar zoek je?',
+          options: ['Bij een schakelaar, want die geeft een vonk bij het omzetten', 'Bij een lek waardoor er vocht in de olie komt', 'Bij de koeling, want de olie is overal te warm', 'Bij een slecht contact, vlak bij de draden'],
+          answer: 'Bij een slecht contact, vlak bij de draden',
+          why: 'Etheen wijst op één plek die veel te heet wordt, en koolmonoxide zegt dat daar papier in de buurt zit. Zonder acetyleen is een vonk niet waarschijnlijk. Is de olie overal wat te warm, dan wordt het niet heet genoeg voor veel etheen. Eén gas zegt dus weinig, de combinatie wijst de plek aan.',
         },
       ],
       parts: [
@@ -1120,11 +1120,11 @@ export default {
           why: 'Je kijkt welk gas het grootste deel is. Hier is dat het gas van matige hitte, dus zoek je een plek die te warm wordt. Bij 700 graden zou etheen de meeste zijn. De methode met deze drie gassen heet de Duvaldriehoek.',
         },
         {
-          q: 'Acetyleen in de olie van een transformator wijst op een vlamboog of zware vonken. In twee maanden steeg het van 2 naar 8 ppm (deeltjes per miljoen). Het alarm gaat pas bij een hogere waarde af. Wat doe je?',
-          options: ['Actie ondernemen, want vier keer zoveel in twee maanden is snel', 'Wachten tot het alarm afgaat, want 8 is nog een lage waarde', 'Het monster weggooien, want zo snel kan een gas niet stijgen', 'Het papier laten nakijken, want acetyleen komt uit oud papier'],
-          answer: 'Actie ondernemen, want vier keer zoveel in twee maanden is snel',
+          q: 'Acetyleen in de olie van een transformator wijst op vonken. In twee maanden steeg het van 2 naar 8 ppm (deeltjes per miljoen). Het alarm gaat pas bij een hogere waarde af. Wat doe je?',
+          options: ['Binnen een paar dagen opnieuw laten meten, en de oorzaak zoeken', 'Over drie maanden weer meten, want de waarde is nog laag', 'De olie laten zuiveren, dan is het acetyleen er weer uit', 'Het alarm lager zetten, zodat je het de volgende keer hoort'],
+          answer: 'Binnen een paar dagen opnieuw laten meten, en de oorzaak zoeken',
           hint: 'Eén meting is een foto, twee metingen zijn een film. Wat zie je in deze film?',
-          why: 'Een waarde kan laag zijn en toch slecht nieuws. Blijft het gas al jaren op 2 ppm, dan is er niets aan de hand. Springt het in twee maanden naar 8, dan vonkt er nu iets. Laat dus snel opnieuw meten en zoek de oorzaak.',
+          why: 'Staat het gas al jaren op 2, dan is er niets aan de hand. Springt het in twee maanden naar 8, dan vonkt er nu iets, en drie maanden wachten is gevaarlijk. Zuiver je de olie, dan verdwijnt het bewijs, niet de vonk. Een lager alarm is nuttig, maar pas daarna.',
         },
         {
           q: 'Een transformator is 35 jaar oud. De eigenaar wil weten hoe lang hij nog meekan. Een lab zoekt in de olie naar furanen. Wat verraden die stoffen?',
@@ -1858,12 +1858,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Eén soort mof (kabelverbinding) uit 2005 tot 2009 gaat drie keer zo vaak stuk als andere. Er liggen er nog veel in de grond. Wat is de beste aanpak?',
+          q: 'Eén soort mof (kabelverbinding) uit 2005 tot 2009 gaat drie keer zo vaak stuk als andere. Er liggen er nog honderden, en er is niet genoeg geld om dit jaar alles te doen. Wat is de beste aanpak?',
           kind: 'best',
-          options: ['Zo’n mof vervangen zodra hij stukgaat', 'Uitzoeken waar ze liggen, en ze volgens plan vervangen', 'De kabels uit die jaren vervangen, de oudste eerst', 'Wachten tot er in het hele net meer storingen komen'],
-          answer: 'Uitzoeken waar ze liggen, en ze volgens plan vervangen',
-          close: 'Zo’n mof vervangen zodra hij stukgaat',
-          why: 'Je weet al dat er meer stukgaan. Met een plan kies je zelf wanneer, en doe je de plekken met veel klanten eerst. Wachten kost elke keer een storing en een spoedklus. Vervangen als hij stukgaat is goed bij een soort die niet vaker stukgaat dan andere.',
+          options: ['Een mof vervangen zodra hij stukgaat, met reserve op voorraad', 'Nagaan waar ze liggen, en de drukste plekken het eerst doen', 'Eerst laten onderzoeken waarom juist deze soort zo zwak is', 'De kabels uit die jaren vervangen, met de oudste als eerste'],
+          answer: 'Nagaan waar ze liggen, en de drukste plekken het eerst doen',
+          close: 'Een mof vervangen zodra hij stukgaat, met reserve op voorraad',
+          why: 'Je weet al genoeg: er gaan er meer stuk. Met een plan kies je zelf wanneer, en begin je waar veel klanten eraan hangen. Onderzoek maakt de moffen in de grond niet sterker. Vervangen als hij stukgaat is goed bij een soort die niet vaker stukgaat dan andere.',
         },
       ],
       situation: {
@@ -2694,11 +2694,11 @@ export default {
           why: 'Geen van de vier is genoeg: neem je er één knelpunt weg, dan wacht je op het volgende. Snel tekenen helpt niet als de fabriek niet levert, en levering helpt niet als er geen ploeg is.',
         },
         {
-          q: 'Een netbeheerder kan zijn net nu snel uitbreiden, of wachten tot klanten echt tekenen. Aan allebei zit een risico. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een netbeheerder kan nu snel veel stations bouwen, of wachten tot klanten een contract tekenen. De directie wil de risico’s van allebei horen. Wat vertel je haar? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Snel bouwen met nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Dat veel stations tegelijk oud worden, lost zichzelf op', 'Wacht hij te lang, dan kan het net vol raken', 'Door vaste ontwerpen hoef je monteurs niet op te leiden'],
-          answers: ['Snel bouwen met nieuwe ploegen kan later storingen geven', 'Wacht hij te lang, dan kan het net vol raken'],
-          why: 'Een mof (kabelverbinding) die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan. Maar wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Samen klussen doen scheelt graafwerk, geen toestemming.',
+          options: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Bouw je nu veel tegelijk, dan is de vervanging later vanzelf gespreid', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren', 'Met vaste ontwerpen kan een nieuwe ploeg meteen zelfstandig werken'],
+          answers: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren'],
+          why: 'Een mof (kabelverbinding) die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan, ook bij een vast ontwerp. Wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Wat je tegelijk bouwt, wordt tegelijk oud. En samen klussen doen scheelt graafwerk, geen toestemming.',
         },
       ],
       practice: [

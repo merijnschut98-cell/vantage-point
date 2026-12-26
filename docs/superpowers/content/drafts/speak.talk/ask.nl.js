@@ -123,16 +123,16 @@ export default {
           why: 'Vond, heb en ging beginnen met een werkwoord: ja of nee is genoeg. “Waar lette hij op” en “Hoe reageerde de werkplaats” vragen om een verhaal.',
         },
         {
-          q: 'Bilal en jij staan met de bon in de hand. De vrachtwagen vertrekt over tien minuten. Je moet weten of de klossen mee zijn. Wat zeg je?',
+          q: 'De vrachtwagen vertrekt over tien minuten. Zonder klossen mag hij niet weg, en Bilal heeft hem geladen. Wat vraag je hem?',
           hint: 'Wil je een verhaal of een antwoord?',
           options: [
-            '“Hoe loopt dat tegenwoordig met de klossen?”',
-            '“Wat vind jij van de manier waarop we laden?”',
-            '“Hoe zorgen we dat we de klossen niet vergeten?”',
+            '“Wat heb je allemaal op de wagen gezet, Bilal?”',
+            '“Hoe ging het vandaag met de klossen, Bilal?”',
+            '“Hoe zorgen we dat we de klossen niet vergeten, Bilal?”',
             '“Liggen de klossen op de wagen, Bilal?”',
           ],
           answer: '“Liggen de klossen op de wagen, Bilal?”',
-          why: 'Je controleert iets en hebt tien minuten: dan is een gesloten vraag goed. “Hoe zorgen we dat we de klossen niet vergeten” is een mooie vraag voor na vertrek, als er tijd is om na te denken.',
+          why: 'Je controleert iets en er is haast: dan is een gesloten vraag goed. Op “wat heb je allemaal op de wagen gezet” krijg je een lijst, en moet je zelf horen of de klossen erbij zitten. “Hoe zorgen we dat we ze niet vergeten” is een mooie vraag voor na vertrek, als er tijd is.',
         },
         {
           q: 'Je denkt dat de voorman de werkbrief te laat krijgt. Je wilt eerlijk zijn over wat je denkt, en weten hoe het zit. Wat zeg je?',
@@ -294,16 +294,16 @@ export default {
       said: 'Wat je na een goede haak kunt horen: “Ja, dat bedoel ik dus.”',
       recall: [
         {
-          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Je wilt dat hij verder vertelt over wat hem nu bezighoudt. Wat vraag je?',
+          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Op je lijst staat: “Wat gaat goed?” Welke vraag houdt hem het best aan de praat?',
           hint: 'Waar zit zijn stem, en waar die van je lijst?',
           options: [
             '“Wat gaat er goed aan de nieuwe jassen?”',
-            '“Hoeveel jassen zijn er vorige week gemaakt?”',
-            '“Klaar mee, zei je. Wat doen die knopen?”',
+            '“Hoeveel knopen zitten er op zo’n jas?”',
+            '“Wat is er met die knopen aan de hand?”',
             '“Hoe lang werk je al aan deze jassen?”',
           ],
-          answer: '“Klaar mee, zei je. Wat doen die knopen?”',
-          why: 'Hij gaf de knopen zelf als haak. “Wat gaat goed” staat op je lijst en kan later nog; nu vertelt hij over iets anders.',
+          answer: '“Wat is er met die knopen aan de hand?”',
+          why: 'De knopen houden hem bezig, dus daar heeft hij het meeste over te vertellen. Hoeveel het er zijn, is met één getal beantwoord. De vraag op je lijst en die over zijn werk kunnen later nog.',
         },
         {
           q: 'Een naaister zegt: “De levering van de stof is steeds een drama.” Met welke vraag kan zij zelf zeggen wat er in dat woord zit?',
@@ -326,16 +326,16 @@ export default {
           why: '“Nog steeds” wijst op een geschiedenis, en bij “niks meer” heeft ze het dus eerder wel gezegd. “Gisteren”, “zes” en “de klant” zijn feiten die je later kunt vragen.',
         },
         {
-          q: 'Een collega zegt: “Ik heb de hele cursus gedaan en eigenlijk weet ik nog niet of ik het ga gebruiken.” Je wilt doorvragen op het woord waar het meeste achter zit. Welke vraag stel je?',
+          q: 'Een collega zegt: “Ik heb de hele cursus gedaan, en eigenlijk weet ik nog niet of ik het ga gebruiken.” Je wilt weten wat erachter zit. Welke vraag brengt je het verst?',
           hint: 'Welk woord kondigt iets aan dat nog niet gezegd is?',
           options: [
-            '“Hoe lang duurde die cursus bij elkaar?”',
-            '“Eigenlijk, zei je. Wat houdt je tegen?”',
-            '“Wie heeft je voor die cursus aangemeld?”',
-            '“Ga je hem in je werk aan iemand uitleggen?”',
+            '“De hele cursus, zei je. Hoeveel dagen was dat?”',
+            '“Eigenlijk, zei je. Wat houdt je nog tegen?”',
+            '“Gebruiken, zei je. Zal ik je daarmee helpen?”',
+            '“Nog niet, zei je. Was de cursus niet goed?”',
           ],
-          answer: '“Eigenlijk, zei je. Wat houdt je tegen?”',
-          why: '“Eigenlijk weet ik het niet” is het stuk dat openstaat. De duur en de aanmelding zijn feiten, en uitleggen aan iemand anders is jouw plan.',
+          answer: '“Eigenlijk, zei je. Wat houdt je nog tegen?”',
+          why: 'Bij “eigenlijk” hoor je dat hij twijfelt, en met een open vraag kan hij zelf vertellen waarom. “Was de cursus niet goed?” gaat ook over de twijfel, maar daarmee vul je het antwoord al in. Hulp aanbieden kan straks, als je weet wat er is.',
         },
         {
           q: 'Vera vertelt over een probleem in haar naaiatelier. Je wilt doorvragen op één woord dat opvalt. Zet je stappen in de goede volgorde.',
@@ -555,7 +555,7 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt nu precies weten wat er bij de vogels misgaat. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een dierverzorger vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt precies weten wat er bij de vogels misgaat. Welke vragen helpen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat weet je nog niet precies over de vogels?',
           options: [

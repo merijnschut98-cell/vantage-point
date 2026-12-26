@@ -230,11 +230,11 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'You want to know how many connection appointments in May were missed. Which request to the planner is best?',
-          options: ['All May appointments with every column the system has, and then I will work out myself what I need', 'All appointments planned in May, cancelled ones too: number, planned and actual date and status', 'An overview of May with the share of missed appointments per week', 'The list of missed appointments for May, the way you prepare it for the meeting every month'],
-          answer: 'All appointments planned in May, cancelled ones too: number, planned and actual date and status',
-          close: 'All May appointments with every column the system has, and then I will work out myself what I need',
-          why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
+          q: 'You want to know how many connection appointments in May were missed, and be able to check the sum. Which request to the planner is best?',
+          options: ['Everything about the May appointments, with every column', 'All May appointments: planned date, actual date and status', 'The missed appointments in May: planned date, actual date, reason', 'The number of appointments kept and missed in May, per week'],
+          answer: 'All May appointments: planned date, actual date and status',
+          close: 'Everything about the May appointments, with every column',
+          why: 'You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A number, or a list of the missed ones, is already filtered: you cannot see what is missing.',
         },
         {
           q: 'An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?',
@@ -263,7 +263,7 @@ export default {
           why: 'Keep the original first, or there is no way back. Check before you calculate, or a double or empty line is already in your figure. Only then do you know what you left out. With that noted next to it, someone else can check your figure.',
         },
         {
-          q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.',
+          q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Select all that apply.',
           kind: 'all',
           options: ['The columns are in another order than you asked', 'Thirty lines have no end time', 'The machine names in the extract are in capitals', 'One report number is in there twice with the same times', 'The first line is from three weeks before June'],
           answers: ['Thirty lines have no end time', 'One report number is in there twice with the same times', 'The first line is from three weeks before June'],
@@ -411,10 +411,10 @@ export default {
           why: 'A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause.',
         },
         {
-          q: 'Senior management asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?',
-          options: ['The work order, as it is the technicians’ official record', 'The source with the earliest time, since then the customer was helped first', 'The average of both sources, so neither crew is put in the right', 'The grid measurement, since it records what the question is about'],
-          answer: 'The grid measurement, since it records what the question is about',
-          why: 'The question is about power at the customer. The work order says when the job was closed.',
+          q: 'After a power cut senior management wants to know what time customers had power again. The meter in the grid says 14:10. The work order was set to “done” at 15:05. Which time do you pass on?',
+          options: ['15:05, because the work order is the official record', '15:05, because until then the fault was still being fixed', 'Both, adding that the two systems do not agree', '14:10, because that time was measured in the grid itself'],
+          answer: '14:10, because that time was measured in the grid itself',
+          why: 'Management asks when customers had power again, and you see that in the grid. The technician perhaps cleared up after that, and filled in the work order later. So it says when the job was closed; for the contractor’s invoice that is the right source. There is no contradiction: the two systems measure different things.',
         },
         {
           q: 'A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?',
@@ -442,7 +442,7 @@ export default {
           why: 'First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong.',
         },
         {
-          q: 'Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.',
+          q: 'Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Select all that apply.',
           kind: 'all',
           options: ['Who enters it, and at what moment?', 'Which system counts as the official one?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which source gives the kindest number?'],
           answers: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?'],
@@ -580,7 +580,7 @@ export default {
           why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing.',
         },
         {
-          q: 'A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.',
+          q: 'A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Select all that apply.',
           kind: 'all',
           options: ['The end time from before the change', 'The colour the number gets afterwards', 'Who changed it and on which day', 'The reason for the change', 'The appraisal of the technician on the fault', 'The end time after the change'],
           answers: ['The end time from before the change', 'Who changed it and on which day', 'The reason for the change', 'The end time after the change'],

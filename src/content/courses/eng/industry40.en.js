@@ -353,7 +353,7 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
+          "q": "A system measures how long a machine stands still. Only after five minutes does it ask the operator why. This week it stood still 20 hours, 12 with a reason. A manager suspects a measuring error. What do you say?",
           "options": [
             "You are right: the sensors missed the stops without a reason",
             "You are right: a stop without a reason also loses its length",
@@ -846,15 +846,15 @@ export default {
           "why": "If it says that only 82% of the stops have a reason, the manager knows to be careful with the chart of stop reasons, while total downtime may well be right. How often a report is refreshed or opened says nothing about whether the figures are right."
         },
         {
-          "q": "Why does cleaning bad data in the report, rather than at the source, fall short in the long run?",
+          "q": "A weekly report always contains wrong stop reasons. An analyst repairs them every Monday in Power BI, in a quarter of an hour. After that the report is right. What helps most in the long run?",
           "options": [
-            "Power BI cannot keep cleaned values in its data model",
-            "ISO 8000 forbids cleaning data inside a reporting tool",
-            "The cause stays, and each new report must repeat it",
-            "Cleaned data always load more slowly than the raw data"
+            "Automating the repair, so that it no longer costs any time",
+            "Sending the operators a message about choosing the reason",
+            "Finding out why someone at the machine picks the wrong reason",
+            "Sharing the repaired report, so everyone has the same figures"
           ],
-          "answer": "The cause stays, and each new report must repeat it",
-          "why": "If you repair a wrong number in the report, it is still wrong in the source. Tomorrow another one arrives, and a colleague with a different report sees the old error. So find out where the number is entered wrongly, and fix it there once."
+          "answer": "Finding out why someone at the machine picks the wrong reason",
+          "why": "In the source the reasons stay wrong, and another report simply shows them again. Automating the repair only hides that better. Maybe the list does not fit, or the screen is too far away. Solve that once, and all reports are right. A message to pay attention often helps only briefly."
         },
         {
           "q": "A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?",
@@ -1335,16 +1335,16 @@ export default {
           "kind": "all",
           "options": [
             "One table holds the events, such as stops and parts made",
-            "Messy tables are harmless as long as the charts look neat",
+            "A chart gets a table of its own with its figures",
             "Separate tables describe the machines, products, dates and shifts",
             "One big table repeats the data of machine and product on the rows",
-            "The charts matter more than the tables underneath"
+            "The figures of a month sit in a separate table"
           ],
           "answers": [
             "One table holds the events, such as stops and parts made",
             "Separate tables describe the machines, products, dates and shifts"
           ],
-          "why": "This is called a star schema: the events in the middle (fact table), the descriptions around them (dimension tables). The name of machine 3 then sits in one place. In one big table it appears thousands of times, and spelling errors creep in. A messy model gives wrong figures in a pretty chart too."
+          "why": "This is called a star schema: the events in the middle, the descriptions around them. The name of machine 3 then sits in one place. In one big table it appears thousands of times, and errors creep in. With loose tables per chart or per month, figures start to drift apart."
         },
         {
           "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",
@@ -1553,15 +1553,15 @@ export default {
           "why": "If the line is 40 parts behind this hour, the team can still do something now: ask for help or fetch material. A trend over half a year or the losses of the whole plant are useful too, but for management, which decides over weeks."
         },
         {
-          "q": "Why should a status screen not rely on red and green alone?",
+          "q": "On a screen above the line a box is green when things go well and red when they go wrong. A colleague wants to add a tick or a cross. Why is that a good idea?",
           "options": [
             "Many men cannot tell red from green well",
-            "Red and green screens wear out faster",
-            "Red and green are banned by ISO standards",
-            "Screens cannot show red and green at once"
+            "A cross also shows how serious the fault is",
+            "The standard bans red and green side by side",
+            "A tick or a cross shows what causes the trouble"
           ],
           "answer": "Many men cannot tell red from green well",
-          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. So add a word or a sign, such as a tick or a cross. Then everyone can read it."
+          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. With a tick or a cross everyone can read it. Such a sign says no more than “good” or “bad”: how serious it is and what causes it, you still have to add."
         },
         {
           "q": "Above the line hangs a lamp with which an operator shows that help is needed. Which tool is that?",
@@ -1586,19 +1586,19 @@ export default {
           "why": "A management report answers where the structural losses are. The line needs to know whether it is on plan now, and nobody can click filters from the floor."
         },
         {
-          "q": "A line can show its hourly figures on an automatic screen, or the operators write them on a board themselves. Which statements about the two are true? Select all that apply.",
+          "q": "The shift writes its count on a board every hour. The manager wants to replace that with an automatic screen and asks what you think. What do you answer? Select all that apply.",
           "kind": "all",
           "options": [
-            "An automatic screen updates itself, with nobody writing on it",
-            "With a screen on the wall, operators no longer need to call for help",
-            "Writing by hand makes the team think about the hour",
-            "OEE is a good number for a screen the team must act on this hour",
-            "Many plants automate the count and keep the reasons by hand"
+            "“A screen updates itself, with nobody writing”",
+            "“With a screen nobody needs to call for help any more”",
+            "“Whoever writes it down thinks about that hour”",
+            "“Put OEE on the screen, the shift can act on that this hour”",
+            "“You can automate the count and have the reasons written”"
           ],
           "answers": [
-            "An automatic screen updates itself, with nobody writing on it",
-            "Writing by hand makes the team think about the hour",
-            "Many plants automate the count and keep the reasons by hand"
+            "“A screen updates itself, with nobody writing”",
+            "“Whoever writes it down thinks about that hour”",
+            "“You can automate the count and have the reasons written”"
           ],
           "why": "A screen is always current, but it is easy to look past. If you write down a low number yourself, you wonder what caused it. That is why many plants combine them. Calling for help remains a human job. And OEE sums up many causes: within an hour a team can do little with it."
         }
@@ -1811,21 +1811,21 @@ export default {
           "why": "Just 5% of the warnings were useful. The other 228 took attention and brought nothing. That teaches a team to stop looking, even at the one that matters. So remove useless rules and set the rest more strictly."
         },
         {
-          "q": "Which of these keep an alert system useful? Select all that apply.",
+          "q": "A factory gets 1,200 automatic alerts a week. A real cooling failure was left for hours, although there had been an alert for it. Which measures help? Select all that apply.",
           "kind": "all",
           "options": [
             "Group the alerts of one machine into one message",
-            "Add a new alert rule whenever someone asks for one",
-            "Escalate to the next level if the owner does not respond in time",
-            "Send the alerts to a mailing list so someone sees them",
-            "Review the alerts monthly and remove those nobody acted on"
+            "Make an extra alert for a cooling failure",
+            "Pass the alert on if the owner does not respond in time",
+            "Send the alerts to more people, so that someone sees them",
+            "Go through rules nobody acted on for a month, and clear them out"
           ],
           "answers": [
             "Group the alerts of one machine into one message",
-            "Escalate to the next level if the owner does not respond in time",
-            "Review the alerts monthly and remove those nobody acted on"
+            "Pass the alert on if the owner does not respond in time",
+            "Go through rules nobody acted on for a month, and clear them out"
           ],
-          "why": "One failure can give ten alerts; grouped, that is one. If the owner does not respond, it goes to the next person, so it does not lie around. And every month you clear out what nobody used. A mailing list looks safe, but then everyone thinks someone else is doing it."
+          "why": "The alert was there, but got lost among the rest. One more alert or more readers makes the pile bigger, and then people think someone else is looking. Fewer messages and one owner with a back-up do help. Do not remove a safety alert because it rarely goes off: that is dangerous."
         }
       ],
       "practice": [
@@ -1994,15 +1994,15 @@ export default {
           "why": "The machine counts each movement, even if a bad part comes out or nothing at all. The business system holds the parts that were booked, usually the good ones. So both can be right. For speed you use the first number, for stock the second."
         },
         {
-          "q": "An oven measures its temperature every second. A year from now you still want to see how hot it was at a certain moment. Where are such readings usually kept?",
+          "q": "An oven measures its temperature every second. A year from now you still want to see how hot it was at a certain moment. Where do you usually find that?",
           "options": [
-            "In a historian, a database for series of readings",
-            "In the ERP, with the stock and the costs",
-            "In the PLC, the controller of the oven itself",
-            "In the MES, with the readings of the order"
+            "In the historian, which gets its values from the machines",
+            "In the ERP, where the costs of the oven are too",
+            "In the PLC, the controller that reads the temperature",
+            "In the MES, where the order of that moment is too"
           ],
-          "answer": "In a historian, a database for series of readings",
-          "why": "One temperature per second is already more than 86,000 values a day. A historian is made to store such series compactly and look them up fast. The PLC has too little memory for that, and the MES and ERP keep data per order, not per second."
+          "answer": "In the historian, which gets its values from the machines",
+          "why": "One temperature per second is already more than 86,000 values a day. A historian stores such series compactly and looks them up fast. The PLC does read the temperature, but has too little memory for a year. MES and ERP keep data per order, not per second."
         },
         {
           "q": "The control systems of machines (OT) get updates far less often than office computers (IT). Why?",
@@ -2489,32 +2489,32 @@ export default {
           "why": "Monitoring staff with personal data needs a lawful basis, and in the Netherlands the consent of the works council."
         },
         {
-          "q": "A consultant proposes data mesh: each department looks after its own data and offers them to others, instead of one central data team. Which statements about it are true? Select all that apply.",
+          "q": "A consultant proposes ‘data mesh’ for your factory: each department looks after its own data, without a central data team. The director asks what that means. What do you tell him? Select all that apply.",
           "kind": "all",
           "options": [
-            "Production supplies stop data to others and has an owner for them",
-            "One central team becomes owner of the data of the whole plant",
-            "Whoever creates the data also makes sure others can trust them",
-            "A plant with one site can introduce it without adaptation",
-            "For one plant it can ask for too much organisation"
+            "Production looks after the stop data and appoints an owner for them",
+            "From now on IT decides what the stop data mean",
+            "Whoever creates the data makes sure others can trust them",
+            "It is the least work for a factory with one site",
+            "For one factory it can be too much to organise"
           ],
           "answers": [
-            "Production supplies stop data to others and has an owner for them",
-            "Whoever creates the data also makes sure others can trust them",
-            "For one plant it can ask for too much organisation"
+            "Production looks after the stop data and appoints an owner for them",
+            "Whoever creates the data makes sure others can trust them",
+            "For one factory it can be too much to organise"
           ],
           "why": "The department that creates data knows them best and can repair errors fastest. You can use that idea anywhere. The full model needs people, agreements and technology in each department: that pays off sooner in a large group than in a single plant."
         },
         {
-          "q": "A new kind of stop has been added in the production system. Finance counts it as planned time, production as a loss. Who should decide what the new kind means?",
+          "q": "There is a new kind of stop in the production system. Finance counts it as planned time, production as a loss. They have discussed it for weeks, and the reports still differ. Who should decide what the new kind means?",
           "options": [
-            "IT, which looks after the servers and the database",
-            "The supplier, which added the new kind",
-            "The production manager who is in charge of the stop data",
-            "The finance department, which sees what it costs"
+            "IT, because it manages the system that holds the stop",
+            "Finance and production together, because both use it",
+            "Production, because it knows what happens at such a stop",
+            "Finance, because it works out what such a stop costs"
           ],
-          "answer": "The production manager who is in charge of the stop data",
-          "why": "Production uses the data daily and knows what happens on the line. That is why someone there owns the stop data. That person decides, after talking to finance, and then everyone calculates the same way. IT keeps the system running, but does not decide on the meaning."
+          "answer": "Production, because it knows what happens at such a stop",
+          "why": "The meaning belongs with whoever makes the data and uses it daily. So a manager in production owns the stop data. That person asks finance for advice, but makes the decision. Deciding together sounds fair, but then nobody decides as long as they disagree."
         }
       ],
       "practice": [
@@ -2586,15 +2586,15 @@ export default {
       "title": "Business case and rollout",
       "pre": [
         {
-          "q": "In the business case for a machine-data project, which cost do teams most often underestimate?",
+          "q": "A supplier offers a system that records when machines stand still. The quote lists sensors, installation and one year of software. You work out what it costs over five years. Which item is usually underestimated most?",
           "options": [
-            "Sensors, gateways and other hardware on the machines",
-            "The first pilot on a few machines, including set-up",
-            "Consultant fees for the design and the business case",
-            "Ongoing costs: integration, licences, support, time"
+            "The sensors, because on a machine they soon break",
+            "The installation, because it often turns out dearer",
+            "The trial beforehand, because it often overruns",
+            "The work after year one: licences, links, own hours"
           ],
-          "answer": "Ongoing costs: integration, licences, support, time",
-          "why": "You buy a sensor once and it is on the quote. But after that you pay every year for licences, for someone who keeps the connections working and for the time of people who work with the numbers. None of that is on a quote. So ask: what does this cost in year three?"
+          "answer": "The work after year one: licences, links, own hours",
+          "why": "A sensor and a trial you pay for once, and you see the amount beforehand. Licences, keeping connections working and the hours of your own people come back each year. Part of that is in no quote. So ask: what does this cost in year three?"
         }
       ],
       "parts": [
@@ -3200,21 +3200,21 @@ export default {
           "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."
         },
         {
-          "q": "A model predicts how long a machine will last before it fails. Which statements are true? Select all that apply.",
+          "q": "A supplier wants to use a model to predict how long your two compressors will last. They are always repaired in time and have never broken down. What do you say to him? Select all that apply.",
           "kind": "all",
           "options": [
-            "The model needs many failures, with the data leading up to them",
-            "Data of normal running are enough for the model to learn from",
-            "Few plants have enough failure data for one type of asset",
-            "It works well on assets that are repaired long before they fail",
-            "Fleets of similar assets can give enough failure data"
+            "“Such a model must often have seen how things go wrong”",
+            "“We have years of data of normal running, so that is enough”",
+            "“One plant usually has too few failures for that”",
+            "“Because we repair in time, the model learns faster”",
+            "“With data from many of the same compressors it can work”"
           ],
           "answers": [
-            "The model needs many failures, with the data leading up to them",
-            "Few plants have enough failure data for one type of asset",
-            "Fleets of similar assets can give enough failure data"
+            "“Such a model must often have seen how things go wrong”",
+            "“One plant usually has too few failures for that”",
+            "“With data from many of the same compressors it can work”"
           ],
-          "why": "To learn how long something will still last, the model must often have seen how it failed. One plant usually has too few examples of that, certainly if everything is repaired in time. Many similar machines together give more. Looking for deviations (anomaly detection) does work with normal data alone."
+          "why": "To learn how long something will last, the model needs examples of machines that broke down. You do not have those, precisely because you repair in time. With normal data alone a model can see that a compressor behaves differently. That is called anomaly detection and it is a better start."
         },
         {
           "q": "A plant fits vibration sensors to twelve gearboxes. If one vibrates differently from usual, a message goes out. Nobody has agreed who looks at that message. What is most likely to happen?",
@@ -3465,21 +3465,21 @@ export default {
           "why": "The camera only records what reaches it: hidden faces, flaws under about three pixels and bad lighting all lose information before any software starts."
         },
         {
-          "q": "Which of these make an AI inspection system perform worse than expected? Select all that apply.",
+          "q": "An AI camera learned from photos that inspectors had marked as good or bad. On the line it now misses defects. What can be the cause? Select all that apply.",
           "kind": "all",
           "options": [
-            "Few example images of a rare defect",
-            "Training images that cover the normal variation in material and light",
-            "Inspectors who disagree on borderline parts",
-            "Labels that were agreed on before the images were marked",
-            "A new supplier whose material looks unlike the training images"
+            "There were just a few photos of a rare defect",
+            "The photos showed a lot of variation in light and material",
+            "The inspectors often disagreed about borderline cases",
+            "The inspectors agreed beforehand what they call bad",
+            "Material from a new supplier is coming in now"
           ],
           "answers": [
-            "Few example images of a rare defect",
-            "Inspectors who disagree on borderline parts",
-            "A new supplier whose material looks unlike the training images"
+            "There were just a few photos of a rare defect",
+            "The inspectors often disagreed about borderline cases",
+            "Material from a new supplier is coming in now"
           ],
-          "why": "The model copies what it has seen. If it saw a defect only five times, it recognises it badly. If one inspector calls a scratch good and another calls it bad, it learns both. And it does not know new material. Photos with a lot of variation in light, and agreements about the limit, make it better."
+          "why": "The model copies what it has seen. A defect it hardly ever saw, it recognises badly. If one inspector calls a scratch good and another calls it bad, it learns both. It does not know new material. Variation in light on the photos and good agreements make it stronger."
         }
       ],
       "practice": [

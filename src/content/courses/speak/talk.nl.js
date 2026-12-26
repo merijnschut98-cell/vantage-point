@@ -407,7 +407,7 @@ export default {
      "why": "Een trillende stem is meer dan “best wel jammer”. Van een ramp moet hij jou weer gaan geruststellen. En dat de poster mooi is, klopt vast, maar dan doe je alsof je die stem niet hoorde."
     },
     {
-     "q": "Een heftruckchauffeur moppert: “Elf jaar rijd ik hier. En nu vertelt een schermpje me waar ik heen moet.” Jij vindt het scherm een goed idee. Welke zinnen laten merken dat je hem snapt, zonder te doen alsof je het met hem eens bent? Kies alle juiste antwoorden.",
+     "q": "Een chauffeur moppert: “Elf jaar rijd ik hier. En nu vertelt een schermpje me waar ik heen moet.” Jij vindt dat scherm een goed idee. Welke zinnen tonen begrip en zijn ook eerlijk? Kies alle juiste antwoorden.",
      "kind": "all",
      "hint": "Welke zinnen kun je menen, terwijl je dat scherm toch goed vindt?",
      "options": [
@@ -424,7 +424,7 @@ export default {
      "why": "Beide zinnen kijken vanaf zijn stoel, en over het scherm zeg je niets. “Je hebt gelijk” zou je niet menen. Dat het handig is voor nieuwe chauffeurs klopt wel, maar dan verdedig je het scherm al voordat hij is uitgepraat."
     },
     {
-     "q": "Een collega: “Ik had vrijdag vrij gevraagd, voor het diploma van mijn dochter. Sta ik toch op het rooster.” Ze gooit haar tas op tafel. Jij gaat niet over het rooster. Je wilt dat ze merkt dat haar verhaal bij je aankomt. Wat is de beste eerste zin?",
+     "q": "Een collega gooit haar tas neer. “Ik had vrijdag vrij gevraagd, voor het diploma van mijn dochter. Sta ik toch op het rooster.” Jij maakt het rooster niet. Wat is de beste eerste zin om te tonen dat je haar snapt?",
      "kind": "best",
      "hint": "Eén zin zegt wat er gebeurde. Welke zegt ook waarom die tas zo hard neerkwam?",
      "options": [
@@ -593,28 +593,28 @@ export default {
    "said": "Wat je kunt horen als je goed vroeg: “Nou, als je het zo vraagt…”",
    "recall": [
     {
-     "q": "Een monteur maakt altijd overal grapjes over. Vandaag zegt hij alleen “oké” en “goed”. Zijn armen heeft hij over elkaar, zoals elke dag. Wat valt je op, en wat doe je ermee?",
+     "q": "Een monteur maakt altijd overal grapjes over. Vandaag zegt hij alleen “oké” en “goed”. Zijn armen heeft hij over elkaar, zoals elke dag. Wat doe je?",
      "hint": "Wat is er vandaag anders dan gisteren?",
      "options": [
-      "Zijn armen: hij sluit zich voor je af, dus je houdt het vandaag maar kort",
-      "Zijn “oké”: hij is het met je eens, dus je kunt door met het plan",
-      "Zijn korte zinnen: hij is boos op je, dus je zegt meteen dat het je spijt",
-      "Dat de grapjes weg zijn: je zegt dat het je opvalt en vraagt of er iets is"
+      "Je houdt het kort, want zijn armen zijn dicht",
+      "Je gaat door met het plan, want hij zegt “oké”",
+      "Je zegt sorry, want hij is boos op je",
+      "Je vraagt of er iets is, want de grapjes zijn weg"
      ],
-     "answer": "Dat de grapjes weg zijn: je zegt dat het je opvalt en vraagt of er iets is",
+     "answer": "Je vraagt of er iets is, want de grapjes zijn weg",
      "why": "Zijn armen zitten altijd zo, dus daar valt niets aan af te lezen. De grapjes zijn wél anders. Wat het betekent, weet je nog niet: boos op jou is maar één van de mogelijkheden. Daarom vraag je het."
     },
     {
-     "q": "Je vertelt een teamleider over je plan voor een gedeelde planning. Hij pakt een pen. “Wie houdt die straks bij?” Het is zijn eerste vraag. Je weet het antwoord. Verder klinkt hij gewoon nieuwsgierig. Wat zeg je?",
+     "q": "Je vertelt een teamleider over je plan voor een gedeelde planning. Hij pakt een pen en vraagt: “Wie houdt die straks bij?” Dat gaat de planner doen, elke vrijdag. Wat zeg je?",
      "hint": "Wat hoor je hier, behalve een vraag?",
      "options": [
       "“De planner. Hij loopt hem elke vrijdag na.”",
-      "“Je bent bang dat het op jouw bordje komt.”",
-      "“Goede vraag. Wat maakt dat je dat vraagt?”",
-      "“Daar komen we nog op. Eerst het idee zelf.”"
+      "“Ben je bang dat jij het straks moet doen?”",
+      "“Goede vraag. Wat is je zorg bij zo’n planning?”",
+      "“Daar kom ik zo op. Eerst nog even de planning.”"
      ],
      "answer": "“De planner. Hij loopt hem elke vrijdag na.”",
-     "why": "Hij wil iets weten en pakt er een pen bij. Geef hem het antwoord. Ernaar vragen waaróm hij het vraagt klinkt belangstellend, maar zo wordt een gewone vraag een onderzoek. Komt er daarna steeds iets nieuws, dan kan dat altijd nog."
+     "why": "Hij wil iets weten en pakt er een pen bij: geef hem het antwoord. Vragen naar zijn zorg klinkt belangstellend, maar zo wordt een gewone vraag een onderzoek. Komt er na elk antwoord een nieuw bezwaar, dan zit er waarschijnlijk wel iets onder en kun je het alsnog vragen."
     },
     {
      "q": "Een teamleider vindt je proef een goed idee. Toch schuift hij de start voor de derde keer op: eerst een vakantie, toen een audit, nu de verhuizing van een kast. Jullie zitten met z’n tweeën. Welke zin brengt je het verst?",
@@ -629,18 +629,18 @@ export default {
      "why": "Drie redenen in drie weken: de datum is het punt waarschijnlijk niet. Een week vastzetten klinkt daadkrachtig, en over een week hoor je reden vier. “Je durft het niet aan” kan kloppen, maar dan gaat hij uitleggen dat hij heus wel durft."
     },
     {
-     "q": "In een magazijn krijgt elk onderdeel een vaste plek met een label. De chef: “Mijn mensen vinden alles blind.” Jij zegt dat een invaller het straks ook kan vinden. Hij wordt stil en zegt dan: “Tja. Twintig jaar.” Welke uitleg past het beste bij wat je zag?",
+     "q": "In een magazijn krijgt elk onderdeel een vaste plek. “Mijn mensen vinden alles blind,” zegt de chef. Jij zegt dat een invaller het straks ook kan vinden. Hij wordt stil. “Tja. Twintig jaar.” Welke uitleg past daar het beste bij?",
      "kind": "best",
      "hint": "Op welk woord van jou werd hij stil?",
      "options": [
-      "Dat de labels straks loslaten en niemand ze nog bijhoudt",
+      "Dat de invaller onderdelen straks op de verkeerde plek legt",
       "Dat wat zij in twintig jaar leerden straks niet meer telt",
       "Dat het werk straks langer duurt, omdat iedereen moet wennen",
-      "Dat hij na twintig jaar liever ergens anders werkt"
+      "Dat jij vindt dat zijn mensen nu te lang moeten zoeken"
      ],
      "answer": "Dat wat zij in twintig jaar leerden straks niet meer telt",
      "close": "Dat het werk straks langer duurt, omdat iedereen moet wennen",
-     "why": "Eerst de invaller, toen de stilte, toen “twintig jaar”. Dat iedereen moet wennen is een echte zorg bij labels, maar dan was hij niet stil geworden bij die invaller. Het blijft een vermoeden. Vraag dus: “Speelt het mee dat iedereen het straks kan?”"
+     "why": "Eerst de invaller, toen de stilte, toen “twintig jaar”. Is hij bang voor rommel of voor het wennen, dan hoeft hij niet over die twintig jaar te beginnen. En over zoeken zei jij niets. Het blijft een vermoeden. Vraag dus: “Speelt het mee dat iedereen het straks kan?”"
     },
     {
      "q": "Overleg met zes mensen. Je vraagt een collega naar haar deel van het plan. “Ik heb thuis even andere dingen aan mijn hoofd.” Ze kijkt naar haar handen. Haar deel kan tot morgen wachten. Je wilt haar niet in verlegenheid brengen. Wat zeg je?",
@@ -655,7 +655,7 @@ export default {
      "why": "Zij kan verder zonder iets uit te leggen, en straks kiest ze zelf wat ze vertelt. “Wil je ons vertellen wat er is?” is lief bedoeld, maar nu wachten er vijf anderen op het antwoord. Dan is nee zeggen best moeilijk."
     },
     {
-     "q": "Je stelt voor dat monteurs hun fouten op een lijst schrijven, om ervan te leren. Een monteur zegt: “Dan weet straks iedereen dat ik het was.” Wie de lijst mag lezen, beslis jij niet. Met welke zinnen neem je zijn zorg serieus en blijf je eerlijk? Kies alle juiste antwoorden.",
+     "q": "Jij wilt dat monteurs hun fouten opschrijven. Een monteur zegt: “Dan weet iedereen dat ik het was.” Wie dat mag lezen, beslis jij niet. Met welke zinnen neem je hem serieus en blijf je eerlijk? Kies alle juiste antwoorden.",
      "kind": "all",
      "hint": "Streep eerst weg wat je niet waar kunt maken.",
      "options": [
@@ -699,7 +699,7 @@ export default {
      "why": "Eerst kijken wat het is, dan pas antwoorden. De meeste misverstanden hier zijn omgekeerd: een uitleg voor wie kwaad is, en een goed gesprek voor wie alleen iets over reservewagens wilde weten."
     },
     {
-     "q": "Het is 28 graden, en je vriend wil niet mee naar het strand. Eerst was het te ver, maar jij rijdt. Toen had hij geen handdoek, maar jij hebt er twee. “En waar parkeren we?” Je wilt weten wat er echt achter zit. Wat zeg je?",
+     "q": "Je vriend wil niet mee naar het strand. Het was te ver, maar jij rijdt. Hij had geen handdoek, maar jij hebt er twee. “En waar parkeren we?” Je wilt weten wat er echt achter zit. Wat zeg je?",
      "hint": "Hoeveel handdoeken moet je nog kopen?",
      "options": [
       "“Ik ken daar een straatje met genoeg plek.”",
@@ -852,16 +852,16 @@ export default {
    "said": "Wat je na afloop kunt horen, bij de koffie: “Wat ik daarnet niet zei…”",
    "recall": [
     {
-     "q": "Loes vraagt of de nieuwe karren bevallen. Vijf mensen zeggen ja. Een orderpicker die anders als eerste praat, rolt zijn kar een stukje heen en weer en zegt niets. Je hebt straks tien minuten op de vloer. Je wilt weten wat hij van de kar vindt. Wat doe je?",
+     "q": "Loes vraagt of de nieuwe karren bevallen. Vijf mensen zeggen ja. Een orderpicker die anders als eerste praat, zegt niets en rolt zijn kar heen en weer. Jij wilt weten wat hij ervan vindt. Wat doe je?",
      "hint": "Wat is er bij hem anders dan anders?",
      "options": [
-      "Je zegt tegen Loes dat hij de nieuwe karren niet ziet zitten",
-      "Je laat het zo, want hij praat genoeg en zegt het wel als er iets is",
+      "Je vraagt hem in de groep waarom hij vandaag zo stil is",
+      "Je wacht tot hij er zelf over begint, want hij praat graag",
       "Je loopt langs en vraagt hem hoe die kar rijdt als hij vol is",
-      "Je vraagt in de groep wie er toch nog een klacht over heeft"
+      "Je vraagt de hele groep of er toch nog klachten over de karren zijn"
      ],
      "answer": "Je loopt langs en vraagt hem hoe die kar rijdt als hij vol is",
-     "why": "Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft."
+     "why": "Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet. In de groep moet hij het zeggen waar iedereen bij is, en als enige die niet ja zei. Wachten werkt niet: Loes vroeg het net, en hij zei niets. Los van de groep, bij zijn kar, praat hij makkelijker."
     },
     {
      "q": "Een projectgroep praat een half uur over nieuwe stellingen in het magazijn. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?",
@@ -1119,16 +1119,16 @@ export default {
      "why": "Vond, heb en ging beginnen met een werkwoord: ja of nee is genoeg. “Waar lette hij op” en “Hoe reageerde de werkplaats” vragen om een verhaal."
     },
     {
-     "q": "Bilal en jij staan met de bon in de hand. De vrachtwagen vertrekt over tien minuten. Je moet weten of de klossen mee zijn. Wat zeg je?",
+     "q": "De vrachtwagen vertrekt over tien minuten. Zonder klossen mag hij niet weg, en Bilal heeft hem geladen. Wat vraag je hem?",
      "hint": "Wil je een verhaal of een antwoord?",
      "options": [
-      "“Hoe loopt dat tegenwoordig met de klossen?”",
-      "“Wat vind jij van de manier waarop we laden?”",
-      "“Hoe zorgen we dat we de klossen niet vergeten?”",
+      "“Wat heb je allemaal op de wagen gezet, Bilal?”",
+      "“Hoe ging het vandaag met de klossen, Bilal?”",
+      "“Hoe zorgen we dat we de klossen niet vergeten, Bilal?”",
       "“Liggen de klossen op de wagen, Bilal?”"
      ],
      "answer": "“Liggen de klossen op de wagen, Bilal?”",
-     "why": "Je controleert iets en hebt tien minuten: dan is een gesloten vraag goed. “Hoe zorgen we dat we de klossen niet vergeten” is een mooie vraag voor na vertrek, als er tijd is om na te denken."
+     "why": "Je controleert iets en er is haast: dan is een gesloten vraag goed. Op “wat heb je allemaal op de wagen gezet” krijg je een lijst, en moet je zelf horen of de klossen erbij zitten. “Hoe zorgen we dat we ze niet vergeten” is een mooie vraag voor na vertrek, als er tijd is."
     },
     {
      "q": "Je denkt dat de voorman de werkbrief te laat krijgt. Je wilt eerlijk zijn over wat je denkt, en weten hoe het zit. Wat zeg je?",
@@ -1324,16 +1324,16 @@ export default {
    "said": "Wat je na een goede haak kunt horen: “Ja, dat bedoel ik dus.”",
    "recall": [
     {
-     "q": "Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Je wilt dat hij verder vertelt over wat hem nu bezighoudt. Wat vraag je?",
+     "q": "Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Op je lijst staat: “Wat gaat goed?” Welke vraag houdt hem het best aan de praat?",
      "hint": "Waar zit zijn stem, en waar die van je lijst?",
      "options": [
       "“Wat gaat er goed aan de nieuwe jassen?”",
-      "“Hoeveel jassen zijn er vorige week gemaakt?”",
-      "“Klaar mee, zei je. Wat doen die knopen?”",
+      "“Hoeveel knopen zitten er op zo’n jas?”",
+      "“Wat is er met die knopen aan de hand?”",
       "“Hoe lang werk je al aan deze jassen?”"
      ],
-     "answer": "“Klaar mee, zei je. Wat doen die knopen?”",
-     "why": "Hij gaf de knopen zelf als haak. “Wat gaat goed” staat op je lijst en kan later nog; nu vertelt hij over iets anders."
+     "answer": "“Wat is er met die knopen aan de hand?”",
+     "why": "De knopen houden hem bezig, dus daar heeft hij het meeste over te vertellen. Hoeveel het er zijn, is met één getal beantwoord. De vraag op je lijst en die over zijn werk kunnen later nog."
     },
     {
      "q": "Een naaister zegt: “De levering van de stof is steeds een drama.” Met welke vraag kan zij zelf zeggen wat er in dat woord zit?",
@@ -1365,16 +1365,16 @@ export default {
      "why": "“Nog steeds” wijst op een geschiedenis, en bij “niks meer” heeft ze het dus eerder wel gezegd. “Gisteren”, “zes” en “de klant” zijn feiten die je later kunt vragen."
     },
     {
-     "q": "Een collega zegt: “Ik heb de hele cursus gedaan en eigenlijk weet ik nog niet of ik het ga gebruiken.” Je wilt doorvragen op het woord waar het meeste achter zit. Welke vraag stel je?",
+     "q": "Een collega zegt: “Ik heb de hele cursus gedaan, en eigenlijk weet ik nog niet of ik het ga gebruiken.” Je wilt weten wat erachter zit. Welke vraag brengt je het verst?",
      "hint": "Welk woord kondigt iets aan dat nog niet gezegd is?",
      "options": [
-      "“Hoe lang duurde die cursus bij elkaar?”",
-      "“Eigenlijk, zei je. Wat houdt je tegen?”",
-      "“Wie heeft je voor die cursus aangemeld?”",
-      "“Ga je hem in je werk aan iemand uitleggen?”"
+      "“De hele cursus, zei je. Hoeveel dagen was dat?”",
+      "“Eigenlijk, zei je. Wat houdt je nog tegen?”",
+      "“Gebruiken, zei je. Zal ik je daarmee helpen?”",
+      "“Nog niet, zei je. Was de cursus niet goed?”"
      ],
-     "answer": "“Eigenlijk, zei je. Wat houdt je tegen?”",
-     "why": "“Eigenlijk weet ik het niet” is het stuk dat openstaat. De duur en de aanmelding zijn feiten, en uitleggen aan iemand anders is jouw plan."
+     "answer": "“Eigenlijk, zei je. Wat houdt je nog tegen?”",
+     "why": "Bij “eigenlijk” hoor je dat hij twijfelt, en met een open vraag kan hij zelf vertellen waarom. “Was de cursus niet goed?” gaat ook over de twijfel, maar daarmee vul je het antwoord al in. Hulp aanbieden kan straks, als je weet wat er is."
     },
     {
      "q": "Vera vertelt over een probleem in haar naaiatelier. Je wilt doorvragen op één woord dat opvalt. Zet je stappen in de goede volgorde.",
@@ -1631,7 +1631,7 @@ export default {
      "why": "Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is."
     },
     {
-     "q": "Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt nu precies weten wat er bij de vogels misgaat. Welke vragen helpen daarbij? Kies alle juiste antwoorden.",
+     "q": "Een dierverzorger vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt precies weten wat er bij de vogels misgaat. Welke vragen helpen? Kies alle juiste antwoorden.",
      "kind": "all",
      "hint": "Wat weet je nog niet precies over de vogels?",
      "options": [
@@ -2153,17 +2153,17 @@ export default {
    "title": "Doorpraten en netjes stoppen",
    "pre": [
     {
-     "q": "Je staat tien minuten met iemand te praten op een borrel. Over een kwartier gaat je trein. Je wilt netjes afscheid nemen. Wat doe je?",
+     "q": "Op een borrel praat je al tien minuten met iemand. Over een kwartier gaat je trein. Hoe rond je het gesprek het best af?",
      "hint": "Wat weet de ander na jouw actie over waarom je weggaat?",
      "options": [
-      "Je wacht op een stilte en schuift dan ongemerkt op",
+      "Je wacht op een stilte en loopt dan rustig verder",
       "Je zegt dat je nog even een collega moet spreken",
-      "Je zegt dat je de trein moet halen en dat je het leuk vond",
-      "Je kijkt een paar keer op je telefoon, dan snapt hij het"
+      "Je zegt dat je trein zo gaat, en dat je het leuk vond",
+      "Je zegt: “Nou, dan ga ik maar weer eens”"
      ],
-     "answer": "Je zegt dat je de trein moet halen en dat je het leuk vond",
+     "answer": "Je zegt dat je trein zo gaat, en dat je het leuk vond",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. De collega klinkt ook netjes, maar dan ziet hij je even later met je jas aan naar buiten lopen. Kijk je steeds op je telefoon, dan moet hij raden wat er is."
+     "why": "Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. “Dan ga ik maar weer eens” is netjes, maar misschien denkt hij dat je hem saai vond. En de collega is een smoes: even later ziet hij je met je jas aan naar buiten lopen."
     }
    ],
    "parts": [
@@ -2297,19 +2297,19 @@ export default {
      "why": "Even de zaal rond mag gewoon, daar is een borrel voor. Het drankje en de zwaaiende collega zijn verzonnen, en hij kan het zien. Bij “bijna zes uur” moet hij raden wat je bedoelt."
     },
     {
-     "q": "Je klant vertelt in de gang over haar verbouwing. Over drie minuten begint jouw overleg, en dat weet zij niet. Je wilt op tijd komen, en zij mag zich niet weggestuurd voelen. Wat is het beste?",
+     "q": "Je klant vertelt in de gang enthousiast over haar nieuwe keuken. Over drie minuten begint jouw overleg. Wat is het beste om te doen?",
      "kind": "best",
      "hint": "Wat weet zij na jouw zin, en wat niet?",
      "options": [
-      "Je luistert tot ze klaar is, want iemand afbreken is onbeleefd",
-      "Je zegt “Ik moet ervandoor, sorry” en loopt de gang in",
-      "Je loopt knikkend achteruit richting de vergaderzaal",
-      "Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”"
+      "Je luistert tot ze klaar is, en loopt dan snel naar je overleg",
+      "Je zegt: “Ik moet ervandoor, sorry!” en loopt door",
+      "Je zegt: “Leuk! Hier moeten we het nog eens over hebben.”",
+      "Je zegt: “Mijn overleg begint zo. Succes met de keuken!”"
      ],
-     "answer": "Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”",
-     "close": "Je zegt “Ik moet ervandoor, sorry” en loopt de gang in",
+     "answer": "Je zegt: “Mijn overleg begint zo. Succes met de keuken!”",
+     "close": "Je zegt: “Ik moet ervandoor, sorry!” en loopt door",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Ze hoort waarom je gaat en dat je luisterde, en die drie minuten heb je. “Sorry, ervandoor” is eerlijk, en genoeg als je al te laat bent. Maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager."
+     "why": "Ze hoort waarom je gaat en dat je luisterde. “Sorry, ervandoor” is eerlijk, en genoeg als je al te laat bent, maar dan weet ze niet of je haar verhaal hoorde. “Nog eens over hebben” klinkt warm, maar het is een belofte, en ze weet niet dat je moet gaan."
     },
     {
      "q": "Iemand vraagt: “Nog iets leuks gedaan?” Bij welke antwoorden krijgt de ander iets in handen om op door te gaan? Kies alle juiste antwoorden.",
@@ -2329,16 +2329,16 @@ export default {
      "why": "De scheidsrechter en de soep roepen vanzelf een vraag op. “En jij?” geeft de beurt terug zonder iets erbij, dus de ander begint weer van voren."
     },
     {
-     "q": "Pieter vertelde je op het werk over de meervallen in zijn aquarium. Jij moet weg: de fietsenmaker, waar jouw fiets staat, sluit om vijf uur. Je wilt vriendelijk weggaan, en hij mag niet denken dat je een smoes verzint. Wat zeg je?",
+     "q": "Pieter vertelt je na het werk over de meervallen in zijn aquarium. Je fiets staat bij de fietsenmaker, en die sluit om vijf uur. Je wilt eerlijk zijn, en toch hartelijk. Wat zeg je?",
      "hint": "Leg elke zin naast de twee dingen die je weet.",
      "options": [
       "“Ik moet gaan, ik heb nog een hoop te doen. Tot gauw weer!”",
       "“De fietsenmaker sluit om vijf uur. Doe de meervallen de groeten.”",
-      "“Leuk, dat aquarium van je. Ik moet even iemand bellen, ik ben zo terug.”",
-      "“Superinteressant. Volgende keer wil ik het hele verhaal!”"
+      "“Leuk, dat aquarium! Ik moet even bellen, ik ben zo terug.”",
+      "“Ik moet naar de fietsenmaker. Sorry dat ik je onderbreek.”"
      ],
      "answer": "“De fietsenmaker sluit om vijf uur. Doe de meervallen de groeten.”",
-     "why": "De echte reden en iets van hem, in twee korte zinnen. “Een hoop te doen” klinkt als een smoes, “zo terug” is er een, en “het hele verhaal” is een belofte die je misschien niet meent."
+     "why": "Je noemt de echte reden, en iets van hem: zo weet hij dat je luisterde. “Sorry dat ik je onderbreek” is ook eerlijk, maar maakt van een gewoon afscheid iets vervelends. “Een hoop te doen” klinkt als een smoes, en “zo terug” is er een."
     }
    ],
    "practice": [
@@ -3074,16 +3074,16 @@ export default {
      "why": "Die tree is één ding erbij, en het blijft zijn trap. Dinsdag, buiten, koffie: dan is het jouw plan geworden. “Heel leuk” voegt niets toe, en de telefoon is een rem met “ja, en” ervoor."
     },
     {
-     "q": "Een monteur wil de afscherming van de vulmachine weghalen, dan gaat schoonmaken sneller. Iemand kan dan met zijn hand in de machine komen. Wat zeg je?",
+     "q": "Een monteur stelt voor: “Laten we de afscherming van de vulmachine eraf laten, dan zijn we elke dag een half uur eerder klaar met schoonmaken.” Wat zeg je?",
      "hint": "Wat kan er gebeuren als dit idee groter wordt?",
      "options": [
-      "“Ja, en dan hangen we er een duidelijk bordje bij.”",
-      "“Ja, en we proberen het eerst een week op één lijn.”",
-      "“Interessant. Daar komen we een keer rustig op terug.”",
-      "“Nee, die kap blijft. Hoe krijgen we schoonmaken sneller?”"
+      "“Ja, en dan hangen we er een duidelijk waarschuwingsbord bij.”",
+      "“Ja, en dan proberen we het eerst een week op één lijn.”",
+      "“Goed punt, dat half uur. Ik neem het mee naar het overleg.”",
+      "“Nee, die kap blijft. Hoe winnen we dat half uur wel?”"
      ],
-     "answer": "“Nee, die kap blijft. Hoe krijgen we schoonmaken sneller?”",
-     "why": "Kan iemand gewond raken, dan zeg je nee, direct. Zijn doel, sneller schoonmaken, neem je wel mee. Een bordje of een proefweek laat de hand gewoon in de buurt van de machine.",
+     "answer": "“Nee, die kap blijft. Hoe winnen we dat half uur wel?”",
+     "why": "Zonder kap kan iemand met zijn hand in de machine komen. Dat is gevaarlijk, dus je zegt nee, direct. Een bord of een proefweek houdt geen hand tegen. Met “ik neem het mee” haalt iemand de kap er morgen misschien al af. Zijn doel, sneller schoonmaken, neem je wel mee.",
      "lintOk": "een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les"
     }
    ],
@@ -3286,16 +3286,16 @@ export default {
      "why": "Het probleem ligt op tafel en hij mag meedenken. “Weet je wel zeker” is een oordeel met een vraagteken. Zelf oplossen maakt van zijn idee jouw klus."
     },
     {
-     "q": "Een medewerker wil bij elk veld een vuurplaats. De gemeente heeft open vuur op campings deze zomer verboden. Je wilt eerlijk zijn, en hij moet met ideeën blijven komen. Wat zeg je?",
+     "q": "Je werkt op een camping. Een medewerker wil bij elk veld een vuurplaats, voor de sfeer. De gemeente heeft open vuur deze zomer verboden. Wat zeg je?",
      "hint": "Wat kan hij doen met elk van deze antwoorden?",
      "options": [
-      "“Mooi idee, ik leg het boven neer en dan zien we wel.”",
-      "“Kan niet, de gemeente wil op de camping geen open vuur. Jammer.”",
-      "“Vuur mag deze zomer niet van de gemeente. Wat had je voor ogen?”",
-      "“We noemen het een barbecueplek, dan mag het vast wel.”"
+      "“Mooi idee. Ik leg het boven neer, en dan horen we het wel.”",
+      "“Kan niet, de gemeente heeft open vuur verboden. Jammer.”",
+      "“Vuur mag niet van de gemeente. Hoe krijgen we die sfeer wel?”",
+      "“Leuk! Dan noemen we het een barbecueplek, dat mag vast wel.”"
      ],
-     "answer": "“Vuur mag deze zomer niet van de gemeente. Wat had je voor ogen?”",
-     "why": "Hij weet waarom, en zijn wens blijft op tafel. “Kan niet, jammer” is eerlijk, maar daar houdt het gesprek op. “Ik leg het boven neer” laat hem wachten op iets wat niet komt, en een andere naam maakt het vuur niet minder open."
+     "answer": "“Vuur mag niet van de gemeente. Hoe krijgen we die sfeer wel?”",
+     "why": "Hij weet waarom het niet kan, en zijn wens blijft op tafel. “Kan niet, jammer” is eerlijk, maar daar houdt het gesprek op. “Ik leg het boven neer” laat hem wachten op iets wat niet komt. En een andere naam maakt het vuur niet minder gevaarlijk."
     },
     {
      "q": "Iemand wil een gaskachel in de tent van de kampwinkel zetten voor de kou. Dat kan koolmonoxide geven en mensen ziek maken. Wat doe je eerst?",
@@ -3577,7 +3577,7 @@ export default {
      "why": "Dit is een dreiging, en dan is kalmeren niet meer jouw taak. Na een pauze van tien minuten staat de ander nog steeds op dezelfde parkeerplaats."
     },
     {
-     "q": "Twee planners ruziën over het rooster. Dan zegt Ruben: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is jouw beste zin?",
+     "q": "Twee planners ruziën over het rooster. Ruben zegt: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is de beste zin om tot een rooster voor allebei te komen?",
      "kind": "best",
      "hint": "Heeft Ruben iets opgelost, of is hij gestopt?",
      "options": [
@@ -3825,16 +3825,16 @@ export default {
      "why": "Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien."
     },
     {
-     "q": "Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?",
+     "q": "Je overleg gaat over welke kisten het eerst weg moeten. Iemand begon over iets anders, en je zei wanneer dat aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?",
      "hint": "Wie praat er als jij nu niets zegt?",
      "options": [
       "“Goed, laten we dan maar weer verder gaan met zijn allen.”",
       "“Zijn er nog andere punten die iemand kwijt wil?”",
       "“Evelien, welke kist moet er als eerste uit, en waarom?”",
-      "“Dan was dat het wel zo’n beetje, denk ik, of niet?”"
+      "“En dat andere punt, is dat zo voor iedereen goed geregeld?”"
      ],
      "answer": "“Evelien, welke kist moet er als eerste uit, en waarom?”",
-     "why": "De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen, en nog andere punten opent een nieuw zijspoor.",
+     "why": "De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen. Vraag je naar het andere punt, of naar nog meer punten, dan ben je weer weg van de kisten.",
      "lintOk": "een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les"
     },
     {
@@ -3850,7 +3850,7 @@ export default {
      "why": "Hij hoort dat het telt, wanneer jij het navraagt en waar het nu over gaat. Zonder dag is het punt kwijt, zonder erkenning voelt hij zich afgekapt, en “we gaan door” geeft niemand de beurt."
     },
     {
-     "q": "Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet merken dat je hem hoort, maar de sleutels moeten vandaag klaar. Wat is de beste reactie?",
+     "q": "Jullie overleg gaat over de sleutels. De kapotte printer bespreek je donderdag, zei je net. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet zich gehoord voelen. Wat is de beste reactie?",
      "kind": "best",
      "hint": "Wat is er nieuw in zijn tweede zin?",
      "options": [

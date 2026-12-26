@@ -227,11 +227,11 @@ export default {
           why: 'Een omweg wordt een gewoon werkwoord, vragen stellen is geen fout en krijgt dank, het uitlopende staartje wordt stilte en een echte fout houdt zijn sorry.',
         },
         {
-          q: 'Je wilt zeggen: “Misschien kunnen we de mallen eigenlijk een beetje op maat sorteren?” Welke zin haalt de afzwakkers weg en houdt je voorstel?',
+          q: 'Je denkt: “Misschien kunnen we de mallen eigenlijk een beetje op maat sorteren?” Maar dan luistert er straks niemand. Hoe zeg je het in het overleg het sterkst?',
           hint: 'Stel dat het team ja zegt. Weet iedereen dan wat er gaat gebeuren?',
-          options: ['De mallen liggen door elkaar en dat moet anders.', 'Ik stel voor dat we de mallen op maat sorteren.', 'Zouden we eens iets aan de mallen kunnen doen?', 'Ik wil iets over de mallen zeggen, als dat mag.'],
-          answer: 'Ik stel voor dat we de mallen op maat sorteren.',
-          why: 'Je voorstel blijft heel, met een gewoon werkwoord. “Dat moet anders” klinkt stevig, maar zegt niet wat je wilt; de andere twee worden vaag of vragen eerst toestemming.',
+          options: ['De mallen liggen door elkaar en dat moet echt anders.', 'Ik stel voor dat we de mallen voortaan op maat sorteren.', 'Kunnen we de mallen misschien eens op maat sorteren?', 'Ik vind dat er nu iets met de mallen moet gebeuren.'],
+          answer: 'Ik stel voor dat we de mallen voortaan op maat sorteren.',
+          why: 'Je voorstel blijft heel, zonder misschien of eigenlijk. “Dat moet echt anders” en “er moet iets gebeuren” klinken steviger, maar dan weet niemand wat je wilt. Zeg wat je voorstelt, en stop.',
         },
         {
           q: 'Je oefent om je zinnen minder af te zwakken. In je eerste opname zeg je vijf keer “misschien”. In je tweede zeg je één keer “misschien” en vier keer “volgens mij”. Wat zegt dat over je vooruitgang?',
@@ -350,11 +350,11 @@ export default {
           why: 'Die drie zeggen iets waars: je weet het niet, je wilt aanvulling of je houdt het gesprek open. ‘Volgens mij’ is dus niet per se fout. Of je zelf hebt gemeten weet je wel, en de sorry voegt niets toe.',
         },
         {
-          q: 'Je teamlead moet vandaag weten of de pilot werkt. De doorlooptijd daalde, maar je hebt pas vier dagen gemeten. Je wilt geen onzin vertellen en ook niets achterhouden. Wat zeg je?',
+          q: 'Je teamlead moet vandaag aan de directie vertellen of jouw pilot werkt. De doorlooptijd is gedaald, maar je meet pas vier dagen. Wat zeg je?',
           hint: 'Welke delen van wat je weet staan vast, en welke niet?',
-          options: ['Ik denk dat het misschien wel een beetje werkt, toch?', 'Het werkt, de doorlooptijd is omlaag en blijft zo.', 'Daar kan ik pas iets over zeggen als de pilot klaar is.', 'De tijd daalde; na vier dagen weet ik niet of dat blijft.'],
-          answer: 'De tijd daalde; na vier dagen weet ik niet of dat blijft.',
-          why: 'Het feit staat stevig en het voorbehoud zit bij wat open is. Wachten tot het einde houdt vier dagen informatie achter die de teamlead nu kan gebruiken.',
+          options: ['De doorlooptijd gaat de goede kant op, maar pin me er niet op vast.', 'De pilot werkt: de doorlooptijd is in vier dagen al gedaald.', 'Dat weet ik pas als de pilot klaar is, dan meld ik me.', 'De doorlooptijd daalde; na vier dagen weet ik niet of dat blijft.'],
+          answer: 'De doorlooptijd daalde; na vier dagen weet ik niet of dat blijft.',
+          why: 'Hij hoort wat vaststaat, wat open is en waarom. “Pin me er niet op vast” laat ook twijfel horen, maar niet waarover: daar kan hij bij de directie niets mee. “De pilot werkt” maakt van vier dagen te snel een uitkomst. En wachten tot het eind houdt een daling achter die hij vandaag nodig heeft.',
         },
         {
           q: 'Je hebt een idee voor je afdeling. Je kunt het stellig brengen (“We gaan het zo doen”) of open (“Wat vinden jullie?”). Wanneer is er de meeste reden om stellig te zijn?',
@@ -380,13 +380,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Je wilt eerlijk zijn, maar hij moet ook met je mee blijven denken. Wat is de beste reactie?',
+          q: 'Een operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt. Je wilt eerlijk zijn, en hem met je mee laten blijven denken. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Je wilt je meting overeind houden en ook horen wat hij weet.',
-          options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Sorry, misschien klopt mijn meting niet, ik wil niet lastig zijn.'],
+          options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Goed idee. Zullen we ook eens naar de aanvoer kijken?'],
           answer: 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?',
           close: 'Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.',
-          why: 'Je oordeel blijft staan en er is ruimte voor wat hij weet en jij niet. De kale afwijzing is duidelijk en kan passen bij haast, maar sluit zijn kennis buiten. Gewoon proberen klinkt aardig, maar verzwijgt je meting.',
+          why: 'Je oordeel blijft staan en er is ruimte voor wat hij weet en jij niet. De kale afwijzing is duidelijk en kan passen bij haast, maar sluit zijn kennis buiten. “Goed idee” of gewoon proberen klinkt aardig, maar verzwijgt je meting.',
         },
       ],
       situation: {

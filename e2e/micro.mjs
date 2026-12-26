@@ -209,8 +209,8 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   await page.locator('.part-bar').waitFor();
   await page.locator('.teach-card').waitFor();
   const why = page.locator('.teach-card .why');
-  check(await why.count() === 1 && await why.isVisible(), 'the why fold is visible on the voltage band part');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); const w = kids.indexOf('why'); return w > kids.indexOf('teach-text') && (kids.indexOf('help') < 0 || w < kids.indexOf('help')); });
+  check(await why.count() === 1 && await page.locator('.why-btn').isVisible(), 'the why fold is visible on the voltage band part');
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why, .help')].map((k) => k.className.split(' ')[0]); const w = kids.indexOf('why'); return w > kids.indexOf('teach-text') && (kids.indexOf('help') < 0 || w < kids.indexOf('help')); });
   check(order, 'the why fold stands after the explanation and before "Snap ik niet"');
   const btn = page.locator('.why-btn');
   check(await btn.count() === 1, 'the band part has a why button');
@@ -272,7 +272,7 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   const btn = page.locator(`${CUR} .help-btn`);
   check(await btn.count() === 1, 'the teach screen has one "Snap ik niet" button');
   check((await btn.textContent()).trim() === 'Snap ik niet', 'the label says Snap ik niet');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('help') > kids.indexOf('teach-text'); });
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why, .help')].map((k) => k.className.split(' ')[0]); return kids.indexOf('help') > kids.indexOf('teach-text'); });
   check(order, 'the help stands under the teach text');
   const box = await btn.boundingBox();
   check(box && box.height >= 44 && box.width >= 44, `the button is a 44 px target (${box && box.width}x${box && box.height})`);
@@ -514,6 +514,27 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   await cardStill(page);
   const edge = await page.evaluate(() => { const r = document.querySelector('.reel.reel-x').getBoundingClientRect(); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { top: c.top - r.top, bottom: r.bottom - c.bottom, screen: innerHeight - c.bottom }; });
   check(edge.top >= 8 && edge.bottom >= 8 && edge.screen >= 8, `the card's upper and lower edge are in view (${JSON.stringify(edge)})`);
+  // the header of the card: a tap on the title or the place never jumps back to a finished micro lesson, it shows a cut title whole
+  {
+    const over = await page.evaluate(() => {
+      const box = document.querySelector('.round-head .part-bar').getBoundingClientRect();
+      const top = document.querySelector('.round-title').getBoundingClientRect().top;
+      const out = [];
+      for (let y = Math.ceil(top) + 1; y < box.top - 1; y += 2) for (let x = box.left + 2; x < box.right; x += 6) if (document.elementFromPoint(x, y)?.closest('.part-bar-wrap')) out.push([x, y]);
+      const card = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect();
+      const jump = document.querySelector('.part-jump').getBoundingClientRect();
+      let high = 0;
+      for (let y = box.top; y < card.bottom && document.elementFromPoint(jump.left + jump.width / 2, y)?.closest('.part-jump'); y += 1) high += 1;
+      return { words: out.length, high, inCard: Math.round(box.top + high - card.top) };
+    });
+    check(over.words === 0, `the progress line takes taps on the words above it (${over.words} points)`);
+    check(over.high >= 24 && over.inCard <= 4, `the tap area of the line is 24 px or more and ends at the card's edge (${JSON.stringify(over)})`);
+    await page.locator('.round-title').click();
+    const open = await page.evaluate(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const t = document.querySelector('.round-title'); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { cut: t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1, below: innerHeight - c.bottom, page: document.documentElement.scrollHeight - innerHeight }; });
+    check(!open.cut && open.below >= 8 && open.page <= 0, `a tap shows the whole title and the card still fits (${JSON.stringify(open)})`);
+    check(await reelIndex(page) === 3, 'a tap on the title stays on this card');
+    await page.locator('.round-title').click();
+  }
   // a short sideways mouse drag let go outside the reel: the card goes back and does not follow the hovering mouse
   {
     const box = await page.locator('.reel').boundingBox();
@@ -1139,7 +1160,7 @@ const pitchSection = (width) => async ({ browser, server }) => {
   check(await page.locator('.part-bar .part-done').count() === 2, 'two parts are done');
   await page.locator('.teach-card').waitFor();
   check(await page.locator('.teach-card .why').count() === 1 && await page.locator('.teach-card .why').isVisible(), 'the why fold is visible on the "Vlak of levendig" part');
-  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') > kids.indexOf('teach-text'); });
+  const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.querySelectorAll('.teach-text, .why')].map((k) => k.className.split(' ')[0]); return kids.indexOf('why') > kids.indexOf('teach-text'); });
   check(order, 'the why fold stands after the explanation');
   const wbtn = page.locator('.why-btn');
   const wpanel = page.locator(`[id="${await wbtn.getAttribute('aria-controls')}"]`);
@@ -1280,10 +1301,13 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
     await look('before the start', 'start');
     if (denied) {
       await btn('Start en antwoord').click();
+      await btn('Volgende zin').waitFor();
+      await page.waitForTimeout(600); // the button came where Start was: no tap at once
       await btn('Volgende zin').click();
       await btn('Volgende zin').click();
       check(await page.locator('.reply-text').count() === 3, 'without a microphone all lines can be read');
       await btn('Ik zei het hardop').click();
+      await page.locator('.voice-part .fc-back').waitFor(); // the card has turned
       await look('without a microphone', 'nomic');
     } else {
       const requests = [];
@@ -1314,6 +1338,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await page.waitForTimeout(500); // sooner is the second tap of a double tap, which ends nothing
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
       check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'the microphone is off');
       check(await page.locator('.voice-facts li', { hasText: 'Antwoord 2' }).count() === 1, 'the seconds before each answer are shown');
       const log = await page.evaluate(() => window.__app.state.voiceLog);
@@ -1321,6 +1346,8 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await look('with the take', 'take');
       // hidden mid-take: the microphone stops and nothing is kept
       await btn('Opnieuw opnemen').click();
+      await page.locator('.voice-part .fc-front').waitFor(); // turned back
+      await page.waitForTimeout(600); // and takes a tap
       await btn('Start en antwoord').click();
       await page.locator('.reply-on').waitFor();
       await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
@@ -1399,13 +1426,17 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       await page.waitForTimeout(2500);
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
       // the beeps of the fake microphone may be less than three seconds of voice: then he says he said it aloud
       if (await btn('Ik zei het hardop').count()) { check(await page.locator('.voice-after').count() === 0, 'what was in it waits for a real answer'); await btn('Ik zei het hardop').click(); }
       await page.locator('.voice-after').waitFor({ timeout: 5000 });
       check((await shown()).length === lines.length, 'afterwards every line can be read');
       await page.locator('.voice-after').scrollIntoViewIfNeeded();
       await shot('after');
+      await page.waitForTimeout(600); // after "I said it" the card has new buttons: no tap at once
       await btn('Opnieuw opnemen').click();
+      await page.locator('.voice-part .fc-front').waitFor(); // turned back
+      await page.waitForTimeout(600); // and takes a tap
       await btn('Lees mee').click();
       check((await shown())[0] === lines[0] && await btn('Lees mee').count() === 0, '"Lees mee" shows the text at once');
     } else {

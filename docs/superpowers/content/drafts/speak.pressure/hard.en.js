@@ -85,7 +85,7 @@ export default {
           why: '“Staff, yes” shows what you heard without saying he is right. With “True” you say yes first and the opposite next. The rota is an answer, but he can’t tell that his worry arrived.',
         },
         {
-          q: 'Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Pick every correct one.',
+          q: 'Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Select all that apply.',
           kind: 'all',
           hint: 'After the second sentence, does she know where she stands?',
           options: [
@@ -115,18 +115,18 @@ export default {
           why: 'He can say what is still there. “Clear, then? Good” answers itself, and “Do you see what I mean” puts the problem with him. More explaining may miss: you don’t know what bothers him.',
         },
         {
-          q: 'Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week, the four about the whole month. You only want to go on once you know she gets it. What is the best answer?',
+          q: 'Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week, the four about the whole month. She is frowning at you. What is the best answer?',
           kind: 'best',
           hint: 'After your answer, what do you still not know about her?',
           options: [
             '“No, I said roughly three back then. That is a different thing.”',
             '“I see. I’ll send you the figures for both weeks afterwards.”',
-            '“Right. That was a quiet week then, the month is at four.”',
+            '“Right, three was a quiet week. The month is four. Now the costs.”',
             '“Right, three was a quiet week. The month is four. Does that help?”',
           ],
           answer: '“Right, three was a quiet week. The month is four. Does that help?”',
-          close: '“Right. That was a quiet week then, the month is at four.”',
-          why: 'You say where the difference comes from, and hear at once whether she gets it now. Without that question the answer is good too, if you can see her nodding. If you can’t, she may still have doubts while you are already moving on.',
+          close: '“Right, three was a quiet week. The month is four. Now the costs.”',
+          why: 'Both good answers explain the difference. But she is frowning: with “Does that help?” you hear whether her point is settled. If you go straight to the costs, she may still be stuck on those three days and cut in again. Moving on is fine if you can already see her nodding.',
         },
         {
           q: 'You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.',
@@ -290,7 +290,7 @@ export default {
           why: 'He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out.',
         },
         {
-          q: 'You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.',
+          q: 'You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Select all that apply.',
           kind: 'all',
           hint: 'Ask of each case: can this wait until your sentence is done?',
           options: [
@@ -498,7 +498,7 @@ export default {
       said: 'What a shift lead may say later: “I was winding you up with that question, and you just answered it.”',
       recall: [
         {
-          q: 'You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.',
+          q: 'You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Select all that apply.',
           kind: 'all',
           hint: 'Put “is that so?” after each question and see where it means something.',
           options: [
@@ -530,40 +530,40 @@ export default {
           why: 'He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, and enough if you know of no other cause. But you know about the lift, and without that line “it was the route” stays standing. That it was the lift, you don’t know either.',
         },
         {
-          q: 'Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” No jobs are going; it is about trolleys that wait. What do you answer?',
+          q: 'You want trolleys in the warehouse to wait less long. The people stay. Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” What do you answer?',
           hint: 'What does the group want to know after your sentence?',
           options: [
-            '“None. It’s about trolleys that wait, the people stay.”',
-            '“That is an assumption that isn’t right. It isn’t meant like that.”',
-            '“Good that you say it. Let’s look at those trolleys first.”',
+            '“None. We are tackling the waiting, and everyone stays.”',
+            '“That’s not the point. We are tackling trolleys that wait.”',
+            '“Don’t worry about jobs. It isn’t meant like that.”',
             '“Who told you that there would be any jobs going?”',
           ],
-          answer: '“None. It’s about trolleys that wait, the people stay.”',
-          why: 'A number, and what it is about instead. “That is an assumption that isn’t right” corrects something without saying how many jobs. Starting on the trolleys or asking who said so leaves the question lying.',
+          answer: '“None. We are tackling the waiting, and everyone stays.”',
+          why: 'She asks how many, so start with the number. “That’s not the point” is true, but the group hears you dodging the question. Reassuring without a number makes people uneasy, and with a question back Marit gets an interrogation.',
         },
         {
-          q: 'The finance director asks sharply: “Why did your trial cost more than planned?” It really did cost more, because of hiring extra trolleys. What do you say?',
+          q: 'Your trial became more expensive, because you had to hire extra trolleys. The finance director asks sharply: “Why did that trial cost more than planned?” What do you say?',
           hint: 'Is what the question assumes true or not?',
           options: [
-            '“That it cost more is an assumption. Let’s check that first.”',
-            '“It’s not so bad when you see what the trial will bring.”',
-            '“Fair point. I’ll gladly come back to it next week.”',
+            '“It cost more, but whether it cost too much, time will tell.”',
+            '“True, but the trial will soon pay for itself.”',
+            '“True, and I’m sorry. I’ll do better sums next time.”',
             '“Because we hired extra trolleys. I had not counted those.”',
           ],
           answer: '“Because we hired extra trolleys. I had not counted those.”',
-          why: 'The tone is sharp, but the question is right: the trial did cost more and you know why. So you just say it. Call it an assumption, and you deny something that is true. And nobody asked what the trial will bring.',
+          why: 'The tone is sharp, but the question is right and you know the answer. There is nothing to put straight, so you give the reason. After “I’m sorry” or “will pay for itself” the director still doesn’t know why it cost more, and will ask again.',
         },
         {
-          q: 'A team lead asks: “That board of yours has flopped already, hasn’t it?” Two of the three shifts use it, the night shift doesn’t. You want to be honest about what goes wrong, and about what works. What do you say?',
+          q: 'Your new planning board has been up for a month. The day and evening shifts use it, nights don’t. The night team lead asks: “That board has flopped already, hasn’t it?” You want to be honest and still defend it. What do you say?',
           hint: 'Which part of “flopped” can you confirm?',
           options: [
-            '“It hasn’t flopped. I don’t know where you got that from.”',
-            '“On nights it isn’t working, true. Two shifts do use it.”',
-            '“The board is a good idea. It just needs a bit more time.”',
-            '“I hear that a lot about the board. Shall we talk after the shift?”',
+            '“It hasn’t flopped. Two of the three shifts are using it.”',
+            '“On nights it isn’t working yet, true. The other shifts do use it.”',
+            '“It takes time. The night shift will start using it on its own.”',
+            '“Well, the board isn’t working. We may be better off stopping.”',
           ],
-          answer: '“On nights it isn’t working, true. Two shifts do use it.”',
-          why: 'First what is right, then a fact puts the picture straight. “It hasn’t flopped” repeats his word and grants nothing. “A bit more time” walks around the night shift.',
+          answer: '“On nights it isn’t working yet, true. The other shifts do use it.”',
+          why: 'You grant what is right, and then put the picture straight with a fact. “Two of the three” is a fact too, but you leave out his own shift. Then he believes the rest less as well. Stopping grants more than is true.',
         },
         {
           q: 'Ronald asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. You want them to work with you later. What do you answer?',
@@ -715,7 +715,7 @@ export default {
       said: 'What their own expert may say afterwards: “Three times you said you didn’t know something. That’s why I believe the rest.”',
       recall: [
         {
-          q: 'For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Pick every correct one.',
+          q: 'For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Select all that apply.',
           kind: 'all',
           hint: 'What was really on the meters, and what has someone thought on top of it?',
           options: [

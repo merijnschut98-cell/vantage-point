@@ -4,7 +4,7 @@ export default {
     // ── Topic 1: From request to connection ──
     {
       id: 'eng.gridops.request',
-      gist: 'After a complete request comes a quote (small consumers: 10 working days); large connections get 26 weeks if simple, 52 if medium, plus regional waiting.',
+      gist: 'A request gets a quote (up to 10 MVA: 10 working days); large connections get 26 weeks if simple, 52 if medium, plus regional waiting.',
       title: 'Requesting a connection: offer and terms',
       pre: [
         {
@@ -33,7 +33,7 @@ export default {
           id: 'offer',
           title: 'Quote and realisation',
           teach: [
-            'After a complete request the operator sends a connection offer: what is built, what it costs and when. For small consumption the ACM’s code says it must arrive within 10 working days.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
+            'After a complete request the operator sends a connection offer: what is built, what it costs and when. For connections up to 10 MVA, small or large, the ACM’s code says it must arrive within 10 working days.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
           ],
           why: [
             'For an offer the operator first has to make a design and a price, and that only works with all the customer’s details. If something is missing, that work cannot start and the request goes back.',
@@ -321,10 +321,10 @@ export default {
       title: 'Asset data and digital twins',
       pre: [
         {
-          q: 'Which part of a grid operator’s network is least measured?',
-          options: ['The substations from high to medium voltage', 'The MV cables (medium voltage) from the substation', 'The connections of large companies', 'The low-voltage cables in the street'],
-          answer: 'The low-voltage cables in the street',
-          why: 'A substation has meters everywhere, because a fault there hits a whole town. In the street, measuring was not needed for a long time: the grid had room enough. With heat pumps and solar panels that has changed, and that is where you know least.',
+          q: 'A grid operator wants to see on a screen how busy its grid is right now. In one place there are so few meters that it mostly has to calculate it. Where is that, most likely?',
+          options: ['In the substations, because they are often decades old', 'On the medium-voltage cables, because they lie underground', 'At large companies, because they arrange their own meters', 'On the cables in the street, because for years there was room enough'],
+          answer: 'On the cables in the street, because for years there was room enough',
+          why: 'A substation is watched closely, even an old one, because a fault there hits a whole town. From large companies the grid operator gets readings. In the street, measuring was not needed for a long time. With heat pumps and solar panels that has changed, and that is just where it knows least.',
         },
       ],
       parts: [
@@ -408,10 +408,10 @@ export default {
       said: 'What engineers say: “GIS says paper-insulated, the crew found XLPE and a joint nobody registered. Switching plan’s back to the drawing board.”',
       recall: [
         {
-          q: 'A crew repairs a power cable and finds a different type of cable than the digital map shows. The repair works out fine. What must the crew still do at the end, so that a colleague is not surprised later?',
-          options: ['Have a colleague check that it was switched off safely', 'Put the cable on the list for the next inspection round', 'Have it recalculated how much current the cable can take', 'Update the map with the cable that is really there'],
-          answer: 'Update the map with the cable that is really there',
-          why: 'Whoever prepares a later job looks at the digital map (the GIS), not in the ground. If the old cable is still on it, he orders the wrong materials. The crew that sees the cable can fix the mistake in a few minutes.',
+          q: 'A crew repairs a power cable and sees that it is a different type than the digital map shows. The repair works out, and the next job is already waiting. What does the crew do?',
+          options: ['Move on, and tell the planner at the office tomorrow', 'Move on, and put the cable on the list for inspection', 'First find out why the map is wrong, then move on', 'First put type and photo in the app, then move on'],
+          answer: 'First put type and photo in the app, then move on',
+          why: 'Whoever prepares a later job looks at the map (the GIS), not in the ground. If the old cable is still on it, he orders the wrong materials. Telling someone tomorrow often goes wrong: half is forgotten by then. Now, with the cable in sight, it takes a few minutes. The office can find out why the map was wrong.',
         },
         {
           q: 'Next week a crew will replace a power cable. Now it turns out that a very different type of cable lies in the ground than the map shows. What does that usually mean for the job?',
@@ -878,16 +878,16 @@ export default {
           why: 'Without a lock a colleague can switch back on after your measurement. Test the voltage detector right before and after measuring. In jargon: isolate, secure against re-closing, prove dead. Then come rule 4, earth and short-circuit, and rule 5, screen off what stays live next to it. Only then does the work start.',
         },
         {
-          q: 'A technician opens a switch in the power grid out in the field, as the plan says. He forgets to phone it in to the control centre, where colleagues watch over the whole grid. What is the danger?',
-          options: ['Those colleagues think the switch is still closed, and decide on that', 'The job does not count as finished, and is planned again the week after', 'The technician must redo the step, while a colleague watches along with him', 'The plan lapses, and someone first has to approve it again from the start'],
-          answer: 'Those colleagues think the switch is still closed, and decide on that',
-          why: 'The people in the centre cannot see the position of every switch themselves. They rely on what is reported. If their picture is wrong, they may approve a next step that is dangerous in reality. That is how accidents and near misses happen.',
+          q: 'A technician opens a switch in the power grid out in the field, as the plan says. He forgets to report that to the control centre, which watches over the grid. What is the danger?',
+          options: ['The centre may soon approve a step that is not safe', 'The centre can no longer close the switch from there', 'The centre plans the job again for the week after', 'The centre gets an alarm and switches the area off'],
+          answer: 'The centre may soon approve a step that is not safe',
+          why: 'The people in the centre cannot see the position of every switch themselves. They rely on what is reported. If they think it is still closed, they may approve a next step that is dangerous in reality. Planning a job twice is annoying, but nobody gets hurt by it.',
         },
         {
-          q: 'Ten jobs have to be done on one power cable. For each job the power has to go off, and few technicians are allowed to do that. The planner puts as many jobs as possible on the same day. Why?',
-          options: ['Then no plan for switching off safely is needed for that day', 'Then the customers need no notice beforehand', 'Then the power has to go off once instead of ten times', 'Then the crew works for a lower hourly rate'],
-          answer: 'Then the power has to go off once instead of ten times',
-          why: 'Each time the power goes off costs the scarce technician half a day, and the customers have no power. Switching off once for more jobs saves both. The plan and the notice to customers are still needed.',
+          q: 'Ten jobs are planned on one power cable, on ten days. For each job the power has to go off. There are enough crews, but technicians who are allowed to switch are scarce. What helps most?',
+          options: ['Use one more crew, so that the jobs get done faster', 'Spread the jobs over more weeks, so that it is calmer', 'Put the jobs on the same day, in one switching plan', 'Let the crew switch itself, so no technician is needed'],
+          answer: 'Put the jobs on the same day, in one switching plan',
+          why: 'Now the power goes off ten times, and after this change just once. That spares the scarce technician, and the customers are without power once. Extra crews do not help: they wait for the same technician. Switching without being authorised is extremely dangerous. The plan and the notice to customers are still needed.',
         },
         {
           q: 'A crew is working on a power cable in the street. Several people have something to do with that work. Who is responsible for the safety of the crew during the work?',
@@ -1195,9 +1195,9 @@ export default {
         },
         {
           q: 'A grid operator has someone note at random moments what technicians are doing. They turn out to lose a lot of time driving between jobs. What helps most?',
-          options: ['Longer shifts, so more hours are left over', 'Bundling jobs by area in the planning', 'A faster van for the technicians to drive', 'Dropping the daily start so crews leave earlier'],
-          answer: 'Bundling jobs by area in the planning',
-          why: 'If the jobs of one day lie close together, the driving itself disappears. A faster van or a longer shift leaves the distance as it is. So the solution is in the planning, not with the technician.',
+          options: ['An app that picks the fastest route between two jobs', 'Grouping jobs from the same neighbourhood in the planning', 'Letting technicians start from home instead of the depot', 'Starting an hour earlier, so that they drive before the traffic jams'],
+          answer: 'Grouping jobs from the same neighbourhood in the planning',
+          why: 'If the jobs of one day lie close together, the driving itself disappears. An app or an early start makes the same drive slightly shorter. Starting from home only saves on the first and last drive, not between jobs. So the solution is in the planning, not with the technician.',
         },
         {
           q: 'The region wants to note at random moments what technicians are doing, known as work sampling. Technicians see it as being checked up on. How do you go about it?',
@@ -1515,11 +1515,11 @@ export default {
       said: 'What engineers say: “Forty are back via the other cable. The last twenty will be a long night; that goes past four hours, so they get compensation.”',
       recall: [
         {
-          q: 'Last night there were two outages. In one, 500 customers had no power for 10 minutes; in the other, 50 customers for 5 hours. The grid operator compares them on customer minutes, not on the number of customers. Why?',
+          q: 'Last night there were two outages. In the first, 500 customers had no power for 10 minutes; in the second, 50 customers for 5 hours. Which was worse, if you count in customer minutes?',
           hint: 'Compare one street dark for a day with a whole town dark for a minute. What do you need to know about each?',
-          options: ['Then the number of customers and the duration both count', 'Then a hospital counts more heavily than a home', 'Then it sees how fast the technician was there', 'Then it knows how much money a customer gets back'],
-          answer: 'Then the number of customers and the duration both count',
-          why: 'The first outage cost 500 × 10 = 5,000 customer minutes, the second 50 × 300 = 15,000. By number of customers the first looked ten times as bad, but together the people in the second outage were in the dark three times as long.',
+          options: ['The second, because those few customers had it very long', 'The first, because it hit ten times as many customers', 'They are equal, as many and short is like few and long', 'You cannot tell until you know what customers they are'],
+          answer: 'The second, because those few customers had it very long',
+          why: 'Customer minutes are the number of customers times the duration. The first outage cost 500 × 10 = 5,000, the second 50 × 300 = 15,000. By number of customers the first looked ten times as bad, but the second weighed three times as much. What kind of customers they are does not count in this measure.',
         },
         {
           q: 'Dispatch gets three reports at once: an outage with 800 customers in a residential area, an outage with 40 customers including a care facility, and a cable lying exposed next to a playground. Which goes first?',
@@ -1696,10 +1696,10 @@ export default {
           why: 'If one feeds a hospital and the other a few garages, a failure of the first is much worse. The chance is equal, but the consequence is not. And risk is chance times consequence, so you replace the first one sooner.',
         },
         {
-          q: 'Cables are linked by connecting pieces: joints. One type of joint breaks strikingly often across the whole region. A thousand of them are still in the ground. What is the best way for the grid operator to handle that?',
-          options: ['Repair the broken joint per outage, as with other outages', 'Connect thicker cables to them, so that the joints get less hot', 'Make a plan for the whole thousand, as the type itself is weak', 'Visit more often to look at the joints from the outside'],
-          answer: 'Make a plan for the whole thousand, as the type itself is weak',
-          why: 'It is no coincidence, and not wear of one joint either: the design is weak. So each of the thousand can be the next. If you repair them one by one, you keep running after the outages.',
+          q: 'Cables are linked by joints. This year nine of them failed in one region. Eight of those are of one model, which is little used and was fitted by all kinds of technicians. What do you conclude?',
+          options: ['The nine have been replaced, so the problem is now solved', 'The technicians need better training in fitting joints', 'The joints of that model still in the ground are suspect too', 'The cables in this region carry too much current'],
+          answer: 'The joints of that model still in the ground are suspect too',
+          why: 'If a model is rare and still fails most often, the model is weak. So the joints still in the ground can fail too. Make a plan for all of them, instead of repairing per outage. Poor fitting or too much current would show up in other models as well.',
         },
         {
           q: 'A grid operator wants to manage its cables and stations according to ISO 55000, an international standard for managing assets. What does that standard ask at its core?',
@@ -2174,11 +2174,11 @@ export default {
       said: 'What engineers say: “The study brought in ten megawatts, six go on the gap we already had. Four we can release.”',
       recall: [
         {
-          q: 'A transformer station is now used for 60%. Still, a new company hears that the station is full. Other companies have already been promised a place but still have to build. Why can that be right?',
-          hint: 'Think of a restaurant with few guests tonight but every table booked. What does the owner tell someone without a booking?',
-          options: ['The grid operator counts what is used now, and that rises in the evening', 'The grid operator also counts what is promised and what will still grow', 'The grid operator counts a promise from the day the building is there', 'The grid operator keeps 40% of a station free for new homes'],
-          answer: 'The grid operator also counts what is promised and what will still grow',
-          why: 'What is promised cannot be given away a second time. If all those companies run at once later, no 40% is left. If you look only at today’s meter, there seems to be room that is in fact already taken.',
+          q: 'A new company hears that the transformer station is full. At the busiest hour just 60% is used. “There is 40% left!”, says the director angrily. Which answer is right?',
+          hint: 'The director looks at what is used today. Which moment does a grid operator have to look at as well?',
+          options: ['“In the daytime there is room, but in the evening it is full.”', '“That room is promised to companies that still have to build.”', '“By law a station may be used for 60% at most.”', '“The meters in the station often run a year behind.”'],
+          answer: '“That room is promised to companies that still have to build.”',
+          why: 'What is promised cannot be given away a second time. Once all those companies are running, that 40% is gone. On the high-voltage grid there must also be a reserve, for when a component fails. The station is not fuller in the evening: 60% is the busiest hour.',
         },
         {
           q: 'When the grid is full, the grid operator asks companies to use less at busy hours. Very large companies always have to take part, even where the grid still has room. From how much contracted power does that apply?',

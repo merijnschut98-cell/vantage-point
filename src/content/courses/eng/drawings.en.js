@@ -315,7 +315,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which details are in a parts list on an assembly drawing? Select all that apply.',
+          q: 'A mechanic is going to put a pump together. He only has the assembly drawing with the parts list on it. What can he look up in that list? Select all that apply.',
           kind: 'all',
           options: [
             'The item number',
@@ -469,15 +469,15 @@ export default {
           why: 'The tapered head needs support all round, and it gets that in a hole with the same sloping wall. In a counterbore it rests on an edge: that is for a head with straight sides, like a socket head cap screw. If the whole hole is as wide as the head, the screw falls through.',
         },
         {
-          q: 'A weld in a corner has a triangular cross-section. The drawing says a6: the thinnest part is 6 mm. Instead, the welder makes the sides of the triangle 6 mm long. What is the result?',
+          q: 'A weld in a corner is a triangle when seen from the side. The drawing says a6: 6 mm thick at the thinnest point. Instead, the welder makes the sides 6 mm. What is the result?',
           options: [
-            'The weld is right, as both sizes are 6 mm',
-            'The weld is larger than the drawing says, so the part warps',
-            'The weld is too small: about 4 mm at its thinnest',
-            'The weld is on the other side of the joint than meant',
+            'No harm: with such sides the weld is also 6 mm thick',
+            'The weld gets thicker, so it takes more weld metal',
+            'The weld gets thinner, so weaker than the drawing asks',
+            'The weld is just as strong, as it still has 6 mm of steel',
           ],
-          answer: 'The weld is too small: about 4 mm at its thinnest',
-          why: 'In such a triangle the thickness is always smaller than the side, about 0.7 times. So the weld is weaker than calculated. The side has its own letter, z. That is why there is always a letter with the size.',
+          answer: 'The weld gets thinner, so weaker than the drawing asks',
+          why: 'In such a triangle the thickness is about 0.7 times the side, so here about 4 mm instead of 6. The weld then cannot carry the calculated force. The side has its own letter, z. The other way round, reading z as a, makes the weld too thick.',
         },
         {
           q: 'A surface texture symbol is a tick with a value. On this one a short bar closes the top of the tick, so that it forms a triangle. What does that bar ask?',
@@ -527,17 +527,17 @@ export default {
           why: 'The triangle looks like the cross-section of such a weld in a corner. The circle says that the weld runs all the way around the part. The a is the thickness of the weld. A flag matters for planning: you only make that weld on site.',
         },
         {
-          q: 'A weld is shown on a drawing as a slanted arrow attached to a horizontal line. Which statements are right? Select all that apply.',
+          q: 'On a European weld drawing an arrow points to the corner between two plates. The arrow is attached to a horizontal, solid line. On it are a small triangle and “a5”. What do you tell a new welder? Select all that apply.',
           kind: 'all',
           options: [
-            'The size of the weld is on the slanted arrow',
-            'The horizontal line means that you weld on site',
-            'The arrow points to the joint you have to weld',
-            'The arrow is decoration: the symbol marks the joint',
-            'The symbol and the size are at the horizontal line',
+            'The 5 is the length of the weld along the plate, the leg length',
+            'You weld this once the part stands on site',
+            'The weld goes on the side the arrow points to',
+            'The triangle says you first have to grind the edge at an angle',
+            'The weld goes in the corner and is 5 mm thick at its thinnest point',
           ],
-          answers: ['The arrow points to the joint you have to weld', 'The symbol and the size are at the horizontal line'],
-          why: 'The arrow says where, the horizontal line says what. That line is called the reference line: there you read which weld and how big. If you have to weld on site, there is a small flag.',
+          answers: ['The weld goes on the side the arrow points to', 'The weld goes in the corner and is 5 mm thick at its thinnest point'],
+          why: 'The arrow says where, the horizontal line says what. On the solid line means: on the arrow side. The triangle is a fillet weld and “a” is the thickness. For the leg length you write a z: mix those two up and the weld becomes too thin. Welding on site is shown by a small flag.',
         },
       ],
       situation: {
@@ -679,15 +679,15 @@ export default {
           why: 'A person can read a PDF or photo, but the program needs data that is tied to the faces and holes of the model. That is called PMI: product and manufacturing information. Retyping, with its mistakes, then drops out.',
         },
         {
-          q: 'In the drawing system a new drawing has the status “in review”: colleagues are still checking it. Production wants to start already. Is that allowed with this drawing?',
+          q: 'A new drawing is marked “in review” in the system. Two colleagues have to check it. The first is done and found nothing. Production has time to spare today and wants to start. What do you say?',
           options: [
-            'Yes, once one colleague has looked at the drawing',
-            'Yes, as whatever is in the system is valid',
-            'Yes, as long as it is a small change',
-            'No, production waits until it has been released',
+            'Go ahead, because the first colleague found no mistakes',
+            'Make one part now, then we see if the drawing is right',
+            'Wait until the customer has seen the drawing as well',
+            'Wait until the drawing has been released in the system',
           ],
-          answer: 'No, production waits until it has been released',
-          why: 'Whoever checks can still find a mistake, and then the drawing changes. Parts already made are then wrong. Released means: checked and approved.',
+          answer: 'Wait until the drawing has been released in the system',
+          why: 'The second colleague can still find a mistake, and then the drawing changes. What has been made by then is wrong. A trial part shows whether you can make it, not whether the sizes are right. Released means: checked and approved. So ask the second colleague whether it can be done today.',
         },
         {
           q: 'A hole on a drawing has to be bigger. Put the steps of that change in the right order.',
@@ -703,19 +703,19 @@ export default {
       ],
       practice: [
         {
-          q: 'A drawing has been changed. You measure the first product of the new version, to prove that it matches the drawing. Which statements are right? Select all that apply.',
+          q: 'The drawing of a part has changed: one hole is in a different place. You measure the first new product, as proof for the client. How do you go about it? Select all that apply.',
           kind: 'all',
           options: [
-            'You measure one part and that result holds for the whole series',
-            'Each demand gets a number on a copy of the drawing',
-            'You measure the dimensions with a tolerance under 0.1 mm, not the rest',
-            'You only have to measure again what may have changed',
+            'Measure one product and approve the whole batch with it',
+            'Give every requirement a number on a copy of the drawing',
+            'Measure the dimensions with a tolerance under 0.1 mm, not the rest',
+            'Measure again what may differ because of the change',
           ],
           answers: [
-            'Each demand gets a number on a copy of the drawing',
-            'You only have to measure again what may have changed',
+            'Give every requirement a number on a copy of the drawing',
+            'Measure again what may differ because of the change',
           ],
-          why: 'This is called a first article inspection. The numbers show that each demand has been measured. One product says nothing yet about the whole batch, and a wide dimension can be wrong too. What the change cannot have altered was proven before.',
+          why: 'This is called a first article inspection. The numbers show that each requirement has been measured. One product says nothing yet about the whole batch, and a dimension with a wide tolerance can be wrong too. What the change cannot have altered was proven before.',
         },
       ],
       situation: {
@@ -2009,15 +2009,15 @@ export default {
           why: 'The wiring diagram names each terminal with the wire on it. The circuit diagram shows how the circuit works, the cabinet layout where each device sits and the parts list what to order.',
         },
         {
-          q: 'According to a schematic, there must be voltage on a terminal in the control cabinet. You want to know whether that is so. Who may measure it?',
+          q: 'According to the schematic there are 230 volts on a terminal in the control cabinet. You want to know whether that is so, and you know exactly where to measure. Who measures it?',
           options: [
-            'Any engineer who can read the schematic',
-            'The machine operator, because they know the cabinet best',
-            'A skilled person appointed for it, under NEN 3140',
-            'The supplier of the schematic, from their office',
+            'You, because you can read the schematic well',
+            'The operator, if you point out the terminal',
+            'A skilled person appointed for this work',
+            'A hired electrician, because of the diploma',
           ],
-          answer: 'A skilled person appointed for it, under NEN 3140',
-          why: 'Measuring in a live cabinet can cause an electrical accident. Whoever reads the schematic knows where to measure, but does not measure for that reason: an appointed skilled person does.',
+          answer: 'A skilled person appointed for this work',
+          why: 'Measuring in a live cabinet can give you a shock or an arc flash. So you or the operator would be dangerous, even with the right schematic. A diploma by itself is not enough: under NEN 3140 someone must be appointed for this work. Your part is to say which terminal it is.',
         },
       ],
       practice: [
@@ -2033,7 +2033,7 @@ export default {
           why: 'The S is for switch and the M for motor. K and Q look alike: both do switching. K does the light work in the control circuit, Q carries the heavy current to the motor. That heavy one is called a contactor.',
         },
         {
-          q: 'A conveyor starts with a start button. After that the motor switch holds itself in, as long as it gets current. The motor is overloaded and the overload protection cuts that current. Which statements are right? Select all that apply.',
+          q: 'After a press on start, the motor switch of a conveyor holds itself in as long as it gets current. The motor is overloaded and a protection cuts that current. What happens now and afterwards? Select all that apply.',
           kind: 'all',
           options: [
             'The belt keeps running until someone presses stop',

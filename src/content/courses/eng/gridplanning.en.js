@@ -128,10 +128,10 @@ export default {
           why: '100 divided by 1,000 is 0.1. Above 1 is impossible: the group can never use more than all the homes together can. And with more homes the factor drops, because the bigger the group, the more the peaks are spread over the evening.',
         },
         {
-          q: 'A planner knows how much power a home in an old neighbourhood on gas needs at the busiest moment. He uses that number for a new neighbourhood with heat pumps too. What is the best thing a colleague can say?',
-          options: ['“Keep that number, and add a quarter to be on the safe side”', '“Calculate with fewer homes, so that the result is right again”', '“Treat the whole neighbourhood in your sum as one big customer”', '“Work out separately what the heat pumps and charge points need”'],
-          answer: '“Work out separately what the heat pumps and charge points need”',
-          why: 'In a neighbourhood on gas everyone cooks or does the washing at their own moment. Heat pumps almost all run together on a cold evening, so the old number is much too low. Adding a quarter is a guess. Calculating per kind of device shows where the peak really comes from.',
+          q: 'A planner knows how much power a home in an old neighbourhood needs at the busiest moment. He wants to use that number for a new neighbourhood without gas too. What is the best thing a colleague can say?',
+          options: ['“Good, but add a quarter to that number, to be safe.”', '“Good, because new homes use power more economically.”', '“Rather take the average of a few old neighbourhoods.”', '“Work out separately what the heat pumps need together.”'],
+          answer: '“Work out separately what the heat pumps need together.”',
+          why: 'Without gas everyone heats with electricity. Homes cook and do the washing at their own moments, but on a cold evening almost all heat pumps run together. An old number is then much too low, and adding a quarter is a guess. Calculating per kind of device shows where the peak comes from.',
         },
       ],
       practice: [
@@ -781,10 +781,10 @@ export default {
           why: 'That open spot is called the normally open point. If something breaks, only half of the ring goes dark. After that the grid operator closes the open point, and most kiosks get power from the other side. If the ring were always closed, one fault would take everything out at once.',
         },
         {
-          q: 'A long low-voltage cable does not get anywhere near too hot, but customers at the end complain about flickering lights and appliances cutting out. What do you check first?',
-          options: ['Whether the voltage at the end of the cable drops too far', 'Whether the substation in the street can stand a short circuit', 'Whether the transformer in the substation is overloaded', 'Whether there is reserve if a cable fails'],
-          answer: 'Whether the voltage at the end of the cable drops too far',
-          why: 'The longer the cable, the more voltage is lost along the way. The drop is largest at the end, and that often causes trouble before the current does. The complaints also come from right there.',
+          q: 'A long low-voltage cable stays cool enough. Still, in the last houses the lights flicker and appliances cut out. What do you check first?',
+          options: ['Whether enough voltage is left at that spot', 'Whether the substation in the street can stand a short circuit', 'Whether the transformer in the substation is overloaded', 'Whether there is reserve if a cable fails'],
+          answer: 'Whether enough voltage is left at that spot',
+          why: 'The longer the cable, the more voltage is lost along the way. At the last houses the drop is largest, and that often causes trouble before the current does. If the transformer is overloaded, the first houses notice it too.',
         },
         {
           q: 'A short circuit occurs at the end of a long, thin street cable. The fuse at the start should then melt quickly, but here it takes dangerously long. Why?',
@@ -941,10 +941,10 @@ export default {
           why: 'Move the open point and stations shift from the full feeder to the quiet one. That is a matter of switching, without digging. A new feeder or transformer costs far more.',
         },
         {
-          q: 'A neighbourhood gets power through a ring of cables. After a fault a technician now drives past the distribution substations to switch there. The grid operator makes those switches remotely operated. What gets better?',
-          options: ['The cables can take more current', 'The backup cable has more room left', 'The cables break less often', 'The power is back sooner after a fault'],
-          answer: 'The power is back sooner after a fault',
-          why: 'Driving and searching takes hours, pressing a button a few minutes. Otherwise the cables stay as they were: just as thick and just as vulnerable. So if you want fewer faults or more room, you have to do something else.',
+          q: 'In a neighbourhood the power fails about once a year. A technician then drives past the substations to reroute the power. The grid operator makes those switches remotely operated. What does the neighbourhood notice?',
+          options: ['The power fails less often, because the cables last longer', 'The power no longer fails, because there is a backup cable', 'Nothing, because the broken cable has to be repaired anyway', 'The power fails just as often, but is back much sooner'],
+          answer: 'The power fails just as often, but is back much sooner',
+          why: 'Driving and searching takes an hour or more, pressing a button a few minutes. The customers then get power by another route, and the broken cable can be repaired later. The cables themselves stay just as vulnerable. So if you want fewer faults, you have to do something else.',
         },
         {
           q: 'The distribution substations (transformer kiosks) of a neighbourhood are on a ring of two cables. In one place that ring is open. What is right about it? Select all that apply.',
@@ -1411,11 +1411,11 @@ export default {
       said: 'What engineers say: “There are 120 bottlenecks in the IP, but we manage nine a year. The plan now says so honestly.”',
       recall: [
         {
-          q: 'What is in a grid operator’s investment plan? Select all that apply.',
+          q: 'A port wants to use twice as much power in eight years. It reads the grid operator’s investment plan to see whether the grid can handle that by then. What does it find in there? Select all that apply.',
           kind: 'all',
-          options: ['The ACM’s annual report', 'The scenarios planned against', 'The bottlenecks in the coming years', 'The customers’ opinion of the plan', 'The measures and what they cost', 'What will not be done in time'],
-          answers: ['The scenarios planned against', 'The bottlenecks in the coming years', 'The measures and what they cost', 'What will not be done in time'],
-          why: 'The plan describes the scenarios, the bottlenecks, the measures, what they cost and what will not be done in time, at least ten years ahead. The ACM’s annual report and customers’ opinions do not belong in it.',
+          options: ['What the port will pay per month for power', 'How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'In which order the grid operator connects companies on the waiting list', 'What it is going to build and what that costs', 'What it will not finish in time'],
+          answers: ['How demand for power may grow, according to the grid operator', 'Where the grid gets too full in the coming years', 'What it is going to build and what that costs', 'What it will not finish in time'],
+          why: 'The plan looks at least ten years ahead: scenarios, bottlenecks, measures, costs and what will not be done in time. So the port sees whether anything is built in its area. It is about the grid itself. What a customer pays and who goes first on the waiting list are not in it.',
         },
         {
           lintOk: 'Acting on complaints is how many people picture a regulator; the plans are reviewed in a fixed round.',
@@ -1593,11 +1593,11 @@ export default {
         },
         {
           lintOk: 'No regret is often read as little money lost; the lesson means useful in every scenario.',
-          q: 'A grid operator does not know how fast power use will grow. Still it buys a piece of land for a station now. It calls that “no regret”. Why will it not regret it?',
+          q: 'A grid operator is sure that a station has to be added some day, but not whether that is in five or fifteen years. It wants a step now that it will not regret. Which one fits?',
           hint: 'It does not know the future. For which spending does that not matter?',
-          options: ['Because the neighbourhood does not object to it now', 'Because it is the cheapest choice it has right now', 'Because it needs the land with fast and with slow growth', 'Because it does not have to apply for a permit'],
-          answer: 'Because it needs the land with fast and with slow growth',
-          why: 'The station will come anyway, only the year is uncertain. Finding land takes long, so whoever buys now wins years later. If use grows slowly, the land simply lies ready a little longer. Building a whole station is something you can regret.',
+          options: ['Build the station now, because building takes years anyway', 'Wait until the growth is clear, because that costs nothing', 'Buy the land now, because suitable land is hard to find', 'Plan for the fastest growth, because then you are safe'],
+          answer: 'Buy the land now, because suitable land is hard to find',
+          why: 'The land is needed either way. If growth is slow, it lies ready a little longer. A station that stands empty for ten years is a regret. Waiting looks free, but land and permits take years, and with fast growth you do not have those. Such a step is called no-regret.',
         },
         {
           q: 'The grid in an area is full and four projects are on the waiting list. Under the rules one kind of project may go first of all. Which one?',
@@ -1766,8 +1766,8 @@ export default {
           why: 'When room comes free somewhere, the list decides who may use it. Which cable is laid first is up to the grid operator. And who uses less at busy hours is agreed separately, in return for payment.',
         },
         {
-          q: 'Why do grid operators increasingly rank their projects on the people they need rather than on the money?',
-          options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money counts after building'],
+          q: 'A grid operator used to rank its projects by cost. Now it first looks at how many designers and technicians each project needs. What is the best reason for that?',
+          options: ['People are now scarcer than budget', 'Projects with few people are also the cheapest', 'People are the largest cost item', 'With few people less goes wrong'],
           answer: 'People are now scarcer than budget',
           why: 'A lot of money has been added in recent years, but training a designer or technician takes years. If you choose the cheapest project and it takes the most people, more others are left undone.',
         },
@@ -1789,12 +1789,12 @@ export default {
       ],
       practice: [
         {
-          q: 'There are too few engineers for everything. You can do project P: 20 MW of room for the waiting list. Or Q and R together: 6 MW of room, and an old station that becomes less likely to fail. What is the best question to ask first?',
+          q: 'There are too few engineers. Project P gives 20 MW of room for the waiting list. In that time you can also do Q and R: 6 MW, and an old station gets more reliable. What is the best first question?',
           kind: 'best',
-          options: ['Which of the three projects costs the least', 'Whether a contractor can prepare project Q', 'Whether people are in danger if that old station fails', 'How many customers are on the waiting list at Q'],
-          answer: 'Whether people are in danger if that old station fails',
+          options: ['How many engineering hours are needed per MW', 'Whether a contractor can prepare project Q', 'What can happen if the old station fails', 'How many customers are on the waiting list at Q'],
+          answer: 'What can happen if the old station fails',
           close: 'Whether a contractor can prepare project Q',
-          why: 'If people are in danger, the old station goes first, however much room P gives. That one answer can turn the whole choice around. If there is no danger, the contractor is the best next question: that frees engineers to do more.',
+          why: 'If someone can get hurt when the station fails, that goes first, however much room P gives. That one answer can turn the choice around. Hours per MW only says something about room, and there P already wins. If there is no danger, the contractor is the best next question: that frees engineers.',
         },
         {
           q: 'A grid operator chooses which bottlenecks to tackle first. Which question does each criterion ask?',
@@ -2305,12 +2305,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of congestion management for a forecast peak in order.',
+          q: 'Tomorrow at six a power cable will probably get too full. Some companies are paid if they use less then. In what order does that go?',
           kind: 'order',
           items: [
             'The grid operator forecasts the peak a day ahead',
-            'It calls on the flexible customers',
-            'The customers limit their use or feed-in',
+            'It calls on the companies with such a contract',
+            'The companies limit their use or feed-in',
             'It checks with measurement data whether they delivered',
           ],
           why: 'You can only call customers when you know when it will be full, and they need time to shift their use. The measurement comes afterwards: without a check you do not know whether the cable will really be relieved next time.',
@@ -2610,10 +2610,10 @@ export default {
           why: 'So the cold store also gets money if a mild winter comes and nobody calls. If it gets busier each year, the grid operator calls more often and the second item goes up. One day the cable is then cheaper.',
         },
         {
-          q: 'A grid operator postpones a cable reinforcement. Instead it pays customers to use less at busy hours: it buys flex. When does that delay stop paying off?',
-          options: ['When the customer with flex has to pay a higher tariff', 'When flex costs more per year than the deferral yields', 'After five years, according to the System Code rules', 'When the cable is more than 80% loaded at peak'],
-          answer: 'When flex costs more per year than the deferral yields',
-          why: 'Delay saves the same interest each year, but the payments to customers grow as the grid gets busier. One day they cost more than the interest you save. Then the cable is cheaper. How full the cable is now says nothing about that.',
+          q: 'A grid operator postpones a heavier cable. That saves € 50,000 a year. It does pay customers to use less at busy times: € 20,000 this year, then € 35,000 and € 55,000. What do you conclude?',
+          options: ['Over three years more is saved than paid in total: go on', 'In year three the cable is cheaper: start building well before', 'As long as enough customers join, paying stays the cheaper way', 'Wait until the cable is really full; then building is cheaper'],
+          answer: 'In year three the cable is cheaper: start building well before',
+          why: 'In year three the delay costs more than it saves. That you kept some money in the first years does not change that: each extra year of waiting then costs money. Building takes years, so start in time. How full the cable is says nothing about which is cheaper.',
         },
         {
           q: 'A grid operator pays customers to use less power on busy evenings. More and more heat pumps are coming to the neighbourhood. Why does that paying get more expensive each year?',

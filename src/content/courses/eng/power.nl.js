@@ -95,11 +95,11 @@ export default {
       said: 'Wat engineers zeggen: “Het is een motor van vijftien kW, maar hij trekt er maar negen. Dat is negen kW, geen vijftien, en met een belabberde cos phi.”',
       recall: [
         {
-          q: 'Een pers trekt veel vermogen in korte stoten en weinig terwijl hij wacht tussen de stoten door. Hoe vind je de energie die hij in één dienst heeft verbruikt?',
-          options: ['Neem het hoogste vermogen voor de hele dienst, want de stoten zijn waar de pers voor gebouwd is', 'Neem het vermogen op een willekeurig moment voor de hele dienst, want die meting laat de gewone belasting zien', 'Neem het vermogen van iedere periode voor de duur ervan, want de belasting gaat tijdens de dienst op en neer', 'Neem het gecontracteerde aansluitvermogen voor de hele dienst, want de fabriek betaalt op die capaciteit'],
-          answer: 'Neem het vermogen van iedere periode voor de duur ervan, want de belasting gaat tijdens de dienst op en neer',
+          q: 'Een pers vraagt veel vermogen als hij stoot, en weinig als hij wacht. Hoe bereken je hoeveel energie hij in één dienst heeft verbruikt?',
+          options: ['Het hoogste vermogen keer de hele dienst', 'Het vermogen op één moment keer de hele dienst', 'Het vermogen per periode keer de duur, en dat optellen', 'Het vermogen van de aansluiting keer de hele dienst'],
+          answer: 'Het vermogen per periode keer de duur, en dat optellen',
           hint: 'Denk aan wat het vermogen doet tijdens de dienst.',
-          why: 'Energie is vermogen over tijd, dus een wisselende belasting tel je deel voor deel: de stoten gebruiken veel voor korte tijd, het wachten weinig voor lange tijd. Het hoogste vermogen schat te hoog, één meting kan op een stoot of op een wachtstuk vallen, en het gecontracteerde vermogen is de maat van de aansluiting, niet wat er doorheen is gegaan.',
+          why: 'Energie is vermogen maal tijd, dus een wisselende belasting tel je deel voor deel. Met het hoogste vermogen kom je te hoog uit, en één meting kan net op een stoot vallen. De aansluiting zegt wat de pers mag vragen, niet wat hij vroeg.',
         },
         {
           q: 'Je hangt een stroomtang om de kabel van een driefasemotor en leest 50 A af. De spanning is 400 V. Je wilt weten hoeveel kW de motor opneemt. Welk gegeven mis je nog?',
@@ -261,10 +261,10 @@ export default {
         },
         {
           q: 'Een fabriek verbruikte deze maand duidelijk minder elektriciteit dan vorige maand en een collega noemt dat een besparing. Hoe reageer je?',
-          options: ['Instemmen, want een lager totaal betekent dat de fabriek zuiniger is gaan werken', 'Vragen wat er geproduceerd is, want een maand met lage productie verbruikt minder zonder besparing', 'Instemmen, want minder elektriciteit gebruiken is voor een fabriek per definitie besparen', 'Vragen naar het piekvermogen van de maand, want de piek laat het rendement beter zien dan het totaal'],
-          answer: 'Vragen wat er geproduceerd is, want een maand met lage productie verbruikt minder zonder besparing',
+          options: ['Mee eens, als er evenveel werkdagen waren', 'Je vraagt hoeveel er die maand gemaakt is', 'Je vraagt wat stroom die maand kostte', 'Je vraagt hoe hoog de vermogenspiek was'],
+          answer: 'Je vraagt hoeveel er die maand gemaakt is',
           hint: 'Bedenk waar een totaal van afhangt, behalve van het rendement.',
-          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal voordat je het een besparing noemt. De piek beantwoordt een andere vraag.',
+          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal. Ook met evenveel werkdagen kan er minder gemaakt zijn. De prijs en de piek beantwoorden een andere vraag.',
         },
         {
           q: 'Een Nederlandse fabriek wil een grote elektrische ketel plaatsen. In haar regio zit het stroomnet vol (netcongestie). Wat vraag je als eerste?',
@@ -1046,10 +1046,10 @@ export default {
           why: 'Vocht maakt de isolatie rond de koperdraden zwak. Zet je er dan spanning op, dan kan er kortsluiting ontstaan en brandt de motor door. Een vakman meet daarom eerst de isolatieweerstand, met een megger. Is de waarde te laag, dan wordt de wikkeling eerst gedroogd.',
         },
         {
-          q: 'Een motor schakelt af na de derde start binnen een uur. De fabrikant geeft een maximum aantal starts per uur. Wat doe je?',
-          options: ['Het thermisch relais hoger zetten zodat hij niet meer afschakelt bij starten', 'Minder vaak starten: bij een start loopt er veel stroom en wordt hij heet', 'De isolatieweerstand verhogen met een hogere meetspanning', 'De motor een klasse hoger beveiligen en de afschakeling zo laten als hij staat'],
-          answer: 'Minder vaak starten: bij een start loopt er veel stroom en wordt hij heet',
-          why: 'Bij een directe start trekt de motor even 6 tot 8 keer zijn gewone stroom. Die warmte moet weg zijn voordat hij weer start. Zet je het relais hoger, dan schakelt het niet meer af, maar de motor wordt net zo heet en kan doorbranden.',
+          q: 'Een motor schakelt af bij zijn derde start binnen een uur. Een halfuur later loopt hij weer gewoon. De lijn stopt en start vandaag vaak. Wat doe je?',
+          options: ['De beveiliging hoger zetten, zodat hij bij een start aanblijft', 'Opzoeken hoeveel starts per uur hij aankan, en daaronder blijven', 'Hem na een afschakeling resetten, want daarna loopt hij goed', 'De kabels laten nakijken, want drie starts mag geen punt zijn'],
+          answer: 'Opzoeken hoeveel starts per uur hij aankan, en daaronder blijven',
+          why: 'Bij een directe start trekt een motor even 6 tot 8 keer zijn gewone stroom. Die warmte moet weg zijn voor de volgende start. De beveiliging doet hier dus haar werk. Zet je haar hoger of reset je steeds, dan wordt de motor te heet en kan hij doorbranden.',
         },
         {
           q: 'Een motorbeheerder zoekt de oorzaak van terugkerende motorstoringen in de fabriek. Welke oorzaken zijn gangbaar? Kies alle juiste antwoorden.',
@@ -1336,11 +1336,11 @@ export default {
       said: 'Wat engineers zeggen: “Elke keer dat die breker direct inschakelt, dipt de hele hal. Een softstarter trekt hem vol niet, daar moet een regelaar op.”',
       recall: [
         {
-          q: 'De motor van een transportband op een stevig net start direct op het net. De lampen knipperen niet, maar banden en koppelingen slijten snel. Welke verklaring past bij de manier van starten?',
-          options: ['De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap', 'De motor draait met slip, dus de band en de koppeling slippen over elkaar en slijten', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De motor schiet bij de start door zijn toerental heen, dus de banden worden te ver opgerekt'],
-          answer: 'De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap',
+          q: 'De motor van een transportband wordt direct op het stroomnet ingeschakeld, zonder regeling ertussen. De band en de koppelingen slijten snel. Hoe kan de start dat verklaren?',
+          options: ['De motor zet meteen al zijn kracht op de band', 'De motor draait langzamer dan het net, dus de band slipt', 'De motor heeft weinig kracht bij de start, dus de band schuurt', 'De motor draait eerst te snel, dus de band rekt uit'],
+          answer: 'De motor zet meteen al zijn kracht op de band',
           hint: 'Denk aan wat de motor in de eerste seconde met de machine doet.',
-          why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De motor schiet niet door: de rotor blijft net onder het toerental van het veld. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
+          why: 'Zonder regeling krijgt de band het hele aanloopkoppel (de draaikracht bij de start) in één klap. De motor schiet daarbij niet door: hij blijft net onder zijn hoogste toerental. En de kracht bij de start is hoog, niet laag.',
         },
         {
           q: 'Een motor drijft een menger aan. Voor het ene recept moet hij urenlang langzaam draaien, voor het andere snel. Welk apparaat zet je tussen het stroomnet en de motor?',
@@ -1511,10 +1511,10 @@ export default {
           why: 'Een regelaar bespaart alleen als hij de pomp langzamer laat draaien. Soms blijft hij na de inbouw op vol toerental staan en regelt de oude klep gewoon door. Dan gebruikt de pomp evenveel, en het verlies van de regelaar komt erbij. Kijk naar het toerental van de laatste weken.',
         },
         {
-          q: 'Een ventilator draait de helft van het jaar op 70% debiet. Waarom neemt hij met een smoorklep veel meer vermogen op dan met een frequentieregelaar?',
+          q: 'Een ventilator hoeft het halve jaar maar 70% van zijn lucht te leveren. Dat kan met een klep in het kanaal of met een frequentieregelaar op de motor. Waarom kost de klep veel meer stroom?',
           hint: 'Beide geven dezelfde 70% debiet. Vraag je af hoe elk daar komt, en wat de motor intussen doet.',
-          options: ['De klep laat de motor op vol toerental draaien en houdt druk tegen; de regelaar verlaagt het toerental', 'De klep verhoogt het koppel van de motor, waardoor die minder stroom trekt', 'Een frequentieregelaar heeft geen verliezen, een klep wel', 'De klep verlaagt het debiet én de leidingweerstand, de regelaar het debiet maar niet de weerstand'],
-          answer: 'De klep laat de motor op vol toerental draaien en houdt druk tegen; de regelaar verlaagt het toerental',
+          options: ['Met de klep draait de motor op volle snelheid door', 'De klep laat de motor zwaarder draaien dan normaal', 'De regelaar gebruikt zelf geen stroom, de klep wel', 'De klep laat minder lucht door dan de regelaar'],
+          answer: 'Met de klep draait de motor op volle snelheid door',
           why: 'Met een klep draait de motor gewoon door op vol toerental, en de extra druk gaat in de klep verloren. Een regelaar maakt die druk niet eens: hij laat de ventilator langzamer draaien. Het vermogen zakt dan met de derde macht: bij 70% toerental blijft ongeveer een derde over.',
         },
         {
@@ -1876,10 +1876,10 @@ export default {
       title: 'Perslucht: de dure utility',
       pre: [
         {
-          q: 'Welk deel van de elektrische energie die een compressor opneemt, komt ruwweg als nuttig werk terecht bij het persluchtgereedschap en de cilinders?',
-          options: ['Zo’n 10%', 'Zo’n 50%', 'Zo’n 90%', 'Het grootste deel'],
-          answer: 'Zo’n 10%',
-          why: 'Het meeste wordt warmte in de compressor; lekken en drukverliezen nemen nog meer weg.',
+          q: 'Een compressor gebruikt voor 100 euro stroom. Hij maakt perslucht voor gereedschap en cilinders. Voor hoeveel euro nuttig werk komt daar ongeveer uit?',
+          options: ['Zo’n 10 euro', 'Zo’n 40 euro', 'Zo’n 70 euro', 'Zo’n 90 euro'],
+          answer: 'Zo’n 10 euro',
+          why: 'Lucht wordt heet als je hem samenperst, net als in een fietspomp, en die warmte raak je meestal kwijt. Onderweg gaat nog meer verloren door lekken en drukverlies. Een lek of een open blaaspijpje is dus duur: je blaast lucht weg waarvoor je tien keer zoveel stroom betaalde.',
         },
       ],
       parts: [
@@ -2302,10 +2302,10 @@ export default {
           why: 'Ook zonder lucht te leveren moet de motor zichzelf en de schroeven ronddraaien. Dat kost ruwweg 25 tot 35% van het volle vermogen. Een nacht doordraaien kost dus echt geld. Vraag of hij vanzelf kan afslaan als er lang geen lucht nodig is.',
         },
         {
-          q: 'Een verpakkingsmachine heeft heel droge lucht nodig. Een engineer stelt voor de hele fabriek een adsorptiedroger voor met −40 °C dauwpunt (hoe lager, hoe droger). Wat vraag je eerst?',
-          options: ['Hoeveel lucht zo’n droger voor zichzelf gebruikt', 'Of de droger buiten kan worden geplaatst', 'Of een koeldroger ook −40 °C dauwpunt haalt', 'Welke gebruikers echt zo droog nodig hebben'],
-          answer: 'Welke gebruikers echt zo droog nodig hebben',
-          why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan. Een koeldroger komt niet verder dan zo’n +3 °C.',
+          q: 'De verpakkingslijn klaagt over vocht in de perslucht. Een engineer wil daarom een droger voor de hele fabriek die de lucht extreem droog maakt. Zo’n droger verbruikt zelf ook lucht. Wat vraag je eerst?',
+          options: ['Hoeveel lucht de droger per uur zelf verbruikt', 'Wat het vocht de verpakkingslijn per jaar kost', 'Of er ook een zuiniger merk droger te koop is', 'Welke machines zulke droge lucht nodig hebben'],
+          answer: 'Welke machines zulke droge lucht nodig hebben',
+          why: 'Extreem droge lucht kost elk uur energie. Heeft één lijn die nodig, dan is een kleine droger bij die lijn genoeg, en krijgt de rest gewoon gedroogde lucht. Het verbruik en het merk doen er pas toe als je weet hoeveel lucht zo droog moet zijn.',
         },
         {
           q: 'Systeem A heeft 6 kW nodig om 1 m³ perslucht per minuut te maken, systeem B 9 kW. De stroomprijs is gelijk. Wat klopt?',
@@ -2481,20 +2481,20 @@ export default {
           why: 'Olie onder hoge druk kan door de huid spuiten. Perslucht zet uit en kan delen onverwacht laten schieten. Daarom hebben ze elk een eigen norm. De verordening is de wet; met de normen laat de bouwer zien dat hij eraan voldoet. Ze vervangt de oude Machinerichtlijn.',
         },
         {
-          q: 'Op de luchttoevoer van een pneumatische machine zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Aan een machine op perslucht moet je veilig kunnen werken en hem daarna veilig kunnen starten. Op de luchttoevoer zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Wat doen die twee? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het softstartventiel bouwt de druk meteen volledig op', 'Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
-          answers: ['Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
-          why: 'Het ventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen.',
+          options: ['Het softstartventiel zet meteen de volle druk op de machine', 'Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel vervangt het slot bij onderhoud', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          answers: ['Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          why: 'Het ontluchtingsventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen. Vertrouw bij onderhoud niet op dat softstartventiel in plaats van een slot: dan kan er lucht op de machine komen terwijl je eraan werkt, en dat is gevaarlijk.',
         },
       ],
       practice: [
         {
-          q: 'Welke energie blijft na het scheiden van een hydraulische of pneumatische machine nog over? Kies alle juiste antwoorden.',
+          q: 'Een monteur heeft de stroom en de pomp van een hydraulische pers uitgeschakeld en vergrendeld. Hij wil eraan gaan werken. Welke energie kan er nu nog in zitten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De hoeveelheid olie in de tank van de machine', 'Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
-          answers: ['Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
-          why: 'Opgeslagen energie is wat na het scheiden overblijft: accumulatoren, ingesloten druk, lasten omhoog en veren. Het olieniveau is geen energie.',
+          options: ['Het oliepeil in de tank van de pers', 'Een drukvat (accumulator) dat nog onder druk staat', 'Druk die in een cilinder is opgesloten', 'Een last die door druk omhoog blijft', 'Een veer die gespannen staat'],
+          answers: ['Een drukvat (accumulator) dat nog onder druk staat', 'Druk die in een cilinder is opgesloten', 'Een last die door druk omhoog blijft', 'Een veer die gespannen staat'],
+          why: 'Uitschakelen haalt opgeslagen energie niet weg. Een drukvat, opgesloten druk, een geheven last en een gespannen veer kunnen plotseling bewegen. Dat is gevaarlijk. Ondersteun daarom eerst de last, laat dan pas de druk af en controleer dat alles op nul staat voordat je begint. Het oliepeil is geen energie.',
         },
       ],
       situation: {

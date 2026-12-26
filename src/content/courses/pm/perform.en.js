@@ -426,10 +426,10 @@ export default {
       title: 'Targets people believe',
       pre: [
         {
-          q: 'According to goal-setting research, which kind of target usually leads to the best performance?',
-          options: ['“Do your best”, so nobody feels limited by a number', 'An easy target, so everyone succeeds and stays motivated', 'A specific, challenging target that people accept', 'A target set as high as possible, to stretch people'],
-          answer: 'A specific, challenging target that people accept',
-          why: 'With “do your best” nobody knows when it is good enough, and an easy target is met without changing anything. If a target is out of reach, people give up. A clear and difficult target that they support makes them really try harder.',
+          q: 'A team finishes 78% of its jobs on time. The team leader wants it to go better and is looking for a target. Which target usually works best, according to research?',
+          options: ['“Do your best”, because a number puts people under pressure', '79%, because they will surely make it and that builds trust', '85%: hard but feasible, and the team stands behind it', '99%, because the higher the target, the harder people work'],
+          answer: '85%: hard but feasible, and the team stands behind it',
+          why: 'With “do your best” nobody knows when it is good enough, and you reach 79% without changing anything. At 99% people often give up, because it feels out of reach. A clear and difficult target that the team supports makes people look for what can be better.',
         },
       ],
       teach: [
@@ -546,9 +546,9 @@ export default {
         },
         {
           q: 'The plant manager discusses the annual targets back and forth with the departments. One department says a target cannot be reached with its current people. What is the best response?',
-          options: ['Keep the target: this round is there to inform the department', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
-          answer: 'Treat it as information: find the means or adjust the target openly',
-          why: 'This back and forth (catchball) exists to surface exactly this. Either the means change or the target does, visibly.',
+          options: ['Keep the target, as it belongs to the target of the plant', 'Divide the shortfall over the other departments', 'Have the department try it for a quarter first', 'Look together: more means, or a different target after all'],
+          answer: 'Look together: more means, or a different target after all',
+          why: 'This back and forth (catchball) is there to hear this now, and not in December. So something changes: the means or the target, and people can see it. Trying for a quarter first sounds reasonable, but the department has already said it cannot be done with these people.',
         },
         {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
@@ -710,9 +710,9 @@ export default {
         },
         {
           q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
-          options: ['Accept it and move on quickly to the next number on the board', 'Tell him it sounds like an excuse and ask him to try harder next time', 'Accept the outside part, and ask which part the team could influence', 'Escalate it to his manager, who can judge whether it holds'],
+          options: ['Accept it, because he cannot do anything about it himself', 'Ask whether the team can work harder next time', 'Accept the outside part, and ask which part the team could influence', 'Agree on a lower target together for the coming weeks'],
           answer: 'Accept the outside part, and ask which part the team could influence',
-          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves next time.',
+          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves. If you accept it all or lower the target, it happens again next week.',
         },
         {
           q: 'Last week 40 jobs were planned and 30 started on the planned day. Of the 10 jobs that didn’t, 4 were held up by the weather and 6 by missing materials. What share of the missed jobs was due to missing materials, in %?',
@@ -792,10 +792,10 @@ export default {
           why: 'Real results are spread out: sometimes well above the limit, sometimes below. If a striking number of people only just make it, they may be moving work to the next week or rounding up. It is not proof, so first look at how the counting is done.',
         },
         {
-          q: 'A team cleverly works around a KPI: the number looks good, but the real work suffers. Which response addresses the cause?',
-          options: ['Warn the team in writing that this will be punished from now on', 'Change the number, and also measure what now gets worse', 'Give a second bonus to those who report the number honestly', 'Stop using this number for now, until the team behaves'],
-          answer: 'Change the number, and also measure what now gets worse',
-          why: 'People do what the number rewards, so the number has to improve. In Hanoi in 1902 you got money per rat tail, and soon rats without tails were running around. Punishment only makes them hide it better, and without a number you know nothing.',
+          q: 'Technicians get a bonus per completed job. The number of jobs is rising, but the difficult jobs are left longer and longer. What addresses the cause?',
+          options: ['Speaking to the technicians about the jobs that are left', 'Letting a difficult job count for more than an easy one', 'Raising the bonus, so that more jobs get done', 'Having the planner put the difficult jobs first'],
+          answer: 'Letting a difficult job count for more than an easy one',
+          why: 'The technicians do just what the bonus rewards. Speaking to them or a list helps for a while, but an easy job still brings in more. In Hanoi in 1902 you got money per rat tail, and soon rats without tails were running around. So change what you count, and track what is left behind.',
         },
         {
           q: 'Before a bonus was linked to restoration time, 6 of every 100 restored outages came back at the same address within 30 days. After the bonus, 14 of every 100 did. By how many percentage points did this repeat rate rise?',
@@ -964,10 +964,10 @@ export default {
           why: 'People dare to say something because they are not afraid of being laughed at or punished. So problems come up early. It does not mean that things are easy: standards can be high, and people may hold each other to results.',
         },
         {
-          q: 'When do you give a plant manager feedback on how he ran the review?',
-          options: ['Privately and soon, about specific behaviour and its effect', 'In the meeting itself, so that everyone sees the standard is high', 'At the end of the project, as a section in the final report', 'Not until he asks for it himself, so it isn’t pushy'],
-          answer: 'Privately and soon, about specific behaviour and its effect',
-          why: 'In front of his team he has to defend himself. One on one he can listen. If you do it the same day, he still knows exactly what he said. In a final report it is no use to him any more.',
+          q: 'In the meeting the plant manager cut off a team leader three times. After that nobody said anything. Yet he wants people to report problems. How do you tell him what you saw?',
+          options: ['The same day, in private, with this moment as the example', 'Right after the meeting, with the team leaders still there', 'In two weeks, in your regular talk about the project', 'The same day by e-mail, with the team leader in copy'],
+          answer: 'The same day, in private, with this moment as the example',
+          why: 'When his people are there or reading along, he has to defend himself. One on one he can listen. If you do it the same day, he still knows exactly what he said. In two weeks he has forgotten, and there have been more meetings in which nobody reported anything.',
         },
         {
           q: 'You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?',
@@ -1095,9 +1095,9 @@ export default {
       title: 'A review rhythm that lasts',
       pre: [
         {
-          q: 'Six months after a consultant leaves, what most often kills a new performance review routine?',
-          options: ['The KPIs turn out to be the wrong ones once the consultant is gone', 'The licence for the dashboard software expires and nobody renews it', 'Nobody in the line owns the meeting, so it slowly slips away', 'The targets were set too low, so the team loses interest in the meeting'],
-          answer: 'Nobody in the line owns the meeting, so it slowly slips away',
+          q: 'A consultant set up a weekly meeting about the figures at a client. Half a year after he left, nobody comes any more. What is the most likely cause?',
+          options: ['The figures turned out to be the wrong ones when he was gone', 'The licence for the dashboard software expired and nobody renewed it', 'No manager at the client felt like the owner of the meeting', 'The targets were too low, so the team lost interest'],
+          answer: 'No manager at the client felt like the owner of the meeting',
           why: 'If the meeting ran on the consultant, there is nobody afterwards to call people together. First it is skipped once, and then every time. So let a line manager lead it while you are still there.',
         },
       ],
@@ -1115,22 +1115,22 @@ export default {
       said: 'What you hear in projects: “If this meeting only happens when the consultant is here, we haven’t built anything.”',
       recall: [
         {
-          q: 'Who should chair a new review meeting from the start?',
-          options: ['The consultant, until the meeting runs smoothly on its own', 'A line manager who will own it after the consultant leaves', 'The most senior person who can attend weekly', 'Whoever in the team happens to have the most time that week'],
-          answer: 'A line manager who will own it after the consultant leaves',
+          q: 'Next week a new meeting about the figures starts at your client. You leave in three months. Who do you let chair it from the first time?',
+          options: ['Yourself, until the meeting runs smoothly on its own', 'The department manager, who will keep doing it after you', 'The most senior person who is able to be there weekly', 'Whoever in the team has the most time that week'],
+          answer: 'The department manager, who will keep doing it after you',
           why: 'If the consultant runs the meeting, it stops when he leaves. A line manager is still there next year and can decide about his own people. So let him chair it himself from week one, and you can still help him while you are there.',
         },
         {
-          q: 'Which of these numbers fits a monthly review rather than a daily one?',
-          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available for tomorrow’s review'],
+          q: 'A grid operator has a short daily meeting and a monthly one. The manager wants four figures in the daily meeting. Which figure do you move to the monthly meeting?',
+          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'People available in the crews tomorrow'],
           answer: 'Cost per completed connection',
           why: 'One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it.',
         },
         {
-          q: 'In a weekly meeting about the numbers, the team keeps agreeing on new actions, but hardly anyone carries them out. What do you start the next meeting with?',
-          options: ['The actions agreed last time', 'The new numbers of this week', 'The news from management', 'A round on how the team is'],
-          answer: 'The actions agreed last time',
-          why: 'If people know you ask about them first, they do them more often. And you hear whether an action helped before you look at the new numbers. If you start with those numbers, time often runs out and you agree on new actions again.',
+          q: 'A team discusses the numbers each week and comes up with new actions. After two months there are thirty actions on the list, and the numbers are still the same. What do you start the next meeting with?',
+          options: ['With the actions from last time: have they been done?', 'With the new numbers: are they better than last week?', 'With the worst number: what causes it?', 'With a round: who has an idea for a new action?'],
+          answer: 'With the actions from last time: have they been done?',
+          why: 'Thirty actions and no change: probably they are not being carried out. If people know you ask about them first, they do them more often. If you start with the numbers, the team adds a few more actions and time runs out.',
         },
         {
           q: 'A team holds a 15-minute review every working day, 5 days a week. All 8 team members attend every meeting. How many person-hours per week does the review take?',

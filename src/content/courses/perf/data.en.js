@@ -884,13 +884,13 @@ export default {
     {
      "q": "Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?",
      "options": [
-      "Find out who sees the times and why, and then discuss that with them",
-      "Promise that nobody will ever be taken to task over these figures",
-      "Explain that the times are for the company and that they need not worry",
-      "Take the travel time from the vans’ gps from now on, so nobody can steer it"
+      "Find out who sees the times and why, and discuss that",
+      "Promise that nobody will be blamed for these figures",
+      "Explain what you yourself need the travel times for",
+      "Take the travel time from the vans’ gps from now on"
      ],
-     "answer": "Find out who sees the times and why, and then discuss that with them",
-     "why": "An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
+     "answer": "Find out who sees the times and why, and discuss that",
+     "why": "His worry is what others do with the times. You have to know that first; explaining your own purpose is then not enough, and a broad promise is often one you cannot keep. With gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first."
     },
     {
      "q": "A team leader wants to drop a weekly inspection list that nobody reads. A colleague says: “The customer requires it.” What do you do?",
@@ -1128,7 +1128,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.",
+     "q": "A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Select all that apply.",
      "kind": "all",
      "options": [
       "Over a month the gap averages out",
@@ -1338,15 +1338,15 @@ export default {
      "why": "The call list arises outside the system, so it also shows the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry."
     },
     {
-     "q": "After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?",
+     "q": "For a morning you compare what you see with the board. Four short stops are not on it, and one stop is on it twice. What do you best report to the team leader?",
      "options": [
-      "The downtime on the board is mainly too low, from missed short stops",
-      "The number on the board is wrong, so we do not steer by it",
-      "Four stops short and one double, so on balance it is not so bad",
-      "The entering is sloppy, so we will have to take it up with the operators"
+      "The downtime is probably higher than the board shows",
+      "The board is wrong, so for now we cannot use it",
+      "There are four too few and one too many on it, so it is not so bad",
+      "The operators enter stops sloppily, so we have to say something about it"
      ],
-     "answer": "The downtime on the board is mainly too low, from missed short stops",
-     "why": "The team leader needs to know which way the number leans, and why. Then he can act: make short stops easier to enter. If you cancel the double one against a missed one, it seems not so bad and the problem stays."
+     "answer": "The downtime is probably higher than the board shows",
+     "why": "Four stops are missing and there is just one too many, so the board looks too good. If he knows which way it leans, he can still use the board, and make short stops easier to enter. Blaming people just gets you fewer reports."
     },
     {
      "q": "In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?",
@@ -1392,7 +1392,7 @@ export default {
      "why": "Double adds, missed takes away, and guessing goes both ways."
     },
     {
-     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.",
+     "q": "You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Select all that apply.",
      "kind": "all",
      "options": [
       "Watching at the workplace",
@@ -1575,15 +1575,15 @@ export default {
      "why": "If the number is two points too high, it is really 94 and the team has to step in. So the error can turn the decision round. Had the board said 80, a few points would not have mattered: you would step in anyway."
     },
     {
-     "q": "A team looks at waiting times to choose which work goes first. The data of one whole crew is missing, and it will not come any more. What do you do with the figure?",
+     "q": "A team chooses which work goes first from an overview of waiting time per crew. The data of one crew is missing and will not come any more. What do you do with the overview?",
      "options": [
       "Stop showing it, and tell the team why it is gone",
       "Keep using it, since figures for some crews beat nothing",
-      "Show the figure with a footnote, and keep setting the order by it",
+      "Show the overview with a footnote, and keep choosing by it",
       "Fill in an estimate yourself for the crew that is missing"
      ],
      "answer": "Stop showing it, and tell the team why it is gone",
-     "why": "The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the figure and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly."
+     "why": "The team cannot see how long that crew’s work has been waiting, so it ends up last although it may be urgent. A footnote does not solve that: people read the overview and choose by it anyway. An estimate of your own looks like a measurement and steers just as wrongly."
     },
     {
      "q": "The board will show how many hours the line stood still this week. Nobody enters the short stops. Which sentence do you put next to the number, so that the reader understands it correctly?",
@@ -1621,7 +1621,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.",
+     "q": "A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Select all that apply.",
      "kind": "all",
      "options": [
       "67 to 73",
@@ -1672,7 +1672,7 @@ export default {
      "why": "Twenty good sheets is good news, but not proof. Say one in twenty sheets is wrong. Then more than one time in three you will still draw twenty good ones. Whether twenty is enough depends on what you are going to decide with the number."
     },
     {
-     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.",
+     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Select all that apply.",
      "kind": "all",
      "options": [
       "Which decision do you take with this percentage?",
@@ -1891,7 +1891,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which numbers are mainly someone’s judgement? Pick all the right answers.",
+     "q": "Which numbers are mainly someone’s judgement? Select all that apply.",
      "kind": "all",
      "options": [
       "The satisfaction mark of a customer",
@@ -2279,16 +2279,16 @@ export default {
    "recall": [
     {
      "kind": "best",
-     "q": "You want to know how many connection appointments in May were missed. Which request to the planner is best?",
+     "q": "You want to know how many connection appointments in May were missed, and be able to check the sum. Which request to the planner is best?",
      "options": [
-      "All May appointments with every column the system has, and then I will work out myself what I need",
-      "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
-      "An overview of May with the share of missed appointments per week",
-      "The list of missed appointments for May, the way you prepare it for the meeting every month"
+      "Everything about the May appointments, with every column",
+      "All May appointments: planned date, actual date and status",
+      "The missed appointments in May: planned date, actual date, reason",
+      "The number of appointments kept and missed in May, per week"
      ],
-     "answer": "All appointments planned in May, cancelled ones too: number, planned and actual date and status",
-     "close": "All May appointments with every column the system has, and then I will work out myself what I need",
-     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out."
+     "answer": "All May appointments: planned date, actual date and status",
+     "close": "Everything about the May appointments, with every column",
+     "why": "You know exactly what you want to count, so records, period, fields and filter can be fixed. Asking for every column fits when you do not know yet what you are after, but leaves open which date counts and what is in. A number, or a list of the missed ones, is already filtered: you cannot see what is missing."
     },
     {
      "q": "An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?",
@@ -2337,7 +2337,7 @@ export default {
      "why": "Keep the original first, or there is no way back. Check before you calculate, or a double or empty line is already in your figure. Only then do you know what you left out. With that noted next to it, someone else can check your figure."
     },
     {
-     "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.",
+     "q": "You have sorted an extract of the faults in June. What do you query before you calculate? Select all that apply.",
      "kind": "all",
      "options": [
       "The columns are in another order than you asked",
@@ -2532,15 +2532,15 @@ export default {
      "why": "A small handful from the pile often shows the cause, and you can then fix it for all 30. Working through every one fits when there are only a few, or when the handful shows no shared cause."
     },
     {
-     "q": "Senior management asks when customers had power again. The grid measurement and the field “done” on the work order often differ by an hour. Which source do you propose?",
+     "q": "After a power cut senior management wants to know what time customers had power again. The meter in the grid says 14:10. The work order was set to “done” at 15:05. Which time do you pass on?",
      "options": [
-      "The work order, as it is the technicians’ official record",
-      "The source with the earliest time, since then the customer was helped first",
-      "The average of both sources, so neither crew is put in the right",
-      "The grid measurement, since it records what the question is about"
+      "15:05, because the work order is the official record",
+      "15:05, because until then the fault was still being fixed",
+      "Both, adding that the two systems do not agree",
+      "14:10, because that time was measured in the grid itself"
      ],
-     "answer": "The grid measurement, since it records what the question is about",
-     "why": "The question is about power at the customer. The work order says when the job was closed."
+     "answer": "14:10, because that time was measured in the grid itself",
+     "why": "Management asks when customers had power again, and you see that in the grid. The technician perhaps cleared up after that, and filled in the work order later. So it says when the job was closed; for the contractor’s invoice that is the right source. There is no contradiction: the two systems measure different things."
     },
     {
      "q": "A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?",
@@ -2590,7 +2590,7 @@ export default {
      "why": "First see whether the number is in both lists, and only then compare the date. Each pile has its own kind of cause. Only in B: someone forgot to book the order. In both but different: one of the two dates is wrong."
     },
     {
-     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Choose all that apply.",
+     "q": "Two systems give a different figure for the same thing. You have to choose which of the two the team will base a decision on. Which questions help? Select all that apply.",
      "kind": "all",
      "options": [
       "Who enters it, and at what moment?",
@@ -2777,7 +2777,7 @@ export default {
      "why": "His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing."
     },
     {
-     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Choose all that apply.",
+     "q": "A planner changes, in the system, the time at which a power cut ended. Later anyone must be able to check what happened. What do you record for that? Select all that apply.",
      "kind": "all",
      "options": [
       "The end time from before the change",
@@ -2965,31 +2965,31 @@ export default {
      "why": "The average sums the cases up. Outliers can be hidden in it; you see them only in the single cases. An average can even describe nobody: of 4,063 US Air Force flying personnel (1952), not one was around average on all ten body measurements."
     },
     {
-     "q": "A crew does four repairs in about 10 days and four in about 30. The average is 20. What do you tell a customer?",
+     "q": "A crew did eight repairs. They took 9, 10, 10, 11, 29, 30, 30 and 31 days; on average that is 20. A new customer asks how long his repair will take. What do you say?",
      "options": [
-      "That it will take about 10 days or about 30 days",
-      "That it will probably be finished around day 20",
-      "That it will take 20 days, or a few days longer at most",
-      "That the crew has slowed down, from 10 to 30"
+      "About 10 or about 30 days; I will find out which of the two",
+      "About 20 days, because that is the average of the repairs",
+      "A bit more than 20 days, then I am on the safe side",
+      "About 10 days, because half of the repairs manage that"
      ],
-     "answer": "That it will take about 10 days or about 30 days",
-     "why": "With two groups the average falls in the gap between them. None of these eight repairs took about 20 days. You do not know in which order they came."
+     "answer": "About 10 or about 30 days; I will find out which of the two",
+     "why": "None of the eight took about 20 days: the average falls in the gap between two groups. Apparently there are two kinds of repair. Find out which kind the customer’s belongs to. With 10 days you are almost three weeks out in half of the cases, and a bit more than 20 is right for nobody."
     },
     {
      "kind": "all",
-     "q": "You know how long each job in a row of jobs took. You work out the average and the median and compare the two. Which statements about those numbers are true? Choose all the right answers.",
+     "q": "You compare how long repairs take in two teams. Team A: average 20 days, median 13. Team B: average and median both 20. What can you take from this? Select all that apply.",
      "options": [
-      "If they lie far apart, there are often outliers",
-      "If they are equal, the cases lie close together",
-      "If they are equal, there can still be two groups",
-      "The median is the value that occurs most often",
-      "The median lies halfway between the shortest and the longest"
+      "In team A a few long repairs probably pull the average up",
+      "In team B most repairs took about 20 days",
+      "In team B there can still be two groups: short and long",
+      "In team A a repair of 13 days occurs most often",
+      "In team B 20 lies halfway between the shortest and the longest repair"
      ],
      "answers": [
-      "If they lie far apart, there are often outliers",
-      "If they are equal, there can still be two groups"
+      "In team A a few long repairs probably pull the average up",
+      "In team B there can still be two groups: short and long"
      ],
-     "why": "A few very long jobs pull the average up. They hardly move the median, which is the middle one when you put everything in order. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both."
+     "why": "The median is the middle one when you put everything in order. A few very long jobs pull up the average, but hardly the median. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both. So look at the cases themselves."
     },
     {
      "q": "Six of your seven quotes were done quickly, one took very long. You work out the average, and the median: the middle one when you put them in order. What does that one long quote do to the two?",
@@ -3199,19 +3199,19 @@ export default {
      "why": "Counting only delivered orders can hide late open ones. That changes the answer at once; the other questions do not."
     },
     {
-     "q": "An order has been open for 31 days and the promise was 20 days. How do you count it?",
+     "q": "At the end of the month you count how many orders were on time. The promise is 20 days. One order has been open for 31 days. “Not delivered yet,” says the planner. What do you do with it?",
      "options": [
-      "As late, because it is already past the promise",
-      "Not yet, because it counts after delivery",
-      "As on time, until the customer complains about it",
-      "As unknown, since its final delivery time is not known"
+      "Count it as late, because the 20 days are over",
+      "Leave it out, and count it in the month of delivery",
+      "Leave it out, because the delivery time is not known yet",
+      "Set it apart as unknown, and leave the percentage as it is"
      ],
-     "answer": "As late, because it is already past the promise",
-     "why": "Nobody knows the final length, but the promise is already broken. Leaving it out makes the number too good."
+     "answer": "Count it as late, because the 20 days are over",
+     "why": "Nobody knows how long it will take in the end, but the promise is already broken. If you leave it out until delivery, this month looks too good, and the slowest orders are then the ones that stay out of sight longest."
     },
     {
      "kind": "all",
-     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Choose all the right answers.",
+     "q": "Each week you send your manager one line: the percentage of orders delivered on time. What do you add so that he is not satisfied too quickly? Select all that apply.",
      "options": [
       "How many orders are behind the percentage",
       "Whether open orders are already past the promise",
@@ -3299,13 +3299,13 @@ export default {
     {
      "q": "Small jobs went from 90 to 95 percent on time, large from 50 to 55. Can the total still fall?",
      "options": [
-      "No, unless someone miscounted the jobs",
-      "No, a rise in the groups lifts the total up with it",
-      "Yes, if far more of the hard jobs have come in",
-      "No, unless customers set stricter demands for the jobs"
+      "No, unless some jobs were counted wrongly",
+      "No, as both groups pull the total up",
+      "Yes, if far more large jobs have come in",
+      "Yes, if far more small jobs have come in"
      ],
-     "answer": "Yes, if far more of the hard jobs have come in",
-     "why": "The total also depends on how much work each group brings. More of the hard work pulls it down."
+     "answer": "Yes, if far more large jobs have come in",
+     "why": "The total also depends on how much work each group brings. More large jobs, with 55 percent on time, pull it down. More small jobs pull it up instead."
     }
    ],
    "parts": [
@@ -3413,7 +3413,7 @@ export default {
      "q": "A crew does easy and hard jobs. For both the percentage on time went up, yet the percentage over all jobs together went down. What is the most likely explanation to check?",
      "options": [
       "The share of the hard work has gone up a great deal",
-      "Both kinds have in fact quietly become worse in the end",
+      "Fewer jobs were done in total than in the period before",
       "The measuring was done with a different definition",
       "The percentage of one of the groups was rounded"
      ],
@@ -3422,7 +3422,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Choose all the right answers.",
+     "q": "A manager says: “Of all our jobs together, a smaller share was on time than last month.” There are different kinds of work. What do you ask for to understand it? Select all that apply.",
      "options": [
       "The percentage per kind of work in both periods",
       "The number of cases per kind of work in both periods",
@@ -3669,15 +3669,15 @@ export default {
      "why": "An average or percentage covers all cases together. One fault of a whole day among a thousand short ones hardly changes that number. So the report is correct, and still you read nothing about it. That is why you look up the worst cases separately."
     },
     {
-     "q": "You are writing a report on power cuts for senior management. The share fixed on time is good. A technician tells you about a customer who lost power four times in one month. What do you do?",
+     "q": "Your report for senior management says that 96% of the power cuts were fixed on time. A technician tells you about a customer who lost power four times in one month. What do you do with your report?",
      "options": [
-      "You list the customer among the worst cases in the report",
-      "You wait until the percentage falls and it shows by itself",
-      "You adjust the percentage so this customer counts in it",
-      "You say a good percentage covers this customer easily"
+      "Mention this customer in it, next to the percentage",
+      "Nothing, because the four power cuts are already in the percentage",
+      "From now on, work out the percentage per customer",
+      "Nothing, but do call the customer yourself to apologise"
      ],
-     "answer": "You list the customer among the worst cases in the report",
-     "why": "The percentage counts each power cut separately, so it does not show that one customer had four. That is why you put this case next to it. If you work out the percentage differently, the customer disappears among all the others again. And waiting does not help them."
+     "answer": "Mention this customer in it, next to the percentage",
+     "why": "Each power cut may have been fixed neatly on time, and still this customer was in the dark four times. No percentage shows you that, not even a different one. So put the worst cases next to it. Calling is kind, but then management still doesn’t know."
     },
     {
      "q": "The board always showed the average lead time. From July it shows the median: the middle one when you put all jobs in order. The number drops from 14 to 9 days. What do you say?",
@@ -3692,7 +3692,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Choose all the right answers.",
+     "q": "The board used to show the average delivery time. From this month it shows the median, the middle value. What do you put with it to keep it honest? Select all that apply.",
      "options": [
       "Average and median side by side for a while",
       "A mark at the month in which it was switched",

@@ -162,7 +162,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Select all that apply.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -295,7 +295,7 @@ export default {
           why: 'Who, what and when are all in there. Each of the other sentences loses one: the time (“some time this week”), the what (“figures”) or the who (“one of you”). “Someone” is the busiest colleague there is: they get everything and get round to nothing.',
         },
         {
-          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Pick every correct answer.',
+          q: 'A colleague asks if you will run an extra workshop. After which answers does he know you won’t? Select all that apply.',
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
@@ -333,18 +333,18 @@ export default {
           why: 'He did ask early, so you can say so. “I would really have loved to” sounds warm, but it isn’t true, and he will ask you again. That tours aren’t your thing is honest, but it is a second reason, and there is nothing kind in it.',
         },
         {
-          q: 'As captain, you pick the team. A player wants to skip training for a month but still play every match. You won’t allow that, but you do want to keep him in the team. What is the best answer in one sentence?',
+          q: 'As captain, you pick the team. A player wants to skip training for a month but still play every match. That is not possible in your team. What is the best answer in one sentence?',
           kind: 'best',
           hint: 'Imagine he repeats your sentence to a teammate tonight. What does he say?',
           options: [
-            '“Tricky, could you make half of the sessions instead, and we’ll see how it goes?”',
-            '“I get it, but I don’t think the others will find skipping training very fair.”',
-            '“I’d love to have you there, but I don’t pick anyone who misses a month of training.”',
-            '“No, that won’t work, because with us, if you don’t train, you don’t play either.”',
+            '“Tricky, could you come once a fortnight, and we’ll see how it goes?”',
+            '“I get it, but I think the others won’t find that very fair.”',
+            '“I’d love to have you there, but whoever skips a month, I don’t pick.”',
+            '“No, that won’t work, because with us, if you don’t train, you don’t play.”',
           ],
-          answer: '“I’d love to have you there, but I don’t pick anyone who misses a month of training.”',
-          close: '“No, that won’t work, because with us, if you don’t train, you don’t play either.”',
-          why: 'Two answers are a clear no. In the best one he also hears that you want him there, and that was your aim. The short no fits when he keeps pushing. With “the others” you pass your decision off on the team.',
+          answer: '“I’d love to have you there, but whoever skips a month, I don’t pick.”',
+          close: '“No, that won’t work, because with us, if you don’t train, you don’t play.”',
+          why: 'Two answers are a clear no. In the best one he also hears that you want him there, so he is more likely to stay. The short no fits when he keeps pushing. With “the others” you pass your decision off on the team.',
         },
       ],
       practice: [
@@ -493,16 +493,16 @@ export default {
           why: 'A compliment changes nothing about April. If Lisa takes over work, something moves and you can talk. If the report moves to June, your reason has gone.',
         },
         {
-          q: 'A colleague asked you a few times for an extra analysis. You said no, because collecting the data takes two days. Now the data turns out to exist, so you do want to do it. But he should not learn that pushing works with you. What do you say?',
+          q: 'You said no to an extra analysis, because collecting the data takes two days. Your colleague kept asking. Now the data turns out to exist, so you will do it. He should not think pushing works. What do you say?',
           hint: 'What does he learn from your sentence for the next time you say no?',
           options: [
-            '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-            '“Go on then, because it’s you. But this really is the last time I’m doing it this way.”',
-            '“Okay, you win. I shouldn’t have made such a fuss about it in the first place, sorry.”',
-            '“Fine, I’ll do the analysis. You’ve asked a few times now, so it must be important.”',
+            '“The data is already there, I didn’t know. Then I’ll do it.”',
+            '“I’ve given it some more thought. Fine, I’ll do it.”',
+            '“Okay, you were right. Sorry I said no at first.”',
+            '“Fine, I’ll do it. But this really is the last time.”',
           ],
-          answer: '“The data is already there, I didn’t know that. Then I’ll do it, and you’ll have it on Thursday.”',
-          why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
+          answer: '“The data is already there, I didn’t know. Then I’ll do it.”',
+          why: 'He hears that a fact changed your answer. Say that you gave it more thought, and it looks as if his asking helped. With “the last time” you also gave in without a reason. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
           q: 'Your manager wants you to take on an extra client. You said no, because your week is full. He says: “But I promised that client someone would come by on Monday.” What does that change about your no?',
@@ -670,7 +670,7 @@ export default {
           why: 'He asks and you already know, so he gets the answer. “Like everyone else” sounds fair, but it leaves him waiting for something that is settled. “Probably not” gives him hope that isn’t there.',
         },
         {
-          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Pick every correct answer.',
+          q: 'You want to ask something of a board member who arranges the training times. Which sentences appreciate him without putting yourself below him? Select all that apply.',
           kind: 'all',
           hint: 'With each sentence, look at which of the two of you it is really about.',
           options: [
@@ -723,16 +723,16 @@ export default {
       ],
       practice: [
         {
-          q: 'You snapped at a teammate who had forgotten to wash the shirts. You want to put that right, but the shirts do have to be clean on Sunday and that is still his job. What do you say?',
+          q: 'You snapped at a teammate because he had forgotten to wash the shirts. They are needed on Sunday, and washing them is his job. You bring it up with him. What do you say?',
           hint: 'You have two things to sort out: how you acted and what is needed on Sunday. Check that both survive.',
           options: [
-            '“Sorry for how I acted, but you did forget them. They need to be clean on Sunday.”',
-            '“Sorry, just leave the shirts. I’ll quickly wash them myself on Sunday morning.”',
-            '“I’m sorry you experienced it that way. I’m counting on clean shirts on Sunday.”',
-            '“Sorry, I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
+            '“Sorry I snapped, but you did forget them. Will you wash them for Sunday?”',
+            '“Sorry I snapped. Just leave the shirts, I’ll wash them myself on Sunday.”',
+            '“Sorry if that came across as harsh. Will you make sure the shirts are clean?”',
+            '“Sorry, I snapped, and that wasn’t okay. Will you wash the shirts for Sunday?”',
           ],
-          answer: '“Sorry, I snapped at you, and that wasn’t okay. Will you make sure they’re clean on Sunday?”',
-          why: 'You say sorry for what you did, without a “but”, and your request still stands. With “but you did forget them” your sorry never reaches him. “You experienced it that way” makes it his problem.',
+          answer: '“Sorry, I snapped, and that wasn’t okay. Will you wash the shirts for Sunday?”',
+          why: 'You say sorry for what you did, and your request still stands. With “but you did forget them” your sorry never reaches him. “If that came across as harsh” puts it on him. And if you take over the washing out of regret, you give away your request too.',
         },
       ],
       situation: {

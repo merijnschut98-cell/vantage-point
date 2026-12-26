@@ -1101,14 +1101,14 @@ export default {
           why: "“Too much scrap” is probably ten problems mixed together. Only when you know which defect is on which machine can you look for what causes it. The target says when you are done. At Toyota these are the first three of eight steps: clarify, break down, set a target.",
         },
         {
-          q: "Why break a big problem down before looking for causes?",
+          q: "A factory wants less scrap. The team wants to write causes on a board at once. You first want to find out which machine and which product has the most scrap. What is your best argument?",
           options: [
-            "Each small problem has few causes you can test",
-            "Management wants a separate chart per department",
-            "A big problem is usually caused by one single machine",
-            "It spreads the work evenly over the improvement teams",
+            "A small problem has few causes, and those you can test",
+            "Management wants to see a separate chart per department",
+            "Scrap in a factory usually comes from one machine",
+            "That way you can spread the work evenly over the teams",
           ],
-          answer: "Each small problem has few causes you can test",
+          answer: "A small problem has few causes, and those you can test",
           why: "Ask “why do we have scrap?” and you get dozens of answers. Ask “why have parts from machine 3 had a scratch since Monday?” and a few are left. Those you can still check this week.",
         },
         {
@@ -1760,15 +1760,15 @@ export default {
       title: "The A3 report",
       pre: [
         {
-          q: "A team is working out a problem on one sheet. On the right is a solid plan. On the left, under “how are things now?”, it says: “Performance is poor.” What is wrong?",
+          q: "A team is working out a problem on one sheet. On the right is a plan with names and dates. On the left, under “how are things now?”, it says: “Performance is poor.” What is the main objection?",
           options: [
-            "The plan should have been on the left, before the situation",
-            "Nothing is wrong, as long as the plan works in the end",
-            "The plan is too big and belongs in a separate document",
-            "You cannot check whether the plan fits the problem",
+            "The team is too negative, and that does not motivate",
+            "The plan is too big for one sheet about a problem",
+            "The situation on the left does not say who wrote it",
+            "Nobody can see whether the plan fits the problem",
           ],
-          answer: "You cannot check whether the plan fits the problem",
-          why: "What is poor, by how much and where? As long as that is missing, the plan rests on an opinion. The team may be working hard on something that does not touch the problem. On such a sheet, an A3, each box follows from the one before.",
+          answer: "Nobody can see whether the plan fits the problem",
+          why: "What is poor, by how much and where? As long as that is missing, the plan rests on an opinion. The team may be working hard on something that does not touch the problem. The tone or a name does not change that. On such a sheet, an A3, each box follows from the one before.",
         },
       ],
       parts: [
@@ -1875,15 +1875,15 @@ export default {
         },
         {
           q: "A plan affects three departments. Before the meeting you visit each department, hear their objections and adjust the plan. What do you gain by that?",
-          hint: 'Think of a meeting where nobody is surprised. What happened before it?',
+          hint: 'When do you hear the objections now, and when would you have heard them otherwise?',
           options: [
-            "The manager no longer has to approve the plan",
-            "You need not check later whether the plan works",
-            "The decision goes quickly, and people stand behind it",
-            "You know at once what the cause of the problem is",
+            "The departments then agree with the whole of the plan",
+            "The plan is then so good that a trial is not needed",
+            "The decision comes faster, as nobody gets a surprise",
+            "The meeting can be dropped, as people know the plan",
           ],
-          answer: "The decision goes quickly, and people stand behind it",
-          why: "Objections come up while you can still change the plan. In the meeting nobody is surprised and the decision can be made quickly. The Japanese name is nemawashi: loosening the soil around the roots of a tree before you move it.",
+          answer: "The decision comes faster, as nobody gets a surprise",
+          why: "Objections come up while you can still change the plan. The departments do not have to agree with everything, and the decision is still made in the meeting. But you will hear no new objections there. The Japanese name is nemawashi: loosening the soil around the roots of a tree before you move it.",
         },
         {
           q: "Too many parts from a plant are defective. A team works this out on one sheet. Which sentence belongs in which box?",
@@ -2446,16 +2446,16 @@ export default {
       said: "What operators say: “Another kaizen week? Last time they moved everything and three months later it was all back.”",
       recall: [
         {
-          q: "A team is going to improve the packing department for three days. The manager says: “They can just work their shifts and join in when the line allows it.” What is the best reply?",
+          q: "A team is going to improve the packing department in three days. The manager says: “They just work their shifts and join in when it is quiet.” What is the best reply?",
           options: [
-            "Take an extra week, then it fits in between the orders",
-            "Let engineers do it, then the operators stay on the line",
-            "Arrange cover, then the team is off the line for those days",
-            "Free the team on day one, after that it works its shifts again",
+            "“Then we will improve for a week, in between the orders.”",
+            "“Then we will leave improving it to a few engineers.”",
+            "“Put others in their place on the line for three days.”",
+            "“Then we will split the three days into six half days.”",
           ],
-          answer: "Arrange cover, then the team is off the line for those days",
+          answer: "“Put others in their place on the line for three days.”",
           hint: "Think about what the team has to do on each of those days.",
-          why: "Looking, trying and adjusting have to follow one another. Anyone who keeps going back to the line finishes nothing. One free day is enough for something small, but not for a whole department. And without the operators you miss the people who know the work. Such days are called a kaizen event.",
+          why: "Looking, trying and adjusting have to follow one another. In loose hours or half days you keep starting again, and it stays half finished. Without the operators you miss the people who know the work. So you free the team completely. Such days are called a kaizen event.",
         },
         {
           q: "A plant improves in two ways: simply every day, and now and then with a special event. What is the difference?",

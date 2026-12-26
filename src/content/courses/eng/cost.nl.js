@@ -374,7 +374,7 @@ export default {
           why: "De jaarkosten, zoals afschrijving, lopen door als de machine stilstaat. Verdeel je hetzelfde bedrag over 2.500 in plaats van 4.000 uur, dan kost elk uur meer. Wie blijft offreren met het oude tarief, legt op elk uur geld toe.",
         },
         {
-          q: "Het tarief van een machine is bepaald op een begroting van productieve uren. Welke van deze dingen kunnen de echte kosten per uur boven het tarief brengen? Selecteer alles wat past.",
+          q: "Het tarief van een machine is bepaald op een begroting van productieve uren. Welke van deze dingen kunnen de echte kosten per uur boven het tarief brengen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "De fabriek voegt een tweede ploeg op de machine toe",
@@ -561,15 +561,15 @@ export default {
       said: "Wat engineers zeggen: “De specials zien er goed uit omdat de hardlopers hun omstellingen betalen. Leg de omstellingen waar ze gebeuren en het beeld draait om.”",
       recall: [
         {
-          q: "Bij activity-based costing (ABC) staan alle omstelkosten in één kostenpool. Volgend jaar kost die evenveel, maar zijn er twee keer zoveel omstellingen. Wat gebeurt er met het tarief per omstelling?",
+          q: "Een fabriek deelt de kosten van omstellen door het aantal omstellingen. Volgend jaar blijven de kosten gelijk, maar er zijn twee keer zoveel omstellingen. Product A wordt elk jaar één keer omgesteld. Wat merkt product A?",
           options: [
-            "Het halveert, want de pool wordt over meer omstellingen gedeeld",
-            "Het verdubbelt, want twee keer zoveel werk kost twee keer zoveel",
-            "Het blijft gelijk, want de omstelpool zelf is niet veranderd",
-            "Het stijgt een beetje, want de instellers moeten sneller werken",
+            "Het krijgt half zoveel omstelkosten als dit jaar",
+            "Het krijgt evenveel, want het wordt even vaak omgesteld",
+            "Het krijgt het dubbele, want er zijn meer omstellingen",
+            "Het krijgt niets meer, want de andere producten betalen",
           ],
-          answer: "Het halveert, want de pool wordt over meer omstellingen gedeeld",
-          why: "Het tarief is de poolkosten per gebeurtenis van de drijver. Dezelfde pool over twee keer zoveel gebeurtenissen geeft de helft per gebeurtenis.",
+          answer: "Het krijgt half zoveel omstelkosten als dit jaar",
+          why: "Hetzelfde bedrag wordt over twee keer zoveel omstellingen verdeeld, dus één omstelling kost de helft. Product A verandert zelf niet, en krijgt toch een ander bedrag. Kijk dus bij een nieuwe kostprijs ook naar wat er elders in de fabriek veranderde. Deze manier van verdelen heet activity-based costing (ABC).",
         },
         {
           hint: 'Een tarief is een deling, en de naam zegt waarvan. Wat staat er boven de streep, en wat eronder?',
@@ -1025,7 +1025,7 @@ export default {
           why: "Blijft er € 5 per stuk over en verkoop je 1.000 stuks, dan heb je € 5.000. Kosten de vaste mensen en machines van de lijn € 8.000, dan is er verlies. Wat er per stuk overblijft, heet de dekkingsbijdrage.",
         },
         {
-          q: "Van elk verkocht stuk blijft na materiaal en andere kosten per stuk een bedrag over. Daarmee betaalt een fabriek haar vaste kosten, zoals de huur. Nu gaat de prijs omhoog en blijven de kosten per stuk gelijk. Hoeveel stuks moet ze verkopen om quitte te spelen?",
+          q: "Van elk verkocht stuk blijft na de kosten per stuk een bedrag over. Daarmee betaalt een fabriek haar vaste kosten, zoals de huur. Nu gaat alleen de prijs omhoog. Hoeveel stuks moet ze verkopen om quitte te spelen?",
           options: [
             "Meer, want bij een hogere prijs horen hogere vaste kosten",
             "Evenveel, want aan de vaste kosten is niets veranderd",
@@ -1036,15 +1036,15 @@ export default {
           why: "De huur blijft even hoog, maar elk stuk betaalt er nu een groter deel van. Je bent dus eerder rond. Wat er per stuk overblijft, heet de dekkingsbijdrage, en het aantal waarbij je quitte speelt het break-evenvolume.",
         },
         {
-          q: "Een bottleneck zit helemaal vol, en de vraag naar beide producten is groter dan de bottleneck kan maken. Product A levert veel per stuk maar bezet de bottleneck lang. Product B levert minder per stuk en bezet de bottleneck kort. Waarop bepaal je welk product voorrang krijgt?",
+          q: "Eén machine remt de hele fabriek en zit vol. Klanten willen meer van A en B dan hij kan maken. A levert veel op, maar duurt lang. B levert minder op en gaat snel. Waarnaar kijk je om te kiezen?",
           options: [
-            "Op dekkingsbijdrage per stuk, want de klant betaalt per stuk en niet per minuut",
-            "Op dekkingsbijdrage per bottleneckminuut, want de minuut is wat schaars is",
-            "Op de laagste kostprijs per stuk, want goedkoop maken is verstandig",
-            "Op het product dat de bottleneck het kortst bezet, want dat levert de meeste stuks",
+            "Wat er per stuk overblijft na de kosten per stuk",
+            "Wat er per minuut op die machine overblijft",
+            "Welk product de laagste kosten per stuk heeft",
+            "Welk product de machine het kortst bezet",
           ],
-          answer: "Op dekkingsbijdrage per bottleneckminuut, want de minuut is wat schaars is",
-          why: "Bij een volle bottleneck is de minuut daar het schaarse. Rangschik dus op dekkingsbijdrage per bottleneckminuut: wat een minuut daar oplevert, niet wat een stuk oplevert.",
+          answer: "Wat er per minuut op die machine overblijft",
+          why: "De tijd op die volle machine, de bottleneck, is schaars. Kijk dus wat elke minuut daar oplevert: de dekkingsbijdrage per bottleneckminuut. Een stuk dat veel oplevert maar lang duurt, kan dan verliezen. En het snelste product levert misschien per minuut maar weinig op.",
         },
         {
           hint: 'Stel dat de order niet doorgaat. Welke uitgaven blijven dan weg, en welke heb je toch?',
@@ -1142,15 +1142,15 @@ export default {
       title: "Zelf maken of kopen",
       pre: [
         {
-          q: "Een leverancier biedt een onderdeel aan voor minder dan de eigen kostprijs. Een deel van die kostprijs is toegerekende overhead die blijft als je gaat kopen, en de eigen capaciteit heeft verder niets te doen. Wat vergelijk je met de prijs van de leverancier?",
+          q: "Een onderdeel zelf maken kost op papier € 12, waarvan € 4 voor gebouw en kantoor. Een leverancier vraagt € 10. De machine en de mensen hebben verder geen ander werk. Wat adviseer je?",
           options: [
-            "De volledige eigen kostprijs, want die laat zien wat het onderdeel kost",
-            "De materiaalkosten van het onderdeel, want de rest is toch betaald",
-            "De eigen kostprijs zonder de toegerekende overhead die toch blijft",
-            "De verkoopprijs van het onderdeel aan de klant, min de marge",
+            "Kopen, want dat scheelt € 2 per onderdeel",
+            "Kopen, want dan vervalt ook de € 4 voor het gebouw",
+            "Zelf maken, want met kopen ben je € 2 duurder uit",
+            "Zelf maken, maar dan moet het eerst onder de € 10",
           ],
-          answer: "De eigen kostprijs zonder de toegerekende overhead die toch blijft",
-          why: "Alleen de kosten die verdwijnen als je koopt zijn relevant: de eigen kostprijs zonder de overhead die blijft, tegenover de prijs van de leverancier.",
+          answer: "Zelf maken, want met kopen ben je € 2 duurder uit",
+          why: "Het gebouw en het kantoor betaal je ook als je koopt. Zelf maken kost dus hooguit € 8 extra per stuk, tegen € 10 bij de leverancier. Vergelijk alleen kosten die echt verdwijnen. Had de machine wel ander werk, dan tel je ook mee wat dat werk zou opleveren.",
         },
       ],
       parts: [
@@ -1289,7 +1289,7 @@ export default {
           why: "Laat je juist dit onderdeel door een ander maken, dan gaat de kennis de deur uit. Die krijg je moeilijk terug, en de leverancier kan ermee naar je concurrent. Dat weegt zwaarder dan een klein prijsverschil. Gewoonte en een betaalde machine zeggen iets over vroeger, niet over waar je straks mee wint.",
         },
         {
-          q: "Welke kosten horen naast de prijs van de leverancier bij de koopkant van een make-or-buyvergelijking? Selecteer alles wat past.",
+          q: "Welke kosten horen naast de prijs van de leverancier bij de koopkant van een make-or-buyvergelijking? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
             "Afschrijving van de machine die toch in de fabriek blijft",
@@ -1480,12 +1480,12 @@ export default {
         {
           q: "Verkoop zegt: “We willen 25% marge, dus we tellen 25% bij de kostprijs op.” Wat is daar mis mee?",
           options: [
-            "Niets, want 25% bovenop de kostprijs is hetzelfde als 25% marge",
-            "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
-            "De offerte is te hoog, want marge wordt over de kostprijs gerekend en niet over de prijs",
-            "Het is 25% marge op de kostprijs, dus de marge op de prijs is nog hoger",
+            "Niets, want 25% marge is 25% van de kostprijs",
+            "De marge op de prijs wordt dan minder dan 25%",
+            "De offerte wordt te hoog, want marge gaat over de kosten",
+            "De marge op de prijs wordt dan meer dan 25%",
           ],
-          answer: "Dat is een opslag op de kosten; de marge op de prijs komt lager uit dan 25%",
+          answer: "De marge op de prijs wordt dan minder dan 25%",
           why: "Neem een kostprijs van €100. Met 25% erbij vraag je €125, en de winst is €25. Dat is 25 van de 125, dus 20% van de prijs. Zeg daarom altijd waarover je een percentage rekent: over de kosten of over de prijs.",
         },
         {
@@ -1951,15 +1951,15 @@ export default {
         },
         {
           hint: 'Denk aan je eigen geld: welke uitgave is na het betalen op, en welke laat iets achter dat van jou is?',
-          q: "Een fabriek heeft twee potjes: één voor wat ze elke maand uitgeeft (opex) en één voor dingen die jaren meegaan (capex). Welke uitgave hoort in het tweede potje?",
+          q: "Een fabriek heeft twee potjes: één voor lopende kosten (opex) en één voor dingen die ze koopt en jaren bezit (capex). Welke uitgave hoort in het tweede potje?",
           options: [
-            "De stroomrekening van een heel jaar voor de lakstraat",
-            "Een abonnement op planningssoftware, per maand betaald",
-            "Het loon voor extra mensen in een drukke maand",
-            "Een nieuwe lasersnijder die 12 jaar meegaat",
+            "De stroom voor de lakstraat, € 300.000 per jaar",
+            "Een abonnement op software, voor vijf jaar getekend",
+            "Het loon van drie monteurs met een vast contract",
+            "Een lasersnijder van € 40.000, in één keer betaald",
           ],
-          answer: "Een nieuwe lasersnijder die 12 jaar meegaat",
-          why: "De lasersnijder koop je één keer en je hebt er jaren wat aan. Stroom, loon en een abonnement zijn op zodra je ze hebt gebruikt, hoe hoog de rekening ook is. Daarom vraagt een machine meestal een apart besluit van de directie.",
+          answer: "Een lasersnijder van € 40.000, in één keer betaald",
+          why: "De lasersnijder is daarna van de fabriek, en ze heeft er jaren wat aan. Stroom, loon en een abonnement zijn op zodra je ze hebt gebruikt, ook als het bedrag groot is of het contract lang loopt. Daarom vraagt een machine meestal een apart besluit van de directie.",
         },
         {
           q: "Vorig jaar is €150.000 uitgegeven aan een studie voor een nieuwe lijn. Nu besluit de directie of het doorgaat. Hoe telt die €150.000 mee?",
@@ -2066,15 +2066,15 @@ export default {
       title: "Terugverdientijd, NCW en de investeringscase",
       pre: [
         {
-          q: "Twee projecten verdienen zich allebei in drie jaar terug. Project A blijft tien jaar besparen, project B stopt met besparen na die drie jaar. Wat zegt de terugverdientijd over dit verschil?",
+          q: "Twee projecten kosten evenveel en verdienen zich allebei in drie jaar terug. “Dan maakt het niet uit welke we kiezen”, zegt de directeur. Wat zoek je eerst uit?",
           options: [
-            "Dat project A beter is, omdat het langer blijft besparen",
-            "Niets daarover: de terugverdientijd negeert wat daarna gebeurt",
-            "Dat project B beter is, omdat het daarna minder risico draagt",
-            "Dat de twee over hun hele leven hetzelfde totaal opleveren",
+            "Hoeveel elk project per jaar bespaart in die drie jaar",
+            "Hoelang elk project daarna nog geld blijft besparen",
+            "Welk project volgend jaar het snelst kan beginnen",
+            "Welk project op de werkvloer de meeste steun heeft",
           ],
-          answer: "Niets daarover: de terugverdientijd negeert wat daarna gebeurt",
-          why: "De terugverdientijd telt alleen de jaren tot het geld terug is. Wat daarna gebeurt, waar de twee projecten verschillen, komt niet in het getal.",
+          answer: "Hoelang elk project daarna nog geld blijft besparen",
+          why: "De terugverdientijd stopt met tellen zodra het geld terug is. Bespaart het ene project nog zeven jaar en het andere niets meer, dan is het eerste veel beter, terwijl het getal gelijk is. In de eerste drie jaar besparen ze samen evenveel; dat weet je al.",
         },
       ],
       parts: [
@@ -2387,7 +2387,7 @@ export default {
       said: "Wat engineers zeggen: “Eenenveertig procent staat mooi op een slide, maar de robotcel voegt vier keer zoveel waarde toe. Kies op NCW, en toets dan de besparing van de robot keihard.”",
       recall: [
         {
-          q: "Een machine kost € 400.000 en bespaart 8 jaar lang € 100.000 per jaar. Geld van later telt minder mee: € 1 per jaar, 8 jaar lang, is vandaag samen € 5,75 waard. Hoe reken je uit wat de machine vandaag waard is voor het bedrijf?",
+          q: "Een machine kost € 400.000 en bespaart 8 jaar lang € 100.000 per jaar. Geld van later telt minder: 8 jaar lang € 1 is vandaag samen € 5,75 waard. Hoe reken je uit wat de machine het bedrijf vandaag oplevert?",
           options: [
             "€ 100.000 maal 8 jaar, en daar € 400.000 van aftrekken",
             "€ 400.000 gedeeld door € 100.000 per jaar",
@@ -2409,7 +2409,7 @@ export default {
           why: "Met geld dat je nu hebt, kun je twee jaar lang iets verdienen. Op geld van later moet je wachten. Bij 10% per jaar zijn de twee bedragen samen vandaag zo’n € 86.000 waard. Dat terugrekenen heet verdisconteren.",
         },
         {
-          q: "Je kunt maar één project kiezen. Project A geeft 35% rendement en levert, in geld van vandaag, € 80.000 op bovenop de investering. Project B geeft 18% en levert € 250.000 op. Het bedrijf eist 8% rendement en heeft het geld. Welk project is het beste voor het bedrijf?",
+          q: "Je kunt één project kiezen. A geeft 35% rendement en levert in geld van vandaag €80.000 extra op. B geeft 18% en levert €250.000 op. Het bedrijf eist 8% en heeft het geld. Welk project is het beste?",
           options: [
             "B, want dat levert het bedrijf meer geld op",
             "A, want dat geeft per euro meer rendement",
@@ -2505,15 +2505,15 @@ export default {
       title: "Een case verdedigen bij de investeringscommissie",
       pre: [
         {
-          q: "Engineering vraagt geld voor een nieuwe investering. Hun laatste vijf aanvragen leverden gemiddeld 65% van de beloofde besparing op. Wat doet een verstandige controller?",
+          q: "Engineering vraagt geld voor een investering. Hun laatste vijf aanvragen leverden gemiddeld 65% van de beloofde besparing op. Ze zeggen: “Deze keer hebben we beter gerekend.” Wat doe je als controller?",
           options: [
-            "Goedkeuren zoals de case is; de vorige cases zeggen niets over deze",
-            "Afwijzen tot engineering het trackrecord bewijst",
-            "De case ook toetsen op zo’n 65% van de beloofde besparing",
-            "35% bij de investering optellen in plaats van besparingen te korten",
+            "Goedkeuren, als ze uitleggen hoe ze nu beter rekenen",
+            "Afwijzen, tot een eerdere aanvraag alsnog zijn doel haalt",
+            "Narekenen of het ook uitkomt als twee derde wordt gehaald",
+            "35% bij de gevraagde investering optellen, als buffer",
           ],
-          answer: "De case ook toetsen op zo’n 65% van de beloofde besparing",
-          why: "Het trackrecord is het beste bewijs van realisme. Haalt de case bij 65% nog steeds de drempel, dan is de case robuust.",
+          answer: "Narekenen of het ook uitkomt als twee derde wordt gehaald",
+          why: "Een betere berekening is nog steeds hun eigen schatting. Wat vijf keer echt gebeurde, is het sterkste bewijs. Is de investering met twee derde van de besparing nog goed genoeg, dan durf je ja te zeggen. Een buffer op het bedrag helpt niet: niet de kosten vielen tegen, maar de besparing.",
         },
       ],
       parts: [
@@ -2972,15 +2972,15 @@ export default {
       title: "Verspilling in euro’s",
       pre: [
         {
-          q: "Een fabriek telt welke onderdelen het vaakst worden afgekeurd. Goedkope bouten staan bovenaan. Nu maakt ze dezelfde lijst nog eens, maar op het geld dat de afkeur kost. Wat kan er veranderen?",
+          q: "Een fabriek keurde dit jaar 1.000 bouten van € 0,05 af en twee kasten van € 400. Het team wil de meeste fouten het eerst aanpakken: de bouten. Wat zeg je?",
           options: [
-            "De volgorde blijft gelijk, want meer afkeur kost meer geld",
-            "Een paar dure onderdelen kunnen boven de bouten uitkomen",
-            "De lijst wordt korter, want kleine bedragen tellen niet mee",
-            "De bouten staan nog hoger, want ze worden het vaakst afgekeurd",
+            "“Goed, want duizend fouten kosten samen het meest.”",
+            "“Begin bij de kasten, want daar gaat meer geld verloren.”",
+            "“Goed, want aan bouten is snel iets te verbeteren.”",
+            "“Pak ze allebei aan, want iedere fout telt even zwaar.”",
           ],
-          answer: "Een paar dure onderdelen kunnen boven de bouten uitkomen",
-          why: "Duizend bouten van 5 cent kosten € 50, twee kasten van € 400 kosten € 800. Wie alleen aantallen telt, werkt misschien aan de bouten terwijl het geld bij de kasten weglekt. Zo’n lijst van groot naar klein heet een pareto.",
+          answer: "“Begin bij de kasten, want daar gaat meer geld verloren.”",
+          why: "Duizend bouten van 5 cent kosten € 50, twee kasten van € 400 kosten € 800. Wie alleen aantallen telt, werkt aan de bouten terwijl het geld bij de kasten weglekt. Snel resultaat is prettig, maar levert hier hooguit € 50 op. Maak zo’n lijst van groot naar klein, een pareto, dus ook in euro’s.",
         },
       ],
       parts: [
@@ -3074,15 +3074,15 @@ export default {
       said: "Wat engineers zeggen: “Uitval tegen kostprijs is een mooi groot getal. Uitval tegen variabele kosten is het getal dat financiën tekent.”",
       recall: [
         {
-          q: "Een fabriek keurt 2.000 stuks per jaar af bij een stap met vrije capaciteit, en in elk afgekeurd stuk zat €8,50 aan variabele kosten. Hoe vind je wat deze uitval per jaar aan geld kost?",
+          q: "Een machine heeft tijd over. Een onderdeel kost € 8,50 aan materiaal en stroom, plus € 4 voor gebouw en machine. Het wordt verkocht voor € 20. Eén stuk wordt afgekeurd en opnieuw gemaakt. Wat kost dat?",
           options: [
-            "2.000 maal de integrale kostprijs, inclusief vaste kosten en overhead",
-            "2.000 maal de verkoopprijs die de klant betaald zou hebben",
-            "2.000 maal de €8,50 aan variabele kosten die erin zaten",
-            "2.000 maal €8,50 plus het aandeel vaste kosten per stuk",
+            "€ 12,50, want dat is de hele kostprijs",
+            "€ 20, want dat had de klant ervoor betaald",
+            "€ 8,50, want de rest betaal je toch al",
+            "€ 11,50, want dat houd je over aan één onderdeel",
           ],
-          answer: "2.000 maal de €8,50 aan variabele kosten die erin zaten",
-          why: "Bij een stap met vrije capaciteit gaan alleen de variabele kosten echt verloren, hier €8,50 per stuk, dus zo’n €17.000 per jaar. De integrale kostprijs bevat vaste kosten die toch betaald worden.",
+          answer: "€ 8,50, want de rest betaal je toch al",
+          why: "Er is tijd over, dus je maakt gewoon een nieuw stuk en de klant betaalt nog steeds. Alleen het materiaal en de stroom ben je echt kwijt. Gebouw en machine kosten evenveel, met of zonder afkeur. Heeft de machine geen tijd over, dan mis je ook een verkoop en wordt het veel duurder.",
         },
         {
           q: "Herwerk kost 6 uur per week, helemaal in overwerk, tegen een loon van €38 per uur. De engineer rekent het door tegen €38 per uur. Wat klopt er niet?",
@@ -3097,15 +3097,15 @@ export default {
         },
         {
           hint: 'Ga de vier langs: is dit geld om een fout te voorkomen, te vinden, of omdat hij er is? En wie merkt hem?',
-          q: "Fouten kosten het meest als de klant ze ontdekt. Die kosten heten externe faalkosten. Welke hiervan hoort daarbij?",
+          q: "Fouten kosten het meest als het product al de deur uit is. Die kosten heten externe faalkosten. Welke hiervan hoort daarbij?",
           options: [
-            "Een klant krijgt geld terug voor pompen die lekken",
-            "Een verdachte partij wordt vóór verzending nagekeken",
-            "Fouten die de eigen test vond, worden hersteld",
-            "Operators leren hoe ze een fout eerder kunnen zien",
+            "Pompen die bij de klant lekken, ruil je gratis om",
+            "Pompen voor een vaste klant kijk je extra goed na",
+            "Een pomp die op je eigen test lekt, wordt hersteld",
+            "Operators leren waar klanten vaak over klagen",
           ],
-          answer: "Een klant krijgt geld terug voor pompen die lekken",
-          why: "De pompen waren al bij de klant. Dan betaal je ook transport, onderzoek en verloren vertrouwen. Herstel in huis is goedkoper: dat zijn interne faalkosten. Nakijken hoort bij de kosten van controle, en met een training voorkom je de fout.",
+          answer: "Pompen die bij de klant lekken, ruil je gratis om",
+          why: "De pompen waren al weg. Dan betaal je ook vervoer, onderzoek en verloren vertrouwen. Een pomp die op jullie eigen test lekt, is goedkoper: dat zijn interne faalkosten. Extra nakijken hoort bij de kosten van controle, en met een training voorkom je fouten.",
         },
         {
           q: "Herbewerking gebeurt in normale uren door operators die anders op materiaal zouden wachten. Welke geldbesparing levert stoppen met de herbewerking op?",
@@ -3314,7 +3314,7 @@ export default {
       said: "Wat controllers zeggen: “Je voorraaddaling is echt geld. Ze haalt ook driehonderdduizend uit de winst van dit jaar. Laten we de directie nu inlichten.”",
       recall: [
         {
-          q: "Een fabriek rekent per stuk € 30 mee voor vaste kosten, zoals huur. Bij stuks op voorraad telt die € 30 pas mee in het jaar van verkoop. Dit jaar maakt ze 4.000 stuks meer dan ze verkoopt. Wat gebeurt er met de winst van dit jaar?",
+          q: "Een fabriek rekent €30 huur mee in elk stuk. Bij voorraad telt die €30 pas als kosten in het jaar van verkoop. Dit jaar maakt ze 4.000 stuks meer dan ze verkoopt. Wat gebeurt er met de winst?",
           options: [
             "Die lijkt hoger, want een deel van de huur schuift door naar later",
             "Die lijkt lager, want de extra stuks staan in de boeken als verlies",
@@ -3325,7 +3325,7 @@ export default {
           why: "Er zit 4.000 keer € 30, dus € 120.000 huur, in de voorraad in plaats van in de kosten van dit jaar. De winst ziet er beter uit, terwijl er geen euro extra binnenkwam. Zo rekenen heet integrale kostprijsberekening.",
         },
         {
-          q: "De stappen voor een productfamilie, samen een waardestroom, kosten €180.000 per week. Er gaan 4.500 stuks de deur uit, dus €40 per stuk. Nu kunnen dezelfde mensen er 5.000 maken, maar klanten bestellen er nog steeds 4.500. Wat gebeurt er met de gemiddelde kosten per stuk?",
+          q: "Een productielijn kost € 180.000 per week en verstuurt 4.500 stuks: € 40 per stuk. Nu kunnen dezelfde mensen er 5.000 maken, maar klanten bestellen er nog steeds 4.500. Wat gebeurt er met de gemiddelde kosten per verstuurd stuk?",
           options: [
             "Ze dalen naar €36, want de lijn kan nu meer maken",
             "Ze stijgen, want de extra capaciteit kost ook geld",
@@ -3333,7 +3333,7 @@ export default {
             "Ze blijven €40, want er wordt niet meer verzonden",
           ],
           answer: "Ze blijven €40, want er wordt niet meer verzonden",
-          why: "Gemiddelde kosten per stuk zijn de kosten van de waardestroom gedeeld door de verzonden stuks. Beide blijven gelijk, dus het blijft €40. Pas als er 5.000 worden verzonden, daalt het naar €36. Maken voor de voorraad helpt niet: die stuks zijn niet verzonden.",
+          why: "De gemiddelde kosten zijn de kosten van de lijn (de waardestroom) gedeeld door de verzonden stuks. Beide blijven gelijk, dus het blijft €40. Pas als er 5.000 worden verzonden, daalt het naar €36. Maken voor de voorraad helpt niet: die stuks zijn niet verzonden.",
         },
         {
           q: "In veel fabrieken telt een deel van de huur mee in de waarde van de voorraad. Die huur drukt de winst pas als de stuks worden verkocht. Waarom heeft een Lean-accountant daar kritiek op?",

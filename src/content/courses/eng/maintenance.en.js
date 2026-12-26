@@ -236,10 +236,10 @@ export default {
           why: 'Studies in navies and industry later found a similar picture, so the aircraft result cannot simply be dismissed or copied. The plant’s own failure ages are what settle it.',
         },
         {
-          q: 'From failure data you can get one number: the shape factor. At 1 the chance of failure is the same at any age. If it is higher, that chance rises with the years. A part has 3.5. Which approach fits?',
-          options: ['Fit it better, because it fails early', 'Wait until it fails, because age says nothing', 'Replace it in time, because it wears with the years', 'Nothing yet, because one number tells you nothing'],
-          answer: 'Replace it in time, because it wears with the years',
-          why: 'With 3.5, failures clearly become more frequent as the part gets older. Then it makes sense to replace it before that age. Below 1 it is the new ones that fail, often because of fitting mistakes. This calculation is called a Weibull analysis.',
+          q: 'Your bearings fail after 8,000 hours on average. The failure data give a shape factor of 3.5; above 1 means that the chance of failure rises with age. Which approach fits?',
+          options: ['Fit them better, because most bearings fail young', 'Run them until they fail, because age says nothing', 'Replace them at about 5,000 hours, before most of them fail', 'Replace them at 8,000 hours, because that is the average'],
+          answer: 'Replace them at about 5,000 hours, before most of them fail',
+          why: 'At 3.5 it is clearly wear, so replacing in time makes sense. If you wait for the average, about half have already failed. How much earlier exactly, you get from the data. Below 1 it is the new ones that fail, often because of fitting mistakes. This calculation is called a Weibull analysis.',
         },
         {
           q: 'A machine was running well. As planned, it was opened up and got a new bearing. Two days later it stops. What is the most likely cause?',
@@ -263,11 +263,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Which of these parts mostly wear with age, so that their age helps to predict when they fail? Select all that apply.',
+          q: 'You are making a maintenance plan. Some parts you want to replace after a fixed number of hours, just before they are worn out. For which parts does that make sense? Select all that apply.',
           kind: 'all',
-          options: ['A brake pad', 'An electronic control board', 'A cutting tool', 'A drive belt'],
-          answers: ['A brake pad', 'A cutting tool', 'A drive belt'],
-          why: 'What rubs or cuts loses material at a steady pace, so age predicts the end. Electronics mostly fail at random.',
+          options: ['The brake pads of a forklift', 'The electronics in a controller', 'The cutting tools of a lathe', 'The drive belt of a fan'],
+          answers: ['The brake pads of a forklift', 'The cutting tools of a lathe', 'The drive belt of a fan'],
+          why: 'What rubs or cuts wears a little per hour, so its age tells you when it is worn out. A circuit board usually fails at a random moment, old or new. If you replace it on schedule, you swap a good one for a new one that may just as well fail tomorrow.',
         },
       ],
       situation: {
@@ -555,11 +555,11 @@ export default {
         },
         {
           lintOk: 'Written like a real line from a PM plan; it lacks a place, a tool and a limit, which is what the question tests.',
-          q: 'Which of these task lines are specific enough to carry out and to judge? Select all that apply.',
+          q: 'Two technicians check the same machine and report very different things. The tasks in the maintenance plan are often vague. Which tasks are clear enough to leave as they are? Select all that apply.',
           kind: 'all',
-          options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
+          options: ['Check the pump for leaks and vibration, report oddities', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox oil for wear at 500-hour intervals', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Measure the belt tension of the conveyor and adjust if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],
-          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “Report oddities”, “regularly” and “if needed” leave that open: every technician reads them differently.',
+          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “At 500-hour intervals” says when to look, but not how much wear is too much. “If needed” and “oddities” mean something different to every technician.',
         },
         {
           q: 'You have deleted a good number of preventive jobs from a plant’s plan. What do you do to keep that safe?',
@@ -623,10 +623,10 @@ export default {
       title: 'TPM and autonomous maintenance',
       pre: [
         {
-          q: 'In TPM (Total Productive Maintenance, a Japanese approach to equipment care), who does the daily cleaning, inspection, lubrication and tightening of a machine?',
-          options: ['The operator', 'The technician', 'A dedicated lubrication crew', 'The team leader'],
-          answer: 'The operator',
-          why: 'The operator is at the machine all day and is the first to notice a leak, a noise or a loose bolt. This is called autonomous maintenance. The technician teaches the operator and keeps time for harder work.',
+          q: 'A machine has to be cleaned, checked and lubricated daily. A plant chooses TPM, a Japanese approach to prevent breakdowns. Who does that approach give this work to?',
+          options: ['The operator, who stands beside it all day long', 'The technician, who repairs the machine when it breaks', 'A fixed lubrication crew, who go round the machines', 'The team leader, who is responsible for the machines'],
+          answer: 'The operator, who stands beside it all day long',
+          why: 'The operator is the first to notice a leak, a strange noise or a loose bolt. The technician teaches the operator how to check and lubricate, and keeps time for harder work. This is called autonomous maintenance. The operator cleans and lubricates when the machine stands still and cannot start unexpectedly.',
         },
       ],
       parts: [
@@ -977,10 +977,10 @@ export default {
       said: 'What a TPM coordinator says: “They cleaned beautifully in step 1. Then the leaks came back, because nobody fixed the seals.”',
       recall: [
         {
-          q: 'Operators hang a tag on every fault they find on their machine. The board says 90% of the tags are closed, but the oldest open tag has hung there for 14 weeks. What does that show?',
-          options: ['The tag system is broken and has to be replaced', 'Operators close their tags too fast for anyone to check them', 'The rate hides old tags; check the oldest open tag too', 'The rate has to be recalculated per shift to be reliable'],
-          answer: 'The rate hides old tags; check the oldest open tag too',
-          why: 'A rate counts how many tags are closed, not how long the open ones wait. The age of the oldest open tag shows which promises are being avoided.',
+          q: 'Operators hang a tag on the machine for every fault. The board says: 90% closed, target met. Yet an operator says: “I have stopped hanging them, it is no use.” What do you find out first?',
+          options: ['Whether he knows how to fill in such a tag properly', 'Whether the board is updated often enough', 'How long the tags that are still open have been hanging', 'Whether the target of 90% was not set too low'],
+          answer: 'How long the tags that are still open have been hanging',
+          why: 'A rate counts how many tags are closed, not how long the rest wait. If the oldest has hung there for fourteen weeks, you see why he stops. He already knows how to fill in a tag. A higher target still says nothing about waiting time. So put the oldest open tag on the board too.',
         },
         {
           q: 'Operators have looked after their own machine for a few months. At first cleaning took a lot of time per shift, now much less, and the machine stays just as clean. What does that show?',
@@ -1936,10 +1936,10 @@ export default {
           why: 'A machine that is being changed over is not broken, but it makes nothing either. So both figures can be right. Maintenance uses MTBF and MTTR, production the availability from the OEE. So always say which standstill you count.',
         },
         {
-          q: 'An important machine stands still for four hours on average when it breaks down. For three of those the technician waits for a part from another building. What shortens the standstill per breakdown the most?',
-          options: ['A longer warranty from the machine builder', 'Running the machine more gently', 'Keeping the main parts next to the machine', 'Replacing the parts that wear more often'],
-          answer: 'Keeping the main parts next to the machine',
-          why: 'The waiting disappears, so of the four hours about one is left. Running more gently or replacing more often may give fewer breakdowns, but each breakdown then still takes just as long. The average length is called the MTTR.',
+          q: 'A breakdown of a machine takes four hours on average: a quarter of an hour before the technician arrives, three hours to fetch the part and three quarters of an hour to repair. What shortens the standstill per breakdown most?',
+          options: ['Training the technicians, so that they repair faster', 'Running the machine more gently, so that it wears less', 'Keeping parts that often fail next to the machine', 'Replacing parts that wear more often, at fixed times'],
+          answer: 'Keeping parts that often fail next to the machine',
+          why: 'The fetching almost disappears, so of the four hours about one is left. Repairing faster can save three quarters of an hour at most. Running more gently or replacing more often may give fewer breakdowns, but each breakdown then still takes just as long. The average length is called the MTTR.',
         },
         {
           q: 'A supplier says about his bearings: “on average 10,000 running hours between two failures”. Four colleagues draw a conclusion from that. Who is wrong?',
@@ -2098,10 +2098,10 @@ export default {
           why: 'Such a study (work sampling) should show how much time goes to waiting for parts, permits and walking. Fear of being judged changes behaviour and costs trust.',
         },
         {
-          q: 'A preventive job from the plan is started without its steps and parts having been prepared. Does it count as planned or unplanned work?',
-          options: ['As planned work, because the job is in the maintenance plan', 'As unplanned work, because nobody has prepared the job', 'As planned work, as preventive work is known in time', 'As neither, because that split is for breakdowns'],
-          answer: 'As unplanned work, because nobody has prepared the job',
-          why: 'Planned work is prepared before it starts, with a job plan and parts. A preventive job without preparation is preventive, but not planned.',
+          q: 'The maintenance plan says for Tuesday: grease the bearings. The technician starts on time, but first has to find out which grease is needed and then go and get it. Does this job count as planned work?',
+          options: ['Yes, because the job was in the plan in time', 'No, because nothing was ready for it beforehand', 'Yes, because greasing prevents a breakdown', 'No, because the job now takes longer than expected'],
+          answer: 'No, because nothing was ready for it beforehand',
+          why: 'Planned work is more than a date: the steps are worked out and the parts are ready before it starts. This job is preventive, because it prevents a breakdown, but not planned. The other way round, a repair that has been prepared can be planned work.',
         },
         {
           q: 'A machine fails and is repaired urgently. In the system someone books the hours as “planned maintenance”. The manager uses the figures to see whether his team is mostly firefighting. What does he see now?',

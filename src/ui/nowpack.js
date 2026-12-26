@@ -67,7 +67,12 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   const main = h('main', { class: 'screen now-screen' }, head);
   root.append(main);
 
-  const stop = () => { dead = true; if (pager) pager.destroy(); pager = null; };
+  // The card fills the screen under the lines above it, also after the phone is turned (those lines may wrap).
+  function measure() {
+    if (!pager || typeof pager.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
+    main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0))}px`);
+  }
+  const stop = () => { dead = true; if (typeof window.removeEventListener === 'function') window.removeEventListener('resize', measure); if (pager) pager.destroy(); pager = null; };
   stop.ready = open(app, packId).then(({ packs, pack, failed }) => {
     if (dead) return;
     const items = visibleItems(pack, app.today());
@@ -109,7 +114,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   }
 
   function deck(packs, pack, items, at) {
-    main.className = 'screen lesson reel-on now-screen';
+    main.className = 'screen lesson reel-on now-screen room';
     main.setAttribute('data-step', '1'); // back goes to the list first
     // The pager of the lesson cards, with their one-time hint of the swipe.
     pager = reelPager(app, {
@@ -119,9 +124,8 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     items.forEach((item, i) => pager.add(card(pack, item, i, items.length)));
     pager.go(at, { instant: true });
     main.append(h('p', { class: 'now-age muted small' }, ageLine(app, pack)), ...[oldLine(app, packs, pack)].filter(Boolean), pager.el);
-    if (typeof pager.el.getBoundingClientRect === 'function' && main.style && typeof main.style.setProperty === 'function') {
-      main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
-    }
+    measure();
+    if (typeof window.addEventListener === 'function') window.addEventListener('resize', measure);
   }
 
   function card(pack, item, i, n) {
