@@ -58,10 +58,10 @@ export default {
       topic: 'transformer',
       level: 3,
       source: { lesson: 'eng.transformers.losses', quote: 'Offers are compared on total cost = price + A × P0 + B × Pk, with A and B in euros per kW.' },
-      q: 'An efficient transformer costs €2,800 more than an ordinary one, and loses 0.35 kW less day and night. How much must one kW of lower loss save you at least over the whole lifetime, to earn back that extra price?',
+      q: 'An efficient transformer costs €2,800 more than an ordinary one, and loses 0.35 kW less. You work out what one kW of lower loss is worth over the whole lifetime. From what amount per kW do you earn back the extra price?',
       options: ['€980 per kW', '€2,800 per kW', '€8,000 per kW', '€12,000 per kW'],
       answer: '€8,000 per kW',
-      why: 'You pay €2,800 for 0.35 kW: 2,800 / 0.35 = €8,000 per kW. If a kW of lower loss saves you more than that over the whole lifetime, the dearer one is the better buy. If power is cheap and you end up lower, the other one wins.',
+      why: 'You pay €2,800 for 0.35 kW: 2,800 / 0.35 = €8,000 per kW. If a kW of lower loss is worth more than that over the whole lifetime, the efficient one is the better buy. If power is cheap and you end up lower, the ordinary one wins.',
       hint: 'Look for the amount at which the saved loss brings in exactly the extra price.',
     },
     {
@@ -155,9 +155,9 @@ export default {
       level: 2,
       source: { lesson: 'eng.transformers.loading', quote: 'For emergency loading, after a fault elsewhere, it allows up to 1.8 times rated current and a 140 °C hot spot, for a limited time.' },
       kind: 'match',
-      q: 'How hot a transformer may get at its hottest point depends on how often that happens. What applies in these four cases?',
+      q: 'How hot a transformer may get inside depends on how often that happens. What applies in these four cases?',
       pairs: [
-        ['Day and night it gives its power, at 98 °C', 'This is what it was designed for'],
+        ['At full power it is 98 °C day and night', 'This is what it was designed for'],
         ['On winter evenings it gets to 114 °C for three hours', 'This may recur, though it wears faster'],
         ['The next station fails, and it is 133 °C for four hours', 'This is allowed, but just in an emergency'],
         ['A planned peak would bring it to 150 °C', 'Not allowed, as a short circuit may follow'],
@@ -174,7 +174,7 @@ export default {
       options: ['Halve the load, so that there are fewer sparks', 'Switch it off today, because there may be sparks inside as well', 'Wait for the yearly sample, because the leak explains the gas', 'Measure daily, have the leak sealed, and switch off if the gas rises'],
       answer: 'Measure daily, have the leak sealed, and switch off if the gas rises',
       close: 'Switch it off today, because there may be sparks inside as well',
-      why: 'The leak explains the gas, and the value is not rising. That is why it may stay on, as long as you measure daily. Switch off at once if the gas does rise, or if there is no leak: then the sparks are inside, and the tank can explode. So not measuring for a year is deadly dangerous.',
+      why: 'The leak is a good explanation, and the value is not rising. But you are not certain, so it may stay on only if you measure daily. Switch off at once if the gas does rise, or if there is no leak: then the sparks are inside, and the tank can explode. So not measuring for a year is deadly dangerous.',
     },
     {
       id: 'b17',
@@ -227,7 +227,7 @@ export default {
       q: 'Three plastic cables from 1993 break down, in places where nobody has ever dug and there is no joint. They always carried little current. In the insulation you see tiny channels, like branches of a tree. What is the likely cause?',
       options: ['The plastic got too hot from too much current', 'Moisture has slowly attacked the plastic', 'A digger once hit the cables', 'The cables were bent too sharply when they were laid'],
       answer: 'Moisture has slowly attacked the plastic',
-      why: 'Moisture and voltage together make very fine channels in the plastic over the years, until a spark breaks through. Experts call these water trees. Old plastic cables in wet ground suffer most. A digger leaves a dent or a cut.',
+      why: 'Moisture and voltage together make very fine channels in the plastic over the years, until a spark breaks through. Experts call these water trees. The cable did not get too hot, because it carried little current. And a digger leaves a dent or a cut, not channels.',
     },
     {
       id: 'b22',

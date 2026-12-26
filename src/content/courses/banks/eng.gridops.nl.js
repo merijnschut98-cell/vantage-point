@@ -171,7 +171,7 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridops.switching', quote: 'beveiligen tegen herinschakelen met een slot en een label; spanningsloosheid vaststellen met een geteste spanningzoeker' },
       kind: 'match',
-      q: 'Bij vier klussen aan het stroomnet ging het bijna mis. Welke veiligheidsstap was steeds overgeslagen?',
+      q: 'Vier klussen aan het stroomnet gingen bijna mis. Welke veiligheidsstap was steeds overgeslagen?',
       pairs: [
         ['Een collega zette de schakelaar weer aan terwijl er een ploeg werkte', 'Een slot en een label op de schakelaar'],
         ['Een monteur zaagde de kabel door, want volgens de tekening was die uit', 'Meten of er echt geen spanning op staat'],
