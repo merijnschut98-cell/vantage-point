@@ -2327,10 +2327,10 @@ export default {
           id: 'actions',
           title: 'Bedieningshandelingen en aanwijzing',
           teach: [
-            'Niet elke handeling vraagt een aanwijzing. Volgens NEN 3840 mag een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, alleen door iemand die ervoor is opgeleid en aangewezen. Een drukknop indrukken op een bedieningslessenaar is niet zo’n handeling.\n\nDe schriftelijke aanwijzing zegt ook of iemand uit zichzelf mag schakelen of alleen op opdracht van de IV of WV. Hoe een schakelprogramma (switching plan) geschreven en goedgekeurd wordt, staat in Netbedrijf en assetmanagement.',
+            'Kijken mag, schakelen niet zomaar. Een bedieningshandeling (operating action) die gevaar kan opleveren, zoals een MS-vermogensschakelaar uitrijden, mag alleen iemand doen die ervoor is opgeleid en aangewezen. Bij netbeheerders geldt dat volgens hun eigen regels, de BEI, ook voor schakelen op afstand. Een storingsmelding aflezen is geen bediening.\n\nDe schriftelijke aanwijzing zegt ook of iemand uit zichzelf mag schakelen of alleen op opdracht van de IV of WV. Hoe een schakelprogramma (switching plan) geschreven en goedgekeurd wordt, staat in Netbedrijf en assetmanagement.',
           ],
           why: [
-            'De aanwijzing hangt aan het gevaar van de handeling: wie een vermogensschakelaar uitrijdt, staat dicht bij energie die bij een fout vrijkomt. Een knop op afstand heeft die blootstelling niet.',
+            'De aanwijzing hangt aan het gevaar van de handeling: wie een vermogensschakelaar uitrijdt, staat dicht bij energie die bij een fout vrijkomt. Op afstand sta je zelf veilig, maar een ander kan op dat moment aan het net werken.',
           ],
           simpler: [
             'Een cirkelzaag gebruik je pas na een training, terwijl een schroevendraaier iedereen mag pakken. Het verschil zit in wat er gebeurt als iemand een fout maakt, niet in hoe vaak je het gereedschap gebruikt.',
