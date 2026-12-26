@@ -1284,6 +1284,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await btn('Volgende zin').click();
       check(await page.locator('.reply-text').count() === 3, 'without a microphone all lines can be read');
       await btn('Ik zei het hardop').click();
+      await page.locator('.voice-part .fc-back').waitFor(); // the card has turned
       await look('without a microphone', 'nomic');
     } else {
       const requests = [];

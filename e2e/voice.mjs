@@ -116,6 +116,7 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
     check(await page.locator('.voice-part .notice').count() === 1, 'a quiet take says why the step cannot finish yet');
     await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   }
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   const next = page.locator(`${CUR} .reel-next`);
@@ -145,6 +146,7 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   await page.getByRole('button', { name: 'Ik zei het hardop' }).waitFor();
   check(await page.locator('.voice-part .notice').count() === 1, 'denied: a notice says the mic is not available');
   await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   check(await page.locator(`${CUR} .reel-next`).isVisible(), 'denied: the card can turn');
@@ -237,6 +239,7 @@ for (const width of [320, 360, 390]) {
   check(log.length === 1 && log[0].kind === 'hold' && log[0].partId === 'comfort' && log[0].lessonId === PITCH, `pitch: one hold take logged ${JSON.stringify(log.map((l) => [l.kind, l.partId]))}`);
   if (log.length) check(Object.values(log[0].stats).every((v) => v === null || typeof v === 'number'), 'pitch: numbers only in the voice log');
   if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   check(await page.locator(`${CUR} .reel-next`).isVisible(), 'pitch: the hold card can turn');
@@ -317,6 +320,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   } else {
     await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   }
+  await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   await page.locator('.spoken-rate').waitFor();
