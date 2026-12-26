@@ -1295,6 +1295,8 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-x .reel-card.card-turn-out { transform: perspective(var(--card-depth)) scale(.86) rotateY(90deg); transition: none; animation: deck-turn-out 360ms cubic-bezier(.5,0,.9,.6); }
 .reel-x .reel-card.card-turn-in { animation: deck-turn-in 360ms cubic-bezier(.1,.4,.4,1); }
 .reel-x .reel-card.card-turn-out .fc-face, .reel-x .reel-card.card-turn-in .fc-face { transform: none; animation: none; }
+/* so the face needs no depth of its own: with it Chrome left the back painted askew, half off the card, after the turn */
+.reel-x .reel-card .fc { perspective: none; }
 .reel-x .card-copy * { animation: none; } /* a copy that slides off (slideOff) plays nothing again */
 .reel-x .reel-card.card-copy { animation-timing-function: cubic-bezier(.25,.4,.3,1); } /* on from the finger, like .deck-flung */
 .reel-x .reel-card.card-copy.deck-under ~ .deck-under { visibility: hidden; } /* on the way back the card he leaves is the one that sinks (slideBack), not the empty one that waits */

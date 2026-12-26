@@ -62,3 +62,7 @@ test('a wrong part is outlined in brick; the live region is visually hidden', ()
   assert.match(l, /position: absolute/);
   assert.match(l, /clip-path: inset\(50%\)/);
 });
+
+test('in the deck the whole card turns, so a face has no perspective of its own: Chrome painted the answer askew after the turn', () => {
+  assert.match(css, /\n\.reel-x \.reel-card \.fc \{ perspective: none; \}/);
+});

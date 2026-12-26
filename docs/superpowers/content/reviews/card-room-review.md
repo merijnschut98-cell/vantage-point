@@ -2,6 +2,8 @@
 
 24 December 2026, branch `card-room`. Merijn chooses between 'now', 'A' (recommended) and 'B' in `src/core/reel.js`.
 
+**26 December: variant A was chosen and the switch is gone.** `CARD_ROOM`, 'now' and 'B' below describe the state at the time of this review.
+
 ## Verdict
 
 - **'now'**: the html of the seven screens compared (read card with painting, terms, chart, table, turned question, English, on its side) is the same, byte for byte, as on the development branch; the pictures differ by at most one pixel by a shade.
