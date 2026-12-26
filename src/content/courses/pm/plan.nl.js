@@ -1466,7 +1466,7 @@ export default {
           kind: 'all',
           options: [
             'We proberen het in één regio',
-            'We rollen het uit en kunnen niet meer terug',
+            'We voeren het na die datum meteen overal in',
             'We spreken een einddatum af',
             'We gaan terug naar het oude als het niet werkt',
           ],
@@ -1475,7 +1475,7 @@ export default {
             'We spreken een einddatum af',
             'We gaan terug naar het oude als het niet werkt',
           ],
-          why: 'Je wilt leren zonder dat het hele bedrijf er last van heeft. Daarom houd je het klein, spreek je af wanneer het stopt en kun je terug. Kan dat niet meer, dan ben je al aan het invoeren.',
+          why: 'Je wilt leren zonder dat het hele bedrijf er last van heeft. Daarom houd je het klein, spreek je af wanneer het stopt en kun je terug. Of het daarna overal komt, beslis je pas als je de uitkomst kent. Ligt dat nu al vast, dan is het geen proef meer.',
         },
         {
           q: 'Je kiest per project hoe je gaat werken. Koppel elk project aan de werkwijze die er het best bij past.',
@@ -4111,14 +4111,14 @@ export default {
           options: [
             'Een reserve maken voor risico’s die je kent en accepteert',
             'De reserve voor onbekende risico’s ook zelf beheren',
-            'Die reserve berekenen: per risico kans keer bedrag, en dat optellen',
-            'Die reserve opnemen in het budget van je project',
+            'Per bekend risico kans keer bedrag nemen, en dat optellen',
+            'Het geld voor bekende risico’s in je projectbudget zetten',
             'Bekende en onbekende risico’s uit dezelfde pot betalen',
           ],
           answers: [
             'Een reserve maken voor risico’s die je kent en accepteert',
-            'Die reserve berekenen: per risico kans keer bedrag, en dat optellen',
-            'Die reserve opnemen in het budget van je project',
+            'Per bekend risico kans keer bedrag nemen, en dat optellen',
+            'Het geld voor bekende risico’s in je projectbudget zetten',
           ],
           why: 'Een bekend risico kun je inschatten, dus daar neem je geld voor op in je projectbudget: de risicoreserve. Voor wat niemand zag aankomen kan dat niet; daar houdt de sponsor apart geld voor, de managementreserve. In één pot weet niemand meer waar het geld voor was.',
         },

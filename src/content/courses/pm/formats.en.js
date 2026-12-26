@@ -420,7 +420,7 @@ export default {
           kind: 'match',
           pairs: [
             [
-              'Why, by the sponsor',
+              'Opening, by the sponsor',
               'Why are we doing this?',
             ],
             [
@@ -433,7 +433,7 @@ export default {
             ],
             [
               'First steps',
-              'What happens tomorrow?',
+              'What do I have to do this week?',
             ],
           ],
           why: 'People first want to know why they are starting this. It sounds strongest from the sponsor, who wanted the project. You tell them what is part of it and what is not. Then each person learns their task. Without first steps the group goes home and nothing happens tomorrow.',
@@ -4027,16 +4027,16 @@ export default {
           options: [
             'Every action gets an owner and a date',
             'One person guards the list afterwards',
-            'The sponsor does the actions personally in the week after',
+            'The facilitator of the event works off the open actions',
             'For the first 30 days the team meets briefly every week',
-            'The list comes back at the evaluation at the end of the year',
+            'The list comes back in the management meeting in three months',
           ],
           answers: [
             'Every action gets an owner and a date',
             'One person guards the list afterwards',
             'For the first 30 days the team meets briefly every week',
           ],
-          why: 'After the event everyone goes back to their normal work, and then the rest is soon left undone. If one person asks every week how it is going, it does get done. By the end of the year nobody remembers what it was about.',
+          why: 'After the event everyone goes back to their normal work, and then the rest is soon left undone. If one person asks every week how it is going, it does get done. After three months the momentum is gone. And if the facilitator does the work, the workplace no longer belongs to the team.',
         },
       ],
       practice: [

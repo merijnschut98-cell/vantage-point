@@ -965,9 +965,9 @@ export default {
         },
         {
           q: 'In the meeting the plant manager cut off a team leader three times. After that nobody said anything. Yet he wants people to report problems. How do you tell him what you saw?',
-          options: ['The same day, in private, with this moment as the example', 'At once in the meeting, so everyone sees the standard is high', 'At the end of the project, as a section in the final report', 'Not until he asks for it himself, so it isn’t pushy'],
+          options: ['The same day, in private, with this moment as the example', 'Right after the meeting, with the team leaders still there', 'In two weeks, in your regular talk about the project', 'The same day by e-mail, with the team leader in copy'],
           answer: 'The same day, in private, with this moment as the example',
-          why: 'In front of his team he has to defend himself. One on one he can listen. If you do it the same day, he still knows exactly what he said. In a final report it is no use to him any more.',
+          why: 'When his people are there or reading along, he has to defend himself. One on one he can listen. If you do it the same day, he still knows exactly what he said. In two weeks he has forgotten, and there have been more meetings in which nobody reported anything.',
         },
         {
           q: 'You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?',
@@ -1122,7 +1122,7 @@ export default {
         },
         {
           q: 'A grid operator has a short daily meeting and a monthly one. The manager wants four figures in the daily meeting. Which figure do you move to the monthly meeting?',
-          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available for tomorrow’s review'],
+          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'People available in the crews tomorrow'],
           answer: 'Cost per completed connection',
           why: 'One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it.',
         },

@@ -3561,15 +3561,15 @@ export default {
           "why": "Pas bijvoorbeeld één punt aan, zodat hij kan zeggen: “Nu is het wel goed.” Dan verandert hij van mening zonder dat zijn team denkt dat hij verloor. Het beeld is van William Ury. Een bonus of een scheidsrechter neemt die schaamte niet weg."
         },
         {
-          "q": "Normaal zeg je het eerst tegen een manager zelf voordat je naar zijn baas gaat. In welk geval mag je dat overslaan?",
+          "q": "Je wilt iets over een manager aan zijn baas voorleggen. Normaal zeg je dat eerst tegen hemzelf. In welk geval mag je dat overslaan?",
           "options": [
-            "Jouw plan is beter dan het zijne, en je kunt het bewijzen",
-            "Hij laat keuringsrapporten van een machine vervalsen",
-            "Hij is een hogere manager dan jij en luistert zelden",
-            "Hij is een manager die vaak boos reageert op kritiek"
+            "Zijn besluit kost het project geld, en jij kunt het bewijzen",
+            "Hij tekent machinekeuringen af die nooit zijn gedaan",
+            "Jullie praatten al twee keer zonder resultaat, en er is haast",
+            "Hij werd de vorige keer boos toen je kritiek had"
           ],
-          "answer": "Hij laat keuringsrapporten van een machine vervalsen",
-          "why": "Als iemand gewond kan raken of er wordt gefraudeerd, kost wachten te veel. In andere gevallen zeg je het eerst tegen de ander zelf. Hoort hij later dat je achter zijn rug om ging, dan vertrouwt hij je niet meer, ook als je gelijk had."
+          "answer": "Hij tekent machinekeuringen af die nooit zijn gedaan",
+          "why": "Een machine die niet gekeurd is, kan iemand verwonden, en waarschuw je hem eerst, dan kan hij sporen wissen. In de andere gevallen gaat het om een meningsverschil. Dan mag je naar zijn baas, maar zeg het hem eerst. Hoort hij later dat je achter zijn rug om ging, dan vertrouwt hij je niet meer."
         }
       ],
       "practice": [

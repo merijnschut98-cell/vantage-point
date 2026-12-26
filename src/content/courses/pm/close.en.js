@@ -3973,18 +3973,18 @@ export default {
           "q": "In a month you finish at a client. After that the work has to run without you. What shows you that the client still leans on you too much? Select all that apply.",
           "kind": "all",
           "options": [
-            "The client asks critical questions about your approach",
-            "The daily meeting drops when you are ill",
+            "The client changes the board without asking you",
+            "The daily meeting is cancelled when you are ill",
             "Nobody else understands the spreadsheet",
             "The sponsor wants a follow-up three months later",
             "The client calls you instead of their own owner"
           ],
           "answers": [
-            "The daily meeting drops when you are ill",
+            "The daily meeting is cancelled when you are ill",
             "Nobody else understands the spreadsheet",
             "The client calls you instead of their own owner"
           ],
-          "why": "In all these cases the work only runs because you are there. Hand the meeting, the spreadsheet and the questions to someone at the client now, so you can still help if it falters. Critical questions and an appointment for later are good client behaviour."
+          "why": "In these cases the work only runs because you are there. Hand the meeting, the spreadsheet and the questions to someone at the client now, so you can still help if it falters. If the client changes the board himself, it has become his. An appointment for later is simply a good way to say goodbye."
         },
         {
           "q": "Your assignment at a client is ending and you choose together what happens next. Match each choice to what it means.",

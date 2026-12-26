@@ -1239,7 +1239,7 @@ export default {
             "Als hij over een paar weken nog vastzit"
           ],
           "answer": "Vroeg, na een of twee pogingen van hemzelf",
-          "why": "In week 2 is een vraag vaak in tien minuten beantwoord. Wacht je tot het project in de problemen zit, dan kost het iedereen dagen. Probeer het wel eerst zelf, want dan weet je precies wat je moet vragen."
+          "why": "Vroeg in het project is een vraag vaak in tien minuten beantwoord. Wacht je tot het project in de problemen zit, dan kost het iedereen dagen. Probeer het wel eerst zelf, want dan weet je precies wat je moet vragen."
         }
       ],
       "parts": [
@@ -1336,13 +1336,13 @@ export default {
         {
           "q": "Je zit al drie dagen vast op twee cijfers die niet kloppen. Je manager heeft het erg druk. Wat stuur je hem, zodat hij snel kan helpen?",
           "options": [
-            "De vraag of er ooit tijd is om samen te kijken",
+            "De vraag of hij deze week een half uur met je kan meekijken",
             "Vier regels: context, wat je probeerde, je vraag, je deadline",
-            "Een lange mail met de hele geschiedenis van het project",
+            "De twee bestanden, met de vraag of hij ziet waar het misgaat",
             "Het verzoek om het probleem een tijdje over te nemen"
           ],
           "answer": "Vier regels: context, wat je probeerde, je vraag, je deadline",
-          "why": "Dan hoeft je manager niets uit te zoeken en kan hij direct zien of een korte reactie genoeg is. Een lange mail blijft liggen tot hij tijd heeft. En vraag je alleen of er “ooit” tijd is, dan weet hij niet waar het over gaat en hoeveel haast het heeft."
+          "why": "Dan hoeft je manager niets uit te zoeken en kan hij direct zien of een korte reactie genoeg is. Stuur je alleen de bestanden, dan moet hij jouw drie dagen overdoen. En vraag je alleen om een half uur, dan weet hij niet waar het over gaat en hoeveel haast het heeft."
         },
         {
           "q": "Je wilt weten hoe de organisatie van de klant echt over budgetten beslist. Wie vraag je eerst?",
@@ -3424,13 +3424,13 @@ export default {
         {
           "q": "Een vastgelopen team heeft eindelijk één formulier vereenvoudigd. Je wilt dat dit succes het team vooruithelpt. Wat kun je beter niet doen?",
           "options": [
-            "Vertellen dat het grote probleem nu bijna is opgelost",
+            "De stuurgroep vertellen dat het project weer loopt",
             "Het op het bord laten zien voor het hele team",
             "De mensen noemen die het formulier hebben gemaakt",
             "Het vieren en dan meteen de volgende stap bepalen"
           ],
-          "answer": "Vertellen dat het grote probleem nu bijna is opgelost",
-          "why": "Een formulier is nog geen opgelost probleem, en dat weet iedereen. Een opgeblazen succes valt door de mand, en daarna geloven mensen ook een echt succes minder. Laat het gewoon zien, noem wie het deed en kies de volgende stap."
+          "answer": "De stuurgroep vertellen dat het project weer loopt",
+          "why": "Met één formulier loopt het project nog niet, en dat weet het team ook. Een opgeblazen succes valt door de mand, en daarna geloven mensen ook een echt succes minder. Laat het gewoon zien, noem wie het deed en kies de volgende stap."
         }
       ],
       "practice": [

@@ -3973,7 +3973,7 @@ export default {
           "q": "Over een maand ben je klaar bij een klant. Het werk moet dan zonder jou doorlopen. Waaraan zie je dat de klant nog te veel op jou leunt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De klant stelt kritische vragen over je aanpak",
+            "De klant past het bord zelf aan zonder het jou te vragen",
             "Het dagelijkse overleg valt uit als jij ziek bent",
             "Niemand anders snapt het rekenblad",
             "De sponsor wil drie maanden later een follow-up",
@@ -3984,7 +3984,7 @@ export default {
             "Niemand anders snapt het rekenblad",
             "De klant belt jou in plaats van zijn eigen eigenaar"
           ],
-          "why": "In al deze gevallen loopt het werk alleen omdat jij er bent. Geef het overleg, het rekenblad en de vragen nu al aan iemand van de klant, dan kun je nog helpen als het hapert. Kritische vragen en een afspraak voor later zijn juist goed klantgedrag."
+          "why": "In deze gevallen loopt het werk alleen omdat jij er bent. Geef het overleg, het rekenblad en de vragen nu al aan iemand van de klant, dan kun je nog helpen als het hapert. Past de klant het bord zelf aan, dan is het juist van hem geworden. Een afspraak voor later is gewoon goed afscheid nemen."
         },
         {
           "q": "Je opdracht bij een klant loopt af en jullie kiezen wat er daarna gebeurt. Koppel elke keuze aan wat ze betekent.",

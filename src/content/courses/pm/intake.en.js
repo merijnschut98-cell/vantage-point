@@ -1763,13 +1763,13 @@ export default {
           q: 'A director wants five plants to plan in a new way. He thinks his plan is good enough. You ask who supports him, and he cannot name anyone. What do you say to him? Select all that apply.',
           kind: 'all',
           options: [
-            '“If you are away for three months, this plan runs by itself”',
+            '“Work out the plan in more detail, and support will follow”',
             '“A good plan without allies often fails”',
             '“Follow Kotter’s eight steps neatly in order, and support will come”',
             '“First find a few people who want to carry this with you”',
           ],
           answers: ['“A good plan without allies often fails”', '“First find a few people who want to carry this with you”'],
-          why: 'A plan needs people who keep it upright, also when the director is not there. Such a group of allies is called a coalition. If he can name nobody, that is the first job. In practice Kotter’s steps for change run through each other.',
+          why: 'A plan needs people who keep it upright, also when the director is not there. Such a group of allies is called a coalition. If he can name nobody, that is the first job. With a thicker plan he still stands alone. And in practice Kotter’s steps for change run through each other.',
         },
         {
           q: 'The Dutch works council (OR) speaks for the staff and has a number of legal rights when things change. Match each right, and the Enterprise Chamber, to when it applies.',
@@ -2671,13 +2671,13 @@ export default {
           q: 'A sponsor wants to decide after each project phase whether the project goes on. Your colleague thinks that is nonsense: “The team is happy, so we go on.” What do you answer? Select all that apply.',
           kind: 'all',
           options: [
-            '“True, a happy team is enough to go on”',
+            '“True, the team is the first to notice if a project has a chance”',
             '“Such a moment stops a project that has no chance left”',
             '“With such a moment the sponsor is not needed in between”',
-            '“It can also be too strict: then the project gets slow”',
+            '“Don’t make the demands too strict, or the project gets slow”',
           ],
-          answers: ['“Such a moment stops a project that has no chance left”', '“It can also be too strict: then the project gets slow”'],
-          why: 'A decision per phase keeps a project honest, but it also costs time and discussion. Without a decision a project runs on unnoticed. And the sponsor is the very person who decides.',
+          answers: ['“Such a moment stops a project that has no chance left”', '“Don’t make the demands too strict, or the project gets slow”'],
+          why: 'A team can be happy while the project no longer yields anything. Without a decision such a project runs on unnoticed. It does cost time: if you ask for too much proof at each phase, the work keeps stopping. And in between you simply need the sponsor, for example when something is stuck.',
         },
         {
           q: 'A large improvement project runs in three phases, from the problem to a solution that works everywhere. Match each phase to what you do in it.',

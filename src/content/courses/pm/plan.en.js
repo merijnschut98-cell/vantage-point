@@ -1466,7 +1466,7 @@ export default {
           kind: 'all',
           options: [
             'We try it in one region',
-            'We roll it out and cannot go back',
+            'We introduce it everywhere right after that date',
             'We agree an end date',
             'We go back to the old way if it does not work',
           ],
@@ -1475,7 +1475,7 @@ export default {
             'We agree an end date',
             'We go back to the old way if it does not work',
           ],
-          why: 'You want to learn without the whole company suffering. So you keep it small, agree when it stops and can go back. If that is no longer possible, you are already rolling out.',
+          why: 'You want to learn without the whole company suffering. So you keep it small, agree when it stops and can go back. Whether it goes everywhere afterwards, you decide once you know the outcome. If that is fixed now, it is no longer a trial.',
         },
         {
           q: 'For each project you choose how to work. Match each project to the method that fits it best.',
@@ -4111,14 +4111,14 @@ export default {
           options: [
             'Make a reserve for risks that you know and accept',
             'Manage the reserve for unknown risks yourself as well',
-            'Work out that reserve: chance times amount per risk, added up',
-            'Include that reserve in the budget of your project',
+            'Take chance times amount for the known risks, and add that up',
+            'Put the money for known risks in your project budget',
             'Pay known and unknown risks from the same pot',
           ],
           answers: [
             'Make a reserve for risks that you know and accept',
-            'Work out that reserve: chance times amount per risk, added up',
-            'Include that reserve in the budget of your project',
+            'Take chance times amount for the known risks, and add that up',
+            'Put the money for known risks in your project budget',
           ],
           why: 'You can estimate a known risk, so you put money for it in your project budget: the contingency reserve. You cannot do that for what nobody saw coming; the sponsor keeps separate money for that, the management reserve. In one pot nobody knows any more what the money was for.',
         },

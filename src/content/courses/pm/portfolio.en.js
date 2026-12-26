@@ -841,7 +841,7 @@ export default {
           why: 'A department can have enough people on paper while that one engineer is booked twice. You see that when you look per person. Count the days he really has left, so without holidays and his normal work.',
         },
         {
-          q: 'Two projects need the same expert in the same month, and he has too little time. With which solution does the management not see what it really costs?',
+          q: 'Two projects need the same expert in the same month, and he has too little time. With which solution does management not see what it really costs?',
           options: ['Showing the owner two options with their consequences', 'Delaying the start of one of the projects', 'Asking the expert to work evenings', 'Hiring a contractor for part of the work'],
           answer: 'Asking the expert to work evenings',
           why: 'On paper the planning is right, so nobody steps in. Meanwhile your best person gets tired, makes mistakes or leaves. Delaying, hiring or showing two options costs something too, but then everyone sees it and someone can decide about it.',
@@ -1730,9 +1730,9 @@ export default {
         },
         {
           q: 'A programme manager has reported for three months that everything is green. Still, the board has someone from outside the programme take a look. Why is that wise?',
-          options: ['Whoever judges their own work has a stake in good news', 'A programme manager may not report on status himself', 'A programme manager knows too little detail to judge', 'The board then gets the status in a fixed format'],
+          options: ['Whoever judges their own work has a stake in good news', 'A programme manager may not report on status himself', 'Three months of green proves that he is hiding problems', 'Someone from outside knows the content better than he does'],
           answer: 'Whoever judges their own work has a stake in good news',
-          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So also have someone look who has nothing to gain from it. He can simply keep reporting himself.',
+          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So green proves nothing, good or bad. That is why someone with nothing to gain also looks, even if they know the content less well. He can simply keep reporting.',
         },
         {
           q: 'A data-migration test checks 8,000 customer records and 1,100 of them fail. The go-live criterion is at most 3% failing. How many records, at minimum, must be fixed?',

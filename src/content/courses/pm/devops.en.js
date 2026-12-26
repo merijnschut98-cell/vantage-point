@@ -2773,17 +2773,17 @@ export default {
           kind: 'all',
           q: 'Tonight your team puts a new version of the stock program live. A colleague says: “If it goes wrong, we just put the old version back.” What do you answer? Select all that apply.',
           options: [
-            '“We can make the plan for that when it goes wrong”',
+            '“True, with the old version the old data come back too”',
             '“Data that the new version erases does not come back that way”',
             '“That plan is on paper, so we need not practise”',
             '“Sometimes repairing the fault is faster than going back”',
-            '“We build fast, so we do not need a plan”',
+            '“Little changes tonight, so we do not need a plan”',
           ],
           answers: [
             '“Data that the new version erases does not come back that way”',
             '“Sometimes repairing the fault is faster than going back”',
           ],
-          why: 'What has been erased does not come back by installing an old version. And if a fault is repaired and tested in ten minutes, going forward is often fastest. For the other cases you need a plan that you practised beforehand.',
+          why: 'What has been erased does not come back by installing an old version: that only brings back the program. And if a fault is repaired and tested in ten minutes, going forward is often fastest. For the other cases you need a plan that you practised beforehand, for a small change too.',
         },
       ],
       situation: {

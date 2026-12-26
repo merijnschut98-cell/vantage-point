@@ -2773,17 +2773,17 @@ export default {
           kind: 'all',
           q: 'Je team zet vanavond een nieuwe versie van het voorraadprogramma live. Een collega zegt: “Gaat het mis, dan zetten we gewoon de oude versie terug.” Wat antwoord je? Kies alle juiste antwoorden.',
           options: [
-            '“Het plan daarvoor maken we wel als het misgaat”',
+            '“Klopt, met de oude versie komen ook de oude gegevens terug”',
             '“Gegevens die de nieuwe versie wist, krijg je zo niet terug”',
             '“Dat plan staat op papier, dus oefenen hoeft niet”',
             '“Soms is de fout herstellen sneller dan teruggaan”',
-            '“Wij bouwen snel, dus een plan is niet nodig”',
+            '“Vanavond verandert er weinig, dus een plan is niet nodig”',
           ],
           answers: [
             '“Gegevens die de nieuwe versie wist, krijg je zo niet terug”',
             '“Soms is de fout herstellen sneller dan teruggaan”',
           ],
-          why: 'Wat gewist is, komt niet terug door een oude versie te plaatsen. En is een fout in tien minuten hersteld en getest, dan is vooruit gaan vaak het snelst. Voor de andere gevallen heb je een plan nodig dat je vooraf hebt geoefend.',
+          why: 'Wat gewist is, komt niet terug door een oude versie te plaatsen: die brengt alleen het programma terug. En is een fout in tien minuten hersteld en getest, dan is vooruit gaan vaak het snelst. Voor de andere gevallen heb je een plan nodig dat je vooraf hebt geoefend, ook bij een kleine wijziging.',
         },
       ],
       situation: {

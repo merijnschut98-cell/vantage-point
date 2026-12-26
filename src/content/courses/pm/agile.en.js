@@ -634,23 +634,23 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'A software team is busy, but little gets finished. You look for four kinds of waste. What do you see with each kind?',
+          q: 'A software team is busy, but little gets finished. You watch for a week and see four things. Which kind of waste is it?',
           pairs: [
             [
               'Waiting',
-              'Work standing in the queue for the next step',
+              'A job lies ready for three days before the tester starts',
             ],
             [
               'Task switching',
-              'Jumping between jobs, so time goes into getting back in',
+              'A programmer works on five jobs and keeps having to get back in',
             ],
             [
               'Relearning',
-              'Working out again what someone already knew',
+              'Two people work out the same thing, because nobody wrote it down',
             ],
             [
               'Defects',
-              'Work that has to be redone',
+              'A screen comes back, because the button did the wrong thing',
             ],
           ],
           why: 'With all four you pay for time in which the product does not get better. You see waiting on the board, you feel switching in your head, you prevent relearning with a note, and defects are cheaper to find if you test early.',

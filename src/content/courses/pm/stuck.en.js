@@ -1238,7 +1238,7 @@ export default {
             "When he is still stuck after a few weeks"
           ],
           "answer": "Early, after one or two attempts of his own",
-          "why": "In week 2 a question is often answered in ten minutes. If you wait until the project is in trouble, it costs everyone days. Do try it yourself first, because then you know exactly what to ask."
+          "why": "Early in the project a question is often answered in ten minutes. If you wait until the project is in trouble, it costs everyone days. Do try it yourself first, because then you know exactly what to ask."
         }
       ],
       "parts": [
@@ -1335,13 +1335,13 @@ export default {
         {
           "q": "You have been stuck for three days on two figures that do not match. Your manager is very busy. What do you send him, so that he can help quickly?",
           "options": [
-            "The question whether there is ever time to look together",
+            "The question whether he can look along for half an hour this week",
             "Four lines: context, what you tried, your question, your deadline",
-            "A long e-mail with the whole history of the project",
+            "The two files, asking whether he sees where it goes wrong",
             "The request to take the whole problem over from you for a while"
           ],
           "answer": "Four lines: context, what you tried, your question, your deadline",
-          "why": "Then your manager has nothing to work out and can see right away whether a short reply is enough. A long e-mail waits until he has time. And if you only ask whether there is “ever” time, he doesn’t know what it is about or how urgent it is."
+          "why": "Then your manager has nothing to work out and can see right away whether a short reply is enough. If you only send the files, he has to redo your three days. And if you only ask for half an hour, he doesn’t know what it is about or how urgent it is."
         },
         {
           "q": "You need to know how the client’s organisation really decides on budgets. Whom do you ask first?",
@@ -3418,13 +3418,13 @@ export default {
         {
           "q": "A stuck team has finally simplified one form. You want this win to help the team forward. What had you better not do?",
           "options": [
-            "Say that the big problem is now almost solved",
+            "Tell the steering group that the project is running again",
             "Show it on the board for the whole team",
             "Name the people who made the form",
             "Celebrate it and then set the next step right away"
           ],
-          "answer": "Say that the big problem is now almost solved",
-          "why": "One form is not a solved problem, and everyone knows that. An inflated win is found out, and afterwards people believe even a real win less. Just show it, name who did it and choose the next step."
+          "answer": "Tell the steering group that the project is running again",
+          "why": "One form does not get the project running, and the team knows that too. An inflated win is found out, and afterwards people believe even a real win less. Just show it, name who did it and choose the next step."
         }
       ],
       "practice": [

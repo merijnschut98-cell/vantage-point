@@ -965,9 +965,9 @@ export default {
         },
         {
           q: 'De plantmanager viel in het overleg drie keer een teamleider in de rede. Daarna zei niemand meer iets. Hij wil juist dat mensen problemen melden. Hoe vertel je hem wat je zag?',
-          options: ['Dezelfde dag onder vier ogen, met dit voorbeeld erbij', 'Meteen in het overleg, zodat iedereen ziet dat de lat hoog ligt', 'Aan het eind van het project, als hoofdstuk in het eindrapport', 'Pas als hij er zelf om vraagt, zodat het niet opdringerig is'],
+          options: ['Dezelfde dag onder vier ogen, met dit voorbeeld erbij', 'Direct na het overleg, waar de teamleiders bij zijn', 'Over twee weken, in jullie vaste gesprek over het project', 'Dezelfde dag per mail, met de teamleider in de cc'],
           answer: 'Dezelfde dag onder vier ogen, met dit voorbeeld erbij',
-          why: 'Waar zijn team bij is, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. In een eindrapport heeft hij er niets meer aan.',
+          why: 'Waar zijn mensen bij zijn of meelezen, moet hij zich verdedigen. Met z’n tweeën kan hij luisteren. Doe je het dezelfde dag, dan weet hij nog precies wat hij zei. Over twee weken is hij het kwijt, en zijn er weer overleggen geweest waarin niemand iets meldde.',
         },
         {
           q: 'Je helpt een plantmanager om bij een rood cijfer anders te beginnen, zodat mensen problemen blijven melden. Welke eerste vraag helpt daarbij?',
@@ -1122,7 +1122,7 @@ export default {
         },
         {
           q: 'Een netbeheerder heeft een kort dagelijks overleg en een maandoverleg. De manager wil vier cijfers in het dagelijkse overleg. Welk cijfer verplaats je naar het maandoverleg?',
-          options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare ploegen voor het overleg van morgen'],
+          options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare mensen in de ploegen van morgen'],
           answer: 'Kosten per opgeleverde aansluiting',
           why: 'Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen.',
         },

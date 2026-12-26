@@ -420,7 +420,7 @@ export default {
           kind: 'match',
           pairs: [
             [
-              'Waarom, door de sponsor',
+              'Opening, door de sponsor',
               'Waarom doen we dit?',
             ],
             [
@@ -433,7 +433,7 @@ export default {
             ],
             [
               'Eerste stappen',
-              'Wat gebeurt er morgen?',
+              'Wat moet ik deze week al doen?',
             ],
           ],
           why: 'Mensen willen eerst weten waarom ze hieraan beginnen. Van de sponsor klinkt dat het sterkst, want die wilde het project. Jij vertelt wat er wel en niet bij hoort. Daarna weet ieder wat zijn taak is. Zonder eerste stappen gaat de groep naar huis en gebeurt er morgen niets.',
@@ -4027,16 +4027,16 @@ export default {
           options: [
             'Elke actie krijgt een eigenaar en een datum',
             'Eén persoon bewaakt de lijst na afloop',
-            'De sponsor voert de acties zelf uit in de week erna',
+            'De begeleider van het event werkt de open acties zelf af',
             'Het team komt de eerste 30 dagen elke week kort bij elkaar',
-            'De lijst komt terug bij de evaluatie aan het eind van het jaar',
+            'De lijst komt over drie maanden terug in het managementoverleg',
           ],
           answers: [
             'Elke actie krijgt een eigenaar en een datum',
             'Eén persoon bewaakt de lijst na afloop',
             'Het team komt de eerste 30 dagen elke week kort bij elkaar',
           ],
-          why: 'Na het event gaat ieder terug naar zijn gewone werk, en dan blijft de rest snel liggen. Vraagt één iemand elke week hoe het staat, dan gebeurt het wel. Aan het eind van het jaar weet niemand nog waar het over ging.',
+          why: 'Na het event gaat ieder terug naar zijn gewone werk, en dan blijft de rest snel liggen. Vraagt één iemand elke week hoe het staat, dan gebeurt het wel. Na drie maanden is de vaart eruit. En doet de begeleider het werk, dan is de werkplek niet meer van het team.',
         },
       ],
       practice: [

@@ -1758,13 +1758,13 @@ export default {
           q: 'Een directeur wil vijf fabrieken op een nieuwe manier laten plannen. Hij vindt zijn plan goed genoeg. Je vraagt wie hem steunt, en hij kan niemand noemen. Wat zeg je tegen hem? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            '“Bent u drie maanden weg, dan loopt dit plan vanzelf door”',
+            '“Werk het plan verder uit, dan komt de steun vanzelf”',
             '“Een goed plan zonder medestanders mislukt vaak”',
             '“Loop de acht stappen van Kotter netjes na elkaar af, dan komt de steun”',
             '“Zoek eerst een paar mensen die dit met u willen dragen”',
           ],
           answers: ['“Een goed plan zonder medestanders mislukt vaak”', '“Zoek eerst een paar mensen die dit met u willen dragen”'],
-          why: 'Een plan heeft mensen nodig die het overeind houden, ook als de directeur er niet is. Zo’n groep medestanders heet een coalitie. Kan hij niemand noemen, dan is dat het eerste werk. De veranderstappen van Kotter lopen in de praktijk door elkaar.',
+          why: 'Een plan heeft mensen nodig die het overeind houden, ook als de directeur er niet is. Zo’n groep medestanders heet een coalitie. Kan hij niemand noemen, dan is dat het eerste werk. Met een dikker plan staat hij nog steeds alleen. En de veranderstappen van Kotter lopen in de praktijk door elkaar.',
         },
         {
           q: 'De ondernemingsraad (OR) spreekt namens het personeel en heeft bij wijzigingen een aantal wettelijke rechten. Koppel elk recht, en de Ondernemingskamer, aan wanneer het speelt.',
@@ -2668,13 +2668,13 @@ export default {
           q: 'Een sponsor wil na elke projectfase beslissen of het project doorgaat. Je collega vindt dat onzin: “Het team is tevreden, dus we gaan door.” Wat antwoord je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            '“Klopt, een tevreden team is genoeg om door te gaan”',
+            '“Klopt, het team merkt het eerst of een project nog kans heeft”',
             '“Zo’n moment stopt een project dat geen kans meer heeft”',
             '“Door zo’n moment is de sponsor tussendoor niet nodig”',
-            '“Het kan ook te streng: dan wordt het project traag”',
+            '“Maak de eisen niet te streng, anders wordt het project traag”',
           ],
-          answers: ['“Zo’n moment stopt een project dat geen kans meer heeft”', '“Het kan ook te streng: dan wordt het project traag”'],
-          why: 'Een besluit per fase houdt een project eerlijk, maar het kost ook tijd en overleg. Zonder besluit loopt een project ongemerkt door. En de sponsor is juist degene die beslist.',
+          answers: ['“Zo’n moment stopt een project dat geen kans meer heeft”', '“Maak de eisen niet te streng, anders wordt het project traag”'],
+          why: 'Een team kan tevreden zijn terwijl het project niets meer oplevert. Zonder besluit loopt zo’n project ongemerkt door. Het kost wel tijd: vraag je bij elke fase te veel bewijs, dan staat het werk steeds stil. En tussendoor heb je de sponsor gewoon nodig, bijvoorbeeld als er iets vastzit.',
         },
         {
           q: 'Een groot verbeterproject loopt in drie fasen, van het probleem naar een oplossing die overal werkt. Koppel elke fase aan wat je erin doet.',

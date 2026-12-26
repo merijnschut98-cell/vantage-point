@@ -1733,9 +1733,9 @@ export default {
         },
         {
           q: 'Een programmamanager meldt al drie maanden dat alles op groen staat. De directie laat toch iemand van buiten het programma meekijken. Waarom is dat verstandig?',
-          options: ['Wie zijn eigen werk beoordeelt, heeft belang bij goed nieuws', 'Een programmamanager mag niet zelf over de status rapporteren', 'Een programmamanager kent de details te weinig om te oordelen', 'De directie krijgt de status dan in een vast format'],
+          options: ['Wie zijn eigen werk beoordeelt, heeft belang bij goed nieuws', 'Een programmamanager mag niet zelf over de status rapporteren', 'Drie maanden groen bewijst dat hij problemen verzwijgt', 'Iemand van buiten kent de inhoud beter dan hij'],
           answer: 'Wie zijn eigen werk beoordeelt, heeft belang bij goed nieuws',
-          why: 'Zegt hij dat het slecht gaat, dan krijgt hij lastige vragen, dus hij hoopt nog even dat het goedkomt. Dat is menselijk en geen kwade wil. Laat daarom ook iemand kijken die er niets bij te winnen heeft. Zelf rapporteren mag hij gewoon blijven doen.',
+          why: 'Zegt hij dat het slecht gaat, dan krijgt hij lastige vragen, dus hij hoopt nog even dat het goedkomt. Dat is menselijk en geen kwade wil. Groen bewijst dus niets, goed of slecht. Daarom kijkt er ook iemand die er niets bij te winnen heeft, al kent die de inhoud minder. Zelf rapporteren mag hij gewoon blijven doen.',
         },
         {
           q: 'Een test van de datamigratie controleert 8.000 klantrecords en er vallen er 1.100 door. Het criterium voor de livegang is hooguit 3% fout. Hoeveel records moeten er minimaal hersteld worden?',
