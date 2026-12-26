@@ -2855,15 +2855,15 @@ export default {
           why: 'Municipalities can apply up to ten years ahead for housing and schools. That creates no extra room at the station, but secures a timely place in the queue.',
         },
         {
-          q: 'Three years ago property developers were promised 20 megawatts, but they still use nothing. So the station counts as full, and other companies are on a waiting list. What helps those companies most?',
+          q: 'Three years ago property developers were promised 20 megawatts, and they still use nothing. The station counts as full, and other companies are on a waiting list. What helps those companies fastest, and safely?',
           options: [
-            'Stop counting the promises, so that the station no longer looks full',
-            'Raise the station’s limit on paper, so that the promises fit',
-            'Ask back promised room that stays unused, and give it to others',
-            'Make the map green again, until the developers really start building',
+            'Asking the developers in which year they will build',
+            'Having the station reinforced, so that everyone fits',
+            'Agreeing that unused room goes back to the grid',
+            'Not counting the 20 megawatts as long as nothing is built',
           ],
-          answer: 'Ask back promised room that stays unused, and give it to others',
-          why: 'Promised room has to be there on the day the customer wants to use it, so it counts. Once someone gives it back, another can have it. The other three change something on paper: if the developers do build, the station gets overloaded.',
+          answer: 'Agreeing that unused room goes back to the grid',
+          why: 'Another customer can have the room only once it is given back. Knowing when they will build frees nothing, and reinforcing takes years. Not counting the promises looks fastest, but is dangerous: if the developers do build, the station gets overloaded. In the Netherlands this rule is called GOTORK.',
         },
       ],
       practice: [

@@ -3002,16 +3002,16 @@ export default {
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "In a risk analysis of an assembly, every fault gets a detection score from 1 to 10. A missing washer is only noticed if an operator happens to see it; there is no check. Which score fits?",
+          q: "In a risk analysis (FMEA) every fault gets a score from 1 to 10 for detection. A forgotten washer is not checked anywhere; very rarely an operator happens to see it. Which score fits?",
           options: [
-            "Low, around 2: an operator stands at the station, so someone will notice",
-            "Low, around 1: a missing washer has a small effect, so it scores low",
-            "High, around 8 or 9: no reliable control is there to catch it",
-            "Medium, around 5: sometimes someone sees it and sometimes not, so the odds are even",
+            "Around 2, because the chance that anyone sees it is small",
+            "Around 1, because a forgotten washer has little effect",
+            "Around 8, because the chance that anyone sees it is small",
+            "Around 5, because sometimes someone sees it, sometimes not",
           ],
-          answer: "High, around 8 or 9: no reliable control is there to catch it",
+          answer: "Around 8, because the chance that anyone sees it is small",
           hint: "Detection scores the controls that exist today. How reliable is a chance glance, and which way does the scale run?",
-          why: "Detection is about the chance of catching the fault before it leaves us, with the controls in place now. A glance by whoever passes is a weak control, so the chance is small and the score high: the smaller the chance of finding it, the higher the number. The size of the effect belongs to severity, not detection.",
+          why: "With detection the scale runs the other way round from what you think: the smaller the chance that we find the fault, the higher the number. So a fault you do not see coming weighs more in the risk. How bad the effects are belongs to another score: severity.",
         },
         {
           q: "In an FMEA, a risk analysis, every fault gets a detection score from 1 to 10. What does a score of 1 mean?",

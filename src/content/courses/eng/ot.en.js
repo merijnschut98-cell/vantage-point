@@ -2029,15 +2029,15 @@ export default {
           "why": "If you keep asking, you mostly get the same answer, and when something happens between two questions you hear it later. With a subscription the machine side sends a message only when something changes. Security with certificates is still needed."
         },
         {
-          "q": "A new machine must send data to the production system, but the secured connection does not work. The technician switches security off for a moment, and then it works. What usually goes wrong next?",
+          "q": "A new machine must send data to the production system, but the secured connection does not work. The technician switches security off “until tomorrow”, and then it works. What usually goes wrong next?",
           "options": [
-            "The machine refuses to start the next day",
-            "The digital certificates expire at that same moment",
-            "The description of the data disappears from the machine",
-            "Nobody switches it back on, so the connection stays open"
+            "After that the machine sends wrong quantities",
+            "The connection drops out a few times a day",
+            "The supplier no longer gives a guarantee on the machine",
+            "It stays like that, as it works and nobody looks at it"
           ],
-          "answer": "Nobody switches it back on, so the connection stays open",
-          "why": "The machine runs, everyone is happy and nobody thinks of it again. So any computer on the network can read along or even change values. So put on the handover list that security is back on, and have someone check it."
+          "answer": "It stays like that, as it works and nobody looks at it",
+          "why": "The machine runs, everyone is happy and tomorrow there is other work. So a computer on the network can read along or even change values, and you do not see that on the machine. So put on the handover list that security is back on, and have someone check it."
         }
       ],
       "practice": [

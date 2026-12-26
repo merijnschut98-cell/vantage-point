@@ -2102,13 +2102,13 @@ export default {
         {
           "q": "De regelkaart van een maat geeft meerdere signalen: er verandert steeds iets in het proces. De klant vraagt om een Cpk, een cijfer voor hoe goed het proces binnen de eisen past. Wat doe je eerst?",
           "options": [
-            "Nu de Cpk geven, want daar vraagt de klant om",
-            "De oorzaken van de signalen zoeken en wegnemen",
-            "De signaalpunten weglaten en dan de Cpk berekenen",
-            "Een cijfer over de hele maand geven, want dat telt meer data"
+            "De Cpk geven, en erbij schrijven dat de kaart signalen gaf",
+            "Uitzoeken wat er steeds verandert, en dat wegnemen",
+            "De signalen uit de kaart halen, en dan de Cpk uitrekenen",
+            "Een maand langer meten, zodat de signalen uitmiddelen"
           ],
-          "answer": "De oorzaken van de signalen zoeken en wegnemen",
-          "why": "Een Cpk voorspelt alleen iets als het proces morgen hetzelfde doet als vandaag. Dat is hier niet zo. Signaalpunten weglaten maakt het cijfer mooier, maar de oorzaak komt terug. Vertel de klant dat je eerst stabiliseert."
+          "answer": "Uitzoeken wat er steeds verandert, en dat wegnemen",
+          "why": "Een Cpk voorspelt pas iets als het proces morgen hetzelfde doet als vandaag. Een opmerking erbij is eerlijk, maar het cijfer blijft waardeloos. Zonder de signaalpunten lijkt het mooier, terwijl de oorzaak terugkomt. Langer meten geeft meer wisselingen. Vertel de klant dat je het proces eerst rustig maakt."
         },
         {
           "q": "Cpk zegt hoe ruim een proces binnen de eisen past. Bij Cpk 1 vallen zo’n 2.700 stuks per miljoen erbuiten. Met Cpk 1,33 krijgt elke kant één standaardafwijking extra ruimte. Wat doet dat met het aantal foute stuks?",

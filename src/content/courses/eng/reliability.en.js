@@ -2811,16 +2811,16 @@ export default {
       said: 'What engineers say: “The repair took an hour. The other four were the walk to the store and the search for the key.”',
       recall: [
         {
-          q: 'You want to know what share of the time a machine can really run, counting all the waiting after a failure. That is called operational availability. Which two things do you need for it?',
+          q: 'You want to know what share of the time a machine can really run, counting the waiting after a failure too (operational availability). Which two pieces of data do you need?',
           hint: 'Draw a week as a timeline with blocks of running and blocks of standstill. What changes the look of that line?',
           options: [
-            'The purchase price of the machine and how old it is',
-            'The number of operators of the machine and their shifts',
-            'The interval between inspections and how long each one takes',
-            'The time between failures and how long each stop lasts',
+            'The time between failures, and how long the repair work takes',
+            'The cost per failure, and how often there is a failure',
+            'The running hours per week, and the number of good products',
+            'The time between failures, and how long each stop lasts',
           ],
-          answer: 'The time between failures and how long each stop lasts',
-          why: 'If a machine keeps running for 90 hours and then stands still for 10, it can run 90% of the time. So you improve it in two ways: fewer failures, or shorter stops. The price and the number of operators do not change those hours.',
+          answer: 'The time between failures, and how long each stop lasts',
+          why: 'If a machine keeps running for 90 hours and then stands still for 10, it can run 90% of the time. If you count only the repair work, you forget the waiting for a technician or a part, and it looks better than it is. So you improve it with fewer failures and with shorter stops.',
         },
         {
           q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
@@ -2834,15 +2834,15 @@ export default {
           why: 'The line behind it can make up the lost hour later, so no sales are lost. You do pay extra hours to catch up. With a bottleneck that is different: what you miss there you cannot make up anywhere, and then the full margin counts.',
         },
         {
-          q: 'A machine stood still for 24 hours: 4 hours of repair and 20 hours of waiting. Inherent availability shows what the machine itself can do, operational availability what the plant really notices. What counts in the operational figure but not in the inherent one?',
+          q: 'A machine stood still for 24 hours: 4 hours of repair work, and 20 hours of waiting for a part. The director says: “This design is no good, we will buy another one.” What do you suggest?',
           options: [
-            'The stop that was planned for maintenance beforehand',
-            'The 4 hours that the technician was really working',
-            'The 20 hours of waiting for people and parts',
-            'The hours in which the machine was simply running',
+            'Agree, because a day of standstill comes from the design',
+            'First train the technicians, so that they repair faster',
+            'First put the part in stock, as that saves the most time',
+            'First plan more maintenance, as then the stop does not count',
           ],
-          answer: 'The 20 hours of waiting for people and parts',
-          why: 'Waiting is down to the organisation and not to the machine. So the gap between the two figures shows what you can gain with planning and stock. Here that is 20 of the 24 hours, far more than with faster repairs.',
+          answer: 'First put the part in stock, as that saves the most time',
+          why: '20 of the 24 hours are down to the organisation, not to the machine. Faster repair work can save 4 hours at most. Two figures show this: inherent availability counts only the repair work, operational availability the waiting too. A big gap between them you solve with stock and planning.',
         },
         {
           q: 'Two assets both reach 99% availability over the year. One stopped once for a long time, the other many times for a short time. What is true?',

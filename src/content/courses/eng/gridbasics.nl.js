@@ -2860,15 +2860,15 @@ export default {
           why: 'Gemeenten kunnen voor woningbouw en scholen tot tien jaar vooruit aanvragen. Dat maakt geen extra ruimte op het station, maar zekert wel een tijdige plek in de rij.',
         },
         {
-          q: 'Projectontwikkelaars kregen drie jaar geleden 20 megawatt beloofd, maar gebruiken nog niets. Het station geldt daardoor als vol, en andere bedrijven staan op een wachtlijst. Wat helpt die bedrijven het meest?',
+          q: 'Projectontwikkelaars kregen drie jaar geleden 20 megawatt beloofd en gebruiken nog niets. Het station geldt als vol, en andere bedrijven staan op een wachtlijst. Wat helpt die bedrijven het snelst en veilig?',
           options: [
-            'De beloften niet meer meetellen, zodat het station niet meer vol lijkt',
-            'De grens van het station op papier verhogen, zodat de beloften passen',
-            'Beloofde ruimte die ongebruikt blijft terugvragen, en aan anderen geven',
-            'De kaart weer groen maken, tot de ontwikkelaars echt gaan bouwen',
+            'De ontwikkelaars vragen in welk jaar ze gaan bouwen',
+            'Het station laten verzwaren, zodat iedereen erop past',
+            'Afspreken dat ongebruikte ruimte teruggaat naar het net',
+            'De 20 megawatt niet meetellen zolang er niets staat',
           ],
-          answer: 'Beloofde ruimte die ongebruikt blijft terugvragen, en aan anderen geven',
-          why: 'Beloofde ruimte moet er zijn op de dag dat de klant hem wil gebruiken, dus telt hij mee. Pas als iemand hem teruggeeft, kan een ander hem krijgen. De andere drie veranderen alleen iets op papier: bouwen de ontwikkelaars dan toch, dan raakt het station te zwaar belast.',
+          answer: 'Afspreken dat ongebruikte ruimte teruggaat naar het net',
+          why: 'Pas als de ruimte is teruggegeven, kan een ander hem krijgen. Weten wanneer er gebouwd wordt, maakt geen plek vrij, en verzwaren duurt jaren. Beloften niet meetellen lijkt het snelst, maar is gevaarlijk: bouwen de ontwikkelaars dan toch, dan raakt het station te zwaar belast. Deze regel heet GOTORK.',
         },
       ],
       practice: [

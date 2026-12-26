@@ -894,11 +894,11 @@ export default {
           why: 'The person in control of the work leads one job and is on the spot. They know what was agreed and can stop or change the work. The person in control of the installation oversees the whole and gives permission beforehand. An instructed person may do a defined task, but not decide about the job.',
         },
         {
-          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'A technician is skilled, but has no written appointment from the employer for this installation. May he work on it as a VP, a skilled person?',
-          hint: 'Being skilled and holding a role are two things. Who gives the role, and how is it recorded?',
-          options: ['Yes: skill and experience are what really count', 'No: he needs the written appointment for it', 'Yes, if a colleague confirms in writing that he is skilled', 'Yes, if he holds a valid VCA safety certificate'],
-          answer: 'No: he needs the written appointment for it',
-          why: 'The employer has to check beforehand that someone knows this installation, and puts that in writing. That way everyone knows who may do what. Someone who is good at another installation may not know the dangers here. A VCA certificate is about general safety.',
+          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'An experienced electrician from another company helps out in your plant for a day. He knows this type of switch cabinet well and has a VCA safety certificate. May he work on it?',
+          hint: 'Being able to do something and being allowed to are two things. Who decides on the second?',
+          options: ['Yes, because his experience and certificate are enough', 'No, he first has to be appointed in writing', 'Yes, as long as one of your colleagues watches', 'No, he first has to take a course on this cabinet'],
+          answer: 'No, he first has to be appointed in writing',
+          why: 'The employer checks beforehand that someone knows this installation and records what he may do. A skilled person may not know the dangers here, so just starting is dangerous, even with a colleague present. A VCA certificate is about general safety. A course is not always needed, the appointment is.',
         },
         {
           q: 'In electrical work someone can be a VP (skilled person) or a VOP (instructed person). What is the difference?',
@@ -1573,10 +1573,10 @@ export default {
           why: 'The other three are in the manual. But the danger is often in the jobs in between, with the guard open. How that really goes is known by the people who do it. So walk along with them.',
         },
         {
-          q: 'A light curtain stops a press when a hand goes through it. A department wants to move the curtain closer to the press, because floor space is tight. What do you ask first?',
-          options: ['Whether the operators are happy with the new spot for the curtain', 'Whether the curtain is not too old to still fit the press', 'How fast the press stops, and whether the distance is right', 'Whether the new spot is easy to keep clean and to reach for service'],
-          answer: 'How fast the press stops, and whether the distance is right',
-          why: 'A press that takes longer to stop needs more distance. Brakes wear, so you measure how long it takes today. Without that measurement you do not know whether a hand gets there before the stop. Space and convenience come after that.',
+          q: 'A light curtain stops a press when a hand goes through it. The department is short of floor space and wants to move the curtain much closer to the press. What do you ask first?',
+          options: ['When the light curtain was last inspected', 'Whether the operators can still reach in easily', 'How long the press moves on after the stop signal', 'How much floor space the department gains by it'],
+          answer: 'How long the press moves on after the stop signal',
+          why: 'The press does not stand still at once. The longer it keeps moving, the further away the curtain has to be; otherwise a hand gets there before the stop, and that is extremely dangerous. Brakes wear, so you measure it today. An approved curtain in the wrong place does not help.',
         },
       ],
       practice: [

@@ -2158,15 +2158,15 @@ export default {
           "why": "Medische hulpmiddelen, machines en elektrische apparatuur staan op de lijst. Een schildersbedrijf en een architectenbureau maken geen van die producten, al kunnen ze wel leverancier zijn van een klant onder de wet."
         },
         {
-          "q": "De Cyberbeveiligingswet heeft twee lijsten met sectoren. Een groot bedrijf op de eerste lijst, zoals energie of drinkwater, is in de regel ‘essentieel’; wie op de tweede lijst staat ‘belangrijk’. Levensmiddelen staan op de tweede. Wat is een voedingsfabriek met 500 medewerkers in de regel?",
+          "q": "De Cyberbeveiligingswet heeft twee lijsten met sectoren. Energie staat op de eerste, voeding op de tweede. Een voedingsfabriek met 500 medewerkers vraagt: “Komt de toezichthouder ons uit zichzelf controleren?” Wat antwoord je?",
           "options": [
-            "Een essentiële entiteit, want met 500 medewerkers is ze groot",
-            "Geen van beide, want een fabriek levert geen dienst aan burgers",
-            "Een essentiële entiteit, want voedsel is voor iedereen van levensbelang",
-            "Een belangrijke entiteit, want de tweede lijst telt zwaarder dan de omvang"
+            "“Ja, want met 500 medewerkers zijn jullie een groot bedrijf.”",
+            "“Nee, want een voedingsfabriek valt niet onder deze wet.”",
+            "“Ja, want voeding is voor iedereen van levensbelang.”",
+            "“Meestal niet, dat doet hij vooral na een incident.”"
           ],
-          "answer": "Een belangrijke entiteit, want de tweede lijst telt zwaarder dan de omvang",
-          "why": "Groot zijn maakt een bedrijf van de tweede lijst (bijlage II) in de regel niet essentieel. De plichten zijn grotendeels hetzelfde, maar het toezicht verschilt: een belangrijke entiteit wordt vooral gecontroleerd na een incident of signaal, een essentiële ook zonder aanleiding."
+          "answer": "“Meestal niet, dat doet hij vooral na een incident.”",
+          "why": "Grote bedrijven op de eerste lijst zijn in de regel essentieel: die worden ook zonder aanleiding gecontroleerd. Op de tweede lijst ben je belangrijk, ook als je groot bent. Dan komt de toezichthouder meestal pas na een incident of een signaal. De plichten zijn wel grotendeels hetzelfde."
         },
         {
           "q": "De financieel directeur zegt: “Onze Nederlandse BV heeft 48 medewerkers, dus de Cyberbeveiligingswet geldt niet voor ons.” De BV hoort bij een Duits concern met 600 medewerkers. Wat zeg je?",

@@ -941,10 +941,10 @@ export default {
           why: 'Move the open point and stations shift from the full feeder to the quiet one. That is a matter of switching, without digging. A new feeder or transformer costs far more.',
         },
         {
-          q: 'A neighbourhood gets power through a ring of cables. After a fault a technician now drives past the distribution substations to switch there. The grid operator makes those switches remotely operated. What gets better?',
-          options: ['The cables can take more current', 'The backup cable has more room left', 'The cables break less often', 'The power is back sooner after a fault'],
-          answer: 'The power is back sooner after a fault',
-          why: 'Driving and searching takes hours, pressing a button a few minutes. Otherwise the cables stay as they were: just as thick and just as vulnerable. So if you want fewer faults or more room, you have to do something else.',
+          q: 'In a neighbourhood the power fails about once a year. A technician then drives past the substations to reroute the power. The grid operator makes those switches remotely operated. What does the neighbourhood notice?',
+          options: ['The power fails less often, because the cables last longer', 'The power no longer fails, because there is a backup cable', 'Nothing, because the broken cable has to be repaired anyway', 'The power fails just as often, but is back much sooner'],
+          answer: 'The power fails just as often, but is back much sooner',
+          why: 'Driving and searching takes an hour or more, pressing a button a few minutes. The customers then get power by another route, and the broken cable can be repaired later. The cables themselves stay just as vulnerable. So if you want fewer faults, you have to do something else.',
         },
         {
           q: 'The distribution substations (transformer kiosks) of a neighbourhood are on a ring of two cables. In one place that ring is open. What is right about it? Select all that apply.',
@@ -1593,11 +1593,11 @@ export default {
         },
         {
           lintOk: 'No regret is often read as little money lost; the lesson means useful in every scenario.',
-          q: 'A grid operator does not know how fast power use will grow. Still it buys a piece of land for a station now. It calls that “no regret”. Why will it not regret it?',
+          q: 'A grid operator is sure that a station has to be added some day, but not whether that is in five or fifteen years. It wants a step now that it will not regret. Which one fits?',
           hint: 'It does not know the future. For which spending does that not matter?',
-          options: ['Because the neighbourhood does not object to it now', 'Because it is the cheapest choice it has right now', 'Because it needs the land with fast and with slow growth', 'Because it does not have to apply for a permit'],
-          answer: 'Because it needs the land with fast and with slow growth',
-          why: 'The station will come anyway, only the year is uncertain. Finding land takes long, so whoever buys now wins years later. If use grows slowly, the land simply lies ready a little longer. Building a whole station is something you can regret.',
+          options: ['Build the station now, because building takes years anyway', 'Wait until the growth is clear, because that costs nothing', 'Buy the land now, because suitable land is hard to find', 'Plan for the fastest growth, because then you are safe'],
+          answer: 'Buy the land now, because suitable land is hard to find',
+          why: 'The land is needed either way. If growth is slow, it lies ready a little longer. A station that stands empty for ten years is a regret. Waiting looks free, but land and permits take years, and with fast growth you do not have those. Such a step is called no-regret.',
         },
         {
           q: 'The grid in an area is full and four projects are on the waiting list. Under the rules one kind of project may go first of all. Which one?',

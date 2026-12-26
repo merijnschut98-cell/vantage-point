@@ -878,16 +878,16 @@ export default {
           why: 'Zonder slot kan een collega na jouw meting weer inschakelen. Test de spanningzoeker vlak voor én na het meten. In vaktaal: vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen. Daarna komen regel 4, aarden en kortsluiten, en regel 5, afschermen wat ernaast onder spanning blijft. Pas dan begint het werk.',
         },
         {
-          q: 'Een monteur zet in het veld een schakelaar van het stroomnet open, zoals in het plan staat. Hij vergeet dat door te bellen naar het bedrijfsvoeringscentrum, waar collega’s het hele net bewaken. Wat is het gevaar?',
-          options: ['Die collega’s denken dat de schakelaar nog dicht is, en beslissen daarop', 'De klus telt niet mee als afgerond, en wordt de week erna opnieuw gepland', 'De monteur moet de stap overdoen, terwijl een collega met hem meekijkt', 'Het plan vervalt, en iemand moet het eerst helemaal opnieuw goedkeuren'],
-          answer: 'Die collega’s denken dat de schakelaar nog dicht is, en beslissen daarop',
-          why: 'De mensen in het centrum zien niet overal zelf hoe een schakelaar staat. Ze vertrouwen op wat er gemeld wordt. Klopt hun beeld niet, dan kunnen ze een volgende stap goedkeuren die in het echt gevaarlijk is. Zo ontstaan ongelukken en bijna-ongevallen.',
+          q: 'Een monteur zet in het veld een schakelaar van het stroomnet open, zoals in het plan staat. Hij vergeet dat te melden aan het bedrijfsvoeringscentrum, dat het net bewaakt. Wat is het gevaar?',
+          options: ['Het centrum keurt straks een stap goed die niet veilig is', 'Het centrum kan de schakelaar nu niet meer dichtzetten', 'Het centrum plant de klus volgende week nog een keer in', 'Het centrum krijgt een alarm en schakelt de wijk uit'],
+          answer: 'Het centrum keurt straks een stap goed die niet veilig is',
+          why: 'De mensen in het centrum zien niet overal zelf hoe een schakelaar staat. Ze vertrouwen op wat er gemeld wordt. Denken zij dat hij nog dicht is, dan kunnen ze een volgende stap goedkeuren die in het echt gevaarlijk is. Een dubbele planning is vervelend, maar daar raakt niemand gewond van.',
         },
         {
-          q: 'Aan één stroomkabel moeten tien klussen gebeuren. Voor elke klus moet de stroom eraf, en er zijn weinig monteurs die dat mogen doen. De planner zet zoveel mogelijk klussen op dezelfde dag. Waarom?',
-          options: ['Dan is er voor die dag geen plan nodig om veilig af te schakelen', 'Dan hoeven de klanten vooraf geen bericht te krijgen', 'Dan hoeft de stroom er maar één keer af in plaats van tien keer', 'Dan werkt de ploeg voor een lager uurtarief'],
-          answer: 'Dan hoeft de stroom er maar één keer af in plaats van tien keer',
-          why: 'Elke keer afschakelen kost de schaarse monteur een dagdeel, en de klanten zitten zonder stroom. Eén keer afschakelen voor meer klussen spaart allebei. Het plan en het bericht aan de klanten blijven gewoon nodig.',
+          q: 'Aan één stroomkabel staan tien klussen gepland, op tien dagen. Voor elke klus moet de stroom eraf. Ploegen zijn er genoeg, maar monteurs die mogen schakelen zijn schaars. Wat helpt het meest?',
+          options: ['Een ploeg extra inzetten, zodat de klussen sneller gaan', 'De klussen over meer weken spreiden, dan is het rustiger', 'De klussen op dezelfde dag zetten, op één schakelplan', 'De ploeg zelf laten schakelen, dan is er geen monteur nodig'],
+          answer: 'De klussen op dezelfde dag zetten, op één schakelplan',
+          why: 'Nu gaat de stroom er tien keer af, straks één keer. Dat spaart de schaarse monteur, en de klanten zitten één keer zonder stroom. Extra ploegen helpen niet: ze wachten op dezelfde monteur. Zelf schakelen zonder bevoegdheid is levensgevaarlijk. Het plan en het bericht aan de klanten blijven nodig.',
         },
         {
           q: 'Een ploeg werkt aan een stroomkabel in de straat. Verschillende mensen hebben met dat werk te maken. Wie is tijdens het werk verantwoordelijk voor de veiligheid van de ploeg?',
@@ -1515,11 +1515,11 @@ export default {
       said: 'Wat engineers zeggen: “Veertig zijn terug via de andere kabel. De laatste twintig worden een nachtje; dat gaat over de vier uur, dus die krijgen compensatie.”',
       recall: [
         {
-          q: 'Vannacht waren er twee storingen. Bij de ene zaten 500 klanten 10 minuten zonder stroom, bij de andere 50 klanten 5 uur. De netbeheerder vergelijkt ze op klantminuten, en niet op het aantal klanten. Waarom?',
+          q: 'Vannacht waren er twee storingen. Bij de eerste zaten 500 klanten 10 minuten zonder stroom, bij de tweede 50 klanten 5 uur. Welke was erger, als je telt in klantminuten?',
           hint: 'Vergelijk een straat die een dag donker is met een stad die een minuut donker is. Wat moet je van elk weten?',
-          options: ['Dan tellen het aantal klanten en de duur allebei mee', 'Dan telt een ziekenhuis zwaarder mee dan een woning', 'Dan ziet hij hoe snel de monteur er was', 'Dan weet hij hoeveel geld een klant terugkrijgt'],
-          answer: 'Dan tellen het aantal klanten en de duur allebei mee',
-          why: 'De eerste storing kostte 500 × 10 = 5.000 klantminuten, de tweede 50 × 300 = 15.000. Op het aantal klanten leek de eerste tien keer zo erg, maar samen zaten de mensen bij de tweede storing drie keer zo lang in het donker.',
+          options: ['De tweede, want die paar klanten zaten er heel lang in', 'De eerste, want die trof tien keer zoveel klanten', 'Ze zijn gelijk, want veel en kort is als weinig en lang', 'Dat weet je pas als je weet wat voor klanten het zijn'],
+          answer: 'De tweede, want die paar klanten zaten er heel lang in',
+          why: 'Klantminuten zijn het aantal klanten maal de duur. De eerste storing kostte 500 × 10 = 5.000, de tweede 50 × 300 = 15.000. Op aantal klanten leek de eerste tien keer zo erg, maar de tweede woog drie keer zo zwaar. Wat voor klanten het zijn, telt in deze maat niet mee.',
         },
         {
           q: 'De meldkamer krijgt tegelijk drie meldingen: een uitval met 800 klanten in een woonwijk, een uitval met 40 klanten waar een zorginstelling tussen zit, en een bloot liggende kabel bij een speeltuin. Welke gaat voor?',
@@ -2174,11 +2174,11 @@ export default {
       said: 'Wat engineers zeggen: “Het onderzoek leverde tien megawatt op, zes gaan op aan het gat dat er al was. Vier kunnen we vrijgeven.”',
       recall: [
         {
-          q: 'Een transformatorstation wordt nu voor 60% gebruikt. Toch krijgt een nieuw bedrijf te horen dat het station vol is. Andere bedrijven hebben al een plek beloofd gekregen, maar moeten nog bouwen. Waarom kan dat kloppen?',
+          q: 'Een nieuw bedrijf krijgt te horen dat het transformatorstation vol is. Op het drukste uur wordt er maar 60% gebruikt. “Er is 40% over!”, zegt de directeur boos. Welk antwoord klopt?',
           hint: 'Denk aan een restaurant met weinig gasten maar elke tafel gereserveerd. Wat zegt de eigenaar tegen iemand zonder reservering?',
-          options: ['De netbeheerder telt wat er nu gebruikt wordt, en dat stijgt ’s avonds', 'De netbeheerder telt ook mee wat er al is beloofd en wat er nog bij groeit', 'De netbeheerder telt een belofte pas mee als het gebouw er staat', 'De netbeheerder houdt 40% van een station vrij voor nieuwe huizen'],
-          answer: 'De netbeheerder telt ook mee wat er al is beloofd en wat er nog bij groeit',
-          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Zouden straks alle bedrijven tegelijk draaien, dan is er geen 40% meer over. Kijk je alleen naar de meter van vandaag, dan lijkt er ruimte die in werkelijkheid al vergeven is.',
+          options: ['“Overdag is er ruimte, maar ’s avonds zit het station vol.”', '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”', '“Volgens de wet mag een station voor hooguit 60% vol zitten.”', '“De meters in het station lopen vaak een jaar achter.”'],
+          answer: '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”',
+          why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is er geen 40% meer over. Op het drukste uur is het nu 60%, dus ’s avonds is het niet voller. Kijk je naar de meter van vandaag, dan lijkt er ruimte die al vergeven is.',
         },
         {
           q: 'Bij een vol net vraagt de netbeheerder bedrijven om op drukke uren minder te gebruiken. Heel grote bedrijven moeten daar altijd aan meedoen, ook waar het net nog ruimte heeft. Vanaf hoeveel vermogen in het contract geldt dat?',

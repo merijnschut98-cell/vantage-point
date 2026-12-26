@@ -878,16 +878,16 @@ export default {
           why: 'Without a lock a colleague can switch back on after your measurement. Test the voltage detector right before and after measuring. In jargon: isolate, secure against re-closing, prove dead. Then come rule 4, earth and short-circuit, and rule 5, screen off what stays live next to it. Only then does the work start.',
         },
         {
-          q: 'A technician opens a switch in the power grid out in the field, as the plan says. He forgets to phone it in to the control centre, where colleagues watch over the whole grid. What is the danger?',
-          options: ['Those colleagues think the switch is still closed, and decide on that', 'The job does not count as finished, and is planned again the week after', 'The technician must redo the step, while a colleague watches along with him', 'The plan lapses, and someone first has to approve it again from the start'],
-          answer: 'Those colleagues think the switch is still closed, and decide on that',
-          why: 'The people in the centre cannot see the position of every switch themselves. They rely on what is reported. If their picture is wrong, they may approve a next step that is dangerous in reality. That is how accidents and near misses happen.',
+          q: 'A technician opens a switch in the power grid out in the field, as the plan says. He forgets to report that to the control centre, which watches over the grid. What is the danger?',
+          options: ['The centre may soon approve a step that is not safe', 'The centre can no longer close the switch from there', 'The centre plans the job again for the week after', 'The centre gets an alarm and switches the area off'],
+          answer: 'The centre may soon approve a step that is not safe',
+          why: 'The people in the centre cannot see the position of every switch themselves. They rely on what is reported. If they think it is still closed, they may approve a next step that is dangerous in reality. Planning a job twice is annoying, but nobody gets hurt by it.',
         },
         {
-          q: 'Ten jobs have to be done on one power cable. For each job the power has to go off, and few technicians are allowed to do that. The planner puts as many jobs as possible on the same day. Why?',
-          options: ['Then no plan for switching off safely is needed for that day', 'Then the customers need no notice beforehand', 'Then the power has to go off once instead of ten times', 'Then the crew works for a lower hourly rate'],
-          answer: 'Then the power has to go off once instead of ten times',
-          why: 'Each time the power goes off costs the scarce technician half a day, and the customers have no power. Switching off once for more jobs saves both. The plan and the notice to customers are still needed.',
+          q: 'Ten jobs are planned on one power cable, on ten days. For each job the power has to go off. There are enough crews, but technicians who are allowed to switch are scarce. What helps most?',
+          options: ['Use one more crew, so that the jobs get done faster', 'Spread the jobs over more weeks, so that it is calmer', 'Put the jobs on the same day, in one switching plan', 'Let the crew switch itself, so no technician is needed'],
+          answer: 'Put the jobs on the same day, in one switching plan',
+          why: 'Now the power goes off ten times, then once. That spares the scarce technician, and the customers are without power once. Extra crews do not help: they wait for the same technician. Switching without being authorised is extremely dangerous. The plan and the notice to customers are still needed.',
         },
         {
           q: 'A crew is working on a power cable in the street. Several people have something to do with that work. Who is responsible for the safety of the crew during the work?',
@@ -1515,11 +1515,11 @@ export default {
       said: 'What engineers say: “Forty are back via the other cable. The last twenty will be a long night; that goes past four hours, so they get compensation.”',
       recall: [
         {
-          q: 'Last night there were two outages. In one, 500 customers had no power for 10 minutes; in the other, 50 customers for 5 hours. The grid operator compares them on customer minutes, not on the number of customers. Why?',
+          q: 'Last night there were two outages. In the first, 500 customers had no power for 10 minutes; in the second, 50 customers for 5 hours. Which was worse, if you count in customer minutes?',
           hint: 'Compare one street dark for a day with a whole town dark for a minute. What do you need to know about each?',
-          options: ['Then the number of customers and the duration both count', 'Then a hospital counts more heavily than a home', 'Then it sees how fast the technician was there', 'Then it knows how much money a customer gets back'],
-          answer: 'Then the number of customers and the duration both count',
-          why: 'The first outage cost 500 × 10 = 5,000 customer minutes, the second 50 × 300 = 15,000. By number of customers the first looked ten times as bad, but together the people in the second outage were in the dark three times as long.',
+          options: ['The second, because those few customers had it very long', 'The first, because it hit ten times as many customers', 'They are equal, as many and short is like few and long', 'You cannot tell until you know what customers they are'],
+          answer: 'The second, because those few customers had it very long',
+          why: 'Customer minutes are the number of customers times the duration. The first outage cost 500 × 10 = 5,000, the second 50 × 300 = 15,000. By number of customers the first looked ten times as bad, but the second weighed three times as much. What kind of customers they are does not count in this measure.',
         },
         {
           q: 'Dispatch gets three reports at once: an outage with 800 customers in a residential area, an outage with 40 customers including a care facility, and a cable lying exposed next to a playground. Which goes first?',
@@ -2174,11 +2174,11 @@ export default {
       said: 'What engineers say: “The study brought in ten megawatts, six go on the gap we already had. Four we can release.”',
       recall: [
         {
-          q: 'A transformer station is now used for 60%. Still, a new company hears that the station is full. Other companies have already been promised a place but still have to build. Why can that be right?',
+          q: 'A new company hears that the transformer station is full. At the busiest hour just 60% is used. “There is 40% left!”, says the director angrily. Which answer is right?',
           hint: 'Think of a restaurant with few guests tonight but every table booked. What does the owner tell someone without a booking?',
-          options: ['The grid operator counts what is used now, and that rises in the evening', 'The grid operator also counts what is promised and what will still grow', 'The grid operator counts a promise from the day the building is there', 'The grid operator keeps 40% of a station free for new homes'],
-          answer: 'The grid operator also counts what is promised and what will still grow',
-          why: 'What is promised cannot be given away a second time. If all those companies run at once later, no 40% is left. If you look only at today’s meter, there seems to be room that is in fact already taken.',
+          options: ['“In the daytime there is room, but in the evening it is full.”', '“That room is promised to companies that still have to build.”', '“By law a station may be used for 60% at most.”', '“The meters in the station often run a year behind.”'],
+          answer: '“That room is promised to companies that still have to build.”',
+          why: 'What is promised cannot be given away a second time. Once all those companies are running, no 40% is left. At the busiest hour it is 60% now, so it is not fuller in the evening. If you look at today’s meter, there seems to be room that is already taken.',
         },
         {
           q: 'When the grid is full, the grid operator asks companies to use less at busy hours. Very large companies always have to take part, even where the grid still has room. From how much contracted power does that apply?',

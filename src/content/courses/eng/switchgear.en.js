@@ -1587,11 +1587,11 @@ export default {
           why: 'In a short circuit at the front, just the front device sees it, and that one is set to be slow. So cables and panels there get the heaviest current and the longest time. That is the price of this way of setting, time grading.',
         },
         {
-          q: 'Along a power cable several protection devices sit one after another. In a short circuit as little as possible should go dark. So you set them with time grading. What does that mean?',
-          hint: 'If the protection at the front switches off, the whole cable goes dark. So which one do you want to go first?',
-          options: ['They switch off at the same moment, so the grid is safe quickly', 'After a short circuit they switch over to another cable by themselves', 'They measure how far away the short circuit is and pass that on', 'The one closest to the fault switches off first, the next waits a little longer'],
-          answer: 'The one closest to the fault switches off first, the next waits a little longer',
-          why: 'If the fault is already gone, the next one has nothing to do and the homes there keep their power. If the first one refuses, the next one still switches off a moment later. That wait, the time step, is usually 0.3 to 0.4 seconds.',
+          q: 'At the start of a power cable there is a protection device, and halfway along another one. A short circuit happens beyond the second. How do you set them, so that as few homes as possible lose power?',
+          hint: 'Follow the current from the start to the fault. Who loses power if you switch off at each place?',
+          options: ['Both at once, because then the danger is gone fastest', 'The one at the start at once, the one halfway a bit later', 'Both a bit later, because the fault often clears by itself', 'The one halfway at once, the one at the start a bit later'],
+          answer: 'The one halfway at once, the one at the start a bit later',
+          why: 'If the device halfway switches off, the homes before it keep their power. If it refuses, the one at the start still switches off a moment later; usually that is 0.3 to 0.4 seconds. If both go at once, the whole cable goes dark. Waiting is dangerous: a short circuit can cause fire. This is time grading.',
         },
         {
           q: 'In a secondary substation (transformer kiosk) the same fuse keeps blowing. A technician wants to fit a larger one, then the hassle is over. Why is that risky?',

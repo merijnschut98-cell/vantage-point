@@ -241,10 +241,10 @@ export default {
           why: 'Latere onderzoeken bij marine en industrie vonden een vergelijkbaar beeld, dus het resultaat uit de luchtvaart kun je niet zomaar afdoen of overnemen. De eigen uitvalleeftijden van de fabriek beslissen het.',
         },
         {
-          q: 'Uit storingsgegevens kun je één getal halen: de vormfactor. Bij 1 is de kans op een storing op elke leeftijd gelijk. Is het hoger, dan stijgt die kans met de jaren. Een onderdeel heeft 3,5. Welke aanpak past?',
-          options: ['Het beter monteren, want het gaat vroeg stuk', 'Wachten tot het stukgaat, want leeftijd zegt niets', 'Het op tijd vervangen, want het slijt met de jaren', 'Nog niets, want uit één getal kun je niets halen'],
-          answer: 'Het op tijd vervangen, want het slijt met de jaren',
-          why: 'Met 3,5 worden storingen duidelijk vaker naarmate het onderdeel ouder is. Dan heeft het zin om het vóór die leeftijd te vervangen. Onder de 1 gaan juist de nieuwe stuk, vaak door montagefouten. Deze berekening heet een Weibull-analyse.',
+          q: 'Lagers gaan bij jullie gemiddeld na 8.000 uur stuk. Uit de storingsgegevens komt een vormfactor van 3,5; boven de 1 betekent dat de kans op uitval stijgt met de leeftijd. Welke aanpak past?',
+          options: ['Beter monteren, want de meeste lagers gaan jong stuk', 'Laten draaien tot ze stukgaan, want leeftijd zegt niets', 'Na zo’n 5.000 uur vervangen, voordat de meeste stukgaan', 'Na 8.000 uur vervangen, want dan gaan ze gemiddeld stuk'],
+          answer: 'Na zo’n 5.000 uur vervangen, voordat de meeste stukgaan',
+          why: 'Bij 3,5 is het duidelijk slijtage, dus op tijd vervangen heeft zin. Wacht je tot het gemiddelde, dan is ongeveer de helft al uitgevallen. Hoeveel eerder precies, haal je uit de gegevens. Onder de 1 gaan juist de nieuwe stuk, vaak door montagefouten. Deze berekening heet een Weibull-analyse.',
         },
         {
           q: 'Een machine liep goed. Ze is volgens plan opengemaakt en heeft een nieuw lager gekregen. Twee dagen later valt ze stil. Wat is de meest waarschijnlijke oorzaak?',
@@ -2120,10 +2120,10 @@ export default {
           why: 'Zo’n meting (multimomentopname) moet laten zien hoeveel tijd opgaat aan wachten op onderdelen, vergunningen en lopen. Angst voor een oordeel verandert gedrag en kost vertrouwen.',
         },
         {
-          q: 'Een preventieve klus uit het plan wordt gestart zonder dat vooraf de stappen en onderdelen zijn klaargezet. Telt die als gepland of ongepland werk?',
-          options: ['Als gepland werk, want de klus staat in het onderhoudsplan', 'Als ongepland werk, want niemand heeft de klus voorbereid', 'Als gepland werk, want preventief is vooraf bekend', 'Als geen van beide, want dat geldt voor storingen'],
-          answer: 'Als ongepland werk, want niemand heeft de klus voorbereid',
-          why: 'Gepland werk is voor de start voorbereid, met een werkpakket en onderdelen. Een preventieve klus zonder voorbereiding is preventief, maar niet gepland.',
+          q: 'In het onderhoudsplan staat voor dinsdag: lagers smeren. De monteur begint op tijd, maar moet eerst uitzoeken welk vet erin hoort en het dan nog halen. Telt deze klus als gepland werk?',
+          options: ['Ja, want de klus stond op tijd in het plan', 'Nee, want vooraf lag er niets voor klaar', 'Ja, want smeren voorkomt een storing', 'Nee, want de klus duurt nu langer dan bedacht'],
+          answer: 'Nee, want vooraf lag er niets voor klaar',
+          why: 'Gepland werk is meer dan een datum: de stappen zijn uitgezocht en de onderdelen liggen klaar voordat het begint. Deze klus is preventief, want hij voorkomt een storing, maar niet gepland. Andersom kan een reparatie die is voorbereid wel gepland werk zijn.',
         },
         {
           q: 'Een machine valt uit en wordt met spoed gerepareerd. In het systeem boekt iemand de uren als “gepland onderhoud”. De manager kijkt aan de cijfers of zijn team vooral brandjes blust. Wat ziet hij nu?',

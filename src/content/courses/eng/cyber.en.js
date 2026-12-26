@@ -2158,15 +2158,15 @@ export default {
           "why": "Medical devices, machinery and electrical equipment are listed. A painting company and an architecture company make none of those products, although they may supply a customer that is covered."
         },
         {
-          "q": "The Cybersecurity Act has two lists of sectors. A large company on the first list, such as energy or drinking water, is as a rule ‘essential’; one on the second list ‘important’. Food is on the second. What is a food plant with 500 employees as a rule?",
+          "q": "The Cybersecurity Act has two lists of sectors. Energy is on the first, food on the second. A food plant with 500 employees asks: “Will the supervisor come and check us without a reason?” What do you answer?",
           "options": [
-            "An essential entity, because with 500 employees it is large",
-            "Neither, because a plant does not provide a service to citizens",
-            "An essential entity, because food is vital to everyone",
-            "An important entity, because the second list outweighs its size"
+            "“Yes, because with 500 employees you are a large company.”",
+            "“No, because a food plant does not fall under this act.”",
+            "“Yes, because food is of vital importance to everyone.”",
+            "“Usually not, that happens mainly after an incident.”"
           ],
-          "answer": "An important entity, because the second list outweighs its size",
-          "why": "Being large does not as a rule make a company on the second list (Annex II) essential. The duties are largely the same, but the supervision differs: an important entity is mainly checked after an incident or a signal, an essential one also without a reason."
+          "answer": "“Usually not, that happens mainly after an incident.”",
+          "why": "Large companies on the first list are as a rule essential: those are also checked without a reason. On the second list you are important, even if you are large. Then the supervisor usually comes after an incident or a signal. The duties are largely the same, though."
         },
         {
           "q": "The finance director says: “Our Dutch subsidiary has 48 employees, so the Cybersecurity Act does not cover us.” It belongs to a German group with 600 employees. What do you say?",

@@ -282,10 +282,10 @@ export default {
           why: 'De schroef wrijft en kneedt de korrels tegen de wand, en daar worden ze heet van. De verwarmingsbanden houden de cilinder vooral op temperatuur. Zet je dus alleen de banden lager, dan kan de kunststof toch te heet worden.',
         },
         {
-          q: 'Volgens het datablad mag een kunststof hooguit 5 minuten in de hete cilinder zitten. Bij een draaiende pers is dat volgens je berekening 3 minuten. Maar elke middag staat de pers een uur stil, met een hete cilinder. Waar let je op?',
-          options: ['Op de stilstand: de kunststof zit veel langer heet', 'Op de berekening: 3 minuten blijft onder de grens', 'Op de cilinder: die moet groter worden voor de pers', 'Op de temperatuur van de pers bij het opstarten'],
-          answer: 'Op de stilstand: de kunststof zit veel langer heet',
-          why: 'De berekening gaat uit van een draaiende pers. Tijdens een stop zit de kunststof heet te wachten, dus de echte verblijftijd is veel langer.',
+          q: 'Een kunststof mag hooguit 5 minuten in de hete cilinder van de pers zitten, anders gaat hij achteruit. Een collega rekent uit dat het er 3 zijn, zolang de pers draait. Hij is tevreden. Wat vraag je hem?',
+          options: ['“Hoelang staat de pers overdag weleens stil?”', '“Kan het voor de zekerheid ook in 2 minuten?”', '“Kan er een grotere cilinder op deze pers?”', '“Is die 5 minuten wel echt een harde grens?”'],
+          answer: '“Hoelang staat de pers overdag weleens stil?”',
+          why: 'Bij een stop van een uur zit de kunststof een uur in de hitte, wat de berekening ook zegt. De 3 minuten gelden bij een draaiende pers. In een grotere cilinder blijft de kunststof juist langer zitten. Spreek dus af wat er bij een stop gebeurt, zoals de cilinder leegspuiten of koeler zetten.',
         },
       ],
       practice: [
@@ -2140,10 +2140,10 @@ export default {
       title: 'De oorzaak van een fout vinden',
       pre: [
         {
-          q: 'Een matrijs maakt vier producten per shot. Alleen het product uit holte 3 is steeds niet helemaal vol. Waar kijk je eerst?',
-          options: ['Naar de droger van het materiaal', 'Naar de schroef en de terugslagring', 'Naar wat alleen holte 3 heeft', 'Naar de instelling van de smelttemperatuur'],
-          answer: 'Naar wat alleen holte 3 heeft',
-          why: 'Het materiaal, de schroef en de smelttemperatuur zijn voor alle vier de holtes gelijk. Een fout in één holte wijst naar die holte.',
+          q: 'Een matrijs maakt steeds vier producten tegelijk, elk in een eigen holte. Van de 400 producten van vandaag zijn er 100 niet helemaal vol. Wat zoek je als eerste uit?',
+          options: ['Of het materiaal wel droog genoeg was', 'Of de schroef wel genoeg kunststof toevoert', 'Of die 100 uit dezelfde holte komen', 'Of de kunststof wel heet genoeg was'],
+          answer: 'Of die 100 uit dezelfde holte komen',
+          why: 'Komt het steeds uit één holte, dan zit de oorzaak in de matrijs, bij die holte. Het materiaal, de schroef en de temperatuur zijn voor alle vier gelijk; die gaan pas meetellen als de fout in alle holtes zit. Eén vraag vooraf bespaart dus veel zoeken.',
         },
       ],
       parts: [
@@ -2242,10 +2242,10 @@ export default {
           why: 'Een slecht shot bevat maar één slecht product. Het deel van alle producten is dus een fractie van het deel van de shots.',
         },
         {
-          q: 'Vanochtend ging er een nieuwe partij kunststof in de droger. Sindsdien raakt geen enkele holte van de matrijs meer helemaal vol. Waar kijk je eerst?',
-          options: ['Naar de luchtafvoer van één holte', 'Naar het vocht en de soort van die partij', 'Naar de kracht die de matrijs dichthoudt', 'Naar de pennen die het product uitduwen'],
-          answer: 'Naar het vocht en de soort van die partij',
-          why: 'Alle holtes hebben tegelijk last, dus de oorzaak is iets wat ze delen. Sinds vanochtend is dat de nieuwe partij. Een verstopte luchtafvoer zou één holte raken, en de matrijs zelf is niet veranderd.',
+          q: 'Sinds vanochtend acht uur raakt geen enkele holte van de matrijs meer helemaal vol. In het logboek staat: maandag matrijs schoongemaakt, vandaag zeven uur een nieuwe zak kunststof in de droger. Waar kijk je eerst naar?',
+          options: ['Naar de luchtafvoer van de holtes, die nu dicht kan zitten', 'Naar het vocht en de soort van de kunststof', 'Naar de kracht waarmee de matrijs wordt dichtgehouden', 'Naar de pennen die het product eruit duwen'],
+          answer: 'Naar het vocht en de soort van de kunststof',
+          why: 'Alle holtes hebben tegelijk last, en het begon vlak na de nieuwe zak. Na het schoonmaken ging het dagen goed, en een verstopte luchtafvoer raakt meestal één holte. Leg het moment van een fout dus naast het logboek: wat veranderde er vlak daarvoor?',
         },
         {
           q: 'De insteller zet de matrijstemperatuur 10 °C hoger. Wanneer kan de insteller het effect beoordelen?',

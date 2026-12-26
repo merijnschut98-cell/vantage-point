@@ -3674,15 +3674,15 @@ export default {
           why: 'The cross-section of a round bead grows with the square of the diameter. A slightly thicker bead therefore holds much more adhesive, and a slightly thinner one much less.',
         },
         {
-          q: 'Two strips of metal are glued together. A lab pulls until the adhesive breaks and measures the force. You want to know how strong the adhesive is, whatever the area glued. What do you calculate?',
+          q: 'A lab pulls glued strips apart. With adhesive A a glued area of 400 mm² held up to 4,000 newtons. With adhesive B an area of 200 mm² held up to 3,000 newtons. Which adhesive is stronger?',
           options: [
-            'The force divided by the area that was glued',
-            'The force times the width of the strip',
-            'The force divided by the thickness of the adhesive',
-            'The length of the strip divided by the force',
+            'Adhesive B, because it holds more per square millimetre',
+            'Adhesive A, because it broke later, at 4,000 newtons',
+            'Adhesive A, because a larger area makes it stronger',
+            'You cannot tell until you know how thick the adhesive is',
           ],
-          answer: 'The force divided by the area that was glued',
-          why: 'A glued area twice as large holds about twice as much. Only per square millimetre can you compare adhesives. Strongest is not always best. In 1968 Spencer Silver of 3M was after a strong adhesive for aircraft and got one you can simply peel off. Years later it was on the Post-it note.',
+          answer: 'Adhesive B, because it holds more per square millimetre',
+          why: 'Adhesive A holds 10 newtons per mm², adhesive B 15. An area twice as large holds about twice as much, so a fair comparison is per square millimetre. A larger area does not make the adhesive itself stronger, but it does strengthen the joint. That is also a way to save a weak joint.',
         },
         {
           q: 'An adhesive consists of two parts that only come together in the mixer. After that it stays usable for 20 minutes. The line has stood still for 40 minutes. What do you do before you start again?',

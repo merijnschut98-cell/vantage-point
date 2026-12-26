@@ -2824,16 +2824,16 @@ export default {
       said: 'Wat engineers zeggen: “De reparatie duurde een uur. De andere vier waren de wandeling naar het magazijn en het zoeken naar de sleutel.”',
       recall: [
         {
-          q: 'Je wilt weten welk deel van de tijd een machine echt kan draaien, met al het wachten na een storing meegerekend. Dat heet de operationele beschikbaarheid. Welke twee dingen heb je daarvoor nodig?',
+          q: 'Je wilt weten welk deel van de tijd een machine echt kan draaien, met ook het wachten na een storing meegerekend (de operationele beschikbaarheid). Welke twee gegevens heb je nodig?',
           hint: 'Teken een week als tijdlijn met blokken draaien en blokken stilstand. Waardoor verandert het beeld van die lijn?',
           options: [
-            'De aanschafprijs van de machine en hoe oud die is',
-            'Het aantal bedieners van de machine en hun ploegen',
-            'De tijd tussen inspecties en hoe lang elke inspectie duurt',
-            'De tijd tussen storingen en hoe lang elke stop duurt',
+            'De tijd tussen storingen, en hoelang het sleutelen duurt',
+            'De kosten per storing, en hoe vaak er een storing is',
+            'De draaiuren per week, en het aantal goede producten',
+            'De tijd tussen storingen, en hoelang elke stop duurt',
           ],
-          answer: 'De tijd tussen storingen en hoe lang elke stop duurt',
-          why: 'Draait een machine steeds 90 uur en staat ze dan 10 uur stil, dan kan ze 90% van de tijd draaien. Je verbetert dat dus op twee manieren: minder vaak storing, of korter stil. De prijs en het aantal bedieners veranderen die uren niet.',
+          answer: 'De tijd tussen storingen, en hoelang elke stop duurt',
+          why: 'Draait een machine steeds 90 uur en staat ze dan 10 uur stil, dan kan ze 90% van de tijd draaien. Tel je alleen het sleutelen, dan vergeet je het wachten op een monteur of een onderdeel, en lijkt het beter dan het is. Verbeteren kan dus door minder storingen én door kortere stops.',
         },
         {
           q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van de stilstand van de pers?',
@@ -2847,15 +2847,15 @@ export default {
           why: 'De lijn erachter kan het verloren uur later inhalen, dus er gaat geen verkoop verloren. Je betaalt wel extra uren om bij te komen. Bij een bottleneck is dat anders: wat je daar mist, haal je nergens meer in, en dan telt de volle marge.',
         },
         {
-          q: 'Een machine stond 24 uur stil: 4 uur sleutelen en 20 uur wachten. De inherente beschikbaarheid laat zien wat de machine zelf kan, de operationele wat de fabriek echt merkt. Welk deel van deze stop telt in de operationele mee en in de inherente niet?',
+          q: 'Een machine stond 24 uur stil: 4 uur sleutelen, en 20 uur wachten op een onderdeel. De directeur zegt: “Dit ontwerp deugt niet, we kopen een andere.” Wat stel je voor?',
           options: [
-            'De stop die vooraf voor onderhoud was gepland',
-            'De 4 uur dat de monteur echt aan het werk was',
-            'De 20 uur wachten op mensen en onderdelen',
-            'De uren waarin de machine gewoon draaide',
+            'Akkoord, want een dag stilstand komt door het ontwerp',
+            'Eerst de monteurs trainen, zodat ze sneller sleutelen',
+            'Eerst het onderdeel op voorraad leggen, dat scheelt het meest',
+            'Eerst meer onderhoud plannen, want dan telt de stop niet mee',
           ],
-          answer: 'De 20 uur wachten op mensen en onderdelen',
-          why: 'Wachten ligt aan de organisatie en niet aan de machine. Het verschil tussen de twee cijfers laat dus zien wat je met planning en voorraad kunt winnen. Hier is dat 20 van de 24 uur, veel meer dan met sneller sleutelen.',
+          answer: 'Eerst het onderdeel op voorraad leggen, dat scheelt het meest',
+          why: '20 van de 24 uur liggen aan de organisatie, niet aan de machine. Sneller sleutelen kan hooguit 4 uur schelen. Twee cijfers laten dit zien: de inherente beschikbaarheid telt alleen het sleutelen, de operationele ook het wachten. Een groot verschil daartussen los je op met voorraad en planning.',
         },
         {
           q: 'Twee assets halen allebei 99% beschikbaarheid over het jaar. De ene stond één keer lang stil, de andere vaak kort. Wat klopt?',

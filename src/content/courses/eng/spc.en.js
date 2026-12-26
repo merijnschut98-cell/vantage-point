@@ -2102,13 +2102,13 @@ export default {
         {
           "q": "The control chart of a dimension gives several signals: something keeps changing in the process. The customer asks for a Cpk, a figure for how well the process fits within the requirements. What do you do first?",
           "options": [
-            "Give the Cpk now, since the customer asks for it",
-            "Find the causes of the signals and remove them",
-            "Leave out the signal points, then work out the Cpk",
-            "Give a figure over the whole month, as that counts more data"
+            "Give the Cpk, and add that the chart showed signals",
+            "Find out what keeps changing, and remove that",
+            "Take out the signal points, and then work out the Cpk",
+            "Measure a month longer, so that the signals average out"
           ],
-          "answer": "Find the causes of the signals and remove them",
-          "why": "A Cpk predicts something only if the process does the same tomorrow as today. That is not so here. Leaving out signal points makes the figure prettier, but the cause comes back. Tell the customer that you will stabilise first."
+          "answer": "Find out what keeps changing, and remove that",
+          "why": "A Cpk predicts something only if the process does the same tomorrow as today. Adding a remark is honest, but the figure is still worthless. Without the signal points it looks better, while the cause comes back. Measuring longer brings more changes. Tell the customer that you will first make the process calm."
         },
         {
           "q": "Cpk says how comfortably a process fits within the requirements. At Cpk 1 about 2,700 parts per million fall outside. With Cpk 1.33 each side gets one standard deviation of extra room. What does that do to the number of bad parts?",

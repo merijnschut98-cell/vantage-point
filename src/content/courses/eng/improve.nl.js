@@ -1763,15 +1763,15 @@ export default {
       title: "Het A3-rapport",
       pre: [
         {
-          q: "Een team werkt een probleem uit op één blad. Rechts staat een stevig plan. Links, bij “hoe gaat het nu?”, staat: “De prestaties zijn slecht.” Wat is er mis?",
+          q: "Een team werkt een probleem uit op één blad. Rechts staat een plan met namen en data. Links, bij “hoe gaat het nu?”, staat: “De prestaties zijn slecht.” Wat is het grootste bezwaar?",
           options: [
-            "Het plan had links moeten staan, vóór de situatie",
-            "Er is niets mis, zolang het plan uiteindelijk werkt",
-            "Het plan is te groot en hoort in een apart document",
-            "Je kunt niet nagaan of het plan bij het probleem past",
+            "Het team is te negatief, en dat motiveert niet",
+            "Het plan is te groot voor één blad met een probleem",
+            "Bij de situatie links staat niet wie hem opschreef",
+            "Niemand kan zien of het plan bij het probleem past",
           ],
-          answer: "Je kunt niet nagaan of het plan bij het probleem past",
-          why: "Wat is er slecht, hoeveel en waar? Zolang dat er niet staat, rust het plan op een mening. Misschien werkt het team hard aan iets wat het probleem niet raakt. Op zo’n blad, een A3, volgt elk vak uit het vorige.",
+          answer: "Niemand kan zien of het plan bij het probleem past",
+          why: "Wat is er slecht, hoeveel en waar? Zolang dat er niet staat, rust het plan op een mening. Misschien werkt het team hard aan iets wat het probleem niet raakt. De toon of een naam erbij verandert dat niet. Op zo’n blad, een A3, volgt elk vak uit het vorige.",
         },
       ],
       parts: [

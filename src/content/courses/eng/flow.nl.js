@@ -282,10 +282,10 @@ export default {
           why: 'Als de kap erop zit, kan niemand meer bij de schroeven. Sommige taken moeten nu eenmaal vóór andere. Daarom teken je eerst welke taak op welke wacht, en schuif je dan pas met werk.',
         },
         {
-          q: 'Een lijn is gebalanceerd op taaktijden die drie jaar geleden zijn vastgesteld. Op de vloer lijkt het werk nu langer te duren. Wat is de beste eerste stap?',
-          options: ['Een extra operator zetten bij het drukst lijkende station', 'De werkelijke duur van de taken op de vloer meten', 'De takt iets verlengen tot de lijn weer haalbaar voelt', 'Het volgordediagram opnieuw tekenen met de ploegleider'],
-          answer: 'De werkelijke duur van de taken op de vloer meten',
-          why: 'Een balans is zo goed als zijn taaktijden. Eerst weten wat de taken nu echt duren, dan pas verschuiven of mensen toevoegen.',
+          q: 'Het werk op een lijn is verdeeld met taaktijden van drie jaar geleden. Nu stapelt het werk zich op bij station 3. De ploegleider vraagt daar een extra operator. Wat is de beste eerste stap?',
+          options: ['De extra operator geven, dan loopt de lijn vandaag door', 'Klokken hoe lang de taken op de stations nu duren', 'Een taak van station 3 naar station 4 verhuizen', 'De takt verlengen, zodat station 3 het weer haalt'],
+          answer: 'Klokken hoe lang de taken op de stations nu duren',
+          why: 'De oude tijden kloppen misschien niet meer. Zolang je de echte tijden niet kent, weet je niet wat er bij station 3 te veel is, en of station 4 ruimte heeft. Een extra operator lost de drukte misschien op, maar kost geld en verbergt de oorzaak. Een langere takt betekent minder producten.',
         },
       ],
       practice: [
@@ -1585,10 +1585,10 @@ export default {
       said: 'Wat engineers zeggen: “Die vastlopers registreert niemand, maar de teller liegt niet: we missen elke dienst een uur aan stuks.”',
       recall: [
         {
-          q: 'Een machine stond stil door ombouwen (6 keer, samen 300 minuten), storingen (20 keer, 240 minuten) en wachten op materiaal (4 keer, 120 minuten). Je wilt eerst aanpakken wat de meeste productie kost. Wat is dat?',
-          options: ['Storingen, want die komen het vaakst voor', 'Ombouwen, want dat kost de meeste minuten', 'Wachten, want dat is het makkelijkst op te lossen', 'Het maakt niet uit, want het zijn drie soorten verlies'],
-          answer: 'Ombouwen, want dat kost de meeste minuten',
-          why: 'In een verloren minuut maak je niets, hoe vaak het ook gebeurt. Twintig korte storingen kosten hier minder dan zes keer ombouwen. In een pareto-diagram, met staven van groot naar klein, staat ombouwen dus links.',
+          q: 'Een machine stond deze week stil: 6 keer 50 minuten door ombouwen, 20 keer 12 minuten door storingen en 4 keer 30 minuten door wachten op materiaal. Wat kostte de meeste productie?',
+          options: ['De storingen, want de machine viel het vaakst stil', 'Het ombouwen, want dat was samen de langste tijd', 'Het wachten, want dan staan de operators ook stil', 'De storingen, want die komen het meest onverwacht'],
+          answer: 'Het ombouwen, want dat was samen de langste tijd',
+          why: 'In een verloren minuut maak je niets, hoe vaak het ook gebeurt. Ombouwen kostte 300 minuten, de storingen 240 en het wachten 120. In een pareto-diagram, met staven van groot naar klein, staat ombouwen dus links. Dat storingen onverwacht komen, is vervelend, maar kost niet meer minuten.',
         },
         {
           q: 'Een pareto-diagram zet oorzaken op volgorde van groot naar klein. Je wilt zien welke oorzaak van stilstand de meeste productie kost. Waarop sorteer je?',
@@ -1616,11 +1616,11 @@ export default {
           why: 'Met een vaste code en de duur kun je per oorzaak de minuten optellen. In vrije tekst schrijft iedereen iets anders, en dan valt er niets op te tellen. De naam van de operator zegt niets over de oorzaak.',
         },
         {
-          q: 'Naast een lijn hangt een bord dat de ploeg ieder uur invult. Het doel: vandaag nog ingrijpen als het misloopt. Wat moet er op dat bord staan?',
+          q: 'Een ploeg vult ieder uur een bord in. Van negen tot tien staat er: plan 100, gemaakt 60. De teamleider wil vandaag nog kunnen ingrijpen. Wat mist hij het meest op dat bord?',
           hint: 'Je loopt langs het bord en hebt tien seconden. Wat moet je zien om vandaag nog iets te kunnen doen?',
-          options: ['De score van de lijn over de hele maand', 'Het plan, het echte aantal en waarom het achterloopt', 'De naam van wie er dat uur te weinig maakte', 'Het onderhoud dat voor dit jaar gepland staat'],
-          answer: 'Het plan, het echte aantal en waarom het achterloopt',
-          why: 'Zie je om tien uur dat er 40 stuks te weinig zijn door een klemmende band, dan kun je dat nog herstellen. Een maandcijfer komt te laat. Namen maken mensen bang, en dan klopt het bord al snel niet meer. Zo’n bord heet een uurbord.',
+          options: ['De score van de lijn over deze maand', 'Waardoor er dat uur 40 te weinig zijn', 'Wie er dat uur aan de lijn stonden', 'Hoeveel er gisteren in dat uur is gemaakt'],
+          answer: 'Waardoor er dat uur 40 te weinig zijn',
+          why: 'Staat er “band klemt”, dan kun je dat om tien uur nog herstellen. Een maandcijfer komt te laat, en gisteren vertelt niet wat er nu misgaat. Namen maken mensen bang, en dan klopt het bord al snel niet meer. Zo’n bord heet een uurbord.',
         },
       ],
       practice: [

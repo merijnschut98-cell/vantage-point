@@ -943,10 +943,10 @@ export default {
           why: 'Verleg je het open punt, dan verhuizen er stations van de volle naar de rustige streng. Dat is een kwestie van schakelen, zonder graven. Een nieuwe streng of trafo kost veel meer.',
         },
         {
-          q: 'Een wijk krijgt stroom via een ring van kabels. Na een storing rijdt een monteur nu langs de netstations om daar te schakelen. De netbeheerder maakt die schakelaars op afstand bedienbaar. Wat wordt daardoor beter?',
-          options: ['De kabels kunnen er meer stroom door aan', 'De reservekabel krijgt meer ruimte over', 'De kabels gaan minder vaak stuk', 'De stroom is sneller terug na een storing'],
-          answer: 'De stroom is sneller terug na een storing',
-          why: 'Rijden en zoeken kost uren, een druk op de knop een paar minuten. Verder blijven de kabels zoals ze waren: even dik en even kwetsbaar. Wil je minder storingen of meer ruimte, dan moet je dus iets anders doen.',
+          q: 'In een wijk valt de stroom ongeveer één keer per jaar uit. Een monteur rijdt dan langs de stations om de stroom om te leiden. De netbeheerder maakt die schakelaars op afstand bedienbaar. Wat merkt de wijk?',
+          options: ['De stroom valt minder vaak uit, want de kabels gaan langer mee', 'De stroom valt niet meer uit, want er is een reservekabel', 'Niets, want de kapotte kabel moet toch gerepareerd worden', 'De stroom valt even vaak uit, maar is veel eerder terug'],
+          answer: 'De stroom valt even vaak uit, maar is veel eerder terug',
+          why: 'Rijden en zoeken kost een uur of meer, op een knop drukken een paar minuten. De klanten krijgen dan stroom via een andere weg, en de kapotte kabel kan later gerepareerd worden. De kabels zelf blijven even kwetsbaar. Wil je minder storingen, dan moet je dus iets anders doen.',
         },
         {
           q: 'De netstations (transformatorhuisjes) van een wijk liggen aan een ring van twee kabels. Op één plek staat die ring open. Wat klopt daarover? Kies alle juiste antwoorden.',
@@ -1595,11 +1595,11 @@ export default {
         },
         {
           lintOk: 'Geen spijt wordt vaak gelezen als weinig geld kwijt; de les bedoelt nuttig in elk scenario.',
-          q: 'Een netbeheerder weet niet hoe snel het stroomverbruik groeit. Toch koopt hij nu alvast een stuk grond voor een station. Hij noemt dat “no regret”: geen spijt. Waarom krijgt hij daar geen spijt van?',
+          q: 'Een netbeheerder weet zeker dat er ooit een station bij moet, maar niet of dat over vijf of vijftien jaar is. Hij zoekt een stap waar hij nu geen spijt van krijgt. Welke past?',
           hint: 'Hij kent de toekomst niet. Bij welke uitgave maakt dat niet uit?',
-          options: ['Omdat de buurt er op dit moment geen bezwaar tegen maakt', 'Omdat het de goedkoopste keuze is die hij nu heeft', 'Omdat hij die grond bij snelle én bij trage groei nodig heeft', 'Omdat hij er geen vergunning voor hoeft aan te vragen'],
-          answer: 'Omdat hij die grond bij snelle én bij trage groei nodig heeft',
-          why: 'Het station komt er toch, alleen het jaar is onzeker. Grond zoeken duurt lang, dus wie nu koopt wint later jaren. Groeit het verbruik langzaam, dan ligt de grond gewoon wat langer klaar. Een heel station bouwen is wél iets waar je spijt van kunt krijgen.',
+          options: ['Het station nu bouwen, want bouwen duurt toch al jaren', 'Wachten tot de groei duidelijk is, want dat kost niets', 'De grond nu kopen, want geschikte grond is lastig te vinden', 'Plannen op de snelste groei, want dan zit je altijd goed'],
+          answer: 'De grond nu kopen, want geschikte grond is lastig te vinden',
+          why: 'De grond is hoe dan ook nodig. Komt de groei langzaam, dan ligt hij wat langer klaar. Een station dat tien jaar leeg staat, is wél spijt. Wachten lijkt gratis, maar grond en vergunningen kosten jaren, en die heb je bij snelle groei niet. Zo’n stap heet no-regret.',
         },
         {
           q: 'Het net in een gebied is vol en er staan vier projecten op de wachtlijst. Volgens de regels mag één soort project als allereerste. Welk?',

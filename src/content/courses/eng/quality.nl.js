@@ -2997,16 +2997,16 @@ export default {
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
-          q: "In een risicoanalyse van een montage krijgt elke fout een detectiescore van 1 tot 10. Een ontbrekende sluitring valt alleen op als een operator hem toevallig ziet; een controle is er niet. Welke score past?",
+          q: "In een risicoanalyse (FMEA) krijgt elke fout een score van 1 tot 10 voor detectie. Een vergeten sluitring wordt nergens gecontroleerd; heel soms ziet een operator het toevallig. Welke score past?",
           options: [
-            "Laag, rond 2: er staat een operator op het station, dus iemand merkt het wel",
-            "Laag, rond 1: een ontbrekende sluitring heeft een klein effect, dus scoort het laag",
-            "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
-            "Gemiddeld, rond 5: soms ziet iemand het wel en soms niet, dus de kans is fifty-fifty",
+            "Rond 2, want de kans dat iemand het ziet is klein",
+            "Rond 1, want een vergeten ring heeft weinig gevolgen",
+            "Rond 8, want de kans dat iemand het ziet is klein",
+            "Rond 5, want soms ziet iemand het en soms niet",
           ],
-          answer: "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
+          answer: "Rond 8, want de kans dat iemand het ziet is klein",
           hint: "Detectie scoort de controles die er nu zijn. Hoe betrouwbaar is een toevallige blik, en welke kant loopt de schaal op?",
-          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de huidige controles. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
+          why: "Bij detectie loopt de schaal andersom dan je denkt: hoe kleiner de kans dat we de fout vinden, hoe hoger het getal. Zo telt een fout die je niet ziet aankomen zwaarder mee in het risico. Hoe erg de gevolgen zijn, hoort bij een andere score: de ernst.",
         },
         {
           q: "In een FMEA, een risicoanalyse, krijgt elke fout een detectiescore van 1 tot 10. Wat betekent een score van 1?",

@@ -902,11 +902,11 @@ export default {
           why: 'De werkverantwoordelijke leidt één klus en is op de plek. Hij weet wat er is afgesproken en kan het werk stoppen of aanpassen. De installatieverantwoordelijke gaat over de installatie als geheel en geeft vooraf toestemming. Een VOP mag een afgebakende taak doen, maar niet over de klus beslissen.',
         },
         {
-          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'Een monteur is vakkundig, maar heeft geen schriftelijke aanwijzing van de werkgever voor deze installatie. Mag hij er als VP, vakbekwaam persoon, aan werken?',
-          hint: 'Vakkundig zijn en een rol hebben zijn twee dingen. Wie geeft de rol, en hoe leg je die vast?',
-          options: ['Ja: kunde en ervaring zijn wat uiteindelijk telt', 'Nee: hij heeft de schriftelijke aanwijzing nodig', 'Ja, als een collega schriftelijk bevestigt dat hij vakkundig is', 'Ja, als hij een geldig VCA-diploma heeft'],
-          answer: 'Nee: hij heeft de schriftelijke aanwijzing nodig',
-          why: 'De werkgever moet vooraf nagaan of iemand deze installatie kent en legt dat schriftelijk vast. Zo weet iedereen wie wat mag. Een vakman die goed is in een andere installatie kent hier misschien de gevaren niet. Een VCA-diploma gaat over algemene veiligheid.',
+          lintOk: 'VCA is the safety certificate most contractors hold, so it is easily taken for an electrical appointment.', q: 'Een ervaren elektromonteur van een ander bedrijf springt een dag bij in jullie fabriek. Hij kent dit type schakelkast goed en heeft een VCA-diploma. Mag hij eraan werken?',
+          hint: 'Iets kunnen en iets mogen zijn twee dingen. Wie gaat er over het mogen?',
+          options: ['Ja, want zijn ervaring en diploma zijn genoeg', 'Nee, eerst moet hij schriftelijk zijn aangewezen', 'Ja, zolang een collega van jullie met hem meekijkt', 'Nee, eerst moet hij een cursus over deze kast volgen'],
+          answer: 'Nee, eerst moet hij schriftelijk zijn aangewezen',
+          why: 'De werkgever gaat vooraf na of iemand deze installatie kent en legt vast wat hij mag. Een vakman kent hier misschien de gevaren niet, dus zomaar beginnen is gevaarlijk, ook met een collega erbij. Een VCA-diploma gaat over algemene veiligheid. Een cursus is niet altijd nodig, de aanwijzing wel.',
         },
         {
           q: 'Bij elektrotechnisch werk kan iemand VP (vakbekwaam persoon) of VOP (voldoende onderricht persoon) zijn. Wat is het verschil?',
@@ -1586,10 +1586,10 @@ export default {
           why: 'De andere drie staan in de handleiding. Maar het gevaar zit vaak in de klussen tussendoor, met de afscherming open. Hoe dat in het echt gaat, weten de mensen die het doen. Loop dus met hen mee.',
         },
         {
-          q: 'Een lichtscherm stopt een pers als er een hand doorheen gaat. Een afdeling wil het scherm dichter bij de pers zetten, want de vloer is krap. Wat vraag je als eerste?',
-          options: ['Of de operators het met de nieuwe plek eens zijn', 'Of het scherm nog niet te oud is voor de pers', 'Hoe snel de pers stopt, en of de afstand dan klopt', 'Of de nieuwe plek makkelijk schoon te houden is'],
-          answer: 'Hoe snel de pers stopt, en of de afstand dan klopt',
-          why: 'Een pers die er langer over doet om te stoppen, heeft meer afstand nodig. Remmen slijten, dus je meet hoelang het vandaag duurt. Zonder die meting weet je niet of een hand er eerder is dan de stop. Ruimte en gemak komen pas daarna.',
+          q: 'Een lichtscherm stopt een pers als er een hand doorheen gaat. De afdeling heeft weinig vloer en wil het scherm een stuk dichter bij de pers zetten. Wat vraag je als eerste?',
+          options: ['Wanneer het lichtscherm voor het laatst is gekeurd', 'Of de operators er dan nog makkelijk bij kunnen', 'Hoelang de pers nog doorloopt na het stopsignaal', 'Hoeveel ruimte op de vloer de afdeling ermee wint'],
+          answer: 'Hoelang de pers nog doorloopt na het stopsignaal',
+          why: 'De pers staat niet meteen stil. Hoe langer hij doorloopt, hoe verder het scherm weg moet staan; anders is een hand er eerder dan de stop, en dat is levensgevaarlijk. Remmen slijten, dus je meet het vandaag. Een goedgekeurd scherm op de verkeerde plek helpt niet.',
         },
       ],
       practice: [

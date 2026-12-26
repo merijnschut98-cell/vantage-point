@@ -236,10 +236,10 @@ export default {
           why: 'Studies in navies and industry later found a similar picture, so the aircraft result cannot simply be dismissed or copied. The plant’s own failure ages are what settle it.',
         },
         {
-          q: 'From failure data you can get one number: the shape factor. At 1 the chance of failure is the same at any age. If it is higher, that chance rises with the years. A part has 3.5. Which approach fits?',
-          options: ['Fit it better, because it fails early', 'Wait until it fails, because age says nothing', 'Replace it in time, because it wears with the years', 'Nothing yet, because one number tells you nothing'],
-          answer: 'Replace it in time, because it wears with the years',
-          why: 'With 3.5, failures clearly become more frequent as the part gets older. Then it makes sense to replace it before that age. Below 1 it is the new ones that fail, often because of fitting mistakes. This calculation is called a Weibull analysis.',
+          q: 'Your bearings fail after 8,000 hours on average. The failure data give a shape factor of 3.5; above 1 means that the chance of failure rises with age. Which approach fits?',
+          options: ['Fit them better, because most bearings fail young', 'Run them until they fail, because age says nothing', 'Replace them at about 5,000 hours, before most of them fail', 'Replace them at 8,000 hours, because that is the average'],
+          answer: 'Replace them at about 5,000 hours, before most of them fail',
+          why: 'At 3.5 it is clearly wear, so replacing in time makes sense. If you wait for the average, about half have already failed. How much earlier exactly, you get from the data. Below 1 it is the new ones that fail, often because of fitting mistakes. This calculation is called a Weibull analysis.',
         },
         {
           q: 'A machine was running well. As planned, it was opened up and got a new bearing. Two days later it stops. What is the most likely cause?',
@@ -2098,10 +2098,10 @@ export default {
           why: 'Such a study (work sampling) should show how much time goes to waiting for parts, permits and walking. Fear of being judged changes behaviour and costs trust.',
         },
         {
-          q: 'A preventive job from the plan is started without its steps and parts having been prepared. Does it count as planned or unplanned work?',
-          options: ['As planned work, because the job is in the maintenance plan', 'As unplanned work, because nobody has prepared the job', 'As planned work, as preventive work is known in time', 'As neither, because that split is for breakdowns'],
-          answer: 'As unplanned work, because nobody has prepared the job',
-          why: 'Planned work is prepared before it starts, with a job plan and parts. A preventive job without preparation is preventive, but not planned.',
+          q: 'The maintenance plan says for Tuesday: grease the bearings. The technician starts on time, but first has to find out which grease is needed and then go and get it. Does this job count as planned work?',
+          options: ['Yes, because the job was in the plan in time', 'No, because nothing was ready for it beforehand', 'Yes, because greasing prevents a breakdown', 'No, because the job now takes longer than expected'],
+          answer: 'No, because nothing was ready for it beforehand',
+          why: 'Planned work is more than a date: the steps are worked out and the parts are ready before it starts. This job is preventive, because it prevents a breakdown, but not planned. The other way round, a repair that has been prepared can be planned work.',
         },
         {
           q: 'A machine fails and is repaired urgently. In the system someone books the hours as “planned maintenance”. The manager uses the figures to see whether his team is mostly firefighting. What does he see now?',

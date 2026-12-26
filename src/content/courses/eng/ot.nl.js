@@ -2031,15 +2031,15 @@ export default {
           "why": "Bij steeds opnieuw vragen krijg je meestal hetzelfde antwoord, en gebeurt er iets tussen twee vragen in, dan hoor je het later. Met een abonnement stuurt de machinekant alleen een bericht als er iets verandert. De beveiliging met certificaten blijft gewoon nodig."
         },
         {
-          "q": "Een nieuwe machine moet gegevens naar het productiesysteem sturen, maar de beveiligde verbinding lukt niet. De monteur zet de beveiliging even uit, en dan werkt het. Wat gaat hierna meestal mis?",
+          "q": "Een nieuwe machine moet gegevens naar het productiesysteem sturen, maar de beveiligde verbinding lukt niet. De monteur zet de beveiliging uit “tot morgen”, en dan werkt het. Wat gaat hierna meestal mis?",
           "options": [
-            "De machine weigert de volgende dag om te starten",
-            "De digitale certificaten verlopen op datzelfde moment",
-            "De beschrijving van de gegevens verdwijnt uit de machine",
-            "Niemand zet hem weer aan, dus de verbinding blijft open"
+            "De machine stuurt daarna verkeerde aantallen door",
+            "De verbinding valt een paar keer per dag weg",
+            "De leverancier geeft geen garantie meer op de machine",
+            "Het blijft zo, want alles werkt en niemand kijkt ernaar"
           ],
-          "answer": "Niemand zet hem weer aan, dus de verbinding blijft open",
-          "why": "De machine draait, iedereen is tevreden en niemand denkt er nog aan. Zo kan elke computer op het netwerk meelezen of zelfs waarden veranderen. Zet daarom op de opleverlijst dat de beveiliging weer aan staat, en laat iemand dat controleren."
+          "answer": "Het blijft zo, want alles werkt en niemand kijkt ernaar",
+          "why": "De machine draait, iedereen is tevreden en morgen is er ander werk. Zo kan een computer op het netwerk meelezen of zelfs waarden veranderen, en dat zie je niet aan de machine. Zet daarom op de opleverlijst dat de beveiliging weer aan staat, en laat iemand dat controleren."
         }
       ],
       "practice": [

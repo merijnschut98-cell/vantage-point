@@ -1592,11 +1592,11 @@ export default {
           why: 'Bij een kortsluiting vooraan ziet alleen de voorste beveiliging hem, en die is juist traag ingesteld. Kabels en kasten krijgen daar dus de zwaarste stroom én de langste tijd. Dat is de prijs van deze manier van instellen, tijdselectiviteit.',
         },
         {
-          q: 'Langs een stroomkabel zitten meerdere beveiligingen achter elkaar. Bij een kortsluiting moet zo min mogelijk uitvallen. Daarom stel je ze in met tijdselectiviteit. Wat betekent dat?',
-          hint: 'Schakelt de beveiliging vooraan uit, dan valt de hele kabel uit. Welke wil je dus als eerste?',
-          options: ['Ze schakelen op hetzelfde moment af, zodat het net snel veilig is', 'Ze schakelen na een kortsluiting vanzelf om naar een andere kabel', 'Ze meten hoe ver weg de kortsluiting zit en geven dat door aan de controlekamer', 'Die het dichtst bij de fout schakelt eerst af, de volgende wacht iets langer'],
-          answer: 'Die het dichtst bij de fout schakelt eerst af, de volgende wacht iets langer',
-          why: 'Is de fout al weg, dan hoeft de volgende niets te doen en houden de huizen daar stroom. Weigert de eerste, dan schakelt de volgende even later alsnog uit. Dat wachten, de tijdtrap, is meestal 0,3 tot 0,4 seconde.',
+          q: 'Aan het begin van een stroomkabel zit een beveiliging, en halverwege nog een. Achter de tweede ontstaat kortsluiting. Hoe stel je ze in, zodat er zo min mogelijk huizen uitvallen?',
+          hint: 'Volg de stroom van het begin naar de fout. Wie zit er zonder stroom als je op elke plek afschakelt?',
+          options: ['Allebei meteen, want dan is het gevaar het snelst weg', 'Die aan het begin meteen, die halverwege iets later', 'Allebei iets later, want vaak gaat de fout vanzelf weg', 'Die halverwege meteen, die aan het begin iets later'],
+          answer: 'Die halverwege meteen, die aan het begin iets later',
+          why: 'Schakelt de beveiliging halverwege af, dan houden de huizen daarvoor stroom. Weigert ze, dan schakelt die aan het begin even later alsnog uit; meestal is dat 0,3 tot 0,4 seconde. Gaan ze allebei meteen, dan valt de hele kabel uit. Zelf laten weggaan is gevaarlijk: een kortsluiting kan brand geven. Dit heet tijdselectiviteit.',
         },
         {
           q: 'In een netstation (transformatorhuisje) slaat steeds dezelfde zekering door. Een monteur wil er een grotere in zetten, dan is het gezeur voorbij. Waarom is dat riskant?',

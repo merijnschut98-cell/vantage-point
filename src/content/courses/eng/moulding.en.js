@@ -282,10 +282,10 @@ export default {
           why: 'The screw rubs and kneads the granules against the wall, and that makes them hot. The heater bands mainly hold the barrel at temperature. So if you only turn the bands down, the plastic can still get too hot.',
         },
         {
-          q: 'The data sheet says a plastic may sit in the hot barrel for 5 minutes at most. With the press running, you calculate 3 minutes. But every afternoon the press stands still for an hour, with a hot barrel. What do you look at?',
-          options: ['The standstill: the plastic then sits hot for much longer', 'The calculation: 3 minutes stays well under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
-          answer: 'The standstill: the plastic then sits hot for much longer',
-          why: 'The calculation assumes a running press. During a stop the plastic sits hot and waits, so the real residence time is much longer.',
+          q: 'A plastic may sit in the hot barrel of a press for 5 minutes at most, or it starts to break down. A colleague calculates 3, with the press running. He is satisfied. What do you ask him?',
+          options: ['“How long does the press sometimes stand still?”', '“Can it be done in 2 minutes, to be safe?”', '“Would a bigger barrel fit on this press?”', '“Is that 5 minutes really such a hard limit?”'],
+          answer: '“How long does the press sometimes stand still?”',
+          why: 'In a stop of an hour the plastic sits in the heat for an hour, whatever the calculation says. The 3 minutes apply to a running press. In a bigger barrel the plastic stays even longer. So agree on what happens in a stop, such as emptying the barrel or setting it cooler.',
         },
       ],
       practice: [
@@ -2139,10 +2139,10 @@ export default {
       title: 'Finding the cause of a defect',
       pre: [
         {
-          q: 'A mould makes four parts per shot. Only the part from cavity 3 keeps coming out not quite full. Where do you look first?',
-          options: ['At the dryer of the material', 'At the screw and check ring', 'At what only cavity 3 has', 'At the melt temperature setting'],
-          answer: 'At what only cavity 3 has',
-          why: 'The material, the screw and the melt temperature are the same for all four cavities. A defect in one cavity points at that cavity.',
+          q: 'A mould makes four parts at a time, each in its own cavity. Of today’s 400 parts, 100 are not completely full. What do you find out first?',
+          options: ['Whether the material was really dry enough', 'Whether the screw feeds enough plastic', 'Whether those 100 come from the same cavity', 'Whether the plastic was really hot enough'],
+          answer: 'Whether those 100 come from the same cavity',
+          why: 'If they keep coming from one cavity, the cause is in the mould, at that cavity. The material, the screw and the temperature are the same for all four; they only come into play if the fault is in all cavities. So one question beforehand saves a lot of searching.',
         },
       ],
       parts: [
@@ -2241,10 +2241,10 @@ export default {
           why: 'A bad shot contains only one bad part. The share of all parts is therefore a fraction of the share of shots.',
         },
         {
-          q: 'This morning a new batch of plastic went into the dryer. Since then not one cavity of the mould fills completely. Where do you look first?',
-          options: ['At the air vents of one cavity', 'At the moisture and type of that batch', 'At the force that holds the mould shut', 'At the pins that push the part out'],
-          answer: 'At the moisture and type of that batch',
-          why: 'All cavities suffer at the same time, so the cause is something they share. Since this morning that is the new batch. A blocked vent would affect one cavity, and the mould itself has not changed.',
+          q: 'Since eight this morning not one cavity of the mould fills completely. The logbook says: Monday mould cleaned, today seven o’clock a new bag of plastic into the dryer. What do you look at first?',
+          options: ['The air vents of the cavities, which may be blocked now', 'The moisture and the type of the plastic', 'The force with which the mould is held shut', 'The pins that push the part out of the mould'],
+          answer: 'The moisture and the type of the plastic',
+          why: 'All cavities suffer at the same time, and it began shortly after the new bag. After the cleaning things went well for days, and a blocked vent usually affects one cavity. So put the moment of a fault next to the logbook: what changed just before it?',
         },
         {
           q: 'The setter raises the mould temperature by 10 °C. When can the setter judge the effect?',

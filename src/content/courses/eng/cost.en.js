@@ -1142,15 +1142,15 @@ export default {
       title: "Make or buy",
       pre: [
         {
-          q: "A supplier offers a part for less than your own cost price. Part of that cost price is allocated overhead that stays if you buy, and your own capacity has nothing else to do. What do you compare with the supplier’s price?",
+          q: "Making a part yourself costs € 12 on paper, of which € 4 is for the building and the office. A supplier asks € 10. The machine and the people have no other work. What do you advise?",
           options: [
-            "The full own cost price, as that shows what the part costs",
-            "The material cost of the part, as the rest is paid anyway",
-            "The own cost price minus the overhead that stays anyway",
-            "The price the part is sold at to the customer, minus the margin",
+            "Buy, because that saves € 2 per part",
+            "Buy, because then the € 4 for the building goes too",
+            "Make it, because buying leaves you € 2 worse off",
+            "Make it, but then it first has to get below € 10",
           ],
-          answer: "The own cost price minus the overhead that stays anyway",
-          why: "Only the costs that disappear if you buy are relevant: the own cost price without the overhead that stays, against the supplier’s price.",
+          answer: "Make it, because buying leaves you € 2 worse off",
+          why: "You pay for the building and the office even if you buy. So making it costs at most € 8 extra per part, against € 10 at the supplier. Compare only costs that really disappear. If the machine did have other work, you would also count what that work would bring in.",
         },
       ],
       parts: [
@@ -2066,15 +2066,15 @@ export default {
       title: "Payback, NPV and the investment case",
       pre: [
         {
-          q: "Two projects both pay back in three years. Project A keeps saving for ten years, project B stops saving after the three years. What does the payback time tell you about this difference?",
+          q: "Two projects cost the same and both pay back in three years. “Then it does not matter which one we choose”, says the director. What do you find out first?",
           options: [
-            "That project A is better, as it keeps on saving for longer",
-            "Nothing about it: payback time ignores what happens afterwards",
-            "That project B is better, as it carries less risk afterwards",
-            "That the two earn the same total over their whole life",
+            "How much each project saves per year in those three years",
+            "How long each project goes on saving money after that",
+            "Which project can start the soonest next year",
+            "Which project has the most support on the shop floor",
           ],
-          answer: "Nothing about it: payback time ignores what happens afterwards",
-          why: "Payback time counts only the years until the money is back. What happens after that, where the two projects differ, does not enter the figure.",
+          answer: "How long each project goes on saving money after that",
+          why: "Payback time stops counting as soon as the money is back. If one project goes on saving for seven years and the other saves nothing more, the first is far better, while the figure is the same. In the first three years they save the same in total; you already know that.",
         },
       ],
       parts: [
@@ -2972,15 +2972,15 @@ export default {
       title: "Putting a price on waste",
       pre: [
         {
-          q: "A factory counts which parts are rejected most often. Cheap bolts are at the top. Now it makes the same list again, but by the money the rejects cost. What can change?",
+          q: "This year a factory rejected 1,000 bolts at € 0.05 and two cabinets at € 400. The team wants to tackle the most faults first: the bolts. What do you say?",
           options: [
-            "The order stays the same, as more rejects cost more money",
-            "A few expensive parts can end up above the bolts",
-            "The list gets shorter, as small amounts do not count",
-            "The bolts rank even higher, as they are rejected most often",
+            "“Good, because a thousand faults together cost the most.”",
+            "“Start with the cabinets, because more money is lost there.”",
+            "“Good, because bolts are something you can improve quickly.”",
+            "“Tackle them both, because any fault counts just as much.”",
           ],
-          answer: "A few expensive parts can end up above the bolts",
-          why: "A thousand bolts at 5 cents cost €50; two cabinets at €400 cost €800. If you only count pieces, you may be working on the bolts while the money leaks away at the cabinets. A list from large to small like this is called a Pareto.",
+          answer: "“Start with the cabinets, because more money is lost there.”",
+          why: "A thousand bolts at 5 cents cost € 50; two cabinets at € 400 cost € 800. If you only count pieces, you work on the bolts while the money leaks away at the cabinets. A quick result is nice, but brings in € 50 at most. So make such a list, a Pareto, in euros too.",
         },
       ],
       parts: [
@@ -3074,15 +3074,15 @@ export default {
       said: "What engineers say: “Scrap at cost price is a nice big number. Scrap at variable cost is the one finance will sign.”",
       recall: [
         {
-          q: "A plant scraps 2,000 parts a year at a step with spare capacity, and each scrapped part carried €8.50 of variable cost. How do you find the cash cost of this scrap per year?",
+          q: "A machine has time to spare. One part costs € 8.50 in material and power, plus € 4 for building and machine. It sells for € 20. One part is rejected and made again. What does that cost?",
           options: [
-            "2,000 times the full cost price, with fixed costs and overhead included",
-            "2,000 times the selling price the customer would have paid",
-            "2,000 times the €8.50 of variable cost the part carried",
-            "2,000 times €8.50 of variable cost plus a share of fixed costs",
+            "€ 12.50, because that is the full cost price",
+            "€ 20, because the customer would have paid that",
+            "€ 8.50, because you pay the rest anyway",
+            "€ 11.50, because that is what one part leaves you",
           ],
-          answer: "2,000 times the €8.50 of variable cost the part carried",
-          why: "At a step with spare capacity only the variable cost put in is really lost, here €8.50 a part, so about €17,000 a year. The full cost price includes fixed costs that are paid anyway.",
+          answer: "€ 8.50, because you pay the rest anyway",
+          why: "There is time to spare, so you simply make a new part and the customer still pays. Only the material and the power are really lost. Building and machine cost the same, with or without rejects. If the machine has no time to spare, you also miss a sale and it gets much more expensive.",
         },
         {
           q: "Rework takes 6 hours a week, all on overtime, at a wage of €38 an hour. The engineer prices it at €38 an hour. What is wrong?",
@@ -3097,15 +3097,15 @@ export default {
         },
         {
           hint: 'Check all four: is this money to prevent a fault, to find it, or because it happened? And who notices it?',
-          q: "Mistakes are dearest when the customer finds them. What they cost then is called external failure cost. Which of these is an example?",
+          q: "Mistakes are dearest when the product is already out of the door. What they cost then is called external failure cost. Which of these is an example?",
           options: [
-            "Refunding a buyer for pumps that turn out to leak",
-            "Checking a suspect batch before shipping it",
-            "Repairing mistakes that the in-house test found",
-            "Teaching operators to spot mistakes earlier",
+            "Pumps that leak at the customer’s are swapped for free",
+            "Pumps for a regular customer get an extra careful check",
+            "A pump that leaks on your test is repaired before it leaves",
+            "Operators learn what customers often complain about",
           ],
-          answer: "Refunding a buyer for pumps that turn out to leak",
-          why: "The pumps were at the customer’s already. Then you also pay for transport, investigation and lost trust. Repair in-house is cheaper: that is internal failure cost. Checking belongs to the cost of inspection, and training prevents the mistake.",
+          answer: "Pumps that leak at the customer’s are swapped for free",
+          why: "The pumps had already left. Then you also pay for transport, investigation and lost trust. A pump that leaks on your own test is cheaper: that is internal failure cost. An extra check belongs to the cost of inspection, and training prevents mistakes.",
         },
         {
           q: "Rework is done in normal hours by operators who would otherwise wait for material. What cash saving does stopping the rework bring?",

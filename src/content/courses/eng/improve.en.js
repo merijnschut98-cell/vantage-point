@@ -1760,15 +1760,15 @@ export default {
       title: "The A3 report",
       pre: [
         {
-          q: "A team is working out a problem on one sheet. On the right is a solid plan. On the left, under “how are things now?”, it says: “Performance is poor.” What is wrong?",
+          q: "A team is working out a problem on one sheet. On the right is a plan with names and dates. On the left, under “how are things now?”, it says: “Performance is poor.” What is the main objection?",
           options: [
-            "The plan should have been on the left, before the situation",
-            "Nothing is wrong, as long as the plan works in the end",
-            "The plan is too big and belongs in a separate document",
-            "You cannot check whether the plan fits the problem",
+            "The team is too negative, and that does not motivate",
+            "The plan is too big for one sheet about a problem",
+            "The situation on the left does not say who wrote it",
+            "Nobody can see whether the plan fits the problem",
           ],
-          answer: "You cannot check whether the plan fits the problem",
-          why: "What is poor, by how much and where? As long as that is missing, the plan rests on an opinion. The team may be working hard on something that does not touch the problem. On such a sheet, an A3, each box follows from the one before.",
+          answer: "Nobody can see whether the plan fits the problem",
+          why: "What is poor, by how much and where? As long as that is missing, the plan rests on an opinion. The team may be working hard on something that does not touch the problem. The tone or a name does not change that. On such a sheet, an A3, each box follows from the one before.",
         },
       ],
       parts: [

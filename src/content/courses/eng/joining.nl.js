@@ -3686,15 +3686,15 @@ export default {
           why: 'De doorsnede van een ronde rups groeit met het kwadraat van de diameter. Een iets dikkere rups bevat daarom veel meer lijm, en een iets dunnere veel minder.',
         },
         {
-          q: 'Twee strookjes metaal zijn op elkaar gelijmd. Een lab trekt eraan tot de lijm breekt en meet de kracht. Je wilt weten hoe sterk de lijm is, los van hoeveel er is gelijmd. Wat reken je uit?',
+          q: 'Een lab trekt gelijmde strookjes kapot. Met lijm A hield een lijmvlak van 400 mm² het tot 4.000 newton. Met lijm B hield een vlak van 200 mm² het tot 3.000 newton. Welke lijm is sterker?',
           options: [
-            'De kracht gedeeld door het oppervlak dat gelijmd was',
-            'De kracht maal de breedte van het strookje',
-            'De kracht gedeeld door de dikte van de lijmlaag',
-            'De lengte van het strookje gedeeld door de kracht',
+            'Lijm B, want die houdt meer per vierkante millimeter',
+            'Lijm A, want die ging pas bij 4.000 newton kapot',
+            'Lijm A, want een groter vlak maakt lijm sterker',
+            'Dat weet je pas als je de dikte van de lijm kent',
           ],
-          answer: 'De kracht gedeeld door het oppervlak dat gelijmd was',
-          why: 'Een twee keer zo groot lijmvlak houdt ongeveer twee keer zoveel. Pas per vierkante millimeter kun je lijmen vergelijken. Sterkste is niet altijd beste. Spencer Silver van 3M zocht in 1968 een sterke lijm voor vliegtuigen en kreeg er een die je zo lostrekt. Jaren later zat die op de Post-it.',
+          answer: 'Lijm B, want die houdt meer per vierkante millimeter',
+          why: 'Lijm A houdt 10 newton per mm², lijm B 15. Een twee keer zo groot vlak houdt ongeveer twee keer zoveel, dus eerlijk vergelijken kan alleen per vierkante millimeter. De lijm zelf wordt door een groter vlak niet sterker, de verbinding wel. Dat is ook een manier om een zwakke verbinding te redden.',
         },
         {
           q: 'Een lijm bestaat uit twee delen die pas in de menger bij elkaar komen. Daarna blijft hij 20 minuten bruikbaar. De lijn heeft 40 minuten stilgestaan. Wat doe je voordat je weer begint?',
