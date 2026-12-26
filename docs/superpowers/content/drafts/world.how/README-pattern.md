@@ -15,3 +15,8 @@
 13. A study result names what was measured: which weather, how long, where, compared with when. "The heatwave" was three days in June in De Bilt.
 14. In an attribution or cause question take a case from work (a machine that fails in the heat), never an official or a policy.
 15. Read what a shape's arrow points at before you write its note, and give a lesson one example only: the validator refuses a second.
+16. Two people disagree with your best answer? Then the scene lacks a fact that decides it (money comes later, no orders yet, nothing agreed). Add the fact, or take another case.
+17. Ask what someone does or says now ("he gets a fright and asks you what to do"), not "what is going on?": a label as the answer teaches little.
+18. A share or percentage question: let two correct figures differ and ask how that can be. Repeating what the headline left out gives the answer away.
+19. A rule that is under debate gets "stand" with the day, and a search for the last month: a rule can be in force, moved to another list and be challenged by a new law at once. Bills go to "Wereld nu", not into a lasting lesson.
+20. A site that refuses a page often has the same report in its own PDF store; look there before you quote second hand.

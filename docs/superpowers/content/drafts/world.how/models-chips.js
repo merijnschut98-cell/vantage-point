@@ -11,14 +11,14 @@ export default {
     draw: {
       steps: [
         { label: L('Telefoon', 'Phone'), ask: L('stuurt een verzoek', 'sends a request') },
-        { label: L('Mast of wifi', 'Mast or wifi'), ask: L('vangt het draadloos op', 'picks it up wirelessly') },
+        { label: L('Mast of wifi', 'Mast or wifi'), ask: L('vangt je signaal op', 'picks up your signal') },
         { label: L('Kabels', 'Cables'), ask: L('via je aanbieder', 'via your provider') },
         { label: L('Server', 'Server'), ask: L('stuurt de pagina terug', 'sends the page back') },
       ],
     },
     parts: [
       [L('Telefoon', 'Phone'), L('Je tikt op een link; je telefoon stuurt een verzoek.', 'You tap a link; your phone sends a request.')],
-      [L('Mast of wifi', 'Mast or wifi'), L('Het draadloze stuk: dat vangt het draadloos op.', 'The wireless stretch: this picks it up wirelessly.')],
+      [L('Mast of wifi', 'Mast or wifi'), L('Vangt het signaal van je telefoon op. Dit stuk is draadloos.', 'Picks up the signal from your phone. This stretch is wireless.')],
       [L('Kabels', 'Cables'), L('Meestal de langste weg, via je aanbieder.', 'Usually the longest way, via your provider.')],
       [L('Server', 'Server'), L('Bewaart de site en stuurt de pagina terug.', 'Stores the site and sends the page back.')],
     ],
@@ -52,13 +52,13 @@ export default {
     alt: L('Het begin van een zin met drie mogelijke volgende woorden, van waarschijnlijk tot onwaarschijnlijk. Het model kiest er een en begint opnieuw.', 'The start of a sentence with three possible next words, from likely to unlikely. The model picks one and starts again.'),
     draw: {
       groups: [
-        { head: L('De lijn staat stil door een …', 'The line stops because of a …'), items: [L('storing: heel waarschijnlijk', 'fault: very likely'), L('tekort: kan goed', 'shortage: could well be'), L('eekhoorn: zelden', 'squirrel: rarely')] },
+        { head: L('De lijn staat stil door een …', 'The line stops because of a …'), items: [L('storing: heel waarschijnlijk', 'fault: very likely'), L('tekort: ook goed mogelijk', 'shortage: quite possible'), L('eekhoorn: zelden', 'squirrel: rarely')] },
         { head: L('Het model kiest en gaat verder', 'The model picks and goes on'), items: [L('De lijn staat stil door een storing …', 'The line stops because of a fault …')] },
       ],
     },
     parts: [
       [L('Begin', 'Start'), L('De lijn staat stil door een … is wat er al staat.', 'The line stops because of a … is what is there already.')],
-      [L('Kandidaten', 'Candidates'), L('Storing: heel waarschijnlijk. Tekort: kan goed. Eekhoorn: zelden.', 'Fault: very likely. Shortage: could well be. Squirrel: rarely.')],
+      [L('Kandidaten', 'Candidates'), L('Storing: heel waarschijnlijk. Tekort: ook goed mogelijk. Eekhoorn: zelden.', 'Fault: very likely. Shortage: quite possible. Squirrel: rarely.')],
       [L('Verder', 'Onwards'), L('Het model kiest en gaat verder: De lijn staat stil door een storing …', 'The model picks and goes on: The line stops because of a fault …')],
     ],
     work: L('Laat je een chatbot een verstoring beschrijven, dan vult hij een passende oorzaak in. Of die klopt, weet alleen wie ging kijken.', 'Ask a chatbot to describe a stoppage and it fills in a fitting cause. Only whoever went to look knows if it is right.'),
