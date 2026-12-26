@@ -333,7 +333,7 @@ export default {
           id: 'firms',
           title: 'Wie doet wat',
           teach: [
-            'ASML maakt machines, geen chips. Volgens zijn jaarverslag over 2025 maakt niemand anders EUV-machines. Voor de spiegels leunt het op één leverancier, Zeiss.\n\nVeel chipontwerpers hebben geen fabriek. Ze bestellen bij een foundry: een chipfabriek die voor anderen werkt, zoals TSMC uit Taiwan. In 2025 had TSMC naar eigen zeggen 40 procent van de omzet in het maken, verpakken en testen van chips, zonder geheugenchips.',
+            'ASML maakt machines, geen chips. Volgens zijn jaarverslag over 2025 maakt niemand anders EUV-machines. Voor de spiegels leunt het op één leverancier, Zeiss.\n\nVeel chipontwerpers hebben geen fabriek. Ze bestellen bij een foundry: een chipfabriek die voor anderen werkt, zoals TSMC uit Taiwan. Een ontwerp is gemaakt voor de werkwijze van één fabriek en past niet zomaar in een andere. In 2025 had TSMC naar eigen zeggen 40 procent van de omzet in het maken, verpakken en testen van chips, zonder geheugenchips.',
           ],
           why: ['Een ontwerp is afgestemd op het recept van een bepaalde fabriek. Overstappen naar een andere kost daarom opnieuw ontwerp- en testwerk.'],
           simpler: ['Denk aan een huis. De architect tekent het, de aannemer bouwt het en een ander bedrijf levert de hijskraan. Elk kan de rest niet missen.'],
