@@ -697,7 +697,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een collega is flink verkouden en wil zaterdag een toernooi spelen. Hij heeft nog een halve strip antibiotica liggen. ‘Baat het niet, dan schaadt het niet’, zegt hij. Hij denkt nu vooral aan zaterdag. Wat kun je het beste zeggen om hem van gedachten te laten veranderen?',
+          q: 'Een collega is verkouden en wil zaterdag een toernooi spelen. Hij heeft nog een halve strip antibiotica. ‘Baat het niet, dan schaadt het niet’, zegt hij. Hij denkt vooral aan zaterdag. Wat kun je het beste zeggen om hem om te praten?',
           kind: 'best',
           hint: 'Welk argument gaat over wat hij zelf wil?',
           options: [
@@ -814,7 +814,7 @@ export default {
           id: 'size',
           title: 'Hoe zeker is het getal',
           teach: ['Een onderzoek geeft een schatting met een marge: het betrouwbaarheidsinterval. Daarbinnen liggen de uitkomsten die goed bij de metingen passen. Meer mensen geeft meestal een smallere marge.\n\nEcht voorbeeld: 291 jonge hockeyers, met of zonder speciale warming-up. Schatting: 36 procent minder blessures. Marge: van 62 procent minder tot 7 procent meer. Geen effect past er dus ook nog bij. De teams waren bovendien niet geloot.'],
-          why: ['Bij weinig mensen kan een paar toevallige blessures de uitkomst flink verschuiven. Dat het niet zeker is, betekent niet dat het niet werkt.'],
+          why: ['Bij weinig mensen kunnen een paar toevallige blessures de uitkomst flink verschuiven. Dat het niet zeker is, betekent niet dat het niet werkt.'],
           simpler: ['Schat je de doorlooptijd uit een handvol metingen, dan trekt één vreemde dag het gemiddelde ver weg. Bij een heel jaar aan metingen merk je die dag nauwelijks.'],
           ask: ['r4'],
         },

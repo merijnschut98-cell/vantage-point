@@ -472,7 +472,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Operators now work a week of night shifts first, then a week of late shifts and then a week of early shifts. They are often tired. You may change the roster, but the night shift has to stay. What is usually the best choice according to RIVM?',
+          q: 'Operators now work a week of nights first, then a week of lates and then a week of earlies. They are often tired. You may change the roster, but the night shift has to stay. What is usually the best choice according to RIVM?',
           hint: 'In which direction does their starting time now move, and is that favourable?',
           options: [
             'Keep the same order, but change shift from day to day',
@@ -688,7 +688,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A colleague has a heavy cold and wants to play a tournament on Saturday. He still has half a strip of antibiotics. ‘It cannot hurt to try’, he says. Right now he mainly thinks of Saturday. What is the best thing to say to change his mind?',
+          q: 'A colleague has a heavy cold and wants to play a tournament on Saturday. He still has half a strip of antibiotics. ‘It cannot hurt to try’, he says. He mainly thinks of Saturday. What is the best thing to say to change his mind?',
           kind: 'best',
           hint: 'Which argument is about what he himself wants?',
           options: [
