@@ -759,15 +759,15 @@ export default {
       "title": "What you never hand over",
       "pre": [
         {
-          "q": "The automation supplier proposes to drop the second safety test “because the first one went fine”. Who should ultimately decide that?",
+          "q": "The supplier of a robot cell wants to drop the endurance test: that saves a week. It is not dangerous, but the cell may break down more often later. Who should decide on this?",
           "options": [
-            "The supplier, because they know the cell best",
-            "Whoever answers for the project’s risks, with expert advice",
-            "The PLC programmer, because he wrote the safety code",
-            "The safety engineer, because it is a safety question"
+            "The supplier, because he knows the technology best",
+            "The sponsor, because he bears the effects on the result",
+            "The head of engineering, because his people repair the cell",
+            "The project leader, because he guards the schedule daily"
           ],
-          "answer": "Whoever answers for the project’s risks, with expert advice",
-          "why": "Experts advise on the risk; the decision to accept it stays with the person accountable for the project."
+          "answer": "The sponsor, because he bears the effects on the result",
+          "why": "Gaining a week against a greater chance of standstill is not a technical choice, but a trade-off. That belongs to whoever answers for the result. The supplier and the head of engineering advise, and the project leader puts it forward. He may only decide himself within the margin agreed beforehand."
         }
       ],
       "parts": [
@@ -863,15 +863,15 @@ export default {
       "said": "What you hear in projects: “Don’t worry about that, it’s a technical detail.” Sometimes it is. Sometimes it’s your biggest risk.",
       "recall": [
         {
-          "q": "A project leader hands a lot of work to experts. Which three things does he never hand over?",
+          "q": "You lead the building of a robot cell and have too much on your plate. An experienced engineer wants to take tasks over from you. Which task do you not give him?",
           "options": [
-            "The budget, the tools and the meetings",
-            "The design, the code and the tests",
-            "The goal, the risks and the decisions",
-            "The team, the supplier and the client"
+            "Drawing up the test plans for the cell and having them run",
+            "Describing the technical risks and estimating their chance",
+            "Checking that the parts together still reach the project’s goal",
+            "Keeping the action list of the technical tasks up to date"
           ],
-          "answer": "The goal, the risks and the decisions",
-          "why": "If someone else decides what the project is for, which risks you take or what is decided, you no longer lead it. You can leave design, code and testing to others: the experts are better at that. You do keep asking whether the result fits the goal."
+          "answer": "Checking that the parts together still reach the project’s goal",
+          "why": "An expert makes his own part as good as possible. Whether everything together still delivers what the project exists for, nobody asks if you do not. He can describe the technical risks better than you; what happens with them stays with you. You never give away goal, risks and decisions entirely."
         },
         {
           "q": "You make a table of who does what in your project, a RACI. For each task you also enter who is Accountable: who answers for it turning out right. How many people do you put there for one task?",
@@ -896,26 +896,26 @@ export default {
           "why": "The supplier wants to stay within his budget. That your client stands still for a week may not be a big risk to him, and then you hear about it too late. You do remain responsible for it. So let him help, but keep the list yourself."
         },
         {
-          "q": "An expert in your project says: “We’ll skip that test, it’s a technical thing.” How should you see that?",
+          "q": "An expert says: “We’ll skip that test, it’s a technical thing.” You cannot judge the technology. Which question shows you whether this is a decision for the sponsor after all?",
           "options": [
-            "As a technical choice that you leave to him",
-            "As a choice about time and risk for whoever leads the project",
-            "As a sign that the supplier is trying to cut corners",
-            "As a normal step, since tests are often trimmed near the end"
+            "“How many days does that test cost us in the schedule?”",
+            "“What can go wrong later if we skip it?”",
+            "“Did you do the same in other projects?”",
+            "“How does that test work, and what does it measure?”"
           ],
-          "answer": "As a choice about time and risk for whoever leads the project",
-          "why": "Without the test you finish sooner, but you are less sure that it works. Whether that is worth it is for the person who bears the consequences if it goes wrong. The expert can explain well what might go wrong, so ask him that first."
+          "answer": "“What can go wrong later if we skip it?”",
+          "why": "If something can go wrong later that hurts the project, you are choosing between time and risk. That is no longer a technical choice. How many days it saves is the next question: it shows what you gain, but not what you give up for it."
         },
         {
-          "q": "A decision was taken in a quick corridor talk. What makes it count as made?",
+          "q": "In the corridor the sponsor decides with two experts to postpone a delivery. In the previous project such a discussion started again three months later, because everyone remembered something different. What do you do?",
           "options": [
-            "The people involved nodded when you mentioned it afterwards",
-            "It is recorded with who decided, when and why",
-            "The expert who advised it confirms it by phone",
-            "The team starts acting on the decision straight away"
+            "Have the two experts e-mail whether they agree with it",
+            "Note who decided this, on which day and for what reason",
+            "Tell the team in the meeting what was decided and why",
+            "Change the schedule and send the new date to everyone"
           ],
-          "answer": "It is recorded with who decided, when and why",
-          "why": "In a month, everyone remembers that talk differently. If it says who decided, when and why, the discussion doesn’t start again. A nod is no use later, and if the team is already at work, still nobody knows who decided it."
+          "answer": "Note who decided this, on which day and for what reason",
+          "why": "In three months everyone can read it back, with the reason, and the talk need not be repeated. Telling the team in the meeting is a good second step, so that they know. But people remember that in their own way too. Such a list is called a decision log."
         }
       ],
       "practice": [
@@ -1876,15 +1876,15 @@ export default {
       "said": "What you hear in projects: “So what you’re saying is…” The most useful five words a project leader has.",
       "recall": [
         {
-          "q": "An expert explains something to you in technical language. You want to listen actively, so that you can retell it properly later. What do you do during his explanation?",
+          "q": "An expert explains a problem to you. You know the words, but you doubt whether you see what he means. Later you have to retell it. What do you do while he is still explaining?",
           "options": [
-            "Ask open questions, react cheerfully and say at once whether you agree",
-            "Ask open questions, repeat his point in your own words and allow silences",
-            "Ask why he wants this so much, and then judge whether he is right",
-            "Take notes, nod encouragingly and let him talk until he has finished"
+            "Write down as much as you can, to read it back later",
+            "Repeat his point in your words and wait for his reaction",
+            "Interrupt him at the technical terms and ask what they mean",
+            "Let him finish and go over it with a colleague later"
           ],
-          "answer": "Ask open questions, repeat his point in your own words and allow silences",
-          "why": "He hears what you make of it and can correct it. In a silence he often adds something important. MORE PIES helps you remember: Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence. Judging is not part of it: understand first."
+          "answer": "Repeat his point in your words and wait for his reaction",
+          "why": "When he hears your version, he corrects what is wrong, and that is what you learn from. In the silence after it he often adds something important. Asking about terms helps when you do not know the words. With a full notepad you still do not know whether you understand it."
         },
         {
           "lintOk": "Other useful question sets (owner and blocker, repeated why, scope and sign-off) that do not lead to date, cost and risk.",
@@ -1899,16 +1899,16 @@ export default {
           "why": "The sponsor decides on money, time and risk. If you hear what it means for those, you can pass it on without understanding the technology. Digging for the cause is useful for the expert, but afterwards you still do not know what the project will notice."
         },
         {
-          "q": "An expert has explained a difficult technical point to you. Tomorrow you will tell the sponsor. What is the best way to find out today whether you understood it?",
+          "q": "An expert has explained a difficult technical point to you. Tomorrow you tell the sponsor. You have ten more minutes with the expert. What is the best way to find out whether you understood it?",
           "hint": "Who shows something in each option: the expert or you?",
           "options": [
-            "Ask the expert to check your minutes of the talk",
-            "Ask the expert to explain it once more, but more simply",
-            "Tell the point to the expert, and let him correct it",
-            "Ask the expert to come along to the sponsor tomorrow"
+            "Have him check your notes of the conversation",
+            "Have him explain the point again, with a drawing",
+            "Tell him the point the way you will do it tomorrow",
+            "Have him write down the sentence you should say tomorrow"
           ],
-          "answer": "Tell the point to the expert, and let him correct it",
-          "why": "If you tell it the way you will tomorrow, he hears at once where it goes wrong. And you are left with a plain sentence that he stands behind. Checking minutes looks similar, but in those you can copy his words without understanding them. This is called teach-back, and it comes from health care."
+          "answer": "Tell him the point the way you will do it tomorrow",
+          "why": "If you tell it, he hears at once where it goes wrong. Notes may be his own words, which you copied without understanding them. Using his sentence is safe, until the sponsor asks a further question. This is called teach-back and comes from health care."
         },
         {
           "q": "You translate an expert’s jargon for the sponsor. Which is a typical failure?",
@@ -2775,15 +2775,15 @@ export default {
       "title": "Red flags",
       "pre": [
         {
-          "q": "For six weeks running, the developer reports the interface as “90% done”. What is this most likely a sign of?",
+          "q": "For six weeks a developer has reported that an interface is “90% done”. He works on it all week and says it is going fine. Which question tells you most about how things really stand?",
           "options": [
-            "Effort is being reported, not working results; the hard part is still ahead",
-            "The work is nearly finished; the last few details simply take a bit more patience",
-            "The developer is not putting enough hours into the interface",
-            "The plan was a week too short, so it will finish next week"
+            "“Which points are left, and which is the hardest?”",
+            "“On which date will the interface be fully finished?”",
+            "“Do you need someone to help you with that last 10%?”",
+            "“How many hours have you put into it these six weeks?”"
           ],
-          "answer": "Effort is being reported, not working results; the hard part is still ahead",
-          "why": "“Almost done” for weeks usually means the last, hardest part hasn’t been faced yet."
+          "answer": "“Which points are left, and which is the hardest?”",
+          "why": "Weeks of “almost done” usually means that the hardest part is still to come. Asking point by point makes that visible. Ask for a date and you get another estimate, just like that 90%. Offering help is good once you know where it is stuck."
         }
       ],
       "parts": [
@@ -2902,16 +2902,15 @@ export default {
           "why": "A watermelon is green outside and red inside. Often the team does not dare to report bad news, or the report makes it look better than it is. So do not ask only for the colour, but also what was finished this week and what is still going wrong."
         },
         {
-          "lintOk": "A sudden rise in meetings is a warning sign a colleague might name; it is not one of the three red flags.",
-          "q": "A software supplier has been building for months. You want to know whether anything really works, apart from what he says about it. Which signal is then the most worrying?",
+          "q": "A supplier has been building software for your project for eight months, and you have not seen any of it work yet. In one week four things strike you. Which signal weighs heaviest?",
           "options": [
-            "He has not shown anything that works",
-            "He has said “almost done” for weeks",
-            "He suddenly plans more meetings",
-            "He gives vague answers to questions"
+            "He shows the screens on slides, and not the real thing",
+            "He moves the delivery back by a week for the second time",
+            "He has a different contact person for the second time",
+            "He answers a question about faults by saying it will be fine"
           ],
-          "answer": "He has not shown anything that works",
-          "why": "After months of building there must be something to see, however small. If there is not, probably nobody knows whether it works. “Almost done” and vague answers are a warning too, but those are words. So ask for a demo with real data."
+          "answer": "He shows the screens on slides, and not the real thing",
+          "why": "After eight months there must be something that really works, however small. Slides show what was thought up, not what runs. The other three are warnings too, but you can ask about those. So ask for a demo with real data."
         },
         {
           "q": "You spot one red flag in a project, for example a demo that keeps being postponed. What is the right response?",
@@ -3779,15 +3778,17 @@ export default {
       "title": "Learning a new field fast",
       "pre": [
         {
-          "q": "You start next month on a project in a field you don’t know: grid connections. What is the most useful first step?",
+          kind: 'best',
+          "q": "In three days you have your first meeting about grid connections, a field you do not know. You already have the project documents, but you stumble over the jargon. What is the best first step?",
           "options": [
-            "Find the ten words the project keeps using and learn why each matters",
-            "Read a grid engineering textbook cover to cover before your first day there",
-            "Wait for the kick-off, where the experts will explain the basics",
-            "Take an online course in electrical engineering first"
+            "Look up ten words that keep coming back in the documents",
+            "Read an introduction to power grids, a chapter per evening",
+            "Spend a day with a technician who makes connections",
+            "Make a drawing of the grid and ask an expert about it"
           ],
-          "answer": "Find the ten words the project keeps using and learn why each matters",
-          "why": "The same words come back in each meeting. If you know them, you can follow the talk and ask good questions. A whole book or a course takes weeks, and much of it you don’t need for this project. If you wait for the kick-off, you won’t understand much there."
+          "answer": "Look up ten words that keep coming back in the documents",
+          close: 'Spend a day with a technician who makes connections',
+          "why": "With those ten words you can follow the first meeting and ask questions. A day with a technician is best when you know the words already; now most of it would pass you by. Drawing comes after that. A book gives you a lot this project does not need."
         }
       ],
       "parts": [
@@ -3894,16 +3895,16 @@ export default {
           "why": "You know the words by now, so you can try to draw how the parts connect. Where the expert corrects something you were wrong, and that is the fastest way to learn it. More words do not show that connection. If you present risks now, you cannot yet answer the questions."
         },
         {
-          "q": "You build a glossary in a new field. What should a glossary entry contain?",
+          "q": "You start on a project about grid connections and make your own word list, so that you can follow the meetings. Which line helps you most with that?",
           "hint": "Think of a word you looked up and still forgot. What was missing?",
           "options": [
-            "The term, so the list stays short",
-            "The term, a one-line meaning and an example",
-            "The full definition from the technical standard",
-            "The term and the name of the expert who uses it"
+            "“Grid congestion: see chapter 4 of the standard.”",
+            "“Grid congestion: the grid is full, so hall 3 gets no power yet.”",
+            "“Grid congestion: scarcity of transport capacity at a grid level.”",
+            "“Grid congestion: a problem of the grid operator.”"
           ],
-          "answer": "The term, a one-line meaning and an example",
-          "why": "With one line you can look it up quickly during a meeting. The example shows how the word turns up in your project. A definition from a standard is precise, but often so long and technical that it helps little when you do not yet know the field."
+          "answer": "“Grid congestion: the grid is full, so hall 3 gets no power yet.”",
+          "why": "One line in plain words is quick to look up, and the example shows what it does in your project. The official description is more precise and fits in a contract. But if you do not know the field, you have to look up three more words in it."
         },
         {
           "q": "You are new on a project and draw how you think the system works. An expert goes through your drawing with a red pen. Why does that teach you more than his explanation?",

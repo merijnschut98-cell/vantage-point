@@ -538,10 +538,10 @@ export default {
           why: 'Ieder project apart is misschien prima, maar de ploegleiders krijgen ze alle vier tegelijk, naast hun gewone werk. Dan blijft er niets hangen. Dat ligt niet aan hun houding: ook wie graag verandert, kan maar een paar dingen tegelijk leren. Spreid de projecten dus.',
         },
         {
-          q: 'Een groot programma is in blokken geknipt. Het eerste blok is klaar en de gebruikers werken er een maand mee. Nu kijkt de directie ernaar. Wat beslist ze dan vooral?',
-          options: ['Of het programma doorgaat, verandert, wacht of stopt', 'Welke leverancier het volgende blok gaat uitvoeren', 'Hoe het geld voor het programma over de teams verdeeld wordt', 'Wie een bonus krijgt omdat het blok op tijd klaar was'],
-          answer: 'Of het programma doorgaat, verandert, wacht of stopt',
-          why: 'Na een maand zie je of het werkt en of mensen het gebruiken. Dit is het moment om te stoppen of iets te veranderen, want aan het volgende blok is nog geen geld uitgegeven. Geld verdelen of een leverancier kiezen heeft pas zin als je doorgaat.',
+          q: 'Het eerste blok van een programma is een maand klaar, maar de helft werkt nog op de oude manier. De ploegleiders komen tijd tekort. Volgende week begint blok twee op dezelfde vloer. Wat kan de directie het best besluiten?',
+          options: ['Blok twee laten wachten tot blok één echt gebruikt wordt', 'Blok twee volgens plan starten, met extra training erbij', 'Blok twee kleiner maken, en volgende week toch beginnen', 'Het programma stoppen, want blok één wordt niet gebruikt'],
+          answer: 'Blok twee laten wachten tot blok één echt gebruikt wordt',
+          why: 'Klaar is nog niet in gebruik, en de ploegleiders kunnen er nu niets bij hebben. Ook extra training of een kleiner blok kost hun tijd. Kleiner maken past als blok één al goed loopt. Stoppen is te vroeg na een maand. Zo’n besluit neem je bij de tranche-review, tussen twee blokken.',
         },
         {
           q: 'Een vestiging staat hooguit 4 punten verandering per groep per kwartaal toe. De planners krijgen in één kwartaal een nieuw planningssysteem (score 3), een nieuw ploegenrooster (score 2) en een nieuwe rapportagetool (score 1). Zit dat boven de grens, en zo ja: hoeveel punten?',
@@ -1125,11 +1125,11 @@ export default {
           why: 'Een wettelijk verplicht project doe je, ook als het weinig oplevert. Vergelijken met andere projecten heeft dan geen zin. Haal eerst de dagen en het geld ervoor weg, dan zie je wat er echt over is om te verdelen. Houd het wel zo klein als mag.',
         },
         {
-          q: 'Je kiest projecten op score, en kleine, veilige projecten winnen steeds. Voor het werk dat het bedrijf over vijf jaar nodig heeft, blijft geen tijd over. Wat helpt daar het best tegen?',
+          q: 'Je verdeelt 1.000 projecturen op score. Kleine, veilige projecten winnen, en die maken de uren op. Werk dat het bedrijf over vijf jaar nodig heeft, scoort laag en komt nooit aan de beurt. Welke afspraak lost dat op?',
           hint: 'Wat zorgt ervoor dat kleine projecten die tijd niet meer kunnen opmaken?',
-          options: ['De projecten in groepen verdelen, met één sponsor per groep', 'Vooraf een deel van de tijd apart zetten voor dat soort werk', 'De drie grootste projecten voortaan laten voorgaan', 'Een deel van de tijd vrijhouden voor projecten met spoed'],
-          answer: 'Vooraf een deel van de tijd apart zetten voor dat soort werk',
-          why: 'Dat deel kan niet meer op gaan aan kleine klussen, en je vergelijkt voortaan alleen soortgelijke projecten met elkaar. Dit heet werken met strategische potjes. Het grootste project is niet vanzelf het belangrijkste, en tijd voor spoed gaat juist naar het werk van nu.',
+          options: ['“Per groep projecten bepaalt één sponsor de volgorde.”', '“Van de 1.000 uur gaan er 200 naar werk voor later.”', '“Een groot project krijgt een extra punt op de score.”', '“Van de 1.000 uur blijven er 200 vrij voor spoed.”'],
+          answer: '“Van de 1.000 uur gaan er 200 naar werk voor later.”',
+          why: 'Die 200 uur kan niemand meer aan kleine klussen besteden, en binnen dat deel vergelijk je werk voor later met elkaar. Dit heet werken met strategische potjes. Een extra punt helpt grote projecten, en groot is niet hetzelfde als belangrijk voor later. Uren voor spoed gaan juist naar het werk van nu.',
         },
         {
           q: 'Een fabriek heeft € 5,2 miljoen capex, waarvan verplichte projecten € 1,2 miljoen kosten. De rest wordt verdeeld: 45% draaien, 35% verbeteren en 20% groeien. Hoeveel gaat er naar verbeteren?',
@@ -1649,11 +1649,10 @@ export default {
       title: 'Onafhankelijke toetsing en het PMO',
       pre: [
         {
-          lintOk: 'De leverancier is dagelijks ter plekke en lijkt het beste zicht te hebben, maar heeft belang bij groen; dat test deze vraag.',
-          q: 'Een ERP-programma van € 6 miljoen meldt al negen maanden groen. Wie kan de directie het best vertellen of dat groen echt is?',
-          options: ['De programmamanager, die de details van het programma het best kent', 'De ERP-leverancier, wiens consultants dagelijks op locatie zijn', 'Iemand die los staat van het programma, zoals een reviewer', 'De afdeling finance, die de facturen van het programma controleert'],
-          answer: 'Iemand die los staat van het programma, zoals een reviewer',
-          why: 'Hij hoeft het programma niet mooier te maken dan het is, dus hij durft ook slecht nieuws te melden. De programmamanager en de leverancier weten veel, maar krijgen zelf last van een rode status. Finance ziet de facturen, niet of het systeem werkt.',
+          q: 'Een ERP-programma (nieuwe bedrijfssoftware) meldt al negen maanden groen. Op de vloer hoort de directeur andere verhalen. Volgende maand moet hij beslissen over de start. Wie laat hij nu het best naar de status kijken?',
+          options: ['Het projectbureau, dat de maandrapporten zelf samenstelt', 'De leverancier, die het systeem al dertig keer invoerde', 'Een manager van een zusterbedrijf, die het programma niet kent', 'De afdeling finance, die de facturen van het programma betaalt'],
+          answer: 'Een manager van een zusterbedrijf, die het programma niet kent',
+          why: 'Hij heeft geen belang bij groen en durft dus ook slecht nieuws te melden. De leverancier heeft de meeste ervaring, maar een rode status kost hem geld. Het projectbureau zou zijn eigen rapport beoordelen. Finance ziet de facturen, niet of het systeem werkt. Vraag de leverancier wel om uitleg bij wat de reviewer vindt.',
         },
       ],
       parts: [
@@ -2242,10 +2241,11 @@ export default {
       title: 'Realistische businesscases',
       pre: [
         {
-          q: 'Onderzoekers bekeken zo’n 16.000 projecten. Van iedere 200 bleven er zo’n 17 binnen budget en tijd. Bij maar één van die 200 kwam er ook uit wat beloofd was. Wat leer je daarvan voor je eigen project?',
-          options: ['Budget en tijd halen is genoeg, want dan komt de rest vanzelf', 'Ook als je budget en tijd haalt, moet je op de baten blijven letten', 'Budget en tijd halen lukt bijna niemand, dus daar hoef je niet op te letten', 'Met meer budget en tijd komt er meestal wel uit wat beloofd was'],
-          answer: 'Ook als je budget en tijd haalt, moet je op de baten blijven letten',
-          why: 'Van die 17 projecten die netjes binnen budget en tijd bleven, haalden er 16 niet wat beloofd was. Klaar zijn is dus iets anders dan er iets aan hebben. Blijf na de oplevering meten en spreek af wie dat doet. De cijfers komen van Flyvbjerg en Gardner (2023).',
+          lintOk: 'De opties zijn gesproken antwoorden aan de sponsor; “het” is het project uit de vraag',
+          q: 'Je project is klaar, binnen budget en tijd. De sponsor zegt: “Dan is het geslaagd.” Uit onderzoek ken je dit cijfer: van iedere 17 projecten die dat lukt, levert er maar één ook op wat beloofd was. Wat antwoord je?',
+          options: ['“Klopt. Laten we opschrijven hoe ons dat gelukt is.”', '“Dat weten we pas als we de besparing gemeten hebben.”', '“Klopt, als de gebruikers bij de start tevreden zijn.”', '“Dat weten we pas als de stuurgroep het heeft goedgekeurd.”'],
+          answer: '“Dat weten we pas als we de besparing gemeten hebben.”',
+          why: 'Op tijd klaar zijn is iets anders dan er iets aan hebben. Meet dus door na de oplevering, en spreek af wie dat doet. Tevreden gebruikers zijn een goed teken, maar de besparing is daarmee nog niet binnen. De cijfers komen uit de database van Flyvbjerg: 8,5% haalt budget en tijd, 0,5% ook de baten.',
         },
       ],
       parts: [
@@ -2330,11 +2330,11 @@ export default {
           why: 'De eerdere projecten leverden 1,5 ÷ 2,0 = 75%, en 75% van € 640k is € 480k. € 640k houdt de belofte aan, € 160k is het deel dat tekortschoot en € 853k deelt door 75% in plaats van te vermenigvuldigen.',
         },
         {
-          q: 'Een nieuwe machine draait al ruim een jaar. Het project is afgesloten en het team werkt ergens anders. Toch vergelijk je nu wat de machine oplevert met wat er vooraf beloofd was. Waarom?',
+          q: 'Een nieuwe machine bespaart na een jaar maar de helft van wat beloofd was. Technisch draait hij goed, en het project is gesloten. Nu vraagt een andere hal net zo’n machine aan. Wat doe je met dit resultaat?',
           hint: 'Vraag je af wat je na een jaar weet dat bij de goedkeuring nog onbekend was.',
-          options: ['Om te bepalen of de projectleider het goed heeft gedaan', 'Om het project officieel af te kunnen sluiten', 'Om het project over te doen als het tegenvalt', 'Om een volgende investering eerlijker te schatten'],
-          answer: 'Om een volgende investering eerlijker te schatten',
-          why: 'Leverde de machine maar de helft op, dan weet je dat je bij de volgende aanvraag voorzichtiger moet rekenen. Daar is het voor. Gebruik je het om de projectleider te beoordelen, dan gaat iedereen de cijfers mooier maken en leer je niets.',
+          options: ['De projectleider vragen waarom hij te veel beloofd heeft', 'Het oude project heropenen tot de besparing er wel is', 'De nieuwe aanvraag afwijzen, omdat de vorige ook tegenviel', 'De nieuwe aanvraag narekenen met de besparing van nu'],
+          answer: 'De nieuwe aanvraag narekenen met de besparing van nu',
+          why: 'Ook met een lagere besparing kan de tweede machine de moeite waard zijn, en dat zie je pas als je rekent. Afwijzen kan de uitkomst zijn, maar niet het begin. Reken je mensen op het verschil af, dan maken ze de volgende cijfers mooier. Zo’n terugblik heet een evaluatie na de investering.',
         },
       ],
       practice: [

@@ -964,15 +964,15 @@ export default {
           "why": "De mediaan, de middelste week, schuift niet mee met één uitschieter, en 46 is het echte aantal draaiweken. Maar een rustige zomer lijkt niet op de rest van het jaar. Zonder correctie reken je die rust door naar de drukke maanden, en dan klopt het bedrag niet."
         },
         {
-          "q": "De controller vraagt hoe zeker je jaarbedrag is. Het effect is gemeten op ongeveer 60.000 euro, maar het hangt af van het drukke najaar en de aanloop. Hoe presenteer je het?",
+          "q": "Je project levert naar schatting 60.000 euro per jaar op. Bij een rustig najaar wordt het 45.000, en als iedereen snel inwerkt 70.000. De controller wil zelf kunnen nagaan hoe zeker het is. Hoe zet je het in je rapport?",
           "options": [
-            "Als één bedrag van 60.000 euro, met de berekening in de bijlage",
-            "Als het laagste bedrag dat je zeker weet, zonder de aannames erbij",
-            "Als een bandbreedte van 45.000 tot 70.000 euro, met de aannames erbij",
-            "Als een percentage van de nulmeting, zodat de controller het zelf in euro zet"
+            "Als 60.000 euro, met de berekening in de bijlage",
+            "Als minstens 45.000 euro, met de berekening in de bijlage",
+            "Als 45.000 tot 70.000 euro, met de aannames erbij",
+            "Als 60.000 euro, met een marge van tien procent"
           ],
-          "answer": "Als een bandbreedte van 45.000 tot 70.000 euro, met de aannames erbij",
-          "why": "Een bandbreedte met aannames laat zien wat je weet en wat niet. De controller kan elke aanname zelf checken; een schijnzeker bedrag valt bij de eerste vraag om."
+          "answer": "Als 45.000 tot 70.000 euro, met de aannames erbij",
+          "why": "Met de bandbreedte en de aannames ziet de controller waar het van afhangt, en kan hij het najaar zelf inschatten. Minstens 45.000 is veilig, en past als hij alleen een ondergrens voor zijn begroting vraagt. Een vaste tien procent komt nergens vandaan."
         },
         {
           "q": "Door je project draait een lijn die alles verkoopt 5 uur per week extra, 40 weken per jaar. Elk uur levert na de variabele kosten 320 euro op. Het eerste jaar haal je pas 60% van dat effect. Hoeveel levert dat eerste jaar op?",
@@ -1969,26 +1969,26 @@ export default {
           "why": "De projectleider bereidt de afsluiting voor en stelt hem voor; de stuurgroep, die het project ook ooit startte, besluit."
         },
         {
-          "q": "Je sluit een project af. De nieuwe werkwijze werkt, maar alleen de dagploeg is erin getraind. ’s Avonds kan het dus nog misgaan. Wat doe je daarmee bij de afsluiting?",
+          "q": "Je project stopt vrijdag. In de avondploeg kan maar één operator met de nieuwe werkwijze overweg. Is hij ziek, dan kan het misgaan. Meer mensen opleiden kan dit jaar niet. Waar zet je dat neer?",
           "options": [
-            "Van de risicolijst halen, want de training in de nieuwe werkwijze is gegeven",
-            "Op de probleemlijst van het project laten staan, want het speelt nu al",
-            "Als beperking in het eindrapport zetten, zonder dat iemand er eigenaar van wordt",
-            "Op de risicolijst van de afdeling zetten met een eigenaar, en het de klant ook zeggen"
+            "Op de openpuntenlijst, als taak met een einddatum",
+            "In het eindrapport, bij de beperkingen van het project",
+            "Op de risicolijst van je bureau, met jou als eigenaar",
+            "Op de risicolijst van de afdeling, bij de ploegleider"
           ],
-          "answer": "Op de risicolijst van de afdeling zetten met een eigenaar, en het de klant ook zeggen",
-          "why": "Het project stopt, dus een lijst van het project leest straks niemand meer. De afdeling blijft, en een eigenaar kan de avondploeg laten trainen. Wat na je maatregelen aan risico overblijft, heet een restrisico."
+          "answer": "Op de risicolijst van de afdeling, bij de ploegleider",
+          "why": "Het kan nog gebeuren en niemand kan het nu oplossen: dat is een risico, geen taak. De openpuntenlijst past zodra de opleiding wel gepland kan worden. Na vrijdag is er geen project meer, dus moet iemand van de afdeling erop letten. Wat overblijft na je maatregelen heet een restrisico."
         },
         {
-          "q": "Een jaar na het project wil een nieuwe lijnmanager de buffer van twee pallets afschaffen. Hij kent de reden ervoor niet. Welk stuk moest daarvoor bij de afsluiting naar het archief?",
+          "q": "Bij een project koos de stuurgroep een buffer van twee pallets in plaats van één. Een jaar later wil een nieuwe manager hem afschaffen, want niemand weet nog waarom hij er staat. In welk stuk had hij dat kunnen vinden?",
           "options": [
-            "De besluitenlijst, met wat er besloten is, door wie en waarom",
-            "Het issuelog, met de problemen die tijdens het project speelden",
-            "De openpuntenlijst, met per punt een eigenaar en een datum",
-            "Het afsluitingsbericht aan iedereen die met het project te maken had"
+            "In de besluitenlijst van het project",
+            "In de probleemlijst van het project",
+            "In de risicolijst van het project",
+            "In het lessenrapport van het project"
           ],
-          "answer": "De besluitenlijst, met wat er besloten is, door wie en waarom",
-          "why": "De reden achter een besluit is na een jaar vergeten. Wie de besluitenlijst kan nalezen, draait een goed besluit niet per ongeluk terug."
+          "answer": "In de besluitenlijst van het project",
+          "why": "In de besluitenlijst staat wat er gekozen is, door wie en waarom. Daarom gaat die naar het archief. De risicolijst noemt misschien de storing waar de buffer tegen helpt, maar niet waarom het er twee werden. Het lessenrapport is voor een volgend project."
         },
         {
           "q": "Je sluit de verhuizing van een magazijn af en loopt het risicoregister door. Welk van deze risico’s mag je als vervallen schrappen?",
@@ -2969,15 +2969,17 @@ export default {
           "why": "Mensen openen de kennisbank niet eens, dus sneller zoeken helpt weinig. Aan de leeftijd ligt het ook niet: zelfs wie de nieuwste les vindt, weet nog niet wat hij moet doen. Een les moet concreet zijn en naar het werk komen. Zet haar daarom in het sjabloon of de checklist die mensen toch al gebruiken."
         },
         {
-          "q": "Na een bouwproject heeft je team achttien lessen op post-its. Het bureau heeft een startsjabloon, een afsluitchecklist en een maandelijkse kennissessie. Wat is de beste aanpak?",
+          kind: 'best',
+          "q": "Na een project heeft je team achttien lessen. Je wilt dat ook collega’s die er niet bij waren, hun volgende project anders doen. Het vorige lessenrapport is door niemand geopend. Wat is de beste aanpak?",
           "options": [
-            "Alle achttien in het lessenrapport zetten, met per les twee zinnen uitleg",
-            "De achttien ordenen op thema en per thema één verhaal vertellen in de kennissessie",
-            "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de checklist",
-            "Er zes kiezen en de rest in het lessenrapport zetten, zonder eigenaren"
+            "De achttien lessen per thema ordenen in een nieuw lessenrapport",
+            "De drie sterkste als verhaal vertellen in de maandelijkse kennissessie",
+            "De drie sterkste als regel opnemen in het sjabloon voor de start",
+            "De achttien verdelen, zodat ieder teamlid er een paar doorvertelt"
           ],
-          "answer": "Er drie kiezen, elk met een eigenaar en een plek in het sjabloon of de checklist",
-          "why": "Drie lessen die in het werk landen veranderen meer dan achttien die in een rapport blijven staan. Zes lessen zonder eigenaar komen niet verder dan het rapport, en elke les erbij maakt het opvolgen zwaarder. Achttien lessen op post-its zijn een maand later vooral achttien post-its."
+          "answer": "De drie sterkste als regel opnemen in het sjabloon voor de start",
+          close: 'De drie sterkste als verhaal vertellen in de maandelijkse kennissessie',
+          "why": "Het sjabloon gebruikt iedereen die een project begint, ook wie jullie niet kent. Een verhaal blijft beter hangen en is het best als mensen eerst moeten geloven dat het nodig is, maar wie die sessie mist, hoort het niet. Geef elke les ook een eigenaar."
         }
       ],
       "practice": [
@@ -3957,15 +3959,16 @@ export default {
           "why": "De afbouw is klaar als de eigenaar het werk alleen doet. Een maand zelf, met haperingen en al, laat dat zien. Een mening van het team, een maand met jou ernaast of één geslaagde keer doet dat niet."
         },
         {
-          "q": "Je werk bij de klant loopt af en je wilt geen afhankelijkheid achterlaten. Welke vraag stel je bij elke taak die je nu doet?",
+          lintOk: 'Vastleggen is een echte zorg bij vertrek; de vraag zegt dat de handleiding er al is.',
+          "q": "Over zes weken vertrek je bij een klant. Voor je taken ligt er een heldere handleiding, maar niemand van de klant heeft ze ooit zelf gedaan. Welke vraag stel je nu bij elke taak?",
           "options": [
-            "Wie kan dit na mij doen, en wat moet die persoon daarvoor kunnen?",
-            "Hoe leg ik dit zo vast dat de klant mij kan bellen als er iets misgaat?",
-            "Welke taak houd ik het langst zelf, zodat de kwaliteit gewaarborgd blijft?",
-            "Welke taak geef ik door aan een collega van mijn bureau?"
+            "Wie van de klant kan dit straks doen, en wat moet hij nog oefenen?",
+            "Waar staat dit beschreven, en wie weet dat straks te vinden?",
+            "Hoe lang blijf ik hiervoor bereikbaar, en op welke dagen?",
+            "Welke collega van mijn bureau kan dit straks van mij overnemen?"
           ],
-          "answer": "Wie kan dit na mij doen, en wat moet die persoon daarvoor kunnen?",
-          "why": "Kennisoverdracht is een doel: vraag je bij elke taak wie het na jou kan, dan blijft het vermogen bij de klant. De andere vragen houden het werk bij jou of je bureau."
+          "answer": "Wie van de klant kan dit straks doen, en wat moet hij nog oefenen?",
+          "why": "De beschrijving is er al; wat ontbreekt is iemand die het kan. Laat die persoon het nu doen, terwijl jij er nog bent. Naar de vindplaats vragen helpt als mensen het werk al kennen. Bereikbaar blijven of een collega sturen houdt het werk bij jouw bureau."
         }
       ],
       "practice": [

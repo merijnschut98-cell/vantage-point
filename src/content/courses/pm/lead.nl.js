@@ -769,15 +769,15 @@ export default {
       title: 'Coalities en het informele netwerk',
       pre: [
         {
-          q: 'Volgens het organogram beslist de plantmanager. Wat moet je nog meer begrijpen voor een grote verandering over afdelingen heen?',
+          q: 'De plantmanager en de afdelingshoofden steunen een grote verandering. Bij de vorige was dat ook zo, maar op de werkvloer deed toen bijna niemand mee. Wat zoek je dit keer als eerste uit?',
           options: [
-            'Het informele netwerk: bij wie mensen om advies gaan, en wie ze vertrouwen',
-            'Hoe de stuurgroep is samengesteld, want die keurt de verandering goed',
-            'De plannen van HR, omdat HR het organogram beheert',
-            'De mening van de grootste klant, omdat die de verandering uiteindelijk betaalt',
+            'Bij wie mensen op de vloer om raad gaan als ze twijfelen',
+            'Wie er namens de afdelingen in de stuurgroep zit',
+            'Welke doelen de afdelingen dit jaar moeten halen',
+            'Hoeveel andere veranderingen er al op de vloer lopen',
           ],
-          answer: 'Het informele netwerk: bij wie mensen om advies gaan, en wie ze vertrouwen',
-          why: 'De plantmanager kan ja zeggen, terwijl iedereen eerst bij een ervaren monteur vraagt wat die ervan vindt. Weet je wie dat is, dan praat je ook met hem. Dat staat niet in een organogram.',
+          answer: 'Bij wie mensen op de vloer om raad gaan als ze twijfelen',
+          why: 'De bazen zeiden de vorige keer ook ja, dus daar zat het niet. Iedereen vraagt eerst aan een ervaren collega wat die ervan vindt. Weet je wie dat is, dan praat je ook met hem. Te veel veranderingen tegelijk kan ook meespelen; dat hoor je het snelst van diezelfde mensen.',
         },
       ],
       parts: [
@@ -955,15 +955,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Je sponsor zegt voor de derde keer een afspraak af en laat de stuurgroep door een plaatsvervanger doen. Wat is de beste volgende stap?',
+          kind: 'best',
+          lintOk: 'Een overzicht sturen is wat velen zouden doen; het laat niet zien waarom de sponsor wegblijft.',
+          q: 'Je sponsor zegt voor de derde keer een afspraak af en stuurt een vervanger naar de stuurgroep. Volgende maand heb je zijn besluit over het budget nodig. Je weet niet wat er speelt. Wat is de beste volgende stap?',
           options: [
-            'Vragen of dit project nog in zijn top drie staat en dan nieuwe afspraken maken',
-            'De sponsor meteen vervangen door een tweede senior steunpilaar',
-            'Wachten tot hij zelf weer tijd heeft voor het project en het dan oppakken',
-            'De plaatsvervanger vragen de rol van sponsor over te nemen in het project',
+            'Hem vragen of het project nog in zijn top drie staat',
+            'Een tweede directeur zoeken die het project ook steunt',
+            'De vervanger vragen om volgende maand te beslissen',
+            'Hem een kort overzicht sturen van wat er op hem wacht',
           ],
-          answer: 'Vragen of dit project nog in zijn top drie staat en dan nieuwe afspraken maken',
-          why: 'Eerst weten of de aandacht echt weg is, en dan afspraken maken. Een tweede steunpilaar is goed als aanvulling, maar de sponsor meteen vervangen slaat die vraag over en raakt de relatie die je nog nodig hebt.',
+          answer: 'Hem vragen of het project nog in zijn top drie staat',
+          close: 'Een tweede directeur zoeken die het project ook steunt',
+          why: 'Eerst moet je weten of hij het te druk heeft of is afgehaakt; daarna maak je nieuwe afspraken. Een tweede directeur is het beste als hij binnenkort vertrekt. Doe je het nu achter zijn rug, dan raak je hem misschien kwijt. Een overzicht maakt niet duidelijk waarom hij wegblijft.',
         },
       ],
       situation: {
@@ -1778,15 +1781,17 @@ export default {
       title: 'Feedback die je raakt',
       pre: [
         {
-          q: 'Een senior partner noemt je workshop “chaotisch”. Jij vond dat het goed ging. Wat raden Stone en Heen aan om eerst te doen?',
+          kind: 'best',
+          q: 'Een senior partner noemt je workshop “chaotisch”. “Zie het als een tip,” zegt hij. Jij vond dat het goed ging en hebt geen idee waar hij op doelt. Wat is de beste eerste vraag?',
           options: [
-            '“Chaotisch” tegenspreken met de agenda die je vooraf stuurde',
-            'Andere deelnemers vragen of ze het met hem eens zijn',
-            'Uitzoeken wat hij zag: wat “chaotisch” voor hem betekent',
-            'Het accepteren en beloven dat je het volgende keer beter doet',
+            '“Vonden de andere deelnemers dat ook, denkt u?”',
+            '“Wat had ik volgens u anders moeten aanpakken?”',
+            '“Op welk moment zag u dat, en wat gebeurde er?”',
+            '“Is dit een tip, of weegt het mee in mijn beoordeling?”',
           ],
-          answer: 'Uitzoeken wat hij zag: wat “chaotisch” voor hem betekent',
-          why: '“Chaotisch” kan van alles betekenen: te veel onderwerpen, of een zaal die door elkaar praatte. Zolang je dat niet weet, kun je het niet tegenspreken en ook niet verbeteren. Daarna kun je nog steeds zeggen dat je het anders ziet.',
+          answer: '“Op welk moment zag u dat, en wat gebeurde er?”',
+          close: '“Wat had ik volgens u anders moeten aanpakken?”',
+          why: '“Chaotisch” kan van alles zijn: te veel onderwerpen, of een zaal die door elkaar praat. Vraag eerst wat hij zag, dan pas wat er anders moet. Dat laatste is de beste vraag als je de situatie al herkent. Zo begin je volgens Stone en Heen met begrijpen in plaats van oordelen.',
         },
       ],
       parts: [
@@ -4004,15 +4009,15 @@ export default {
           why: 'Mensen voelen zich veilig, dus ze durven best iets te zeggen. Maar niemand vraagt om beter, dus is er ook geen reden voor. Edmondson noemt dat de comfortzone. Leg de lat hoger en houd de sfeer zo; dan gaan ze leren.',
         },
         {
-          q: 'Een manager zegt dat psychologische veiligheid betekent dat niemand meer ergens op wordt aangesproken. Klopt dat?',
+          q: 'Een manager wil dat mensen fouten durven te melden. Hij denkt dat hij dan niemand meer mag aanspreken. Volgens onderzoeker Amy Edmondson mag dat soms wel. Wie van deze vier mag hij erop aanspreken?',
           options: [
-            'Ja: mensen aanspreken zou ze bang maken om iets te zeggen',
-            'Ja, voor fouten; de resultaten worden nog wel gecontroleerd',
-            'Nee, maar in de praktijk worden vooral de managers nog aangesproken',
-            'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
+            'De monteur die een verkeerd onderdeel plaatste en dat meldde',
+            'De planner die een nieuwe aanpak probeerde, die mislukte',
+            'De nieuwe operator die een stap miste die niemand hem leerde',
+            'De operator die een veiligheidsstap oversloeg om op tijd te zijn',
           ],
-          answer: 'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
-          why: 'Wie per ongeluk iets fout doet en dat meldt, krijgt geen straf. Wie expres zonder valbeveiliging werkt, spreek je daar wel op aan. Is dat verschil duidelijk, dan durven mensen hun fouten juist te noemen.',
+          answer: 'De operator die een veiligheidsstap oversloeg om op tijd te zijn',
+          why: 'Hij kende de regel en sloeg hem bewust over, en zo kan iemand gewond raken. Een eerlijke fout, een mislukte proef of een stap die je nooit leerde is informatie: daar vraag je door. Is die grens duidelijk, dan durven mensen hun fouten juist te noemen.',
         },
         {
           kind: 'match',
