@@ -1189,7 +1189,7 @@ export default {
         {
           q: 'In een werksessie maken planners een nieuwe weekroutine. De teamleider gaat er straks mee werken en beslist erover. Wat vraag je hem in de sessie te doen?',
           options: [
-            'De sessie leiden en de tijd bewaken',
+            'De sessie leiden en op de tijd letten',
             'Opschrijven wat de groep bedenkt',
             'Meepraten en de groep laten beslissen',
             'Bij de opening en bij het slot zijn',
@@ -2977,7 +2977,7 @@ export default {
           options: [
             'De lijst met de 12 gekozen ideeën rondsturen, met een planning',
             'De andere 18 ideeën bewaren voor een volgende sessie',
-            'De bedenkers van de 12 ideeën in het zonnetje zetten',
+            'De bedenkers van de 12 gekozen ideeën in het zonnetje zetten',
             'Vertellen welke ideeën hij wel en niet gebruikt, en waarom',
           ],
           answer: 'Vertellen welke ideeën hij wel en niet gebruikt, en waarom',
