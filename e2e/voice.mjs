@@ -335,6 +335,8 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   if (look.mic) {
     // leaving while recording releases the microphone
     await page.getByRole('button', { name: 'Opnieuw opnemen' }).click();
+    await page.locator('.voice-part .fc-front').waitFor(); // turned back
+    await page.waitForTimeout(600); // and takes a tap
     check(await page.locator('.spoken-rate').isHidden(), `${look.name}: the rating goes with the take`);
     await page.getByRole('button', { name: 'Opnemen', exact: true }).click();
     await page.locator('.voice-timer').waitFor();

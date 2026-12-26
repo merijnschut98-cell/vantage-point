@@ -178,6 +178,16 @@ test('a reply without a microphone: line by line, turn, again from the first lin
   w.vp.cleanup();
 });
 
+test('a reply with facts keeps them on the back', async () => {
+  const w = world(part({ kind: 'reply', text: 'De lijnen: 247 gram.', lines: ['Een?'], check: ['heldLine'], compare: 'none' }));
+  env.deny = true;
+  await w.press(t('replyStart'));
+  await w.press(t('voiceSaidIt'), TURN);
+  assert.ok(w.isBack());
+  assert.ok(w.face().querySelector('.voice-notes').textContent.includes('247 gram'));
+  w.vp.cleanup();
+});
+
 test('left during the turn or during the decode: nothing is drawn after', async () => {
   const w = world();
   await w.press(t('voiceRecord'));

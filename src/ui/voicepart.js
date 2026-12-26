@@ -446,9 +446,9 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       // Too little voice to count (a quiet mic, a far phone): say so, and let him go on by saying it aloud.
       if (!voiceDone(analysis, said)) kids.push(h('p', { class: 'notice', role: 'status' }, t('voiceTooQuiet')), saidButton('main'));
     }
-    // After the take he has the words in front of him again, also the lines he only heard.
+    // After the take he has the words in front of him again: the facts, and on a reply also the lines he only heard.
     if (reply) kids.push(...talk());
-    else kids.push(words());
+    kids.push(words());
     if (voiceDone(analysis, said)) {
       if (reply && v.after) kids.push(h('div', { class: 'voice-notes voice-after' }, h('p', { class: 'reply-who' }, t('replyAfter')), h('p', { lang: app.lang }, v.after)));
       kids.push(h('div', { class: 'voice-checks' }, h('h3', { class: 'small' }, t('voiceCheckTitle')), v.check.map(chooseBox)));

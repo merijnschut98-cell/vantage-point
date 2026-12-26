@@ -1322,6 +1322,8 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await look('with the take', 'take');
       // hidden mid-take: the microphone stops and nothing is kept
       await btn('Opnieuw opnemen').click();
+      await page.locator('.voice-part .fc-front').waitFor(); // turned back
+      await page.waitForTimeout(600); // and takes a tap
       await btn('Start en antwoord').click();
       await page.locator('.reply-on').waitFor();
       await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
@@ -1408,6 +1410,8 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       await page.locator('.voice-after').scrollIntoViewIfNeeded();
       await shot('after');
       await btn('Opnieuw opnemen').click();
+      await page.locator('.voice-part .fc-front').waitFor(); // turned back
+      await page.waitForTimeout(600); // and takes a tap
       await btn('Lees mee').click();
       check((await shown())[0] === lines[0] && await btn('Lees mee').count() === 0, '"Lees mee" shows the text at once');
     } else {
