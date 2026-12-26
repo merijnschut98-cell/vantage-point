@@ -263,11 +263,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Which of these parts mostly wear with age, so that their age helps to predict when they fail? Select all that apply.',
+          q: 'You are making a maintenance plan. Some parts you want to replace after a fixed number of hours, just before they are worn out. For which parts does that make sense? Select all that apply.',
           kind: 'all',
-          options: ['A brake pad', 'An electronic control board', 'A cutting tool', 'A drive belt'],
-          answers: ['A brake pad', 'A cutting tool', 'A drive belt'],
-          why: 'What rubs or cuts loses material at a steady pace, so age predicts the end. Electronics mostly fail at random.',
+          options: ['The brake pads of a forklift', 'The electronics in a controller', 'The cutting tools of a lathe', 'The drive belt of a fan'],
+          answers: ['The brake pads of a forklift', 'The cutting tools of a lathe', 'The drive belt of a fan'],
+          why: 'What rubs or cuts wears a little per hour, so its age tells you when it is worn out. A circuit board usually fails at a random moment, old or new. If you replace it on schedule, you swap a good one for a new one that may just as well fail tomorrow.',
         },
       ],
       situation: {
@@ -555,11 +555,11 @@ export default {
         },
         {
           lintOk: 'Written like a real line from a PM plan; it lacks a place, a tool and a limit, which is what the question tests.',
-          q: 'Which of these task lines are specific enough to carry out and to judge? Select all that apply.',
+          q: 'Two technicians check the same machine and report very different things. The tasks in the maintenance plan are often vague. Which tasks are clear enough to leave as they are? Select all that apply.',
           kind: 'all',
-          options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
+          options: ['Check the pump for leaks and vibration, report oddities', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox oil for wear at 500-hour intervals', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Measure the belt tension of the conveyor and adjust if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],
-          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “Report oddities”, “regularly” and “if needed” leave that open: every technician reads them differently.',
+          why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “At 500-hour intervals” says when to look, but not how much wear is too much. “If needed” and “oddities” mean something different to every technician.',
         },
         {
           q: 'You have deleted a good number of preventive jobs from a plant’s plan. What do you do to keep that safe?',
@@ -623,10 +623,10 @@ export default {
       title: 'TPM and autonomous maintenance',
       pre: [
         {
-          q: 'In TPM (Total Productive Maintenance, a Japanese approach to equipment care), who does the daily cleaning, inspection, lubrication and tightening of a machine?',
-          options: ['The operator', 'The technician', 'A dedicated lubrication crew', 'The team leader'],
-          answer: 'The operator',
-          why: 'The operator is at the machine all day and is the first to notice a leak, a noise or a loose bolt. This is called autonomous maintenance. The technician teaches the operator and keeps time for harder work.',
+          q: 'A machine has to be cleaned, checked and lubricated daily. A plant chooses TPM, a Japanese approach to prevent breakdowns. Who does that approach give this work to?',
+          options: ['The operator, who stands beside it all day long', 'The technician, who repairs the machine when it breaks', 'A fixed lubrication crew, who go round the machines', 'The team leader, who is responsible for the machines'],
+          answer: 'The operator, who stands beside it all day long',
+          why: 'The operator is the first to notice a leak, a strange noise or a loose bolt. The technician teaches the operator how to check and lubricate, and keeps time for harder work. This is called autonomous maintenance. The operator cleans and lubricates when the machine stands still and cannot start unexpectedly.',
         },
       ],
       parts: [

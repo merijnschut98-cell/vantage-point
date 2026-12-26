@@ -449,18 +449,18 @@ export default {
       said: 'Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”',
       recall: [
         {
-          q: 'Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit. Wat is de beste eerste zin?',
+          q: 'Je wilt bij een netbeheerder een digitale werkbon proberen. Je spreekt het hoofd administratie. Haar maandafsluiting loopt vaak uit, omdat de uren van de monteurs laat binnenkomen. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Wie staat er tegenover je, en waar heeft zij last van?',
           options: [
             '“Jij zit elke maand op de laatste uren te wachten.”',
             '“De monteurs vinden die papieren bon erg onhandig.”',
-            '“Ik wil graag een proef doen met een digitale bon.”',
+            '“Met een digitale bon is jouw maandafsluiting straks op tijd.”',
             '“Een digitale bon scheelt het hele bedrijf veel papier.”',
           ],
           answer: '“Jij zit elke maand op de laatste uren te wachten.”',
           close: '“De monteurs vinden die papieren bon erg onhandig.”',
-          why: 'Zij zit met die afsluiting, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider. Minder papier klinkt mooi, maar daar ligt zij niet wakker van. De proef vraag je als ze haar probleem heeft herkend.',
+          why: 'Zij herkent haar eigen maand, dus ze luistert. “Straks op tijd” klinkt sterker, maar dan verkoop je al een oplossing, en je belooft wat de proef nog moet laten zien. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider. Van minder papier ligt zij niet wakker.',
         },
         {
           q: 'Tom leidt de inpakafdeling. Je stelt hem voor om de dozen in het rek op maat te zetten. Welke zin noemt een voordeel voor hem?',

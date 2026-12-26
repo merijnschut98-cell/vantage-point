@@ -8,6 +8,8 @@ import { STRINGS } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
 
 installFakeDom();
+// Reduced motion: the card of the part turns at once (ui/voicepart.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 
 const SR = 16000;
 // 5 s: 200 Hz tone bursts of 1.2 s with 0.4 s silence between, plenty of voiced sound.

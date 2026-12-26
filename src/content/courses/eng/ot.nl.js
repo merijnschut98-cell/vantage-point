@@ -1213,20 +1213,20 @@ export default {
           "why": "Elke stap heeft de vorige nodig. Zonder telling heeft het MES niets te verzamelen, en zonder die verzamelde cijfers valt er niets terug te melden. Pas na die melding weet het ERP hoeveel er bij de voorraad komt. Een telfout onderaan komt dus vanzelf in de voorraad terecht."
         },
         {
-          "q": "Waardoor kan de voorraad in het bedrijfssysteem (ERP) afwijken van wat er echt in het schap ligt? Kies alle juiste antwoorden.",
+          "q": "Volgens het bedrijfssysteem (ERP) ligt er nog 400 kilo granulaat. In het schap ligt bijna niets. Jij zoekt uit hoe dat kan. Welke oorzaken zijn mogelijk? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Automatisch afboeken (backflush) met een oude stuklijst",
-            "Een recept dat bij de start naar de PLC gaat",
-            "Een gereedmelding in de verkeerde eenheid",
-            "Een PLC die de cycli telt",
-            "Een werkorder die in een goede volgorde is gepland"
+            "Het systeem boekt materiaal automatisch af met een oude stuklijst",
+            "Het recept ging bij de start naar de machinebesturing (PLC)",
+            "Iemand meldde de productie in de verkeerde eenheid",
+            "De machinebesturing (PLC) telt het aantal cycli",
+            "De orders zijn in een slimme volgorde gepland"
           ],
           "answers": [
-            "Automatisch afboeken (backflush) met een oude stuklijst",
-            "Een gereedmelding in de verkeerde eenheid"
+            "Het systeem boekt materiaal automatisch af met een oude stuklijst",
+            "Iemand meldde de productie in de verkeerde eenheid"
           ],
-          "why": "Backflush telt niet wat er echt verbruikt is, maar rekent: gemelde stuks maal de hoeveelheid uit de stuklijst. Is die lijst oud, dan gaat er te veel of te weinig af. Meld je dozen waar het ERP stuks verwacht, dan klopt de voorraad ook niet. Een recept of de volgorde van orders komt niet in die som voor."
+          "why": "Automatisch afboeken (backflush) telt niet wat er echt verbruikt is, maar rekent: gemelde stuks maal de hoeveelheid uit de stuklijst. Is die lijst oud, dan gaat er te veel of te weinig af. Meld je dozen waar het ERP stuks verwacht, dan klopt de voorraad ook niet. Een recept of de volgorde van orders komt niet in die som voor."
         }
       ],
       "situation": {
@@ -1621,15 +1621,15 @@ export default {
           "why": "Een koppeling kan stil stoppen: beide systemen werken nog, maar de berichten komen niet aan. Zonder eigenaar merkt niemand dat, of wijzen IT en de twee leveranciers naar elkaar. De eigenaar kijkt of de berichten doorkomen en regelt dat iemand een fout oplost. Hij hoeft dat niet allemaal zelf te doen."
         },
         {
-          "q": "Na de ochtendafstemming van MES tegen ERP: welk verschil moet je het meest zorgen baren?",
+          "q": "Elke ochtend vergelijk je de aantallen in het productiesysteem met die in de bedrijfsadministratie. Vandaag wijken vier lijnen af. Welk verschil zoek je als eerste uit?",
           "options": [
-            "Een klein verschil omdat de laatste dienst nog niet is teruggemeld",
-            "Een verschil dat verdwijnt zodra de late dienst is teruggemeld",
-            "Een klein verschil dat past bij de testcycli bij de ploegwissels",
-            "Een verschil dat elke week groeit en dat niemand kan verklaren"
+            "60 stuks, omdat de nachtdienst nog niet is teruggemeld",
+            "40 stuks, omdat lijn 3 de late dienst pas om tien uur meldt",
+            "25 stuks, evenveel als er bij de ploegwissel zijn getest",
+            "12 stuks; eergisteren 4 en gisteren 8, en niemand weet waarom"
           ],
-          "answer": "Een verschil dat elke week groeit en dat niemand kan verklaren",
-          "why": "Kleine, verklaarde verschillen zijn normaal. Een groeiend verschil zonder verklaring is een koppeling die stil faalt."
+          "answer": "12 stuks; eergisteren 4 en gisteren 8, en niemand weet waarom",
+          "why": "Voor de drie grotere verschillen is er een verklaring: die lossen op of zijn bekend. Een klein verschil dat elke dag groeit en dat niemand kan verklaren, wijst op een koppeling die berichten kwijtraakt zonder foutmelding. Wacht je, dan kloppen je voorraad en je planning steeds minder."
         }
       ],
       "practice": [
@@ -1824,15 +1824,15 @@ export default {
           "why": "Te ruim filteren kan de korte afwijking weghalen die een kwaliteitsprobleem verklaart."
         },
         {
-          "q": "Welke van deze metingen moet het vaakst worden uitgelezen?",
+          "q": "Een fabriek slaat vier metingen op in een database. Voor elke meting stel je in hoe vaak die wordt uitgelezen. Welke meting moet het vaakst?",
           "options": [
-            "De wandtemperatuur van een oven die langzaam opwarmt",
-            "De druk in een filter, waar pieken milliseconden duren",
-            "Het niveau van een grote opslagtank die in uren vol raakt",
-            "De buitentemperatuur bij de fabriekspoort, bewaard in de historian"
+            "De temperatuur van een oven, omdat die het product bepaalt",
+            "De druk in een leiding waar een klep ineens dichtslaat",
+            "Het niveau in een grote tank, omdat die niet mag overlopen",
+            "De buitentemperatuur, omdat die in de loop van de dag verandert"
           ],
-          "answer": "De druk in een filter, waar pieken milliseconden duren",
-          "why": "Het interval volgt de snelheid van het proces. Een piek van milliseconden vraagt snel uitlezen, terwijl trage temperaturen en niveaus veel minder vaak hoeven."
+          "answer": "De druk in een leiding waar een klep ineens dichtslaat",
+          "why": "Kies het interval op hoe snel iets verandert, niet op hoe belangrijk het is. Een drukpiek duurt milliseconden: lees je een keer per minuut, dan zie je hem niet. Een oven en een grote tank veranderen langzaam, dus daar mis je met een paar metingen per minuut niets."
         }
       ],
       "practice": [
@@ -2753,21 +2753,21 @@ export default {
           "why": "Een storing op de lijn kan bij vier partijen horen. Ligt het netwerk eruit, dan bel je IT. Doet de besturing raar, dan OT. Is een lager versleten, dan onderhoud. En klopt het ontwerp of de software van de machine niet, dan is de bouwer aan zet."
         },
         {
-          "q": "Een RACI-tabel laat per taak zien wie wat doet, met de letters R, A, C en I. Je maakt er een voor het updaten van lijn-pc’s. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "Zaterdag krijgen de lijn-pc’s een update. In de RACI-tabel staat: IT is R, de productieleider is A, de machinebouwer is C en de ploegleider is I. Wat klopt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "R is wie de update uitvoert",
-            "A moet de update zelf uitvoeren",
-            "C wordt vooraf om advies gevraagd",
-            "I hoort dat het gebeurt en beslist niet mee",
-            "C is de klant die voor de update betaalt"
+            "IT voert de update uit",
+            "De productieleider moet de update zelf uitvoeren",
+            "De machinebouwer geeft vooraf advies",
+            "De ploegleider krijgt bericht en beslist niet mee",
+            "De machinebouwer neemt het besluit over de update"
           ],
           "answers": [
-            "R is wie de update uitvoert",
-            "C wordt vooraf om advies gevraagd",
-            "I hoort dat het gebeurt en beslist niet mee"
+            "IT voert de update uit",
+            "De machinebouwer geeft vooraf advies",
+            "De ploegleider krijgt bericht en beslist niet mee"
           ],
-          "why": "De letters verdelen het werk: R doet het, C (consulted) adviseert vooraf en I (informed) krijgt bericht. A (accountable) is verantwoordelijk dat het goed gebeurt, maar kan het werk aan een ander overlaten. Zo weet je bij een kapotte pc wie je belt."
+          "why": "R (responsible) doet het werk. A (accountable) is ervoor verantwoordelijk dat het goed gebeurt en beslist, maar laat het werk aan een ander. C (consulted) geeft vooraf advies en I (informed) krijgt bericht. Gaat het zaterdag mis, dan weet je wie je belt en wie de knoop doorhakt."
         }
       ],
       "situation": {
@@ -3145,15 +3145,15 @@ export default {
           "why": "Je wilt weten wat er veranderd is sinds iedereen het ermee eens was. Dat is de laatst goedgekeurde versie. Is het programma in de PLC anders, dan heeft iemand iets gewijzigd zonder het vast te leggen. De allereerste versie van de bouwer mist alle wijzigingen die daarna wél goedgekeurd zijn."
         },
         {
-          "q": "Wat moet er gebeuren als een wijziging een veiligheidsfunctie raakt, zoals een lichtscherm?",
+          "q": "Een programmeur heeft het programma van een machine aangepast, ook het stuk voor het lichtscherm dat hem moet stoppen. De ploeg wil weer starten. Wat moet eerst gebeuren?",
           "options": [
-            "Niets extra aan de veiligheidsfunctie, als de machine daarna weer draait",
-            "De operator moet extra opletten bij die machine",
-            "De veiligheidsfunctie moet opnieuw gevalideerd worden",
-            "De machine moet een nieuwe CE-markering van de leverancier krijgen"
+            "Een proefronde draaien; loopt die goed, dan mag hij aan",
+            "Een reservekopie van het nieuwe programma maken",
+            "Testen of het lichtscherm de machine nog stopt",
+            "Voor de machine een nieuwe CE-markering aanvragen"
           ],
-          "answer": "De veiligheidsfunctie moet opnieuw gevalideerd worden",
-          "why": "Een veiligheidsfunctie moet aantoonbaar blijven werken, dus wordt ze opnieuw getest. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine (substantial modification)."
+          "answer": "Testen of het lichtscherm de machine nog stopt",
+          "why": "Een lichtscherm dat niet meer stopt, is levensgevaarlijk, en in een gewone proefronde zie je dat niet. Daarom wordt een veiligheidsfunctie na een wijziging opnieuw getest: valideren. Een reservekopie is ook nodig, maar beschermt niemand. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine."
         },
         {
           "q": "Een storing dwingt tot een snelle aanpassing van een PLC-programma. Wat is het verschil tussen zo’n spoedwijziging en een gewone wijziging?",
@@ -3353,15 +3353,15 @@ export default {
           "why": "OT onder IT geeft één netwerk- en securitybeleid. Het risico is dat de mensen die beslissen te weinig gevoel voor de productie hebben."
         },
         {
-          "q": "Een fabriek laat een integrator een systeem bouwen. Wie is volgens IEC 62443 de asseteigenaar?",
+          "q": "Een integrator bouwde de besturing van jullie fabriek. Nu blijkt er een beveiligingslek in te zitten, en dichten kost een dag stilstand. Wie beslist volgens de norm IEC 62443 of jullie met dat risico doordraaien?",
           "options": [
-            "De fabrikant van de PLC’s en de switches in de kast",
-            "De integrator die het systeem heeft ontworpen en gebouwd",
-            "Het bedrijf dat de installatie bezit en gebruikt",
-            "De overheid die de regels controleert"
+            "De fabrikant van de PLC’s, want het lek zit in zijn product",
+            "De integrator, want hij heeft het systeem ontworpen",
+            "De fabriek, want zij bezit en gebruikt de installatie",
+            "De overheid, want die controleert of de regels kloppen"
           ],
-          "answer": "Het bedrijf dat de installatie bezit en gebruikt",
-          "why": "De eigenaar gebruikt de installatie elke dag en heeft de schade als het misgaat, dus hij beslist welk risico hij accepteert. De integrator en de fabrikant hebben eigen taken bij het bouwen en leveren, maar zij kunnen die keuze niet voor hem maken."
+          "answer": "De fabriek, want zij bezit en gebruikt de installatie",
+          "why": "De norm noemt de fabriek de asseteigenaar. Zij heeft de schade als het misgaat, dus zij kiest welk risico ze accepteert. De fabrikant levert een update en de integrator helpt die plaatsen, maar zij beslissen niet voor de fabriek. Kan er iemand gewond raken, dan is doordraaien geen keuze: dan stop je."
         },
         {
           hint: 'Een stuurgroep stuurt. Welke van deze vier is sturen en niet zelf uitvoeren?',

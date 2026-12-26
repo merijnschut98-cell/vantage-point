@@ -448,10 +448,10 @@ export default {
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar. You sometimes hear it at home: the washing machine snaps a valve shut and the pipe gives a thud.',
         },
         {
-          q: 'A control valve throttles the flow of cooling water that a pump delivers. Which statements about such a valve are true? Select all that apply.',
+          q: 'A pump delivers cooling water and a control valve throttles the flow. That valve has been one third open all year. A colleague asks what is wrong with that. What do you tell him? Select all that apply.',
           kind: 'all',
-          options: ['If it is less than half open for most of the year, it is often too large', 'The more it is closed, the less pressure the valve takes away', 'If it is usually 85% open, it has been chosen too large', 'The pressure it takes away was first made by the pump, with electricity', 'The Kv value on the valve tells you how much pressure it can safely take'],
-          answers: ['If it is less than half open for most of the year, it is often too large', 'The pressure it takes away was first made by the pump, with electricity'],
+          options: ['The valve was probably chosen too large', 'Throttling more saves pressure in the valve', 'At 85% open the valve would be too large', 'The pressure the valve takes away first cost the pump electricity', 'The Kv value on the valve says how much pressure it can take'],
+          answers: ['The valve was probably chosen too large', 'The pressure the valve takes away first cost the pump electricity'],
           why: 'A valve that is too large has to close a long way to keep the flow small. The pump then makes pressure that the valve destroys again at once. At 85% open it is rather on the small side. The Kv value says how much water can pass, not how much pressure it can take.',
         },
         {
@@ -611,11 +611,11 @@ export default {
           why: 'In calm layers the friction keeps pace with the speed: 20% faster gives about 20% more drop. The 44% (1.2 × 1.2) belongs to swirling water, where the speed counts squared. So ask how a liquid flows before you calculate.',
         },
         {
-          q: 'A pipe is too tight: it loses too much pressure. Which statements about solutions are right? Choose all that apply.',
+          q: 'A water pipe in a plant is too tight: too much pressure is lost. Five colleagues have an idea. Who is right? Select all that apply.',
           kind: 'all',
-          options: ['Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'A smaller line costs less pumping energy', 'First measure the drop per section, so you tackle the real bottleneck'],
-          answers: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck'],
-          why: 'Two equal lines each carry half the flow, so the drop falls to about a quarter. A larger line does the same but needs a stop. A smaller line costs more pumping energy, not less.',
+          options: ['“A second, equal pipe does not help, because the same water flows”', '“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but replacing it means downtime”', '“A narrower pipe costs the pump less electricity”', '“First measure per section where the pressure is lost”'],
+          answers: ['“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but replacing it means downtime”', '“First measure per section where the pressure is lost”'],
+          why: 'With two equal pipes, half the water goes through each. The pressure loss then falls to about a quarter. A wider pipe helps too, but needs a stop. In a narrower pipe the pump has to work harder. Measuring keeps you from replacing the wrong section.',
         },
         {
           q: 'There are two plans for a new cooling water pipe. The thin pipe is cheaper, but the pump has to work harder for it. The thick one is dearer. What is the best question for choosing?',
@@ -1412,10 +1412,10 @@ export default {
           why: 'Energy saved = avoided power × running hours. Half the hours gives half the saving, whatever the loss per metre.',
         },
         {
-          q: 'Which of these materials conducts heat worst?',
-          options: ['Carbon steel', 'Stainless steel', 'Water', 'Mineral wool'],
-          answer: 'Mineral wool',
-          why: 'Mineral wool is full of small pockets of still air, and that passes on heat very badly: about 0.04 W per m per °C. Water is at 0.6, stainless steel at about 16 and carbon steel at about 50. That is why you wrap a hot pipe in wool, and why a bare steel pipe burns your hand.',
+          q: 'A hot pipe loses heat. You may put one layer of 5 cm around it. Four colleagues each name a material. Which keeps the heat in best?',
+          options: ['“Steel: it is so dense that little heat gets through”', '“Stainless: it feels cold, so it stops heat”', '“Water: it takes up a lot of heat and holds it”', '“Mineral wool: it holds air that cannot move”'],
+          answer: '“Mineral wool: it holds air that cannot move”',
+          why: 'Still air passes on heat very badly. Steel and stainless steel pass it on well: stainless feels cold because it draws the heat out of your hand. Water sits in between, but still lets through far more heat than wool. That is why you wrap a hot pipe in wool.',
         },
         {
           q: 'A thick, slow sauce flows through tubes. Hot water around the tubes warms it, but too slowly. Where can you best make the heat pass through faster?',
@@ -1435,19 +1435,19 @@ export default {
           why: 'A pan on the fire shows all three. Through the bottom, heat passes from particle to particle: conduction. The water circulates and carries it along: convection. And beside the flame you feel it without touching anything: radiation. The U-value is not a fourth way, but the total for a wall.',
         },
         {
-          q: 'Which statements about insulation are right? Choose all that apply.',
+          q: 'After a repair a valve at 150 °C is left bare. The mechanic thinks wrapping it again is not needed. Which answers to him are right? Select all that apply.',
           kind: 'all',
-          options: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          answers: ['The US Department of Energy advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
-          why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water instead of air and it stops working; the metal under it starts to rust. It also protects your hands. And valves often stay bare, because nobody wraps them again after a repair.',
+          options: ['“Above about 50 °C, insulating is the advice of the US Department of Energy”', '“Just polish it: shiny metal reflects the heat, that is enough”', '“Wrap it dry: wet insulation works badly and the metal starts to rust”', '“Do it for the energy; insulation does not help against burns”', '“Without an agreement, such a valve often stays bare for years”'],
+          answers: ['“Above about 50 °C, insulating is the advice of the US Department of Energy”', '“Wrap it dry: wet insulation works badly and the metal starts to rust”', '“Without an agreement, such a valve often stays bare for years”'],
+          why: 'Insulation works like a thick jumper: it holds air that cannot move. If it gets wet, there is water in that place. A bare valve keeps losing heat to the air around it, even if it shines. And it is dangerous: at 150 °C you burn your hand at once.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps for estimating the heat loss of bare pipes on a walk in the right order.',
+          q: 'In a factory you see hot steam pipes without insulation. You want to show the boss what wrapping them saves per year. In what order do you work?',
           kind: 'order',
-          items: ['Count the metres of bare pipe and the number of bare valves', 'Take a loss of about 500 W per metre and roughly 0.7 to 0.9 kW per valve', 'Multiply by the running hours for the kWh of heat a year', 'Convert it to gas and euros and propose insulation'],
-          why: 'The loss is per metre and per valve, so you have to count first. Then you know the power being lost right now. Only with the running hours does that become an amount of energy, and that you can turn into money. A rough estimate is enough to see whether insulating is worth it.',
+          items: ['Count the metres of bare pipe and the bare valves', 'Estimate with a rule of thumb per metre how much power leaks away', 'Multiply that power by the running hours: the heat per year', 'Convert that heat into gas and euros'],
+          why: 'The loss is per metre and per valve, so you count first. Then you know what is leaking away right now. Only with the running hours is that an amount per year, and an amount of money goes with that. A rough estimate is enough to see whether wrapping is worth it.',
         },
       ],
       situation: {
@@ -1914,11 +1914,11 @@ export default {
           why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
         },
         {
-          q: 'In a milk pasteuriser with a plate exchanger you want to recover more heat from the pasteurised milk. Which statements about that are right? Choose all that apply.',
+          q: 'A dairy warms cold raw milk with the heat of pasteurised milk, in a plate exchanger. It wants to add plates to save energy. What must it count on? Select all that apply.',
           kind: 'all',
-          options: ['More plates mean more area and more pressure drop', 'More regeneration reduces the product held up in the plant', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'With enough plates the efficiency goes above 100%', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
-          answers: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
-          why: 'Extra regeneration saves on two sides, but costs plates, pressure drop and more product held up in the plant, and the pressure safety rule still holds. An efficiency above 100% does not exist.',
+          options: ['The milk loses more pressure between the plates', 'There will be less milk in the plant', 'A stronger pump may be needed', 'It saves on heating and on cooling too', 'With enough plates it recovers more than 100% of the heat', 'The pasteurised side must stay at the higher pressure'],
+          answers: ['The milk loses more pressure between the plates', 'A stronger pump may be needed', 'It saves on heating and on cooling too', 'The pasteurised side must stay at the higher pressure'],
+          why: 'Extra plates save on two sides, but cost pressure, and more milk stands in the plant. Recovering more than 100% is impossible. If the pressure on the pasteurised side is too low, raw milk leaks in through a pinhole. That is dangerous for whoever drinks the milk.',
         },
         {
           q: 'A plant recovers waste heat with heat exchangers in four places. Yet its gas use stays high. You walk round to see why. What is the best first question?',
@@ -2071,11 +2071,11 @@ export default {
           why: 'Under higher pressure water boils only at a higher temperature, as in a pressure cooker. Steam then also turns back into water at that higher temperature: about 144 °C at 3 bar and 165 °C at 6 bar above the outside air. The familiar 100 °C holds only without extra pressure.',
         },
         {
-          q: 'At a steam system you sometimes see puffs of vapour that are flash steam. Which statements about flash steam are right? Choose all that apply.',
+          q: 'At a tank with condensate, the hot water that forms from steam, a white, wet plume comes out of an open pipe. A colleague says: “A steam trap must have failed.” What is true? Select all that apply.',
           kind: 'all',
-          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'With flash steam you see nothing for the first few centimetres', 'Flash steam forms with steam above 20 bar, not below', 'Some often comes out of the vent of a condensate tank'],
-          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'Some often comes out of the vent of a condensate tank'],
-          why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
+          options: ['The plume proves that a steam trap is stuck open', 'Part of the hot water boils, because the pressure is lower here', 'Live steam from a leak would look just the same', 'You get such a plume once the steam is above 20 bar', 'At this tank such a plume is normal; it need not be a leak'],
+          answers: ['Part of the hot water boils, because the pressure is lower here', 'At this tank such a plume is normal; it need not be a leak'],
+          why: 'This is called flash steam. In the pipe, hot condensate is under pressure. In the open tank that pressure is gone and part of it boils off. Live steam from a failed trap is clear for the first few centimetres; flash steam is white at once, lazy and wet. Keep your hand away: both are dangerously hot.',
         },
         {
           q: 'Steam pipes contain steam traps: valves that let water through and hold steam back. Some are broken and leak costly steam. You tackle that. Put the steps in order.',
@@ -2122,9 +2122,9 @@ export default {
       title: 'Cooling water, cooling towers and chillers',
       pre: [
         {
-          q: 'In an open cooling tower, how is most of the heat removed from the water?',
+          q: 'A white plume comes out of a factory’s cooling tower. Warm water falls from top to bottom through a stream of air. How does the water lose most of its heat there?',
           hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
-          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
+          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that cools with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
           why: 'It is the same as with sweat: when water evaporates, it takes heat with it. In the tower the warm water falls through a stream of air. A small part evaporates, which cools the rest. That is why you have to keep topping up water, and why such a tower can make colder water than a dry cooler.',
         },
@@ -2232,7 +2232,7 @@ export default {
           why: 'A chiller works like a fridge: the colder, the more electricity. A cooling tower can also supply water at 30 °C, and it only uses electricity for a fan and a pump. So you pay for cold the process does not need. Ask of every user of chilled water what temperature is really needed.',
         },
         {
-          q: 'Match each cooling method with what it does.',
+          q: 'A factory needs cooling water and gets four proposals from suppliers. The director asks you what each proposal actually does. What belongs together?',
           kind: 'match',
           pairs: [
             ['Once-through cooling', 'Uses water once and drains it'],
@@ -2286,10 +2286,10 @@ export default {
       title: 'Steam system losses, from boiler to trap',
       pre: [
         {
-          q: 'Where does a typical gas-fired steam boiler lose most of its heat?',
-          options: ['With the hot flue gas, up through the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
-          answer: 'With the hot flue gas, up through the stack',
-          why: 'A boiler is like a big kettle on the gas: the flame heats the water, but the hot air goes up past it. The hotter the smoke, the more gas you burn for nothing. The casing is insulated, and blowdown takes away only a little water. So look at the flue gas temperature first.',
+          q: 'A factory makes steam with a gas boiler and the gas bill is high. Four colleagues each point to a spot where heat gets away. Which spot usually costs the most?',
+          options: ['The stack: the burnt gases leave there', 'The casing: it gives off heat day and night', 'The water inlet: cooler water goes in there', 'The blowdown: boiling boiler water runs off there'],
+          answer: 'The stack: the burnt gases leave there',
+          why: 'The flame heats the water, but the burnt gases go up the stack hot. The hotter that flue gas, the more gas you burn for nothing. The casing is insulated and only a little water goes out through the blowdown. So look at the flue gas temperature first.',
         },
       ],
       parts: [
@@ -2373,9 +2373,9 @@ export default {
       said: 'What engineers say: “We drain half our condensate because one line might carry product. Put a conductivity probe on that line and bring the rest home.”',
       recall: [
         {
-          q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
-          options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
-          answer: 'Heat added per kg, boiler efficiency and fuel price',
+          q: 'Two factories make steam with a gas boiler. One pays far more for gas per tonne of steam than the other. Which three numbers do you ask for to explain that difference?',
+          options: ['Steam pressure, pipe length and the number of traps', 'Heat per kilo of steam, boiler efficiency and gas price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
+          answer: 'Heat per kilo of steam, boiler efficiency and gas price',
           why: 'Follow the euro. First: how much heat has to go into each kilo of water? Then: how much is lost in the boiler, because you have to burn extra gas for that. That is the efficiency. And then: what does that gas cost? Steam traps and running hours decide how much steam you need, not what a tonne costs.',
         },
         {
@@ -2397,11 +2397,11 @@ export default {
           why: 'Blowing it clean is there for safety: no gas may be left behind. So you never skip it. What you can do is make the boiler start less often, for example with a smaller boiler when demand is low. The outside also keeps losing heat, however little steam you make.',
         },
         {
-          q: 'A plant sends steam to its departments and brings back the hot water that is left (condensate). Which statements are right? Choose all that apply.',
+          q: 'You walk along a factory’s steam pipes with five people, looking for heat that is lost. Who is right? Select all that apply.',
           kind: 'all',
-          options: ['An unused branch that is kept hot loses heat too', 'At lower pressure, hot condensate partly turns back into steam you can use', 'Bare pipes lose heat with wet steam, not with dry steam', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed steam traps and bare pipes cost heat along the way'],
-          answers: ['An unused branch that is kept hot loses heat too', 'At lower pressure, hot condensate partly turns back into steam you can use', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed steam traps and bare pipes cost heat along the way'],
-          why: 'A hot pipe loses heat, whether the steam is wet or dry and whether anyone uses it or not. A leaking trap loses more steam at high pressure, so the DOE advises testing weekly to monthly there; at low pressure at least yearly. Steam that forms from hot condensate is called flash steam.',
+          options: ['“Nobody uses this branch, but it is hot, so it costs money”', '“At lower pressure we can get steam from hot condensate again”', '“Dry steam flows here, so a bare pipe does no harm”', '“We have to test the steam traps on high pressure more often”', '“A failed steam trap lets through steam we have already paid for”'],
+          answers: ['“Nobody uses this branch, but it is hot, so it costs money”', '“At lower pressure we can get steam from hot condensate again”', '“We have to test the steam traps on high pressure more often”', '“A failed steam trap lets through steam we have already paid for”'],
+          why: 'A hot pipe loses heat, whether the steam is wet or dry and whether anyone uses it or not. A failed trap loses more steam at high pressure, so you test more often there. Steam that forms from hot condensate is called flash steam, and you can catch it to heat something with.',
         },
         {
           q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best way to go about it?',
@@ -2413,7 +2413,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for building up the gas cost of a tonne of steam in the right order.',
+          q: 'An energy manager wants to know how much gas money goes into a tonne of steam. He starts with the water that enters the boiler. In what order does he calculate?',
           kind: 'order',
           items: ['Take the heat in the steam and subtract the heat in the feed water', 'Divide by the boiler efficiency for the fuel energy', 'Convert the fuel energy to m³ of gas', 'Multiply by the gas price for the cost per tonne'],
           why: 'Water that enters the boiler already warm needs less heat, so you subtract that first. The boiler loses a share, so more gas has to go in than heat comes out. Only when you know how much energy that is can you convert it to m³ and then to euros.',

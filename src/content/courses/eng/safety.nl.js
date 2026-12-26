@@ -139,11 +139,11 @@ export default {
           why: 'Zonder ladder kan niemand eraf vallen: het gevaar is weg. Andere verf is er nog wel, maar doet minder kwaad. Een kap dempt het geluid voor iedereen. Gehoorbescherming helpt alleen wie haar draagt, dus dat is de zwakste soort.',
         },
         {
-          q: 'Veel bedrijven geven een risico een score volgens Fine en Kinney: kans × blootstelling × effect. Mensen schatten die drie getallen zelf. Welke uitspraken over de score kloppen? Kies alle juiste antwoorden.',
+          q: 'Twee collega’s geven dezelfde klus een risicoscore: kans × blootstelling × effect (Fine en Kinney). De een komt op 60 uit, de ander op 240. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een lage score bewijst dat de taak veilig is', 'Hij zet risico’s op volgorde, zodat je met de zwaarste kunt beginnen', 'De grens tussen een laag en een hoog risico ligt in ieder bedrijf gelijk', 'Twee mensen kunnen dezelfde taak ver uit elkaar scoren', 'Hij vervangt de verplichte risicobeoordeling (RI&E)'],
-          answers: ['Hij zet risico’s op volgorde, zodat je met de zwaarste kunt beginnen', 'Twee mensen kunnen dezelfde taak ver uit elkaar scoren'],
-          why: 'De getallen zijn schattingen, dus twee mensen kunnen heel anders uitkomen en een lage score bewijst niets. Wel zie je welk risico eerst aandacht vraagt. Bedrijven leggen de grens tussen laag en hoog zelf. De score helpt bij de verplichte RI&E, maar vervangt die niet.',
+          options: ['Volgens de laagste score is bewezen dat de klus veilig is', 'De score helpt kiezen welk risico je het eerst aanpakt', 'Een van de twee heeft vast een rekenfout gemaakt', 'Zulke verschillen komen vaker voor, want het zijn schattingen', 'Met deze score is de verplichte RI&E niet meer nodig'],
+          answers: ['De score helpt kiezen welk risico je het eerst aanpakt', 'Zulke verschillen komen vaker voor, want het zijn schattingen'],
+          why: 'Ieder schat kans, blootstelling en effect zelf in, en dan lopen de uitkomsten snel uiteen. Praat dus over het verschil: wat zag de ander? Een lage score als bewijs van veiligheid gebruiken is gevaarlijk. En de RI&E, de verplichte risicobeoordeling, blijft gewoon nodig.',
         },
       ],
       situation: {
@@ -2583,17 +2583,17 @@ export default {
       ],
       practice: [
         {
-          q: 'In de procedure staat hoe een klus moet. Op de vloer gaat het vaak een beetje anders. Welke uitspraken over dat verschil kloppen? Kies alle juiste antwoorden.',
+          q: 'Monteurs doen een klus vaak een beetje anders dan in de procedure staat. Ze vertellen het je eerlijk. De fabrieksmanager vraagt wat hij ermee moet. Wat adviseer je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Je ziet eraan welke mensen slordig werken',
-            'Het is normaal, want geen dag loopt zoals gepland',
-            'Kan de nachtdienst de procedure niet volgen, dan moet de procedure anders',
-            'Het verdwijnt met een campagne om de procedure te volgen',
-            'Vragen hoe de klus echt gaat helpt, ook als er niets misging',
+            'Zoek uit wie er slordig werkt en spreek die mensen aan',
+            'Zie het als een teken dat procedure en werk niet goed passen',
+            'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan',
+            'Start een campagne: “Volg de procedure”',
+            'Vraag hoe de klus echt gaat, ook als er niets misging',
           ],
-          answers: ['Het is normaal, want geen dag loopt zoals gepland', 'Kan de nachtdienst de procedure niet volgen, dan moet de procedure anders', 'Vragen hoe de klus echt gaat helpt, ook als er niets misging'],
-          why: 'Wie de procedure schreef, kende niet iedere situatie. Mensen passen zich aan om het werk af te krijgen. Straf of een campagne verandert de situatie niet; je hoort er alleen minder over. Door ernaar te vragen ontdek je wat er aan de procedure of het werk beter moet.',
+          answers: ['Zie het als een teken dat procedure en werk niet goed passen', 'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan', 'Vraag hoe de klus echt gaat, ook als er niets misging'],
+          why: 'Wie de procedure schreef, kende niet iedere situatie. Straf of een campagne verandert die niet; je hoort er alleen minder over. Vraag je ernaar, dan ontdek je wat er beter moet. Slaan ze een veiligheidsstap over, dan stopt dat wel meteen: dat is gevaarlijk. Zoek uit welk risico die stap beheerst en maak hem uitvoerbaar.',
         },
         {
           q: 'Hudsons ladder is een model voor veiligheidscultuur in een bedrijf. Welke houding of werkwijze hoort bij elke trede?',

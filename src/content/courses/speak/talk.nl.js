@@ -605,7 +605,7 @@ export default {
      "why": "Zijn armen zitten altijd zo, dus daar valt niets aan af te lezen. De grapjes zijn wél anders. Wat het betekent, weet je nog niet: boos op jou is maar één van de mogelijkheden. Daarom vraag je het."
     },
     {
-     "q": "Je vertelt een teamleider over je plan voor een gedeelde planning. Hij pakt een pen en vraagt: “Wie houdt die straks bij?” Dat gaat de planner doen. Wat zeg je?",
+     "q": "Je vertelt een teamleider over je plan voor een gedeelde planning. Hij pakt een pen en vraagt: “Wie houdt die straks bij?” Dat gaat de planner doen, elke vrijdag. Wat zeg je?",
      "hint": "Wat hoor je hier, behalve een vraag?",
      "options": [
       "“De planner. Hij loopt hem elke vrijdag na.”",
@@ -1123,12 +1123,12 @@ export default {
      "hint": "Wil je een verhaal of een antwoord?",
      "options": [
       "“Wat heb je allemaal op de wagen gezet, Bilal?”",
-      "“Hoe is het laden vandaag gegaan, Bilal?”",
-      "“Hoe zorgen we dat we niets vergeten, Bilal?”",
+      "“Hoe ging het vandaag met de klossen, Bilal?”",
+      "“Hoe zorgen we dat we de klossen niet vergeten, Bilal?”",
       "“Liggen de klossen op de wagen, Bilal?”"
      ],
      "answer": "“Liggen de klossen op de wagen, Bilal?”",
-     "why": "Je controleert iets en er is haast: dan is een gesloten vraag goed. Op “wat heb je allemaal geladen” krijg je een lijst, en moet je zelf horen of de klossen erbij zitten. “Hoe zorgen we dat we niets vergeten” is een mooie vraag voor na vertrek, als er tijd is."
+     "why": "Je controleert iets en er is haast: dan is een gesloten vraag goed. Op “wat heb je allemaal op de wagen gezet” krijg je een lijst, en moet je zelf horen of de klossen erbij zitten. “Hoe zorgen we dat we ze niet vergeten” is een mooie vraag voor na vertrek, als er tijd is."
     },
     {
      "q": "Je denkt dat de voorman de werkbrief te laat krijgt. Je wilt eerlijk zijn over wat je denkt, en weten hoe het zit. Wat zeg je?",
@@ -2329,7 +2329,7 @@ export default {
      "why": "De scheidsrechter en de soep roepen vanzelf een vraag op. “En jij?” geeft de beurt terug zonder iets erbij, dus de ander begint weer van voren."
     },
     {
-     "q": "Pieter vertelt je na het werk over de meervallen in zijn aquarium. Je fiets staat bij de fietsenmaker, en die sluit om vijf uur. Wat zeg je?",
+     "q": "Pieter vertelt je na het werk over de meervallen in zijn aquarium. Je fiets staat bij de fietsenmaker, en die sluit om vijf uur. Je wilt eerlijk zijn, en toch hartelijk. Wat zeg je?",
      "hint": "Leg elke zin naast de twee dingen die je weet.",
      "options": [
       "“Ik moet gaan, ik heb nog een hoop te doen. Tot gauw weer!”",

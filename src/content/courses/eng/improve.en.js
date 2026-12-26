@@ -1101,14 +1101,14 @@ export default {
           why: "“Too much scrap” is probably ten problems mixed together. Only when you know which defect is on which machine can you look for what causes it. The target says when you are done. At Toyota these are the first three of eight steps: clarify, break down, set a target.",
         },
         {
-          q: "Why break a big problem down before looking for causes?",
+          q: "A factory wants less scrap. The team wants to write causes on a board at once. You first want to find out which machine and which product has the most scrap. What is your best argument?",
           options: [
-            "Each small problem has few causes you can test",
-            "Management wants a separate chart per department",
-            "A big problem is usually caused by one single machine",
-            "It spreads the work evenly over the improvement teams",
+            "A small problem has few causes, and those you can test",
+            "Management wants to see a separate chart per department",
+            "Scrap in a factory usually comes from one machine",
+            "That way you can spread the work evenly over the teams",
           ],
-          answer: "Each small problem has few causes you can test",
+          answer: "A small problem has few causes, and those you can test",
           why: "Ask “why do we have scrap?” and you get dozens of answers. Ask “why have parts from machine 3 had a scratch since Monday?” and a few are left. Those you can still check this week.",
         },
         {

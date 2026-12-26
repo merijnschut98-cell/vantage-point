@@ -318,8 +318,12 @@ test('the last part ends in its voice exercise: the extras are there and survive
   });
   assert.ok(root.querySelector('.voice-part'));
   assert.deepEqual(extras(root), [1, 1, 1]);
-  root.querySelector('.voice-part .btn-primary').click(); // "said it": the exercise draws itself again
-  assert.ok(!root.querySelector('.voice-part .btn-primary'));
+  const mm = window.matchMedia;
+  window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); // the card turns at once
+  root.querySelector('.voice-part .voice-said').click(); // "said it": the exercise turns its card
+  window.matchMedia = mm;
+  assert.ok(!root.querySelector('.voice-part .voice-said'));
+  assert.ok(root.querySelector('.voice-part .fc-back'));
   assert.deepEqual(extras(root), [1, 1, 1]);
   stop();
 });

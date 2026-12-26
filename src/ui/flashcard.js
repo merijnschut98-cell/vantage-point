@@ -123,6 +123,16 @@ export function buzz(el) {
   el.classList.add('fc-buzz');
 }
 
+// A button that has just taken the place of another takes no tap in its first half second: the second tap of a double
+// one was meant for the old one. since(e): when they changed places. Only a pointer's click, never a key's.
+export function dropEarlyTaps(el, since, ms = 500) {
+  el.addEventListener('click', (e) => {
+    if (!(e.detail > 0) || Date.now() - since(e) >= ms) return;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+}
+
 export function selectAll(input) {
   if (input && typeof input.select === 'function') input.select();
 }

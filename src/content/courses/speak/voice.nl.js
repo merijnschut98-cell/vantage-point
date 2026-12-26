@@ -683,10 +683,10 @@ export default {
       title: 'Wat toonhoogte is',
       pre: [
         {
-          q: 'Twee collega’s lezen dezelfde update voor. Anna leest rustig, en haar stem blijft steeds even hoog. Bram gaat omhoog bij het cijfer en omlaag aan het eind van een zin. Van wie onthoud je het cijfer het best?',
-          options: ['Van allebei evenveel, want ze lezen dezelfde tekst voor', 'Van Anna, want een rustige stem leidt minder af', 'Van allebei weinig, want voorlezen blijft slecht hangen', 'Van Bram, want bij hem springt het cijfer eruit'],
-          answer: 'Van Bram, want bij hem springt het cijfer eruit',
-          why: 'Doordat zijn stem daar beweegt, haak je op dat moment aan. Anna klinkt prettig rustig, maar bij haar klinkt elk woord even belangrijk: je moet zelf uitzoeken wat telt, en dan dwaal je sneller af. De tekst is gelijk, maar wat je ervan hoort niet.',
+          q: 'Twee collega’s lezen dezelfde update voor. Anna klinkt rustig: haar stem blijft steeds even hoog. Bij Bram gaat de stem omhoog en omlaag, zoals in een gewoon gesprek. Van wie onthoud je waarschijnlijk het meest?',
+          options: ['Van allebei evenveel, want ze lezen dezelfde tekst voor', 'Van Anna, want een rustige stem leidt minder af', 'Van allebei weinig, want voorlezen blijft slecht hangen', 'Van Bram, want een stem die beweegt houdt je erbij'],
+          answer: 'Van Bram, want een stem die beweegt houdt je erbij',
+          why: 'Je let vanzelf op wat verandert. Bij Bram hoor je wat nieuw of belangrijk is, doordat zijn stem daar beweegt. Anna klinkt prettig rustig, maar bij haar klinkt elk woord even belangrijk: je moet zelf uitzoeken wat telt, en dan dwaal je sneller af. De tekst is gelijk, maar wat je ervan hoort niet.',
         },
       ],
       parts: [

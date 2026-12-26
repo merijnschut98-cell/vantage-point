@@ -142,21 +142,21 @@ export default {
           "why": "Met een naam pas je bij een verhuizing alleen het DNS-record aan. Met een hard adres moet je elke machine langs, en je vergeet er altijd één."
         },
         {
-          "q": "Elk apparaat in een fabrieksnetwerk heeft een IP-adres. Het netwerk is verdeeld in deelnetwerken (subnetten). Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "Een laptop in de fabriek kan de besturing van een machine (PLC) niet vinden op het netwerk. Je kijkt mee met IT. Welke opmerkingen kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een privéadres werkt ook rechtstreeks op internet",
-            "De besturing van een machine (PLC) heeft meestal een vast adres",
-            "Twee apparaten in dezelfde netwerkkast zitten daardoor in hetzelfde deelnetwerk",
-            "Een laptop krijgt meestal automatisch een adres van een server",
-            "Heeft IT een overzicht van de deelnetwerken, dan is dat een teken van goed beheer"
+            "“Met het adres 10.20.5.17 vind je de machine ook vanaf thuis”",
+            "“De PLC heeft meestal een vast adres, zodat anderen hem terugvinden”",
+            "“Ze zitten in dezelfde netwerkkast, dus in hetzelfde deelnetwerk”",
+            "“De laptop kreeg zijn adres vanzelf van een server”",
+            "“Een lijst van de deelnetwerken helpt: dan zie je wat waar hangt”"
           ],
           "answers": [
-            "De besturing van een machine (PLC) heeft meestal een vast adres",
-            "Een laptop krijgt meestal automatisch een adres van een server",
-            "Heeft IT een overzicht van de deelnetwerken, dan is dat een teken van goed beheer"
+            "“De PLC heeft meestal een vast adres, zodat anderen hem terugvinden”",
+            "“De laptop kreeg zijn adres vanzelf van een server”",
+            "“Een lijst van de deelnetwerken helpt: dan zie je wat waar hangt”"
           ],
-          "why": "Andere apparaten moeten een PLC steeds op hetzelfde adres vinden, dus dat ligt vast. Een laptop komt en gaat en krijgt een adres van een DHCP-server. Zonder overzicht van de subnetten weet IT niet wat waar hangt. Een privéadres werkt niet op internet, en een kast zegt niets over het subnet."
+          "why": "Adressen die met 10 beginnen zijn privéadressen: die werken niet op internet. Een laptop komt en gaat en krijgt een adres van een DHCP-server; een PLC houdt het zijne. In één kast kunnen kabels van verschillende deelnetwerken (subnetten) zitten, dus kijk naar het adres en niet naar de kast."
         }
       ],
       "practice": [
@@ -446,15 +446,15 @@ export default {
       "title": "Waarom het OT-netwerk apart staat",
       "pre": [
         {
-          "q": "Wat is in een fabriek meestal het belangrijkst voor het netwerk van de machines?",
+          "q": "Op kantoor is een gestolen bestand vaak het ergste wat een hacker kan aanrichten. In de fabriek hangen machines aan het netwerk. Wat is daar meestal het ergste?",
           "options": [
-            "Dat de data geheim blijft voor concurrenten en hackers",
-            "Dat de productie doorloopt en niemand gevaar loopt",
-            "Dat kantoor makkelijk bij de data van de machines kan",
-            "Dat de machines snel de nieuwste softwareversie krijgen"
+            "Dat een hacker de recepten aan een concurrent geeft",
+            "Dat een machine stilvalt of onverwacht beweegt",
+            "Dat kantoor een dag geen cijfers van de lijn krijgt",
+            "Dat de meetgegevens van de fabriek verdwijnen"
           ],
-          "answer": "Dat de productie doorloopt en niemand gevaar loopt",
-          "why": "Op kantoor staat vertrouwelijkheid vaak voorop, op de vloer beschikbaarheid en veiligheid: een stilstaande lijn of een machine die verkeerd beweegt is erger dan een uitgelekt bestand."
+          "answer": "Dat een machine stilvalt of onverwacht beweegt",
+          "why": "Beweegt een machine onverwacht, dan kan iemand gewond raken. Staat de lijn stil, dan kost dat elk uur geld. Daarom gaan op de vloer veiligheid en doordraaien voor. Gestolen recepten en verdwenen metingen zijn ook schade, maar daar raakt niemand door gewond en de lijn kan door."
         }
       ],
       "parts": [
@@ -549,15 +549,15 @@ export default {
       "said": "Wat de OT-engineer zegt: “Kantoor mag in de DMZ lezen, niet in mijn PLC’s. En die 4G-modem van de machinebouwer gaat eruit.”",
       "recall": [
         {
-          "q": "Waarom krijgen de apparaten die machines besturen (OT) vaak niet zo snel beveiligingsupdates als kantoor-pc’s?",
+          "q": "Op kantoor krijgen de pc’s elke maand een beveiligingsupdate. De computers die de machines besturen, lopen maanden achter. Waarom gaat het daar meestal langzamer?",
           "options": [
-            "De bouwer levert na de oplevering geen updates meer voor deze apparaten",
+            "Een update voor een machine duurt een paar dagen",
             "Een update vraagt vaak stilstand en raakt soms de garantie",
-            "IT-afdelingen mogen volgens de wet niet in fabrieken werken",
+            "Voor zulke computers maken leveranciers geen updates",
             "Deze apparaten hebben geen beveiligingsupdates nodig, want ze hangen niet aan internet"
           ],
           "answer": "Een update vraagt vaak stilstand en raakt soms de garantie",
-          "why": "Een kantoor-pc start ’s avonds even opnieuw op, maar een lijn staat daarvoor stil. En installeer je iets wat de machinebouwer niet heeft getest, dan geeft hij soms geen garantie meer. Omdat updates dus laat komen, scherm je de machines af met een eigen netwerkdeel en een firewall."
+          "why": "Een kantoor-pc start ’s avonds even opnieuw op, maar een lijn staat daarvoor stil. Er zijn wel updates, maar installeer je iets wat de machinebouwer niet heeft getest, dan geeft hij soms geen garantie meer. Omdat updates dus laat komen, scherm je de machines af met een eigen netwerkdeel en een firewall."
         },
         {
           hint: 'Denk aan een doorgeefluik tussen keuken en restaurant. Waar dient het voor, en wie blijft aan welke kant?',
@@ -594,20 +594,20 @@ export default {
           "why": "Een firewall kan alleen verkeer tegenhouden dat erlangs komt. Dit modem maakt een eigen verbinding met buiten, dus jullie zien niet wie er binnenkomt of wat hij doet. Een wachtwoord verandert dat niet. Beter komt de machinebouwer binnen via één beveiligde computer waar jullie meekijken (een jumphost)."
         },
         {
-          "q": "Welke van deze systemen horen bij OT (operationele technologie)? Kies alle juiste antwoorden.",
+          "q": "IT maakt een apart, afgeschermd netwerk voor alles wat machines bestuurt (OT). De rest blijft op het kantoornetwerk. Wat zet je op het nieuwe netwerk? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Het ERP-systeem van kantoor",
+            "Het ERP-systeem, waar de orders vandaan komen",
             "Een PLC die een machine bestuurt",
-            "De laptops van kantoor",
+            "De laptop waarop de planner het weekplan maakt",
             "Een bedieningsscherm (HMI) bij een machine",
-            "De e-mailserver van kantoor"
+            "De server met de maandrapporten over stilstand"
           ],
           "answers": [
             "Een PLC die een machine bestuurt",
             "Een bedieningsscherm (HMI) bij een machine"
           ],
-          "why": "Vraag je af: beweegt er iets in de fabriek als dit systeem een opdracht geeft? Bij een PLC en het bedieningsscherm van een machine wel, dus dat is OT. Het ERP, de laptops en de e-mail verwerken gegevens. Valt e-mail uit, dan is dat lastig, maar er gaat geen machine anders door bewegen."
+          "why": "Vraag je af: beweegt er iets in de fabriek als dit systeem een opdracht geeft? Bij een PLC en het bedieningsscherm van een machine wel, dus dat is OT. Het ERP, het weekplan en de rapporten gaan wel over productie, maar verwerken alleen gegevens. Valt zo’n rapport uit, dan is dat lastig, maar er beweegt geen machine anders."
         }
       ],
       "practice": [
@@ -1047,32 +1047,32 @@ export default {
           "why": "Virtueel is niet dubbel: beide VM’s hangen aan dezelfde fysieke server en vallen samen stil als die uitvalt. Echte reserve vraagt een tweede fysieke server die kan overnemen."
         },
         {
-          "q": "Waarom staat het systeem dat de lijn direct aanstuurt meestal nog op een eigen server in het bedrijf, en niet in de cloud?",
+          "q": "Jullie rapporten staan in de cloud, op computers van een aanbieder, en dat bevalt goed. Een collega wil nu ook het systeem dat de lijn direct aanstuurt daarheen verhuizen. Wat is het sterkste bezwaar?",
           "options": [
-            "De cloud is voor dit soort systemen duurder dan een eigen server",
-            "De lijn moet door kunnen als internet wegvalt",
-            "Cloudaanbieders bieden geen software voor productiebesturing aan",
-            "On-prem servers zijn betrouwbaarder dan cloudservers"
+            "De cloud is per maand duurder dan een eigen server",
+            "Valt het internet weg, dan staat de lijn stil",
+            "Voor het aansturen van een lijn is geen cloudsoftware te koop",
+            "Een eigen server gaat minder vaak stuk dan een in de cloud"
           ],
-          "answer": "De lijn moet door kunnen als internet wegvalt",
-          "why": "Staat het systeem in de cloud, dan loopt elke opdracht via internet. Eén storing bij de provider en de lijn staat stil. Een server in het eigen gebouw werkt dan gewoon door. Voor rapporten is de cloud wel handig: komt een rapport een uur later, dan merkt de lijn daar niets van."
+          "answer": "Valt het internet weg, dan staat de lijn stil",
+          "why": "In de cloud loopt elke opdracht aan de lijn via internet. Eén storing bij de provider en alles stopt. Een server in het eigen gebouw werkt dan door. Bij rapporten is dat minder erg: komt er een een uur later, dan merkt de lijn daar niets van."
         },
         {
-          "q": "Welke uitspraken over hoe lang een server en zijn software meegaan kloppen? Kies alle juiste antwoorden.",
+          "q": "Een server van zes jaar oud bewaakt en bedient de machines (SCADA). Hij doet het nog. Jullie praten erover of hij vervangen moet worden. Welke opmerkingen kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Hardware wordt vaak na zo’n vijf jaar vervangen, omdat de garantie afloopt",
-            "Het besturingssysteem gaat even lang mee als de hardware",
-            "Een server voor de bediening van machines (SCADA) blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
-            "Software heeft een eigen einddatum voor ondersteuning, los van de hardware",
-            "Onderdelen van oude servers blijven makkelijk te krijgen, dus vervangen na vijf jaar is overbodig"
+            "“De garantie is waarschijnlijk al voorbij”",
+            "“Zolang de computer werkt, blijven er updates voor het besturingssysteem komen”",
+            "“Vraag eerst of de SCADA-leverancier een nieuwe versie ondersteunt”",
+            "“De software heeft een eigen einddatum voor ondersteuning”",
+            "“De hardware werkt nog, dus wachten tot hij stukgaat is het voordeligst”"
           ],
           "answers": [
-            "Hardware wordt vaak na zo’n vijf jaar vervangen, omdat de garantie afloopt",
-            "Een server voor de bediening van machines (SCADA) blijft vaak langer staan, omdat de leverancier de nieuwe versie nog niet ondersteunt",
-            "Software heeft een eigen einddatum voor ondersteuning, los van de hardware"
+            "“De garantie is waarschijnlijk al voorbij”",
+            "“Vraag eerst of de SCADA-leverancier een nieuwe versie ondersteunt”",
+            "“De software heeft een eigen einddatum voor ondersteuning”"
           ],
-          "why": "Een server en zijn software verouderen elk op hun eigen moment. De computer gaat vaak weg als de garantie stopt, want daarna zijn onderdelen moeilijker te krijgen. Software stopt op de datum die de maker kiest, ook als de computer nog prima is. En een SCADA-server wacht vaak op de leverancier."
+          "why": "Een server gaat vaak na zo’n vijf jaar weg: de garantie stopt en onderdelen worden schaars. De maker van de software kiest een eigen einddatum, ook als de computer nog goed is. Wacht je tot hij stukgaat, dan staan de machines stil terwijl jij nog moet uitzoeken wat de leverancier ondersteunt."
         }
       ],
       "practice": [
@@ -1286,20 +1286,20 @@ export default {
           "why": "Iedereen draait dezelfde versie, dus je kunt een update meestal niet uitstellen. Valt die in jullie drukste week, dan ziet een scherm er opeens anders uit of werkt een koppeling niet meer. Vraag daarom vooraf hoe vaak er updates komen en of je ze eerst in een testomgeving kunt proberen."
         },
         {
-          "q": "Welke uitspraken over software als dienst (SaaS) kloppen? Kies alle juiste antwoorden.",
+          "q": "Een fabriek huurt haar kwaliteitsprogramma voortaan als dienst (SaaS) bij een aanbieder. De IT-afdeling vraagt wat zij nog moet doen. Wat klopt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Je gebruikt de software via de browser",
-            "Je installeert de software zelf op de pc’s",
+            "De keurders openen het programma in hun browser",
+            "IT zet het programma op de pc’s van de keurders",
             "De aanbieder zorgt voor de servers en de updates",
-            "Je beheert zelf het besturingssysteem van de servers",
-            "Je koopt de software eenmalig en onderhoudt die verder zelf"
+            "IT werkt het besturingssysteem van de servers bij",
+            "De fabriek koopt het programma één keer en beheert het dan zelf"
           ],
           "answers": [
-            "Je gebruikt de software via de browser",
+            "De keurders openen het programma in hun browser",
             "De aanbieder zorgt voor de servers en de updates"
           ],
-          "why": "Vergelijk het met webmail: je opent de browser en logt in. De computers, het besturingssysteem en de updates zijn het werk van de aanbieder. Je koopt de software ook niet, je betaalt voor het gebruik. Zelf installeren en zelf onderhouden hoort bij software die in je eigen gebouw draait (on-premises)."
+          "why": "Vergelijk het met webmail: je opent de browser en logt in. De computers, het besturingssysteem en de updates zijn het werk van de aanbieder, en je betaalt voor het gebruik. Dat scheelt werk, maar je bepaalt ook minder zelf, bijvoorbeeld wanneer er een update komt."
         }
       ],
       "practice": [
@@ -1496,15 +1496,15 @@ export default {
           "why": "De RTO gaat over hoe lang het systeem plat mag liggen, en dat was van 02:00 tot 07:00: vijf uur. De dienst werkte snel, maar voor de fabriek telt de hele stilstand. Betere bewaking helpt hier dus meer dan sneller herstellen. Hoeveel gegevens er weg mogen zijn, is een andere afspraak: de RPO."
         },
         {
-          "q": "Een fabriek wil dat een back-up een brand, een kapotte schijf en ransomware overleeft. Welke vuistregel past daarbij?",
+          "q": "Een fabriek bewaart kopieën van haar data op een schijf naast de server. Ze wil ook verder kunnen na een brand, of na ransomware die het hele netwerk versleutelt. Welke afspraak helpt daarbij het best?",
           "options": [
-            "3 kopieën, op 3 schijven in dezelfde serverruimte, dagelijks ververst",
-            "2 kopieën, op 1 soort opslag, 1 in een kluis op kantoor",
-            "3 kopieën, op 1 soort opslag, buiten het gebouw bewaard",
-            "3 kopieën, op 2 soorten opslag, 1 buiten het gebouw"
+            "Drie kopieën op twee soorten opslag, in een kast in de serverruimte",
+            "Twee kopieën op dezelfde soort schijf, in een kluis op kantoor",
+            "Drie kopieën op twee soorten opslag, één in een andere stad op hetzelfde netwerk",
+            "Drie kopieën op twee soorten opslag, één elders en los van het netwerk"
           ],
-          "answer": "3 kopieën, op 2 soorten opslag, 1 buiten het gebouw",
-          "why": "Dit heet de 3-2-1-regel. Gaat één schijf stuk, dan heb je nog kopieën. Brandt het gebouw af, dan ligt er een elders. Tegen ransomware helpt die kopie alleen als ze los van het netwerk staat of niet te wijzigen is; anders wordt ze mee versleuteld."
+          "answer": "Drie kopieën op twee soorten opslag, één elders en los van het netwerk",
+          "why": "Dit is de 3-2-1-regel, met één ding extra. Gaat een schijf stuk, dan heb je nog kopieën. Brandt het gebouw af, dan ligt er een elders. En ransomware versleutelt alles waar ze bij kan, dus die ene kopie moet los staan of niet te wijzigen zijn."
         },
         {
           "q": "IT zegt: “We hebben back-ups, dus we zijn veilig.” Wat is de beste vervolgvraag?",
@@ -1518,19 +1518,19 @@ export default {
           "why": "Alleen een restoretest bewijst dat de back-up werkt, en geeft je de echte hersteltijd. Tot de eerste restoretest is het de back-up van Schrödinger: hij werkt en werkt niet."
         },
         {
-          "q": "Per systeem spreek je af hoeveel data je mag verliezen (RPO) en hoe lang herstellen mag duren (RTO). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Je spreekt met IT af hoeveel data een systeem mag verliezen (RPO) en hoelang herstellen mag duren (RTO). Welke afspraken zijn verstandig? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een RPO van een kwartier haal je met een nachtelijke back-up",
-            "Het productiesysteem (MES) vraagt strengere doelen dan een archief met oude rapporten",
-            "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
-            "Een gedeelde RPO en RTO voor het hele bedrijf houdt het simpel en werkt goed",
-            "De echte hersteltijd weet je pas na een restoretest"
+            "Iedere nacht een back-up, zodat we hooguit een kwartier data verliezen",
+            "Strengere doelen voor het productiesysteem dan voor een oud archief",
+            "Eerst uitzoeken wat een uur dataverlies en een uur stilstand kosten",
+            "Dezelfde RPO en RTO voor het hele bedrijf, dat is eenvoudig",
+            "Een keer echt terugzetten, om de hersteltijd te weten"
           ],
           "answers": [
-            "Het productiesysteem (MES) vraagt strengere doelen dan een archief met oude rapporten",
-            "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
-            "De echte hersteltijd weet je pas na een restoretest"
+            "Strengere doelen voor het productiesysteem dan voor een oud archief",
+            "Eerst uitzoeken wat een uur dataverlies en een uur stilstand kosten",
+            "Een keer echt terugzetten, om de hersteltijd te weten"
           ],
           "why": "Het MES kost direct productie en een archief niet, dus de doelen verschillen per systeem. De business bepaalt de norm en een restoretest geeft de echte hersteltijd. Een nachtelijke back-up geeft een RPO van een dag."
         }
@@ -1740,11 +1740,11 @@ export default {
           "why": "Een order gaat van het scherm via het netwerk naar de server, en daarna via een koppeling naar het bedrijfssysteem. Hapert één van die stappen, dan komt de order niet door, ook al draait de server prima. Meet dus of de operator kan werken, niet of één computer aanstaat."
         },
         {
-          "q": "Wat hoort bij een goede terugvalprocedure voor als het productiesysteem uitvalt? Kies alle juiste antwoorden.",
+          "q": "Vorige week viel het productiesysteem uit en stond de lijn vier uur stil. Jij schrijft een noodprocedure, zodat de lijn de volgende keer kan doordraaien. Wat zet je erin? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Orders op papier gebruiken",
-            "Wachten tot IT de storing heeft verholpen",
+            "Doordraaien zonder te tellen en de aantallen later schatten",
             "Etiketten printen op een lokale printer",
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
@@ -1755,7 +1755,7 @@ export default {
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
           ],
-          "why": "Als het systeem uitvalt, moet de lijn verder kunnen met wat er dan nog is: papier, een printer die niet van het netwerk afhangt en een formulier. Oefenen hoort erbij, want tijdens een storing is er geen tijd om uit te zoeken hoe het werkt. Wachten tot IT klaar is, betekent gewoon stilstand."
+          "why": "Als het systeem uitvalt, moet de lijn verder kunnen met wat er dan nog is: papier, een printer die niet van het netwerk afhangt en een formulier. Oefen het vooraf, want tijdens een storing is er geen tijd om uit te zoeken hoe het werkt. Schat je de aantallen achteraf, dan klopt je voorraad niet meer."
         }
       ],
       "practice": [
@@ -1813,12 +1813,12 @@ export default {
           "q": "In het productiesysteem (MES) staat een stilstand van “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had deze verwarring voorkomen?",
           "options": [
             "Een vaste lijst met namen om uit te kiezen",
-            "Een extra kolom met de duur van de stilstand",
-            "Een dagelijkse back-up van de hele database",
-            "Een eigen nummer dat bij één machine hoort"
+            "Een kolom met de starttijd van de stilstand",
+            "Een controle op typefouten in de naam",
+            "Een eigen nummer voor elke machine"
           ],
-          "answer": "Een eigen nummer dat bij één machine hoort",
-          "why": "Uit een vaste lijst kies je nog steeds “Pers 3”, zonder te weten welke. Namen kunnen dubbel voorkomen en ook veranderen. Een uniek nummer per machine, de primaire sleutel, wijst er altijd één aan. De duur en een back-up zeggen niets over welke pers het was."
+          "answer": "Een eigen nummer voor elke machine",
+          "why": "Uit een vaste lijst kies je nog steeds “Pers 3”, zonder te weten welke. Een typefout was het ook niet: beide machines heten echt zo. Een uniek nummer per machine, de primaire sleutel, wijst er altijd één aan, ook als een naam verandert. De starttijd zegt niet in welke hal het was."
         }
       ],
       "parts": [
@@ -1933,32 +1933,32 @@ export default {
           "why": "Elk gegeven hoort op één plek: het mobiele nummer staat in de personeelstabel, en het personeelsnummer in de stilstandrij verwijst ernaar. Gekopieerd naar veel rijen blijven er oude versies achter."
         },
         {
-          "q": "Waarom weigert een database “ongeveer 10” in een kolom voor minuten?",
+          "q": "In het vak “minuten stilstand” neemt de database een getal aan en weigert ze tekst. Een ploegleider wil dat operators er ook “ongeveer 10” kunnen invullen. Wat gaat er dan mis?",
           "options": [
-            "De database is kapot of door IT verkeerd ingesteld",
-            "Per kolom ligt vast welk soort gegeven erin mag",
-            "Tekst neemt te veel ruimte in voor de database",
-            "De beheerder moet tekst in een kolom eerst goedkeuren"
+            "Operators kunnen het vak dan ook leeg laten",
+            "De minuten zijn later niet meer op te tellen",
+            "De lijst met stilstanden past niet meer op één scherm",
+            "In de andere vakken kan dan ook tekst komen"
           ],
-          "answer": "Per kolom ligt vast welk soort gegeven erin mag",
-          "why": "De kolom is ingesteld op getallen, en “ongeveer 10” is tekst. Zou de database dat toelaten, dan kun je de minuten niet meer optellen. Weigeren is dus geen storing, maar een bescherming van je rapport."
+          "answer": "De minuten zijn later niet meer op te tellen",
+          "why": "Met “ongeveer 10” kan een rapport niet rekenen, dus het totaal per week klopt niet meer. In een database ligt per kolom vast wat erin mag. Weigeren is dus geen storing, maar een bescherming van je rapport. De regel geldt per kolom, dus andere vakken veranderen niet mee."
         },
         {
-          "q": "Een database bewaart gegevens in tabellen. Welke uitspraken over hoe dat in de praktijk gaat kloppen? Kies alle juiste antwoorden.",
+          "q": "Je wilt stilstand uit het productiesysteem naast reparaties uit het onderhoudssysteem leggen. Een machine heeft in elk systeem een ander nummer. Wat helpt je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een datamodel is hetzelfde als een back-up van de database",
-            "Een datamodel is een tekening van de tabellen en hoe ze aan elkaar hangen",
-            "Heeft een machine in twee systemen een ander nummer, dan heb je een vertaling nodig",
-            "Een machinenaam is een prima sleutel om twee systemen aan elkaar te koppelen",
-            "Rare kolomnamen komen voor omdat een leverancier de tabellen zo heeft gemaakt"
+            "Een back-up van de twee databases, want die laat zien hoe de tabellen samenhangen",
+            "Een datamodel: een tekening van de tabellen en hoe ze samenhangen",
+            "Een lijst met welk nummer in het ene systeem bij welk nummer in het andere hoort",
+            "De machines koppelen op naam, want “Pers 3” is overal dezelfde",
+            "De leverancier vragen wat een kolom als ZZ_STOP_RSN_CD betekent"
           ],
           "answers": [
-            "Een datamodel is een tekening van de tabellen en hoe ze aan elkaar hangen",
-            "Heeft een machine in twee systemen een ander nummer, dan heb je een vertaling nodig",
-            "Rare kolomnamen komen voor omdat een leverancier de tabellen zo heeft gemaakt"
+            "Een datamodel: een tekening van de tabellen en hoe ze samenhangen",
+            "Een lijst met welk nummer in het ene systeem bij welk nummer in het andere hoort",
+            "De leverancier vragen wat een kolom als ZZ_STOP_RSN_CD betekent"
           ],
-          "why": "Een datamodel is een tekening van de tabellen. Heeft een machine in twee systemen een ander nummer, dan heb je een vertaling nodig, en kolomnamen zijn vaak het werk van de leverancier. Een naam is geen goede sleutel, want die is niet uniek."
+          "why": "Met het datamodel vind je de goede tabellen, met de lijst vertaal je de nummers. Rare kolomnamen koos de leverancier, dus die kan ze uitleggen. Een naam is geen goede sleutel: in twee hallen kan een “Pers 3” staan. Een back-up is een kopie van de gegevens en legt niets uit."
         }
       ],
       "practice": [
@@ -2166,31 +2166,31 @@ export default {
           "why": "Een gewone JOIN zoekt bij elke stilstand de machine met hetzelfde nummer. Staat die machine niet in de andere tabel, dan valt de stilstand zonder melding weg. Met een LEFT JOIN blijven zulke rijen staan, met een leeg veld, en zie je wat er ontbreekt."
         },
         {
-          "q": "Waarom krijgen analisten vaak alleen leesrechten op een kopie, en niet op de productiedatabase van het MES?",
+          "q": "Een analist wil de stilstanden van een heel jaar opvragen uit het productiesysteem (MES), waar de lijn op draait. IT geeft haar alleen een kopie van de database om te lezen. Wat is daar de beste reden voor?",
           "options": [
-            "Analisten mogen volgens de privacywet geen productiedata zien",
-            "Een kopie wordt sneller ververst dan de productiedatabase",
-            "Zware query’s kunnen het MES vertragen terwijl de lijn draait",
-            "De productiedatabase van het MES is voor analisten te ingewikkeld om te lezen"
+            "De privacywet verbiedt haar productiedata te zien",
+            "Een kopie is actueler dan de database zelf",
+            "Een zware vraag kan het MES vertragen terwijl de lijn draait",
+            "De echte database is voor haar te ingewikkeld om te lezen"
           ],
-          "answer": "Zware query’s kunnen het MES vertragen terwijl de lijn draait",
+          "answer": "Een zware vraag kan het MES vertragen terwijl de lijn draait",
           "why": "Een vraag over een heel jaar aan stilstanden laat de database hard werken. Doe je dat op het systeem waar de lijn op draait, dan moeten operators op hun scherm wachten. Op een kopie heeft niemand er last van, en met alleen leesrechten kan een analist ook niets per ongeluk wijzigen."
         },
         {
-          "q": "Rapporten halen hun cijfers vaak met SQL uit een database. Welke uitspraken over SQL kloppen? Kies alle juiste antwoorden.",
+          "q": "Een rapport telt minder stops dan de ploeg zelf zag. IT stuurt je de SQL-query achter het rapport. Je schrikt, want je bent geen programmeur. Wat klopt er? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "SQL is sinds 1986 een standaard",
-            "Een query is een vraag aan de database",
-            "Je moet SQL kunnen schrijven om met IT te praten",
-            "Een query kunnen lezen laat zien wat een rapport echt telt",
-            "SQL heeft kleine dialectverschillen tussen databasesystemen"
+            "SQL is al sinds 1986 een standaard, dus veel mensen kunnen hem lezen",
+            "De query is de vraag die het rapport aan de database stelt",
+            "Je moet SQL kunnen schrijven om hier met IT over te praten",
+            "In de query kun je lezen welke stops zijn meegeteld",
+            "In een ander databasesysteem kan de query er iets anders uitzien"
           ],
           "answers": [
-            "SQL is sinds 1986 een standaard",
-            "Een query is een vraag aan de database",
-            "Een query kunnen lezen laat zien wat een rapport echt telt",
-            "SQL heeft kleine dialectverschillen tussen databasesystemen"
+            "SQL is al sinds 1986 een standaard, dus veel mensen kunnen hem lezen",
+            "De query is de vraag die het rapport aan de database stelt",
+            "In de query kun je lezen welke stops zijn meegeteld",
+            "In een ander databasesysteem kan de query er iets anders uitzien"
           ],
           "why": "Met een query stel je de database een vraag, bijvoorbeeld: hoeveel stops waren er op lijn 2? Kun je die vraag lezen, dan zie je of korte stops zijn meegeteld. Zelf schrijven hoeft niet. De taal is al sinds 1986 gelijk afgesproken, maar elk databasesysteem heeft een paar eigen woorden."
         }
@@ -2384,32 +2384,32 @@ export default {
           "why": "Wat er na 03:00 is gemaakt, staat al in het MES maar nog niet in het datawarehouse. Beide kloppen dus, elk voor hun eigen moment. Wil je ze vergelijken, neem dan de cijfers van gisteren: die staan in allebei."
         },
         {
-          "q": "Wat is de beste oplossing als productie en financiën elk een eigen “OEE” rapporteren met een andere formule?",
+          "q": "Productie meldt een machinescore (OEE) van 78%, financiën meldt 64%. Ze gebruiken elk een eigen formule, en ieder overleg gaat over welk cijfer klopt. Wat is de beste oplossing?",
           "options": [
-            "Het rapport van de hoogste baas in het overleg voortaan leidend maken",
+            "Voortaan het cijfer van financiën gebruiken en dat van productie schrappen",
             "Eén leidende definitie per cijfer; varianten krijgen een andere naam",
             "Beide rapporten afschaffen en iedereen de ruwe data zelf laten analyseren",
             "Een tweede datawarehouse bouwen zodat beide afdelingen een eigen hebben"
           ],
           "answer": "Eén leidende definitie per cijfer; varianten krijgen een andere naam",
-          "why": "Beide formules kunnen goed zijn, maar onder één naam gaat elk overleg over welk cijfer klopt. Spreek dus af wat OEE betekent en geef de andere berekening een eigen naam. Een tweede datawarehouse of een baas die kiest, laat de twee betekenissen gewoon naast elkaar bestaan."
+          "why": "Beide formules kunnen goed zijn, maar onder één naam gaat elk overleg over welk cijfer klopt. Spreek dus af wat OEE betekent en geef de andere berekening een eigen naam. Schrap je het cijfer van productie, dan verliest de ploeg het zicht op haar verliezen. Een tweede datawarehouse laat de twee betekenissen gewoon bestaan."
         },
         {
-          "q": "Twee rapporten over dezelfde machine tonen andere cijfers. Welke uitspraken over de oorzaak daarvan kloppen? Kies alle juiste antwoorden.",
+          "q": "Twee rapporten geven dezelfde machine over dezelfde week een andere score. Jij zoekt uit hoe dat komt. Wat zijn waarschijnlijke verklaringen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Rapporten verschillen meestal doordat een computer verkeerd rekent",
-            "Een andere definitie van stilstand geeft een andere machinescore (OEE)",
-            "Een andere periode verandert de uitkomst niet",
-            "Een ander filter kan stops buiten beeld laten",
-            "Een ander verversmoment geeft cijfers van een ander tijdstip"
+            "De computer telde in één rapport verkeerd op",
+            "De rapporten noemen iets anders stilstand",
+            "De ene week telt meer uren dan de andere",
+            "In één rapport zijn de korte stops weggefilterd",
+            "De rapporten zijn op een ander tijdstip ververst"
           ],
           "answers": [
-            "Een andere definitie van stilstand geeft een andere machinescore (OEE)",
-            "Een ander filter kan stops buiten beeld laten",
-            "Een ander verversmoment geeft cijfers van een ander tijdstip"
+            "De rapporten noemen iets anders stilstand",
+            "In één rapport zijn de korte stops weggefilterd",
+            "De rapporten zijn op een ander tijdstip ververst"
           ],
-          "why": "Rapporten verschillen doordat ze iets anders tellen: de definitie, de periode, het verversmoment of het filter. Een andere periode verandert dus wel de uitkomst, en een computer rekent zelden fout."
+          "why": "Rapporten verschillen meestal doordat ze iets anders tellen: een andere definitie, een ander filter, een ander moment van verversen of een andere periode. De periode is hier gelijk, dus die verklaart niets. En een computer rekent zelden fout."
         }
       ],
       "practice": [
@@ -2624,20 +2624,20 @@ export default {
           "why": "Productie weet wat er bij een stop gebeurt en stuurt op de cijfers, dus daar hoort de keuze. Wie die verantwoordelijkheid heeft, heet de data-eigenaar. IT kan de lijst technisch aanpassen, maar kan niet beoordelen of ‘storing’ en ‘defect’ op de vloer hetzelfde zijn."
         },
         {
-          "q": "Je maakt een rapport uit twee tabellen, en er zitten fouten in de gegevens. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "Je maakt een rapport over stilstand uit twee tabellen. Bij de helft van de stops is de duur leeg, en er staan foute machinenamen in. Wat doe je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Fouten herstellen in het bronsysteem duurt langer, maar helpt daarna elk rapport",
-            "Herstel je ze in jouw rapport, dan kloppen nieuwe rapporten ook",
-            "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is",
-            "Krijg je bij het samenvoegen geen foutmelding, dan klopt het aantal rijen",
-            "De eigenaar van de data hoeft niet te weten wat ze betekenen"
+            "De fouten in het bronsysteem laten herstellen, voor elk rapport hierna",
+            "De fouten in je rapport verbeteren, dan klopt het volgende ook",
+            "Bij het gemiddelde vermelden dat de helft leeg is",
+            "De rijen niet natellen, want er kwam geen foutmelding",
+            "Zelf kiezen wat een veld betekent, buiten de eigenaar om"
           ],
           "answers": [
-            "Fouten herstellen in het bronsysteem duurt langer, maar helpt daarna elk rapport",
-            "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is"
+            "De fouten in het bronsysteem laten herstellen, voor elk rapport hierna",
+            "Bij het gemiddelde vermelden dat de helft leeg is"
           ],
-          "why": "Wat je in één rapport rechtzet, staat in het volgende weer fout. Voeg je tabellen samen, dan kunnen rijen dubbel meetellen zonder dat er iets piept: vergelijk dus het aantal rijen. En de eigenaar beslist wat een veld betekent, dus die moet dat juist weten."
+          "why": "Wat je in één rapport rechtzet, staat in het volgende weer fout. Een gemiddelde over half lege velden misleidt als je dat niet zegt. Bij het samenvoegen kunnen rijen dubbel meetellen zonder foutmelding, dus tel ze na. En de eigenaar van de data beslist wat een veld betekent."
         }
       ],
       "practice": [
@@ -2857,21 +2857,21 @@ export default {
           "why": "Staat er een foute melding in het systeem, dan zie je alleen ‘lijn2’. Je kunt dan niemand vragen wat er gebeurde, en iemand die weggaat houdt toegang zolang het wachtwoord hetzelfde blijft. Met een eigen account per persoon weet je wie iets deed."
         },
         {
-          "q": "Een programma kan in de browser draaien (webapplicatie) of als los programma op de pc staan (dikke client). Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "Een fabriek heeft 40 pc’s. Het oude programma stond op elke pc zelf (een dikke client). Het nieuwe programma gebruik je in de browser. Wat klopt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een webapplicatie gebruik je via de browser zonder iets te installeren",
-            "Bij een dikke client is een update op de server genoeg",
-            "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
-            "Een webapplicatie werkt ook zonder verbinding met de server",
-            "Een dikke client moet je op de pc installeren"
+            "Voor het nieuwe programma hoef je op de pc niets te installeren",
+            "Voor het oude programma was één update op de server genoeg",
+            "Werk je het nieuwe programma bij op de server, dan heeft iedereen het meteen",
+            "Valt de server weg, dan werkt het nieuwe programma gewoon door",
+            "Een update van het oude programma moest op 40 pc’s gebeuren"
           ],
           "answers": [
-            "Een webapplicatie gebruik je via de browser zonder iets te installeren",
-            "Een update op de server komt bij een webapplicatie meteen bij de gebruikers",
-            "Een dikke client moet je op de pc installeren"
+            "Voor het nieuwe programma hoef je op de pc niets te installeren",
+            "Werk je het nieuwe programma bij op de server, dan heeft iedereen het meteen",
+            "Een update van het oude programma moest op 40 pc’s gebeuren"
           ],
-          "why": "Bij een webapplicatie staat het programma op de server en is je browser alleen het raam ernaartoe. Eén update op de server is dus genoeg, maar valt de verbinding weg, dan zie je niets meer. Een dikke client staat op elke pc zelf: die moet je overal apart installeren en bijwerken."
+          "why": "Het nieuwe programma is een webapplicatie: het staat op de server en je browser is het raam ernaartoe. Bijwerken doe je dus op één plek. Daar staat iets tegenover: zonder verbinding met de server kun je niets."
         },
         {
           "q": "Operators klagen dat het systeem de hele dag traag is. Wat vraag je IT als eerste?",
@@ -3099,21 +3099,21 @@ export default {
           "why": "Met middleware heeft elk systeem een koppeling, naar de middleware. Een nieuw systeem kost dan een koppeling in plaats van een per bestaand systeem."
         },
         {
-          "q": "Systemen wisselen vaak gegevens uit via het web (REST over HTTP), met berichten in JSON. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Een rapportprogramma stuurt via het web dit verzoek: GET https://mes.fabriek.local/api/orders/50021. Het productiesysteem antwoordt: { \"order\": \"50021\", \"aantal\": 1200 }. Wat kun je hieruit lezen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Met GET vraag je iets op",
-            "Met POST vraag je iets op zonder iets te veranderen",
-            "JSON is leesbare tekst met namen en waarden",
-            "Een REST-verzoek gaat naar een adres, zoals een webadres",
-            "JSON is een versleutelde vorm die je niet kunt lezen"
+            "Met GET vraagt het programma iets op",
+            "Het verzoek verandert het aantal in 1200",
+            "Order 50021 gaat over 1200 stuks",
+            "Het verzoek gaat naar een adres, net als bij een webpagina",
+            "Het antwoord is versleuteld, daarom staan er haakjes om"
           ],
           "answers": [
-            "Met GET vraag je iets op",
-            "JSON is leesbare tekst met namen en waarden",
-            "Een REST-verzoek gaat naar een adres, zoals een webadres"
+            "Met GET vraagt het programma iets op",
+            "Order 50021 gaat over 1200 stuks",
+            "Het verzoek gaat naar een adres, net als bij een webpagina"
           ],
-          "why": "GET vraagt iets op en POST stuurt iets nieuws. JSON is leesbare tekst met namen en waarden, en een verzoek gaat naar een adres. JSON is dus niet versleuteld."
+          "why": "GET vraagt iets op en verandert niets; met POST stuur je iets nieuws. Het antwoord is JSON: leesbare tekst met steeds een naam en een waarde, tussen haakjes. Kun je dat lezen, dan zie je zelf welke gegevens er tussen twee systemen heen en weer gaan."
         }
       ],
       "practice": [
@@ -3569,21 +3569,21 @@ export default {
           "why": "Reken terug vanaf maandag 06:00: 2 uur controleren en 4 uur terugzetten, samen 6 uur. Dan kom je op 00:00, in de nacht van zondag op maandag. Wie tot 02:00 wacht, vergeet het controleren en start met een versie waarvan niemand weet of ze werkt."
         },
         {
-          "q": "Software staat vaak in vier aparte omgevingen: ontwikkeling, test, acceptatie en productie (samen OTAP). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Er komt een kleine update voor het productiesysteem. Je bedrijf heeft vier aparte omgevingen: ontwikkeling, test, acceptatie en productie. Wat spreek je af met IT? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "In ontwikkeling wordt de software gebouwd",
-            "In test draait de lijn op de nieuwe versie",
-            "In acceptatie controleren gebruikers in een omgeving die op productie lijkt",
-            "Een kleine update gaat rechtstreeks naar productie",
-            "Productie is waar de lijn op draait"
+            "De bouwers maken de update in de ontwikkelomgeving",
+            "De lijn draait in de testomgeving alvast op de nieuwe versie",
+            "Gebruikers controleren hem in acceptatie, die op productie lijkt",
+            "Na de test door IT gaat hij meteen naar productie, want hij is klein",
+            "De lijn draait op de versie die in productie staat"
           ],
           "answers": [
-            "In ontwikkeling wordt de software gebouwd",
-            "In acceptatie controleren gebruikers in een omgeving die op productie lijkt",
-            "Productie is waar de lijn op draait"
+            "De bouwers maken de update in de ontwikkelomgeving",
+            "Gebruikers controleren hem in acceptatie, die op productie lijkt",
+            "De lijn draait op de versie die in productie staat"
           ],
-          "why": "Ontwikkeling bouwt, test is voor IT, acceptatie is voor gebruikers in een omgeving die op productie lijkt, en productie is waar de lijn op draait. Een update gaat nooit rechtstreeks naar productie."
+          "why": "In ontwikkeling bouwen ze, in test controleert IT, in acceptatie controleren de gebruikers, en op productie draait de lijn. IT ziet of het programma werkt; de gebruikers zien of het in hun werk klopt. Ook een kleine update kan de lijn stilleggen, dus die stap sla je niet over."
         }
       ],
       "practice": [

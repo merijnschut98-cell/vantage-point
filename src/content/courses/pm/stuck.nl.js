@@ -134,15 +134,15 @@ export default {
           "why": "Zonder doel weet je niet welk werk nodig is, en dus ook niet hoeveel uren. Krijgt het team nu meer tijd, dan gaat die op aan werk dat misschien niet hoeft. Is het doel duidelijk, dan valt er soms werk af."
         },
         {
-          "q": "Wat is een bruikbaar vroeg signaal dat jij zelf vastzit?",
+          "q": "Je project schiet niet op en je vraagt je af of dat aan jou ligt. Waaraan merk je vroeg dat jij zelf vastzit?",
           "options": [
-            "Al twee weken “op het punt” staan het te doen",
-            "Je agenda zit vol met overleg over het project",
+            "Je zegt al twee weken dat je de sponsor “morgen” belt",
+            "Je zit hele dagen in overleg over het project",
             "Het team stelt vragen die je nog niet kunt beantwoorden",
             "Een teamlid is het niet eens met je aanpak"
           ],
-          "answer": "Al twee weken “op het punt” staan het te doen",
-          "why": "Zeg je al twee weken dat je het “bijna” gaat doen, dan houdt iets je tegen: misschien vind je het gesprek eng of weet je niet hoe je begint. Een volle agenda of een teamlid dat het niet met je eens is, hoort gewoon bij het werk."
+          "answer": "Je zegt al twee weken dat je de sponsor “morgen” belt",
+          "why": "Stel je hetzelfde steeds uit, dan houdt iets je tegen: misschien vind je het gesprek eng of weet je niet hoe je begint. Zie je dat vroeg, dan kun je hulp vragen. Volle dagen, open vragen en een teamlid dat het anders ziet, horen bij het werk."
         },
         {
           "q": "Je vraagt het team om het doel in één zin op te schrijven en iedereen schrijft hetzelfde. Daarna vraag je naar de volgende drie stappen en niemand kan ze noemen. Wat is je diagnose?",
@@ -407,7 +407,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke bronnen leg je naast elkaar om een vastgelopen project te begrijpen? Kies alle juiste antwoorden.",
+          "q": "Een project bij een klant ligt al weken stil. Iedereen heeft een eigen verhaal over de oorzaak. Welke bronnen leg je naast elkaar om te zien wat er echt aan de hand is? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "De actielijst met wat echt af is",
@@ -1231,15 +1231,15 @@ export default {
       "title": "Goed om hulp vragen",
       "pre": [
         {
-          "q": "Wanneer willen senior consultants het liefst dat een junior om hulp vraagt?",
+          "q": "Een junior consultant zit vast op een analyse. Zijn senior is druk, en hij wil geen zwakke indruk maken. Wanneer heeft de senior het liefst dat hij om hulp vraagt?",
           "options": [
-            "Pas als het project echt in de problemen zit",
+            "Zodra het project echt in de problemen komt",
             "Bij de maandelijkse review, met de feiten erbij",
-            "Vroeg, na een of twee eigen pogingen",
-            "Als je het echt niet meer zelf kunt oplossen"
+            "Vroeg, na een of twee pogingen van hemzelf",
+            "Als hij over een paar weken nog vastzit"
           ],
-          "answer": "Vroeg, na een of twee eigen pogingen",
-          "why": "In week 2 is een vraag vaak in tien minuten beantwoord. Wacht je tot het project in de problemen zit, dan kost het iedereen dagen. Probeer het wel eerst zelf, want dan weet je precies wat je moet vragen."
+          "answer": "Vroeg, na een of twee pogingen van hemzelf",
+          "why": "Vroeg in het project is een vraag vaak in tien minuten beantwoord. Wacht je tot het project in de problemen zit, dan kost het iedereen dagen. Probeer het wel eerst zelf, want dan weet je precies wat je moet vragen."
         }
       ],
       "parts": [
@@ -1334,15 +1334,15 @@ export default {
       "said": "Wat je hoort in projecten: “Waarom kwam je niet twee weken geleden bij me? Dit was een vraag van tien minuten.”",
       "recall": [
         {
-          "q": "Welke hulpvraag aan een drukke senior is het makkelijkst te beantwoorden?",
+          "q": "Je zit al drie dagen vast op twee cijfers die niet kloppen. Je manager heeft het erg druk. Wat stuur je hem, zodat hij snel kan helpen?",
           "options": [
-            "Een vraag of er ooit tijd is om samen te kijken",
-            "Context, wat je probeerde, je vraag en je deadline",
-            "Een lange mail met de hele geschiedenis van het project",
+            "De vraag of hij deze week een half uur met je kan meekijken",
+            "Vier regels: context, wat je probeerde, je vraag, je deadline",
+            "De twee bestanden, met de vraag of hij ziet waar het misgaat",
             "Het verzoek om het probleem een tijdje over te nemen"
           ],
-          "answer": "Context, wat je probeerde, je vraag en je deadline",
-          "why": "Dan hoeft de senior niets uit te zoeken en kan direct beoordelen of een korte reactie genoeg is."
+          "answer": "Vier regels: context, wat je probeerde, je vraag, je deadline",
+          "why": "Dan hoeft je manager niets uit te zoeken en kan hij direct zien of een korte reactie genoeg is. Stuur je alleen de bestanden, dan moet hij jouw drie dagen overdoen. En vraag je alleen om een half uur, dan weet hij niet waar het over gaat en hoeveel haast het heeft."
         },
         {
           "q": "Je wilt weten hoe de organisatie van de klant echt over budgetten beslist. Wie vraag je eerst?",
@@ -3007,16 +3007,15 @@ export default {
       "title": "Wat je van je sponsor nodig hebt",
       "pre": [
         {
-          "lintOk": "De juiste projectleider kiezen is een geloofwaardige sponsortaak; in de enquêtes van Prosci staat zichtbaar meedoen bovenaan.",
-          "q": "Welke activiteit van de sponsor draagt volgens enquêtes van het adviesbureau Prosci het meest bij aan het slagen van een verandering?",
+          "q": "Een fabriek gaat op een nieuwe manier werken. De directeur betaalt het project en vraagt hoe hij het best kan helpen. Wat maakt volgens enquêtes het meeste verschil?",
           "options": [
-            "Actief en zichtbaar meedoen",
-            "Het budget op tijd goedkeuren",
-            "De juiste projectleider kiezen",
-            "De eindpresentatie zelf geven"
+            "Zich vaak laten zien en over de verandering praten",
+            "Het budget op tijd goedkeuren, zonder gedoe",
+            "Een ervaren projectleider kiezen die zelf beslist",
+            "De eindpresentatie geven aan het hele bedrijf"
           ],
-          "answer": "Actief en zichtbaar meedoen",
-          "why": "In de Prosci-rapporten staat actieve en zichtbare sponsoring meestal op nummer één."
+          "answer": "Zich vaak laten zien en over de verandering praten",
+          "why": "Adviesbureau Prosci vraagt al sinds 1998 aan mensen in verandertrajecten wat succes bepaalt. Een sponsor die zichtbaar meedoet, staat daar meestal bovenaan. Medewerkers zien dan dat het de baas ernst is. Budget en een goede projectleider zijn ook nodig, maar die ziet niemand op de vloer."
         }
       ],
       "parts": [
@@ -3389,14 +3388,14 @@ export default {
           "why": "16 − 10 = 6 meter per rol; 6 × 25 = 150 meter per week."
         },
         {
-          "q": "Wanneer is een stap goed gekozen om een vastgelopen team weer op gang te krijgen?",
+          "q": "Een team zit al twee maanden vast en gelooft niet meer in het project. Je kiest samen een eerste stap om weer op gang te komen. Welke stap werkt het best?",
           "options": [
-            "Groot genoeg om de stuurgroep te imponeren",
-            "Zo makkelijk dat hij zeker niet mislukt",
-            "Klein, snel haalbaar, en voor het team belangrijk",
-            "Gekozen door de sponsor, niet door het team"
+            "Een grote stap, waar de stuurgroep van onder de indruk is",
+            "Een heel makkelijke stap, die zeker niet mislukt",
+            "Een kleine stap, snel klaar, die het team belangrijk vindt",
+            "Een stap die de sponsor graag als eerste wil zien"
           ],
-          "answer": "Klein, snel haalbaar, en voor het team belangrijk",
+          "answer": "Een kleine stap, snel klaar, die het team belangrijk vindt",
           "why": "Dan merkt het team binnen een paar dagen dat er iets beter gaat, en dat geeft zin in de volgende stap. Een stap die alleen de sponsor mooi vindt, doet dat niet. Is hij te makkelijk, dan voelt niemand vooruitgang."
         },
         {
@@ -3422,15 +3421,15 @@ export default {
           "why": "Energie komt van merken dat het werk vordert. Een plan belooft dat alleen, terwijl een zichtbare stap het laat zien."
         },
         {
-          "q": "Welke valkuil kan een klein succes tenietdoen?",
+          "q": "Een vastgelopen team heeft eindelijk één formulier vereenvoudigd. Je wilt dat dit succes het team vooruithelpt. Wat kun je beter niet doen?",
           "options": [
-            "Het groter maken dan het is: mensen prikken erdoorheen",
+            "De stuurgroep vertellen dat het project weer loopt",
             "Het op het bord laten zien voor het hele team",
-            "Het kiezen samen met de mensen die het werk in de praktijk doen",
+            "De mensen noemen die het formulier hebben gemaakt",
             "Het vieren en dan meteen de volgende stap bepalen"
           ],
-          "answer": "Het groter maken dan het is: mensen prikken erdoorheen",
-          "why": "Een opgeblazen succes valt door de mand, en daarna geloven mensen ook een echt succes minder."
+          "answer": "De stuurgroep vertellen dat het project weer loopt",
+          "why": "Met één formulier loopt het project nog niet, en dat weet het team ook. Een opgeblazen succes valt door de mand, en daarna geloven mensen ook een echt succes minder. Laat het gewoon zien, noem wie het deed en kies de volgende stap."
         }
       ],
       "practice": [

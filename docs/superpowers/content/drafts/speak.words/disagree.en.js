@@ -481,11 +481,11 @@ export default {
           options: [
             '“What do you yourself think of the total at the bottom?”',
             '“Will you go through the total once more before sending?”',
-            '“Go ahead and send it, I’ll call the client about the total.”',
+            '“Let me do the total for you, then it can go out right away.”',
             '“Not yet: the total is wrong. Add up the lines once more.”',
           ],
           answer: '“Not yet: the total is wrong. Add up the lines once more.”',
-          why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks of it, or whether he will go through it again, he has to guess what you already know. Such questions fit when there is time to learn.',
+          why: 'He asks if it is right, there is a hurry, and you see the error. So say what is wrong; he can fix it himself. If you ask what he thinks, he has to guess what you already know. If you take it over, he won’t know where it went wrong. A question fits when there is time.',
         },
         {
           q: 'In which situation does a question fit best, better than saying straight away what you think?',

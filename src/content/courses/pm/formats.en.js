@@ -167,24 +167,24 @@ export default {
           why: 'If it produces nothing in four weeks, probably nobody will miss it. If people only want to know how things are going, a message is enough. Half an hour without a result is still half an hour of everyone’s time.',
         },
         {
-          q: 'Match each meeting with what it is for.',
+          q: 'Four things come up in your project. For each you want to use the meeting that is meant for it. Which meeting goes with what?',
           kind: 'match',
           pairs: [
             [
               'Kick-off',
-              'The project starts, with goal, roles and first steps',
+              'The project starts tomorrow; people have to know their goal and role',
             ],
             [
               'Stand-up',
-              'A short daily check at the board',
+              'Hearing briefly each day who is stuck and what happens today',
             ],
             [
               'Steering group',
-              'The sponsor takes decisions the team cannot take',
+              'More money is needed, and the team may not decide that itself',
             ],
             [
               'Retrospective',
-              'Looking at the way of working',
+              'People in the team work past each other and want to change that',
             ],
           ],
           why: 'Each meeting answers a different question: what are we going to do, what do you do today, is this allowed, and how do we work together? If you put it all in one meeting, the daily work wins and the way of working never comes up.',
@@ -416,11 +416,11 @@ export default {
           why: 'Heads of department decide whether the project happens, but not how the work is divided. The people doing the work have to arrange that themselves. If the heads do not agree yet or the reason is unclear, you go back to them. Your team cannot solve that.',
         },
         {
-          q: 'Match each kick-off block with the question it answers.',
+          q: 'You are preparing the first meeting of a project: the kick-off. Everyone comes in with questions. In which block do you answer which question?',
           kind: 'match',
           pairs: [
             [
-              'Why, by the sponsor',
+              'Opening, by the sponsor',
               'Why are we doing this?',
             ],
             [
@@ -433,7 +433,7 @@ export default {
             ],
             [
               'First steps',
-              'What happens tomorrow?',
+              'What do I have to do this week?',
             ],
           ],
           why: 'People first want to know why they are starting this. It sounds strongest from the sponsor, who wanted the project. You tell them what is part of it and what is not. Then each person learns their task. Without first steps the group goes home and nothing happens tomorrow.',
@@ -1471,15 +1471,15 @@ export default {
           why: 'Steps get one colour, problems and questions another. Beside its step the problem stays visible and the process itself stays readable. In a separate list the link with the step is lost; on top of it the step disappears.',
         },
         {
-          q: 'You want to draw on the wall with a group how a request moves through the company today. Seven jobs work on it. Whom do you invite?',
+          q: 'You want to draw on the wall with a group how a request moves through the company today. Seven roles work on it. Whom do you invite?',
           options: [
-            'The team leaders, because they oversee the whole process',
-            'Some twenty people, so that each opinion is heard',
-            'A planner and a team leader, so there is something quickly',
-            'From each job someone who does the work themselves',
+            'The team leader of each role, because they have the overview',
+            'Three people from each role, so that you overlook nothing',
+            'The two people who have known the process longest',
+            'From each role someone who does the work themselves',
           ],
-          answer: 'From each job someone who does the work themselves',
-          why: 'If you miss a job, that part of the drawing is missing too. Team leaders often know how it should go, but not how it really goes today. A group of six to twelve fits around the wall; with twenty, half stand at the back talking.',
+          answer: 'From each role someone who does the work themselves',
+          why: 'Team leaders often know how it should go, but not how it really goes today. Two old hands know their own part well, but then five other roles are missing. With three per role you have 21 people: half stand at the back talking. A group of six to twelve fits around the wall.',
         },
         {
           q: 'A group draws its work process on a large sheet of paper on the wall (brown paper). Match each word you use there with what it means.',
@@ -1505,21 +1505,21 @@ export default {
           why: 'With a row per role you see at once where work passes from one to the other. That is often where it gets stuck, so you write the waiting time next to it. If you draw how it should go instead of how it goes now, that waiting disappears from view.',
         },
         {
-          q: 'In a brown paper session a group draws its own work process on a large sheet on the wall. Which statements about it are right? Select all that apply.',
+          q: 'You guide a group that sticks its own work process on a long sheet on the wall: a brown paper. The manager makes five suggestions. Which do you take on? Select all that apply.',
           kind: 'all',
           options: [
-            'You draw how it goes now first, the desired situation follows later',
-            'You start with the ideal situation, so the group is motivated',
-            'There is no fixed standard for this way of working',
-            'The group draws the process from left to right',
-            'The facilitator sticks the steps to keep the pace high',
+            '“First how it goes now, only then how it should be”',
+            '“Start with the ideal, then the group is motivated”',
+            '“Adapt the approach if that suits this group better”',
+            '“Stick the steps from left to right”',
+            '“You stick the steps, that keeps up the pace”',
           ],
           answers: [
-            'You draw how it goes now first, the desired situation follows later',
-            'There is no fixed standard for this way of working',
-            'The group draws the process from left to right',
+            '“First how it goes now, only then how it should be”',
+            '“Adapt the approach if that suits this group better”',
+            '“Stick the steps from left to right”',
           ],
-          why: 'If you first draw how it goes now, the group sees for itself where it falters. If you start with the ideal, you skip that. From left to right you follow the work through time. The group sticks the steps itself, because that way people correct each other. There is no official standard, so you may adapt the approach.',
+          why: 'If the group first sticks how it goes now, it sees for itself where it falters. From left to right you follow the work through time. Let the group do the sticking, because then people correct each other. There is no official standard, so you may adapt it.',
         },
         {
           q: 'A group draws on the wall how a request moves. After an hour there is work from Sales and from Purchasing too, and the drawing is still growing. What would have been the best thing to do differently?',
@@ -3505,7 +3505,7 @@ export default {
           why: 'People each see a different part: the order picker the searching, the manager the figures, Sales the late changes. Twenty people from one shift mostly tell you the same thing twenty times. The sponsor’s names are a good start, but they may pick people who agree with them.',
         },
         {
-          q: 'Which question fits best in an interview guide of open questions?',
+          q: 'You are going to interview ten planners and want to hear what you have not thought of yourself. Which question do you best start with?',
           options: [
             'What do you run into in your work?',
             'Do you think the planning should be better?',
@@ -4022,21 +4022,21 @@ export default {
           why: 'If team members are called away in between, nothing gets finished. If the sponsor says it matters, nobody dares to disturb them. And if the team gets no answer at the end, the proposals stay on a list and the work was for nothing.',
         },
         {
-          q: 'Which things belong to a good follow-up list after a kaizen event? Select all that apply.',
+          q: 'In four days a team improved a workplace: a kaizen event. Twelve actions are still open. Last time such a list was left undone. What do you agree now? Select all that apply.',
           kind: 'all',
           options: [
-            'An owner and a date are fixed per action',
-            'One person owns the list afterwards',
-            'The sponsor works out the actions personally in the week after the event',
-            'For the first 30 days the team meets briefly once a week',
-            'The list is kept for the evaluation at the end of the year',
+            'Every action gets an owner and a date',
+            'One person guards the list afterwards',
+            'The facilitator of the event works off the open actions',
+            'For the first 30 days the team meets briefly every week',
+            'The list comes back in the management meeting in three months',
           ],
           answers: [
-            'An owner and a date are fixed per action',
-            'One person owns the list afterwards',
-            'For the first 30 days the team meets briefly once a week',
+            'Every action gets an owner and a date',
+            'One person guards the list afterwards',
+            'For the first 30 days the team meets briefly every week',
           ],
-          why: 'After the event everyone goes back to their normal work, and then the rest is soon left undone. If one person asks every week how it is going, it does get done. By the end of the year nobody remembers what it was about.',
+          why: 'After the event everyone goes back to their normal work, and then the rest is soon left undone. If one person asks every week how it is going, it does get done. After three months the momentum is gone. And if the facilitator does the work, the workplace no longer belongs to the team.',
         },
       ],
       practice: [

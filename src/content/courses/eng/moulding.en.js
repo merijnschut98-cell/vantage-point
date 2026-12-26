@@ -1254,21 +1254,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each cost item to how you work it out.',
+          q: 'The price of a moulded part is made up of four items. Four things change at the supplier, and each makes one item dearer per part. Which item goes with which change?',
           kind: 'match',
           pairs: [
-            ['Material', 'Weight per part times price per kg, plus scrap'],
-            ['Machine', 'Hourly rate divided by good parts per hour'],
-            ['Mould', 'Price spread over the parts it makes'],
-            ['Other', 'Packaging, finishing and transport'],
+            ['Material', 'Each part gets a few grams heavier, in the same time'],
+            ['Machine', 'Each part has to cool longer in the press'],
+            ['Mould', 'The client stops after half of the agreed number'],
+            ['Other', 'Each part now goes into a bag of its own'],
           ],
-          why: 'You pay for plastic by the kilo, so there the weight counts. You pay for the press by the hour, so there it counts how many good parts come out in an hour. You buy the mould once and spread it over everything it ever makes.',
+          why: 'You pay for plastic by the kilo. You pay for the press by the hour, so longer cooling gives fewer parts an hour and makes each part dearer. You buy the mould once: spread it over fewer parts, and each part carries more. That way you see with which item a supplier has to explain a higher price.',
         },
         {
-          q: 'Put the steps for working out good parts per hour in the right order.',
+          q: 'A client orders 200,000 caps. With each stroke (a shot) a press makes several caps at once. The planner wants to know how many hours that takes. In what order does he work it out?',
           kind: 'order',
-          items: ['Take the cycle time in seconds', 'Divide 3,600 by that time: the shots per hour', 'Multiply those shots by the cavities: parts per hour', 'Keep only the good share of those parts'],
-          why: 'The cycle time decides how many shots the press makes per hour. Each shot gives one part per cavity, so then you bring in the cavities. You can only take off the scrap once you know how many parts there are.',
+          items: ['Divide 3,600 by the cycle time: the shots per hour', 'Multiply the shots per hour by the cavities in the mould: caps per hour', 'Take off stops and scrap: the good caps per hour', 'Divide the order by the good caps per hour'],
+          why: 'The cycle time says how often the press makes a shot per hour, and each cavity gives one cap per shot. That is the result on paper. Stops and scrap still come off that. If the planner forgets them, he promises a date the press will not make.',
         },
       ],
       situation: {
@@ -1429,15 +1429,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each plastic to a typical product.',
+          q: 'A designer is looking for a plastic for four products. He can choose from PP, ABS, PA (nylon) and PC. Which goes with what?',
           kind: 'match',
           pairs: [
-            ['PP', 'Caps and crates'],
-            ['ABS', 'Housings with a nice surface'],
-            ['PA', 'Parts under the bonnet'],
-            ['PC', 'Lenses and covers'],
+            ['PP', 'A crate: cheap, and it has to take some knocks'],
+            ['ABS', 'The outside of a vacuum cleaner: stiff and nicely smooth'],
+            ['PA', 'A part next to the engine: strong, and resistant to heat'],
+            ['PC', 'A cover over a lamp: clear and almost unbreakable'],
           ],
-          why: 'PP is cheap and tough, ABS has a nice surface, PA is strong and heat-resistant and PC is clear and hard to break.',
+          why: 'PP is cheap and tough. ABS gives a nice surface. PA, often with glass fibre in it, stays strong when hot. PC is transparent and hardly breaks. So you choose by what the product has to do, and then take the cheapest that manages it.',
         },
         {
           q: 'Some plastic granules take up water from the air. That gives bad parts, so those granules go into a dryer first. For which kinds is that true? Select all that apply.',
@@ -1881,16 +1881,16 @@ export default {
       said: 'What engineers say: “It warps because the fibres run along the length. Move the gate, or we fight it with the process forever.”',
       recall: [
         {
-          q: 'What makes the short glass fibres in a part line up in one direction?',
-          options: ['The speed of the screw', 'The diameter of the fibres', 'The mould temperature', 'The flow of the melt'],
+          q: 'A plastic lid with short glass fibres warps. Under the microscope nearly all the fibres point the same way. What made them lie like that?',
+          options: ['The turning screw', 'The shrinkage during cooling', 'Their own weight', 'The flow of the melt'],
           answer: 'The flow of the melt',
-          why: 'The melt flows through the cavity and drags the short fibres along, so they point with the flow. That orientation is why the shrinkage differs by direction.',
+          why: 'The melt flows through the cavity and drags the short fibres along, so they point with the flow. The shrinkage only comes afterwards. It is smaller along the fibres than across them, and that is why the lid warps.',
         },
         {
-          q: 'Why compare materials on price per part and not on price per kilo?',
-          options: ['The weight of a part varies per batch of the press', 'The price per kilo is not in the quote of the supplier', 'Cheaper per kilo can still cost more per part through its weight', 'A lower price per part means a better product'],
-          answer: 'Cheaper per kilo can still cost more per part through its weight',
-          why: 'A denser grade needs more kilos for the same volume. Price per part is volume times density times price per kilo.',
+          q: 'Two plastics are both suitable for your product. Plastic A is the cheapest per kilo. Still, the engineer first works out what one part costs. Why?',
+          options: ['The weight of a part varies per batch', 'The supplier can still change his price per kilo later', 'A can be heavier, and then more kilos go into one part', 'A part that costs less is usually stronger too'],
+          answer: 'A can be heavier, and then more kilos go into one part',
+          why: 'You pay per kilo, but you fill a shape. If A is heavier for the same shape, you need more kilos and the part can still turn out dearer. So compare the price per part: volume times density times price per kilo.',
         },
         {
           q: 'A plastic plate with glass fibres in it is flat in the mould, but warps as it cools. What is usually the main cause in plastic with glass fibres?',
@@ -1907,10 +1907,10 @@ export default {
           why: 'Batch-to-batch variation, not the average, pushes a process out of its window.',
         },
         {
-          q: 'Which drawback does glass fibre bring to the equipment of the moulder?',
-          options: ['It makes the part clearer', 'It makes the part softer', 'It makes the melt thicker and hard to dose', 'It grinds screws, barrels and moulds'],
-          answer: 'It grinds screws, barrels and moulds',
-          why: 'Glass fibres are hard and scrape along the steel like sandpaper. So these grades run on hardened barrels and need mould maintenance more often.',
+          q: 'A moulder makes brackets from plain plastic. The client wants glass fibre in them, because that makes them stiffer. What problem does the moulder get with his machines?',
+          options: ['The barrel cools down, because glass holds back the heat', 'The fibres melt and stick to the mould', 'The mould gets too tight, because glass expands a lot in the heat', 'The hard fibres grind down the screw and the mould'],
+          answer: 'The hard fibres grind down the screw and the mould',
+          why: 'Glass fibres are hard and scrape along the steel like sandpaper. So these grades run on hardened barrels and need mould maintenance more often. The fibres do not melt: glass only softens above 800 °C, and plastic is never processed that hot.',
         },
         {
           q: 'You and an engineer choose a grade of plastic (a variant with its own properties). Which question is about risk and not only about price?',
@@ -2095,21 +2095,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Which typical cause belongs to which defect in a moulded part?',
+          q: 'A press injects hot plastic into a mould, a steel form of two halves. Four parts are rejected. What does the setter try for each defect?',
           kind: 'match',
           pairs: [
-            ['Short shot (not full)', 'Plastic that is too cold and freezes early'],
-            ['Flash (thin film at the edge)', 'Too little clamp force or a worn mould'],
-            ['Sink mark (dent)', 'Too little holding pressure above a thick part'],
-            ['Burn mark', 'Air that has nowhere to go'],
+            ['The part is not completely full: the plastic froze too early', 'Making the plastic or the mould warmer'],
+            ['There is a thin film along the edge', 'Holding the mould shut with more force'],
+            ['There is a dent above a thick area', 'Packing in plastic for longer'],
+            ['There is a small black scorch mark', 'Cleaning the slits that let air out'],
           ],
-          why: 'If the plastic freezes too early, the mould does not fill. If the halves stand slightly open, plastic runs in between. A thick part shrinks inside and pulls the outside along. And air that cannot leave gets so hot that it scorches.',
+          why: 'Warm plastic flows further before it freezes. The thin film (flash) runs out through a gap. The dent (sink mark) forms because the core shrinks; packing in plastic makes up for that. And air that cannot get out becomes so hot that it scorches the plastic. Change one thing at a time, then you see what helped.',
         },
         {
-          q: 'Put the way a sink mark forms in the right order.',
+          q: 'A plastic tray has dents, right above the thick areas. The client wants to know how they form. Put in the right order what happens in the mould, the steel form.',
           kind: 'order',
           items: ['The outside freezes against the cold mould', 'Inside that solid skin the hot core shrinks', 'The shrinking core pulls the skin inwards', 'A dent stays visible above the thick part'],
-          why: 'The outside touches the cold steel and is hard first. Inside it is still hot then, and what cools gets smaller. The hard skin is attached to that core and gets pulled inwards. That is why you see dents mostly above thick areas.',
+          why: 'The outside touches the cold steel and is hard first. Inside it is still hot then, and what cools gets smaller. The hard skin is attached to that core and gets pulled inwards. A thin area cools almost equally fast throughout, so you do not see it there.',
         },
       ],
       situation: {
@@ -2652,10 +2652,10 @@ export default {
       figure: 'eng.moulding.window',
       title: 'The five settings',
       pre: [
-        { q: 'Which setting decides when the machine stops filling the mould and starts pushing to make up for shrinkage?',
-          options: ['The cooling time', 'The switchover point', 'The injection speed', 'The holding time'],
-          answer: 'The switchover point',
-          why: 'At the switchover point the machine stops filling on speed and switches to holding pressure. The injection speed says how fast it fills, the holding time how long it holds after that.',
+        { q: 'A press injects hot plastic into a mould and then holds gentle pressure. Now it keeps pushing at full speed for too long: the mould gets too full and a thin film appears at the edge. Which setting do you change?',
+          options: ['The cooling time: how long the mould stays shut', 'The switchover point: where the holding starts', 'The injection speed: how fast the mould fills', 'The holding time: how long the press keeps pushing'],
+          answer: 'The switchover point: where the holding starts',
+          why: 'At the switchover point the press stops filling and starts holding pressure, to make up for shrinkage. Switching too late gives an overfilled mould and a thin film at the edge (flash). The speed says how fast it fills, and the holding time only starts after that.',
         },
       ],
       parts: [
@@ -3460,9 +3460,9 @@ export default {
         },
         {
           q: 'A customer owns an expensive mould, but it runs in the moulder’s factory. What will they argue about first if it is not in the contract?',
-          options: ['About who pays for a broken part of the mould', 'About which press the mould runs best on', 'About who puts the press operators on the rota', 'About how many more presses the factory buys'],
+          options: ['About who pays for a broken part of the mould', 'About who pays for maintaining the press', 'About who trains the operators of the press', 'About who pays for the power the press uses'],
           answer: 'About who pays for a broken part of the mould',
-          why: 'One company owns the mould, the other uses it daily, and it wears out. Without an agreement they point at each other as soon as something breaks, and meanwhile production stands still. Presses and operators are for the moulder to decide: they are his own.',
+          why: 'One company owns the mould, the other uses it daily, and it wears out. Without an agreement they point at each other as soon as something breaks, and meanwhile production stands still. The press, the operators and the power belong to the moulder’s factory: there is little doubt about those.',
         },
       ],
       practice: [
@@ -3791,11 +3791,11 @@ export default {
           why: 'The counter says when the mould is due for maintenance, and then you can plan it at the end of an order. The last shot goes along, because it shows what has worn. Only then do you know which parts to replace.',
         },
         {
-          q: 'Which tasks are external setup, so done while the press is still running? Select all that apply.',
+          q: 'Changing a mould keeps a press standing still for two hours. You want to do as much as possible while it is still working on the previous order. Which tasks can be done then? Select all that apply.',
           kind: 'all',
-          options: ['Pre-heating the next mould', 'Unclamping the old mould', 'Laying out hoses', 'Drying the material', 'Disconnecting the cooling water'],
-          answers: ['Pre-heating the next mould', 'Laying out hoses', 'Drying the material'],
-          why: 'External setup can happen while the press runs: pre-heating, laying out and drying. Unclamping and disconnecting need the press to stand still.',
+          options: ['Pre-heating the next mould, beside the press', 'Loosening the clamps of the old mould a little', 'Laying out hoses and tools', 'Drying the plastic for the next order', 'Shutting off the cooling water of the old mould'],
+          answers: ['Pre-heating the next mould, beside the press', 'Laying out hoses and tools', 'Drying the plastic for the next order'],
+          why: 'What happens beside the press can be done beforehand: that is called external setup. The old mould is still in use. If you loosen its clamps while the press moves, it can come free, and that can kill someone. If you shut off its cooling water, the last parts turn out bad.',
         },
       ],
       situation: {

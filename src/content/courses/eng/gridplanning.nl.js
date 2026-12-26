@@ -1414,11 +1414,11 @@ export default {
       said: 'Wat engineers zeggen: “In het IP staan 120 knelpunten, maar we halen er negen per jaar. Dat staat er nu ook eerlijk in.”',
       recall: [
         {
-          q: 'Wat staat er in het investeringsplan van een netbeheerder? Kies alle juiste antwoorden.',
+          q: 'Een haven wil over acht jaar twee keer zoveel stroom gebruiken. Ze leest het investeringsplan van de netbeheerder om te zien of het net dat dan aankan. Wat vindt ze daarin? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het jaarverslag van de ACM', 'De scenario’s waartegen gepland is', 'De knelpunten in de komende jaren', 'De mening van de klanten over het plan', 'De maatregelen en wat die kosten', 'Wat niet op tijd lukt'],
-          answers: ['De scenario’s waartegen gepland is', 'De knelpunten in de komende jaren', 'De maatregelen en wat die kosten', 'Wat niet op tijd lukt'],
-          why: 'Het plan beschrijft de scenario’s, de knelpunten, de maatregelen, wat dat kost en wat niet op tijd lukt, minstens tien jaar vooruit. Het jaarverslag van de ACM en de mening van klanten horen er niet in.',
+          options: ['Wat de haven straks per maand voor stroom betaalt', 'Hoe de vraag naar stroom volgens de netbeheerder kan groeien', 'Waar het net de komende jaren te vol wordt', 'In welke volgorde de netbeheerder bedrijven op de wachtlijst aansluit', 'Wat hij gaat bouwen en wat dat kost', 'Wat hij niet op tijd klaar krijgt'],
+          answers: ['Hoe de vraag naar stroom volgens de netbeheerder kan groeien', 'Waar het net de komende jaren te vol wordt', 'Wat hij gaat bouwen en wat dat kost', 'Wat hij niet op tijd klaar krijgt'],
+          why: 'Het plan kijkt minstens tien jaar vooruit: scenario’s, knelpunten, maatregelen, kosten en wat niet op tijd lukt. Zo ziet de haven of er op haar plek gebouwd wordt. Het gaat over het net zelf. Wat een klant betaalt en wie op de wachtlijst voorgaat, staat er niet in.',
         },
         {
           q: 'Een netbeheerder maakt een plan met alle kabels en stations die hij gaat bouwen. De toezichthouder, de ACM, keurt dat. Hoe vaak komt er zo’n nieuw plan om te keuren?',
@@ -1769,8 +1769,8 @@ export default {
           why: 'Komt er ergens ruimte vrij, dan bepaalt de lijst wie die mag gebruiken. Welke kabel het eerst wordt gelegd, kiest de netbeheerder zelf. En wie op drukke uren minder gebruikt, wordt apart afgesproken, tegen betaling.',
         },
         {
-          q: 'Waarom rangschikken netbeheerders hun projecten steeds vaker op de mensen die ze vragen, in plaats van op het geld?',
-          options: ['Mensen zijn nu krapper dan budget', 'De ACM verbiedt projecten op geld te rangschikken', 'Mensen zijn de grootste kostenpost', 'Geld telt pas mee na de bouw'],
+          q: 'Een netbeheerder zette zijn projecten altijd op volgorde van kosten. Nu kijkt hij eerst hoeveel ontwerpers en monteurs elk project vraagt. Wat is daar de beste reden voor?',
+          options: ['Mensen zijn nu krapper dan budget', 'Projecten met weinig mensen zijn ook het goedkoopst', 'Mensen zijn de grootste kostenpost', 'Met weinig mensen gaat er minder mis'],
           answer: 'Mensen zijn nu krapper dan budget',
           why: 'Er is de laatste jaren veel geld bij gekomen, maar een ontwerper of monteur opleiden duurt jaren. Kies je het goedkoopste project en vraagt dat de meeste mensen, dan blijven er meer andere liggen.',
         },
@@ -2310,12 +2310,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van congestiemanagement bij een voorspelde piek in volgorde.',
+          q: 'Morgen om zes uur wordt een stroomkabel waarschijnlijk te vol. Sommige bedrijven krijgen geld als ze dan minder gebruiken. In welke volgorde verloopt dat?',
           kind: 'order',
           items: [
             'De netbeheerder voorspelt de piek een dag vooruit',
-            'Hij roept de flexibele klanten op',
-            'De klanten beperken hun gebruik of invoeding',
+            'Hij roept de bedrijven met zo’n contract op',
+            'De bedrijven beperken hun gebruik of invoeding',
             'Hij controleert met meetdata of ze hebben geleverd',
           ],
           why: 'De oproep kan pas als je weet wanneer het vol wordt, en klanten hebben tijd nodig om hun gebruik te verschuiven. De meting komt achteraf: zonder controle weet je niet of de kabel de volgende keer echt ontlast wordt.',

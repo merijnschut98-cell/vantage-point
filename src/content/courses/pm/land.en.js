@@ -787,15 +787,15 @@ export default {
       title: 'What really drives adoption',
       pre: [
         {
-          q: 'What best predicts whether operators keep using a new way of working after the project?',
+          q: 'Operators have had training and now work in a new way. Next month the project team leaves. What does it depend on most whether they keep working like that?',
           options: [
-            'How clear and polished the slides of the training session were',
-            'How many emails and posters announced the change beforehand',
-            'Whether the director announced the change in person on the floor',
-            'Whether their direct supervisor keeps asking about it',
+            'How clear and enjoyable the training was',
+            'How well the change was announced beforehand',
+            'Whether the director explained the reason on the floor',
+            'Whether their shift leader keeps asking about it',
           ],
-          answer: 'Whether their direct supervisor keeps asking about it',
-          why: 'People do what their direct boss pays attention to day after day. Slides, emails and a good kick-off help the start, but do not sustain the use.',
+          answer: 'Whether their shift leader keeps asking about it',
+          why: 'People do what their direct boss pays attention to day after day. Good training and a director who explains it help at the start. But after a busy week people slip back, and then the shift leader is still there.',
         },
       ],
       parts: [
@@ -1000,14 +1000,14 @@ export default {
       title: 'Working with resistance',
       pre: [
         {
-          q: 'Which form of resistance is easiest for a consultant to work with?',
+          q: 'You introduce a new planning at a client. Four team leaders see little in it, and each shows it in a different way. With whom can you move on most easily?',
           options: [
-            'Passive resistance: yes in the meeting and then nothing',
-            'Hidden resistance: quietly keeping the old spreadsheet going',
-            'Quiet agreement: nodding in the meeting and asking no questions',
-            'Open resistance: objections said out loud with arguments',
+            'He says yes in the meeting and then does nothing',
+            'He quietly keeps his old spreadsheet going',
+            'He nods in the meeting and asks no questions',
+            'He says out loud why he thinks it will not work',
           ],
-          answer: 'Open resistance: objections said out loud with arguments',
+          answer: 'He says out loud why he thinks it will not work',
           why: 'Open resistance tells you what is wrong. Passive and hidden resistance you must find first, and quiet agreement hides problems until go-live.',
         },
       ],
@@ -1727,7 +1727,7 @@ export default {
       title: 'Leader standard work and the gemba walk',
       pre: [
         {
-          q: 'A department leader walks a fixed round of the floor every morning. Today he sees an operator working differently from what was agreed. What is the best thing to do?',
+          q: 'A department leader walks a fixed round of the floor every morning. An operator is again working differently from what was agreed, although the leader pointed it out yesterday too. What is the best thing for the leader to do?',
           options: [
             'Ask the operator to work as agreed again',
             'Note it down, and come back to it in the next talk',
@@ -1735,7 +1735,7 @@ export default {
             'Ask what gets in the way of working as agreed',
           ],
           answer: 'Ask what gets in the way of working as agreed',
-          why: 'Perhaps a tool is missing, or the agreement itself is wrong. You will not hear that unless you ask. If you say it must be done differently, it will be, until you are gone. The round is there to help the work, not to catch people.',
+          why: 'Perhaps a tool is missing, or the agreement itself is wrong. You will not hear that unless you ask. Pointing it out once more did not help yesterday either. The round is there to help the work, not to catch people.',
         },
       ],
       parts: [

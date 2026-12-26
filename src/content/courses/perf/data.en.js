@@ -2535,12 +2535,12 @@ export default {
      "q": "After a power cut senior management wants to know what time customers had power again. The meter in the grid says 14:10. The work order was set to “done” at 15:05. Which time do you pass on?",
      "options": [
       "15:05, because the work order is the official record",
-      "15:05, because with the later time you are on the safe side",
-      "Around 14:40, because the right time surely lies in between",
-      "14:10, because the technician did not close the job until later"
+      "15:05, because until then the fault was still being fixed",
+      "Both, adding that the two systems do not agree",
+      "14:10, because that time was measured in the grid itself"
      ],
-     "answer": "14:10, because the technician did not close the job until later",
-     "why": "The technician cleared up, perhaps drove off already and then filled in the work order. So it says when the job was closed, not when the lights came on. For the contractor’s invoice the work order is the right source. An average is right for neither."
+     "answer": "14:10, because that time was measured in the grid itself",
+     "why": "Management asks when customers had power again, and you see that in the grid. The technician perhaps cleared up after that, and filled in the work order later. So it says when the job was closed; for the contractor’s invoice that is the right source. There is no contradiction: the two systems measure different things."
     },
     {
      "q": "A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?",
@@ -2973,23 +2973,23 @@ export default {
       "About 10 days, because half of the repairs manage that"
      ],
      "answer": "About 10 or about 30 days; I will find out which of the two",
-     "why": "None of the eight took about 20 days: the average falls in the gap between two groups. Apparently there are two kinds of repair. Find out which kind the customer’s belongs to. With 10 or with a bit more than 20 you are weeks out in half of the cases."
+     "why": "None of the eight took about 20 days: the average falls in the gap between two groups. Apparently there are two kinds of repair. Find out which kind the customer’s belongs to. With 10 days you are almost three weeks out in half of the cases, and a bit more than 20 is right for nobody."
     },
     {
      "kind": "all",
-     "q": "You know how long each job in a row of jobs took. You work out the average and the median and compare the two. Which statements about those numbers are true? Choose all the right answers.",
+     "q": "You compare how long repairs take in two teams. Team A: average 20 days, median 13. Team B: average and median both 20. What can you take from this? Select all that apply.",
      "options": [
-      "If they lie far apart, there are often outliers",
-      "If they are equal, the cases lie close together",
-      "If they are equal, there can still be two groups",
-      "The median is the value that occurs most often",
-      "The median lies halfway between the shortest and the longest"
+      "In team A a few long repairs probably pull the average up",
+      "In team B most repairs took about 20 days",
+      "In team B there can still be two groups: short and long",
+      "In team A a repair of 13 days occurs most often",
+      "In team B 20 lies halfway between the shortest and the longest repair"
      ],
      "answers": [
-      "If they lie far apart, there are often outliers",
-      "If they are equal, there can still be two groups"
+      "In team A a few long repairs probably pull the average up",
+      "In team B there can still be two groups: short and long"
      ],
-     "why": "A few very long jobs pull the average up. They hardly move the median, which is the middle one when you put everything in order. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both."
+     "why": "The median is the middle one when you put everything in order. A few very long jobs pull up the average, but hardly the median. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both. So look at the cases themselves."
     },
     {
      "q": "Six of your seven quotes were done quickly, one took very long. You work out the average, and the median: the middle one when you put them in order. What does that one long quote do to the two?",

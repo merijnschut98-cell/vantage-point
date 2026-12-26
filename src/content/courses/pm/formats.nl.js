@@ -167,24 +167,24 @@ export default {
           why: 'Levert het in vier weken niets op, dan mist waarschijnlijk niemand het. Willen mensen alleen weten hoe het gaat, dan is een bericht genoeg. Een half uur zonder opbrengst is nog steeds een half uur van iedereen.',
         },
         {
-          q: 'Koppel elk overleg aan waar het voor dient.',
+          q: 'In je project komen vier dingen voor. Je wilt voor elk het overleg gebruiken dat ervoor bedoeld is. Welk overleg past waarbij?',
           kind: 'match',
           pairs: [
             [
               'Kick-off',
-              'Het project start, met doel, rollen en eerste stappen',
+              'Morgen begint het project; ieder moet zijn doel en rol kennen',
             ],
             [
               'Stand-up',
-              'Dagelijks kort afstemmen bij het bord',
+              'Dagelijks kort horen wie vastzit en wat er vandaag gebeurt',
             ],
             [
               'Stuurgroep',
-              'De sponsor neemt besluiten die het team niet kan nemen',
+              'Er is meer geld nodig, en dat mag het team niet zelf beslissen',
             ],
             [
               'Terugblik',
-              'Kijken naar de manier van werken',
+              'Het team werkt langs elkaar heen en wil dat voortaan anders',
             ],
           ],
           why: 'Ieder overleg beantwoordt een andere vraag: wat gaan we doen, wat doe jij vandaag, mag dit, en hoe werken we samen? Stop je alles in één overleg, dan wint het dagelijkse werk en komt de samenwerking nooit aan bod.',
@@ -416,11 +416,11 @@ export default {
           why: 'Afdelingshoofden bepalen of het project er komt, maar niet hoe het werk wordt verdeeld. Dat moeten de uitvoerders zelf regelen. Zijn de hoofden nog niet akkoord of is het waarom onduidelijk, dan ga je terug naar hen. Je team kan dat niet oplossen.',
         },
         {
-          q: 'Koppel elk blok van de kick-off aan de vraag die het beantwoordt.',
+          q: 'Je bereidt de eerste bijeenkomst van een project voor: de kick-off. Iedereen komt binnen met vragen. In welk blok beantwoord je welke vraag?',
           kind: 'match',
           pairs: [
             [
-              'Waarom, door de sponsor',
+              'Opening, door de sponsor',
               'Waarom doen we dit?',
             ],
             [
@@ -433,7 +433,7 @@ export default {
             ],
             [
               'Eerste stappen',
-              'Wat gebeurt er morgen?',
+              'Wat moet ik deze week al doen?',
             ],
           ],
           why: 'Mensen willen eerst weten waarom ze hieraan beginnen. Van de sponsor klinkt dat het sterkst, want die wilde het project. Jij vertelt wat er wel en niet bij hoort. Daarna weet ieder wat zijn taak is. Zonder eerste stappen gaat de groep naar huis en gebeurt er morgen niets.',
@@ -1473,13 +1473,13 @@ export default {
         {
           q: 'Je wilt met een groep aan de muur tekenen hoe een aanvraag nu door het bedrijf loopt. Zeven functies werken eraan mee. Wie nodig je uit?',
           options: [
-            'De teamleiders, want zij overzien het hele proces',
-            'Zo’n twintig mensen, dan is elke mening gehoord',
-            'Een planner en een teamleider, dan hangt er snel iets',
+            'Van elke functie de teamleider, want die heeft het overzicht',
+            'Van elke functie drie mensen, zodat je niets over het hoofd ziet',
+            'De twee mensen die het hele proces het langst kennen',
             'Van elke functie iemand die het werk zelf doet',
           ],
           answer: 'Van elke functie iemand die het werk zelf doet',
-          why: 'Mis je een functie, dan mist ook dat stuk van de tekening. Teamleiders weten vaak hoe het hoort, maar niet hoe het vandaag echt gaat. Een groep van zes tot twaalf past rond de muur; met twintig staat de helft achteraan te praten.',
+          why: 'Teamleiders weten vaak hoe het hoort, maar niet hoe het vandaag echt gaat. Twee oude rotten kennen hun eigen stuk goed, en van de andere functies missen er dan vijf. Met drie per functie heb je er 21: de helft staat achteraan te praten. Een groep van zes tot twaalf past rond de muur.',
         },
         {
           q: 'Een groep tekent haar werkproces op een groot vel papier aan de muur (brown paper). Koppel elk woord dat je daarbij gebruikt aan wat het betekent.',
@@ -1505,21 +1505,21 @@ export default {
           why: 'Met een rij per rol zie je meteen waar het werk van de een naar de ander gaat. Juist daar blijft het vaak liggen, dus schrijf je de wachttijd erbij. Teken je hoe het zou moeten gaan in plaats van hoe het nu gaat, dan verdwijnt dat wachten uit beeld.',
         },
         {
-          q: 'Bij een brown-papersessie tekent een groep haar eigen werkproces op een groot vel papier aan de muur. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Je begeleidt een groep die op een lang vel aan de muur haar eigen werkproces plakt: een brown paper. De manager doet vijf voorstellen. Welke neem je over? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Je tekent eerst hoe het nu gaat, de gewenste situatie volgt later',
-            'Je begint met de ideale situatie, zodat de groep gemotiveerd is',
-            'Er bestaat geen vaste norm voor deze werkwijze',
-            'De groep tekent het proces van links naar rechts',
-            'De facilitator plakt de stappen om het tempo hoog te houden',
+            '“Eerst hoe het nu gaat, daarna pas hoe het moet worden”',
+            '“Begin met het ideaal, dan is de groep gemotiveerd”',
+            '“Pas de aanpak aan als dat beter is voor deze groep”',
+            '“Plak de stappen van links naar rechts”',
+            '“Plak jij de stappen, dan blijft het tempo erin”',
           ],
           answers: [
-            'Je tekent eerst hoe het nu gaat, de gewenste situatie volgt later',
-            'Er bestaat geen vaste norm voor deze werkwijze',
-            'De groep tekent het proces van links naar rechts',
+            '“Eerst hoe het nu gaat, daarna pas hoe het moet worden”',
+            '“Pas de aanpak aan als dat beter is voor deze groep”',
+            '“Plak de stappen van links naar rechts”',
           ],
-          why: 'Teken je eerst hoe het nu gaat, dan ziet de groep zelf waar het hapert. Begin je met het ideaal, dan sla je dat over. Van links naar rechts volg je het werk in de tijd. De groep plakt zelf, want zo verbeteren mensen elkaar. Er is geen officiële norm, dus je mag de aanpak aanpassen.',
+          why: 'Plakt de groep eerst hoe het nu gaat, dan ziet ze zelf waar het hapert. Van links naar rechts volg je het werk in de tijd. Laat de groep zelf plakken, want dan verbeteren mensen elkaar. Er is geen officiële norm, dus aanpassen mag.',
         },
         {
           q: 'Een groep tekent op de muur hoe een aanvraag loopt. Na een uur hangt er ook werk van Verkoop en van Inkoop, en de tekening groeit nog steeds. Wat had je het best anders gedaan?',
@@ -3505,7 +3505,7 @@ export default {
           why: 'Ieder ziet een ander stuk: de orderpicker het zoeken, de manager de cijfers, Verkoop de late wijzigingen. Twintig mensen uit één ploeg vertellen je vooral twintig keer hetzelfde. De namen van de sponsor zijn een goed begin, maar hij kiest misschien wie het met hem eens is.',
         },
         {
-          q: 'Welke vraag past het best in een interviewleidraad met open vragen?',
+          q: 'Je gaat tien planners interviewen en wilt horen wat jij zelf nog niet bedacht hebt. Met welke vraag begin je het best?',
           options: [
             'Waar loop je in je werk tegenaan?',
             'Vind je dat de planning beter moet?',
@@ -4022,21 +4022,21 @@ export default {
           why: 'Worden teamleden tussendoor weggeroepen, dan komt er niets af. Zegt de sponsor dat het telt, dan durft niemand ze te storen. En krijgt het team aan het eind geen antwoord, dan blijven de voorstellen op een lijst staan en was het werk voor niets.',
         },
         {
-          q: 'Welke dingen horen bij een goede opvolglijst na een kaizen-event? Kies alle juiste antwoorden.',
+          q: 'Een team heeft in vier dagen een werkplek verbeterd: een kaizen-event. Er zijn nog twaalf acties open. De vorige keer bleef zo’n lijst liggen. Wat spreek je nu af? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Per actie staan een eigenaar en een datum vast',
-            'Eén persoon bezit de lijst na afloop',
-            'De sponsor werkt de acties zelf uit in de week na het event',
-            'De eerste 30 dagen komt het team wekelijks kort bij elkaar',
-            'De lijst wordt bewaard voor de evaluatie aan het eind van het jaar',
+            'Elke actie krijgt een eigenaar en een datum',
+            'Eén persoon bewaakt de lijst na afloop',
+            'De begeleider van het event werkt de open acties zelf af',
+            'Het team komt de eerste 30 dagen elke week kort bij elkaar',
+            'De lijst komt over drie maanden terug in het managementoverleg',
           ],
           answers: [
-            'Per actie staan een eigenaar en een datum vast',
-            'Eén persoon bezit de lijst na afloop',
-            'De eerste 30 dagen komt het team wekelijks kort bij elkaar',
+            'Elke actie krijgt een eigenaar en een datum',
+            'Eén persoon bewaakt de lijst na afloop',
+            'Het team komt de eerste 30 dagen elke week kort bij elkaar',
           ],
-          why: 'Na het event gaat ieder terug naar zijn gewone werk, en dan blijft de rest snel liggen. Vraagt één iemand elke week hoe het staat, dan gebeurt het wel. Aan het eind van het jaar weet niemand nog waar het over ging.',
+          why: 'Na het event gaat ieder terug naar zijn gewone werk, en dan blijft de rest snel liggen. Vraagt één iemand elke week hoe het staat, dan gebeurt het wel. Na drie maanden is de vaart eruit. En doet de begeleider het werk, dan is de werkplek niet meer van het team.',
         },
       ],
       practice: [

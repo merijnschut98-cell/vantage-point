@@ -448,14 +448,14 @@ export default {
       "title": "Passwords and MFA",
       "pre": [
         {
-          "q": "Which form of two-step verification is hardest to get around with a copied login page?",
+          "q": "A fraudster copies your login page and lures a colleague there. She enters her password. Which second login step stops the fraudster best?",
           "options": [
-            "A code you receive by text message and type into the login page",
-            "A push notification you approve on your phone",
-            "A physical security key, or a passkey on your device",
-            "An extra password that you enter next to your normal password"
+            "A code from a text message, which she types on the page",
+            "A notification on her phone, which she approves",
+            "A physical security key, or a passkey on her device",
+            "A second password, which she enters next to the first"
           ],
-          "answer": "A physical security key, or a passkey on your device",
+          "answer": "A physical security key, or a passkey on her device",
           "why": "A key or passkey (FIDO2) is tied to the real web address. A fake site gets nothing usable. Text codes and push approvals can be handed to a fraudster."
         }
       ],
@@ -1136,15 +1136,15 @@ export default {
       "title": "Dividing into zones and conduits",
       "pre": [
         {
-          "q": "Where does an installation’s safety system (SIS), which shuts it down safely in danger, belong in a zone layout?",
+          "q": "A factory divides its network into shielded parts: zones. One system shuts the installation down when there is danger. In which zone do you put that safety system?",
           "options": [
-            "In the same zone as the PLCs, because it belongs to the same machine",
+            "In that of the normal control system, as it belongs to the same machine",
             "In a zone of its own, separate from the normal control system",
-            "In the buffer zone (DMZ), so that the office can monitor it",
-            "Nowhere: a safety system does not belong on a network"
+            "In the zone between office and factory, so the office can monitor it",
+            "In the office zone, where IT can update it quickly"
           ],
           "answer": "In a zone of its own, separate from the normal control system",
-          "why": "If something goes wrong in the control system, this system must still be able to stop the installation safely. If it sits in the same part of the network, one attack can hit both. So it gets a part of its own with stricter guarding, and not a place where the office looks in."
+          "why": "If something goes wrong in the control system, this system must still be able to stop the installation safely. If it sits in the same part of the network, one attack can hit both, and that is dangerous. So it gets a part of its own with stricter guarding, not a place the office can reach."
         }
       ],
       "parts": [
@@ -1708,15 +1708,15 @@ export default {
           "why": "A compensating control, such as a stricter firewall rule, makes abuse harder while the flaw is still there. Without an end date everyone forgets that an update still has to come. Updating while the line runs can make the machine stop or move unexpectedly."
         },
         {
-          "q": "Which set-up of remote access for a machine builder is best?",
+          "q": "The machine builder sometimes has to get into your machine from his office, to solve a fault. Hackers often come in through such a connection. Which arrangement is safest?",
           "options": [
-            "A standing account with a strong password that stays open permanently",
-            "Personal account with two-step login, released per session and logged",
-            "Remote support software on the HMI that stays on permanently, for quick help",
-            "A 4G modem in the cabinet, so the plant network is not touched"
+            "One account with two-step login, that stays open for convenience",
+            "An account per technician with two-step login, that you open each time",
+            "Support software on the operator screen that stays on, for quick help",
+            "A separate 4G modem in the cabinet, outside the plant network"
           ],
-          "answer": "Personal account with two-step login, released per session and logged",
-          "why": "That way you know who is in, when and what the technician did, and the door is only open when needed. A standing account, support software that stays on or a separate modem is also open when nobody has asked for help. IT often does not even know that a modem in the cabinet is there."
+          "answer": "An account per technician with two-step login, that you open each time",
+          "why": "That way you know who is in, when and what the technician did, and the door is only open when needed. An account that stays open, support software that stays on or a separate modem is also a way in when nobody has asked for help. IT often does not even know that a modem in the cabinet is there."
         },
         {
           hint: 'You can only patch a few flaws this quarter and many score high. What would help you choose?',
@@ -1969,20 +1969,20 @@ export default {
           "why": "You can only sign up once you know that you fall under the act. After that someone must be responsible, otherwise nobody checks what is missing. And you practise the reporting route only when you know what you already have, or you would be practising a plan that still has gaps."
         },
         {
-          "q": "What does the Cybersecurity Act require of the organisations it covers? Select all that apply.",
+          "q": "A machine factory hears that it falls under the Dutch Cybersecurity Act. The director asks you what he is now obliged to arrange. What do you say? Select all that apply.",
           "kind": "all",
           "options": [
-            "A duty of care: appropriate measures",
-            "A duty to certify the OT components of the organisation",
-            "Registration with the NCSC",
-            "Reporting of serious incidents"
+            "Take appropriate measures to secure the systems",
+            "Get the control systems of the machines certified",
+            "Register the factory with the NCSC, the national cyber centre",
+            "Report serious incidents quickly"
           ],
           "answers": [
-            "A duty of care: appropriate measures",
-            "Registration with the NCSC",
-            "Reporting of serious incidents"
+            "Take appropriate measures to secure the systems",
+            "Register the factory with the NCSC, the national cyber centre",
+            "Report serious incidents quickly"
           ],
-          "why": "The three duties follow logically. Through registration the government knows you exist. Through the duty of care you prevent as much as you can. And if it still goes seriously wrong, you report it. The supervisor checks this. How you arrange it is up to you: the act demands no certificates for components."
+          "why": "These are the duty to register, the duty of care and the duty to report. That way the government knows you exist, you prevent as much as you can and it hears when things still go seriously wrong. A supervisor checks this. How you arrange security is up to you: the act does not demand a certificate for your controls."
         }
       ],
       "situation": {
@@ -3064,14 +3064,14 @@ export default {
       "said": "What the crisis manager says: “The plan is on paper in the gatehouse safe. If Teams is down, we use the phone tree.”",
       "recall": [
         {
-          "q": "Why should the crisis team’s contact list also be on paper?",
+          "q": "A factory makes a plan for when it gets hacked. The phone numbers of the crisis team are neatly in a file. Why should there also be a list on paper?",
           "options": [
-            "Because the insurer makes it a condition of the cyber policy",
-            "Because paper is easier to secure than a file",
-            "Because email and Teams may be down or read by the attacker",
-            "Because the law bans digital contact lists"
+            "The insurer asks for that in the policy",
+            "Paper is easier to secure than a file",
+            "The file and the email may be out of reach then",
+            "The law prescribes paper lists for a crisis team"
           ],
-          "answer": "Because email and Teams may be down or read by the attacker",
+          "answer": "The file and the email may be out of reach then",
           "why": "Just when you need the list, the file may be on a locked server. And if you email each other about the approach, the attacker may be reading along. With a paper list you can phone. Do print it again when a number changes."
         },
         {
@@ -3318,15 +3318,15 @@ export default {
           "why": "Without the first step you do not know which flaw or account to close. That is why many companies keep logs for at least several months."
         },
         {
-          "q": "Why do you restore backups only after the way in has been closed?",
+          "q": "A hacker got into a factory with the password of a maintenance company. The infected PCs have now been wiped and the backups are clean. What do you do first, before you restore the backups?",
           "options": [
-            "Because otherwise it all gets infected again",
-            "Because backups are otherwise restored far too slowly to be useful",
-            "Because the insurer will otherwise not pay out",
-            "Because the reporting obligation prescribes it"
+            "Changing that password and closing that access",
+            "Updating the virus scanner on the wiped PCs",
+            "Keeping the backups in a second place as well",
+            "Starting the factory by hand in order to save time"
           ],
-          "answer": "Because otherwise it all gets infected again",
-          "why": "Restoring without closing the hole is mopping with the tap running. The attacker still has the leak or the stolen password and walks straight back in, now into your fresh systems. So first find out how they came in, close it, and change the passwords. Only then comes the backup."
+          "answer": "Changing that password and closing that access",
+          "why": "Wiping PCs removes the malware, but not the way in. With the same password the hacker walks straight back in, now into your clean systems. A virus scanner often does not see someone with a valid password. A second copy is sensible, but it does not close the door."
         },
         {
           "q": "In 2017 the NotPetya malware made computers unusable at many companies. The screen showed a ransom message. One company considered paying to get its data back. Why was there no point?",
@@ -3549,15 +3549,15 @@ export default {
           "why": "During an attack you earn less and spend more: on investigators and on overtime to catch up. What the insurance pays out makes the loss smaller. The meter does not stop at the restart either, because a customer may still walk away later."
         },
         {
-          "q": "Why do you compare PLC programs with a known good version before restarting a line after an attack?",
+          "q": "After a cyber attack the servers are clean again and the line shows no error. The production manager wants to start. The engineer first wants to compare the machine programs with a version from before the attack. Who is right?",
           "options": [
-            "Because PLCs may lose their program after a stop",
-            "Because the attacker may have changed logic or recipes",
-            "Because the machine builder demands it by contract at a restart",
-            "Because the program otherwise no longer fits the new servers"
+            "The production manager: from a clean server the line is safe",
+            "The engineer: a changed setting does not give an error",
+            "The production manager: scrap soon shows you a wrong recipe",
+            "The engineer: after a stop, machines have often lost their program"
           ],
-          "answer": "Because the attacker may have changed logic or recipes",
-          "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The line then simply runs, but makes scrap or becomes dangerous. You cannot see that on the screen. If you compare with a version from before the attack, every difference stands out."
+          "answer": "The engineer: a changed setting does not give an error",
+          "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
           "q": "In 2017 the NotPetya malware took down the systems of food company Mondelez. The insurer, Zurich, did not want to pay: the policy excluded acts of war. Mondelez went to court. What is the lesson for your own insurance?",
