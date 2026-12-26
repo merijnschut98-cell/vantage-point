@@ -2486,15 +2486,15 @@ export default {
           why: 'If nobody says anything, the project doesn’t stand still. And anyone who doesn’t want option A knows he has to respond before the 15th. The sponsor can still choose something else.',
         },
         {
-          q: 'Which decision do you best take fast and as low in the organisation as possible?',
+          q: 'A project team keeps waiting for the director, even for small things. You want it to take some decisions itself, right away. For which decisions does that work best?',
           options: [
-            'A two-way door: a decision you can easily undo',
-            'A one-way door: a decision that is hard to reverse',
-            'A decision the sponsor already has a strong opinion about',
-            'A decision with large consequences for the project’s schedule',
+            'Decisions that you can easily undo again',
+            'Decisions that are hard to reverse afterwards',
+            'Decisions the sponsor has a strong opinion about',
+            'Decisions with large consequences for the schedule',
           ],
-          answer: 'A two-way door: a decision you can easily undo',
-          why: 'You can undo a different layout of the board tomorrow. No director needs to think about that. Take your time for decisions you can’t go back on, such as ordering a machine.',
+          answer: 'Decisions that you can easily undo again',
+          why: 'Such a decision is called a two-way door: you can go back. You can undo a different layout of the board tomorrow, and no director needs to think about that. Take your time for decisions you can’t go back on, such as ordering a machine.',
         },
       ],
       practice: [

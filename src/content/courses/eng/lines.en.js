@@ -474,10 +474,10 @@ export default {
           why: 'Blocked and starved describe the two kinds of waiting, spare capacity is what refills a buffer, and WIP is everything that is inside the line.',
         },
         {
-          q: 'Which statements about a buffer between two stations are right? Select all that apply.',
+          q: 'Two stations on a line often wait for each other. An engineer wants to make room for a short row of products between them: a buffer. What can you expect from it? Select all that apply.',
           kind: 'all',
-          options: ['It removes the cause of the stops', 'It lets one station keep working for a while when the other stops', 'It makes a breakdown of two hours harmless', 'It refills when the station before it runs faster than the one after it', 'The first few places in the buffer bring the most'],
-          answers: ['It lets one station keep working for a while when the other stops', 'It refills when the station before it runs faster than the one after it', 'The first few places in the buffer bring the most'],
+          options: ['The cause of the stops disappears', 'One station can keep working for a while when the other stops', 'You no longer notice a breakdown of two hours', 'The buffer fills up when the first station works faster', 'The first few places help most'],
+          answers: ['One station can keep working for a while when the other stops', 'The buffer fills up when the first station works faster', 'The first few places help most'],
           why: 'The first places absorb the short stops, and those happen most often. Each further place helps less. The cause of a stop simply stays, and no buffer is big enough for a two-hour breakdown.',
         },
       ],
@@ -1173,11 +1173,11 @@ export default {
           why: 'With two grippers the robot only has to go to the machine once. The bowl feeder makes sure each part lies the same way. The stopping time decides how far the light curtain must be from the robot: longer braking means more distance.',
         },
         {
-          q: 'A light curtain stops a robot when someone steps through it. It stands at a safe distance. Which statements about that distance are right? Select all that apply.',
+          q: 'A light curtain stops a robot when someone steps through it. The factory wants to put it as close as is safe. How do you decide that distance? Select all that apply.',
           kind: 'all',
-          options: ['You measure the stopping time with the real gripper on the robot', 'A finer curtain, which also sees fingers, must stand further away', 'The stopping time from the datasheet is good enough, measuring is not needed', 'If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop'],
-          answers: ['If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop', 'You measure the stopping time with the real gripper on the robot'],
-          why: 'The robot must stand still before you can reach it. So what counts is how long your robot really needs, with its own gripper, load and speed. A finer curtain notices you at a finger instead of an arm, and may therefore stand closer.',
+          options: ['Measure the stopping time with the real gripper on the robot', 'Put a finer curtain, which also sees fingers, further away', 'Use the stopping time from the datasheet instead of measuring', 'Put the curtain further away if the robot stops more slowly', 'Allow more stopping time at high speed or with a heavy load'],
+          answers: ['Put the curtain further away if the robot stops more slowly', 'Allow more stopping time at high speed or with a heavy load', 'Measure the stopping time with the real gripper on the robot'],
+          why: 'If the curtain is too close, the robot hits you before it stands still. That can kill. So what counts is how long your robot really needs, with its own gripper, load and speed; the datasheet does not know those. A finer curtain already notices a finger and may therefore stand closer.',
         },
       ],
       situation: {
@@ -2322,7 +2322,7 @@ export default {
       pre: [
         {
           hint: 'Follow the standstill from the last good old product to the first good new one. Which part is hardest to plan beforehand?',
-          q: 'On an automated line, which part of a changeover often takes the longest?',
+          q: 'An automated packing line changes from small to large boxes and stands still for three quarters of an hour. You want to know where most of the time goes. Which part often takes the longest?',
           options: ['Selecting the new variant on the screen and confirming the order', 'Unscrewing and swapping the change parts', 'Running the old variant off the line', 'Adjusting and running trial products until a good one'],
           answer: 'Adjusting and running trial products until a good one',
           why: 'Trial and tweak often takes a large share of a changeover, because the settings are not right first time.',
@@ -2655,10 +2655,10 @@ export default {
           why: 'The weighted average counts the mix, the floater absorbs peaks, the sequencing rule spreads heavy work and the kit brings only what is needed.',
         },
         {
-          q: 'A line builds light and heavy versions mixed together, in a fixed rhythm per product. An engineer divides the work over the stations and uses an average. Which statements are right? Select all that apply.',
+          q: 'A line builds light and heavy versions mixed together. On average the work fits the time per product. Still, one station often runs over. The planner does not understand that. What do you explain? Select all that apply.',
           kind: 'all',
-          options: ['If the average fits, the line really will keep up', 'A version that occurs more often counts for more in the average', 'The heaviest version can still take too long at a station', 'If the average fits, the order of the versions does not matter', 'Doing part of the extra work beforehand, beside the line, helps with a heavy version'],
-          answers: ['A version that occurs more often counts for more in the average', 'The heaviest version can still take too long at a station', 'Doing part of the extra work beforehand, beside the line, helps with a heavy version'],
+          options: ['If the average fits, it is down to the pace of the operator', 'A version that occurs often counts for more in the average', 'The heaviest version can take too long at that station', 'If the average fits, the order of the versions does not matter', 'Doing extra work beforehand, beside the line, helps with a heavy version'],
+          answers: ['A version that occurs often counts for more in the average', 'The heaviest version can take too long at that station', 'Doing extra work beforehand, beside the line, helps with a heavy version'],
           why: 'The average says whether there is enough time in total. But an operator gets the versions one by one: a heavy one can overrun, and three in a row certainly will. So you also look at the heaviest version and the order, and take extra work off the line.',
         },
       ],
@@ -3218,7 +3218,7 @@ export default {
       title: 'OEE on automated lines',
       pre: [
         {
-          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'On automated lines, which loss of production time is most often underestimated?',
+          lintOk: 'Planned maintenance is a real loss of production time, only one that is visible in the plan and so not underestimated.', q: 'An automatic line makes less than planned every shift. The crew writes down what costs time, but a large part stays unexplained. Which loss are they probably missing?',
           options: ['Micro-stops of seconds up to a few minutes', 'Planned maintenance', 'Long breakdowns', 'Changeovers to another product on the same line'],
           answer: 'Micro-stops of seconds up to a few minutes',
           why: 'Short jams are reset quickly and rarely written down, but they add up to a large share of lost time.',
@@ -3356,11 +3356,11 @@ export default {
           why: 'Only with faulted do you need to go to this station itself. With starved you look before it on the line, with blocked after it. If you send a mechanic to the station that stands still each time, he is often in the wrong place.',
         },
         {
-          q: 'An automatic line often stands still for a few seconds. These are called micro-stops. Which statements about them are right? Select all that apply.',
+          q: 'An automatic line very often stands still for a few seconds. The shift lead says that costs nothing. You want to show how big the loss is and where it arises. What do you do? Select all that apply.',
           kind: 'all',
-          options: ['They cost little output, because they are short', 'You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'They stand out in the report on long breakdowns', 'A part that jams in the feeder can be the cause'],
-          answers: ['You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'A part that jams in the feeder can be the cause'],
-          why: 'A hundred times ten seconds is more than a quarter of an hour. Yet nobody writes such a stop down, so you do not see them in a report on breakdowns. The controller does keep track. So count how often the line stops, and then look where.',
+          options: ['Estimate the loss as low, because the stops are short', 'Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Have the operator write down a reason per stop', 'Check whether parts jam in the feeder'],
+          answers: ['Count how often the line stops per hour', 'Look at the data from the controller (PLC)', 'Check whether parts jam in the feeder'],
+          why: 'These are micro-stops. A hundred times ten seconds is more than a quarter of an hour. Writing down the reason takes longer than the stop itself, so soon nobody does it. The controller does keep track. So count how often the line stops, and then look where.',
         },
       ],
       situation: {
@@ -3504,16 +3504,16 @@ export default {
           why: 'A ten-second hitch that comes a hundred times disappears by minutes, but ranks high by count. It also needs a different solution from the motor. What costs most production is exactly what minutes show. So look at both.',
         },
         {
-          q: 'What usually happens when operators must enter a reason for every short stop?',
+          q: 'A line stops dozens of times per shift, for half a minute each. A manager wants the operators to tap a reason on the screen after every stop. What will probably come of it?',
           options: ['The OEE rises because stops are registered', 'You get a true picture of the causes of the stops', 'They pick any reason to get going, so the data is unreliable', 'After a few weeks the data gets better, because everyone knows the list'],
           answer: 'They pick any reason to get going, so the data is unreliable',
           why: 'Operators want to get going, so even someone who knows the list well taps the first item. Short stops are better classified automatically from the alarm code.',
         },
         {
-          q: 'Why does a raw alarm log of a line give a misleading picture of the real causes of the stops?',
-          options: ['The PLC does not record the big faults in the log', 'Alarms reach the log with a delay of a week', 'The log holds the operator’s alarms, not the machine’s', 'One fault can set off a whole row of alarms'],
+          q: 'You are finding out why a line stops so often. The machine stored 300 alarms yesterday. Your colleague wants to write down the most frequent alarm as the cause. Why can that mislead?',
+          options: ['The machine does not store big faults as an alarm', 'Alarms reach the list with a delay of a week', 'The list holds the operator’s alarms, not the machine’s', 'One fault can set off a whole row of alarms'],
           answer: 'One fault can set off a whole row of alarms',
-          why: 'One jam can fire five alarms in a row, so the raw log shows many entries for a single cause.',
+          why: 'One jam can give five alarms in a row. The raw list, the alarm log, then shows many lines for a single cause. So check which alarm in such a row came first.',
         },
         {
           q: 'For months a line has recorded why it stops. The figures are right, but nothing changes. What makes the line really get better from them?',
@@ -3875,7 +3875,7 @@ export default {
       title: 'The business case for automation',
       pre: [
         {
-          q: 'In a typical robot cell (a robot with its gripper, guarding and conveyors), what share of the total cost is the robot itself?',
+          q: 'A director wants a robot cell. He knows the price of the robot and thinks that is nearly all. A gripper, a fence and conveyors come on top. What share of the total is the robot usually?',
           options: ['Often well under half, sometimes a quarter', 'Around 90%', 'About three quarters', 'A small fixed fee, because robots are leased'],
           answer: 'Often well under half, sometimes a quarter',
           why: 'Grippers, guarding, integration, engineering and programming usually cost more than the robot.',
@@ -3970,8 +3970,8 @@ export default {
           why: 'Automation multiplies the problems of an unstable process, and no one is there to react. A cell that costs a few times as much as the robot is normal, and you discuss operators’ worries beforehand.',
         },
         {
-          q: 'Why do new automated cells usually not deliver their full savings in the first months?',
-          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The robots use so much extra power in the first months that the saving disappears', 'The payback is calculated with the wrong formula'],
+          q: 'A factory installs a new robot cell. The plan shows the full saving from the first week. Why does that usually disappoint in practice?',
+          options: ['The saving starts to count once the cell is paid off', 'Ramp-up takes months and operators are still needed', 'The cell uses a lot of extra power at first', 'The payback is calculated with the wrong formula'],
           answer: 'Ramp-up takes months and operators are still needed',
           why: 'At first a cell often jams and does not reach its target output yet. Operators then step in, so their wages keep running. Count those months in, or you promise a saving that comes later.',
         },
@@ -4037,10 +4037,10 @@ export default {
       title: 'Risk and value: NPV, ramp-up loss and why automation projects fail',
       pre: [
         {
-          q: 'Why can a cell with a 3-year payback still be a bad investment?',
-          options: ['Because the cell runs on three shifts', 'Because the cell costs a large sum in one go', 'Because the product ends before the cell has paid back', 'Because a cobot in the cell works more slowly than a normal robot'],
-          answer: 'Because the product ends before the cell has paid back',
-          why: 'Payback says nothing about whether the savings last long enough. How fast the robot works and what the cell costs are already in those three years.',
+          q: 'A factory buys a robot cell for one product. The cell pays back in three years, so the director calls it a safe choice. What can still cost him money?',
+          options: ['The cell runs on three shifts instead of one', 'The cell has to be paid in one go', 'The client stops the product after two years', 'The robot in the cell works more slowly than another type'],
+          answer: 'The client stops the product after two years',
+          why: 'The three years only hold if the product keeps running that long. If it stops sooner, the saving stops too and part of the cell is never paid back. The price and the speed of the robot are already in those three years.',
         },
       ],
       parts: [

@@ -505,14 +505,14 @@ export default {
       "title": "Geloofwaardig zonder vakkennis",
       "pre": [
         {
-          "q": "Waarom vertrouwen experts sommige projectleiders die weinig van hun vak weten?",
+          "q": "Twee projectleiders weten allebei weinig van techniek. De experts vertrouwen Sara wel en de andere projectleider niet. Wat doet Sara waarschijnlijk anders?",
           "options": [
-            "Omdat ze senior zijn en al grotere projecten hebben geleid",
-            "Omdat ze snel het jargon oppikken en het in overleggen gebruiken",
-            "Omdat ze de experts steunen waar de sponsor bij is",
-            "Omdat ze nakomen wat ze beloven en het project voorop zetten"
+            "Ze vertelt over de grotere projecten die ze al leidde",
+            "Ze gebruikt in overleggen al snel de vaktaal van de experts",
+            "Ze kiest bij de sponsor de kant van de experts",
+            "Ze komt na wat ze belooft en zet het project voorop"
           ],
-          "answer": "Omdat ze nakomen wat ze beloven en het project voorop zetten",
+          "answer": "Ze komt na wat ze belooft en zet het project voorop",
           "why": "Experts zien snel dat je hun vak niet kent, en dat vinden ze meestal niet erg. Ze letten op of je doet wat je zegt en of je hun werk helpt. Jargon napraten valt juist door de mand, en steun bij de sponsor zegt nog niet dat ze op je kunnen rekenen."
         }
       ],
@@ -1929,14 +1929,14 @@ export default {
           "why": "Op zo’n vraag is ja het makkelijkste antwoord, ook als het maar half klopt. De sponsor denkt dan dat alles goed is, en het risico hoort hij pas als het misgaat. Vertel dus precies na wat je begreep, en vraag de expert wat er niet aan klopt."
         },
         {
-          "q": "Bij een project met veel specialisten: wanneer wordt jargon een probleem?",
+          "q": "Je leidt een project met veel IT-specialisten. Ze spreken de hele dag vaktaal. Op welk moment moet je ze om gewone woorden vragen?",
           "options": [
-            "Wanneer experts onderling technische woorden gebruiken",
-            "Wanneer een document meer afkortingen bevat dan de sponsor kent",
-            "Wanneer er besluiten in worden genomen die buitenstaanders niet begrijpen",
-            "Wanneer een leverancier termen gebruikt die niet in het contract staan"
+            "Als twee experts samen een technisch probleem oplossen",
+            "Als IT-specialisten in hun eigen document afkortingen zetten",
+            "Als de sponsor ja zegt tegen een voorstel vol vaktaal",
+            "Als een leverancier vaktaal gebruikt die niet in het contract staat"
           ],
-          "answer": "Wanneer er besluiten in worden genomen die buitenstaanders niet begrijpen",
+          "answer": "Als de sponsor ja zegt tegen een voorstel vol vaktaal",
           "why": "Onderling praten experts met vaktaal sneller en preciezer, dus dat mag gewoon. Maar moet iemand een besluit nemen of uitvoeren dat hij niet begrijpt, dan stemt hij in met iets wat hij niet wil, of doet hij het verkeerd. Vraag op dat moment om gewone woorden."
         }
       ],

@@ -1965,14 +1965,14 @@ export default {
           why: 'Neem je de kaartjes aan, dan wil je de leverancier misschien niet teleurstellen, ook als je dat zelf niet merkt. En hoort de klant ervan, dan vertrouwt hij je advies niet meer. Leg je uit waarom je weigert, dan snapt de leverancier dat het niet om hem gaat.',
         },
         {
-          q: 'Waarom praat je met een vakgenoot voordat je over een dilemma beslist?',
+          q: 'Een klant vraagt iets waar je je ongemakkelijk bij voelt. Voordat je beslist, leg je het zonder namen voor aan een collega-adviseur. Wat levert dat op?',
           options: [
-            'Een vakgenoot kan het besluit van je overnemen',
-            'Dan kan de klant je besluit later niet meer aanvechten',
-            'Dan draagt de vakgenoot de verantwoordelijkheid voor je besluit mee',
-            'Hardop uitleggen toont je blinde vlekken',
+            'Zij kan het besluit van je overnemen',
+            'De klant kan je besluit later niet meer aanvechten',
+            'Zij wordt medeverantwoordelijk voor je besluit',
+            'Door hardop uit te leggen merk je wat je oversloeg',
           ],
-          answer: 'Hardop uitleggen toont je blinde vlekken',
+          answer: 'Door hardop uit te leggen merk je wat je oversloeg',
           why: 'In je hoofd klinkt je eigen verhaal al snel goed. Moet je het hardop uitleggen, dan hoor je waar het niet klopt, en een vakgenoot vraagt wat jij oversloeg. Het besluit en de gevolgen blijven wel van jou. Vertel het zonder namen, want het gaat om vertrouwelijke zaken.',
         },
         {
@@ -1987,19 +1987,19 @@ export default {
           why: 'Iemand kan vandaag gewond raken. Je zegt dus meteen dat het moet stoppen en meldt het bij de leidinggevende op de vloer. Je hoeft geen belangen af te wegen, en wachten op de klant duurt te lang.',
         },
         {
-          q: 'Welke situaties zijn een echt dilemma, waarin twee goede waarden botsen? Kies alle juiste antwoorden.',
+          q: 'Vier dingen houden je deze week bezig bij een klant. Bij een echt dilemma is er voor beide kanten een goede reden. Bij welke is dat zo? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
-            'Data vervalsen om de sponsor tevreden te houden',
-            'Snel helpen tegenover onafhankelijk blijven',
-            'Een fout in je eigen rekenwerk verzwijgen',
+            'Het team vraagt naar een plan waarover je de sponsor zwijgen beloofde',
+            'De sponsor wil dat je een slecht cijfer mooier maakt',
+            'Je kunt snel meehelpen, maar dan oordeel je niet meer onafhankelijk',
+            'Je ontdekt een fout in je eigen rekenwerk en wilt zwijgen',
           ],
           answers: [
-            'Loyaliteit aan de sponsor tegenover eerlijkheid naar het team',
-            'Snel helpen tegenover onafhankelijk blijven',
+            'Het team vraagt naar een plan waarover je de sponsor zwijgen beloofde',
+            'Je kunt snel meehelpen, maar dan oordeel je niet meer onafhankelijk',
           ],
-          why: 'Bij een echt dilemma is er voor beide kanten iets te zeggen: trouw én eerlijk zijn, snel helpen én onafhankelijk blijven. Voor vervalste data of een verzwegen fout is geen goede reden. Dat is alleen moeilijk omdat het je iets kost om het juiste te doen.',
+          why: 'Bij de vraag van het team botsen trouw en eerlijkheid. Bij het meehelpen botsen snelheid en onafhankelijkheid. Voor een vervalst cijfer of een verzwegen fout is geen goede reden. Dat is alleen moeilijk omdat het je iets kost om het juiste te doen.',
         },
         {
           q: 'Je zit met een ethisch dilemma: twee goede dingen botsen, en je wilt een besluit nemen dat je kunt uitleggen. Zet de stappen in de goede volgorde.',

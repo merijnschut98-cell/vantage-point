@@ -1006,14 +1006,14 @@ export default {
       title: 'Werken met weerstand',
       pre: [
         {
-          q: 'Welke vorm van weerstand is voor een consultant het makkelijkst om mee te werken?',
+          q: 'Je voert bij een klant een nieuwe planning in. Vier teamleiders zien er weinig in, en ieder laat dat anders merken. Met wie kun je het makkelijkst verder?',
           options: [
-            'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
-            'Verborgen weerstand: stiekem de oude spreadsheet blijven bijhouden',
-            'Stille instemming: knikken in het overleg en geen vragen stellen',
-            'Open weerstand: bezwaren die hardop en met argumenten worden gezegd',
+            'Hij zegt ja in het overleg en doet daarna niets',
+            'Hij houdt stiekem zijn oude spreadsheet bij',
+            'Hij knikt in het overleg en stelt geen vragen',
+            'Hij zegt hardop waarom het volgens hem niet werkt',
           ],
-          answer: 'Open weerstand: bezwaren die hardop en met argumenten worden gezegd',
+          answer: 'Hij zegt hardop waarom het volgens hem niet werkt',
           why: 'Open weerstand vertelt je wat er mis is. Passieve en verborgen weerstand moet je eerst vinden, en stille instemming verbergt problemen tot de livegang.',
         },
       ],

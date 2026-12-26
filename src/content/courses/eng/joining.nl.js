@@ -2000,7 +2000,7 @@ export default {
           why: 'Eerst last iemand een proefstuk en test een lab het: dat is de LMK, het bewijs dat de methode werkt. Daarna schrijf je de LMB, het recept voor de lasser. Zonder bewijs is het recept maar een idee.',
         },
         {
-          q: 'Wat kijkt een inspecteur na bij visueel onderzoek van een las? Kies alle juiste antwoorden.',
+          q: 'Een stalen trap is gelast. De inspecteur bekijkt de lassen met het blote oog en een klein meetmalletje. Wat kan hij zo beoordelen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De porositeit diep in het midden van de las',
@@ -2809,14 +2809,14 @@ export default {
           why: 'Het grootste deel van het moment gaat verloren aan wrijving onder de kop en in de draad, en die wrijving verschilt per bout. Hetzelfde moment kan dus heel verschillende voorspanningen geven.',
         },
         {
-          q: 'Waarom raken boutverbindingen los door trillingen?',
+          q: 'De bouten van een trillende zeef zitten na een paar weken weer los. De monteur trekt ze steeds opnieuw aan. Waardoor komen ze waarschijnlijk los?',
           options: [
             'Het materiaal van de bout raakt vermoeid',
-            'Zijdelings schuiven draait de moer terug',
-            'De veerringen onder de moer slijten',
-            'Momentsleutels raken uit kalibratie',
+            'De delen schuiven heen en weer en draaien de moer terug',
+            'De veerringen onder de moeren zijn na die weken versleten',
+            'De momentsleutel van de monteur raakt ontregeld',
           ],
-          answer: 'Zijdelings schuiven draait de moer terug',
+          answer: 'De delen schuiven heen en weer en draaien de moer terug',
           why: 'Klemt de bout te zwak, dan schuiven de delen bij elke trilling een beetje heen en weer. Bij elke schuif raakt de draad even zijn grip kwijt en draait de moer een stukje terug. Genoeg voorspanning voorkomt het schuiven.',
         },
         {
@@ -3275,17 +3275,17 @@ export default {
           why: 'De eerste draadgang onder de moer draagt het grootste deel van de kracht, en de groef van de draad is een scherpe inkeping. Daar komen kracht en kerf samen, dus daar begint de scheur.',
         },
         {
-          q: 'Een boutverbinding in een machine moet beter gaan klemmen. Elke oplossing heeft een prijs of een risico. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een boutverbinding in een trillende machine klemt te zwak. In het overleg zeggen vier engineers iets over een mogelijke oplossing. Wie heeft gelijk? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Een sterkere klasse helpt tegen vermoeiing',
-            'Een betere aandraaimethode kost gereedschap en proeven',
-            'Een grotere bout kost gewicht en ruimte',
-            'Verzinken maakt een bout van klasse 12.9 sterker',
+            '“Een sterkere boutklasse helpt ook tegen vermoeiing”',
+            '“Beter aandraaien vraagt ander gereedschap en proeven”',
+            '“Een grotere bout kost gewicht en ruimte”',
+            '“Verzinken maakt een heel sterke bout nog sterker”',
           ],
           answers: [
-            'Een betere aandraaimethode kost gereedschap en proeven',
-            'Een grotere bout kost gewicht en ruimte',
+            '“Beter aandraaien vraagt ander gereedschap en proeven”',
+            '“Een grotere bout kost gewicht en ruimte”',
           ],
           why: 'Een betere aandraaimethode vraagt ander gereedschap en proeven, een grotere bout gewicht en ruimte. Een sterkere klasse helpt niet tegen vermoeiing, en een heel sterke bout van klasse 12.9 kan door verzinken juist bros worden: er komt waterstof in.',
         },
@@ -4123,15 +4123,15 @@ export default {
           why: 'Al het staal trekt hier aan één klein stukje aluminium. De nagel is dus snel weg en de platen laten los. Andersom verdeelt de aantasting zich over een grote plaat en gaat het veel langzamer, al is ook dat niet ideaal.',
         },
         {
-          q: 'Waarom zijn verlijmde verbindingen van aluminium en staal lastig aan het eind van de levensduur?',
+          q: 'Een autofabrikant lijmt aluminium delen op staal. Over vijftien jaar gaan die auto’s naar de sloop. Welk probleem krijgt de sloper met die delen?',
           options: [
-            'De verbindingen zijn te zwaar om te recyclen',
-            'Ze zijn lastig te scheiden en vervuilen het schroot',
-            'De lijm is giftig voor mensen in de fabriek',
-            'De verbindingen roesten niet en blijven te lang goed',
+            'Aluminium kan maar één keer worden gerecycled',
+            'De twee metalen zijn lastig te scheiden',
+            'De lijm wordt met de jaren giftig',
+            'De lijm is dan vergaan en de delen vallen los',
           ],
-          answer: 'Ze zijn lastig te scheiden en vervuilen het schroot',
-          why: 'Een smelterij wil aluminium bij aluminium en staal bij staal. Zitten ze aan elkaar gelijmd, dan komt het een bij het ander in de oven en wordt het metaal minder waard. Losmaken kost veel tijd.',
+          answer: 'De twee metalen zijn lastig te scheiden',
+          why: 'Een smelterij wil aluminium bij aluminium en staal bij staal. Zitten ze aan elkaar gelijmd, dan komt het een bij het ander in de oven en wordt het metaal minder waard. De lijm is gemaakt om de hele levensduur te houden, dus losmaken kost veel tijd.',
         },
         {
           q: 'Een fabrikant wil dat een monteur de vloer van een busje later kan vervangen. De ontwerper stelt vier manieren voor om de vloer vast te zetten. Welke past niet bij die wens?',
@@ -4163,15 +4163,15 @@ export default {
           why: 'Lijm moet uitharden voordat de verbinding sterk is, wat een oven of wachttijd en vloerruimte kost, en de rups moet in productie worden gecontroleerd. Die kosten komen bovenop de prijs van de lijm zelf.',
         },
         {
-          q: 'Waarom kiest een ontwerper bij een mix van staal, aluminium en kunststof meestal niet voor lassen?',
+          q: 'In een autodeur zitten staal, aluminium en kunststof tegen elkaar. De lasafdeling heeft tijd over. Toch laat de ontwerper de delen niet lassen. Waarom niet?',
           options: [
-            'Het is te duur voor kleine series van een product',
+            'Lassen is te duur voor grote series',
             'Lassers mogen volgens de norm niet met kunststof werken',
-            'Ze smelten bij te verschillende temperaturen',
-            'Lassen werkt het best op gecoate staalplaat',
+            'De materialen smelten bij te verschillende temperaturen',
+            'Een las kan niet tegen het dichtslaan van de deur',
           ],
-          answer: 'Ze smelten bij te verschillende temperaturen',
-          why: 'Smelten werkt alleen als de materialen op elkaar lijken. Bij staal naast aluminium of kunststof ontstaan brosse verbindingen of smelt het ene al ver voordat het andere warm wordt.',
+          answer: 'De materialen smelten bij te verschillende temperaturen',
+          why: 'Smelten werkt alleen als de materialen op elkaar lijken. Bij staal naast aluminium ontstaan brosse verbindingen, en kunststof is al gesmolten ver voordat het metaal warm genoeg is. Staal op staal kan wel: een auto heeft duizenden laspunten, dus de grote serie of het dichtslaan is niet het probleem.',
         },
       ],
       practice: [

@@ -3310,7 +3310,7 @@ export default {
       "title": "Follow-up and the next project",
       "pre": [
         {
-          "q": "Where do most new consulting projects come from?",
+          "q": "You start a consulting firm of your own and have a few hours a week to find new projects. Where do most new projects come from at consulting firms?",
           "options": [
             "Cold calling: phoning and mailing new companies",
             "Quotes for new clients, where the lowest price usually wins",
@@ -3970,21 +3970,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which signs point to dependency on you as an adviser? Select all that apply.",
+          "q": "In a month you finish at a client. After that the work has to run without you. What shows you that the client still leans on you too much? Select all that apply.",
           "kind": "all",
           "options": [
-            "The client asks critical questions about your approach",
-            "The daily meeting drops when you are ill",
+            "The client changes the board without asking you",
+            "The daily meeting is cancelled when you are ill",
             "Nobody else understands the spreadsheet",
             "The sponsor wants a follow-up three months later",
             "The client calls you instead of their own owner"
           ],
           "answers": [
-            "The daily meeting drops when you are ill",
+            "The daily meeting is cancelled when you are ill",
             "Nobody else understands the spreadsheet",
             "The client calls you instead of their own owner"
           ],
-          "why": "Signs of dependency are that the work only runs with you. Critical questions and a follow-up are just good client behaviour."
+          "why": "In these cases the work only runs because you are there. Hand the meeting, the spreadsheet and the questions to someone at the client now, so you can still help if it falters. If the client changes the board himself, it has become his. An appointment for later is simply a good way to say goodbye."
         },
         {
           "q": "Your assignment at a client is ending and you choose together what happens next. Match each choice to what it means.",

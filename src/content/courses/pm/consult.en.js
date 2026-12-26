@@ -1931,9 +1931,9 @@ export default {
           why: 'If you take the tickets, you may not want to disappoint the supplier, even if you don’t notice it yourself. And if the client hears about it, he no longer trusts your advice. If you explain why you decline, the supplier understands that it is not about him.',
         },
         {
-          q: 'Why talk to a peer before you decide on a dilemma?',
-          options: ['A peer can take the decision off your hands', 'Then the client can no longer challenge your decision later', 'Then the peer shares responsibility for your decision', 'Saying it aloud exposes your own blind spots'],
-          answer: 'Saying it aloud exposes your own blind spots',
+          q: 'A client asks for something you feel uncomfortable about. Before you decide, you put it to a fellow adviser, without names. What does that give you?',
+          options: ['She can take the decision off your hands', 'The client can no longer challenge your decision', 'She shares the responsibility for your decision', 'Explaining it aloud, you notice what you skipped'],
+          answer: 'Explaining it aloud, you notice what you skipped',
           why: 'In your head, your own story soon sounds good. When you have to explain it aloud, you hear where it doesn’t hold, and a peer asks about what you skipped. The decision and its consequences do stay yours. Tell it without names, because these are confidential matters.',
         },
         {
@@ -1943,11 +1943,11 @@ export default {
           why: 'Someone can get hurt today. So you say at once that it has to stop and report it to the supervisor on the floor. There are no interests to weigh up, and waiting for the client takes too long.',
         },
         {
-          q: 'Which situations are a real dilemma, with two good values colliding? Select all that apply.',
+          q: 'Four things at a client keep you busy this week. In a real dilemma there is a good reason on both sides. For which ones is that so? Select all that apply.',
           kind: 'all',
-          options: ['Loyalty to the sponsor against honesty towards the team', 'Falsifying data to keep the sponsor happy', 'Helping fast against staying independent', 'Hiding a mistake in your own calculations'],
-          answers: ['Loyalty to the sponsor against honesty towards the team', 'Helping fast against staying independent'],
-          why: 'In a real dilemma there is something to be said for both sides: being loyal and being honest, helping fast and staying independent. There is no good reason for falsified data or a hidden mistake. That is only hard because doing the right thing costs you something.',
+          options: ['The team asks about a plan you promised the sponsor to keep quiet', 'The sponsor wants you to make a bad figure look better', 'You can help fast, but then you no longer judge independently', 'You find a mistake in your own calculations and want to keep quiet'],
+          answers: ['The team asks about a plan you promised the sponsor to keep quiet', 'You can help fast, but then you no longer judge independently'],
+          why: 'In the team’s question loyalty and honesty collide. In helping out, speed and independence collide. There is no good reason for a falsified figure or a hidden mistake. That is only hard because doing the right thing costs you something.',
         },
         {
           q: 'You face an ethical dilemma: two good things clash, and you want to reach a decision you can explain. Put the steps in the right order.',

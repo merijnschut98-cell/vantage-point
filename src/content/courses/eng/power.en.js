@@ -2479,20 +2479,20 @@ export default {
           why: 'Oil under high pressure can squirt through the skin. Compressed air expands and can make parts shoot out unexpectedly. So each has a standard of its own. The regulation is the law; with the standards the builder shows that he meets it. It replaces the old Machinery Directive.',
         },
         {
-          q: 'On the air supply of a pneumatic machine sit a dump valve and a soft-start valve. Which statements about them are right? Choose all that apply.',
+          q: 'You must be able to work safely on a compressed-air machine and start it safely afterwards. On the air supply sit a dump valve and a soft-start valve. What do these two do? Select all that apply.',
           kind: 'all',
-          options: ['The soft-start valve builds the pressure up fully at once', 'The dump valve can be locked', 'The dump valve lets the air behind it escape', 'The soft-start valve protects the air dryer', 'The soft-start valve stops cylinders slamming to their end position on restart'],
-          answers: ['The dump valve can be locked', 'The dump valve lets the air behind it escape', 'The soft-start valve stops cylinders slamming to their end position on restart'],
-          why: 'The valve shuts the supply and lets the air behind it escape. After a stop the soft-start valve builds pressure slowly, so cylinders that moved do not slam.',
+          options: ['The soft-start valve puts full pressure on the machine at once', 'The dump valve can be locked with a padlock', 'The dump valve lets the air behind it escape', 'The soft-start valve replaces the lock during maintenance', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          answers: ['The dump valve can be locked with a padlock', 'The dump valve lets the air behind it escape', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          why: 'The dump valve shuts the supply and lets the air behind it escape. After a stop the soft-start valve builds pressure slowly, so cylinders that moved do not slam. Do not rely on that soft-start valve instead of a lock during maintenance: air can then reach the machine while you work on it, and that is dangerous.',
         },
       ],
       practice: [
         {
-          q: 'Which energy is still left after isolating a hydraulic or pneumatic machine? Choose all that apply.',
+          q: 'A technician has switched off and locked the power and the pump of a hydraulic press. He wants to start work on it. Which energy can still be in it now? Select all that apply.',
           kind: 'all',
-          options: ['The amount of oil in the tank of the machine', 'Accumulators still under pressure', 'Pressure trapped in cylinders behind check valves', 'Loads held up by pressure', 'Springs that are compressed'],
-          answers: ['Accumulators still under pressure', 'Pressure trapped in cylinders behind check valves', 'Loads held up by pressure', 'Springs that are compressed'],
-          why: 'Stored energy is what remains after isolation: accumulators, trapped pressure, raised loads and springs. The oil level is not energy.',
+          options: ['The oil level in the tank of the press', 'A pressure vessel (accumulator) that is still under pressure', 'Pressure trapped in a cylinder', 'A load that stays up through pressure', 'A spring under tension'],
+          answers: ['A pressure vessel (accumulator) that is still under pressure', 'Pressure trapped in a cylinder', 'A load that stays up through pressure', 'A spring under tension'],
+          why: 'Switching off does not remove stored energy. A pressure vessel, trapped pressure, a raised load and a tensioned spring can suddenly move. That is dangerous. So support the load first, only then release the pressure, and check that everything is at zero before you start. The oil level is not energy.',
         },
       ],
       situation: {

@@ -3211,10 +3211,10 @@ export default {
           why: 'A transformer gets too hot when too much current runs through it at one moment. A yearly total does not show that. On a cold evening all heat pumps run and the cars charge: a home then asks for several times what it used to. So ask a planner about the peak, not about kWh per year.',
         },
         {
-          q: 'On a sunny afternoon a rural area has many solar parks on a grid that was built for few users. Tick every statement that can be true.',
+          q: 'On a sunny afternoon a solar park in the countryside has to supply less power. The owner does not get it: “Surely everyone needs electricity?” Which explanation is right? Select all that apply.',
           kind: 'all',
-          options: ['The annual use of electricity has risen sharply since 2015', 'Power flows from the neighbourhoods up towards the high-voltage grid', 'Heat pumps are the main reason the cables are full at that moment', 'The thin grid in the countryside limits how much the parks can feed in', 'The Netherlands generates more than it uses at that moment'],
-          answers: ['Power flows from the neighbourhoods up towards the high-voltage grid', 'The thin grid in the countryside limits how much the parks can feed in', 'The Netherlands generates more than it uses at that moment'],
+          options: ['The Netherlands uses far more electricity per year than in 2015', 'Power now flows from the neighbourhoods up to the high-voltage grid', 'Heat pumps are filling the cables at this moment', 'The thin grid in the countryside cannot carry off all that power', 'On such an afternoon the Netherlands sometimes makes more than it uses'],
+          answers: ['Power now flows from the neighbourhoods up to the high-voltage grid', 'The thin grid in the countryside cannot carry off all that power', 'On such an afternoon the Netherlands sometimes makes more than it uses'],
           why: 'On sunny afternoons generation can exceed use, power flows the wrong way, up towards the high-voltage grid, and solar parks in thin rural grids hit the limit. Annual use has stayed flat since 2015, and heat pumps peak on cold evenings, not on sunny afternoons.',
         },
         {

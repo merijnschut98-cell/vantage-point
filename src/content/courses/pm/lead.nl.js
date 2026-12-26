@@ -645,14 +645,14 @@ export default {
           why: 'Zij heeft nog geen kant gekozen, dus een goed gesprek kan haar winnen. Daarna gaan haar collega’s makkelijker mee. De directeur en de planner heb je al. De chirurg heeft ook invloed, maar wie zo fel tegen is, draait meestal niet als eerste.',
         },
         {
-          q: 'Waarom praat je vóór een groepsoverleg één-op-één met de belangrijkste mensen?',
+          q: 'Morgen vraag je een groep managers om een besluit. Vandaag bel je de drie belangrijkste eerst een voor een op. Wat is daar de beste reden voor?',
           options: [
-            'Om tijd te besparen, zodat het groepsoverleg zelf kort en formeel kan blijven',
-            'Omdat de belangrijkste mensen meer zeggen als de sponsor er niet bij is',
-            'Om het besluit erdoor te krijgen voordat ze in het openbaar, waar hun collega’s bij zijn, bezwaar kunnen maken',
-            'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
+            'Dan duurt het overleg morgen korter',
+            'Dan hoort de sponsor hun bezwaren niet',
+            'Dan krijg je het besluit erdoor voordat ze bezwaar maken',
+            'Dan kunnen ze hun twijfel noemen zonder publiek',
           ],
-          answer: 'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
+          answer: 'Dan kunnen ze hun twijfel noemen zonder publiek',
           why: 'Zegt iemand in de groep dat hij tegen is, dan komt hij daar moeilijk van terug. Met z’n tweeën kan hij zijn twijfel noemen, en kun jij je plan nog aanpassen. Je doet het dus niet om iemand voor het blok te zetten.',
         },
         {

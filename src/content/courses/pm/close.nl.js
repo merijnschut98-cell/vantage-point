@@ -3310,7 +3310,7 @@ export default {
       "title": "Opvolging en het volgende project",
       "pre": [
         {
-          "q": "Waar komen de meeste nieuwe adviesopdrachten vandaan?",
+          "q": "Je begint een eigen adviesbureau en hebt een paar uur per week om nieuwe opdrachten te vinden. Waar komen bij adviesbureaus de meeste nieuwe opdrachten vandaan?",
           "options": [
             "Koude acquisitie: nieuwe bedrijven bellen en mailen",
             "Offertes voor nieuwe klanten, waar meestal de laagste prijs wint",
@@ -3970,10 +3970,10 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke signalen wijzen op afhankelijkheid van jou als adviseur? Kies alle juiste antwoorden.",
+          "q": "Over een maand ben je klaar bij een klant. Het werk moet dan zonder jou doorlopen. Waaraan zie je dat de klant nog te veel op jou leunt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De klant stelt kritische vragen over je aanpak",
+            "De klant past het bord zelf aan zonder het jou te vragen",
             "Het dagelijkse overleg valt uit als jij ziek bent",
             "Niemand anders snapt het rekenblad",
             "De sponsor wil drie maanden later een follow-up",
@@ -3984,7 +3984,7 @@ export default {
             "Niemand anders snapt het rekenblad",
             "De klant belt jou in plaats van zijn eigen eigenaar"
           ],
-          "why": "Signalen van afhankelijkheid zijn dat het werk alleen loopt met jou. Kritische vragen en een follow-up zijn gewoon goed klantgedrag."
+          "why": "In deze gevallen loopt het werk alleen omdat jij er bent. Geef het overleg, het rekenblad en de vragen nu al aan iemand van de klant, dan kun je nog helpen als het hapert. Past de klant het bord zelf aan, dan is het juist van hem geworden. Een afspraak voor later is gewoon goed afscheid nemen."
         },
         {
           "q": "Je opdracht bij een klant loopt af en jullie kiezen wat er daarna gebeurt. Koppel elke keuze aan wat ze betekent.",

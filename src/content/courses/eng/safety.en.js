@@ -2562,11 +2562,11 @@ export default {
       ],
       practice: [
         {
-          q: 'The procedure says how a job should be done. On the floor it often goes a little differently. Which statements about that gap are right? Select all that apply.',
+          q: 'Technicians often do a job a little differently from what the procedure says. They tell you so honestly. The plant manager asks what to do about it. What do you advise? Select all that apply.',
           kind: 'all',
-          options: ['It shows you which people work carelessly', 'It is normal, because no day goes as planned', 'If the night shift cannot follow the procedure, the procedure has to change', 'It goes away with a campaign to follow the procedure', 'Asking how the job really goes helps, even when nothing went wrong'],
-          answers: ['It is normal, because no day goes as planned', 'If the night shift cannot follow the procedure, the procedure has to change', 'Asking how the job really goes helps, even when nothing went wrong'],
-          why: 'Whoever wrote the procedure did not know every situation. People adapt to get the work done. Punishment or a campaign does not change the situation; you just hear less about it. By asking you find out what has to improve in the procedure or the work.',
+          options: ['Find out who works carelessly and speak to those people', 'See it as a sign that the procedure and the work do not fit well', 'If the night shift cannot follow the procedure, change it safely', 'Start a campaign: “Follow the procedure”', 'Ask how the job really goes, even when nothing went wrong'],
+          answers: ['See it as a sign that the procedure and the work do not fit well', 'If the night shift cannot follow the procedure, change it safely', 'Ask how the job really goes, even when nothing went wrong'],
+          why: 'Whoever wrote the procedure did not know every situation. Punishment or a campaign does not change that; you just hear less about it. If you ask, you find out what has to improve. If they skip a safety step, that does stop at once: it is dangerous. Find out which risk that step controls and make it workable.',
         },
         {
           q: 'Hudson’s ladder is a model of safety culture in a company. Which attitude or way of working goes with each rung?',

@@ -1553,15 +1553,15 @@ export default {
           "why": "If the line is 40 parts behind this hour, the team can still do something now: ask for help or fetch material. A trend over half a year or the losses of the whole plant are useful too, but for management, which decides over weeks."
         },
         {
-          "q": "Why should a status screen not rely on red and green alone?",
+          "q": "On a screen above the line a box is green when things go well and red when they go wrong. A colleague wants to add a tick or a cross. Why is that a good idea?",
           "options": [
             "Many men cannot tell red from green well",
-            "Red and green screens wear out faster",
-            "Red and green are banned by ISO standards",
-            "Screens cannot show red and green at once"
+            "A cross also shows how serious the fault is",
+            "The standard bans red and green side by side",
+            "A tick or a cross shows what causes the trouble"
           ],
           "answer": "Many men cannot tell red from green well",
-          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. So add a word or a sign, such as a tick or a cross. Then everyone can read it."
+          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. With a tick or a cross everyone can read it. Such a sign says no more than “good” or “bad”: how serious it is and what causes it, you still have to add."
         },
         {
           "q": "Above the line hangs a lamp with which an operator shows that help is needed. Which tool is that?",
@@ -1586,19 +1586,19 @@ export default {
           "why": "A management report answers where the structural losses are. The line needs to know whether it is on plan now, and nobody can click filters from the floor."
         },
         {
-          "q": "A line can show its hourly figures on an automatic screen, or the operators write them on a board themselves. Which statements about the two are true? Select all that apply.",
+          "q": "The shift writes its count on a board every hour. The manager wants to replace that with an automatic screen and asks what you think. What do you answer? Select all that apply.",
           "kind": "all",
           "options": [
-            "An automatic screen updates itself, with nobody writing on it",
-            "With a screen on the wall, operators no longer need to call for help",
-            "Writing by hand makes the team think about the hour",
-            "OEE is a good number for a screen the team must act on this hour",
-            "Many plants automate the count and keep the reasons by hand"
+            "“A screen updates itself, with nobody writing”",
+            "“With a screen nobody needs to call for help any more”",
+            "“Whoever writes it down thinks about that hour”",
+            "“Put OEE on the screen, the shift can act on that this hour”",
+            "“You can automate the count and have the reasons written”"
           ],
           "answers": [
-            "An automatic screen updates itself, with nobody writing on it",
-            "Writing by hand makes the team think about the hour",
-            "Many plants automate the count and keep the reasons by hand"
+            "“A screen updates itself, with nobody writing”",
+            "“Whoever writes it down thinks about that hour”",
+            "“You can automate the count and have the reasons written”"
           ],
           "why": "A screen is always current, but it is easy to look past. If you write down a low number yourself, you wonder what caused it. That is why many plants combine them. Calling for help remains a human job. And OEE sums up many causes: within an hour a team can do little with it."
         }
@@ -2489,19 +2489,19 @@ export default {
           "why": "Monitoring staff with personal data needs a lawful basis, and in the Netherlands the consent of the works council."
         },
         {
-          "q": "A consultant proposes data mesh: each department looks after its own data and offers them to others, instead of one central data team. Which statements about it are true? Select all that apply.",
+          "q": "A consultant proposes ‘data mesh’ for your factory: each department looks after its own data, without a central data team. The director asks what that means. What do you tell him? Select all that apply.",
           "kind": "all",
           "options": [
-            "Production supplies stop data to others and has an owner for them",
-            "One central team becomes owner of the data of the whole plant",
-            "Whoever creates the data also makes sure others can trust them",
-            "A plant with one site can introduce it without adaptation",
-            "For one plant it can ask for too much organisation"
+            "Production looks after the stop data and appoints an owner for them",
+            "From now on IT decides what the stop data mean",
+            "Whoever creates the data makes sure others can trust them",
+            "It is the least work for a factory with one site",
+            "For one factory it can be too much to organise"
           ],
           "answers": [
-            "Production supplies stop data to others and has an owner for them",
-            "Whoever creates the data also makes sure others can trust them",
-            "For one plant it can ask for too much organisation"
+            "Production looks after the stop data and appoints an owner for them",
+            "Whoever creates the data makes sure others can trust them",
+            "For one factory it can be too much to organise"
           ],
           "why": "The department that creates data knows them best and can repair errors fastest. You can use that idea anywhere. The full model needs people, agreements and technology in each department: that pays off sooner in a large group than in a single plant."
         },
@@ -2586,14 +2586,14 @@ export default {
       "title": "Business case and rollout",
       "pre": [
         {
-          "q": "In the business case for a machine-data project, which cost do teams most often underestimate?",
+          "q": "A factory has its machines record for themselves when they stand still. After three years this costs far more than planned. Which costs were probably estimated too low?",
           "options": [
-            "Sensors, gateways and other hardware on the machines",
-            "The first pilot on a few machines, including set-up",
-            "Consultant fees for the design and the business case",
-            "Ongoing costs: integration, licences, support, time"
+            "The sensors and other devices on the machines",
+            "The first trial on a few machines, including set-up",
+            "The consultant who made the design and the plan",
+            "Licences, support and own hours, again every year"
           ],
-          "answer": "Ongoing costs: integration, licences, support, time",
+          "answer": "Licences, support and own hours, again every year",
           "why": "You buy a sensor once and it is on the quote. But after that you pay every year for licences, for someone who keeps the connections working and for the time of people who work with the numbers. None of that is on a quote. So ask: what does this cost in year three?"
         }
       ],

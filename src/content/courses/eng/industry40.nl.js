@@ -1553,15 +1553,15 @@ export default {
           "why": "Loopt de lijn dit uur 40 stuks achter, dan kan het team nu nog iets doen: hulp vragen of materiaal halen. Een trend over een halfjaar of de verliezen van de hele fabriek zijn ook nuttig, maar voor het management, dat over weken beslist."
         },
         {
-          "q": "Waarom moet een statusscherm niet alleen op rood en groen leunen?",
+          "q": "Op een scherm boven de lijn is een vak groen als het goed gaat en rood als het fout gaat. Een collega wil er ook een vinkje of een kruis in. Waarom is dat een goed idee?",
           "options": [
             "Veel mannen zien rood en groen slecht uit elkaar",
-            "Rode en groene schermen slijten sneller",
-            "Rood en groen zijn verboden in ISO-normen",
-            "Schermen kunnen rood en groen niet tegelijk tonen"
+            "Een kruis laat ook zien hoe ernstig de storing is",
+            "Rood en groen mogen van de norm niet naast elkaar",
+            "Een vinkje of kruis laat zien waardoor het misgaat"
           ],
           "answer": "Veel mannen zien rood en groen slecht uit elkaar",
-          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Zet er daarom een woord of een teken bij, zoals een vinkje of een kruis. Dan kan iedereen het lezen."
+          "why": "Ongeveer 1 op de 12 mannen ziet rood en groen moeilijk uit elkaar. Voor hen lijken “goed” en “fout” op zo’n scherm hetzelfde. Met een vinkje of een kruis kan iedereen het lezen. Meer dan “goed” of “fout” zegt zo’n teken niet: hoe erg het is en waardoor het komt, moet je er nog bij zetten."
         },
         {
           "q": "Boven de lijn hangt een lamp waarmee een operator laat zien dat er hulp nodig is. Welk hulpmiddel is dat?",
@@ -1586,19 +1586,19 @@ export default {
           "why": "Een managementrapport beantwoordt waar de structurele verliezen zitten. De lijn moet weten of hij nu op plan ligt, en niemand klikt filters aan vanaf de vloer."
         },
         {
-          "q": "Een lijn kan haar cijfers per uur op een automatisch scherm tonen, of de operators schrijven ze zelf op een bord. Welke uitspraken over die twee kloppen? Kies alle juiste antwoorden.",
+          "q": "De ploeg schrijft ieder uur haar aantal op een bord. De manager wil dat vervangen door een automatisch scherm en vraagt wat jij ervan vindt. Wat antwoord je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een automatisch scherm werkt zichzelf bij, zonder dat iemand schrijft",
-            "Hangt er een scherm, dan hoeven operators niet meer om hulp te roepen",
-            "Met de hand schrijven laat het team nadenken over het uur",
-            "OEE is een goed getal voor een scherm waarop het team dit uur moet handelen",
-            "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
+            "“Een scherm werkt zichzelf bij, zonder dat iemand schrijft”",
+            "“Met een scherm hoeft niemand meer om hulp te roepen”",
+            "“Wie zelf schrijft, denkt na over dat uur”",
+            "“Zet OEE op het scherm, daar kan de ploeg dit uur iets aan doen”",
+            "“Je kunt het tellen automatiseren en de redenen laten schrijven”"
           ],
           "answers": [
-            "Een automatisch scherm werkt zichzelf bij, zonder dat iemand schrijft",
-            "Met de hand schrijven laat het team nadenken over het uur",
-            "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
+            "“Een scherm werkt zichzelf bij, zonder dat iemand schrijft”",
+            "“Wie zelf schrijft, denkt na over dat uur”",
+            "“Je kunt het tellen automatiseren en de redenen laten schrijven”"
           ],
           "why": "Een scherm is altijd actueel, maar je kijkt er makkelijk langs. Wie zelf een te laag getal opschrijft, vraagt zich af waardoor het komt. Daarom combineren veel fabrieken ze. Hulp roepen blijft mensenwerk. En OEE is een optelsom van veel oorzaken: binnen een uur kan een team daar weinig mee."
         }
@@ -2489,19 +2489,19 @@ export default {
           "why": "Personeel volgen met persoonsgegevens vraagt een rechtsgrond, en in Nederland de instemming van de ondernemingsraad."
         },
         {
-          "q": "Een adviseur stelt data mesh voor: elke afdeling zorgt zelf voor haar data en biedt die aan anderen aan, in plaats van één centraal datateam. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Een adviseur stelt jouw fabriek ‘data mesh’ voor: elke afdeling zorgt zelf voor haar data, zonder centraal datateam. De directeur vraagt wat dat betekent. Wat vertel je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Productie levert stopdata aan anderen en heeft daar een eigenaar voor",
-            "Eén centraal team wordt eigenaar van de data van de hele fabriek",
-            "Wie de data maakt, zorgt ook dat anderen ze kunnen vertrouwen",
-            "Een fabriek met één vestiging kan het zonder aanpassing invoeren",
-            "Voor één fabriek kan het te veel organisatie vragen"
+            "Productie zorgt voor de stopdata en wijst daar een eigenaar voor aan",
+            "IT bepaalt voortaan wat de stopdata betekenen",
+            "Wie de data maakt, zorgt dat anderen ze kunnen vertrouwen",
+            "Een fabriek met één vestiging heeft er het minste werk aan",
+            "Voor één fabriek kan het te veel regelwerk zijn"
           ],
           "answers": [
-            "Productie levert stopdata aan anderen en heeft daar een eigenaar voor",
-            "Wie de data maakt, zorgt ook dat anderen ze kunnen vertrouwen",
-            "Voor één fabriek kan het te veel organisatie vragen"
+            "Productie zorgt voor de stopdata en wijst daar een eigenaar voor aan",
+            "Wie de data maakt, zorgt dat anderen ze kunnen vertrouwen",
+            "Voor één fabriek kan het te veel regelwerk zijn"
           ],
           "why": "De afdeling die data maakt, kent ze het best en kan fouten het snelst herstellen. Dat idee kun je overal gebruiken. Het volledige model vraagt per afdeling mensen, afspraken en techniek: dat loont eerder bij een groot concern dan bij één fabriek."
         },
@@ -2586,14 +2586,14 @@ export default {
       "title": "Business case en uitrol",
       "pre": [
         {
-          "q": "Welke kosten onderschatten teams het vaakst in de business case van een machinedataproject?",
+          "q": "Een fabriek laat haar machines zelf bijhouden wanneer ze stilstaan. Na drie jaar is dat veel duurder dan in het plan stond. Welke kosten waren waarschijnlijk te laag geschat?",
           "options": [
-            "Sensoren, gateways en andere hardware op de machines",
-            "De eerste pilot op een paar machines, met inrichting",
-            "Adviseurskosten voor het ontwerp en het schrijven van de business case",
-            "Doorlopende kosten: integratie, licenties, support, tijd"
+            "De sensoren en andere apparaten op de machines",
+            "De eerste proef op een paar machines, met inrichting",
+            "De adviseur die het ontwerp en het plan maakte",
+            "Licenties, support en eigen uren, ieder jaar opnieuw"
           ],
-          "answer": "Doorlopende kosten: integratie, licenties, support, tijd",
+          "answer": "Licenties, support en eigen uren, ieder jaar opnieuw",
           "why": "Een sensor koop je één keer en hij staat op de offerte. Maar daarna betaal je elk jaar voor licenties, voor iemand die de koppelingen werkend houdt en voor de tijd van mensen die met de cijfers werken. Dat staat op geen enkele offerte. Vraag dus: wat kost dit in jaar drie?"
         }
       ],

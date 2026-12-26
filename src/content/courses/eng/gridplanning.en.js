@@ -1766,8 +1766,8 @@ export default {
           why: 'When room comes free somewhere, the list decides who may use it. Which cable is laid first is up to the grid operator. And who uses less at busy hours is agreed separately, in return for payment.',
         },
         {
-          q: 'Why do grid operators increasingly rank their projects on the people they need rather than on the money?',
-          options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money counts after building'],
+          q: 'A grid operator used to rank its projects by cost. Now it first looks at how many designers and technicians each project needs. What is the best reason for that?',
+          options: ['People are now scarcer than budget', 'Projects with few people are also the cheapest', 'People are the largest cost item', 'With few people less goes wrong'],
           answer: 'People are now scarcer than budget',
           why: 'A lot of money has been added in recent years, but training a designer or technician takes years. If you choose the cheapest project and it takes the most people, more others are left undone.',
         },
@@ -2305,12 +2305,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of congestion management for a forecast peak in order.',
+          q: 'Tomorrow at six a power cable will probably get too full. Some companies are paid if they use less then. In what order does that go?',
           kind: 'order',
           items: [
             'The grid operator forecasts the peak a day ahead',
-            'It calls on the flexible customers',
-            'The customers limit their use or feed-in',
+            'It calls on the companies with such a contract',
+            'The companies limit their use or feed-in',
             'It checks with measurement data whether they delivered',
           ],
           why: 'You can only call customers when you know when it will be full, and they need time to shift their use. The measurement comes afterwards: without a check you do not know whether the cable will really be relieved next time.',

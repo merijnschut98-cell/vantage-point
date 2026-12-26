@@ -505,14 +505,14 @@ export default {
       "title": "Credible without the content",
       "pre": [
         {
-          "q": "Why do experts trust some project leaders who know little of their field?",
+          "q": "Two project leads both know little about engineering. The experts trust Sara and not the other one. What does Sara probably do differently?",
           "options": [
-            "Because they are senior and have led bigger projects before",
-            "Because they pick up the jargon fast and use it in meetings",
-            "Because they back the experts’ views in front of the sponsor",
-            "Because they deliver what they promise and put the project first"
+            "She talks about the bigger projects she has led before",
+            "She soon uses the experts’ jargon in meetings",
+            "She takes the experts’ side with the sponsor",
+            "She delivers what she promises and puts the project first"
           ],
-          "answer": "Because they deliver what they promise and put the project first",
+          "answer": "She delivers what she promises and puts the project first",
           "why": "Experts soon see that you do not know their field, and they usually do not mind. They watch whether you do what you say and whether you help their work. Parroting jargon is quickly seen through, and backing them with the sponsor does not yet show they can count on you."
         }
       ],
@@ -1922,14 +1922,14 @@ export default {
           "why": "To a question like that, yes is the easiest answer, even if it is only half true. The sponsor then thinks all is well, and only hears about the risk when it goes wrong. So repeat exactly what you understood, and ask the expert what is wrong with it."
         },
         {
-          "q": "On a project with many specialists, when does jargon become a problem?",
+          "q": "You lead a project with many IT specialists. They speak jargon all day. At which moment do you have to ask them for plain words?",
           "options": [
-            "When experts use technical words among themselves",
-            "When a document holds more abbreviations than the sponsor knows",
-            "When decisions are made in it and outsiders do not understand them",
-            "When a supplier uses terms that are not in the contract"
+            "When two experts solve a technical problem together",
+            "When IT specialists put abbreviations in their own document",
+            "When the sponsor says yes to a proposal full of jargon",
+            "When a supplier uses jargon that is not in the contract"
           ],
-          "answer": "When decisions are made in it and outsiders do not understand them",
+          "answer": "When the sponsor says yes to a proposal full of jargon",
           "why": "Among themselves, experts talk faster and more precisely in jargon, so that is fine. But if someone has to take or carry out a decision he doesn’t understand, he agrees to something he doesn’t want, or does it wrong. At that moment, ask for plain words."
         }
       ],

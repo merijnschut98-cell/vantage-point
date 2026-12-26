@@ -634,23 +634,23 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke softwareverspilling aan hoe ze eruitziet.',
+          q: 'Een softwareteam heeft het druk, maar er komt weinig af. Je kijkt een week mee en ziet vier dingen. Welke soort verspilling is het?',
           pairs: [
             [
               'Wachten',
-              'Werk dat in de rij staat voor de volgende stap',
+              'Een klus ligt drie dagen klaar voordat de tester begint',
             ],
             [
               'Taakwisseling',
-              'Springen tussen klussen, zodat tijd opgaat aan weer inkomen',
+              'Een programmeur werkt aan vijf klussen en moet er steeds weer inkomen',
             ],
             [
               'Opnieuw leren',
-              'Opnieuw uitzoeken wat iemand al wist',
+              'Twee mensen zoeken hetzelfde uit, want niemand schreef het op',
             ],
             [
               'Fouten',
-              'Werk dat opnieuw gedaan moet worden',
+              'Een scherm komt terug, want de knop deed het verkeerde',
             ],
           ],
           why: 'Bij alle vier betaal je voor tijd waarin het product niet beter wordt. Wachten zie je op het bord, wisselen merk je in je hoofd, opnieuw uitzoeken voorkom je met een notitie en fouten vind je goedkoper als je vroeg test.',

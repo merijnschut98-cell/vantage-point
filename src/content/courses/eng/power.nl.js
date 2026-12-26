@@ -2481,20 +2481,20 @@ export default {
           why: 'Olie onder hoge druk kan door de huid spuiten. Perslucht zet uit en kan delen onverwacht laten schieten. Daarom hebben ze elk een eigen norm. De verordening is de wet; met de normen laat de bouwer zien dat hij eraan voldoet. Ze vervangt de oude Machinerichtlijn.',
         },
         {
-          q: 'Op de luchttoevoer van een pneumatische machine zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Aan een machine op perslucht moet je veilig kunnen werken en hem daarna veilig kunnen starten. Op de luchttoevoer zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Wat doen die twee? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het softstartventiel bouwt de druk meteen volledig op', 'Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
-          answers: ['Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
-          why: 'Het ventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen.',
+          options: ['Het softstartventiel zet meteen de volle druk op de machine', 'Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel vervangt het slot bij onderhoud', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          answers: ['Het ontluchtingsventiel kun je met een slot vergrendelen', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          why: 'Het ontluchtingsventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen. Vertrouw bij onderhoud niet op dat softstartventiel in plaats van een slot: dan kan er lucht op de machine komen terwijl je eraan werkt, en dat is gevaarlijk.',
         },
       ],
       practice: [
         {
-          q: 'Welke energie blijft na het scheiden van een hydraulische of pneumatische machine nog over? Kies alle juiste antwoorden.',
+          q: 'Een monteur heeft de stroom en de pomp van een hydraulische pers uitgeschakeld en vergrendeld. Hij wil eraan gaan werken. Welke energie kan er nu nog in zitten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De hoeveelheid olie in de tank van de machine', 'Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
-          answers: ['Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
-          why: 'Opgeslagen energie is wat na het scheiden overblijft: accumulatoren, ingesloten druk, lasten omhoog en veren. Het olieniveau is geen energie.',
+          options: ['Het oliepeil in de tank van de pers', 'Een drukvat (accumulator) dat nog onder druk staat', 'Druk die in een cilinder is opgesloten', 'Een last die door druk omhoog blijft', 'Een veer die gespannen staat'],
+          answers: ['Een drukvat (accumulator) dat nog onder druk staat', 'Druk die in een cilinder is opgesloten', 'Een last die door druk omhoog blijft', 'Een veer die gespannen staat'],
+          why: 'Uitschakelen haalt opgeslagen energie niet weg. Een drukvat, opgesloten druk, een geheven last en een gespannen veer kunnen plotseling bewegen. Dat is gevaarlijk. Ondersteun daarom eerst de last, laat dan pas de druk af en controleer dat alles op nul staat voordat je begint. Het oliepeil is geen energie.',
         },
       ],
       situation: {

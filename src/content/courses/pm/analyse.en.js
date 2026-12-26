@@ -1514,19 +1514,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "You make a chart for the sponsor of reasons for delay. You count not only how often a reason occurs, but also how heavy it is, for example in days. Which statements are true? Select all that apply.",
+          "q": "The sponsor wants shorter delivery times. You make a bar chart of reasons for delay, in which a heavy reason counts more than a light one. How do you do that well? Select all that apply.",
           "kind": "all",
           "options": [
-            "The order of the bars stays the same as when you only count",
-            "The largest bar is automatically also the bar you must tackle first",
-            "A bar is the number of times multiplied by the average weight each time",
-            "You weigh in the unit of your project goal, such as days or euros",
-            "You mention it when the average comes from a sample"
+            "Keep the order you got when you simply counted",
+            "Tackle the largest bar first, whatever the reason is",
+            "Take the number of times multiplied by the average delay per reason",
+            "Weigh in days, because the goal is about time",
+            "Say so if the average comes from a sample"
           ],
           "answers": [
-            "A bar is the number of times multiplied by the average weight each time",
-            "You weigh in the unit of your project goal, such as days or euros",
-            "You mention it when the average comes from a sample"
+            "Take the number of times multiplied by the average delay per reason",
+            "Weigh in days, because the goal is about time",
+            "Say so if the average comes from a sample"
           ],
           "why": "Weighing can bring a rare but expensive reason to the front. The largest bar can be something your project does not cover, such as a term set by the municipality. Then you choose the largest one you can do something about."
         },

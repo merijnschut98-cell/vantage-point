@@ -2583,17 +2583,17 @@ export default {
       ],
       practice: [
         {
-          q: 'In de procedure staat hoe een klus moet. Op de vloer gaat het vaak een beetje anders. Welke uitspraken over dat verschil kloppen? Kies alle juiste antwoorden.',
+          q: 'Monteurs doen een klus vaak een beetje anders dan in de procedure staat. Ze vertellen het je eerlijk. De fabrieksmanager vraagt wat hij ermee moet. Wat adviseer je? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Je ziet eraan welke mensen slordig werken',
-            'Het is normaal, want geen dag loopt zoals gepland',
-            'Kan de nachtdienst de procedure niet volgen, dan moet de procedure anders',
-            'Het verdwijnt met een campagne om de procedure te volgen',
-            'Vragen hoe de klus echt gaat helpt, ook als er niets misging',
+            'Zoek uit wie er slordig werkt en spreek die mensen aan',
+            'Zie het als een teken dat procedure en werk niet goed passen',
+            'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan',
+            'Start een campagne: “Volg de procedure”',
+            'Vraag hoe de klus echt gaat, ook als er niets misging',
           ],
-          answers: ['Het is normaal, want geen dag loopt zoals gepland', 'Kan de nachtdienst de procedure niet volgen, dan moet de procedure anders', 'Vragen hoe de klus echt gaat helpt, ook als er niets misging'],
-          why: 'Wie de procedure schreef, kende niet iedere situatie. Mensen passen zich aan om het werk af te krijgen. Straf of een campagne verandert de situatie niet; je hoort er alleen minder over. Door ernaar te vragen ontdek je wat er aan de procedure of het werk beter moet.',
+          answers: ['Zie het als een teken dat procedure en werk niet goed passen', 'Kan de nachtdienst de procedure niet volgen, pas die dan veilig aan', 'Vraag hoe de klus echt gaat, ook als er niets misging'],
+          why: 'Wie de procedure schreef, kende niet iedere situatie. Straf of een campagne verandert die niet; je hoort er alleen minder over. Vraag je ernaar, dan ontdek je wat er beter moet. Slaan ze een veiligheidsstap over, dan stopt dat wel meteen: dat is gevaarlijk. Zoek uit welk risico die stap beheerst en maak hem uitvoerbaar.',
         },
         {
           q: 'Hudsons ladder is een model voor veiligheidscultuur in een bedrijf. Welke houding of werkwijze hoort bij elke trede?',
