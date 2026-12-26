@@ -7,7 +7,7 @@ export default {
       title: 'Wat er gebeurt als je een site opent',
       pre: [
         {
-          q: 'Je zoekt voor het eerst de website van een restaurant op en opent haar op je telefoon. Waar komt die pagina vandaan?',
+          q: 'Je zoekt voor het eerst de website van een restaurant op en opent die op je telefoon. Waar komt die pagina vandaan?',
           hint: 'Bedenk wie de menukaart op de site aanpast als er een gerecht bij komt.',
           options: ['Uit de zoekmachine, die de site voor je bewaart', 'Uit de zendmast bij jou, die de pagina bewaart', 'Van de dienst die bij een webnaam het adres opzoekt', 'Van een computer ergens anders, een server'],
           answer: 'Van een computer ergens anders, een server',
@@ -19,7 +19,7 @@ export default {
           id: 'route',
           title: 'Van je telefoon naar een server',
           teach: [
-            'Je tikt op een link. Je telefoon stuurt een verzoek door de lucht naar een wifikastje of een zendmast. Daarna gaat het meestal door kabels, via je internetaanbieder, naar een server: een computer die dag en nacht klaarstaat om pagina’s te versturen.\n\nDe server stuurt de pagina terug, en jij ziet haar verschijnen.',
+            'Je tikt op een link. Je telefoon stuurt een verzoek door de lucht naar een wifikastje of een zendmast. Daarna gaat het meestal door kabels, via je internetaanbieder, naar een server: een computer die dag en nacht klaarstaat om pagina’s te versturen.\n\nDe server stuurt de pagina terug, en die verschijnt op je scherm.',
           ],
           why: ['Draadloos is meestal alleen het eerste stukje. Een probleem kan dus vlak bij jou zitten, onderweg of bij de server.'],
           simpler: ['Denk aan pizza bestellen. Jij belt, de zaak maakt hem klaar, een bezorger brengt hem. Gaat het mis, dan kan dat bij jou, onderweg of in de keuken zijn.'],
@@ -112,7 +112,7 @@ export default {
           q: 'Je typt een webadres in en de pagina verschijnt. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Vraag bij elke stap: wat moet je telefoon al hebben voordat dit kan?',
-          items: ['Je telefoon vraagt welk nummer bij de naam hoort', 'Hij stuurt een verzoek naar de server met dat nummer', 'De server stuurt de pagina in pakketjes terug', 'Je browser zet de pakketjes samen tot een pagina'],
+          items: ['Je telefoon vraagt welk nummer bij de naam hoort', 'Je telefoon stuurt een verzoek naar de server met dat nummer', 'De server stuurt de pagina in pakketjes terug', 'Je browser zet de pakketjes samen tot een pagina'],
           why: 'Eerst het adres, dan de vraag, dan het antwoord, dan het samenstellen. Dit gebeurt meestal in minder tijd dan het kost om het te lezen.',
         },
         {
@@ -255,7 +255,7 @@ export default {
           hint: 'Wat wist de app vlak voor de tunnel over jou en de weg?',
           options: ['De satellieten sturen hun signaal dwars door de grond', 'De app schat het uit je snelheid, beweging en de route', 'Andere auto’s in de tunnel sturen jou hun satellietsignaal', 'Je telefoon had de signalen van de tunnel vooraf opgeslagen'],
           answer: 'De app schat het uit je snelheid, beweging en de route',
-          why: 'Zonder ontvangst kan de app alleen doorrekenen met wat ze weet. Na de tunnel kan de stip even verspringen: dan komt de echte meting terug. In sommige tunnels hangen bakens die helpen.',
+          why: 'Zonder ontvangst kan de app alleen doorrekenen met wat hij weet. Na de tunnel kan de stip even verspringen: dan komt de echte meting terug. In sommige tunnels hangen bakens die helpen.',
         },
       ],
       practice: [
@@ -263,7 +263,7 @@ export default {
           q: 'Hoe komt je telefoon via satellieten aan je plek? Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Elke stap gebruikt de uitkomst van de vorige.',
-          items: ['Een satelliet zendt de tijd en zijn eigen plek uit', 'Je telefoon vergelijkt die tijd met het moment van aankomst', 'Uit dat verschil volgt de afstand tot de satelliet', 'Met de afstanden tot minstens vier vindt hij je plek'],
+          items: ['Een satelliet zendt de tijd en zijn eigen plek uit', 'Je telefoon vergelijkt die tijd met het moment van aankomst', 'Uit dat verschil volgt de afstand tot de satelliet', 'Met de afstanden tot minstens vier satellieten is je plek bekend'],
           why: 'Zenden, ontvangen, afstand, plek. Alles na de eerste stap gebeurt in je eigen toestel.',
         },
         {
@@ -508,7 +508,7 @@ export default {
           id: 'check',
           title: 'Wie kijkt het na?',
           teach: [
-            'Spreek vooraf af wie de uitkomst nakijkt, en waarmee die persoon haar vergelijkt: het rapport, de meetlijst, de notulen. Tel die tijd mee bij de kosten, naast het abonnement.\n\nVerstuur jij de uitkomst, dan ben jij erop aanspreekbaar. “Dat kwam uit de chatbot” is geen antwoord voor een klant.',
+            'Spreek vooraf af wie de uitkomst nakijkt, en waarmee die de uitkomst vergelijkt: het rapport, de meetlijst, de notulen. Tel die tijd mee bij de kosten, naast het abonnement.\n\nVerstuur jij de uitkomst, dan ben jij erop aanspreekbaar. “Dat kwam uit de chatbot” is geen antwoord voor een klant.',
             'De EU heeft regels voor AI: de AI-verordening. Sinds februari 2025 moet een bedrijf dat AI inzet, werken aan de AI-kennis van zijn mensen. Sinds augustus 2026 moet een chatbot laten weten dat je met AI praat, tenzij dat al duidelijk is.\n\nVoor gebruik met grote gevolgen, zoals cv’s sorteren, gelden vanaf 2 december 2027 zwaardere eisen (stand december 2026).',
           ],
           why: ['Een programma kun je niet ter verantwoording roepen. Een mens die de bron kent, ziet wat er niet klopt.', 'De regels zijn strenger als een fout iemand hard raakt, zoals wel of geen baan. Voor het herschrijven van een mailtje vragen ze weinig.'],
@@ -522,7 +522,7 @@ export default {
             'Datacentra, ook voor ander werk dan AI, gebruikten in 2025 ongeveer 1,7 procent van alle stroom ter wereld. Voor 2030 raamt het Internationaal Energieagentschap (IEA) ongeveer 3 procent.\n\nPer vraag loopt het sterk uiteen. Google mat in 2025 0,24 wattuur voor een doorsnee tekstvraag aan zijn chatbot. Een video laten maken of een lange klus in veel stappen kan honderden keren meer kosten, of nog meer (IEA, 2026).',
             'De ILO, de arbeidsorganisatie van de VN, schatte in 2025 dat een op de vier werkenden een beroep heeft waarin AI die tekst en beeld maakt, taken kan raken. In rijke landen is dat een op de drie, in arme landen een op de negen.\n\nDat zijn geen verdwenen banen. De ILO verwacht vooral dat werk verandert. Hoeveel banen er verdwijnen of bij komen, is onzeker.',
           ],
-          why: ['Een korte vraag kost weinig, maar heel veel vragen en zware opdrachten tellen op. Cijfers van verschillende bedrijven zijn niet zomaar te vergelijken.', 'Een beroep bestaat uit veel taken. AI kan er een paar sneller maken, terwijl iemand de rest blijft doen en de uitkomst nakijkt.'],
+          why: ['Van 0,24 wattuur brandt een ledlamp van 10 watt anderhalve minuut. Eén korte vraag kost dus weinig, maar heel veel vragen en zware opdrachten tellen op. Cijfers van verschillende bedrijven zijn niet zomaar te vergelijken.', 'Een beroep bestaat uit veel taken. AI kan er een paar sneller maken, terwijl iemand de rest blijft doen en de uitkomst nakijkt.'],
           simpler: ['Eén keer doorspoelen is niets, een hele stad die tegelijk doorspoelt wel. Zo werkt het ook met kleine porties stroom.', 'Een vaatwasser neemt de afwas over, niet de hele keuken. Iemand moet nog steeds koken, inruimen en zien dat die ene pan niet schoon is.'],
           ask: ['r5', 'c0'],
         },
@@ -543,8 +543,8 @@ export default {
         {
           q: 'Je vraagt een chatbot twee keer om een openingszin voor dezelfde mail. Je krijgt twee verschillende zinnen. Wat verklaart dat?',
           hint: 'Hoe komt zo’n zin tot stand, in één keer of stap voor stap?',
-          options: ['Het pakt steeds de volgende zin uit een vaste lijst', 'Het merkte dat je de eerste zin niet goed vond', 'Het kreeg tussen je twee vragen nieuwe kennis erbij', 'Het bouwt de zin woord voor woord en kan anders kiezen'],
-          answer: 'Het bouwt de zin woord voor woord en kan anders kiezen',
+          options: ['Hij pakt steeds de volgende zin uit een vaste lijst', 'Hij merkte dat je de eerste zin niet goed vond', 'Hij kreeg tussen je twee vragen nieuwe kennis erbij', 'Hij bouwt de zin woord voor woord en kan anders kiezen'],
+          answer: 'Hij bouwt de zin woord voor woord en kan anders kiezen',
           why: 'Bij elk volgend woord zijn er meer kandidaten die passen, en het model hoeft niet steeds dezelfde te kiezen. Een andere keuze vroeg in de zin geeft een heel andere zin. Er is geen vaste lijst met antwoorden.',
         },
         {
@@ -572,11 +572,11 @@ export default {
           why: 'Een slecht idee in een lijstje sla je gewoon over. Een verkeerde last, een gemiste afkeuring of een fout cijfer kan iemand verwonden of de klant misleiden, en niemand zou het merken. Daar hoort een mens bij die nakijkt.',
         },
         {
-          q: 'Je team laat AI de actiepunten maken van een overleg over veiligheid op de werkvloer. Wie kijkt ze na voordat ze rondgaan?',
+          q: 'Je team laat AI de actiepunten maken van een overleg over veiligheid op de werkvloer. De teamleider was er niet bij. Wie kijkt ze na voordat ze rondgaan?',
           hint: 'Wie kan merken dat er iets ontbreekt of verzonnen is?',
-          options: ['Een tweede AI-model dat het eerste controleert', 'De IT-afdeling, die dit AI-programma inrichtte', 'De ontvangers, die wel reageren als iets niet klopt', 'Een deelnemer die weet wat er besloten is'],
+          options: ['Een tweede AI-model dat het eerste controleert', 'De teamleider, die over de veiligheid gaat', 'De ontvangers, die wel reageren als iets niet klopt', 'Een deelnemer die weet wat er besloten is'],
           answer: 'Een deelnemer die weet wat er besloten is',
-          why: 'Alleen wie erbij was, ziet dat een punt ontbreekt of niet zo is afgesproken. Een tweede model was er niet bij, en bij veiligheid wil je niet wachten tot een ontvanger iets opvalt.',
+          why: 'Alleen wie erbij was, ziet dat een punt ontbreekt of niet zo is afgesproken. Een tweede model en de teamleider waren er niet bij, en bij veiligheid wil je niet wachten tot een ontvanger iets opvalt.',
         },
         {
           q: 'Google mat 0,24 wattuur voor een doorsnee tekstvraag aan zijn chatbot. Je collega wil daarmee uitrekenen hoeveel stroom het kost als AI elke week jullie lange rapporten doorlicht. Wat is het grootste bezwaar tegen die som?',
@@ -595,13 +595,13 @@ export default {
           why: 'De ILO keek per beroep welke taken AI zou kunnen doen. Dat een taak geraakt kan worden, betekent nog niet dat de baan verdwijnt: ze verwacht vooral dat werk verandert. Vraag bij zo’n kop wat er precies geteld is.',
         },
         {
-          q: 'Een klant mailt je de productiecijfers van zijn fabriek, zonder namen van mensen. Je wilt ze door een chatbot laten analyseren, met je eigen privé-account. Over AI is nog niets afgesproken. Wat is de beste eerste stap?',
+          q: 'Een klant mailt je de productiecijfers van zijn fabriek, zonder namen van mensen. Je wilt ze laten analyseren door de chatbot die je bedrijf heeft goedgekeurd. Met de klant is over AI niets afgesproken. Wat is de beste eerste stap?',
           kind: 'best',
-          hint: 'Van wie zijn de cijfers, en wie beslist over de tool?',
-          options: ['Nagaan of de klant het goedvindt en welke tool je bedrijf toestaat', 'Je eigen bedrijf vragen welke chatbot daar is goedgekeurd', 'De naam van de klant weghalen en de cijfers dan uploaden', 'Uploaden, want zonder namen gaat het niet om persoonsgegevens'],
-          answer: 'Nagaan of de klant het goedvindt en welke tool je bedrijf toestaat',
-          close: 'Je eigen bedrijf vragen welke chatbot daar is goedgekeurd',
-          why: 'De cijfers zijn van de klant en de tool is een zaak van je bedrijf, dus je hebt beide nodig. Alleen je eigen bedrijf vragen is genoeg als het contract met de klant dit al toestaat. Zonder namen kunnen cijfers nog steeds vertrouwelijk zijn.',
+          hint: 'Van wie zijn de cijfers, en wat heeft hij al toegezegd?',
+          options: ['De klant vragen of zijn cijfers in deze chatbot mogen', 'Uploaden in deze chatbot en dat de klant laten weten', 'De naam van de klant weghalen en de cijfers dan uploaden', 'Uploaden, want zonder namen gaat het niet om persoonsgegevens'],
+          answer: 'De klant vragen of zijn cijfers in deze chatbot mogen',
+          close: 'Uploaden in deze chatbot en dat de klant laten weten',
+          why: 'De cijfers zijn van de klant, dus hij beslist. Je bedrijf keurde de chatbot goed, niet het delen van zijn cijfers. Uploaden en het melden is goed als het contract AI al toestaat; anders is melden te laat als hij nee zegt. Ook zonder namen kunnen cijfers vertrouwelijk zijn.',
         },
         {
           q: 'Je wilt een stapel klachten van klanten door AI laten samenvatten. In welke volgorde pak je dat aan?',

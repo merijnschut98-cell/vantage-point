@@ -73,7 +73,7 @@ export default {
         {
           q: 'A colleague types the name of a website and gets the message “address not found”. Other sites do work. Which step is probably failing here?',
           hint: 'What does your phone need to know before it can send anything to the site?',
-          options: ['Splitting the page into small packets', 'Connecting the phone to the wifi box for the page', 'Putting the packets on the screen as a page', 'Looking up the server’s number for the name'],
+          options: ['Sending the page from the server in packets', 'Making the connection with the wifi box', 'Putting the packets on the screen as a page', 'Looking up the server’s number for the name'],
           answer: 'Looking up the server’s number for the name',
           why: 'Without a number the device does not know where the request should go. The wifi works, because other sites come in. First check whether the name was typed correctly.',
         },
@@ -112,7 +112,7 @@ export default {
           q: 'You type a web address and the page appears. Put the steps in the right order.',
           kind: 'order',
           hint: 'For each step ask: what must your phone already have before this can happen?',
-          items: ['Your phone asks which number belongs to the name', 'It sends a request to the server with that number', 'The server sends the page back in packets', 'Your browser puts the packets together into a page'],
+          items: ['Your phone asks which number belongs to the name', 'Your phone sends a request to the server with that number', 'The server sends the page back in packets', 'Your browser puts the packets together into a page'],
           why: 'First the address, then the question, then the answer, then the assembly. This usually happens in less time than it takes to read about it.',
         },
         {
@@ -263,7 +263,7 @@ export default {
           q: 'How does your phone get your position from satellites? Put the steps in the right order.',
           kind: 'order',
           hint: 'Each step uses the result of the one before.',
-          items: ['A satellite broadcasts the time and its own position', 'Your phone compares that time with the moment of arrival', 'That difference gives the distance to the satellite', 'With the distances to at least four it finds your position'],
+          items: ['A satellite broadcasts the time and its own position', 'Your phone compares that time with the moment of arrival', 'That difference gives the distance to the satellite', 'The distances to at least four satellites give your position'],
           why: 'Send, receive, distance, position. Everything after the first step happens in your own device.',
         },
         {
@@ -300,7 +300,7 @@ export default {
       title: 'Why chips are so hard',
       pre: [
         {
-          q: 'Take a guess: ASML from Veldhoven is one of the best-known names in the chip world. What does it mainly supply?',
+          q: 'Have a guess: ASML from Veldhoven is one of the best-known names in the chip world. What does it mainly supply?',
           hint: 'Think about what a chip factory needs before it can start.',
           options: ['The chips themselves, for phones and cars', 'The designs of the chips in phones', 'The silicon that chips are made of', 'Machines that others make chips with'],
           answer: 'Machines that others make chips with',
@@ -332,7 +332,7 @@ export default {
           id: 'firms',
           title: 'Who does what',
           teach: [
-            'ASML makes machines, not chips. According to its annual report for 2025, nobody else makes EUV machines. For the mirrors it relies on one supplier, Zeiss.\n\nMany chip designers have no factory. They order from a foundry: a chip factory that works for others, such as TSMC from Taiwan. In 2025 TSMC by its own account had 40 per cent of the revenue in making, packaging and testing chips, memory chips not included.',
+            'ASML makes machines, not chips. According to its annual report for 2025, nobody else makes EUV machines. For the mirrors it relies on one supplier, Zeiss.\n\nMany chip designers have no factory. They order from a foundry: a chip factory that works for others, such as TSMC from Taiwan. In 2025 TSMC by its own account had 40 percent of the revenue in making, packaging and testing chips, memory chips not included.',
           ],
           why: ['A design is tuned to the recipe of one particular factory. So moving to another takes new design and testing work.'],
           simpler: ['Think of a house. The architect draws it, the builder builds it and another company supplies the crane. None can do without the others.'],
@@ -432,7 +432,7 @@ export default {
           why: 'With that overview the client knows where the money should go. Without it you buy costly stock of chips you can get anywhere. A year’s stock is the best step when it is already known which chip is critical and only one firm makes it.',
         },
         {
-          q: 'A chip factory gives a market share of 34 per cent in its annual report. A newspaper writes over 60 per cent for the same year. Both count revenue, and both are correct. How can that be?',
+          q: 'A chip factory gives a market share of 34 percent in its annual report. A newspaper writes over 60 percent for the same year. Both count revenue, and both are correct. How can that be?',
           hint: 'A share is a part of something. Of what?',
           options: ['The annual report counts a wider market, with packaging and testing too', 'The newspaper counts in dollars and the annual report in euros', 'The factory sold fewer chips that year than the year before', 'The annual report came out later, when chips were cheaper'],
           answer: 'The annual report counts a wider market, with packaging and testing too',
@@ -458,7 +458,7 @@ export default {
       title: 'AI at work',
       pre: [
         {
-          q: 'Take a guess: a chatbot that cannot go online gives you the opening hours of a small workshop in your village. Neatly per day, without a doubt. How did it probably get them?',
+          q: 'Have a guess: a chatbot that cannot go online gives you the opening hours of a small workshop in your village. Neatly per day, without a doubt. How did it probably get them?',
           hint: 'Think about what such a program does when it does not know something.',
           options: ['It looked them up in a database of addresses', 'Someone at the provider entered them beforehand', 'It made up hours that sound believable', 'It took them from the maps app on your phone'],
           answer: 'It made up hours that sound believable',
@@ -487,7 +487,7 @@ export default {
           simpler: ['A pupil who guesses on a multiple-choice test instead of leaving a question blank scores higher on average. That is how you learn to guess.'],
           example: {
             kind: 'faded',
-            text: 'You have a chatbot summarise a 30-page report. It says: “Scrap fell by 18 per cent.”\n\nStep 1: you search the report for that figure.\nStep 2: you find the word scrap, but 18 nowhere.',
+            text: 'You have a chatbot summarise a 30-page report. It says: “Scrap fell by 18 percent.”\n\nStep 1: you search the report for that figure.\nStep 2: you find the word scrap, but 18 nowhere.',
             ask: 'What do you do with the summary?',
             reveal: 'Take the figure out, and check the other figures, names and dates against the report too. One invented figure is reason enough not to take the rest on trust.',
           },
@@ -519,10 +519,10 @@ export default {
           id: 'footprint',
           title: 'Power and work',
           teach: [
-            'Data centres, also for work other than AI, used about 1.7 per cent of all the electricity in the world in 2025. For 2030 the International Energy Agency (IEA) estimates about 3 per cent.\n\nPer question it varies widely. In 2025 Google measured 0.24 watt-hours for a typical text question to its chatbot. Having a video made or a long job done in many steps can take hundreds of times more, or more still (IEA, 2026).',
+            'Data centres, also for work other than AI, used about 1.7 percent of all the electricity in the world in 2025. For 2030 the International Energy Agency (IEA) estimates about 3 percent.\n\nPer question it varies widely. In 2025 Google measured 0.24 watt-hours for a typical text question to its chatbot. Having a video made or a long job done in many steps can take hundreds of times more, or more still (IEA, 2026).',
             'The ILO, the UN’s labour organisation, estimated in 2025 that one worker in four has a job in which AI that makes text and images can touch some tasks. In rich countries that is one in three, in poor countries one in nine.\n\nThose are not lost jobs. The ILO mainly expects work to change. How many jobs will go or be added is uncertain.',
           ],
-          why: ['A short question costs little, but very many questions and heavy tasks add up. Figures from different companies cannot simply be compared.', 'A job consists of many tasks. AI can speed up a few of them, while someone keeps doing the rest and checks the outcome.'],
+          why: ['On 0.24 watt-hours a 10 watt LED lamp burns for a minute and a half. So one short question costs little, but very many questions and heavy tasks add up. Figures from different companies cannot simply be compared.', 'A job consists of many tasks. AI can speed up a few of them, while someone keeps doing the rest and checks the outcome.'],
           simpler: ['Flushing once is nothing, a whole city flushing at once is not. Small helpings of electricity work the same way.', 'A dishwasher takes over the dishes, not the whole kitchen. Someone still has to cook, load it and notice that one pan is not clean.'],
           ask: ['r5', 'c0'],
         },
@@ -572,11 +572,11 @@ export default {
           why: 'A poor idea in a list you simply skip. A wrong load, a missed rejection or a wrong figure can injure someone or mislead the client, and nobody would notice. Those need a person who checks.',
         },
         {
-          q: 'Your team has AI write the action points of a meeting about safety on the shop floor. Who checks them before they go round?',
+          q: 'Your team has AI write the action points of a meeting about safety on the shop floor. The team leader was not there. Who checks them before they go round?',
           hint: 'Who can notice that something is missing or made up?',
-          options: ['A second AI model that checks the first one', 'The IT department, which set up this AI program', 'The recipients, who will respond if something is wrong', 'Someone who attended and knows what was decided'],
+          options: ['A second AI model that checks the first one', 'The team leader, who is in charge of safety', 'The recipients, who will respond if something is wrong', 'Someone who attended and knows what was decided'],
           answer: 'Someone who attended and knows what was decided',
-          why: 'Only someone who was there sees that a point is missing or was not agreed like that. A second model was not there, and with safety you do not want to wait until a recipient notices.',
+          why: 'Only someone who was there sees that a point is missing or was not agreed like that. A second model and the team leader were not there, and with safety you do not want to wait until a recipient notices.',
         },
         {
           q: 'Google measured 0.24 watt-hours for a typical text question to its chatbot. Your colleague wants to use that to work out the power it takes if AI goes through your long reports every week. What is the biggest objection to that sum?',
@@ -595,13 +595,13 @@ export default {
           why: 'The ILO looked at which tasks in each occupation AI could do. That a task can be touched does not mean the job disappears: it mainly expects work to change. With a headline like this, ask what exactly was counted.',
         },
         {
-          q: 'A client emails you the production figures of his factory, without people’s names. You want a chatbot to analyse them, on your own private account. Nothing has been agreed about AI yet. What is the best first step?',
+          q: 'A client emails you the production figures of his factory, without people’s names. You want to have them analysed by the chatbot your company has approved. Nothing has been agreed with the client about AI. What is the best first step?',
           kind: 'best',
-          hint: 'Whose figures are they, and who decides about the tool?',
-          options: ['Check that the client agrees and which tool your company allows', 'Ask your own company which chatbot has been approved there', 'Take the client’s name out and then upload the figures', 'Upload them, because without names they are not personal data'],
-          answer: 'Check that the client agrees and which tool your company allows',
-          close: 'Ask your own company which chatbot has been approved there',
-          why: 'The figures are the client’s and the tool is your company’s business, so you need both. Asking just your own company is enough if the contract with the client already allows this. Without names, figures can still be confidential.',
+          hint: 'Whose figures are they, and what has he agreed to so far?',
+          options: ['Ask the client whether his figures may go into this chatbot', 'Upload them to this chatbot and let the client know', 'Take the client’s name out and then upload the figures', 'Upload them, because without names they are not personal data'],
+          answer: 'Ask the client whether his figures may go into this chatbot',
+          close: 'Upload them to this chatbot and let the client know',
+          why: 'The figures are the client’s, so he decides. Your company approved the chatbot, not the sharing of his figures. Uploading and telling him is fine if the contract already allows AI; otherwise telling him comes too late if he says no. Even without names, figures can be confidential.',
         },
         {
           q: 'You want AI to summarise a pile of complaints from customers. In what order do you go about it?',

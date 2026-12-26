@@ -86,6 +86,8 @@ GPS has no card yet: no existing shape shows it honestly. To draw, id `world.how
 - Under it, centred at (150,362): "Een vierde zet de klok van je telefoon gelijk" / "A fourth sets your phone's clock right".
 - No arrows and no order: the circles are distances, not signals. The back says: this is a flat drawing. In reality the satellites are high above you and the circles are spheres. Three distances give your spot, a fourth satellite corrects the phone's clock.
 
+Footprint, 0.24 watt-hours next to a lamp: own arithmetic, 0.24 / 10 watt = 0.024 hour, about a minute and a half.
+
 ## Checks
 
 No script for drafts. Used, with a made-up index entry for one topic: `validateModule`, `selectAllOrderFindings`, `checkOpeners` (validate.js), `checkModuleModels` (validatemodels.js of next-814), `lintModule` (questionlint.js, on the flattened lessons), `textsOf` with `LIMITS` (cardwords.mjs), question length, key length and key position (0-3: 6, 7, 9, 8), and that Dutch and English have the same structure, numbers and right option.
