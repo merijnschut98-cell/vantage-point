@@ -2690,15 +2690,15 @@ export default {
           why: "Mensen zien hun eigen plan te rooskleurig. Kijk je naar wat vergelijkbare projecten echt kostten, dan corrigeer je dat. En een plan dat je later mag stoppen of uitbreiden, is meer waard dan een plan waar je aan vastzit.",
         },
         {
-          q: "Je vraagt de directie geld voor een machine. Op je slide staat dat het plan het vereiste rendement haalt. Je vorige twee plannen brachten 60 en 75 procent van de beloofde besparing op. Op welke vraag bereid je je het eerst voor?",
+          q: "Je vraagt de directie geld voor een machine. Het plan haalt het vereiste rendement. Je vorige twee plannen brachten 60 en 75 procent van de beloofde besparing op. Op welke vraag bereid je je het eerst voor?",
           options: [
-            "“Is er een machine die nog wat goedkoper is?”",
-            "“Kan de rendementseis voor dit plan omlaag?”",
-            "“Loont het ook als de besparing weer tegenvalt?”",
-            "“Welke leverancier heeft de beste machine?”",
+            "“Loont het ook als we een jaar later beginnen?”",
+            "“Loont het ook als de rente volgend jaar stijgt?”",
+            "“Loont het ook als de besparing tegenvalt?”",
+            "“Loont het ook als de machine duurder wordt?”",
           ],
-          answer: "“Loont het ook als de besparing weer tegenvalt?”",
-          why: "De directie kent je vorige plannen, dus ze twijfelt aan de besparing. Laat zien vanaf welke besparing het plan nog net uit kan, reken een slecht scenario door en noem de vorige uitkomsten zelf. Over prijs en leverancier komen ook vragen, maar die raken het grootste risico hier niet.",
+          answer: "“Loont het ook als de besparing tegenvalt?”",
+          why: "De directie kent je vorige plannen, dus ze twijfelt aan de besparing. Laat zien vanaf welke besparing het plan nog net uit kan, reken een slecht scenario door en noem de vorige uitkomsten zelf. Een hogere prijs of rente kan ook ter sprake komen, maar daar ging het de vorige keren niet mis.",
         },
       ],
       situation: {

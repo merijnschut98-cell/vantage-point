@@ -577,7 +577,7 @@ export default {
           why: '’s Nachts kan niemand een staaf aanvoeren of een botte snijkant opmerken. De machine moet dat zelf doen. Ook moeten de metaalkrullen kort blijven, anders lopen ze vast. Sneller snijden maakt gereedschap juist eerder bot.',
         },
         {
-          q: 'Flenzen worden nu op de ene machine gedraaid en op een andere gefreesd. Eén machine die allebei kan, is per uur veel duurder en snijdt niet sneller. ’s Nachts zonder operator draaien kan bij deze flenzen niet. Welke vraag beslist of hij loont?',
+          q: 'Flenzen worden nu op de ene machine gedraaid en op een andere gefreesd. Eén machine die allebei kan, is per uur veel duurder en snijdt niet sneller. ’s Nachts zonder operator draaien kan niet. Welke vraag beslist of hij loont?',
           options: ['Wat kost het overzetten nu aan wachten en afkeur?', 'Hoeveel onbemande uren draait hij straks per week?', 'Hoeveel minuten snijtijd scheelt hij per flens?', 'Hoeveel stuks gereedschap passen er in de houder?'],
           answer: 'Wat kost het overzetten nu aan wachten en afkeur?',
           why: 'De duurdere machine kan hier maar op één plek geld terugverdienen: het overzetten vervalt, met het wachten en de stukken die daarna scheef vastzitten. Onbemande uren zijn vaak een sterke reden, maar kunnen hier niet. De snijtijd blijft gelijk en plaats voor gereedschap levert op zichzelf niets op.',
@@ -1171,10 +1171,10 @@ export default {
           why: 'Zet je een stuk opnieuw vast, dan ligt het nooit precies zoals daarvoor. De ene kant is dan net verschoven ten opzichte van de andere. Blijft het stuk zitten, dan meet de machine beide kanten vanaf hetzelfde punt.',
         },
         {
-          q: 'Een bedrijf heeft een dure freesmachine die vijf assen tegelijk kan bewegen. Meestal zet het een stuk schuin vast en freest dan met drie assen. De freestijd is gelijk aan die op een gewone machine. Wat zoek je uit om te weten of hij loont?',
-          options: ['Hoeveel omspannen hij scheelt en hoe vaak vijf assen nodig zijn', 'Hoe vaak vijf assen bewegen en hoe je dat aandeel verhoogt', 'Hoeveel stukken per uur hij meer freest dan een gewone machine', 'Hoeveel de machine nu kost en wat een andere leverancier vraagt'],
+          q: 'Een dure freesmachine kan vijf assen tegelijk bewegen. Meestal zet een bedrijf een stuk schuin vast en freest dan met drie assen. De freestijd is gelijk aan die op een gewone machine. Waaraan zie je of hij loont?',
+          options: ['Hoeveel omspannen hij scheelt en hoe vaak vijf assen nodig zijn', 'Hoe vaak vijf assen bewegen en hoe je dat aandeel verhoogt', 'Hoeveel sneller hij freest en hoeveel stukken dat per uur scheelt', 'Hoeveel de machine nu kost en wat een andere leverancier vraagt'],
           answer: 'Hoeveel omspannen hij scheelt en hoe vaak vijf assen nodig zijn',
-          why: 'Ook schuin vastzetten verdient geld terug: je spant minder om en de gaten passen beter bij elkaar. Vijf assen tegelijk betaal je mee, dus kijk of je werk dat echt nodig heeft. Het aandeel verhogen is geen doel op zich: voor een blok met schuine gaten maakt het alleen het programmeren duurder.',
+          why: 'Ook schuin vastzetten verdient geld terug: je spant minder om en de gaten passen beter bij elkaar. Vijf assen tegelijk betaal je mee, dus kijk of je werk dat nodig heeft. Sneller frezen doet hij hier niet. Het aandeel verhogen is geen doel: voor een blok met schuine gaten maakt het het programmeren duurder.',
         },
       ],
       practice: [

@@ -724,9 +724,9 @@ export default {
             "De laatste, want dat is de laatste kans voor de klant",
             "De middelste, want daar is het deel bijna af",
             "De drie samen, want ze misten hem ook samen",
-            "De eerste, want daarna is er nog weinig aan gedaan",
+            "De eerste, want daar is nog het minste werk gedaan",
           ],
-          answer: "De eerste, want daarna is er nog weinig aan gedaan",
+          answer: "De eerste, want daar is nog het minste werk gedaan",
           why: "Hoe eerder je een fout vindt, hoe minder werk er in een slecht deel gaat en hoe minder foute delen er al liggen. Die plek heet het weglekpunt. De laatste controle beschermt de klant ook, maar dan is het deel al helemaal afgewerkt en ligt de voorraad ertussen vol met dezelfde fout.",
         },
         {
@@ -2165,15 +2165,15 @@ export default {
       title: "Een A3 bespreken: begeleiden met vragen",
       pre: [
         {
-          q: "Een teamleidster zet haar probleem, oorzaak en plan op één blad (een A3). Ze schrijft er een oorzaak op zonder bewijs. Jij vermoedt een andere. Er is nog twee weken tijd, en je wilt dat ze dit straks zelf kan. Wat doe je?",
+          q: "Een teamleidster zet haar probleem, oorzaak en plan op één blad (een A3). Voor de oorzaak geeft ze geen bewijs, en jij vermoedt een andere. Er zijn nog twee weken, en ze moet dit straks zelf kunnen. Wat doe je?",
           options: [
-            "Haar vertellen welke oorzaak jij vermoedt",
+            "Haar vragen of het ook jouw oorzaak kan zijn",
             "Haar vragen waaraan ze ziet dat dit het is",
-            "Haar een sterk blad van een ander team geven",
-            "Haar helpen de analyse samen te herschrijven",
+            "Haar vragen een sterk blad te volgen",
+            "Haar vragen het samen te herschrijven",
           ],
           answer: "Haar vragen waaraan ze ziet dat dit het is",
-          why: "Door jouw vraag merkt ze zelf dat het bewijs ontbreekt, en gaat ze op de vloer kijken. Zeg je welke oorzaak jij vermoedt, dan zoekt ze bewijs voor jouw idee, en dat kan ook fout zijn. Een voorbeeld of samen herschrijven maakt het blad beter, maar niet haar denken. Bij grote haast is dat anders.",
+          why: "Door jouw vraag merkt ze zelf dat het bewijs ontbreekt, en gaat ze op de vloer kijken. Noem je jouw oorzaak, dan zoekt ze bewijs voor jouw idee, en dat kan ook fout zijn. Een voorbeeld of samen herschrijven maakt het blad beter, maar niet haar denken. Bij grote haast is dat anders.",
         },
       ],
       parts: [
@@ -2269,7 +2269,7 @@ export default {
           why: "Misschien komt het probleem helemaal niet door de droger. Schrijf eerst op wat je ziet, met een getal: bijvoorbeeld dat 8% van de delen te vochtig is. Daarna zoek je de oorzaak, en pas dan kies je wat je eraan doet. Zo’n blad heet een A3.",
         },
         {
-          q: "Een team voerde in één week negen maatregelen tegen uitval in. Daarna was de uitval een maand lang gehalveerd. De directeur wil de drie beste ook op een lijn met dezelfde machines en producten. Waarom kan het team die niet aanwijzen?",
+          q: "Een team voerde in één week negen maatregelen tegen uitval in. Daarna halveerde de uitval een maand lang. De directeur wil de drie beste ook op een lijn met dezelfde machines en producten. Waarom kan het team die niet aanwijzen?",
           options: [
             "Een maand is te kort om een halvering te zien",
             "De tweede lijn kan andere oorzaken van uitval hebben",
@@ -2280,15 +2280,15 @@ export default {
           why: "De halvering kan door alle negen komen, of door één. Misschien houd je acht maatregelen in stand die niets doen. Voer ze liever na elkaar in en kijk bij elke stap wat er verandert. Of de tweede lijn dezelfde oorzaken heeft, moet je ook nagaan, maar dat zegt nog niet welke drie hielpen.",
         },
         {
-          q: "Een afdelingshoofd wil 20 procent minder uitval. Het team zegt met cijfers dat 12 procent haalbaar is, maar weet niet dat een klant minstens 15 procent eist. Ze werken met catchball: een voorstel gaat heen en weer. Wat doet het hoofd nu?",
+          q: "Een afdelingshoofd wil 20 procent minder uitval. Het team laat zien dat 12 procent haalbaar is, maar weet niet dat een klant 15 procent eist. Ze werken met catchball: een voorstel gaat heen en weer. Wat doet het hoofd nu?",
           options: [
             "De klanteis erbij leggen en een nieuw voorstel terugspelen",
             "Het doel van 12 procent overnemen, want het team kent de vloer",
-            "Het doel van 20 procent houden en het team om een plan vragen",
+            "Het doel op 15 procent zetten, want dat is wat de klant eist",
             "De teamleden een voor een bijpraten over het doel van 20 procent",
           ],
           answer: "De klanteis erbij leggen en een nieuw voorstel terugspelen",
-          why: "Bij catchball voegt ieder toe wat de ander niet weet, tot beide ja kunnen zeggen. Het team kent de vloer, het hoofd de klant. Neemt het hoofd de 12 zomaar over, dan ontdekt het team de klanteis te laat. Mensen vooraf een voor een bijpraten heet nemawashi en past als het voorstel al klaar is.",
+          why: "Bij catchball voegt ieder toe wat de ander niet weet, tot beide ja kunnen zeggen. Het team kent de vloer, het hoofd de klant. Legt het hoofd 15 procent op, dan weet niemand hoe het team dat haalt. Een voor een bijpraten heet nemawashi en past als het voorstel al klaar is.",
         },
         {
           q: "Een collega laat zien hoe ze een probleem heeft uitgewerkt: feiten, oorzaak en plan. Je wilt haar helpen zelf scherper te denken. Welke vragen passen daarbij? Kies alle juiste antwoorden.",

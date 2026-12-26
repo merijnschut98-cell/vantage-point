@@ -1960,7 +1960,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A region wants to build 1,200 jobs. Contractors can handle 1,300, but the job planners get about 765 ready: 30 percent come back because of wrong grid data and changed designs. What is the best first action?',
+          q: 'A region wants to build 1,200 jobs. Contractors can handle 1,300, its job planners get 765 ready: 30 percent come back because of wrong grid data and changed designs. Contractors use the same data. What is the best first action?',
           kind: 'best',
           options: ['Having contractors prepare the standard jobs', 'Finding and removing the causes of the returns', 'Hiring extra contractors to catch up on the backlog', 'Releasing jobs earlier and sending documents later'],
           answer: 'Finding and removing the causes of the returns',
@@ -2637,7 +2637,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Paying customers to use less power at busy hours is now cheaper than a heavier cable. In three years it will be more expensive, because the district is growing. Preparing and laying a cable takes three years. What is the best planning?',
+          q: 'Paying customers to use less power at busy hours now costs less than a heavier cable. In three years it will cost more, because the district is growing. A new cable takes three years. What is the best planning?',
           options: ['Start on the cable in three years, when it is cheaper', 'Stop paying now, and have the cable laid in a rush', 'Calculate again next year, when the growth is clearer', 'Prepare the cable now, and pay customers until it is there'],
           answer: 'Prepare the cable now, and pay customers until it is there',
           why: 'If you start when the cable is cheaper, you pay the high bill for another three years. Calculating again is wise when the growth is uncertain, but costs a year here. Stopping lets the cable get overloaded now. Also make an emergency plan for when customers do not deliver.',

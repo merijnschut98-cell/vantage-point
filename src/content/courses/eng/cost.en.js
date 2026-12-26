@@ -804,7 +804,7 @@ export default {
           why: "From 200 to 400 is another doubling, so you take 85% of the last time: 34 minutes. The gain in minutes gets smaller each time. This is called a learning curve, and you use it to discuss a lower price for large numbers.",
         },
         {
-          q: "A supplier makes a mould for your part. It wants to spread the cost over the part price. In two years you may want to move to another supplier. Why do you ask for the mould as a separate line in the quote?",
+          q: "A supplier makes a mould for your part. It wants to spread the cost over the part price. In two years you may want another supplier. Why do you ask for the mould as a separate line in the quote?",
           options: [
             "Then it is settled what the mould costs and who owns it",
             "Then you pay for the mould once the part is good",
@@ -1737,7 +1737,7 @@ export default {
         },
         {
           kind: "best",
-          q: "A customer buys a good product, but in small batches and with many rush orders. After all that extra work you hardly earn anything on him. He has never heard what his way of ordering costs. What is the best first step?",
+          q: "A customer buys a good product, but in small batches and with many rush orders. After that extra work you hardly earn anything on him. He has never heard what his ordering costs. What is the best first step?",
           options: [
             "Agreeing on larger batches or a rush surcharge",
             "Not renewing the customer's contract when it ends",
@@ -2631,7 +2631,7 @@ export default {
           why: "The product stops on the same date, so the cell runs half a year less. If the product could run on for another half year, the saving would simply move. Spending later saves some interest, and a more expensive build comes on top, but that is something other than the saving.",
         },
         {
-          q: "A management team approves dozens of investments a year. It wants to know how much weight it can give to the promises in new requests. What should a review, a year after the start of a machine, then mainly look at?",
+          q: "A management team approves dozens of investments a year. It wants to know how much weight it can give to the promises in new requests. What should a review, a year after a machine starts, then mainly look at?",
           options: [
             "Whether the machine does what the supplier's brochure promised",
             "Whether extra money is still needed to finish the project",
@@ -2692,13 +2692,13 @@ export default {
         {
           q: "You ask management for money for a machine. Your slide says that the plan meets the required return. Your previous two plans brought in 60 and 75 percent of the promised saving. Which question do you prepare for first?",
           options: [
-            "“Is there a machine that is a bit cheaper still?”",
-            "“Can the required return be lowered for this plan?”",
-            "“Does it still pay if the saving falls short again?”",
-            "“Which supplier has the best machine?”",
+            "“Does it still pay if we start a year later?”",
+            "“Does it still pay if interest goes up next year?”",
+            "“Does it still pay if the saving falls short?”",
+            "“Does it still pay if the machine costs more?”",
           ],
-          answer: "“Does it still pay if the saving falls short again?”",
-          why: "Management knows your earlier plans, so it doubts the saving. Show from which saving the plan just breaks even, work out a bad scenario and mention the earlier results yourself. Questions about price and supplier will come too, but they do not touch the biggest risk here.",
+          answer: "“Does it still pay if the saving falls short?”",
+          why: "Management knows your earlier plans, so it doubts the saving. Show from which saving the plan just breaks even, work out a bad scenario and mention the earlier results yourself. A higher price or interest rate may come up too, but that is not where it went wrong the last times.",
         },
       ],
       situation: {
@@ -3538,7 +3538,7 @@ export default {
           why: "0.15 kWh per part, times 400,000 parts and €0.20, gives about €12,000 a year. The difference between the two bills is much larger, but that is also because fewer parts were made and power became cheaper.",
         },
         {
-          q: "Project A reports a saving of €40,000 a year, of which €15,000 is Saturday overtime that has stopped. Project B reports €25,000, with that same overtime in it. You add up the savings of the plant. What do you do with that €15,000?",
+          q: "Project A reports a saving of €40,000 a year, of which €15,000 is Saturday overtime that has stopped. Project B reports €25,000, including that same overtime. You add up the plant's savings. What do you do with that €15,000?",
           options: [
             "Count it once, because the plant saves it once",
             "Count it twice, because both projects worked on it",

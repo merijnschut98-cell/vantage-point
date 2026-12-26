@@ -577,7 +577,7 @@ export default {
           why: 'At night nobody can feed in a bar or notice a blunt edge. The machine has to do that itself. The metal chips must stay short too, or they jam. Cutting faster makes tools go blunt sooner.',
         },
         {
-          q: 'Flanges are now turned on one machine and milled on another. One machine that does both costs much more per hour and does not cut faster. Running at night without an operator is not possible with these flanges. Which question decides whether it pays?',
+          q: 'Flanges are now turned on one machine and milled on another. One machine that does both costs much more per hour but cuts no faster. Running at night without an operator is not possible. Which question decides whether it pays?',
           options: ['What does the transfer now cost in waiting and scrap?', 'How many unmanned hours will it run per week?', 'How many minutes of cutting time does it save per flange?', 'How many tools fit in the holder of the machine?'],
           answer: 'What does the transfer now cost in waiting and scrap?',
           why: 'The dearer machine can earn its money back in one place here: the transfer disappears, with the waiting and the parts that are clamped slightly off. Unmanned hours are often a strong reason, but are not possible here. Cutting time stays the same, and room for tools brings in nothing by itself.',
@@ -1171,10 +1171,10 @@ export default {
           why: 'If you clamp a part again, it never lies quite as it did before. One side is then slightly shifted against the other. If the part stays put, the machine works on both sides from the same point.',
         },
         {
-          q: 'A company has an expensive milling machine that can move five axes at once. Usually it clamps a part at an angle and then mills with three axes. Milling time equals that of an ordinary machine. What tells you whether it pays?',
-          options: ['How much re-clamping it saves and how often five axes are needed', 'How often five axes move and how you can raise that share', 'How many more parts per hour it mills than an ordinary machine', 'How much the machine costs now and what another supplier asks'],
+          q: 'An expensive milling machine can move five axes at once. Usually a company clamps a part at an angle and mills with three axes. Milling time equals that of an ordinary machine. What tells you whether it pays?',
+          options: ['How much re-clamping it saves and how often five axes are needed', 'How often five axes move and how you can raise that share', 'How much faster it mills and how many parts per hour that adds', 'How much the machine costs now and what another supplier asks'],
           answer: 'How much re-clamping it saves and how often five axes are needed',
-          why: 'Clamping at an angle earns money back too: you re-clamp less and the holes match better. You pay for five axes at once, so check whether your work really needs that. Raising the share is no goal in itself: for a block with angled holes it only makes programming more expensive.',
+          why: 'Clamping at an angle earns money back too: you re-clamp less and the holes match better. You pay for five axes at once, so check whether your work needs that. It does not mill faster here. Raising the share is no goal: for a block with angled holes it makes programming more expensive.',
         },
       ],
       practice: [
@@ -1793,7 +1793,7 @@ export default {
           why: 'Ø0.1 is a circle 0.1 mm wide around the right place. From its middle to its edge is just 0.05 mm. The centre is 0.07 mm away, so outside the circle. Expressed as a diameter: 2 × 0.07 = 0.14.',
         },
         {
-          q: 'In a batch of plates, one hole is just too far from its spot. It is the first time this year. The manager wants to know whether this was chance or whether it will happen more often. Which question should he ask?',
+          q: 'In a batch of plates, one hole is just too far from its spot. It is the first time this year. The manager wants to know whether this was chance or will happen more often. Which question should he ask?',
           options: ['With which drill and in which fixture was this hole made?', 'How much wider can the requirement on the drawing be?', 'How many holes per order do we measure at the moment?', 'How close to the limit are the holes that were approved?'],
           answer: 'How close to the limit are the holes that were approved?',
           why: 'If the good holes are close to the limit as well, the process is tight and more will fall outside, for example when the machine warms up. If they are well inside, this was an exception. Drill and fixture help to explain this one hole, not to predict the next.',
@@ -2969,7 +2969,7 @@ export default {
       title: 'Tool cost per part: the economic cutting speed',
       pre: [
         {
-          lintOk: '"3 % is too small to bother about" is exactly the reasoning the question puts to the test.', q: 'Cutting tools are about 3 percent of the cost price of a milled part. A new cutting edge costs twice as much, but in a trial it mills a quarter faster and lasts for as many pieces. What do you advise?',
+          lintOk: '"3 % is too small to bother about" is exactly the reasoning the question puts to the test.', q: 'Cutting tools are about 3 percent of a milled part\'s cost price. A new cutting edge costs twice as much, but in a trial it mills a quarter faster and lasts for as many pieces. What do you advise?',
           options: ['Do not switch, because the tool cost per piece doubles', 'Switch, because machine time per piece is a bigger item', 'Switch, because on such a small share it is not noticed', 'Do not switch, because expensive tools should run slower'],
           answer: 'Switch, because machine time per piece is a bigger item',
           why: 'The cutting edge is cheap, but it decides how long the expensive machine is busy. There is more to gain there than the edge costs extra. Expensive tools are often run more gently to make them last, but here they last as long. “It is not noticed” is no reason to buy something.',
@@ -3633,7 +3633,7 @@ export default {
       title: 'A capable machining process',
       pre: [
         {
-          q: 'On a milling machine, the first parts on Monday morning are 0.02 mm off size. After an hour they are right, without anybody changing anything. Operator, program and material are the same as on Friday. What is the most likely cause?',
+          q: 'On a milling machine, the first parts on Monday morning are 0.02 mm off size. After an hour they are right, with nothing changed. Operator, program and material are the same as on Friday. What is the most likely cause?',
           options: ['The cutting edges became blunt on Friday', 'The machine is cold and expands as it warms up', 'The zero point was entered wrongly after the weekend', 'The clamp bends the part during the milling'],
           answer: 'The machine is cold and expands as it warms up',
           why: 'The error goes away by itself, so look for something that changes by itself in that hour: the temperature. Spindle and frame expand until the machine is warm. A blunt edge, a wrong zero point or a bent clamping also give size errors, but those remain until somebody steps in.',

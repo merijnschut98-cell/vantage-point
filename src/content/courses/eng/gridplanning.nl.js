@@ -1964,7 +1964,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een regio wil 1.200 klussen bouwen. Aannemers kunnen er 1.300 aan, maar de werkvoorbereiders krijgen er zo’n 765 klaar: 30 procent komt terug door verkeerde netgegevens en gewijzigde ontwerpen. Wat is de beste eerste actie?',
+          q: 'Een regio wil 1.200 klussen bouwen. Aannemers kunnen er 1.300 aan, de eigen werkvoorbereiders krijgen er 765 klaar: 30 procent komt terug door verkeerde netgegevens en gewijzigde ontwerpen. Aannemers gebruiken dezelfde gegevens. Wat is de beste eerste actie?',
           kind: 'best',
           options: ['Standaardklussen door aannemers laten voorbereiden', 'De oorzaken van het terugkomen zoeken en wegnemen', 'Extra aannemers inhuren om achterstand in te lopen', 'Klussen eerder vrijgeven en stukken later nasturen'],
           answer: 'De oorzaken van het terugkomen zoeken en wegnemen',

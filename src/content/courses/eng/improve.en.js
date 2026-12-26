@@ -719,14 +719,14 @@ export default {
           why: "The same type often has the same weak spot, so you do not start from zero. But 5 and 6 make other parts, and a different setting may be right there. If they made exactly the same as machine 4, copying it would be more obvious. A stricter inspection catches the defect once it is already there.",
         },
         {
-          q: "A welding error reached the customer. After welding there are three inspections that could all have seen it. The cause at the welding has already been removed. Which inspection do you improve, so that a next error does as little damage as possible?",
+          q: "A welding error reached the customer. After welding, three inspections could all have seen it. The cause at the welding has been removed. Which inspection do you improve, so that a next error does as little damage as possible?",
           options: [
             "The last one, because it is the last chance before the customer",
             "The middle one, because the part is nearly finished there",
             "The three together, because they missed it together",
-            "The first one, because little has been done to it by then",
+            "The first one, because the least work has been done there",
           ],
-          answer: "The first one, because little has been done to it by then",
+          answer: "The first one, because the least work has been done there",
           why: "The sooner you find an error, the less work goes into a bad part and the fewer wrong parts there are already. That place is called the escape point. The last inspection protects the customer too, but by then the part is completely finished and the stock in between is full of the same error.",
         },
         {
@@ -2162,15 +2162,15 @@ export default {
       title: "Reviewing an A3: mentoring with questions",
       pre: [
         {
-          q: "A team leader puts her problem, cause and plan on one sheet (an A3). She writes down a cause without evidence. You suspect a different one. There are two weeks left, and you want her to manage this herself later. What do you do?",
+          q: "A team leader puts her problem, cause and plan on one sheet (an A3). She gives no evidence for the cause, and you suspect another. Two weeks are left, and she must manage this herself later. What do you do?",
           options: [
-            "Tell her which cause you suspect yourself",
+            "Ask her if it could be your cause too",
             "Ask her how she can tell that this is it",
-            "Give her a strong sheet by another team",
-            "Help her rewrite the analysis together",
+            "Ask her to follow a strong sheet",
+            "Ask her to rewrite it together",
           ],
           answer: "Ask her how she can tell that this is it",
-          why: "Your question makes her notice that the evidence is missing, and she goes to look on the floor. If you say which cause you suspect, she looks for evidence for your idea, and that can be wrong too. An example or rewriting together improves the sheet, but not her thinking. In a great hurry that is different.",
+          why: "Your question makes her notice that the evidence is missing, and she goes to look on the floor. If you name your cause, she looks for evidence for your idea, and that can be wrong too. An example or rewriting together improves the sheet, but not her thinking. In a great hurry that is different.",
         },
       ],
       parts: [
@@ -2266,7 +2266,7 @@ export default {
           why: "Perhaps the dryer has nothing to do with it. First write down what you see, with a number: for instance that 8% of the parts are too damp. Then you look for the cause, and only then choose what to do about it. Such a sheet is called an A3.",
         },
         {
-          q: "A team introduced nine measures against scrap in one week. After that, scrap was halved for a month. The director wants the three best ones on a line with the same machines and products too. Why can the team not point them out?",
+          q: "A team introduced nine measures against scrap in one week. Then scrap was halved for a month. The director wants the three best on another line with the same machines and products. Why can the team not point them out?",
           options: [
             "A month is too short to see scrap being halved",
             "The second line may have other causes of scrap",
@@ -2277,15 +2277,15 @@ export default {
           why: "The halving may be due to all nine, or to one. Perhaps you keep up eight measures that do nothing. Better introduce them one after another and see at each step what changes. Whether the second line has the same causes needs checking too, but that does not tell you which three helped.",
         },
         {
-          q: "A department head wants 20 percent less scrap. The team shows with figures that 12 percent is feasible, but does not know that a customer demands at least 15 percent. They use catchball: a proposal goes back and forth. What does the head do?",
+          q: "A department head wants 20 percent less scrap. The team shows that 12 percent is feasible, but does not know that a customer demands 15 percent. They use catchball: a proposal goes back and forth. What does the head do?",
           options: [
             "Add the customer's demand and send back a new proposal",
             "Adopt the target of 12 percent, because the team knows the floor",
-            "Keep the target of 20 percent and ask the team for a plan",
+            "Set the target at 15 percent, because the customer demands it",
             "Brief the team members one by one on the target of 20 percent",
           ],
           answer: "Add the customer's demand and send back a new proposal",
-          why: "In catchball each adds what the other does not know, until both can say yes. The team knows the floor, the head knows the customer. If the head simply adopts the 12, the team finds out about the demand too late. Briefing people one by one beforehand is called nemawashi and fits when the proposal is ready.",
+          why: "In catchball each adds what the other does not know, until both can say yes. The team knows the floor, the head knows the customer. If the head imposes 15 percent, nobody knows how the team will get there. Briefing people one by one is called nemawashi and fits when the proposal is ready.",
         },
         {
           q: "A colleague shows you how she has worked out a problem: facts, cause and plan. You want to help her think more sharply herself. Which questions suit that? Select all that apply.",

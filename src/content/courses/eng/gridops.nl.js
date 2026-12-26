@@ -595,7 +595,7 @@ export default {
           why: 'Dit heet faalvraag: werk dat alleen bestaat doordat iets eerder misging. Een klant die op tijd bericht krijgt, hoeft niet te bellen. Een klant die verhuist of groeit, heeft gewoon een nieuwe wens; dat werk hoort erbij.',
         },
         {
-          q: 'Het net heeft ruimte, maar de ploegen van een netbeheerder hebben te veel klussen. Hij wil klussen in dezelfde straat samen doen, ook als de ene klant later aanvroeg dan de andere. Waar moet hij zich bij die keuze aan houden?',
+          q: 'Het net heeft ruimte, maar de ploegen van een netbeheerder hebben te veel klussen. Hij wil klussen in dezelfde straat samen doen, ook als de ene klant later aanvroeg dan de andere. Waar moet hij zich dan aan houden?',
           options: ['Aan de landelijke voorrang: een ziekenhuis gaat voor een winkel', 'Aan gelijke behandeling: dezelfde regel geldt voor alle klanten', 'Aan de volgorde: wie het eerst aanvroeg, wordt het eerst geholpen', 'Aan de omvang: de aansluiting met het meeste vermogen gaat voor'],
           answer: 'Aan gelijke behandeling: dezelfde regel geldt voor alle klanten',
           why: 'De landelijke voorrangsregels zijn er voor als het nét vol is, en hier heeft het ruimte. Zijn de ploegen de bottleneck, dan mag hij klussen per straat bundelen, als hij die regel voor iedereen toepast. Eén klant voortrekken omdat hij hard belt of groot is, mag niet.',
@@ -1201,9 +1201,9 @@ export default {
         },
         {
           q: 'Een regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn. Zo ziet ze hoeveel tijd er opgaat aan rijden, wachten en zoeken. De monteurs vrezen dat ze worden gecontroleerd. Hoe pak je het aan?',
-          options: ['Per monteur, zodat je ieder gericht kunt helpen', 'Onaangekondigd, zodat de monteurs gewoon doen', 'Met de ploeg en zonder namen, gericht op obstakels', 'Eerst bij de traagste ploeg, met de meeste winst'],
+          options: ['Met de ploegleider, die daarna ieder apart helpt', 'Met een app, die ongemerkt meet wat ieder doet', 'Met de ploeg en zonder namen, gericht op obstakels', 'Met de snelste ploeg, als voorbeeld voor de rest'],
           answer: 'Met de ploeg en zonder namen, gericht op obstakels',
-          why: 'Je wilt weten waar het werk op vastloopt, niet wie het langzaamst is. Meet je per persoon of stiekem, dan bevestig je hun vrees, gaan ze zich anders gedragen en klopt je meting niet. Beginnen bij de traagste ploeg voelt als straf. Los met het eerste resultaat iets op wat hen ergert.',
+          why: 'Je wilt weten waar het werk op vastloopt, niet wie het langzaamst is. Meet je per persoon of ongemerkt, dan bevestig je hun vrees, gaan ze zich anders gedragen en klopt je meting niet. Een snelste ploeg als voorbeeld maakt er een wedstrijd van. Los met het eerste resultaat iets op wat hen ergert.',
         },
         {
           q: 'Een aannemer legt kabels voor een netbeheerder en wil dat zijn ploegen minder tijd verliezen met wachten. Alleen lukt hem dat niet: de netbeheerder moet meedoen. Waarom?',

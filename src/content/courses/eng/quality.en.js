@@ -3376,10 +3376,10 @@ export default {
           options: [
             "“How do we know the training was understood?”",
             "“Will the other operators get this training too?”",
-            "“How could this happen without anything noticing?”",
+            "“How could this happen, and why did nothing notice?”",
             "“Is the bolt clear enough in the instruction?”",
           ],
-          answer: "“How could this happen without anything noticing?”",
+          answer: "“How could this happen, and why did nothing notice?”",
           why: "An experienced operator who knows the instruction can still forget something. Training does not change that, for him or for the others. So look in the process: why was it possible, and why did nothing stop the part? Checking the instruction fits when people did not know the step.",
         },
       ],

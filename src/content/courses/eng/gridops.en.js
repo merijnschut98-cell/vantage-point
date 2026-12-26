@@ -1201,9 +1201,9 @@ export default {
         },
         {
           q: 'A region wants to note at random moments what technicians are doing. That shows how much time goes into driving, waiting and searching. The technicians fear that they are being checked on. How do you go about it?',
-          options: ['Per technician, so that you can give personal help', 'Unannounced, so that the technicians act as usual', 'With the crew and without names, looking at obstacles', 'First with the slowest crew, with the most to gain'],
+          options: ['With the crew leader, who then gives personal help', 'With an app that measures unnoticed what people do', 'With the crew and without names, looking at obstacles', 'With the fastest crew, as an example for the rest'],
           answer: 'With the crew and without names, looking at obstacles',
-          why: 'You want to know where the work gets stuck, not who is slowest. If you measure per person or in secret, you confirm their fear, they behave differently and your measurement is wrong. Starting with the slowest crew feels like punishment. Use the first result to solve something that annoys them.',
+          why: 'You want to know where the work gets stuck, not who is slowest. If you measure per person or unnoticed, you confirm their fear, they behave differently and your measurement is wrong. A fastest crew as the example turns it into a contest. Use the first result to solve something that annoys them.',
         },
         {
           q: 'A contractor lays cables for a grid operator and wants his crews to lose less time waiting. He cannot do it on his own: the grid operator has to join in. Why?',
@@ -2505,13 +2505,13 @@ export default {
           why: 'Congestion management is a bridge, not a destination. If it becomes an excuse to postpone the reinforcement, the flexibility no longer covers the peak on a heavy winter evening and customers wait after all.',
         },
         {
-          q: 'In January the grid is too full for hours every evening, in summer sometimes for one hour. At night there is always room. The grid operator wants to solve both with batteries and factories that pause. Why does that work less well in January?',
+          q: 'In January the grid is too full for hours every evening, in summer sometimes for an hour. Nights have room. The grid operator wants to use batteries and factories that pause for both. Why does that help less in January?',
           options: ['A battery runs empty, and a factory cannot wait the whole evening', 'A battery gets too little solar power in January to charge', 'Customers ask more money per time in January than in summer', 'Customers use less in January, so there is little to shift'],
           answer: 'A battery runs empty, and a factory cannot wait the whole evening',
           why: 'Most batteries supply power for a few hours, and a cold store can switch off its cooling for a while, but not a whole evening. And tomorrow it starts again. Charging can be done from the grid at night, so the sun is not the problem. For long winter evenings you need a heavier grid in the end.',
         },
         {
-          q: 'On a sunny afternoon there is too much solar power in an area for the cables. The grid operator wants a large battery to charge right then. It uses a capacity steering contract (CSC) for that. Why does that contract fit here?',
+          q: 'On a sunny afternoon there is too much solar power in an area for the cables. The grid operator wants a large battery to charge right then. It uses a capacity steering contract (CSC). Why does that fit here?',
           hint: 'First work out what would relieve a grid with too much fed into it. Then check each option against that.',
           options: ['It lets the operator control the battery remotely itself', 'It lets the operator ask to stay below a limit', 'It lets the operator also ask for more to be used', 'It lets the operator connect the battery sooner'],
           answer: 'It lets the operator also ask for more to be used',

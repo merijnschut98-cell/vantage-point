@@ -3371,10 +3371,10 @@ export default {
           options: [
             "“Hoe weten we dat de training goed is begrepen?”",
             "“Krijgen de andere operators deze training ook?”",
-            "“Hoe kon dit gebeuren zonder dat iets het zag?”",
+            "“Hoe kon dit gebeuren, en waarom zag niets het?”",
             "“Staat de bout duidelijk genoeg in de instructie?”",
           ],
-          answer: "“Hoe kon dit gebeuren zonder dat iets het zag?”",
+          answer: "“Hoe kon dit gebeuren, en waarom zag niets het?”",
           why: "Een ervaren operator die de instructie kent, kan toch iets vergeten. Training verandert dat niet, voor hem niet en voor de anderen niet. Zoek dus in het proces: waarom kon het, en waarom hield niets het deel tegen? De instructie nakijken past als mensen de stap niet kenden.",
         },
       ],
