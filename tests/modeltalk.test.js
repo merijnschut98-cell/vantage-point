@@ -48,6 +48,25 @@ test('modes: competing top left, collaborating top right, compromise in the midd
   }
 });
 
+test('quartiles: the real numbers of Kruger and Dunning 1999, study 2; no mountain', async () => {
+  const m = await live('pm.outside.humility.trap');
+  assert.deepEqual([m.draw.actual[0], m.draw.guess[0], m.draw.actual[3], m.draw.guess[3]], [12, 62, 86, 68]);
+  assert.ok(m.draw.actual.every((v, i, a) => !i || v > a[i - 1]), 'real score rises with the quartile');
+  for (const t of ['12', '62', '86', '68']) assert.ok(texts(drawn(m)).includes(t), t);
+  await refused('pm.outside.humility.trap', (d) => ({ guess: [62, 64, 52, 120] }), /0 to 100/);
+});
+
+test('cloud: every dot is an earlier project and the plan stands left of the middle of them', async () => {
+  const m = await live('pm.outside.estimates.reference');
+  assert.equal(ofClass(drawn(m), 'mc-head', 'circle').length, m.draw.dots.length);
+  const mid = [...m.draw.dots].sort((a, b) => a - b)[Math.floor(m.draw.dots.length / 2)];
+  assert.ok(m.draw.at < mid);
+});
+
+test('doors: one door has two arrows, the other one', async () => {
+  assert.equal(ofClass(drawn(await live('pm.outside.decide.doors')), 'mc-head', 'polygon').length, 3);
+});
+
 test('the shape file is small and in the shell', () => {
   assert.ok(fs.statSync(new URL('../src/ui/modeltalk.js', import.meta.url)).size <= 25 * 1024);
   assert.ok(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes("'src/ui/modeltalk.js'"));

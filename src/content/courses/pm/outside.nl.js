@@ -286,6 +286,7 @@ export default {
         {
           "id": "trap",
           "title": "De Dunning-Krugerval",
+          "model": { "id": "pm.outside.humility.trap", "after": 0 },
           "teach": [
             "De valkuil is het Dunning-Krugereffect: in experimenten van David Dunning en Justin Kruger (1999) overschatten mensen met de minste vaardigheid in een taak hun score het meest. Latere onderzoekers twisten over hoe groot het effect is, en sommigen denken dat een deel een statistisch artefact is, maar de waarschuwing blijft staan: na drie weken in een nieuw vak heb je het gevoel dat je het snapt, en juist dan ga je zelfverzekerde fouten maken."
           ],
@@ -776,6 +777,7 @@ export default {
         {
           "id": "three",
           "title": "Doel, risico’s en besluiten blijven jouw",
+          "model": { "id": "pm.outside.keep.three", "after": 0 },
           "teach": [
             "Veel van de inhoud kun je uit handen geven, maar drie dingen blijven bij jou: het doel, de risico’s en de besluiten. Geef je die weg, dan leid je het project niet meer; dan rapporteer je erover.\n\nHet projectdoel is het resultaat in één regel waarvoor het project bestaat, met een getal en een datum. Experts optimaliseren hun deel; alleen jij blijft vragen of de delen samen nog het doel opleveren."
           ],
@@ -1299,6 +1301,7 @@ export default {
         {
           "id": "premortem",
           "title": "De premortem",
+          "model": { "id": "pm.outside.fail.premortem", "after": 0 },
           "teach": [
             "Een premortem is een gestructureerde versie van de eerste vraag. Gary Klein beschreef hem in Harvard Business Review (2007): het team stelt zich voor dat het project al mislukt is en iedereen schrijft op waarom, voordat iemand iets zegt.\n\nKlein haalt een onderzoek aan (Mitchell, Russo en Pennington, 1989) waarin mensen die zich voorstelden dat een gebeurtenis al had plaatsgevonden, ongeveer 30% meer redenen ervoor bedachten. Het telde redenen, niet hun kwaliteit, maar meer kandidaten is wat je hier wilt. Eerst schrijven voorkomt dat de senior stem de toon zet."
           ],
@@ -1571,6 +1574,7 @@ export default {
         {
           "id": "reference",
           "title": "Referentieklassen",
+          "model": { "id": "pm.outside.estimates.reference", "after": 0 },
           "teach": [
             "Een referentieklasse is een groep vergelijkbare eerdere projecten die je als maatstaf gebruikt. Kahneman en Bent Flyvbjerg raden het aan: in plaats van redeneren vanuit het plan vraag je “hoe lang duurden de laatste vijf koppelingen zoals deze?”\n\nFlyvbjerg en Gardner (How Big Things Get Done, 2023) melden uit een database van ongeveer 16.000 projecten, vooral grote, dat maar 8,5% zowel budget als planning haalde, en maar 0,5% ook de beloofde baten opleverde. Zo’n basiscijfer (base rate) wint van een zelfverzekerd plan."
           ],
@@ -2573,6 +2577,7 @@ export default {
         {
           "id": "drivers",
           "title": "Autonomie, meesterschap, zingeving",
+          "model": { "id": "pm.outside.time.drivers", "after": 0 },
           "teach": [
             "Motivatie. Daniel Pink (Drive, 2009), voortbouwend op de zelfdeterminatietheorie van de psychologen Edward Deci en Richard Ryan, noemt drie drijfveren voor kenniswerk: autonomie, meesterschap en zingeving (purpose).\n\nAutonomie is zeggenschap over hoe je het werk doet. Meesterschap is beter worden in iets wat je belangrijk vindt. Zingeving is zien waar het werk voor is."
           ],
@@ -3295,6 +3300,7 @@ export default {
         {
           "id": "doors",
           "title": "Eenrichtings- en tweerichtingsdeuren",
+          "model": { "id": "pm.outside.decide.doors", "after": 0 },
           "teach": [
             "Buiten je vak heb je zelden zekerheid. De kunst is goed beslissen met wat je hebt, en weten wanneer het niet jouw besluit is.\n\nVraag eerst: is het een omkeerbaar besluit, een besluit dat je goedkoop terug kunt draaien, of niet? Jeff Bezos (aandeelhoudersbrief over 2015, verschenen in 2016) noemde onomkeerbare besluiten eenrichtingsdeuren (one-way doors): eenmaal erdoor kun je niet terug. Omkeerbare zijn tweerichtingsdeuren."
           ],
@@ -3846,6 +3852,7 @@ export default {
         {
           "id": "contribute",
           "title": "Dag 61–90: bijdragen",
+          "model": { "id": "pm.outside.learnfast.contribute", "after": 0 },
           "teach": [
             "Dag 61–90: bijdragen. Nu moet je het project in gewone woorden aan een buitenstaander kunnen uitleggen, de drie grootste technische risico’s kunnen noemen en waarom, en vragen stellen waar experts iets aan hebben.\n\nTest jezelf: leg het systeem in vijf minuten uit aan iemand buiten het project. Waar je hapert, is wat je hierna leert."
           ],
