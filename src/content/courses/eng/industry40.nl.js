@@ -719,7 +719,7 @@ export default {
       "title": "Datakwaliteit managen: regels, oorzaken en ISO 8000",
       "pre": [
         {
-          "q": "Analisten verbeteren elke maand foute gegevens uit het productiesysteem van een fabriek in Excel. Een collega kijkt alles na en het maandrapport is op tijd klaar. Nu wil ook de planning deze gegevens gebruiken. Wat is de zwakte van deze aanpak?",
+          "q": "Analisten verbeteren elke maand foute gegevens uit het productiesysteem van een fabriek in Excel. Een collega kijkt alles na en het maandrapport is op tijd klaar. Nu wil de planning deze gegevens gebruiken. Wat is de zwakte van deze aanpak?",
           "options": [
             "Het rapport komt te laat om er nog op te sturen",
             "Er sluipen nieuwe fouten in door het werk in Excel",
@@ -846,15 +846,15 @@ export default {
           "why": "Voor de totale stilstand heb je alleen begin en eind nodig, en die zijn er bijna altijd. Voor de verdeling heb je de reden nodig, en die mist bij ruim een derde. Een gemiddelde score verbergt dat verschil. Het hele rapport afkeuren zou kloppen als ook de tijden ontbraken."
         },
         {
-          "q": "Elke maandag herstelt een analist in Power BI de foute stopredenen voor het weekrapport. Hij weet precies welke fout zijn. De operators kregen vorige maand uitleg, maar de fouten bleven. Een tweede rapport gebruikt dezelfde gegevens. Wat doe je nu?",
+          "q": "Een vuistregel zegt: een fout voorkomen kost 1, later herstellen 10, ermee leven 100. Een collega rekent in zijn businesscase daarom met een besparing van 90 procent op het herstelwerk. Wat zeg je?",
           "options": [
-            "Het herstel in Power BI automatisch laten lopen",
-            "De operators opnieuw uitleggen welke reden waarbij hoort",
-            "Bij de machine kijken waarom de foute reden wordt gekozen",
-            "Een controleregel maken die foute redenen meteen meldt"
+            "Dat mag, want zulke regels komen uit metingen bij veel bedrijven",
+            "Dat mag, als hij de kosten van leven met fouten ook optelt",
+            "De richting klopt, maar het bedrag moet hij hier zelf meten",
+            "De richting klopt niet, want herstellen kost vaak minder tijd"
           ],
-          "answer": "Bij de machine kijken waarom de foute reden wordt gekozen",
-          "why": "De foute redenen zijn bekend en uitleg hielp niet, dus de oorzaak zit ergens anders: misschien past de lijst niet of staat het scherm te ver weg. Dat zie je bij de machine. Een controleregel helpt als je nog niet weet wat er misgaat. Automatisch herstel laat het tweede rapport fout."
+          "answer": "De richting klopt, maar het bedrag moet hij hier zelf meten",
+          "why": "De 1-10-100-regel laat zien dat voorkomen meestal goedkoper is, maar de getallen zijn een illustratie en geen meting. Tel dus hoeveel uren het herstel hier kost en wat betere invoer vraagt. In een gesprek over waarom je bij de bron begint, is de regel wel bruikbaar."
         },
         {
           "q": "Een temperatuursensor bevriest en blijft 72,0 °C sturen, wat binnen het geldige bereik valt. Welke controle vangt dat?",
@@ -868,7 +868,7 @@ export default {
           "why": "72,0 °C is een nette waarde: een getal, binnen de grenzen, en niet dubbel. Aan één meting zie je dus niets. Pas als je naar de tijd kijkt, valt het op: een echte temperatuur beweegt altijd een beetje. Blijft hij een uur exact gelijk, dan is de sensor verdacht."
         },
         {
-          "q": "Een fabriek koopt een bestand met onderdelen. De leverancier volgt ISO 8000, een norm voor datakwaliteit. Het bestand laat zich zo inlezen, maar later blijkt de maat van een bout niet te kloppen. Wat mocht de fabriek van de norm verwachten?",
+          "q": "Een fabriek koopt een bestand met onderdelen. De leverancier volgt ISO 8000, een norm voor datakwaliteit. Het bestand laat zich zo inlezen, maar later klopt de maat van een bout niet. Wat mocht de fabriek van de norm verwachten?",
           "options": [
             "Dat de maten vooraf met de echte onderdelen zijn vergeleken",
             "Dat de leverancier een foute maat binnen een vaste tijd herstelt",
@@ -1767,15 +1767,15 @@ export default {
       "said": "Wat de onderhoudsleider zegt: “Als alles een alert is, is niets een alert. Geef me er drie per dag die ik niet kan negeren.”",
       "recall": [
         {
-          "q": "Een fabriek krijgt 1.260 alerts per week per mail, vooral over cijfers onder hun doel. Een koelstoring bleef een hele dienst liggen, terwijl de alert op tijd naar dertig mensen ging. Wat was de belangrijkste oorzaak?",
-          "why": "Bij 1.260 mails per week leert iedereen ze over te slaan, ook die ene die telt. Een te ruime grens zou het verklaren als de alert te laat kwam, maar hij was op tijd. Meer ontvangers helpen ook niet: bij dertig mensen denkt ieder dat een ander het oppakt.",
+          "q": "In de controlekamer geldt een richtlijn: zo’n één alarm per 10 minuten per operator. Nu wil het datateam diezelfde operators mailen bij elke afwijking. Het team zegt: “Voor mails geldt die richtlijn niet.” Wat antwoord je?",
+          "why": "De richtlijn is voor alarmen geschreven, maar de reden erachter geldt ook hier: iemand die te veel meldingen krijgt, leest ze niet meer. Dan mist hij ook de ene die telt. De ploegleider erbij zetten lost dat niet op. Kan een melding echt wachten, dan hoort ze in een dagoverzicht en niet in een aparte mail.",
           "options": [
-            "De grens stond zo ruim dat de alert te laat afging",
-            "De alert viel niet meer op tussen alle andere mails",
-            "De alert bereikte te weinig mensen die iets konden doen",
-            "De alert stond op een scherm waar niemand langs liep"
+            "“Dat klopt, want een mail mag langer wachten dan een alarm.”",
+            "“Let toch op het aantal, want ook mails kosten hun aandacht.”",
+            "“Dat klopt, zolang de mails niet over veiligheid gaan.”",
+            "“Stuur ze ook naar de ploegleider, want dan mist niemand iets.”"
           ],
-          "answer": "De alert viel niet meer op tussen alle andere mails"
+          "answer": "“Let toch op het aantal, want ook mails kosten hun aandacht.”"
         },
         {
           "q": "Een alert onderbreekt mensen in hun werk. Het onderhoudsteam wil één soort alert over de koelpompen instellen; de rest komt in het dagrapport. Welke situatie verdient de alert?",
@@ -2689,7 +2689,7 @@ export default {
       "said": "Wat engineers zeggen: “De sensoren zijn het goedkope deel. Het dure deel is zorgen dat mensen elke dag iets met de data doen.”",
       "recall": [
         {
-          "q": "Een platform kost sensoren, één keer, en een licentie per machine per maand. In jaar één is de licentie een derde van de sensoren. De directie wil weten wat vijf jaar gebruik kost. Een collega wil de licentie weglaten. Wat zeg je?",
+          "q": "Een platform kost sensoren, één keer, en maandelijks een licentie per machine. In jaar één is de licentie een derde van de sensoren. De directie vraagt wat vijf jaar gebruik kost. Een collega laat de licentie weg. Wat zeg je?",
           "why": "De sensoren betaal je één keer, de licentie elk jaar opnieuw. Na drie jaar is er al evenveel aan licentie betaald als aan sensoren. Dat de post op een IT-budget staat, maakt voor het bedrijf niets uit: het geld gaat er toch uit. Wie op jaar één let, onderschat haar juist.",
           "options": [
             "Dat kan, want de directie beslist nu over de aankoop",

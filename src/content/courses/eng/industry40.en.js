@@ -719,7 +719,7 @@ export default {
       "title": "Managing data quality: rules, root causes and ISO 8000",
       "pre": [
         {
-          "q": "Every month, analysts correct wrong data from a plant's production system in Excel. A colleague checks everything and the monthly report is ready on time. Now the planning department wants to use these data too. What is the weakness of this approach?",
+          "q": "Every month, analysts correct wrong data from a plant's production system in Excel. A colleague checks everything and the monthly report is on time. Now planning wants to use these data too. What is the weakness of this approach?",
           "options": [
             "The report comes too late to still act on it",
             "New errors slip in through the work in Excel",
@@ -835,7 +835,7 @@ export default {
         },
         {
           hint: 'For each figure in the report, look at which data it needs.',
-          "q": "Next to a report on downtime is a data quality scorecard. Of the stops, 99 percent have a start and end time, and 62 percent have a reason. A manager asks which figures in the report he can use. What do you say?",
+          "q": "Next to a report on downtime is a data quality scorecard. Of the stops, 99 percent have a start and end time, 62 percent a reason. A manager asks which figures he can use. What do you say?",
           "options": [
             "Total downtime can be used, the split by reason not yet",
             "The split by reason can be used, total downtime not yet",
@@ -846,15 +846,15 @@ export default {
           "why": "For total downtime you only need start and end, and those are nearly always there. For the split you need the reason, and that is missing in more than a third. An average score hides that difference. Rejecting the whole report would be right if the times were missing too."
         },
         {
-          "q": "Every Monday an analyst repairs the wrong stop reasons in Power BI for the weekly report. He knows exactly which are wrong. The operators got an explanation last month, but the errors stayed. A second report uses the same data. What do you do now?",
+          "q": "A rule of thumb says: preventing an error costs 1, repairing it later 10, living with it 100. In his business case a colleague therefore counts on saving 90 percent of the repair work. What do you say?",
           "options": [
-            "Let the repair in Power BI run automatically",
-            "Explain to the operators again which reason fits what",
-            "Look at the machine why the wrong reason is chosen",
-            "Create a check rule that reports wrong reasons at once"
+            "That is fine, because such rules come from measurements at many firms",
+            "That is fine, if he also adds the cost of living with errors",
+            "The direction is right, but he has to measure the amount here",
+            "The direction is wrong, because repairing often takes less time"
           ],
-          "answer": "Look at the machine why the wrong reason is chosen",
-          "why": "The wrong reasons are known and explaining did not help, so the cause lies elsewhere: perhaps the list does not fit or the screen is too far away. You see that at the machine. A check rule helps when you do not yet know what goes wrong. Automatic repair leaves the second report wrong."
+          "answer": "The direction is right, but he has to measure the amount here",
+          "why": "The 1-10-100 rule shows that preventing is usually cheaper, but the numbers are an illustration and not a measurement. So count how many hours the repair costs here and what better entry takes. In a talk about why you start at the source, the rule is useful."
         },
         {
           "q": "A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?",
@@ -868,7 +868,7 @@ export default {
           "why": "72.0 °C is a neat value: a number, within the limits, and not a duplicate. So one reading tells you nothing. Only when you look at time does it stand out: a real temperature always moves a little. If it stays exactly the same for an hour, the sensor is suspect."
         },
         {
-          "q": "A plant buys a file with parts. The supplier follows ISO 8000, a standard for data quality. The file can be read in right away, but later the size of a bolt turns out to be wrong. What could the plant expect from the standard?",
+          "q": "A plant buys a file with parts. The supplier follows ISO 8000, a standard for data quality. The file reads in right away, but later the size of a bolt proves wrong. What could the plant expect from the standard?",
           "options": [
             "That the sizes were compared with the real parts beforehand",
             "That the supplier repairs a wrong size within a fixed time",
@@ -1767,15 +1767,15 @@ export default {
       "said": "What the maintenance lead says: “When everything’s an alert, nothing is. Give me three a day I can’t ignore.”",
       "recall": [
         {
-          "q": "A plant gets 1,260 alerts a week by email, mostly about figures below their target. A cooling failure was left for a whole shift, although the alert went to thirty people on time. What was the main cause?",
-          "why": "With 1,260 emails a week everybody learns to skip them, including the one that counts. A limit that is too wide would explain it if the alert came late, but it was on time. More recipients do not help either: with thirty people, each one thinks somebody else will deal with it.",
+          "q": "A guideline applies in the control room: about one alarm per 10 minutes per operator. Now the data team wants to email those operators at every deviation. The team says: “That guideline does not cover emails.” What do you answer?",
+          "why": "The guideline was written for alarms, but the reason behind it applies here too: someone who gets too many messages stops reading them. Then he also misses the one that counts. Adding the crew leader does not solve that. If a message can really wait, it belongs in a daily overview and not in a separate email.",
           "options": [
-            "The limit was so wide that the alert went off too late",
-            "The alert no longer stood out among all the other emails",
-            "The alert reached too few people who could do something",
-            "The alert was on a screen that nobody walked past"
+            "“That is right, because an email can wait longer than an alarm.”",
+            "“Still watch the number, because emails take their attention too.”",
+            "“That is right, as long as the emails are not about safety.”",
+            "“Send them to the crew leader too, because then nobody misses any.”"
           ],
-          "answer": "The alert no longer stood out among all the other emails"
+          "answer": "“Still watch the number, because emails take their attention too.”"
         },
         {
           "q": "An alert interrupts people in their work. The maintenance team wants to set up one kind of alert for the cooling pumps; the rest goes into the daily report. Which situation deserves the alert?",
@@ -2689,7 +2689,7 @@ export default {
       "said": "What engineers say: “The sensors are the cheap part. The expensive part is getting people to act on the data every day.”",
       "recall": [
         {
-          "q": "A platform needs sensors, once, and a monthly licence per machine. In year one the licence is a third of the sensors. Management wants to know what five years of use will cost. A colleague wants to leave the licence out. What do you say?",
+          "q": "A platform needs sensors once, plus a monthly licence per machine. In year one the licence is a third of the sensors. Management asks what five years of use will cost. A colleague omits the licence. What do you say?",
           "why": "You pay for the sensors once and for the licence again each year. After three years as much has been paid for the licence as for the sensors. That the item sits in an IT budget makes no difference to the company: the money is spent anyway. Looking at year one makes you underestimate it.",
           "options": [
             "That is fine, because management now decides on the purchase",
@@ -2700,7 +2700,7 @@ export default {
           "answer": "That is not fine: after five years the licence is the biggest item"
         },
         {
-          "q": "A project saves 300 running hours a year on a machine that does not slow down the line. The operator stays employed, but no longer has to work overtime on Saturdays. What do you count as a benefit in the business case?",
+          "q": "A project saves 300 running hours a year on a machine that does not slow down the line. The operator stays employed, but no longer works overtime on Saturdays. What do you count as a benefit in the business case?",
           "options": [
             "The profit the line makes in 300 hours",
             "The overtime that is no longer paid",
@@ -3668,7 +3668,7 @@ export default {
         },
         {
           hint: 'A spreadsheet works with averages. When does reality behave very differently from the average?',
-          "q": "A spreadsheet works with averages. A simulation plays a line piece by piece, with failures and queues. That takes weeks of extra work. There are good data on these four lines. For which one is the simulation most worth that work?",
+          "q": "A spreadsheet works with averages. A simulation plays a line piece by piece, with failures and queues. That takes weeks of extra work. These four lines have good data. For which one is the simulation most worth that work?",
           "options": [
             "One machine with a fixed speed that often stops",
             "Four machines with so much stock between them that they rarely wait",
