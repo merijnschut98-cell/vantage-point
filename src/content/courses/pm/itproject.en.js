@@ -1798,7 +1798,7 @@ export default {
       said: 'What you hear from a partner’s account manager: “This is our standard contract. All our customers sign it as it is.”',
       recall: [
         {
-          q: 'A small consultancy designs your new system. The contract says: pay 30% on 1 June, because the design is finished then. With another client it handed in on time, but the design was half done. What do you turn that agreement into?',
+          q: 'A small consultancy designs your new system. The contract says: pay 30% on 1 June, because the design is finished then. Another client got its design on time, but half done. What do you turn that agreement into?',
           options: [
             'Pay half on 1 June, and the rest a month later',
             'Pay the 30% when you have approved the design',
@@ -1821,7 +1821,7 @@ export default {
         },
         {
           lintOk: 'Opzeggen is een echte contractafspraak bij overstappen; het levert de gegevens niet.',
-          q: 'A company is going to rent planning software. In three years it may want to switch, and then the planning cannot stand still for a week. The salesman says: “The data stay yours, that is in the contract.” What else must be in it?',
+          q: 'A company will rent planning software. If it switches in three years, the planning cannot stand still for a week. The salesman says: “The data stay yours, that is in the contract.” What else must be in it?',
           options: [
             'At what notice and with what penalty it can cancel',
             'In which country and how securely they are kept',
@@ -2647,7 +2647,7 @@ export default {
       title: 'Hypercare: the IT side of the first weeks',
       pre: [
         {
-          q: 'A company started with a new system for orders and accounting on 3 March. An extra team has been helping since then. It is now 28 March, and 75% fewer reports come in than in the first week. Can the team go?',
+          q: 'A company started with a new system for orders and accounting on 3 March. An extra team has been helping since then. It is now 28 March, and reports are down 75% from the first week. Can the team go?',
           options: [
             'Yes, because the busiest time is clearly over',
             'Yes, provided there is a workaround for open problems',
@@ -2750,15 +2750,15 @@ export default {
           hint: 'How fast does the work go in the first week with a new system?',
         },
         {
-          q: 'A factory has just started with a new system. The night shift e-mails a problem, and the mail passes three people on its way to the consultancy. That then has questions, but the shift has gone home. What shortens this most?',
+          q: 'A factory has just started a new system. The night shift e-mails a problem, and the mail passes three people before it reaches the consultancy. The consultancy then has questions, but the shift has gone home. What shortens this most?',
           options: [
-            'One room where users, consultancy and IT sit together',
+            'One room where users, consultancy and IT sit day and night',
             'One e-mail address that goes straight to the consultancy',
             'One form on which the shift states how urgent it is',
             'One agreement that the consultancy responds within a day',
           ],
-          answer: 'One room where users, consultancy and IT sit together',
-          why: 'The questions back and forth take the time, not just the forwarding. If user and solver sit together, a question is answered in a minute. One e-mail address saves three people, and is enough when reports are clear at once. Such a room is called a war room; staff it at night too.',
+          answer: 'One room where users, consultancy and IT sit day and night',
+          why: 'The questions back and forth take the time, not just the forwarding. If a user sits next to the solver at night too, a question is answered in a minute. One e-mail address saves three people, and is enough when reports are clear at once. Such a room is called a war room.',
         },
         {
           q: 'A company has worked with a new system for four weeks. An extra team is still helping. It wants a good reason to be able to say: that team may go. What is the best reason?',
@@ -3705,7 +3705,7 @@ export default {
           hint: 'What does the planner see at eight in the evening?',
         },
         {
-          q: 'Planners have worked well with a new system for months and trust the figures in it. Still they keep their own Excel list next to it. It has one extra column: how long changing over a machine really takes. What does that list tell you?',
+          q: 'Planners have worked well with a new system for months and trust its figures. Still they keep their own Excel list, with one extra column: how long changing over a machine really takes. What does that list tell you?',
           options: [
             'The system lacks something they use for their work',
             'The planners want some extra training in the system',

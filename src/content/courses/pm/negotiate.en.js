@@ -1711,7 +1711,7 @@ export default {
       "said": "What you hear in projects: “Help me understand where that deadline comes from.”",
       "recall": [
         {
-          "q": "A buyer keeps you waiting for an hour and then wants you to sign at once. You may decide yourself, and you have no other client for these days. You want the pressure off without lying. What fits the advice of negotiators Fisher and Ury?",
+          "q": "A buyer keeps you waiting an hour, then wants you to sign at once. You decide yourself, and have no other client for these days. You want to stay honest. What fits the advice of negotiators Fisher and Ury?",
           "options": [
             "“I will sign now, if you bring the payment forward a month.”",
             "“Another client wants to book these days today as well.”",

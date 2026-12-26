@@ -868,7 +868,7 @@ export default {
             "Drawing up the test plans for the cell and having them run",
             "Describing the technical risks and estimating their chance",
             "Checking that the parts together still reach the project’s goal",
-            "Talking weekly with the supplier about technical questions"
+            "Keeping the action list of the technical tasks up to date"
           ],
           "answer": "Checking that the parts together still reach the project’s goal",
           "why": "An expert makes his own part as good as possible. Whether everything together still delivers what the project exists for, nobody asks if you do not. He can describe the technical risks better than you; what happens with them stays with you. You never give away goal, risks and decisions entirely."
@@ -896,13 +896,12 @@ export default {
           "why": "The supplier wants to stay within his budget. That your client stands still for a week may not be a big risk to him, and then you hear about it too late. You do remain responsible for it. So let him help, but keep the list yourself."
         },
         {
-          lintOk: 'De opties zijn gesproken vragen over de test uit de vraag',
           "q": "An expert says: “We’ll skip that test, it’s a technical thing.” You cannot judge the technology. Which question shows you whether this is a decision for the sponsor after all?",
           "options": [
             "“How many days does that test cost us in the schedule?”",
             "“What can go wrong later if we skip it?”",
             "“Did you do the same in other projects?”",
-            "“Which of you thinks we should do it?”"
+            "“How does that test work, and what does it measure?”"
           ],
           "answer": "“What can go wrong later if we skip it?”",
           "why": "If something can go wrong later that hurts the project, you are choosing between time and risk. That is no longer a technical choice. How many days it saves is the next question: it shows what you gain, but not what you give up for it."
@@ -910,13 +909,13 @@ export default {
         {
           "q": "In the corridor the sponsor decides with two experts to postpone a delivery. In the previous project such a discussion started again three months later, because everyone remembered something different. What do you do?",
           "options": [
-            "Ask the two experts whether they agree with it",
+            "Have the two experts e-mail whether they agree with it",
             "Note who decided this, on which day and for what reason",
-            "Repeat the decision aloud in the next team meeting",
-            "Call the supplier at once, so that the decision is in motion"
+            "Tell the team in the meeting what was decided and why",
+            "Change the schedule and send the new date to everyone"
           ],
           "answer": "Note who decided this, on which day and for what reason",
-          "why": "In three months everyone can read it back, with the reason, and the talk need not be repeated. Repeating it in the meeting is a good second step, so that the team knows. But people remember that in their own way too. Such a list is called a decision log."
+          "why": "In three months everyone can read it back, with the reason, and the talk need not be repeated. Telling the team in the meeting is a good second step, so that they know. But people remember that in their own way too. Such a list is called a decision log."
         }
       ],
       "practice": [
@@ -1882,7 +1881,7 @@ export default {
             "Write down as much as you can, to read it back later",
             "Repeat his point in your words and wait for his reaction",
             "Interrupt him at the technical terms and ask what they mean",
-            "Let him finish and work out for yourself what he meant"
+            "Let him finish and go over it with a colleague later"
           ],
           "answer": "Repeat his point in your words and wait for his reaction",
           "why": "When he hears your version, he corrects what is wrong, and that is what you learn from. In the silence after it he often adds something important. Asking about terms helps when you do not know the words. With a full notepad you still do not know whether you understand it."
@@ -2903,11 +2902,10 @@ export default {
           "why": "A watermelon is green outside and red inside. Often the team does not dare to report bad news, or the report makes it look better than it is. So do not ask only for the colour, but also what was finished this week and what is still going wrong."
         },
         {
-          "lintOk": "A sudden rise in meetings is a warning sign a colleague might name; it is not one of the three red flags.",
-          "q": "A supplier has been building software for your project for eight months. In one week four things strike you. Which signal weighs heaviest?",
+          "q": "A supplier has been building software for your project for eight months, and you have not seen any of it work yet. In one week four things strike you. Which signal weighs heaviest?",
           "options": [
             "He shows the screens on slides, and not the real thing",
-            "He reports for the third week running that it is almost done",
+            "He moves the delivery back by a week for the second time",
             "He has a different contact person for the second time",
             "He answers a question about faults by saying it will be fine"
           ],
@@ -3781,7 +3779,7 @@ export default {
       "pre": [
         {
           kind: 'best',
-          "q": "Next week you start on a project about grid connections, a field you do not know. You already have the project documents, but you can hardly follow them. What is the best first step?",
+          "q": "In three days you have your first meeting about grid connections, a field you do not know. You already have the project documents, but you stumble over the jargon. What is the best first step?",
           "options": [
             "Look up ten words that keep coming back in the documents",
             "Read an introduction to power grids, a chapter per evening",
@@ -3903,7 +3901,7 @@ export default {
             "“Grid congestion: see chapter 4 of the standard.”",
             "“Grid congestion: the grid is full, so hall 3 gets no power yet.”",
             "“Grid congestion: scarcity of transport capacity at a grid level.”",
-            "“Grid congestion: ask Karel, he uses it often.”"
+            "“Grid congestion: a problem of the grid operator.”"
           ],
           "answer": "“Grid congestion: the grid is full, so hall 3 gets no power yet.”",
           "why": "One line in plain words is quick to look up, and the example shows what it does in your project. The official description is more precise and fits in a contract. But if you do not know the field, you have to look up three more words in it."

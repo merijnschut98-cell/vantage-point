@@ -680,16 +680,16 @@ export default {
       said: 'What you hear in projects: “The standard is the standard. You don’t just go changing it.”',
       recall: [
         {
-          q: 'Shifts worked out for themselves how to change over a machine faster: from 40 to 30 minutes. They were proud of it. Three months later it takes 38 minutes, and each shift does it differently again. What was forgotten after the improvement?',
+          q: 'Shifts worked out for themselves how to change over a machine faster: from 40 to 30 minutes. Three months later it takes 38 minutes, and each shift does it differently again. What was forgotten after the improvement?',
           hint: 'Look at those three months: what was there for the shifts to fall back on?',
           options: [
             'Setting a new goal that is sharper than 30 minutes',
-            'Having the shifts think along about the new way',
+            'Letting the shifts have a say in the new way',
             'Making a work sheet and regularly watching the shifts',
             'Having the gain of ten minutes worked out in money',
           ],
           answer: 'Making a work sheet and regularly watching the shifts',
-          why: 'They had thought along already. But without a sheet with the new way, people go back to what they were used to, and nobody notices. A sharper goal fits once the 30 minutes hold. Improving is called PDCA, holding on is called SDCA: record, work that way, check and adjust.',
+          why: 'They had thought it up themselves. But without a sheet with the new way, people go back to what they were used to, and nobody notices. A sharper goal fits once the 30 minutes hold. Improving is called PDCA, holding on is called SDCA: record, work that way, check and adjust.',
         },
         {
           q: 'An operator proposes a faster clamping order. The team leader refuses with “the standard is the standard”. Which Lean thought are they missing?',
@@ -2831,7 +2831,7 @@ export default {
       title: 'Yokoten: rolling out to other lines',
       pre: [
         {
-          q: 'Line 1 has been changing over machines faster for half a year. The director mails the work sheet to the four other lines: do it exactly like this. Those lines have been given time for it and are already measuring. What is the biggest risk?',
+          q: 'Line 1 has changed over machines faster for half a year. The director mails its work sheet to four other lines: do it exactly like this. They have time for it and are already measuring. What is the biggest risk?',
           options: [
             'That it takes the shifts on those lines too much time',
             'That line 1 itself falls back into the old way',

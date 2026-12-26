@@ -823,7 +823,7 @@ export default {
           why: 'De twee grootste zijn storingen en langzaam draaien: 14 + 10 = 24 punten. 24 / 38 is ongeveer 63% van het verlies. Deel door het totale verlies, niet door 100 of door de 62% OEE.',
         },
         {
-          q: 'Een teamlid vermoedde dat een lijn vooral stilstaat door wachten op materiaal. Uit de data blijkt dat wachten 12 procent van de stilstand is. “Zie je wel,” zegt hij. Een collega vindt 12 procent juist weinig. Wat had deze discussie voorkomen?',
+          q: 'Een teamlid vermoedde dat een lijn vooral stilstaat door wachten op materiaal. Dat blijkt 12 procent van de stilstand te zijn. “Zie je wel,” zegt hij. Een collega vindt 12 procent juist weinig. Wat had deze discussie voorkomen?',
           options: [
             'Vooraf opschrijven bij welke uitkomst het vermoeden vervalt',
             'Vooraf de klant vragen welk vermoeden hij het sterkst vindt',
@@ -3578,7 +3578,7 @@ export default {
         },
         {
           lintOk: 'Een hogere rente of een laag bedrag zijn echte manieren om voorzichtig te rekenen; de les kiest er een andere.',
-          q: 'Je sponsor schat de opbrengst van een project op €40.000 per jaar. Twee eerdere projecten in de fabriek haalden 70% van hun schatting. Hij zegt dat het nu beter gaat, maar cijfers heeft hij niet. Wat zet je in de businesscase?',
+          q: 'Je sponsor schat de opbrengst van een project op €40.000 per jaar. Twee eerdere projecten in de fabriek haalden 70% van hun schatting. Nu gaat het beter, zegt hij, maar zonder cijfers. Wat zet je in de businesscase?',
           options: [
             '€40.000, met een zin over de twee eerdere projecten erbij',
             '€40.000, met een hogere rente om voorzichtig te zijn',

@@ -1711,7 +1711,7 @@ export default {
       "said": "Wat je hoort in projecten: “Help me even begrijpen waar die deadline vandaan komt.”",
       "recall": [
         {
-          "q": "Een inkoper laat je een uur wachten en wil dan dat je meteen tekent. Je beslist zelf, en een andere klant voor deze dagen heb je niet. Je wilt de druk eraf zonder te liegen. Wat past bij het advies van onderhandelaars Fisher en Ury?",
+          "q": "Een inkoper laat je een uur wachten en wil dan meteen een handtekening. Je beslist zelf, en een andere klant voor deze dagen heb je niet. Je wilt eerlijk blijven. Wat past bij het advies van onderhandelaars Fisher en Ury?",
           "options": [
             "“Ik teken nu, als u de betaling een maand vervroegt.”",
             "“Een andere klant wil deze dagen vandaag ook vastleggen.”",

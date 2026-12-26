@@ -760,7 +760,6 @@ export default {
       "title": "Wat je nooit uit handen geeft",
       "pre": [
         {
-          "lintOk": "Programmeur en veiligheidskundige zijn de logische technische beslissers; de les legt het aanvaarden van risico bij de eindverantwoordelijke.",
           "q": "De leverancier van een robotcel wil de duurtest schrappen: dat scheelt een week. Gevaarlijk is dat niet, maar de cel kan straks vaker stilvallen. Wie hoort hierover te beslissen?",
           "options": [
             "De leverancier, want hij kent de techniek het best",
@@ -871,7 +870,7 @@ export default {
             "De testplannen voor de cel opstellen en laten uitvoeren",
             "De technische risico’s beschrijven en de kans erop schatten",
             "Nagaan of de delen samen nog het doel van het project halen",
-            "De leverancier wekelijks spreken over de technische vragen"
+            "De actielijst van de technische taken bijhouden en nabellen"
           ],
           "answer": "Nagaan of de delen samen nog het doel van het project halen",
           "why": "Een expert maakt zijn eigen deel zo goed mogelijk. Of alles samen nog oplevert waarvoor het project bestaat, vraagt niemand als jij het niet doet. De technische risico’s kan hij beter beschrijven dan jij; wat ermee gebeurt, blijft bij jou. Doel, risico’s en besluiten geef je nooit helemaal weg."
@@ -906,7 +905,7 @@ export default {
             "“Hoeveel dagen kost die test ons in de planning?”",
             "“Wat kan er later misgaan als we hem overslaan?”",
             "“Hebben jullie dit bij andere projecten ook gedaan?”",
-            "“Wie van jullie vindt dat we hem wel moeten doen?”"
+            "“Hoe gaat die test in zijn werk, en wat meet hij?”"
           ],
           "answer": "“Wat kan er later misgaan als we hem overslaan?”",
           "why": "Kan er later iets misgaan waar het project last van heeft, dan kiezen jullie tussen tijd en risico. Dat is geen technische keuze meer. Hoeveel dagen het scheelt is de volgende vraag: die laat zien wat je wint, maar niet wat je ervoor inlevert."
@@ -914,13 +913,13 @@ export default {
         {
           "q": "De sponsor besluit op de gang met twee experts om een levering uit te stellen. Bij het vorige project begon zo’n discussie drie maanden later opnieuw, omdat iedereen zich iets anders herinnerde. Wat doe je?",
           "options": [
-            "Aan de twee experts vragen of ze het ermee eens zijn",
+            "De twee experts laten mailen of ze het ermee eens zijn",
             "Noteren wie dit besloot, op welke dag en om welke reden",
-            "Het besluit in het volgende teamoverleg hardop herhalen",
-            "De leverancier meteen bellen, zodat het besluit in gang is"
+            "Het besluit met de reden in het teamoverleg vertellen",
+            "De planning aanpassen en de nieuwe datum rondsturen"
           ],
           "answer": "Noteren wie dit besloot, op welke dag en om welke reden",
-          "why": "Over drie maanden kan iedereen het nalezen, met de reden erbij, en hoeft het gesprek niet over. In het overleg herhalen is een goede tweede stap, zodat het team het weet. Maar ook dat onthoudt ieder op zijn eigen manier. Zo’n lijst heet een besluitenlog."
+          "why": "Over drie maanden kan iedereen het nalezen, met de reden erbij, en hoeft het gesprek niet over. Vertellen in het overleg is een goede tweede stap, zodat het team het weet. Maar ook dat onthoudt ieder op zijn eigen manier. Zo’n lijst heet een besluitenlog."
         }
       ],
       "practice": [
@@ -1889,7 +1888,7 @@ export default {
             "Zo veel mogelijk meeschrijven, om het later na te lezen",
             "Zijn punt in jouw woorden herhalen en op zijn reactie wachten",
             "Hem onderbreken bij de vaktermen en vragen wat ze betekenen",
-            "Hem laten uitpraten en zelf bedenken wat hij bedoelde"
+            "Hem laten uitpraten en er later met een collega over praten"
           ],
           "answer": "Zijn punt in jouw woorden herhalen en op zijn reactie wachten",
           "why": "Hoort hij jouw versie, dan verbetert hij wat niet klopt, en juist daarvan leer je. In de stilte erna vertelt hij vaak nog iets belangrijks. Naar vaktermen vragen helpt als je de woorden niet kent. Met een vol schrijfblok weet je nog steeds niet of je het snapt."
@@ -2909,10 +2908,10 @@ export default {
           "why": "Een watermeloen is van buiten groen en van binnen rood. Vaak durft het team slecht nieuws niet te melden, of het rapport maakt het mooier dan het is. Vraag daarom niet alleen naar de kleur, maar ook wat er deze week af is en wat er nog tegenzit."
         },
         {
-          "q": "Een leverancier bouwt al acht maanden aan software voor jouw project. In één week vallen je vier dingen op. Welk signaal weegt het zwaarst?",
+          "q": "Een leverancier bouwt al acht maanden aan software voor jouw project, en je hebt er nog niets van zien werken. In één week vallen je vier dingen op. Welk signaal weegt het zwaarst?",
           "options": [
             "Hij toont de schermen op slides, en niet in het echt",
-            "Hij meldt voor de derde week op rij dat het bijna klaar is",
+            "Hij schuift de oplevering voor de tweede keer een week op",
             "Hij heeft voor de tweede keer een andere contactpersoon",
             "Hij antwoordt op een vraag over fouten dat het goed komt"
           ],
@@ -3785,7 +3784,7 @@ export default {
       "pre": [
         {
           kind: 'best',
-          "q": "Volgende week begin je aan een project over stroomaansluitingen, een vak dat je niet kent. De projectstukken heb je al, maar je kunt ze amper volgen. Wat is de beste eerste stap?",
+          "q": "Over drie dagen heb je je eerste overleg over stroomaansluitingen, een vak dat je niet kent. De projectstukken heb je al, maar je struikelt over de vaktaal. Wat is de beste eerste stap?",
           "options": [
             "Tien woorden opzoeken die in de stukken steeds terugkomen",
             "Een inleiding over stroomnetten lezen, een hoofdstuk per avond",
@@ -3907,7 +3906,7 @@ export default {
             "“Netcongestie: zie hoofdstuk 4 van de norm.”",
             "“Netcongestie: het net zit vol, dus hal 3 krijgt nog geen stroom.”",
             "“Netcongestie: schaarste aan transportcapaciteit op een netvlak.”",
-            "“Netcongestie: vraag het Karel, die gebruikt het vaak.”"
+            "“Netcongestie: een probleem van de netbeheerder.”"
           ],
           "answer": "“Netcongestie: het net zit vol, dus hal 3 krijgt nog geen stroom.”",
           "why": "Eén regel in gewone woorden zoek je snel op, en het voorbeeld laat zien wat het in jouw project doet. De officiële omschrijving is preciezer en past in een contract. Maar ken je het vak niet, dan moet je daarin nog drie woorden opzoeken."

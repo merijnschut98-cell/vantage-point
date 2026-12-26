@@ -827,14 +827,14 @@ export default {
           why: 'The two biggest are breakdowns and running slow: 14 + 10 = 24 points. 24 / 38 is about 63% of the loss. Divide by the total loss, not by 100 or by the 62% OEE.',
         },
         {
-          q: 'A team member suspected that a line mostly stands still because it waits for material. The data shows that waiting is 12 percent of the standstill. “You see,” he says. A colleague finds 12 percent little. What would have prevented this discussion?',
+          q: 'A team member suspected that a line mostly stands still because it waits for material. That turns out to be 12 percent of the standstill. “You see,” he says. A colleague finds that little. What would have prevented this discussion?',
           options: [
-            'Writing down beforehand at which outcome the suspicion falls',
+            'Writing down beforehand which result would rule the suspicion out',
             'Asking the client beforehand which suspicion he finds strongest',
             'Requesting more weeks of data beforehand, for a certain figure',
             'Talking to the shifts beforehand, to really know the process',
           ],
-          answer: 'Writing down beforehand at which outcome the suspicion falls',
+          answer: 'Writing down beforehand which result would rule the suspicion out',
           why: 'If it says beforehand “below 15 percent we drop this”, 12 percent is clear. Now each of them reads in the figure what he already thought: confirmation bias. More weeks of data help when you doubt the figure itself, but that is not what they disagree about.',
         },
         {
@@ -1729,7 +1729,7 @@ export default {
           why: 'The head of engineering can decide, the planner knows the trade and people listen to the shift leads. The four department heads have the most power, but then the floor hears it only from above. They are enough for a decision that changes little on the floor. Kotter calls such a group a coalition.',
         },
         {
-          q: 'In three weeks the management team decides on a major change to the organisation. By Dutch law the works council has the right to advise on that. The effects on the shift schedules will only be worked out later. When do you ask the council for advice?',
+          q: 'In three weeks the management team decides on a major reorganisation. By Dutch law the works council has the right to advise. The effects on the shift schedules are worked out later. When do you ask the council for advice?',
           options: [
             'This week, on the plan as it now lies on the table',
             'In three weeks, as soon as the management team has decided',
@@ -1751,7 +1751,7 @@ export default {
           why: 'Who do you go to when things go wrong? Then you keep hearing the same two or three names: the informal network. Someone with many years of service is often one of them, but not automatically. And whoever talks a lot in a meeting is sometimes not followed on the floor.',
         },
         {
-          q: 'You look for people who will help to carry a new shift schedule, and have four in mind. Last month a meeting on that schedule got stuck between two of them. You do not know on what. What do you do first?',
+          q: 'You want people to help promote a new shift schedule, and have four in mind. Last month a meeting on that schedule got stuck between two of them. You do not know on what. What do you do first?',
           options: [
             'Invite the four and look at the figures on the schedule together',
             'Take the four to the floor and ask for their impression afterwards',
@@ -3571,7 +3571,7 @@ export default {
         },
         {
           lintOk: 'Een hogere rente of een laag bedrag zijn echte manieren om voorzichtig te rekenen; de les kiest er een andere.',
-          q: 'Your sponsor estimates the benefits of a project at €40,000 a year. Two earlier projects in the plant achieved 70% of their estimate. He says it will go better now, but has no figures. What do you put in the business case?',
+          q: 'Your sponsor estimates a project’s benefits at €40,000 a year. Two earlier projects in the plant achieved 70% of their estimate. Now it will go better, he says, but without figures. What do you put in the business case?',
           options: [
             '€40,000, with a sentence about the two earlier projects',
             '€40,000, with a higher interest rate to be careful',

@@ -1801,7 +1801,7 @@ export default {
       said: 'Wat je hoort van de accountmanager van een partner: “Dit is ons standaardcontract. Al onze klanten tekenen het zoals het is.”',
       recall: [
         {
-          q: 'Een klein adviesbureau ontwerpt je nieuwe systeem. In het contract staat: 30% betalen op 1 juni, want dan is het ontwerp klaar. Bij een andere klant leverde het bureau op tijd in, maar was het ontwerp half af. Wat maak je van die afspraak?',
+          q: 'Een klein adviesbureau ontwerpt je nieuwe systeem. Het contract zegt: 30% betalen op 1 juni, want dan is het ontwerp klaar. Bij een andere klant leverde het bureau op tijd een half ontwerp in. Wat maak je van die afspraak?',
           options: [
             'De helft op 1 juni betalen, en de rest een maand later',
             'De 30% betalen als jij het ontwerp hebt goedgekeurd',
@@ -1823,7 +1823,7 @@ export default {
           why: 'De bouwer betaalt zelf als het langer duurt, dus hij doet precies wat er staat en niets meer. Bedenk je halverwege iets anders, dan volgt er een nieuwe prijs en een gesprek. Bij betalen per uur ligt dat risico juist bij jou.',
         },
         {
-          q: 'Een bedrijf gaat planningssoftware huren. Over drie jaar wil het misschien overstappen, en dan mag de planning geen week stilliggen. De verkoper zegt: “De gegevens blijven van jullie, dat staat in het contract.” Wat moet er in elk geval nog bij?',
+          q: 'Een bedrijf gaat planningssoftware huren. Stapt het na drie jaar over, dan mag de planning geen week stilliggen. De verkoper zegt: “De gegevens blijven van jullie, dat staat in het contract.” Wat moet er in elk geval nog bij?',
           options: [
             'Met welke termijn en welke boete het kan opzeggen',
             'In welk land en hoe beveiligd ze worden bewaard',
@@ -2650,7 +2650,7 @@ export default {
       pre: [
         {
           lintOk: 'De drukte van de eerste week is de gewone reden om te stoppen; de maandafsluiting komt nog.',
-          q: 'Een bedrijf begon op 3 maart met een nieuw systeem voor orders en boekhouding. Een extra team helpt sindsdien mee. Het is nu 28 maart, en er komen 75% minder meldingen binnen dan in de eerste week. Kan het team weg?',
+          q: 'Een bedrijf begon op 3 maart met een nieuw systeem voor orders en boekhouding. Een extra team helpt sindsdien mee. Het is nu 28 maart, en er komen 75% minder meldingen dan in de eerste week. Kan het team weg?',
           options: [
             'Ja, want de grootste drukte is duidelijk voorbij',
             'Ja, mits er voor open problemen een omweg is',
@@ -2755,13 +2755,13 @@ export default {
         {
           q: 'Een fabriek werkt net met een nieuw systeem. De nachtploeg mailt een probleem, en de mail gaat langs drie mensen naar het adviesbureau. Dat heeft dan nog vragen, maar de ploeg is al naar huis. Wat verkort dit het meest?',
           options: [
-            'Eén ruimte waar gebruikers, bureau en IT samen zitten',
+            'Eén ruimte waar gebruikers, bureau en IT dag en nacht zitten',
             'Eén mailadres dat direct bij het bureau binnenkomt',
             'Eén formulier waarop de ploeg de spoed aangeeft',
             'Eén afspraak dat het bureau binnen een dag reageert',
           ],
-          answer: 'Eén ruimte waar gebruikers, bureau en IT samen zitten',
-          why: 'Het heen en weer vragen kost de tijd, niet alleen het doorsturen. Zitten gebruiker en oplosser bij elkaar, dan is een vraag in een minuut beantwoord. Eén mailadres scheelt drie mensen, en is genoeg als meldingen meteen duidelijk zijn. Zo’n ruimte heet een war room; bemens hem ook ’s nachts.',
+          answer: 'Eén ruimte waar gebruikers, bureau en IT dag en nacht zitten',
+          why: 'Het heen en weer vragen kost de tijd, niet alleen het doorsturen. Zit er ook ’s nachts een gebruiker naast de oplosser, dan is een vraag in een minuut beantwoord. Eén mailadres scheelt drie mensen, en is genoeg als meldingen meteen duidelijk zijn. Zo’n ruimte heet een war room.',
         },
         {
           q: 'Een bedrijf werkt vier weken met een nieuw systeem. Een extra team helpt nog mee. Het wil met een goede reden kunnen zeggen: dat team mag weg. Wat is de beste reden?',
@@ -3708,7 +3708,7 @@ export default {
           hint: 'Wat ziet de planner om acht uur ’s avonds?',
         },
         {
-          q: 'Planners werken al maanden goed met een nieuw systeem en vertrouwen de cijfers erin. Toch houden ze daarnaast een eigen Excel-lijst bij. Daarin staat één kolom extra: hoe lang het ombouwen van een machine echt duurt. Wat vertelt die lijst je?',
+          q: 'Planners werken al maanden goed met een nieuw systeem en vertrouwen de cijfers. Toch houden ze een eigen Excel-lijst bij, met één extra kolom: hoe lang het ombouwen van een machine echt duurt. Wat vertelt die lijst je?',
           options: [
             'Het systeem mist iets wat ze voor hun werk gebruiken',
             'De planners willen nog wat extra training in het systeem',

@@ -686,7 +686,7 @@ export default {
       said: 'Wat je hoort in projecten: “De standaard is de standaard. Daar ga je niet zomaar aan zitten.”',
       recall: [
         {
-          q: 'Ploegen bedachten zelf hoe het ombouwen van een machine sneller kon: van 40 naar 30 minuten. Ze waren er trots op. Drie maanden later duurt het 38 minuten, en doet iedere ploeg het weer anders. Wat is er na de verbetering vergeten?',
+          q: 'Ploegen bedachten zelf hoe het ombouwen van een machine sneller kon: van 40 naar 30 minuten. Drie maanden later duurt het 38 minuten, en doet iedere ploeg het weer anders. Wat is er na de verbetering vergeten?',
           hint: 'Kijk naar die drie maanden: waarop konden de ploegen terugvallen?',
           options: [
             'Een nieuw doel stellen dat scherper is dan 30 minuten',

@@ -400,7 +400,7 @@ export default {
       title: 'What the map exposes',
       pre: [
         {
-          q: 'On your process map 40% of the time is waiting at the hand-off to the design department. On Thursday the steering group sees it. Today you show it to the design manager, one on one. What do you ask him first?',
+          q: 'On your process map 40% of the time is waiting at the hand-off to the design department. On Thursday the steering group sees it. Today you show it to the design manager in private. What do you ask him first?',
           options: ['“Why does the work lie with you for so long?”', '“How do you want to explain this to the others on Thursday?”', '“How many people do you need to solve this?”', '“Do you recognise this figure, and is the source right?”'],
           answer: '“Do you recognise this figure, and is the source right?”',
           why: 'Let him check the figures first: then it becomes his map too. If you ask at once why it lies with him, he hears a reproach, while the waiting may also start somewhere else. That question is good as soon as you agree on the figure.',
@@ -449,7 +449,7 @@ export default {
       said: 'What you hear on projects: “Why do I see this map for the first time in the steering group?”',
       recall: [
         {
-          q: 'On your process map requests wait five days at the design department. The design manager says: “That is because they come in incomplete.” Your figures: 30% of the requests are incomplete and go back to intake. How do you draw that fairly?',
+          q: 'On your process map requests wait five days at the design department. The design manager says: “That is because they come in incomplete.” Your figures: 30% are incomplete and go back to intake. How do you draw that fairly?',
           options: ['The five days at design, with the 30% in a footnote', 'The five days at design, with a loop back for the 30%', 'A day and a half at intake, the rest at design', 'The five days on the border between the two departments'],
           answer: 'The five days at design, with a loop back for the 30%',
           why: 'With the loop everyone sees what really happens: a part goes back, and that takes both departments time. A day and a half looks precise, but 30% of the requests is not the same as 30% of the waiting. You can only do that once you have measured the loop. Nobody reads a footnote.',
@@ -461,7 +461,7 @@ export default {
           why: 'Days of drawing are only worth it if the result can change a choice. This step is under 1% of the time, so that is unlikely. Ask that first, and only then how much time, who and which data.',
         },
         {
-          q: 'On Thursday the steering group discusses your process map, and it is Tuesday now. The map shows where work gets stuck. Two department managers have blamed each other for that for months. What is the best order to show it in?',
+          q: 'On Thursday the steering group discusses your process map, and today is Tuesday. The map shows where work gets stuck. Two department managers have blamed each other for that for months. What is the best order to show it in?',
           kind: 'best',
           options: ['First the managers separately, then the sponsor, then the steering group', 'First the sponsor, then the managers separately, then the steering group', 'First the managers and the sponsor together, then the steering group', 'First the steering group, then the managers separately and the sponsor'],
           answer: 'First the managers separately, then the sponsor, then the steering group',
@@ -939,14 +939,14 @@ export default {
           why: 'Collect only the personal data you need for your purpose. For the question of how the process runs, a count per team is enough. Promising to use names properly or pointing to the sponsor does not remove the concern.',
         },
         {
-          q: 'Before a change you watched for two weeks and counted what a team finished. Now, months later and with nobody watching, it finishes as much. “So nothing has changed,” says the sponsor. The system has been counting for two years. What do you answer?',
+          q: 'Before a change you watched a team for two weeks and counted its output. Months later, with nobody watching, it finishes as much. “So nothing changed,” says the sponsor. The system has counted for two years. What do you answer?',
           options: ['“We do not know yet. I will compare it with the weeks before I watched.”', '“That is right. With someone watching, the count was most accurate.”', '“We do not know yet. The effect takes a few more months to show.”', '“That is wrong. Doing as much with nobody watching is a gain already.”'],
           answer: '“We do not know yet. I will compare it with the weeks before I watched.”',
           why: 'People who are watched often work slightly differently. So your two weeks may be higher than normal. Then there may be a gain, but you only know once you put the older figures from the system next to it. Waiting helps when the change has just begun, not after months.',
           hint: 'Ask what the sponsor is comparing with what, and how each figure came about.',
         },
         {
-          q: 'The sponsor and the process owner must sign for the figures of how things go now. The process owner refuses: because of a storm one month was unusual. The sponsor thinks that month counts. Next week the change starts. What is the best step?',
+          q: 'The sponsor and the process owner must sign for the current figures. The process owner refuses: a storm made one month unusual. The sponsor thinks that month counts. The change starts next week. What is the best step?',
           kind: 'best',
           options: ['Measure four more weeks, so that a normal month is added', 'Put both figures on paper, with and without the storm month', 'Leave the storm month out, and explain that in a note', 'Let the sponsor decide, because he is the client'],
           answer: 'Put both figures on paper, with and without the storm month',
@@ -1460,7 +1460,7 @@ export default {
           hint: 'If a piece is under way a third shorter, there is also a third less on the line.',
         },
         {
-          q: 'Thanks to your project there is 19,125 euro less stock for good. The company pays 8 percent interest on money that is tied up: here 1,530 euro a year. The sponsor wants the whole benefit on one line. What is the best text?',
+          q: 'Thanks to your project there is 19,125 euro less stock for good. The company pays 8 percent interest on tied-up money: here 1,530 euro a year. The sponsor wants the whole benefit on one line. What is the best text?',
           kind: 'best',
           options: ['“1,530 euro a year, because it saves that much interest.”', '“19,125 euro once, plus 1,530 euro a year in interest.”', '“19,125 euro once, because the money is freed one time.”', '“20,655 euro a year, because the interest comes on top.”'],
           answer: '“19,125 euro once, plus 1,530 euro a year in interest.”',
@@ -1468,7 +1468,7 @@ export default {
           why: 'The money from the stock is freed once; after that it saves interest each year. Reporting just the interest is best when management counts only recurring savings. Adding the two into a yearly amount is wrong: next year that 19,125 euro is not freed again.',
         },
         {
-          q: 'A planning team is judged by its manager on full diaries: the percentage of hours busy. Through your plan less work will be waiting, and planners sometimes have nothing to do. Next week you start measuring. What do you arrange first?',
+          q: 'A planning team is judged by its manager on full diaries: the percentage of hours busy. Through your plan less work will be waiting, and planners will sometimes be idle. Next week you start measuring. What do you arrange first?',
           options: ['With the sponsor that he drops the target for the project', 'With the team that it may explain a lower score later', 'With the planner that free hours are filled with other work', 'With the manager that the team gets another target for now'],
           answer: 'With the manager that the team gets another target for now',
           why: 'If the team gets a bad mark because it follows your plan, it stops doing so. The manager does the judging, so he must choose a target that fits, such as quotes on time; bring in the controller. The sponsor can help if the manager refuses. Going round him loses you his support.',
@@ -1991,7 +1991,7 @@ export default {
           why: 'Waiting six weeks costs the sponsor money, and going on costs certainty. That trade-off is his, so you give him both with the price attached. Finding out first is best when every euro will be settled on this figure later. An average of two unknown counts means nothing.',
         },
         {
-          q: 'At the start of your project you noted per figure the source, who checked it and what you adjusted. Half a year later the controller says: “Your starting figure is too high, orders are missing.” What do you do with those notes?',
+          q: 'At the start of your project you noted each figure’s source, its checker and any adjustment. Half a year later the controller says: “Your starting figure is too high, orders are missing.” What do you do with those notes?',
           options: ['Show that a colleague checked the figure at the time', 'Show that the sponsor signed for the figure at the time', 'Redo the first measurement, with the orders he says are missing', 'Go through with him which orders were taken out, and why'],
           answer: 'Go through with him which orders were taken out, and why',
           why: 'He wants to know what happened to those orders, and the notes say so. A check or signature says that someone agreed, not whether he is wrong now. If something really is missing, you correct it. Redoing is no longer possible: the old situation is gone. This is called an audit trail.',

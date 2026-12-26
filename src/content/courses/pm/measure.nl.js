@@ -939,7 +939,7 @@ export default {
           why: 'Verzamel alleen de persoonsgegevens die je voor je doel nodig hebt. Voor de vraag hoe het proces loopt is een telling per team genoeg. Beloven dat je namen netjes gebruikt of naar de sponsor wijzen neemt de zorg niet weg.',
         },
         {
-          q: 'Vóór een verandering keek je twee weken mee en telde je wat een team afrondde. Nu, maanden later en zonder meekijker, rondt het evenveel af. “Dus er is niets veranderd,” zegt de sponsor. Het systeem telt al twee jaar mee. Wat antwoord je?',
+          q: 'Vóór een verandering keek je twee weken mee en telde je wat een team afrondde. Maanden later, zonder meekijker, rondt het evenveel af. “Er is niets veranderd,” zegt de sponsor. Het systeem telt al twee jaar mee. Wat antwoord je?',
           options: ['“Dat weten we nog niet. Ik vergelijk het met de weken vóór ik meekeek.”', '“Dat klopt. Met een meekijker erbij is er het nauwkeurigst geteld.”', '“Dat weten we nog niet. Over een paar maanden zie je pas het effect.”', '“Dat klopt niet. Zonder meekijker evenveel halen is al een winst.”'],
           answer: '“Dat weten we nog niet. Ik vergelijk het met de weken vóór ik meekeek.”',
           why: 'Wie bekeken wordt, werkt vaak net iets anders. Je twee weken kunnen dus hoger liggen dan gewoon. Dan is er misschien winst, maar dat weet je pas als je de oudere cijfers uit het systeem ernaast legt. Wachten helpt als de verandering net begonnen is, niet na maanden.',
