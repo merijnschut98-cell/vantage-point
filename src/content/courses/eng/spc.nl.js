@@ -1685,10 +1685,10 @@ export default {
           "options": [
             "Vaker meten, en van vijf metingen het gemiddelde tonen",
             "Bredere grenzen kiezen, tot het loos alarm ophoudt",
-            "Minder vaak meten, of de afwijking van een voorspelling tonen",
+            "Minder vaak meten, of het verschil met een voorspelling tonen",
             "Minder regels gebruiken, en kleine signalen overslaan"
           ],
-          "answer": "Minder vaak meten, of de afwijking van een voorspelling tonen",
+          "answer": "Minder vaak meten, of het verschil met een voorspelling tonen",
           "why": "Metingen vlak na elkaar verschillen weinig, dus de kaart krijgt te smalle grenzen. Meet je minder vaak, dan zie je de echte schommeling. Een model kan ook de volgende waarde voorspellen; je zet dan uit wat overblijft, het residu. Vijf metingen vlak na elkaar middelen lost niets op: ze lijken nog steeds op elkaar."
         },
         {

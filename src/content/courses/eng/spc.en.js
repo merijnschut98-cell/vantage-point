@@ -3454,7 +3454,7 @@ export default {
             "The process is stable, because signals are solved quickly",
             "The limits are right, because there are few false alarms",
             "The charts are used, because signals lead to action",
-            "The product is good, because 95% of the signals is solved"
+            "The product is good, because 95% of the signals were solved"
           ],
           "answer": "The charts are used, because signals lead to action",
           "why": "At nearly every signal someone went to look and did something about it. That is what a chart is for. About the process itself this percentage says nothing: there may have been many or few signals. Whether the process is stable you see from the number of signals on the chart."

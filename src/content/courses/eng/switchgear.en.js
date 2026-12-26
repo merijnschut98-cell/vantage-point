@@ -1162,7 +1162,7 @@ export default {
         {
           q: 'It is 2026. For a new 10,000-volt secondary substation (transformer kiosk) a grid operator wants to buy a switchgear panel with SF6, a very strong greenhouse gas. Is that still allowed in Europe?',
           hint: 'Look at the year and think of what Europe wants with strong greenhouse gases.',
-          options: ['Yes, if he reports yearly how much gas is inside', 'Yes, until 2030, as the ban starts then', 'No, and the panels already in place go too', 'No, apart from a few narrow exceptions'],
+          options: ['Yes, if he reports yearly how much gas is inside', 'Yes, until 2030, when the panel ban starts', 'No, and the panels already in place go too', 'No, apart from a few narrow exceptions'],
           answer: 'No, apart from a few narrow exceptions',
           why: 'Since 1 January 2026 a European law bans new panels with such gases up to 24,000 volts. For higher voltages the ban starts later, for example in 2030. Panels already in place may stay. One exception is a panel that was already ordered before 11 March 2024.',
         },
@@ -2562,7 +2562,7 @@ export default {
         },
         {
           q: 'An inspector checks a factory’s switchgear panels. They date from 1978. The factory boss says: “When they were built, they were approved.” What does the inspector test against?',
-          options: ['The rules of 1978, as long as the panels were not rebuilt', 'The instructions of the maker, as long as they exist', 'The demands of the grid operator, which supplies the power', 'The safety level of today, even though they are old'],
+          options: ['The rules of 1978, as long as the panels were not rebuilt', 'The instructions of the panel maker, if they still exist', 'The demands of the grid operator, which supplies the power', 'The safety level of today, even though they are old'],
           answer: 'The safety level of today, even though they are old',
           why: 'The people who work there now run the risk now. That is why the state of the art counts: what we consider safe today. A difference from that is a defect, and the person responsible judges how big the risk is. The rules of 1978 explain why the panel was built that way, not whether it is safe enough now.',
         },

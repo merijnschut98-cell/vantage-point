@@ -2678,7 +2678,7 @@ export default {
         {
           q: 'Er komt een transformator in de kelder van een flat. De netbeheerder vult hem met plantaardige olie, niet met gewone minerale olie. Waarom?',
           hint: 'Kijk waar deze transformator staat. Welke risico’s wegen daar zwaarder dan in een weiland ver van gebouwen?',
-          options: ['Die vat minder snel vlam, en breekt af als hij lekt', 'Die kost minder dan minerale olie, en is sneller te krijgen', 'Die blijft dunner in de kou, en stroomt dan beter', 'Die dempt het geluid, en dat scheelt voor de bewoners'],
+          options: ['Die vat minder snel vlam, en breekt af als hij lekt', 'Die kost minder dan minerale olie, en is sneller te krijgen', 'Die olie blijft dunner in de kou, en stroomt dan beter', 'Die dempt het geluid van de transformator voor de bewoners'],
           answer: 'Die vat minder snel vlam, en breekt af als hij lekt',
           why: 'Boven een kelder wonen mensen, dus telt brand het zwaarst. Plantaardige olie heeft een brandpunt boven 300 °C. En komt er toch een lek, dan is de schade voor de grond kleiner. Ze is wel duurder en gedraagt zich anders in de kou. In vaktaal heet ze natuurlijke ester.',
         },

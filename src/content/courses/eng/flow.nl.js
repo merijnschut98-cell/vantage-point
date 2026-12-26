@@ -1253,7 +1253,7 @@ export default {
       recall: [
         {
           q: 'De bottleneck, de machine die het tempo van de fabriek bepaalt, zit vol met verkochte orders. Product P brengt per stuk meer op, maar product Q vraagt per stuk veel minder tijd op die machine. Waarop rangschik je ze?',
-          options: ['Op prijs min materiaal, per minuut op de bottleneck', 'Op prijs min materiaal, per verkocht stuk', 'Op prijs min materiaal, per minuut op bottleneck en rest samen', 'Op prijs min de volledige kostprijs, per verkocht stuk'],
+          options: ['Op prijs min materiaal, per minuut op de bottleneck', 'Op prijs min materiaal, per verkocht stuk', 'Op marge na lonen, per minuut op bottleneck en rest', 'Op prijs min de volledige kostprijs, per verkocht stuk'],
           answer: 'Op prijs min materiaal, per minuut op de bottleneck',
           why: 'De minuten op de bottleneck zijn schaars, dus je wilt per minuut zoveel mogelijk verdienen. Daardoor kan Q boven P komen. Prijs min materiaal heet throughput. Per stuk rangschikken is goed als er machinetijd over is en je maar een beperkt aantal stuks kunt verkopen.',
         },
@@ -1907,7 +1907,7 @@ export default {
       recall: [
         {
           q: 'Door minder haperingen kan een machine al maanden 32 goede stuks per week meer maken. Een collega vermenigvuldigt dat met de verkoopprijs en noemt het extra omzet. Wat controleer je eerst?',
-          options: ['Of de verkoopprijs dit jaar gelijk is gebleven', 'Of de fabriek op deze machine wachtte met orders', 'Of de haperingen misschien weer terugkomen', 'Of de kosten van de extra stuks er al af zijn'],
+          options: ['Of de verkoopprijs dit jaar gelijk is gebleven', 'Of de fabriek op deze machine wachtte met orders', 'Of de haperingen misschien weer terugkomen', 'Of de materiaalkosten van die stuks er al af zijn'],
           answer: 'Of de fabriek op deze machine wachtte met orders',
           why: 'Alleen als deze machine de rest ophield en er orders wachtten, verkoop je de extra stuks. Anders maak je dezelfde orders in minder uren: dat bespaart kosten, maar is geen omzet. Materiaal trek je af om te weten wat de extra omzet echt oplevert. Dat is de stap erna.',
         },

@@ -1193,7 +1193,7 @@ export default {
         },
         {
           q: 'Een oude motor, al lang uit de garantie, moet nieuw koperdraad krijgen. Een goedkoop bedrijf brandt de oude wikkeling eruit op een hoge temperatuur die het niet bewaakt. De motor draait daarna gewoon. Waarom kan dit toch duur worden?',
-          options: ['De nieuwe wikkeling slijt door de hitte veel sneller', 'De motor vervalt voor de garantie van de fabrikant', 'De motor vraagt meer stroom, want het ijzer is beschadigd', 'De motor draait langzamer, want het koper is dunner'],
+          options: ['De nieuwe wikkeling is door het branden verzwakt', 'De motor vervalt voor de garantie van de fabrikant', 'De motor vraagt meer stroom, want het ijzer is beschadigd', 'De motor draait langzamer, want het koper is dunner'],
           answer: 'De motor vraagt meer stroom, want het ijzer is beschadigd',
           why: 'In een motor zitten dunne metalen plaatjes met een isolerend laagje ertussen. Wordt dat te heet, dan kan het laagje verdwijnen en lopen er extra stromen door het metaal. De motor gebruikt dan jarenlang meer. De nieuwe wikkeling komt er pas na het uitbranden in. Vraag of het bedrijf de temperatuur bewaakt en vastlegt.',
         },

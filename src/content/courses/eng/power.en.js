@@ -1191,7 +1191,7 @@ export default {
         },
         {
           q: 'An old motor, long out of warranty, needs new copper wire. A cheap shop burns out the old winding at a high temperature that it does not control. The motor simply runs afterwards. Why can this still become expensive?',
-          options: ['The new winding wears much faster because of the heat', 'The motor loses the warranty of its manufacturer', 'The motor takes more power, as the iron is damaged', 'The motor runs slower, as the copper is thinner'],
+          options: ['The new winding was weakened by the burning out', 'The motor loses the warranty of its manufacturer', 'The motor takes more power, as the iron is damaged', 'The motor runs slower, as the copper is thinner'],
           answer: 'The motor takes more power, as the iron is damaged',
           why: 'Inside a motor are thin metal sheets with an insulating layer between them. If that gets too hot, the layer can disappear and extra currents run through the metal. The motor then uses more for years. The new winding only goes in after the burning. Ask whether the shop controls and records the temperature.',
         },
@@ -2448,7 +2448,7 @@ export default {
           q: 'The heavy ram of a hydraulic press hangs raised on oil pressure. The pump is switched off and locked out. A technician has to work under the ram. What has to happen first?',
           options: ['Release the pressure of the ram and prove zero on the gauge', 'Block the ram, then release pressure and prove zero', 'Close the control valve of the press, then measure leaks', 'Latch the emergency stop of the press, then try to start'],
           answer: 'Block the ram, then release pressure and prove zero',
-          why: 'The ram hangs on oil. If you release the pressure without a block, it comes down and can crush someone. So first a sturdy block or a pin, then release the pressure, check for zero and try to start. A valve can leak, and an emergency stop holds nothing up. Without a block only if nothing can drop.',
+          why: 'The ram hangs on oil. If you release the pressure without a block, it comes down and can crush someone. So first a sturdy block or pin, then release the pressure, check for zero and try to start. A valve can leak; an emergency stop holds nothing up. Skipping the block is possible only if nothing can drop.',
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
