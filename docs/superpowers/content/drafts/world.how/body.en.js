@@ -35,6 +35,7 @@ export default {
           why: ['This keeps oxygen-rich and oxygen-poor blood apart. After the lungs the blood also gets a new push, and it needs that for the long way to your toes.'],
           simpler: ['Think of a courier with two fixed rounds. First a short one past the warehouse to load, then a long one through town to deliver. In between he keeps coming past the same office: your heart.'],
           ask: ['r1'],
+          model: { id: 'world.how.body.circuit', after: 0 },
         },
         {
           id: 'gut',
@@ -131,16 +132,16 @@ export default {
           why: 'Oxygen passes through the wall of the sacs into the blood. Many small sacs together have far more wall than two big balloons, so more oxygen can pass at once. The sacs do not press: the oxygen passes through by itself.',
         },
         {
-          q: 'The left chamber of your heart has a much thicker muscle wall than the right one. Yet they pump the same amount of blood per beat. Why does the left chamber have to be stronger?',
-          hint: 'Where does the blood go after the left chamber, and where after the right one?',
+          q: 'At the GP’s they take blood from a vein in your arm. The colour startles you: it is much darker than the blood on TV. Why is that?',
+          hint: 'In a vein the blood flows towards the heart. So where has it just been?',
           options: [
-            'Blood from the left has to go round the whole body',
-            'On the left the oxygen is pressed into the blood',
-            'On the left the heart beats more often',
-            'Blood from the left goes past the lungs first',
+            'It is on its way back and has given off oxygen',
+            'It has just left the lungs and is full of oxygen',
+            'The blood has stood still in your arm for too long',
+            'It starts to clot in the tube straight away',
           ],
-          answer: 'Blood from the left has to go round the whole body',
-          why: 'The left pushes blood through the whole body, and that gives a lot of resistance. The right only has to reach the lungs, right beside the heart. Both chambers beat together, and the oxygen is already added in the lungs.',
+          answer: 'It is on its way back and has given off oxygen',
+          why: 'In a vein blood flows back to the right half of your heart. On the way it has given off oxygen to your arm, and oxygen-poor blood is a darker red. After the lungs it is bright red again. So the dark colour is normal and no sign that something is wrong.',
         },
         {
           q: 'You eat a sandwich. The nutrients have to get from that bread into your blood, so that your muscles can use them. Where does that mainly happen?',
@@ -762,6 +763,7 @@ export default {
           why: ['Relative says how much it changes compared with the start. Absolute says how many people really notice it.'],
           simpler: ['Half price sounds good. On a cheap pen you gain next to nothing, on an expensive car a great deal. So ask: half of what number?'],
           ask: ['r0', 'c0'],
+          model: { id: 'world.how.claims.risk', after: 0 },
         },
         {
           id: 'designs',
