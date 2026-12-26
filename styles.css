@@ -884,7 +884,7 @@ p.lesson-grown { margin: 8px 0 0; }
 .coming-row { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-sm); overflow-wrap: break-word; min-width: 0; }
 .topic-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
 .lesson .card { margin-bottom: 12px; }
-.teach-text { font-size: var(--text-md); line-height: 1.75rem; margin: 8px 0; } /* 28 px, and it grows with large text */
+.teach-text { font-size: var(--text-md); line-height: calc(28 / 18); margin: 8px 0; } /* 28 px at 18 px text, and it grows with larger text */
 .teach-text p { margin: 0 0 0.8em; white-space: pre-line; } /* a single line break in the content (steps, checks, rows of a file) stays a line break */
 .teach-text p:last-child { margin-bottom: 0; }
 /* "• " lines in learning text: a real list, in the teach text, the why, the simpler text and a situation */

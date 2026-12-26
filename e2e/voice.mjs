@@ -94,8 +94,12 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   await page.waitForTimeout(4500);
   await page.getByRole('button', { name: 'Stop' }).click();
   await page.locator('.take-strip, .voice-part .notice').first().waitFor({ timeout: 10000 });
+  await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
   const drawn = await page.locator('.take-strip').count();
   check(drawn === 1, 'the take is drawn');
+  check(await page.locator('.voice-part .fc-back .take-strip').count() === 1 && await page.locator('.voice-part .btn-primary').count() === 0, 'the take turned the card; no filled button on the back');
+  const small = await page.locator('.voice-part .fc-back button').evaluateAll((els) => els.map((b) => Math.round(b.getBoundingClientRect().height)).filter((h) => h < 44));
+  check(!small.length, `tap areas on the back under 44 px: ${small}`);
   check(await page.evaluate(() => window.__liveTracks) === 0, 'the microphone is released after the take');
   await noOverflow(page, 'voice step with a take');
   await page.screenshot({ path: `${out}/voice-360-take.png`, fullPage: true });
@@ -227,6 +231,7 @@ for (const width of [320, 360, 390]) {
   await page.waitForTimeout(4500);
   await page.getByRole('button', { name: 'Stop' }).click();
   await page.locator('.take-strip, .voice-part .notice').first().waitFor({ timeout: 10000 });
+  await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
   check(await page.evaluate(() => window.__liveTracks) === 0, 'pitch: the microphone is released after the take');
   const log = await page.evaluate(() => window.__app.state.voiceLog);
   check(log.length === 1 && log[0].kind === 'hold' && log[0].partId === 'comfort' && log[0].lessonId === PITCH, `pitch: one hold take logged ${JSON.stringify(log.map((l) => [l.kind, l.partId]))}`);
@@ -306,6 +311,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
     await page.waitForTimeout(4500);
     await page.getByRole('button', { name: 'Stop' }).click();
     await page.locator('.take-strip').waitFor({ timeout: 10000 });
+    await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released after the take`);
     if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   } else {

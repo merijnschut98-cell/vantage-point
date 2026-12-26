@@ -1314,6 +1314,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       await page.waitForTimeout(500); // sooner is the second tap of a double tap, which ends nothing
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
       check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'the microphone is off');
       check(await page.locator('.voice-facts li', { hasText: 'Antwoord 2' }).count() === 1, 'the seconds before each answer are shown');
       const log = await page.evaluate(() => window.__app.state.voiceLog);
@@ -1399,6 +1400,7 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       await page.waitForTimeout(2500);
       await btn('Klaar').click();
       await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
       // the beeps of the fake microphone may be less than three seconds of voice: then he says he said it aloud
       if (await btn('Ik zei het hardop').count()) { check(await page.locator('.voice-after').count() === 0, 'what was in it waits for a real answer'); await btn('Ik zei het hardop').click(); }
       await page.locator('.voice-after').waitFor({ timeout: 5000 });

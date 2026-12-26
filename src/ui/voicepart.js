@@ -352,7 +352,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
         h('p', { class: 'reply-who' }, t('replyThey')),
         readable(i) ? h('p', { class: 'reply-text', lang: app.lang }, v.lines[i])
           : [h('p', { class: 'reply-ear' }, t('replyEarFirst')), h('p', { class: 'sr-only', lang: app.lang }, v.lines[i])],
-        i === turn && voiceSupported && !(side === 'back') ? h('button', { type: 'button', class: 'btn btn-quiet small reply-hear', 'data-f': 'hear', 'aria-disabled': speaking ? 'true' : null, onclick: () => hear() }, ico('volume-2'), ' ', t('replyHear')) : null,
+        i === turn && voiceSupported ? h('button', { type: 'button', class: 'btn btn-quiet small reply-hear', 'data-f': 'hear', 'aria-disabled': speaking ? 'true' : null, onclick: () => hear() }, ico('volume-2'), ' ', t('replyHear')) : null,
         readable(i) ? null : h('button', { type: 'button', class: 'btn btn-quiet small reply-hear', 'data-f': 'read', onclick: readAlong }, t('replyRead'))));
       const now = i === turn && !analysis && !spoken();
       out.push(h('div', { class: `reply-turn${now && recording ? ' reply-on' : ''}${fresh && i === turn - 1 ? ' reply-flip' : ''}` },
