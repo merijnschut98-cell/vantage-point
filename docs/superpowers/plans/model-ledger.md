@@ -1394,3 +1394,30 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-26 | Test bank of world.how, 48 questions with short cards (median 59 words) | sonnet | - | - | - | opus review next |
 | 2026-12-26 | Repair of the 53 questions marked by the third sample | opus | - | - | - | 31 lesson, 22 bank; fresh reader next |
 | 2026-12-26 | Fresh read of the 53 repaired questions | opus | - | - | - | 48 clear, 5 doubtful, no wrong key; all repaired |
+| 2026-12-26 | Review of the world.how test bank, with blueprint | opus | - | - | - | 34 of 48 clear at first; all repaired, order pen/112 put right |
+| 2026-12-26 | Cold read of the world.how test bank | opus | - | - | - | 44 of 48 clear, 4 reread, no wrong key; five rewritten |
+| 2026-12-26 | Pilot: five test banks on short cards (215 items) | opus | - | - | - | about 100 words per card to 60; blind comparison next |
+| 2026-12-26 | Blind comparison of old and short test questions, two readers | opus | - | - | - | clear 62% to 87%, giveaways 25 to 6, thinking 2.6 to 2.2: the others follow, with a rule on difficulty |
+| 2026-12-26 | The five short banks made harder without growing (76 items) | opus | - | - | - | own marks: thinking 2.5 to 2.8; fresh reader next |
+| 2026-12-26 | Short test banks pm.consult, outside, negotiate, stuck, devops | sonnet | - | - | - | too short, telegram style (45-49 words); rewrite by opus; writers of banks from now on opus |
+| 2026-12-26 | Fresh reading of the five short banks, 216 items | opus | - | - | - | 208 clear (96%), thinking 2.6, tempting 1.7, no wrong key; 19 repaired |
+| 2026-12-26 | Six drawings and model cards of world.how | opus | - | - | - | fire triangle, fronts, plume, circulation, risk dots, position; looked at, good |
+| 2026-12-26 | Short test banks eng.improve, flow, quality, process, spc | opus | - | - | - | 200 of 204 rewritten, about 90 to 62 words per card; fresh reader next |
+| 2026-12-26 | Rewrite of the five telegram-style Projects banks | opus | - | - | - | whole sentences, about 70 words per card; an unlawful runner-up (joint terms with competitors) taken out; fresh reader next |
+| 2026-12-26 | Fresh reading of the five Lean banks, 204 items | opus | - | - | - | 200 clear (98%), one wrong key repaired |
+| 2026-12-26 | Fresh reading of the five Projects banks, 204 items | opus | - | - | - | 192 clear (94%); 60 repaired, among them two sums that did not fit and a too weak key |
+| 2026-12-26 | Last cold read of 97 repaired bank questions | opus | - | - | - | 95 clear (98%); 19 repaired, 16 of them English only |
+| 2026-12-26 | Nine Lean drawings, five cards redrawn, nine questions as cases | opus | - | - | - | all checks green; opus review with cold read next |
+| 2026-12-26 | world.how wired into the app, drawing code reviewed | opus | - | - | - | 16 lessons, 88 parts, 156+48 questions, 15 cards; tests green |
+| 2026-12-26 | Review of the Lean model cards with cold read | opus | - | - | - | pictures true; three cards gave an answer away, three order questions made firm |
+| 2026-12-26 | Cards plan step 7: the screens after a speaking round | sonnet | - | - | - | built, unit tests green, smoke 191 of 192 on a busy machine; opus review next |
+| 2026-12-26 | Review of world.how wiring and new texts | opus | - | - | - | nothing lost in the move; five wordings repaired; ready |
+| 2026-12-26 | Model cards of the Quality module, three of ten | sonnet | - | - | - | seven wait for new drawings (model-shapes-wanted-6) |
+| 2026-12-26 | Short test banks pm.lead, perform, portfolio, itproject, agile, scaled | opus | - | - | - | 240 rewritten, about 80 to 62 words; fresh reader next |
+| 2026-12-26 | Fresh reading of six Projects banks, 240 items | opus | - | - | - | 233 clear (97%); 42 repaired, 87 more in English only |
+| 2026-12-26 | Short test banks eng.maintenance, safety, drawings, mechanics, moulding, cost | opus | - | - | - | 252 rewritten, about 90 to 67 words; fresh reader next |
+| 2026-12-26 | Short test banks eng.itbasics, cyber, ot, industry40, lines | opus | - | - | - | 211 of 212 rewritten; fresh reader next |
+| 2026-12-26 | Last cold read of 42 repaired Projects questions | opus | - | - | - | 39 clear; six repaired; English of all 240 read |
+| 2026-12-26 | Three Quality cards reviewed, seven more drawn (modelquality.js) | opus | - | - | - | all ten cards there; opus review next |
+| 2026-12-26 | Short test banks eng.gridbasics, gridops, gridplanning, switchgear, transformers | opus | - | - | - | 195 of 200 rewritten; N-1 rule changed on 1 Jan 2026 found; fresh reader next |
+| 2026-12-26 | Review of the screens after a speaking round | opus | - | - | - | day of counting, clock set back, damaged record and account switch repaired; smoke 194 ok |
