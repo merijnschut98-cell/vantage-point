@@ -646,9 +646,9 @@ export default {
         },
         {
           q: 'In a street solar panels switch themselves off because the voltage is too high. A technician wants to set the transformer one step (tap) lower, for the whole year. What should you measure first?',
-          options: ['The voltage at the end of the street, for a whole year', 'The voltage at the transformer, on one sunny afternoon', 'The power of the solar panels in the street', 'The power use of the street in a year'],
+          options: ['The voltage at the end of the street, for a whole year', 'The voltage at the transformer, on the sunniest day', 'The voltage at the end of the street, on the sunniest day', 'The voltage at the transformer, for a whole year'],
           answer: 'The voltage at the end of the street, for a whole year',
-          why: 'The new setting also applies on winter evenings, when the voltage is low instead. So you want to know the highest and the lowest point of the year, at the place where it is worst: the end of the street. Measure each phase separately there, because they can differ.',
+          why: 'The new setting also applies on winter evenings, when the voltage is low instead. So you want to know the highest and the lowest point of the year, where it is worst: at the end of the street. One sunny day is enough to understand the complaint, but not to choose the setting.',
         },
       ],
       practice: [
@@ -1292,10 +1292,10 @@ export default {
           why: 'The chance of failure is equal, so the consequence decides. If the older one fails, the nearby substation takes over the 2,000 homes. If the younger one fails, 300 homes have no power until it is replaced. Risk is chance times consequence, and the consequence also depends on whether there is a backup.',
         },
         {
-          q: 'A grid operator gives each transformer a score from 0 to 100 for its condition. Nobody knows yet how often a transformer with score 80 really fails. How do you turn the score into a probability?',
-          options: ['Rounding the score to whole numbers', 'Adding more inputs with smaller weights', 'Comparing the scores with real failures', 'Approval of the index by the regulator'],
-          answer: 'Comparing the scores with real failures',
-          why: 'You look at how many transformers with score 80 really failed in recent years. That share is the probability; this is called calibrating. Without that comparison you only know that 80 is worse than 60, not by how much.',
+          q: 'A grid operator gives each transformer a score from 0 to 100 for its condition. Higher is worse. It wants to know how likely it is that a transformer with score 80 fails this year. How does it find out?',
+          options: ['Divide the score by 100, so 80 becomes a chance of 80%', 'Have the weights in the score checked by technicians', 'Count how many with such a score really failed', 'Have the condition of more transformers measured'],
+          answer: 'Count how many with such a score really failed',
+          why: 'The share with score 80 that really failed in recent years is the probability. This is called calibrating. Without that comparison you only know that 80 is worse than 60, not by how much. Better weights or more measurements improve the ranking, but do not give a probability yet.',
         },
         {
           q: 'An old transformer gets hot each evening, and heat wears it out. A younger one of the same size, in another street, has it easy. Buying a new one takes a year. What can you do now?',
@@ -2024,10 +2024,10 @@ export default {
         {
           q: 'A table says that a cable can handle 300 amperes. A customer wants it laid in a new place and asks whether 300 is possible there too. What is the best answer?',
           kind: 'best',
-          options: ['Yes, as long as the copper gets no hotter than 90 °C', 'Yes, because the number belongs to the cable, not the place', 'No, in reality a cable can handle half at most', 'That depends on the ground, the depth and other cables there'],
+          options: ['Yes, as long as the copper gets no hotter than 90 °C', 'Yes, because the table already assumes the worst ground', 'That depends on the length, the voltage and the customers', 'That depends on the ground, the depth and other cables there'],
           answer: 'That depends on the ground, the depth and other cables there',
           close: 'Yes, as long as the copper gets no hotter than 90 °C',
-          why: 'The table assumes a certain ground and depth. If it ends up in dry sand or next to other cables, 300 is too much. The limit of 90 degrees is right, but answers another question: how hot may the copper get? Not: does this place manage that at 300?',
+          why: 'A cable has to lose its heat to the ground. The table assumes a certain ground and depth. If it ends up in dry sand or next to other cables, 300 is too much. The limit of 90 degrees is right, but does not say whether this place manages that at 300 amperes.',
         },
       ],
       situation: {
@@ -2671,9 +2671,9 @@ export default {
         {
           q: 'A transformer is going into the basement of a block of flats. The grid operator fills it with vegetable oil, not with ordinary mineral oil. Why?',
           hint: 'Look at where this transformer stands. Which risks weigh more there than in a field far from buildings?',
-          options: ['It catches fire less easily, and it can break down', 'It is cheaper than ordinary mineral oil', 'Then there is no need for a steel tank around the oil', 'It holds the heat of the transformer better'],
-          answer: 'It catches fire less easily, and it can break down',
-          why: 'People live above a basement, so fire counts most. Vegetable oil burns above 300 °C. And if there is a leak after all, the damage to the ground is smaller. It is dearer, though. The jargon is natural ester.',
+          options: ['It catches fire less easily, and breaks down if it leaks', 'It costs less than mineral oil, and is quicker to get', 'It stays thinner in the cold, and then flows better', 'It dampens the noise of the transformer for the residents'],
+          answer: 'It catches fire less easily, and breaks down if it leaks',
+          why: 'People live above a basement, so fire counts most. Vegetable oil has a fire point above 300 °C. And if there is a leak after all, the damage to the ground is smaller. It is dearer, though, and behaves differently in the cold. The jargon is natural ester.',
         },
         {
           q: 'A grid operator has to build many secondary substations (transformer kiosks) in a short time, with too few people. What does each measure help with most?',

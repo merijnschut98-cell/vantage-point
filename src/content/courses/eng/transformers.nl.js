@@ -647,9 +647,9 @@ export default {
         },
         {
           q: 'In een straat schakelen zonnepanelen zichzelf uit, omdat de spanning te hoog is. Een monteur wil de transformator een stand (aftakking) lager zetten, voor het hele jaar. Wat moet je eerst meten?',
-          options: ['De spanning aan het eind van de straat, een heel jaar lang', 'De spanning bij de transformator, op één zonnige middag', 'Het vermogen van de zonnepanelen in de straat', 'Het stroomverbruik van de straat in een jaar'],
+          options: ['De spanning aan het eind van de straat, een heel jaar lang', 'De spanning bij de transformator, op de zonnigste dag', 'De spanning aan het eind van de straat, op de zonnigste dag', 'De spanning bij de transformator, een heel jaar lang'],
           answer: 'De spanning aan het eind van de straat, een heel jaar lang',
-          why: 'De nieuwe stand geldt ook op winteravonden, als de spanning juist laag is. Je wilt dus het hoogste én het laagste punt van het jaar weten, op de plek waar het het ergst is: het eind van de straat. Meet daar elke fase apart, want ze kunnen verschillen.',
+          why: 'De nieuwe stand geldt ook op winteravonden, als de spanning juist laag is. Je wilt dus het hoogste én het laagste punt van het jaar weten, waar het het ergst is: aan het eind van de straat. Eén zonnige dag is genoeg om de klacht te begrijpen, maar niet om de stand te kiezen.',
         },
       ],
       practice: [
@@ -1294,10 +1294,10 @@ export default {
           why: 'De kans op uitval is gelijk, dus het gevolg beslist. Valt de oudste uit, dan neemt het buurstation de 2.000 huizen over. Valt de jongste uit, dan zitten 300 huizen zonder stroom tot hij vervangen is. Risico is kans maal gevolg, en bij het gevolg telt ook of er reserve is.',
         },
         {
-          q: 'Een netbeheerder geeft elke transformator een score van 0 tot 100 voor zijn conditie. Hoe vaak een transformator met score 80 echt kapotgaat, weet nog niemand. Hoe maak je van de score een kans?',
-          options: ['De score afronden op hele getallen', 'Meer invoer met kleinere gewichten', 'De scores naast de echte storingen leggen', 'Goedkeuring van de index door de ACM'],
-          answer: 'De scores naast de echte storingen leggen',
-          why: 'Je kijkt hoeveel transformatoren met score 80 de afgelopen jaren echt kapotgingen. Dat aandeel is de kans; dit heet kalibreren. Zonder die vergelijking weet je alleen dat 80 slechter is dan 60, niet hoeveel.',
+          q: 'Een netbeheerder geeft elke transformator een score van 0 tot 100 voor zijn conditie. Hoger is slechter. Hij wil weten hoe groot de kans is dat een transformator met score 80 dit jaar kapotgaat. Hoe komt hij daarachter?',
+          options: ['De score delen door 100, dus 80 wordt een kans van 80%', 'De gewichten in de score laten nakijken door monteurs', 'Tellen hoeveel met zo’n score er echt kapotgingen', 'De conditie van meer transformatoren laten meten'],
+          answer: 'Tellen hoeveel met zo’n score er echt kapotgingen',
+          why: 'Het aandeel met score 80 dat de afgelopen jaren echt kapotging, is de kans. Dit heet kalibreren. Zonder die vergelijking weet je alleen dat 80 slechter is dan 60, niet hoeveel. Betere gewichten of meer metingen maken de volgorde beter, maar geven nog geen kans.',
         },
         {
           q: 'Een oude transformator wordt elke avond heet, en van hitte slijt hij. Een jongere van dezelfde maat, in een andere straat, heeft het rustig. Een nieuwe kopen duurt een jaar. Wat kun je nu al doen?',
@@ -2028,10 +2028,10 @@ export default {
         {
           q: 'In een tabel staat dat een kabel 300 ampère aankan. Een klant wil hem op een nieuwe plek laten leggen en vraagt of 300 daar ook kan. Wat is het beste antwoord?',
           kind: 'best',
-          options: ['Ja, zolang het koper niet heter wordt dan 90 °C', 'Ja, want het getal hoort bij de kabel, niet bij de plek', 'Nee, een kabel kan in het echt hooguit de helft aan', 'Dat hangt af van de grond, de diepte en andere kabels daar'],
+          options: ['Ja, zolang het koper niet heter wordt dan 90 °C', 'Ja, want de tabel gaat al uit van de slechtste grond', 'Dat hangt af van de lengte, de spanning en het aantal klanten', 'Dat hangt af van de grond, de diepte en andere kabels daar'],
           answer: 'Dat hangt af van de grond, de diepte en andere kabels daar',
           close: 'Ja, zolang het koper niet heter wordt dan 90 °C',
-          why: 'De tabel gaat uit van een bepaalde grond en diepte. Ligt hij straks in droog zand of naast andere kabels, dan is 300 te veel. De grens van 90 graden klopt, maar beantwoordt een andere vraag: hoe heet mag het koper worden? Niet: haalt deze plek dat bij 300?',
+          why: 'Een kabel moet zijn warmte kwijt aan de grond. De tabel gaat uit van een bepaalde grond en diepte. Ligt hij straks in droog zand of naast andere kabels, dan is 300 te veel. De grens van 90 graden klopt, maar zegt niet of deze plek die bij 300 ampère haalt.',
         },
       ],
       situation: {
@@ -2678,9 +2678,9 @@ export default {
         {
           q: 'Er komt een transformator in de kelder van een flat. De netbeheerder vult hem met plantaardige olie, niet met gewone minerale olie. Waarom?',
           hint: 'Kijk waar deze transformator staat. Welke risico’s wegen daar zwaarder dan in een weiland ver van gebouwen?',
-          options: ['Die vat minder snel vlam, en breekt af als hij lekt', 'Die is goedkoper dan gewone minerale olie', 'Dan is er geen stalen bak om de olie nodig', 'Die houdt de warmte van de transformator beter vast'],
+          options: ['Die vat minder snel vlam, en breekt af als hij lekt', 'Die kost minder dan minerale olie, en is sneller te krijgen', 'Die olie blijft dunner in de kou, en stroomt dan beter', 'Die dempt het geluid van de transformator voor de bewoners'],
           answer: 'Die vat minder snel vlam, en breekt af als hij lekt',
-          why: 'Boven een kelder wonen mensen, dus telt brand het zwaarst. Plantaardige olie brandt pas boven 300 °C. En komt er toch een lek, dan is de schade voor de grond kleiner. Ze is wel duurder. In vaktaal heet ze natuurlijke ester.',
+          why: 'Boven een kelder wonen mensen, dus telt brand het zwaarst. Plantaardige olie heeft een brandpunt boven 300 °C. En komt er toch een lek, dan is de schade voor de grond kleiner. Ze is wel duurder en gedraagt zich anders in de kou. In vaktaal heet ze natuurlijke ester.',
         },
         {
           q: 'Een netbeheerder moet in korte tijd veel netstations (transformatorhuisjes) bouwen, met te weinig mensen. Waarmee helpt elke maatregel het meest?',

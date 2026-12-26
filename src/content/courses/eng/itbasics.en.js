@@ -783,26 +783,26 @@ export default {
       "recall": [
         {
           hint: 'Picture a building without a single inner door. What would worry you most about that?',
-          "q": "In a plant, office PCs, servers and machines all hang on one big network with nothing separating them, a flat network. What is the biggest risk of that?",
+          "q": "In a plant, office PCs, servers and machines all hang on one big network without separation, a flat network. The central switches are doubled and the cables are fast enough. What is then still the biggest risk?",
           "options": [
-            "The network gets too slow to handle all machine data",
-            "One infected computer can reach every machine",
-            "The plant runs out of IP addresses because all machines share one big network",
-            "The network is too expensive to maintain properly"
+            "One broken switch can stop all the machines",
+            "One infected computer can reach all the machines",
+            "One busy camera can slow down all the machines",
+            "One full server can shut out all the machines"
           ],
-          "answer": "One infected computer can reach every machine",
-          "why": "If one office PC gets infected, through an email for instance, nothing stops the infection on its way to the machines. With separate parts and a firewall between them, the damage stays in one part. Slowness is a nuisance, but it rarely stops a whole plant."
+          "answer": "One infected computer can reach all the machines",
+          "why": "If someone in the office opens an infected email, nothing stops the infection on its way to the machines. With separate parts and a firewall between them, the damage stays in one part. A broken switch is the big risk if there is just one central switch, but here a second one stands ready."
         },
         {
-          "q": "The database for machine readings (historian) receives a value from 3,000 measuring points every second, about 0.5 Mbit/s in total. The network cable can carry 1,000 Mbit/s. What is the right conclusion?",
+          "q": "The database for machine readings (historian) receives about 0.5 megabits per second from 3,000 measuring points together. The network cable can carry 1,000. You want more measuring points, and later cameras for quality inspection. What is right?",
           "options": [
-            "The network cable is nearly full, so a faster one is needed",
-            "The network cable is just big enough: no more measuring points will fit",
-            "The traffic is too small to matter, so bandwidth need not be looked at",
-            "The readings fill only a small part of the cable; camera images are heavier"
+            "For more measuring points the cable is too small, and for cameras too",
+            "For more measuring points there is just enough room, for cameras not",
+            "For more measuring points there is plenty of room, so for cameras too",
+            "For more measuring points there is plenty of room; check cameras separately"
           ],
-          "answer": "The readings fill only a small part of the cable; camera images are heavier",
-          "why": "About 0.5 Mbit/s is a fraction of 1,000 Mbit/s. Machine data is small; camera images for quality inspection can fill a connection."
+          "answer": "For more measuring points there is plenty of room; check cameras separately",
+          "why": "A measuring point sends one number per second, so together they fill just a fraction of the cable. A camera sends whole images and can fill a connection. So plenty of room now says nothing yet about cameras. Ask how much data one camera produces per second."
         },
         {
           "q": "You check a plant network for a single point of failure: a part that brings the whole plant to a halt when it fails. Which setup is that?",
@@ -816,15 +816,15 @@ export default {
           "why": "If all lines hang on one switch and it breaks, all lines stop. A part like that, with no spare, is called a single point of failure. A second power supply, a second fibre or a ring of switches prevents exactly that: if one fails, the other takes over."
         },
         {
-          "q": "A plant has one big network without any separation. You want to split it into shielded parts. What do you do first?",
+          "q": "A plant has one big network without separation, and the drawing of it is years old. You want to split the network into shielded parts. What do you do first?",
           "options": [
-            "Split the network in one weekend with a standard rule set",
-            "Measure and map the existing traffic for a few weeks",
-            "Buy a new firewall and let the supplier decide the rules",
-            "Replace the old machines first with new ones with better security"
+            "Close the border between office and production in a weekend",
+            "Measure the traffic between the devices for a few weeks",
+            "Put the oldest machines in a part of their own first",
+            "Have the supplier set up standard rules for the network"
           ],
-          "answer": "Measure and map the existing traffic for a few weeks",
-          "why": "Between all those devices run connections that nobody ever wrote down. If you simply put walls between them, something stops and you do not know why. So first measure for a few weeks who talks to whom. After that you know which connections have to stay open."
+          "answer": "Measure the traffic between the devices for a few weeks",
+          "why": "There are connections that nobody wrote down. If you simply put walls between them, something stops and you do not know why. After a few weeks of measuring you know which connections have to stay open. After that, the border between office and production is a good first step."
         },
         {
           "q": "You make a list of all devices in the plant network, an asset inventory. When a new security hole is reported, you want to see at once which devices are affected and whom to call. Which details do you put in it? Select all that apply.",
@@ -1709,13 +1709,13 @@ export default {
         {
           "q": "A short network outage stops a sensor from sending its readings to the server. The sensor uses store-and-forward. What happens to those readings?",
           "options": [
-            "The machine stops until the connection to the server is back",
-            "The readings are merged into one average per hour",
-            "The readings are kept locally and sent later",
-            "The system switches automatically to a second data centre"
+            "The readings still go to the server through a second cable",
+            "The readings go to a server in another data centre meanwhile",
+            "The readings wait near the sensor and are sent later",
+            "The readings are estimated later from the previous ones"
           ],
-          "answer": "The readings are kept locally and sent later",
-          "why": "Store-and-forward means keep and send on. The readings wait in memory near the sensor until the server can be reached again, so you miss nothing. If the outage lasts too long, that memory does fill up. Switching to a standby system is something else: failover."
+          "answer": "The readings wait near the sensor and are sent later",
+          "why": "Store-and-forward means keep and send on. The readings wait in memory near the sensor until the server can be reached again, so you miss nothing. If the outage lasts too long, that memory fills up. A second cable is called redundancy; switching to a standby system is called failover."
         },
         {
           "q": "A supplier promised a minimum availability in the contract (the SLA). The supplier misses it: your lines stood still for 8 hours. What do you usually get compensated?",
@@ -1729,15 +1729,15 @@ export default {
           "why": "SLA compensation is usually service credits: part of the monthly fee back, far below the real damage. Do the sum too: 99.9% a month allows 43 minutes of downtime, and they will not politely fall in the break."
         },
         {
-          "q": "The server of the production system (MES) has been running 100% of the time. Yet operators complain that orders often don’t come through. What is the best conclusion?",
+          "q": "The server of the production system (MES) ran the whole time this month and responds quickly. Yet on some days orders do not come through, for operators in all shifts. What is the best conclusion?",
           "options": [
-            "The operators are doing something wrong when they report their orders",
-            "The MES is 100% available, so technically nothing is wrong",
-            "The server must be replaced by a faster and much bigger one",
-            "Measure availability over the whole chain, not just the server"
+            "The operators need more explanation about reporting orders",
+            "The supplier of the server needs a stricter agreement",
+            "The server has too little capacity for the busiest days",
+            "The route from screen to business system must be measured"
           ],
-          "answer": "Measure availability over the whole chain, not just the server",
-          "why": "An order goes from the screen through the network to the server, and then through an interface to the business system. If one of those steps falters, the order does not get through, even though the server runs fine. So measure whether the operator can work, not whether one computer is on."
+          "answer": "The route from screen to business system must be measured",
+          "why": "An order goes from the screen through the network to the server, and through an interface to the business system. If one step falters, the order does not get through, even though the server runs fine. Explanation fits if it goes wrong for a few people, more capacity if the server gets slow."
         },
         {
           "q": "Last week the production system went down and the line stood still for four hours. You write a fallback procedure, so that next time the line can keep running. What do you put in it? Select all that apply.",
@@ -2580,15 +2580,15 @@ export default {
       "said": "What the data analyst says: “Your number is exactly three times too high. That’s fan-out: you tied stops and operators together through the order.”",
       "recall": [
         {
-          "q": "An analyst joins stops and operators to an order. The downtime minutes are now much higher than in the production system (MES), with no error message. What do you check first?",
+          "q": "An analyst joins stops and operators to orders. There is no error message, but for some orders the downtime minutes are now twice as high as in the production system (MES), for others three times. What do you check first?",
           "options": [
-            "Compare the number of rows before and after the join",
-            "Whether the database still has enough storage space on the server",
-            "Whether the report is set to the right time zone",
-            "Whether the operators still have an active account in the MES"
+            "Whether the join has added extra rows",
+            "Whether the MES contains duplicate stops",
+            "Whether some stops have no duration filled in",
+            "Whether hours and minutes were mixed up"
           ],
-          "answer": "Compare the number of rows before and after the join",
-          "why": "A join that repeats rows gives no error message. You see it in the row count: it is higher after the join than before."
+          "answer": "Whether the join has added extra rows",
+          "why": "If an order has two operators, each stop ends up in the table twice; with three operators, three times. So count the rows before and after the join. Duplicate stops in the MES would already count there too. A mistake with hours gives the same factor each time, and an empty duration lowers the total."
         },
         {
           "q": "In some rows the column with downtime minutes holds NULL. How do you read that, before you calculate an average?",
@@ -3546,15 +3546,15 @@ export default {
           "why": "If the ERP looks for a field that no longer exists, nothing comes in. A new middle number should not break anything, but the list says otherwise here, and it wins. Watching on day one is too late: you are already missing reports. A version of your own means work again at every update."
         },
         {
-          "q": "The PC that controls a machine runs Windows 10, an ordinary edition that gets no more free updates. The machine software doesn’t run on Windows 11 and the machine will be replaced in summer 2028. What is the soundest plan?",
+          "q": "The PC of a machine runs an ordinary Windows 10, which gets no more free security updates. The machine software does not work on Windows 11. The machine will be replaced in summer 2028. What is the soundest plan?",
           "options": [
-            "Buy paid updates (ESU) up to October 2028 and shield the PC well",
-            "Leave it as it is: a PC that has run fine for years will keep running fine",
-            "Upgrade it to Windows 11 anyway and ask the machine builder to fix what breaks",
-            "Connect it to the internet so it can still fetch the last free updates by itself"
+            "Buy paid updates until the replacement, and shield the PC",
+            "Buy paid updates, and put the PC on the office network",
+            "Shield the PC, and skip updates until the replacement",
+            "Replace the PC now with a Windows 11 one, and move the software"
           ],
-          "answer": "Buy paid updates (ESU) up to October 2028 and shield the PC well",
-          "why": "Paid Extended Security Updates run to October 2028, so they cover the PC until the machine goes. Shielding limits the damage if something gets through anyway. An upgrade the machine software doesn’t support can stop the line."
+          "answer": "Buy paid updates until the replacement, and shield the PC",
+          "why": "Paid updates (Extended Security Updates) run to October 2028, so long enough. Shielding limits the damage if something gets in anyway. Shielding alone leaves known holes open for years; that is the last resort when no updates are for sale any more. Windows 11 is right as soon as the machine software works on it."
         },
         {
           "q": "An update of the production system (MES) starts on Saturday. On Monday at 06:00 the lines must run. Restoring the old version takes 4 hours, checking it afterwards 2 hours. Until when can you still decide to go back?",

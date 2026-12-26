@@ -772,15 +772,15 @@ export default {
           "why": "Aan uiteenlopen ligt het niet, want de eerste score is goed. Dan blijft over dat alle metingen er even ver naast zitten. Dat kun je meestal bijstellen. De scores heten Cg (alleen spreiding) en Cgk (spreiding en afwijking)."
         },
         {
-          "q": "Een rapport zegt: van de spreiding in je metingen komt 30% van het meetmiddel, gerekend in standaardafwijkingen. Een collega zegt: “Dan komt dus 70% van de onderdelen.” Alleen varianties, de kwadraten, mag je optellen tot 100%. Heeft hij gelijk?",
+          "q": "Een rapport zegt: het meetmiddel geeft 30% van de spreiding, gerekend in standaardafwijkingen. Een collega denkt: “Dus 70% komt van de onderdelen.” Maar alleen kwadraten (varianties) tellen op tot 100%. Welk deel komt in kwadraten van de onderdelen?",
           "options": [
-            "Ja: samen moeten het meetmiddel en de onderdelen 100% zijn",
-            "Nee: 30% is het deel van de onderdelen dat je afkeurt",
-            "Nee: het meetmiddel is goed voor 9% en de onderdelen voor 91%",
-            "Nee: andersom, de onderdelen zijn goed voor 30% van het geheel"
+            "Zo’n 70%, want samen moeten de delen op 100% uitkomen",
+            "Zo’n 45%, want een klein deel wordt in kwadraten groter",
+            "Zo’n 90%, want een klein deel wordt in kwadraten kleiner",
+            "Zo’n 40%, want het meetmiddel telt in kwadraten dubbel"
           ],
-          "answer": "Nee: het meetmiddel is goed voor 9% en de onderdelen voor 91%",
-          "why": "Het kwadraat van 0,3 is 0,09, dus 9% van de variantie komt van het meetmiddel en 91% van de onderdelen. Een meetmiddel met “30%” is dus minder erg dan het klinkt. Toch keuren veel klanten boven 30% af, omdat hun handboek die grens zo stelt."
+          "answer": "Zo’n 90%, want een klein deel wordt in kwadraten kleiner",
+          "why": "Het kwadraat van 0,3 is 0,09. Van het meetmiddel komt dus maar 9%, en van de onderdelen 91%. Bij delen die je gewoon mag optellen, had de collega gelijk. Een meetmiddel met “30%” is dus minder erg dan het klinkt. Toch keuren veel klanten boven 30% af, omdat hun handboek die grens zo stelt."
         },
         {
           "q": "Bij een trekproef breekt elk proefstuk, dus je kunt het maar één keer meten. Elke operator test daarom eigen, bijna gelijke proefstukken. Waarom lijkt het meetmiddel dan vaak slechter dan het is?",
@@ -1683,13 +1683,13 @@ export default {
         {
           "q": "Een sensor meet elke seconde een temperatuur. Elke meting lijkt sterk op de vorige, want zo snel verandert het product niet. Een gewone regelkaart geeft daardoor veel loos alarm. Welke aanpak past?",
           "options": [
-            "De gewone grenzen houden en het vele alarm accepteren",
-            "De grenzen net zo lang verbreden tot het alarm stopt",
-            "Minder vaak meten, of de afwijking van een voorspelling tonen",
-            "Een kaart maken van het aantal seconden buiten de eis"
+            "Vaker meten, en van vijf metingen het gemiddelde tonen",
+            "Bredere grenzen kiezen, tot het loos alarm ophoudt",
+            "Minder vaak meten, of het verschil met een voorspelling tonen",
+            "Minder regels gebruiken, en kleine signalen overslaan"
           ],
-          "answer": "Minder vaak meten, of de afwijking van een voorspelling tonen",
-          "why": "Metingen vlak na elkaar verschillen weinig, dus de kaart krijgt te smalle grenzen. Meet je minder vaak, dan zie je de echte schommeling. Je kunt ook een model de volgende waarde laten voorspellen en uitzetten wat overblijft: het residu."
+          "answer": "Minder vaak meten, of het verschil met een voorspelling tonen",
+          "why": "Metingen vlak na elkaar verschillen weinig, dus de kaart krijgt te smalle grenzen. Meet je minder vaak, dan zie je de echte schommeling. Een model kan ook de volgende waarde voorspellen; je zet dan uit wat overblijft, het residu. Vijf metingen vlak na elkaar middelen lost niets op: ze lijken nog steeds op elkaar."
         },
         {
           "q": "Op een DNOM-kaart delen artikelen een kaart: je zet van elk de afwijking van zijn eigen doel uit. Welke artikelen mogen zo’n kaart delen? Kies alle juiste antwoorden.",
@@ -2591,15 +2591,15 @@ export default {
           "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze op elkaar en is het resultaat mooi. Met vijftig op een rij is dat nog zo. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
         },
         {
-          "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim het proces binnen de eisen past. De leverancier mag het zelf aantonen. Wat moet er zeker nog bij staan?",
+          "q": "In het contract eist een klant “Cpk minstens 1,33”: dat zegt hoe ruim een proces binnen de eisen past. De leverancier toont het zelf aan. Wat moet erbij, zodat het cijfer iets zegt over de leveringen van het hele jaar?",
           "options": [
-            "Dat het cijfer van jaar tot jaar moet stijgen",
-            "Hoeveel procent foute stuks er bij een Cpk van 1,33 hoort",
-            "Hoeveel stuks, over welke periode, en wat als het niet lukt",
-            "Dat de directeur van de leverancier het rapport tekent"
+            "Welk cijfer er volgend jaar geldt, en het jaar daarna",
+            "Hoeveel foute stuks erbij horen, en wie die uitzoekt",
+            "Hoeveel stuks hij meet, en over welke periode dat is",
+            "Hoe goed zijn meetmiddel is, en wanneer dat is geijkt"
           ],
-          "answer": "Hoeveel stuks, over welke periode, en wat als het niet lukt",
-          "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker. Leg dus vast hoeveel stuks hij meet, over welke periode, en wat er gebeurt als hij het niet haalt. Anders krijg je een mooi cijfer dat niets zegt over je leveringen."
+          "answer": "Hoeveel stuks hij meet, en over welke periode dat is",
+          "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker, ook met een geijkt meetmiddel. Met een aantal en een periode tellen ook andere ploegen en partijen mee. Wie foute stuks uitzoekt, is ook een goede afspraak, maar maakt het cijfer niet betrouwbaarder."
         },
         {
           "q": "Een klant eist een Cpk van 1,67. Dat cijfer zegt hoe ruim je maten binnen de grenzen blijven. Jullie halen het net niet en maken maar 300 stuks per jaar. Welke voorstellen zijn verstandig? Kies alle juiste antwoorden.",
@@ -3448,16 +3448,16 @@ export default {
       "said": "Wat engineers zeggen: “Honderdveertig kaarten en negen procent reactie. Laten we tachtig kaarten draaien waar mensen echt op reageren.”",
       "recall": [
         {
-          "q": "Een fabriek telt bij hoeveel signalen op haar regelkaarten iemand heeft opgeschreven wat de oorzaak was en wat hij deed. Dat is 95%. Wat zegt dat?",
-          "hint": "Kijk wat er geteld wordt: bij hoeveel van de signalen er iets vastgelegd wordt. Wat zegt een hoog aandeel dan over de kaarten?",
+          "q": "Een fabriek telt bij hoeveel signalen op haar regelkaarten iemand opschreef wat de oorzaak was en wat er is gedaan. Dat is 95%. Wat mag je daaruit opmaken?",
+          "hint": "Lees precies welke twee dingen er geteld en gedeeld worden. Welke conclusie heeft geen ander gegeven nodig?",
           "options": [
-            "De software geeft te veel alarmen voor de operators",
-            "Er zijn weinig signalen, omdat de grenzen te ruim staan",
-            "De kaarten worden echt gebruikt om het proces te sturen",
-            "De kaarten worden vooral voor de vorm ingevuld"
+            "Het proces is stabiel, want signalen worden snel opgelost",
+            "De grenzen staan goed, want er is weinig loos alarm",
+            "De kaarten worden gebruikt, want op signalen volgt actie",
+            "Het product is goed, want 95% van de signalen is opgelost"
           ],
-          "answer": "De kaarten worden echt gebruikt om het proces te sturen",
-          "why": "Bij bijna elk signaal ging iemand kijken en deed er iets mee. Dan helpt een kaart om fouten te voorkomen. Staat er bij maar 1 op de 10 signalen iets, dan worden er punten gezet voor de vorm. Over het aantal signalen zegt dit percentage niets."
+          "answer": "De kaarten worden gebruikt, want op signalen volgt actie",
+          "why": "Bij bijna elk signaal ging iemand kijken en deed er iets mee. Dat is precies waar een kaart voor is. Over het proces zelf zegt dit percentage niets: er kunnen veel of weinig signalen zijn geweest. Of het proces stabiel is, zie je aan het aantal signalen op de kaart."
         },
         {
           "q": "Een fabriek wil bij één kenmerk de regelkaart vervangen door een controle af en toe. Ppk zegt hoe ruim een proces binnen de eisen past; 1,33 is gangbaar. Bij welk kenmerk kan het het best?",
@@ -3472,16 +3472,16 @@ export default {
           "why": "Een jaar zonder verandering en veel ruimte tot de grens: de kaart vertelt daar bijna niets nieuws. Bij de andere kan het snel misgaan. Een veiligheidskenmerk met een signaal of een nieuw proces moet je juist vaak bekijken."
         },
         {
-          "q": "IATF 16949 is de kwaliteitsnorm voor autoleveranciers. Een auditor bekijkt bij jullie een regelkaart met een paar signalen. Wat wil hij daarnaast zien?",
+          "q": "IATF 16949 is de kwaliteitsnorm voor autoleveranciers. Een auditor bekijkt bij jullie een regelkaart. Er staan drie signalen op: punten buiten de grenzen. Waar vraagt hij vanwege die signalen naar?",
           "hint": "De auditor wil weten of de kaart meer is dan papier aan de muur. Aan welk spoor zie je dat mensen ermee werken?",
           "options": [
-            "Een geprint exemplaar van het AIAG-handboek SPC bij elke lijn",
-            "De regelgrenzen die elke maand opnieuw zijn berekend",
-            "Handtekeningen van de plantmanager op elke kaart",
-            "Notities van wat er na elk signaal is gedaan"
+            "De berekening waar de grenzen op de kaart uit komen",
+            "Het opleidingsbewijs van wie de punten heeft gezet",
+            "Het klachtenoverzicht van de klant over die weken",
+            "De notities van wat er na die punten is gedaan"
           ],
-          "answer": "Notities van wat er na elk signaal is gedaan",
-          "why": "Een regelkaart helpt pas als iemand op een signaal ingrijpt. De norm vraagt daarom een reactieplan, en bewijs dat je het volgt: wat was de oorzaak, wat is er gedaan, en waar zijn de verdachte stuks gebleven? Een handtekening laat dat niet zien."
+          "answer": "De notities van wat er na die punten is gedaan",
+          "why": "Een regelkaart helpt pas als iemand op een signaal ingrijpt. De norm vraagt daarom een reactieplan, en bewijs dat je het volgt: wat was de oorzaak, wat is er gedaan, en waar zijn de verdachte stuks gebleven? De berekening van de grenzen kan ook aan bod komen, maar toont niet dat er is gereageerd."
         },
         {
           "q": "Software kan regelkaarten bewaken en alarm slaan volgens acht verschillende regels. Een fabriek zet alle regels aan, voor elke maat van elk onderdeel. Wat is het grootste risico?",

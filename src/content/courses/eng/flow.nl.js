@@ -635,11 +635,11 @@ export default {
           why: 'Je kunt geen deel van een operator aannemen. Vijf geeft wachttijd, vier vraagt overwerk of een betere balans, en die twee weeg je tegen elkaar af. De takt komt uit de vraag, dus die kun je niet inkorten om iemand vol te krijgen.',
         },
         {
-          q: 'Een lijn moet de ene week 500 stuks maken en de andere week 900. Telkens zijn er andere aantallen mensen nodig. Een collega stelt heijunka voor, een aanpak die de oorzaak wegneemt. Wat houdt die in?',
-          hint: 'Kijk waar de wisselingen vandaan komen. Pakt de maatregel alleen het gevolg aan, of de oorzaak?',
-          options: ['De lijn sneller zetten in de weken met 900 stuks', 'Uitzendkrachten achter de hand houden voor drukke weken', 'De beste operators inzetten in de weken met 900 stuks', 'De orders zo spreiden dat er elke week ongeveer 700 zijn'],
-          answer: 'De orders zo spreiden dat er elke week ongeveer 700 zijn',
-          why: 'De andere drie maatregelen helpen je door een drukke week heen, maar de pieken blijven. Spreid je het werk, dan kun je elke week met dezelfde mensen en dezelfde werkverdeling draaien. Wel heb je een kleine voorraad nodig om de verschillen op te vangen.',
+          q: 'Een lijn moet de ene week 500 stuks maken en de andere week 900, en heeft dus telkens andere aantallen mensen nodig. Een collega wil die schommeling zelf wegnemen met heijunka. Wat stelt hij voor?',
+          hint: 'Drie van de plannen helpen je om te gaan met wisselende weken. Wat verandert er aan de weken zelf?',
+          options: ['Voor beide aantallen vooraf een werkverdeling klaarleggen', 'Overuren in de ene week ruilen tegen vrije uren in de andere', 'Operators opleiden zodat ze meer stations aankunnen', 'De orders spreiden tot ongeveer 700 stuks per week'],
+          answer: 'De orders spreiden tot ongeveer 700 stuks per week',
+          why: 'Heijunka maakt de vraag aan de lijn gelijkmatig, zodat je met dezelfde mensen en werkverdeling kunt draaien. Wel heb je een kleine voorraad nodig om verschillen op te vangen. Een vooraf gemaakte verdeling of breed opgeleide mensen zijn goed als de vraag blijft schommelen, maar de schommeling zelf blijft dan.',
         },
       ],
       practice: [
@@ -1252,10 +1252,10 @@ export default {
       said: 'Wat engineers zeggen: “Op kostprijs lijkt die order verliesgevend, maar hij komt niet op de laser. Hij draait op de kantbank, en die heeft ruimte.”',
       recall: [
         {
-          q: 'De bottleneck zit vol met verkochte orders. Product P levert per stuk meer throughput op (prijs min materiaal), maar product Q vraagt per stuk veel minder tijd op de bottleneck. Waarop rangschik je ze?',
-          options: ['Op throughput per minuut op de bottleneck, dus Q kan boven P komen', 'Op throughput per stuk, want het hogere cijfer levert de fabriek meer op', 'Op volledige kostprijs, want het product met de laagste kostprijs wint', 'Op de marge per stuk, want de hoogste marge wint'],
-          answer: 'Op throughput per minuut op de bottleneck, dus Q kan boven P komen',
-          why: 'Bij een volle bottleneck rangschik je op throughput (prijs min materiaal) per knelpuntminuut. Een product met minder throughput per stuk maar veel minder minuten kan per bottleneckuur meer opleveren; de kostprijs weegt elk uur even zwaar.',
+          q: 'De bottleneck, de machine die het tempo van de fabriek bepaalt, zit vol met verkochte orders. Product P brengt per stuk meer op, maar product Q vraagt per stuk veel minder tijd op die machine. Waarop rangschik je ze?',
+          options: ['Op prijs min materiaal, per minuut op de bottleneck', 'Op prijs min materiaal, per verkocht stuk', 'Op marge na lonen, per minuut op bottleneck en rest', 'Op prijs min de volledige kostprijs, per verkocht stuk'],
+          answer: 'Op prijs min materiaal, per minuut op de bottleneck',
+          why: 'De minuten op de bottleneck zijn schaars, dus je wilt per minuut zoveel mogelijk verdienen. Daardoor kan Q boven P komen. Prijs min materiaal heet throughput. Per stuk rangschikken is goed als er machinetijd over is en je maar een beperkt aantal stuks kunt verkopen.',
         },
         {
           q: 'De langzaamste machine van de fabriek staat een uur stil. Er wachten klanten op de producten. Hoe reken je uit wat dat uur de fabriek kost?',
@@ -1264,10 +1264,10 @@ export default {
           why: 'De gemiste stuks worden nergens meer ingehaald, dus je loopt de hele verkoopprijs mis. Alleen het materiaal hoefde je niet te kopen. Lonen en huur betaal je toch. Prijs min materiaal heet throughput, en de langzaamste machine de bottleneck.',
         },
         {
-          q: 'Een klant biedt minder dan de kostprijs: het materiaal plus een deel van de vaste kosten. De order past op machines met ruime reserve. Wat doe je?',
-          options: ['Weigeren, want de prijs dekt de volledige kostprijs van de order niet', 'Pas aannemen als de klant de volledige kostprijs betaalt', 'Aannemen als de prijs boven het materiaal ligt en de bottleneck vrij blijft', 'Laten liggen tot de kostprijs van het product omlaag is gegaan'],
-          answer: 'Aannemen als de prijs boven het materiaal ligt en de bottleneck vrij blijft',
-          why: 'De vaste kosten betaal je toch, met of zonder deze order. Ligt de prijs boven het materiaal en andere kosten per stuk, dan levert elk stuk geld op dat je anders misloopt. Dat klopt zolang de order geen tijd van de bottleneck vraagt.',
+          q: 'Een klant biedt minder dan de kostprijs, maar meer dan het materiaal en de vracht kosten. De order past op machines met ruime reserve en komt niet langs de bottleneck, de machine die het tempo bepaalt. Wat adviseer je?',
+          options: ['Weigeren, want de order betaalt te weinig mee aan huur en lonen', 'Weigeren, want de order kost tijd die je anders kunt verkopen', 'Aannemen, want de order brengt meer op dan hij extra kost', 'Aannemen, want de kostprijs daalt vanzelf bij meer volume'],
+          answer: 'Aannemen, want de order brengt meer op dan hij extra kost',
+          why: 'Huur en lonen betaal je toch, met of zonder deze order. Wat er boven materiaal en vracht overblijft, zou je anders mislopen. Weigeren is goed als de order tijd kost op een volle bottleneck, want dan verdringt hij beter werk. Als vaste prijs voor alles werkt dit niet: huur en lonen moeten wel betaald worden.',
         },
         {
           q: 'Een machine met veel tijd over staat een uur stil. De langzaamste machine van de fabriek draait gewoon door, want er ligt nog genoeg werk voor haar. Hoeveel omzet loopt de fabriek mis?',
@@ -1276,11 +1276,11 @@ export default {
           why: 'Hoeveel er uitkomt, hangt af van de langzaamste machine, en die merkt er niets van. De andere haalt het uur later in. Duurt de stilstand zo lang dat het werk vóór de langzaamste opraakt, dan kost het wel geld.',
         },
         {
-          q: 'In de Theory of Constraints kijk je wat één extra verkocht stuk oplevert: de throughput. Een product wordt voor €200 verkocht en kost €140 aan materiaal en vracht. Wat is de throughput per stuk?',
+          q: 'Throughput is het geld dat je extra overhoudt als je één stuk meer verkoopt (Theory of Constraints). Een product kost de klant €200. Materiaal en vracht kosten €140, lonen en huur €20 per stuk. Wat is de throughput per stuk?',
           hint: 'Welke kosten maak je alleen als je dit ene stuk verkoopt? Lonen en huur betaal je toch wel.',
-          options: ['€200 throughput, de volledige verkoopprijs', '€60, wat overblijft na de variabele kosten', '€140, het materiaal en de vracht', 'Minder dan €60, na aftrek van een deel van de lonen'],
-          answer: '€60, wat overblijft na de variabele kosten',
-          why: 'Van de €200 gaat €140 meteen naar materiaal en vracht. Er blijft €60 over om lonen, huur en winst van te betalen. De lonen trek je hier niet af, want die betaal je ook als je dit stuk niet verkoopt.',
+          options: ['€200', '€60', '€180', '€40'],
+          answer: '€60',
+          why: 'Van de €200 gaat €140 meteen naar materiaal en vracht, dus er blijft €60 over. De lonen en de huur trek je hier niet af, want die betaal je ook als je dit stuk niet verkoopt. Met die €20 eraf krijg je €40: dat is de winst volgens de gewone kostprijs.',
         },
       ],
       practice: [
@@ -1906,10 +1906,10 @@ export default {
       said: 'Wat engineers zeggen: “Tien OEE-punten op de pers is een zesde machine. Die koop je niet voor de prijs van een SMED-workshop en een onderhoudsplan.”',
       recall: [
         {
-          q: 'Door minder haperingen kan een machine 32 goede stuks per week meer maken. Een collega rekent meteen uit hoeveel extra omzet dat is. Wat controleer je eerst?',
-          options: ['Of andere machines in de fabriek het nog beter doen', 'Of deze machine de rest ophoudt en er klanten wachten', 'Hoeveel er jaarlijks op de machine wordt afgeschreven', 'Wat de kostprijs van één stuk is'],
-          answer: 'Of deze machine de rest ophoudt en er klanten wachten',
-          why: 'Zijn er geen klanten voor, of kan een andere machine het niet bijhouden, dan verkoop je geen stuk meer. Dan scheelt het nog wel uren, en dat bespaart kosten. Omzet krijg je er pas bij als deze machine de bottleneck is.',
+          q: 'Door minder haperingen kan een machine al maanden 32 goede stuks per week meer maken. Een collega vermenigvuldigt dat met de verkoopprijs en noemt het extra omzet. Wat controleer je eerst?',
+          options: ['Of de verkoopprijs dit jaar gelijk is gebleven', 'Of de fabriek op deze machine wachtte met orders', 'Of de haperingen misschien weer terugkomen', 'Of de materiaalkosten van die stuks er al af zijn'],
+          answer: 'Of de fabriek op deze machine wachtte met orders',
+          why: 'Alleen als deze machine de rest ophield en er orders wachtten, verkoop je de extra stuks. Anders maak je dezelfde orders in minder uren: dat bespaart kosten, maar is geen omzet. Materiaal trek je af om te weten wat de extra omzet echt oplevert. Dat is de stap erna.',
         },
         {
           q: 'Van alles wat een machine in haar geplande tijd zou kunnen maken, kwam eerst 50% er echt goed uit. Nu is dat 60%, in evenveel tijd. Hoeveel meer goede stuks zijn dat?',
@@ -1924,10 +1924,10 @@ export default {
           why: 'Meer maken heeft geen zin als niemand het koopt. Maar het werk is eerder klaar, en die uren kun je gebruiken voor onderhoud, een ander product of minder ploegen. Was deze machine de langzaamste en wachtten er klanten, dan had het meer omzet opgeleverd.',
         },
         {
-          q: 'Een fabriek geeft elke machine een score voor hoeveel goeds ze maakt in de geplande tijd: de OEE. De machines en producten verschillen sterk. Welk doel voor volgend jaar is het beste?',
-          options: ['85% op de machines, want dat geldt als wereldklasse', 'Zo dicht mogelijk bij 100% op de machines', 'Per machine beter dan nu, te beginnen bij het grootste verlies', 'Het gemiddelde van machines in de sector, uit een recent rapport'],
-          answer: 'Per machine beter dan nu, te beginnen bij het grootste verlies',
-          why: 'Een machine die vaak wordt omgebouwd, kan niet hetzelfde halen als een die weken hetzelfde maakt. Vergelijk haar dus met zichzelf. Het cijfer van de sector is leuk om te weten, en bruikbaar als iedereen hetzelfde meet. Dat is bijna nooit zo.',
+          q: 'De OEE is een score voor hoeveel goeds een machine maakt in haar geplande tijd. In een fabriek verschillen de machines en producten sterk, en ook de oorzaken van tijdverlies. Welk doel voor volgend jaar is het beste?',
+          options: ['De machines gaan samen naar 85%, want dat geldt als wereldklasse', 'De machines gaan ieder vijf punten omhoog, zodat het eerlijk is', 'De machines pakken ieder hun grootste verlies aan, vanaf hun eigen score', 'De machines gaan naar de score van de beste machine in de fabriek'],
+          answer: 'De machines pakken ieder hun grootste verlies aan, vanaf hun eigen score',
+          why: 'Een machine die vaak wordt omgebouwd, kan niet hetzelfde halen als een die weken hetzelfde maakt. Begin dus bij haar eigen score en haar grootste verlies. Vijf punten erbij lijkt eerlijk, maar is voor de ene makkelijk en voor de andere onhaalbaar. Eén score voor alle past alleen bij gelijke machines en producten.',
         },
         {
           q: 'Stel dat de OEE van een machine, haar score in procenten, één punt omhoog gaat. Wat bepaalt hoeveel extra goede stuks per week dat oplevert?',
@@ -2561,16 +2561,16 @@ export default {
       said: 'Wat engineers zeggen: “We plannen nu op leverdatum, dus gaan we drie keer per week van zwart naar wit. Met een wiel is dat één keer.”',
       recall: [
         {
-          q: 'Een machine maakt tien producten in een vaste volgorde die zich herhaalt, een productwiel. Per week is er 15 uur voor ombouwen. De directie wil dat elk product vaker aan de beurt komt. Wat helpt het meest?',
-          options: ['De series langer maken, zodat een ronde meer van de producten maakt', 'De omstelling korter maken: dezelfde uren kopen dan meer rondes van het wiel', 'Meer producten op het wiel zetten, zodat een omstelling meer output dient', 'Op leverdatum plannen in plaats van in vaste volgorde, zodat producten komen als ze besteld zijn'],
-          answer: 'De omstelling korter maken: dezelfde uren kopen dan meer rondes van het wiel',
-          why: 'Het wiel draait zo vaak als de omsteluren toelaten. Een kortere omstelling geeft meer omstellingen in dezelfde uren, dus elk product komt vaker langs. De tijd tussen twee beurten heet de EPEI. Meer producten of langere series maken het wiel trager.',
+          q: 'Een machine maakt tien producten in een vaste volgorde die zich herhaalt, een productwiel. Alle uren voor ombouwen zijn op, en meer uren komen er niet. De directie wil dat elk product vaker aan de beurt komt. Wat helpt?',
+          options: ['De series langer maken, zodat er minder tijd aan ombouwen verdwijnt', 'De omstellingen korter maken, zodat er meer rondes in de week passen', 'De voorraad vergroten, zodat een product langer op zijn beurt kan wachten', 'De volgorde loslaten, zodat een product komt als de klant het bestelt'],
+          answer: 'De omstellingen korter maken, zodat er meer rondes in de week passen',
+          why: 'Het wiel draait zo vaak als de ombouwuren toelaten. Duurt één omstelling korter, dan passen er meer in dezelfde uren en komt elk product vaker langs. De tijd tussen twee beurten heet de EPEI. Langere series zijn goed als je juist meer wilt maken, maar het wiel gaat er trager van draaien.',
         },
         {
           q: 'Een machine maakt tien producten in een vaste volgorde en begint dan weer vooraan. Welke twee dingen bepalen samen hoe lang zo’n ronde mag duren?',
-          options: ['De kostprijs en de verkoopprijs van de producten', 'De tijd die je hebt voor ombouwen en de voorraad die je wilt', 'Het aantal operators en het aantal producten per doos', 'De leeftijd van de machine en de afstand tot de klant'],
-          answer: 'De tijd die je hebt voor ombouwen en de voorraad die je wilt',
-          why: 'Een korte ronde betekent vaak ombouwen, en daar is maar beperkt tijd voor. Een lange ronde betekent dat je van ieder product veel voorraad nodig hebt tot het weer aan de beurt is. Daartussen kies je. Zo’n vaste ronde heet een productwiel.',
+          options: ['De uren voor onderhoud aan de machine en de levertijd', 'De uren voor ombouwen en de voorraad die je wilt houden', 'De uren per ploeg en het aantal operators bij de machine', 'De marge per product en de volgorde waarin klanten bestellen'],
+          answer: 'De uren voor ombouwen en de voorraad die je wilt houden',
+          why: 'Een korte ronde betekent vaak ombouwen, en daar zijn maar beperkt uren voor. Een lange ronde betekent dat je van ieder product veel voorraad nodig hebt tot het weer aan de beurt is. Daartussen kies je. Zo’n vaste ronde heet een productwiel. Onderhoud en ploegen bepalen hoeveel uren er in totaal zijn, niet hoe je ze verdeelt.',
         },
         {
           q: 'Een lijn vult elke week milde, pittige en heel pittige saus. Bij elke wissel maak je de lijn schoon. Een restje mild in pittig proeft niemand, een restje pittig in mild wel. Welke vaste volgorde kost de minste schoonmaaktijd?',
@@ -2585,10 +2585,10 @@ export default {
           why: 'Zo ben je maar half zo vaak twee uur kwijt, en ligt er genoeg voor de week ertussen. Elke week kan ook, maar dat kost veel ombouwtijd voor weinig blikken. Een jaar voorraad is geld en ruimte die vastzit, en op bestelling laat je de klant wachten.',
         },
         {
-          q: 'EPEI is de tijd waarin een machine al haar producten één keer heeft gemaakt. Je maakt die tijd korter. Wat gebeurt er met de series en de voorraad?',
-          options: ['De series worden groter en de voorraad stijgt, met minder omstellingen', 'De series worden kleiner en de voorraad daalt, met meer omstellingen', 'De series en de voorraad blijven gelijk, de volgorde verandert', 'De omstellingen verdwijnen, dus de voorraad verdwijnt ook'],
-          answer: 'De series worden kleiner en de voorraad daalt, met meer omstellingen',
-          why: 'Komt elk product vaker aan de beurt, dan hoeft een serie maar kort mee te gaan tot de volgende keer. Je maakt er dus minder en legt minder neer. Het kost wel meer omstellingen. Maak die daarom eerst korter.',
+          q: 'EPEI is de tijd waarin een machine al haar producten één keer heeft gemaakt. Je maakt die tijd korter, bij dezelfde vraag van klanten. Wat gebeurt er?',
+          options: ['Je krijgt kleinere series, minder voorraad en minder omstellingen', 'Je krijgt kleinere series, minder voorraad, en je bouwt vaker om', 'De voorraad stijgt, want je bouwt vaker om en maakt kleinere series', 'Je krijgt grotere series en minder omstellingen, met minder voorraad'],
+          answer: 'Je krijgt kleinere series, minder voorraad, en je bouwt vaker om',
+          why: 'Komt elk product vaker aan de beurt, dan hoeft een serie maar kort mee te gaan tot de volgende keer. Je maakt er dus minder en legt minder neer. Daar staat tegenover dat je vaker ombouwt. Maak de omstelling daarom eerst korter, anders gaat er productietijd verloren.',
         },
         {
           q: 'Een planner wil de vaste volgorde van producten op een machine loslaten en puur op de leverdata van klanten plannen, om flexibeler te zijn. Wat krijgt de fabriek meestal?',

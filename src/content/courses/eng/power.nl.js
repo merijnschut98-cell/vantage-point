@@ -568,10 +568,10 @@ export default {
           why: 'Verlichting, lekken en stand-by lopen door, ook als er niets gemaakt wordt: dat is het vaste deel. De rest groeit mee met de productie. Met een gemiddelde per ton voorspel je in een rustige maand te weinig, want het vaste deel wordt niet kleiner. De besparing is de voorspelling min het echte verbruik.',
         },
         {
-          q: 'In een maand met weinig productie steeg de kWh per ton, hoewel niemand de lijn slechter liet draaien. Wat is de waarschijnlijkste reden?',
-          options: ['De meter meet te hoog bij lage productie', 'Het nettarief stijgt als de productie daalt', 'De basislast wordt over minder ton verdeeld', 'Operators verspillen meer op rustige dagen'],
-          answer: 'De basislast wordt over minder ton verdeeld',
-          why: 'Het vaste deel van de energie blijft, terwijl het aantal ton daalt, dus de verhouding stijgt vanzelf.',
+          q: 'In een maand met weinig productie steeg het energieverbruik per ton. De instellingen, het aantal starts en het weer waren hetzelfde als de maand ervoor. Wat is de waarschijnlijkste reden?',
+          options: ['De lijn startte vaker op, en opstarten kost energie', 'De fabriek stookte meer, omdat het buiten kouder was', 'Het vaste verbruik werd verdeeld over minder ton', 'De machines stonden verkeerd ingesteld voor weinig productie'],
+          answer: 'Het vaste verbruik werd verdeeld over minder ton',
+          why: 'Een fabriek gebruikt ook energie als er weinig uitkomt: verlichting, ventilatie, compressoren. Dat vaste deel, de basislast, blijft, terwijl het aantal ton daalt. Per ton stijgt het dus vanzelf. Vaker opstarten of kouder weer kan het ook verklaren, maar die waren hier gelijk.',
         },
         {
           q: 'Je wilt bewijzen wat een nieuwe compressor bespaart. Er hangt een eigen meter aan die vóór en na het project alle stroom van de compressor meet. Een protocol voor zulke bewijzen (IPMVP) kent vier manieren. Welke gebruik je hier?',
@@ -580,10 +580,10 @@ export default {
           why: 'De meter hangt aan het project en je hoeft niets te schatten. Bij de hoofdmeter kan een drukke maand of een nieuwe lijn je besparing verbergen. Zo’n eigen meter kost wel geld. Is de besparing klein en draait iets heel gelijkmatig, dan kan één meting met een schatting genoeg zijn.',
         },
         {
-          q: 'Een leverancier belooft in zijn folder 12% energiebesparing van een nieuw regelsysteem. Wat is de beste reactie?',
-          options: ['De 12% opnemen in het actieplan van de energiebeoordeling', 'Vragen waarmee is vergeleken, bij welke productie en hoe er is gemeten', 'Een hoger percentage eisen, want een folder is meestal te voorzichtig', 'Het systeem plaatsen en de besparing afleiden uit de energierekening van het jaar erna'],
-          answer: 'Vragen waarmee is vergeleken, bij welke productie en hoe er is gemeten',
-          why: 'Twaalf procent minder dan wat? Maakte de fabriek uit de folder toen ook minder, dan zakte het verbruik vanzelf. Pas als je weet waarmee is vergeleken (de baseline) en hoe er is gemeten, kun je zien of het ook voor jou geldt. Na een jaar op de rekening loopt alles door elkaar.',
+          q: 'Een leverancier belooft in zijn folder 12% energiebesparing van een nieuw regelsysteem. Je wilt weten of dat cijfer iets zegt over jullie fabriek. Wat is de beste eerste vraag?',
+          options: ['Hoeveel fabrieken in onze branche hebben dit systeem al?', 'Waarmee is die 12% vergeleken, en bij welke productie?', 'Wat betalen jullie terug als de 12% niet wordt gehaald?', 'Hoe snel is het systeem met 12% besparing terugverdiend?'],
+          answer: 'Waarmee is die 12% vergeleken, en bij welke productie?',
+          why: 'Twaalf procent minder dan wat? Maakte de fabriek uit de folder toen ook minder, dan zakte het verbruik vanzelf. Pas als je het uitgangspunt (de baseline) kent, kun je de 12% op jullie leggen. Een garantie is een goede vraag bij het contract, maar ook die heeft een duidelijk uitgangspunt nodig.',
         },
         {
           q: 'ISO 50001 is een norm voor bedrijven die planmatig aan hun energieverbruik willen werken. Wat hoort daarbij? Kies alle juiste antwoorden.',
@@ -1192,16 +1192,16 @@ export default {
           why: 'Staat de productie stil, dan wint wat er snel is. Dat kan een oude motor zijn die jarenlang te veel stroom gebruikt. Met een lijst weet je vooraf welke motoren veel draaien en dus een zuinige opvolger verdienen, en kun je die op tijd klaarleggen.',
         },
         {
-          q: 'Een herwikkelbedrijf biedt een goedkope reparatie: het verwijdert de oude wikkeling door die op hoge, ongecontroleerde temperatuur uit te branden. Waarom maak je je daar zorgen over?',
-          options: ['De motor draait daarna de andere kant op', 'De motor verliest zijn IE-label en mag niet meer verkocht', 'De hitte kan het ijzer beschadigen, zodat hij meer stroom vraagt', 'Herwikkelen mag volgens de EU-regels niet meer'],
-          answer: 'De hitte kan het ijzer beschadigen, zodat hij meer stroom vraagt',
-          why: 'In een motor zitten dunne metalen plaatjes met een isolerend laagje ertussen: het blikpakket. Wordt dat te heet, dan verdwijnt het laagje en lopen er extra stromen door het metaal. De motor wordt warmer en gebruikt jarenlang meer stroom. Vraag dus of het bedrijf de temperatuur bewaakt en vastlegt.',
+          q: 'Een oude motor, al lang uit de garantie, moet nieuw koperdraad krijgen. Een goedkoop bedrijf brandt de oude wikkeling eruit op een hoge temperatuur die het niet bewaakt. De motor draait daarna gewoon. Waarom kan dit toch duur worden?',
+          options: ['De nieuwe wikkeling is door het branden verzwakt', 'De motor vervalt voor de garantie van de fabrikant', 'De motor vraagt meer stroom, want het ijzer is beschadigd', 'De motor draait langzamer, want het koper is dunner'],
+          answer: 'De motor vraagt meer stroom, want het ijzer is beschadigd',
+          why: 'In een motor zitten dunne metalen plaatjes met een isolerend laagje ertussen. Wordt dat te heet, dan kan het laagje verdwijnen en lopen er extra stromen door het metaal. De motor gebruikt dan jarenlang meer. De nieuwe wikkeling komt er pas na het uitbranden in. Vraag of het bedrijf de temperatuur bewaakt en vastlegt.',
         },
         {
-          q: 'Een grote ventilatormotor die veel uren draait is doorgebrand. Herwikkelen kost bijna de helft van een nieuwe, zuinige IE4-motor. Wat hoort volgens goed motorbeleid in de afweging?',
-          options: ['De reparatieprijs: die ligt onder de nieuwprijs, dus herwikkelen wint', 'Wat het energieverlies na herwikkelen kost bij zoveel draaiuren', 'Welke leverancier de motor het eerst kan leveren, wat het verbruik ook is', 'Het merk van de oude motor, want een ander merk past niet op de fundering'],
-          answer: 'Wat het energieverlies na herwikkelen kost bij zoveel draaiuren',
-          why: 'Herwikkelen is alleen goedkoop als de reparatie ruim onder de nieuwprijs blijft én het energieverlies klein is. Bij veel draaiuren verdient de zuinigere motor zichzelf vaak terug.',
+          q: 'Een grote ventilatormotor is doorgebrand. Hij draait bijna het hele jaar. Er hangt nu een reservemotor, dus er is geen haast. Herwikkelen kost bijna de helft van een nieuwe, zuinige motor. Wat weegt het zwaarst in de keuze?',
+          options: ['Welke van de twee het snelst geleverd kan worden', 'Wat het verschil in stroom per jaar gaat kosten', 'Wat de oude motor bij aanschaf heeft gekost', 'Hoeveel lager de rekening voor het herwikkelen is'],
+          answer: 'Wat het verschil in stroom per jaar gaat kosten',
+          why: 'Bij een motor die zoveel uren draait, is stroom verreweg de grootste kostenpost. Een klein verschil in rendement telt dan elk jaar op, en kan groter worden dan wat je op de reparatie bespaart. Levertijd weegt het zwaarst als de lijn stilstaat. Wat de oude motor ooit kostte, verandert niets meer.',
         },
         {
           q: 'Een fabriek wil minder lang stilstaan bij een motorstoring. Welke maatregelen helpen? Kies alle juiste antwoorden.',
@@ -1811,10 +1811,10 @@ export default {
           why: 'STO laat de regelaar geen koppel meer maken; het is geen scheiding, en de regelaar blijft onder spanning.',
         },
         {
-          q: 'Een takelmotor van 22 kW levert vaak en veel vermogen terug tijdens het zakken. Wat is de logische keuze voor die energie?',
-          options: ['Een remweerstand die de energie in warmte omzet', 'Een terugleverende regelaar die de energie terugvoert', 'Een grotere motor die het remmen overneemt', 'Een softstarter die de last dempt tijdens het zakken'],
-          answer: 'Een terugleverende regelaar die de energie terugvoert',
-          why: 'Een last die zakt, duwt de motor rond, zoals een fiets die een heuvel af rolt. Dat levert stroom op. Gebeurt dat vaak, dan is het zonde om die te verstoken: de regelaar stuurt haar terug naar het fabrieksnet. Komt remmen maar één keer per dag voor, dan is een weerstand goedkoper en goed genoeg.',
+          q: 'Een takel laat de hele dag zware lasten zakken. De zakkende last duwt de motor dan rond, en daarbij ontstaat steeds veel energie. Welke keuze past bij die energie?',
+          options: ['Een remweerstand, die de energie omzet in warmte', 'Een regelaar die de energie teruglevert aan het net', 'Een softstarter, die de last rustiger laat zakken', 'Een zwaardere motor, die de energie zelf opneemt'],
+          answer: 'Een regelaar die de energie teruglevert aan het net',
+          why: 'Een motor die wordt rondgeduwd, levert stroom, zoals een fietsdynamo. Gebeurt dat de hele dag, dan is het zonde om die te verstoken: de regelaar stuurt hem naar het fabrieksnet. Remt een machine maar één keer per dag, dan is een weerstand goedkoper en goed genoeg. Een softstarter helpt alleen bij starten en stoppen.',
         },
         {
           q: 'Een machinebouwer kiest overal zware frequentieregelaars (heavy duty), die een tijdje 150% stroom aankunnen. Ook voor koelwaterpompen, die licht starten en zelden overbelast raken. Wat vraag je hem?',
@@ -2360,10 +2360,10 @@ export default {
       title: 'Perslucht en hydrauliek: veilig ontwerpen en de juiste actuator kiezen',
       pre: [
         {
-          q: 'Een pneumatische machine is uitgezet en de hoofdluchtkraan is dicht. Eén cilinder houdt een klem nog dicht. Waarom?',
-          options: ['De PLC houdt de ventieluitgang nog aan', 'De compressor draait op de achtergrond door', 'Ingesloten lucht houdt de druk vast', 'De cilinder is met een veer open gezet'],
-          answer: 'Ingesloten lucht houdt de druk vast',
-          why: 'De kraan houdt nieuwe lucht tegen, maar de lucht die al in de cilinder zit, kan er niet uit. Die blijft duwen, net als in een opgepompte band. Maak je een slang los, dan kan de klem ineens bewegen. Zet dus eerst vast wat kan bewegen, ontlucht, en controleer dat de druk echt weg is.',
+          q: 'Een persluchtmachine staat uit: de stroom is eraf en de hoofdkraan voor de lucht is dicht. Toch houdt een cilinder zonder veer een klem nog stevig dicht. Hoe komt dat waarschijnlijk?',
+          options: ['De besturing stuurt het ventiel van de klem nog aan', 'De compressor voert nog lucht aan naar de klem', 'De lucht in de cilinder zit opgesloten en blijft drukken', 'Een veer houdt de klem dicht zodra de luchtdruk wegvalt'],
+          answer: 'De lucht in de cilinder zit opgesloten en blijft drukken',
+          why: 'De kraan houdt nieuwe lucht tegen, maar de lucht in de cilinder kan er niet uit en blijft duwen, zoals in een opgepompte band. Maak je een slang los, dan kan de klem ineens bewegen en iemand verwonden. Zet dus eerst vast wat kan bewegen, ontlucht, en controleer dat de druk weg is.',
         },
       ],
       parts: [
@@ -2447,10 +2447,10 @@ export default {
       said: 'Wat engineers zeggen: “Hoofdschakelaar uit is niet genoeg. Lucht eraf, de stempel blokkeren, checken dat de manometer op nul staat, dan pas proberen. En die slang is negen jaar oud.”',
       recall: [
         {
-          q: 'De stempel van een hydraulische pers staat omhoog en de pomp is vergrendeld. Wat maakt het veilig om onder de stempel te reiken?',
-          options: ['De pompmotor uitschakelen in de kast', 'Mechanisch blokkeren en nul druk aantonen', 'Het stuurventiel met de hand dichtzetten', 'De noodstop indrukken en vergrendelen'],
-          answer: 'Mechanisch blokkeren en nul druk aantonen',
-          why: 'De stempel hangt op olie. Lekt er een klep of knapt er een slang, dan komt hij omlaag, ook met de pomp uit. Een stevig blok of een pen houdt hem tegen, wat de olie ook doet. Kijk daarna of de druk op nul staat en probeer te starten. Een noodstop houdt de stempel niet tegen.',
+          q: 'De zware stempel van een hydraulische pers hangt omhoog op oliedruk. De pomp is uitgezet en vergrendeld. Een monteur moet onder de stempel werken. Wat moet er eerst nog gebeuren, en in welke volgorde?',
+          options: ['De druk aflaten, nul aantonen en dan de stempel blokkeren', 'De stempel blokkeren, dan de druk aflaten en nul aantonen', 'Het stuurventiel van de pers sluiten, dan lekkage meten', 'De noodstop van de pers vastzetten, dan proberen te starten'],
+          answer: 'De stempel blokkeren, dan de druk aflaten en nul aantonen',
+          why: 'De stempel hangt op olie. Laat je eerst de druk af, dan zakt hij en kan hij iemand verpletteren: het blok komt te laat. Eerst dus een stevig blok of een pen, dan de druk eraf, nul controleren en een startpoging doen. Een ventiel kan lekken, en een noodstop houdt niets omhoog.',
         },
         {
           q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
@@ -2465,10 +2465,10 @@ export default {
           why: 'De klep zit op de cilinder zelf, dus vóór de slang die knapt. Zonder stuursignaal blijft hij dicht en kan de olie er niet uit. Dit heet een lasthoudventiel. Een klep in de slang vertraagt alleen. Ga ook met zo’n ventiel nooit onder een last die niet geblokkeerd is.',
         },
         {
-          q: 'In een persluchtcilinder op 6 bar past 1 liter. Toch moet de compressor voor elke vulling zo’n 7 liter buitenlucht aanzuigen. Hoe komt dat?',
-          options: ['De zuiger moet tijdens de slag ook de stang zelf verplaatsen', 'De cilinder lekt van zichzelf meer dan een hydraulische cilinder', 'De lucht in de cilinder is samengeperst, dus er zit veel meer in', 'De lucht moet voor de volgende slag opnieuw worden gedroogd'],
-          answer: 'De lucht in de cilinder is samengeperst, dus er zit veel meer in',
-          why: 'De lucht in de cilinder is samengeperst. Op 6 bar zit er zo’n zeven keer zoveel gewone buitenlucht in als er zonder druk in zou passen. Al die lucht moet de compressor eerst aanzuigen en samenpersen, en na de slag blaas je haar gewoon weg. Daarom is een kleine cilinder die vaak beweegt toch een grote verbruiker.',
+          q: 'In een persluchtcilinder op 6 bar past 1 liter. Er zijn geen lekken. Toch moet de compressor voor elke vulling zo’n 7 liter buitenlucht aanzuigen. Hoe komt dat?',
+          options: ['De cilinder wordt bij een slag aan twee kanten gevuld', 'De droger en de filters houden een groot deel tegen', 'De lucht in de cilinder is stevig samengeperst', 'De lucht zet door de warmte van de compressor uit'],
+          answer: 'De lucht in de cilinder is stevig samengeperst',
+          why: 'Op 6 bar zit er in dezelfde ruimte zo’n zeven keer zoveel lucht als buiten. Al die lucht moet de compressor eerst aanzuigen en samenpersen, en na de slag blaas je haar weg. Daarom is een kleine cilinder die vaak beweegt een grote verbruiker. Drogen kost ook iets, maar lang niet zoveel.',
         },
         {
           q: 'Een bouwer maakt een machine die beweegt met olie en met perslucht. Voor de veiligheid heeft hij drie documenten nodig. Waar gaat elk over?',

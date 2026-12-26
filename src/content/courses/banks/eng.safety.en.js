@@ -206,7 +206,7 @@ export default {
       id: "b20",
       topic: "energy",
       level: 4,
-      source: { lesson: "eng.safety.arcflash", quote: "The zone around the live working zone where work needs measures such as screens, distance or supervision." },
+      source: { lesson: "eng.safety.arcflash", quote: "People without it may do so only while a skilled person watches all the time." },
       q: "Cleaners have to sweep the floor of a room with switch cabinets. Behind a fixed screen are copper bars that carry power. The cleaners have no electrical training. Is this allowed?",
       options: ["Yes, with the screen closed and a skilled person present","Yes, if they stay at least a hand’s width away from the screen","Yes, if they wear suits that protect against an arc flash","No, because without electrical training you may not go in there"],
       answer: "Yes, with the screen closed and a skilled person present",
