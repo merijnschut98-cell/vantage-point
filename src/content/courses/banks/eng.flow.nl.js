@@ -19,7 +19,7 @@ export default {
       level: 1,
       source: { lesson: "eng.flow.takt", quote: "Takt hangt af van de vraag, niet van de machine." },
       q: "Op het bord bij een lijn staat een takt van 40 seconden. In het echt komt er elke 46 seconden een product uit. De teamleider wil 46 op het bord zetten: ‘Dan klopt het weer.’ Wat zeg je?",
-      options: ["‘Niet doen: de klant bepaalt de takt, niet de lijn’", "‘Niet doen: meet eerst nog een week met de stopwatch’", "‘Goed: met een haalbaar getal werkt de ploeg prettiger’", "‘Goed: de takt is het tempo dat de lijn in het echt haalt’"],
+      options: ["‘Niet doen: de klant bepaalt de takt, niet de lijn’", "‘Niet doen: meet eerst nog een week’", "‘Goed: met een haalbaar getal werkt de ploeg prettiger’", "‘Goed: de takt is wat de lijn in het echt haalt’"],
       answer: "‘Niet doen: de klant bepaalt de takt, niet de lijn’",
       why: "De takt komt van de klant: om de 40 seconden een product. De lijn komt bij elk product 6 seconden tekort. Zet je 46 op het bord, dan ziet niemand dat nog. Een haalbaar getal voelt beter, maar de klant krijgt zijn producten te laat.",
     },
