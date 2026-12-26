@@ -22,6 +22,7 @@ export default {
         {
           "id": "position",
           "title": "Position and interest",
+          "model": { "id": "pm.negotiate.interests.position", "after": 0 },
           "teach": [
             "A position is what someone says they want: “We need the report by Friday”, “The price must drop 10%”. An interest is why they want it: a board meeting on Monday, a budget cut they have to show.\n\nRoger Fisher and William Ury call their method principled negotiation (Getting to Yes, 1981): bargaining over positions makes people dig in; looking at interests opens up options."
           ],
@@ -264,6 +265,7 @@ export default {
         {
           "id": "theirs",
           "title": "The other side’s alternative",
+          "model": { "id": "pm.negotiate.batna.theirs", "after": 0 },
           "teach": [
             "Estimate theirs too. What happens to them without a deal: another supplier, doing it themselves, waiting?\n\nThe range between your walk-away point and theirs is the ZOPA, the zone of possible agreement. If there is none, no clever wording will create a deal; change what is on the table instead."
           ],
@@ -481,6 +483,7 @@ export default {
         {
           "id": "sheet",
           "title": "The preparation sheet",
+          "model": { "id": "pm.negotiate.prepare.sheet", "after": 1 },
           "teach": [
             "At this level you prepare on paper, not in your head. Deepak Malhotra and Max Bazerman (Negotiation Genius, 2007) argue that many mistakes happen before the meeting: people prepare their own case and guess the other side’s.\n\nA preparation sheet has five lines for each side: the issues, the priorities, the BATNA, the walk-away point and the target point, the outcome you aim for. Fill in the other side as estimates, and mark what you still need to find out.",
             "Issues are the separate things you can agree on: fee, days, start date, scope, payment terms, who supplies the data. List them all, not only the price.\n\nThen rank them: which three matter most to you, and which do you think matter most to them? Where the rankings differ, you can trade later. Where they match, expect a hard talk, and prepare a fair standard, a yardstick both sides can check."
@@ -944,6 +947,7 @@ export default {
         {
           "id": "anchor",
           "title": "The first number pulls",
+          "model": { "id": "pm.negotiate.anchor.anchor", "after": 0 },
           "teach": [
             "Anchoring (Tversky and Kahneman, 1974): the first number in the room pulls everyone’s estimates towards it, even when they know it is arbitrary. In negotiations, first offers strongly predict the final deal (Galinsky and Mussweiler, 2001). So if you know the market well, it usually pays to put the first number on the table."
           ],
@@ -1189,6 +1193,7 @@ export default {
         {
           "id": "pattern",
           "title": "Your concession pattern",
+          "model": { "id": "pm.negotiate.concede.pattern", "after": 0 },
           "teach": [
             "The size and rhythm of your steps send a message. Your concession pattern is that rhythm. Steps that shrink, from 2 days to 1 to half a day, tell the other side you are close to your limit. Steps that stay the same or grow tell them there is plenty of room left. This is common advice from negotiation trainers, not a law.\n\nGive slowly too: a big concession in the first minutes makes your opening number look as if it was never meant."
           ],
@@ -1409,6 +1414,7 @@ export default {
         {
           "id": "value",
           "title": "Claiming and creating value",
+          "model": { "id": "pm.negotiate.package.value", "after": 1 },
           "teach": [
             "Most deals hold two kinds of value. Claiming value is dividing what is there: every euro off the fee is yours or theirs. That is a distributive negotiation. Creating value is making the total bigger, by trading issues that the two sides value differently: an integrative negotiation.\n\nMost real deals have both. The mistake is treating a deal with five issues as five separate fights.",
             "Logrolling is trading across issues: you give way on what matters less to you and more to them, and they do the reverse. The negotiation researcher Dean Pruitt described it in the 1980s; it is the engine of every package deal.\n\nExample: the client cares most about the start date, you care most about the scope. You start early; they keep the full scope. Both get their top priority."
@@ -1428,6 +1434,7 @@ export default {
         {
           "id": "meso",
           "title": "MESOs: several packages",
+          "model": { "id": "pm.negotiate.package.meso", "after": 0 },
           "teach": [
             "MESOs, multiple equivalent simultaneous offers, are two or three packages worth the same to you, offered at once: “Option A: 20 days, start in March. Option B: 18 days, start in May, with your planner doing the data pull.” Their choice shows what they value.\n\nResearch by Geoffrey Leonardelli, Adam Galinsky and colleagues (2019) suggests MESOs can help: they anchor, come across as a more sincere and cooperative attempt to agree, and can lead to bigger joint gains."
           ],
@@ -2747,6 +2754,7 @@ export default {
         {
           "id": "yesnoyes",
           "title": "Yes, no, yes",
+          "model": { "id": "pm.negotiate.no.yesnoyes", "after": 0 },
           "teach": [
             "Saying yes to everything makes your yes worth less and your work late. William Ury’s “positive no” (2007) has three parts: Yes, No, Yes.\n\nFirst the yes to what you are protecting, such as a promise to a client or the quality of the work. Then a clear no. Then a yes to something else: an option, a trade, a later time."
           ],
@@ -2994,6 +3002,7 @@ export default {
         {
           "id": "modes",
           "title": "Five conflict modes",
+          "model": { "id": "pm.negotiate.assert.modes", "after": 0 },
           "teach": [
             "Kenneth Thomas and Ralph Kilmann (1974) describe five conflict modes on two axes, assertiveness and cooperativeness: competing, collaborating, compromising, avoiding and accommodating. None is always right. Accommodate on what matters little to you, collaborate on what matters to both, compete only on your red lines.\n\nThe risk for a junior is defaulting to avoiding or accommodating everywhere, so your yes and your silence are taken for granted."
           ],
@@ -3217,6 +3226,7 @@ export default {
         {
           "id": "fvr",
           "title": "Fact, view, request",
+          "model": { "id": "pm.negotiate.senior.fvr", "after": 1 },
           "teach": [
             "Disagreeing upwards is part of what clients pay you for. They don’t hire a consultant to hear their own opinion back.\n\nAmy Edmondson’s research on psychological safety (1999), the shared belief that it is safe to speak up, ask and disagree, shows that teams with more of it learn more. You help create it by speaking up well.",
             "Use fact-view-request: prepare three things and keep them apart, the fact, your view and your request.\n\n“The data from the last 12 weeks shows X” is the fact. “I think that means Y” is your view. “I’d like us to check Z before deciding” is the request.\n\nA clear request turns disagreement into a next step."
@@ -3486,6 +3496,7 @@ export default {
         {
           "id": "bridge",
           "title": "Building a golden bridge",
+          "model": { "id": "pm.negotiate.escalate.bridge", "after": 0 },
           "teach": [
             "Build a golden bridge, an image Ury uses in Getting Past No (1991): make it easy for the other side to say yes without losing face. Credit their concerns, leave them a way to change their mind (“with the new data it makes sense to look again”), and let them announce the decision.\n\nAfter the decision, close the loop: thank them, carry it out fully, and don’t replay the argument."
           ],
