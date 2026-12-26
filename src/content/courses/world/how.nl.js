@@ -329,7 +329,7 @@ export default {
           id: 'two',
           title: 'Twee vragen',
           teach: [
-            'Een energiedrager bewaart energie, zoals benzine, een accu of waterstof. Energiedichtheid is hoeveel energie in een bepaalde hoeveelheid zit. Er zijn twee vragen: per kilo (hoe zwaar wordt het?) en per liter (hoeveel ruimte kost het?).\n\nDat kan verschillen: iets kan licht zijn en toch veel ruimte vragen. Voor een vliegtuig telt vooral gewicht, voor een kleine auto ook de plek.',
+            'Benzine, een accu en waterstof zijn energiedragers: ze bewaren energie. Energiedichtheid is hoeveel energie in een bepaalde hoeveelheid zit. Er zijn twee vragen: per kilo (hoe zwaar wordt het?) en per liter (hoeveel ruimte kost het?).\n\nDat kan verschillen: iets kan licht zijn en toch veel ruimte vragen. Voor een vliegtuig telt vooral gewicht, voor een kleine auto ook de plek.',
           ],
           why: ['Wie alleen naar één van de twee kijkt, kiest een drager die te zwaar of te groot blijkt voor het doel.'],
           simpler: ['Een zak veren is licht maar groot, een zak zand klein maar zwaar. Voor je rugzak moet je op allebei letten.'],
@@ -2000,7 +2000,7 @@ export default {
         {
           id: 'risk',
           title: 'Relatief en absoluut',
-          teach: ['Stel: van 1.000 spelers zonder oefenprogramma krijgen er 20 een blessure. Met het programma zijn dat er 10.\n\nRelatief is dat een halvering: 10 is de helft van 20. Absoluut scheelt het 10 op de 1.000 spelers, dus 1 op de 100. Beide kloppen. Een kans in aantallen, zoals 20 op de 1.000, heet een absoluut risico.\n\nUit onderzoek blijkt dat mensen een relatieve daling groter en overtuigender vinden dan dezelfde daling in aantallen.'],
+          teach: ['Stel: van 1.000 spelers zonder oefenprogramma krijgen er 20 een blessure. Met het programma zijn dat er 10.\n\nRelatief is dat een halvering: 10 is de helft van 20. Absoluut scheelt het 10 op de 1.000 spelers, dus 1 op de 100. Beide kloppen. De kans zelf, zoals 20 op de 1.000, is een absoluut risico.\n\nUit onderzoek blijkt dat mensen een relatieve daling groter en overtuigender vinden dan dezelfde daling in aantallen.'],
           why: ['Relatief zegt hoeveel het verandert vergeleken met het begin. Absoluut zegt hoeveel mensen er echt iets van merken.'],
           simpler: ['Halve prijs klinkt goed. Bij een goedkope pen win je er bijna niets mee, bij een dure auto juist enorm veel. Vraag daarom: de helft van welk getal?'],
           ask: ['r0', 'c0'],
@@ -2058,7 +2058,7 @@ export default {
           id: 'whole',
           title: 'Eén onderzoek beslist zelden',
           teach: ['Eén los onderzoek wordt later vaak niet bevestigd, vooral als het klein is. Kijk daarom of andere onderzoekers hetzelfde vonden, en wie het betaalde. Let ook op publicatiebias: onderzoek zonder effect wordt minder vaak gepubliceerd.\n\nEen systematische review zoekt alle onderzoeken over een vraag op en weegt ze samen. Dat is betrouwbaarder dan één studie, maar zo goed als wat erin gaat.'],
-          why: ['Wat niets opleverde, blijft vaker in de la liggen. Zoek je alleen op wat gepubliceerd is, dan zie je vooral de successen.'],
+          why: ['Een onderzoek dat niets vond, blijft vaker in de la liggen. Zoek je alleen op wat gepubliceerd is, dan zie je vooral de successen.'],
           simpler: ['Eén goede meting bij één ploeg is een begin. Pas als andere ploegen en andere mensen hetzelfde zien, voer je het overal in.'],
           ask: ['r5', 'r6', 'c1'],
         },

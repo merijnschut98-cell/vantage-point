@@ -81,8 +81,8 @@ export default {
       en: 'Why does the forecast run out after a week or so? That is where Advanced starts. You see how a plume shows the doubt. By the end you can also decide when the weather is uncertain.',
     },
     4: {
-      nl: 'Van dagen ga je op Expert naar jaren. Je ziet wat klimaat is, wat vaststaat en wat niet. Daarna kun je zeggen wat een studie over een extreme gebeurtenis wel en niet bewijst.',
-      en: 'From days you move to years at Expert. You see what climate is, what is established and what is not. Afterwards you can say what a study about an extreme event does and does not prove.',
+      nl: 'Van dagen ga je op Expert naar jaren. Je ziet wat klimaat is, wat vaststaat en wat niet. Daarna kun je zeggen wat een studie over een extreme gebeurtenis wel en niet zegt.',
+      en: 'From days you move to years at Expert. You see what climate is, what is established and what is not. Afterwards you can say what a study about an extreme event does and does not say.',
     },
   },
   'world.how/body': {
@@ -101,8 +101,8 @@ export default {
   },
   'world.how/chips': {
     2: {
-      nl: 'Hoe weet je telefoon waar hij is? Bij Werkkennis volg je het signaal. Je ziet wat satellieten doen, wat zendmasten doen en waarom de stip soms verspringt. Dit is een andere verbinding dan die waarmee je een pagina van een server haalt.',
-      en: 'How does your phone know where it is? At Working knowledge you follow the signal. You see what satellites do, what phone masts do and why the dot sometimes jumps. This is a different link from the one that fetches a page from a server.',
+      nl: 'Hoe weet je telefoon waar hij is? Bij Werkkennis volg je het signaal. Je ziet wat satellieten doen, wat zendmasten doen en waarom de stip soms verspringt. Een webpagina komt via een zendmast of wifi, het signaal voor je plek komt vooral uit de ruimte.',
+      en: 'How does your phone know where it is? At Working knowledge you follow the signal. You see what satellites do, what phone masts do and why the dot sometimes jumps. A web page comes through a mast or wifi; the signal for your position comes mostly from space.',
     },
     3: {
       nl: 'Gevorderd maakt de telefoon open. Binnenin zit de chip, het onderdeel dat het rekenwerk doet. Straks kun je uitleggen waarom weinig bedrijven de moeilijkste stappen beheersen.',

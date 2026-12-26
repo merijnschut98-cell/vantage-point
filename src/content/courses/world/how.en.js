@@ -329,7 +329,7 @@ export default {
           id: 'two',
           title: 'Two questions',
           teach: [
-            'An energy carrier stores energy, such as petrol, a battery or hydrogen. Energy density is how much energy sits in a given amount. There are two questions: per kilo (how heavy will it be?) and per litre (how much space will it take?).\n\nThey can differ: something can be light and still need a lot of room. For a plane weight counts most, for a small car the space as well.',
+            'Petrol, a battery and hydrogen are energy carriers: they store energy. Energy density is how much energy sits in a given amount. There are two questions: per kilo (how heavy will it be?) and per litre (how much space will it take?).\n\nThey can differ: something can be light and still need a lot of room. For a plane weight counts most, for a small car the space as well.',
           ],
           why: ['Look at only one of the two and you pick a carrier that turns out too heavy or too big for the job.'],
           simpler: ['A sack of feathers is light but big, a bag of sand small but heavy. For your rucksack you have to mind both.'],
@@ -1985,7 +1985,7 @@ export default {
         {
           id: 'risk',
           title: 'Relative and absolute',
-          teach: ['Say that of 1,000 players without an exercise programme 20 get injured. With the programme it is 10.\n\nRelatively that is a halving: 10 is half of 20. Absolutely it saves 10 in 1,000 players, so 1 in 100. Both are true. A chance in numbers, such as 20 in 1,000, is called an absolute risk.\n\nResearch shows that people find a relative drop bigger and more persuasive than the same drop in numbers.'],
+          teach: ['Say that of 1,000 players without an exercise programme 20 get injured. With the programme it is 10.\n\nRelatively that is a halving: 10 is half of 20. Absolutely it saves 10 in 1,000 players, so 1 in 100. Both are true. The chance itself, such as 20 in 1,000, is an absolute risk.\n\nResearch shows that people find a relative drop bigger and more persuasive than the same drop in numbers.'],
           why: ['Relative says how much it changes compared with the start. Absolute says how many people really notice it.'],
           simpler: ['Half price sounds good. On a cheap pen you gain next to nothing, on an expensive car a great deal. So ask: half of what number?'],
           ask: ['r0', 'c0'],
@@ -2043,7 +2043,7 @@ export default {
           id: 'whole',
           title: 'One study rarely settles it',
           teach: ['A single study is often not confirmed later, especially if it is small. So check whether other researchers found the same, and who paid for it. Watch for publication bias too: studies without an effect get published less often.\n\nA systematic review looks up all studies on a question and weighs them together. That is more reliable than one study, but only as good as what goes in.'],
-          why: ['What found nothing stays in the drawer more often. If you only look at what was published, you mainly see the successes.'],
+          why: ['A study that found nothing stays in the drawer more often. If you only look at what was published, you mainly see the successes.'],
           simpler: ['One good measurement on one shift is a start. Only when other shifts and other people see the same do you introduce it everywhere.'],
           ask: ['r5', 'r6', 'c1'],
         },
