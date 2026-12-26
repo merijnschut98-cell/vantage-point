@@ -833,10 +833,10 @@ export default {
           why: 'Met vier dagen en een harde einddatum haal je een paar cijfers uit het oude systeem, controleer je ze en laat je ze vóór de overstap aftekenen. Naast elkaar draaien is de beste tweede: kies dat als beide systemen tegelijk live kunnen en op dezelfde manier tellen.',
         },
         {
-          q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners naast het oude systeem een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Niemand had dat genoemd. Wat doe je?',
-          options: ['De spreadsheet naar de leverancier sturen, zodat die hem in het nieuwe systeem nabouwt', 'De spreadsheet laten vervallen bij de overgang, zodat het team in het nieuwe systeem werkt en er één bron van waarheid is', 'De systeemgetallen gebruiken en de spreadsheet laten liggen, omdat die niet door de proceseigenaar is goedgekeurd', 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen'],
-          answer: 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen',
-          why: 'Misschien laat die spreadsheet zien welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk vast op de eerste dag. Weet je waarvoor ze hem gebruiken, dan kun je beslissen wat er echt in moet.',
+          q: 'Een nieuw systeem gaat het oude vervangen. Je ontdekt dat de planners al jaren een eigen spreadsheet bijhouden met wachtrijen per soort aanvraag. Die staat niet in de eisen. Wat doe je het eerst?',
+          options: ['De leverancier vragen de spreadsheet in het systeem na te bouwen', 'De planners vertellen dat de spreadsheet straks vervalt', 'De proceseigenaar vragen of de spreadsheet mag blijven', 'De planners laten zien waar ze de spreadsheet voor nodig hebben'],
+          answer: 'De planners laten zien waar ze de spreadsheet voor nodig hebben',
+          why: 'Misschien zien ze daarin welke aanvraag haast heeft, en kan het nieuwe systeem dat niet. Dan loopt het werk op de eerste dag vast. Weet je dat, dan maak je er een eis van. Nabouwen kan daarna nog, maar zonder te kijken bouw je ook na wat niemand gebruikt.',
         },
       ],
       practice: [

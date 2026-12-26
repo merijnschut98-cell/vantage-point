@@ -905,10 +905,10 @@ export default {
       title: 'Cost of delay: what waiting costs',
       pre: [
         {
-          q: 'Two capex projects each need 3 months of the same engineering team. Project A saves €40k a month once live, project B €10k a month. Which order loses the least money?',
-          options: ['B first, because it is the smaller and safer project', 'Either order, because the total savings end up the same', 'A first, because waiting costs the most per month there', 'Both at half speed, so both start earning sooner'],
-          answer: 'A first, because waiting costs the most per month there',
-          why: 'Whatever waits loses its monthly saving for 3 months: B waiting costs €30k, A waiting costs €120k.',
+          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month and has been waiting a year. What is the cheapest approach?',
+          options: ['B first, because it has been waiting much longer', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
+          answer: 'A first, because there each month later costs the most',
+          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long something has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
         },
       ],
       parts: [

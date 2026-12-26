@@ -833,10 +833,10 @@ export default {
           why: 'With four days and a hard end date, you take a few figures from the old system, check them and have them signed off before the switch. Side by side is the runner-up: choose it when both systems can be live at once and count the same way.',
         },
         {
-          q: 'A new system will replace the old one. You discover that next to the old system the planners keep a spreadsheet of their own with queues per type of request. Nobody had mentioned it. What do you do?',
-          options: ['Send the spreadsheet to the supplier, so that they rebuild it in the new system', 'Let the spreadsheet lapse at the cut-over, so that the team works in the new system and there is one source of truth', 'Use the system numbers and leave the spreadsheet, because it was not approved by the process owner', 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery'],
-          answer: 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery',
-          why: 'Perhaps that spreadsheet shows which request is urgent, and the new system can’t. Then the work gets stuck on the first day. If you know what they use it for, you can decide what really has to go in.',
+          q: 'A new system will replace the old one. You discover that for years the planners have kept their own spreadsheet with queues per type of request. It is not in the requirements. What do you do first?',
+          options: ['Ask the supplier to rebuild the spreadsheet in the system', 'Tell the planners that the spreadsheet will soon lapse', 'Ask the process owner whether the spreadsheet may stay', 'Have the planners show you what they need the spreadsheet for'],
+          answer: 'Have the planners show you what they need the spreadsheet for',
+          why: 'Perhaps it shows them which request is urgent, and the new system can’t. Then the work gets stuck on the first day. Once you know that, you make it a requirement. Rebuilding can still come after that, but without looking you also rebuild what nobody uses.',
         },
       ],
       practice: [

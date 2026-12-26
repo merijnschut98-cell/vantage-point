@@ -822,15 +822,15 @@ export default {
           why: 'If you don’t know exactly yet what users need, you show something small and adjust it. That way you discover a mistake after two weeks. If you know everything already, all those meetings only cost time.',
         },
         {
-          q: 'A team works in fixed two-week rounds, has a board and holds a short meeting every morning. Users see nothing until a year later. What is going on here?',
+          q: 'A team works in rounds of two weeks, with a board and a short meeting every morning. After each round management sees slides. In December the plan of January is still just the same. What does that tell you?',
           options: [
-            'Agile theatre: it looks agile, but it does not work that way',
-            'A hybrid approach: a fixed plan with agile parts inside it',
-            'Stage-gate: after a phase someone decides whether to go on',
-            'Kaizen: the team improves its own work in small steps',
+            'The team works agile in form, but adjusts nothing',
+            'The team planned well, because the plan held for a year',
+            'The rounds are too long to change anything in time',
+            'The team lacks slides for the users, besides management',
           ],
-          answer: 'Agile theatre: it looks agile, but it does not work that way',
-          why: 'Agile working is about hearing early what users think and then adjusting. Here that does not happen for a year. The meetings and the board are there, but they change nothing about the product.',
+          answer: 'The team works agile in form, but adjusts nothing',
+          why: 'You work agile in order to learn and then change the plan. A plan that stays the same for a year almost certainly means here that nobody heard anything new: slides do not show a working product. Shorter rounds or more slides do not help with that. This is called agile theatre.',
         },
         {
           q: 'A manufacturer develops new machines with a stage-gate process. Now they will contain software too, which a team builds in short rounds. Management keeps its own process. How does a stage-gate process work?',

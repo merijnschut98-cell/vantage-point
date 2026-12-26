@@ -2698,15 +2698,15 @@ export default {
           why: 'Bij consent is de vraag niet “vind je dit het beste?” maar “heb je een bezwaar dat het werk schaadt?”. Deze collega heeft dat niet, dus jullie kunnen verder. Dat scheelt lang praten over smaak. Stemmen of de eigenaar laten beslissen, zijn andere manieren.',
         },
         {
-          q: 'Negen planners kiezen tussen drie indelingen, met meerderheid als afgesproken regel. A krijgt 4 stemmen, B 3 en C 2. Wat volgt daaruit?',
+          q: 'Negen planners kiezen tussen drie indelingen. De afspraak: de meerderheid beslist. A krijgt 4 stemmen, B 3 en C 2. Iedereen kijkt naar jou, de gespreksleider. Wat doe je?',
           options: [
-            'Indeling A heeft de meerderheid, omdat die dichter bij de helft komt dan de andere',
-            'Er is nog geen meerderheid, omdat B en C het eerst over één indeling eens moeten worden',
-            'Er is nog geen meerderheid, omdat 4 stemmen niet meer dan de helft van 9 is',
-            'B en C winnen samen, omdat 5 van de 9 planners niet voor indeling A stemden',
+            'Indeling A invoeren, want die kreeg de meeste stemmen',
+            'Doorpraten tot iedereen met één indeling kan leven',
+            'Nog een keer laten stemmen, nu tussen A en B',
+            'Indeling A laten vervallen, want vijf van de negen kozen iets anders',
           ],
-          answer: 'Er is nog geen meerderheid, omdat 4 stemmen niet meer dan de helft van 9 is',
-          why: 'Een meerderheid is meer dan de helft, dus minstens 5 van de 9 stemmen. De grootste van drie zijn is niet genoeg, en stemmen op twee verschillende indelingen tel je niet bij elkaar op.',
+          answer: 'Nog een keer laten stemmen, nu tussen A en B',
+          why: 'Een meerderheid is meer dan de helft, dus minstens 5 van de 9. A heeft de meeste stemmen, maar nog geen meerderheid. Met twee keuzes over komt die er wel. Doorpraten tot iedereen ermee kan leven is een andere regel, consensus, en die is hier niet afgesproken.',
         },
         {
           q: 'De directie heeft de verhuizing van de afdeling al besloten, maar wil de medewerkers laten meedenken over de invoering. Wat zeg je aan het begin van de sessie?',
@@ -2951,15 +2951,15 @@ export default {
       said: 'Wat je hoort in projecten: “Ze vragen onze mening, maar het is toch al besloten.”',
       recall: [
         {
-          q: 'De uitkomst van een sessie met 30 medewerkers blijkt het plan van de directie van vóór de sessie, en hun inbreng is nergens terug te vinden. Wat is hier gebeurd?',
+          q: 'De directie kiest een nieuwe indeling voor de hal. Daarna mogen dertig medewerkers een middag ideeën geven. De indeling blijft zoals hij was, en de medewerkers zijn boos. Wat had de directie het best anders kunnen doen?',
           options: [
-            'Voorsorteren: de besluiteigenaar is vooraf bijgepraat over het voorstel',
-            'Een mandaat: de groep mocht adviseren en de eigenaar heeft besloten',
-            'Schijninspraak: om meningen gevraagd terwijl de uitkomst vaststond',
-            'Terugkoppeling: de eigenaar kwam binnen twee weken met een antwoord terug',
+            'De medewerkers achteraf laten stemmen over de indeling',
+            'Een ervaren gespreksleider de middag laten leiden',
+            'Vooraf zeggen wat al vastligt en waarover ze meepraten',
+            'Een paar weken wachten voordat ze de indeling liet zien',
           ],
-          answer: 'Schijninspraak: om meningen gevraagd terwijl de uitkomst vaststond',
-          why: 'Schijninspraak is om meningen vragen terwijl de uitkomst vaststaat: het plan van vóór de sessie komt eruit en de inbreng is niet terug te zien. Met een eerlijk mandaat en terugkoppeling was het advies zichtbaar geweest.',
+          answer: 'Vooraf zeggen wat al vastligt en waarover ze meepraten',
+          why: 'De boosheid komt niet door de indeling, maar doordat hun mening werd gevraagd terwijl er niets meer te kiezen was. Dat heet schijninspraak. Een betere gespreksleider, een stemming of wachten verandert daar niets aan. Een directie mag zelf beslissen, als ze dat maar eerlijk zegt.',
         },
         {
           q: 'Je nodigt 20 medewerkers uit om mee te denken over een nieuw rooster. De directie leest wat eruit komt en neemt daarna zelf het besluit. Wat schrijf je daarover in de uitnodiging?',
@@ -3033,15 +3033,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Medewerkers hebben een middag lang ideeën bedacht. De manager gebruikt er geen een, en wil dat liever niet zeggen: dat geeft maar gedoe. Wat raad je hem aan?',
+          q: 'Medewerkers hebben een middag lang ideeën bedacht voor hun manager. Na goed nadenken gebruikt hij er geen een. Hij vraagt jou hoe hij dit het best kan afsluiten. Wat raad je hem aan?',
           options: [
-            'Het voor zich houden tot iemand vraagt wat ermee is gebeurd',
-            'De deelnemers bedanken en zeggen dat hun ideeën waardevol waren',
-            'Het wel vertellen, en uitleggen waarom hij de ideeën niet gebruikt',
-            'Nog een middag houden om op andere ideeën te komen',
+            'Er pas over beginnen als iemand ernaar vraagt',
+            'Een bedankje sturen en de ideeën waardevol noemen',
+            'Vertellen dat hij niets overneemt, en waarom',
+            'Eén klein idee toch uitvoeren, dan is er iets te melden',
           ],
-          answer: 'Het wel vertellen, en uitleggen waarom hij de ideeën niet gebruikt',
-          why: 'Een manager hoeft ideeën niet over te nemen, maar mensen willen weten waarom niet. Horen ze niets, dan bedenken ze zelf een reden, en die is zelden aardig. De volgende keer komen ze niet meer. Een bedankje zonder uitleg voelt al snel als een smoes.',
+          answer: 'Vertellen dat hij niets overneemt, en waarom',
+          why: 'Een manager hoeft ideeën niet over te nemen, maar mensen willen weten waarom niet. Horen ze niets, dan bedenken ze zelf een reden, en die is zelden aardig. Een bedankje zonder uitleg voelt al snel als een smoes. Eén klein idee uitvoeren voor de vorm ook, want de grote vraag blijft open.',
         },
       ],
       situation: {

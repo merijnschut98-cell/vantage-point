@@ -1706,13 +1706,13 @@ export default {
         {
           q: 'Een klant werkt met de projectmethode PRINCE2. Voor een klein project heb je die korter gemaakt. Het projectbureau zegt: “Dit is geen echte PRINCE2 meer.” Wat is je sterkste argument?',
           options: [
-            '“U hebt mij ingehuurd om het beter te doen dan de methode.”',
-            '“Mijn aanpak is sneller, dus u krijgt meer voor uw geld.”',
-            '“Andere klanten van ons bureau vonden dit ook goed.”',
-            '“De makers van PRINCE2 vragen zelf om zo’n aanpassing.”',
+            '“De sponsor heeft deze korte PRINCE2 al goedgekeurd.”',
+            '“Volledige PRINCE2 kost hier meer tijd dan het oplevert.”',
+            '“Een andere klant werkt ook met een korte PRINCE2.”',
+            '“Aanpassen aan het project is zelf een regel van PRINCE2.”',
           ],
-          answer: '“De makers van PRINCE2 vragen zelf om zo’n aanpassing.”',
-          why: 'Het projectbureau vertrouwt op de methode, dus laat zien wat de methode zelf zegt: pas haar aan de grootte van het project aan. Dat schrijft PeopleCert, de eigenaar van PRINCE2. Dat je sneller bent of dat anderen het goedvonden, zegt niets over de vraag of dit nog PRINCE2 is.',
+          answer: '“Aanpassen aan het project is zelf een regel van PRINCE2.”',
+          why: 'Het projectbureau vertrouwt op de methode, dus laat zien wat die zelf zegt: pas haar aan de grootte van het project aan. Dat schrijft PeopleCert, de eigenaar van PRINCE2. Dat de sponsor akkoord is of dat het tijd scheelt, is ook waar, maar dan kan het bureau nog steeds zeggen dat het geen PRINCE2 is.',
         },
         {
           q: 'Bij een klant bestaat een project uit fasen, en na een fase beslist hij of het doorgaat. Jouw team werkt in rondes van twee weken. Hoe breng je die twee bij elkaar?',
@@ -2381,16 +2381,16 @@ export default {
           why: 'Bij klein werk telt gemak. Wachten veel taken op elkaar, dan heb je een planningstool nodig. En ben je te gast bij een klant, dan gelden zijn regels voor data en werk je in zijn tool, zoals Jira.',
         },
         {
-          q: 'Je vergeleek een paar tools in een tabel met eisen en scores, en koos er één. Nu leg je die keuze voor aan de IT-afdeling van de klant. Waar moet het gesprek over gaan?',
+          q: 'In een tabel met eisen vergeleek je vijf tools, en je koos tool B. De IT-afdeling van de klant vraagt: “Waarom niet A? Die hebben we al.” Wat is het beste antwoord?',
           hint: 'Bedenk waar IT iets tegenin moet kunnen brengen.',
           options: [
-            'Welke eis bij deze keuze de doorslag gaf',
-            'Welke tool de hoogste totaalscore kreeg',
-            'Hoeveel tools je met elkaar hebt vergeleken',
-            'Welke tool je eigen team het liefst gebruikt',
+            '“Gasten van buiten kunnen in B meewerken, en in A niet.”',
+            '“B kreeg in onze tabel 41 punten, en A kwam tot 36.”',
+            '“We hebben er vijf vergeleken, en B kwam er het best uit.”',
+            '“Ons team werkt al jaren met B, dus dan beginnen we sneller.”',
           ],
-          answer: 'Welke eis bij deze keuze de doorslag gaf',
-          why: 'Als IT weet welke eis de doorslag gaf, kan ze zeggen of die eis klopt. Over een totaalscore of een aantal tools valt weinig te zeggen, en de voorkeur van je team is voor IT geen argument.',
+          answer: '“Gasten van buiten kunnen in B meewerken, en in A niet.”',
+          why: 'Dit is de eis die de keuze besliste. IT kan er iets mee: misschien zijn er geen gasten, of kan A het intussen ook. Over 41 of 36 punten valt niet te praten, want die komen uit jouw tabel. Dat je team B kent is prettig voor jou, maar weegt voor de klant minder.',
         },
         {
           kind: 'all',
@@ -3454,15 +3454,15 @@ export default {
       said: 'Wat je hoort in projecten: “Die koppeling regelt IT wel, daar hoef jij je niet druk over te maken.”',
       recall: [
         {
-          q: 'Bij je klant betekent “klaar” in drie systemen iets anders. Niemand maakt daar nog ruzie over. Toch zoek je nu al uit wie de eigenaar van die gegevens is. Waarom?',
+          q: 'Bij je klant telt “klaar” in drie systemen anders. Niemand maakt daar ruzie over, en je project loopt goed. Wat doe je het best?',
           options: [
-            'Die betaalt de systemen en mag daarom over de gegevens beslissen',
-            'Die kan een cijfer sneller laten verversen dan de IT-afdeling',
-            'Die mag bepalen wat “klaar” betekent, ook als er later ruzie over komt',
-            'Die overlegt als eerste met het projectbureau over de meetmethode',
+            'Het laten rusten tot iemand er echt last van heeft',
+            'Zelf één betekenis kiezen en die in je rapporten gebruiken',
+            'Uitzoeken wie over die betekenis gaat, en die laten vastleggen',
+            'De IT-afdeling vragen de drie systemen gelijk te laten tellen',
           ],
-          answer: 'Die mag bepalen wat “klaar” betekent, ook als er later ruzie over komt',
-          why: 'Zolang niemand ergens op wordt afgerekend, is zo’n afspraak snel gemaakt. Staat je project straks op rood, dan wil de een “klaar” ruim uitleggen en de ander streng. Betalen of verversen geeft iemand niet het recht om te zeggen wat een cijfer betekent.',
+          answer: 'Uitzoeken wie over die betekenis gaat, en die laten vastleggen',
+          why: 'Nu is zo’n afspraak snel gemaakt. Staat je project straks op rood, dan wil de een “klaar” ruim uitleggen en de ander streng. Kies je zelf een betekenis, dan kan iedereen die later afwijzen. IT gaat over het systeem, maar niet over wat een cijfer betekent.',
         },
         {
           q: 'Je project van 26 weken gebruikt een planningstool die de leverancier over vier maanden gaat uitfaseren. Wat doe je?',

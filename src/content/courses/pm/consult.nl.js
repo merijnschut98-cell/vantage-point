@@ -381,10 +381,10 @@ export default {
       title: 'Prijzen op waarde, en de kritiek erop',
       pre: [
         {
-          q: 'Een klant vraagt wat je project kost. Je wilt geen dagtarief rekenen, maar een waardegebaseerde fee: een prijs die niet van je dagen afhangt. Wat moet je dan als eerste weten?',
-          options: ['Hoeveel dagen je aan het project denkt te werken', 'Wat je concurrenten voor zulk werk vragen', 'Hoeveel geld het resultaat de klant oplevert', 'Hoe hoog je eigen kosten zijn, met een marge erbij'],
-          answer: 'Hoeveel geld het resultaat de klant oplevert',
-          why: 'Bespaart je werk de klant € 300.000 per jaar, dan is dat het begin van het gesprek over je prijs, ook als je er maar 15 dagen aan werkt. Je kosten en dagen vertellen alleen of het voor jou uit kan. Spreek de waarde dus af voordat je een prijs noemt.',
+          q: 'Een klant vraagt wat je project kost. Je wilt geen dagtarief rekenen, maar een prijs die past bij de waarde van je werk. Wat moet je als eerste van hem weten?',
+          options: ['Hoeveel dagen hij je per week nodig denkt te hebben', 'Hoeveel hij de vorige adviseur voor zulk werk betaalde', 'Hoeveel het hem per jaar scheelt als het project lukt', 'Hoeveel budget hij voor dit project heeft vrijgemaakt'],
+          answer: 'Hoeveel het hem per jaar scheelt als het project lukt',
+          why: 'Scheelt het hem € 300.000 per jaar, dan is dat het begin van het gesprek over je prijs, ook als je er maar 15 dagen aan werkt. Zijn budget en de vorige rekening vertellen wat hij gewend is te betalen, niet wat het resultaat waard is.',
         },
       ],
       parts: [
@@ -480,15 +480,15 @@ export default {
           why: 'De machines en het rooster veranderen hetzelfde cijfer als zijn werk. Aan het eind praten hij en de klant dan over wie de besparing heeft gemaakt. Bij een dagtarief speelt die discussie niet, want dan telt het werk.',
         },
         {
-          q: 'Een deel van je fee hangt af van de gemeten besparing bij de klant. Waarom kan dat je onafhankelijkheid onder druk zetten?',
+          q: 'Je krijgt een bonus als je project de klant meer dan € 100.000 bespaart. Jij berekent de besparing en komt op € 101.000. Volgens jou klopt dat. Wat doe je het best met dat getal?',
           options: [
-            'Je inkomen hangt dan af van een getal dat je zelf helpt meten',
-            'De klant mag het resultaat dan niet meer zelf controleren',
-            'De klant betaalt dan meer dan het werk eigenlijk waard is',
-            'De offerte wordt er te lang van voor inkoop',
+            'De controller van de klant de besparing zelf laten bepalen',
+            'Je berekening meesturen, zodat de klant die kan inzien',
+            'De besparing nog eens narekenen, en dan pas opsturen',
+            'Het naar € 100.000 afronden, en de bonus laten lopen',
           ],
-          answer: 'Je inkomen hangt dan af van een getal dat je zelf helpt meten',
-          why: 'Komt er een hogere besparing uit, dan verdien jij meer. Je kijkt dan minder streng naar een getal dat goed uitkomt, ook als je dat zelf niet merkt. Laat daarom de controller van de klant meten.',
+          answer: 'De controller van de klant de besparing zelf laten bepalen',
+          why: 'Jij verdient aan dit getal, dus je kijkt er minder streng naar, ook als je dat zelf niet merkt. Nog een keer narekenen helpt daar niet tegen. Meesturen is netjes, maar wie controleert het dan? Iemand zonder belang bij de bonus wel. Afronden maakt van een meting een verzonnen getal.',
         },
         {
           lintOk: 'Betaalafspraken horen ook bij een gesprek over de fee; ze komen na de waarde, niet ervoor.',
@@ -578,10 +578,10 @@ export default {
       title: 'Het risico prijzen in een vaste prijsofferte',
       pre: [
         {
-          q: 'Je geeft klanten vaak één vaste prijs. Voor tegenvallers tel je daar bij ieder project 20% bij op. Wat is de zwakte daarvan?',
-          options: ['Het is voor inkoop meestal te hoog om te accepteren', 'Klanten zien het meteen in de prijstabel staan', 'Het mag bij een vaste prijs niet in de offerte staan', 'Het kijkt niet naar de risico’s van dit ene project'],
-          answer: 'Het kijkt niet naar de risico’s van dit ene project',
-          why: 'Bij een klus zonder verrassingen vraag je zo te veel, en dan gaat het werk misschien naar een ander. Bij een riskante klus is 20% te weinig en betaal je zelf bij. Schat dus per project welke tegenvallers er kunnen komen en wat die kosten.',
+          q: 'Je geeft klanten één vaste prijs. Voor tegenvallers tel je er bij ieder project 20% bij op; gemiddeld is dat genoeg. De klant ziet alleen het totaal. Wat gaat er na een tijd toch mis?',
+          options: ['Je houdt geld over, want de meeste projecten vallen mee', 'Je komt geld tekort, want de meeste projecten vallen tegen', 'Klanten strepen die 20% weg zodra ze de offerte lezen', 'Je verliest makkelijke klussen en wint de riskante'],
+          answer: 'Je verliest makkelijke klussen en wint de riskante',
+          why: 'Voor een makkelijke klus ben je te duur, dus die gaat naar een ander. Voor een riskante klus ben je juist goedkoop, dus die krijg jij, en daar is 20% te weinig. Het gemiddelde klopt dan niet meer. Schat dus per project welke tegenvallers er kunnen komen en wat die kosten.',
         },
       ],
       parts: [
@@ -2930,11 +2930,11 @@ export default {
           why: 'Zeg je nee en stopt deze klant, dan ben je meer dan de helft van je inkomen kwijt. Dat weet je ook als je slecht nieuws moet brengen of een verzoek wilt weigeren. Je advies wordt dan voorzichtiger, terwijl de klant juist een eerlijk oordeel wil kopen.',
         },
         {
-          q: 'Bij schijnzelfstandigheid ben je op papier ondernemer, maar werk je alsof je in dienst bent. Welke manier van werken maakt dat risico groter?',
+          q: 'Bij schijnzelfstandigheid ben je op papier ondernemer, maar werk je alsof je in dienst bent. Bij welke opdracht is dat risico het grootst?',
           hint: 'Denk aan wat ondernemen onderscheidt van een baan hebben.',
-          options: ['Lang voor één klant werken en doen wat zijn manager zegt', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Ieder project tegen een vaste prijs doen', 'Je eigen laptop en methodes voor de klant gebruiken'],
-          answer: 'Lang voor één klant werken en doen wat zijn manager zegt',
-          why: 'Een ondernemer bepaalt zelf hoe hij werkt en heeft meer klanten. Wie jarenlang bij één klant doet wat de manager zegt, heeft in feite een baan. Een vaste prijs per project en je eigen spullen wijzen juist op ondernemen.',
+          options: ['Twee jaar meedraaien in het team van één klant', 'Twee jaar voor één klant, met een prijs per resultaat', 'Drie klanten tegelijk, met vaste dagen op hun kantoor', 'Een half jaar voor één klant, met je eigen mensen'],
+          answer: 'Twee jaar meedraaien in het team van één klant',
+          why: 'Meedraaien in een team betekent meestal: hun rooster, hun manager, hun manier van werken. Duurt dat lang, dan heb je in feite een baan. Bij een prijs per resultaat of met eigen mensen bepaal je zelf hoe het werk gebeurt. De regels veranderen steeds, dus vraag het na bij een belastingadviseur.',
         },
         {
           q: 'David Maister onderscheidt denkwerk (nieuw) en procedurewerk (routine). Steeds meer bureaus bieden dezelfde analyse aan en klanten kennen haar goed. Wat gebeurt er meestal met dat werk en de prijs?',

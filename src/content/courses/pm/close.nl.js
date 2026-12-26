@@ -759,15 +759,15 @@ export default {
           "why": "De methode vraagt om gelijk verloop vóór het project. Een ander verloop vraagt om een andere lijn, een gelijk verloop geeft vertrouwen en een verschil in niveau is geen bezwaar."
         },
         {
-          "q": "Op jouw lijn liep tegelijk een onderhoudsproject dat ook stilstand verlaagt. De stilstand daalde. Wat is het eerlijkste?",
+          "q": "De stilstand op een lijn daalde met 20 uur per maand. Jouw project liep daar, en tegelijk ook een onderhoudsproject met hetzelfde doel. Wat zet je in je eindrapport?",
           "options": [
-            "Het hele effect claimen, want jouw project meldde het eerst",
-            "Niets claimen, want het effect is niet zuiver te scheiden",
-            "Het effect samen claimen of verdelen met een onderbouwing, zoals een meting per maatregel",
-            "De helft aan ieder project toeschrijven, want dat is makkelijk uit te leggen"
+            "“Ons project heeft 20 uur stilstand per maand bespaard.”",
+            "“Wat ons project bespaarde, is niet te zeggen.”",
+            "“Samen met het onderhoud bespaarden we 20 uur.”",
+            "“Beide projecten bespaarden 10 uur per maand.”"
           ],
-          "answer": "Het effect samen claimen of verdelen met een onderbouwing, zoals een meting per maatregel",
-          "why": "Twee maatregelen geven één gemeten resultaat. Samen claimen of verdelen met onderbouwing is verdedigbaar; een verdeling op gevoel niet, en niets claimen laat winst liggen."
+          "answer": "“Samen met het onderhoud bespaarden we 20 uur.”",
+          "why": "Dit is wat je echt weet: twee projecten, één resultaat. De helft voor ieder klinkt eerlijk, maar niemand heeft die 10 uur gemeten. Wil je het verdelen, dan heb je een onderbouwing nodig, zoals een meting per maatregel. Niets claimen doet je eigen werk tekort."
         }
       ],
       "situation": {
@@ -1724,16 +1724,16 @@ export default {
           "why": "Sjabloon: 14.000 − 8.000 = 6.000. Orderscherm: 7.000 − 2.000 = 5.000. Het rek verliest 3.000, dus dat laat je liggen, wat er ook al in zit. 8.000 maakt het rek ook af, 21.000 laat de kosten weg en 27.000 telt elke opbrengst op."
         },
         {
-          "q": "Je stopt een project midden in een ombouw van vier lijnen, nadat de stuurgroep dat heeft besloten. Welke eindtoestand van die ombouw is een veilig stoppunt?",
+          "q": "De stuurgroep stopt je project halverwege. Twee van de vier lijnen werken al op de nieuwe manier, en de operators wisselen vaak van lijn. Je hebt nog twee weken. Hoe laat je de lijnen het best achter?",
           "hint": "Stel je de eerste dienst voor nadat jij weg bent. Wat kan hen bij elke toestand in de war brengen?",
           "options": [
-            "Twee lijnen op de nieuwe standaard en twee op de oude, met een planning voor later",
-            "De toestand bij de laatste gefactureerde mijlpaal, ook als de lijnen daardoor onderling verschillen",
-            "De toestand waarin het budget op is en het stopbesluit officieel is genomen",
-            "Een vastgelegde toestand waarin de lijnen volgens één werkwijze draaien, zonder het project"
+            "Zoals ze nu zijn, met een planning voor de andere twee",
+            "Zoals ze nu zijn, met een duidelijke uitleg bij elke lijn",
+            "Elke ploeg kiest zelf met welke manier ze verder werkt",
+            "Alle vier de lijnen op één manier, desnoods de oude"
           ],
-          "answer": "Een vastgelegde toestand waarin de lijnen volgens één werkwijze draaien, zonder het project",
-          "why": "Een veilig stoppunt is een stabiele, vastgelegde toestand waarin de lijn zonder jou kan draaien. Twee werkwijzen naast elkaar brengen de lijn in de war zodra jij weg bent."
+          "answer": "Alle vier de lijnen op één manier, desnoods de oude",
+          "why": "Zonder jou moet het werk vanzelf doorgaan. Wie van lijn wisselt, haalt twee manieren door elkaar, ook met een goede uitleg. Terug naar de oude manier voelt als verlies, maar iedereen kent die. En een planning zonder project voert niemand uit. Dit heet een veilig stoppunt."
         },
         {
           "q": "De klant wil de half gebouwde cel afmaken “omdat de helft toch al betaald is”. De stuurgroep heeft gestopt. Wat zeg je?",
@@ -2003,15 +2003,15 @@ export default {
           "why": "Een risico vervalt als het niet meer kan gebeuren. De kraan is weg, dus die kan bij het hijsen niet meer uitvallen. Een ingediende aanvraag, een lopend contract of een gezond jaar tot nu toe laat het risico bestaan."
         },
         {
-          "q": "Je project houdt drie lijsten bij: een risicoregister, een issuelog en een besluitenlijst. Waar komt “de klant kan volgend jaar het budget voor nazorg schrappen” in?",
+          "q": "Je draagt een project over aan de klant. De controller zegt: “De directie praat volgende maand over het nazorgbudget. Misschien gaat er een streep door.” Op welke lijst zet je dat?",
           "options": [
-            "In de issuelog, want het is een probleem rond het budget",
-            "In het risicoregister, want het kan nog gebeuren",
-            "In de besluitenlijst, want iemand heeft besloten het budget vast te stellen",
-            "In het eindrapport, want het hoort niet op een lijst"
+            "Op de issuelijst, want de directie praat er al over",
+            "Op de risicolijst, want het geld is er nu nog",
+            "Op de besluitenlijst, want de directie gaat erover beslissen",
+            "Op geen lijst, want je project is dan voorbij"
           ],
-          "answer": "In het risicoregister, want het kan nog gebeuren",
-          "why": "Een risico kan nog gebeuren; een issue speelt al. Het schrappen van het budget is een mogelijkheid, dus het is een risico, en de lijst met eigenaar en maatregel is het register."
+          "answer": "Op de risicolijst, want het geld is er nu nog",
+          "why": "Een issue is een probleem dat er al is; een risico kan nog komen. Praten over geld is nog geen geld kwijt zijn, en er is ook nog niets besloten. Laat je het weg omdat jij vertrekt, dan let niemand er meer op. Zet er een eigenaar bij die het in de gaten houdt."
         }
       ],
       "practice": [

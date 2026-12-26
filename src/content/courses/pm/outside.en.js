@@ -1899,16 +1899,16 @@ export default {
           "why": "The sponsor decides on money, time and risk. If you hear what it means for those, you can pass it on without understanding the technology. Digging for the cause is useful for the expert, but afterwards you still do not know what the project will notice."
         },
         {
-          "q": "You want to be sure you understood an expert before you tell the sponsor. What do you do in teach-back?",
-          "hint": "Look at the two words: what goes back, and to whom?",
+          "q": "An expert has explained a difficult technical point to you. Tomorrow you will tell the sponsor. What is the best way to find out today whether you understood it?",
+          "hint": "Who shows something in each option: the expert or you?",
           "options": [
-            "Sending the meeting minutes to the expert for his review and approval",
-            "Teaching the expert the basics of project management",
-            "Retelling his point as you’d tell the sponsor, for him to correct",
-            "Asking the expert to explain the change to the operators"
+            "Ask the expert to check your minutes of the talk",
+            "Ask the expert to explain it once more, but more simply",
+            "Tell the point to the expert, and let him correct it",
+            "Ask the expert to come along to the sponsor tomorrow"
           ],
-          "answer": "Retelling his point as you’d tell the sponsor, for him to correct",
-          "why": "If something is wrong, he corrects it at once, and not after the sponsor has heard it wrongly. And you have a plain sentence that he stands behind. Having minutes checked is possible too, but that doesn’t test whether you understand it."
+          "answer": "Tell the point to the expert, and let him correct it",
+          "why": "If you tell it the way you will tomorrow, he hears at once where it goes wrong. And you are left with a plain sentence that he stands behind. Checking minutes looks similar, but in those you can copy his words without understanding them. This is called teach-back, and it comes from health care."
         },
         {
           "q": "You translate an expert’s jargon for the sponsor. Which is a typical failure?",

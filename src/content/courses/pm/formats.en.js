@@ -2698,15 +2698,15 @@ export default {
           why: 'Under consent the question is not “do you think this is best?” but “do you have an objection that harms the work?”. This colleague does not, so you can go ahead. That saves a long talk about taste. Voting or letting the owner decide are other ways.',
         },
         {
-          q: 'Nine planners choose between three layouts under an agreed majority rule. A gets 4 votes, B gets 3 and C gets 2. What follows?',
+          q: 'Nine planners choose between three layouts. The agreement: the majority decides. A gets 4 votes, B 3 and C 2. They all look at you, the facilitator. What do you do?',
           options: [
-            'Layout A has the majority, since it came closer to half than the other two',
-            'No layout has a majority yet, since B and C still have to agree on one of them',
-            'No layout has a majority yet, since 4 votes is not more than half of 9',
-            'B and C win together, since 5 of 9 planners did not vote for layout A',
+            'Introduce layout A, because it got the most votes',
+            'Talk on until everyone can live with one layout',
+            'Have them vote once more, now between A and B',
+            'Drop layout A, because five of the nine chose something else',
           ],
-          answer: 'No layout has a majority yet, since 4 votes is not more than half of 9',
-          why: 'A majority is more than half, so at least 5 of 9 votes. Being the largest of three is not enough, and votes for two different layouts cannot be added up.',
+          answer: 'Have them vote once more, now between A and B',
+          why: 'A majority is more than half, so at least 5 of 9. A has the most votes, but no majority yet. With two choices left there will be one. Talking on until everyone can live with it is another rule, consensus, and that was not agreed here.',
         },
         {
           q: 'The board has already decided to move the department, but wants the employees to think along on the introduction. What do you say at the start of the session?',
@@ -2951,15 +2951,15 @@ export default {
       said: 'What you hear in projects: “They ask for our opinion, but it has been decided anyway.”',
       recall: [
         {
-          q: 'The outcome of a session with 30 employees turns out to be management’s plan from before the session, and their input is nowhere to be seen. What happened here?',
+          q: 'Management chooses a new layout for the hall. After that thirty employees may give ideas for an afternoon. The layout stays as it was, and the employees are angry. What would have been the best thing to do differently?',
           options: [
-            'Pre-wiring: the decision owner was briefed on the proposal beforehand',
-            'A mandate: the group could advise and the owner decided',
-            'Consultation theatre: opinions asked while the outcome was fixed',
-            'Closing the loop: the owner came back with an answer within two weeks',
+            'Have the employees vote on the layout afterwards',
+            'Have an experienced facilitator lead that whole afternoon',
+            'Say beforehand what is fixed and what they can still shape',
+            'Wait a few weeks before showing them the layout',
           ],
-          answer: 'Consultation theatre: opinions asked while the outcome was fixed',
-          why: 'Consultation theatre is asking for opinions while the outcome is fixed: the pre-session plan comes out and the input is not visible. With an honest mandate and closing the loop the advice would have been visible.',
+          answer: 'Say beforehand what is fixed and what they can still shape',
+          why: 'The anger does not come from the layout, but from being asked for an opinion when there was nothing left to choose. That is called consultation theatre. A better facilitator, a vote or waiting changes nothing about that. Management may decide by itself, as long as it says so honestly.',
         },
         {
           q: 'You invite 20 employees to think along about a new roster. Management reads what comes out and then takes the decision itself. What do you write about that in the invitation?',
@@ -3033,15 +3033,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Employees spent an afternoon thinking up ideas. The manager uses none of them, and would rather not say so: it just causes trouble. What do you advise?',
+          q: 'Employees spent an afternoon thinking up ideas for their manager. After careful thought he uses none of them. He asks you what is the best way to round this off. What do you advise?',
           options: [
-            'Keep it quiet until someone asks what was done with them',
-            'Thank the participants and say that their ideas were valuable',
-            'Tell them, and explain why the ideas are not being used',
-            'Hold one more afternoon to come up with other ideas',
+            'Bring it up when someone asks about it',
+            'Send a thank-you and call the ideas valuable',
+            'Tell them he is taking none over, and why',
+            'Carry out one small idea after all, so there is some news',
           ],
-          answer: 'Tell them, and explain why the ideas are not being used',
-          why: 'A manager does not have to use ideas, but people want to know why not. If they hear nothing, they think up a reason themselves, and it is seldom a kind one. Next time they will not come. Thanks without an explanation soon feels like an excuse.',
+          answer: 'Tell them he is taking none over, and why',
+          why: 'A manager does not have to use ideas, but people want to know why not. If they hear nothing, they think up a reason themselves, and it is seldom a kind one. Thanks without an explanation soon feels like an excuse. So does one small idea for show, because the big question stays open.',
         },
       ],
       situation: {

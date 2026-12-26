@@ -1906,16 +1906,16 @@ export default {
           "why": "De sponsor beslist over geld, tijd en risico. Hoor je wat het daarvoor betekent, dan kun je het doorgeven zonder de techniek te begrijpen. Doorvragen naar de oorzaak is nuttig voor de expert zelf, maar jij weet daarna nog steeds niet wat het project ervan merkt."
         },
         {
-          "q": "Je wilt zeker weten dat je een expert goed begrepen hebt voordat je het aan de sponsor vertelt. Wat doe je bij terugvertellen?",
-          "hint": "Kijk naar de twee woorden: wat gaat er terug, en naar wie?",
+          "q": "Een expert heeft je een lastig technisch punt uitgelegd. Morgen vertel je het aan de sponsor. Hoe kom je er vandaag het best achter of je het goed begrepen hebt?",
+          "hint": "Wie laat bij elke optie iets zien: de expert of jij?",
           "options": [
-            "Het verslag van het overleg ter controle en goedkeuring naar de expert sturen",
-            "De expert de basis van projectmanagement uitleggen",
-            "Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren",
-            "De expert de wijziging aan de operators laten uitleggen"
+            "De expert vragen je verslag van het gesprek na te kijken",
+            "De expert vragen het nog eens uit te leggen, maar simpeler",
+            "Het punt aan de expert vertellen, en hem laten verbeteren",
+            "De expert vragen morgen mee te gaan naar de sponsor"
           ],
-          "answer": "Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren",
-          "why": "Klopt er iets niet, dan verbetert hij het meteen, en niet pas als de sponsor het verkeerd heeft gehoord. En je hebt dan een gewone zin waar hij achter staat. Een verslag laten nakijken kan ook, maar dan test je niet of jij het snapt."
+          "answer": "Het punt aan de expert vertellen, en hem laten verbeteren",
+          "why": "Als jij het vertelt zoals je het morgen doet, hoort hij meteen waar het misgaat. En je houdt er een gewone zin aan over waar hij achter staat. Een verslag nakijken lijkt erop, maar daarin kun je zijn woorden overschrijven zonder ze te snappen. Dit heet terugvertellen, en het komt uit de zorg."
         },
         {
           "q": "Je vertaalt het jargon van een expert voor de sponsor. Wat is daarbij een klassieke fout?",

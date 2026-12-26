@@ -602,10 +602,10 @@ export default {
       title: 'Management by exception',
       pre: [
         {
-          q: 'The steering group accepts that the project costs at most 10% more than budgeted. You are now 4% over budget, but you expect to end up at 12%. When do you report this?',
-          options: ['When the spending is really more than 10% above budget', 'Now, because the expected 12% falls outside what was agreed', 'In the next progress report, because 4% is within the agreement', 'At the end, when you know whether the forecast comes true'],
-          answer: 'Now, because the expected 12% falls outside what was agreed',
-          why: 'Now the steering group can still choose: adjust, give more money or do less. If you wait until the money has really been spent, most of those choices are gone. That is why what you expect counts, and not just what you have already spent.',
+          q: 'The steering group accepts that your project costs at most 10% more than budgeted. You are at 4% now, but by your own calculation you will end at 12%. When do you tell them?',
+          options: ['As soon as the spending really passes 10%', 'Right away, even though you are still under the limit', 'In the next monthly report, with a plan attached', 'As soon as you are sure your calculation is right'],
+          answer: 'Right away, even though you are still under the limit',
+          why: 'Now the steering group can still choose: adjust, give more money or do less. Each week you wait makes that choice smaller. Looking for certainty first sounds proper, but you will not be certain until the money is gone. A plan is welcome, but the news does not have to wait for it.',
         },
       ],
       parts: [
@@ -1252,10 +1252,10 @@ export default {
           why: 'The second task can start while the first is still running. That wins time without extra money. If something still changes in the first task, you do have to redo work. Extra technicians cost money you do not have, and with a new plan the project is just as late.',
         },
         {
-          q: 'A project has a contingency reserve for known risks and a management reserve for what nobody saw coming. The contingency reserve has been used up. Now an unexpected problem costs 10 thousand euros. Who decides whether that comes out of the management reserve?',
-          options: ['The sponsor, because the management reserve sits outside the project manager’s budget', 'The project manager, because they manage the contingency reserve and this falls under their budget', 'The steering group, but after a new baseline plan is approved', 'The supplier, through a claim for the late deliveries'],
-          answer: 'The sponsor, because the management reserve sits outside the project manager’s budget',
-          why: 'The project manager is in charge of the project budget, and the contingency reserve is part of that. The management reserve sits outside it, because nobody could say beforehand what the money would be needed for. That is why the sponsor decides about it case by case.',
+          q: 'The reserve for known risks is used up. Now a problem nobody saw coming costs 10,000 euros. The management reserve, for surprises, still holds enough. What does the project manager do?',
+          options: ['Ask the sponsor whether that reserve may be used', 'Pay it from that reserve and mention it in the report', 'Make a new plan, with a higher budget for risks', 'Take the amount from the budget of a later phase'],
+          answer: 'Ask the sponsor whether that reserve may be used',
+          why: 'The project manager decides on the project’s own reserve, for known risks. The management reserve sits outside that budget, because nobody could say beforehand what the money would be needed for. So the sponsor decides about it case by case. Reporting afterwards is too late, even if the money is there.',
         },
         {
           q: 'A project stays two weeks behind and the steering group therefore chooses another approach. You still compare progress with the baseline plan, the plan approved at the start. What do you do with that baseline plan?',
@@ -2641,10 +2641,10 @@ export default {
           why: 'What is missing is an escalation rule: how long a problem may stay on a tier before it goes up. A deadline for solving it keeps the problem with the team, a fixed weekly day can add a week per tier, and a sponsor at the stand-up skips the tiers.',
         },
         {
-          q: 'Problems go first to a team’s daily stand-up (tier 1) and then to the project manager with the workstream leads (tier 2). Tier 2 goes over the stand-up points again and runs late. What is the fix?',
-          options: ['Limit tier 2 to what tier 1 could not solve', 'Drop tier 1 and discuss the points directly in tier 2', 'Extend tier 2 by half an hour, so the details also get covered', 'Hold tier 2 more often, so the points stay smaller'],
-          answer: 'Limit tier 2 to what tier 1 could not solve',
-          why: 'Otherwise tier 2 becomes a second tier 1 and only costs time. Only what the tier below could not solve goes up.',
+          q: 'Each team has a short stand-up in the morning. After that the team leads meet the project manager. That second meeting now takes an hour, because they go through all the points from the stand-ups. What do you change first?',
+          options: ['Team leads bring what their own team could not solve', 'Team leads get five minutes for their points', 'The stand-ups are dropped, and the second meeting stays', 'The second meeting becomes a mail with the points per team'],
+          answer: 'Team leads bring what their own team could not solve',
+          why: 'Then it is about the problems for which the project manager is needed. With five minutes per team it finishes sooner, but you still discuss what has already been solved, and there is too little time for the difficult point. In a mail nobody solves anything together.',
         },
         {
           q: 'A planner raised a problem in the team’s stand-up, with a proposal. It moved up all the way to the steering group, and they said no. Why must the planner still be told that “no”?',

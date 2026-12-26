@@ -2015,16 +2015,16 @@ export default {
         },
         {
           kind: 'best',
-          q: 'The start-of-shift now takes 45 minutes because everyone reads out their figures. What is your best proposal?',
+          q: 'The start-of-shift meeting now takes 45 minutes, because everyone reads out their figures. What is your best proposal?',
           options: [
-            'Split it into separate meetings per KPI, led by the KPI owners',
-            'Introduce a digital dashboard, so reading out the figures is no longer needed',
-            'Back to 15 minutes, the red items, with an action, owner and date per item',
-            'Lead the meeting yourself from now on and speed it up',
+            'Hold a separate meeting per figure, with its owner',
+            'Put the figures on a screen, so that nobody reads them out',
+            'Discuss what is off, and who will do something about it when',
+            'Chair the meeting yourself, and keep strictly to the time',
           ],
-          answer: 'Back to 15 minutes, the red items, with an action, owner and date per item',
-          close: 'Introduce a digital dashboard, so reading out the figures is no longer needed',
-          why: 'A start-of-shift is a steering moment, not reporting: short, on deviations and with actions. A dashboard (runner-up) helps to see the red and wins when the board is needed at a distance or for several sites, but without the rule of red items with actions it remains a reading round.',
+          answer: 'Discuss what is off, and who will do something about it when',
+          close: 'Put the figures on a screen, so that nobody reads them out',
+          why: 'A start-of-shift is there to steer, so what runs well can stay silent. A screen is a good second: it saves reading out, and it wins when crews are in different places. But without a name and a date per problem everyone looks at it and nothing happens.',
         },
       ],
       practice: [
@@ -2643,16 +2643,16 @@ export default {
       title: 'Reflecting: hansei and the after-action review',
       pre: [
         {
-          q: 'Your project nearly reached its goal and the client is satisfied. The sponsor wants to close without looking back. What should still be done in a good closure?',
+          q: 'Your project nearly reached its goal, and the client is satisfied. You have one more hour with the team before they all move on. What does the team learn most from?',
           hint: 'Ask what each option leaves the team with for its next project.',
           options: [
-            'Nothing more, because reflecting is for projects that failed',
-            'Honestly looking at what could have been better, even if it went well',
-            'A party with the team to celebrate the result and thank everyone',
-            'A satisfaction survey with the client to prove the success',
+            'Letting the client say what he is so satisfied about',
+            'Working out together what they could have done better',
+            'Recording which steps went well, as an example',
+            'Showing the result to another team',
           ],
-          answer: 'Honestly looking at what could have been better, even if it went well',
-          why: 'In Japan this is called hansei: looking honestly at your own shortcomings, also after a success. A party or a satisfaction survey celebrates or proves something, but you learn nothing from it.',
+          answer: 'Working out together what they could have done better',
+          why: 'The goal was just missed, and after a success nobody asks about that any more. That is where the lesson is. Recording what went well is useful too, but the team can already do that. In Japan this is called hansei: looking honestly at your own part, especially when things went well.',
         },
       ],
       parts: [

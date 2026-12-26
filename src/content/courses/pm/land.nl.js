@@ -2037,16 +2037,16 @@ export default {
         },
         {
           kind: 'best',
-          q: 'De dagstart duurt inmiddels 45 minuten omdat iedereen zijn cijfers voorleest. Wat is je beste voorstel?',
+          q: 'De dagstart duurt inmiddels 45 minuten, omdat iedereen zijn cijfers voorleest. Wat is je beste voorstel?',
           options: [
-            'Het opsplitsen in aparte overleggen per KPI, geleid door de KPI-eigenaren',
-            'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft',
-            'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum',
-            'Het overleg voortaan zelf leiden en sneller laten verlopen',
+            'Per cijfer een eigen overleg houden, met de eigenaar ervan',
+            'De cijfers op een scherm zetten, zodat niemand ze voorleest',
+            'Bespreken wat afwijkt, en wie daar wanneer iets aan doet',
+            'De dagstart zelf voorzitten, en streng op de tijd letten',
           ],
-          answer: 'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum',
-          close: 'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft',
-          why: 'Een dagstart is een stuurmoment, geen rapportage: kort, op afwijkingen en met acties. Een dashboard (tweede keus) helpt het rood zien en wint als het bord op afstand of voor meerdere vestigingen nodig is, maar zonder de regel van rode punten met acties blijft het een voorleesronde.',
+          answer: 'Bespreken wat afwijkt, en wie daar wanneer iets aan doet',
+          close: 'De cijfers op een scherm zetten, zodat niemand ze voorleest',
+          why: 'Een dagstart is er om bij te sturen, dus wat goed loopt kan stil blijven. Een scherm is een goede tweede: het scheelt voorlezen, en het wint als ploegen op verschillende plekken zitten. Maar zonder een naam en een datum per probleem kijkt iedereen ernaar en gebeurt er niets.',
         },
       ],
       practice: [
@@ -2664,16 +2664,16 @@ export default {
       title: 'Reflecteren: hansei en de after-action review',
       pre: [
         {
-          q: 'Je project haalde bijna zijn doel en de klant is tevreden. De sponsor wil afsluiten zonder terug te kijken. Wat moet er bij een goede afsluiting toch gebeuren?',
+          q: 'Je project haalde bijna zijn doel, en de klant is tevreden. Je hebt nog één uur met het team voordat iedereen iets anders gaat doen. Waar leert het team het meest van?',
           hint: 'Vraag bij elke optie wat het team eraan overhoudt voor een volgend project.',
           options: [
-            'Niets meer, want reflecteren is voor projecten die mislukt zijn',
-            'Eerlijk kijken wat beter had gekund, ook al ging het goed',
-            'Een feestje met het team om het resultaat te vieren en iedereen te bedanken',
-            'Een tevredenheidsonderzoek bij de klant om het succes te bewijzen',
+            'De klant laten vertellen waar hij zo tevreden over is',
+            'Samen nagaan wat ze zelf beter hadden kunnen doen',
+            'Vastleggen welke stappen goed gingen, als voorbeeld',
+            'Het resultaat laten zien aan een ander team',
           ],
-          answer: 'Eerlijk kijken wat beter had gekund, ook al ging het goed',
-          why: 'In Japan heet dit hansei: eerlijk kijken naar je eigen tekortkomingen, juist ook na een succes. Een feest of tevredenheidsonderzoek viert of bewijst iets, maar je leert er niet van.',
+          answer: 'Samen nagaan wat ze zelf beter hadden kunnen doen',
+          why: 'Het doel is nét niet gehaald, en na een succes vraagt niemand daar meer naar. Daar zit de les. Vastleggen wat goed ging is ook nuttig, maar dat kan het team al. In Japan heet dit hansei: eerlijk naar je eigen aandeel kijken, juist als het goed ging.',
         },
       ],
       parts: [

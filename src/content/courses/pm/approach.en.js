@@ -1711,13 +1711,13 @@ export default {
         {
           q: 'A client works with the project method PRINCE2. You made it shorter for a small project. The project office says: “This is no longer real PRINCE2.” What is your strongest argument?',
           options: [
-            '“You hired me to do better than the method.”',
-            '“My approach is faster, so you get more for your money.”',
-            '“Other clients of our firm were fine with this too.”',
-            '“The makers of PRINCE2 ask for such changes themselves.”',
+            '“The sponsor has already approved this short PRINCE2.”',
+            '“Full PRINCE2 costs more time here than it brings in.”',
+            '“Another client works with a short PRINCE2 as well.”',
+            '“Fitting it to the project is itself a rule of PRINCE2.”',
           ],
-          answer: '“The makers of PRINCE2 ask for such changes themselves.”',
-          why: 'The project office trusts the method, so show what the method itself says: fit it to the size of the project. That is what PeopleCert, the owner of PRINCE2, writes. That you are faster or that others accepted it says nothing about whether this is still PRINCE2.',
+          answer: '“Fitting it to the project is itself a rule of PRINCE2.”',
+          why: 'The project office trusts the method, so show what it says itself: fit it to the size of the project. That is what PeopleCert, the owner of PRINCE2, writes. That the sponsor agrees or that it saves time is true as well, but then the office can still say that it is not PRINCE2.',
         },
         {
           q: 'At a client a project consists of phases, and after a phase they decide whether it goes on. Your team works in rounds of two weeks. How do you bring the two together?',
@@ -2394,16 +2394,16 @@ export default {
           why: 'With small work, ease counts. If many tasks wait on one another, you need a scheduling tool. And as a guest at a client, their data rules apply and you work in their tool, such as Jira.',
         },
         {
-          q: 'You compared a few tools in a table with requirements and scores, and chose one. Now you put that choice to the client’s IT department. What should the conversation be about?',
+          q: 'In a table with requirements you compared five tools, and you chose tool B. The client’s IT department asks: “Why not A? We already have that.” What is the best answer?',
           hint: 'Think about what IT must be able to argue against.',
           options: [
-            'Which requirement tipped the balance',
-            'Which tool got the highest total score',
-            'How many tools you compared in total',
-            'Which tool your own team likes to use',
+            '“Guests from outside can work in B, and in A they cannot.”',
+            '“B got 41 points in our table, and A came to 36.”',
+            '“We compared five of them, and B came out best.”',
+            '“Our team has used B for years, so we can start faster.”',
           ],
-          answer: 'Which requirement tipped the balance',
-          why: 'If IT knows which requirement tipped the balance, they can say whether that requirement is right. There is little to say about a total score or a number of tools, and your team’s preference is no argument for IT.',
+          answer: '“Guests from outside can work in B, and in A they cannot.”',
+          why: 'This is the requirement that decided the choice. IT can do something with it: perhaps there are no guests, or A can do it by now too. There is nothing to discuss about 41 or 36 points, because they come from your own table. That your team knows B is pleasant for you, but weighs less for the client.',
         },
         {
           kind: 'all',
@@ -3445,15 +3445,15 @@ export default {
       said: 'What you hear in projects: “IT will sort out that link, you need not worry about it.”',
       recall: [
         {
-          q: 'At your client “done” means something different in three systems. Nobody is arguing about it yet. Still, you already find out who owns those data. Why?',
+          q: 'At your client “done” is counted differently in three systems. Nobody argues about it, and your project is going well. What is the best thing to do?',
           options: [
-            'They pay for the systems and may therefore decide about the data',
-            'They can have a figure refreshed faster than the IT department',
-            'They may decide what “done” means, also if an argument comes later',
-            'They are the first to discuss the measuring method with the project office',
+            'Leave the systems alone until someone really has trouble',
+            'Choose one meaning yourself and use it in your reports',
+            'Find out who decides on that meaning, and have it written down',
+            'Ask the IT department to make the three systems count alike',
           ],
-          answer: 'They may decide what “done” means, also if an argument comes later',
-          why: 'As long as nobody is judged on it, such an agreement is quickly made. Once your project is red, one person wants a loose meaning of “done” and the other a strict one. Paying or refreshing does not give someone the right to say what a figure means.',
+          answer: 'Find out who decides on that meaning, and have it written down',
+          why: 'Now such an agreement is quickly made. Once your project is red, one person wants a loose meaning of “done” and the other a strict one. If you choose a meaning yourself, anyone can reject it later. IT is in charge of the system, but not of what a figure means.',
         },
         {
           q: 'Your 26-week project uses a scheduling tool the supplier will retire in four months. What do you do?',
