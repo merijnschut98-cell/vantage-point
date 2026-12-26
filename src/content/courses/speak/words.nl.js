@@ -89,7 +89,7 @@ export default {
           hint: 'Kijk bij elke zin wat de teamleider er morgen aan heeft.',
         },
         {
-          q: 'Welke van deze zinnen zijn een boodschap en niet alleen een onderwerp? Kies alle juiste antwoorden.',
+          q: 'In het weekoverleg noemt ieder kort zijn punt. Jij wilt na één zin weten wat er aan de hand is. Welke zinnen zijn een boodschap, en niet alleen een onderwerp? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De omsteltijden rond de onderhoudsstop',
