@@ -661,16 +661,16 @@ export default {
       title: 'Bringing the group back',
       pre: [
         {
-          q: 'A meeting about moving crates has been on the new work clothes for ten minutes. You lead it. What do you do, without anyone feeling cut off?',
-          hint: 'What does he need in order to let the clothes go?',
+          q: 'A meeting about moving crates has been on the new work clothes for ten minutes. Another department handles those. The removal van comes in an hour. How do you bring the talk back, without anyone feeling cut off?',
+          hint: 'What do they need in order to let the clothes go?',
           options: [
-            'You say it isn’t on the agenda and you carry on',
-            'You honour the point, say who picks it up and ask today’s question',
-            'You let it run its course, it will end by itself',
-            'You promise that you will sort the clothes out yourself today',
+            'You let everyone say briefly what they think of the clothes',
+            'You say who will ask about the clothes and put today’s question',
+            'You promise to sort out the clothes yourself after this meeting',
+            'You name the agenda and ask everyone to stick to the crates',
           ],
-          answer: 'You honour the point, say who picks it up and ask today’s question',
-          why: 'Once they know who picks up the point, they can let go of it. If you only say it isn’t on the agenda, someone feels cut off. Sorting out the clothes yourself sounds kind, but you may be promising something that isn’t yours to decide.',
+          answer: 'You say who will ask about the clothes and put today’s question',
+          why: 'Once they know who picks up the point, they can let go of it. A quick round fits when the clothes are yours to decide and there is time. You cannot promise to sort it out, because another department does that. And just naming the agenda feels like cutting them off.',
         },
       ],
       parts: [
@@ -858,17 +858,17 @@ export default {
           why: 'Sometimes the other point is more urgent, so you look at that first. If not, he wants to know that you heard him and when his point gets its turn. Only then can he let go of it and listen to the next question.',
         },
         {
-          q: 'At your parents’ table the talk has been about pineapple on pizza for fifteen minutes, while the pizza still has to be ordered. Which sentence brings you back?',
+          q: 'At your parents’ table the talk has been about pineapple on pizza for fifteen minutes. The pizzeria is about to close, and you don’t know yet what anyone wants. You want to keep it friendly. What do you say?',
           hint: 'Which sentence stays friendly and gets to the order?',
           options: [
             '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
-            '“You just carry on chatting, I’ll order something anyway.”',
-            '“Could we please talk about something else for once?”',
-            '“Let’s have a proper vote on it, the three of us.”',
+            '“We won’t settle this. I’ll order four margheritas for us.”',
+            '“Let’s vote on it. Who is for pineapple and who is against?”',
+            '“Pineapple, big subject. I’ll look up what Italians think.”',
           ],
           answer: '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
-          why: 'Honour, park until Sunday, and the question at hand. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
+          why: 'You give the subject a place, and everyone knows what you want to hear from them now. Voting or looking it up is fun when there is time, but then it is about pineapple again. Ordering yourself is quick if you know what they like. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
         },
       ],
       situation: {

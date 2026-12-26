@@ -783,16 +783,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe jij de boodschappen. Je wilt dit jaar iets op tafel zetten wat ze lekker vindt. Wat vraag je haar?',
-          hint: 'Na welke zin weet zij wat jij met haar antwoord doet?',
+          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe je de boodschappen. Je wilt weten wat ze het liefst op haar bord heeft. Wat vraag je haar?',
+          hint: 'Wat weet je na haar antwoord, en wat nog niet?',
           options: [
-            '“Ze zeggen dat kalkoen dit jaar nogal duur is.”',
-            '“U vindt kalkoen toch eigenlijk ook niet zo lekker?”',
-            '“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”',
-            '“Ik maak wel weer kalkoen, dan weet u wat u krijgt.”',
+            '“Ik maak dit jaar zalm. Dat vindt u toch ook wel lekker?”',
+            '“Was de kalkoen vorig jaar te droog? U mag het zeggen, hoor.”',
+            '“Ik doe morgen de boodschappen. Wat eet u graag met kerst?”',
+            '“Ik verras u dit jaar. Is er ook iets wat u echt niet lust?”',
           ],
-          answer: '“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”',
-          why: 'Eerst waarvoor je het nodig hebt, dan één vraag. De prijs is een hint waar ze maar uit moet komen, “toch eigenlijk ook niet” is een nepvraag, en met “weer kalkoen” heb jij al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord.',
+          answer: '“Ik doe morgen de boodschappen. Wat eet u graag met kerst?”',
+          why: 'Ze weet waarvoor je het vraagt, en ze kan van alles antwoorden. Vragen wat ze niet lust is handig als je wilt verrassen, maar dan weet je nog niet wat ze het liefst eet. Bij zalm heb je zelf al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord.',
         },
       ],
       situation: {

@@ -740,16 +740,16 @@ export default {
    "title": "Luisteren naar een hele groep",
    "pre": [
     {
-     "q": "Aan het eind van een overleg vraagt de teamleider: “Iedereen akkoord?” Vijf mensen knikken. De zesde, die er het meest mee moet werken, zegt niets. Wat weet je nu?",
+     "q": "De teamleider vraagt: “Iedereen akkoord?” Vijf mensen knikken. De zesde, die het meest met het plan moet werken, kijkt naar zijn papier en zegt niets. Wat weet je nu zeker over hem?",
      "hint": "Wat heb je gezien, en wat vul je in?",
      "options": [
-      "Dat hij het ermee eens is, want anders had hij wel iets gezegd",
-      "Dat hij ertegen is, maar het niet hardop durft te zeggen",
-      "Dat hij niets zei, en dat je nog niet weet waarom",
-      "Dat vijf van de zes akkoord zijn, dus dat het plan door kan"
+      "Hij heeft bezwaren, maar noemt ze liever niet hier",
+      "Hij vindt het goed, maar knikt niet zo snel mee",
+      "Hij gaf als enige nog geen antwoord op de vraag",
+      "Hij heeft meer tijd nodig om over de vraag te denken"
      ],
-     "answer": "Dat hij niets zei, en dat je nog niet weet waarom",
-     "why": "Zwijgen kan ja zijn, nee, of “ik was er even niet bij”. Vijf keer knikken zegt niets over de zesde, en juist hij moet ermee werken. Vraag het hem dus, liefst rustig met z’n tweeën."
+     "answer": "Hij gaf als enige nog geen antwoord op de vraag",
+     "why": "Je zag alleen dat hij niet antwoordde. Bezwaren, instemming of twijfel kunnen er allemaal achter zitten, maar dat vul je zelf in. Juist hij moet ermee werken. Vraag het hem dus, liefst rustig met z’n tweeën."
     }
    ],
    "parts": [
@@ -1883,16 +1883,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe jij de boodschappen. Je wilt dit jaar iets op tafel zetten wat ze lekker vindt. Wat vraag je haar?",
-     "hint": "Na welke zin weet zij wat jij met haar antwoord doet?",
+     "q": "Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe je de boodschappen. Je wilt weten wat ze het liefst op haar bord heeft. Wat vraag je haar?",
+     "hint": "Wat weet je na haar antwoord, en wat nog niet?",
      "options": [
-      "“Ze zeggen dat kalkoen dit jaar nogal duur is.”",
-      "“U vindt kalkoen toch eigenlijk ook niet zo lekker?”",
-      "“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”",
-      "“Ik maak wel weer kalkoen, dan weet u wat u krijgt.”"
+      "“Ik maak dit jaar zalm. Dat vindt u toch ook wel lekker?”",
+      "“Was de kalkoen vorig jaar te droog? U mag het zeggen, hoor.”",
+      "“Ik doe morgen de boodschappen. Wat eet u graag met kerst?”",
+      "“Ik verras u dit jaar. Is er ook iets wat u echt niet lust?”"
      ],
-     "answer": "“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”",
-     "why": "Eerst waarvoor je het nodig hebt, dan één vraag. De prijs is een hint waar ze maar uit moet komen, “toch eigenlijk ook niet” is een nepvraag, en met “weer kalkoen” heb jij al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord."
+     "answer": "“Ik doe morgen de boodschappen. Wat eet u graag met kerst?”",
+     "why": "Ze weet waarvoor je het vraagt, en ze kan van alles antwoorden. Vragen wat ze niet lust is handig als je wilt verrassen, maar dan weet je nog niet wat ze het liefst eet. Bij zalm heb je zelf al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord."
     }
    ],
    "situation": {
@@ -2776,16 +2776,16 @@ export default {
      "why": "Hij vraagt niets en kijkt al verder. Meteen hulp aanbieden maakt van een zucht een verkoopgesprek. Snel van onderwerp wisselen is ook raar: hij mag er best over doorgaan."
     },
     {
-     "q": "Op een receptie vertelt een klant al voor de derde keer over haar machine die steeds stilvalt. Nu neemt ze je mee naar een rustige hoek en vraagt: “Hoe pakken jullie zoiets aan?” Wat doe je?",
+     "q": "Op een receptie klaagt een klant voor de derde keer over haar machine. Ze neemt je apart: “Hoe pakken jullie zoiets aan?” Jij deed zelf zo’n project. Over vijf minuten begint de toespraak. Wat doe je?",
      "hint": "Tel de tekenen die ze geeft.",
      "options": [
-      "Je houdt het gezellig: een receptie is niet voor werk bedoeld",
-      "Je legt de hele aanpak uit, nu ze er zelf de tijd voor neemt",
-      "Je zegt in twee zinnen hoe jullie beginnen en stelt een moment voor",
-      "Je zegt dat je daar niets over mag zeggen zonder je projectleider erbij"
+      "Je leeft met haar mee en laat het werk vanavond rusten",
+      "Je legt de aanpak helemaal uit, nu ze er zelf naar vraagt",
+      "Je vertelt kort hoe jullie beginnen en stelt een moment voor",
+      "Je vraagt je projectleider om haar er morgen over te bellen"
      ],
-     "answer": "Je zegt in twee zinnen hoe jullie beginnen en stelt een moment voor",
-     "why": "Ze vraagt er nu zelf naar, op een plek waar ze rustig kan praten. Dus mag je antwoorden, kort, want het blijft een receptie. Een uitleg van een kwartier is daar te lang. Zwijgen hoeft niet: hoe jullie beginnen is geen geheim."
+     "answer": "Je vertelt kort hoe jullie beginnen en stelt een moment voor",
+     "why": "Ze vraagt er zelf naar, op een rustige plek. Dus mag je antwoorden, en kort, want de toespraak begint zo. Alleen meeleven past als ze gewoon moppert, of als er een ander meeluistert. Doorsturen past als jij het antwoord niet weet, maar jij deed zo’n project."
     },
     {
      "q": "Een klant noemt bij de koffie een voorraadprobleem waar jullie veel aan doen. Jij bent junior en wilt er een vervolg aan geven. Welke zin is het beste?",
@@ -2833,17 +2833,17 @@ export default {
      "why": "Onthouden is prima, ook met een briefje. Het gaat mis omdat de vraag naar de kinderen dient om zijn aanbod zachter te laten landen. Langer praten maakt de aanloop alleen langer."
     },
     {
-     "q": "Op de receptie vraagt een klant ineens: “Wat kost zoiets bij jullie?” Jij bent junior en kent de tarieven niet goed. Wat zeg je?",
+     "q": "Op de receptie vraagt een klant: “Wat kost zoiets bij jullie? Ik wil het morgen in mijn begroting zetten.” Jij bent junior en kent de tarieven niet. Wat zeg je?",
      "hint": "Wat weet je zeker, en wie weet de rest?",
      "options": [
-      "“Meestal valt het mee. Reken op een paar duizend euro, denk ik.”",
-      "“Dat hangt van zoveel dingen af, daar is echt niets over te zeggen.”",
-      "“Dat weet ik niet goed genoeg. Zal mijn projectleider je bellen?”",
-      "“Laten we het daar vanavond niet over hebben. Proost!”"
+      "“Meestal een paar duizend euro. Dat is een schatting, hoor.”",
+      "“Dat hangt af van de machines. Hoeveel heb je er staan?”",
+      "“Dat weet ik niet. Ik vraag mijn projectleider je te bellen.”",
+      "“Dat zoeken we netjes uit. Volgende week krijg je een offerte.”"
      ],
-     "answer": "“Dat weet ik niet goed genoeg. Zal mijn projectleider je bellen?”",
+     "answer": "“Dat weet ik niet. Ik vraag mijn projectleider je te bellen.”",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Eerlijk, en ze weet wat er nu gebeurt. Een gegokt bedrag blijft in haar hoofd zitten. “Niets over te zeggen” en proosten zijn allebei een dichte deur voor een open vraag."
+     "why": "Je bent eerlijk, en ze hoort het van iemand die de tarieven kent. Een schatting staat morgen in haar begroting, ook als je zegt dat het een schatting is. Vragen hoeveel machines er staan is logisch als jij daarna een prijs kunt noemen, en dat kun je niet."
     }
    ],
    "practice": [
@@ -3657,17 +3657,17 @@ export default {
    "title": "De groep terugbrengen",
    "pre": [
     {
-     "q": "Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Jij leidt het. Wat doe je, zonder dat iemand zich afgekapt voelt?",
-     "hint": "Wat heeft hij nodig om de kleding los te laten?",
+     "q": "Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Die regelt een andere afdeling. De verhuiswagen komt over een uur. Hoe breng je het gesprek terug, zonder dat iemand zich afgekapt voelt?",
+     "hint": "Wat hebben ze nodig om de kleding los te laten?",
      "options": [
-      "Je zegt dat dit niet op de agenda staat en gaat verder",
-      "Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu",
-      "Je laat het uitrazen, dan is het vanzelf een keer klaar",
-      "Je belooft dat je de nieuwe kleding zelf vandaag nog voor ze regelt"
+      "Je laat iedereen nog kort zeggen wat hij van de kleding vindt",
+      "Je zegt wie de kleding daar navraagt en stelt de vraag van nu",
+      "Je belooft dat je de kleding na dit overleg zelf gaat regelen",
+      "Je noemt de agenda en vraagt iedereen om bij de kisten te blijven"
      ],
-     "answer": "Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu",
+     "answer": "Je zegt wie de kleding daar navraagt en stelt de vraag van nu",
      "lintOk": "een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les",
-     "why": "Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Zeg je alleen dat het niet op de agenda staat, dan voelt iemand zich afgekapt. De kleding zelf gaan regelen klinkt aardig, maar dan beloof je misschien iets wat niet aan jou is."
+     "why": "Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Een rondje past als jullie zelf over de kleding gaan en er tijd is. Zelf regelen kun je niet beloven, want dat doet een andere afdeling. En alleen de agenda noemen voelt als afkappen."
     }
    ],
    "parts": [
@@ -3878,16 +3878,16 @@ export default {
      "why": "Soms is het andere punt dringender, dus dat bekijk je eerst. Zo niet, dan wil hij weten dat je hem hoorde en wanneer zijn punt aan de beurt komt. Pas dan kan hij het loslaten en luistert hij mee naar de volgende vraag."
     },
     {
-     "q": "Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza, terwijl de pizza besteld moet worden. Welke zin brengt jullie terug?",
+     "q": "Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza. De pizzeria sluit bijna, en je weet nog van niemand wat hij wil eten. Je wilt het gezellig houden. Wat zeg je?",
      "hint": "Welke zin houdt iedereen vriendelijk en komt bij de bestelling?",
      "options": [
       "“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”",
-      "“Jullie kletsen maar door, ik bestel wel gewoon iets.”",
-      "“Kunnen we alsjeblieft ooit over iets anders praten?”",
-      "“Laten we er een keer goed over stemmen, met z’n allen.”"
+      "“Zo komen we er niet uit. Ik bestel voor ons vier margherita’s.”",
+      "“We stemmen erover. Wie is er voor ananas en wie is tegen?”",
+      "“Ananas, groot onderwerp. Ik zoek even op wat Italianen vinden.”"
      ],
      "answer": "“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”",
-     "why": "Erkennen, parkeren tot zondag, en de vraag van nu. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza."
+     "why": "Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen of opzoeken is leuk als er tijd is, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza."
     }
    ],
    "situation": {

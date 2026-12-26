@@ -726,16 +726,16 @@ export default {
       said: 'Wat een ervaren collega je kan zeggen: “Je volgende klant was niet bij je vorige overleg.”',
       recall: [
         {
-          q: 'Je hebt vanavond één uur. Morgen: je wekelijkse update aan het MT, een gesprek waarin een klant kiest tussen jullie en een ander bureau, en een lunch waar je een collega voorstelt. Waar gaat het meeste van je uur heen?',
-          hint: 'Stel dat het tegenvalt. Welk moment krijg je volgende week weer?',
+          q: 'Vanavond heb je één uur. Morgen geef je het MT je tweewekelijkse update, spreek je een klant die daarna een bureau kiest, en stel je een collega voor. Het MT maakt je het zenuwachtigst. Waar gaat je meeste tijd heen?',
+          hint: 'Stel dat het tegenvalt. Welk moment krijg je later weer?',
           options: [
-            'Naar de update, want daar zitten de mensen die over je project gaan',
-            'Naar het gesprek, want die keuze kun je volgende week niet overdoen',
-            'Naar de drie evenveel, want dan is ook de lunch goed voorbereid',
-            'Naar de lunch, want daar moet je zonder papier kunnen praten',
+            'Naar de cijfers voor het MT en de vragen die ze gaan stellen',
+            'Naar je eerste zin bij de klant en wat je hem wilt vragen',
+            'Naar drie blokken van twintig minuten, één per moment',
+            'Naar het voorstellen van je collega, want dat moet uit je hoofd',
           ],
-          answer: 'Naar het gesprek, want die keuze kun je volgende week niet overdoen',
-          why: 'Valt de update tegen, dan sta je er volgende week weer. De klant heeft dan al gekozen. Dat het MT over je project gaat, klopt, en juist daarom kennen ze je al. Drie gelijke stukken klinkt eerlijk, maar dan krijgt het zwaarste te weinig.',
+          answer: 'Naar je eerste zin bij de klant en wat je hem wilt vragen',
+          why: 'Het MT zie je over twee weken weer, de klant heeft dan al gekozen. Zenuwen zeggen hoe spannend iets voelt, niet wat er op het spel staat. Gelijk verdelen past als de drie momenten even zwaar wegen, en dat is hier niet zo.',
         },
         {
           q: 'Over twintig minuten spreek je een nieuwe klant. Je wilt vragen of je een ochtend mag komen meekijken. Alleen zinnen waarvan je zeker weet dat je ze zo gaat zeggen, schrijf je woord voor woord op. Welke zijn dat? Kies alle juiste antwoorden.',

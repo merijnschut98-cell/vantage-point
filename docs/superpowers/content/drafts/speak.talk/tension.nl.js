@@ -659,17 +659,17 @@ export default {
       title: 'De groep terugbrengen',
       pre: [
         {
-          q: 'Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Jij leidt het. Wat doe je, zonder dat iemand zich afgekapt voelt?',
-          hint: 'Wat heeft hij nodig om de kleding los te laten?',
+          q: 'Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Die regelt een andere afdeling. De verhuiswagen komt over een uur. Hoe breng je het gesprek terug, zonder dat iemand zich afgekapt voelt?',
+          hint: 'Wat hebben ze nodig om de kleding los te laten?',
           options: [
-            'Je zegt dat dit niet op de agenda staat en gaat verder',
-            'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
-            'Je laat het uitrazen, dan is het vanzelf een keer klaar',
-            'Je belooft dat je de nieuwe kleding zelf vandaag nog voor ze regelt',
+            'Je laat iedereen nog kort zeggen wat hij van de kleding vindt',
+            'Je zegt wie de kleding daar navraagt en stelt de vraag van nu',
+            'Je belooft dat je de kleding na dit overleg zelf gaat regelen',
+            'Je noemt de agenda en vraagt iedereen om bij de kisten te blijven',
           ],
-          answer: 'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
+          answer: 'Je zegt wie de kleding daar navraagt en stelt de vraag van nu',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
-          why: 'Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Zeg je alleen dat het niet op de agenda staat, dan voelt iemand zich afgekapt. De kleding zelf gaan regelen klinkt aardig, maar dan beloof je misschien iets wat niet aan jou is.',
+          why: 'Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Een rondje past als jullie zelf over de kleding gaan en er tijd is. Zelf regelen kun je niet beloven, want dat doet een andere afdeling. En alleen de agenda noemen voelt als afkappen.',
         },
       ],
       parts: [
@@ -857,16 +857,16 @@ export default {
           why: 'Soms is het andere punt dringender, dus dat bekijk je eerst. Zo niet, dan wil hij weten dat je hem hoorde en wanneer zijn punt aan de beurt komt. Pas dan kan hij het loslaten en luistert hij mee naar de volgende vraag.',
         },
         {
-          q: 'Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza, terwijl de pizza besteld moet worden. Welke zin brengt jullie terug?',
+          q: 'Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza. De pizzeria sluit bijna, en je weet nog van niemand wat hij wil eten. Je wilt het gezellig houden. Wat zeg je?',
           hint: 'Welke zin houdt iedereen vriendelijk en komt bij de bestelling?',
           options: [
             '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
-            '“Jullie kletsen maar door, ik bestel wel gewoon iets.”',
-            '“Kunnen we alsjeblieft ooit over iets anders praten?”',
-            '“Laten we er een keer goed over stemmen, met z’n allen.”',
+            '“Zo komen we er niet uit. Ik bestel voor ons vier margherita’s.”',
+            '“We stemmen erover. Wie is er voor ananas en wie is tegen?”',
+            '“Ananas, groot onderwerp. Ik zoek even op wat Italianen vinden.”',
           ],
           answer: '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
-          why: 'Erkennen, parkeren tot zondag, en de vraag van nu. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
+          why: 'Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen of opzoeken is leuk als er tijd is, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
         },
       ],
       situation: {

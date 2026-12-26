@@ -706,16 +706,16 @@ export default {
           why: 'Hij krijgt je advies met de prijs erbij. Zonder die prijs is het ook een goed begin, als hij de kosten al kent. Nu hoort hij ze later alsnog, en dan voelt het als verkopen. De andere twee laten hem raden wat jij wilt.',
         },
         {
-          q: 'Je oefent een advies over twee opties en luistert je opname terug. Voor de optie die jij wilt noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?',
+          q: 'De directeur vraagt jouw advies over twee opties. Een voorstander van de andere optie zit erbij. Je oefent en luistert terug: je noemt drie voordelen van jouw optie en twee nadelen van de andere. Wat verander je?',
           hint: 'Hoe zou de voorstander van de andere optie dit horen?',
           options: [
-            'Je noemt bij beide opties wat ze opleveren en wat ze kosten',
-            'Je noemt bij de andere optie ook drie voordelen, dan is het gelijk',
-            'Je laat de nadelen van de andere optie weg, dan klinkt het milder',
-            'Je zegt vooraf dat je zelf een voorkeur hebt voor de eerste',
+            'Je noemt van beide opties wat ze opleveren en wat ze kosten',
+            'Je noemt van beide opties drie voordelen, dan is het gelijk',
+            'Je laat je eigen voorkeur weg, dan kan de directeur kiezen',
+            'Je begint met je advies, dan is meteen duidelijk wat je wilt',
           ],
-          answer: 'Je noemt bij beide opties wat ze opleveren en wat ze kosten',
-          why: 'Nu kan de luisteraar zelf vergelijken: hij hoort van beide hetzelfde. Noem je van beide drie voordelen, dan lijkt dat eerlijk, maar weet hij nog niet wat jouw optie kost. Zeggen dat je een voorkeur hebt is netjes, maar vult dat gat niet.',
+          answer: 'Je noemt van beide opties wat ze opleveren en wat ze kosten',
+          why: 'Nu hoort de directeur van beide hetzelfde en kan hij vergelijken. Met drie voordelen van elk weet hij nog niet wat jouw optie kost. Je voorkeur weglaten kan als hij alleen een overzicht wil, maar hij vroeg advies. Beginnen met je advies mag, maar maakt het nog niet eerlijk.',
         },
         {
           q: 'De directeur moet vandaag kiezen: één ploeg monteurs of twee. Jij adviseert er twee en oefent wat je gaat zeggen. In je opname eindig je zo: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?',

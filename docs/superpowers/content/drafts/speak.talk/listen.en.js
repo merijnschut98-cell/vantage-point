@@ -639,16 +639,16 @@ export default {
       title: 'Listening to a whole group',
       pre: [
         {
-          q: 'At the end of a meeting the team leader asks: “Everyone agreed?” Five people nod. The sixth, who has to work with it the most, says nothing. What do you know now?',
+          q: 'The team leader asks: “Everyone agreed?” Five people nod. The sixth, who has to work with the plan the most, looks at his papers and says nothing. What do you now know for certain about him?',
           hint: 'What did you see, and what are you filling in?',
           options: [
-            'That he agrees, because otherwise he would have said something',
-            'That he is against it, but does not dare to say it aloud',
-            'That he kept quiet, and that you don’t know why yet',
-            'That five out of six agree, so that the plan can go ahead',
+            'He has objections, but would rather not raise them here',
+            'He is fine with it, but is not one to nod along quickly',
+            'He is the one person who has not answered the question',
+            'He needs a little more time to think the plan through',
           ],
-          answer: 'That he kept quiet, and that you don’t know why yet',
-          why: 'Silence can be yes, no, or “I was miles away”. Five nods say nothing about the sixth person, and he is the one who has to work with it. So ask him, preferably calmly and just the two of you.',
+          answer: 'He is the one person who has not answered the question',
+          why: 'All you saw is that he did not answer. Objections, agreement or doubt may be behind it, but that is you filling it in. And he is the one who has to work with it. So ask him, preferably calmly and just the two of you.',
         },
       ],
       parts: [

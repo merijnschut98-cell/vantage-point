@@ -562,11 +562,11 @@ export default {
           why: 'Gezondheid nu gaat over wie hier vandaag leeft. Natuur voor je kleinkinderen telt pas later. En de milieudruk van wat wij invoeren, voelen mensen in andere landen. Zo zie je ook of we het hier goed hebben ten koste van anderen.',
         },
         {
-          q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat ziet hij over het hoofd?',
+          q: 'Het CBS meet brede welvaart: hoe goed mensen het hebben, nu en later. Een directeur leest dat bijna 85 procent tevreden is en zegt: “Dan zit het goed met de brede welvaart.” Wat moet hij daarvoor eerst nog bekijken?',
           hint: 'Tevredenheid is één onderdeel. Welke andere horen erbij?',
-          options: ['Dat de inkomens in Nederland laag zijn binnen de EU', 'Dat natuur en vertrouwen toch onder druk kunnen staan', 'Dat tevredenheid geen onderdeel is van brede welvaart', 'Dat de monitor vooral het bbp per inwoner meet'],
-          answer: 'Dat natuur en vertrouwen toch onder druk kunnen staan',
-          why: 'Eén goed cijfer zegt niets over de andere delen. De CBS-monitor over 2025 zag veel tevredenheid, maar ook te veel stikstof en minder sociaal contact en vertrouwen. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
+          options: ['Hoe tevreden mensen in andere landen zijn', 'Hoe het met natuur en vertrouwen staat', 'Hoe hard de productie per inwoner is gegroeid', 'Hoe tevreden mensen een jaar eerder waren'],
+          answer: 'Hoe het met natuur en vertrouwen staat',
+          why: 'Tevredenheid is één onderdeel van brede welvaart. De CBS-monitor over 2025 zag ook te veel stikstof en minder sociaal contact en vertrouwen. Productie per inwoner zegt daar niets over. Vergelijken met andere landen of met vorig jaar is nuttig, maar dan weet je nog steeds alleen iets over tevredenheid.',
         },
         {
           q: 'Een klein land meldt dat zijn economie in één jaar 20 procent is gegroeid. De lonen en het aantal banen veranderden nauwelijks. Wat is de beste eerste vraag?',
@@ -596,11 +596,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Twee gemeenten hebben per inwoner een even hoog bbp. In de ene is de lucht vuil en wachten mensen lang op zorg. Een wethouder zegt: “Het bbp is gelijk, dus het gaat overal even goed.” Wat klopt er niet aan die redenering?',
-          hint: 'Kijk welke gegevens in de vraag niet in geld staan.',
-          options: ['In de vuile gemeente wordt minder gemaakt dan het bbp zegt', 'Het bbp telt geld, en niet of mensen er prettig bij leven', 'De inkomens zijn in de vuile gemeente ongelijker verdeeld', 'De vuile gemeente zal volgend jaar minder hard groeien'],
-          answer: 'Het bbp telt geld, en niet of mensen er prettig bij leven',
-          why: 'Het bbp telt wat er wordt gemaakt en betaald, en daarin zijn de gemeenten gelijk. Vuile lucht en lang wachten zie je er niet in, terwijl mensen er wel last van hebben. Daarvoor kijk je naar brede welvaart: hoe goed mensen het hebben. Over inkomens of latere groei zeggen deze feiten niets.',
+          q: 'Twee gemeenten hebben per inwoner hetzelfde bbp, en de inkomens zijn er even gelijk verdeeld. In één ervan is de lucht vuil en wacht je lang op zorg. Een wethouder zegt: “Het gaat overal even goed.” Welk bezwaar past hier?',
+          hint: 'Waarin verschillen de twee gemeenten echt?',
+          options: ['Het bbp geeft een gemiddelde, niet wie het geld krijgt', 'Het bbp telt de productie, niet hoe prettig mensen leven', 'Het bbp telt de productie, niet hoeveel uur dat kostte', 'Het bbp telt de productie van nu, niet de groei erna'],
+          answer: 'Het bbp telt de productie, niet hoe prettig mensen leven',
+          why: 'Alle vier de bezwaren zijn waar, maar hier verschillen de gemeenten in lucht en zorg, en die zie je niet in het bbp. Dat het een gemiddelde is, telt als de inkomens verschillen, en die zijn hier gelijk verdeeld. Kijk dus naar brede welvaart: hoe goed mensen het hebben.',
         },
         {
           q: 'Een collega moppert op het bbp, het bekende cijfer voor de economie van een land: “Schaf het maar af.” Wat is een sterke reden om het te houden?',

@@ -561,17 +561,17 @@ export default {
       said: 'What experienced speakers say: “The silence after your proposal is the hardest part, and the part that does the most work.”',
       recall: [
         {
-          q: 'A colleague asks sharply in the management meeting why your project is delayed. What is your best first response?',
+          q: 'In the management team a colleague asks sharply: “Why is your project late?” You know the cause, but you feel attacked and your heart is pounding. What is your best first response?',
           kind: 'best',
           options: [
-            'Stay quiet for two counts and then answer calmly',
-            'Answer at once, so that you sound sure and strong',
-            'First explain what is going well in the project',
-            'Bounce the question back to the person asking it',
+            'Stay quiet for two counts and then name the cause',
+            'Name the cause at once, without a silence first',
+            'Stay quiet for two counts and then apologise',
+            'First ask him what he wants to know from you',
           ],
-          answer: 'Stay quiet for two counts and then answer calmly',
-          close: 'Answer at once, so that you sound sure and strong',
-          why: 'The question is sharp, and a short silence gives you time to choose what you say. Answering at once is fine for a simple fact, but here you soon sound rushed. If you first tell what is going well, you dodge the question.',
+          answer: 'Stay quiet for two counts and then name the cause',
+          close: 'Name the cause at once, without a silence first',
+          why: 'The silence gives you time to choose calmly what you say. Answering at once is fine for a simple fact or when you are calm, but with a pounding heart you sound rushed. An apology comes after the cause, because that is what he asked. And his question is already clear.',
         },
         {
           q: 'You are in a video call with colleagues from other countries. You speak English, and for most it is not their own language. What helps? Select all that apply.',
@@ -1187,15 +1187,15 @@ export default {
       title: 'Using melody on purpose',
       pre: [
         {
-          q: 'You must address the leadership team and feel that your voice sounds higher than usual. What makes the most sense?',
+          q: 'You are about to present the ordinary monthly figures to the management team. Tension makes your voice sound higher and thinner than usual. How do you start?',
           options: [
-            'Breathe out calmly and start on your normal pitch',
-            'Hold your breath and start on a higher note',
-            'Talk louder to make up for your pitch',
-            'Talk faster, then nobody will hear your pitch',
+            'Breathe out calmly and start on your own pitch',
+            'Breathe in deeply and start a bit louder than usual',
+            'Deliberately start a good deal lower and slower',
+            'Use the tension and make a lively start',
           ],
-          answer: 'Breathe out calmly and start on your normal pitch',
-          why: 'Tension often makes your voice go up. Breathing out calmly takes some of that tension away, and then you can start on your normal pitch. If you talk louder or faster, you sound even more tense.',
+          answer: 'Breathe out calmly and start on your own pitch',
+          why: 'Breathing out calmly takes tension away, and then you find your own pitch again. Lower and slower suits bad news or a decision, brisk and lively suits a kick-off. For ordinary monthly figures both sound odd. Talking louder often makes your pace rushed.',
         },
       ],
       parts: [
@@ -1920,15 +1920,15 @@ export default {
       title: 'Your voice for a whole day',
       pre: [
         {
-          q: 'You are running three days of workshops. What is smartest for your voice?',
+          q: 'You run a workshop for eight people, three days in a row, in a quiet room. What spares your voice most?',
           options: [
-            'Speak loudly the whole day so that even the back row can hear you well',
-            'Drink water once your throat hurts',
-            'Clear your throat when it goes hoarse',
-            'Plan rest and water and let the group do some of the work',
+            'Setting out water, so you can drink the whole day',
+            'Planning a quiet third day, when your voice gets tired',
+            'Arranging a microphone, so you can speak more softly',
+            'Planning tasks in which the group talks and you don’t',
           ],
-          answer: 'Plan rest and water and let the group do some of the work',
-          why: 'Like other muscles, your voice muscles tire from prolonged use. Rest and an easy way of speaking keep them fit for longer.',
+          answer: 'Planning tasks in which the group talks and you don’t',
+          why: 'Your voice gets tired from long talking, like a muscle. When the group talks, your voice rests, day after day. Water is a good extra, but it does not make you talk less. A microphone helps with a large group or noise, and that is not the case here.',
         },
       ],
       parts: [
@@ -2000,15 +2000,15 @@ export default {
       said: 'What speakers say: “Only when I planned rest did my voice last the whole week.”',
       recall: [
         {
-          q: 'You run a day full of workshops and want to spare your voice. Which approach fits that best?',
+          q: 'Tomorrow you teach for six hours in a dry room. You still want to sound good at four in the afternoon. What do you plan?',
           options: [
-            'Speaking so loudly that everyone hears you',
-            'Short rest moments without talking and regular water',
-            'Clearing your throat against the dryness',
-            'Talking on until your voice drops out completely, then resting',
+            'One long break around lunch, and talking on otherwise',
+            'Short silences across the day, with some water at times',
+            'A quiet evening afterwards, so your voice can recover',
+            'A full jug of water, for when your throat feels dry',
           ],
-          answer: 'Short rest moments without talking and regular water',
-          why: 'Your voice gets tired from talking for a long time, like a muscle. With short silences and sips of water you last the whole day. If you clear your throat, or go on until your voice is gone, you make it worse.',
+          answer: 'Short silences across the day, with some water at times',
+          why: 'With short silences your voice gets rest throughout the day. With one long break you talk for hours on end before and after it. A quiet evening is a good idea after such a day, but it does not help you at four. Water is a good extra, but does not replace the rest.',
         },
         {
           q: 'You have been talking a lot for a few days. How can you tell that you may be straining your voice? Select all that apply.',
@@ -2027,15 +2027,15 @@ export default {
           why: 'Pain, weakness and a rough voice are signs of overload. A voice that simply sounds normal gives no signal.',
         },
         {
-          q: 'You have been hoarse for more than three weeks. What is the best next step?',
+          q: 'You smoke, and you have been hoarse for almost four weeks, since a busy week of teaching. You have no pain and you have already rested your voice for two weeks. What is the best step now?',
           options: [
-            'Drink more water and carry on as you were',
-            'Go to your GP, who refers you if needed',
-            'Speak louder to train your voice',
-            'Stay silent for a few days and then see',
+            'Rest your voice for two more weeks and then see',
+            'Let the GP take a look, who refers you if needed',
+            'Practise with an app, so your voice gets stronger',
+            'Teach less, and use a microphone from now on',
           ],
-          answer: 'Go to your GP, who refers you if needed',
-          why: 'Staying hoarse for longer than about three weeks is a reason to see a doctor, even if you otherwise feel well. Waiting or pushing on does not solve it.',
+          answer: 'Let the GP take a look, who refers you if needed',
+          why: 'If you smoke and stay hoarse for longer than about three weeks, you let the GP take a look, even without pain. There may be something rest does not solve, and two more weeks of rest puts that off. Resting fits in the first few days, a microphone helps to prevent it later.',
         },
         {
           q: 'On a noisy floor you can stand closer or speak louder. Why does standing closer help more?',
@@ -2072,15 +2072,15 @@ export default {
       ],
       practice: [
         {
-          q: 'After a long working day a colleague says: “My voice is hoarse and talking hurts a bit.” What is a sensible first response?',
+          q: 'A colleague gave eight hours of training today. His voice is hoarse and talking hurts a bit. Swallowing and breathing are fine, and he has never had this before. What do you advise him?',
           options: [
-            'Just keep talking, because a hoarse voice comes with a long working day',
-            'Talk louder on purpose, so the voice gets used to the load',
-            'Suck a sour sweet and clear the throat hard to loosen it',
-            'Suggest rest, and the GP if it persists or gets worse',
+            'Ring the GP this evening, because talking hurts',
+            'Find a speech therapist, to learn to spare his voice',
+            'Drink plenty of water and teach as usual tomorrow',
+            'Rest his voice, and ring the GP if it doesn’t pass',
           ],
-          answer: 'Suggest rest, and the GP if it persists or gets worse',
-          why: 'Pain and hoarseness are a reason to spare the voice. If it persists or gets worse, a GP should look at it.',
+          answer: 'Rest his voice, and ring the GP if it doesn’t pass',
+          why: 'Hoarseness after one heavy day usually passes with rest; water alone does not give that rest. A speech therapist fits when it keeps coming back. A lot of pain, trouble swallowing, or still hoarse after three weeks? Then the GP. With trouble breathing you ring at once, 112 if serious.',
         },
       ],
       situation: {
@@ -2704,15 +2704,15 @@ export default {
       title: 'One voice, many situations',
       pre: [
         {
-          q: 'In a hall people listen to you well. In an online meeting you sound flat, and they drift off. What helps most?',
+          q: 'In a hall people listen to you well, online they drift off. You listen back to an online meeting: you are easy to hear and to follow, but every part sounds the same. What helps most?',
           options: [
-            'Simply speaking louder, then they will listen again',
-            'Varying your pace, your pitch and your volume more, together',
-            'Speaking faster so you keep up with the group',
-            'Raising your pitch a bit and simply leaving the rest as it is',
+            'Speak louder and lower, so your words carry weight',
+            'Switch per part between brisk and slow, loud and soft',
+            'Speak faster and higher, so there is more energy in it',
+            'Speak slower with more pauses, so they can keep up',
           ],
-          answer: 'Varying your pace, your pitch and your volume more, together',
-          why: 'You sound flat when little changes in your voice. If you speak louder, faster or higher the whole time, it stays just as even. Vary all three, with a pause now and then, and people find it easier to keep listening. Online that counts extra, because they see less of you.',
+          answer: 'Switch per part between brisk and slow, loud and soft',
+          why: 'If you speak louder, faster or slower the whole time, it still sounds the same throughout. By switching, people hear what matters. Slower with more pauses helps when they cannot follow you, for instance in a second language. Here they follow you fine.',
         },
       ],
       parts: [
@@ -2774,7 +2774,7 @@ export default {
             kind: 'faded',
             text: 'Marcel looks at his voice profile after six weeks. His range is slightly larger and he pauses more often. Listening back to his recordings, he hears that his endings still fade, and colleagues say he speeds up in the third hour of a workshop. He does not want to tackle everything at once.',
             ask: 'Which two points does he choose, and how does he practise them?',
-            reveal: 'He chooses strong endings and a calm pace in the third hour. For the endings he reads the text with strong endings for two minutes every day. For the pace he plans a short reset and a question to the group in the afternoon. In four weeks he compares his new recording with this one. Two points are enough, because more dilutes.',
+            reveal: 'He chooses strong endings and a calm pace in the third hour. For the endings he reads the text with strong endings for two minutes every day. For the pace he plans a short reset and a question to the group in the afternoon. In four weeks he compares his new recording with this one. Two points are enough: talking itself takes attention, so you can hardly watch more points at once.',
           },
           ask: ['r5', 'c0'],
         },
@@ -2810,15 +2810,15 @@ export default {
           why: 'You build and spread your energy: rest, a reset and work for the group. Carrying on without a break or getting louder wears your voice out instead.',
         },
         {
-          q: 'Every few weeks you read out the same text, and the app measures how fast you talk. Today the app says you suddenly talk much faster than the previous times. What is best to do?',
+          q: 'Every few weeks you read out the same text, and an app measures your pace. Five times it was calm, today it is suddenly much faster. You had a busy day. What do you do with that result?',
           options: [
-            'Stop recording, it is not useful anyway',
-            'Compare how fast you talk with a colleague',
-            'Look at the trend over several recordings',
-            'Replace your phone with a better one',
+            'Practise a calm pace a bit more in the coming weeks',
+            'Read the text again and keep the better recording',
+            'Leave it in and watch the next few recordings',
+            'Look up what pace is usual for public speakers',
           ],
-          answer: 'Look at the trend over several recordings',
-          why: 'One recording depends on your day and your room. The trend over weeks shows whether something really changes, and you compare with yourself.',
+          answer: 'Leave it in and watch the next few recordings',
+          why: 'One recording depends on your day and your room; it takes a series to show whether you really change. Practising your pace fits when it is faster a few times in a row. If you keep just the best recording, your series is no longer true.',
         },
         {
           q: 'You are running a workshop. What do you do for each of these three?',
@@ -2842,15 +2842,15 @@ export default {
           why: 'First a calm breath, so your first sentence doesn’t sound rushed. Once people know why the project exists, they also understand the goal and the tasks. Your key point comes last, because that is what stays. You can listen back once it is all recorded.',
         },
         {
-          q: 'Marcel practises with his voice for six weeks. In his recordings he hears all sorts of things to improve. Still he picks just two points to work on. Why is that sensible?',
+          q: 'In his recordings Marcel hears five things he could improve in how he talks. He works on two of them for four weeks and saves the other three for later. Why is that sensible?',
           options: [
-            'Because the app shows at most two points of attention at a time',
-            'Because that is the norm',
-            'Because two points are easy to remember and practise',
-            'Because he cannot cope with more than two points',
+            'Because two good points are enough for an audience',
+            'Because the other three will then improve by themselves',
+            'Because he has little attention left while talking',
+            'Because listeners mainly notice those two points',
           ],
-          answer: 'Because two points are easy to remember and practise',
-          why: 'If you watch five things at once while you speak, none of them goes well. Two points you can remember and practise for a moment every day. Once those stick, you pick the next.',
+          answer: 'Because he has little attention left while talking',
+          why: 'Talking takes attention in itself. If he also watches five things, none of them goes well. The other three do not come along by themselves and are not unnecessary either: he saves them for later. What listeners notice helps to choose which points come first, not how many.',
         },
       ],
       practice: [

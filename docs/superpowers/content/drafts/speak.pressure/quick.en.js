@@ -570,16 +570,16 @@ export default {
       title: '“Say a few words too”',
       pre: [
         {
-          q: 'At a farewell drinks someone calls out: “Come on, say a few words too!” You have only known the colleague who is leaving for three weeks. You want to say something that is really about him. What do you do?',
+          q: 'At farewell drinks, the oldest friends of a departing colleague have already spoken. Someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?',
           hint: 'What did you see in those three weeks that nobody else saw?',
           options: [
-            'You name one thing you saw him do and wish him something',
-            'You list what everyone knows about his thirty years there',
-            'You say you aren’t prepared and keep it very short',
-            'You say how nice working with your colleague was',
+            'You tell one thing he did in your first week, and add a wish',
+            'You tell what colleagues have told you about his thirty years',
+            'You pass the floor to someone who knows him much better',
+            'You name three good qualities you saw in him in those weeks',
           ],
-          answer: 'You name one thing you saw him do and wish him something',
-          why: 'One moment of your own is what only you can give. Others know his whole career better. “Not prepared” and “nice working with your colleague” say nothing about him.',
+          answer: 'You tell one thing he did in your first week, and add a wish',
+          why: 'One moment you saw yourself is easy to picture, and nobody else can tell it. A list of good qualities is soon forgotten. Passing the floor is kind when a close friend has not spoken yet, but they have all had their turn.',
         },
       ],
       parts: [
