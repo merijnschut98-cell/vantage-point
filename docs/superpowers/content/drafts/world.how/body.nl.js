@@ -435,11 +435,11 @@ export default {
           hint: 'Vergelijk hoe lang een wedstrijd duurt met hoe lang zijn drukte duurt.',
           options: [
             'Dat stress pas helpt als je er goed bij eet',
-            'Dat een korte piek zakt en deze niet',
+            'Dat een korte piek weer zakt, en deze niet',
             'Dat stress ook in een wedstrijd vooral remt',
             'Dat je lichaam na een maand aan stress went',
           ],
-          answer: 'Dat een korte piek zakt en deze niet',
+          answer: 'Dat een korte piek weer zakt, en deze niet',
           why: 'In een wedstrijd helpt adrenaline je, en daarna komt je lichaam tot rust. Na maanden zonder rust remt cortisol je afweer en groeit de kans op hartziekte en depressie. Je went er dus niet vanzelf aan. Slecht slapen is een goede reden om met de huisarts te praten.',
         },
         {
@@ -484,7 +484,7 @@ export default {
           q: 'Operators draaien nu eerst een week nachtdiensten, dan een week avonddiensten en dan een week ochtenddiensten. Ze zijn vaak moe. Jij mag het rooster aanpassen, maar de nachtdienst moet blijven. Wat is volgens het RIVM meestal de beste keus?',
           hint: 'In welke richting schuift hun begintijd nu op, en is dat gunstig?',
           options: [
-            'Dezelfde volgorde houden, maar elke dag van dienst wisselen',
+            'Dezelfde volgorde houden, maar per dag van dienst wisselen',
             'Een vaste groep de nachten geven, zodat ze eraan wennen',
             'De volgorde omdraaien: eerst ochtend, dan avond, dan nacht',
             'Dezelfde volgorde houden en ’s nachts sterke koffie schenken',

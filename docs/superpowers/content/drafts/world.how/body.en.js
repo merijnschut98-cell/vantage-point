@@ -298,7 +298,7 @@ export default {
           id: 'night',
           title: 'Night shift and the drive home',
           teach: [
-            'Whoever works at night works against his clock. That often gives sleep problems. Whoever does it for long has a higher risk of type 2 diabetes and of heart and vascular disease, and that risk grows with the years.\n\nAccording to RIVM, the Dutch public health institute, no measure has been proven to prevent the harm to health. If it has to be done, first early shifts, then late shifts and then night shifts is usually the best choice against tiredness.',
+            'Whoever works at night works against his clock. That often gives sleep problems. Whoever does it for long has a higher risk of type 2 diabetes and of heart and vascular disease, and that risk grows with the years.\n\nAccording to RIVM, the Dutch public health institute, no measure has been proven to prevent the harm to health. If it must be done, first early shifts, then late shifts and then night shifts is usually the best choice against tiredness.',
             'Driving when tired is life-threatening. According to the ANWB, the Dutch motoring club, the chance of an accident is then four times as high, also on a short trip. Yawning a lot is a warning. With heavy eyes or a nodding head you are really already too late.\n\nSleepy before you leave? Then do not drive: sleep first, or get a lift. Do you notice it on the way? Stop in a safe place and sleep for about 20 minutes. If you are still sleepy after that, have yourself picked up.',
           ],
           why: [
@@ -430,12 +430,12 @@ export default {
           q: 'A team leader has been under peak pressure for four months and sleeps badly. ‘Stress keeps me sharp, I notice it in every match’, he says. What is he overlooking?',
           hint: 'Compare how long a match lasts with how long his busy period lasts.',
           options: [
-            'That stress only helps if you eat well with it',
-            'That a short peak drops and this one does not',
+            'That stress helps once you eat well with it',
+            'That a short peak drops again and this one not',
             'That in a match too stress mainly slows you down',
             'That your body gets used to stress after a month',
           ],
-          answer: 'That a short peak drops and this one does not',
+          answer: 'That a short peak drops again and this one not',
           why: 'In a match adrenaline helps you, and afterwards your body comes to rest. After months without rest cortisol holds back your immune system and the risk of heart disease and depression grows. So you do not simply get used to it. Sleeping badly is a good reason to talk to the GP.',
         },
         {
@@ -475,7 +475,7 @@ export default {
           q: 'Operators now work a week of night shifts first, then a week of late shifts and then a week of early shifts. They are often tired. You may change the roster, but the night shift has to stay. What is usually the best choice according to RIVM?',
           hint: 'In which direction does their starting time now move, and is that favourable?',
           options: [
-            'Keep the same order, but change shift every day',
+            'Keep the same order, but change shift from day to day',
             'Give the nights to a fixed group, so that they get used to it',
             'Turn the order round: first early, then late, then night',
             'Keep the same order and serve strong coffee at night',
