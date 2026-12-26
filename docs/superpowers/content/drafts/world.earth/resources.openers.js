@@ -6,8 +6,8 @@ export default {
       en: 'At Working knowledge you look at lithium and rare earths. You see why digging and processing happen in different countries. Afterwards you can ask the right question when someone says “we do not depend on China”.',
     },
     3: {
-      nl: 'Met Gevorderd vraag je wanneer een grondstof een probleem wordt. Je gaat langs het gas in Groningen, waterstress en voedselzekerheid. Daarna kun je beide kanten van een lastige keuze noemen.',
-      en: 'At Advanced you ask when a resource becomes a problem. You look at Groningen gas, water stress and food security. Afterwards you can name both sides of a hard choice.',
+      nl: 'Gevorderd begint bij de vraag wanneer een grondstof een probleem wordt. Je gaat langs het gas in Groningen, waterstress en voedselzekerheid. Zo kun je beide kanten van een lastige keuze noemen.',
+      en: 'Advanced starts with the question of when a resource becomes a problem. You look at Groningen gas, water stress and food security. That way you can name both sides of a hard choice.',
     },
     4: {
       nl: 'Bij Expert weeg je de afhankelijkheid van de Europese industrie. En je vraagt wanneer rijke grond een land helpt en wanneer niet. Dan zie je waarom “dat land heeft olie, dus het is rijk” te snel is.',

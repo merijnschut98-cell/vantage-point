@@ -264,7 +264,7 @@ const STRINGS = {
     yourFix: 'Your fix',
     close: 'Close', dismiss: 'Dismiss',
     subjectsLabel: 'Subjects', subject_speak: 'Speaking', subject_eng: 'Engineering', subject_pm: 'Projects', subject_perf: 'Performance', subject_world: 'World knowledge',
-    welcomeSubject_world: 'How fire, weather, your body, chips and money work. More is coming.', track_planet: 'The world itself', track_society: 'Society',
+    welcomeSubject_world: 'How fire, weather, your body, chips and money work, plus the map, climate, raw materials and people. More is coming.', track_planet: 'The world itself', track_society: 'Society',
     // "Wereld nu" (src/ui/nowpack.js)
     nowTitle: 'The world now', nowNew: 'new', nowRead: 'read', nowFrom: (date) => `Pack of ${date}`, nowAge: (d) => (d === 0 ? 'out today' : d === 1 ? '1 day old' : `${d} days old`),
     nowOld: 'Not this week’s news: there is no newer pack yet.', nowOlder: 'This is an older pack. There is a newer one.', nowCorrected: (date) => `corrected on ${date}`, nowWithdrawn: (date) => `A story you read was withdrawn on ${date}:`, nowSoon: 'The next pack is on its way.', nowFail: 'The pack couldn’t load. Check your connection and try again.',
@@ -1039,7 +1039,7 @@ const STRINGS = {
     yourFix: 'Jouw verbeterpunt',
     close: 'Sluiten', dismiss: 'Wegklikken',
     subjectsLabel: 'Vakken', subject_speak: 'Spreken', subject_eng: 'Engineering', subject_pm: 'Projecten', subject_perf: 'Prestaties', subject_world: 'Wereldkennis',
-    welcomeSubject_world: 'Hoe vuur, het weer, je lichaam, chips en geld werken. Er komt meer bij.', track_planet: 'De wereld zelf', track_society: 'Samenleving',
+    welcomeSubject_world: 'Hoe vuur, het weer, je lichaam, chips en geld werken, plus de kaart, het klimaat, grondstoffen en mensen. Er komt meer bij.', track_planet: 'De wereld zelf', track_society: 'Samenleving',
     // "Wereld nu" (src/ui/nowpack.js)
     nowTitle: 'Wereld nu', nowNew: 'nieuw', nowRead: 'gelezen', nowFrom: (date) => `Pack van ${date}`, nowAge: (d) => (d === 0 ? 'vandaag verschenen' : d === 1 ? '1 dag oud' : `${d} dagen oud`),
     nowOld: 'Niet het nieuws van deze week: er is nog geen nieuwer pack.', nowOlder: 'Dit is een ouder pack. Er is een nieuwer pack.', nowCorrected: (date) => `verbeterd op ${date}`, nowWithdrawn: (date) => `Een bericht dat je las, is op ${date} ingetrokken:`, nowSoon: 'Het volgende pack komt eraan.', nowFail: 'Het pack kon niet laden. Controleer je verbinding en probeer het opnieuw.',

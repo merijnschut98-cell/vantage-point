@@ -2,8 +2,8 @@
 export default {
   'world.earth/climate': {
     2: {
-      nl: 'Op Werkkennis kijk je naar de lucht zelf. Je ziet hoe een paar gassen warmte vasthouden en waar de CO2 vandaan komt. Daarna kun je uitleggen waarom het peil stijgt, ook als de uitstoot gelijk blijft.',
-      en: 'At Working knowledge you look at the air itself. You see how a few gases hold heat and where the CO2 comes from. Afterwards you can explain why the level rises even when emissions stay the same.',
+      nl: 'Werkkennis begint bij de lucht zelf. Je ziet hoe een paar gassen warmte vasthouden en waar de CO2 vandaan komt. Zo kun je uitleggen waarom het peil stijgt, ook als de uitstoot gelijk blijft.',
+      en: 'Working knowledge starts with the air itself. You see how a few gases hold heat and where the CO2 comes from. That way you can explain why the level rises even when emissions stay the same.',
     },
     3: {
       nl: 'Met Gevorderd kom je thuis, in de delta. Je ziet hoe ijs en water Nederland maakten, waarom de bodem zakt en welke keuzes er zijn tegen een hogere zee. Daarna kun je meepraten over meer dan dijken.',

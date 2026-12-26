@@ -5928,6 +5928,121 @@
       "check",
       "footprint",
       "when"
+    ],
+    "world.earth.globe": [
+      "water",
+      "continents",
+      "big",
+      "netherlands",
+      "latitude"
+    ],
+    "world.earth.projection": [
+      "flat",
+      "mercator",
+      "choose",
+      "time",
+      "lines"
+    ],
+    "world.earth.chokepoints": [
+      "narrow",
+      "canals",
+      "gulf",
+      "price"
+    ],
+    "world.earth.lens": [
+      "access",
+      "sea",
+      "buffer",
+      "limits",
+      "use"
+    ],
+    "world.earth.zones": [
+      "sun",
+      "seasons",
+      "sea",
+      "belts",
+      "monsoon",
+      "groups"
+    ],
+    "world.earth.greenhouse": [
+      "trap",
+      "gases",
+      "more",
+      "sources",
+      "bath"
+    ],
+    "world.earth.delta": [
+      "ice",
+      "soft",
+      "rise",
+      "hold",
+      "choose"
+    ],
+    "world.earth.outlook": [
+      "panel",
+      "words",
+      "scenario",
+      "read",
+      "sort",
+      "talk"
+    ],
+    "world.earth.sources": [
+      "oil",
+      "who",
+      "metals",
+      "food",
+      "reserve"
+    ],
+    "world.earth.critical": [
+      "critical",
+      "what",
+      "chain",
+      "where",
+      "why"
+    ],
+    "world.earth.scarcity": [
+      "field",
+      "quakes",
+      "close",
+      "water",
+      "food"
+    ],
+    "world.earth.curse": [
+      "risk",
+      "exits",
+      "disease",
+      "curse",
+      "manage"
+    ],
+    "world.earth.population": [
+      "world",
+      "countries",
+      "growth",
+      "cities",
+      "define"
+    ],
+    "world.earth.ageing": [
+      "first",
+      "later",
+      "why",
+      "momentum",
+      "ageing"
+    ],
+    "world.earth.migration": [
+      "pushpull",
+      "paradox",
+      "both",
+      "kinds",
+      "measure",
+      "views"
+    ],
+    "world.earth.demography": [
+      "ratio",
+      "pension",
+      "migration",
+      "places",
+      "births",
+      "forecast"
     ]
   }
 }
