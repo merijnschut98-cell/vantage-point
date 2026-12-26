@@ -2375,6 +2375,7 @@ export default {
         {
           id: 'define',
           title: 'What is a city?',
+          model: { id: 'world.earth.population.define', after: 0 },
           teach: [
             'Since 2025 the UN counts differently. It divides the Earth into squares of 1 square kilometre. A city is a group of squares that touch, with at least 1,500 people each and at least 50,000 together. Municipal borders do not count.\n\nOn that basis 45 percent of people live in a city, 36 percent in a town (a smaller, less dense place with at least 5,000 people) and 19 percent in the countryside.',
             'Each country also has its own rules for what a city is. Count by those rules and only 58 percent of people live in an urban place. By the UN yardstick it is 81 percent: city and town together.\n\nThe ranking looks different too. In 2018 Tokyo was on top, with 37 million. In 2025 Jakarta is on top. But the yardstick had changed, so you cannot simply compare those two lists.',
@@ -2527,6 +2528,7 @@ export default {
         {
           id: 'why',
           title: 'Why fewer children',
+          model: { id: 'world.earth.ageing.why', after: 0 },
           teach: [
             'Researchers mention four main reasons.\n\nChildren survive more often, so parents need fewer of them to see a family grow up. Girls stay in school longer and women more often have paid work, so a child costs more time and income. Children no longer work alongside their parents but spend years in school. And contraception lets you choose how many children you have.',
           ],
@@ -2677,6 +2679,7 @@ export default {
         {
           id: 'paradox',
           title: 'Richer, and then?',
+          model: { id: 'world.earth.migration.paradox', after: 0 },
           teach: [
             'Do fewer people leave when a poor country gets richer? Researchers do not agree.\n\nHein de Haas and Michael Clemens found that at first more people leave. According to Clemens (2020) that turns around only at about 10,000 dollars per person per year.\n\nDavid Benček and Claas Schneiderheinze (2024) followed countries over periods of up to ten years. They saw fewer people leave for rich countries when income rose.',
           ],
@@ -2687,6 +2690,7 @@ export default {
         {
           id: 'both',
           title: 'Coming and going',
+          model: { id: 'world.earth.migration.both', after: 0 },
           teach: [
             'In 2024, 316,000 people came to the Netherlands and 209,000 left. The difference, rounded to 108,000, is called net migration.\n\nHow long people stay differs. Of those who came from outside the European Union between 2005 and 2010, 70 percent of labour migrants had left again after five years. For family and asylum it was just over a quarter.\n\nWorldwide, about 3.7 percent of people in 2024 lived outside the country where they were born.',
           ],
@@ -2697,6 +2701,7 @@ export default {
         {
           id: 'kinds',
           title: 'Four reasons, and more',
+          model: { id: 'world.earth.migration.kinds', after: 0 },
           teach: [
             'According to Statistics Netherlands (CBS), this is how the 316,000 arrivals of 2024 are made up:\n\nfamily 68,000, work 61,000, asylum (protection for people who flee) 39,000 and study 38,000. There were also 30,000 Ukrainians with temporary protection, a separate European scheme, and 43,000 people with Dutch nationality. The rest, about 37,000, had another or an unknown reason.\n\nAsylum also includes family reunification: 12,000 people who followed a relative with an asylum permit. Other family members count under family.',
           ],
@@ -2849,6 +2854,7 @@ export default {
         {
           id: 'ratio',
           title: 'The tight ratio',
+          model: { id: 'world.earth.demography.ratio', after: 0 },
           teach: [
             'Most people who work are between 20 and 65. Statistics Netherlands (CBS) expects that group to stay about the same size until 2040: 10.6 million. The number of people aged 65 and over rises from 3.9 to 4.8 million.\n\nAt the start of 2027 there are still 2.7 people aged 20 to 65 for each person aged 65 and over. In 2040 there will be 2.2.\n\nWhat a tight labour market does to pay and work is in Money and the economy. Here you see one of the causes.',
           ],
@@ -2879,6 +2885,7 @@ export default {
         {
           id: 'places',
           title: 'Not the same everywhere',
+          model: { id: 'world.earth.demography.places', after: 0 },
           teach: [
             'The national figure hides big differences. In some regions the number of people falls and schools lose pupils, while others have full classes and long waiting lists. That happens at the same time.\n\nNot every figure counts the same thing either. A household is a group of people who live together, or someone who lives alone. Of the 8.5 million households, 4 in 10 now consist of one person. CBS expects more than half a million more of these by 2040.',
           ],
@@ -2895,6 +2902,7 @@ export default {
         {
           id: 'births',
           title: 'One year is not a lifetime',
+          model: { id: 'world.earth.demography.births', after: 0 },
           teach: [
             'In the news you hear: “1.4 children per woman.” That figure (for 2025) is about the births of one year. If many women have their first child later, it falls at once, even if that child still comes.\n\nAnd that is happening now. In 2015, 30 percent of women aged 25 to 30 were mothers, at the start of 2025 it was 20 percent. Whether they will catch up later is hard to predict, according to CBS.',
           ],
@@ -2905,6 +2913,7 @@ export default {
         {
           id: 'forecast',
           title: 'An expectation with a margin',
+          model: { id: 'world.earth.demography.forecast', after: 0 },
           teach: [
             'CBS expects 19.6 million inhabitants in 2050. A margin comes with it, a lower and an upper limit: with 95 percent probability it will be between 18.1 and 20.9 million (forecast of December 2026).\n\nAsk of every figure in the news: is it counted or expected? Is it provisional or final? Is it about the total, or about what was added? And who is included?',
           ],

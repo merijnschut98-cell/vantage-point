@@ -2383,6 +2383,7 @@ export default {
         {
           id: 'define',
           title: 'Wat is een stad?',
+          model: { id: 'world.earth.population.define', after: 0 },
           teach: [
             'Sinds 2025 tellen de VN anders. Ze verdelen de aarde in vakjes van 1 vierkante kilometer. Een stad is een groep vakjes die aan elkaar vastzitten, met elk minstens 1.500 mensen en samen minstens 50.000. Gemeentegrenzen tellen niet.\n\nZo woont 45 procent van de mensen in een stad, 36 procent in een town (een kleinere, minder dichte plaats met minstens 5.000 mensen) en 19 procent op het platteland.',
             'Elk land heeft ook eigen regels voor wat een stad is. Tel je volgens die regels, dan woont maar 58 procent van de mensen stedelijk. Met de meetlat van de VN is het 81 procent: stad en town samen.\n\nOok de ranglijst ziet er anders uit. In 2018 stond Tokio bovenaan, met 37 miljoen. In 2025 staat Jakarta bovenaan. Maar er is met een andere meetlat geteld, dus je kunt die twee lijsten niet zomaar vergelijken.',
@@ -2535,6 +2536,7 @@ export default {
         {
           id: 'why',
           title: 'Waarom minder kinderen',
+          model: { id: 'world.earth.ageing.why', after: 0 },
           teach: [
             'Onderzoekers noemen vooral vier redenen.\n\nKinderen blijven vaker in leven, dus ouders hoeven er minder te krijgen om een gezin groot te zien worden. Meisjes gaan langer naar school en vrouwen hebben vaker betaald werk, dus een kind kost meer tijd en inkomen. Kinderen werken niet meer mee, maar gaan jaren naar school. En met voorbehoedsmiddelen kun je kiezen hoeveel kinderen je krijgt.',
           ],
@@ -2685,6 +2687,7 @@ export default {
         {
           id: 'paradox',
           title: 'Rijker, en dan?',
+          model: { id: 'world.earth.migration.paradox', after: 0 },
           teach: [
             'Vertrekken er minder mensen als een arm land rijker wordt? Onderzoekers zijn het daar niet over eens.\n\nHein de Haas en Michael Clemens vonden dat er eerst juist meer mensen vertrekken. Volgens Clemens (2020) draait dat pas om bij ongeveer 10.000 dollar per inwoner per jaar.\n\nDavid Benček en Claas Schneiderheinze (2024) volgden landen over perioden tot tien jaar. Zij zagen dat er minder mensen naar rijke landen vertrokken als het inkomen steeg.',
           ],
@@ -2695,6 +2698,7 @@ export default {
         {
           id: 'both',
           title: 'Komen én gaan',
+          model: { id: 'world.earth.migration.both', after: 0 },
           teach: [
             'In 2024 kwamen er 316.000 mensen naar Nederland en vertrokken er 209.000. Het verschil, afgerond 108.000, heet het migratiesaldo.\n\nHoe lang mensen blijven, verschilt. Van wie tussen 2005 en 2010 van buiten de Europese Unie kwam, was na vijf jaar 70 procent van de arbeidsmigranten weer weg. Bij gezin en asiel was dat ruim een kwart.\n\nWereldwijd woonde in 2024 ongeveer 3,7 procent van de mensen buiten het land waar ze geboren zijn.',
           ],
@@ -2705,6 +2709,7 @@ export default {
         {
           id: 'kinds',
           title: 'Vier redenen, en meer',
+          model: { id: 'world.earth.migration.kinds', after: 0 },
           teach: [
             'Zo zijn de 316.000 aankomsten van 2024 volgens het Centraal Bureau voor de Statistiek (CBS) opgebouwd:\n\ngezin 68.000, werk 61.000, asiel (bescherming voor wie vlucht) 39.000 en studie 38.000. Ook kwamen er 30.000 Oekraïners met tijdelijke bescherming, een aparte Europese regeling, en 43.000 mensen met de Nederlandse nationaliteit. De rest, ongeveer 37.000, had een andere of onbekende reden.\n\nBij asiel telt ook nareis mee: 12.000 mensen die een familielid met een asielvergunning nakwamen. Andere gezinsleden tellen bij gezin.',
           ],
@@ -2857,6 +2862,7 @@ export default {
         {
           id: 'ratio',
           title: 'De krappe verhouding',
+          model: { id: 'world.earth.demography.ratio', after: 0 },
           teach: [
             'De meeste mensen die werken, zijn tussen de 20 en 65. Volgens het Centraal Bureau voor de Statistiek (CBS) blijft die groep tot 2040 ongeveer even groot: 10,6 miljoen. Het aantal 65-plussers stijgt in die tijd van 3,9 naar 4,8 miljoen.\n\nBegin 2027 zijn er per 65-plusser nog 2,7 mensen van 20 tot 65. In 2040 zijn dat er 2,2.\n\nWat een krappe arbeidsmarkt doet met loon en werk, staat in Geld en economie. Hier zie je een van de oorzaken.',
           ],
@@ -2887,6 +2893,7 @@ export default {
         {
           id: 'places',
           title: 'Niet overal hetzelfde',
+          model: { id: 'world.earth.demography.places', after: 0 },
           teach: [
             'Het landelijke cijfer verbergt grote verschillen. In sommige regio’s daalt het aantal inwoners en raken scholen leerlingen kwijt, terwijl andere volle klassen en lange wachtlijsten hebben. Dat gebeurt tegelijk.\n\nOok telt niet elk cijfer hetzelfde. Een huishouden is een groep mensen die samenwoont, of iemand die alleen woont. Van de 8,5 miljoen huishoudens bestaan er nu 4 op de 10 uit één persoon. Het CBS verwacht dat er tot 2040 nog ruim een half miljoen van zulke huishoudens bij komen.',
           ],
@@ -2903,6 +2910,7 @@ export default {
         {
           id: 'births',
           title: 'Eén jaar is geen leven',
+          model: { id: 'world.earth.demography.births', after: 0 },
           teach: [
             'In het nieuws hoor je: “1,4 kinderen per vrouw.” Dat cijfer (over 2025) gaat over de geboorten van één jaar. Krijgen veel vrouwen hun eerste kind later, dan daalt het meteen, ook als dat kind er alsnog komt.\n\nEn dat speelt nu. In 2015 was 30 procent van de vrouwen van 25 tot 30 moeder, begin 2025 was dat 20 procent. Of zij dat later inhalen, is volgens het CBS moeilijk te voorspellen.',
           ],
@@ -2913,6 +2921,7 @@ export default {
         {
           id: 'forecast',
           title: 'Verwachting met marge',
+          model: { id: 'world.earth.demography.forecast', after: 0 },
           teach: [
             'Het CBS verwacht 19,6 miljoen inwoners in 2050. Daar hoort een marge bij, een onder- en bovengrens: met 95 procent kans zijn het er tussen 18,1 en 20,9 miljoen (prognose van december 2026).\n\nVraag bij elk cijfer in het nieuws: is het geteld of verwacht? Is het voorlopig of definitief? Gaat het om het totaal, of om wat erbij kwam? En wie telt er mee?',
           ],

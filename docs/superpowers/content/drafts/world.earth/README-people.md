@@ -166,3 +166,11 @@ Eerste koude lezing (nl, geschud, zonder sleutel): 40 vragen, 37 duidelijk, 3 ee
 Laatste koude lezing (2026-12-26, lezer die ze niet kende, beide onderwerpen door elkaar): 40 vragen, 39 duidelijk, 1 een tweede keer lezen, 0 vaag; alle 40 goed beantwoord, 2 gaven zich weg. Hersteld: migration r1 (citaat niet te volgen), population r4 en migration r2 (gaven zich weg), migration r3 (316 min 209 is geen 108: het verschil heet nu afgerond), demography r4 (verhouding tegenover totaal) en population c0 (stappen grijpen in elkaar). Tien zinnen in de kaarten herschreven. De eigen herstelde vragen zijn geschud en zonder sleutel herlezen.
 
 Daarna (2026-12-26): "Megastad"/"Megacity" en "Vergrijzing"/"Ageing" staan nu letterlijk in de lestekst van `population` en `ageing`; daarvoor waren die twee termen in beide talen niet aantikbaar.
+
+## Modelkaarten: extra bronnen (geopend 2026-12-26)
+
+- Demografische transitie (Thompson 1929, Notestein 1945): https://users.pop.umn.edu/~ruggl001/hist3797/demographic%20transition.pdf
+- Push en pull: Lee 1966, https://api.crossref.org/works/10.2307/2060063
+- Vertrek na 5 en 13 jaar: https://www.cbs.nl/nl-nl/nieuws/2024/44/meeste-gezinsmigranten-blijven-in-nederland-wonen
+- Bevolking en prognose: CBS StatLine 37296ned, 03759ned en 86491NED (bijgewerkt 2026-12-18); huishoudens 86030NED. 2010 is 16,57 miljoen (niet 16,58).
+- Saldo -20.000 / 68.200 / 150.000 (2050): Staatscommissie Demografische Ontwikkelingen 2050, figuur 3.11, https://www.leiden-delft-erasmus.nl/uploads/default/attachments/rapport-sdo-2050.pdf
