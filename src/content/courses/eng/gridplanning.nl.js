@@ -1218,7 +1218,7 @@ export default {
           id: 'limits',
           title: 'Waar de wet het niet toestaat',
           teach: [
-            'Grenzen. Waar de Energiewet N-1 eist, op 110 kV en hoger inclusief de HS/MS-trafo’s, kan een netbeheerder het niet op eigen rekensom loslaten: daar is een ontheffing (exemption) van de ACM voor nodig. Die gaf de ACM bijvoorbeeld aan TenneT en aan Liander.\n\nOp MS en LS is meer ruimte voor eigen afwegingen. En sommige gevolgen ruil je niet tegen geld: een ziekenhuis of een veiligheidsrisico weegt mee buiten de euro’s, zoals bij ALARP.',
+            'Grenzen. Waar de Energiewet N-1 eist, op 110 kV en hoger inclusief de HS/MS-trafo’s, kan een netbeheerder het niet op eigen rekensom loslaten: daar is een ontheffing (exemption) van de ACM voor nodig. Die gaf de ACM bijvoorbeeld aan TenneT en aan Liander. Een onderbreking tot tien minuten en 100 MW mag, bij 110 tot 220 kV.\n\nOp MS en LS is meer ruimte voor eigen afwegingen. En sommige gevolgen ruil je niet tegen geld: een ziekenhuis of een veiligheidsrisico weegt mee buiten de euro’s, zoals bij ALARP.',
           ],
           why: [
             'Een wet kent geen prijs: N-1 op hoogspanning is een eis, geen rekenuitkomst. Wie ervan af wil, heeft toestemming nodig. Sommige gevolgen, zoals een ziekenhuis dat uitvalt, passen bovendien niet in euro’s en wegen extra mee.',
