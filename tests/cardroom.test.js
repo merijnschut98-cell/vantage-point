@@ -100,6 +100,20 @@ test('Ken peeks over the painting, before the text: he takes no height of it', a
   assert.deepEqual(kids.slice(0, 2), ['deck-scene', 'deck-peek']);
 });
 
+test('without a painting (offline, none in the cache) Ken stays away too: he would lie over the edge of the card', () => {
+  assert.match(css, /\.room \.deck-scene\[hidden\] \+ \.deck-peek \{ display: none; \}/);
+});
+
+test('the keyboard ring goes around the card, where the bottom row cannot cover it', () => {
+  assert.match(css, /\.room \.reel-x \.reel-card:not\(\.film-card\):focus-visible \{ outline-offset: 0; \}/);
+});
+
+test('on a wide window the header is as wide as the card under it', () => {
+  const wide = css.match(/@media \(min-width: 1024px\) \{ \.top\.room-top \{([^}]*)\}/);
+  assert.ok(wide);
+  assert.match(wide[1], /max-width: 720px/);
+});
+
 test('the roomy header and card stay clear of the status bar, a camera hole and the gesture bar', () => {
   const room = css.slice(css.indexOf('/* The lesson card (class .room'), css.indexOf('/* The speaking round is one card'));
   for (const side of ['top', 'right', 'left']) assert.match(room.match(/\.top\.room-top \{([^}]*)\}/)[1], new RegExp(`safe-area-inset-${side}`));
