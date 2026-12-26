@@ -566,7 +566,7 @@ export default {
           hint: 'Tevredenheid is één onderdeel. Welke andere horen erbij?',
           options: ['Hoe tevreden mensen in andere landen zijn', 'Hoe het met natuur en vertrouwen staat', 'Hoe hard de productie per inwoner is gegroeid', 'Hoe tevreden mensen een jaar eerder waren'],
           answer: 'Hoe het met natuur en vertrouwen staat',
-          why: 'Tevredenheid is één onderdeel van brede welvaart. De CBS-monitor over 2025 zag ook te veel stikstof en minder sociaal contact en vertrouwen. Vergelijken met andere landen of met vorig jaar is nuttig, maar dan weet je nog steeds alleen iets over tevredenheid.',
+          why: 'Tevredenheid is één onderdeel van brede welvaart. De CBS-monitor over 2025 zag ook te veel stikstof en minder sociaal contact en vertrouwen. Productie per inwoner zegt daar niets over. Vergelijken met andere landen of met vorig jaar is nuttig, maar dan weet je nog steeds alleen iets over tevredenheid.',
         },
         {
           q: 'Een klein land meldt dat zijn economie in één jaar 20 procent is gegroeid. De lonen en het aantal banen veranderden nauwelijks. Wat is de beste eerste vraag?',

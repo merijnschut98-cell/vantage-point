@@ -551,7 +551,7 @@ export default {
           why: 'The Netherlands uses 119,000 GWh, so 40 GWh is tiny next to it. If you put 40 beside 119, you forget that a TWh is a thousand times larger. For the town it is a lot: enough for about 16,000 households.',
         },
         {
-          q: 'A salesman says: “From battery to wheels our electric forklift is 90 percent efficient, from tank to wheels your diesel is 20.” Both were measured for a year doing the same work. What do you ask to find out whether this is fair?',
+          q: 'A salesman says: “From battery to wheels our electric forklift is 90 percent efficient, from tank to wheels your diesel is 20.” Both did the same work for a year. What do you ask to know whether this is fair?',
           hint: 'Where was the energy before it was in the battery?',
           options: ['“How old was the battery you measured with?”', '“How many hours a year did both forklifts run?”', '“How much was lost in making the electricity?”', '“How much does an hour on electricity cost?”'],
           answer: '“How much was lost in making the electricity?”',
@@ -2087,7 +2087,7 @@ export default {
           why: 'Night work makes you reach for coffee and can also harm your health. Then they rise together, without one causing the other. In the other three explanations coffee makes you ill, or illness makes you drink more coffee. In real life you should check that too, but here it was ruled out.',
         },
         {
-          q: 'A company tests 40 herbs against headaches. The press release just says: “One herb gave a small but significant difference from a dummy drug.” Significant means: such a difference is rare if the drug does nothing. What is misleading about the message?',
+          q: 'A company tests 40 herbs against headaches. The press release just says: “One herb gave a small but significant difference from a dummy drug.” Significant means: such a difference is rare if a drug does nothing. What is misleading here?',
           hint: 'What do you know from this question that the reader of the message does not?',
           options: [
             'You may not call a small difference significant',
@@ -2774,8 +2774,8 @@ export default {
         {
           q: 'A headline says: “AI is taking one job in four.” The figure comes from the ILO, the UN’s labour organisation. What did the ILO actually estimate?',
           hint: 'An occupation consists of many tasks. What would the ILO have counted?',
-          options: ['One in four tasks at work can be taken over by AI', 'One in four people have tasks that AI could touch', 'One in four people already use AI in their work', 'One in four jobs will turn into another occupation'],
-          answer: 'One in four people have tasks that AI could touch',
+          options: ['One in four tasks at work can be taken over by AI', 'One in four workers have tasks that AI could touch', 'One in four workers already use AI in their work', 'One in four jobs will turn into another occupation'],
+          answer: 'One in four workers have tasks that AI could touch',
           why: 'The ILO looked at whether AI can touch tasks in each occupation. That holds for the occupation of one in four workers. It does not say that a quarter of all work goes to AI, nor that those jobs disappear. With a headline like this, ask what exactly was counted.',
         },
         {

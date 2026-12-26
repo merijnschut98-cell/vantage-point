@@ -536,7 +536,7 @@ export default {
           id: 'wtp',
           title: 'Your pension is changing',
           teach: [
-            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you can see better what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
+            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you get a share of your own, your pension pot. It shows what has been put in for you and how it grows. In most schemes the pension fund or the insurer invests that money for you. Your pension can go up sooner, but also down. Not every pension changes.',
           ],
           why: ['An own pot shows what was put in for you and how it is doing. The risk then sits closer to you too.'],
           simpler: ['There used to be one big pot that everyone shared in. Now each person gets a little pot of their own inside it, with a visible balance.'],
@@ -602,7 +602,7 @@ export default {
           hint: 'Think of where the contribution ends up and who notices the ups and downs.',
           options: ['It goes into his own pot, and his pension amount is fixed', 'It goes into his own pot, and his pension can rise and fall', 'It goes into one big pot, with the same build-up for everyone', 'It goes into his own pot, which he may invest himself'],
           answer: 'It goes into his own pot, and his pension can rise and fall',
-          why: 'He will see what has been paid in for him and how it grows. That amount depends on the investments, so it can go up and down. One pot with the same build-up for everyone was the old system. A pot of his own does not mean he invests himself: the fund does that.',
+          why: 'He will see what has been paid in for him and how it grows. That depends on the investments, so it can go up and down. One pot with the same build-up for everyone was the old system. A pot of his own does not mean he invests himself: usually the fund or insurer does that.',
         },
         {
           q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Select all that apply.',

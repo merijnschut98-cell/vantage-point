@@ -1186,7 +1186,7 @@ export default {
           id: 'wtp',
           title: 'Your pension is changing',
           teach: [
-            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you get a share of your own, your pension pot. It shows what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
+            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you get a share of your own, your pension pot. It shows what has been put in for you and how it grows. In most schemes the pension fund or the insurer invests that money for you. Your pension can go up sooner, but also down. Not every pension changes.',
           ],
           why: ['A pot of your own shows what was put in for you and how it is doing. The risk then sits closer to you too.'],
           simpler: ['There used to be one big pot that everyone shared in. Now each person gets a little pot of their own inside it, with a visible balance.'],
@@ -1252,7 +1252,7 @@ export default {
           hint: 'Think of where the contribution ends up and who notices the ups and downs.',
           options: ['It goes into his own pot, and his pension amount is fixed', 'It goes into his own pot, and his pension can rise and fall', 'It goes into one big pot, with the same build-up for everyone', 'It goes into his own pot, which he may invest himself'],
           answer: 'It goes into his own pot, and his pension can rise and fall',
-          why: 'He will see what has been paid in for him and how it grows. That amount depends on the investments, so it can go up and down. One pot with the same build-up for everyone was the old system. A pot of his own does not mean he invests himself: the fund does that.',
+          why: 'He will see what has been paid in for him and how it grows. That depends on the investments, so it can go up and down. One pot with the same build-up for everyone was the old system. A pot of his own does not mean he invests himself: usually the fund or insurer does that.',
         },
         {
           q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Select all that apply.',
@@ -1889,7 +1889,7 @@ export default {
           hint: 'Satisfaction is one part. Which others belong to it?',
           options: ['How satisfied people are in other countries', 'How things stand with nature and trust', 'How fast production per head has been growing', 'How satisfied people were a year earlier'],
           answer: 'How things stand with nature and trust',
-          why: 'Satisfaction is one part of broad prosperity. The CBS monitor on 2025 also found too much nitrogen and less social contact and trust. Comparing with other countries or last year is useful, but then you still only know something about satisfaction.',
+          why: 'Satisfaction is one part of broad prosperity. The CBS monitor on 2025 also found too much nitrogen and less social contact and trust. Production per head says nothing about those. Comparing with other countries or last year is useful, but then you still only know something about satisfaction.',
         },
         {
           q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
@@ -1919,7 +1919,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Two towns have the same GDP per head, and incomes are shared equally evenly in both. In one of them the air is dirty and you wait long for care. An alderman says: “Things are going equally well.” Which objection fits here?',
+          q: 'Two towns have the same GDP per head, and incomes are shared equally evenly. In one of them the air is dirty and you wait long for care. An alderman says: “Things are going equally well.” Which objection fits here?',
           hint: 'In what do the two towns really differ?',
           options: ['GDP gives an average, not who gets the money', 'GDP counts production, not how well people live', 'GDP counts production, not the hours it took', 'GDP counts production now, not the growth after'],
           answer: 'GDP counts production, not how well people live',

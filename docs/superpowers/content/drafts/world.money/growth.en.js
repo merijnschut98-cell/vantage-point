@@ -566,7 +566,7 @@ export default {
           hint: 'Satisfaction is one part. Which others belong to it?',
           options: ['How satisfied people are in other countries', 'How things stand with nature and trust', 'How fast production per head has been growing', 'How satisfied people were a year earlier'],
           answer: 'How things stand with nature and trust',
-          why: 'Satisfaction is one part of broad prosperity. The CBS monitor on 2025 also found too much nitrogen and less social contact and trust. Comparing with other countries or last year is useful, but then you still only know something about satisfaction.',
+          why: 'Satisfaction is one part of broad prosperity. The CBS monitor on 2025 also found too much nitrogen and less social contact and trust. Production per head says nothing about those. Comparing with other countries or last year is useful, but then you still only know something about satisfaction.',
         },
         {
           q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
@@ -596,7 +596,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Two towns have the same GDP per head, and incomes are shared equally evenly in both. In one of them the air is dirty and you wait long for care. An alderman says: “Things are going equally well.” Which objection fits here?',
+          q: 'Two towns have the same GDP per head, and incomes are shared equally evenly. In one of them the air is dirty and you wait long for care. An alderman says: “Things are going equally well.” Which objection fits here?',
           hint: 'In what do the two towns really differ?',
           options: ['GDP gives an average, not who gets the money', 'GDP counts production, not how well people live', 'GDP counts production, not the hours it took', 'GDP counts production now, not the growth after'],
           answer: 'GDP counts production, not how well people live',

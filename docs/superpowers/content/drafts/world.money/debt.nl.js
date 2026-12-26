@@ -537,7 +537,7 @@ export default {
           id: 'wtp',
           title: 'Jouw pensioen verandert',
           teach: [
-            'Ook je pensioen is een lange belofte. Sinds 1 juli 2023 geldt de Wet toekomst pensioenen. Uiterlijk 1 januari 2028 moeten de regelingen over zijn (stand december 2026).\n\nIn de nieuwe regels zie je beter wat er voor jou is ingelegd en hoe dat groeit. Je pensioen kan eerder omhoog, maar ook omlaag. Niet elk pensioen verandert.',
+            'Ook je pensioen is een lange belofte. Sinds 1 juli 2023 geldt de Wet toekomst pensioenen. Uiterlijk 1 januari 2028 moeten de regelingen over zijn (stand december 2026).\n\nIn de nieuwe regels krijg je een eigen deel, je pensioenvermogen. Daarin zie je wat er voor jou is ingelegd en hoe dat groeit. In de meeste regelingen belegt het pensioenfonds of de verzekeraar dat geld voor je. Je pensioen kan eerder omhoog, maar ook omlaag. Niet elk pensioen verandert.',
           ],
           why: ['Een eigen pot maakt zichtbaar wat er voor je is ingelegd en hoe het gaat. Het risico zit dan ook dichter bij jou.'],
           simpler: ['Vroeger zat er één grote pot waar iedereen samen uit deed. Nu krijgt ieder daarbinnen een eigen potje met zichtbare stand.'],
@@ -603,7 +603,7 @@ export default {
           hint: 'Denk aan waar de inleg terechtkomt en wie de schommelingen merkt.',
           options: ['Die komt in een eigen pot, en zijn pensioenbedrag staat vast', 'Die komt in een eigen pot, en zijn pensioen kan op en neer', 'Die komt in één grote pot, met voor iedereen dezelfde opbouw', 'Die komt in een eigen pot, die hij zelf mag gaan beleggen'],
           answer: 'Die komt in een eigen pot, en zijn pensioen kan op en neer',
-          why: 'Hij ziet straks wat er voor hem is ingelegd en hoe dat groeit. Dat bedrag hangt af van de beleggingen, dus het kan omhoog en omlaag. Eén pot met voor iedereen dezelfde opbouw was het oude stelsel. Een eigen pot betekent niet dat hij zelf belegt: dat doet het fonds.',
+          why: 'Hij ziet straks wat er voor hem is ingelegd en hoe dat groeit. Dat hangt af van de beleggingen, dus het kan omhoog en omlaag. Eén pot met voor iedereen dezelfde opbouw was het oude stelsel. Een eigen pot betekent niet dat hij zelf belegt: meestal doet het fonds of de verzekeraar dat.',
         },
         {
           q: 'In 2025 stemde de Tweede Kamer over een voorstel: ieder mag zelf kiezen of zijn opgebouwde pensioen meegaat naar het nieuwe pensioenstelsel. Welke uitspraken over dat debat kloppen? Kies alle juiste.',

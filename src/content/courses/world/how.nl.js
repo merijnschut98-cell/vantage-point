@@ -551,7 +551,7 @@ export default {
           why: 'Nederland gebruikt 119.000 GWh, dus 40 GWh valt daarbij in het niet. Wie 40 naast 119 legt, vergeet dat een TWh duizend keer groter is. Voor de gemeente is het wel veel: genoeg voor zo’n 16.000 huishoudens.',
         },
         {
-          q: 'Een verkoper zegt: “Van accu tot wielen haalt onze elektrische heftruck 90 procent rendement, van tank tot wielen haalt uw diesel 20.” Beide zijn een jaar lang bij hetzelfde werk gemeten. Wat vraag je om te weten of dit eerlijk is?',
+          q: 'Een verkoper zegt: “Van accu tot wielen haalt onze elektrische heftruck 90 procent rendement, van tank tot wielen haalt uw diesel 20.” Beide deden een jaar lang hetzelfde werk. Wat vraag je om te weten of dit eerlijk is?',
           hint: 'Waar was de energie voordat ze in de accu zat?',
           options: ['“Hoe oud was de accu waarmee u hebt gemeten?”', '“Hoeveel uur per jaar reden de twee heftrucks?”', '“Wat ging er verloren bij het maken van de stroom?”', '“Wat kost een uur rijden op stroom ongeveer?”'],
           answer: '“Wat ging er verloren bij het maken van de stroom?”',
@@ -2102,7 +2102,7 @@ export default {
           why: 'Nachtwerk maakt dat je naar koffie grijpt en kan ook je gezondheid schaden. Dan gaan ze samen op, zonder dat het een het ander veroorzaakt. In de andere drie verklaringen maakt koffie ziek, of ga je door ziekte meer koffie drinken. In het echt moet je dat ook nakijken, maar hier was het uitgesloten.',
         },
         {
-          q: 'Een bedrijf test 40 kruiden tegen hoofdpijn. In het persbericht staat alleen: “Eén kruid gaf een klein maar significant verschil met een nepmiddel.” Significant wil zeggen: zo’n verschil is zeldzaam als het middel niets doet. Wat is er misleidend aan het bericht?',
+          q: 'Een bedrijf test 40 kruiden tegen hoofdpijn. Het persbericht zegt alleen: “Eén kruid gaf een klein maar significant verschil met een nepmiddel.” Significant betekent: zo’n verschil is zeldzaam als het middel niets doet. Wat is er misleidend aan het bericht?',
           hint: 'Wat weet jij uit deze vraag dat de lezer van het bericht niet weet?',
           options: [
             'Een klein verschil mag je niet significant noemen',
@@ -2798,8 +2798,8 @@ export default {
         {
           q: 'Een krantenkop zegt: “AI pikt een op de vier banen in.” Het getal komt van de ILO, de arbeidsorganisatie van de VN. Wat heeft de ILO in werkelijkheid geschat?',
           hint: 'Een beroep bestaat uit veel taken. Wat zou de ILO geteld hebben?',
-          options: ['Een op de vier taken op het werk kan AI overnemen', 'Een op de vier mensen heeft taken die AI kan raken', 'Een op de vier mensen gebruikt AI nu al op het werk', 'Een op de vier banen verandert in een ander beroep'],
-          answer: 'Een op de vier mensen heeft taken die AI kan raken',
+          options: ['Een op de vier taken op het werk kan AI overnemen', 'Een op de vier werkenden heeft taken die AI kan raken', 'Een op de vier werkenden gebruikt AI nu al op het werk', 'Een op de vier banen verandert in een ander beroep'],
+          answer: 'Een op de vier werkenden heeft taken die AI kan raken',
           why: 'De ILO keek per beroep of AI er taken kan raken. Dat geldt voor het beroep van een op de vier werkenden. Het zegt niet dat een kwart van al het werk naar AI gaat, en ook niet dat die banen verdwijnen. Vraag bij zo’n kop wat er precies geteld is.',
         },
         {
