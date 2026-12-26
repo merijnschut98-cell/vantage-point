@@ -161,7 +161,7 @@ Shape of every lesson, as in `world-earth-app:docs/superpowers/content/drafts/wo
   - `council`: the ministers of the member states, in a different line-up per subject; the chair moves to another country every six months [E6].
   - `summit`: the European Council is the heads of state or government. It sets the direction and adopts no laws [E5]. Three names that sound alike: European Council, Council of the EU, and the Council of Europe, which is not an EU body at all **(check the last one against coe.int)**.
   - `route`: the usual road: the Commission proposes, Parliament and Council both have to agree, the countries carry it out [E5].
-  - `court`: the Court of Justice in Luxembourg says what EU law means when a judge or a country asks [E5]. One line with the link to `eng.gridops.request`, where a ruling of that court moved connection deadlines from the law to the regulator.
+  - `court`: the Court of Justice in Luxembourg [E5] says what EU law means when a judge or a country asks **(check the wording of its task on curia.europa.eu or europa.eu)**. One line with the link to `eng.gridops.request`, where a ruling of that court moved connection deadlines from the law to the regulator.
 - **Facts:** as marked. Last European elections 6 to 9 June 2024; first direct elections 1979 [E6]. Next: probably June 2029, date not yet set [N9].
 - **Terms:** Europese Commissie, Europees Parlement, Raad van de EU, Europese Raad, commissaris.
 - **Scene:** the quality manager reads a headline aloud: "Brussel verbiedt ...". The text says the Commission has proposed it. He asks: proposed, or adopted by Parliament and Council?
@@ -282,7 +282,7 @@ Shape of every lesson, as in `world-earth-app:docs/superpowers/content/drafts/wo
 - **Pre:** Eén van de zes hoofdorganen van de VN zit niet in New York. Waar dan wel? (key: in The Hague, the International Court of Justice.)
 - **Parts (5):**
   - `un`: founded in 1945 by 51 states, now 193: nearly every country in the world. First purpose in its Charter: to maintain international peace and security [O1][O3].
-  - `organs`: six main bodies; the three he hears about: the General Assembly (all 193, one vote each), the Security Council (lesson 14), the Secretariat. The court of the UN sits in the Peace Palace in The Hague, the only one of the six outside New York [O2][O4].
+  - `organs`: six main bodies; the three he hears about: the General Assembly (all 193 members sit in it [O2]; one vote each **(check, Charter Article 18)**), the Security Council (lesson 14), the Secretariat. The court of the UN sits in the Peace Palace in The Hague, the only one of the six outside New York [O2][O4].
   - `nato`: a defence alliance founded on 4 April 1949 by 12 countries, the Netherlands among them **(check that the list names the Netherlands)**, now 32; Sweden was the latest, on 7 March 2024 [O7].
   - `differ`: the UN is the table where almost all states sit and make rules; NATO is a group that promised to defend each other; the EU (topic eu) is neither. Who is a member of which.
   - `limits`: what neither is: not a world government, no army of its own that acts without the member states **(check: one UN page on peacekeeping for the sentence on troops lent by members)**.
@@ -425,7 +425,7 @@ Rule, as in the history design: **the concept lives in one module.** This module
 | Export controls on chips, the United States, China and the EU, weaponised interdependence | `world.money.geo`; why chips are hard: `world.how.chips` | Not taught; `lenses` may use "a state that limits exports of a key technology" as an invented case | `lenses` (`use`) |
 | Chokepoints, buffer zones, geography as a lens and its critics | `world.earth.chokepoints`, `world.earth.lens` | One line: location is a fourth lens, taught there | `lenses` (`blind`) |
 | Straight borders, the UN vote on the world map (September 2026) | `world.earth.projection` | Not used as the General Assembly example (it is taken) | `un` |
-| Migration figures, ageing, what a population number counts | `world.earth.migration`, `world.earth.demography` | Not taught; no asylum policy here either (why a cabinet fell is given as "over asylum policy", nothing more) | `cabinet` (`fall`) |
+| Migration figures, ageing, what a population number counts | `world.earth.migration`, `world.earth.demography` | Not taught; no asylum policy here either (the subject over which a cabinet fell is given in a few words, nothing more) | `cabinet` (`fall`) |
 | Reading a claim: relative and absolute risk, "who measured, how" | `world.how.claims`, `world.how.heatclaim` | `backslide` and `polls` apply the same habit to an index and a poll and say so in one line | `backslide` (`critics`), `polls` (`ask`) |
 | The order built after 1945 is **given** to this module; history ends at 1945 | history design, sections 4 and 7 | This module teaches the UN, NATO, the veto, Article 5 and why the EU began. It does not retell the wars | `un`, `council`, `union` |
 | The Cold War, Cuba 1962, Korea's armistice, proxy wars | `world.history.blocs`, `world.history.proxy` | Deterrence and the security dilemma as mechanisms on invented countries; the cases stay there | `war` (`deter`, `end`) |
