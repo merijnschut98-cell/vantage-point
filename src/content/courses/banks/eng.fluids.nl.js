@@ -625,15 +625,15 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'Daardoor is stoom compact te verdelen en makkelijk te regelen: de stoomdruk bepaalt de verwarmingstemperatuur.'
       },
-      q: 'Een verwarmer verwarmt fruitpuree, die boven 125 °C op de wand aanbrandt. Neem aan dat de wand even heet is als de condenserende stoom. Verzadigde stoom kan worden ingesteld op 0,5, 1, 1,5 of 2 bar(g), met verzadigingstemperaturen van 111, 120, 127 en 134 °C. De fabriek wil zo snel mogelijk verwarmen zonder aanbranden. Welke stoomdruk stel je in?',
+      q: 'Je verwarmt fruitpuree met stoom, door een metalen wand die even heet wordt als de stoom. Boven 125 °C brandt de puree aan de wand vast. Je wilt zo snel mogelijk verwarmen, zonder aanbranden. Welke stoom kies je?',
       options: [
-        '0,5 bar(g) op 111 °C, de veiligste instelling, met genoeg warmte voor de puree',
-        '1 bar(g) op 120 °C, de heetste stoom die de wand onder 125 °C houdt',
-        '1,5 bar(g) op 127 °C, omdat een wand 2 °C boven de grens de puree niet laat aanbranden',
-        '2 bar(g) op 134 °C, omdat een hogere druk meer warmte per kg stoom geeft'
+        'Stoom van 111 °C: dan blijf je er ruim onder',
+        'Stoom van 120 °C: dan blijf je er net onder',
+        'Stoom van 127 °C: de puree zelf blijft toch koeler',
+        'Stoom van 134 °C: hoe heter, hoe sneller het gaat'
       ],
-      answer: '1 bar(g) op 120 °C, de heetste stoom die de wand onder 125 °C houdt',
-      why: 'De stoomdruk bepaalt de verwarmingstemperatuur. De verwarmsnelheid groeit met het temperatuurverschil tussen stoom en product, dus je wilt de hoogste stoomtemperatuur die onder de grens van 125 °C blijft: 1 bar(g), 120 °C. Bij 0,5 bar(g) werkt de verwarmer maar trager. Bij 1,5 en 2 bar(g) komt de wand boven de aanbrandgrens en schroeit de puree vast, wat de verwarmer vervuilt en een reinigingsstop kost.'
+      answer: 'Stoom van 120 °C: dan blijf je er net onder',
+      why: 'Hoe heter de stoom, hoe sneller de warmte naar de puree gaat. Je kiest dus de heetste stoom die de wand onder 125 °C houdt. Met 111 °C lukt het ook, maar trager. Bij 127 °C is de puree in het midden nog koeler, maar het laagje tegen de wand brandt al vast.'
     },
     {
       id: 'b34',

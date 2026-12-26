@@ -97,16 +97,16 @@ export default {
       said: 'Wat je na een goede samenvatting kunt horen: “Ja. En weet je wat ook nog is?”',
       recall: [
         {
-          q: 'Wilma van de botenwerf komt bij je binnen. “De lak is afgekeurd.” Ze bladert in haar papieren, alsof ze nog iets zoekt. Jij weet wie er over de lak gaat. Wat doe je eerst?',
+          q: 'Wilma van de botenwerf komt bij je binnen. “De lak is afgekeurd.” Ze bladert in haar papieren, op zoek naar iets wat ze je wil laten zien. Je wilt eerst haar hele verhaal kennen. Wat doe je nu?',
           hint: 'Kijk naar wat ze met die papieren doet.',
           options: [
-            'Je zegt wie ze kan bellen, dan verliest ze geen tijd',
+            'Je zegt wie er over de lak gaat, dan kan ze die bellen',
             'Je vraagt hoeveel boten er met die lak zijn gedaan',
             'Je kijkt haar aan en wacht tot ze het gevonden heeft',
             'Je vat het samen: “De lak is afgekeurd. Klopt dat?”',
           ],
           answer: 'Je kijkt haar aan en wacht tot ze het gevonden heeft',
-          why: 'Ze zoekt nog iets, dus haar verhaal is niet af. Als jij nu praat, hoor je misschien nooit wat ze wilde laten zien. Vragen hoeveel boten het zijn is een goede vraag voor straks. Met een naam om te bellen los je iets op wat je nog maar half kent.',
+          why: 'Ze zoekt nog iets, dus haar verhaal is niet af. Als jij nu praat, hoor je misschien nooit wat ze wilde laten zien. Vragen hoeveel boten het zijn en samenvatten zijn goed voor straks. Met een naam om te bellen los je iets op wat je nog maar half kent.',
         },
         {
           q: 'Een zeilmaker vertelt: “Ik krijg de maten per mail, per app en op een briefje. Gisteren sneed ik een zeil op de oude maat.” Welke samenvatting geeft terug wat hij zei?',

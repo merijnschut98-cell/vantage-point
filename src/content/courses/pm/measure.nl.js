@@ -525,10 +525,10 @@ export default {
       title: 'Wat een nulmeting is',
       pre: [
         {
-          q: 'Je projectopdracht zegt dat de tijd tot een aansluitofferte moet dalen naar een streefwaarde. Een collega wil in week 1 met de veranderingen beginnen en aan het eind “meten hoeveel beter het is geworden”. Wat is het probleem?',
-          options: ['Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken', 'De maat moet na de veranderingen gekozen worden, als je weet wat er het meest verbetert', 'Een nulmeting is nodig als de sponsor erom vraagt', 'De veranderingen moeten wachten tot Analyse de oorzaken heeft gevonden'],
-          answer: 'Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken',
-          why: 'Het resultaat is het verschil tussen voor en na, dus het voor moet eerst gemeten zijn, op dezelfde manier. De maat achteraf kiezen nodigt uit tot kiezen wat er het beste uitziet, en de oorzaken horen bij Analyse, niet bij het begin van de nulmeting.',
+          q: 'Een offerte maken duurt te lang. De oorzaken zijn bekend, en een collega begint maandag met de oplossingen. Pas aan het eind gaat hij meten hoe lang een offerte dan nog duurt. Wat gaat er mis?',
+          options: ['Hij weet straks niet hoeveel sneller het is geworden', 'Hij kiest te vroeg wat hij meet: er kan nog meer verbeteren', 'Hij mag nog niet meten: de sponsor vroeg er niet om', 'Hij moet halverwege meten, want dat is het eerlijkst'],
+          answer: 'Hij weet straks niet hoeveel sneller het is geworden',
+          why: 'Een verbetering is het verschil tussen voor en na, en hij heeft straks alleen het getal van na. Meet dus voordat je begint: de nulmeting. Halverwege is het werk al veranderd, dus dan lijkt de winst kleiner. Kies je achteraf wat je meet, dan pak je al snel het mooiste cijfer.',
         },
       ],
       parts: [

@@ -1046,10 +1046,10 @@ export default {
           why: 'Safety gaat voor, want een order is nooit een ongeluk waard. Daarna komt of het product goed is en of het op tijd is, en dan pas de kosten. Zo ziet een ploeg meteen wat voorgaat als er te weinig tijd is.',
         },
         {
-          q: 'Op het bord van een team staan de laatste weken meerdere dagen op rood: het doel is toen niet gehaald. Bij geen van die dagen staat een uitleg of een actie. Wat zegt dat?',
-          options: ['Het team had een slechte week en haalt het vanzelf weer in', 'Het doel op het bord is te hoog gezet voor dit team', 'De data op het bord is waarschijnlijk verkeerd ingevoerd', 'Het bord wordt ingevuld, maar niemand doet er iets mee'],
-          answer: 'Het bord wordt ingevuld, maar niemand doet er iets mee',
-          why: 'Rood betekent dat er iets misging. Vraagt niemand waardoor en doet niemand er iets aan, dan is het bord alleen administratie. Zet daarom bij rood kort wat er was en wie wat doet. Of het doel te hoog is, weet je pas als je dat hebt uitgezocht.',
+          q: 'Op het bord van een team waren deze maand acht dagen rood: het doel is toen niet gehaald. Het vakje “oorzaak en actie” bleef leeg. De teamleider wil het doel nu verlagen. Wat raad je hem als eerste aan?',
+          options: ['Een maand wachten, want een slechte maand haalt het team weer in', 'Het doel verlagen, want acht keer rood maakt mensen moedeloos', 'De cijfers laten nakijken, want zo vaak rood kan niet kloppen', 'Bij rood opschrijven wat er misging en wie er iets aan doet'],
+          answer: 'Bij rood opschrijven wat er misging en wie er iets aan doet',
+          why: 'Rood betekent dat er iets misging. Vraagt niemand wat, dan komt het morgen weer en is het bord alleen administratie. Of het doel echt te hoog is, weet je pas als je de oorzaken kent. Verlaag je het nu, dan wordt het bord groen terwijl er op de vloer niets verandert.',
         },
         {
           q: 'Op een bord aan de lijn staat voor ieder uur hoeveel stuks er gepland waren en hoeveel er zijn gemaakt. Een computer kan dat ook bijhouden. Waarom laten veel fabrieken een operator het toch zelf opschrijven?',

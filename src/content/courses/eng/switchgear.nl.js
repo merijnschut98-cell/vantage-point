@@ -2061,10 +2061,10 @@ export default {
       said: 'Wat engineers zeggen: “Hij is vrijgeschakeld, vergrendeld en aan beide kanten geaard. Je kunt beginnen, maar meet eerst zelf.”',
       recall: [
         {
-          q: 'Voor veilig werken aan elektriciteit gelden in Nederland twee normen: NEN 3140 tot 1.000 volt wisselspanning, NEN 3840 daarboven. Een monteur moet aan een kabel van 10 kV werken (kV is duizend volt). Welke norm geldt?',
-          options: ['NEN 3140, want 10 is minder dan 1.000', 'NEN 3840, want 10 kV is 10.000 volt', 'Geen van beide, want de Europese norm gaat voor', 'Allebei tegelijk, want het blijft elektriciteit'],
-          answer: 'NEN 3840, want 10 kV is 10.000 volt',
-          why: 'Kijk goed naar de k: 10 kV is tienduizend volt, ver boven de grens van duizend. Beide Nederlandse normen bouwen op dezelfde Europese norm, met dezelfde vijf veiligheidsstappen. Welke van de twee geldt, hangt af van de spanning.',
+          q: 'Voor veilig werken aan elektriciteit geldt NEN 3140 tot 1.000 volt wisselspanning en NEN 3840 daarboven. Maandag werkt een monteur aan een straatkabel van 400 V, dinsdag aan een kabel van 10 kV. Welke norm geldt wanneer?',
+          options: ['Beide dagen NEN 3140', 'Maandag NEN 3140, dinsdag NEN 3840', 'Maandag NEN 3840, dinsdag NEN 3140', 'Beide dagen NEN 3840'],
+          answer: 'Maandag NEN 3140, dinsdag NEN 3840',
+          why: '400 volt ligt onder de grens van 1.000 volt. Let dinsdag op de k: die betekent duizend, dus 10 kV is 10.000 volt, ver boven de grens. Boven de 1.000 volt is een fout gevaarlijker en het werk ingewikkelder, daarom is er een aparte norm. De vijf veiligheidsstappen zijn bij allebei gelijk.',
         },
         {
           q: 'Een monteur wil een kabel veilig maken. Aarden mag pas na drie andere stappen: uitschakelen, op slot zetten en meten of de spanning weg is. In welke volgorde doet hij die drie?',
