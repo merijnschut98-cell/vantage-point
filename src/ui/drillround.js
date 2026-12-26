@@ -3,6 +3,7 @@
 // round that belongs to a lesson; back: true returns to the part that started it.
 import { h, DRILL_ICON } from './dom.js';
 import { ico } from './icons.js';
+import { flipTo, dropEarlyTaps } from './flashcard.js';
 import { MODULES } from '../content/courses/index.js';
 import { drillPrompt, howKey, lessonDrill, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
 
@@ -61,17 +62,40 @@ export function resumeAtBoot(app, modules = MODULES) {
   return true;
 }
 
-// The card of a drill part. ready: done already. prompt: null when this app cannot rebuild it.
+// The card of a drill part (design 2026-12-24-everything-in-cards, 3.5). The front has the drill and Start; the round
+// plays on its own screens and in the lesson the same card lies turned over. "I said it out loud" turns it here.
+// ready: done already. prompt: null when this app cannot rebuild it. onSaid: record it and unlock the way on.
 export function drillCard(app, { drill, ready, onStart, onSaid }) {
   const t = app.t;
   const prompt = drillPrompt(drill, app.content);
-  return h('section', { class: 'card drill-part' },
+  const name = () => [ico(DRILL_ICON[drill.id]), ' ', t(`drill_${drill.id}`)];
+  const gone = () => h('p', { class: 'note' }, t('drillGone'));
+  const start = (done) => h('button', { type: 'button', class: `btn ${done ? 'btn-quiet' : 'btn-primary btn-big'} drill-start`, onclick: onStart }, ico('mic'), ' ', t(done ? 'drillAgain' : 'drillStart'));
+  const turned = () => h('div', { class: 'fc-face fc-back' }, [
+    h('h3', { class: 'fc-title drill-done', tabindex: '-1' }, ico('circle-check'), ' ', t('drillDone')),
+    prompt ? [h('p', { class: 'drill-title muted' }, ...name()), start(true)] : gone(),
+  ].flat().filter(Boolean));
+  const host = h('div', { class: 'fc' });
+  const card = h('section', { class: 'card drill-part' }, host);
+  let swapped = 0; // when the card turned: the button that lands where "I said it" was takes no tap at once
+  dropEarlyTaps(card, () => swapped);
+  if (ready) { host.append(turned()); return card; }
+  let said = false;
+  const front = h('div', { class: 'fc-face fc-front' }, [
     prompt ? [
-      h('h3', { class: 'drill-title' }, ico(DRILL_ICON[drill.id]), ' ', t(`drill_${drill.id}`)),
+      h('h3', { class: 'drill-title' }, ...name()),
       h('p', {}, t(howKey(prompt))),
       h('p', { class: 'muted small' }, t('drillSpeechNote')),
-    ] : h('p', { class: 'note' }, t('drillGone')),
-    ready ? h('p', { class: 'drill-done', role: 'status' }, ico('circle-check'), ' ', t('drillDone')) : null,
-    prompt ? h('button', { type: 'button', class: `btn ${ready ? 'btn-quiet' : 'btn-primary btn-big'} drill-start`, onclick: onStart }, ico('mic'), ' ', t(ready ? 'drillAgain' : 'drillStart')) : null,
-    ready ? null : h('button', { type: 'button', class: 'btn btn-quiet drill-said', onclick: onSaid }, t('drillSaid')));
+      start(false),
+    ] : gone(),
+    h('button', { type: 'button', class: 'btn btn-quiet drill-said', onclick: () => {
+      if (said) return;
+      said = true;
+      onSaid();
+      flipTo(host, turned(), { onShown: () => { swapped = Date.now(); } });
+      front.setAttribute('inert', ''); // Start on the old side takes no tap any more
+    } }, t('drillSaid')),
+  ].flat().filter(Boolean));
+  host.append(front);
+  return card;
 }

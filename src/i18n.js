@@ -19,7 +19,7 @@ const STRINGS = {
     group_basics: 'Basics', group_structure: 'Structure', group_conversation: 'Conversation and listening', group_pressure: 'Under pressure',
     groupProgress: (owned, total) => `${owned}/${total} owned`,
     // Speaking modules: the voice part (record or say it aloud, look at the take, check yourself)
-    voiceRecord: 'Record', voiceStop: 'Stop', voiceAgain: 'Record again', voiceYes: 'Yes', voiceNotYet: 'Not yet',
+    voiceBackTake: 'Your take', voiceBackSaid: 'You said it out loud', voiceRecord: 'Record', voiceStop: 'Stop', voiceAgain: 'Record again', voiceYes: 'Yes', voiceNotYet: 'Not yet',
     voicePrivacy: 'The recording stays on this phone. Nothing is sent anywhere, and it is gone when you leave this step.',
     voiceNoMic: 'The microphone is not available here. Say it out loud and check yourself.',
     voiceTooShort: 'That take was too short to look at. Try again.',
@@ -794,7 +794,7 @@ const STRINGS = {
     group_basics: 'Basis', group_structure: 'Structuur', group_conversation: 'Gesprek en luisteren', group_pressure: 'Onder druk',
     groupProgress: (owned, total) => `${owned}/${total} beheerst`,
     // Spreekmodules: het stemdeel (opnemen of hardop zeggen, je opname bekijken, jezelf nakijken)
-    voiceRecord: 'Opnemen', voiceStop: 'Stop', voiceAgain: 'Opnieuw opnemen', voiceYes: 'Ja', voiceNotYet: 'Nog niet',
+    voiceBackTake: 'Jouw opname', voiceBackSaid: 'Je zei het hardop', voiceRecord: 'Opnemen', voiceStop: 'Stop', voiceAgain: 'Opnieuw opnemen', voiceYes: 'Ja', voiceNotYet: 'Nog niet',
     voicePrivacy: 'De opname blijft op deze telefoon. Er wordt niets verstuurd en ze is weg als je deze stap verlaat.',
     voiceNoMic: 'De microfoon is hier niet beschikbaar. Zeg het hardop en kijk jezelf na.',
     voiceTooShort: 'Die opname was te kort om te bekijken. Probeer het nog eens.',

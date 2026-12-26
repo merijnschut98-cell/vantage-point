@@ -11,6 +11,8 @@ import { analyseTake } from '../src/core/voicestats.js';
 import { cutWindows, replyTake } from '../src/core/voicelog.js';
 
 const { FakeElement } = installFakeDom();
+// Reduced motion: the card of the part turns at once (ui/voicepart.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 
 const SR = 16000;
 const tone = (x, from, to, amp = 0.3) => { for (let i = Math.round(from * SR); i < to * SR && i < x.length; i++) x[i] = amp * Math.sin(2 * Math.PI * 200 * (i / SR)); };
@@ -664,7 +666,7 @@ test('after: shown with the take, before the self-check, and gone when he record
   assert.equal(vp.el.querySelector('.voice-after'), null);
   btn(vp, t('replyEnd')).click();
   await wait(40);
-  const kids = [...vp.el.children[0].children].map((c) => c.className || '');
+  const kids = [...vp.el.querySelector('.fc-face').children].map((c) => c.className || '');
   assert.ok(kids.findIndex((c) => c.includes('voice-after')) < kids.findIndex((c) => c.includes('voice-checks')));
   assert.ok(kids.some((c) => c.includes('voice-after')));
   assert.ok(!JSON.stringify(app.state).includes('Een feit'), 'nothing of it is stored');

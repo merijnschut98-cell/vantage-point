@@ -268,12 +268,12 @@ export function renderLesson(app, params, root) {
     const visit = visitOf(app.state, lesson.id, Date.now());
     const drillDone = new Set(visit && visit.done ? [visit.partId] : []);
     const visitNow = (partId, extra) => ({ subject, moduleId, lessonId: lesson.id, partId, from: (params || {}).from, guesses, done: drillDone.has(partId), ...extra });
-    // The card of a drill part, for the step screen and the reel. redraw(): he said it out loud, the part is ready.
+    // The card of a drill part, for the step screen and the reel. said(): he said it out loud, the part is ready (the card turns itself).
     const drillReady = (part) => drillDone.has(part.id) || partDone(lessonsNow(), lesson.id, part.id);
-    const drillNode = (part, redraw) => drillCard(app, {
+    const drillNode = (part, said) => drillCard(app, {
       drill: part.drill, ready: drillReady(part),
       onStart: () => startDrillPart(app, visitNow(part.id), part.drill),
-      onSaid: () => { drillDone.add(part.id); app.setState(setVisit(app.state, cleanVisit(visitNow(part.id, { pending: false, ts: Date.now() })))); redraw(); },
+      onSaid: () => { drillDone.add(part.id); app.setState(setVisit(app.state, cleanVisit(visitNow(part.id, { pending: false, ts: Date.now() })))); said(); },
     });
     const forgetVisit = (partId) => { if (visitOf(app.state, lesson.id, Date.now())?.partId === partId) app.setState(clearVisit(app.state)); };
     let planDraft = '';
@@ -518,8 +518,8 @@ export function renderLesson(app, params, root) {
       if (it.kind === 'drill') {
         // Start the drill (the round comes back here) or say it aloud; the button is there once one of the two is done.
         const extras = closes ? endExtras().filter(Boolean) : [];
-        show(drillNode(part, draw), extras.length ? h('section', { class: 'card' }, ...extras) : null,
-          h('button', { class: 'btn btn-primary btn-big', disabled: !drillReady(part), onclick: goOn }, t('quizNext')), back());
+        const next = h('button', { class: 'btn btn-primary btn-big', disabled: !drillReady(part), onclick: goOn }, t('quizNext'));
+        show(drillNode(part, () => { next.disabled = false; }), extras.length ? h('section', { class: 'card' }, ...extras) : null, next, back());
         return;
       }
       if (it.kind === 'film') {
@@ -812,10 +812,7 @@ export function renderLesson(app, params, root) {
         } else if (c.kind === 'drill') {
           el.classList.add('drill-pane');
           if (drillReady(part)) unlock(i); // back from the round, or said before
-          const host = h('div', {});
-          const drawDrill = () => host.replaceChildren(drillNode(part, () => { unlock(i); drawDrill(); if (nextBtns[i]) nextBtns[i].focus({ preventScroll: true }); }));
-          drawDrill();
-          body.push(host, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
+          body.push(drillNode(part, () => unlock(i)), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'example') {
           el.classList.add('example-card');
           // A split example is two cards: the first only reads, the second closes it as the whole one does, pictures too.
