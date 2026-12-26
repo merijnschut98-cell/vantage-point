@@ -41,6 +41,10 @@ export default {
         },
         {
           "id": "width",
+          "model": {
+            "id": "eng.spc.measerror.width",
+            "after": 0
+          },
           "title": "Repeatability and reproducibility",
           "teach": [
             "Width next. Repeatability is the scatter when one person measures the same part with the same gauge several times. Reproducibility is the difference between people, or between gauges or fixtures.\n\nTogether they are the gauge R&R (repeatability and reproducibility). A study lets every operator measure every part a few times, usually with 10 parts, 3 operators and 3 repeats, and then splits the total scatter into the two kinds."
@@ -291,6 +295,10 @@ export default {
         },
         {
           "id": "truth",
+          "model": {
+            "id": "eng.spc.msa.truth",
+            "after": 0
+          },
           "title": "Spread is not truth",
           "teach": [
             "R&R is about spread, not truth: bias, linearity and stability need their own checks against a master. And the gauge must show small enough steps. Resolution, the smallest step on the readout, should be at most a tenth of the tolerance: the rule of ten.\n\nSharp question: “Was this study done with parts from across the process spread, by the people who measure every day?” A study with hand-picked parts and the lab technician says little about the floor."
@@ -469,6 +477,10 @@ export default {
         },
         {
           "id": "errors",
+          "model": {
+            "id": "eng.spc.attribute.errors",
+            "after": 0
+          },
           "title": "Escapes and false rejects",
           "teach": [
             "Look at both error types. An escape is a bad part that passes: the customer’s risk. A false reject is a good part that is rejected: your own cost, in scrap and rework.\n\nInspectors drift towards one side under pressure. After a customer complaint, false rejects climb; at the end of a long shift, escapes climb. Ask for both numbers separately; one “accuracy” figure hides which way the errors go."
@@ -720,6 +732,10 @@ export default {
         },
         {
           "id": "guard",
+          "model": {
+            "id": "eng.spc.uncertainty.guard",
+            "after": 0
+          },
           "title": "Uncertainty and guard bands",
           "teach": [
             "Measurement uncertainty (VDA 5, ISO 22514-7, GUM) adds up sources such as gauge and temperature into an expanded uncertainty U (usually 95% confident).\n\nISO 14253-1 sets a guard band: a strip comes off the spec at both ends, and a reading inside the rest proves a part good. That strip used to be U wide by default. Since 2017 the default is 95% certainty, and just over 80% of U is usually enough. The full U is safer: 10.00 ±0.02 with U = 0.003 mm becomes 9.983 to 10.017 mm."
@@ -925,6 +941,10 @@ export default {
         },
         {
           "id": "short",
+          "model": {
+            "id": "eng.spc.limits.short",
+            "after": 0
+          },
           "title": "Short-term variation",
           "teach": [
             "The key choice is which sigma. Limits come from short-term variation: the spread within subgroups, or between consecutive values. Not from the standard deviation of all the data, because that already contains the shifts and drift you want to find.\n\nFor one value at a time, the I-MR chart (individuals and moving range, also called XmR) uses the moving range: the difference between each value and the one before it, ignoring the sign."
@@ -1178,6 +1198,10 @@ export default {
         },
         {
           "id": "freeze",
+          "model": {
+            "id": "eng.spc.charts.freeze",
+            "after": 0
+          },
           "title": "Freezing the limits",
           "teach": [
             "Control limits come from the process in a stable period, usually 20 to 25 subgroups, and are then frozen. Recalculate only after a known, deliberate change, such as a new tool design or material.\n\nLimits recalculated every week drift along with the problem they should reveal. Also never draw spec limits on an X-bar chart: averages spread less than single parts, so the chart looks safe while single parts are out of tolerance."
@@ -1192,12 +1216,6 @@ export default {
             "kind": "worked",
             "text": "A 4-cavity mould (one shot makes four parts, one per cavity). Every hour, one part from each cavity forms a subgroup of 4 on an X-bar and R chart for wall thickness. The R chart is wide, the X-bar chart never shows a signal, yet the customer finds thin walls, all from cavity 3.\n\nReading it: the subgroup mixes four cavities, so the range measures the difference between cavities, not short-term noise. That blows up the limits and hides cavity 3’s drift.\n\nThe fix: chart per cavity, with subgroups of consecutive parts from one cavity, and treat the fixed offset between cavities as a tooling issue to correct in the mould."
           },
-          "pictures": [
-            {
-              "id": "eng.spc.charts.cavity",
-              "alt": "Three steps: the subgroup mixes four cavities, the range measures the difference between cavities, the fix is a chart per cavity."
-            }
-          ],
           "ask": [
             "r4"
           ]
@@ -1361,6 +1379,10 @@ export default {
         },
         {
           "id": "cusum",
+          "model": {
+            "id": "eng.spc.smallshift.cusum",
+            "after": 0
+          },
           "title": "CUSUM adds up deviations",
           "teach": [
             "The CUSUM (cumulative sum; E. S. Page, 1954) adds up deviations from the target, each minus a slack k, and signals when the sum passes a decision value h. A reading below target plus slack pulls the sum down, never below zero.\n\nCommon: slack half a sigma, decision value 4 or 5 sigma. With 5 sigma, a two-sided CUSUM on a stable process gives a false alarm about once in 465 points, yet a 1σ shift is caught in about 10 points (Montgomery’s ARL tables)."
@@ -1377,6 +1399,10 @@ export default {
         },
         {
           "id": "ewma",
+          "model": {
+            "id": "eng.spc.smallshift.ewma",
+            "after": 0
+          },
           "title": "EWMA lets old values fade",
           "teach": [
             "The EWMA (exponentially weighted moving average; S. W. Roberts, 1959) plots z = λ × x + (1 − λ) × previous z. The smoothing constant λ, usually 0.05 to 0.25, sets how much each new value counts; old values fade.\n\nBecause z averages, its limits are narrower: in the long run only ±1σ at λ = 0.2. EWMA copes well with data that is not bell-shaped."
@@ -2020,6 +2046,10 @@ export default {
         },
         {
           "id": "stable",
+          "model": {
+            "id": "eng.spc.ppk.stable",
+            "after": 0
+          },
           "title": "Stable before capable",
           "teach": [
             "Capability only means something for a stable process: one with only common-cause variation, the everyday background noise, and no special-cause signals on the control chart: points showing something specific changed. If the chart shows special causes, next month may look nothing like last month.\n\nThe order: make it stable, then measure capability, then improve centring and spread. A capability index on an unstable process describes a process that no longer exists."
@@ -2274,6 +2304,10 @@ export default {
         },
         {
           "id": "fit",
+          "model": {
+            "id": "eng.spc.nonnormal.fit",
+            "after": 0
+          },
           "title": "Fitting a better curve",
           "teach": [
             "Better options: fit a distribution that matches, such as lognormal or Weibull (curve shapes with a long tail), and compute capability from it. Or use the percentile method from ISO 22514, the standard on capability: the spread is the distance between the 0.135% and 99.865% points of the fitted distribution, which for normal data equals 6σ.\n\nSoftware does this in seconds, but someone must check the fit. Statisticians argue about transforming data (for example taking logarithms) versus fitting; both are fine when the fit is checked."
@@ -2533,6 +2567,10 @@ export default {
         },
         {
           "id": "manager",
+          "model": {
+            "id": "eng.spc.capspec.manager",
+            "after": 0
+          },
           "title": "What a manager weighs",
           "teach": [
             "What a manager weighs: the cost of reaching 1.67 against automatic 100% inspection; whether the customer accepts 1.33 to 1.67 with a plan; that on parts made a few hundred a year capability cannot be shown statistically, so a machine study and a strong control plan must do. Never accept capability from sorted data.\n\nSharp question: “Which index, from how many parts over what period, and what happens if we miss it?”"
@@ -3166,6 +3204,10 @@ export default {
         },
         {
           "id": "split",
+          "model": {
+            "id": "eng.spc.patterns.split",
+            "after": 0
+          },
           "title": "Splitting data and a process log",
           "teach": [
             "Then split the data: by machine, cavity, spindle, shift, lot and operator, and plot each one. And keep a process log beside the chart: every change noted with its time, such as a tool change, a new lot or an adjustment.\n\nWithout those notes nobody can link a point to its cause a week later. With them, the cause is often the last entry before the first odd point."
@@ -3182,6 +3224,10 @@ export default {
         },
         {
           "id": "ocap",
+          "model": {
+            "id": "eng.spc.patterns.ocap",
+            "after": 0
+          },
           "title": "The OCAP and its notes",
           "teach": [
             "An OCAP (out-of-control action plan) is a flowchart per chart: the first checks, in order of speed and likelihood (re-measure the part, check the gauge on its master, look at the last tool change), the decisions, and who escalates when.\n\nEvery signal ends in a note: what was found and what was done. After a few months those notes give a Pareto (a ranking by frequency) of real causes."

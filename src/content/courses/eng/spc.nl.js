@@ -41,6 +41,10 @@ export default {
         },
         {
           "id": "width",
+          "model": {
+            "id": "eng.spc.measerror.width",
+            "after": 0
+          },
           "title": "Herhaalbaarheid en reproduceerbaarheid",
           "teach": [
             "Dan de breedte. Herhaalbaarheid is de spreiding als één persoon hetzelfde onderdeel een paar keer meet met hetzelfde meetmiddel. Reproduceerbaarheid is het verschil tussen mensen, of tussen meetmiddelen of opspanningen.\n\nSamen heet dat gauge R&R (repeatability and reproducibility). In een studie meet elke operator elk onderdeel een paar keer, meestal met 10 onderdelen, 3 operators en 3 herhalingen, en wordt de totale spreiding over die twee soorten verdeeld."
@@ -291,6 +295,10 @@ export default {
         },
         {
           "id": "truth",
+          "model": {
+            "id": "eng.spc.msa.truth",
+            "after": 0
+          },
           "title": "Spreiding is geen waarheid",
           "teach": [
             "R&R gaat over spreiding, niet over waarheid: bias, lineariteit en stabiliteit vragen een eigen controle tegen een master. En het meetmiddel moet kleine genoeg stappen tonen. De resolutie, de kleinste stap op de uitlezing, mag hooguit een tiende van de tolerantie zijn: de regel van tien.\n\nScherpe vraag: “Is deze studie gedaan met onderdelen over de hele processpreiding, door de mensen die elke dag meten?” Een studie met uitgezochte onderdelen en de labmedewerker zegt weinig over de vloer."
@@ -469,6 +477,10 @@ export default {
         },
         {
           "id": "errors",
+          "model": {
+            "id": "eng.spc.attribute.errors",
+            "after": 0
+          },
           "title": "Ontsnappingen en onterechte afkeur",
           "teach": [
             "Kijk naar beide soorten fouten. Een ontsnapping, op de vloer vaak gewoon escape, is een fout onderdeel dat erdoor komt: het risico van de klant. Een onterechte afkeur (false reject) is een goed onderdeel dat wordt afgekeurd: jouw eigen kosten, in uitval en herstelwerk.\n\nOnder druk schuiven inspecteurs naar één kant. Na een klantklacht stijgen de onterechte afkeuren; aan het eind van een lange dienst de ontsnappingen. Vraag beide getallen apart; één “nauwkeurigheid” verbergt welke kant de fouten op gaan."
@@ -720,6 +732,10 @@ export default {
         },
         {
           "id": "guard",
+          "model": {
+            "id": "eng.spc.uncertainty.guard",
+            "after": 0
+          },
           "title": "Onzekerheid en veiligheidsband",
           "teach": [
             "Meetonzekerheid (VDA 5, ISO 22514-7, GUM) telt bronnen als meetmiddel en temperatuur op tot een uitgebreide onzekerheid U (meestal 95% betrouwbaar).\n\nISO 14253-1 legt een veiligheidsband op: aan beide kanten gaat een strook van de spec af, en een meting binnen de rest bewijst dat een onderdeel goed is. Vroeger was die strook standaard U breed. Sinds 2017 geldt 95% zekerheid, en dan is ruim 80% van U meestal genoeg. Met de volle U zit je veiliger: 10,00 ±0,02 mm met U = 0,003 mm wordt 9,983 tot 10,017."
@@ -925,6 +941,10 @@ export default {
         },
         {
           "id": "short",
+          "model": {
+            "id": "eng.spc.limits.short",
+            "after": 0
+          },
           "title": "Kortetermijnvariatie",
           "teach": [
             "De belangrijkste keuze is welke sigma. Grenzen komen uit de kortetermijnvariatie: de spreiding binnen subgroepen, of tussen opeenvolgende waarden. Niet uit de standaardafwijking van alle data, want daar zitten de verschuivingen en het verloop al in die je wilt vinden.\n\nVoor één waarde tegelijk gebruikt de I-MR-kaart (individuele waarden en bewegend bereik, ook XmR genoemd) het bewegend bereik (moving range): het verschil tussen elke waarde en de waarde ervoor, zonder op het teken te letten."
@@ -1178,6 +1198,10 @@ export default {
         },
         {
           "id": "freeze",
+          "model": {
+            "id": "eng.spc.charts.freeze",
+            "after": 0
+          },
           "title": "De grenzen vastzetten",
           "teach": [
             "Regelgrenzen komen uit het proces in een stabiele periode, meestal 20 tot 25 subgroepen, en worden daarna vastgezet. Herbereken ze alleen na een bekende, bewuste wijziging, zoals een nieuw gereedschapsontwerp of ander materiaal.\n\nGrenzen die elke week opnieuw worden berekend, schuiven mee met het probleem dat ze moeten laten zien. Teken ook nooit specgrenzen op een X-gemiddelde-kaart: gemiddelden spreiden minder dan losse stuks, dus de kaart oogt veilig terwijl losse stuks buiten tolerantie zijn."
@@ -1192,12 +1216,6 @@ export default {
             "kind": "worked",
             "text": "Een matrijs met 4 holtes (één schot maakt vier onderdelen, één per holte). Elk uur vormt één onderdeel uit elke holte een subgroep van 4 op een X-gemiddelde en R-kaart voor de wanddikte. De R-kaart is breed, de X-kaart geeft nooit een signaal, maar de klant vindt dunne wanden, allemaal uit holte 3.\n\nHoe je het leest: de subgroep mengt vier holtes, dus de range meet het verschil tussen de holtes, niet de kortetermijnruis. Dat blaast de grenzen op en verbergt het verloop van holte 3.\n\nDe oplossing: een kaart per holte, met subgroepen van opeenvolgende onderdelen uit één holte, en het vaste verschil tussen de holtes behandelen als matrijsprobleem dat in de matrijs wordt opgelost."
           },
-          "pictures": [
-            {
-              "id": "eng.spc.charts.cavity",
-              "alt": "Drie stappen: de subgroep mengt vier holtes, de range meet het verschil tussen holtes, de oplossing is een kaart per holte."
-            }
-          ],
           "ask": [
             "r4"
           ]
@@ -1361,6 +1379,10 @@ export default {
         },
         {
           "id": "cusum",
+          "model": {
+            "id": "eng.spc.smallshift.cusum",
+            "after": 0
+          },
           "title": "CUSUM telt afwijkingen op",
           "teach": [
             "De CUSUM (cumulatieve som; E. S. Page, 1954) telt afwijkingen van het doel op, elk min een speling k (slack), en geeft een signaal als de som een beslisgrens h passeert. Een meting onder doel plus speling trekt de som omlaag, nooit onder nul.\n\nGangbaar: speling een halve sigma, beslisgrens 4 of 5 sigma. Met 5 sigma geeft een tweezijdige CUSUM bij een stabiel proces zo’n eens per 465 punten loos alarm, terwijl een verschuiving van 1σ in zo’n 10 punten wordt gevangen (ARL-tabellen van Montgomery)."
@@ -1377,6 +1399,10 @@ export default {
         },
         {
           "id": "ewma",
+          "model": {
+            "id": "eng.spc.smallshift.ewma",
+            "after": 0
+          },
           "title": "EWMA laat oude waarden vervagen",
           "teach": [
             "De EWMA (exponentially weighted moving average, een exponentieel gewogen voortschrijdend gemiddelde; S. W. Roberts, 1959) zet z = λ × x + (1 − λ) × vorige z uit. De wegingsfactor λ (smoothing constant), meestal 0,05 tot 0,25, bepaalt hoeveel elke nieuwe waarde telt; oude waarden vervagen.\n\nOmdat z middelt, zijn de grenzen smaller: op den duur maar ±1σ bij λ = 0,2. EWMA kan goed tegen data die niet klokvormig is."
@@ -2020,6 +2046,10 @@ export default {
         },
         {
           "id": "stable",
+          "model": {
+            "id": "eng.spc.ppk.stable",
+            "after": 0
+          },
           "title": "Eerst stabiel, dan capabel",
           "teach": [
             "Procesgeschiktheid zegt alleen iets bij een stabiel proces: een proces met alleen gewone oorzaken van variatie, de dagelijkse achtergrondruis, zonder signalen van speciale oorzaken op de regelkaart: punten die laten zien dat er iets specifieks veranderde. Laat de kaart wel speciale oorzaken zien, dan kan volgende maand er heel anders uitzien.\n\nDe volgorde: eerst stabiel maken, dan de geschiktheid meten, dan centrering en spreiding verbeteren. Een geschiktheidsindex op een instabiel proces beschrijft een proces dat al niet meer bestaat."
@@ -2274,6 +2304,10 @@ export default {
         },
         {
           "id": "fit",
+          "model": {
+            "id": "eng.spc.nonnormal.fit",
+            "after": 0
+          },
           "title": "Een betere kromme fitten",
           "teach": [
             "Betere opties: fit een verdeling die past, zoals lognormaal of Weibull (vormen met een lange staart), en bereken daarmee de capability. Of gebruik de percentielmethode uit ISO 22514, de norm voor procesgeschiktheid: de spreiding is de afstand tussen het 0,135%- en het 99,865%-punt van de gefitte verdeling, wat bij normale data precies 6σ is.\n\nSoftware doet dit in seconden, maar iemand moet de fit checken. Statistici discussiëren over transformeren (bijvoorbeeld logaritmes nemen) tegenover fitten; allebei is prima als de fit gecheckt is."
@@ -2533,6 +2567,10 @@ export default {
         },
         {
           "id": "manager",
+          "model": {
+            "id": "eng.spc.capspec.manager",
+            "after": 0
+          },
           "title": "Wat een manager afweegt",
           "teach": [
             "Wat een manager afweegt: de kosten van 1,67 halen tegen automatische 100%-inspectie; of de klant 1,33 tot 1,67 accepteert met een plan; dat je bij onderdelen die een paar honderd per jaar gemaakt worden geen capability statistisch kunt aantonen, dus een machinestudie en een sterk control plan het moeten doen. Accepteer nooit capability uit gesorteerde data.\n\nScherpe vraag: “Welke index, uit hoeveel onderdelen over welke periode, en wat gebeurt er als we hem missen?”"
@@ -3166,6 +3204,10 @@ export default {
         },
         {
           "id": "split",
+          "model": {
+            "id": "eng.spc.patterns.split",
+            "after": 0
+          },
           "title": "Data splitsen en een proceslogboek",
           "teach": [
             "Splits daarna de data: per machine, holte, spindel, ploeg, partij en operator, en zet elk apart uit. En houd een proceslogboek (process log) naast de kaart bij: elke wijziging met de tijd erbij, zoals een gereedschapswissel, een nieuwe partij of een bijstelling.\n\nZonder die notities kan niemand een week later een punt aan een oorzaak koppelen. Met notities is de oorzaak vaak de laatste regel vóór het eerste rare punt."
@@ -3182,6 +3224,10 @@ export default {
         },
         {
           "id": "ocap",
+          "model": {
+            "id": "eng.spc.patterns.ocap",
+            "after": 0
+          },
           "title": "De OCAP en de notities",
           "teach": [
             "Een OCAP (out-of-control action plan, een actieplan bij een signaal) is een stroomschema per kaart: de eerste checks, op volgorde van snelheid en waarschijnlijkheid (het stuk opnieuw meten, het meetmiddel op de master checken, kijken naar de laatste gereedschapswissel), de beslissingen, en wie wanneer escaleert.\n\nElk signaal eindigt in een notitie: wat gevonden en wat gedaan. Na een paar maanden geven die notities een pareto (een rangorde naar hoe vaak iets voorkomt) van echte oorzaken."
