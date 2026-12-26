@@ -1,6 +1,6 @@
 # world.how, topic "Chips, internet en AI" (draft)
 
-Status: reviewed and repaired 2026-12-26; the checks are named under "Checks". Not wired into the app, no question bank yet.
+Status: reviewed and repaired 2026-12-26; the checks are named under "Checks". Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
 
 Files: `chips.nl.js`, `chips.en.js`, `chips.openers.js`, `models-chips.js`.
 
