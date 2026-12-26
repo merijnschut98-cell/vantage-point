@@ -109,9 +109,9 @@ test('the keyboard ring goes around the card, where the bottom row cannot cover 
 });
 
 test('on a wide window the header is as wide as the card under it', () => {
-  const wide = css.match(/@media \(min-width: 1024px\) \{ \.top\.room-top \{([^}]*)\}/);
-  assert.ok(wide);
-  assert.match(wide[1], /max-width: 720px/);
+  const wide = css.slice(css.indexOf('@media (min-width: 1024px) {'));
+  assert.match(wide, /\n {2}\.screen \{[^}]*max-width: 720px/);
+  assert.match(wide, /\n {2}\.top\.room-top \{[^}]*max-width: 720px/);
 });
 
 test('the roomy header and card stay clear of the status bar, a camera hole and the gesture bar', () => {

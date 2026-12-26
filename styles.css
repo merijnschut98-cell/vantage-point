@@ -1433,7 +1433,6 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
    so a tap on the title or the place cannot jump. The trail behind the cross does the same with full-size targets. Body text keeps its size. */
 .top.room-top { padding: calc(6px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); gap: 4px; border-bottom: 0; }
 .room-top > div:last-child:not(.round-head) { display: none; }
-@media (min-width: 1024px) { .top.room-top { width: 100%; max-width: 720px; margin: 0 auto; padding-right: 24px; } } /* as wide as the card (.screen) */
 .round-head { flex: 1; min-width: 0; }
 .round-head .round-title { display: block; font-size: var(--text-base); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .round-head .lesson-place { margin: 0; font-size: var(--text-xs); line-height: 1.4; display: flex; min-width: 0; }
@@ -1917,6 +1916,7 @@ button.theme-row { cursor: pointer; }
   .top { padding-left: 24px; padding-right: 24px; }
   .subject-bar { max-width: 1080px; padding-left: 24px; padding-right: 24px; }
   .screen { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+  .top.room-top { width: 100%; max-width: 720px; margin: 0 auto; padding-right: 24px; } /* a lesson card's header, as wide as the card */
   .screen.speak-home, .screen.course-home, .screen.tour { max-width: none; }
   /* The tab bar is a compact bar in the middle, not a phone bar stretched over the screen. */
   .navbar {
