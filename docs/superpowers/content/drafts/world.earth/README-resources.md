@@ -164,3 +164,10 @@ Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met klimaat):
 - Voedselzekerheid, vier kanten (1996): https://www.worldbank.org/en/topic/agriculture/brief/food-security-update/what-is-food-security
 - Grondstoffenvloek, 40/40/20: https://econpapers.repec.org/RePEc:eee:wdevel:v:88:y:2016:i:c:p:134-151
 - Hollandse ziekte: Corden en Neary 1982, https://doi.org/10.2307/2232670
+
+Nagekeken bij de review van de kaarten (alles geopend 2026-12-26):
+
+- 87 procent verwerking van zeldzame aarden: staat in het USGS Minerals Yearbook 2024 over China (myb3-2024-china.pdf), niet in de Mineral Commodity Summaries.
+- Zoutlaag boven het Groningse gas: KEM-24, rapport van Fugro ("Zechstein salt thickness").
+- Curse-studies: het abstract van Havranek, Horvath en Zeynalov (2016) geeft 40/40/20 als beeld van de literatuur; hun eigen 43 studies zijn een aparte telling. De kaart zegt daarom niet meer dat het om die 43 gaat.
+- Naam "Dutch disease": The Economist, 26 november 1977, via https://en.wikipedia.org/wiki/Dutch_disease

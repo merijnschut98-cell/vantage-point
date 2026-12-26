@@ -174,3 +174,11 @@ Daarna (2026-12-26): "Megastad"/"Megacity" en "Vergrijzing"/"Ageing" staan nu le
 - Vertrek na 5 en 13 jaar: https://www.cbs.nl/nl-nl/nieuws/2024/44/meeste-gezinsmigranten-blijven-in-nederland-wonen
 - Bevolking en prognose: CBS StatLine 37296ned, 03759ned en 86491NED (bijgewerkt 2026-12-18); huishoudens 86030NED. 2010 is 16,57 miljoen (niet 16,58).
 - Saldo -20.000 / 68.200 / 150.000 (2050): Staatscommissie Demografische Ontwikkelingen 2050, figuur 3.11, https://www.leiden-delft-erasmus.nl/uploads/default/attachments/rapport-sdo-2050.pdf
+
+Nagekeken bij de review van de kaarten (alles geopend 2026-12-26):
+
+- Middelste kolom van "Twee uitersten voor 2050": de CBS-prognose van 2022 (19,8 miljoen, 36 AOW'ers per 100); de uitersten rekende het CBS in 2023 door voor de Staatscommissie (zelfde rapport, p. 102-103 en 126-127). De waaier is de prognose van december 2026 (19,6 miljoen, 86491NED). Beide kaarten noemen nu het jaar.
+- 1990: 14,89 miljoen inwoners, CBS StatLine 37296ned.
+- Grenzen voor stad (1.500 per km², samen 50.000) en town (300 per km², samen 5.000): handboek Degree of Urbanisation, https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/ks-02-20-499
+- EFTA: IJsland, Liechtenstein, Noorwegen, Zwitserland, https://en.wikipedia.org/wiki/European_Free_Trade_Association
+- 316.000 is het aantal aankomsten (bruto), 209.000 vertrok, saldo afgerond 108.000: CBS-dossier migratie.
