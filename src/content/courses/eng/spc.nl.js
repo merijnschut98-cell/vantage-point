@@ -1437,7 +1437,7 @@ export default {
           "q": "Een CUSUM-kaart telt op hoe ver metingen boven het doel liggen. Ze groeit dus als een proces te hoog blijft, en gaat niet onder nul. Ze staat op 1,2. De volgende meting ligt onder het doel. Wat doet de som?",
           "options": [
             "Die zakt onder nul, want de meting is te laag",
-            "De som springt meteen naar nul, want de reeks is gebroken",
+            "Die gaat meteen naar nul, want er ligt een meting onder het doel",
             "Die daalt, maar stopt als ze bij nul komt",
             "Die blijft op 1,2 tot er weer een hoge meting komt"
           ],

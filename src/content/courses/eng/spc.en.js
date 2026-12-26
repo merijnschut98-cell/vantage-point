@@ -1437,7 +1437,7 @@ export default {
           "q": "A CUSUM chart adds up how far readings lie above the target. So the sum grows when a process stays too high; it never drops below zero. It is now 1.2. The next reading lies below the target. What happens?",
           "options": [
             "It drops below zero, because the reading is too low",
-            "It jumps straight to zero, because the run is broken",
+            "It goes straight to zero, because one reading is below the target",
             "It drops, but it stops when it reaches zero",
             "It stays at 1.2 until another high reading comes"
           ],
