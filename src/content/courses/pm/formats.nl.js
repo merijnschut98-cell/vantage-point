@@ -725,7 +725,7 @@ export default {
           q: 'Je sponsor zegt steeds af voor de stuurgroep, het overleg waarin hij besluiten over je project neemt. Wat is de beste aanpak?',
           options: [
             'Een vast kwartier, met vooraf een update en een besluitenlijst',
-            'Zelf de besluiten nemen, en hem achteraf met een mail inlichten',
+            'Zelf de besluiten nemen, en hem achteraf een mail sturen',
             'De stuurgroep verplaatsen tot hij weer tijd heeft',
             'Een vervanger van zijn afdeling laten besluiten',
           ],
@@ -751,7 +751,7 @@ export default {
           options: [
             'Een korte stand-up bij de overdracht en een schriftelijke update',
             'Het weekoverleg om de week in de nacht houden',
-            'Eén collega van de nachtploeg laten inbellen, die het doorvertelt',
+            'Iemand van de nachtploeg laten inbellen, die het doorvertelt',
             'De nachtploeg na het overleg de besluiten mailen',
           ],
           answer: 'Een korte stand-up bij de overdracht en een schriftelijke update',
