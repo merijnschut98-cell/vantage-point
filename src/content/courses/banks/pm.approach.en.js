@@ -56,9 +56,9 @@ export default {
       level: 2,
       source: { lesson: 'pm.approach.takeover', quote: 'Fill in what is missing, in the order of the route: not everything at once and not by starting over.' },
       kind: 'order',
-      q: 'On Tuesday you take over a running improvement project from a colleague. Put the steps of your first days in the right order.',
-      items: ['Read the documents, so you know what was intended', 'See what is becoming of that intention: count the open and the old actions', 'With that picture, check for each phase which result is still missing', 'Make what is still missing, phase by phase'],
-      why: 'Reading comes first, so you know what was intended. Then you count what is open and old, to see where the project really stands. Only then do you check each phase for what is missing and fill it in in order, without starting over.',
+      q: 'On Tuesday you take over an improvement project that has been running for months. In what order do you tackle your first days?',
+      items: ['Read the charter: what should the project have delivered?', 'Count how much of that work is done and how much late', 'With that count, find for each phase which result is missing', 'Supply what is missing, starting with the first phase'],
+      why: 'Without the charter you do not know which work to count. The count shows where the project really stands, even if everyone says it is going well. Then you see for each phase what is missing. Fill that in from the first phase on, because the later phases build on it.',
     },
     {
       id: 'b6',
@@ -364,7 +364,7 @@ export default {
         ['ITSM', 'Incidents, changes and requests in IT'],
         ['PPM', 'Which projects exist, what they ask for and who has capacity'],
       ],
-      why: 'Each system has one job: the ERP money, hours and materials, the PLM product data, the ITSM IT tickets and the PPM the project portfolio with the available capacity.',
+      why: 'Think of who works with it every day. Finance looks up costs and hours in the ERP, a designer finds drawings in the PLM. The IT help desk handles incidents in the ITSM. Whoever oversees all the projects looks in the PPM. That also tells you whom to ask for a piece of information.',
     },
     {
       id: 'b32',

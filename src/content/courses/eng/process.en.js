@@ -2357,15 +2357,15 @@ export default {
       said: 'What engineers say: “The reactor isn’t slow. It sits for 50 minutes waiting for the lab every batch.”',
       recall: [
         {
-          q: 'A vessel makes batches of 6,000 kg with a 4-hour cycle. The plant adds an hour of waiting for the lab to every cycle. What happens to the output per day?',
-          why: 'Capacity is batch size divided by cycle time. A longer cycle means fewer batches per day, even when the vessel only waits during that time.',
+          q: 'A vessel makes 4-hour batches day and night. From now on a batch stays in the vessel for another hour after mixing, until the lab approves it. What happens to the output per day?',
+          why: 'As long as a batch is in the vessel, the next one cannot go in. From start to start now takes 5 hours instead of 4, and that is so for every batch, not once. That the mixing itself takes just as long does not help: waiting also keeps the vessel occupied.',
           options: [
-            'It stays the same, because the batch size is the same',
-            'It rises, because the product is checked better',
-            'It falls, because fewer batches fit in a day',
-            'It stays the same, because the lab is not part of the reactor’s work',
+            'It stays the same: the batches are just as big',
+            'It stays the same: the mixing takes as long',
+            'It falls: fewer batches now fit into one day',
+            'It falls for a day, then output is normal again',
           ],
-          answer: 'It falls, because fewer batches fit in a day',
+          answer: 'It falls: fewer batches now fit into one day',
         },
         {
           q: 'In a vessel, every batch waits after the reaction for a result from the lab. How do you shorten the cycle without changing anything about the reaction?',

@@ -654,12 +654,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In een lange straat vol zonnepanelen wordt de spanning te hoog. Een dikkere kabel is duur. Een collega wil de zonnepanelen zelf laten bijsturen met blindvermogen (Q(U)-regeling). Wat is de beste reactie?',
+          q: 'In een straat vol zonnepanelen wordt de spanning te hoog. De panelen kunnen die verlagen met “blindvermogen”, maar dat werkt op de ene kabel beter dan op de andere. Een collega wil het hier aanzetten. Wat is de beste reactie?',
           kind: 'best',
-          options: ['Dat helpt in een straat maar een beetje: reken eerst uit of het genoeg is', 'Doe het meteen, en kijk na één zomer of het genoeg hielp', 'Doe het niet, want zonnepanelen mogen in een straat niet bijsturen', 'Zet liever de transformator twee standen (aftakkingen) lager'],
-          answer: 'Dat helpt in een straat maar een beetje: reken eerst uit of het genoeg is',
-          close: 'Doe het meteen, en kijk na één zomer of het genoeg hielp',
-          why: 'Een straatkabel heeft vooral weerstand, en daar doet blindvermogen weinig mee. In deze lange, volle straat is het misschien te weinig, dus reken eerst. Meteen proberen is goed als de spanning maar net te hoog wordt. Twee standen lager geeft ’s winters te weinig spanning.',
+          options: ['Reken eerst uit of het in deze straat genoeg helpt', 'Zet het meteen aan, en kijk na één zomer of het hielp', 'Doe het niet, want panelen mogen de spanning niet regelen', 'Zet liever de transformator lager, voor het hele jaar'],
+          answer: 'Reken eerst uit of het in deze straat genoeg helpt',
+          close: 'Zet het meteen aan, en kijk na één zomer of het hielp',
+          why: 'Blindvermogen doet op een straatkabel meestal weinig, want zo’n kabel heeft vooral weerstand. Reken dus eerst, anders is de spanning straks nog te hoog. Meteen aanzetten is goed als het maar om een klein beetje te veel gaat. Zet je de transformator het hele jaar lager, dan is de spanning ’s winters te laag.',
         },
       ],
       situation: {

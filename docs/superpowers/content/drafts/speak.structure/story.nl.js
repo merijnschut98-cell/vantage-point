@@ -528,7 +528,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je vriend vertelt over zijn vakantie en begint bij de wekker op dag één. Zijn punt blijkt: de beste maaltijd was bij een tankstation. Wat mag blijven?',
+          q: 'Je vriend vertelt over zijn vakantie en begint bij de wekker op dag één. Zijn punt is dat hij het lekkerst at bij een tankstation. Je helpt hem het verhaal korter te maken. Welke drie dingen houdt hij erin?',
           hint: 'Er zijn nog negen vakantiedagen onderweg. Red jezelf.',
           options: [
             'De files, de honger en de prijs van de benzine daar',

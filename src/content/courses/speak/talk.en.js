@@ -118,16 +118,16 @@ export default {
    "said": "What you may hear after a good summary: “Yes. And do you know what else?”",
    "recall": [
     {
-     "q": "Wilma from the boatyard comes in. “The varnish has been rejected.” She leafs through her papers, as if she is still looking for something. You know who deals with varnish. What do you do first?",
+     "q": "Wilma from the boatyard comes in. “The varnish has been rejected.” She leafs through her papers, looking for something she wants to show you. You want to know her whole story first. What do you do now?",
      "hint": "Look at what she is doing with those papers.",
      "options": [
-      "You tell her who to call, so that she loses no time",
+      "You tell her who deals with varnish, so she can call them",
       "You ask how many boats have been done with that varnish",
       "You look at her and wait until she has found what it is",
-      "You sum up: “The varnish has been rejected. Is that it?”"
+      "You sum up: “The varnish has been rejected. Is that right?”"
      ],
      "answer": "You look at her and wait until she has found what it is",
-     "why": "She is still looking for something, so her story isn’t finished. If you talk now, you may never hear what she wanted to show you. Asking how many boats is a good question for later. With a name to call, you solve something you only half know."
+     "why": "She is still looking for something, so her story isn’t finished. If you talk now, you may never hear what she wanted to show you. Asking how many boats and summing up are good for later. With a name to call, you solve something you only half know."
     },
     {
      "q": "A sailmaker tells you: “I get the sizes by mail, by app and on a scrap of paper. Yesterday I cut a sail to the old size.” Which summary gives back what he said?",

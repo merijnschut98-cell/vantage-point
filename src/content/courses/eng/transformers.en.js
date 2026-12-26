@@ -653,12 +653,12 @@ export default {
       ],
       practice: [
         {
-          q: 'In a long street full of solar panels the voltage gets too high. A thicker cable is expensive. A colleague wants the solar panels to steer it themselves with reactive power (Q(U) control). What is the best response?',
+          q: 'In a street full of solar panels the voltage gets too high. The panels can lower it with “reactive power”, which works better on some cables. A colleague wants to switch it on here. What is the best response?',
           kind: 'best',
-          options: ['That helps just a little in a street: first work out if it is enough', 'Do it at once, and see after one summer if it helped enough', 'Do not do it, because solar panels may not do that in a street', 'Rather set the transformer two steps (taps) lower'],
-          answer: 'That helps just a little in a street: first work out if it is enough',
-          close: 'Do it at once, and see after one summer if it helped enough',
-          why: 'A street cable mainly has resistance, and reactive power does little there. In this long, full street it may be too little, so calculate first. Trying at once is right if the voltage gets just slightly too high. Two steps lower gives too little voltage in winter.',
+          options: ['First work out whether it helps enough in this street', 'Switch it on at once, and see after one summer if it helped', 'Do not do it, because panels may not control the voltage', 'Rather set the transformer lower, for the whole year'],
+          answer: 'First work out whether it helps enough in this street',
+          close: 'Switch it on at once, and see after one summer if it helped',
+          why: 'Reactive power usually does little on a street cable, because such a cable mainly has resistance. So calculate first, or the voltage may still be too high. Switching it on at once is right if the voltage is just slightly too high. Set the transformer lower all year, and the voltage is too low in winter.',
         },
       ],
       situation: {
@@ -2058,8 +2058,8 @@ export default {
       pre: [
         {
           q: 'A company asks for a new power connection and waits for months. Which part of the work usually takes longest?',
-          options: ['Opening the street and laying the cable', 'Reading the company’s application and checking the papers', 'The preparation: arranging permits and materials', 'Installing the meter, testing and switching on'],
-          answer: 'The preparation: arranging permits and materials',
+          options: ['Opening the street and laying the cable', 'Checking the customer’s application and its papers', 'Arranging the permits and the materials', 'Installing the meter, testing and switching on'],
+          answer: 'Arranging the permits and the materials',
           why: 'The crew in the street is often done after a few days. But before it may start, municipality, supplier and planning have to be settled, and they wait for each other. So whoever wants to connect faster should not start with the shovel.',
         },
       ],

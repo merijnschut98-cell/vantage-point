@@ -2055,10 +2055,10 @@ export default {
       said: 'What engineers say: “It’s switched off, locked and earthed both sides. You can start, but measure first yourself.”',
       recall: [
         {
-          q: 'In the Netherlands two standards apply for working safely on electricity: NEN 3140 up to 1,000 volts AC, NEN 3840 above that. A technician has to work on a 10 kV cable (kV means a thousand volts). Which standard applies?',
-          options: ['NEN 3140, because 10 is less than 1,000', 'NEN 3840, because 10 kV is 10,000 volts', 'Neither, because the European standard takes priority', 'Both at once, because it remains electricity'],
-          answer: 'NEN 3840, because 10 kV is 10,000 volts',
-          why: 'Watch the k: 10 kV is ten thousand volts, far above the limit of one thousand. Both Dutch standards build on the same European standard, with the same five safety steps. Which of the two applies depends on the voltage.',
+          q: 'For safe electrical work the Netherlands uses NEN 3140 up to 1,000 volts AC and NEN 3840 above that. On Monday a technician works on a 400 V street cable, on Tuesday on a 10 kV cable. Which standard applies when?',
+          options: ['NEN 3140 on both days', 'NEN 3140 on Monday, NEN 3840 on Tuesday', 'NEN 3840 on Monday, NEN 3140 on Tuesday', 'NEN 3840 on both days'],
+          answer: 'NEN 3140 on Monday, NEN 3840 on Tuesday',
+          why: '400 volts is below the limit of 1,000 volts. On Tuesday, watch the k: it means a thousand, so 10 kV is 10,000 volts, far above the limit. Above 1,000 volts a mistake is more dangerous and the work more complex, so there is a separate standard. The five safety steps are the same in both.',
         },
         {
           q: 'A technician wants to make a cable safe. He may earth it only after three other steps: switching off, locking and testing whether the voltage is gone. In what order does he do those three?',

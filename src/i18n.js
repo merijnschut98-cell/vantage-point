@@ -3,7 +3,7 @@ import { fmtNum } from './core/numfmt.js';
 const STRINGS = {
   en: {
     // First run: three short screens.
-    welcome1Title: 'Four subjects, one app',
+    welcome1Title: 'Five subjects, one app',
     welcome1Body: 'A few minutes a day, in whichever subject you pick.',
     welcomeSubject_speak: 'Short, timed speaking rounds.',
     welcomeSubject_eng: 'Factories, processes and the power grid.',
@@ -122,7 +122,7 @@ const STRINGS = {
     welcomeStart: "Let’s go",
     welcomeLook: 'Have a look around',
     tourTitle: 'What’s inside', tourEntry: 'What’s inside? Have a look around',
-    tourIntro: 'Four subjects, one app. A few minutes a day, in whichever subject you pick.',
+    tourIntro: 'Five subjects, one app. A few minutes a day, in whichever subject you pick.',
     tourSpeakNote: 'Practising uses your microphone; looking around does not.',
     tourModules: (n) => `${n} ${n === 1 ? 'module' : 'modules'}`, tourLessons: (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`,
     tourFilms: (n) => `${n} ${n === 1 ? 'film' : 'films'}`, tourDrills: (n) => `${n} speaking ${n === 1 ? 'drill' : 'drills'}`,
@@ -264,7 +264,7 @@ const STRINGS = {
     yourFix: 'Your fix',
     close: 'Close', dismiss: 'Dismiss',
     subjectsLabel: 'Subjects', subject_speak: 'Speaking', subject_eng: 'Engineering', subject_pm: 'Projects', subject_perf: 'Performance', subject_world: 'World knowledge',
-    welcomeSubject_world: 'How the world works: money, power, places and history.', track_planet: 'The world itself', track_society: 'Society',
+    welcomeSubject_world: 'How money and the economy work. More is coming.', track_planet: 'The world itself', track_society: 'Society',
     // "Wereld nu" (src/ui/nowpack.js)
     nowTitle: 'The world now', nowNew: 'new', nowRead: 'read', nowFrom: (date) => `Pack of ${date}`, nowAge: (d) => (d === 0 ? 'out today' : d === 1 ? '1 day old' : `${d} days old`),
     nowOld: 'Not this week’s news: there is no newer pack yet.', nowOlder: 'This is an older pack. There is a newer one.', nowCorrected: (date) => `corrected on ${date}`, nowWithdrawn: (date) => `A story you read was withdrawn on ${date}:`, nowSoon: 'The next pack is on its way.', nowFail: 'The pack couldn’t load. Check your connection and try again.',
@@ -284,7 +284,7 @@ const STRINGS = {
     glossary: 'Glossary', courseEmpty: 'The first modules of this course are on their way.',
     loadError: 'This lesson couldn’t load. Check your connection and try again.', retry: 'Try again',
     lessonTitle: 'Lesson', sitTitle: 'Situation', comingSoon: 'Coming soon.',
-    startBegin: 'Start', startContinue: 'Continue', startModule: (m) => `Module ${m}`, startModuleLeft: (m, n) => `Module ${m}, ${n} ${n === 1 ? 'minute' : 'minutes'} left`, startDoneTitle: 'All done for now', startDoneText: 'No new lessons left. Repeat and practise under any subject.',
+    startBegin: 'Start', startContinue: 'Continue', startModule: (m) => `Module ${m}`, startModuleLeft: (m, n) => `Module ${m}, ${n} ${n === 1 ? 'minute' : 'minutes'} left`, startDoneTitle: 'All done for now', startDoneText: 'No new lessons right now. Repeat and practise under any subject.',
     syncTitle: 'Sync between devices', syncHelp: (along) => `Use the same progress on your phone and laptop. Enter your email; you get a code by email. Type it here.${along ? ' The progress on this device then goes into your account.' : ''} Your API key and settings stay on each device.`,
     syncEmailPh: 'Your email address', syncSend: 'Send me a code', syncSending: 'One moment…', syncBadEmail: 'That doesn’t look like an email address.',
     syncRateLimit: 'Too many login emails in a short time. Try again in an hour and use the newest code.', syncFailed: 'Sync isn’t working right now. Your progress is safe on this device; it tries again later.',
@@ -778,7 +778,7 @@ const STRINGS = {
   },
   nl: {
     // Eerste keer: drie korte schermen.
-    welcome1Title: 'Vier vakken, één app',
+    welcome1Title: 'Vijf vakken, één app',
     welcome1Body: 'Elke dag een paar minuten, in het vak dat je kiest.',
     welcomeSubject_speak: 'Korte spreekrondes op de klok.',
     welcomeSubject_eng: 'Fabrieken, processen en het stroomnet.',
@@ -897,7 +897,7 @@ const STRINGS = {
     welcomeStart: 'Aan de slag',
     welcomeLook: 'Ik kijk rond',
     tourTitle: 'Wat zit erin', tourEntry: 'Wat zit erin? Rondkijken',
-    tourIntro: 'Vier vakken, één app. Elke dag een paar minuten, in het vak dat je kiest.',
+    tourIntro: 'Vijf vakken, één app. Elke dag een paar minuten, in het vak dat je kiest.',
     tourSpeakNote: 'Oefenen gebruikt je microfoon; rondkijken niet.',
     tourModules: (n) => `${n} ${n === 1 ? 'module' : 'modules'}`, tourLessons: (n) => `${n} ${n === 1 ? 'les' : 'lessen'}`,
     tourFilms: (n) => `${n} ${n === 1 ? 'film' : 'films'}`, tourDrills: (n) => `${n} ${n === 1 ? 'spreekoefening' : 'spreekoefeningen'}`,
@@ -1039,7 +1039,7 @@ const STRINGS = {
     yourFix: 'Jouw verbeterpunt',
     close: 'Sluiten', dismiss: 'Wegklikken',
     subjectsLabel: 'Vakken', subject_speak: 'Spreken', subject_eng: 'Engineering', subject_pm: 'Projecten', subject_perf: 'Prestaties', subject_world: 'Wereldkennis',
-    welcomeSubject_world: 'Hoe de wereld werkt: geld, macht, plekken en geschiedenis.', track_planet: 'De wereld zelf', track_society: 'Samenleving',
+    welcomeSubject_world: 'Hoe geld en de economie werken. Er komt meer bij.', track_planet: 'De wereld zelf', track_society: 'Samenleving',
     // "Wereld nu" (src/ui/nowpack.js)
     nowTitle: 'Wereld nu', nowNew: 'nieuw', nowRead: 'gelezen', nowFrom: (date) => `Pack van ${date}`, nowAge: (d) => (d === 0 ? 'vandaag verschenen' : d === 1 ? '1 dag oud' : `${d} dagen oud`),
     nowOld: 'Niet het nieuws van deze week: er is nog geen nieuwer pack.', nowOlder: 'Dit is een ouder pack. Er is een nieuwer pack.', nowCorrected: (date) => `verbeterd op ${date}`, nowWithdrawn: (date) => `Een bericht dat je las, is op ${date} ingetrokken:`, nowSoon: 'Het volgende pack komt eraan.', nowFail: 'Het pack kon niet laden. Controleer je verbinding en probeer het opnieuw.',
@@ -1059,7 +1059,7 @@ const STRINGS = {
     glossary: 'Begrippen', courseEmpty: 'De eerste modules van deze cursus zijn onderweg.',
     loadError: 'Deze les kon niet laden. Controleer je verbinding en probeer het opnieuw.', retry: 'Opnieuw',
     lessonTitle: 'Les', sitTitle: 'Situatie', comingSoon: 'Komt eraan.',
-    startBegin: 'Begin', startContinue: 'Verder', startModule: (m) => `Module ${m}`, startModuleLeft: (m, n) => `Module ${m}, nog ${n} ${n === 1 ? 'minuut' : 'minuten'}`, startDoneTitle: 'Alles af voor nu', startDoneText: 'Er zijn geen nieuwe lessen meer. Herhalen en oefenen kan bij elk vak.',
+    startBegin: 'Begin', startContinue: 'Verder', startModule: (m) => `Module ${m}`, startModuleLeft: (m, n) => `Module ${m}, nog ${n} ${n === 1 ? 'minuut' : 'minuten'}`, startDoneTitle: 'Alles af voor nu', startDoneText: 'Er staan nu geen nieuwe lessen klaar. Herhalen en oefenen kan bij elk vak.',
     syncTitle: 'Synchroniseren tussen apparaten', syncHelp: (along) => `Gebruik dezelfde voortgang op je telefoon en laptop. Vul je e-mail in; je krijgt per mail een code. Typ hem hier.${along ? ' De voortgang op dit apparaat gaat dan naar jouw account.' : ''} Je API-sleutel en instellingen blijven op elk apparaat apart.`,
     syncEmailPh: 'Je e-mailadres', syncSend: 'Stuur me een code', syncSending: 'Even geduld…', syncBadEmail: 'Dat lijkt geen e-mailadres.',
     syncRateLimit: 'Te veel inlogmails kort na elkaar. Probeer het over een uur opnieuw en gebruik de nieuwste code.', syncFailed: 'Synchroniseren lukt nu niet. Je voortgang staat veilig op dit apparaat; het wordt later opnieuw geprobeerd.',

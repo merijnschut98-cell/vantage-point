@@ -2360,15 +2360,15 @@ export default {
       said: 'Wat engineers zeggen: “De reactor is niet traag. Hij staat elke batch 50 minuten op het lab te wachten.”',
       recall: [
         {
-          q: 'Een vat maakt batches van 6.000 kg met een cyclus van 4 uur. De fabriek voegt aan elke cyclus een uur wachten op het lab toe. Wat gebeurt er met de output per dag?',
-          why: 'Capaciteit is batchgrootte gedeeld door cyclustijd. Een langere cyclus betekent minder batches per dag, ook als het vat in die tijd alleen wacht.',
+          q: 'Een vat maakt dag en nacht batches van 4 uur. Voortaan blijft een batch na het mengen nog een uur in het vat, tot het lab hem goedkeurt. Wat gebeurt er met de productie per dag?',
+          why: 'Zolang een batch in het vat staat, kan de volgende er niet in. Van start tot start duurt het nu 5 uur in plaats van 4, en dat is bij iedere batch zo, niet één keer. Dat het mengen zelf even lang duurt, helpt niet: ook wachten houdt het vat bezet.',
           options: [
-            'Ze blijft gelijk, want de batchgrootte is gelijk',
-            'Ze stijgt, want het product wordt beter gecontroleerd',
-            'Ze daalt, want er passen minder batches in een dag',
-            'Ze blijft gelijk, want het lab hoort niet bij het werk van de reactor',
+            'Die blijft gelijk: de batches zijn even groot',
+            'Die blijft gelijk: het mengen duurt even lang',
+            'Die daalt: er passen minder batches in een dag',
+            'Die daalt één dag, daarna is de productie normaal',
           ],
-          answer: 'Ze daalt, want er passen minder batches in een dag',
+          answer: 'Die daalt: er passen minder batches in een dag',
         },
         {
           q: 'In een vat staat elke batch na de reactie te wachten op een uitslag van het lab. Hoe maak je de cyclus korter zonder iets aan de reactie te veranderen?',
