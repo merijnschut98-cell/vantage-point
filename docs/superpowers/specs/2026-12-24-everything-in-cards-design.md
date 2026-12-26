@@ -300,3 +300,11 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 24. Test files that drive a voice or drill card set `matchMedia` to reduced motion, else the back is there 510 ms later.
 25. `tests/voicestored.test.js` holds what a part stores and when it is done; step 9 should keep it green unchanged.
 26. On the deck, `.fc` inside the voice or drill card has no `perspective` (else Chrome paints icons and the take strip askew after the turn). The deck rules are `.reel-card ...`; step 9's deck needs the same if its card has another class. Browser steps wait for `.fc-back` and then 600 ms before they tap on it.
+
+**From the review of step 8:**
+
+27. A side belongs to what is on the card, not to `said`: after a too quiet take that he "said aloud", "Record again" and Record, the front with Stop must stay (`redo` stays on during the take). Test every way back to the front with a second take after it.
+28. A voice part has no live message "Opname loopt": it would be spoken into the microphone that measures his pauses. The focus goes to Stop, and that is what a screen reader says. A reply keeps its live region for the lines. (`round.js` still says it once.)
+29. `dropUrl()` also empties the audio player: a player that only loses its blob URL plays on under the next card.
+30. A button that comes where another stood without a turn (microphone refused or taken, a failed decode) sets `swapped`. Browser steps wait 600 ms there too.
+31. After "said aloud" without a take the quiet button reads "Zeg het nog eens".
