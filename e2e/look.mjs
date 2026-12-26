@@ -651,6 +651,7 @@ async function modelCheck(page, check, shot) {
   await page.keyboard.press('Enter');
   await page.waitForTimeout(600);
   check(await side() === 'front', 'Enter on the turn sign does not turn it back');
+  await cardStill(page); // measured during the turn, 12 px letters read as 11.7
   const files = fs.readdirSync(new URL('../src/content/courses/models/', import.meta.url)).map((f) => f.replace('.js', ''));
   const bad = await page.evaluate(async (mods) => {
     const { modelSvg } = await import('/src/ui/modelshapes.js');
