@@ -3104,13 +3104,13 @@ export default {
         {
           q: "An operator sees something going wrong and pulls a cord to ask for help. The line makes one part a minute. How soon should the team leader be there?",
           options: [
-            "As soon as his round along the line is done",
+            "As soon as another bad part comes off the line",
             "As soon as the operator cannot solve it alone",
             "Within a minute or two of the pull",
             "Within a quarter of an hour of the pull",
           ],
           answer: "Within a minute or two of the pull",
-          why: "With each minute there may be another bad part, so fifteen after a quarter of an hour. And anyone who waits long for help will not pull next time. So a rule of thumb is a minute or two. Such a cord is called an andon.",
+          why: "With each minute there may be another bad part. So waiting until you see one more is too late, and after a quarter of an hour there are fifteen. Anyone who waits long for help will not pull next time. So a rule of thumb is a minute or two. Such a cord is called an andon.",
         },
         {
           q: "On a line the same task keeps running over time. You want to tackle it the way Toyota would. Who gets to work on it, and how?",

@@ -906,15 +906,15 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wil nu al weten wat er in maand acht gebeurt. Tot op de week.”',
       recall: [
         {
-          q: 'Met de stuurgroep is afgesproken dat de einddatum hooguit een week mag schuiven. Een leverancier is laat, en jij verwacht nu drie weken uitloop. Je reserve in de planning is op. Wat doe je eerst?',
+          q: 'Met de stuurgroep is afgesproken dat de einddatum hooguit een week mag schuiven. Een leverancier is laat, en jij verwacht nu drie weken uitloop. Je reserve in de planning is op. Wat doe je?',
           options: [
-            'Een week afwachten of de leverancier het nog inhaalt, en het dan melden',
-            'Nu aan de stuurgroep melden dat je buiten de afspraak uitkomt',
+            'Eerst een zekere datum van de leverancier vragen, en het dan melden',
+            'Het nu aan de stuurgroep melden, ook al weet je nog niet alles',
             'Zelf een nieuwe planning maken en die aan het team uitdelen',
-            'Het team vragen de drie weken met overwerk in te halen',
+            'Eerst nagaan of overwerk de drie weken goedmaakt, en het dan melden',
           ],
-          answer: 'Nu aan de stuurgroep melden dat je buiten de afspraak uitkomt',
-          why: 'Zie je aankomen dat je buiten de afgesproken marge komt, dan meld je dat meteen, zodat de stuurgroep nog kan kiezen. Zelf de planning aanpassen mag niet. Overwerk is een optie om voor te leggen, geen vervanging van de melding.',
+          answer: 'Het nu aan de stuurgroep melden, ook al weet je nog niet alles',
+          why: 'Binnen die week stuur jij bij. Verwacht je er overheen te gaan, dan is het aan de stuurgroep. Wacht je op een zekere datum of een plan met overwerk, dan verliest ze tijd om te kiezen. Dat zoek je uit terwijl ze het al weet. Zelf de planning aanpassen mag niet.',
         },
         {
           q: 'De stuurgroep keurt een wijziging goed: 9 weken extra werk aan taken die de einddatum bepalen. Achteraan je planning staat 4 weken reservetijd, de projectbuffer. Die mag je er helemaal voor gebruiken. Hoeveel schuift de einddatum op?',
@@ -3785,15 +3785,15 @@ export default {
           hint: 'Bereken eerst wat er echt overblijft voor het project.',
         },
         {
-          q: 'Volgens je planning heeft de engineer in week 4 twaalf uur meer werk dan tijd. De einddatum mag niet schuiven. Eén van de taken in die week hoeft pas eind week 6 klaar te zijn. Wat doe je?',
+          q: 'In je planning heeft de engineer in week 4 twaalf uur te veel werk. Hij wil wel overwerken, en een collega heeft tijd. De einddatum mag niet schuiven. Eén van zijn taken hoeft pas eind week 6 klaar te zijn. Wat doe je het eerst?',
           options: [
-            'De taken van de engineer een week opschuiven, met het eind mee',
-            'Een tweede engineer erbij halen en de taken verdelen',
+            'De taken van de engineer een week opschuiven',
+            'De collega erbij halen en de taken verdelen',
             'Die ene taak later inplannen, in week 5 en 6',
-            'Met de engineer afspreken dat hij overwerkt',
+            'Met de engineer twaalf uur overwerk afspreken',
           ],
           answer: 'Die ene taak later inplannen, in week 5 en 6',
-          why: 'De taak heeft ruimte, dus schuiven haalt de piek weg zonder dat de einddatum verandert. Verschuiven tot het eind later komt mag hier niet, een extra engineer kost geld en inwerktijd, en overwerk afspreken gaat langs zijn manager heen.',
+          why: 'Die taak heeft ruimte, dus schuiven haalt de piek weg, kost niets en laat de einddatum staan. Overwerk kost geld en loopt via zijn manager, en een collega moet zich eerst inwerken. Bewaar dat voor een week waarin geen taak ruimte heeft. Schuif je al zijn taken op, dan schuift ook het eind.',
         },
         {
           q: 'Een engineer werkt 40 uur per week, verdeeld over twee projecten. Volgens een vuistregel van Weinberg gaat ongeveer 20% van zijn tijd op aan het schakelen daartussen. Hoeveel uur blijft er per week in totaal over voor het werk zelf?',

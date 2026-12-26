@@ -713,11 +713,11 @@ export default {
           options: [
             'How many customers will join',
             'Whether the peak came in summer',
-            'How often and how far it went over',
+            'How often and how long it was over',
             'How many MWh it carries in a year',
           ],
-          answer: 'How often and how far it went over',
-          why: 'A peak alone says little: twenty hours slightly over is very different from every winter evening far over.',
+          answer: 'How often and how long it was over',
+          why: 'One peak says little. If the station is just over the limit for twenty hours a year, you may absorb that by shifting. If it is over for hours every winter evening, more is needed. New customers say something about later, not about now. And the MWh per year also count all the quiet hours.',
         },
       ],
       parts: [
@@ -3010,15 +3010,15 @@ export default {
       said: 'What engineers say: “Together they ask 3 MW and there is 2 MW. As a hub, all three still fit.”',
       recall: [
         {
-          q: 'A food company is on the waiting list for a bigger connection. Its highest peak, 1,000 kW, falls on Monday morning, when the factory starts up. The rest of the week it stays below 700 kW. What had the company best do now?',
+          q: 'A food company is on the waiting list for a bigger connection. Its highest peak, 1,000 kW, falls on Monday morning, when the factory starts up. The rest of the week it stays below 700 kW. What is the company’s best move now?',
           options: [
             'Wait, because without a bigger connection that peak stays',
             'Let the machines start one by one on Monday',
             'Have the main fuse replaced by a heavier one',
-            'Look for a supplier with a lower tariff on Monday',
+            'Start the factory on Sunday evening from now on',
           ],
           answer: 'Let the machines start one by one on Monday',
-          why: 'A peak from everything starting at once is lowered by control behind the meter, without changing anything on the grid. A larger connection means waiting, a fuse is not grid capacity, and a supplier’s tariff does not change the load on the grid.',
+          why: 'Starting one after another cuts off the highest peak, without changing anything on the grid. That is called peak shaving. Starting everything at once on Sunday evening gives the same 1,000 kW, just on another day. A heavier fuse gives no right to more power, and waiting solves nothing now.',
         },
         {
           q: 'Three companies on one estate are considering a group transport agreement with the operator. Which statements about it are true? Select all that apply.',

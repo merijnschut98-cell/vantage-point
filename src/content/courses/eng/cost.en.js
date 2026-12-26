@@ -1375,15 +1375,15 @@ export default {
       title: "From cost price to quote: floors and target costing",
       pre: [
         {
-          q: "A part costs you €40 to make. Others ask €60 for something similar. For this customer your part prevents a stop of €5,000 a year. You ask €150. Which starting point do you use?",
+          q: "A part costs you €40 to make. Others ask €60 for something similar. For this customer it prevents €5,000 of downtime a year. You want to ask €150. Which sentence explains that price best?",
           options: [
-            "Cost-plus: the costs with a generous mark-up",
-            "Market: the price others ask, plus a little extra",
-            "Value: what the part brings the customer",
-            "Floor: the lowest price that still makes sense",
+            "“It costs us €40 to make, and our mark-up comes on top.”",
+            "“Parts that look like it easily cost €60.”",
+            "“It saves you €5,000 of downtime every year.”",
+            "“Below this price we no longer earn anything on it.”",
           ],
-          answer: "Value: what the part brings the customer",
-          why: "Value looks at what the part does for the customer. €150 is far more than your costs or the price of others, but for this customer it is little against €5,000 of downtime. With cost-plus you would count from €40, and then you do not reach such an amount.",
+          answer: "“It saves you €5,000 of downtime every year.”",
+          why: "Next to €5,000 of downtime, €150 is little. That is called pricing from value. If you start from your costs (cost-plus) or from the price of others (market), the customer asks at once why you are so expensive. And above €40 you already earn something, so €150 is not a floor.",
         },
       ],
       parts: [

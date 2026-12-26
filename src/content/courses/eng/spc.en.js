@@ -658,7 +658,7 @@ export default {
       "title": "Type-1 studies, destructive tests and the %GRR debate",
       "pre": [
         {
-          "q": "You want to know whether three operators measure the same. Normally all three measure the same part a few times (a gauge R&R). Now it is a tensile test, and that pulls the part to pieces. How do you go about it?",
+          "q": "You want to know whether three operators measure the same. Normally all three measure the same part a few times (a gauge R&R). Now it is a tensile test, and that breaks the part. How do you go about it?",
           "options": [
             "Give each operator samples of their own that are nearly alike",
             "Have the three operators test the same sample together",
@@ -1453,7 +1453,7 @@ export default {
             "It goes up less, and drops back more slowly after that"
           ],
           "answer": "It goes up less, and drops back more slowly after that",
-          "why": "The high reading now counts for 5% instead of 20%. So the line gets calmer, but remembers longer what has been. That way you see a small, lasting shift better. The price: it reacts more slowly to a big jump."
+          "why": "The high reading now counts for 5% instead of 20%. So the line gets calmer, but remembers the past for longer. That way you see a small, lasting shift better. The price: it reacts more slowly to a big jump."
         },
         {
           "q": "An ordinary control chart looks at each point on its own. A CUSUM or EWMA chart also remembers the points before it. When is such a chart with a memory clearly better?",

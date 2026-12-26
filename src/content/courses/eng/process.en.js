@@ -2951,10 +2951,10 @@ export default {
           options: [
             'A, because that investment is the smallest',
             'A, because that investment is earned back soonest',
-            'B, because there you pay less for the output',
+            'B, because each unit of output costs less there',
             'B, because a dearer investment lasts longer',
           ],
-          answer: 'B, because there you pay less for the output',
+          answer: 'B, because each unit of output costs less there',
         },
         {
           q: 'A manager wants to promise a customer how much the plant can make per month. Which figure is the safest for that?',

@@ -1166,8 +1166,8 @@ export default {
         },
         {
           q: 'A part gets holes on two sides. Today the machine drills one side, tomorrow the other, with the same program. The distance between the sides is slightly off. What is the most likely cause?',
-          options: ['The machine drills the second side with a blunt drill', 'The coolant reaches the second side less well', 'The program drifted a little overnight', 'The part sits slightly differently in the clamp'],
-          answer: 'The part sits slightly differently in the clamp',
+          options: ['The machine drills the second side with a blunt drill', 'The coolant reaches the second side less well', 'The program drifted a little overnight', 'The part sits slightly differently the second time'],
+          answer: 'The part sits slightly differently the second time',
           why: 'If you clamp a part again, it never lies quite as it did before. One side is then slightly shifted against the other. If the part stays put, the machine works on both sides from the same point.',
         },
         {
@@ -3048,9 +3048,9 @@ export default {
           why: 'Faster cutting saves time on the machine. But the edge is blunt sooner, so you buy more of them and stop more often to change. At first the time saved wins, later those costs win. In between lies the cheapest speed.',
         },
         {
-          q: 'A shop cuts at the cheapest speed. Then changing a worn cutting edge becomes much shorter: 1 minute instead of 5. What had it best do with the cutting speed now?',
-          options: ['Keep it the same, because the edge wears just as fast', 'Raise it, because a worn edge now costs much less time', 'Lower it, because then the edge needs even fewer changes', 'Raise it, because a new edge now stays sharp for longer'],
-          answer: 'Raise it, because a worn edge now costs much less time',
+          q: 'A shop cuts at the cheapest speed. Then changing a worn cutting edge becomes much shorter: 1 minute instead of 5. What should it do with the cutting speed now?',
+          options: ['Keep it the same, because the edge wears just as fast', 'Raise it, because swapping more often now costs much less', 'Lower it, because then the edge needs even fewer changes', 'Raise it, because a new edge now stays sharp for longer'],
+          answer: 'Raise it, because swapping more often now costs much less',
           why: 'Cutting faster saves machine time, but the edge wears faster. During a change the expensive machine stands still. If that takes less time, changing more often hurts less and the cheapest speed, the economic cutting speed, is higher. The wear itself does not change.',
         },
         {

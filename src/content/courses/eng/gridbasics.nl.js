@@ -713,11 +713,11 @@ export default {
           options: [
             'Hoeveel klanten er bij komen',
             'Of de piek in de zomer viel',
-            'Hoe vaak en hoe ver het erboven kwam',
+            'Hoe vaak en hoe lang het erboven zat',
             'Hoeveel MWh het per jaar doorgeeft',
           ],
-          answer: 'Hoe vaak en hoe ver het erboven kwam',
-          why: 'Een piek alleen zegt weinig: twintig uur een beetje erboven is iets heel anders dan elke winteravond ver erboven.',
+          answer: 'Hoe vaak en hoe lang het erboven zat',
+          why: 'Eén piek zegt weinig. Zit het station twintig uur per jaar net boven de grens, dan vang je dat misschien op met schuiven. Zit het er elke winteravond uren boven, dan is er meer nodig. Nieuwe klanten zeggen iets over later, niet over nu. En in de MWh per jaar tellen ook alle rustige uren mee.',
         },
       ],
       parts: [
@@ -3020,10 +3020,10 @@ export default {
             'Wachten, want zonder zwaardere aansluiting blijft die piek',
             'De machines op maandag één voor één laten starten',
             'De hoofdzekering door een zwaardere laten vervangen',
-            'Een leverancier zoeken met een lager tarief op maandag',
+            'De fabriek voortaan op zondagavond opstarten',
           ],
           answer: 'De machines op maandag één voor één laten starten',
-          why: 'Een piek door gelijktijdig opstarten verlaag je met sturing achter de meter, zonder iets aan het net te veranderen. Een grotere aansluiting betekent wachten, een zekering is geen netcapaciteit, en het tarief van een leverancier verandert de belasting van het net niet.',
+          why: 'Na elkaar starten knipt de hoogste piek af, zonder iets aan het net te veranderen. Dat heet peak shaving. Op zondagavond alles tegelijk opstarten geeft dezelfde 1.000 kW, alleen op een andere dag. Een zwaardere zekering geeft geen recht op meer vermogen, en wachten lost nu niets op.',
         },
         {
           q: 'Drie bedrijven op één terrein overwegen een groepstransportovereenkomst met de netbeheerder. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',

@@ -1087,9 +1087,9 @@ export default {
         },
         {
           q: 'Een onderstation heeft twee transformatoren, elk voor een eigen helft van de wijk. Tussen de helften zit een schakelaar: de railkoppeling. Die staat nu dicht, dus de helften zijn met elkaar verbonden. Wat gebeurt er als één transformator uitvalt?',
-          options: ['Allebei de helften vallen uit, want de railkoppeling geeft de fout door', 'Zijn helft valt uit, tot iemand de railkoppeling opent', 'De andere transformator voedt dan ook zijn helft van de wijk', 'De batterij van het station neemt het werk over'],
+          options: ['Allebei de helften vallen uit, want de railkoppeling geeft de fout door', 'De ene helft valt uit, want de andere transformator heeft een eigen helft', 'De andere transformator voedt dan ook zijn helft van de wijk', 'De batterij van het station neemt het werk over'],
           answer: 'De andere transformator voedt dan ook zijn helft van de wijk',
-          why: 'Met de railkoppeling dicht hangen beide transformatoren aan elkaar. Valt er één uit, dan gaat de ander door; openen zou zijn helft juist afsnijden. De prijs: bij een kortsluiting leveren ze ook allebei stroom, dus die wordt zwaarder.',
+          why: 'Door de dichte railkoppeling zitten de twee helften aan elkaar vast. Valt er één transformator uit, dan gaat de ander door, als hij genoeg vermogen heeft. Staat de koppeling open, dan valt die helft wel uit. De prijs van dicht: bij een kortsluiting leveren ze allebei stroom, dus die wordt zwaarder.',
         },
         {
           lintOk: 'De koeling van de transformator lijkt ook vitaal bij een storing; zij draait op de gewone voeding, niet op de batterij.',
@@ -2470,7 +2470,7 @@ export default {
           q: 'Een fabriek krijgt stroom van 10.000 volt. Achter de aansluiting is een ruimte met schakelinstallaties (schakelkasten) en een transformator. Wie moet zorgen dat die ruimte veilig is?',
           options: ['De fabriek zelf: die wijst een verantwoordelijke aan', 'De netbeheerder, want de ruimte zit vast aan zijn net', 'De installateur die de ruimte ooit heeft gebouwd', 'Het energiebedrijf dat de stroom levert'],
           answer: 'De fabriek zelf: die wijst een verantwoordelijke aan',
-          why: 'Wat achter de aansluiting staat, is van de fabriek, net als de meterkast bij jou thuis. Heeft de fabriek zelf geen kennis van zulke spanning, dan huurt ze iemand in. Verantwoordelijk blijft ze zelf. Die persoon heet de installatieverantwoordelijke (IV).',
+          why: 'Wat achter de aansluiting staat, is van de fabriek, net als de groepenkast bij jou thuis van jou is. Heeft de fabriek zelf geen kennis van zulke spanning, dan huurt ze iemand in. Verantwoordelijk blijft ze zelf. Die persoon heet de installatieverantwoordelijke (IV).',
         },
       ],
       parts: [

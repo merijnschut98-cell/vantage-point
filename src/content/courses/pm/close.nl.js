@@ -1747,15 +1747,15 @@ export default {
           "why": "Het geld dat al op is, komt hoe dan ook niet terug. Alleen wat afmaken nog kost en nog oplevert hoort in de keuze; vergelijken met wat de cel al heeft gekost rekent het uitgegeven geld nog steeds mee."
         },
         {
-          "q": "De klant stopt na vier maanden een project dat voor negen maanden was afgesproken. Jij maakt de eindfactuur. Waar zoek je op wat hij nu moet betalen?",
+          "q": "De klant stopt na vier maanden een project dat voor negen maanden was afgesproken. Jij maakt de eindfactuur. Wat moet hij nu betalen?",
           "options": [
-            "In de projectopdracht, bij de planning van het project",
-            "In de businesscase, bij de kosten van het project",
-            "In het contract, bij de beëindigingsclausule",
-            "In het contract, bij de prijs voor negen maanden"
+            "Vier negende van de prijs, want er zijn vier maanden om",
+            "Niets meer, want het project levert zo geen resultaat op",
+            "Het bedrag dat volgens het contract bij eerder stoppen hoort",
+            "De hele prijs, want er waren negen maanden afgesproken"
           ],
-          "answer": "In het contract, bij de beëindigingsclausule",
-          "why": "De beëindigingsclausule zegt wat er na een voortijdige stop gefactureerd wordt, vaak het gedane werk plus een opzegtermijn. De prijs voor negen maanden geldt niet meer. Wie besluit te stoppen, regelt de stuurgroep, niet het contract."
+          "answer": "Het bedrag dat volgens het contract bij eerder stoppen hoort",
+          "why": "In veel contracten staat een beëindigingsclausule: vaak betaalt de klant het gedane werk plus een opzegtermijn. Vier negende klinkt eerlijk, maar dan vergeet je die termijn, en misschien zat het meeste werk juist aan het begin. Kijk dus eerst in het contract, dan heb je over het bedrag geen ruzie."
         },
         {
           "q": "Een project zet drie machines bij elkaar in één werkcel. Halverwege besluit de stuurgroep ermee te stoppen. Wat doe je als eerste?",
@@ -3928,10 +3928,10 @@ export default {
             "Het noemen, en uitleggen waarom jouw bureau de beste keus is",
             "Een collega het advies laten geven, zodat het niet van jou komt",
             "Het noemen, en ook de keuzes zonder jouw bureau laten zien",
-            "Een korting geven, zodat jij er minder aan verdient"
+            "Het noemen, en de klant verder zelf laten beslissen"
           ],
           "answer": "Het noemen, en ook de keuzes zonder jouw bureau laten zien",
-          "why": "Openheid en echte alternatieven maken je advies geloofwaardig: de klant kan het ook zelf doen of een ander bureau vragen. Noem je je belang en prijs je daarna je eigen bureau aan, dan heeft hij nog steeds niets te kiezen."
+          "why": "Alleen noemen is te weinig: zonder andere keuzes kan de klant enkel ja of nee tegen jou zeggen. Laat dus zien dat hij het ook zelf kan doen of een ander bureau kan vragen. Zo merkt hij dat je eigen belang je advies niet stuurt. Een collega van jouw bureau heeft hetzelfde belang."
         },
         {
           "q": "Je opdracht is klaar. De klant vraagt of je blijft, maar jullie weten allebei nog niet of er voor jou nog werk is. Welke keuze leg je hem voor?",

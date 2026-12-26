@@ -347,9 +347,9 @@ export default {
       pre: [
         {
           q: 'In je update zit wat er gebeurd is, een besluit dat de groep vandaag moet nemen en een vraag over de planning van volgende week. Wat zeg je het langzaamst?',
-          options: ['Niets: overal hetzelfde rustige tempo', 'Wat er gebeurd is, want dat is nieuw voor ze', 'De vraag, want daar moeten ze over nadenken', 'Het besluit, want dat mag niemand missen'],
-          answer: 'Het besluit, want dat mag niemand missen',
-          why: 'Dat besluit heb je vandaag van ze nodig, dus dat moet iedereen goed horen. Zeg je het trager dan de rest, dan valt het op. Wat er gebeurd is mag vlotter, want dat helpt alleen om het besluit te begrijpen.',
+          options: ['Niets: overal hetzelfde rustige tempo', 'Wat er gebeurd is, want dat is nieuw voor ze', 'De vraag, want daar moeten ze over nadenken', 'Het besluit, want dat heb je vandaag nodig'],
+          answer: 'Het besluit, want dat heb je vandaag nodig',
+          why: 'Mist iemand het besluit, dan kan de groep vandaag niet kiezen. Zeg je het trager dan de rest, dan valt het op. De vraag gaat pas over volgende week. Wat er gebeurd is mag vlotter, want dat helpt alleen om het besluit te begrijpen.',
         },
       ],
       parts: [

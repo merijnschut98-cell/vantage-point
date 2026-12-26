@@ -2100,9 +2100,9 @@ export default {
       pre: [
         {
           q: 'Drie projecten in één fabriek melden elk een besparing van € 200k op overwerk. De directie rekent op € 600k. In de boeken is het overwerk € 200k lager dan vorig jaar. Wat is het meest waarschijnlijk?',
-          options: ['De drie projecten tellen hetzelfde overwerk mee', 'De besparing is er wel, maar nog niet geboekt', 'Twee van de drie projecten hebben niets bespaard', 'Het overwerk is in de boeken te grof gemeten'],
+          options: ['De drie projecten tellen hetzelfde overwerk mee', 'De besparing is er wel, maar nog niet geboekt', 'Twee van de drie projecten hebben hun besparing verzonnen', 'Het overwerk is in de boeken te grof gemeten'],
           answer: 'De drie projecten tellen hetzelfde overwerk mee',
-          why: 'Het overwerk kan maar één keer dalen. Zeggen drie projecten elk dat zij het deden, dan lijkt het € 600k, terwijl er € 200k is bespaard. Dat heet dubbeltelling. Spreek dus af welk project welk deel mag tellen.',
+          why: 'Het overwerk kan maar één keer dalen. Elk team ziet dezelfde daling van € 200k en noemt die zijn eigen werk. Zo lijkt het € 600k, zonder dat iemand iets verzint. Dat heet dubbeltelling. Spreek dus af welk project welk deel mag tellen.',
         },
       ],
       parts: [

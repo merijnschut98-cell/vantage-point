@@ -1225,7 +1225,7 @@ export default {
           q: 'Een cobot werkt zonder hek naast mensen. Wat begrenst meestal zijn snelheid?',
           options: ['Hoe hard hij iemand bij een botsing mag raken', 'Hoe snel zijn camera een mens naast hem herkent', 'Hoe zwaar het product in zijn grijper mag zijn', 'Hoe snel de mensen naast hem kunnen werken'],
           answer: 'Hoe hard hij iemand bij een botsing mag raken',
-          why: 'Contact mag alleen onder grenzen per lichaamsdeel blijven, en dat betekent meestal langzaam bewegen.',
+          why: 'Zonder hek kan de cobot altijd iemand raken. Per lichaamsdeel is er een grens aan hoe hard dat mag. Hoe sneller de arm, hoe harder de klap, dus meestal beweegt hij langzaam. Een camera of een licht product haalt die grens niet weg.',
         },
       ],
       parts: [

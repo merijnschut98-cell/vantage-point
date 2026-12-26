@@ -1375,15 +1375,15 @@ export default {
       title: "Van kostprijs naar offerte: ondergrens en target costing",
       pre: [
         {
-          q: "Een onderdeel kost je €40 om te maken. Voor iets dat erop lijkt, vragen anderen €60. Bij deze klant voorkomt jouw onderdeel een stilstand van €5.000 per jaar. Je vraagt €150. Van welk vertrekpunt ga je uit?",
+          q: "Een onderdeel kost je €40 om te maken. Voor iets dat erop lijkt, vragen anderen €60. Bij deze klant voorkomt het €5.000 aan stilstand per jaar. Je wilt €150 vragen. Met welke zin leg je die prijs het best uit?",
           options: [
-            "Kostprijs-plus: de kosten met een ruime opslag",
-            "Markt: de prijs die anderen vragen, plus iets extra",
-            "Waarde: wat het onderdeel de klant oplevert",
-            "Ondergrens: de laagste prijs die nog zin heeft",
+            "“Het maken kost ons €40, en daar komt onze opslag bij.”",
+            "“Onderdelen die erop lijken, kosten al gauw €60.”",
+            "“Het bespaart u elk jaar €5.000 aan stilstand.”",
+            "“Onder deze prijs verdienen we er niets meer aan.”",
           ],
-          answer: "Waarde: wat het onderdeel de klant oplevert",
-          why: "Waarde kijkt naar wat het onderdeel voor de klant doet. €150 is veel meer dan jouw kosten of de prijs van anderen, maar voor deze klant is het weinig tegenover €5.000 stilstand. Bij kostprijs-plus zou je vanaf €40 rekenen, en dan kom je niet aan zo’n bedrag.",
+          answer: "“Het bespaart u elk jaar €5.000 aan stilstand.”",
+          why: "Naast €5.000 stilstand is €150 weinig. Dat heet rekenen vanuit waarde. Begin je bij je kosten (kostprijs-plus) of bij de prijs van anderen (markt), dan vraagt de klant meteen waarom jij zo duur bent. En boven €40 verdien je al iets, dus een ondergrens is €150 niet.",
         },
       ],
       parts: [

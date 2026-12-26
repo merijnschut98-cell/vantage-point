@@ -603,9 +603,9 @@ export default {
         },
         {
           q: 'Een fabriek spuit medische producten in een schone ruimte. Ze kiest daar een volelektrische pers en geen hydraulische. Wat is daarvoor de beste reden?',
-          options: ['De pers is goedkoper om te kopen en te plaatsen', 'De motoren werken zonder olie en bewegen steeds gelijk', 'De pers houdt de matrijs met meer kracht dicht', 'De matrijs heeft op zo’n pers geen koelwater nodig'],
+          options: ['De pers is goedkoper om te kopen en te plaatsen', 'De motoren werken zonder olie en bewegen steeds gelijk', 'De pers houdt de matrijs met meer kracht dicht', 'De pers gebruikt minder stroom en maakt minder lawaai'],
           answer: 'De motoren werken zonder olie en bewegen steeds gelijk',
-          why: 'Een hydraulische pers beweegt met olie onder druk, en die kan lekken. Een elektrische pers heeft per beweging een motor die elke keer op dezelfde plek stopt. In aanschaf is hij juist duurder, en koelwater blijft nodig.',
+          why: 'Een hydraulische pers beweegt met olie onder druk, en die kan lekken. Dat wil je niet in een schone ruimte. Een elektrische pers stopt ook elke keer op dezelfde plek. Minder stroom en lawaai klopt ook, maar dat is in iedere fabriek prettig. In aanschaf is hij juist duurder.',
         },
         {
           q: 'De terugverdientijd op energie van een elektrische pers is 3,7 jaar bij 6.000 draaiuren per jaar. Wat gebeurt er als de pers maar 3.000 uur per jaar draait?',
@@ -3937,9 +3937,9 @@ export default {
         {
           q: 'Een klant wil een nieuw kunststof product laten spuiten. Voordat er staal voor de matrijs wordt gekocht, bekijkt de spuitgieter samen met de klant de tekening van het product. Wat willen ze daarmee bereiken?',
           hint: 'Lees de letters: design for manufacturing. Waarom doe je dat vóór het staal en niet erna?',
-          options: ['Dat de klant tekent en later niets meer wijzigt', 'Dat ze nu al zien wat lastig te maken is', 'Dat de prijs per product meteen vaststaat', 'Dat de matrijs op de grootste pers past'],
+          options: ['Dat de klant tekent en later niets meer wijzigt', 'Dat ze nu al zien wat lastig te maken is', 'Dat de prijs per product meteen vaststaat', 'Dat de matrijs straks goed bij de tekening past'],
           answer: 'Dat ze nu al zien wat lastig te maken is',
-          why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. Dit gesprek heet een DFM-review: design for manufacturing, ontwerpen om goed te kunnen maken.',
+          why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. Een matrijs die netjes bij een lastige tekening past, lost dat niet op. Dit gesprek heet een DFM-review: design for manufacturing, ontwerpen om goed te kunnen maken.',
         },
         {
           q: 'Een matrijzenmaker laat op de computer kunststof in een ontworpen matrijs stromen, voordat er staal wordt bewerkt. Wat komt hij zo te weten?',

@@ -334,10 +334,10 @@ export default {
       title: 'Varying your pace',
       pre: [
         {
-          q: 'Your update has what happened, a decision the group must take today and a question about next week’s planning. What do you say the slowest?',
-          options: ['Nothing: the same calm pace throughout', 'What happened, because that is new to them', 'The question, because they have to think about it', 'The decision, because nobody may miss that'],
-          answer: 'The decision, because nobody may miss that',
-          why: 'You need that decision from them today, so everyone has to hear it well. If you say it more slowly than the rest, it stands out. What happened can go faster, because it only helps them understand the decision.',
+          q: 'Your update has what happened, a decision the group must take today and a question about next week’s planning. Which part do you say most slowly?',
+          options: ['No part: the same calm pace throughout', 'What happened, because that is new to them', 'The question, because they have to think about it', 'The decision, because you need that today'],
+          answer: 'The decision, because you need that today',
+          why: 'If someone misses the decision, the group cannot choose today. If you say it more slowly than the rest, it stands out. The question is only about next week. What happened can go faster, because it only helps them understand the decision.',
         },
       ],
       parts: [

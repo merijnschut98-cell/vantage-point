@@ -1821,15 +1821,15 @@ export default {
           why: 'De bouwer betaalt zelf als het langer duurt, dus hij doet precies wat er staat en niets meer. Bedenk je halverwege iets anders, dan volgt er een nieuwe prijs en een gesprek. Bij betalen per uur ligt dat risico juist bij jou.',
         },
         {
-          q: 'Een bedrijf huurt software en wil na twee jaar weg. De leverancier geeft de gegevens pas na maanden terug, in een vorm die niemand kan lezen. Welke afspraak ontbrak er in het contract?',
+          q: 'Een bedrijf gaat software huren. De verkoper zegt: “De gegevens blijven van jullie, dat staat in het contract.” Wat moet er zeker nog bij staan, zodat het bedrijf na een overstap verder kan werken?',
           options: [
-            'Een SLA: hoe snel de leverancier iets moet oplossen',
-            'Een verwerkersovereenkomst: wat hij met je gegevens mag',
-            'Een exitclausule: wat je meekrijgt bij het einde',
-            'Een mijlpaalbetaling: wanneer je welk deel betaalt',
+            'Dat het bedrijf zonder boete mag opzeggen',
+            'Dat de leverancier de gegevens met niemand deelt',
+            'Hoe snel en in welke vorm het de gegevens krijgt',
+            'Dat de leverancier de gegevens nog een jaar bewaart',
           ],
-          answer: 'Een exitclausule: wat je meekrijgt bij het einde',
-          why: 'Zonder die afspraak zit je vast, ook als het contract is afgelopen. Regel dus vooraf in welke vorm je de gegevens krijgt, hoe snel en voor hoeveel geld. Een verwerkersovereenkomst gaat over de bescherming van persoonsgegevens, niet over een bruikbare kopie voor jou.',
+          answer: 'Hoe snel en in welke vorm het de gegevens krijgt',
+          why: 'Dat ze van jou zijn, betekent nog niet dat je ze hebt. Zonder deze afspraak, een exitclausule, krijg je ze misschien pas na maanden, in een vorm die niemand kan lezen. Leg ook de prijs vast. Zijn ze alleen bewaard, of mag je gratis weg, dan kun je er nog steeds niet mee werken.',
         },
         {
           q: 'Een bedrijf huurt drie pakketten via internet. In welk geval eist de privacywet (AVG) een extra contract met de leverancier, een verwerkersovereenkomst?',

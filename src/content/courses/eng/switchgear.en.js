@@ -1085,9 +1085,9 @@ export default {
         },
         {
           q: 'A substation has two transformers, each for its own half of the neighbourhood. Between the halves sits a switch: the bus coupler. It is now closed, so the halves are connected to each other. What happens if one transformer fails?',
-          options: ['Both halves go out, because the coupler passes on the fault', 'Its half goes out, until somebody opens the bus coupler', 'The other transformer then also feeds its half of the neighbourhood', 'The station battery takes over the work'],
+          options: ['Both halves go out, because the coupler passes on the fault', 'One half goes out, because the other transformer has a half of its own', 'The other transformer then also feeds its half of the neighbourhood', 'The station battery takes over the work'],
           answer: 'The other transformer then also feeds its half of the neighbourhood',
-          why: 'With the coupler closed both transformers are connected. If one fails, the other carries on; opening it would cut that half off. The price: in a short circuit they both supply current too, so it gets heavier.',
+          why: 'With the coupler closed the two halves are joined. If one transformer fails, the other carries on, provided it has enough power. With the coupler open, that half does go out. The price of closed: in a short circuit they both supply current, so it gets heavier.',
         },
         {
           q: 'A substation has a battery for when normal power fails. What runs on that battery?',

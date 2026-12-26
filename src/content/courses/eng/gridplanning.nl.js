@@ -2456,9 +2456,9 @@ export default {
         },
         {
           q: 'Het net is vol, maar een batterij-eigenaar mag toch aansluiten. In het contract staat dat hij 85% van de uren in het jaar zeker stroom mag afnemen en leveren. Wat merkt hij daarvan?',
-          options: ['Hij mag hooguit 85% van zijn vermogen gebruiken', 'Hij krijgt soms te horen dat hij de volgende dag niet mag', 'Hij staat in de avondspits een paar uur per dag stil', 'Hij moet stoppen zodra zijn uren voor dat jaar op zijn'],
+          options: ['Hij mag hooguit 85% van zijn vermogen gebruiken', 'Hij krijgt soms te horen dat hij de volgende dag niet mag', 'Hij mag in de winter niet, want dan is het net het drukst', 'Hij moet stoppen zodra zijn uren voor dat jaar op zijn'],
           answer: 'Hij krijgt soms te horen dat hij de volgende dag niet mag',
-          why: 'De 85% gaat over uren, niet over vermogen. In de andere 15%, tot zo’n 1.300 uur per jaar, mag de netbeheerder hem beperken, minstens een dag vooraf aangekondigd. Wanneer, dat hangt af van hoe druk het net is. In ruil hoeft de eigenaar niet jaren op een plek te wachten.',
+          why: 'De 85% gaat over uren, niet over vermogen. In de andere 15%, tot zo’n 1.300 uur per jaar, mag de netbeheerder hem beperken als het net druk is, minstens een dag vooraf aangekondigd. Een hele winter past daar niet in: dat is een kwart van het jaar. In ruil wacht de eigenaar geen jaren op een plek.',
         },
         {
           q: 'Een netbeheerder kijkt wanneer een batterij een vol stroomnet echt helpt. In welke gevallen is dat zo? Kies alle juiste antwoorden.',

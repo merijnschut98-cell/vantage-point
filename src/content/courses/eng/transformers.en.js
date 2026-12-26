@@ -1285,11 +1285,11 @@ export default {
           why: 'If the ranking without age still matches the real failures, the other data say something too. If it falls apart, your colleague is right and you might as well sort by age.',
         },
         {
-          q: 'Two transformers are in equally poor condition and equally likely to fail soon. The older one supplies a few garages, the other, ten years younger, a hospital. You can replace one now. Which one?',
-          options: ['It does not matter, because they are equally poor', 'The older one, because it will give up first', 'The older one, because it was written off long ago', 'The younger one, because failure is worst there'],
-          answer: 'The younger one, because failure is worst there',
+          q: 'Two transformers are in equally poor condition and equally likely to fail soon. The older one feeds 2,000 homes, but a nearby substation can take those over. The other, ten years younger, feeds 300 homes without backup. You can replace one now. Which one?',
+          options: ['It does not matter, because they are equally poor', 'The older one, because it feeds the most homes', 'The older one, because it was written off long ago', 'The younger one, because nothing backs it up'],
+          answer: 'The younger one, because nothing backs it up',
           hint: 'Both scores are equal. Look at what differs between the two places.',
-          why: 'The chance is equal, so age does not decide here. The consequence is not equal: a hospital without power is much worse than a garage. Risk is chance times consequence. So the same poor transformer can be urgent in one place and not in another.',
+          why: 'The chance of failure is equal, so the consequence decides. If the older one fails, the nearby substation takes over the 2,000 homes. If the younger one fails, 300 homes have no power until it is replaced. Risk is chance times consequence, and the consequence also depends on whether there is a backup.',
         },
         {
           q: 'A grid operator gives each transformer a score from 0 to 100 for its condition. Nobody knows yet how often a transformer with score 80 really fails. How do you turn the score into a probability?',

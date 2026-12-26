@@ -3566,7 +3566,7 @@ export default {
           ],
           "answer": "Tot maandag 00:00",
           "hint": "Welk werk komt er nog nadat je besluit terug te gaan, en wanneer moeten de lijnen draaien?",
-          "why": "Reken terug vanaf maandag 06:00: 2 uur controleren en 4 uur terugzetten, samen 6 uur, dus middernacht. Wie tot 02:00 wacht, vergeet het controleren en start met een versie waarvan niemand weet of ze werkt."
+          "why": "Reken terug vanaf maandag 06:00: 2 uur controleren en 4 uur terugzetten, samen 6 uur. Dan kom je op 00:00, in de nacht van zondag op maandag. Wie tot 02:00 wacht, vergeet het controleren en start met een versie waarvan niemand weet of ze werkt."
         },
         {
           "q": "Software staat vaak in vier aparte omgevingen: ontwikkeling, test, acceptatie en productie (samen OTAP). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",

@@ -2656,7 +2656,7 @@ export default {
           q: 'In a grid operator’s programme three workstreams know little about each other. A problem that affects all three takes weeks to reach the right person. What helps most?',
           options: ['An extra stand-up of fifteen minutes within the workstreams', 'A digital archive that holds the programme’s decisions', 'A separate steering group and sponsor per workstream', 'An obeya, with the boards of the three side by side'],
           answer: 'An obeya, with the boards of the three side by side',
-          why: 'An obeya, “big room”, shows everything in one place, so problems surface quickly. Extra meetings or archives do not make problems visible.',
+          why: 'An obeya (“big room”) puts the boards of the three workstreams next to each other. If a problem affects all three, that stands out at once. An extra stand-up stays within one workstream, and you only search an archive once you know something is wrong.',
         },
       ],
       practice: [

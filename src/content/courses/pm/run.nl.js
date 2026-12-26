@@ -2656,7 +2656,7 @@ export default {
           q: 'Bij een programma van een netbeheerder weten drie werkstromen weinig van elkaar. Een probleem dat ze alle drie raakt, ligt pas na weken bij de juiste persoon. Wat helpt het meest?',
           options: ['Een extra stand-up van een kwartier binnen de werkstromen', 'Een digitaal archief met de besluiten van het programma', 'Een aparte stuurgroep en sponsor per werkstroom', 'Een obeya, met de borden van de drie bij elkaar'],
           answer: 'Een obeya, met de borden van de drie bij elkaar',
-          why: 'Een obeya, “grote kamer”, laat alles op één plek zien, zodat problemen snel boven komen. Extra overleggen of archieven maken problemen niet zichtbaar.',
+          why: 'Een obeya (“grote kamer”) hangt de borden van de drie werkstromen naast elkaar. Raakt een probleem ze alle drie, dan valt dat meteen op. Een extra stand-up blijft binnen één werkstroom, en in een archief zoek je pas als je al weet dat er iets is.',
         },
       ],
       practice: [

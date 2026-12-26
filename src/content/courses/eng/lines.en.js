@@ -1225,7 +1225,7 @@ export default {
           q: 'A cobot works next to people without a fence. What usually limits its speed?',
           options: ['How hard it may hit a person in a collision', 'How fast its camera recognises a person next to it', 'How heavy the product in its gripper may be', 'How fast the people next to it can work'],
           answer: 'How hard it may hit a person in a collision',
-          why: 'Contact is allowed only below limits per body region, and that usually means moving slowly.',
+          why: 'Without a fence the cobot can always hit someone. For each body region there is a limit to how hard that may be. The faster the arm, the harder the blow, so it usually moves slowly. A camera or a light product does not take that limit away.',
         },
       ],
       parts: [

@@ -3095,13 +3095,13 @@ export default {
         {
           q: 'Een fabriek gebruikt ongeveer twee filters per week. Een bestelling komt na drie weken binnen. Wanneer bestel je nieuwe filters?',
           options: [
-            'Als het laatste filter uit het schap gaat',
+            'Als er nog vijf filters in het schap liggen',
             'Als er nog twee filters in het schap liggen',
             'Als er nog zeven filters in het schap liggen',
             'Op de eerste van de maand, hoeveel er ook liggen',
           ],
           answer: 'Als er nog zeven filters in het schap liggen',
-          why: 'Tijdens de levertijd gebruik je nog zes filters. Daar komt een kleine marge bij, dus zeven. Die voorraad heet het bestelpunt. Bestel je pas bij twee, dan is het schap na een week leeg en wacht je nog twee weken.',
+          why: 'Tijdens de levertijd gebruik je nog zes filters. Daar komt een kleine marge bij, dus zeven. Die voorraad heet het bestelpunt. Bestel je bij vijf, dan grijp je in de derde week mis. Bij twee is het schap na een week al leeg.',
         },
       ],
       practice: [
@@ -3273,7 +3273,7 @@ export default {
           why: 'De €120.000 krijg je met geen enkele keuze terug. Vergelijk alleen wat repareren en vervangen vanaf nu kosten. Zulk uitgegeven geld heet sunk cost, en het voelt als een reden om door te gaan terwijl het dat niet is.',
         },
         {
-          q: 'Je moet kiezen: een machine repareren of een nieuwe kopen. In de berekening staat dat elk uur stilstand €3.000 aan gemiste verkoop kost. De lijn heeft ruimte over. Welke vraag stel je eerst?',
+          q: 'Je moet kiezen: een machine repareren of een nieuwe kopen. In de berekening staat dat elk uur stilstand €3.000 aan gemiste verkoop kost. De lijn kan meer maken dan klanten nu bestellen. Welke vraag stel je eerst?',
           options: [
             'Hoe lang gaat de nieuwe machine mee?',
             'Hoeveel uur per jaar staat de oude machine stil?',
@@ -3281,7 +3281,7 @@ export default {
             'Lopen we bij stilstand echt verkoop mis?',
           ],
           answer: 'Lopen we bij stilstand echt verkoop mis?',
-          why: 'Een lijn met ruimte over kan het verloren uur later inhalen. Dan mis je geen verkoop en betaal je misschien alleen overwerk. Ook met het juiste aantal uren stilstand klopt de som dan niet. Controleer dus eerst het bedrag dat de uitkomst bepaalt.',
+          why: 'Zo’n lijn kan het verloren uur later inhalen. Dan mis je geen verkoop en betaal je misschien alleen overwerk. Ook met het juiste aantal uren stilstand klopt de som dan niet. Controleer dus eerst het bedrag dat de uitkomst bepaalt.',
         },
         {
           q: 'Je vergelijkt twee pompen op levensduurkosten (LCC) voor een investeringsvoorstel. Wat heeft die vergelijking vooral nodig om eerlijk te zijn?',

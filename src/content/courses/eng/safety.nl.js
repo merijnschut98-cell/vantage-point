@@ -583,11 +583,11 @@ export default {
           why: 'In Flixborough (1974) bezweek zo’n tijdelijke leiding, en kwamen 28 mensen om. “Het is maar voor even” voelt klein, dus de controle schiet erbij in. Spreek daarom vooraf een toets, een einddatum en een eigenaar af.',
         },
         {
-          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek. Nu volgt de opstartcontrole. Wat doe je daarbij?',
+          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek en een extra noodstop. Nu volgt de opstartcontrole. Wat doe je daarbij?',
           hint: 'Kijk naar de naam: vlak voor de start. Wat kun je juist dan nog zelf zien, op de plek?',
-          options: ['Je vraagt het projectteam of de punten zijn afgevinkt', 'Je vraagt de leverancier om een verklaring dat de lijn veilig is', 'Je laat de lijn een uur proefdraaien en kijkt of het misgaat', 'Je loopt langs de lijn en bekijkt zelf of het er staat'],
-          answer: 'Je loopt langs de lijn en bekijkt zelf of het er staat',
-          why: 'Op papier is een punt snel afgevinkt. Vlak voor de start kun je zelf zien of het hek er echt staat. Ontbreekt er iets, dan is er nog niemand in gevaar geweest. Een proefdag komt pas daarna.',
+          options: ['Je vraagt het projectteam of de punten zijn afgevinkt', 'Je vraagt de leverancier om een verklaring dat de lijn veilig is', 'Je laat de lijn een uur proefdraaien en kijkt of het misgaat', 'Je loopt langs de lijn en kijkt zelf of alles er is en werkt'],
+          answer: 'Je loopt langs de lijn en kijkt zelf of alles er is en werkt',
+          why: 'Op papier is een punt snel afgevinkt. Bij de lijn zie je of het hek er staat en of de noodstop werkt. Ontbreekt er iets, dan start de lijn niet. Eerst proefdraaien is gevaarlijk: je merkt dan pas dat er een hek mist als er iemand bij kan. Een verklaring van de leverancier gaat niet over jullie eigen punten.',
         },
         {
           lintOk: 'The permit signature is a barrier that is on paper, the near miss of the question.', q: 'Een fabriek wil met minder mensen en minder papier werken. Bij welke verandering verdwijnt er veiligheid zonder dat iemand het in een document kan terugzien?',

@@ -1818,15 +1818,15 @@ export default {
           why: 'The builder pays when it takes longer, so it does what is written and nothing more. If you think of something else halfway, a new price and a discussion follow. When paying per hour that risk lies with you.',
         },
         {
-          q: 'A company rents software and wants to leave after two years. The supplier returns the data only after months, in a form nobody can read. Which agreement was missing from the contract?',
+          q: 'A company is going to rent software. The salesman says: “The data stay yours, that is in the contract.” What else must certainly be in it, so that the company can work on after a switch?',
           options: [
-            'An SLA: how fast the supplier must solve a problem',
-            'A processing agreement: what they may do with your data',
-            'An exit clause: what you take with you at the end',
-            'A milestone payment: when you pay which part',
+            'That the company may cancel without a penalty',
+            'That the supplier shares the data with nobody',
+            'How fast and in what form it gets the data',
+            'That the supplier keeps the data for another year',
           ],
-          answer: 'An exit clause: what you take with you at the end',
-          why: 'Without that agreement you are stuck, even when the contract has ended. So arrange beforehand in which form you get the data, how fast and for how much money. A processing agreement is about protecting personal data, not about a usable copy for you.',
+          answer: 'How fast and in what form it gets the data',
+          why: 'That they are yours does not mean you have them. Without this agreement, an exit clause, you may get them only after months, in a form nobody can read. Fix the price too. If they are merely stored, or you may leave for free, you still cannot work with them.',
         },
         {
           q: 'A company rents three packages over the internet. In which case does the privacy law (GDPR) require an extra contract with the supplier, a data processing agreement?',

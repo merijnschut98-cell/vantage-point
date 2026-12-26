@@ -1287,11 +1287,11 @@ export default {
           why: 'Klopt de ranglijst zonder leeftijd nog met de echte storingen, dan zeggen de andere gegevens ook iets. Zakt hij in elkaar, dan heeft je collega gelijk en kun je net zo goed op leeftijd sorteren.',
         },
         {
-          q: 'Twee transformatoren zijn even slecht en gaan even waarschijnlijk binnenkort stuk. De oudste geeft stroom aan een paar garages, de andere, tien jaar jonger, aan een ziekenhuis. Je kunt er nu één vervangen. Welke?',
-          options: ['Dat maakt niet uit, want ze zijn even slecht', 'De oudste, want die geeft het het eerst op', 'De oudste, want die is al langer afgeschreven', 'De jongste, want daar is uitval het ergst'],
-          answer: 'De jongste, want daar is uitval het ergst',
+          q: 'Twee transformatoren zijn even slecht en gaan even waarschijnlijk binnenkort stuk. De oudste voedt 2.000 huizen, maar een buurstation kan die overnemen. De andere is tien jaar jonger en voedt 300 huizen, zonder reserve. Je kunt er nu één vervangen. Welke?',
+          options: ['Dat maakt niet uit, want ze zijn even slecht', 'De oudste, want daar hangen de meeste huizen aan', 'De oudste, want die is al langer afgeschreven', 'De jongste, want daar vangt niets de uitval op'],
+          answer: 'De jongste, want daar vangt niets de uitval op',
           hint: 'De scores zijn gelijk. Kijk naar wat er verschilt tussen de twee plekken.',
-          why: 'De kans is gelijk, dus de leeftijd geeft hier niet de doorslag. Het gevolg is niet gelijk: een ziekenhuis zonder stroom is veel erger dan een garage. Risico is kans maal gevolg. Dezelfde slechte transformator kan dus op de ene plek haast hebben en op de andere niet.',
+          why: 'De kans op uitval is gelijk, dus het gevolg beslist. Valt de oudste uit, dan neemt het buurstation de 2.000 huizen over. Valt de jongste uit, dan zitten 300 huizen zonder stroom tot hij vervangen is. Risico is kans maal gevolg, en bij het gevolg telt ook of er reserve is.',
         },
         {
           q: 'Een netbeheerder geeft elke transformator een score van 0 tot 100 voor zijn conditie. Hoe vaak een transformator met score 80 echt kapotgaat, weet nog niemand. Hoe maak je van de score een kans?',

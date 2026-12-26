@@ -1800,15 +1800,15 @@ export default {
           why: 'The limit is below almost every plan, so in practice the teams choose nothing and wait for a decision again. If the limit is far too high, management no longer sees anything. Set it so that just the really big work comes past.',
         },
         {
-          q: 'A director wants to spend all of this half year’s money on today’s product. New ideas come “if we have time left”. Which agreement about the money prevents that nothing new ever comes?',
+          q: 'A director wants to spend all of this half year’s money on today’s product. New ideas come “if we have time left”. Which agreement about the money makes sure that something new does come?',
           options: [
             'A fixed share of the money goes to ideas for later',
-            'New ideas get the money that is left over at the end',
+            'A new idea gets money as soon as management likes it',
             'New ideas get priority as soon as they are well worked out',
-            'Management looks at the new ideas at the end of the year',
+            'Management looks at the new ideas once a quarter',
           ],
           answer: 'A fixed share of the money goes to ideas for later',
-          why: 'There is hardly ever money or time left, so without a fixed share nothing new comes and someone else overtakes you. SAFe calls this investment horizons: money for what is new, what runs now and what stops. Without money nobody works out an idea well either.',
+          why: 'A new idea keeps losing to today’s product, because that earns money now. Looking more often or working it out better then helps little: the money is already gone. A fixed share cannot be eaten up. SAFe calls this investment horizons: money for what is new, what runs now and what stops.',
         },
         {
           q: 'For half a year eight teams have spent 85% of their time on new functions and just 5% on the technical base underneath. Measurement data comes in wrong more and more often. Which change tackles the cause best?',
@@ -2431,7 +2431,7 @@ export default {
             'Try the software on a station of another grid operator',
           ],
           answer: 'Connect the unit to a computer that imitates the station',
-          why: 'The control unit notices no difference: it gets the same signals as in a real station. This way you find faults every two weeks, instead of all at once after five months. Reading the code helps, but then you do not see it run.',
+          why: 'The unit gets the same signals as in a real station. This way you find faults every two weeks, instead of all at once after five months. Trying new software on a station in service is dangerous and can leave customers without power. Reading the code helps, but then you do not see it run.',
         },
       ],
       parts: [
@@ -2674,15 +2674,15 @@ export default {
       title: 'Setting up and steering a hybrid approach',
       pre: [
         {
-          q: 'A grid operator decides today whether to order 200 new stations. Management goes through a list of 36 documents, and they are all there. “Then we can sign,” says the director. What do you ask first?',
+          q: 'A grid operator decides today whether to order 200 new stations. Management goes through a list of 36 documents. They are all there, with the right signatures. “Then we can order,” says the director. What do you ask first?',
           options: [
             'Whether there are documents that are not on the list',
-            'Whether the right people have signed the documents',
-            'What went wrong when a station was tried out',
+            'Whether these are the latest versions of the documents',
+            'Whether a station has been tested, and what went wrong',
             'Whether the supplier can deliver the 200 stations at once',
           ],
-          answer: 'What went wrong when a station was tried out',
-          why: 'All the papers can be right while the station failed in a trial. After the order such a fault has to be repaired two hundred times. That is why management must now hear what was tested. Another signature or more paper does not tell them that.',
+          answer: 'Whether a station has been tested, and what went wrong',
+          why: 'The papers can be right while the station failed in a trial. After the order you have to repair such a fault two hundred times. That is why management must now hear what was tested. More paper, or a newer version, does not tell them that.',
         },
       ],
       parts: [

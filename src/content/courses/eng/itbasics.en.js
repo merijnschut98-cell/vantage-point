@@ -3566,7 +3566,7 @@ export default {
           ],
           "answer": "Until Monday 00:00",
           "hint": "After choosing to go back, what work still has to be done, and by when must the lines run?",
-          "why": "Count back from Monday 06:00: 2 hours of checking and 4 hours of restoring, 6 hours together, so midnight. If you wait until 02:00 you forget the checking and start with a version nobody knows is working."
+          "why": "Count back from Monday 06:00: 2 hours of checking and 4 hours of restoring, 6 hours together. That brings you to 00:00, in the night from Sunday to Monday. If you wait until 02:00 you forget the checking and start with a version nobody knows is working."
         },
         {
           "q": "Software is often set up in four separate environments: development, test, acceptance and production (together DTAP). Which statements about them are true? Select all that apply.",

@@ -1803,12 +1803,12 @@ export default {
           q: 'Een directeur wil al het geld van dit halfjaar uitgeven aan het product van nu. Nieuwe ideeën komen “als we tijd over hebben”. Welke afspraak over het geld voorkomt dat er nooit iets nieuws komt?',
           options: [
             'Een vast deel van het geld gaat naar ideeën voor later',
-            'Nieuwe ideeën krijgen het geld dat aan het eind overblijft',
+            'Een nieuw idee krijgt geld zodra de directie het goed vindt',
             'Nieuwe ideeën krijgen voorrang zodra ze goed zijn uitgewerkt',
-            'De directie bekijkt aan het eind van het jaar de nieuwe ideeën',
+            'De directie bekijkt eens per kwartaal de nieuwe ideeën',
           ],
           answer: 'Een vast deel van het geld gaat naar ideeën voor later',
-          why: 'Geld of tijd over is er bijna nooit, dus zonder vast deel komt er niets nieuws en haalt een ander je in. SAFe noemt dit investeringshorizons: geld voor wat nieuw is, wat nu loopt en wat stopt. Zonder geld werkt ook niemand een idee goed uit.',
+          why: 'Een nieuw idee verliest het steeds van het product van nu, want dat brengt vandaag geld op. Vaker kijken of beter uitwerken helpt dan weinig: het geld is al weg. Een vast deel kan niemand opsnoepen. SAFe noemt dit investeringshorizons: geld voor wat nieuw is, wat nu loopt en wat stopt.',
         },
         {
           q: 'Acht teams besteden al een halfjaar 85% van hun tijd aan nieuwe functies en maar 5% aan de technische basis eronder. Meetgegevens komen steeds vaker verkeerd binnen. Welke aanpassing pakt de oorzaak het best aan?',
@@ -2431,7 +2431,7 @@ export default {
             'De software proberen op een station van een andere netbeheerder',
           ],
           answer: 'Het kastje aansluiten op een computer die het station nabootst',
-          why: 'Het kastje merkt geen verschil: het krijgt dezelfde signalen als in een echt station. Zo vind je om de twee weken fouten, in plaats van alle tegelijk na vijf maanden. De code lezen helpt, maar dan zie je haar niet draaien.',
+          why: 'Het kastje krijgt dezelfde signalen als in een echt station. Zo vind je om de twee weken fouten, in plaats van alle tegelijk na vijf maanden. Nieuwe software proberen op een station dat in bedrijf is, is gevaarlijk en kan klanten zonder stroom zetten. De code lezen helpt, maar dan zie je haar niet draaien.',
         },
       ],
       parts: [
@@ -2674,15 +2674,15 @@ export default {
       title: 'Een hybride aanpak inrichten en besturen',
       pre: [
         {
-          q: 'Een netbeheerder besluit vandaag of hij 200 nieuwe stations bestelt. De directie loopt een lijst van 36 documenten na, en die zijn er allemaal. “Dan kunnen we tekenen”, zegt de directeur. Wat vraag je eerst nog?',
+          q: 'Een netbeheerder besluit vandaag of hij 200 nieuwe stations bestelt. De directie loopt een lijst van 36 documenten na. Ze zijn er allemaal, met de juiste handtekeningen. “Dan kunnen we bestellen”, zegt de directeur. Wat vraag je eerst nog?',
           options: [
             'Of er nog documenten zijn die niet op de lijst staan',
-            'Of de documenten door de juiste mensen zijn getekend',
-            'Wat er misging toen een station werd uitgeprobeerd',
+            'Of dit wel de nieuwste versies van de documenten zijn',
+            'Of er al een station is getest, en wat daar misging',
             'Of de leverancier de 200 stations tegelijk kan leveren',
           ],
-          answer: 'Wat er misging toen een station werd uitgeprobeerd',
-          why: 'Alle papieren kunnen kloppen terwijl het station in een proef uitviel. Na de bestelling is zo’n fout tweehonderd keer te herstellen. Daarom moet de directie nu horen wat er getest is. Nog een handtekening of nog meer papier vertelt dat niet.',
+          answer: 'Of er al een station is getest, en wat daar misging',
+          why: 'De papieren kunnen kloppen terwijl het station in een proef uitviel. Na de bestelling moet je zo’n fout tweehonderd keer herstellen. Daarom moet de directie nu horen wat er getest is. Nog meer papier, of een nieuwere versie, vertelt dat niet.',
         },
       ],
       parts: [

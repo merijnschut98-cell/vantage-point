@@ -906,15 +906,15 @@ export default {
       said: 'What you hear in projects: “I want to know now what happens in month eight. Down to the week.”',
       recall: [
         {
-          q: 'The steering group agreed that the end date may slip by one week at most. A supplier is late, and you now expect a delay of three weeks. The reserve in your schedule is used up. What do you do first?',
+          q: 'The steering group agreed that the end date may slip by one week at most. A supplier is late, and you now expect a delay of three weeks. The reserve in your schedule is used up. What do you do?',
           options: [
-            'Wait a week to see if the supplier catches up, and then report it',
-            'Report now to the steering group that you will miss the margin',
+            'First ask the supplier for a firm date, and then report it',
+            'Report it to the steering group now, even if you do not know it all',
             'Make a new schedule yourself and hand it out to the team',
-            'Ask the team to catch up the three weeks with overtime',
+            'First check whether overtime makes up the three weeks, then report it',
           ],
-          answer: 'Report now to the steering group that you will miss the margin',
-          why: 'When you see that you will go outside the agreed margin, you report it at once, so the steering group can still choose. You may not adjust the schedule yourself. Overtime is an option to put to them, not a replacement for the report.',
+          answer: 'Report it to the steering group now, even if you do not know it all',
+          why: 'Within that week you steer yourself. If you expect to go beyond it, it is up to the steering group. If you wait for a firm date or a plan with overtime, they lose time to choose. You find that out while they already know. You may not adjust the schedule yourself.',
         },
         {
           q: 'The steering group approves a change: 9 weeks of extra work on tasks that set the end date. At the end of your schedule there are 4 weeks of reserve time, the project buffer. You may use all of it for this. How far does the end date move?',
@@ -2821,7 +2821,7 @@ export default {
           why: 'With unrelated tasks one turns out worse and another better, and that helps. Here one late supplier affects all three. So the setbacks come together. A simulation that does not know that makes the same mistake.',
         },
         {
-          q: 'A colleague says about a four-month improvement project: “Done on 1 July.” You are making the schedule for the steering group. What do you do best?',
+          q: 'A colleague says about a four-month improvement project: “Done on 1 July.” You are making the schedule for the steering group. What is the best thing to do?',
           options: [
             'Ask them which date they will make with 80% certainty',
             'Have them make a full simulation of the project first',
@@ -3785,15 +3785,15 @@ export default {
           hint: 'First work out what is really left for the project.',
         },
         {
-          q: 'According to your schedule the engineer has twelve hours more work than time in week 4. The end date may not move. One of the tasks in that week need not be done until the end of week 6. What do you do?',
+          q: 'In your schedule the engineer has twelve hours too much work in week 4. Overtime is fine with her, and a colleague has time. The end date may not move. One of her tasks is not due until the end of week 6. What do you do first?',
           options: [
-            'Move the engineer’s tasks by a week, and the end with them',
-            'Bring in a second engineer and split the tasks',
+            'Move the engineer’s tasks back by a week',
+            'Bring in the colleague and split the tasks',
             'Plan that one task later, in weeks 5 and 6',
-            'Agree with the engineer that they work overtime',
+            'Agree on twelve hours of overtime with the engineer',
           ],
           answer: 'Plan that one task later, in weeks 5 and 6',
-          why: 'The task has room, so moving it removes the peak without changing the end date. Moving until the end slips is not allowed here, a second engineer costs money and learning time, and agreeing overtime bypasses their manager.',
+          why: 'That task has room, so moving it removes the peak, costs nothing and leaves the end date alone. Overtime costs money and goes through her manager, and a colleague has to learn the work first. Keep that for a week in which no task has room. If you move all the tasks, the end moves too.',
         },
         {
           q: 'An engineer works 40 hours a week, divided over two projects. By a rule of thumb from Weinberg about 20% of that time goes to switching between them. How many hours a week are left in total for the work itself?',

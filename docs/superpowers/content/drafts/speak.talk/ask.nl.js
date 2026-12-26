@@ -534,13 +534,13 @@ export default {
           q: 'Je leert Stefan om zelf na te denken, en stelt hem dus vaak open vragen. Nu belt je leidinggevende: hoeveel vis ging er vandaag doorheen? Hij wacht aan de lijn, en Stefan weet het. Wat vraag je Stefan?',
           hint: 'Wil je dat hij leert, of wil je een getal?',
           options: [
-            '“Hoe zou jij uitzoeken hoeveel vis we gebruiken?”',
+            '“Waar kun je opzoeken hoeveel vis er doorheen ging?”',
             '“Hoeveel kilo vis hebben jullie vandaag gebruikt?”',
-            '“Wat viel je vandaag op aan het visverbruik?”',
-            '“Wat vind jij een goede hoeveelheid vis per dag?”',
+            '“Vertel eens, hoe ging het vandaag met de vis?”',
+            '“Ging er vandaag meer vis doorheen dan normaal?”',
           ],
           answer: '“Hoeveel kilo vis hebben jullie vandaag gebruikt?”',
-          why: 'Je wilt een feit, en dat weet hij. Een denkvraag kost hier tijd en klinkt als een toets. Laat hem een andere keer uitzoeken hoe je zoiets bijhoudt, als er niemand aan de lijn wacht.',
+          why: 'Je wilt een getal, en dat weet hij. Een denkvraag kost hier tijd en klinkt als een toets. Vraag je of het meer was dan normaal, dan krijg je ja of nee en heb je nog geen getal. Laat hem een andere keer zelf zoeken, als er niemand aan de lijn wacht.',
         },
         {
           q: 'Een collega komt binnenrennen: “Er ligt ammoniak op de vloer bij de koelcel!” Wat doe je als eerste?',

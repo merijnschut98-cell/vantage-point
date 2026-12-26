@@ -2095,10 +2095,10 @@ export default {
       title: 'Tracking benefits across the portfolio',
       pre: [
         {
-          q: 'Three projects at one plant each report a saving of €200k in overtime. Management counts on €600k. In the books, overtime is €200k lower than last year. What is the most likely?',
-          options: ['The three projects count the same overtime', 'The saving is there, but has not been booked yet', 'Two of the three projects have saved nothing', 'The overtime is measured too roughly in the books'],
+          q: 'Three projects at one plant each report a saving of €200k in overtime. Management counts on €600k. In the books, overtime is €200k lower than last year. What is most likely?',
+          options: ['The three projects count the same overtime', 'The saving is there, but has not been booked yet', 'Two of the three projects made up their saving', 'The overtime is measured too roughly in the books'],
           answer: 'The three projects count the same overtime',
-          why: 'The overtime can only fall once. If three projects each say they did it, it looks like €600k, while €200k was saved. That is called double counting. So agree which project may count which part.',
+          why: 'The overtime can only fall once. Each team sees the same drop of €200k and calls it its own work. So it looks like €600k, without anyone making anything up. That is called double counting. So agree which project may count which part.',
         },
       ],
       parts: [

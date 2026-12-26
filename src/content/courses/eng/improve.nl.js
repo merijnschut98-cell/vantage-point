@@ -3104,13 +3104,13 @@ export default {
         {
           q: "Een operator ziet iets misgaan en trekt aan een koord om hulp te vragen. De lijn maakt een deel per minuut. Hoe snel moet de teamleider er zijn?",
           options: [
-            "Zodra zijn ronde langs de lijn klaar is",
+            "Zodra er nog een fout deel van de lijn komt",
             "Zodra de operator er zelf niet uitkomt",
             "Binnen een minuut of twee na de trek",
             "Binnen een kwartier na de trek",
           ],
           answer: "Binnen een minuut of twee na de trek",
-          why: "Met elke minuut komt er misschien een fout deel bij, dus na een kwartier al vijftien. En wie lang op hulp wacht, trekt de volgende keer niet meer. Een vuistregel is daarom een minuut of twee. Zo’n koord heet een andon.",
+          why: "Met elke minuut komt er misschien een fout deel bij. Wachten tot je er nog een ziet is dus te laat, en na een kwartier zijn het er al vijftien. Wie lang op hulp wacht, trekt de volgende keer niet meer. Een vuistregel is daarom een minuut of twee. Zo’n koord heet een andon.",
         },
         {
           q: "Op een lijn loopt dezelfde handeling steeds uit. Je wilt het aanpakken zoals Toyota dat zou doen. Wie gaat ermee aan de slag, en hoe?",

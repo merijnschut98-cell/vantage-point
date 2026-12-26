@@ -990,9 +990,9 @@ export default {
         },
         {
           q: 'Operators have cleaned their machine from top to bottom. A week later it is dirty again in the same places. What is the best next step?',
-          options: ['Find out where the dirt comes from, and put that right', 'Make a rota, so that the machine is clean weekly', 'Teach the operators how to clean a machine properly', 'Hire a cleaning crew, so that the operators can run it'],
+          options: ['Find out where the dirt comes from, and put that right', 'Make a rota, so that the machine is clean weekly', 'Agree on a standard for clean, and check against it', 'Hire a cleaning crew, so that the operators can run it'],
           answer: 'Find out where the dirt comes from, and put that right',
-          why: 'As long as the leak or the dust keeps coming, you are mopping with the tap running. A rota is useful once there is less to clean, and comes after this. In autonomous maintenance, where operators care for their own machine, this is step 2.',
+          why: 'As long as the leak or the dust keeps coming, you are mopping with the tap running. A rota or a standard is useful once there is less to clean, and comes after this. In autonomous maintenance, where operators care for their own machine, this is step 2.',
         },
         {
           q: 'Operators learn in steps to care for their own machine. A team wants to move on to the next step. How do you decide whether it is ready?',
@@ -2431,10 +2431,10 @@ export default {
           why: 'The motors still cost as much, but sit in another pot. Anyone who sees just the budget thinks maintenance has become cheaper. So ask how things are booked before you compare plants. An investment is called capex, day-to-day costs opex.',
         },
         {
-          q: 'A plant skipped its preventive maintenance for a whole year. That year there were no more breakdowns than usual. The director says: “You see, it was wasted money.” What do you answer?',
-          options: ['“True, so next year’s plan can be shorter as well.”', '“Wait: wear often gives breakdowns only later.”', '“Then this year’s breakdowns were not counted properly.”', '“True, the machines are clearly in good condition.”'],
+          q: 'A plant skipped its preventive maintenance for a whole year. That year there were no more breakdowns than usual. The director wants to go on like this: “It was wasted money.” What do you answer?',
+          options: ['“Fine, and if breakdowns go up, we start again.”', '“Wait: wear often gives breakdowns only later.”', '“Then this year’s breakdowns were not counted properly.”', '“Fine, the machines could clearly do with less.”'],
           answer: '“Wait: wear often gives breakdowns only later.”',
-          why: 'Wear goes on, even when nobody looks. So one quiet year proves little. Later the breakdowns come, with lost margin, rush parts, overtime and scrap on top of the repair. This year’s low costs are mostly costs you push ahead of you.',
+          why: 'Wear goes on, even when nobody looks. So one quiet year proves little. If you start again once the breakdowns come, the wear is already there. Then you pay for the repair, with lost margin, rush parts, overtime and scrap on top. So today’s saving is mostly a cost you push ahead of you.',
         },
       ],
       practice: [

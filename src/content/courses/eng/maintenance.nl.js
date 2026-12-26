@@ -1006,9 +1006,9 @@ export default {
         },
         {
           q: 'Operators hebben hun machine van boven tot onder schoongemaakt. Een week later is ze op dezelfde plekken weer vies. Wat is de beste volgende stap?',
-          options: ['Uitzoeken waar het vuil vandaan komt, en dat verhelpen', 'Een rooster maken, zodat de machine wekelijks schoon is', 'De operators leren hoe ze een machine goed schoonmaken', 'Een schoonmaakploeg inhuren, zodat de operators kunnen draaien'],
+          options: ['Uitzoeken waar het vuil vandaan komt, en dat verhelpen', 'Een rooster maken, zodat de machine wekelijks schoon is', 'Een norm voor schoon afspreken, en daarop controleren', 'Een schoonmaakploeg inhuren, zodat de operators kunnen draaien'],
           answer: 'Uitzoeken waar het vuil vandaan komt, en dat verhelpen',
-          why: 'Zolang het lek of het stof blijft komen, dweil je met de kraan open. Een rooster is nuttig als er minder te poetsen valt, en komt daarna. In autonoom onderhoud, waarbij operators zelf voor hun machine zorgen, is dit stap 2.',
+          why: 'Zolang het lek of het stof blijft komen, dweil je met de kraan open. Een rooster of een norm is nuttig als er minder te poetsen valt, en komt daarna. In autonoom onderhoud, waarbij operators zelf voor hun machine zorgen, is dit stap 2.',
         },
         {
           q: 'Operators leren in stappen om zelf voor hun machine te zorgen. Een team wil door naar de volgende stap. Hoe beslis je of het daar klaar voor is?',
@@ -2454,10 +2454,10 @@ export default {
           why: 'De motoren kosten nog evenveel, maar staan in een ander potje. Wie alleen het budget ziet, denkt dat onderhoud goedkoper is geworden. Vraag dus hoe er wordt geboekt voordat je fabrieken vergelijkt. Een investering heet capex, dagelijkse kosten heten opex.',
         },
         {
-          q: 'Een fabriek sloeg een jaar lang het preventief onderhoud over. Er waren dat jaar niet meer storingen dan anders. De directeur zegt: “Zie je wel, het was weggegooid geld.” Wat antwoord je?',
-          options: ['“Klopt, dan kan het onderhoudsplan voor volgend jaar ook korter.”', '“Wacht even: slijtage geeft vaak pas later storingen.”', '“Dan zijn de storingen van dit jaar niet goed geteld.”', '“Klopt, de machines zijn blijkbaar in goede conditie.”'],
+          q: 'Een fabriek sloeg een jaar lang het preventief onderhoud over. Er waren dat jaar niet meer storingen dan anders. De directeur wil zo doorgaan: “Het was weggegooid geld.” Wat antwoord je?',
+          options: ['“Prima, en komen er meer storingen, dan beginnen we weer.”', '“Wacht even: slijtage geeft vaak pas later storingen.”', '“Dan zijn de storingen van dit jaar niet goed geteld.”', '“Prima, de machines konden blijkbaar met minder toe.”'],
           answer: '“Wacht even: slijtage geeft vaak pas later storingen.”',
-          why: 'De slijtage gaat door, ook als niemand kijkt. Eén rustig jaar bewijst dus weinig. Later komen de storingen, met gemiste marge, spoedonderdelen, overwerk en afkeur bovenop de reparatie. De lage kosten van dit jaar zijn vooral kosten die je doorschuift.',
+          why: 'De slijtage gaat door, ook als niemand kijkt. Eén rustig jaar bewijst dus weinig. Begin je pas weer als de storingen komen, dan is de slijtage er al. Dan betaal je de reparatie, met gemiste marge, spoedonderdelen, overwerk en afkeur erbij. De besparing van nu schuif je dus vooral door.',
         },
       ],
       practice: [

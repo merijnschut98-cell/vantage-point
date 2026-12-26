@@ -2451,9 +2451,9 @@ export default {
         },
         {
           q: 'The grid is full, but a battery owner may still connect. The contract says that in 85% of the hours of the year he can be sure of taking and supplying power. What does he notice of that?',
-          options: ['He may use at most 85% of his power', 'He sometimes hears that he may not run the next day', 'He stands still for a few hours a day in the evening peak', 'He has to stop as soon as his hours for that year are used up'],
+          options: ['He may use at most 85% of his power', 'He sometimes hears that he may not run the next day', 'He may not run in winter, when the grid is busiest', 'He has to stop as soon as his hours for that year are used up'],
           answer: 'He sometimes hears that he may not run the next day',
-          why: 'The 85% is about hours, not about power. In the other 15%, up to about 1,300 hours a year, the grid operator may limit him, announced at least a day ahead. When, depends on how busy the grid is. In return the owner does not have to wait years for a place.',
+          why: 'The 85% is about hours, not about power. In the other 15%, up to about 1,300 hours a year, the grid operator may limit him when the grid is busy, with a day’s notice. A whole winter does not fit in that: it is a quarter of the year. In return the owner gets a place years sooner.',
         },
         {
           q: 'A grid operator looks at when a battery really helps a full power grid. In which cases is that so? Select all that apply.',

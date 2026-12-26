@@ -1747,15 +1747,15 @@ export default {
           "why": "The money that is gone does not come back whatever you decide. Only what finishing still costs and still returns belongs in the choice; comparing with what the cell has already cost still counts the money already spent."
         },
         {
-          "q": "The client stops a project after four months that was agreed for nine. You draw up the final invoice. Where do you look up what they have to pay now?",
+          "q": "The client stops a project after four months that was agreed for nine. You draw up the final invoice. What do they have to pay now?",
           "options": [
-            "In the project charter, with the project planning",
-            "In the business case, with the costs of the project",
-            "In the contract, in the early termination clause",
-            "In the contract, with the price for nine months"
+            "Four ninths of the price, as four months have passed",
+            "Nothing more, because they do not get the end result",
+            "The amount that the contract sets for stopping early",
+            "The whole price, because nine months were agreed"
           ],
-          "answer": "In the contract, in the early termination clause",
-          "why": "The early termination clause says what is invoiced after a premature stop, often the work done plus a notice period. The price for nine months no longer applies. Who decides to stop is the steering group’s business, not the contract’s."
+          "answer": "The amount that the contract sets for stopping early",
+          "why": "Many contracts have an early termination clause: often the client pays the work done plus a notice period. Four ninths sounds fair, but then you forget that period, and perhaps most of the work was at the start. So look in the contract first, and there is no quarrel about the amount."
         },
         {
           "q": "A project is putting three machines together in one work cell. Halfway through, the steering group decides to stop it. What do you do first?",
@@ -3928,10 +3928,10 @@ export default {
             "Mention it, and explain why your firm is the best choice",
             "Have a colleague give the advice, so it does not come from you",
             "Mention it, and also show the choices without your firm",
-            "Give a discount, so that you earn less from it"
+            "Mention it, and leave the decision to the client"
           ],
           "answer": "Mention it, and also show the choices without your firm",
-          "why": "Openness and real alternatives make your advice credible: the client can also do it themselves or ask another firm. If you mention your interest and then promote your own firm, they still have nothing to choose from."
+          "why": "Mentioning it is not enough: without other choices the client can only say yes or no to you. So show that they can also do it themselves or ask another firm. Then they see that your own interest does not steer your advice. A colleague from your firm has the same interest."
         },
         {
           "q": "Your assignment is finished. The client asks whether you will stay, but neither of you knows yet whether there is still work for you. Which choice do you put to them?",

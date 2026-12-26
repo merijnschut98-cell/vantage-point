@@ -534,13 +534,13 @@ export default {
           q: 'You are teaching Stefan to think for himself, so you often ask him open questions. Now your supervisor calls: how much fish went through today? He is holding the line, and Stefan knows. What do you ask Stefan?',
           hint: 'Do you want him to learn, or do you want a number?',
           options: [
-            '“How would you find out how much fish we use?”',
+            '“Where can you look up how much fish went through?”',
             '“How many kilos of fish did you use today?”',
-            '“What did you notice about the fish we used today?”',
-            '“What do you think is a good amount of fish a day?”',
+            '“Tell me, how did it go with the fish today?”',
+            '“Did more fish go through today than normal?”',
           ],
           answer: '“How many kilos of fish did you use today?”',
-          why: 'You want a fact, and he has it. A thinking question costs time here and sounds like a test. Let him work out how to keep track of it another time, when nobody is holding the line.',
+          why: 'You want a number, and he has it. A thinking question costs time here and sounds like a test. If you ask whether it was more than normal, you get yes or no and still have no number. Let him look it up himself another time, when nobody is holding the line.',
         },
         {
           q: 'A colleague runs in: “There’s ammonia on the floor by the cold room!” What do you do first?',

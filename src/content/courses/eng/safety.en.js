@@ -583,11 +583,11 @@ export default {
           why: 'In Flixborough (1974) such a temporary pipe gave way, and 28 people died. “It is just for a while” feels small, so the check gets skipped. So agree a review, an end date and an owner beforehand.',
         },
         {
-          q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence. Now comes the pre-startup review. What do you do?',
+          q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence and an extra emergency stop. Now comes the pre-startup review. What do you do?',
           hint: 'Look at the name: just before start-up. What can you still see for yourself then, at the spot?',
-          options: ['You ask the project team whether the points are ticked off', 'You ask the supplier for a statement that the line is safe', 'You run the line for an hour and see if anything goes wrong', 'You walk the line and look for yourself whether it is there'],
-          answer: 'You walk the line and look for yourself whether it is there',
-          why: 'On paper a point is quickly ticked off. Just before start-up you can see for yourself whether the fence is really there. If something is missing, nobody has been in danger yet. A trial day comes after that.',
+          options: ['You ask the project team whether the points are ticked off', 'You ask the supplier for a statement that the line is safe', 'You run the line for an hour and see if anything goes wrong', 'You walk the line and check that it is all there and works'],
+          answer: 'You walk the line and check that it is all there and works',
+          why: 'On paper a point is quickly ticked off. At the line you see whether the fence is there and the emergency stop works. If something is missing, the line does not start. A trial run first is dangerous: you then notice a missing fence only when someone can get in. A supplier’s statement is not about your own points.',
         },
         {
           q: 'A plant wants to work with fewer people and less paper. Which change takes away safety without anyone being able to see it in a document?',

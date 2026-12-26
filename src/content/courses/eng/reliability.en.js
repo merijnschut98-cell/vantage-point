@@ -3076,9 +3076,9 @@ export default {
         },
         {
           q: 'A plant uses about two filters a week. An order arrives after three weeks. When do you order new filters?',
-          options: ['When the last filter leaves the shelf', 'When two filters are left on the shelf', 'When seven filters are left on the shelf', 'On the first of the month, however many there are'],
+          options: ['When five filters are left on the shelf', 'When two filters are left on the shelf', 'When seven filters are left on the shelf', 'On the first of the month, however many there are'],
           answer: 'When seven filters are left on the shelf',
-          why: 'During the delivery time you still use six filters. Add a small margin, so seven. That stock is called the reorder point. If you order at two, the shelf is empty after a week and you wait two more weeks.',
+          why: 'During the delivery time you still use six filters. Add a small margin, so seven. That stock is called the reorder point. If you order at five, you run out in the third week. At two, the shelf is empty after just one week.',
         },
       ],
       practice: [
@@ -3248,7 +3248,7 @@ export default {
           why: 'No choice gets you the €120,000 back. Compare only what repairing and replacing cost from now on. Money already spent like this is called a sunk cost, and it feels like a reason to carry on when it is not.',
         },
         {
-          q: 'You must choose: repair a machine or buy a new one. The calculation says every hour of downtime costs €3,000 in lost sales. The line has capacity to spare. Which question do you ask first?',
+          q: 'You must choose: repair a machine or buy a new one. The calculation says every hour of downtime costs €3,000 in lost sales. The line can make more than customers order now. Which question do you ask first?',
           options: [
             'How long does the new machine last?',
             'How many hours a year is the old machine down?',
@@ -3256,7 +3256,7 @@ export default {
             'Do we really lose sales when it stops?',
           ],
           answer: 'Do we really lose sales when it stops?',
-          why: 'A line with capacity to spare can make up the lost hour later. Then you lose no sales and may just pay overtime. Even with the right number of downtime hours the sum is then wrong. So first check the figure that decides the result.',
+          why: 'Such a line can make up the lost hour later. Then you lose no sales and may just pay overtime. Even with the right number of downtime hours the sum is then wrong. So first check the figure that decides the result.',
         },
         {
           q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need most to be fair?',
