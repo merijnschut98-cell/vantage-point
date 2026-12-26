@@ -410,7 +410,6 @@ export default {
           simpler: [
             "Think of a poster for a lost cat. It says what the cat looks like, where it was seen and when it vanished. It also names the streets already searched, because they steer the search the right way.",
           ],
-          model: { id: "eng.improve.isisnot.lines", after: 0 },
           ask: ["r4"],
         },
         {
@@ -425,6 +424,7 @@ export default {
           simpler: [
             "Think of the spot-the-difference puzzle. You do not study each picture on its own; you hold the pictures side by side and see what differs. That difference, and the moment it appeared, is your trail.",
           ],
+          model: { id: "eng.improve.isisnot.distinction", after: 0 },
           ask: ["r3"],
         },
         {
@@ -1009,7 +1009,6 @@ export default {
           simpler: [
             "Think of moving house. “Move everything” is too vague to start. So you decide what exactly has to happen, split it room by room, and agree a day for each room.",
           ],
-          model: { id: "eng.improve.breakdown.tbp", after: 0 },
           ask: ["r2"],
         },
         {
@@ -1027,6 +1026,7 @@ export default {
             "Think of a household budget that ends the month in the red. “We spend too much” helps nobody. Split the shortfall by category and you see that most of it sits in the energy bill.",
             "Think of finding your seat in a big stadium. “Somewhere in the stadium” is useless. You go from stand to row to seat, and only there do you start looking around.",
           ],
+          model: { id: "eng.improve.breakdown.gap", after: 1 },
           ask: ["r1", "r0", "r4"],
         },
         {
@@ -2080,16 +2080,16 @@ export default {
           why: "Sorting holds back bad parts, but the process keeps making them. And people who sort never see everything. It is a good first step to protect the customer, until the cause is gone.",
         },
         {
-          q: "A customer has received bad parts and you handle it with an 8D, a fixed series of steps. Put these steps in the right order.",
+          q: "A customer reports that lids sit crooked on your jars. You handle it with an 8D, a fixed series of steps. Put what happens in the right order.",
           kind: "order",
           items: [
-            "Describe the problem in numbers",
-            "Keep the described bad parts away from the customer",
-            "With the customer protected, find the cause",
-            "Choose and prove an action against that cause",
-            "Update documents and similar processes to match it",
+            "Count: on 60 of the 800 jars the lid is crooked",
+            "Block and check all stock, at the customer too",
+            "Discover that a worn gripper puts the lid on crooked",
+            "Choose a new type of gripper and prove that it works",
+            "Have that type fitted on the other lines as well",
           ],
-          why: "Without figures you do not know which parts to hold back. Once the customer is protected, you have the calm to look for the cause. You only choose a measure when you know that cause. And you only record it, for similar processes too, when it is proven to work.",
+          why: "First you want to know how big it is and which jars it concerns. Then you protect the customer, because finding the cause takes time. You only choose another gripper once you know the old one did it. The other lines follow when the solution is proven.",
         },
         {
           q: "A customer received bad parts. The cause in the process has been found and removed. How do you make sure such a thing does not happen again? Select all that apply.",
@@ -2492,16 +2492,16 @@ export default {
           why: "You do not move machines in between other work: many people have to join in at once and the line stops for a while. A bolt, a printer or a hook can be dealt with in a normal week. A few days together like this is called a kaizen event.",
         },
         {
-          q: "A plant is going to improve one area intensively over a few days (a kaizen event). Put what happens in order.",
+          q: "In a warehouse the packing takes too long. A team is going to improve it together in one week, with a kaizen event. Put what happens in order.",
           kind: "order",
           items: [
-            "Choose the area and set a target from data",
-            "Teach the team the method and go and look together",
-            "Work out why things run the way the team saw",
-            "Try changes against those causes on the floor",
-            "Write down what worked and present it",
+            "Time how long the packing of 80 parcels takes",
+            "Go and look at the packing table with the whole team",
+            "Work out why packers walk to the boxes so often",
+            "Put the boxes beside the table and see if that helps",
+            "Record the new place of the boxes as the standard",
           ],
-          why: "Without a chosen area and a target the team does not know what to look out for. What it sees you must understand first, or you tackle the wrong thing. And what you record is what really worked when you tried it out.",
+          why: "The timing is done in the weeks before, so that the team can go and look on day 1 right away. What it sees you must understand first, or you move the wrong thing. And you only record something when the trial really made it faster.",
         },
         {
           q: "A plant is about to start kaizen events, a few days of intensive improvement in one area. What does each term that comes up mean?",
@@ -3033,6 +3033,7 @@ export default {
           simpler: [
             "Think of the rules of a board game. The pieces and the board can be copied anywhere, but the game only works when everybody plays by the same rules.",
           ],
+          model: { id: "eng.improve.system.rules", after: 0 },
           ask: ["r1"],
         },
         {

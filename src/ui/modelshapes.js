@@ -6,17 +6,18 @@
 import { W, NS, r1, el, path, line, poly, rect, arrow, wrap, text } from './modeldraw.js';
 import { stones, shrink, streammap, stopbars, melon, rings, stack, iceberg, kata, strip, pipe } from './modelscenes.js';
 import { tiles, lanes, pareto, fork, scatter, sheet } from './modelcharts.js';
+import * as lean from './modellean.js';
 
 export { MAX_HEIGHT } from './modeldraw.js';
 
-// Loop of four in a ring, clockwise from top left. link: a dashed line between two steps, through the middle.
+// A ring, clockwise. Four steps start at top left; five are smaller, start at the top and have a number.
+// link: a dashed line between two steps, through the middle.
 function loop(m, L) {
-  const C = [150, 150];
-  const R = 146;
   const k = m.steps.length;
-  const ang = (i) => ((i / k) * 2 - 0.75) * Math.PI;
+  const [cy, R, size, start, gap, height] = k > 4 ? [152, 104, 43, -0.5, 0.47, 282] : [150, 146, 46, -0.75, 0.4, 300];
+  const C = [150, cy];
+  const ang = (i) => ((i / k) * 2 + start) * Math.PI;
   const pt = (a, r = R) => [C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r];
-  const gap = 0.4;
   const out = [];
   for (let i = 0; i < k; i++) {
     const a = ang(i) + gap;
@@ -34,9 +35,10 @@ function loop(m, L) {
   m.steps.forEach((s, i) => {
     const [x, y] = pt(ang(i));
     const on = m.link && (i === m.link.from || i === m.link.to);
-    out.push(el('circle', { class: on ? 'mc-node-on' : 'mc-node', cx: r1(x), cy: r1(y), r: 46 }), ...text(x, y, L(s), { width: 86, cls: on ? 'mc-b mc-on' : 'mc-b' }));
+    out.push(el('circle', { class: on ? 'mc-node-on' : 'mc-node', cx: r1(x), cy: r1(y), r: size }), ...text(x, y, L(s), { width: 86, cls: on ? 'mc-b mc-on' : 'mc-b' }));
+    if (k > 4) out.push(...text(x, y - 29, String(i + 1), { cls: 'mc-m' }));
   });
-  return [out, 300];
+  return [out, height];
 }
 
 // Two by two. mark: a plate on the middle of the top edge. cells: [top left, top right, bottom left, bottom right]; on: the cell that stands out.
@@ -219,7 +221,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

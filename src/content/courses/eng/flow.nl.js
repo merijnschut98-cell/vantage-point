@@ -71,6 +71,7 @@ export default {
           simpler: [
             'Denk aan pakketjes die langs sorteercentra en depots reizen. Ze worden maar even gescand en ingeladen, en liggen de rest van de reis te wachten tot de volgende wagen vertrekt. De reis duurt dagen, het werk aan het pakketje bijna niets.',
           ],
+          model: { id: 'eng.flow.takt.lead', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -108,10 +109,10 @@ export default {
           why: 'Takt is de beschikbare tijd gedeeld door wat de klant vraagt. Minder stuks in dezelfde uren geeft meer tijd per stuk. De machine zelf wordt daar niet sneller of trager van.',
         },
         {
-          q: 'Een fabriek maakt metalen onderdelen. Welke van deze vier tijden is voor één onderdeel meestal veruit de langste?',
-          options: ['Cyclustijd', 'Doorlooptijd', 'Takttijd', 'Bewerkingstijd'],
-          answer: 'Doorlooptijd',
-          why: 'De doorlooptijd telt al het wachten tussen de stappen mee. Bewerken duurt vaak minuten, wachten dagen. Cyclustijd en bewerkingstijd gaan over één stap. Takttijd is het tempo waarin de klant een product nodig heeft.',
+          q: 'Een klant vraagt hoelang een onderdeel bij jullie onderweg is: van het staal dat binnenkomt tot de doos die de deur uitgaat. Welke tijd zoek je voor hem op?',
+          options: ['De cyclustijd', 'De doorlooptijd', 'De takttijd', 'De bewerkingstijd'],
+          answer: 'De doorlooptijd',
+          why: 'Tussen het staal en de doos ligt een onderdeel vooral te wachten, en alleen de doorlooptijd telt dat mee: vaak dagen. De bewerkingstijd is de paar minuten werk eraan. Cyclustijd en takt zeggen hoe vaak er een klaar is of klaar moet zijn, niet hoelang één onderdeel onderweg is.',
         },
         {
           q: 'De klant heeft iedere 60 seconden een product nodig. Eén werkplek doet er 70 seconden over. Wat betekent dat?',
@@ -250,6 +251,7 @@ export default {
             kind: 'worked',
             text: 'Een assemblagelijn voor e-bike motoren met een takt van 72 seconden. Stations: 65, 80, 50 en 70 seconden, samen 265. Station 2 zit boven de takt, dus de lijncyclus is 80 seconden: 3.600 / 80 = 45 motoren per uur in plaats van de benodigde 50.\n\nMinimaal aantal stations: 265 / 72 = 3,7, dus 4 is genoeg. Schuif 12 seconden kabels leggen van station 2 naar station 3: 65, 68, 62, 70. Het langzaamste is nu 70 seconden, onder de takt: de lijn haalt de 50 motoren per uur en het wachten is veel korter geworden.',
           },
+          model: { id: 'eng.flow.balance.yamazumi', after: 0 },
           ask: ['r4', 'c1'],
         },
       ],
@@ -359,6 +361,7 @@ export default {
           simpler: [
             'Denk aan woningbouw. De dakpannen kunnen pas op de dakbalken, en die pas op de muren. Zulke volgorde teken je met pijlen. Taken zonder pijl ertussen, zoals de tuinhekjes schilderen, doe je wanneer het uitkomt.',
           ],
+          model: { id: 'eng.flow.precedence.diagram', after: 0 },
           ask: ['r4'],
         },
         {
@@ -452,10 +455,10 @@ export default {
           why: '6 meter heen en terug kost al snel meer dan 4 seconden. Eerst de echte tijd, dan pas beslissen.',
         },
         {
-          q: 'In een schema van een montagelijn is elke taak een hokje, en sommige hokjes zijn met pijlen verbonden. Tussen taak D en taak E loopt geen pijl, ook niet via andere hokjes. Wat betekent dat voor D en E?',
-          options: ['D moet vóór E gebeuren, anders past het niet', 'D en E mogen in elke volgorde of tegelijk gebeuren', 'D en E moeten op hetzelfde station worden gedaan', 'D en E mogen niet direct naast elkaar op de lijn'],
-          answer: 'D en E mogen in elke volgorde of tegelijk gebeuren',
-          why: 'Een pijl betekent “moet vóór”. Zonder pijl is er geen volgorde afgesproken, dus de taken kunnen op elk moment of op verschillende stations tegelijk.',
+          q: 'Op een montagelijn moeten een kabel en een ventilator erin voordat de kap dichtgaat. In het volgordediagram loopt tussen de kabel en de ventilator geen pijl, ook niet via andere taken. De werkplek die beide doet, heeft te veel werk. Wat mag je doen?',
+          options: ['De kabel verplaatsen naar een werkplek na de kap', 'De ventilator aan een andere werkplek geven, vóór de kap', 'Niets, want de kabel moet er vóór de ventilator in', 'De kap eerder dichtdoen, dan is er meer tijd'],
+          answer: 'De ventilator aan een andere werkplek geven, vóór de kap',
+          why: 'Zonder pijl is er geen volgorde afgesproken, dus de kabel en de ventilator hoeven niet bij elkaar te blijven. Van allebei loopt wel een pijl naar de kap: die komt altijd als laatste.',
         },
         {
           q: 'Je verdeelt de taken over een lijn en let alleen op de volgorde: welke taak vóór welke moet. Op papier klopt het, maar op de vloer kun je de lijn zo niet neerzetten. Waar had je ook op moeten letten? Kies alle juiste antwoorden.',
@@ -1028,6 +1031,7 @@ export default {
           simpler: [
             'Denk aan de fietsketting met de zwakste schakel. Daar breekt de ketting, dus daar begin je. Je maakt die schakel schoon en strak, en pas als dat niet genoeg is, koop je nieuwe onderdelen.',
           ],
+          model: { id: 'eng.flow.toc.steps', after: 0 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1056,6 +1060,7 @@ export default {
           simpler: [
             'Denk aan de stoet van de carnavalsoptocht. De wagen vooraan bepaalt het tempo, de rest loopt erachter op dezelfde snelheid. Nieuwe groepen sluiten pas aan als er ruimte in de stoet is.',
           ],
+          model: { id: 'eng.flow.toc.subordinate', after: 0 },
           ask: ['r2', 'c1'],
         },
         {
@@ -1129,21 +1134,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Eén machine is langzamer dan de rest en houdt de hele fabriek op. Je wilt meer output, en pas geld uitgeven als het echt moet. In welke volgorde pak je het aan?',
+          q: 'In een bakkerij kan alles sneller dan de oven. De bakker wil meer brood maken en pas geld uitgeven als het echt moet. Zet haar stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Zoek uit welke machine de rest ophoudt', 'Laat die machine zonder kosten zoveel mogelijk draaien', 'Laat alle andere machines zich naar haar tempo richten', 'Is dat niet genoeg, koop dan capaciteit bij', 'Kijk welke machine nu de langzaamste is, en begin opnieuw'],
-          why: 'Eerst haal je eruit wat er al in zit. Dan zorg je dat de rest haar van werk voorziet zonder stapels te maken. Pas dan weet je of je echt moet kopen. Daarna is vaak een andere machine de langzaamste. Dit zijn de vijf focusstappen.',
+          items: ['Zien dat er steeds deeg op de oven ligt te wachten', 'De oven ook tijdens de pauze laten bakken', 'Niet meer deeg maken dan de oven aankan', 'Een tweede oven kopen, want de eerste is echt vol', 'Merken dat nu het inpakken te traag is, en daar beginnen'],
+          why: 'Eerst haal je uit de oven wat er al in zit, dat kost niets. Dan stem je het deeg erop af, anders groeit alleen de stapel. Pas als dat niet genoeg is, koop je iets. Daarna is vaak een andere stap de langzaamste. Dit zijn de vijf focusstappen.',
         },
         {
-          q: 'Bij drum-buffer-rope regel je al het werk rond de langzaamste machine van de fabriek. Welke uitleg hoort bij welk woord?',
+          q: 'In een fabriek is de lasrobot de langzaamste machine. Het werk eromheen is geregeld met drum-buffer-rope. Welk woord hoort bij welke situatie?',
           kind: 'match',
           pairs: [
-            ['Drum', 'Het tempo van de bottleneck'],
-            ['Tijdbuffer', 'Werk dat vóór de bottleneck klaarligt'],
-            ['Rope', 'Het signaal dat nieuw werk vrijgeeft'],
-            ['Benutten', 'Meer output zonder te investeren'],
+            ['Drum', 'De robot last 12 stuks per uur, dus de fabriek plant er 12'],
+            ['Tijdbuffer', 'Voor de robot ligt altijd drie uur laswerk klaar'],
+            ['Rope', 'De zaag krijgt pas staal als de robot weer ruimte heeft'],
+            ['Benutten', 'Een collega laadt de robot ook tijdens de pauze'],
           ],
-          why: 'De langzaamste machine bepaalt hoeveel er kan, dus haar tempo is het ritme voor iedereen. Een beetje werk ervoor zorgt dat ze bij een storing doordraait. Het signaal voorkomt dat er te veel werk op de vloer komt en de rij blijft groeien.',
+          why: 'De robot bepaalt hoeveel er kan, dus zijn tempo geldt voor iedereen. Het werk dat klaarligt, vangt een storing bij de zaag op. Zonder signaal naar de zaag groeit de stapel voor de robot. Doordraaien in de pauze is geen planning, maar meer halen uit wat je hebt.',
         },
       ],
       situation: {
@@ -1784,15 +1789,15 @@ export default {
       ],
       practice: [
         {
-          q: 'OEE is een score voor wat een machine goed maakt in de tijd die voor haar gepland is. Er zijn meer van zulke maten. Wat betekent elk van deze begrippen?',
+          q: 'Een fabriek wil weten hoe goed ze haar machines gebruikt. Vier collega’s stellen elk een andere vraag. Welke maat geeft het antwoord?',
           kind: 'match',
           pairs: [
-            ['TEEP', 'Score over alle uren van de week, ook nachten en weekend'],
-            ['Kalenderbezetting', 'Deel van alle uren waarin er productie gepland is'],
-            ['Lijn-OEE', 'Score voor alle machines achter elkaar samen'],
-            ['Ideale cyclustijd', 'De snelste tijd per stuk die echt is gehaald'],
+            ['TEEP', '“Kunnen we ’s nachts bijmaken, of moet er een machine bij?”'],
+            ['Kalenderbezetting', '“Welk deel van de week staat deze machine in het rooster?”'],
+            ['Lijn-OEE', '“Hoeveel goeds komt er uit de hele rij machines samen?”'],
+            ['Ideale cyclustijd', '“Hoe snel kan één stuk als alles meezit?”'],
           ],
-          why: 'Een machine kan in haar geplande uren goed scoren en toch het hele weekend stilstaan. Dat zie je aan de TEEP: OEE maal kalenderbezetting. Bij een lijn telt wat er aan het eind goed uitkomt. De ideale cyclustijd is de meetlat voor snelheid.',
+          why: 'De TEEP kijkt naar alle uren, dus ook naar nachten en weekenden waarin nog ruimte zit. De kalenderbezetting zegt alleen wat er gepland is, niet hoe goed het draait. Bij een rij machines telt wat er aan het eind goed uitkomt. En de snelste tijd per stuk is de meetlat voor snelheid.',
         },
         {
           q: 'TEEP zegt wat een machine haalt van alle uren in de week, ook nachten en weekend. Je wilt hem weten voordat je een machine koopt. Zet de stappen in de goede volgorde.',
@@ -2332,6 +2337,7 @@ export default {
           simpler: [
             'Denk aan de bevoorrading van de berghut met de helikopter. Is elke vlucht duur, dan bestel je veel per keer. Wordt de vlucht goedkoper, dan bestel je kleinere ladingen, al niet precies evenredig.',
           ],
+          model: { id: 'eng.flow.batch.eoq', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2499,6 +2505,7 @@ export default {
           simpler: [
             'Denk aan de vaste route van de afvalwagen. Het restafval wordt wekelijks opgehaald, het oud papier om de week. Zo past de route binnen de dag en blijft alles gedekt.',
           ],
+          model: { id: 'eng.flow.wheel.wheel', after: 0 },
           ask: ['r3'],
         },
         {
@@ -2513,6 +2520,7 @@ export default {
           simpler: [
             'Denk aan het schilderen van de kamers. Begin met licht, daarna donker: de kwast hoeft nauwelijks schoon. Andersom moet de roller grondig worden schoongemaakt, anders schemert de donkere verf door.',
           ],
+          model: { id: 'eng.flow.wheel.matrix', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -2565,16 +2573,16 @@ export default {
           why: 'Een korte ronde betekent vaak ombouwen, en daar is maar beperkt tijd voor. Een lange ronde betekent dat je van ieder product veel voorraad nodig hebt tot het weer aan de beurt is. Daartussen kies je. Zo’n vaste ronde heet een productwiel.',
         },
         {
-          q: 'Een fabriek plant een productwiel op een lijn met kleurstof en reiniging tussen de producten. Waarom zet je daarin licht vóór donker?',
-          options: ['Donkere producten verkopen beter als ze aan het eind van de week klaar zijn', 'Lichte kleurstof is goedkoper in grote series', 'Van licht naar donker hoeft minder gereinigd te worden dan andersom', 'De machine draait sneller op lichte kleuren'],
-          answer: 'Van licht naar donker hoeft minder gereinigd te worden dan andersom',
-          why: 'Een restje licht valt weg in donker. Een restje donker in wit is meteen afkeur.',
+          q: 'Een lijn vult elke week milde, pittige en heel pittige saus. Bij elke wissel maak je de lijn schoon. Een restje mild in pittig proeft niemand, een restje pittig in mild wel. Welke vaste volgorde kost de minste schoonmaaktijd?',
+          options: ['Mild, heel pittig, pittig, en dan weer mild', 'Heel pittig, pittig, mild, en dan weer heel pittig', 'Mild, pittig, heel pittig, en dan weer mild', 'De volgorde maakt niet uit: drie wissels per week'],
+          answer: 'Mild, pittig, heel pittig, en dan weer mild',
+          why: 'Van mild naar pittiger is een korte schoonmaak genoeg. Nu ga je maar één keer per week terug, van heel pittig naar mild. In de andere volgordes ga je twee keer terug naar milder, en dat is twee keer lang schoonmaken.',
         },
         {
-          q: 'Een machine maakt haar producten in een vaste volgorde die zich herhaalt, een productwiel. Van één product wordt maar weinig verkocht. Hoe plan je dat product meestal in?',
-          options: ['Elke tweede of vierde ronde, met wat meer voorraad', 'Elke ronde een serie, hoe klein ook', 'Nooit in het wiel; dat product plan je er los buiten om', 'Alleen als er een spoedorder voor komt'],
-          answer: 'Elke tweede of vierde ronde, met wat meer voorraad',
-          why: 'Zo kost het niet elke ronde een omstelling, en dekt een iets grotere voorraad de langere tussentijd.',
+          q: 'Een machine maakt elke week zes kleuren verf in een vaste volgorde. Van paars verkoopt de fabriek maar 40 blikken per week, en ombouwen naar paars kost twee uur. Klanten willen paars wel meteen mee kunnen nemen. Hoe plan je paars in?',
+          options: ['Om de week 80 blikken, met wat meer voorraad', '40 blikken per week, net als bij de andere kleuren', 'Eén keer per jaar 2.000 blikken, en die opslaan', 'Pas ombouwen als een klant om paars vraagt'],
+          answer: 'Om de week 80 blikken, met wat meer voorraad',
+          why: 'Zo ben je maar half zo vaak twee uur kwijt, en ligt er genoeg voor de week ertussen. Elke week kan ook, maar dat kost veel ombouwtijd voor weinig blikken. Een jaar voorraad is geld en ruimte die vastzit, en op bestelling laat je de klant wachten.',
         },
         {
           q: 'EPEI is de tijd waarin een machine al haar producten één keer heeft gemaakt. Je maakt die tijd korter. Wat gebeurt er met de series en de voorraad?',

@@ -410,7 +410,6 @@ export default {
           simpler: [
             "Denk aan de poster voor de vermiste kat. Erop staat hoe de kat eruitziet, waar die is gezien en wanneer die verdween. Ook de straten waar al gezocht is, staan erop, want die sturen de zoektocht de goede kant op.",
           ],
-          model: { id: "eng.improve.isisnot.lines", after: 0 },
           ask: ["r4"],
         },
         {
@@ -425,6 +424,7 @@ export default {
           simpler: [
             "Denk aan de zoekplaat waarop je verschillen zoekt. Je bestudeert niet elk plaatje apart, maar legt de plaatjes naast elkaar en ziet wat er anders is. Dat verschil, en het moment dat het ontstond, is je spoor.",
           ],
+          model: { id: "eng.improve.isisnot.distinction", after: 0 },
           ask: ["r3"],
         },
         {
@@ -1006,7 +1006,6 @@ export default {
           simpler: [
             "Denk aan de verhuizing. “Alles verhuizen” is te vaag om mee te beginnen. Dus bepaal je wat er precies moet gebeuren, verdeel je het kamer voor kamer en plan je voor elke kamer de dag.",
           ],
-          model: { id: "eng.improve.breakdown.tbp", after: 0 },
           ask: ["r2"],
         },
         {
@@ -1024,6 +1023,7 @@ export default {
             "Denk aan het huishoudboekje dat in de min eindigt. “We geven te veel uit” helpt niemand. Splits je het tekort per categorie, dan zie je dat het meeste in de energierekening zit.",
             "Denk aan het zoeken van je stoel in het grote stadion. “Ergens in het stadion” heeft geen zin. Je gaat van tribune naar rij naar stoel, en pas daar kijk je goed om je heen.",
           ],
+          model: { id: "eng.improve.breakdown.gap", after: 1 },
           ask: ["r1", "r0", "r4"],
         },
         {
@@ -2083,16 +2083,16 @@ export default {
           why: "Sorteren houdt slechte delen tegen, maar het proces blijft ze maken. En mensen zien bij het sorteren nooit alles. Het is een goede eerste stap om de klant te beschermen, tot de oorzaak weg is.",
         },
         {
-          q: "Een klant heeft foute delen gekregen en jullie pakken dat aan in een 8D, een vaste reeks stappen. Zet deze stappen in de goede volgorde.",
+          q: "Een klant meldt dat er deksels scheef op jullie potten zitten. Jullie pakken dat aan met een 8D, een vaste reeks stappen. Zet wat er gebeurt in de goede volgorde.",
           kind: "order",
           items: [
-            "Het probleem beschrijven in cijfers",
-            "De beschreven foute delen bij de klant weghouden",
-            "Met de klant beschermd de oorzaak zoeken",
-            "Tegen die oorzaak een maatregel kiezen en bewijzen",
-            "Documenten en vergelijkbare processen daarop aanpassen",
+            "Tellen: op 60 van de 800 potten zit het deksel scheef",
+            "Alle voorraad blokkeren en nakijken, ook bij de klant",
+            "Ontdekken dat een versleten grijper het deksel scheef zet",
+            "Een nieuw type grijper kiezen en bewijzen dat het werkt",
+            "Dat type ook op de andere lijnen laten zetten",
           ],
-          why: "Zonder cijfers weet je niet welke delen je moet tegenhouden. Is de klant beschermd, dan heb je rust om de oorzaak te zoeken. Een maatregel kies je pas als je die oorzaak kent. En je legt hem pas vast, ook voor vergelijkbare processen, als hij bewezen werkt.",
+          why: "Eerst wil je weten hoe groot het is en om welke potten het gaat. Dan bescherm je de klant, want de oorzaak zoeken kost tijd. Een andere grijper kies je pas als je weet dat de oude het deed. De andere lijnen volgen als de oplossing bewezen is.",
         },
         {
           q: "Een klant kreeg foute delen. De oorzaak in het proces is gevonden en weggehaald. Hoe zorg je dat zoiets niet nog eens gebeurt? Kies alle juiste antwoorden.",
@@ -2495,16 +2495,16 @@ export default {
           why: "Machines verplaats je niet tussendoor: veel mensen moeten tegelijk meedoen en de lijn ligt even stil. Een bout, een printer of een haak kan iemand in een gewone week aanpakken. Zo’n paar dagen samen heet een kaizen-event.",
         },
         {
-          q: "Een fabriek gaat in een paar dagen intensief één gebied verbeteren (een kaizen-event). Zet in volgorde wat er gebeurt.",
+          q: "In een magazijn duurt het inpakken te lang. Een team gaat dat in één week samen verbeteren, met een kaizen-event. Zet in volgorde wat er gebeurt.",
           kind: "order",
           items: [
-            "Het gebied kiezen en met data een doel stellen",
-            "Het team de methode leren en samen gaan kijken",
-            "Uitzoeken waarom het loopt zoals het team zag",
-            "Veranderingen tegen die oorzaken op de vloer uitproberen",
-            "Vastleggen wat werkte en dat presenteren",
+            "Van 80 pakketten meten hoe lang het inpakken duurt",
+            "Met het hele team bij de inpaktafel gaan kijken",
+            "Uitzoeken waarom inpakkers zo vaak naar de dozen lopen",
+            "De dozen naast de tafel zetten en kijken of dat scheelt",
+            "De nieuwe plek van de dozen vastleggen als standaard",
           ],
-          why: "Zonder gekozen gebied en doel weet het team niet waar het op moet letten. Wat het ziet, moet je eerst begrijpen, anders pak je het verkeerde aan. En wat je vastlegt, is wat bij het uitproberen echt werkte.",
+          why: "Meten doe je in de weken vooraf, zodat het team op dag 1 meteen kan gaan kijken. Wat het ziet, moet je eerst begrijpen, anders verplaats je het verkeerde. En je legt pas iets vast als het bij het uitproberen echt sneller ging.",
         },
         {
           q: "Een fabriek gaat beginnen met kaizen-events, een paar dagen intensief verbeteren in één gebied. Wat betekent elke term die daarbij valt?",
@@ -3033,6 +3033,7 @@ export default {
           simpler: [
             "Denk aan de regels van het bordspel. Pionnen en bord kun je overal namaken, maar het spel werkt pas als iedereen zich aan dezelfde regels houdt.",
           ],
+          model: { id: "eng.improve.system.rules", after: 0 },
           ask: ["r1"],
         },
         {
