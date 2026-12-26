@@ -176,6 +176,7 @@ export default {
           why: ['The clock in your phone is far less exact than the one in a satellite. A tiny error in time is already a large error in distance.'],
           simpler: ['You count like this in a thunderstorm too. The longer it takes between the flash and the thunder, the further away the storm is.'],
           ask: ['r1', 'c0'],
+          model: { id: 'world.how.gps.distances', after: 0 },
         },
         {
           id: 'blocked',
@@ -222,12 +223,11 @@ export default {
           why: 'The satellites get nothing from her phone. An app with permission can send the calculated position over the internet, though. If she does not want that, she checks which apps may use her location. Even with location off, the mobile network knows which mast she is on.',
         },
         {
-          q: 'In a narrow street your phone receives the signal of just two navigation satellites. That is too few to find your position. Why?',
-          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question',
-          hint: 'Each satellite gives you one distance. What do you still not know with few distances?',
-          options: ['The signal of two satellites together is too weak', 'One sends the time and the other the map, your position is missing', 'One has to come from the north and one from the south', 'With two distances there are still many places possible'],
-          answer: 'With two distances there are still many places possible',
-          why: 'Each distance rules out places. With two there are still very many left, and the error of your phone’s clock is unknown too. That is why at least four are needed. They need not come from every point of the compass.',
+          q: 'Outside, your phone receives eight navigation satellites. You walk past a tall block of flats, and it blocks the signal of two of them. What happens to your position on the map?',
+          hint: 'How many satellites does your phone need at least to do its sums?',
+          options: ['Your position vanishes until you have eight again', 'Your phone asks those two to send a stronger signal', 'Your position stands still until you are past the flats', 'Your position stays roughly right, as six is enough'],
+          answer: 'Your position stays roughly right, as six is enough',
+          why: 'Four is the minimum: three for your position, including height, and one to correct your phone’s clock. Extra satellites make it more exact, so with six it is at most a little less exact. Your phone cannot ask for anything, because it only listens.',
         },
         {
           q: 'You are standing still in a square between tall office blocks. The dot on your map jumps a few houses back and forth. What is the most likely cause?',

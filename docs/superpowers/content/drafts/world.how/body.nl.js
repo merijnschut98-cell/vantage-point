@@ -35,6 +35,7 @@ export default {
           why: ['Zo blijven zuurstofrijk en zuurstofarm bloed gescheiden. Na de longen krijgt het bloed ook een nieuwe duw, en die is nodig voor de lange weg naar je tenen.'],
           simpler: ['Denk aan een bezorger met twee vaste rondes. Eerst een korte ronde langs het magazijn om te laden, dan een lange ronde door de stad om te bezorgen. Tussendoor komt hij steeds langs hetzelfde kantoor: je hart.'],
           ask: ['r1'],
+          model: { id: 'world.how.body.circuit', after: 0 },
         },
         {
           id: 'gut',
@@ -131,16 +132,16 @@ export default {
           why: 'Zuurstof gaat door de wand van de blaasjes het bloed in. Veel kleine blaasjes hebben samen veel meer wand dan twee grote ballonnen, dus er kan meer zuurstof tegelijk doorheen. De blaasjes persen niet: de zuurstof gaat er vanzelf doorheen.',
         },
         {
-          q: 'De linkerkamer van je hart heeft een veel dikkere spierwand dan de rechterkamer. Toch pompen ze per slag evenveel bloed. Waarom moet de linkerkamer sterker zijn?',
-          hint: 'Waar gaat het bloed heen na de linkerkamer, en waarheen na de rechterkamer?',
+          q: 'Bij de huisarts nemen ze bloed af uit een ader in je arm. Je schrikt van de kleur: het is veel donkerder dan het bloed op tv. Hoe komt dat?',
+          hint: 'In een ader stroomt het bloed naar het hart toe. Waar is het dan net geweest?',
           options: [
-            'Het bloed van links moet het hele lichaam door',
-            'Links wordt de zuurstof in het bloed geperst',
-            'Links klopt het hart vaker dan rechts',
-            'Het bloed van links gaat eerst langs de longen',
+            'Het is op de terugweg en heeft zuurstof afgegeven',
+            'Het komt net uit de longen en zit vol zuurstof',
+            'Het bloed heeft in je arm te lang stilgestaan',
+            'Het begint in het buisje al meteen te stollen',
           ],
-          answer: 'Het bloed van links moet het hele lichaam door',
-          why: 'Links duwt het bloed door het hele lichaam, en dat geeft veel weerstand. Rechts hoeft het maar naar de longen, vlak naast het hart. Beide kamers kloppen tegelijk, en de zuurstof komt er al in de longen bij.',
+          answer: 'Het is op de terugweg en heeft zuurstof afgegeven',
+          why: 'In een ader stroomt bloed terug naar de rechterhelft van je hart. Onderweg heeft het zuurstof afgegeven aan je arm, en zuurstofarm bloed is donkerder rood. Na de longen is het weer helderrood. De donkere kleur is dus gewoon en geen teken dat er iets mis is.',
         },
         {
           q: 'Je eet een boterham. De voedingsstoffen moeten uit dat brood in je bloed komen, zodat je spieren ze kunnen gebruiken. Waar gebeurt dat vooral?',
@@ -774,6 +775,7 @@ export default {
           why: ['Relatief zegt hoeveel het verandert vergeleken met het begin. Absoluut zegt hoeveel mensen er echt iets van merken.'],
           simpler: ['Halve prijs klinkt goed. Bij een goedkope pen win je er bijna niets mee, bij een dure auto juist enorm veel. Vraag daarom: de helft van welk getal?'],
           ask: ['r0', 'c0'],
+          model: { id: 'world.how.claims.risk', after: 0 },
         },
         {
           id: 'designs',

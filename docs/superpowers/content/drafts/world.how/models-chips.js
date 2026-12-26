@@ -1,5 +1,4 @@
 // Draft model cards of world.how, topic chips. At wiring: move to src/content/courses/models/world.how.js, beside those of models.js.
-// The picture of a position from distances to satellites waits for a drawing of its own: see README-chips.md.
 const L = (nl, en) => ({ nl, en });
 
 export default {
@@ -23,6 +22,27 @@ export default {
       [L('Server', 'Server'), L('Bewaart de site en stuurt de pagina terug.', 'Stores the site and sends the page back.')],
     ],
     work: L('Laadt bij een klant alleen het planbord niet, terwijl mail werkt? Dan zijn de eerste stappen in orde en kijk je bij de server.', 'At a client only the planning board fails to load while email works? Then the first steps are fine and you look at the server.'),
+  },
+  'world.how.gps.distances': {
+    shape: 'distances',
+    name: L('Je plek uit drie afstanden', 'Your spot from three distances'),
+    own: true,
+    alt: L('Drie satellieten met elk een cirkel eromheen. De drie cirkels komen op één punt samen: jouw telefoon. Twee ervan kruisen ook op een ander punt.', 'Three satellites, each with a circle around it. The three circles meet at one point: your phone. Two of them also cross at another point.'),
+    draw: {
+      sats: [L('satelliet 1', 'satellite 1'), L('satelliet 2', 'satellite 2'), L('satelliet 3', 'satellite 3')],
+      distance: L('afstand', 'distance'),
+      also: L('met 1 en 2: ook hier mogelijk', 'with 1 and 2: here too'),
+      spot: L('jouw plek', 'your spot'),
+      fourth: L('een vierde zet je telefoonklok gelijk', 'a fourth sets your phone’s clock right'),
+    },
+    parts: [
+      [L('Satelliet 1', 'Satellite 1'), L('Je bent ergens op zijn cirkel.', 'You are somewhere on its circle.')],
+      [L('Satelliet 2', 'Satellite 2'), L('Met 1 en 2: ook hier mogelijk.', 'With 1 and 2: here too.')],
+      [L('Satelliet 3', 'Satellite 3'), L('Zijn cirkel laat één punt over: jouw plek.', 'Its circle leaves one point: your spot.')],
+      [L('Satelliet 4', 'Satellite 4'), L('Een vierde zet je telefoonklok gelijk.', 'A fourth sets your phone’s clock right.')],
+      [L('In het echt', 'In reality'), L('De satellieten staan hoog boven je en de cirkels zijn bollen.', 'The satellites are high above you and the circles are spheres.')],
+    ],
+    work: L('Een verdwaalde vriend staat 3 kilometer van de kerk, 2 van het station en 4 van de brug. Teken drie cirkels op de kaart: waar ze samenkomen, staat hij.', 'A lost friend is 3 kilometres from the church, 2 from the station and 4 from the bridge. Draw three circles on the map: he is where they meet.'),
   },
   'world.how.chips.chain': {
     shape: 'steps',

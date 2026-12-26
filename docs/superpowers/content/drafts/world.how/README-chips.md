@@ -76,15 +76,9 @@ Basis: server, IP-adres, DNS. Werkkennis: satellietnavigatie, Galileo, zendmast.
 
 `world.how.web.route` (steps), `world.how.chips.chain` (steps), `world.how.ai.nextword` (stack), `world.how.ai.questions` (stack), all `own: true`.
 
-GPS has no card yet: no existing shape shows it honestly. To draw, id `world.how.gps.distances`, in the part `distance`, after 0; drawing 300 wide, 370 high; tried at that size, every label fits at font 13:
+`world.how.gps.distances` (`distances`, `src/ui/modelworld.js`), built 2026-12-26, `own: true`. Three circles that meet at the phone; circles 1 and 2 also cross at an open ring. Checked against the ESA page (three for longitude, latitude and height, a fourth for the clock offset). The back says that the satellites are high above you and that the circles are really spheres.
 
-- Phone: filled accent dot at (150,185), radius 8.
-- Satellite 1 (95,125) with a circle of radius 81.4; satellite 2 (215,140), radius 79.1; satellite 3 (160,262), radius 77.6. Small dots, radius 5. The three circles meet only at the phone.
-- A thin dashed line from each satellite to the phone; one label "afstand" / "distance" at (166,232), left-aligned.
-- An open ring, radius 5, at (163,80): the other point where circles 1 and 2 meet. A line up from it to (163,28), label centred at (150,20): "met 1 en 2: ook hier mogelijk" / "with 1 and 2: here too".
-- "Satelliet 1" right-aligned at (86,129), "Satelliet 2" left-aligned at (224,144), "Satelliet 3" centred at (160,284). "Jouw plek" / "Your spot" centred at (38,246), with a line from (56,232) to (142,189).
-- Under it, centred at (150,362): "Een vierde zet de klok van je telefoon gelijk" / "A fourth sets your phone's clock right".
-- No arrows and no order: the circles are distances, not signals. The back says: this is a flat drawing. In reality the satellites are high above you and the circles are spheres. Three distances give your spot, a fourth satellite corrects the phone's clock.
+Question changed in `gps`: r1 (was: why two satellites are too few; the card answers that) is now what happens when a block of flats takes away two of eight. The ESA page says that four is the minimum and that more is more exact.
 
 Footprint, 0.24 watt-hours next to a lamp: own arithmetic, 0.24 / 10 watt = 0.024 hour, about a minute and a half.
 

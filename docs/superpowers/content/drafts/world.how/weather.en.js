@@ -45,6 +45,7 @@ export default {
           why: ['Warm air is lighter than cold air. Where the two meet, the warm air goes up, cools and makes clouds and rain.'],
           simpler: ['Picture a slope of cold air. The warm air slowly slides up it. Far ahead you already see the highest, thinnest clouds.'],
           ask: ['r2', 'c1'],
+          model: { id: 'world.how.sky.front', after: 0 },
         },
         {
           id: 'place',
@@ -89,12 +90,11 @@ export default {
           why: 'Warm air is light and rises. Higher up it cools and can hold less water vapour. You cannot see vapour itself: a cloud is made of droplets or ice. Air that sinks gets warmer and drier instead.',
         },
         {
-          q: 'You are working outside on a building site. This morning you saw thin, high cloud, and now it has been drizzling for hours. The forecast says a warm front is passing. What usually follows?',
-          hint: 'A front is a border between warm and cold air. Which air comes after the warm air?',
-          options: ['Days of drizzle, since such a front stays put', 'A cold front with heavier showers, then it clears', 'A bright blue sky, right after the drizzle', 'A high, with days of sun and very little wind'],
-          answer: 'A cold front with heavier showers, then it clears',
-          why: 'After a warm front there is usually a cold front. It brings heavier showers. Only after that does it clear and can you see further. A front can slow down, but that is the exception. So leave the sheeting on for a while when the drizzle stops.',
-          lintOk: 'offtopic: a common expectation: the drizzle stops, so it is over',
+          q: 'You are repairing a roof under a sheet. After hours of drizzle it is dry and milder. On the weather map the warm front has passed, but the cold front has not. A colleague wants to take the sheet away. What do you say?',
+          hint: 'Which air are you in now, and what does the front still to come do to it?',
+          options: ['Take it off, after a warm front it stays dry for days', 'Leave it on, the cold front will bring heavy showers', 'Take it off, the cold front brings dry air instead', 'Leave it on, soon it will drizzle for hours again'],
+          answer: 'Leave it on, the cold front will bring heavy showers',
+          why: 'You are now in the warm air between the two fronts. The cold front pushes that air up steeply, and that usually gives heavy showers. The hours of drizzle belonged to the warm front, and that has passed. Once it clears after the showers, the sheet can go.',
         },
         {
           q: 'Your colleague from Den Helder, on the coast, says October is far more showery there than in inland Limburg. She wants to know why. What do you explain?',
@@ -124,11 +124,11 @@ export default {
           lintOk: 'offtopic: trees by the pitch are the classic wrong shelter; the card says “tree”',
         },
         {
-          q: 'A low passes over the Netherlands: first with a warm front, then with a cold front. Put what you usually see in the right order.',
+          q: 'A friend is camping and sends you four messages about the weather. That day first a warm front passes over the campsite and then a cold front. In which order did her messages probably come in?',
           kind: 'order',
           hint: 'What can you see from far off, and what only when the cold air arrives?',
-          items: ['High, thin cloud', 'Light rain or drizzle', 'Heavier showers', 'Clearer skies and better visibility'],
-          why: 'The thin high cloud runs ahead of the warm front. Then the cloud gets lower and it drizzles. The cold front brings the heavy showers, and behind it the sky usually clears.',
+          items: ['The sun is shining through a thin, white haze', 'It has been drizzling for hours and everything is damp', 'A sudden downpour, we are sheltering in the wash house', 'It is dry and I can see the church tower sharply again'],
+          why: 'The white haze is high, thin cloud, which runs far ahead of the warm front. The warm front itself often gives hours of drizzle. The downpour belongs to the cold front, and behind it the sky usually clears and you can see further.',
         },
         {
           q: 'You explain to a new colleague where wind and rain come from. Which cause goes with which weather?',
@@ -349,6 +349,7 @@ export default {
           why: ['One line hides how far apart the results lie. The band shows what else can happen.'],
           simpler: ['See the plume as smoke fanning out. Near the chimney it is narrow and you know where it is. Further away it can go any direction.'],
           ask: ['r2'],
+          model: { id: 'world.how.chaos.plume', after: 0 },
         },
         {
           id: 'vary',

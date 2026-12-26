@@ -2,7 +2,7 @@
 
 Status: written 2026-12-25, reviewed and repaired the same day. Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
 
-Files: `weather.nl.js`, `weather.en.js`, `weather.openers.js`, the cards `world.how.forecast.codes` and `world.how.climate.worlds` in `models.js` (two more wait for a drawing, see "Model cards").
+Files: `weather.nl.js`, `weather.en.js`, `weather.openers.js`, four cards in `models.js`.
 
 | Id | Level | Title | Micro lessons | Questions | What it adds to the level below |
 |---|---|---|---|---|---|
@@ -84,32 +84,11 @@ Basis: Luchtdruk, Front, Lagedrukgebied. Werkkennis: Neerslagkans, Code geel/ora
 
 In `models.js`, both `own: true`: `world.how.forecast.codes` (`stairs`; the arrow of that shape points at the lowest step, so the note says "minst ernstig") and `world.how.climate.worlds` (`stack`, `split: true`).
 
-Left out until they are drawn: a front on `steps` shows a list and not the slope, a plume on `funnel` reads as a filter with fewer and fewer of something. After building: add the card and `model: { id, after: 0 }` to the micro lessons `front` and `plume`, nl and en. Coordinates below are for the 300 wide drawing, y downwards, text 14 px; `->` is an arrow. Both were drawn once from these coordinates in Liberation Sans: the Dutch labels fit and do not overlap. The English labels and the shapes in the app are not checked.
+Built 2026-12-26 in `src/ui/modelworld.js`, both `own: true`: `world.how.sky.front` (`fronts`) and `world.how.chaos.plume` (`plume`).
 
-**`world.how.sky.front`, "Een front van opzij" / "A front from the side", height 325.** The weather moves from left to right.
-
-- Ground: line (2,230) to (298,230).
-- Cold air left (cool tone): path M2 230 H88 C92 190 70 120 44 26 H2 Z, a steep front. Cold air right (same tone): polygon (150,230) (298,100) (298,230), a shallow slope. Everything between is warm air (warm tone).
-- Warm air sliding up: arrow (194,178) -> (262,116), just above the slope.
-- Clouds: tower on the cold front, x 62 to 108, y 48 to 130; layer above the slope, x 176 to 240, y 92 to 118; three thin wisps, x 215 to 292, y 56 to 72. Sun, circle (18,42) r 9.
-- Rain: thick strokes x 66 to 96, y 135 to 226; four thin short strokes x 190 to 210, y 202 to 226.
-- Labels (10): "opklaring" start (4,20); "sluierwolken" end (296,44); "koude lucht" on two lines, middle (34,180); "warme lucht" middle (144,165); "koude lucht" middle (256,212); "koufront" middle (80,250); "warmtefront" middle (164,250); "buien" middle (80,268); "motregen" middle (200,268); "het weer trekt deze kant op" middle (150,316) under arrow (110,296) -> (190,296).
-- English labels: "clearing"; "high, thin cloud"; "cold air"; "warm air"; "cold air"; "cold front"; "warm front"; "showers"; "drizzle"; "the weather moves this way".
-- Alt: "Doorsnede van een lagedrukgebied: links een steil koufront met buien, rechts een flauw warmtefront met sluierwolken en motregen." / "Cross-section of a low: on the left a steep cold front with showers, on the right a shallow warm front with thin cloud and drizzle."
-- Back: 1. Warmtefront: "Lichte warme lucht glijdt langzaam over de koude lucht: eerst sluierwolken, dan motregen." 2. Koufront: "Koude lucht duwt de warme lucht steil omhoog: korte, felle buien." 3. Opklaring: "Achter het koufront klaart het meestal op." Work: "Sta je rechts in de tekening, dan komt alles van rechts naar links aan de beurt: eerst sluierwolken, dan motregen, dan buien."
-- Back in English: 1. Warm front: "Light warm air slides slowly over the cold air: first thin cloud, then drizzle." 2. Cold front: "Cold air pushes the warm air up steeply: short, heavy showers." 3. Clearing: "Behind the cold front it usually clears." Work: "If you stand on the right of the drawing, everything reaches you from right to left: first thin cloud, then drizzle, then showers."
-
-**`world.how.chaos.plume`, "De pluim" / "The plume", height 362.** Time from left to right, temperature upwards, no numbers.
-
-- Axes: (40,40) to (40,270) and (40,270) to (290,270).
-- Light band, polygon: top (44,156) (90,138) (140,126) (190,92) (240,72) (288,56), back along the bottom (288,240) (240,228) (190,204) (140,190) (90,164) (44,164).
-- Dark band, polygon: top (44,158) (90,145) (140,143) (190,121) (240,116) (288,108), back (288,192) (240,188) (190,173) (140,173) (90,156) (44,162).
-- Middle line: (44,160) (90,150) (140,158) (190,146) (240,152) (288,150).
-- Labels (6): "temperatuur" start (4,20); "vandaag" start (40,290); "over twee weken" end (296,290); legend with a swatch at x 44 to 64 and text from x 72: "lijn: middelste uitkomst" (y 312), "donker: de helft" (y 332), "licht: 90 procent" (y 352).
-- English labels: temperature, today, in two weeks, line: middle result, dark: half, light: 90 percent.
-- Back: 1. Lijn: "De middelste van ongeveer vijftig uitkomsten, geen belofte." 2. Donkere band: "Hier valt de helft van de uitkomsten in." 3. Lichte band: "Hier valt 90 procent in. Hoe breder, hoe onzekerder." Work: "Over twaalf dagen wil je de schutting verven en de band is breed. Koop de verf gerust, maar kies de dag later."
-- Alt: "Grafiek van de temperatuur over twee weken: een middelste lijn met een donkere en een lichte band die naar rechts breder worden." / "Graph of the temperature over two weeks: a middle line with a dark and a light band that widen to the right."
-- Back in English: 1. Line: "The middle one of about fifty results, not a promise." 2. Dark band: "Half of the results fall in here." 3. Light band: "90 percent falls in here. The wider, the less certain." Work: "In twelve days you want to paint the fence and the band is wide. Do buy the paint, but pick the day later."
+- Front, checked against the KNMI page on fronts (order, weather per front, clearing) and TR323 (warm air rises over the cold). The slope of a real warm front is about 1 in 200 (https://en.wikipedia.org/wiki/Warm_front, tier C, opened 2026-12-26; Britannica, NOAA and the AMS glossary gave 403). The back says that the real slope is far gentler. The drizzle falls through the cold air to the ground, ahead of the warm front.
+- Plume, checked against the KNMI page on the plume (median, half in the dark band, 90 percent in the light one). The labels do not say "dark" and "light": in the dark theme the inner band is the lighter one. The back says how the KNMI draws them.
+- Questions changed in `sky`: r2 (now a roof between the two fronts) and c1 (now four messages from a campsite), because the card shows the order.
 
 ## Checks
 

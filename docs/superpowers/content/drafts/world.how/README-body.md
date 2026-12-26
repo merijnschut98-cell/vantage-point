@@ -60,27 +60,11 @@ Index entry to add at wiring: `{ id: 'body', title: { en: 'The body', nl: 'Het l
 ## Model cards
 
 Kept: `world.how.claims.ladder` (`stairs`), without the note: that shape points its note at the lowest step.
-Left out until the shapes exist: the two below. `loop` draws one ring, and the blood makes two; `stack` shows no size. At building, add `model: { id, after: 0 }` to the part.
+Built 2026-12-26 in `src/ui/modelworld.js`, both `own: true`: `world.how.body.circuit` (`circuit`) and `world.how.claims.risk` (`dots`).
 
-**`world.how.body.circuit`, "Dubbele bloedsomloop" / "Double circulation", own, width 300, height 360, lesson world.how.body, part `heart`.** Seen from the front, so the right half of the heart is on the left of the drawing.
-
-- Lungs: rounded box x 90 to 210, y 20 to 70. Heart: rounded box x 95 to 205, y 140 to 220, with a wall at x 150. Body: rounded box x 90 to 210, y 290 to 340.
-- Four curved arrows. Oxygen-poor (cool tone): heart right to lungs, (110,140) by (40,105) to (90,45); body to heart right, (90,315) by (40,255) to (110,220). Oxygen-rich (warm tone): lungs to heart left, (210,45) by (260,105) to (190,140); heart left to body, (190,220) by (260,255) to (210,315).
-- Fill the left half of the heart cool and the right half warm. The two rounds meet in the heart only; no arrow through the wall.
-- Labels (6): "longen" middle (150,50); "rechts" middle (122,184); "links" middle (178,184); "lichaam" middle (150,320); "zuurstofarm" start (4,184); "zuurstofrijk" end (296,184). English: lungs, right, left, body, oxygen-poor, oxygen-rich.
-- Alt: "Twee rondes die elkaar in het hart raken: boven langs de longen, onder langs het lichaam. De rechterhelft van het hart krijgt zuurstofarm bloed, de linkerhelft zuurstofrijk." / "Two rounds that meet in the heart: past the lungs above, past the body below. The right half of the heart gets oxygen-poor blood, the left half oxygen-rich blood."
-- Back: 1. Hart rechts: "Krijgt zuurstofarm bloed uit het lichaam en pompt het naar de longen." 2. Hart links: "Krijgt zuurstofrijk bloed uit de longen en pompt het het lichaam in." 3. Links en rechts: "Van de persoon zelf, dus in de tekening omgekeerd." Work: "Tijdens een sprint klopt je hart vaker, dus het bloed gaat deze twee rondes per minuut vaker rond."
-- Back in English: 1. Heart right: "Gets oxygen-poor blood from the body and pumps it to the lungs." 2. Heart left: "Gets oxygen-rich blood from the lungs and pumps it into the body." 3. Left and right: "Of the person himself, so the other way round in the drawing." Work: "During a sprint your heart beats more often, so the blood makes these two rounds more often a minute."
-
-**`world.how.claims.risk`, "Relatief en absoluut" / "Relative and absolute", own, width 300, height 290, lesson world.how.claims, part `risk`.** Two groups of 1,000 dots.
-
-- Each group: 25 columns by 40 rows, 5 apart. Left group: first dot (17.5,52.5), last (137.5,247.5). Right group: first dot (162.5,52.5), last (282.5,247.5).
-- Empty dot: r 1.5, muted. Filled dot: r 2.3, accent. Filled on the left: the first 20 of the top row. On the right: the first 10 of the top row. Nothing else differs.
-- Draw the dots as one path per colour, not as 2,000 elements.
-- Labels (4): "zonder programma" middle (77.5,20); "20 van de 1.000" middle (77.5,38); "met programma" middle (222.5,20); "10 van de 1.000" middle (222.5,38). One line under both, middle (150,275): "elke stip is een speler". English: without programme, 20 in 1,000, with programme, 10 in 1,000, each dot is a player.
-- Alt: "Twee vakken met elk 1.000 stippen. Links zijn 20 stippen gevuld, rechts 10. De rest is in beide vakken leeg." / "Two boxes of 1,000 dots each. On the left 20 dots are filled, on the right 10. The rest is empty in both."
-- Back: 1. Relatief: "10 is de helft van 20: de blessures halveren." 2. Absoluut: "10 spelers minder op de 1.000, dus 1 op de 100." 3. Vraag: "De helft van welk getal?" Work: "Zie je ‘halveert’ staan? Zoek dan de gevulde stippen: hoeveel waren het er eerst, en van hoeveel?"
-- Back in English: 1. Relative: "10 is half of 20: the injuries are halved." 2. Absolute: "10 players fewer in 1,000, so 1 in 100." 3. Question: "Half of what number?" Work: "Do you read ‘halves’? Then look for the filled dots: how many were there at first, and out of how many?"
+- Circulation, checked against OpenStax 19-1 (right side to the lungs, left side to the body). Seen from the front; the card says on both sides whose left and right it is. Oxygen-poor is dashed, oxygen-rich a full line.
+- Dots: 20 in a row, so 20 of 1,000 is one row and 10 is half a row. Relative against absolute checked against https://www.cochrane.org/CD006776 (opened 2026-12-26).
+- Question changed in `body`: r1 (was: why the left chamber is stronger; the card answers that) is now why blood from a vein in the arm is dark. Sources: https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood and /18-3-erythrocytes (opened 2026-12-26).
 
 ## Checks
 
