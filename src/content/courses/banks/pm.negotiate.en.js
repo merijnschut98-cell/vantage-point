@@ -295,9 +295,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.negotiate.terms', quote: 'or assumptions so vague (“good cooperation”) that they protect nothing.' },
       q: 'Fixed price for a study in a hospital pharmacy. Which assumption protects your firm best?',
-      options: ['Staff cooperate actively and share the relevant information', 'The pharmacy delivers dispensing data on time and usable', 'Hospital people are available when the project needs them', 'Dispensing log by 10 March; two pharmacists per workshop'],
+      options: ['We start on 10 March and hold two workshops a week', 'The pharmacy delivers dispensing data on time and usable', 'Hospital people are available when the project needs them', 'Dispensing log by 10 March; two pharmacists per workshop'],
       answer: 'Dispensing log by 10 March; two pharmacists per workshop',
-      why: 'A date, item and number make failure visible: on 11 March all see if the log is there. “Actively”, “on time” and “available” leave room to argue.',
+      why: 'Your own plan binds the client to nothing. A date, item and number make failure visible: on 11 March all see if the log is there. “Actively”, “on time” and “available” leave room to argue.',
     },
     {
       id: 'b29',

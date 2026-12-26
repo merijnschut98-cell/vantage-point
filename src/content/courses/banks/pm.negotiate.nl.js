@@ -297,9 +297,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.negotiate.terms', quote: 'of aannames zo vaag (“goede samenwerking”) dat ze niets beschermen' },
       q: 'Vaste prijs voor onderzoek in een ziekenhuisapotheek. Welke aanname beschermt je bureau het best?',
-      options: ['Het personeel werkt actief mee en deelt de relevante informatie', 'De apotheek levert uitgiftedata op tijd en bruikbaar', 'De ziekenhuismensen zijn beschikbaar wanneer het project dat vraagt', 'Uitgiftelog uiterlijk 10 maart; twee apothekers per workshop'],
+      options: ['Wij starten 10 maart en houden twee workshops per week', 'De apotheek levert uitgiftedata op tijd en bruikbaar', 'De ziekenhuismensen zijn beschikbaar wanneer het project dat vraagt', 'Uitgiftelog uiterlijk 10 maart; twee apothekers per workshop'],
       answer: 'Uitgiftelog uiterlijk 10 maart; twee apothekers per workshop',
-      why: 'Datum, stuk en aantal maken een mislukking zichtbaar: op 11 maart ziet iedereen of het log er is. “Actief”, “op tijd” en “beschikbaar” laten ruimte om te twisten.',
+      why: 'Je eigen planning verplicht de klant tot niets. Datum, stuk en aantal maken een mislukking zichtbaar: op 11 maart ziet iedereen of het log er is. “Actief”, “op tijd” en “beschikbaar” laten ruimte om te twisten.',
     },
     {
       id: 'b29',
