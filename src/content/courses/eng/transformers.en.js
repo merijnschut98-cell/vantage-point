@@ -2687,10 +2687,10 @@ export default {
           why: 'None of the four is enough: if you remove one bottleneck, you wait for the next. Fast drawing does not help if the factory does not deliver, and delivery does not help if there is no crew.',
         },
         {
-          q: 'A grid operator can expand its grid fast now, or wait until customers really sign. Both carry a risk. Which statements are true? Choose all the right answers.',
+          q: 'A grid operator can build many stations fast now, or wait until customers sign a contract. The board wants to hear the risks of both. What do you tell them? Select all that apply.',
           kind: 'all',
-          options: ['Building fast with new crews can give faults later', 'Doing jobs together makes permits unnecessary', 'That many stations grow old at once solves itself', 'If it waits too long, the grid can fill up', 'With fixed designs you need not train technicians'],
-          answers: ['Building fast with new crews can give faults later', 'If it waits too long, the grid can fill up'],
+          options: ['Rushed work by new crews can give faults later', 'Doing jobs together makes permits unnecessary', 'That many stations grow old at once solves itself', 'If you wait too long, the grid is full and you refuse customers', 'With fixed designs you need not train technicians'],
+          answers: ['Rushed work by new crews can give faults later', 'If you wait too long, the grid is full and you refuse customers'],
           why: 'A cable joint made in a hurry by an inexperienced crew can fail after a few years. But waiting is not safe either: building takes years, so whoever starts too late has to refuse customers. Doing jobs together saves digging, not permission.',
         },
       ],

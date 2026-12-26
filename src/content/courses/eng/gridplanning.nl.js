@@ -1769,7 +1769,7 @@ export default {
           why: 'Komt er ergens ruimte vrij, dan bepaalt de lijst wie die mag gebruiken. Welke kabel het eerst wordt gelegd, kiest de netbeheerder zelf. En wie op drukke uren minder gebruikt, wordt apart afgesproken, tegen betaling.',
         },
         {
-          q: 'Waarom rangschikken netbeheerders hun projecten steeds vaker op de mensen die ze vragen, in plaats van op het geld?',
+          q: 'Een netbeheerder zet zijn projecten niet meer op volgorde van wat ze kosten, maar van hoeveel ontwerpers en monteurs ze vragen. Waarom doet hij dat?',
           options: ['Mensen zijn nu krapper dan budget', 'De ACM verbiedt projecten op geld te rangschikken', 'Mensen zijn de grootste kostenpost', 'Geld telt pas mee na de bouw'],
           answer: 'Mensen zijn nu krapper dan budget',
           why: 'Er is de laatste jaren veel geld bij gekomen, maar een ontwerper of monteur opleiden duurt jaren. Kies je het goedkoopste project en vraagt dat de meeste mensen, dan blijven er meer andere liggen.',
@@ -2310,12 +2310,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van congestiemanagement bij een voorspelde piek in volgorde.',
+          q: 'Morgen om zes uur wordt een stroomkabel waarschijnlijk te vol. Sommige bedrijven krijgen geld als ze dan minder gebruiken. In welke volgorde verloopt dat?',
           kind: 'order',
           items: [
             'De netbeheerder voorspelt de piek een dag vooruit',
-            'Hij roept de flexibele klanten op',
-            'De klanten beperken hun gebruik of invoeding',
+            'Hij roept de bedrijven met zo’n contract op',
+            'De bedrijven beperken hun gebruik of invoeding',
             'Hij controleert met meetdata of ze hebben geleverd',
           ],
           why: 'De oproep kan pas als je weet wanneer het vol wordt, en klanten hebben tijd nodig om hun gebruik te verschuiven. De meting komt achteraf: zonder controle weet je niet of de kabel de volgende keer echt ontlast wordt.',

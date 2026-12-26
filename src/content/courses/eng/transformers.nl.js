@@ -2694,10 +2694,10 @@ export default {
           why: 'Geen van de vier is genoeg: neem je er één knelpunt weg, dan wacht je op het volgende. Snel tekenen helpt niet als de fabriek niet levert, en levering helpt niet als er geen ploeg is.',
         },
         {
-          q: 'Een netbeheerder kan zijn net nu snel uitbreiden, of wachten tot klanten echt tekenen. Aan allebei zit een risico. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een netbeheerder kan nu snel veel stations bouwen, of wachten tot klanten een contract tekenen. De directie wil de risico’s van allebei horen. Wat vertel je haar? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Snel bouwen met nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Dat veel stations tegelijk oud worden, lost zichzelf op', 'Wacht hij te lang, dan kan het net vol raken', 'Door vaste ontwerpen hoef je monteurs niet op te leiden'],
-          answers: ['Snel bouwen met nieuwe ploegen kan later storingen geven', 'Wacht hij te lang, dan kan het net vol raken'],
+          options: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Dat veel stations tegelijk oud worden, lost zichzelf op', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren', 'Met vaste ontwerpen hoef je monteurs niet op te leiden'],
+          answers: ['Haastwerk door nieuwe ploegen kan later storingen geven', 'Wie te lang wacht, krijgt een vol net en moet klanten weigeren'],
           why: 'Een mof (kabelverbinding) die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan. Maar wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Samen klussen doen scheelt graafwerk, geen toestemming.',
         },
       ],

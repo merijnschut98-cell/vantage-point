@@ -316,7 +316,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke gegevens staan in een onderdelenlijst op een samenstellingstekening? Kies alle juiste antwoorden.',
+          q: 'Een monteur gaat een pomp in elkaar zetten. Hij heeft alleen de samenstellingstekening met de onderdelenlijst erop. Wat kan hij in die lijst opzoeken? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Het positienummer',
@@ -528,7 +528,7 @@ export default {
           why: 'Het driehoekje lijkt op de doorsnede van zo’n las in een hoek. Het rondje zegt dat de las helemaal om het deel heen loopt. De a is de dikte van de las. Een vlaggetje is van belang voor de planning: die las maak je pas op de plek zelf.',
         },
         {
-          q: 'Een las staat op een tekening als een schuine pijl die vastzit aan een liggende lijn. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Op een tekening zit een schuine pijl vast aan een liggende lijn. Een nieuwe lasser vraagt waar hij moet lassen en hoe groot. Wat vertel je hem? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De maat van de las staat op de schuine pijl',
@@ -704,17 +704,17 @@ export default {
       ],
       practice: [
         {
-          q: 'Een tekening is gewijzigd. Je meet het eerste product van de nieuwe versie na, om te bewijzen dat het klopt met de tekening. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'De tekening van een deel is gewijzigd: één gat zit op een andere plek. Je meet het eerste nieuwe product na, als bewijs voor de klant. Hoe pak je dat aan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Je meet één deel en die uitkomst geldt voor de hele serie',
-            'Elke eis krijgt een nummer op een kopie van de tekening',
-            'Je meet de maten met een tolerantie onder 0,1 mm, de rest niet',
-            'Je hoeft alleen opnieuw te meten wat er veranderd kan zijn',
+            'Eén product meten en daarmee de hele serie goedkeuren',
+            'Op een kopie van de tekening elke eis een nummer geven',
+            'De maten met een tolerantie onder 0,1 mm meten, de rest niet',
+            'Opnieuw meten wat door de wijziging anders kan zijn',
           ],
           answers: [
-            'Elke eis krijgt een nummer op een kopie van de tekening',
-            'Je hoeft alleen opnieuw te meten wat er veranderd kan zijn',
+            'Op een kopie van de tekening elke eis een nummer geven',
+            'Opnieuw meten wat door de wijziging anders kan zijn',
           ],
           why: 'Dit heet een eerste-artikelinspectie. Met de nummers zie je dat elke eis een meting heeft gekregen. Eén product zegt nog niets over de hele serie, en ook een ruime maat kan fout zijn. Wat door de wijziging niet veranderd kan zijn, is al eerder bewezen.',
         },
@@ -2034,7 +2034,7 @@ export default {
           why: 'De S is van schakelaar en de M van motor. K en Q lijken op elkaar: allebei schakelen ze. K doet het lichte werk in de besturing, Q voert de zware stroom naar de motor. Die zware heet een magneetschakelaar.',
         },
         {
-          q: 'Een transportband start met een startknop. Daarna houdt de motorschakelaar zichzelf vast, zolang hij stroom krijgt. De motor wordt te zwaar belast en de overbelastingsbeveiliging onderbreekt die stroom. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Na een druk op start houdt de motorschakelaar van een transportband zichzelf vast, zolang hij stroom krijgt. De motor raakt overbelast en een beveiliging onderbreekt die stroom. Wat gebeurt er nu en daarna? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De band loopt door tot iemand op stop drukt',

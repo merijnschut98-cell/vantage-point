@@ -1098,14 +1098,14 @@ export default {
           why: "“Te veel uitval” zijn waarschijnlijk tien problemen door elkaar. Pas als je weet welke fout op welke machine zit, kun je zoeken waardoor die komt. Het doel zegt wanneer je klaar bent. Bij Toyota zijn dit de eerste drie van acht stappen: verhelderen, opsplitsen, een doel stellen.",
         },
         {
-          q: "Waarom knip je een groot probleem op voordat je oorzaken zoekt?",
+          q: "Een fabriek wil minder uitval. Het team wil meteen oorzaken op een bord schrijven. Jij wilt eerst uitzoeken op welke machine en bij welk product de meeste uitval zit. Wat is je beste argument?",
           options: [
-            "Elk klein probleem heeft weinig oorzaken die je kunt testen",
-            "Het management wil per afdeling een eigen aparte grafiek",
-            "Een groot probleem komt meestal door één enkele machine",
-            "Zo verdeel je het werk gelijk over de verbeterteams",
+            "Een klein probleem heeft weinig oorzaken, die kun je testen",
+            "Het management wil per afdeling een eigen grafiek zien",
+            "Uitval in een fabriek komt meestal door één machine",
+            "Zo kun je het werk gelijk over de teams verdelen",
           ],
-          answer: "Elk klein probleem heeft weinig oorzaken die je kunt testen",
+          answer: "Een klein probleem heeft weinig oorzaken, die kun je testen",
           why: "Vraag je “waarom hebben we uitval?”, dan krijg je tientallen antwoorden. Vraag je “waarom zit er sinds maandag een kras op delen van machine 3?”, dan blijven er een paar over. Die kun je deze week nog nagaan.",
         },
         {

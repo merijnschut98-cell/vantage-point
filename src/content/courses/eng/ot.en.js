@@ -1211,20 +1211,20 @@ export default {
           "why": "Each step needs the one before. Without a count the MES has nothing to collect, and without the collected figures there is nothing to report back. Only after that report does the ERP know how much to add to stock. So a counting error at the bottom ends up in the stock by itself."
         },
         {
-          "q": "What can make the stock in the business system (ERP) differ from what is really on the shelf? Select all that apply.",
+          "q": "According to the business system (ERP) there are still 400 kilos of granulate. On the shelf there is almost nothing. You find out how that can be. Which causes are possible? Select all that apply.",
           "kind": "all",
           "options": [
-            "Automatic booking (backflush) on an old bill of materials",
-            "A recipe sent to the PLC at the start",
-            "A completion report in the wrong unit",
-            "A PLC that counts the cycles",
-            "A work order planned in a good sequence"
+            "The system books off material automatically with an old bill of materials",
+            "The recipe went to the machine controller (PLC) at the start",
+            "Someone reported the production in the wrong unit",
+            "The machine controller (PLC) counts the number of cycles",
+            "The orders were planned in a clever sequence"
           ],
           "answers": [
-            "Automatic booking (backflush) on an old bill of materials",
-            "A completion report in the wrong unit"
+            "The system books off material automatically with an old bill of materials",
+            "Someone reported the production in the wrong unit"
           ],
-          "why": "Backflush does not count what was really used, it calculates: reported pieces times the amount in the bill of materials. If that list is old, too much or too little is booked off. If you report boxes where the ERP expects pieces, the stock is wrong as well. A recipe or the order sequence is not in that sum."
+          "why": "Automatic booking (backflush) does not count what was really used, it calculates: reported pieces times the amount in the bill of materials. If that list is old, too much or too little is booked off. If you report boxes where the ERP expects pieces, the stock is wrong as well. Recipes and order sequence are not in that sum."
         }
       ],
       "situation": {
@@ -1619,15 +1619,15 @@ export default {
           "why": "A connection can stop silently: both systems still work, but the messages do not arrive. Without an owner nobody notices, or IT and the two suppliers point at each other. The owner watches whether messages get through and arranges for someone to fix an error. The owner does not have to do all of it personally."
         },
         {
-          "q": "After the morning reconciliation of MES against ERP, which difference should worry you most?",
+          "q": "Every morning you compare the numbers in the production system with those in the business system. Today four lines differ. Which difference do you look into first?",
           "options": [
-            "A small gap because the last shift is not yet confirmed",
-            "A gap that disappears once the late shift is confirmed",
-            "A small gap that matches the test cycles at shift changes",
-            "A gap that grows every week and nobody can explain"
+            "60 pieces, because the night shift has not been confirmed yet",
+            "40 pieces, because line 3 confirms the late shift at ten o’clock",
+            "25 pieces, as many as were tested at the shift change",
+            "12 pieces; last week it was 8, and nobody knows why"
           ],
-          "answer": "A gap that grows every week and nobody can explain",
-          "why": "Small explained differences are normal. A growing difference without an explanation is an interface failing silently."
+          "answer": "12 pieces; last week it was 8, and nobody knows why",
+          "why": "Three differences have an explanation, even though they are larger. A small difference that grows without an explanation points to an interface that loses messages without an error. If you wait, your stock and your planning get less and less right."
         }
       ],
       "practice": [
@@ -3140,15 +3140,15 @@ export default {
           "why": "You want to know what has changed since everyone agreed on it. That is the last approved version. If the program in the PLC is different, someone changed something without recording it. The builder’s very first version lacks all the changes that were approved after it."
         },
         {
-          "q": "What must happen when a change touches a safety function, such as a light curtain?",
+          "q": "A programmer has changed the program of a machine, including the part for the light curtain that has to stop it. The crew wants to start again. What has to happen first?",
           "options": [
-            "Nothing extra for the safety function, as long as the machine runs again afterwards",
-            "The operator must pay extra attention at that machine",
-            "The safety function must be validated again by testing it",
-            "The machine needs a new CE marking from the supplier"
+            "Nothing extra, if the machine runs well in a trial",
+            "Ask the operator to watch the machine extra closely this week",
+            "Test whether the light curtain still stops the machine",
+            "Ask the supplier for a new CE marking for the machine"
           ],
-          "answer": "The safety function must be validated again by testing it",
-          "why": "A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine."
+          "answer": "Test whether the light curtain still stops the machine",
+          "why": "A light curtain that no longer stops the machine can kill, and you cannot see that on a running machine. That is why a safety function is tested again after a change: validation. Paying attention does not replace it. A new CE marking only comes into play with a substantial change of the machine."
         },
         {
           "q": "A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?",

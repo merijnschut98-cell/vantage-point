@@ -562,7 +562,7 @@ export default {
           why: 'RCM is grondig maar traag; het nalopen van bestaande taken (PMO) is snel. Dus loont RCM waar uitval het meest pijn doet of nog geen taken bestaan.',
         },
         {
-          q: 'Welke van deze taakregels zijn specifiek genoeg om uit te voeren en te beoordelen? Kies alle juiste antwoorden.',
+          q: 'Twee monteurs controleren dezelfde machine en melden iets heel anders. De taken in het onderhoudsplan zijn vaak vaag. Welke taken zijn duidelijk genoeg om zo te laten staan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Pomp inspecteren en bijzonderheden melden bij de ploegleider', 'Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Tandwielkast regelmatig controleren op slijtage en lekkage', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C', 'Transportband nalopen en zo nodig bijstellen'],
           answers: ['Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C'],

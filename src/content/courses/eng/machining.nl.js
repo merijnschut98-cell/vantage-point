@@ -1540,9 +1540,9 @@ export default {
       title: 'Diep boren: spanen eruit krijgen',
       pre: [
         {
-          q: 'Waarom is een gat van 20 mm diep met Ø2 veel lastiger dan een gat van 20 mm diep met Ø20?',
-          options: ['Omdat dunne boren meer kosten en de machine daardoor langzamer moet', 'Omdat de koelvloeistof in kleine gaten dunner is', 'Omdat de spil bij dunne boren langzamer moet draaien', 'Omdat het dunne gat tien keer zo diep als breed is, kunnen de spanen er niet uit'],
-          answer: 'Omdat het dunne gat tien keer zo diep als breed is, kunnen de spanen er niet uit',
+          q: 'Een werkplaats boort gaten van 20 mm diep. Met een boor van 20 mm dik gaat dat goed. Een boor van 2 mm dik breekt steeds. Wat is de waarschijnlijkste oorzaak?',
+          options: ['Dunne boren worden van zachter staal gemaakt', 'De koelvloeistof is te dun voor een smal gat', 'Het metaal is onder in zo’n smal gat een stuk harder', 'Het smalle gat is relatief diep, de spanen lopen vast'],
+          answer: 'Het smalle gat is relatief diep, de spanen lopen vast',
           why: 'Het dunne gat is 20 / 2 = 10 keer zo diep als breed, het dikke maar één keer. In een smalle, diepe schacht lopen de groeven van de boor vol met spanen. Dan wordt hij heet en breekt hij. De diepte in millimeters zegt dus weinig.',
         },
       ],
@@ -1812,7 +1812,7 @@ export default {
           why: 'De afstand volgt uit de afwijking naar rechts en naar boven samen, dus eerst meten. Die afstand is een straal, maar de tolerantie op de tekening is een diameter. Daarom verdubbel je hem, anders keur je te ruim goed.',
         },
         {
-          q: 'Wat kan de positie van een gat laten verschuiven? Kies alle juiste antwoorden.',
+          q: 'Een controleur meet een serie stalen platen. De gaten zitten een stukje naast de plek op de tekening. Waar zoek je de oorzaak? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een te krappe eis op de tekening', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin het stuk niet goed ligt'],
           answers: ['Een boor die bij het begin opzij glijdt', 'Een gereedschap dat ver uit de spil steekt', 'Een verkeerd ingevoerd nulpunt', 'Een mal waarin het stuk niet goed ligt'],
@@ -2446,9 +2446,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Van tekening naar machine: zet de stappen van een nieuw programma in de goede volgorde.',
+          q: 'Een programmeur krijgt de tekening van een nieuw product. De freesmachine moet het gaan maken, en een botsing kost een dure spil. In welke volgorde werkt hij?',
           kind: 'order',
-          items: ['De baan maken in CAM', 'De baan omzetten naar de G-code van de machine', 'Die G-code controleren op een digitaal model', 'Proefdraaien op de echte machine'],
+          items: ['De baan van de frees maken in CAM-software', 'De baan omzetten naar de G-code van de machine', 'Die G-code controleren op een digitaal model', 'Proefdraaien op de echte machine'],
           why: 'Zonder baan is er niets om te vertalen. Je simuleert pas na het vertalen, omdat je dan de code controleert die de machine echt krijgt. En proefdraaien is het laatst: een botsing op het scherm is gratis, op de machine niet.',
         },
         {
@@ -2776,7 +2776,7 @@ export default {
           why: 'Aan de slijtage zie je wat je moet veranderen. Een gelijk dof randje is normaal. Een kuiltje wijst op te veel hitte: langzamer. Uitbrokkelen wijst op stoten of trillen: stijver opspannen. Vastgelast materiaal wijst juist op te langzaam snijden.',
         },
         {
-          q: 'Zet de stappen van gereedschapsbeheer voor de volgende order in de goede volgorde.',
+          q: 'Een freesmachine staat bij iedere order lang stil, omdat de insteller dan zijn gereedschap nog zoekt en opmeet. In welke volgorde werkt hij, zodat de machine zo kort mogelijk wacht?',
           kind: 'order',
           items: ['Het gereedschap voor de order verzamelen', 'Lengte en radius meten op het voorinstelapparaat', 'Het gereedschap met zijn maten in het magazijn laden', 'De order starten'],
           why: 'Verzamelen en meten gebeuren buiten de machine, dan laad je alles, en pas dan start de order zodat de spil niet hoeft te wachten.',

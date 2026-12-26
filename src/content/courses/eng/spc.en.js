@@ -1478,20 +1478,20 @@ export default {
           "why": "One extreme point is damped by all the ordinary points before it. If a tool breaks, an ordinary chart sounds the alarm at once and this one only later. That is why plants often keep the ordinary chart running next to it."
         },
         {
-          "q": "A CUSUM or EWMA chart adds up deviations from the target over many readings and so finds small shifts. Which statements about these charts are right? Select all that apply.",
+          "q": "A chemical plant works with ordinary control charts. An engineer proposes a chart that adds up the deviations from the target (CUSUM or EWMA). What can the team expect? Select all that apply.",
           "kind": "all",
           "options": [
-            "They show the raw readings, so operators read them easily",
-            "They need a target and a good estimate of the spread",
-            "They react faster than an ordinary control chart to a big jump",
-            "They are common in process industries where drift is slow",
-            "They stop working when the data is not bell-shaped"
+            "Operators see the raw readings on that chart",
+            "You need a target and an estimate of the spread",
+            "It shows a big jump sooner than the ordinary chart",
+            "It shows a slow drift sooner than the ordinary chart",
+            "The chart stops working when the readings are not bell-shaped"
           ],
           "answers": [
-            "They need a target and a good estimate of the spread",
-            "They are common in process industries where drift is slow"
+            "You need a target and an estimate of the spread",
+            "It shows a slow drift sooner than the ordinary chart"
           ],
-          "why": "Without a target you do not know what the deviation is from, and without the ordinary spread you do not know what is a lot. With slow drift, as in a chemical plant, they work well. You see a sum or average and no raw reading, so they need explaining."
+          "why": "The chart adds up small deviations from the target, so a slow drift stands out soon. The ordinary chart usually sees a big jump at least as fast. Without a target you don’t know what you deviate from, and without the spread not what is a lot. Operators see a sum or average, so the chart needs explaining."
         }
       ],
       "practice": [

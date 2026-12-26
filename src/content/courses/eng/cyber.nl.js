@@ -448,14 +448,14 @@ export default {
       "title": "Wachtwoorden en MFA",
       "pre": [
         {
-          "q": "Welke vorm van tweestapsverificatie is het moeilijkst te omzeilen met een nagemaakte inlogpagina?",
+          "q": "Een oplichter bouwt jullie inlogpagina na en lokt een collega erheen. Zij vult haar wachtwoord in. Welke tweede inlogstap houdt de oplichter het best tegen?",
           "options": [
-            "Een code die je per sms ontvangt en op de inlogpagina invult",
-            "Een pushmelding die je op je telefoon goedkeurt",
-            "Een fysieke beveiligingssleutel, of een passkey op je apparaat",
-            "Een extra wachtwoord dat je naast je gewone wachtwoord invult"
+            "Een code uit een sms, die ze op de inlogpagina intikt",
+            "Een melding op haar telefoon, die ze zelf nog moet goedkeuren",
+            "Een fysieke beveiligingssleutel, of een passkey op haar apparaat",
+            "Een tweede wachtwoord, dat ze naast het eerste invult"
           ],
-          "answer": "Een fysieke beveiligingssleutel, of een passkey op je apparaat",
+          "answer": "Een fysieke beveiligingssleutel, of een passkey op haar apparaat",
           "why": "Een sleutel of passkey (FIDO2) is gekoppeld aan het echte webadres. Een nepsite krijgt er niets bruikbaars uit. Sms-codes en pushmeldingen kun je wel aan een oplichter doorgeven."
         }
       ],
@@ -1136,15 +1136,15 @@ export default {
       "title": "Zones en conduits indelen",
       "pre": [
         {
-          "q": "Waar hoort het veiligheidssysteem (SIS) van een installatie, dat hem veilig stillegt bij gevaar, in een zone-indeling?",
+          "q": "Een fabriek verdeelt haar netwerk in afgeschermde delen: zones. Eén systeem legt de installatie stil als er gevaar is. In welke zone zet je dat veiligheidssysteem?",
           "options": [
-            "In dezelfde zone als de PLC’s, want het hoort bij dezelfde machine",
+            "In die van de gewone besturing, want het hoort bij dezelfde machine",
             "In een eigen zone, apart van de gewone besturing",
-            "In de bufferzone (DMZ), zodat kantoor het kan bewaken",
-            "Nergens: een veiligheidssysteem hoort niet aan een netwerk"
+            "In de zone tussen kantoor en fabriek, zodat kantoor het kan bewaken",
+            "In de zone van kantoor, waar IT het snel kan bijwerken"
           ],
           "answer": "In een eigen zone, apart van de gewone besturing",
-          "why": "Gaat er in de besturing iets mis, dan moet dit systeem de installatie nog veilig kunnen stoppen. Zit het in hetzelfde deel van het netwerk, dan kan één aanval ze allebei raken. Daarom krijgt het een eigen, strenger bewaakt deel, en ook geen plek waar kantoor meekijkt."
+          "why": "Gaat er in de besturing iets mis, dan moet dit systeem de installatie nog veilig kunnen stoppen. Zit het in hetzelfde deel van het netwerk, dan kan één aanval ze allebei raken, en dat is gevaarlijk. Daarom krijgt het een eigen, strenger bewaakt deel, en geen plek waar kantoor bij kan."
         }
       ],
       "parts": [
@@ -1708,14 +1708,14 @@ export default {
           "why": "Een compenserende maatregel, zoals een strengere firewallregel, maakt misbruik moeilijker zolang het lek er nog zit. Zonder einddatum vergeet iedereen dat er nog een update moet komen. Updaten terwijl de lijn draait kan de machine onverwacht laten stoppen of bewegen."
         },
         {
-          "q": "Welke inrichting van toegang op afstand voor een machinebouwer is het best?",
+          "q": "De machinebouwer moet soms vanaf zijn kantoor in jullie machine kunnen, om een storing op te lossen. Hackers komen vaak via zo’n verbinding binnen. Welke afspraak is het veiligst?",
           "options": [
-            "Een vast account met een sterk wachtwoord dat permanent openstaat",
-            "Persoonlijk account met tweestapsinlog, per sessie vrijgegeven en gelogd",
-            "Hulpsoftware op de HMI die permanent aanstaat, voor snelle hulp",
-            "Een 4G-modem in de kast, zodat het fabrieksnetwerk niet geraakt wordt"
+            "Een vast account met een sterk wachtwoord, dat open blijft staan",
+            "Een account per monteur met tweestapsinlog, dat jullie per keer openzetten",
+            "Hulpsoftware op het bedieningsscherm die aan blijft, voor snelle hulp",
+            "Een eigen 4G-modem in de schakelkast, buiten het fabrieksnetwerk om"
           ],
-          "answer": "Persoonlijk account met tweestapsinlog, per sessie vrijgegeven en gelogd",
+          "answer": "Een account per monteur met tweestapsinlog, dat jullie per keer openzetten",
           "why": "Zo weet je wie er binnen is, wanneer en wat de monteur deed, en staat de deur alleen open als het nodig is. Een vast account, hulpsoftware die aan blijft staan of een eigen modem is ook open als niemand hulp vraagt. Van een modem in de kast weet IT vaak niet eens dat hij er is."
         },
         {
@@ -3064,14 +3064,14 @@ export default {
       "said": "Wat de crisismanager zegt: “Het plan ligt op papier in de kluis van de portier. Als Teams plat ligt, bellen we via de telefoonboom.”",
       "recall": [
         {
-          "q": "Waarom hoort de contactlijst van het crisisteam ook op papier?",
+          "q": "Een fabriek maakt een plan voor als ze gehackt wordt. De telefoonnummers van het crisisteam staan netjes in een bestand. Waarom moet er ook een lijst op papier liggen?",
           "options": [
-            "Omdat de verzekeraar dat als voorwaarde in de cyberpolis stelt",
-            "Omdat papier beter te beveiligen is dan een bestand",
-            "Omdat mail en Teams plat kunnen liggen of meegelezen worden",
-            "Omdat de wet digitale contactlijsten verbiedt"
+            "De verzekeraar vraagt dat in de polis",
+            "Papier is beter te beveiligen dan een bestand",
+            "Het bestand en de mail kunnen dan onbereikbaar zijn",
+            "De wet schrijft voor een crisisteam een papieren lijst voor"
           ],
-          "answer": "Omdat mail en Teams plat kunnen liggen of meegelezen worden",
+          "answer": "Het bestand en de mail kunnen dan onbereikbaar zijn",
           "why": "Juist op het moment dat je de lijst nodig hebt, kan het bestand op een vergrendelde server staan. En mail je elkaar over de aanpak, dan leest de aanvaller misschien mee. Met een papieren lijst kun je bellen. Print hem wel opnieuw als er een nummer verandert."
         },
         {
@@ -3318,14 +3318,14 @@ export default {
           "why": "Zonder de eerste stap weet je niet welk lek of account je moet dichten. Daarom bewaren veel bedrijven logs minstens enkele maanden."
         },
         {
-          "q": "Waarom zet je back-ups pas terug nadat de binnenkomstroute dicht is?",
+          "q": "Een fabriek is gehackt. De back-ups zijn goed en de directeur wil ze vanavond terugzetten. De IT-manager wil eerst weten hoe de hacker binnenkwam. Waarom heeft zij gelijk?",
           "options": [
-            "Omdat het anders opnieuw besmet raakt",
-            "Omdat back-ups anders veel te langzaam teruggezet worden om te helpen",
-            "Omdat de verzekeraar anders niet uitkeert",
-            "Omdat de meldplicht dat zo voorschrijft"
+            "Anders raken de teruggezette systemen opnieuw besmet",
+            "Anders duurt het terugzetten van de back-ups veel langer",
+            "Anders betaalt de verzekeraar de schade niet",
+            "Anders overtreedt de fabriek de meldplicht"
           ],
-          "answer": "Omdat het anders opnieuw besmet raakt",
+          "answer": "Anders raken de teruggezette systemen opnieuw besmet",
           "why": "Terugzetten zonder het gat te dichten is dweilen met de kraan open. De aanvaller heeft het lek of het gestolen wachtwoord nog en loopt zo weer naar binnen, nu in je verse systemen. Zoek dus eerst hoe hij binnenkwam, dicht dat, en verander de wachtwoorden. Dan pas komt de back-up."
         },
         {
@@ -3549,14 +3549,14 @@ export default {
           "why": "Tijdens een aanval verdien je minder en geef je meer uit: aan onderzoekers en aan overwerk om in te halen. Wat de verzekering uitkeert, maakt het verlies kleiner. De teller stopt ook niet bij de herstart, want een klant kan later alsnog weglopen."
         },
         {
-          "q": "Waarom vergelijk je PLC-programma’s met een bekende goede versie voordat je een lijn na een aanval opstart?",
+          "q": "Na een cyberaanval zijn de servers weer schoon en kan de lijn aan. Toch vergelijkt de engineer eerst elk machineprogramma met een versie van vóór de aanval. Waarom doet ze dat?",
           "options": [
-            "Omdat PLC’s na een stilstand hun programma kwijt kunnen zijn",
-            "Omdat de aanvaller logica of recepten veranderd kan hebben",
-            "Omdat de machinebouwer dat contractueel eist bij een herstart",
-            "Omdat het programma anders niet meer past op de nieuwe servers"
+            "Machines kunnen na stilstand hun programma kwijt zijn",
+            "De aanvaller kan instellingen of recepten hebben veranderd",
+            "De machinebouwer eist dat in het contract bij een herstart",
+            "Het programma past anders niet meer op de schone servers"
           ],
-          "answer": "Omdat de aanvaller logica of recepten veranderd kan hebben",
+          "answer": "De aanvaller kan instellingen of recepten hebben veranderd",
           "why": "Een aanvaller die in de besturing kwam, kan ongemerkt een grens of een recept hebben aangepast. De lijn draait dan gewoon, maar maakt afkeur of wordt gevaarlijk. Aan het scherm zie je dat niet. Vergelijk je met een versie van vóór de aanval, dan springt elk verschil eruit."
         },
         {

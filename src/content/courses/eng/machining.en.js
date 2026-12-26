@@ -1540,9 +1540,9 @@ export default {
       title: 'Deep-hole drilling: getting the chips out',
       pre: [
         {
-          q: 'Why is a hole 20 mm deep at Ø2 much harder than a hole 20 mm deep at Ø20?',
-          options: ['Because thin drills cost more and the machine must slow down a lot', 'Because the coolant is thinner in small holes', 'Because the spindle has to turn slower for thin drills', 'Because the hole is ten times as deep as wide, so chips cannot escape'],
-          answer: 'Because the hole is ten times as deep as wide, so chips cannot escape',
+          q: 'A workshop drills holes 20 mm deep. With a drill 20 mm thick that goes well. A drill 2 mm thick keeps breaking. What is the most likely cause?',
+          options: ['Thin drills are made of softer steel', 'The coolant is too thin for a narrow hole', 'The metal is harder at the bottom of a narrow hole', 'The narrow hole is deep for its width, chips get stuck'],
+          answer: 'The narrow hole is deep for its width, chips get stuck',
           why: 'The thin hole is 20 / 2 = 10 times as deep as wide, the thick one just once. In a narrow, deep shaft the grooves of the drill fill up with chips. Then it gets hot and breaks. So the depth in millimetres says little.',
         },
       ],
@@ -1813,7 +1813,7 @@ export default {
           why: 'The distance follows from the deviation sideways and upwards together, so measure first. That distance is a radius, but the tolerance on the drawing is a diameter. That is why you double it, or you accept too much.',
         },
         {
-          q: 'What can make the position of a hole shift? Choose all that apply.',
+          q: 'An inspector measures a batch of steel plates. The holes sit a little away from the place on the drawing. Where do you look for the cause? Select all that apply.',
           kind: 'all',
           options: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A demand on the drawing that is too tight', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
           answers: ['A drill that slides sideways at the start', 'A tool that sticks far out of the spindle', 'A zero point that was entered wrongly', 'A fixture in which the part does not sit well'],
@@ -2447,9 +2447,9 @@ export default {
       ],
       practice: [
         {
-          q: 'From drawing to machine: put the steps of a new program in the right order.',
+          q: 'A programmer gets the drawing of a new product. The milling machine has to make it, and a crash costs an expensive spindle. In what order does he work?',
           kind: 'order',
-          items: ['Create the path in CAM', 'Translate the path into the machine’s G-code', 'Check that G-code on a digital model', 'Trial run on the real machine'],
+          items: ['Create the path of the cutter in CAM software', 'Translate the path into the machine’s G-code', 'Check that G-code on a digital model', 'Trial run on the real machine'],
           why: 'Without a path there is nothing to translate. You simulate only after translating, because then you check the code the machine really gets. And the trial run comes last: a crash on the screen is free, on the machine it is not.',
         },
         {
@@ -2777,7 +2777,7 @@ export default {
           why: 'The wear shows you what to change. An even dull strip is normal. A crater points to too much heat: go slower. Chipping points to knocks or vibration: clamp more rigidly. Material welded on points to cutting too slowly.',
         },
         {
-          q: 'Put the steps of tool management for the next order in the right order.',
+          q: 'A milling machine stands still for a long time at each order, because the setter is still looking for his tools and measuring them. In what order does he work, so that the machine waits as briefly as possible?',
           kind: 'order',
           items: ['Collect the tools for the order', 'Measure length and radius on the presetter', 'Load the tools with their sizes into the magazine', 'Start the order'],
           why: 'Collecting and measuring happen outside the machine, then you load everything, and only then does the order start, so the spindle does not have to wait.',

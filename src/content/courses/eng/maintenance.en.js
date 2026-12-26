@@ -555,7 +555,7 @@ export default {
         },
         {
           lintOk: 'Written like a real line from a PM plan; it lacks a place, a tool and a limit, which is what the question tests.',
-          q: 'Which of these task lines are specific enough to carry out and to judge? Select all that apply.',
+          q: 'Two technicians check the same machine and report very different things. The tasks in the maintenance plan are often vague. Which tasks are clear enough to leave as they are? Select all that apply.',
           kind: 'all',
           options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],

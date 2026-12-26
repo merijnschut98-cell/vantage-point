@@ -549,9 +549,9 @@ export default {
       "said": "Wat de OT-engineer zegt: “Kantoor mag in de DMZ lezen, niet in mijn PLC’s. En die 4G-modem van de machinebouwer gaat eruit.”",
       "recall": [
         {
-          "q": "Waarom krijgen de apparaten die machines besturen (OT) vaak niet zo snel beveiligingsupdates als kantoor-pc’s?",
+          "q": "Op kantoor krijgen de pc’s elke maand een beveiligingsupdate. De computers die de machines besturen, lopen maanden achter. Waarom gaat het daar meestal langzamer?",
           "options": [
-            "De bouwer levert na de oplevering geen updates meer voor deze apparaten",
+            "Een update voor een machine duurt een paar dagen",
             "Een update vraagt vaak stilstand en raakt soms de garantie",
             "IT-afdelingen mogen volgens de wet niet in fabrieken werken",
             "Deze apparaten hebben geen beveiligingsupdates nodig, want ze hangen niet aan internet"
@@ -594,7 +594,7 @@ export default {
           "why": "Een firewall kan alleen verkeer tegenhouden dat erlangs komt. Dit modem maakt een eigen verbinding met buiten, dus jullie zien niet wie er binnenkomt of wat hij doet. Een wachtwoord verandert dat niet. Beter komt de machinebouwer binnen via één beveiligde computer waar jullie meekijken (een jumphost)."
         },
         {
-          "q": "Welke van deze systemen horen bij OT (operationele technologie)? Kies alle juiste antwoorden.",
+          "q": "IT maakt een apart, afgeschermd netwerk voor alles wat machines bestuurt (OT). De rest blijft op het kantoornetwerk. Wat zet je op het nieuwe netwerk? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het ERP-systeem van kantoor",
@@ -1518,19 +1518,19 @@ export default {
           "why": "Alleen een restoretest bewijst dat de back-up werkt, en geeft je de echte hersteltijd. Tot de eerste restoretest is het de back-up van Schrödinger: hij werkt en werkt niet."
         },
         {
-          "q": "Per systeem spreek je af hoeveel data je mag verliezen (RPO) en hoe lang herstellen mag duren (RTO). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Je spreekt met IT af hoeveel data een systeem mag verliezen (RPO) en hoelang herstellen mag duren (RTO). Welke afspraken zijn verstandig? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een RPO van een kwartier haal je met een nachtelijke back-up",
-            "Het productiesysteem (MES) vraagt strengere doelen dan een archief met oude rapporten",
-            "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
-            "Een gedeelde RPO en RTO voor het hele bedrijf houdt het simpel en werkt goed",
-            "De echte hersteltijd weet je pas na een restoretest"
+            "Iedere nacht een back-up, zodat we hooguit een kwartier data verliezen",
+            "Strengere doelen voor het productiesysteem dan voor een oud archief",
+            "Eerst uitzoeken wat een uur dataverlies en een uur stilstand kosten",
+            "Dezelfde RPO en RTO voor het hele bedrijf, dat is eenvoudig",
+            "Een keer echt terugzetten, om de hersteltijd te weten"
           ],
           "answers": [
-            "Het productiesysteem (MES) vraagt strengere doelen dan een archief met oude rapporten",
-            "De norm komt uit de business: wat kosten een uur dataverlies en een uur stilstand?",
-            "De echte hersteltijd weet je pas na een restoretest"
+            "Strengere doelen voor het productiesysteem dan voor een oud archief",
+            "Eerst uitzoeken wat een uur dataverlies en een uur stilstand kosten",
+            "Een keer echt terugzetten, om de hersteltijd te weten"
           ],
           "why": "Het MES kost direct productie en een archief niet, dus de doelen verschillen per systeem. De business bepaalt de norm en een restoretest geeft de echte hersteltijd. Een nachtelijke back-up geeft een RPO van een dag."
         }
@@ -1740,11 +1740,11 @@ export default {
           "why": "Een order gaat van het scherm via het netwerk naar de server, en daarna via een koppeling naar het bedrijfssysteem. Hapert één van die stappen, dan komt de order niet door, ook al draait de server prima. Meet dus of de operator kan werken, niet of één computer aanstaat."
         },
         {
-          "q": "Wat hoort bij een goede terugvalprocedure voor als het productiesysteem uitvalt? Kies alle juiste antwoorden.",
+          "q": "Vorige week viel het productiesysteem uit en stond de lijn vier uur stil. Jij schrijft een noodprocedure, zodat de lijn de volgende keer kan doordraaien. Wat zet je erin? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Orders op papier gebruiken",
-            "Wachten tot IT de storing heeft verholpen",
+            "Bij de lijn wachten tot IT de storing heeft verholpen",
             "Etiketten printen op een lokale printer",
             "Tellingen op een formulier dat later wordt ingevoerd",
             "De procedure oefenen met de mensen die ermee werken"
@@ -2166,31 +2166,31 @@ export default {
           "why": "Een gewone JOIN zoekt bij elke stilstand de machine met hetzelfde nummer. Staat die machine niet in de andere tabel, dan valt de stilstand zonder melding weg. Met een LEFT JOIN blijven zulke rijen staan, met een leeg veld, en zie je wat er ontbreekt."
         },
         {
-          "q": "Waarom krijgen analisten vaak alleen leesrechten op een kopie, en niet op de productiedatabase van het MES?",
+          "q": "Een analist wil de stilstanden van een heel jaar opvragen uit het productiesysteem (MES), waar de lijn op draait. IT geeft haar alleen een kopie van de database om te lezen. Wat is daar de beste reden voor?",
           "options": [
-            "Analisten mogen volgens de privacywet geen productiedata zien",
-            "Een kopie wordt sneller ververst dan de productiedatabase",
-            "Zware query’s kunnen het MES vertragen terwijl de lijn draait",
-            "De productiedatabase van het MES is voor analisten te ingewikkeld om te lezen"
+            "De privacywet verbiedt haar productiedata te zien",
+            "Een kopie is actueler dan de database zelf",
+            "Een zware vraag kan het MES vertragen terwijl de lijn draait",
+            "De echte database is voor haar te ingewikkeld om te lezen"
           ],
-          "answer": "Zware query’s kunnen het MES vertragen terwijl de lijn draait",
+          "answer": "Een zware vraag kan het MES vertragen terwijl de lijn draait",
           "why": "Een vraag over een heel jaar aan stilstanden laat de database hard werken. Doe je dat op het systeem waar de lijn op draait, dan moeten operators op hun scherm wachten. Op een kopie heeft niemand er last van, en met alleen leesrechten kan een analist ook niets per ongeluk wijzigen."
         },
         {
-          "q": "Rapporten halen hun cijfers vaak met SQL uit een database. Welke uitspraken over SQL kloppen? Kies alle juiste antwoorden.",
+          "q": "Een rapport telt minder stops dan de ploeg zelf zag. IT stuurt je de SQL-query achter het rapport. Je schrikt, want je bent geen programmeur. Wat klopt er? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "SQL is sinds 1986 een standaard",
-            "Een query is een vraag aan de database",
-            "Je moet SQL kunnen schrijven om met IT te praten",
-            "Een query kunnen lezen laat zien wat een rapport echt telt",
-            "SQL heeft kleine dialectverschillen tussen databasesystemen"
+            "SQL is al sinds 1986 een standaard",
+            "De query is de vraag die het rapport aan de database stelt",
+            "Je moet SQL kunnen schrijven om hier met IT over te praten",
+            "In de query kun je lezen welke stops zijn meegeteld",
+            "In een ander databasesysteem kan de query er iets anders uitzien"
           ],
           "answers": [
-            "SQL is sinds 1986 een standaard",
-            "Een query is een vraag aan de database",
-            "Een query kunnen lezen laat zien wat een rapport echt telt",
-            "SQL heeft kleine dialectverschillen tussen databasesystemen"
+            "SQL is al sinds 1986 een standaard",
+            "De query is de vraag die het rapport aan de database stelt",
+            "In de query kun je lezen welke stops zijn meegeteld",
+            "In een ander databasesysteem kan de query er iets anders uitzien"
           ],
           "why": "Met een query stel je de database een vraag, bijvoorbeeld: hoeveel stops waren er op lijn 2? Kun je die vraag lezen, dan zie je of korte stops zijn meegeteld. Zelf schrijven hoeft niet. De taal is al sinds 1986 gelijk afgesproken, maar elk databasesysteem heeft een paar eigen woorden."
         }
@@ -2384,7 +2384,7 @@ export default {
           "why": "Wat er na 03:00 is gemaakt, staat al in het MES maar nog niet in het datawarehouse. Beide kloppen dus, elk voor hun eigen moment. Wil je ze vergelijken, neem dan de cijfers van gisteren: die staan in allebei."
         },
         {
-          "q": "Wat is de beste oplossing als productie en financiën elk een eigen “OEE” rapporteren met een andere formule?",
+          "q": "Productie meldt een machinescore (OEE) van 78%, financiën meldt 64%. Ze gebruiken elk een eigen formule, en ieder overleg gaat over welk cijfer klopt. Wat is de beste oplossing?",
           "options": [
             "Het rapport van de hoogste baas in het overleg voortaan leidend maken",
             "Eén leidende definitie per cijfer; varianten krijgen een andere naam",
@@ -2395,21 +2395,21 @@ export default {
           "why": "Beide formules kunnen goed zijn, maar onder één naam gaat elk overleg over welk cijfer klopt. Spreek dus af wat OEE betekent en geef de andere berekening een eigen naam. Een tweede datawarehouse of een baas die kiest, laat de twee betekenissen gewoon naast elkaar bestaan."
         },
         {
-          "q": "Twee rapporten over dezelfde machine tonen andere cijfers. Welke uitspraken over de oorzaak daarvan kloppen? Kies alle juiste antwoorden.",
+          "q": "Twee rapporten geven dezelfde machine over dezelfde week een andere score. Jij zoekt uit hoe dat komt. Wat zijn waarschijnlijke verklaringen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Rapporten verschillen meestal doordat een computer verkeerd rekent",
-            "Een andere definitie van stilstand geeft een andere machinescore (OEE)",
-            "Een andere periode verandert de uitkomst niet",
-            "Een ander filter kan stops buiten beeld laten",
-            "Een ander verversmoment geeft cijfers van een ander tijdstip"
+            "De computer telde in één rapport verkeerd op",
+            "De rapporten noemen iets anders stilstand",
+            "De ene week telt meer uren dan de andere",
+            "In één rapport zijn de korte stops weggefilterd",
+            "De rapporten zijn op een ander tijdstip ververst"
           ],
           "answers": [
-            "Een andere definitie van stilstand geeft een andere machinescore (OEE)",
-            "Een ander filter kan stops buiten beeld laten",
-            "Een ander verversmoment geeft cijfers van een ander tijdstip"
+            "De rapporten noemen iets anders stilstand",
+            "In één rapport zijn de korte stops weggefilterd",
+            "De rapporten zijn op een ander tijdstip ververst"
           ],
-          "why": "Rapporten verschillen doordat ze iets anders tellen: de definitie, de periode, het verversmoment of het filter. Een andere periode verandert dus wel de uitkomst, en een computer rekent zelden fout."
+          "why": "Rapporten verschillen meestal doordat ze iets anders tellen: een andere definitie, een ander filter, een ander moment van verversen of een andere periode. De periode is hier gelijk, dus die verklaart niets. En een computer rekent zelden fout."
         }
       ],
       "practice": [
@@ -2624,20 +2624,20 @@ export default {
           "why": "Productie weet wat er bij een stop gebeurt en stuurt op de cijfers, dus daar hoort de keuze. Wie die verantwoordelijkheid heeft, heet de data-eigenaar. IT kan de lijst technisch aanpassen, maar kan niet beoordelen of ‘storing’ en ‘defect’ op de vloer hetzelfde zijn."
         },
         {
-          "q": "Je maakt een rapport uit twee tabellen, en er zitten fouten in de gegevens. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "Je maakt een rapport over stilstand uit twee tabellen. Bij de helft van de stops is de duur leeg, en er staan foute machinenamen in. Wat doe je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Fouten herstellen in het bronsysteem duurt langer, maar helpt daarna elk rapport",
-            "Herstel je ze in jouw rapport, dan kloppen nieuwe rapporten ook",
-            "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is",
-            "Krijg je bij het samenvoegen geen foutmelding, dan klopt het aantal rijen",
-            "De eigenaar van de data hoeft niet te weten wat ze betekenen"
+            "De fouten in het bronsysteem laten herstellen, voor elk rapport hierna",
+            "De fouten in je rapport verbeteren, dan klopt het volgende ook",
+            "Bij het gemiddelde vermelden dat de helft leeg is",
+            "De rijen niet natellen, want er kwam geen foutmelding",
+            "Zelf kiezen wat een veld betekent, buiten de eigenaar om"
           ],
           "answers": [
-            "Fouten herstellen in het bronsysteem duurt langer, maar helpt daarna elk rapport",
-            "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is"
+            "De fouten in het bronsysteem laten herstellen, voor elk rapport hierna",
+            "Bij het gemiddelde vermelden dat de helft leeg is"
           ],
-          "why": "Wat je in één rapport rechtzet, staat in het volgende weer fout. Voeg je tabellen samen, dan kunnen rijen dubbel meetellen zonder dat er iets piept: vergelijk dus het aantal rijen. En de eigenaar beslist wat een veld betekent, dus die moet dat juist weten."
+          "why": "Wat je in één rapport rechtzet, staat in het volgende weer fout. Een gemiddelde over half lege velden misleidt als je dat niet zegt. Bij het samenvoegen kunnen rijen dubbel meetellen zonder foutmelding, dus tel ze na. En de eigenaar van de data beslist wat een veld betekent."
         }
       ],
       "practice": [
@@ -3569,21 +3569,21 @@ export default {
           "why": "Reken terug vanaf maandag 06:00: 2 uur controleren en 4 uur terugzetten, samen 6 uur. Dan kom je op 00:00, in de nacht van zondag op maandag. Wie tot 02:00 wacht, vergeet het controleren en start met een versie waarvan niemand weet of ze werkt."
         },
         {
-          "q": "Software staat vaak in vier aparte omgevingen: ontwikkeling, test, acceptatie en productie (samen OTAP). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",
+          "q": "Er komt een kleine update voor het productiesysteem. Je bedrijf heeft vier aparte omgevingen: ontwikkeling, test, acceptatie en productie. Wat spreek je af met IT? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "In ontwikkeling wordt de software gebouwd",
-            "In test draait de lijn op de nieuwe versie",
-            "In acceptatie controleren gebruikers in een omgeving die op productie lijkt",
-            "Een kleine update gaat rechtstreeks naar productie",
-            "Productie is waar de lijn op draait"
+            "De bouwers maken de update in de ontwikkelomgeving",
+            "De lijn draait in de testomgeving alvast op de nieuwe versie",
+            "Gebruikers controleren hem in acceptatie, die op productie lijkt",
+            "De update gaat meteen naar productie, want hij is klein",
+            "De lijn draait op de versie die in productie staat"
           ],
           "answers": [
-            "In ontwikkeling wordt de software gebouwd",
-            "In acceptatie controleren gebruikers in een omgeving die op productie lijkt",
-            "Productie is waar de lijn op draait"
+            "De bouwers maken de update in de ontwikkelomgeving",
+            "Gebruikers controleren hem in acceptatie, die op productie lijkt",
+            "De lijn draait op de versie die in productie staat"
           ],
-          "why": "Ontwikkeling bouwt, test is voor IT, acceptatie is voor gebruikers in een omgeving die op productie lijkt, en productie is waar de lijn op draait. Een update gaat nooit rechtstreeks naar productie."
+          "why": "In ontwikkeling bouwen ze, in test controleert IT, in acceptatie controleren de gebruikers, en op productie draait de lijn. Ook een kleine update kan de lijn stilleggen. Daarom gaat hij nooit rechtstreeks naar productie."
         }
       ],
       "practice": [

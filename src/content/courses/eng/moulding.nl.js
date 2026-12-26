@@ -1255,18 +1255,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke kostenpost aan hoe je hem uitrekent.',
+          q: 'Een klant wil weten wat één spuitgietproduct van kunststof kost. Je telt vier posten bij elkaar op. Hoe reken je elke post uit?',
           kind: 'match',
           pairs: [
             ['Materiaal', 'Gewicht per stuk keer prijs per kg, plus afkeur'],
             ['Machine', 'Uurtarief gedeeld door goede stuks per uur'],
             ['Matrijs', 'Prijs verdeeld over de stuks die hij maakt'],
-            ['Overig', 'Verpakking, nabewerking en transport'],
+            ['Overig', 'Verpakking, nabewerking en transport optellen'],
           ],
           why: 'Kunststof betaal je per kilo, dus daar telt het gewicht. De pers betaal je per uur, dus daar telt hoeveel goede stuks er in een uur uitkomen. De matrijs koop je één keer en verdeel je over alles wat hij ooit maakt.',
         },
         {
-          q: 'Zet de stappen om goede stuks per uur uit te rekenen in de goede volgorde.',
+          q: 'Een spuitgietpers maakt bij elke slag (een shot) meerdere producten tegelijk. De planner wil weten hoeveel goede stuks hij per uur krijgt. In welke volgorde reken je dat uit?',
           kind: 'order',
           items: ['De cyclustijd in seconden nemen', '3.600 delen door die tijd: de shots per uur', 'Die shots keer het aantal holtes: de stuks per uur', 'Van die stuks alleen het goede deel overhouden'],
           why: 'De cyclustijd bepaalt hoe vaak de pers per uur een shot maakt. Elk shot geeft een product per holte, dus daarna reken je met de holtes. Afkeur trek je pas af als je weet hoeveel stuks er zijn.',
@@ -1882,16 +1882,16 @@ export default {
       said: 'Wat engineers zeggen: “Hij trekt krom omdat de vezels in de lengte liggen. Verplaats het aanspuitpunt, anders blijven we het met het proces bevechten.”',
       recall: [
         {
-          q: 'Wat zorgt ervoor dat de korte glasvezels in een product dezelfde kant op liggen?',
-          options: ['De schroefsnelheid', 'De dikte van de glasvezels', 'De matrijstemperatuur', 'De stroming van de smelt'],
-          answer: 'De stroming van de smelt',
+          q: 'Een kunststof deksel met korte glasvezels trekt krom. Onder de microscoop liggen de vezels bijna allemaal dezelfde kant op. Waardoor zijn ze zo gaan liggen?',
+          options: ['Door de snelheid van de schroef', 'Door de dikte van de vezels', 'Door de temperatuur van de matrijs', 'Door de stroming van de smelt'],
+          answer: 'Door de stroming van de smelt',
           why: 'De smelt stroomt door de holte en sleept de korte vezels mee, zodat ze met de stroming meewijzen. Door die oriëntatie verschilt de krimp per richting.',
         },
         {
-          q: 'Waarom vergelijk je materialen op prijs per stuk en niet op prijs per kilo?',
-          options: ['Het gewicht van een product wisselt per batch van de pers', 'De prijs per kilo staat niet in de offerte van de leverancier', 'Per kilo goedkoper kan per stuk duurder zijn door het gewicht', 'Een lagere prijs per stuk betekent een beter product'],
-          answer: 'Per kilo goedkoper kan per stuk duurder zijn door het gewicht',
-          why: 'Een zwaarder type heeft meer kilo’s nodig voor hetzelfde volume. Prijs per stuk is volume maal dichtheid maal prijs per kilo.',
+          q: 'Twee kunststoffen zijn allebei geschikt voor jouw product. Kunststof A is per kilo het goedkoopst. Toch rekent de engineer eerst uit wat één product kost. Waarom?',
+          options: ['Het gewicht van een product wisselt per batch', 'De leverancier kan de prijs per kilo later nog aanpassen', 'A kan zwaarder zijn, dan gaan er meer kilo’s in één product', 'Een product dat minder kost, is meestal ook sterker'],
+          answer: 'A kan zwaarder zijn, dan gaan er meer kilo’s in één product',
+          why: 'Je betaalt per kilo, maar je vult een vorm. Is A zwaarder bij dezelfde vorm, dan heb je meer kilo’s nodig en kan het product toch duurder uitvallen. Vergelijk daarom de prijs per stuk: volume keer dichtheid keer kiloprijs.',
         },
         {
           q: 'Een kunststof plaatje met glasvezels erin is vlak in de vorm, maar trekt krom als het afkoelt. Wat is bij kunststof met glasvezels meestal de hoofdoorzaak?',
@@ -1908,9 +1908,9 @@ export default {
           why: 'De variatie per batch, niet het gemiddelde, duwt een proces buiten zijn venster.',
         },
         {
-          q: 'Welk nadeel heeft glasvezel in een kunststof voor de apparatuur van de spuitgieter?',
-          options: ['Het laat het product helderder worden', 'Het maakt het product zachter', 'Het maakt de smelt dikker en moeilijk te doseren', 'Het slijpt schroeven, cilinders en matrijzen'],
-          answer: 'Het slijpt schroeven, cilinders en matrijzen',
+          q: 'Een spuitgieter maakt beugels van gewone kunststof. De klant wil er glasvezel in, want dan worden ze stijver. Welk probleem krijgt de spuitgieter daardoor met zijn machines?',
+          options: ['De cilinder koelt af, omdat glas de warmte tegenhoudt', 'De vezels smelten en plakken vast aan de matrijs', 'De schroef roest, omdat glas vocht uit de lucht trekt', 'De harde vezels slijpen de schroef en de matrijs af'],
+          answer: 'De harde vezels slijpen de schroef en de matrijs af',
           why: 'Glasvezels zijn hard en schuren als schuurpapier langs het staal. Daarom draaien deze typen op geharde cilinders en is er vaker matrijsonderhoud.',
         },
         {
@@ -3792,11 +3792,11 @@ export default {
           why: 'De teller zegt wanneer de matrijs toe is aan onderhoud, en dan kun je het aan het eind van een order plannen. Het laatste shot gaat mee, want daaraan zie je wat er versleten is. Pas dan weet je welke delen je vervangt.',
         },
         {
-          lintOk: 'Disconnecting the cooling water is real changeover work, only not work that can be done while the press runs.', q: 'Welke taken zijn extern omstellen, dus te doen terwijl de pers nog draait? Kies alle juiste antwoorden.',
+          lintOk: 'Disconnecting the cooling water is real changeover work, only not work that can be done while the press runs.', q: 'Door het wisselen van een matrijs staat een pers twee uur stil. Je wilt zo veel mogelijk doen terwijl hij nog aan de vorige order werkt. Welke taken kunnen dan al? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De volgende matrijs voorwarmen', 'De oude matrijs losnemen', 'Slangen klaarleggen', 'Het materiaal drogen', 'Het koelwater loskoppelen'],
           answers: ['De volgende matrijs voorwarmen', 'Slangen klaarleggen', 'Het materiaal drogen'],
-          why: 'Extern omstellen kan terwijl de pers draait: voorwarmen, klaarleggen en drogen. Losnemen en loskoppelen kan alleen bij stilstand.',
+          why: 'Voorwarmen, klaarleggen en drogen kan naast de draaiende pers. Dat heet extern omstellen. De oude matrijs en zijn koelwater zijn dan nog in gebruik, dus losmaken kan pas bij stilstand. Hoe meer je vooraf doet, hoe korter de pers stilstaat.',
         },
       ],
       situation: {

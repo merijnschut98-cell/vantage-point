@@ -3029,7 +3029,7 @@ export default {
           why: 'Without a spare a failure stops you until the new part arrives. If the chance of such a failure is 5% a year and the wait costs €400,000, that is €20,000 a year. Compare that with what keeping it costs per year.',
         },
         {
-          q: 'A spare part on the shelf costs money every year: interest, space, insurance and loss of value. How much is that together per year, by rule of thumb?',
+          q: 'A factory wants to put a gearbox of 80,000 euros on the shelf as a spare. Every year that costs interest, space and insurance, and it loses value. How much is that together per year, roughly?',
           options: ['About 2 to 5% of its value', 'About 5 to 10% of its value', 'About 50% of its value', 'About 15 to 25% of its value'],
           answer: 'About 15 to 25% of its value',
           why: 'Interest and space alone take a good part; ageing and insurance come on top. A gearbox of €80,000 costs you €12,000 to €20,000 a year that way. Put that next to the downtime it prevents.',
@@ -3057,7 +3057,7 @@ export default {
           why: 'Standing still, especially with vibration nearby, can damage bearings; turning spreads the grease and moves the load to a fresh spot.',
         },
         {
-          q: 'Motors and pumps that go to a workshop for overhaul and come back: which group of spares do they belong to?',
+          q: 'A factory sends worn motors to a workshop. When they come back, they go on the shelf again. Which group of spares do they belong to?',
           options: ['Consumables: you use them up and order them again', 'Repairables: you have them overhauled and use them again', 'Insurance spares: they lie ready for a rare disaster', 'Dead stock: it lies there without anyone needing it'],
           answer: 'Repairables: you have them overhauled and use them again',
           why: 'Overhauling a motor is much cheaper than buying a new one. So it keeps going round: from the machine to the workshop and back on the shelf. Make sure one is ready while the other is away.',

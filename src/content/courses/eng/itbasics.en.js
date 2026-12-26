@@ -549,9 +549,9 @@ export default {
       "said": "What the OT engineer says: “The office may read in the DMZ, not in my PLCs. And that 4G modem from the machine builder comes out.”",
       "recall": [
         {
-          "q": "Why do the devices that control machines (OT) often not get security updates as quickly as office PCs?",
+          "q": "In the office the PCs get a security update every month. The computers that control the machines are months behind. Why does it usually go more slowly there?",
           "options": [
-            "The builder stops supplying updates for these devices after handover",
+            "An update for a machine takes a few days",
             "An update often needs a shutdown and can touch the warranty",
             "IT departments are not allowed in plants by law",
             "These devices need no security updates, because they aren’t on the internet"
@@ -594,7 +594,7 @@ export default {
           "why": "A firewall can only stop traffic that passes it. This modem makes its own connection to the outside, so you cannot see who comes in or what they do. A password does not change that. It is better if the machine builder comes in through one secured computer where you can watch along (a jump host)."
         },
         {
-          "q": "Which of these systems belong to OT (operational technology)? Select all that apply.",
+          "q": "IT makes a separate, shielded network for everything that controls machines (OT). The rest stays on the office network. What do you put on the new network? Select all that apply.",
           "kind": "all",
           "options": [
             "The office ERP system",
@@ -1518,19 +1518,19 @@ export default {
           "why": "Only a restore test proves the backup works, and gives you the real recovery time. Until the first restore test it is Schrödinger’s backup: it both works and does not."
         },
         {
-          "q": "For each system you agree how much data you may lose (RPO) and how long recovery may take (RTO). Which statements about this are true? Select all that apply.",
+          "q": "You agree with IT how much data a system may lose (RPO) and how long recovery may take (RTO). Which agreements are sensible? Select all that apply.",
           "kind": "all",
           "options": [
-            "You reach an RPO of a quarter of an hour with a nightly backup",
-            "The production system (MES) needs stricter targets than an archive of old reports",
-            "The standard comes from the business: what do an hour of lost data and an hour of downtime cost?",
-            "A company-wide RPO and RTO keeps it simple and works well",
-            "You know the real recovery time after a restore test"
+            "A nightly backup, so we lose a quarter of an hour of data at most",
+            "Stricter targets for the production system than for an old archive",
+            "First find out what an hour of lost data and of downtime cost",
+            "The same RPO and RTO for the whole company, which is simple",
+            "Really restore once, to know the recovery time"
           ],
           "answers": [
-            "The production system (MES) needs stricter targets than an archive of old reports",
-            "The standard comes from the business: what do an hour of lost data and an hour of downtime cost?",
-            "You know the real recovery time after a restore test"
+            "Stricter targets for the production system than for an old archive",
+            "First find out what an hour of lost data and of downtime cost",
+            "Really restore once, to know the recovery time"
           ],
           "why": "The MES costs production at once and an archive does not, so the targets differ per system. The business sets the standard and a restore test gives the real recovery time. A nightly backup gives an RPO of a day."
         }
@@ -1740,11 +1740,11 @@ export default {
           "why": "An order goes from the screen through the network to the server, and then through an interface to the business system. If one of those steps falters, the order does not get through, even though the server runs fine. So measure whether the operator can work, not whether one computer is on."
         },
         {
-          "q": "What belongs to a good fallback procedure for when the production system goes down? Select all that apply.",
+          "q": "Last week the production system went down and the line stood still for four hours. You write a fallback procedure, so that next time the line can keep running. What do you put in it? Select all that apply.",
           "kind": "all",
           "options": [
             "Using orders on paper",
-            "Waiting until IT has fixed the failure",
+            "Waiting at the line until IT has fixed the failure",
             "Printing labels on a local printer",
             "Counts on a form that is entered later",
             "Practising the procedure with the people who use it"
@@ -2166,31 +2166,31 @@ export default {
           "why": "For every stop, a plain JOIN looks for the machine with the same number. If that machine is not in the other table, the stop drops out without a message. With a LEFT JOIN such rows stay, with an empty field, and you can see what is missing."
         },
         {
-          "q": "Why do analysts often get read-only access to a copy, not to the MES production database?",
+          "q": "An analyst wants to query a whole year of stops from the production system (MES) that the line runs on. IT only gives her a copy of the database to read. What is the best reason for that?",
           "options": [
-            "Privacy law forbids analysts from seeing production data",
-            "A copy is refreshed faster than the production database",
-            "Heavy queries can slow the MES while the line runs on it",
-            "The MES production database is too complicated for analysts to read"
+            "Privacy law forbids her to see production data",
+            "A copy is more up to date than the database itself",
+            "A heavy question can slow the MES while the line runs",
+            "The real database is too complicated for her to read"
           ],
-          "answer": "Heavy queries can slow the MES while the line runs on it",
+          "answer": "A heavy question can slow the MES while the line runs",
           "why": "A question about a whole year of stops makes the database work hard. If you do that on the system the line runs on, operators have to wait at their screens. On a copy it bothers nobody, and with read-only access an analyst cannot change anything by accident either."
         },
         {
-          "q": "Reports often get their figures from a database with SQL. Which statements about SQL are true? Select all that apply.",
+          "q": "A report counts fewer stops than the crew saw. IT sends you the SQL query behind the report. You are startled, because you are not a programmer. What is true? Select all that apply.",
           "kind": "all",
           "options": [
             "SQL has been a standard since 1986",
-            "A query is a question to the database",
-            "You have to be able to write SQL to talk with IT",
-            "Being able to read a query shows what a report really counts",
-            "SQL has small dialect differences between database systems"
+            "The query is the question the report asks the database",
+            "You have to write SQL yourself to talk to IT about this",
+            "In the query you can read which stops were counted",
+            "In another database system the query can look slightly different"
           ],
           "answers": [
             "SQL has been a standard since 1986",
-            "A query is a question to the database",
-            "Being able to read a query shows what a report really counts",
-            "SQL has small dialect differences between database systems"
+            "The query is the question the report asks the database",
+            "In the query you can read which stops were counted",
+            "In another database system the query can look slightly different"
           ],
           "why": "With a query you ask the database a question, for example: how many stops did line 2 have? If you can read that question, you see whether short stops were counted. You do not have to write it yourself. The language has been agreed since 1986, but every database system has a few words of its own."
         }
@@ -2384,7 +2384,7 @@ export default {
           "why": "What was made after 03:00 is already in the MES but not yet in the data warehouse. So both are right, each for its own moment. If you want to compare them, take yesterday’s figures: those are in both."
         },
         {
-          "q": "What is the best fix when production and finance each report their own “OEE” with a different formula?",
+          "q": "Production reports a machine score (OEE) of 78%, finance reports 64%. Each uses its own formula, and every meeting is about which figure is right. What is the best fix?",
           "options": [
             "Make the report of the most senior boss in the meeting the leading one from now on",
             "One leading definition per number; variants get a different name",
@@ -2395,21 +2395,21 @@ export default {
           "why": "Both formulas can be sound, but under one name every meeting is about which figure is right. So agree what OEE means and give the other calculation a name of its own. A second data warehouse, or a boss who picks one, leaves the two meanings side by side."
         },
         {
-          "q": "Two reports about the same machine show different figures. Which statements about the cause of this are true? Select all that apply.",
+          "q": "Two reports give the same machine a different score over the same week. You find out how that happens. What are likely explanations? Select all that apply.",
           "kind": "all",
           "options": [
-            "Reports usually differ because a computer calculates wrongly",
-            "A different definition of downtime gives a different machine score (OEE)",
-            "A different period does not change the result",
-            "A different filter can leave stops out of view",
-            "A different refresh time gives numbers from a different moment"
+            "The computer added up wrongly in one report",
+            "The reports call different things downtime",
+            "One week holds more hours than the other",
+            "In one report the short stops are filtered out",
+            "The reports were refreshed at different times"
           ],
           "answers": [
-            "A different definition of downtime gives a different machine score (OEE)",
-            "A different filter can leave stops out of view",
-            "A different refresh time gives numbers from a different moment"
+            "The reports call different things downtime",
+            "In one report the short stops are filtered out",
+            "The reports were refreshed at different times"
           ],
-          "why": "Reports differ because they count something different: the definition, the period, the refresh time or the filter. A different period does change the result, and a computer rarely calculates wrongly."
+          "why": "Reports usually differ because they count something different: another definition, another filter, another refresh time or another period. The period is the same here, so it explains nothing. And a computer rarely calculates wrongly."
         }
       ],
       "practice": [
@@ -2624,20 +2624,20 @@ export default {
           "why": "Production knows what happens at a stop and steers by the figures, so the choice belongs there. Whoever carries that responsibility is called the data owner. IT can make the change in the system, but cannot judge whether ‘fault’ and ‘breakdown’ are the same thing on the floor."
         },
         {
-          "q": "You make a report from two tables, and there are errors in the data. Which statements are right? Select all that apply.",
+          "q": "You make a report on downtime from two tables. For half of the stops the duration is empty, and there are wrong machine names. What do you do? Select all that apply.",
           "kind": "all",
           "options": [
-            "Repairing errors in the source system takes longer, but then helps every report",
-            "If you repair them in your report, new reports are right too",
-            "A nice average can mislead when half the fields are empty",
-            "If joining the tables gives no error, the number of rows is right",
-            "The owner of the data does not need to know what they mean"
+            "Have the errors repaired in the source system, for every report after this",
+            "Correct the errors in your report, then the next one is right too",
+            "State next to the average that half is empty",
+            "Not count the rows, because there was no error message",
+            "Choose yourself what a field means, without the owner"
           ],
           "answers": [
-            "Repairing errors in the source system takes longer, but then helps every report",
-            "A nice average can mislead when half the fields are empty"
+            "Have the errors repaired in the source system, for every report after this",
+            "State next to the average that half is empty"
           ],
-          "why": "What you put right in one report is wrong again in the next. If you join tables, rows can count double without any warning: so compare the number of rows. And the owner decides what a field means, so the owner is the one who must know."
+          "why": "What you put right in one report is wrong again in the next. An average over half-empty fields misleads if you do not say so. When you join tables, rows can count double without an error message, so count them. And the owner of the data decides what a field means."
         }
       ],
       "practice": [
@@ -3569,21 +3569,21 @@ export default {
           "why": "Count back from Monday 06:00: 2 hours of checking and 4 hours of restoring, 6 hours together. That brings you to 00:00, in the night from Sunday to Monday. If you wait until 02:00 you forget the checking and start with a version nobody knows is working."
         },
         {
-          "q": "Software is often set up in four separate environments: development, test, acceptance and production (together DTAP). Which statements about them are true? Select all that apply.",
+          "q": "A small update for the production system is coming. Your company has four separate environments: development, test, acceptance and production. What do you agree with IT? Select all that apply.",
           "kind": "all",
           "options": [
-            "In development the software is built",
-            "In test the line runs on the new version",
-            "In acceptance users check in an environment that resembles production",
-            "A small update goes straight to production",
-            "Production is what the line runs on"
+            "The builders make the update in the development environment",
+            "The line already runs on the new version in the test environment",
+            "Users check it in acceptance, which resembles production",
+            "The update goes to production at once, because it is small",
+            "The line runs on the version that is in production"
           ],
           "answers": [
-            "In development the software is built",
-            "In acceptance users check in an environment that resembles production",
-            "Production is what the line runs on"
+            "The builders make the update in the development environment",
+            "Users check it in acceptance, which resembles production",
+            "The line runs on the version that is in production"
           ],
-          "why": "Development builds, test is for IT, acceptance is for users in an environment that resembles production, and production is what the line runs on. An update never goes straight to production."
+          "why": "In development they build, in test IT checks, in acceptance the users check, and the line runs on production. A small update can stop the line too. So it never goes straight to production."
         }
       ],
       "practice": [

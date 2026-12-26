@@ -1254,18 +1254,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each cost item to how you work it out.',
+          q: 'A client wants to know what one injection-moulded plastic part costs. You add up four items. How do you work out each item?',
           kind: 'match',
           pairs: [
             ['Material', 'Weight per part times price per kg, plus scrap'],
             ['Machine', 'Hourly rate divided by good parts per hour'],
             ['Mould', 'Price spread over the parts it makes'],
-            ['Other', 'Packaging, finishing and transport'],
+            ['Other', 'Add up packaging, finishing and transport'],
           ],
           why: 'You pay for plastic by the kilo, so there the weight counts. You pay for the press by the hour, so there it counts how many good parts come out in an hour. You buy the mould once and spread it over everything it ever makes.',
         },
         {
-          q: 'Put the steps for working out good parts per hour in the right order.',
+          q: 'With every stroke (a shot) a moulding press makes several parts at once. The planner wants to know how many good parts he gets per hour. In what order do you work that out?',
           kind: 'order',
           items: ['Take the cycle time in seconds', 'Divide 3,600 by that time: the shots per hour', 'Multiply those shots by the cavities: parts per hour', 'Keep only the good share of those parts'],
           why: 'The cycle time decides how many shots the press makes per hour. Each shot gives one part per cavity, so then you bring in the cavities. You can only take off the scrap once you know how many parts there are.',
@@ -1881,16 +1881,16 @@ export default {
       said: 'What engineers say: “It warps because the fibres run along the length. Move the gate, or we fight it with the process forever.”',
       recall: [
         {
-          q: 'What makes the short glass fibres in a part line up in one direction?',
-          options: ['The speed of the screw', 'The diameter of the fibres', 'The mould temperature', 'The flow of the melt'],
+          q: 'A plastic lid with short glass fibres warps. Under the microscope nearly all the fibres point the same way. What made them lie like that?',
+          options: ['The speed of the screw', 'The thickness of the fibres', 'The temperature of the mould', 'The flow of the melt'],
           answer: 'The flow of the melt',
           why: 'The melt flows through the cavity and drags the short fibres along, so they point with the flow. That orientation is why the shrinkage differs by direction.',
         },
         {
-          q: 'Why compare materials on price per part and not on price per kilo?',
-          options: ['The weight of a part varies per batch of the press', 'The price per kilo is not in the quote of the supplier', 'Cheaper per kilo can still cost more per part through its weight', 'A lower price per part means a better product'],
-          answer: 'Cheaper per kilo can still cost more per part through its weight',
-          why: 'A denser grade needs more kilos for the same volume. Price per part is volume times density times price per kilo.',
+          q: 'Two plastics are both suitable for your product. Plastic A is the cheapest per kilo. Still, the engineer first works out what one part costs. Why?',
+          options: ['The weight of a part varies per batch', 'The supplier can still change his price per kilo later', 'A can be heavier, and then more kilos go into one part', 'A part that costs less is usually stronger too'],
+          answer: 'A can be heavier, and then more kilos go into one part',
+          why: 'You pay per kilo, but you fill a shape. If A is heavier for the same shape, you need more kilos and the part can still turn out dearer. So compare the price per part: volume times density times price per kilo.',
         },
         {
           q: 'A plastic plate with glass fibres in it is flat in the mould, but warps as it cools. What is usually the main cause in plastic with glass fibres?',
@@ -1907,9 +1907,9 @@ export default {
           why: 'Batch-to-batch variation, not the average, pushes a process out of its window.',
         },
         {
-          q: 'Which drawback does glass fibre bring to the equipment of the moulder?',
-          options: ['It makes the part clearer', 'It makes the part softer', 'It makes the melt thicker and hard to dose', 'It grinds screws, barrels and moulds'],
-          answer: 'It grinds screws, barrels and moulds',
+          q: 'A moulder makes brackets from plain plastic. The client wants glass fibre in them, because that makes them stiffer. What problem does the moulder get with his machines?',
+          options: ['The barrel cools down, because glass holds back the heat', 'The fibres melt and stick to the mould', 'The screw rusts, because glass draws moisture from the air', 'The hard fibres grind down the screw and the mould'],
+          answer: 'The hard fibres grind down the screw and the mould',
           why: 'Glass fibres are hard and scrape along the steel like sandpaper. So these grades run on hardened barrels and need mould maintenance more often.',
         },
         {
@@ -3791,11 +3791,11 @@ export default {
           why: 'The counter says when the mould is due for maintenance, and then you can plan it at the end of an order. The last shot goes along, because it shows what has worn. Only then do you know which parts to replace.',
         },
         {
-          q: 'Which tasks are external setup, so done while the press is still running? Select all that apply.',
+          q: 'Changing a mould keeps a press standing still for two hours. You want to do as much as possible while it is still working on the previous order. Which tasks can be done by then? Select all that apply.',
           kind: 'all',
           options: ['Pre-heating the next mould', 'Unclamping the old mould', 'Laying out hoses', 'Drying the material', 'Disconnecting the cooling water'],
           answers: ['Pre-heating the next mould', 'Laying out hoses', 'Drying the material'],
-          why: 'External setup can happen while the press runs: pre-heating, laying out and drying. Unclamping and disconnecting need the press to stand still.',
+          why: 'Pre-heating, laying out and drying can happen beside the running press. That is called external setup. The old mould and its cooling water are still in use, so loosening them has to wait for the stop. The more you do beforehand, the shorter the press stands still.',
         },
       ],
       situation: {

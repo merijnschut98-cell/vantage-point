@@ -448,10 +448,10 @@ export default {
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar. You sometimes hear it at home: the washing machine snaps a valve shut and the pipe gives a thud.',
         },
         {
-          q: 'A control valve throttles the flow of cooling water that a pump delivers. Which statements about such a valve are true? Select all that apply.',
+          q: 'A pump delivers cooling water and a control valve throttles the flow. That valve has been one third open all year. A colleague asks what is wrong with that. What do you tell him? Select all that apply.',
           kind: 'all',
-          options: ['If it is less than half open for most of the year, it is often too large', 'The more it is closed, the less pressure the valve takes away', 'If it is usually 85% open, it has been chosen too large', 'The pressure it takes away was first made by the pump, with electricity', 'The Kv value on the valve tells you how much pressure it can safely take'],
-          answers: ['If it is less than half open for most of the year, it is often too large', 'The pressure it takes away was first made by the pump, with electricity'],
+          options: ['The valve was probably chosen too large', 'Throttling more saves pressure in the valve', 'At 85% open the valve would be too large', 'The pressure the valve takes away first cost the pump electricity', 'The Kv value on the valve says how much pressure it can take'],
+          answers: ['The valve was probably chosen too large', 'The pressure the valve takes away first cost the pump electricity'],
           why: 'A valve that is too large has to close a long way to keep the flow small. The pump then makes pressure that the valve destroys again at once. At 85% open it is rather on the small side. The Kv value says how much water can pass, not how much pressure it can take.',
         },
         {
@@ -611,11 +611,11 @@ export default {
           why: 'In calm layers the friction keeps pace with the speed: 20% faster gives about 20% more drop. The 44% (1.2 × 1.2) belongs to swirling water, where the speed counts squared. So ask how a liquid flows before you calculate.',
         },
         {
-          q: 'A pipe is too tight: it loses too much pressure. Which statements about solutions are right? Choose all that apply.',
+          q: 'A water pipe in a plant is too tight: too much pressure is lost. Five colleagues have an idea. Who is right? Select all that apply.',
           kind: 'all',
-          options: ['Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'A smaller line costs less pumping energy', 'First measure the drop per section, so you tackle the real bottleneck'],
-          answers: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck'],
-          why: 'Two equal lines each carry half the flow, so the drop falls to about a quarter. A larger line does the same but needs a stop. A smaller line costs more pumping energy, not less.',
+          options: ['“A second, equal pipe does not help, because the same water flows”', '“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but stops production”', '“A narrower pipe costs the pump less electricity”', '“First measure per section where the pressure is lost”'],
+          answers: ['“A second pipe splits the water and cuts the pressure loss”', '“A wider pipe cuts the pressure loss, but stops production”', '“First measure per section where the pressure is lost”'],
+          why: 'With two equal pipes, half the water goes through each. The pressure loss then falls to about a quarter. A wider pipe helps too, but needs a stop. In a narrower pipe the pump has to work harder. Measuring keeps you from replacing the wrong section.',
         },
         {
           q: 'There are two plans for a new cooling water pipe. The thin pipe is cheaper, but the pump has to work harder for it. The thick one is dearer. What is the best question for choosing?',
@@ -1914,11 +1914,11 @@ export default {
           why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
         },
         {
-          q: 'In a milk pasteuriser with a plate exchanger you want to recover more heat from the pasteurised milk. Which statements about that are right? Choose all that apply.',
+          q: 'A dairy warms cold raw milk with the heat of pasteurised milk, in a plate exchanger. It wants to add plates to save energy. What must it count on? Select all that apply.',
           kind: 'all',
-          options: ['More plates mean more area and more pressure drop', 'More regeneration reduces the product held up in the plant', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'With enough plates the efficiency goes above 100%', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
-          answers: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
-          why: 'Extra regeneration saves on two sides, but costs plates, pressure drop and more product held up in the plant, and the pressure safety rule still holds. An efficiency above 100% does not exist.',
+          options: ['The milk loses more pressure between the plates', 'There will be less milk in the plant', 'A stronger pump may be needed', 'It saves on heating and on cooling too', 'With enough plates it recovers more than 100% of the heat', 'The pasteurised side must stay at the higher pressure'],
+          answers: ['The milk loses more pressure between the plates', 'A stronger pump may be needed', 'It saves on heating and on cooling too', 'The pasteurised side must stay at the higher pressure'],
+          why: 'Extra plates save on two sides, but cost pressure, and more milk stands in the plant. Recovering more than 100% is impossible. If the pressure on the pasteurised side is too low, raw milk leaks in through a pinhole. That is dangerous for whoever drinks the milk.',
         },
         {
           q: 'A plant recovers waste heat with heat exchangers in four places. Yet its gas use stays high. You walk round to see why. What is the best first question?',
@@ -2122,7 +2122,7 @@ export default {
       title: 'Cooling water, cooling towers and chillers',
       pre: [
         {
-          q: 'In an open cooling tower, how is most of the heat removed from the water?',
+          q: 'A white plume comes out of a factory’s cooling tower. Warm water falls from top to bottom through a stream of air. How does the water lose most of its heat there?',
           hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
           options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
@@ -2232,7 +2232,7 @@ export default {
           why: 'A chiller works like a fridge: the colder, the more electricity. A cooling tower can also supply water at 30 °C, and it only uses electricity for a fan and a pump. So you pay for cold the process does not need. Ask of every user of chilled water what temperature is really needed.',
         },
         {
-          q: 'Match each cooling method with what it does.',
+          q: 'A factory needs cooling water and gets four proposals from suppliers. The director asks you what each proposal actually does. What belongs together?',
           kind: 'match',
           pairs: [
             ['Once-through cooling', 'Uses water once and drains it'],
@@ -2286,7 +2286,7 @@ export default {
       title: 'Steam system losses, from boiler to trap',
       pre: [
         {
-          q: 'Where does a typical gas-fired steam boiler lose most of its heat?',
+          q: 'A factory makes steam with an ordinary gas boiler. The gas bill is high and the director asks where the heat goes. Where does such a boiler lose the most heat?',
           options: ['With the hot flue gas, up through the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
           answer: 'With the hot flue gas, up through the stack',
           why: 'A boiler is like a big kettle on the gas: the flame heats the water, but the hot air goes up past it. The hotter the smoke, the more gas you burn for nothing. The casing is insulated, and blowdown takes away only a little water. So look at the flue gas temperature first.',
@@ -2373,9 +2373,9 @@ export default {
       said: 'What engineers say: “We drain half our condensate because one line might carry product. Put a conductivity probe on that line and bring the rest home.”',
       recall: [
         {
-          q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
-          options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
-          answer: 'Heat added per kg, boiler efficiency and fuel price',
+          q: 'Two factories make steam with a gas boiler. One pays far more for gas per tonne of steam than the other. Which three numbers do you ask for to explain that difference?',
+          options: ['Steam pressure, pipe length and the number of traps', 'Heat per kilo of steam, boiler efficiency and gas price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
+          answer: 'Heat per kilo of steam, boiler efficiency and gas price',
           why: 'Follow the euro. First: how much heat has to go into each kilo of water? Then: how much is lost in the boiler, because you have to burn extra gas for that. That is the efficiency. And then: what does that gas cost? Steam traps and running hours decide how much steam you need, not what a tonne costs.',
         },
         {
@@ -2413,7 +2413,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for building up the gas cost of a tonne of steam in the right order.',
+          q: 'An energy manager wants to know how much gas money goes into a tonne of steam. He starts with the water that enters the boiler. In what order does he calculate?',
           kind: 'order',
           items: ['Take the heat in the steam and subtract the heat in the feed water', 'Divide by the boiler efficiency for the fuel energy', 'Convert the fuel energy to m³ of gas', 'Multiply by the gas price for the cost per tonne'],
           why: 'Water that enters the boiler already warm needs less heat, so you subtract that first. The boiler loses a share, so more gas has to go in than heat comes out. Only when you know how much energy that is can you convert it to m³ and then to euros.',

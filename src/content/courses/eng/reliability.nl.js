@@ -3044,7 +3044,7 @@ export default {
           why: 'Zonder reserve sta je bij een storing stil tot het nieuwe deel er is. Is de kans op zo’n storing 5% per jaar en kost het wachten €400.000, dan is dat €20.000 per jaar. Vergelijk dat met wat bewaren per jaar kost.',
         },
         {
-          q: 'Een reservedeel op de plank kost elk jaar geld: rente, ruimte, verzekering en waardeverlies. Hoeveel is dat volgens de vuistregel samen per jaar?',
+          q: 'Een fabriek wil een tandwielkast van 80.000 euro als reserve op de plank leggen. Dat kost ieder jaar rente, ruimte en verzekering, en hij wordt minder waard. Hoeveel is dat samen ongeveer per jaar?',
           options: ['Zo’n 2 tot 5% van de waarde', 'Zo’n 5 tot 10% van de waarde', 'Zo’n 50% van de waarde', 'Zo’n 15 tot 25% van de waarde'],
           answer: 'Zo’n 15 tot 25% van de waarde',
           why: 'Alleen de rente en de ruimte kosten al een flink deel; veroudering en verzekering komen erbij. Een reductor van €80.000 kost je zo €12.000 tot €20.000 per jaar. Zet dat naast de stilstand die hij voorkomt.',
@@ -3072,7 +3072,7 @@ export default {
           why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt.',
         },
         {
-          q: 'Motoren en pompen die voor revisie naar een werkplaats gaan en terugkomen: tot welke groep reservedelen horen ze?',
+          q: 'Een fabriek stuurt versleten motoren naar een werkplaats. Als ze terugkomen, gaan ze weer op de plank. Bij welke groep reservedelen horen ze?',
           options: ['Verbruiksdelen: die gebruik je op en bestel je weer bij', 'Revisiedelen: die laat je opknappen en gebruik je opnieuw', 'Verzekeringsdelen: die liggen klaar voor een zeldzame ramp', 'Dode voorraad: die ligt er zonder dat iemand ze nodig heeft'],
           answer: 'Revisiedelen: die laat je opknappen en gebruik je opnieuw',
           why: 'Een motor opknappen is veel goedkoper dan een nieuwe kopen. Hij gaat dus steeds rond: van de machine naar de werkplaats en terug op de plank. Zorg dat er een klaarligt terwijl de andere weg is.',
