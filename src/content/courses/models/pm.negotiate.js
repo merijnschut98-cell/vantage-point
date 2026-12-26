@@ -224,7 +224,7 @@ export default {
     parts: [
       [L('De brug', 'The bridge'), L('Die loopt van hun nee naar een ja zonder gezichtsverlies.', 'It runs from their no to a yes without losing face.')],
       [L('Zorgen', 'Concerns'), L('Zeg eerst wat er klopt aan hun bezwaar.', 'First say what is right about their objection.')],
-      [L('Reden', 'Reason'), L('Geef nieuwe data als reden. Dan verandert iemand van mening zonder ongelijk te bekennen.', 'Give new data as a reason. Then someone can change their mind without admitting they were wrong.')],
+      [L('Reden', 'Reason'), L('Geef nieuwe data als reden. Dan hoeft niemand toe te geven dat hij ongelijk had.', 'Give new data as a reason. Then nobody has to admit they were wrong.')],
       [L('Besluit', 'Decision'), L('Laat hen het vertellen: dan is het ook van hen. Bedank ze daarna.', 'Let them announce it, so it is theirs too. Then thank them.')],
     ],
     work: L('“Je zorg over stilstand was terecht. Met de nieuwe storingscijfers is het logisch om er opnieuw naar te kijken. Wil jij het besluit aan je team vertellen?”', '“You were right to worry about downtime. With the new fault figures it makes sense to look again. Would you like to tell your team about the decision?”'),

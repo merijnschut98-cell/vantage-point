@@ -43,11 +43,11 @@ export function concede(m, L) {
 export function cakes(m, L) {
   const half = (cx, cy, r) => [line(cx, cy - r, cx, cy + r, 'mc-dash'), ...text(cx - r / 2, cy, L(m.you), { width: r, cls: 'mc-b' }), ...text(cx + r / 2, cy, L(m.them), { width: r, cls: 'mc-b' })];
   const out = [...text(2, 14, L(m.claim), { width: 280, anchor: 'start', cls: 'mc-b' })];
-  out.push(dot(62, 66, 36, 'mc-cell'), ...half(62, 66, 36), ...text(126, 66, L(m.cut), { width: 160, anchor: 'start' }));
-  out.push(line(62, 110, 62, 124, 'mc-arc'), arrow(62, 136, 0, 1), ...text(80, 122, L(m.trade), { width: 190, anchor: 'start', cls: 'mc-m' }));
-  out.push(...text(2, 156, L(m.create), { width: 280, anchor: 'start', cls: 'mc-b' }));
-  out.push(dot(74, 230, 62, 'mc-wait'), ...half(74, 230, 62), ...text(152, 230, L(m.bigger), { width: 140, anchor: 'start' }));
-  return [out, 296];
+  out.push(dot(62, 70, 43, 'mc-cell'), ...half(62, 70, 43), ...text(126, 70, L(m.cut), { width: 160, anchor: 'start' }));
+  out.push(line(62, 120, 62, 132, 'mc-arc'), arrow(62, 144, 0, 1), ...text(80, 131, L(m.trade), { width: 190, anchor: 'start', cls: 'mc-m' }));
+  out.push(...text(2, 164, L(m.create), { width: 280, anchor: 'start', cls: 'mc-b' }));
+  out.push(dot(74, 242, 64, 'mc-wait'), ...half(74, 242, 64), ...text(152, 242, L(m.bigger), { width: 140, anchor: 'start' }));
+  return [out, 310];
 }
 
 // A tree read from the ground up: the yes in the roots, the no as the trunk, the offers as branches. offers: 3.
@@ -93,7 +93,7 @@ export function prep(m, L) {
 // An anchor hangs at the first number on the line; later estimates are tied to it and get pulled back along the line.
 export function anchor(m, L) {
   const [x, y] = [66, 78];
-  const out = [line(2, y, 288, y, 'mc-axis'), arrow(298, y, 1, 0, 'mc-head-m'), ...text(298, y + 22, `${L(m.axis)} →`, { width: 100, anchor: 'end', cls: 'mc-m' })];
+  const out = [line(2, y, 288, y, 'mc-axis'), arrow(298, y, 1, 0, 'mc-head-m'), ...text(298, y + 48, `${L(m.axis)} →`, { width: 100, anchor: 'end', cls: 'mc-m' })];
   for (const [cx, sag] of [[150, 46], [204, 82], [258, 118]]) {
     out.push(path(`M${cx} ${y}Q${(cx + x) / 2} ${y + sag} ${x} ${y}`, 'mc-dash'), line(cx - 10, y, cx - 24, y, 'mc-spine'), arrow(cx - 34, y, -1, 0, 'mc-head', 13), dot(cx, y, 9, 'mc-head'));
   }
