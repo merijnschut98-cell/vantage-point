@@ -22,6 +22,7 @@ export default {
         {
           id: "nominal",
           title: "Nominal and tolerance",
+          model: { id: 'eng.quality.tolerance.nominal', after: 0 },
           teach: [
             "Nominal is the target value of a dimension on the drawing. Ø stands for diameter, so Ø20 is something round, 20 mm across.\n\nTolerance is how far a part may deviate and still work. Ø20 ±0.05 gives a lower spec limit (LSL) of 19.95 and an upper spec limit (USL) of 20.05: a tolerance band of 0.10 mm. Spec is short for specification. The two spec limits are the edges of what the customer accepts.",
           ],
@@ -30,12 +31,6 @@ export default {
           ],
           simpler: [
             "Think of the front door of your house and its frame. The door does not need the exact size of the opening. It must fit in and not hang loose. The edges of that frame are the spec limits.",
-          ],
-          pictures: [
-            {
-              id: "eng.quality.tolerance.limits",
-              alt: "Table with two tolerances as limits: Ø20 ±0.05 runs from 19.95 to 20.05, Ø12 +0.018/0 from 12.000 to 12.018.",
-            },
           ],
           ask: ["r0", "c0"],
         },
@@ -721,6 +716,7 @@ export default {
         {
           id: "rss",
           title: "RSS: the statistical method",
+          model: { id: 'eng.quality.stackup.rss', after: 0 },
           teach: [
             "The statistical method, RSS (root sum of squares), adds up spreads the way probabilities do: four parts of ±0.1 mm together give ±0.2 mm. Half as wide as worst case.\n\nThe assumptions: every part comes from a centred, stable process with a normal distribution, and every tolerance is ±3σ. Then about 99.7% of assemblies fall within ±0.2. With ten parts of ±0.1, RSS gains even more: ±0.32 versus ±1.0.",
           ],
@@ -797,15 +793,15 @@ export default {
           why: "Worst case adds all tolerances, so with many parts each part has to be tight. That covers a chance that is almost zero for centred processes.",
         },
         {
-          q: "A designer adds up the tolerances of ten parts. He can assume the worst case, or the chance that parts that are too big and too small cancel out. When may he count on that chance?",
+          q: "You stack ten parts of ±0.1 mm. Worked out statistically (RSS), the stack comes to ±0.32 mm. The processes are centred, and every tolerance is ±3σ. A colleague says: “Then not a single stack falls outside.” Is that right?",
           options: [
-            "When safety is at stake and there are few parts",
-            "When the supplier proposes that method in the quote",
-            "When the sizes lie around the middle and stay there",
-            "When the result has to come out as small as possible",
+            "Yes, because the parts are within their own tolerance",
+            "Yes, because in stable processes deviations cancel out",
+            "No, a few stacks in a thousand still fall outside",
+            "No, about one stack in three still falls outside",
           ],
-          answer: "When the sizes lie around the middle and stay there",
-          why: "Cancelling out only works if there are about as many parts too big as too small. If they are all on the big side, it adds up instead and the assembly does not fit. Calculating with that chance is called RSS. For safety you choose the worst case.",
+          answer: "No, a few stacks in a thousand still fall outside",
+          why: "RSS gives a probability, not a guarantee. The result is three standard deviations wide too, so about 99.7% of the stacks fall inside. Only worst case, here ±1.0 mm, rules everything out as long as every part is good. So agree whether a few in a thousand is acceptable, certainly where safety is at stake.",
         },
         {
           q: "You stack four plates. In the worst case the stack is off by 0.8 mm. If you count on deviations cancelling out, it is 0.4 mm. That is a little too kind, so you multiply the 0.4 by 1.5. Where do you end up?",
@@ -1588,6 +1584,7 @@ export default {
         {
           id: "shift",
           title: "The 1.5σ shift",
+          model: { id: 'eng.quality.sigma.shift', after: 0 },
           teach: [
             "The 1.5σ shift: Motorola assumed that a process mean can drift by up to 1.5σ in the long run. A “6 sigma” process is then treated in the long run as 4.5σ from the limit: 3.4 DPMO. Without that assumption, a centred 6σ process gives about 0.002 ppm.\n\nThe usual table, with the shift included: 3σ is 66,807 DPMO, 4σ is 6,210, 5σ is 233, 6σ is 3.4.",
           ],
@@ -1667,15 +1664,15 @@ export default {
           why: "DPMO counts defects per million opportunities for a defect. That way a product with a hundred critical points compares fairly with one that has three. It says nothing about who or what causes the defects.",
         },
         {
-          q: "A process has six sigma (standard deviations) of room up to the limit. Yet people count on 3.4 defects per million, and that goes with 4.5 sigma of room. So which change over time did Motorola assume?",
+          q: "In the short term a process has five sigma (standard deviations) of room up to the nearest spec limit. You use Motorola’s assumption about the long term. How much room is left then?",
           options: [
-            "The average moves up to 1.5 sigma towards a limit",
-            "The average moves 0.5 sigma and then comes back",
-            "The average moves 3 sigma within a day",
-            "The average stays in the middle, at 6 sigma",
+            "3.5 sigma, because the average moves towards a limit",
+            "4.5 sigma, because that is the room that goes with the long term",
+            "5 sigma, because the average stays put in the long term",
+            "2 sigma, because the average moves to both sides",
           ],
-          answer: "The average moves up to 1.5 sigma towards a limit",
-          why: "From six to 4.5 is a difference of 1.5. Tools wear and material changes, so a process rarely stays in place for months. The 1.5 is an assumption from experience, not a law of nature: for your process it may be more or less.",
+          answer: "3.5 sigma, because the average moves towards a limit",
+          why: "Motorola assumed that over time an average moves up to 1.5 sigma towards a limit: tools wear and material changes. From 5 that leaves 3.5. The well-known 4.5 belongs to a process that started with 6. The 1.5 is an assumption from experience: your process may drift more or less.",
         },
         {
           q: "Six sigma comes with the assumption that the mean of a process moves 1.5 sigma over time. A trainer calls that a law of nature. What do you say against it?",
@@ -1803,6 +1800,7 @@ export default {
         {
           id: "histogram",
           title: "Histogram",
+          model: { id: 'eng.quality.datatools.histogram', after: 0 },
           teach: [
             "The histogram is a bar chart of how often each value occurs: the measured sizes in classes of, say, 0.005 mm, with a bar per class. It shows the shape of the spread at a glance: one neat bell, skewed, or two humps.\n\nDraw the spec limits in. Does the hump sit in the middle with room on both sides, or does it rub against a limit?",
           ],
@@ -1881,16 +1879,16 @@ export default {
           why: "The check sheet counts which defect and when. The time makes a run chart possible later.",
         },
         {
-          q: "Two machines fill bottles with 500 ml on average, but customers complain about machine 2. What does a histogram of those bottles show that the average hides?",
-          hint: 'Two data sets can have the same average and still look very different. What differs between them?',
+          q: "You make a histogram of the weight of 200 bags of flour. You see one narrow bell, close to the lower limit. A few bags are too light. There is plenty of room up to the upper limit. What do you do first?",
+          hint: "A bell tells you two things: how wide it is, and where it sits. Which of the two causes the problem here?",
           options: [
-            "The order in which the bottles were filled",
-            "How the contents are spread out",
-            "Which operator was at the machine",
-            "What makes bottles too full or too empty",
+            "Split the weights, because two filling machines are mixed together",
+            "Set the filling machine a little heavier, so that the whole bell moves up",
+            "Make the differences between the bags smaller, because the spread is too big",
+            "Nothing yet, because one neat bell means that the process is good",
           ],
-          answer: "How the contents are spread out",
-          why: "If machine 2 fills one half with 480 and the other with 520 ml, the average is 500 too. In a histogram you then see two humps. You do not see the order in it: for that you make a graph over time. And the cause you still have to find yourself.",
+          answer: "Set the filling machine a little heavier, so that the whole bell moves up",
+          why: "The bell is narrow, so the bags differ little. They only sit too close to the lower limit. Set the machine a little heavier and there is room on both sides. Splitting helps with two humps. And a neat shape does not yet say that the bell sits in a good place between the limits.",
         },
         {
           q: "Put these defect types in the order of a Pareto chart, from large to small.",
@@ -2311,6 +2309,7 @@ export default {
         {
           id: "tree",
           title: "The decision tree",
+          model: { id: 'eng.quality.chartchoice.tree', after: 0 },
           teach: [
             "In good plants the decision tree hangs next to the SPC board. Readings in subgroups of 2 to 10: X-bar/R. Individual readings: I-MR. Percentage defective: p chart. Number of defects per unit: c chart, or the u chart if the units differ in size.\n\nThe module Measurement and SPC in depth adds the np and X-bar/S charts and how large a p chart sample must be. Sharp question for every chart: “Why this chart, and what happens when it raises an alarm?”",
           ],
@@ -2381,10 +2380,15 @@ export default {
           why: "A row of zeros only shows something when it is already going wrong. With skewed data, ordinary readings fall outside the limits, so you get false alarms; a histogram shows that beforehand. Wider limits with fewer pieces are correct: a percentage from few pieces varies more.",
         },
         {
-          q: "A plant counts scratches on car roofs. A big roof naturally has more chance of scratches than a small one. With which control chart, a graph that follows a process, do you compare them fairly?",
-          options: ["An X-bar/R chart: the average of a small group of readings", "A p chart: the percentage of roofs that are bad", "An I-MR chart: one reading at a time", "A u chart: the number of scratches per square metre"],
-          answer: "A u chart: the number of scratches per square metre",
-          why: "Ten scratches on a big roof can be better than eight on a small one. Dividing by the size makes it fair. If the roofs are all the same size, you simply count per roof: a c chart. A percentage of bad roofs hides how many scratches are on them.",
+          q: "Every day a web shop checks all the boxes it sends: damaged or not damaged. Nobody notes how many dents a box has. One day there are 200 boxes, another day 900. Which control chart fits?",
+          options: [
+            "A u chart: the number of dents per box, because the numbers differ from day to day",
+            "A c chart: the number of damaged boxes a day",
+            "An X-bar/R chart: the average of a large sample",
+            "A p chart: the percentage of damaged boxes, with limits that move along",
+          ],
+          answer: "A p chart: the percentage of damaged boxes, with limits that move along",
+          why: "Each box is good or bad, so you follow what share of the boxes is bad. On a day with few boxes the limits lie further apart. A c chart of the number cannot compare fairly: out of 900 boxes more will be bad anyway. A u chart only fits if you count the dents themselves.",
         },
         {
           q: "On a p chart you plot every day what percentage of the inspected panels is defective. Today only 100 were inspected instead of 400. What happens to the limits on the chart?",
@@ -2508,6 +2512,7 @@ export default {
         {
           id: "precontrol",
           title: "Pre-control",
+          model: { id: 'eng.quality.spcpractice.precontrol', after: 0 },
           teach: [
             "Pre-control is a simple alternative: green is the middle half of the tolerance, yellow the outer quarters, red out of spec. Two yellows in a row, or one red: stop and adjust. It was devised in 1954 at the consultancy Rath & Strong and later promoted by Dorian Shainin.\n\nCritics, including Ledolter and Swersey (1997), find it mainly useful for very capable processes; with a mediocre Cpk it leads to adjusting on noise.",
           ],
@@ -2586,16 +2591,16 @@ export default {
           why: "Each extra rule sometimes goes off by chance too. If you have many, on many charts, nobody hears the real alarm any more. Wide limits also bring quiet, but then you miss what really changes. Limits that shift along weekly hide a slow decline.",
         },
         {
-          q: "When starting up a machine you measure a few parts. You work with colours: at green you carry on, at yellow you watch out, at red you stop. Where is green?",
-          hint: 'Think of the zones as a traffic light: how much margin do you want before you simply drive on?',
+          q: "You monitor a size of 50 ±0.4 mm with pre-control, a method with the zones green, yellow and red. One part measures 50.3 mm. The next part measures 50.1 mm. What do you do?",
+          hint: "First work out the colour of each part. Green is not the whole tolerance.",
           options: [
-            "Anywhere between the two limits of the tolerance",
-            "Where most parts from this process fall",
-            "In the middle half of the tolerance",
-            "In the outer parts of the tolerance",
+            "Stop, because 50.3 mm lies outside the green zone",
+            "Adjust, because both parts are thicker than 50 mm",
+            "Carry on, because yellow was followed by green at once",
+            "Carry on, because both parts fall in the green zone",
           ],
-          answer: "In the middle half of the tolerance",
-          why: "A part close to the limit is still good, but the next one may be bad. That is why the outer parts are yellow. In the middle half you have room on both sides. This method is called pre-control and looks at the tolerance, not at the spread.",
+          answer: "Carry on, because yellow was followed by green at once",
+          why: "Green is the middle half of the tolerance: 49.8 to 50.2 mm. So 50.3 is yellow. Then you measure the next part at once, and that is green, so you carry on. You only stop at two yellows in a row or one red. If you adjust sooner, you react to chance.",
         },
         {
           q: "A sensor measures a temperature every second. The limits on the control chart were calculated as for one sample an hour. The chart gives alarm all day, while the product is fine. What is the likely reason?",
@@ -3410,6 +3415,7 @@ export default {
         {
           id: "whys",
           title: "5 whys and the escape point",
+          model: { id: 'eng.quality.eightd.whys', after: 0 },
           teach: [
             "Then you dig deeper with the 5 whys, a method Toyota made famous: keep asking why until you reach something you can change in the process. Five is a guide, not a rule.\n\nA strong 8D has two causes: why did the defect occur, and why did it escape? The escape point is the first place in the process where the defect should have been found and wasn’t.",
           ],
@@ -3487,16 +3493,16 @@ export default {
           why: "If the parts from machine 1 have scratches and those from machine 2 do not, you already know where to look. That is why you also write down where the problem is not. Someone to blame or an action is too early now: you do not know the cause yet.",
         },
         {
-          q: "A hole is drilled too big. There is a final inspection, but it is the customer who finds the defect. Which place is the escape point?",
-          hint: 'Two questions: where did the defect arise, and why did it still reach the customer? The escape point belongs to one of them.',
+          q: "In a plant a hole is drilled too big. The operator measures every hole straight after drilling. Then there is a final inspection of a sample. Still, it is the customer who finds the defect. Which place is the escape point?",
+          hint: "Two questions: where did the defect arise, and why did it still reach the customer? The escape point belongs to one of them.",
           options: [
-            "The process step where the hole was drilled",
-            "The final inspection, which should have found the defect",
-            "The place at the customer where the defect was found",
-            "The warehouse, where the defect went unnoticed",
+            "The drilling itself, because that is where the hole went wrong",
+            "The measurement after drilling, the first that should have found it",
+            "The final inspection, the last chance before the defect went out",
+            "The check at the customer, where the defect came to light",
           ],
-          answer: "The final inspection, which should have found the defect",
-          why: "The defect arose at the drilling, but the escape point is the first check that should have found the defect and let it through. Here that is the final inspection. A good 8D improves both places: where the defect arose and where it slipped away.",
+          answer: "The measurement after drilling, the first that should have found it",
+          why: "The defect arose at the drilling, but the escape point is the first check that should have found it and let it through. That is the measurement straight after drilling. The final inspection missed it too, but only takes a sample. A good 8D improves both: where the defect arose and where it slipped away.",
         },
         {
           q: "A tap is the tool that cuts screw thread. The team thinks a worn tap causes the missing thread. When is that cause proven?",

@@ -22,6 +22,7 @@ export default {
         {
           id: "nominal",
           title: "Nominale maat en tolerantie",
+          model: { id: 'eng.quality.tolerance.nominal', after: 0 },
           teach: [
             "De nominale maat (nominal) is de doelwaarde van een maat op de tekening. Ø betekent diameter, dus Ø20 is iets ronds van 20 mm doorsnee.\n\nDe tolerantie is hoeveel een onderdeel mag afwijken en nog steeds werkt. Ø20 ±0,05 betekent een ondergrens (LSL, lower spec limit) van 19,95 en een bovengrens (USL, upper spec limit) van 20,05: een tolerantieveld van 0,10 mm. Spec is kort voor specificatie. De twee specgrenzen zijn de randen van wat de klant accepteert.",
           ],
@@ -30,12 +31,6 @@ export default {
           ],
           simpler: [
             "Denk aan de voordeur van je huis en het kozijn eromheen. De deur hoeft niet op de millimeter de maat van de opening te hebben. Ze moet er wel in passen en niet te los zitten. De randen van dat kozijn vormen de specgrenzen.",
-          ],
-          pictures: [
-            {
-              id: "eng.quality.tolerance.limits",
-              alt: "Tabel met twee toleranties als grenzen: Ø20 ±0,05 loopt van 19,95 tot 20,05, Ø12 +0,018/0 van 12,000 tot 12,018.",
-            },
           ],
           ask: ["r0", "c0"],
         },
@@ -721,6 +716,7 @@ export default {
         {
           id: "rss",
           title: "RSS: de statistische methode",
+          model: { id: 'eng.quality.stackup.rss', after: 0 },
           teach: [
             "De statistische methode, RSS (root sum of squares, de wortel uit de som van de kwadraten), telt spreidingen op zoals kansen dat doen: vier delen van ±0,1 mm geven samen ±0,2 mm. Half zo breed als worst case.\n\nDe aannames: elk deel komt uit een gecentreerd, stabiel proces met een normale verdeling, en elke tolerantie is ±3σ. Dan valt zo’n 99,7% van de samenstellingen binnen ±0,2. Met tien delen van ±0,1 wint RSS nog meer: ±0,32 tegen ±1,0.",
           ],
@@ -792,15 +788,15 @@ export default {
           why: "Worst case telt alle toleranties op, dus bij veel delen moet elk deel nauw zijn. Dat dekt een kans af die bij gecentreerde processen bijna nul is.",
         },
         {
-          q: "Een ontwerper telt de toleranties van tien onderdelen op. Hij kan uitgaan van het slechtste geval, of van de kans dat te grote en te kleine delen elkaar opheffen. Wanneer mag hij op die kans rekenen?",
+          q: "Je stapelt tien delen van ±0,1 mm. Statistisch gerekend (RSS) komt de stapel op ±0,32 mm. De processen liggen in het midden, en elke tolerantie is ±3σ. Een collega zegt: “Dan valt geen enkele stapel daarbuiten.” Klopt dat?",
           options: [
-            "Als het om de veiligheid gaat en er weinig delen zijn",
-            "Als de leverancier die methode in de offerte voorstelt",
-            "Als de maten rond het midden liggen en dat zo blijft",
-            "Als de uitkomst zo klein mogelijk moet worden",
+            "Ja, want de delen liggen binnen hun eigen tolerantie",
+            "Ja, want in stabiele processen heffen afwijkingen elkaar op",
+            "Nee, een paar stapels op de duizend vallen er nog buiten",
+            "Nee, ongeveer één op de drie stapels valt er nog buiten",
           ],
-          answer: "Als de maten rond het midden liggen en dat zo blijft",
-          why: "Opheffen lukt pas als er ongeveer evenveel te grote als te kleine delen zijn. Zitten ze allemaal aan de grote kant, dan telt het juist op en past het geheel niet. Rekenen met die kans heet RSS. Bij veiligheid kies je het slechtste geval.",
+          answer: "Nee, een paar stapels op de duizend vallen er nog buiten",
+          why: "RSS geeft een kans, geen garantie. Ook de uitkomst is drie standaardafwijkingen breed, dus zo’n 99,7% van de stapels valt erbinnen. Alleen worst case, hier ±1,0 mm, sluit alles uit zolang elk deel goed is. Spreek dus af of een paar op de duizend mag, zeker als het om veiligheid gaat.",
         },
         {
           q: "Je stapelt vier platen. In het slechtste geval wijkt de stapel 0,8 mm af. Reken je erop dat afwijkingen elkaar opheffen, dan is het 0,4 mm. Dat is wat te gunstig, dus je neemt die 0,4 keer 1,5. Waar kom je uit?",
@@ -1583,6 +1579,7 @@ export default {
         {
           id: "shift",
           title: "De 1,5σ-verschuiving",
+          model: { id: 'eng.quality.sigma.shift', after: 0 },
           teach: [
             "De 1,5σ-verschuiving (1.5 sigma shift): Motorola nam aan dat het gemiddelde van een proces op lange termijn tot 1,5σ kan verlopen. Een “6 sigma”-proces wordt dan op lange termijn gerekend als 4,5σ van de grens: 3,4 DPMO. Zonder die aanname geeft een gecentreerd 6σ-proces zo’n 0,002 ppm.\n\nDe gebruikelijke tabel, met de verschuiving meegerekend: 3σ is 66.807 DPMO, 4σ is 6.210, 5σ is 233, 6σ is 3,4.",
           ],
@@ -1662,15 +1659,15 @@ export default {
           why: "DPMO telt fouten per miljoen kansen op een fout. Zo wordt een product met honderd kritieke punten eerlijk vergeleken met een product met drie. Het zegt niets over wie of wat de fouten veroorzaakt.",
         },
         {
-          q: "Een proces heeft zes sigma (standaardafwijkingen) ruimte tot de grens. Toch rekent men met 3,4 fouten per miljoen, en dat hoort bij 4,5 sigma ruimte. Van welke verandering op den duur ging Motorola dus uit?",
+          q: "Een proces heeft op korte termijn vijf sigma (standaardafwijkingen) ruimte tot de dichtstbijzijnde specgrens. Je rekent met de aanname van Motorola over de lange termijn. Hoeveel ruimte houd je dan over?",
           options: [
-            "Het gemiddelde schuift tot 1,5 sigma naar een grens toe",
-            "Het gemiddelde schuift 0,5 sigma op en komt weer terug",
-            "Het gemiddelde schuift binnen een dag 3 sigma op",
-            "Het gemiddelde blijft in het midden, op 6 sigma",
+            "3,5 sigma, want het gemiddelde schuift naar een grens toe",
+            "4,5 sigma, want dat is de ruimte die op lange termijn hoort",
+            "5 sigma, want het gemiddelde blijft op lange termijn liggen",
+            "2 sigma, want het gemiddelde schuift naar beide kanten op",
           ],
-          answer: "Het gemiddelde schuift tot 1,5 sigma naar een grens toe",
-          why: "Van zes naar 4,5 is een verschil van 1,5. Gereedschap slijt en materiaal wisselt, dus een proces blijft zelden maandenlang op zijn plek. De 1,5 is een aanname uit ervaring, geen natuurwet: bij jouw proces kan het meer of minder zijn.",
+          answer: "3,5 sigma, want het gemiddelde schuift naar een grens toe",
+          why: "Motorola nam aan dat een gemiddelde op den duur tot 1,5 sigma naar een grens schuift: gereedschap slijt en materiaal wisselt. Van 5 blijft dan 3,5 over. De bekende 4,5 hoort bij een proces dat met 6 begon. De 1,5 is een aanname uit ervaring: jouw proces kan meer of minder verlopen.",
         },
         {
           q: "Bij zes sigma hoort de aanname dat het gemiddelde van een proces op den duur 1,5 sigma verschuift. Een trainer noemt dat een natuurwet. Wat breng je daartegen in?",
@@ -1798,6 +1795,7 @@ export default {
         {
           id: "histogram",
           title: "Histogram",
+          model: { id: 'eng.quality.datatools.histogram', after: 0 },
           teach: [
             "Het histogram is een staafdiagram van hoe vaak elke waarde voorkomt: de gemeten maten in klassen van bijvoorbeeld 0,005 mm, met per klasse een staaf. Zo zie je in één blik de vorm van de spreiding: één nette klok, scheef, of twee bulten.\n\nTeken de specgrenzen erbij. Ligt de bult in het midden met ruimte aan beide kanten, of schuurt hij tegen een grens?",
           ],
@@ -1876,16 +1874,16 @@ export default {
           why: "De turflijst telt welke fout en wanneer. Het tijdstip maakt later een verloopgrafiek mogelijk.",
         },
         {
-          q: "Twee machines vullen flessen met gemiddeld 500 ml, maar klanten klagen over machine 2. Wat laat een histogram van die flessen zien dat het gemiddelde verbergt?",
-          hint: 'Twee series kunnen hetzelfde gemiddelde hebben en er toch heel anders uitzien. Wat verschilt er dan?',
+          q: "Je maakt een histogram van het gewicht van 200 zakken meel. Je ziet één smalle klok, vlak bij de ondergrens. Een paar zakken zijn te licht. Tot de bovengrens is veel ruimte. Wat doe je het eerst?",
+          hint: "Een klok zegt twee dingen: hoe breed hij is, en waar hij ligt. Welke van de twee geeft hier het probleem?",
           options: [
-            "In welke volgorde de flessen zijn gevuld",
-            "Hoe de inhoud verspreid is over de flessen",
-            "Welke operator er aan de machine stond",
-            "Waardoor flessen te vol of te leeg raken",
+            "De gewichten splitsen, want er lopen twee vulmachines door elkaar",
+            "De vulmachine iets zwaarder instellen, zodat de hele klok opschuift",
+            "De verschillen tussen de zakken kleiner maken, want de spreiding is te groot",
+            "Nog niets, want één nette klok betekent dat het proces goed is",
           ],
-          answer: "Hoe de inhoud verspreid is over de flessen",
-          why: "Vult machine 2 de ene helft met 480 en de andere met 520 ml, dan is het gemiddelde ook 500. In een histogram zie je dan twee bulten. De volgorde zie je er niet in: daarvoor maak je een grafiek in de tijd. En de oorzaak moet je zelf nog zoeken.",
+          answer: "De vulmachine iets zwaarder instellen, zodat de hele klok opschuift",
+          why: "De klok is smal, dus de zakken verschillen weinig. Ze zitten alleen te dicht bij de ondergrens. Stel je de machine iets zwaarder in, dan is er aan beide kanten ruimte. Splitsen helpt bij twee bulten. En een nette vorm zegt nog niet dat de klok op een goede plek tussen de grenzen ligt.",
         },
         {
           q: "Zet deze foutsoorten in de volgorde van een pareto-diagram, van groot naar klein.",
@@ -2306,6 +2304,7 @@ export default {
         {
           id: "tree",
           title: "De keuzeboom",
+          model: { id: 'eng.quality.chartchoice.tree', after: 0 },
           teach: [
             "In goede fabrieken hangt de keuzeboom naast het SPC-bord. Meetwaarden in steekproeven van 2 tot 10: X-bar/R. Losse meetwaarden: I-MR. Percentage fout: p-kaart. Aantal fouten per eenheid: c-kaart, of de u-kaart als de eenheden verschillen in grootte.\n\nEr bestaan nog varianten: de np-kaart telt het aantal foute stuks in plaats van het percentage, en de X-bar/S-kaart gebruikt de standaardafwijking in plaats van de range bij grotere steekproeven. Scherpe vraag bij elke kaart: “Waarom deze kaart, en wat gebeurt er als hij alarm geeft?”",
           ],
@@ -2376,10 +2375,15 @@ export default {
           why: "Een rij nullen laat pas iets zien als het al misgaat. Bij scheve data vallen gewone metingen buiten de grenzen, dus krijg je loos alarm; een histogram laat dat vooraf zien. Ruimere grenzen bij minder stuks kloppen juist: een percentage uit weinig stuks schommelt meer.",
         },
         {
-          q: "Een fabriek telt krassen op autodaken. Een groot dak heeft vanzelf meer kans op krassen dan een klein dak. Met welke regelkaart, een grafiek die een proces volgt, vergelijk je ze eerlijk?",
-          options: ["Een X-bar/R-kaart: het gemiddelde van een groepje metingen", "Een p-kaart: het percentage daken dat fout is", "Een I-MR-kaart: één meting per keer", "Een u-kaart: het aantal krassen per vierkante meter"],
-          answer: "Een u-kaart: het aantal krassen per vierkante meter",
-          why: "Tien krassen op een groot dak kan beter zijn dan acht op een klein dak. Door te delen door de grootte wordt het eerlijk. Zijn de daken allemaal even groot, dan tel je gewoon per dak: een c-kaart. Een percentage foute daken verbergt hoeveel krassen erop zitten.",
+          q: "Een webwinkel controleert elke dag alle verzonden dozen: beschadigd of niet beschadigd. Hoeveel deuken een doos heeft, noteert niemand. De ene dag zijn het 200 dozen, de andere dag 900. Welke regelkaart past?",
+          options: [
+            "Een u-kaart: het aantal deuken per doos, want de aantallen verschillen per dag",
+            "Een c-kaart: het aantal beschadigde dozen per dag",
+            "Een X-bar/R-kaart: het gemiddelde van een grote steekproef",
+            "Een p-kaart: het percentage beschadigde dozen, met grenzen die meebewegen",
+          ],
+          answer: "Een p-kaart: het percentage beschadigde dozen, met grenzen die meebewegen",
+          why: "Per doos is het goed of fout, dus je volgt welk deel van de dozen fout is. Op een dag met weinig dozen liggen de grenzen verder uit elkaar. Een c-kaart van het aantal kan niet eerlijk vergelijken: op 900 dozen zijn er vanzelf meer fout. Een u-kaart past pas als je de deuken zelf telt.",
         },
         {
           q: "Op een p-kaart zet je elke dag welk percentage van de gecontroleerde panelen fout is. Vandaag zijn er maar 100 gecontroleerd in plaats van 400. Wat gebeurt er met de grenzen op de kaart?",
@@ -2503,6 +2507,7 @@ export default {
         {
           id: "precontrol",
           title: "Pre-control",
+          model: { id: 'eng.quality.spcpractice.precontrol', after: 0 },
           teach: [
             "Pre-control is een eenvoudig alternatief: groen is de middelste helft van de tolerantie, geel de buitenste kwarten, rood buiten spec. Twee keer geel op rij, of één keer rood: stoppen en bijstellen. Het werd in 1954 bedacht bij adviesbureau Rath & Strong en later gepromoot door Dorian Shainin.\n\nCritici, onder anderen Ledolter en Swersey (1997), vinden het vooral bruikbaar bij heel capabele processen; bij een matige Cpk leidt het tot bijsturen op ruis.",
           ],
@@ -2581,16 +2586,16 @@ export default {
           why: "Elke extra regel gaat ook weleens af door toeval. Heb je er veel, op veel kaarten, dan hoort niemand het echte alarm nog. Ruime grenzen geven ook rust, maar dan mis je wat er echt verandert. Grenzen die wekelijks meeschuiven, verbergen een langzame verslechtering.",
         },
         {
-          q: "Bij het opstarten van een machine meet je een paar delen. Je werkt met kleuren: bij groen ga je door, bij geel let je op, bij rood stop je. Waar ligt groen?",
-          hint: 'Zie de zones als een verkeerslicht: hoeveel marge wil je hebben voordat je gewoon doorrijdt?',
+          q: "Je bewaakt een maat van 50 ±0,4 mm met pre-control, een methode met de zones groen, geel en rood. Een deel meet 50,3 mm. Het volgende deel meet 50,1 mm. Wat doe je?",
+          hint: "Bepaal eerst van elk deel de kleur. Groen is niet de hele tolerantie.",
           options: [
-            "Overal tussen de twee grenzen van de tolerantie",
-            "Waar de meeste delen van dit proces vallen",
-            "In de middelste helft van de tolerantie",
-            "In de buitenste stukken van de tolerantie",
+            "Stoppen, want 50,3 mm ligt buiten de groene zone",
+            "Bijstellen, want beide delen zijn dikker dan 50 mm",
+            "Doorgaan, want na geel kwam meteen weer groen",
+            "Doorgaan, want beide delen vallen in de groene zone",
           ],
-          answer: "In de middelste helft van de tolerantie",
-          why: "Een deel vlak bij de grens is nog goed, maar het volgende kan fout zijn. Daarom zijn de buitenste stukken geel. In de middelste helft heb je aan beide kanten ruimte. Deze methode heet pre-control en kijkt naar de tolerantie, niet naar de spreiding.",
+          answer: "Doorgaan, want na geel kwam meteen weer groen",
+          why: "Groen is de middelste helft van de tolerantie: 49,8 tot 50,2 mm. De 50,3 is dus geel. Dan meet je meteen het volgende deel, en dat is groen, dus je gaat door. Je stopt pas bij twee keer geel op rij of één keer rood. Stel je eerder bij, dan reageer je op toeval.",
         },
         {
           q: "Een sensor meet elke seconde een temperatuur. De grenzen op de regelkaart zijn berekend zoals bij één steekproef per uur. De kaart geeft de hele dag alarm, terwijl het product in orde is. Wat is de waarschijnlijke reden?",
@@ -3405,6 +3410,7 @@ export default {
         {
           id: "whys",
           title: "5 keer waarom en het weglekpunt",
+          model: { id: 'eng.quality.eightd.whys', after: 0 },
           teach: [
             "Daarna graaf je door met 5 keer waarom (5 whys), een methode die Toyota groot maakte: blijf vragen waarom, tot je bij iets komt wat je in het proces kunt veranderen. Vijf is een richtgetal, geen regel.\n\nEen sterk 8D heeft twee oorzaken: waarom is de fout ontstaan, en waarom is hij ontsnapt? Het weglekpunt (escape point) is de eerste plek in het proces waar de fout gevonden had moeten worden en niet werd gevonden.",
           ],
@@ -3482,16 +3488,16 @@ export default {
           why: "Hebben de delen van machine 1 krassen en die van machine 2 niet, dan weet je al waar je moet zoeken. Daarom schrijf je ook op waar het probleem niet is. Een schuldige of een maatregel is nu te vroeg: je kent de oorzaak nog niet.",
         },
         {
-          q: "Een gat wordt te groot geboord. Er is een eindcontrole, maar pas de klant vindt de fout. Welke plek is het weglekpunt?",
-          hint: 'Er zijn twee vragen: waar ontstond de fout, en waarom kwam hij toch bij de klant? Het weglekpunt hoort bij een van die twee.',
+          q: "In een fabriek wordt een gat te groot geboord. De operator meet elk gat direct na het boren. Daarna volgt nog een eindcontrole met een steekproef. Toch vindt pas de klant de fout. Welke plek is het weglekpunt?",
+          hint: "Er zijn twee vragen: waar ontstond de fout, en waarom kwam hij toch bij de klant? Het weglekpunt hoort bij een van die twee.",
           options: [
-            "De processtap waar het gat werd geboord",
-            "De eindcontrole, die de fout had moeten vinden",
-            "De plek bij de klant waar de fout werd gevonden",
-            "Het magazijn, waar de fout niet opviel",
+            "Het boren zelf, want daar ging het gat fout",
+            "De meting na het boren, die de fout als eerste had moeten vinden",
+            "De eindcontrole, de laatste kans voordat de fout de deur uitging",
+            "De controle bij de klant, waar de fout aan het licht kwam",
           ],
-          answer: "De eindcontrole, die de fout had moeten vinden",
-          why: "De fout ontstond bij het boren, maar het weglekpunt is de eerste controle die de fout had moeten vinden en hem doorliet. Hier is dat de eindcontrole. Een goede 8D verbetert beide plekken: waar de fout ontstond en waar hij wegglipte.",
+          answer: "De meting na het boren, die de fout als eerste had moeten vinden",
+          why: "De fout ontstond bij het boren, maar het weglekpunt is de eerste controle die hem had moeten vinden en hem doorliet. Dat is de meting direct na het boren. De eindcontrole miste hem ook, maar neemt maar een steekproef. Een goede 8D verbetert beide: waar de fout ontstond en waar hij wegglipte.",
         },
         {
           q: "Een tap is het gereedschap dat schroefdraad snijdt. Het team denkt dat een versleten tap de ontbrekende schroefdraad veroorzaakt. Wanneer is die oorzaak bewezen?",

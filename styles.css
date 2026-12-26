@@ -2066,6 +2066,11 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-stripe { fill: var(--ink); }
 .mc-head-m { fill: var(--muted); }
 .mc-head-bone { fill: var(--bone); }
+.mc-bin { fill: var(--accent-fill); stroke: var(--card); stroke-width: 1; }
+/* the traffic light of pre-control: each zone also carries its word */
+.mc-go { fill: color-mix(in srgb, var(--good) 30%, var(--card)); }
+.mc-wait { fill: color-mix(in srgb, var(--ok) 45%, var(--card)); }
+.mc-halt { fill: color-mix(in srgb, var(--bad) 38%, var(--card)); }
 /* the watermelon: the same green and red in light and dark; the thin edge keeps it apart from a dark card */
 .mc-rind { fill: var(--green-600); stroke: var(--good); stroke-width: 1.5; }
 .mc-rind-line { fill: none; stroke: var(--green-300); stroke-opacity: .7; stroke-width: 5; stroke-linecap: round; }
