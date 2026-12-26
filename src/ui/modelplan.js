@@ -40,7 +40,7 @@ export function crashfast(m, L) {
   [[m.planned, a, a, 0], [m.crash, a - m.shorter, a - m.shorter, m.shorter], [m.fast, a, a - m.overlap, m.overlap]].forEach(([title, len, start, gain], i) => {
     const y = 4 + i * 106;
     out.push(...text(2, y + 9, L(title), { width: 290, anchor: 'start', cls: 'mc-b' }));
-    if (start < len) out.push(rect(X(start), y + 22, (len - start) * unit, 54, 'mc-wait', 0), ...small(X(start) + ((len - start) * unit) / 2, y + 88, L(m.risk), { width: 90 }));
+    if (start < len) out.push(rect(X(start), y + 22, (len - start) * unit, 54, 'mc-wait', 0), ...small(X(start) - 6, y + 62, L(m.risk), { width: 90, anchor: 'end', cls: 'mc-b' }));
     [[0, len, m.first.name, y + 24, 'mc-node-on', 'mc-on'], [start, b, m.second.name, y + 50, 'mc-cell', '']].forEach(([from, w, name, ty, cls, on]) => {
       out.push(rect(X(from), ty, w * unit, 24, `${cls} mc-bar`, 3), ...small(X(from) + (w * unit) / 2, ty + 12, L(name), { width: w * unit, cls: on }));
     });
@@ -141,7 +141,7 @@ export function fever(m, L) {
   out.push(line(x0, base, x1, base, 'mc-axis'), line(x0, base, x0, top, 'mc-axis'));
   out.push(path(pathOf(at(m.path)), 'mc-run'), ...at(m.path).map(([x, y]) => dot(x, y, 5, 'mc-dot-on')));
   out.push(...text(2, 13, `${L(m.y)} (%) ↑`, { width: 290, anchor: 'start', cls: 'mc-m' }));
-  for (const v of [0, 100]) out.push(...small(X(v), base + 14, String(v), { width: 30, cls: 'mc-m' }));
+  for (const v of [0, 100]) out.push(...small(X(v), base + 14, String(v), { width: 30, anchor: v ? 'end' : 'middle', cls: 'mc-m' }));
   out.push(...small(x0 - 6, top + 6, '100', { width: 30, anchor: 'end', cls: 'mc-m' }));
   out.push(...text(x1, base + 34, `${L(m.x)} (%) →`, { width: 280, anchor: 'end', cls: 'mc-m' }));
   [['mc-go', m.green], ['mc-wait', m.orange], ['mc-halt', m.halt]].forEach(([cls, label], i) => {

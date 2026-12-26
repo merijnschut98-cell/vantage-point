@@ -42,6 +42,7 @@ export default {
         {
           id: 'tree',
           title: 'Een boom van het werk',
+          model: { id: 'pm.plan.wbs.tree', after: 1 },
           teach: [
             'Je hangt de resultaten in een boom: het project bovenaan, de resultaten daaronder, en onderaan de werkpakketten, de kleine stukken werk waarmee je ze maakt. Zo’n boom heet een WBS (work breakdown structure, een werkopdeling). Hij is geen planning: er staat nog geen volgorde of datum in.',
             'Eén regel helpt om te checken of de boom compleet is: de 100%-regel van het PMI (het Project Management Institute, de grote beroepsvereniging van projectleiders). Samen dekken de takken al het werk, en niets buiten het project. Moet iets gebeuren en staat het niet in de boom, dan doet niemand het.',
@@ -280,6 +281,7 @@ export default {
         {
           id: 'a4',
           title: 'Eén A4 met de scope',
+          model: { id: 'pm.plan.scope.a4', after: 1 },
           teach: [
             'Een directeur hoort dat je de doorlooptijd gaat verkorten en denkt aan de hele fabriek. Jij bedoelde alleen de CNC-afdeling, waar computergestuurde machines metaal bewerken. Zolang dat niet op papier staat, praten jullie over twee verschillende projecten.',
             'De scope is wat het project oplevert en wat het daarvoor doet. Alles wat daar niet in staat, hoort er niet bij. Een scopeomschrijving (scope statement) zet dat op één A4: het doel, de deliverables, wat buiten scope valt, de aannames en hoe je weet dat het af is. De werkopdeling met de werkpakketten, kleine stukken werk, volgt daarna.',
@@ -603,6 +605,7 @@ export default {
         {
           id: 'external',
           title: 'Producten van buiten',
+          model: { id: 'pm.plan.products.external', after: 1 },
           teach: [
             'Een extern product is iets wat het project nodig heeft maar niet zelf maakt: de tekening van de machinebouwer, IT-toegang, het advies van de ondernemingsraad (de groep werknemers die meebeslist, works council). In het schema krijgt het een andere vorm, meestal een ovaal.',
             'Juist die producten van buiten bepalen vaak de planning, en niemand in het team heeft ze in de hand. Zet bij elk een eigenaar en de datum waarop je het uiterlijk nodig hebt.',
@@ -866,6 +869,7 @@ export default {
         {
           id: 'rolling',
           title: 'Plannen in golven',
+          model: { id: 'pm.plan.control.rolling', after: 1 },
           teach: [
             'Rolling wave planning (letterlijk: plannen in rollende golven) is de tegenhanger van alles vooraf vastleggen: je detailleert alleen wat dichtbij is. De komende zes tot acht weken zijn werkpakketten met eigenaar en schatting; verder weg staan grove blokken.',
             'Zo’n planningspakket (planning package) heeft een doel, ruwe omvang en budget, maar nog geen taken. Bij een vast moment, zoals een faseovergang, werk je de volgende golf uit. Dat is geen scopewijziging: alleen het detail komt later.',
@@ -1610,6 +1614,7 @@ export default {
         {
           id: 'backward',
           title: 'Terugrekening en totale speling',
+          model: { id: 'pm.plan.network.backward', after: 1 },
           teach: [
             'De terugrekening (backward pass) gaat van rechts naar links. Het laatste einde van de laatste activiteit is de projectduur; de laatste start is het laatste einde min de duur. Heeft een activiteit meer opvolgers, dan neem je de kleinste laatste start.',
             'De totale speling (total float) is de laatste start min de vroegste start: zoveel mag een activiteit uitlopen zonder dat de einddatum schuift. Activiteiten met totale speling 0 vormen het kritieke pad.',
@@ -1840,6 +1845,7 @@ export default {
         {
           id: 'two',
           title: 'Twee manieren om te versnellen',
+          model: { id: 'pm.plan.compress.two', after: 1 },
           teach: [
             'De voorbereiding van een verhuizing van een verpakkingslijn duurt 20 weken, maar de zomerstop begint al over 17. Je moet drie weken winnen. Je hebt dan twee klassieke knoppen, allebei alleen zinvol op het kritieke pad. Crashing: extra mensen, overwerk of geld inzetten om een activiteit korter te maken. Fast-tracking: activiteiten die na elkaar gepland stonden deels tegelijk doen.',
             'Crashing kost vooral geld. Fast-tracking kost vooral risico, want je begint aan iets voordat de input definitief is. Bijvoorbeeld de operators al trainen terwijl de laatste aanpassingen aan de machine nog lopen, of een onderdeel bestellen voordat de tekening vastligt. Vraag daarom altijd: “Wat moet er opnieuw als de input nog verandert, en wat kost dat?”',
@@ -2091,6 +2097,7 @@ export default {
         {
           id: 'range',
           title: 'Een bandbreedte, geen punt',
+          model: { id: 'pm.plan.estimate.range', after: 1 },
           teach: [
             'Een onderhoudsengineer zegt: “Die data-analyse kost drie dagen.” Eén getal klinkt zeker, maar dat is het niet. Geef een bandbreedte (range), geen punt: “zes tot tien weken” is eerlijker dan “acht weken”, en laat zien waar de onzekerheid zit.',
             'Een driepuntsschatting vraagt drie getallen: optimistisch (O, alles zit mee), meest waarschijnlijk (M, een gewone gang van zaken) en pessimistisch (P, het zit tegen). Het PERT-gemiddelde (Program Evaluation and Review Technique), uit 1958, is (O + 4M + P) / 6. Voor O = 4, M = 6, P = 14 dagen geeft dat 7 dagen, meer dan de “meest waarschijnlijke” 6, omdat er veel meer mis kan gaan dan meezitten.',
@@ -2424,6 +2431,7 @@ export default {
         {
           id: 'bottomup',
           title: 'Bottom-up: alles optellen',
+          model: { id: 'pm.plan.techniques.bottomup', after: 1 },
           teach: [
             'Bottom-up schatten: elk werkpakket uit de werkopdeling (de boom van resultaten naar kleine stukken werk) laten schatten door wie het doet, en optellen. Het is het nauwkeurigst, maar kost tijd en kan pas als de opdeling er is.',
             'Valkuil: iedereen stopt stilletjes reserve in zijn eigen pakket, en opgeteld wordt het project te zwaar. Of iedereen schat het beste geval en vergeet het wachten tussen pakketten, en dan wordt het te licht. Vraag daarom per pakket een bandbreedte.',
@@ -2669,6 +2677,7 @@ export default {
         {
           id: 'confidence',
           title: 'Een datum met zekerheid',
+          model: { id: 'pm.plan.spread.confidence', after: 0 },
           teach: [
             'Met een gemiddelde en een spreiding kun je een zekerheidsniveau (confidence level) noemen. Neem je aan dat de projectduur ongeveer normaal verdeeld is, dan heb je op het gemiddelde zo’n 50% kans, en op gemiddelde plus één standaarddeviatie ongeveer 84%.\n\nVeel organisaties plannen op P80: de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt.',
           ],
@@ -2915,6 +2924,7 @@ export default {
         {
           id: 'buffer',
           title: 'Eén gedeelde projectbuffer',
+          model: { id: 'pm.plan.chain.buffer', after: 1 },
           teach: [
             'Zijn idee: haal de verborgen reserve uit elke taak. Schat elke taak op een duur die je ongeveer de helft van de keren haalt, en zet de weggehaalde reserve gebundeld aan het eind als projectbuffer. Een veelgebruikte vuistregel is de helft van de weggehaalde tijd; anderen rekenen hem statistisch uit.',
             'Gebundelde reserve kan kleiner zijn dan losse reserves samen, om dezelfde reden als bij varianties: niet alles loopt tegelijk uit. Een tegenvaller in de ene taak wordt opgevangen door de gedeelde buffer, terwijl een meevaller elders hem niet leegmaakt.',
@@ -2955,6 +2965,7 @@ export default {
         {
           id: 'fever',
           title: 'Sturen met de koortsgrafiek',
+          model: { id: 'pm.plan.chain.fever', after: 1 },
           teach: [
             'Je stuurt met een koortsgrafiek (fever chart): op de ene as hoeveel procent van de kritieke keten af is, op de andere hoeveel procent van de projectbuffer op is. Groen, oranje en rood zeggen of je niets doet, een plan maakt of ingrijpt.',
             'Een buffer die sneller opraakt dan het werk vordert, is het signaal. Daarnaast houden veel organisaties een managementreserve (management reserve) apart voor onvoorziene zaken, buiten de projectleider om.',
@@ -3408,6 +3419,7 @@ export default {
         {
           id: 'letters',
           title: 'De vier letters van RACI',
+          model: { id: 'pm.plan.raci.letters', after: 1 },
           teach: [
             'Bij een kabelfabriek verbeter je de wekelijkse productieplanning. Wie doet wat, en wie beslist? RACI is een tabel met rollen per resultaat (deliverable), met vier letters. In Nederland gebruik je gewoon de Engelse woorden.\n\nResponsible: wie het werk doet. Accountable: wie eigenaar is van het resultaat en zegt “dit is af”, precies één persoon. Consulted: wie vooraf input geeft, in gesprek. Informed: wie het achteraf hoort, eenrichtingsverkeer.',
             'Twee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.\n\nEn “het team” onder A? Vraag na de training of “het team” de ballen meeneemt, en tel hoeveel er op het veld blijven liggen.',
@@ -3688,6 +3700,7 @@ export default {
         {
           id: 'histogram',
           title: 'Het resourcehistogram',
+          model: { id: 'pm.plan.capacity.histogram', after: 1 },
           teach: [
             'Een resourcehistogram (resource histogram) is een staafdiagram met per week de geplande uren van een persoon of rol, met een lijn voor wat hij beschikbaar is. Staven boven de lijn zijn overbelasting (overallocation): meer werk gepland dan er uren zijn.',
             'Beschikbaarheid is zelden 40 uur per week. Na overleg, storingen en gewoon werk houdt een ploegleider voor het project vaak maar 4 tot 8 uur over. Vraag het, en reken met dat getal.',
@@ -3952,6 +3965,7 @@ export default {
         {
           id: 'respons',
           title: 'Vijf responsen op bedreigingen',
+          model: { id: 'pm.plan.riskvalue.respons', after: 1 },
           teach: [
             'Per risico kies je een risicorespons (risk response). Voor bedreigingen noemt de PMBOK Guide van PMI (6e editie, 2017) er vijf: vermijden (het plan zo veranderen dat het risico verdwijnt), overdragen (bijvoorbeeld via een contract of verzekering), verminderen, accepteren en escaleren.',
             'Escaleren betekent dat het risico buiten jouw bevoegdheid valt en naar de sponsor of het programma gaat, omdat alleen zij er iets aan kunnen doen.',
