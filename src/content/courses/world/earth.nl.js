@@ -83,9 +83,9 @@ export default {
         {
           q: 'Bij de lunch telt je collega vijf werelddelen en jij telt er zeven. Jullie hebben allebei goed opgelet op school. Hoe kan dat?',
           hint: 'Liggen alle stukken land die een eigen naam hebben echt los van elkaar?',
-          options: ['Er zijn er onlangs twee nieuwe werelddelen bij gekomen', 'Je collega vergeet de eilanden in de Stille Oceaan', 'Een werelddeel is een eiland, dus jouw telling klopt', 'Je kunt sommige stukken samen of los tellen'],
+          options: ['Je collega leerde een oude telling, officieel zijn het er zeven', 'Je collega vergeet de eilanden in de Stille Oceaan', 'Een werelddeel is een eiland, dus jouw telling klopt', 'Je kunt sommige stukken samen of los tellen'],
           answer: 'Je kunt sommige stukken samen of los tellen',
-          why: 'Europa en Azië zitten aan elkaar vast, en bij de Olympische ringen telt Amerika als één en doet Antarctica niet mee. Geen van jullie zit fout: je telt anders.',
+          why: 'Europa en Azië zitten aan elkaar vast, en bij de Olympische ringen telt Amerika als één en doet Antarctica niet mee. Geen van jullie zit fout: er is niet één juiste telling.',
           lintOk: 'offtopic: verkeerde tellingen met andere woorden dan de les',
         },
         {
@@ -246,9 +246,9 @@ export default {
         {
           q: 'Een collega vraagt waarom er niet gewoon één platte wereldkaart bestaat die alles goed laat zien. Wat leg je uit?',
           hint: 'Denk aan de schil van een sinaasappel die je plat wilt leggen.',
-          options: ['Kaartenmakers hebben nog te weinig satellietfoto’s', 'Uitgevers kiezen een stijl die mensen herkennen', 'De aarde verandert langzaam van vorm, dus kaarten lopen achter', 'Een bol past niet plat zonder iets te vervormen'],
+          options: ['Kaartenmakers hebben nog te weinig satellietfoto’s', 'Uitgevers kiezen een stijl die mensen herkennen', 'Bij één kaart moet je kiezen welk land in het midden staat', 'Een bol past niet plat zonder iets te vervormen'],
           answer: 'Een bol past niet plat zonder iets te vervormen',
-          why: 'Iets wordt altijd opgerekt: de grootte, de vorm, de afstand of de richting. Meer foto’s lossen dat niet op, want het komt door de bolvorm.',
+          why: 'Iets wordt altijd opgerekt: de grootte, de vorm, de afstand of de richting. Meer foto’s lossen dat niet op, want het komt door de bolvorm. Een midden kiezen moet ook, maar daar wordt een land niet te groot van.',
           lintOk: 'offtopic: veelgehoorde verklaringen die de les niet noemt',
         },
         {
@@ -270,7 +270,7 @@ export default {
         {
           q: 'Je collega in het uiterste westen van China begint om 9.00 uur, zegt de klok op kantoor. In de winter is het dan buiten nog donker. Hoe kan dat?',
           hint: 'De zon komt in het oosten eerder op dan in het westen. Wat doet de klok?',
-          options: ['Heel China gebruikt officieel dezelfde kloktijd', 'China zet de klok in de winter een uur vooruit', 'In het westen komt de zon eerder op dan in Peking', 'Het westen ligt zo noordelijk dat de zon amper opkomt'],
+          options: ['Heel China gebruikt officieel dezelfde kloktijd', 'China zet de klok in de winter een uur vooruit', 'Het westen heeft een eigen klok, die voorloopt op Peking', 'Het westen ligt zo noordelijk dat de zon amper opkomt'],
           answer: 'Heel China gebruikt officieel dezelfde kloktijd',
           why: 'De officiële tijd is die van Peking. Ver in het westen komt de zon uren later op dan in het oosten, maar de klok zegt overal hetzelfde. Daarom is het er om 9.00 uur in de winter nog donker.',
         },
@@ -1024,7 +1024,7 @@ export default {
           q: 'Een collega zegt: “Het broeikaseffect is iets wat de mens heeft gemaakt. Zonder ons zou het niet bestaan.” Hoe zit het?',
           hint: 'Vraag je af hoe warm het was voordat er fabrieken waren.',
           options: [
-            'Het klopt: zonder fabrieken hield de lucht geen warmte vast',
+            'Het klopt bijna: het begon toen mensen kolen gingen stoken',
             'Het is natuurlijk, dus mensen kunnen het niet sterker maken',
             'Het bestaat van nature, en de mens maakt het sterker',
             'Het ontstond toen er een gat in de ozonlaag kwam',
@@ -1722,9 +1722,9 @@ export default {
         {
           q: 'Een klant wil ijzererts uit Australië kopen en er in zijn fabriek direct onderdelen van gieten. Wat klopt er niet aan dat plan?',
           hint: 'Wat heeft hij in handen als het schip lost?',
-          options: ['Erts is bijna zuiver ijzer, maar te hard om te gieten', 'Erts is gesteente, het ijzer moet er eerst nog uit', 'Australië graaft koper op, ijzererts komt uit Chili', 'Erts is roestig oud ijzer en dat kun je niet gieten'],
+          options: ['Erts is bijna zuiver ijzer, maar te hard om te gieten', 'Erts is gesteente, het ijzer moet er eerst nog uit', 'Australië graaft koper op, ijzererts komt uit Chili', 'Erts is te zwaar om zo ver te varen, dat loont niet'],
           answer: 'Erts is gesteente, het ijzer moet er eerst nog uit',
-          why: 'Een mijn levert erts: steen met genoeg metaal erin. Eerst haalt een fabriek het ijzer eruit, pas daarna kun je gieten. Uit Australië komt wel het meeste ijzererts, Chili is van het koper.',
+          why: 'Een mijn levert erts: steen met genoeg metaal erin. Eerst haalt een fabriek het ijzer eruit, pas daarna kun je gieten. Zo ver varen loont wel: uit Australië komt het meeste ijzererts. Chili is van het koper.',
           lintOk: 'offtopic: verkeerde voorstellingen van erts',
         },
         {

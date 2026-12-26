@@ -83,9 +83,9 @@ export default {
         {
           q: 'At lunch your colleague counts five continents and you count seven. You both paid attention at school. How can that be?',
           hint: 'Are all the pieces of land that have their own name really separate?',
-          options: ['Two new continents were added recently', 'Your colleague forgets the islands in the Pacific', 'A continent is an island, so your count is right', 'Some pieces can be counted together or apart'],
+          options: ['Your colleague learned an old count, officially there are seven', 'Your colleague forgets the islands in the Pacific', 'A continent is an island, so your count is right', 'Some pieces can be counted together or apart'],
           answer: 'Some pieces can be counted together or apart',
-          why: 'Europe and Asia are joined, and in the Olympic rings the Americas count as one and Antarctica is left out. Neither of you is wrong: you count differently.',
+          why: 'Europe and Asia are joined, and in the Olympic rings the Americas count as one and Antarctica is left out. Neither of you is wrong: there is no single right count.',
           lintOk: 'offtopic: wrong ways of counting in other words than the lesson',
         },
         {
@@ -246,9 +246,9 @@ export default {
         {
           q: 'A colleague asks why there is not just one flat world map that shows everything right. What do you explain?',
           hint: 'Think of the skin of an orange that you want to lay flat.',
-          options: ['Mapmakers still have too few satellite photos', 'Publishers pick a style that people recognise', 'The Earth slowly changes shape, so maps keep lagging behind', 'A ball cannot be laid flat without distorting something'],
+          options: ['Mapmakers still have too few satellite photos', 'Publishers pick a style that people recognise', 'With one map you must choose which country is in the middle', 'A ball cannot be laid flat without distorting something'],
           answer: 'A ball cannot be laid flat without distorting something',
-          why: 'Something is always stretched: size, shape, distance or direction. More photos do not solve it, because it comes from the shape of the globe.',
+          why: 'Something is always stretched: size, shape, distance or direction. More photos do not solve it, because it comes from the shape of the globe. You do have to choose a middle, but that does not make a country too large.',
           lintOk: 'offtopic: common explanations the lesson does not name',
         },
         {
@@ -270,7 +270,7 @@ export default {
         {
           q: 'Your colleague in the far west of China starts at 9.00 by the office clock. In winter it is still dark outside then. How can that be?',
           hint: 'The sun rises earlier in the east than in the west. What does the clock do?',
-          options: ['The whole of China officially uses the same clock time', 'China puts the clock forward an hour in winter', 'In the west the sun rises earlier than in Beijing', 'The west lies so far north that the sun hardly rises'],
+          options: ['The whole of China officially uses the same clock time', 'China puts the clock forward an hour in winter', 'The west has a clock of its own, which is ahead of Beijing', 'The west lies so far north that the sun hardly rises'],
           answer: 'The whole of China officially uses the same clock time',
           why: 'The official time is that of Beijing. Far in the west the sun rises hours later than in the east, but the clock says the same everywhere. So at 9.00 in winter it is still dark there.',
         },
@@ -1015,10 +1015,10 @@ export default {
       said: 'What you hear: “CO2 is only 0.04 percent, that can’t do anything.”',
       recall: [
         {
-          q: 'A colleague says: “The greenhouse effect is something people made. Without us it would not exist.” What is the case?',
+          q: 'A colleague says: “The greenhouse effect is something people made. Without us it would not exist.” What is true?',
           hint: 'Ask yourself how warm it was before there were factories.',
           options: [
-            'True: without factories the air would hold no heat',
+            'Nearly true: it began when people started to burn coal',
             'It is natural, so people cannot make it any stronger',
             'It exists by nature, and people make it stronger',
             'It started when a hole appeared in the ozone layer',
@@ -1714,9 +1714,9 @@ export default {
         {
           q: 'A client wants to buy iron ore from Australia and cast parts from it straight away in his plant. What is wrong with that plan?',
           hint: 'What does he have in his hands when the ship unloads?',
-          options: ['Ore is almost pure iron, but too hard to cast', 'Ore is rock, so the iron has to come out first', 'Australia digs copper, iron ore comes from Chile', 'Ore is rusty old iron and that cannot be cast'],
+          options: ['Ore is almost pure iron, but too hard to cast', 'Ore is rock, so the iron has to come out first', 'Australia digs copper, iron ore comes from Chile', 'Ore is too heavy to ship that far, it does not pay'],
           answer: 'Ore is rock, so the iron has to come out first',
-          why: 'A mine delivers ore: rock with enough metal in it. First a plant gets the iron out, and only then can you cast. Australia does dig the most iron ore; Chile is the copper country.',
+          why: 'A mine delivers ore: rock with enough metal in it. First a plant gets the iron out, and only then can you cast. Shipping it that far does pay: Australia digs the most iron ore. Chile is the copper country.',
           lintOk: 'offtopic: wrong ideas about ore',
         },
         {
