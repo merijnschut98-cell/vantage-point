@@ -352,9 +352,9 @@ export default {
         {
           q: 'Today your team lead has to tell management whether your pilot works. Lead time has fallen, but you have only been measuring for four days. What do you say?',
           hint: 'Which parts of what you know are solid, and which are not?',
-          options: ['I think it’s maybe sort of working a bit, but it is early.', 'The pilot works: lead time has already fallen in four days.', 'I won’t know until the pilot is finished, then I’ll report back.', 'Lead time fell; after four days I can’t tell if that holds.'],
+          options: ['Lead time is going the right way, but don’t hold me to it.', 'The pilot works: lead time has already fallen in four days.', 'I won’t know until the pilot is finished, then I’ll report back.', 'Lead time fell; after four days I can’t tell if that holds.'],
           answer: 'Lead time fell; after four days I can’t tell if that holds.',
-          why: 'Your lead hears what is solid and what is still open, and can take that to management. “The pilot works” names a real figure, but turns it into a result too soon. Waiting for the end holds back four days of information that is needed now.',
+          why: 'Your lead hears what is solid, what is open and why. “Don’t hold me to it” shows doubt too, but not about what: that is no use in front of management. “The pilot works” turns four days into a result too soon. And waiting for the end holds back a fall in lead time that is needed today.',
         },
         {
           q: 'You have an idea for your department. You can put it firmly (“We are going to do it this way”) or openly (“What do you think?”). When is there most reason to be firm?',

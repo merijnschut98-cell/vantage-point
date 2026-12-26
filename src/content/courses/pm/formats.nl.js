@@ -1473,13 +1473,13 @@ export default {
         {
           q: 'Je wilt met een groep aan de muur tekenen hoe een aanvraag nu door het bedrijf loopt. Zeven functies werken eraan mee. Wie nodig je uit?',
           options: [
-            'De teamleiders, want zij overzien het hele proces',
-            'Zo’n twintig mensen, dan is elke mening gehoord',
-            'Een planner en een teamleider, dan hangt er snel iets',
+            'Van elke functie de teamleider, want die heeft het overzicht',
+            'Van elke functie drie mensen, zodat je niets over het hoofd ziet',
+            'De twee mensen die het hele proces het langst kennen',
             'Van elke functie iemand die het werk zelf doet',
           ],
           answer: 'Van elke functie iemand die het werk zelf doet',
-          why: 'Mis je een functie, dan mist ook dat stuk van de tekening. Teamleiders weten vaak hoe het hoort, maar niet hoe het vandaag echt gaat. Een groep van zes tot twaalf past rond de muur; met twintig staat de helft achteraan te praten.',
+          why: 'Teamleiders weten vaak hoe het hoort, maar niet hoe het vandaag echt gaat. Twee oude rotten kennen hun eigen stuk goed, en van de andere functies missen er dan vijf. Met drie per functie heb je er 21: de helft staat achteraan te praten. Een groep van zes tot twaalf past rond de muur.',
         },
         {
           q: 'Een groep tekent haar werkproces op een groot vel papier aan de muur (brown paper). Koppel elk woord dat je daarbij gebruikt aan wat het betekent.',

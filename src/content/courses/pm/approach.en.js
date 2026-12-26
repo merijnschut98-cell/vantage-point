@@ -364,14 +364,14 @@ export default {
           hint: 'Think about why you counted in the first week.',
         },
         {
-          q: 'You take over a project. The schedule is neat and the team works hard. You ask three people what the project is for, and you get three answers. What do you do first?',
+          q: 'You take over a project. The schedule is neat and the team works hard. You ask three team members what the project is for, and you get three answers. What do you do first?',
           options: [
             'Carry on with the schedule, because the team is on track',
-            'Ask the sponsor what has to be there at the end',
+            'Ask the sponsor what the project has to deliver',
             'Choose one goal with the team, and write it down',
             'Make a new schedule for the project with the team',
           ],
-          answer: 'Ask the sponsor what has to be there at the end',
+          answer: 'Ask the sponsor what the project has to deliver',
           why: 'Without a clear goal you do not know whether the tasks in the schedule are the right ones. The sponsor pays and later decides whether the result is good, so start there. Choosing one goal with the team sounds logical, but the sponsor may want something quite different.',
         },
         {

@@ -368,14 +368,14 @@ export default {
           hint: 'Bedenk waarom je in de eerste week telde.',
         },
         {
-          q: 'Je neemt een project over. De planning is netjes en het team werkt hard. Je vraagt drie mensen waar het project voor dient, en je krijgt drie antwoorden. Wat doe je eerst?',
+          q: 'Je neemt een project over. De planning is netjes en het team werkt hard. Je vraagt drie teamleden waar het project voor dient, en je krijgt drie antwoorden. Wat doe je eerst?',
           options: [
             'Doorgaan met de planning, want het team ligt op schema',
-            'De sponsor vragen wat er aan het eind moet liggen',
+            'De sponsor vragen wat het project moet opleveren',
             'Met het team één doel kiezen, en dat opschrijven',
             'Met het team een nieuwe planning voor het project maken',
           ],
-          answer: 'De sponsor vragen wat er aan het eind moet liggen',
+          answer: 'De sponsor vragen wat het project moet opleveren',
           why: 'Zonder duidelijk doel weet je niet of de taken in de planning de juiste zijn. De sponsor betaalt en beslist straks of het resultaat goed is, dus begin bij hem. Eén doel kiezen met het team klinkt logisch, maar misschien wil de sponsor iets heel anders.',
         },
         {

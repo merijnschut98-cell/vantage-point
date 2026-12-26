@@ -2313,12 +2313,12 @@ export default {
      "hint": "Wat moet hij kunnen vergelijken met zijn andere problemen?",
      "options": [
       "“Ja. In november stond hij ook al zo lang stil, en toen…”",
-      "“Ja, best vaak. En het gebeurt vooral als het rustig is.”",
+      "“Ja, vaker dan je denkt. Daar moeten we echt iets aan doen.”",
       "“Vier keer sinds september, waarvan drie keer in de nacht.”",
-      "“Vaak genoeg om er iets aan te doen, als je het mij vraagt.”"
+      "“Het gebeurt vooral in de nacht. Overdag was het één keer.”"
      ],
      "answer": "“Vier keer sinds september, waarvan drie keer in de nacht.”",
-     "why": "Hij vraagt hoe vaak, en met een telling kan hij dit naast zijn andere problemen leggen. Een tweede verhaal is boeiend, maar daarmee weet hij nog steeds niet of het er twee zijn of twintig. “Best vaak” en “vaak genoeg” zijn jouw oordeel, en hij wil het zijne vormen."
+     "why": "Hij vraagt hoe vaak. Met een aantal en een periode kan hij dit naast zijn andere problemen leggen. “Overdag was het één keer” klopt, maar het totaal moet hij dan raden. Een tweede verhaal is boeiend, maar zijn het er twee of twintig? En “vaker dan je denkt” is jouw oordeel; hij wil het zijne vormen."
     },
     {
      "q": "Je wilt dat er een bord bij de ingang komt. Daarom vertel je over een bezoeker die in de regen liep te zoeken. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?",
@@ -3133,12 +3133,12 @@ export default {
      "options": [
       "“Jij zit elke maand op de laatste uren te wachten.”",
       "“De monteurs vinden die papieren bon erg onhandig.”",
-      "“Ik wil graag een proef doen met een digitale bon.”",
+      "“Met een digitale bon is jouw maandafsluiting straks op tijd.”",
       "“Een digitale bon scheelt het hele bedrijf veel papier.”"
      ],
      "answer": "“Jij zit elke maand op de laatste uren te wachten.”",
      "close": "“De monteurs vinden die papieren bon erg onhandig.”",
-     "why": "Zij zit met die afsluiting, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider. Minder papier klinkt mooi, maar daar ligt zij niet wakker van. De proef vraag je als ze haar probleem heeft herkend."
+     "why": "Zij herkent haar eigen maand, dus ze luistert. “Straks op tijd” klinkt sterker, maar dan verkoop je al een oplossing, en je belooft wat de proef nog moet laten zien. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider. Van minder papier ligt zij niet wakker."
     },
     {
      "q": "Tom leidt de inpakafdeling. Je stelt hem voor om de dozen in het rek op maat te zetten. Welke zin noemt een voordeel voor hem?",

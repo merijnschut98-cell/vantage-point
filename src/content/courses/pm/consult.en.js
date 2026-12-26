@@ -2845,11 +2845,11 @@ export default {
           why: 'If you say no and this client stops, you lose more than half your income. You know that too when you have to bring bad news or want to refuse a request. Your advice becomes more careful, while the client wants to buy an honest opinion.',
         },
         {
-          q: 'In false self-employment you are a business owner on paper, but you work as if you were employed. With which assignment is that risk biggest?',
+          q: 'In false self-employment you are a business owner on paper, but an employee in practice. With which assignment is that risk biggest?',
           hint: 'Think of what separates running a business from having a job.',
-          options: ['Two years as part of the team of one client', 'Two years for one client, with a price per result', 'Three clients at once, with fixed days at their offices', 'Half a year for one client, with your own people'],
-          answer: 'Two years as part of the team of one client',
-          why: 'Being part of a team usually means: their schedule, their manager, their way of working. If that lasts long, you really have a job. With a price per result or with your own people you decide how the work is done. The rules keep changing, so check with a tax adviser.',
+          options: ['One year at one client, where the team leader hands you your tasks', 'Two years for one client, with a price per result', 'Three clients at once, with fixed days at their offices', 'One year in the office of one client, with your own people'],
+          answer: 'One year at one client, where the team leader hands you your tasks',
+          why: 'If a team leader at the client hands you your tasks, that person is in fact your boss. Working long for one client is a signal too, but with a price per result or your own people you decide how the work is done. The rules keep changing, so check with a tax adviser.',
         },
         {
           q: 'David Maister separates brains work (new) from procedure work (routine). More and more firms offer the same analysis and clients know it well. What usually happens to that work and its price?',

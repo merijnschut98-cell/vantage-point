@@ -1840,9 +1840,9 @@ export default {
         {
           q: 'Je teamlead moet vandaag aan de directie vertellen of jouw pilot werkt. De doorlooptijd is gedaald, maar je meet pas vier dagen. Wat zeg je?',
           hint: 'Welke delen van wat je weet staan vast, en welke niet?',
-          options: ['Ik denk dat het misschien wel een beetje werkt, maar het is vroeg.', 'De pilot werkt: de doorlooptijd is in vier dagen al gedaald.', 'Dat weet ik pas als de pilot klaar is, dan meld ik me.', 'De doorlooptijd daalde; na vier dagen weet ik niet of dat blijft.'],
+          options: ['De doorlooptijd gaat de goede kant op, maar pin me er niet op vast.', 'De pilot werkt: de doorlooptijd is in vier dagen al gedaald.', 'Dat weet ik pas als de pilot klaar is, dan meld ik me.', 'De doorlooptijd daalde; na vier dagen weet ik niet of dat blijft.'],
           answer: 'De doorlooptijd daalde; na vier dagen weet ik niet of dat blijft.',
-          why: 'Hij hoort wat vaststaat en wat nog open is, en kan daarmee naar de directie. “De pilot werkt” noemt een echt cijfer, maar maakt er te snel een uitkomst van. Wachten tot het eind houdt vier dagen informatie achter die hij nu nodig heeft.',
+          why: 'Hij hoort wat vaststaat, wat open is en waarom. “Pin me er niet op vast” laat ook twijfel horen, maar niet waarover: daar kan hij bij de directie niets mee. “De pilot werkt” maakt van vier dagen te snel een uitkomst. En wachten tot het eind houdt een daling achter die hij vandaag nodig heeft.',
         },
         {
           q: 'Je hebt een idee voor je afdeling. Je kunt het stellig brengen (“We gaan het zo doen”) of open (“Wat vinden jullie?”). Wanneer is er de meeste reden om stellig te zijn?',
@@ -2508,11 +2508,11 @@ export default {
           options: [
             '“Wat vind je zelf van het totaal dat onderaan staat?”',
             '“Loop je het totaal voor het versturen nog een keer na?”',
-            '“Stuur maar, dan bel ik de klant straks over het totaal.”',
+            '“Laat mij het totaal maar even doen, dan kan hij zo weg.”',
             '“Nog niet: het totaal klopt niet. Tel de regels nog eens op.”',
           ],
           answer: '“Nog niet: het totaal klopt niet. Tel de regels nog eens op.”',
-          why: 'Hij vraagt of het goed is, er is haast, en jij ziet de fout. Zeg dus wat er mis is; hij kan hem zelf herstellen. Vraag je wat hij vindt, of laat je hem het nog eens nalopen, dan moet hij raden wat jij al weet. Zulke vragen passen als er tijd is om te leren.',
+          why: 'Hij vraagt of het goed is, er is haast, en jij ziet de fout. Zeg dus wat er mis is; hij kan hem zelf herstellen. Vraag je wat hij vindt, dan moet hij raden wat jij al weet. Neem je het over, dan weet hij de volgende keer nog niet waar het misging. Een vraag past als er tijd is.',
         },
         {
           q: 'In welke situatie past een vraag het best, beter dan meteen zeggen wat jij vindt?',

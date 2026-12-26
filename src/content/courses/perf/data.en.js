@@ -2535,12 +2535,12 @@ export default {
      "q": "After a power cut senior management wants to know what time customers had power again. The meter in the grid says 14:10. The work order was set to “done” at 15:05. Which time do you pass on?",
      "options": [
       "15:05, because the work order is the official record",
-      "15:05, because with the later time you are on the safe side",
-      "Around 14:40, because the right time surely lies in between",
-      "14:10, because the technician did not close the job until later"
+      "15:05, because until then the fault was still being fixed",
+      "Both, adding that the two systems do not agree",
+      "14:10, because that time was measured in the grid itself"
      ],
-     "answer": "14:10, because the technician did not close the job until later",
-     "why": "The technician perhaps still had to clear up and drive off, and filled in the work order after that. So it says when the job was closed, not when the lights came on. For the contractor’s invoice the work order is the right source. An average is right for neither."
+     "answer": "14:10, because that time was measured in the grid itself",
+     "why": "Management asks when customers had power again, and you see that in the grid. The technician perhaps cleared up after that, and filled in the work order later. So it says when the job was closed; for the contractor’s invoice that is the right source. There is no contradiction: the two systems measure different things."
     },
     {
      "q": "A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?",

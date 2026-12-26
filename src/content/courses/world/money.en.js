@@ -2356,11 +2356,11 @@ export default {
       said: 'What you hear: “We have to bring everything back home, then this will not happen to us again.”',
       recall: [
         {
-          q: 'A factory has one more day of seals, parts of a few euros. The next load was due tomorrow, but the ship from Asia is stuck before a blocked canal. What happens first?',
+          q: 'Your factory makes pumps, each with a motor of € 900 and a special seal of € 2. The ship with the new load is stuck for three weeks. You still have motors for six weeks, and seals for one. What do you expect?',
           hint: 'Compare the stock with how much longer the part is on its way.',
-          options: ['The factory pays more, because seals get more expensive everywhere', 'The line stops, because without a seal nothing can be finished', 'The line keeps running, because the seal can go in later', 'The line keeps running, because another supplier soon steps in'],
-          answer: 'The line stops, because without a seal nothing can be finished',
-          why: 'Without stock the whole line waits for the smallest part. Another supplier sounds logical, but you have to find and approve one first, and that takes weeks. Higher prices often come too, but later. A few euros of extra stock would have made a big difference here.',
+          options: ['Production goes on, but the pumps get more expensive', 'The line stops after a week, because of the seals', 'The line runs for six weeks, as motors cost the most', 'The line keeps running, as a € 2 part is easy to buy'],
+          answer: 'The line stops after a week, because of the seals',
+          why: 'Without a seal no pump is finished, even with plenty of motors. What counts is not the price, but how long your stock lasts. Another company usually has no such special seal on the shelf, and you have to approve it first. A few weeks of extra seals would have made a big difference.',
         },
         {
           q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop. It looks at three measures. Which danger remains with each measure?',

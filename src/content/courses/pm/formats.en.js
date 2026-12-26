@@ -1473,13 +1473,13 @@ export default {
         {
           q: 'You want to draw on the wall with a group how a request moves through the company today. Seven roles work on it. Whom do you invite?',
           options: [
-            'The team leaders, because they oversee the whole process',
-            'Some twenty people, so that each opinion is heard',
-            'A planner and a team leader, so there is something quickly',
+            'The team leader of each role, because they have the overview',
+            'Three people from each role, so that you overlook nothing',
+            'The two people who have known the process longest',
             'From each role someone who does the work themselves',
           ],
           answer: 'From each role someone who does the work themselves',
-          why: 'If you miss a role, that part of the drawing is missing too. Team leaders often know how it should go, but not how it really goes today. A group of six to twelve fits around the wall; with twenty, half stand at the back talking.',
+          why: 'Team leaders often know how it should go, but not how it really goes today. Two old hands know their own part well, but then five other roles are missing. With three per role you have 21 people: half stand at the back talking. A group of six to twelve fits around the wall.',
         },
         {
           q: 'A group draws its work process on a large sheet of paper on the wall (brown paper). Match each word you use there with what it means.',

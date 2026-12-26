@@ -2178,7 +2178,7 @@ export default {
           hint: 'The director looks at what is used today. Which moment does a grid operator have to look at as well?',
           options: ['“In the daytime there is room, but in the evening it is full.”', '“That room is promised to companies that still have to build.”', '“By law a station may be used for 60% at most.”', '“The meters in the station often run a year behind.”'],
           answer: '“That room is promised to companies that still have to build.”',
-          why: 'What is promised cannot be given away a second time. Once all those companies are running, no 40% is left. At the busiest hour it is 60% now, so it is not fuller in the evening. If you look at today’s meter, there seems to be room that is already taken.',
+          why: 'What is promised cannot be given away a second time. Once all those companies are running, that 40% is gone. On the high-voltage grid there must also be a reserve, for when a component fails. The station is not fuller in the evening: 60% is the busiest hour.',
         },
         {
           q: 'When the grid is full, the grid operator asks companies to use less at busy hours. Very large companies always have to take part, even where the grid still has room. From how much contracted power does that apply?',

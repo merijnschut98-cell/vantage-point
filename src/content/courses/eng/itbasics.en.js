@@ -1813,12 +1813,12 @@ export default {
           "q": "In the production system (MES) there is a stop of “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this confusion?",
           "options": [
             "A fixed list of names to choose from",
-            "An extra column with the length of the stop",
-            "A daily backup of the whole database",
-            "A number that belongs to one machine"
+            "A column with the start time of the stop",
+            "A check for typing errors in the name",
+            "A number of its own for each machine"
           ],
-          "answer": "A number that belongs to one machine",
-          "why": "From a fixed list you still choose “Press 3”, without knowing which. Names can occur twice and can change too. A unique number per machine, the primary key, always points to one. The length and a backup say nothing about which press it was."
+          "answer": "A number of its own for each machine",
+          "why": "From a fixed list you still choose “Press 3”, without knowing which. It was not a typing error either: both machines really have that name. A unique number per machine, the primary key, always points to one, even if a name changes. The start time does not say which hall it was."
         }
       ],
       "parts": [

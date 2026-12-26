@@ -494,12 +494,12 @@ export default {
           hint: 'Wat moet hij kunnen vergelijken met zijn andere problemen?',
           options: [
             '“Ja. In november stond hij ook al zo lang stil, en toen…”',
-            '“Ja, best vaak. En het gebeurt vooral als het rustig is.”',
+            '“Ja, vaker dan je denkt. Daar moeten we echt iets aan doen.”',
             '“Vier keer sinds september, waarvan drie keer in de nacht.”',
-            '“Vaak genoeg om er iets aan te doen, als je het mij vraagt.”',
+            '“Het gebeurt vooral in de nacht. Overdag was het één keer.”',
           ],
           answer: '“Vier keer sinds september, waarvan drie keer in de nacht.”',
-          why: 'Hij vraagt hoe vaak, en met een telling kan hij dit naast zijn andere problemen leggen. Een tweede verhaal is boeiend, maar daarmee weet hij nog steeds niet of het er twee zijn of twintig. “Best vaak” en “vaak genoeg” zijn jouw oordeel, en hij wil het zijne vormen.',
+          why: 'Hij vraagt hoe vaak. Met een aantal en een periode kan hij dit naast zijn andere problemen leggen. “Overdag was het één keer” klopt, maar het totaal moet hij dan raden. Een tweede verhaal is boeiend, maar zijn het er twee of twintig? En “vaker dan je denkt” is jouw oordeel; hij wil het zijne vormen.',
         },
         {
           q: 'Je wilt dat er een bord bij de ingang komt. Daarom vertel je over een bezoeker die in de regen liep te zoeken. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?',

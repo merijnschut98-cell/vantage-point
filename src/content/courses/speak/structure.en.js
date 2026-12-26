@@ -2313,12 +2313,12 @@ export default {
      "hint": "What does he need in order to compare it with his other problems?",
      "options": [
       "“Yes. In November it stood still that long too, and then…”",
-      "“Yes, quite often. And it mostly happens when it is quiet.”",
+      "“Yes, more often than you think. We really must act on it.”",
       "“Four times since September, and three of those at night.”",
-      "“Often enough to do something about it, if you ask me.”"
+      "“It’s mostly at night. In the daytime it happened once.”"
      ],
      "answer": "“Four times since September, and three of those at night.”",
-     "why": "He asks how often, and with a count he can put this next to his other problems. A second story is gripping, but it still doesn’t tell him whether there are two or twenty. “Quite often” and “often enough” are your judgement, and he wants to form his own."
+     "why": "He asks how often. With a number and a period he can put this next to his other problems. “In the daytime once” is true, but he has to guess the total. A second story is gripping, but are there two or twenty? And “more often than you think” is your judgement; he wants to form his own."
     },
     {
      "q": "You want a sign put up at the entrance. So you tell about a visitor who walked around in the rain, lost. In your first recording you also mention his expensive car and your busy morning. What do you do in the second?",
@@ -3133,12 +3133,12 @@ export default {
      "options": [
       "“You spend each month waiting for the last few hours.”",
       "“The fitters find that paper job sheet very awkward.”",
-      "“I’d like to run a trial with a digital job sheet.”",
+      "“With a digital job sheet your month-end will be on time.”",
       "“A digital job sheet saves the company a lot of paper.”"
      ],
      "answer": "“You spend each month waiting for the last few hours.”",
      "close": "“The fitters find that paper job sheet very awkward.”",
-     "why": "She is stuck with that month-end, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader. Less paper sounds nice, but it doesn’t keep her awake at night. Ask for the trial once she has recognised her problem."
+     "why": "She recognises her own month, so she listens. “Will be on time” sounds stronger, but then you are already selling a solution, and promising what the trial still has to show. The fitters’ trouble is a good first sentence for their team leader. Less paper doesn’t keep her awake at night."
     },
     {
      "q": "Tom runs the packing department. You suggest sorting the boxes on his rack by size. Which sentence names a benefit for him?",

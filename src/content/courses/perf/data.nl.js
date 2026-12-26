@@ -2535,12 +2535,12 @@ export default {
      "q": "Na een storing wil de directie weten hoe laat klanten weer stroom hadden. De meter in het net zegt 14:10. De werkorder is om 15:05 op “klaar” gezet. Welke tijd geef je door?",
      "options": [
       "15:05, want de werkorder is de officiële administratie",
-      "15:05, want met de laatste tijd zit je aan de veilige kant",
-      "Rond 14:40, want de juiste tijd ligt vast in het midden",
-      "14:10, want de monteur meldde de klus pas daarna af"
+      "15:05, want pas toen was de storing helemaal klaar",
+      "Allebei, met erbij dat de twee systemen elkaar tegenspreken",
+      "14:10, want die tijd is in het net zelf gemeten"
      ],
-     "answer": "14:10, want de monteur meldde de klus pas daarna af",
-     "why": "De monteur moest misschien nog opruimen en wegrijden, en vulde daarna pas de werkorder in. Die zegt dus wanneer de klus is afgemeld, niet wanneer het licht aanging. Voor de rekening van de aannemer is de werkorder juist wel de goede bron. Een gemiddelde klopt voor geen van beide."
+     "answer": "14:10, want die tijd is in het net zelf gemeten",
+     "why": "De directie vraagt wanneer klanten weer stroom hadden, en dat zie je in het net. De monteur ruimde daarna misschien nog op en vulde toen pas de werkorder in. Die zegt dus wanneer de klus is afgemeld; voor de rekening van de aannemer is dat juist de goede bron. De systemen spreken elkaar niet tegen: ze meten iets anders."
     },
     {
      "q": "Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?",
