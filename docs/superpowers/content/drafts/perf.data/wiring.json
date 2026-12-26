@@ -309,12 +309,12 @@
    "gzip": 3847
   },
   "src/content/courses/banks/perf.data.nl.js": {
-   "raw": 41306,
-   "gzip": 13175
+   "raw": 40420,
+   "gzip": 12935
   },
   "src/content/courses/banks/perf.data.en.js": {
-   "raw": 40115,
-   "gzip": 12667
+   "raw": 39251,
+   "gzip": 12438
   },
   "src/content/courses/banks/perf.data.blueprint.js": {
    "raw": 9466,
@@ -322,7 +322,7 @@
   }
  },
  "total": {
-  "raw": 542913,
-  "gzip": 154319
+  "raw": 541163,
+  "gzip": 153850
  }
 }
