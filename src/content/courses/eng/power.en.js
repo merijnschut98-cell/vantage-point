@@ -567,7 +567,7 @@ export default {
         },
         {
           q: 'In a month with low output the energy use per tonne rose. The settings, the number of starts and the weather were the same as the month before. What is the most likely reason?',
-          options: ['The line started up more often, and that costs energy', 'The plant used more heating, because it was colder', 'The fixed energy use was spread over fewer tonnes', 'The machines were set wrongly for a low speed'],
+          options: ['The line started up more often, and that costs energy', 'The plant used more heating, because it was colder', 'The fixed energy use was spread over fewer tonnes', 'The machines were set wrongly for a low output'],
           answer: 'The fixed energy use was spread over fewer tonnes',
           why: 'A plant also uses energy when little comes out: lighting, ventilation, compressors. That fixed part, the base load, stays while the tonnes drop. So per tonne it rises by itself. More starts or colder weather can explain it too, but those were the same here.',
         },
@@ -1809,7 +1809,7 @@ export default {
           why: 'STO stops the drive from making torque; it is not isolation, and the drive stays live.',
         },
         {
-          q: 'A hoist lowers heavy loads all day. The falling load then pushes the motor round, which keeps producing a lot of energy. Which choice suits that energy?',
+          q: 'A hoist lowers heavy loads all day. The load going down then pushes the motor round, which keeps producing a lot of energy. Which choice suits that energy?',
           options: ['A braking resistor, which turns the energy into heat', 'A drive that feeds the energy back into the grid', 'A soft starter, which lowers the load more gently', 'A heavier motor, which absorbs the energy itself'],
           answer: 'A drive that feeds the energy back into the grid',
           why: 'A motor that is pushed round produces electricity, like a bicycle dynamo. If that happens all day, it is a waste to burn it off: the drive sends it to the plant grid. If a machine brakes only once a day, a resistor is cheaper and good enough. A soft starter only helps with starting and stopping.',
@@ -2359,7 +2359,7 @@ export default {
       pre: [
         {
           q: 'A compressed-air machine is off: the power is cut and the main air valve is closed. Yet a cylinder without a spring still holds a clamp firmly shut. What is the likely reason?',
-          options: ['The control system still operates the valve of the clamp', 'The compressor still feeds air to the clamp', 'The air in the cylinder is trapped and keeps pushing', 'The spring in the cylinder is stronger than the air'],
+          options: ['The control system still operates the valve of the clamp', 'The compressor still feeds air to the clamp', 'The air in the cylinder is trapped and keeps pushing', 'A spring holds the clamp shut once the air pressure is gone'],
           answer: 'The air in the cylinder is trapped and keeps pushing',
           why: 'The valve stops new air, but the air in the cylinder cannot get out and keeps pushing, as in a pumped-up tyre. If you loosen a hose, the clamp can move suddenly and injure someone. So first secure what can move, vent, and check that the pressure is gone.',
         },
@@ -2445,10 +2445,10 @@ export default {
       said: 'What engineers say: “Isolator off isn’t enough. Dump the air, block the ram, check the gauge reads zero, then try it. And that hose is nine years old.”',
       recall: [
         {
-          q: 'The heavy ram of a hydraulic press hangs raised on oil pressure. The pump is switched off and locked out. A technician has to work under the ram. What has to happen first?',
-          options: ['Release the pressure of the ram and prove zero on the gauge', 'Block the ram, then release pressure and prove zero', 'Close the control valve of the press, then measure leaks', 'Latch the emergency stop of the press, then try to start'],
-          answer: 'Block the ram, then release pressure and prove zero',
-          why: 'The ram hangs on oil. If you release the pressure without a block, it comes down and can crush someone. So first a sturdy block or pin, then release the pressure, check for zero and try to start. A valve can leak; an emergency stop holds nothing up. Skipping the block is possible only if nothing can drop.',
+          q: 'The heavy ram of a hydraulic press hangs raised on oil pressure. The pump is switched off and locked out. A technician has to work under the ram. What has to happen first, and in what order?',
+          options: ['Release the pressure, prove zero and then block the ram', 'Block the ram, then release the pressure and prove zero', 'Close the control valve of the press, then measure leaks', 'Latch the emergency stop of the press, then try to start'],
+          answer: 'Block the ram, then release the pressure and prove zero',
+          why: 'The ram hangs on oil. If you release the pressure first, it comes down and can crush someone: the block is too late. So first a sturdy block or pin, then release the pressure, check for zero and try to start. A valve can leak, and an emergency stop holds nothing up.',
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',

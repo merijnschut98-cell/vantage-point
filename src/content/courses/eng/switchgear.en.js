@@ -1292,12 +1292,12 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator can replace 200 of its 5,000 panels with the greenhouse gas SF6 this year. For each it knows the age, the amount of gas and how often it was topped up. What is the best choice for the climate: which panels first?',
+          q: 'A grid operator can replace 200 of its 5,000 panels with the greenhouse gas SF6 this year. For each it knows type, age, amount of gas and number of top-ups. Which panels first is best for the climate?',
           kind: 'best',
-          options: ['The oldest panels, because they will start leaking first', 'The panels topped up often, because they already leak', 'The panels with the most gas, because the most can escape', 'The panels where building work is planned, because it is cheaper'],
+          options: ['The oldest panels, because they will start leaking first', 'The panels topped up often, because they already leak', 'The panels with the most gas, because the most can escape', 'The panels of a type that leaks more, because they are next'],
           answer: 'The panels topped up often, because they already leak',
-          close: 'The panels where building work is planned, because it is cheaper',
-          why: 'A tight panel does the climate no harm, even if it is old or holds a lot of gas. Topping up means that gas has leaked away. Combining with building work is defensible if you have no leaking panels: most leak little. But here a leak would then go on for years.',
+          close: 'The panels of a type that leaks more, because they are next',
+          why: 'Topping up means that gas has leaked away, and that goes on as long as the panel stays. A type with known problems is a good second: you start there if no panel has been topped up yet. A tight panel does the climate no harm, even if it is old or holds a lot of gas.',
         },
         {
           q: 'Europe bans strong greenhouse gases in new switchgear panels. Not everything at once: each voltage has its own date. Put the groups from the earliest to the latest date.',
@@ -1908,7 +1908,7 @@ export default {
           why: 'The protection measures just what comes out of the substation. If the farm supplies part, that can stay below the set limit. Engineers call this blinding.',
         },
         {
-          q: 'Cable A has a short circuit. The solar farm on healthy cable B sends current back to that fault, and so B switches off too. A real fault on B must still go off as quickly and surely as now. How do you solve this?',
+          q: 'Cable A has a short circuit. The solar farm on healthy cable B feeds current back to that fault, and B switches off too. For a real fault, B must still trip as quickly and surely. How do you solve this?',
           options: ['With protection on B that trips at a higher current', 'With protection on B that also sees the direction', 'With protection on B that waits a little longer', 'With protection on B that trips even faster'],
           answer: 'With protection on B that also sees the direction',
           why: 'The protection saw a lot of current and took it for a fault on B. But that current was flowing out of B, not in. With the direction added, B stays on. Waiting longer can work too, but then a real fault on B burns longer. A higher limit can miss such a fault. That is dangerous.',

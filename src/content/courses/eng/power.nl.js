@@ -2361,7 +2361,7 @@ export default {
       pre: [
         {
           q: 'Een persluchtmachine staat uit: de stroom is eraf en de hoofdkraan voor de lucht is dicht. Toch houdt een cilinder zonder veer een klem nog stevig dicht. Hoe komt dat waarschijnlijk?',
-          options: ['De besturing stuurt het ventiel van de klem nog aan', 'De compressor voert nog lucht aan naar de klem', 'De lucht in de cilinder zit opgesloten en blijft drukken', 'De veer in de cilinder is sterker dan de luchtdruk'],
+          options: ['De besturing stuurt het ventiel van de klem nog aan', 'De compressor voert nog lucht aan naar de klem', 'De lucht in de cilinder zit opgesloten en blijft drukken', 'Een veer houdt de klem dicht zodra de luchtdruk wegvalt'],
           answer: 'De lucht in de cilinder zit opgesloten en blijft drukken',
           why: 'De kraan houdt nieuwe lucht tegen, maar de lucht in de cilinder kan er niet uit en blijft duwen, zoals in een opgepompte band. Maak je een slang los, dan kan de klem ineens bewegen en iemand verwonden. Zet dus eerst vast wat kan bewegen, ontlucht, en controleer dat de druk weg is.',
         },
@@ -2447,10 +2447,10 @@ export default {
       said: 'Wat engineers zeggen: “Hoofdschakelaar uit is niet genoeg. Lucht eraf, de stempel blokkeren, checken dat de manometer op nul staat, dan pas proberen. En die slang is negen jaar oud.”',
       recall: [
         {
-          q: 'De zware stempel van een hydraulische pers hangt omhoog op oliedruk. De pomp is uitgezet en vergrendeld. Een monteur moet onder de stempel werken. Wat moet er eerst nog gebeuren?',
-          options: ['De druk van de stempel aflaten en op de meter nul aantonen', 'De stempel blokkeren, dan druk aflaten en nul aantonen', 'Het stuurventiel van de pers sluiten, dan lekkage meten', 'De noodstop van de pers vastzetten, dan proberen te starten'],
-          answer: 'De stempel blokkeren, dan druk aflaten en nul aantonen',
-          why: 'De stempel hangt op olie. Laat je de druk af zonder blok, dan komt hij omlaag en kan hij iemand verpletteren. Eerst dus een stevig blok of een pen, dan de druk eraf, nul controleren en een startpoging doen. Een ventiel kan lekken en een noodstop houdt niets omhoog. Aflaten zonder blok kan alleen als er niets kan zakken.',
+          q: 'De zware stempel van een hydraulische pers hangt omhoog op oliedruk. De pomp is uitgezet en vergrendeld. Een monteur moet onder de stempel werken. Wat moet er eerst nog gebeuren, en in welke volgorde?',
+          options: ['De druk aflaten, nul aantonen en dan de stempel blokkeren', 'De stempel blokkeren, dan de druk aflaten en nul aantonen', 'Het stuurventiel van de pers sluiten, dan lekkage meten', 'De noodstop van de pers vastzetten, dan proberen te starten'],
+          answer: 'De stempel blokkeren, dan de druk aflaten en nul aantonen',
+          why: 'De stempel hangt op olie. Laat je eerst de druk af, dan zakt hij en kan hij iemand verpletteren: het blok komt te laat. Eerst dus een stevig blok of een pen, dan de druk eraf, nul controleren en een startpoging doen. Een ventiel kan lekken, en een noodstop houdt niets omhoog.',
         },
         {
           q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',

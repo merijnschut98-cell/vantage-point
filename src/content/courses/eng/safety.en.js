@@ -1245,11 +1245,11 @@ export default {
           why: 'The longer an arc burns, the more heat. If the protection cuts the power later, more heat is released than the label says, and a crew picks protection that is too light. A thick suit on the off chance does not help: you do not know whether it is enough.',
         },
         {
-          q: 'A crew has to work near a part that is live and cannot be switched off now. They do not come so close that they could touch the part. What has to be arranged at the least?',
+          q: 'Painters have to work close to a part that is live. Switching off first is the rule, but here that is demonstrably impossible. They stay outside touching range. What has to be arranged at the least?',
           hint: 'You touch nothing, but one wrong step is enough. What has to be arranged before you start?',
-          options: ['Arc-rated clothing, a face shield and gloves', 'Shielding, distance and a skilled supervisor', 'Insulated tools and a crew trained for live working', 'Tape, a sign near the part and a briefing beforehand'],
-          answer: 'Shielding, distance and a skilled supervisor',
-          why: 'Switching off is safer, but is not possible here. One wrong step or a long tool touches the part, and that can be fatal. Shielding and distance stop that, and a skilled person steps in. Clothing or tape does not. A special crew belongs to work inside touching range. This is the vicinity zone.',
+          options: ['Arc-rated clothing, a face shield and gloves for the crew', 'A screen in front of the part, and a skilled person watching', 'Insulated tools and a crew trained for live working', 'Tape, a sign near the part and a briefing beforehand'],
+          answer: 'A screen in front of the part, and a skilled person watching',
+          why: 'One wrong step or a long ladder touches the part, and that can be fatal. A screen prevents that, and the skilled person steps in. Clothing or tape stops nobody. A special crew works inside touching range; this is the vicinity zone around it. If the power can go off after all, always switch off first.',
         },
       ],
       practice: [
@@ -1794,9 +1794,9 @@ export default {
       title: 'Old machines, new lines and the 2027 Machinery Regulation',
       pre: [
         {
-          q: 'Two machines each have a CE marking: the maker declares that they meet the European safety requirements. A plant links them with a conveyor and lets one control system run both. What is true?',
-          options: ['The two CE markings now cover the whole line together', 'The conveyor needs its own CE marking, the line does not', 'The line may have to be assessed again as a whole', 'The two machines both have to be assessed again'],
-          answer: 'The line may have to be assessed again as a whole',
+          q: 'Two machines each have a CE marking: the maker declares that they meet the European safety requirements. A plant links them with a conveyor and one control system, so that they work as a single whole. What is true?',
+          options: ['The two CE markings now cover the whole line together', 'The conveyor needs its own CE marking, the line does not', 'The line as a whole now needs an assessment of its own', 'The two machines both have to be assessed again'],
+          answer: 'The line as a whole now needs an assessment of its own',
           why: 'Each maker looked at their own machine. Where the two meet, a new hazard can arise, for example that one starts while someone works in the other. The line is then a new whole (an assembly) with an assessment of its own. Without the link each machine simply kept its own CE marking.',
         },
       ],
@@ -1895,9 +1895,9 @@ export default {
         },
         {
           q: 'After a drastic change the safety of a machine must be assessed again: a substantial modification. A contractor changes only the safety software, no parts. Can that be one too?',
-          options: ['No, because such a change is about the parts of a machine', 'No, because the maker of the machine stays responsible for it', 'Yes, because a change to safety software counts automatically', 'Yes, if a new danger arises that needs extra protection'],
+          options: ['No, as long as nothing on the machine itself is changed', 'No, as long as the contractor tests his own software well', 'Yes, as soon as someone other than the maker changes it', 'Yes, if a new danger arises that needs extra protection'],
           answer: 'Yes, if a new danger arises that needs extra protection',
-          why: 'The software decides, for example, whether the machine stops when the gate opens. That is why the European Machinery Regulation names digital changes too. But not every change is substantial: it is about a new danger or bigger risk that needs new protection. Whoever makes such a change counts as the manufacturer from then on.',
+          why: 'The software decides, for example, whether the machine stops when the gate opens. That is why the European Machinery Regulation names digital changes too. Who makes the change does not matter: it is about a new danger or bigger risk that needs new protection. Testing is needed, but does not change that. Whoever does it then counts as the manufacturer.',
         },
       ],
       practice: [

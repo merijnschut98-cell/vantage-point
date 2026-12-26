@@ -1296,12 +1296,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder kan dit jaar 200 van zijn 5.000 schakelkasten met het broeikasgas SF6 vervangen. Hij weet per kast hoe oud hij is, hoeveel gas erin zit en hoe vaak er is bijgevuld. Wat is de beste keuze voor het klimaat: welke kasten eerst?',
+          q: 'Een netbeheerder kan dit jaar 200 van zijn 5.000 schakelkasten met het broeikasgas SF6 vervangen. Per kast kent hij type, leeftijd, hoeveelheid gas en hoe vaak er is bijgevuld. Welke kasten eerst is het beste voor het klimaat?',
           kind: 'best',
-          options: ['De oudste kasten, want die gaan straks het eerst lekken', 'De kasten die vaak zijn bijgevuld, want die lekken al', 'De kasten met het meeste gas, want daar kan het meeste uit', 'De kasten op plekken waar toch gebouwd wordt, want dat is goedkoper'],
+          options: ['De oudste kasten, want die gaan straks het eerst lekken', 'De kasten die vaak zijn bijgevuld, want die lekken al', 'De kasten met het meeste gas, want daar kan het meeste uit', 'De kasten van een type dat vaker lekt, want die volgen straks'],
           answer: 'De kasten die vaak zijn bijgevuld, want die lekken al',
-          close: 'De kasten op plekken waar toch gebouwd wordt, want dat is goedkoper',
-          why: 'Een dichte kast doet het klimaat geen kwaad, ook niet als hij oud is of veel gas bevat. Bijvullen betekent dat er gas is weggelekt. Meeliften met bouwwerk is verdedigbaar als je geen lekkende kasten hebt: de meeste lekken weinig. Maar hier blijft een lek dan jaren doorgaan.',
+          close: 'De kasten van een type dat vaker lekt, want die volgen straks',
+          why: 'Bijvullen betekent dat er gas is weggelekt, en zolang de kast blijft staan gaat dat door. Een type met bekende problemen is een goede tweede: daar begin je als nog geen enkele kast is bijgevuld. Een dichte kast doet het klimaat geen kwaad, ook niet als hij oud is of veel gas bevat.',
         },
         {
           q: 'Europa verbiedt sterke broeikasgassen in nieuwe schakelinstallaties (schakelkasten). Niet alles tegelijk: elke spanning heeft een eigen datum. Zet de groepen van de vroegste naar de laatste datum.',
@@ -1914,7 +1914,7 @@ export default {
         },
         {
           lintOk: 'De directe trap hoger zetten is de voor de hand liggende ingreep; het relais ziet dan nog steeds niet welke kant de stroom op loopt.',
-          q: 'Kabel A heeft kortsluiting. Het zonnepark aan de gezonde kabel B stuurt stroom terug naar die fout, en daardoor schakelt ook B uit. Een echte fout op B moet wel even snel en zeker uitgaan als nu. Hoe los je dit op?',
+          q: 'Kabel A heeft kortsluiting. Het zonnepark aan de gezonde kabel B stuurt stroom terug naar die fout, en daardoor schakelt ook B uit. Bij een echte fout moet B wel even snel en zeker uitschakelen. Hoe los je dit op?',
           options: ['Met een beveiliging op B die pas bij meer stroom uitschakelt', 'Met een beveiliging op B die ook de stroomrichting ziet', 'Met een beveiliging op B die wat langer wacht', 'Met een beveiliging op B die nog sneller uitschakelt'],
           answer: 'Met een beveiliging op B die ook de stroomrichting ziet',
           why: 'De beveiliging zag veel stroom en dacht aan een fout op B. Maar die stroom liep B uit, niet in. Met de richting erbij blijft B aan. Langer wachten kan ook werken, maar dan brandt een echte fout op B langer door. Een hogere grens kan zo’n fout missen. Dat is gevaarlijk.',

@@ -1258,11 +1258,11 @@ export default {
           why: 'Hoe langer een vlamboog brandt, hoe meer hitte. Schakelt de beveiliging later uit, dan komt er meer hitte vrij dan op het label staat, en kiest een ploeg te lichte bescherming. Een dik pak op goed geluk helpt niet: je weet niet of het genoeg is.',
         },
         {
-          q: 'Een ploeg moet werken in de buurt van een deel dat onder spanning staat en nu niet uit kan. Ze komen niet zo dichtbij dat ze het deel zouden kunnen aanraken. Wat moet er minstens geregeld zijn?',
+          q: 'Schilders moeten werken vlak bij een deel dat onder spanning staat. Eerst uitschakelen is de regel, maar dat kan hier aantoonbaar niet. Ze blijven buiten de aanraakzone. Wat moet er minstens geregeld zijn?',
           hint: 'Je raakt niets aan, maar één misstap is genoeg. Wat moet er dan al geregeld zijn voordat je begint?',
-          options: ['Vlamboogkleding, een gelaatsscherm en handschoenen', 'Afscherming, afstand en toezicht door een vakman', 'Geïsoleerd gereedschap en een ploeg voor werk onder spanning', 'Een lint, een waarschuwingsbord bij het deel en een bespreking'],
-          answer: 'Afscherming, afstand en toezicht door een vakman',
-          why: 'Uitschakelen is veiliger, maar kan hier niet. Eén misstap of een lang stuk gereedschap raakt het deel, en dat kan dodelijk zijn. Afscherming en afstand houden dat tegen, en een vakbekwaam persoon grijpt in. Kleding of een lint doet dat niet. Een speciale ploeg hoort bij werk ín de aanraakzone. Dit is de nabijheidszone.',
+          options: ['Vlamboogkleding, een gelaatsscherm en handschoenen voor de ploeg', 'Een scherm voor het deel, en steeds een vakman die toeziet', 'Geïsoleerd gereedschap en een ploeg voor werk onder spanning', 'Een lint, een waarschuwingsbord bij het deel en een bespreking'],
+          answer: 'Een scherm voor het deel, en steeds een vakman die toeziet',
+          why: 'Eén misstap of een lange ladder raakt het deel, en dat kan dodelijk zijn. Een scherm voorkomt dat, en de vakman grijpt in. Kleding of een lint houdt niemand tegen. Een speciale ploeg werkt ín de aanraakzone; dit is de nabijheidszone eromheen. Kan de spanning er wel af, schakel dan altijd eerst uit.',
         },
       ],
       practice: [
@@ -1807,9 +1807,9 @@ export default {
       title: 'Oude machines, nieuwe lijnen en de Machineverordening van 2027',
       pre: [
         {
-          q: 'Twee machines hebben elk een CE-markering: de maker verklaart dat ze aan de Europese veiligheidseisen voldoen. Een fabriek verbindt ze met een transportband en laat ze door één besturing aansturen. Wat klopt?',
-          options: ['De twee CE-markeringen gelden nu samen voor de hele lijn', 'De transportband heeft een eigen CE-markering nodig, de lijn niet', 'De lijn moet misschien als geheel opnieuw worden beoordeeld', 'De twee machines moeten allebei opnieuw worden beoordeeld'],
-          answer: 'De lijn moet misschien als geheel opnieuw worden beoordeeld',
+          q: 'Twee machines hebben elk een CE-markering: de maker verklaart dat ze aan de Europese veiligheidseisen voldoen. Een fabriek verbindt ze met een transportband en één besturing, zodat ze samen als één geheel werken. Wat klopt?',
+          options: ['De twee CE-markeringen gelden nu samen voor de hele lijn', 'De transportband heeft een eigen CE-markering nodig, de lijn niet', 'De lijn heeft nu als geheel een eigen beoordeling nodig', 'De twee machines moeten allebei opnieuw worden beoordeeld'],
+          answer: 'De lijn heeft nu als geheel een eigen beoordeling nodig',
           why: 'Iedere maker keek naar zijn eigen machine. Waar ze samenkomen kan een nieuw gevaar ontstaan, bijvoorbeeld dat de ene start terwijl iemand in de andere werkt. Dan is de lijn een nieuw geheel (een samenstel) met een eigen beoordeling. Zonder koppeling hield elke machine gewoon haar eigen CE-markering.',
         },
       ],
@@ -1913,9 +1913,9 @@ export default {
         },
         {
           q: 'Na een ingrijpende wijziging moet de veiligheid van een machine opnieuw worden beoordeeld: een substantiële wijziging. Een aannemer past alleen de veiligheidssoftware aan, geen onderdelen. Kan dat er ook een zijn?',
-          options: ['Nee, want zo’n wijziging gaat over de onderdelen van een machine', 'Nee, want de maker van de machine blijft ervoor verantwoordelijk', 'Ja, want een wijziging in veiligheidssoftware telt daar vanzelf onder', 'Ja, als er een nieuw gevaar ontstaat dat extra bescherming vraagt'],
+          options: ['Nee, zolang er aan de machine zelf niets wordt veranderd', 'Nee, zolang de aannemer de nieuwe software eerst goed test', 'Ja, zodra een ander dan de maker de software aanpast', 'Ja, als er een nieuw gevaar ontstaat dat extra bescherming vraagt'],
           answer: 'Ja, als er een nieuw gevaar ontstaat dat extra bescherming vraagt',
-          why: 'De software bepaalt bijvoorbeeld of de machine stopt als het hek opengaat. De Europese machineverordening noemt daarom ook digitale wijzigingen. Maar niet iedere aanpassing is substantieel: het gaat om een nieuw gevaar of groter risico dat nieuwe bescherming vraagt. Wie zo’n wijziging uitvoert, geldt voortaan als fabrikant.',
+          why: 'De software bepaalt bijvoorbeeld of de machine stopt als het hek opengaat. De Europese machineverordening noemt daarom ook digitale wijzigingen. Wie het doet, beslist niet: het gaat om een nieuw gevaar of groter risico dat nieuwe bescherming vraagt. Testen is nodig, maar verandert daar niets aan. Wie zo’n wijziging uitvoert, geldt voortaan als fabrikant.',
         },
       ],
       practice: [
