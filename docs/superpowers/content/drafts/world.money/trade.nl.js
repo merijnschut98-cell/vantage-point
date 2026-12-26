@@ -112,12 +112,12 @@ export default {
           why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {
-          q: 'Welke uitspraken over winst en verlies door handel kloppen? Kies alle juiste.',
+          q: 'Een land haalt de belasting op schoenen uit het buitenland weg. Miljoenen mensen betalen iets minder voor hun schoenen. In één streek sluiten drie schoenfabrieken. Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Houd het land als geheel en de afzonderlijke mensen uit elkaar.',
-          options: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Een overschot op de handelsbalans bewijst dat iedereen in het land wint', 'Verlies van werk kan zich op een paar plekken ophopen', 'Is de winst groter dan het verlies, dan krijgen verliezers vanzelf hun deel'],
-          answers: ['Een land kan er als geheel op vooruitgaan en sommigen op achteruit', 'Verlies van werk kan zich op een paar plekken ophopen'],
-          why: 'Kopers zijn goedkoper uit, maar wie in een getroffen fabriek werkte, raakt zijn baan kwijt. Vaak gebeurt dat in een paar streken tegelijk. Verliezers krijgen pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
+          options: ['Het land als geheel kan erop vooruitgaan, ook met die sluitingen', 'Verkoopt het land meer dan het koopt, dan gaan de mensen er allemaal op vooruit', 'De winst is dun verspreid, het verlies zit op één plek', 'Is de winst groter dan het verlies, dan krijgen ontslagen mensen vanzelf hun deel'],
+          answers: ['Het land als geheel kan erop vooruitgaan, ook met die sluitingen', 'De winst is dun verspreid, het verlies zit op één plek'],
+          why: 'Al die kleine voordelen samen kunnen meer zijn dan het verlies. Toch raakt één streek haar banen kwijt. Wie daar werkte, krijgt pas iets terug als de politiek dat regelt. Een overschot, meer verkoop dan inkoop, zegt niet wie er wint.',
         },
         {
           q: 'Een collega zegt: “Nederland verkoopt meer goederen dan het koopt, dus handel is voor iedereen hier goed.” Wat is de beste reactie?',
