@@ -373,10 +373,10 @@ export default {
       level: 1,
       source: {"lesson":"speak.pressure.claim","quote":"needs no proof. A view on how others should work does."},
       kind: "all",
-      q: "In one day you say five things at a plastics factory. For which ones should you have a reason and evidence ready? Choose all that apply.",
+      q: "At a client you say five things. If you have a view on how others work, they often ask: “What makes you say that?” For which sentences should you be prepared for that question? Select all that apply.",
       options: ["“I can’t take on a second workshop this week.”","“The night shift had better change the mould itself.”","“I’m not here on Tuesday; I’ll be with a client.”","“The handover belongs at the line, not in the office.”","“This meeting could do with half the people.”"],
       answers: ["“The night shift had better change the mould itself.”","“The handover belongs at the line, not in the office.”","“This meeting could do with half the people.”"],
-      why: "Three times you have a view on other people’s work, and then they may ask how you can tell. Your no to a workshop sounds just as firm, yet you needn’t prove it: it is about your own time. That you are away on Tuesday is simply an announcement.",
+      why: "Three times you have a view on other people’s work, and then they may ask what makes you say so. Your no to a workshop sounds just as firm, yet you needn’t prove it: it is about your own time. That you are away on Tuesday is simply an announcement.",
       hint: "Whose work changes if you get your way?",
     },
     {

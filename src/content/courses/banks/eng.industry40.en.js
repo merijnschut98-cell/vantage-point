@@ -201,21 +201,21 @@ export default {
         "quote": "Fix at the source, not in the report."
       },
       "kind": "all",
-      "q": "Every pallet must have a lot number. On line 2, 99% had one at first, and three weeks later only 91%. What fits with really solving this problem? Select all that apply.",
+      "q": "Every pallet needs a lot number. On line 2 the share with one fell from 99% to 91% in three weeks. You look for the cause and want to prevent harm meanwhile. What do you do? Select all that apply.",
       "options": [
         "Leaving the pallets without a lot number out of the report",
-        "Finding out what changed on line 2 three weeks ago, such as a new scanner",
+        "Finding out what changed on line 2 three weeks ago",
         "Lowering the requirement to 90%, so that the line meets it again",
-        "Looking at whether the numbers are missing mainly in one shift, product or scanner",
-        "Having the missing numbers filled in by hand once a week",
+        "Checking whether they are mainly missing in one shift or product",
+        "Having the missing numbers estimated and filled in afterwards",
         "Warning people who work with the numbers that more are missing"
       ],
       "answers": [
-        "Finding out what changed on line 2 three weeks ago, such as a new scanner",
-        "Looking at whether the numbers are missing mainly in one shift, product or scanner",
+        "Finding out what changed on line 2 three weeks ago",
+        "Checking whether they are mainly missing in one shift or product",
         "Warning people who work with the numbers that more are missing"
       ],
-      "why": "By looking at when and where it goes wrong you find the cause. Until that is gone, others must know that they cannot count on the numbers, for example in a recall. Leaving out, lowering the requirement and filling in only make the figure look better: tomorrow another pallet goes out without a number."
+      "why": "Look at when and where it goes wrong, and you find the cause. Until that is gone, others must know that numbers are missing. Otherwise they miss pallets when a lot has to come back. Leaving out and lowering the requirement only make the figure look better. An estimated number is worse: it can point to the wrong pallet."
     },
     // ---- dashboards: dashboards and visual management ----
     {

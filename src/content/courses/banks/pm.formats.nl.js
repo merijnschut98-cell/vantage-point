@@ -133,13 +133,13 @@ export default {
       level: 1,
       source: { lesson: 'pm.formats.workshop', quote: 'De facilitator leidt het proces en stuurt niet op de inhoud.' },
       kind: 'match',
-      q: 'Koppel elke rol in een sessie aan wat die doet.',
+      q: 'In een workshop heeft een aantal mensen een vaste rol. Er gebeuren drie dingen. Wie moet dan iets doen?',
       pairs: [
-        ['Facilitator', 'Leidt het proces en stuurt niet op de inhoud'],
-        ['Eigenaar van de uitkomst', 'Gebruikt de uitkomst straks en beslist erover'],
-        ['Scribent', 'Schrijft zichtbaar op en fotografeert het resultaat'],
+        ['Facilitator', 'Twee mensen praten steeds door elkaar'],
+        ['Eigenaar van de uitkomst', 'Er moet gekozen worden uit twee plannen'],
+        ['Scribent', 'Een goed idee hangt nog nergens zichtbaar op de muur'],
       ],
-      why: 'De facilitator leidt het proces, de eigenaar van de uitkomst gebruikt het resultaat en beslist erover, en de scribent schrijft zichtbaar op en fotografeert. Facilitator en eigenaar zijn nooit dezelfde persoon.',
+      why: 'De facilitator leidt het gesprek en zorgt dat iedereen aan bod komt, maar kiest niet mee. Kiezen doet de eigenaar van de uitkomst, want die moet er straks mee werken. De scribent schrijft ideeën op waar iedereen ze ziet. Leidt de eigenaar zelf het gesprek, dan stuurt hij al snel naar zijn eigen plan.',
     },
     {
       id: 'b14',

@@ -625,15 +625,15 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'That makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature.'
       },
-      q: 'A heater warms fruit puree, which burns onto the wall above 125 °C. Assume the wall is as hot as the condensing steam. Saturated steam can be set at 0.5, 1, 1.5 or 2 bar(g), with saturation temperatures of 111, 120, 127 and 134 °C. The plant wants the fastest heating without burning. Which steam pressure do you set?',
+      q: 'You heat fruit puree with steam, through a metal wall that gets as hot as the steam. Above 125 °C the puree burns onto the wall. You want to heat fast, without burning. Which steam do you choose?',
       options: [
-        '0.5 bar(g) at 111 °C, the safest setting, with enough heat for the puree',
-        '1 bar(g) at 120 °C, the hottest steam that keeps the wall below 125 °C',
-        '1.5 bar(g) at 127 °C, because a wall 2 °C above the limit will not burn the puree',
-        '2 bar(g) at 134 °C, because a higher pressure gives more heat per kg of steam'
+        'Steam at 111 °C: that keeps you well below it',
+        'Steam at 120 °C: that keeps you just below it',
+        'Steam at 127 °C: the puree itself stays cooler anyway',
+        'Steam at 134 °C: the hotter, the faster it goes'
       ],
-      answer: '1 bar(g) at 120 °C, the hottest steam that keeps the wall below 125 °C',
-      why: 'The steam pressure sets the heating temperature. Heating speed grows with the temperature difference between steam and product, so you want the highest steam temperature that stays under the limit of 125 °C: 1 bar(g), 120 °C. At 0.5 bar(g) the heater works but slower. At 1.5 and 2 bar(g) the wall passes the burning limit and the puree scorches onto it, which fouls the heater and costs a cleaning stop.'
+      answer: 'Steam at 120 °C: that keeps you just below it',
+      why: 'The hotter the steam, the faster the heat goes to the puree. So you choose the hottest steam that keeps the wall below 125 °C. With 111 °C it works too, but slower. At 127 °C the puree in the middle is still cooler, but the layer against the wall already burns on.'
     },
     {
       id: 'b34',
