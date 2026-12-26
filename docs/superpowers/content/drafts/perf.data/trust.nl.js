@@ -241,10 +241,10 @@ export default {
           why: 'De telefoonlijst ontstaat buiten het systeem, dus je ziet ook de klus die er nooit in kwam. Vragen helpt als er geen tweede bron is, maar op iemands geheugen kun je niet bouwen. Een zoekgeraakte sok vind je ook niet door in de la te kijken: je begint bij de was.',
         },
         {
-          q: 'Na een ochtend meekijken blijken vier korte stops niet ingevoerd en staat er één dubbel. Hoe meld je dat het beste aan de teamleider?',
-          options: ['De stilstand op het bord is vooral te laag, door gemiste korte stops', 'Het cijfer op het bord klopt niet, dus daar sturen we niet op', 'Vier stops te weinig en één dubbel, dus per saldo valt het wel mee', 'Het invoeren gaat slordig, dus we moeten de operators daarop aanspreken'],
-          answer: 'De stilstand op het bord is vooral te laag, door gemiste korte stops',
-          why: 'De teamleider moet weten welke kant het cijfer op wijkt, en waardoor. Dan kan hij er iets mee: korte stops makkelijker laten invoeren. Streep je de dubbele tegen een gemiste weg, dan lijkt het mee te vallen en blijft het probleem bestaan.',
+          q: 'Je vergelijkt een ochtend lang wat je ziet met het bord. Vier korte stops staan er niet op, en één stop staat er dubbel op. Wat meld je het beste aan de teamleider?',
+          options: ['De stilstand is waarschijnlijk hoger dan het bord laat zien', 'Het bord klopt niet, dus we kunnen het voorlopig niet gebruiken', 'Er staan er vier te weinig en één te veel op, dus het valt mee', 'De operators voeren stops slordig in, dus daar moeten we iets van zeggen'],
+          answer: 'De stilstand is waarschijnlijk hoger dan het bord laat zien',
+          why: 'Er missen vier stops en er is er maar één te veel, dus het bord is te gunstig. Weet hij welke kant het op wijkt, dan kan hij het bord nog steeds gebruiken en korte stops makkelijker laten invoeren. Verwijten maken levert alleen minder meldingen op.',
         },
         {
           q: 'In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?',

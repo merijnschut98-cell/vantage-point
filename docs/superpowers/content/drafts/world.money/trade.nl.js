@@ -402,11 +402,11 @@ export default {
       said: 'Wat je hoort: “We moeten alles terughalen, dan gebeurt ons zoiets niet meer.”',
       recall: [
         {
-          q: 'Jouw klant houdt één dag voorraad van een afdichting die over zee uit Azië komt. De route is nu geblokkeerd. Wat gebeurt er eerst?',
+          q: 'Een fabriek heeft nog voor één dag afdichtingen, onderdelen van een paar euro. De volgende lading zou morgen komen, maar het schip uit Azië ligt vast voor een geblokkeerd kanaal. Wat gebeurt er het eerst?',
           hint: 'Vergelijk de voorraad met de tijd die het onderdeel langer onderweg is.',
-          options: ['De leverancier in Azië verhoogt meteen zijn prijs', 'De lijn valt stil zodra de dag voorraad op is', 'De klant haalt het onderdeel dezelfde dag dichterbij', 'De andere onderdelen worden vanzelf sneller geleverd'],
-          answer: 'De lijn valt stil zodra de dag voorraad op is',
-          why: 'Zonder buffer en zonder tweede adres wacht de hele lijn op het kleinste onderdeel. Een nieuwe leverancier keuren kost tijd.',
+          options: ['De fabriek betaalt meer, want afdichtingen worden overal duurder', 'De lijn valt stil, want zonder afdichting is er niets af te maken', 'De lijn draait door, want de afdichting kan er later in', 'De lijn draait door, want een andere leverancier springt snel bij'],
+          answer: 'De lijn valt stil, want zonder afdichting is er niets af te maken',
+          why: 'Zonder voorraad wacht de hele lijn op het kleinste onderdeel. Een andere leverancier klinkt logisch, maar die moet je eerst vinden en goedkeuren, en dat kost weken. Hogere prijzen komen vaak ook, maar later. Een paar euro extra voorraad had hier veel gescheeld.',
         },
         {
           q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',

@@ -243,11 +243,11 @@ export default {
       said: 'Wat je hoort: “De inflatie is maar 3 procent? Bij mij voelt het als veel meer.”',
       recall: [
         {
-          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat met de CPI, het cijfer voor de inflatie?',
+          q: 'Benzine wordt dit jaar 10 procent duurder, en de kapper ook. Wat doet dat met de CPI, het cijfer voor de inflatie?',
           hint: 'Kijk naar wat naast de prijsstijging nodig is om het gemiddelde te berekenen.',
-          options: ['Beide tellen even zwaar, want de stijging is gelijk', 'De kapper telt zwaarder, want dat is arbeid', 'Benzine duwt het gemiddelde harder omhoog dan de kapper', 'Geen van beide telt, want losse prijzen wegen niet mee'],
-          answer: 'Benzine duwt het gemiddelde harder omhoog dan de kapper',
-          why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan kwijt zijn. Bij dezelfde stijging trekt benzine het cijfer dus harder omhoog dan de kapper.',
+          options: ['Ze duwen de CPI even hard omhoog, want 10 procent is 10 procent', 'De kapper duwt harder, want lonen tellen zwaarder dan spullen', 'Benzine duwt harder, want huishoudens zijn daar meer geld aan kwijt', 'De CPI verandert niet, want die volgt geen losse prijzen'],
+          answer: 'Benzine duwt harder, want huishoudens zijn daar meer geld aan kwijt',
+          why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan uitgeven. Bij de meeste gaat er per jaar veel meer naar de pomp dan naar de kapper. Dezelfde stijging trekt het cijfer bij benzine dus harder omhoog.',
         },
         {
           q: 'De hypotheekrente stijgt fors, maar huren en huizenprijzen blijven gelijk. De CPI meet de inflatie. Voor een eigen huis telt daarin een huurbedrag mee, de toegerekende huur. Wat doet die hogere rente rechtstreeks met de CPI?',
@@ -2357,11 +2357,11 @@ export default {
       said: 'Wat je hoort: “We moeten alles terughalen, dan gebeurt ons zoiets niet meer.”',
       recall: [
         {
-          q: 'Jouw klant houdt één dag voorraad van een afdichting die over zee uit Azië komt. De route is nu geblokkeerd. Wat gebeurt er eerst?',
+          q: 'Een fabriek heeft nog voor één dag afdichtingen, onderdelen van een paar euro. De volgende lading zou morgen komen, maar het schip uit Azië ligt vast voor een geblokkeerd kanaal. Wat gebeurt er het eerst?',
           hint: 'Vergelijk de voorraad met de tijd die het onderdeel langer onderweg is.',
-          options: ['De leverancier in Azië verhoogt meteen zijn prijs', 'De lijn valt stil zodra de dag voorraad op is', 'De klant haalt het onderdeel dezelfde dag dichterbij', 'De andere onderdelen worden vanzelf sneller geleverd'],
-          answer: 'De lijn valt stil zodra de dag voorraad op is',
-          why: 'Zonder buffer en zonder tweede adres wacht de hele lijn op het kleinste onderdeel. Een nieuwe leverancier keuren kost tijd.',
+          options: ['De fabriek betaalt meer, want afdichtingen worden overal duurder', 'De lijn valt stil, want zonder afdichting is er niets af te maken', 'De lijn draait door, want de afdichting kan er later in', 'De lijn draait door, want een andere leverancier springt snel bij'],
+          answer: 'De lijn valt stil, want zonder afdichting is er niets af te maken',
+          why: 'Zonder voorraad wacht de hele lijn op het kleinste onderdeel. Een andere leverancier klinkt logisch, maar die moet je eerst vinden en goedkeuren, en dat kost weken. Hogere prijzen komen vaak ook, maar later. Een paar euro extra voorraad had hier veel gescheeld.',
         },
         {
           q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',

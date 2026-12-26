@@ -1882,16 +1882,16 @@ export default {
           why: 'Het vaccin zelf hoeft er niet meer te zijn. Wat blijft, zijn antistoffen en geheugencellen voor deze ene ziekte. De indringer kan nog wel binnenkomen, maar je bent hem meestal voor. Tegen andere ziekten helpt deze prik niet.',
         },
         {
-          q: 'Een collega wordt drie dagen na de griepprik verkouden. “Dat komt door die prik”, zegt hij. Stel dat onderzoekers willen weten of de prik echt verkoudheid geeft. Wat moeten ze vergelijken?',
-          hint: 'Je wordt ook weleens verkouden zonder prik.',
+          q: 'Een collega wordt drie dagen na de griepprik verkouden: “Dat komt door die prik.” Onderzoekers willen weten of zo’n prik echt verkoudheid geeft. Wat moeten ze vergelijken?',
+          hint: 'In welk seizoen krijgen mensen de griepprik?',
           options: [
-            'Hoe ziek mensen zich voor en na hun griepprik voelen',
-            'Hoeveel mensen na de prik denken dat het erdoor komt',
-            'Hoe snel verkoudheid begint bij jong en bij oud',
+            'Hoe vaak mensen voor en na hun prik verkouden zijn',
+            'Hoeveel mensen zeggen dat ze er verkouden van werden',
+            'Hoe snel mensen na hun prik verkouden worden',
             'Hoe vaak mensen met en zonder prik verkouden worden',
           ],
           answer: 'Hoe vaak mensen met en zonder prik verkouden worden',
-          why: 'De griepprik geven ze in het najaar, en dan zijn er toch al veel mensen verkouden. Alleen vergeleken met mensen zonder prik zie je of er iets bij komt. Voor en na vergelijken lukt niet: ook het seizoen verandert. En wat mensen denken, is geen meting.',
+          why: 'De griepprik geven ze in het najaar, en dan zijn er toch al veel mensen verkouden. Voor en na vergelijken lijkt logisch, maar dan zie je vooral de herfst. Pas naast mensen zonder prik, in dezelfde weken, zie je of er iets bij komt. Wat mensen zeggen, is geen meting.',
         },
         {
           q: 'Een collega heeft een zwakke afweer en kan een bepaalde prik niet krijgen. Bijna al zijn collega’s hebben die prik wel gehad. Wat merkt hij daarvan?',

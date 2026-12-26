@@ -241,10 +241,10 @@ export default {
           why: 'The call list arises outside the system, so it also shows the job that never got in. Asking helps when there is no second source, but you cannot rely on someone’s memory. You do not find a missing sock by looking in the drawer either: you start at the laundry.',
         },
         {
-          q: 'After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?',
-          options: ['The downtime on the board is mainly too low, from missed short stops', 'The number on the board is wrong, so we do not steer by it', 'Four stops short and one double, so on balance it is not so bad', 'The entering is sloppy, so we will have to take it up with the operators'],
-          answer: 'The downtime on the board is mainly too low, from missed short stops',
-          why: 'The team leader needs to know which way the number leans, and why. Then he can act: make short stops easier to enter. If you cancel the double one against a missed one, it seems not so bad and the problem stays.',
+          q: 'For a morning you compare what you see with the board. Four short stops are not on it, and one stop is on it twice. What do you best report to the team leader?',
+          options: ['The downtime is probably higher than the board shows', 'The board is wrong, so for now we cannot use it', 'There are four too few and one too many on it, so it is not so bad', 'The operators enter stops sloppily, so we have to say something about it'],
+          answer: 'The downtime is probably higher than the board shows',
+          why: 'Four stops are missing and there is just one too many, so the board looks too good. If he knows which way it leans, he can still use the board, and make short stops easier to enter. Blaming people just gets you fewer reports.',
         },
         {
           q: 'In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?',

@@ -411,10 +411,10 @@ export default {
           why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan, en die kun je dan voor alle 30 oplossen. Alles uitzoeken past als het er maar een paar zijn, of als de greep geen gedeelde oorzaak laat zien.',
         },
         {
-          q: 'De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?',
-          options: ['De werkorder, want dat is de officiële administratie', 'De bron met de vroegste tijd, want dan was de klant het eerst geholpen', 'Het gemiddelde van de twee, want dan krijgt geen van beide ploegen gelijk', 'De meting in het net, want die legt vast waar de vraag over gaat'],
-          answer: 'De meting in het net, want die legt vast waar de vraag over gaat',
-          why: 'De vraag gaat over stroom bij de klant. De werkorder zegt wanneer de klus is afgemeld.',
+          q: 'Na een storing wil de directie weten hoe laat klanten weer stroom hadden. De meter in het net zegt 14:10. De werkorder is om 15:05 op “klaar” gezet. Welke tijd geef je door?',
+          options: ['15:05, want de werkorder is de officiële administratie', '15:05, want met de laatste tijd zit je aan de veilige kant', 'Rond 14:40, want de juiste tijd ligt vast in het midden', '14:10, want de monteur meldde de klus pas daarna af'],
+          answer: '14:10, want de monteur meldde de klus pas daarna af',
+          why: 'De monteur ruimde op, reed misschien al weg en vulde toen de werkorder in. Die zegt dus wanneer de klus is afgemeld, niet wanneer het licht aanging. Voor de rekening van de aannemer is de werkorder juist wel de goede bron. Een gemiddelde klopt voor geen van beide.',
         },
         {
           q: 'Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?',
