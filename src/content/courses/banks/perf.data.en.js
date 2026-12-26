@@ -219,7 +219,7 @@ export default {
         "Find out what is missing, and whether the figure is too high or too low",
         "See whether the decision changes if you count that error in",
         "Propose: use the figure as it is, add a note, or repair it first",
-        "Let the keeper of the figure choose what the team sees of your proposal",
+        "Put your proposal to the keeper of the figure, who decides",
       ],
       why: "If you do not know whether the figure is too high or too low, you cannot see whether the decision tips. If it does not tip, a short note is enough; if it does, the figure must be repaired first. The person who looks after it can choose once your proposal is there.",
     }),
@@ -335,7 +335,7 @@ export default {
       kind: "match",
       q: "Three colleagues keep a small list of their own next to the company system. What do you propose for each list?",
       pairs: [
-        ["Why something was late. The system has a box for that, but nobody uses it","Put it in the system from now on"],
+        ["Why something was late. The system has a box for that","Put it in the system from now on"],
         ["Agreements per customer. They do not fit in the system, but are needed daily","Keep the list, and have one person look after it"],
         ["The colour of each van. Nobody decides anything with it","Stop keeping it"],
       ],
@@ -418,7 +418,7 @@ export default {
     q('b36', 'shape', 2, 'summary', "An order that has been open for 38 days is late, even though it has not been delivered.", {
       kind: "all",
       chart: "perf.data.test.open",
-      q: "A company promises delivery within 15 days. The chart shows just delivered orders. Five orders are still running: they have now waited 4, 9, 18, 22 and 30 days. What do you add for a fair picture? Choose all that apply.",
+      q: "A company promises delivery within 15 days. The chart shows just delivered orders. Five are still running: they have waited 4, 9, 18, 22 and 30 days. What do you add for a fair picture? Choose all that apply.",
       options: [
         "The open orders as open circles, at their days so far",
         "The open orders as filled dots, as delivered today",
@@ -480,7 +480,7 @@ export default {
     }),
     q('b41', 'shape', 4, 'blindspot', "Show both summaries for a while, on the same cases.", {
       chart: "perf.data.test.switch",
-      q: "A board first showed the average and later the median, the middle value. Nobody wrote down when that changed. You calculated the average for each month. Where do you draw a line on the board for the switch?",
+      q: "A board shows lead time: first as an average, later as a median (the middle value). Nobody wrote down when that changed. The chart also shows the average you recalculated. Where on the board does a line for the switch belong?",
       options: [
         "On the board, between May and June",
         "On the board, between July and August",

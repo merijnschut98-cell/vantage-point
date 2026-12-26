@@ -219,7 +219,7 @@ export default {
         "Uitzoeken wat er ontbreekt, en of het cijfer te hoog of te laag is",
         "Kijken of het besluit anders wordt als je die fout meerekent",
         "Voorstellen: het cijfer zo gebruiken, uitleg erbij, of eerst herstellen",
-        "De beheerder laten kiezen wat het team van jouw voorstel ziet",
+        "Je voorstel voorleggen aan de beheerder van het cijfer, die beslist",
       ],
       why: "Weet je niet of het cijfer te hoog of te laag is, dan kun je niet zien of het besluit kantelt. En kantelt het niet, dan is een korte uitleg erbij genoeg; wel, dan moet het eerst worden hersteld. De beheerder kan pas kiezen als jouw voorstel er ligt.",
     }),
@@ -480,7 +480,7 @@ export default {
     }),
     q('b41', 'shape', 4, 'blindspot', "Laat een tijd lang beide samenvattingen zien, van dezelfde gevallen.", {
       chart: "perf.data.test.switch",
-      q: "Een bord toonde eerst het gemiddelde en later de mediaan, de middelste waarde. Niemand schreef op wanneer dat veranderde. Jij rekende voor elke maand het gemiddelde uit. Waar zet je op het bord een streep voor de wissel?",
+      q: "Een bord toont de doorlooptijd: eerst als gemiddelde, later als mediaan (de middelste waarde). Niemand schreef op wanneer dat wisselde. De grafiek toont ook het gemiddelde dat jij narekende. Waar hoort op het bord een streep voor de wissel?",
       options: [
         "Op het bord, tussen mei en juni",
         "Op het bord, tussen juli en augustus",
