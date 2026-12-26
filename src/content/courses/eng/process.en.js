@@ -681,15 +681,15 @@ export default {
           why: 'Every start costs 2.5 hours of bad powder, so the number of starts drives the loss. If you make the same product for longer (a longer campaign), you start less often. You pay for it with more stock of each product.',
         },
         {
-          q: 'A pharma factory makes the same medicine day and night, with a fixed flow per hour and no tanks in between. The batch must be laid down in advance and be traceable later. What may a batch be according to the guideline ICH Q13?',
+          q: 'A pharma factory makes the same medicine day and night, with a fixed flow per hour and no tanks in between. The batch must be set in advance and traceable later. What may a batch be under guideline ICH Q13?',
           options: [
-            'The quantity that a customer orders at a time',
+            'The quantity that turns out to be approved afterwards',
             'The quantity that is in the installation at a stop',
             'The quantity that is made between two breakdowns',
             'The quantity that is made in a fixed number of hours',
           ],
           answer: 'The quantity that is made in a fixed number of hours',
-          why: 'With a fixed flow, a number of hours corresponds to a known number of kilos. So you draw the line yourself. You do not know in advance when a breakdown comes or what a customer orders. You do use what is in the installation, but to work out after a breakdown which product to hold back.',
+          why: 'With a fixed flow, a number of hours corresponds to a known number of kilos. So you draw the line yourself in advance. The guideline also allows an agreed quantity. A breakdown or an approval you know only afterwards. What is in the installation you use to work out after a breakdown which product to hold back.',
         },
         {
           q: 'A plant is considering a new continuous line. For which of these products would you build one rather than a batch line?',
@@ -1422,7 +1422,7 @@ export default {
           why: 'Every bag is good enough, so nobody rejects it. Yet the plant gives away 15 g for free with every bag. At 50,000 bags a day that is 750 kg. You only see it when you put the raw material used next to the kilos sold.',
         },
         {
-          q: 'An operator gets an alarm every two minutes on average during normal operation. The supervisor thinks that is fine, because an alarm flood means more than 10 in 10 minutes. What do you say, with the alarm guideline EEMUA 191 in hand?',
+          q: 'An operator gets an alarm every two minutes on average in normal operation. The supervisor is fine with that, because an alarm flood is more than 10 in 10 minutes. What do you say, based on alarm guideline EEMUA 191?',
           options: [
             'This is fine, because it stays well below an alarm flood',
             'This is fine, if important alarms have their own colour',
@@ -2082,7 +2082,7 @@ export default {
       title: 'Plant energy: Sankey, pinch and targets',
       pre: [
         {
-          q: 'A dairy plant discharges waste water of 60 °C day and night. At the same moments it uses steam to heat the same amount of clean water from 10 to 45 °C. It wants to use less steam. What do you look into first?',
+          q: 'A dairy plant discharges waste water of 60 °C day and night. Meanwhile it uses steam to heat as much clean water from 10 to 45 °C. It wants to use less steam. What do you look into first?',
           options: [
             'A heat exchanger between the two water streams',
             'A heat pump that makes the waste water hotter',
@@ -2163,7 +2163,7 @@ export default {
       said: 'What engineers say: “We’re cooling one stream with tower water and heating the next one with steam, side by side. That’s money crossing the pinch.”',
       recall: [
         {
-          q: 'Two plants make the same products, in the same proportions. Plant A used 20 percent less energy than plant B last month. The director therefore calls A more efficient. What do you still need to know to be able to say that?',
+          q: 'Two plants make the same products in the same mix. Plant A used 20 percent less energy than plant B last month. The director therefore calls A more efficient. What do you still need to know to say that?',
           why: 'Perhaps A simply made less. So compare the energy per ton. Which products were made counts too, because one takes more energy than another, but those proportions were the same here. Where heat leaks away is the next question: it helps with saving, not with comparing.',
           options: [
             'How many tons were made in both plants',

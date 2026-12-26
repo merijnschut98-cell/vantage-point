@@ -657,7 +657,7 @@ export default {
           why: 'If a bracket breaks, someone can get hurt. So no old bracket may reach the shop floor any more. Using up stock is only a good idea when the old version still works safely.',
         },
         {
-          q: 'An approved change notice (ECN) says that a part changes immediately, because the old one can leak. The new drawing is in the system, but nothing new has been made yet. There are 3,000 old parts. What do you ask first?',
+          q: 'An approved change notice (ECN) says that a part changes immediately, because the old one can leak. The new drawing is in the system, but nothing new has been made. There are 3,000 old parts. What do you ask first?',
           options: [
             'Who assessed the request for this change?',
             'Who knows where those old parts are now?',
@@ -1417,9 +1417,9 @@ export default {
           q: 'Your supplier measures that a hole is in the right place. You measure the same part and reject it. Both measuring devices were checked recently. The drawing names no standard. What do you agree on first?',
           options: [
             'Which standard applies and from which faces you measure',
-            'Which measuring device you will both use from now on',
-            'How many parts you will measure again together',
-            'How large the measuring error of the device may be',
+            'Which measuring device you use and who checks it',
+            'How many parts you measure again and who is present',
+            'How large the measuring error may be and who decides',
           ],
           answer: 'Which standard applies and from which faces you measure',
           why: 'If you measure from another face, you get a different number for the same hole, even with a good device. So you may both have measured correctly. You also agree on the device, the measuring error and the number of parts, but after that: the device has to suit the faces you choose.',
@@ -2072,15 +2072,15 @@ export default {
       title: 'Trips and safety functions on the drawings',
       pre: [
         {
-          q: 'A safeguard on a tank has to close a valve when the level gets too high. That has not been needed in three years. A colleague says: “So it works well.” What is the best answer?',
+          q: 'A safeguard on a tank has to close a valve when the level gets too high. That has not been needed in three years, and nobody tested it. A colleague says: “So it works well.” What is the best answer?',
           options: [
             '“No, after three years the sensor is worn out.”',
             '“No, then the level has been set wrongly.”',
             '“You cannot know: a stuck valve does not show now.”',
-            '“You will know once the valve has to close for real.”',
+            '“Yes, a broken valve would have given a fault by now.”',
           ],
           answer: '“You cannot know: a stuck valve does not show now.”',
-          why: 'A safeguard waits in silence. If the valve is stuck or the sensor is dead, nobody notices until the tank overflows. So waiting for a real case is dangerous. A periodic proof test shows whether everything works. Whether something is broken now, you do not know without a test.',
+          why: 'A safeguard waits in silence. If the valve is stuck or the sensor is dead, nobody notices, and no fault appears by itself. You find out when the tank overflows, and that is dangerous. A periodic proof test shows whether everything works. Whether something is broken now, you do not know without a test.',
         },
       ],
       parts: [
@@ -2177,13 +2177,13 @@ export default {
         {
           q: 'One switch protects a tank against overflowing. The team wants to replace it with three meters, of which two have to agree. Someone says: “That is safer, so we can convert it tomorrow.” What do you answer?',
           options: [
-            '“First we assess the change and we test it.”',
-            '“Fine, if we update the drawing the same day.”',
-            '“Fine, if the old switch runs along for a month.”',
-            '“First wait for the plant\'s next risk study.”',
+            'First we assess the change, and we test before use.',
+            'First we update the drawing, and then we convert.',
+            'First we convert, and we test at the yearly check.',
+            'First we wait for the next risk study of the plant.',
           ],
-          answer: '“First we assess the change and we test it.”',
-          why: 'An improvement can contain a mistake too, and you notice it when the tank overflows. That danger remains if just the drawing is right or the old switch runs along: nobody has then looked at the whole. Such an assessment is called management of change (MOC). You do not have to wait for the big risk study for it.',
+          answer: 'First we assess the change, and we test before use.',
+          why: 'An improvement can contain a mistake too, and without an assessment and a test you notice it only when the tank overflows. A correct drawing or a test months later does not take that danger away. Such an assessment is called management of change (MOC). You do not have to wait for the big risk study.',
         },
         {
           q: 'A table lists on the left what can go wrong and at the top what the plant then does by itself. In the row “pressure too high” there is a cross in the column “stop pump”. What does that cross mean?',
@@ -2967,7 +2967,7 @@ export default {
             'The controller of the moisture in the powder from the dryer',
             'The controller of the tank that gives the most messages',
             'The controller of the pump that has been in manual for a year',
-            'The controller of the oven that can be tuned in an hour',
+            'The controller of the oven, because that takes you little time',
           ],
           answer: 'The controller of the moisture in the powder from the dryer',
           why: 'The dryer decides how much the plant makes, and the moisture decides whether the powder is good. Slightly steadier control brings in money there every day. A controller in manual or with many messages stands out more and gets its turn too, but that says nothing about what it brings.',

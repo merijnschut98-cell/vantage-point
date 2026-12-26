@@ -3606,13 +3606,13 @@ export default {
         {
           "q": "Ransomware heeft alle bestanden van een bedrijf versleuteld, en er zijn geen bruikbare back-ups. De directie overweegt het losgeld te betalen. Wat adviseren de politie en het NCSC, het nationale cybercentrum?",
           "options": [
-            "Niet betalen: het geeft geen zekerheid en betaalt de volgende aanval",
+            "Niet betalen: je weet niet of je de bestanden terugkrijgt",
             "Niet betalen: het is voor bedrijven in Nederland bij wet verboden",
             "Wel betalen, als de aanvaller eerst een proefbestand teruggeeft",
             "Wel betalen, als de verzekeraar het bedrag vooraf goedkeurt"
           ],
-          "answer": "Niet betalen: het geeft geen zekerheid en betaalt de volgende aanval",
-          "why": "Eén bestand terugkrijgen bewijst niet dat de rest volgt, en een akkoord van de verzekeraar geeft je data ook niet terug. Met het geld betaal je de volgende aanval. Sommige bedrijven betalen toch als er geen back-up is. Dat blijft een besluit van de directie, met juridisch advies."
+          "answer": "Niet betalen: je weet niet of je de bestanden terugkrijgt",
+          "why": "Eén bestand terugkrijgen bewijst niet dat de rest volgt, en met het geld betaal je de volgende aanval. Verboden is betalen voor bedrijven niet: de overheid adviseert dringend om het niet te doen, en het bedrijf weegt zelf af (stand april 2026). Dat blijft een besluit van de directie, met juridisch advies."
         }
       ],
       "situation": {

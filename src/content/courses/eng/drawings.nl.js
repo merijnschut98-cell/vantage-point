@@ -1418,9 +1418,9 @@ export default {
           q: 'Je leverancier meet dat een gat goed zit. Jij meet hetzelfde onderdeel en keurt het af. Allebei de meetapparaten zijn pas gecontroleerd. De tekening noemt geen norm. Wat spreken jullie het eerst af?',
           options: [
             'Welke norm geldt en vanaf welke vlakken je meet',
-            'Welk meetapparaat jullie voortaan allebei gebruiken',
-            'Hoeveel delen jullie samen opnieuw gaan meten',
-            'Hoe groot de meetfout van de meetapparaten mag zijn',
+            'Welk meetapparaat jullie gebruiken en wie het nakijkt',
+            'Hoeveel delen jullie opnieuw meten en wie daarbij is',
+            'Hoe groot de meetfout mag zijn en wie dat bepaalt',
           ],
           answer: 'Welke norm geldt en vanaf welke vlakken je meet',
           why: 'Meet je vanaf een ander vlak, dan krijg je bij hetzelfde gat een ander getal, ook met een goed apparaat. Jullie kunnen dus allebei goed gemeten hebben. Het apparaat, de meetfout en het aantal delen spreek je ook af, maar daarna: het apparaat moet passen bij de vlakken die je kiest.',
@@ -2073,15 +2073,15 @@ export default {
       title: 'Beveiligingen en veiligheidsfuncties op de tekening',
       pre: [
         {
-          q: 'Een beveiliging op een tank moet een klep sluiten als het niveau te hoog wordt. Dat is in drie jaar niet nodig geweest. Een collega zegt: “Dan werkt hij dus goed.” Wat is het beste antwoord?',
+          q: 'Een beveiliging op een tank moet een klep sluiten als het niveau te hoog wordt. Dat was in drie jaar niet nodig, en niemand heeft het getest. Een collega zegt: “Dan werkt hij dus goed.” Wat is het beste antwoord?',
           options: [
             '“Nee, na drie jaar is de sensor versleten.”',
             '“Nee, het niveau staat dan verkeerd ingesteld.”',
             '“Dat weet je niet: een vaste klep valt nu niet op.”',
-            '“Dat weet je pas als de klep een keer echt dicht moet.”',
+            '“Ja, want een kapotte klep had al een storing gegeven.”',
           ],
           answer: '“Dat weet je niet: een vaste klep valt nu niet op.”',
-          why: 'Een beveiliging wacht stil. Zit de klep vast of is de sensor dood, dan merkt niemand dat, tot de tank overloopt. Wachten op een echt geval is dus gevaarlijk. Een periodieke functietest laat zien of alles werkt. Of er nu iets stuk is, weet je zonder test niet.',
+          why: 'Een beveiliging wacht stil. Zit de klep vast of is de sensor dood, dan merkt niemand dat, en er komt niet vanzelf een storing. Je ontdekt het pas als de tank overloopt, en dat is gevaarlijk. Een periodieke functietest laat zien of alles werkt. Of er nu iets stuk is, weet je zonder test niet.',
         },
       ],
       parts: [
@@ -2178,13 +2178,13 @@ export default {
         {
           q: 'Eén schakelaar beschermt een tank tegen overlopen. Het team wil hem vervangen door drie meters, waarvan er twee het eens moeten zijn. Iemand zegt: “Dat is veiliger, dus we kunnen het morgen ombouwen.” Wat antwoord je?',
           options: [
-            '“Eerst beoordelen we de wijziging en testen we haar.”',
-            '“Goed, als we de tekening dezelfde dag aanpassen.”',
-            '“Goed, als de oude schakelaar nog een maand meedraait.”',
-            '“Eerst de volgende risicostudie van de fabriek afwachten.”',
+            'Eerst beoordelen we de wijziging, en we testen voor gebruik.',
+            'Eerst passen we de tekening aan, en dan bouwen we om.',
+            'Eerst bouwen we om, en we testen bij de jaarlijkse controle.',
+            'Eerst wachten we de volgende risicostudie van de fabriek af.',
           ],
-          answer: '“Eerst beoordelen we de wijziging en testen we haar.”',
-          why: 'Ook een verbetering kan een fout bevatten, en die merk je pas als de tank overloopt. Dat gevaar blijft als alleen de tekening klopt of de oude schakelaar nog meedraait: niemand heeft het geheel dan bekeken. Zo’n beoordeling heet management of change (MOC). Je hoeft er de grote risicostudie niet voor af te wachten.',
+          answer: 'Eerst beoordelen we de wijziging, en we testen voor gebruik.',
+          why: 'Ook een verbetering kan een fout bevatten, en zonder beoordeling en test merk je die pas als de tank overloopt. Een kloppende tekening of een test maanden later haalt dat gevaar niet weg. Zo’n beoordeling heet management of change (MOC). Je hoeft er de grote risicostudie niet voor af te wachten.',
         },
         {
           q: 'In een tabel staan links dingen die mis kunnen gaan en bovenaan wat de fabriek dan vanzelf doet. In de rij “druk te hoog” staat een kruisje in de kolom “pomp stoppen”. Wat betekent dat kruisje?',

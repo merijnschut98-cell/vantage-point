@@ -679,7 +679,7 @@ export default {
       "title": "Least privilege and account management",
       "pre": [
         {
-          "q": "A process engineer reads his email and manages servers with the same personal account. The password is long and nobody else knows it. You give him a second account, for the management work. What does the plant mainly gain from that?",
+          "q": "A process engineer reads his email and manages servers with the same personal account. The password is long and nobody else knows it. You give him a second account, for management work. What does the plant mainly gain from that?",
           "options": [
             "Fewer false emails end up in his mailbox",
             "His password is harder for an attacker to guess",
@@ -3560,7 +3560,7 @@ export default {
           "why": "An attacker who got into the controls may have changed a limit or a recipe unnoticed. The machine then neatly does what it says. Waiting until you see it in the scrap is dangerous: if a safety limit has been changed, someone can get hurt. Comparing shows such a difference before the line starts."
         },
         {
-          "q": "In 2017 the malware NotPetya brought down the food company Mondelez. Insurer Zurich did not want to pay: it called the attack an act of war, and the policy did not cover that. The dispute took years. What do you do for your own company?",
+          "q": "In 2017 the malware NotPetya brought down the food company Mondelez. Insurer Zurich refused to pay: to them it was an act of war, which the policy excluded. The dispute took years. What do you do for your company?",
           "options": [
             "Look for a policy that also covers ransom you pay",
             "Make a playbook to record the damage quickly",
@@ -3606,13 +3606,13 @@ export default {
         {
           "q": "Ransomware has encrypted all the files of a company, and there are no usable backups. Management is considering paying the ransom. What do the police and the NCSC, the national cyber centre, advise?",
           "options": [
-            "Do not pay: it gives no certainty and funds the next attack",
+            "Do not pay: you cannot know whether the files come back",
             "Do not pay: it is forbidden by law for companies in the Netherlands",
             "Do pay, if the attacker first returns a sample file",
             "Do pay, if the insurer approves the amount beforehand"
           ],
-          "answer": "Do not pay: it gives no certainty and funds the next attack",
-          "why": "Getting one file back does not prove that the rest will follow, and approval by the insurer does not return your data either. The money funds the next attack. Some companies pay anyway when there is no backup. That remains a decision for management, with legal advice."
+          "answer": "Do not pay: you cannot know whether the files come back",
+          "why": "Getting one file back does not prove that the rest will follow, and the money funds the next attack. Paying is not forbidden for companies: the Dutch government urgently advises against it, and the company weighs it up itself (as of April 2026). That remains a decision for management, with legal advice."
         }
       ],
       "situation": {

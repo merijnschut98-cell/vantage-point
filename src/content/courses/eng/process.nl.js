@@ -683,13 +683,13 @@ export default {
         {
           q: 'Een farmafabriek maakt dag en nacht hetzelfde middel, met een vaste stroom per uur en zonder tanks ertussen. De batch moet vooraf zijn vastgelegd en later terug te vinden zijn. Wat mag volgens de richtlijn ICH Q13 een batch zijn?',
           options: [
-            'De hoeveelheid die een klant per keer bestelt',
+            'De hoeveelheid die achteraf goedgekeurd blijkt te zijn',
             'De hoeveelheid die bij een stop in de installatie zit',
             'De hoeveelheid die tussen twee storingen wordt gemaakt',
             'De hoeveelheid die in een vast aantal uren wordt gemaakt',
           ],
           answer: 'De hoeveelheid die in een vast aantal uren wordt gemaakt',
-          why: 'Bij een vaste stroom hoort bij een aantal uren een bekend aantal kilo’s. Je trekt dus zelf een streep. Wanneer een storing komt of wat een klant bestelt, weet je niet vooraf. Wat er in de installatie zit, gebruik je wel, maar dan om na een storing uit te rekenen welk product je moet tegenhouden.',
+          why: 'Bij een vaste stroom hoort bij een aantal uren een bekend aantal kilo’s. Je trekt dus vooraf zelf een streep. Een afgesproken hoeveelheid mag volgens de richtlijn ook. Een storing of een goedkeuring ken je pas achteraf. Wat er in de installatie zit, gebruik je om na een storing uit te rekenen welk product je tegenhoudt.',
         },
         {
           q: 'Een fabriek overweegt een nieuwe continue lijn. Voor welk van deze producten zou je die eerder bouwen dan een batchlijn?',
@@ -1422,7 +1422,7 @@ export default {
           why: 'Elke zak voldoet, dus niemand keurt hem af. Toch geeft de fabriek met elke zak 15 g gratis weg. Bij 50.000 zakken per dag is dat 750 kg. Je ziet het pas als je verbruikte grondstof naast verkochte kilo’s legt.',
         },
         {
-          q: 'Een operator krijgt bij normaal bedrijf gemiddeld elke twee minuten een alarm. De chef vindt dat prima, want bij een alarmvloed zijn het er meer dan 10 in 10 minuten. Wat zeg jij, met de alarmrichtlijn EEMUA 191 in de hand?',
+          q: 'Een operator krijgt bij normaal bedrijf gemiddeld elke twee minuten een alarm. De chef vindt dat prima, want een alarmvloed is meer dan 10 in 10 minuten. Wat zeg jij, met de alarmrichtlijn EEMUA 191 in de hand?',
           options: [
             'Dit kan, want het blijft duidelijk onder een alarmvloed',
             'Dit kan, als belangrijke alarmen een eigen kleur hebben',
