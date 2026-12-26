@@ -266,7 +266,7 @@ export default {
           why: 'Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven.',
         },
         {
-          q: 'Vanaf maandag krijgt de planner de orders een dag eerder. Aan de lijn blijft het werk hetzelfde. Wouter, die daar werkt, heeft iets gehoord en vraagt: “Moet ik straks iets anders doen?” Wat zeg je?',
+          q: 'Vanaf maandag krijgt de planner de orders een dag eerder. Aan de lijn blijft het werk hetzelfde, ook later. Wouter, die daar werkt, heeft iets gehoord en vraagt: “Moet ik straks iets anders doen?” Wat zeg je?',
           hint: 'Wat wil hij na jouw zin weten: moet ik iets doen?',
           options: [
             '“Nee, maar houd de orders de komende weken wel een beetje in de gaten.”',

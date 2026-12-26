@@ -522,7 +522,7 @@ export default {
           why: 'His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask.',
         },
         {
-          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that. What do you say?',
+          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that, every Friday. What do you say?',
           hint: 'What do you hear here, apart from a question?',
           options: [
             '“The planner. He goes through it every Friday.”',

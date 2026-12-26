@@ -507,7 +507,7 @@ export default {
           options: [
             '“One moment, let me just look up where I was.”',
             '“What matters is this: I want to trial this paint for a month.”',
-            '“Briefly how it began: the old paint kept coming off.”',
+            '“Briefly how it began: the old paint kept coming off, and so…”',
             '“Then I’ll leave it here. I’ll email you the rest today.”',
           ],
           answer: '“What matters is this: I want to trial this paint for a month.”',

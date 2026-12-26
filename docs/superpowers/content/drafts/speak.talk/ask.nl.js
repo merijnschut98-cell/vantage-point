@@ -127,12 +127,12 @@ export default {
           hint: 'Wil je een verhaal of een antwoord?',
           options: [
             '“Wat heb je allemaal op de wagen gezet, Bilal?”',
-            '“Hoe is het laden vandaag gegaan, Bilal?”',
-            '“Hoe zorgen we dat we niets vergeten, Bilal?”',
+            '“Hoe ging het vandaag met de klossen, Bilal?”',
+            '“Hoe zorgen we dat we de klossen niet vergeten, Bilal?”',
             '“Liggen de klossen op de wagen, Bilal?”',
           ],
           answer: '“Liggen de klossen op de wagen, Bilal?”',
-          why: 'Je controleert iets en er is haast: dan is een gesloten vraag goed. Op “wat heb je allemaal geladen” krijg je een lijst, en moet je zelf horen of de klossen erbij zitten. “Hoe zorgen we dat we niets vergeten” is een mooie vraag voor na vertrek, als er tijd is.',
+          why: 'Je controleert iets en er is haast: dan is een gesloten vraag goed. Op “wat heb je allemaal op de wagen gezet” krijg je een lijst, en moet je zelf horen of de klossen erbij zitten. “Hoe zorgen we dat we ze niet vergeten” is een mooie vraag voor na vertrek, als er tijd is.',
         },
         {
           q: 'Je denkt dat de voorman de werkbrief te laat krijgt. Je wilt eerlijk zijn over wat je denkt, en weten hoe het zit. Wat zeg je?',

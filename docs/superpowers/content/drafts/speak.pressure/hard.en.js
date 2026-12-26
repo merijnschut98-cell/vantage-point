@@ -554,16 +554,16 @@ export default {
           why: 'The tone is sharp, but the question is right, and you know the answer. So you just say it. “Will pay for itself” may be true, but the question was why. If you say you’ll look into it while you know, people wonder what you are hiding.',
         },
         {
-          q: 'Your new planning board has been up for a month. The day and evening shifts use it, the night shift doesn’t. A team lead asks: “That board has flopped already, hasn’t it?” What do you say?',
+          q: 'Your new planning board has been up for a month. The day and evening shifts use it, the night shift doesn’t. The night team lead asks: “That board has flopped already, hasn’t it?” What do you say?',
           hint: 'Which part of “flopped” can you confirm?',
           options: [
             '“It hasn’t flopped. Two of the three shifts are using it.”',
-            '“On nights it isn’t working, true. The other shifts do use it.”',
+            '“On nights it isn’t working yet, true. The other shifts do use it.”',
             '“It takes time. The night shift will start using it on its own.”',
             '“Well, the board isn’t working. We may be better off stopping.”',
           ],
-          answer: '“On nights it isn’t working, true. The other shifts do use it.”',
-          why: 'You grant what is right, and then put the picture straight with a fact. “Two of the three” is a fact too, but you leave out the night shift, and he already knows about that. Then he believes the rest less as well. Stopping grants more than is true.',
+          answer: '“On nights it isn’t working yet, true. The other shifts do use it.”',
+          why: 'You grant what is right, and then put the picture straight with a fact. “Two of the three” is a fact too, but you leave out his own shift. Then he believes the rest less as well. Stopping grants more than is true.',
         },
         {
           q: 'Ronald asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. You want them to work with you later. What do you answer?',
