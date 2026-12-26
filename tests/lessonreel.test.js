@@ -664,7 +664,7 @@ test('deck: no word buttons on a card: two arrows named for a screen reader; the
   const row = cur(root).querySelector('.reel-row');
   for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
   assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
-  assert.equal(row.textContent, '', 'no word');
+  assert.equal(row.textContent, '', 'no word on the arrows');
   assert.equal(row.querySelector('.reel-next').getAttribute('aria-label'), 'Volgende kaart');
   assert.equal(row.querySelector('.reel-prev').getAttribute('aria-label'), 'Vorige kaart');
   const last = await finishLast(fakeApp(withParts(done('push', 'kwh', 'phases'))).app);

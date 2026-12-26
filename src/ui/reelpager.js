@@ -49,10 +49,39 @@ function typing(doc, e) {
   return false;
 }
 
-// Restart a CSS animation class: off, a reflow, on again.
 // Where a card is at this moment, also halfway a move ('' where there is no layout, or while it turns).
 const placeNow = (c) => (typeof getComputedStyle !== 'function' || c.classList.contains('card-turn-out') || c.classList.contains('card-turn-in') ? '' : getComputedStyle(c).transform || '');
+// Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
+
+// The header of a lesson card: the lines about where he is go into the header, under the title. A title or
+// place too long for its line ends in an ellipsis: a tap on it shows all of it, another tap folds it. A screen reader
+// always reads the whole text. onSize runs when the header's height changes (a title that unfolds, a status bar inset
+// that comes late), so the card is measured again. Returns the way back.
+export function roomHeader(header, title, nodes, onSize = () => {}) {
+  const box = h('div', { class: 'round-head' });
+  box.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.part-bar-wrap')) return;
+    box.classList.toggle('open');
+  });
+  title.replaceWith(box);
+  box.append(title, ...nodes);
+  header.classList.add('room-top');
+  const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(() => onSize()) : null;
+  if (watch) watch.observe(header, { box: 'border-box' });
+  return () => { if (watch) watch.disconnect(); header.classList.remove('room-top'); box.replaceWith(title); };
+}
+
+// How far a card scrolls to show a panel that just opened (p) above its bottom row: all of it, or its top when it is
+// taller than the card. Both { top, bottom } in screen pixels.
+export const panelScroll = (p, view) => (p.bottom <= view.bottom ? 0 : Math.max(0, Math.min(p.bottom - view.bottom, p.top - view.top)));
+export function showPanel(panel) {
+  const card = typeof panel.closest === 'function' ? panel.closest('.reel-card') : null;
+  if (!card || typeof card.getBoundingClientRect !== 'function') return;
+  const row = card.querySelector('.reel-row');
+  const by = panelScroll(panel.getBoundingClientRect(), { top: card.getBoundingClientRect().top + 8, bottom: (row ? row.getBoundingClientRect().top : card.getBoundingClientRect().bottom) - 8 });
+  if (by) card.scrollTop += by;
+}
 
 // lockText(i): what the hint of a locked card says, when it is not an open question.
 export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis = 'y', skip, surface = null, tip = null, lockText = null } = {}) {

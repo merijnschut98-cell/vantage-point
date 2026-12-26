@@ -130,7 +130,7 @@ test('every teach screen has the help after the teach text, and no other screen 
   await toTeach(root);
   const card = root.querySelector('.teach-card');
   assert.ok(card, 'a teach screen');
-  const kids = [...card.children].map((c) => c.className.split(' ')[0]);
+  const kids = [...card.children].flatMap((c) => (c.className === 'folds' ? [...c.children] : [c])).map((c) => c.className.split(' ')[0]);
   assert.ok(kids.indexOf('help') > kids.indexOf('teach-text'), `help after the teach text: ${kids}`);
   assert.equal(root.querySelectorAll('.help').length, 1);
   primary(root).click();
