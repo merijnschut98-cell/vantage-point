@@ -25,8 +25,10 @@ test('chain: the filled part is China’s share; a step without a figure stays e
   const { m, nodes } = of('critical.why');
   const fill = ofClass(nodes, 'mc-cell-on', 'rect');
   assert.equal(fill.length, 3);
-  fill.forEach((b, i) => near(b.attrs.width / 200, m.draw.links[i].share / 100, 0.005));
+  fill.forEach((b, i) => near(b.attrs.width / 190, m.draw.links[i].share / 100, 0.005));
   assert.ok(texts(nodes).includes('ruim 70%') && texts(nodes).includes('geen cijfer'));
+  const open = ofClass(nodes, 'mc-ext', 'rect')[0].attrs;
+  assert.ok(nodes.find((n) => n.text === 'geen cijfer').attrs.x - (open.x + open.width) >= 7, 'air between the open bar and its words');
   refuses('critical.why', (d) => ({ links: [{ ...d.links[0], share: -1 }, ...d.links.slice(1)] }));
 });
 
@@ -69,4 +71,23 @@ test('faultcut: after the gas is out the sandstone is thinner and the fault has 
   const thick = (p) => { const pts = p.attrs.points.split(' ').map((s) => s.split(',').map(Number)); return pts[3][1] - pts[0][1]; };
   assert.equal(sand.length, 3);
   assert.ok(thick(sand[1]) < thick(sand[0]) && thick(sand[2]) < thick(sand[0]));
+});
+
+test('faultcut: the salt lies on the sandstone on both sides of the fault, without a gap', () => {
+  const { nodes } = of('scarcity.close');
+  const ys = (n) => n.attrs.points.split(' ').map((s) => Number(s.split(',')[1]));
+  const [, left, right] = ofClass(nodes, 'mc-warm', 'polygon');
+  const salt = ofClass(nodes, 'mc-cold', 'polygon')[1];
+  for (const side of [left, right]) assert.ok(ys(salt).includes(Math.min(...ys(side))));
+  assert.ok(Math.min(...ys(right)) > Math.min(...ys(left)), 'one side has sunk more');
+});
+
+test('reserve: the words about the line stay clear of the arrow of the production', () => {
+  for (const lang of ['nl', 'en']) {
+    const { nodes } = of('sources.reserve', lang);
+    const arrow = nodes.find((n) => n.tag === 'line' && n.attrs.x1 === 40).attrs;
+    for (const t of nodes.filter((n) => n.text && n.attrs.y > arrow.y1 && n.attrs.y < arrow.y2)) {
+      assert.ok(t.attrs.x - (t.text.length * 14 * 0.54) / 2 - arrow.x1 >= 20, t.text);
+    }
+  }
 });

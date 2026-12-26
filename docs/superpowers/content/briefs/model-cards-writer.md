@@ -95,12 +95,12 @@ Every name is a label `{ nl, en }` unless it says otherwise. What is drawn to sc
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
-| `latitude` | Northern half of the globe from the side, parallels and cities | `parallels` (numbers 0 to 89); `cities` [{ `name`, `lat` (one of the parallels), `dx` from the middle, `below` }]; `equator`, `pole`, `west`, `east` | `world.earth.globe.latitude` |
+| `latitude` | Northern half of the globe from the side, parallels and cities | `parallels` (numbers 0 to 89); `cities` [{ `name`, `lat` (one of the parallels), `dx` from the middle, `below`, `beside` (name right of the globe) }]; `equator`, `pole`, `west`, `east` | `world.earth.globe.latitude` |
 | `mercator` | Two squares on two maps, and one patch at five latitudes | `ratio` (area), `middle` (latitude of the small one), `latitudes` (5); `left`, `right` ({ `name`, `year` } text); `greenland`, `africa`, `patch` | `world.earth.projection.choose` |
 | `onezone` | Sun path, a clock at 12.00 and the time of the highest sun, three places | `zone` (longitude of the clock); `places` (3 of { `name`, `lon` }); `clock`, `top`, `west`, `east` | `world.earth.projection.time` |
 | `passages` | Five bars on one scale, filled where there is no way round | `list` (5 of { `name`, `oil`, `blocked` }); `none`, `round`, `unit` | `world.earth.chokepoints.gulf` |
 | `detour` | One question, two chains of three, two knobs | `ask`, `knobs`; `yes`, `no` ({ `head`, `steps` (3) }) | `world.earth.chokepoints.price` |
-| `lenses` | Four boxes, two by two, a question each | `four` (4 of { `head`, `ask`, `who` text }) | `world.earth.lens.limits` |
+| `lenses` | Four boxes, two by two, a question each | `four` (4 of { `head`, `ask`, `who` text }) | `world.earth.lens.use` |
 | `tilt` | The Earth on two sides of the sun, same lean | `tilt`, `lat` (degrees); `sun`, `axis`, `equator`, `june`, `december`, `summer`, `winter`, `here` | `world.earth.zones.seasons` |
 | `aircell` | Air up at 0, down at 30, a cut to 60 degrees | `equator`, `thirty`, `up`, `down`, `forest`, `desert` | `world.earth.zones.belts` |
 | `blanket` | Two columns, the height where heat leaves | `before`, `after`, `sun`, `heat`, `escape`, `ground` | `world.earth.greenhouse.more` |
@@ -129,8 +129,8 @@ Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses 
 | `departed` | Four percentage bars | `head`, `who`; `rows` (4) of `name`, `pct` | `world.earth.migration.both` |
 | `stacks` | Two years by age group | `old`, `mid`, `young`, `per`; `years` (2) of `year` (text), `old`, `mid`, `young` in millions | `world.earth.demography.ratio` |
 | `homes` | One household or as many as there are people | `people` (2 to 4); `left`, `right`, `leftN`, `rightN` | `world.earth.demography.births` |
-| `variants` | Three equal columns | `net`, `ratio`, `people`; `cols` (3) of numbers `net`, `ratio`, `people` | `world.earth.demography.places` |
-| `fan` | Counted line and forecast with margins | `past` [year, millions]; `ahead` [year, middle, 67% low, high, 95% low, high]; `unit`, `counted`, `expected`, `inner`, `outer` | `world.earth.demography.forecast` |
+| `variants` | Three equal columns, each with a name | `heads` (3 texts); `net`, `ratio`, `people`; `cols` (3) of numbers `net`, `ratio`, `people` | `world.earth.demography.places` |
+| `fan` | Counted line and forecast with margins | `past` [year, millions]; `ahead` [year, middle, 67% low, high, 95% low, high]; `unit`, `made` (which forecast), `counted`, `expected`, `inner`, `outer` | `world.earth.demography.forecast` |
 
 `lenses` (map) takes an optional `note` under its four boxes; `who` may then be `''`.
 

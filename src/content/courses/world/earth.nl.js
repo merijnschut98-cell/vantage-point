@@ -580,7 +580,6 @@ export default {
             'Twee akkers met dezelfde grond en verschillende boeren geven verschillende oogsten. De grond telt mee, maar wie ermee werkt ook.',
             'Vraag drie mensen waarom een wijk arm is en je krijgt drie antwoorden. Ze kijken elk naar iets anders: de ligging, de regels of het verhaal dat je erover vertelt.',
           ],
-          model: { id: 'world.earth.lens.limits', after: 1 },
           ask: ['r4', 'c0'],
         },
         {
@@ -597,6 +596,7 @@ export default {
             ask: 'Je wilt nu weten of het echt aan de ligging ligt. Met wat voor land vergelijk je het?',
             reveal: 'Met een land dat ook geen kust heeft en het wel goed doet. Let daarbij op de buren. Zwitserland is rijk zonder kust, maar het ligt tussen rijke buren die alles kopen. Zoek dus een land met net zulke buren. Dan zie je beter of het aan de ligging ligt.',
           },
+          model: { id: 'world.earth.lens.use', after: 0 },
           ask: ['r5', 'c1', 'c2'],
         },
       ],
@@ -2201,7 +2201,7 @@ export default {
           title: 'Is rijkdom een vloek',
           model: { id: 'world.earth.curse.curse', after: 1 },
           teach: [
-            'In 1995 vergeleken de economen Sachs en Warner een groot aantal landen. Landen die in 1971 veel grondstoffen uitvoerden, in verhouding tot hun economie, groeiden tot 1989 gemiddeld langzamer. Dat verband heet de grondstoffenvloek.\n\nHet is geen natuurwet. Een overzicht van 43 studies uit 2016 liet zien dat ongeveer 40 procent van de onderzoeken minder groei vindt, 40 procent geen verband en 20 procent juist meer groei.',
+            'In 1995 vergeleken de economen Sachs en Warner een groot aantal landen. Landen die in 1971 veel grondstoffen uitvoerden, in verhouding tot hun economie, groeiden tot 1989 gemiddeld langzamer. Dat verband heet de grondstoffenvloek.\n\nHet is geen natuurwet. Een overzicht uit 2016 van alle onderzoek hiernaar laat zien dat ongeveer 40 procent van de onderzoeken minder groei vindt, 40 procent geen verband en 20 procent juist meer groei.',
             'Waarom loopt het zo uiteen? Mehlum, Moene en Torvik wijzen op instituties: de regels, de rechtspraak en het bestuur van een land. Zijn die sterk, dan helpt een rijke bodem. Zijn ze zwak, dan loont het om het geld te pakken.\n\nBrunnschweiler en Bulte twijfelen aan de meting. Wie veel grondstoffen uitvoert en verder weinig, was vaak al arm. Kijken ze naar wat er in de grond zit, dan zien ze juist meer groei.',
           ],
           why: ['Een gemiddelde over veel landen zegt niet wat er in één land gebeurt. Er zijn grondstoflanden die rijk werden en landen die arm bleven.', 'Wat je meet, bepaalt wat je vindt. Veel uitvoeren kan betekenen dat een land rijk is aan erts, of dat het weinig anders heeft.'],
@@ -2263,7 +2263,7 @@ export default {
           lintOk: 'offtopic: vier bedrijven',
         },
         {
-          q: '“Olie maakt een land arm, dat is bewezen”, zegt een collega. Een overzicht van 43 studies laat zien: ongeveer 40 procent vindt minder groei, 40 procent geen verband en 20 procent juist meer groei. Wat is het beste antwoord?',
+          q: '“Olie maakt een land arm, dat is bewezen”, zegt een collega. Een overzicht van alle onderzoeken laat zien: ongeveer 40 procent vindt minder groei, 40 procent geen verband en 20 procent juist meer groei. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Hij doet een uitspraak over elk land met olie. Past dat bij deze verdeling?',
           options: ['“Klopt, want de grootste groep vindt minder groei.”', '“Het loopt uiteen, dus kijk wat dat land met het geld doet.”', '“De meeste studies vinden geen nadeel, dus dat is niet bewezen.”', '“Andersom: een vijfde vindt dat olie een land rijker maakt.”'],

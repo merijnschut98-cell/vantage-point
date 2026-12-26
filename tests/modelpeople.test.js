@@ -16,13 +16,14 @@ test('grid: a town is not a city, and the data must meet the rule of the UN', ()
   assert.equal(ofClass(nodes, 'mc-cell-on', 'rect').length, m.draw.cells.join('').split('S').length - 1 + 1, 'the city cells and one in the legend');
   refuses('population.define', () => ({ cityPer: 1000 }));
   refuses('population.define', () => ({ townPer: 15000 }));
+  refuses('population.define', () => ({ townPer: 200, cells: ['TTTTTTTT', 'TSSSTTTT', 'TSSSTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT'] })); // 300 a cell is the least
 });
 
 test('transition: deaths fall first, then births; deaths are never above births', () => {
   const { nodes } = of('ageing.why');
   assert.ok(ofClass(nodes, 'mc-band', 'polygon').length === 1);
-  refuses('ageing.why', (d) => ({ death: d.birth.map((v) => v + 1) }));
-  refuses('ageing.why', (d) => ({ birth: d.birth.slice(1) }));
+  refuses('ageing.why', (d) => ({ deaths: d.births.map((v) => v + 1) }));
+  refuses('ageing.why', (d) => ({ births: d.births.slice(1) }));
 });
 
 test('stacks: every bar is as wide as its number of people; the ratio is worked out', () => {
@@ -46,7 +47,11 @@ test('variants: three equal columns, the numbers as given', () => {
   const cols = ofClass(nodes, 'mc-cell', 'rect');
   assert.equal(new Set(cols.map((c) => `${c.attrs.width}x${c.attrs.height}`)).size, 1);
   for (const t of ['43', '36', '31', '16,6', '19,8', '22,8']) assert.ok(texts(nodes).includes(t), t);
+  // every column has its name above it: the two ends, and the forecast between them
+  const heads = nodes.filter((n) => ['laag uiterste', 'prognose 2022', 'hoog uiterste'].includes(n.text));
+  assert.deepEqual(heads.map((n) => n.attrs.x), cols.slice(0, 3).map((c) => c.attrs.x + c.attrs.width / 2));
   refuses('demography.places', (d) => ({ cols: d.cols.slice(1) }));
+  refuses('demography.places', (d) => ({ heads: d.heads.slice(1) }));
 });
 
 test('fan: the forecast starts at the last count, the bands widen and hold the middle', () => {
@@ -58,6 +63,8 @@ test('fan: the forecast starts at the last count, the bands widen and hold the m
   near(Math.min(...inner.map((p) => p[1])), Y(20.21), 0.1);
   refuses('demography.forecast', (d) => ({ ahead: d.ahead.map((r, i) => (i ? [r[0], r[1], r[3], r[2], r[4], r[5]] : r)) }));
   assert.equal(m.draw.ahead[m.draw.ahead.length - 1][1], 19.57);
+  assert.ok(texts(nodes).includes('prognose 2026'), 'the other card of 2050 has a forecast of another year');
+  refuses('demography.forecast', () => ({ made: undefined }));
 });
 
 test('homes and pushpull: four people make one household or four', () => {
@@ -66,6 +73,7 @@ test('homes and pushpull: four people make one household or four', () => {
   assert.equal(ofClass(nodes, 'mc-ext-solid', 'polygon').length, 5, 'one roof left, four right');
   refuses('demography.births', () => ({ people: 9 }));
   refuses('migration.paradox', () => ({ barriers: [] }));
+  refuses('migration.kinds', (d) => ({ parts: [{ ...d.parts[0], n: -1 }, ...d.parts.slice(1)] }));
 });
 
 test('arrivals: the pieces of the bar are to scale and make 316,000 together', () => {

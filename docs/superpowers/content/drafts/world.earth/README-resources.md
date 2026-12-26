@@ -169,3 +169,10 @@ Laatste koude lezing (2026-12-26, lezer die ze niet kende, geschud met klimaat):
 
 - `sources`: olie komt uit zeeresten, maar het gas onder Groningen kwam uit steenkool, dus uit moerasbossen. Bronnen, geopend 2026-12-26: https://nl.wikipedia.org/wiki/Aardgasveld_van_Slochteren en https://scientias.nl/komt-gas-groningen-eigenlijk-vandaan/. De uitzondering staat nu in het deel over olie en gas; de kernzin gaat alleen nog over olie.
 - `scarcity` p0, hint: "het grootste gasveld van Europa", gelijk aan de les (CBS).
+
+Nagekeken bij de review van de kaarten (alles geopend 2026-12-26):
+
+- 87 procent verwerking van zeldzame aarden: staat in het USGS Minerals Yearbook 2024 over China (myb3-2024-china.pdf), niet in de Mineral Commodity Summaries.
+- Zoutlaag boven het Groningse gas: KEM-24, rapport van Fugro ("Zechstein salt thickness").
+- Curse-studies: het abstract van Havranek, Horvath en Zeynalov (2016) geeft 40/40/20 als beeld van de literatuur; hun eigen 43 studies zijn een aparte telling. De kaart zegt daarom niet meer dat het om die 43 gaat.
+- Naam "Dutch disease": The Economist, 26 november 1977, via https://en.wikipedia.org/wiki/Dutch_disease

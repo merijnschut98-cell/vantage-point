@@ -54,7 +54,7 @@ export function passages(m, L) {
     out.push(...text(2, y + 14, L(p.name), { width: 200, anchor: 'start', cls: 'mc-b', from: 'top' }));
     if (p.blocked) out.push(...text(298, y + 14, L(m.none), { width: 190, anchor: 'end', cls: 'mc-m mc-s', from: 'top', ...S }));
     out.push(rect(2, y + 22, p.oil * k, 20, p.blocked ? 'mc-cell-on' : 'mc-ext-solid', 3));
-    out.push(...text(2 + p.oil * k + 8, y + 32, dec(p.oil, L), { width: 40, anchor: 'start', cls: 'mc-b' }));
+    out.push(...text(2 + p.oil * k + 8, y + 32, p.oil.toFixed(1).replace('.', L({ nl: ',', en: '.' })), { width: 40, anchor: 'start', cls: 'mc-b' }));
   });
   out.push(line(2, 282, 298, 282, 'mc-thin'));
   [[m.none, 'mc-cell-on', 298], [m.round, 'mc-ext-solid', 318]].forEach(([l, cls, y]) => {
@@ -71,8 +71,9 @@ export function detour(m, L) {
   const out = [rect(50, 2, 200, 36, 'mc-cell-on', 18), ...text(150, 20, L(m.ask), { width: 190, cls: 'mc-b mc-on' })];
   [[2, m.yes, 'mc-cell'], [154, m.no, 'mc-ext']].forEach(([x, side, cls]) => {
     const cx = x + 72;
-    out.push(arrow(cx, 58, cx - 150, 26, 'mc-head', 10), line(150 + (cx - 150) * 0.3, 40, cx, 55, 'mc-line'));
-    out.push(...text(cx, 72, L(side.head), { width: 60, cls: 'mc-big' }));
+    const from = 150 + (cx - 150) * 0.5;
+    out.push(line(from, 40, cx, 57, 'mc-line'), arrow(cx, 57, cx - from, 17, 'mc-head', 10));
+    out.push(...text(cx, 73, L(side.head), { width: 60, cls: 'mc-big' }));
     side.steps.forEach((s, i) => {
       const y = 88 + i * 66;
       out.push(rect(x, y, 144, 48, cls), ...text(cx, y + 24, L(s), { width: 138, cls: 'mc-b mc-s', ...S }));
@@ -102,19 +103,19 @@ export function onezone(m, L) {
     for (let h = 0; h < 12; h++) out.push(line(cx + 25 * Math.sin(rad(h * 30)), 142 - 25 * Math.cos(rad(h * 30)), cx + 29 * Math.sin(rad(h * 30)), 142 - 29 * Math.cos(rad(h * 30)), 'mc-axis'));
     out.push(line(cx, 142, cx, 118, 'mc-run'), line(cx, 142, cx, 126, 'mc-spine'), el('circle', { class: 'mc-run-dot', cx, cy: 142, r: 3 }));
     out.push(...text(cx, 190, '12.00', { width: 60, cls: 'mc-b' }));
-    out.push(...text(cx, 214, L(p.name), { width: 96, cls: 'mc-b' }));
-    out.push(...text(cx, 252, L(m.top), { width: 96, cls: 'mc-m mc-s', ...S }));
-    out.push(...text(cx, 300, `${Math.floor(noon / 60)}.${String(noon % 60).padStart(2, '0')}`, { width: 96, cls: 'mc-big' }));
+    out.push(...text(cx, 218, L(p.name), { width: 96, cls: 'mc-b', from: 'top' }));
+    out.push(...text(cx, 262, L(m.top), { width: 96, cls: 'mc-m mc-s', ...S }));
+    out.push(...text(cx, 306, `${Math.floor(noon / 60)}.${String(noon % 60).padStart(2, '0')}`, { width: 96, cls: 'mc-big' }));
   });
-  out.push(line(60, 334, 240, 334, 'mc-axis'), arrow(248, 334, 1, 0, 'mc-head-m'), ...text(2, 334, L(m.west), { width: 56, anchor: 'start', cls: 'mc-m' }), ...text(298, 334, L(m.east), { width: 46, anchor: 'end', cls: 'mc-m' }));
-  return [out, 348];
+  out.push(line(60, 340, 240, 340, 'mc-axis'), arrow(248, 340, 1, 0, 'mc-head-m'), ...text(2, 340, L(m.west), { width: 56, anchor: 'start', cls: 'mc-m' }), ...text(298, 340, L(m.east), { width: 46, anchor: 'end', cls: 'mc-m' }));
+  return [out, 354];
 }
 
 // The northern half of the globe seen from the side: a parallel at latitude p lies R sin(p) above the equator and is
 // R cos(p) wide each way. America on the left, Europe on the right, so that two places on one line can be seen.
 export function latitude(m, L) {
   has(m, 'equator', 'pole', 'west', 'east');
-  const [cx, base, R] = [150, 214, 122];
+  const [cx, base, R] = [142, 204, 112];
   const y = (p) => base - R * Math.sin(rad(p));
   const half = (p) => R * Math.cos(rad(p));
   const out = [path(`M${cx - R} ${base}A${R} ${R} 0 0 1 ${cx + R} ${base}Z`, 'mc-cold')];
@@ -128,7 +129,9 @@ export function latitude(m, L) {
     need(m.parallels.includes(c.lat), 'a city lies on a parallel');
     const x = cx + c.dx;
     out.push(el('circle', { class: 'mc-dot-on', cx: x, cy: r1(y(c.lat)), r: 4.5 }));
-    out.push(...text(x, y(c.lat) + (c.below ? 18 : -11), L(c.name), { width: 90, cls: 'mc-b mc-s', ...S }));
+    // beside: at the end of its parallel, right of the globe
+    if (c.beside) out.push(...text(cx + half(c.lat) + 8, y(c.lat), L(c.name), { width: 80, anchor: 'start', cls: 'mc-b mc-s', ...S }));
+    else out.push(...text(x, y(c.lat) + (c.below ? 18 : -11), L(c.name), { width: 90, cls: 'mc-b mc-s', ...S }));
   }
   out.push(...text(2, 46, L(m.west), { width: 80, anchor: 'start', cls: 'mc-m' }), ...text(298, 46, L(m.east), { width: 80, anchor: 'end', cls: 'mc-m' }));
   out.push(...text(150, base + 20, `${L(m.equator)}`, { width: 120, cls: 'mc-b' }));
