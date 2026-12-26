@@ -1667,7 +1667,7 @@ export default {
           q: "In the short term a process has five sigma (standard deviations) of room up to the nearest spec limit. You use Motorola’s assumption about the long term. How much room is left then?",
           options: [
             "3.5 sigma, because the average moves towards a limit",
-            "4.5 sigma, because that is the room that goes with the long term",
+            "4.5 sigma, because that is what is left in the long term",
             "5 sigma, because the average stays put in the long term",
             "2 sigma, because the average moves to both sides",
           ],
@@ -2404,15 +2404,15 @@ export default {
       ],
       practice: [
         {
-          q: "Several control charts hang on the shop floor, graphs that track a process. Which data goes on which chart?",
+          q: "A bakery follows four things, each on its own control chart: a graph that shows when a process changes. What goes on which chart?",
           kind: "match",
           pairs: [
-            ["X-bar/R chart", "Subgroup averages and ranges"],
-            ["I-MR chart", "Each reading and its difference from the previous one"],
-            ["p chart", "The percentage defective per sample"],
-            ["c chart", "The number of defects per unit of fixed size"],
+            ["X-bar/R chart", "Every hour the length of four baguettes in a row"],
+            ["I-MR chart", "Every morning the temperature of the dough, once"],
+            ["p chart", "Every day the share of the cakes that was rejected"],
+            ["c chart", "Per baking tray, always the same size, how many spots are burnt"],
           ],
-          why: "The data decide the chart. If you can measure, you choose X-bar/R for small groups of parts and I-MR for one reading at a time. If you can only say good or bad, you follow the percentage. If you count scratches or stains, you follow the number per piece.",
+          why: "Length and temperature you measure. Four baguettes in a row are a subgroup: X-bar/R. One reading a day belongs on an I-MR chart. Cakes and spots you count. A cake is good or bad, so there you follow the percentage. One tray can have many spots, so there you follow the number.",
         },
       ],
       situation: {
@@ -2514,7 +2514,7 @@ export default {
           title: "Pre-control",
           model: { id: 'eng.quality.spcpractice.precontrol', after: 0 },
           teach: [
-            "Pre-control is a simple alternative: green is the middle half of the tolerance, yellow the outer quarters, red out of spec. Two yellows in a row, or one red: stop and adjust. It was devised in 1954 at the consultancy Rath & Strong and later promoted by Dorian Shainin.\n\nCritics, including Ledolter and Swersey (1997), find it mainly useful for very capable processes; with a mediocre Cpk it leads to adjusting on noise.",
+            "Pre-control is a simple alternative: green is the middle half of the tolerance, yellow the outer quarters, red out of spec. Two yellows in a row, or one red: stop. Two yellows on the same side: adjust. One on each side: too much spread, and then adjusting does not help. Devised at the consultancy Rath & Strong (1954), later promoted by Dorian Shainin.\n\nCritics, including Ledolter and Swersey (1997), find it mainly useful for very capable processes; with a mediocre Cpk it leads to adjusting on noise.",
           ],
           why: [
             "Pre-control only looks at the place within the tolerance, not at the spread of the process. That works if the process stays well inside the tolerance; with a tight process it reacts to noise and adjusts needlessly.",
@@ -3496,12 +3496,12 @@ export default {
           q: "In a plant a hole is drilled too big. The operator measures every hole straight after drilling. Then there is a final inspection of a sample. Still, it is the customer who finds the defect. Which place is the escape point?",
           hint: "Two questions: where did the defect arise, and why did it still reach the customer? The escape point belongs to one of them.",
           options: [
-            "The drilling itself, because that is where the hole went wrong",
-            "The measurement after drilling, the first that should have found it",
-            "The final inspection, the last chance before the defect went out",
-            "The check at the customer, where the defect came to light",
+            "The drilling machine, which made the hole too big",
+            "The measurement by the operator, straight after drilling",
+            "The final inspection, which takes a sample",
+            "The check at the customer, which found the defect",
           ],
-          answer: "The measurement after drilling, the first that should have found it",
+          answer: "The measurement by the operator, straight after drilling",
           why: "The defect arose at the drilling, but the escape point is the first check that should have found it and let it through. That is the measurement straight after drilling. The final inspection missed it too, but only takes a sample. A good 8D improves both: where the defect arose and where it slipped away.",
         },
         {

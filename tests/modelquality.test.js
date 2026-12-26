@@ -126,5 +126,7 @@ test('zones: green is the middle half of the tolerance, yellow a quarter on each
   const [r1, r2] = bar('mc-halt');
   near(r1.attrs.x + r1.attrs.width, low); near(r2.attrs.x, high);
   assert.equal(texts(nodes).filter((t) => t === 'Geel').length, 2, 'the word stands in the zone, not only the colour');
+  has(nodes, 'Stoppen'); // not "and adjust": with one yellow on each side adjusting does not help
+  wrong(id, { stops: [] }, /signs/);
   wrong(id, { stops: [{ signs: ['blue'], label: { nl: 'x', en: 'x' } }] }, /signs/);
 });

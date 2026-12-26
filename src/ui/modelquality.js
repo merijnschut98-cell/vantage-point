@@ -10,7 +10,7 @@ const above0 = (n) => Number.isFinite(n) && n > 0;
 // A number as people write it: a comma in Dutch, a point in English. digits: how many to show, or as many as there are.
 const num = (L, v, digits) => { const s = digits == null ? String(Math.round(v * 100) / 100) : v.toFixed(digits); return L({ nl: s.replace('.', ','), en: s }); };
 // A measure between two points: a line with a small foot at each end, the feet pointing down (or up).
-const span = (x1, x2, y, foot = 6, cls = 'mc-frame') => path(`M${r1(x1)} ${r1(y + foot)}V${r1(y)}H${r1(x2)}V${r1(y + foot)}`, cls);
+const span = (x1, x2, y, foot = 6) => path(`M${r1(x1)} ${r1(y + foot)}V${r1(y)}H${r1(x2)}V${r1(y + foot)}`, 'mc-frame');
 
 // Two equal bells between the spec limits: one in the middle, one moved towards the upper limit. limits: how many standard
 // deviations fit between the middle and a limit; shift: how many the second bell has moved.
@@ -149,10 +149,10 @@ export function histos(m, L) {
 }
 
 // Pre-control: the tolerance as a traffic light. Green is the middle half, yellow the quarter on each side of it, red all
-// that lies outside. stops: { signs: the parts measured one after the other, label }; then: what to do at each of them.
+// that lies outside. stops: { signs: the parts measured one after the other, label }; then: what each of them leads to.
 const LIGHT = { green: 'mc-go', yellow: 'mc-wait', red: 'mc-halt' };
 export function zones(m, L) {
-  need(m.stops.every((s) => s.signs.length > 0 && s.signs.every((c) => LIGHT[c])), `signs: only ${Object.keys(LIGHT).join(', ')}`);
+  need(m.stops.length > 0 && m.stops.every((s) => s.signs.length > 0 && s.signs.every((c) => LIGHT[c])), `signs: only ${Object.keys(LIGHT).join(', ')}`);
   const [low, high, y, h] = [52, 248, 46, 62];
   const q = (high - low) / 4;
   const out = [];

@@ -77,7 +77,8 @@ export default {
   },
 
   // Sources (opened 26 Dec): https://en.wikipedia.org/wiki/Six_sigma (6 sigma less 1.5 is 4.5, one side: 3.4 per million;
-  // Mikel Harry explained the shift; Wheeler calls it arbitrary). The drawing works 4.5 out from 6 and 1.5.
+  // Mikel Harry explained the shift; Wheeler calls it arbitrary) and https://www.gigacalculator.com/articles/?p=566 (the shift
+  // goes back to Bill Smith's observations at Motorola, Harry made it a fixed rule). The drawing works 4.5 out from 6 and 1.5.
   'eng.quality.sigma.shift': {
     name: L('De 1,5σ-verschuiving', 'The 1.5σ shift'),
     shape: 'bells',
@@ -90,7 +91,7 @@ export default {
       P('Betwist', 'Disputed', 'Statisticus Donald Wheeler noemt die 1,5 willekeurig.', 'Statistician Donald Wheeler calls the 1.5 arbitrary.'),
     ],
     work: L('Een leverancier zegt: “4 sigma, dus 6.210 DPMO.” Dan zit de verschuiving er al in. Vraag of hij op lange termijn heeft gemeten.', 'A supplier says: “4 sigma, so 6,210 DPMO.” Then the shift is already in it. Ask whether he measured over the long term.'),
-    by: L('Motorola, jaren tachtig; de verschuiving is bekend van Mikel Harry.', 'Motorola, 1980s; the shift is known from Mikel Harry.'),
+    by: L('Bill Smith bij Motorola, jaren tachtig; bekend geworden door Mikel Harry.', 'Bill Smith at Motorola, 1980s; made known by Mikel Harry.'),
     source: 'https://en.wikipedia.org/wiki/Six_sigma',
   },
 
@@ -159,7 +160,7 @@ export default {
   },
 
   // Our own picture; the triangle is Pythagoras. Sources (opened 26 Dec): https://en.wikipedia.org/wiki/Tolerance_analysis and
-  // https://faculty.washington.edu/fscholz/DATAFILES498B2008/TOLSTACK.pdf (RSS assumes: normal, centred, +/-3 sigma fills the tolerance).
+  // https://faculty.washington.edu/fscholz/DATAFILES498B2008/TOLSTACK.pdf (RSS assumes: independent, normal, centred, +/-3 sigma fills the tolerance).
   // 0.3 + 0.4 = 0.7 and the root of 0.09 + 0.16 = 0.5, both exact and drawn on one scale. Nine times 0.1: 0.9 and 0.3.
   'eng.quality.stackup.rss': {
     name: L('Worst case en RSS', 'Worst case and RSS'),
@@ -169,7 +170,7 @@ export default {
     parts: [
       P('Worst case: optellen', 'Worst case: add up', 'Elk deel zit tegelijk op zijn slechtste grens. Dat past altijd, als elk deel binnen spec is.', 'Every part sits at its worst limit at once. That always fits, if every part is within spec.'),
       P('RSS: de schuine zijde', 'RSS: the slanted side', 'De wortel uit de som van de kwadraten: korter dan optellen, want afwijkingen heffen elkaar deels op.', 'The root of the sum of squares: shorter than adding up, because deviations partly cancel out.'),
-      P('Aannames van RSS', 'What RSS assumes', 'Elk proces is gecentreerd, stabiel en normaal verdeeld, en elke tolerantie is ±3σ.', 'Every process is centred, stable and normally distributed, and every tolerance is ±3σ.'),
+      P('Aannames van RSS', 'What RSS assumes', 'De maten zijn onafhankelijk. Elk proces is gecentreerd, stabiel en normaal verdeeld; elke tolerantie is ±3σ.', 'The sizes are independent. Every process is centred, stable and normal; every tolerance is ±3σ.'),
     ],
     work: L('Negen pakkingen van ±0,1 mm op elkaar: worst case wijkt de stapel ±0,9 mm af, met RSS ±0,3 mm. Hoe meer delen, hoe groter het verschil.', 'Nine gaskets of ±0.1 mm in a stack: worst case the stack deviates ±0.9 mm, with RSS ±0.3 mm. The more parts, the bigger the difference.'),
     own: true,
@@ -202,22 +203,25 @@ export default {
   // Sources (opened 26 Dec): Steiner 1997, https://uwaterloo.ca/statistics-and-actuarial-science/sites/default/files/uploads/documents/1997_precontrol_qe.pdf
   // (green is the central half; yellow, then measure the next part; first proposed in 1954) and
   // https://www.qualitymag.com/articles/94553-dorian-shainins-influence-on-quality-professionals-part-iv (Satterthwaite, Rath & Strong).
+  // Two yellows: https://sixsigmastudyguide.com/pre-control-charts/ (same side: adjust, it has shifted; opposite sides: stop and find
+  // out why variation has grown). Steiner gives the short rule, stop and adjust for both.
   'eng.quality.spcpractice.precontrol': {
     name: L('Pre-control', 'Pre-control'),
     shape: 'zones',
     draw: {
       red: L('Rood', 'Red'), yellow: L('Geel', 'Yellow'), green: L('Groen', 'Green'), lsl: L('LSL', 'LSL'), usl: L('USL', 'USL'), half: L('Middelste helft', 'Middle half'),
       stops: [{ signs: ['yellow', 'yellow'], label: L('Twee keer geel op rij', 'Two yellows in a row') }, { signs: ['red'], label: L('Eén keer rood', 'One red') }],
-      then: L('Stoppen en bijstellen', 'Stop and adjust'),
+      then: L('Stoppen', 'Stop'),
     },
-    alt: L('De tolerantie als verkeerslicht: groen in de middelste helft, geel in de kwarten ernaast, rood buiten de grenzen.', 'The tolerance as a traffic light: green in the middle half, yellow in the quarters beside it, red outside the limits.'),
+    alt: L('De tolerantie als verkeerslicht: groen in de middelste helft, geel in de kwarten ernaast, rood erbuiten. Twee keer geel of één keer rood: stoppen.', 'The tolerance as a traffic light: green in the middle half, yellow in the quarters beside it, red outside. Two yellows or one red: stop.'),
     parts: [
       P('Groen', 'Green', 'Doorgaan. De grenzen LSL en USL zijn specgrenzen, geen regelgrenzen.', 'Carry on. The limits LSL and USL are spec limits, not control limits.'),
       P('Geel', 'Yellow', 'Nog binnen spec. Meet meteen het volgende deel: dat beslist.', 'Still within spec. Measure the next part at once: that one decides.'),
+      P('Twee keer geel op rij', 'Two yellows in a row', 'Zelfde kant: verschoven, dus bijstellen. Aan elke kant één: te veel spreiding, en dan helpt bijstellen niet.', 'Same side: shifted, so adjust. One on each side: too much spread, and then adjusting does not help.'),
       P('Eén keer rood', 'One red', 'Buiten spec: stoppen en bijstellen, zonder een tweede deel af te wachten.', 'Out of spec: stop and adjust, without waiting for a second part.'),
       P('Kritiek', 'Criticism', 'Past bij een heel capabel proces. Bij een krap proces stuur je bij op ruis.', 'Suits a very capable process. With a tight process you adjust on noise.'),
     ],
-    work: L('Een bus moet 30 ±0,2 mm zijn, dus groen is 29,9 tot 30,1. Je meet 30,15 en daarna 30,12: twee keer geel, dus stoppen en bijstellen.', 'A bushing must be 30 ±0.2 mm, so green is 29.9 to 30.1. You measure 30.15 and then 30.12: two yellows, so stop and adjust.'),
+    work: L('Een bus moet 30 ±0,2 mm zijn, dus groen is 29,9 tot 30,1. Je meet 30,15 en daarna 30,12: twee keer geel aan dezelfde kant, dus stoppen en bijstellen.', 'A bushing must be 30 ±0.2 mm, so green is 29.9 to 30.1. You measure 30.15 and then 30.12: two yellows on the same side, so stop and adjust.'),
     by: L('Frank Satterthwaite bij Rath & Strong, 1954; bekend geworden door Dorian Shainin.', 'Frank Satterthwaite at Rath & Strong, 1954; made known by Dorian Shainin.'),
     source: 'https://www.qualitymag.com/articles/94553-dorian-shainins-influence-on-quality-professionals-part-iv',
   },

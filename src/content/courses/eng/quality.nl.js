@@ -1662,7 +1662,7 @@ export default {
           q: "Een proces heeft op korte termijn vijf sigma (standaardafwijkingen) ruimte tot de dichtstbijzijnde specgrens. Je rekent met de aanname van Motorola over de lange termijn. Hoeveel ruimte houd je dan over?",
           options: [
             "3,5 sigma, want het gemiddelde schuift naar een grens toe",
-            "4,5 sigma, want dat is de ruimte die op lange termijn hoort",
+            "4,5 sigma, want dat blijft er op lange termijn over",
             "5 sigma, want het gemiddelde blijft op lange termijn liggen",
             "2 sigma, want het gemiddelde schuift naar beide kanten op",
           ],
@@ -2399,15 +2399,15 @@ export default {
       ],
       practice: [
         {
-          q: "Op de werkvloer hangen verschillende regelkaarten, grafieken die een proces volgen. Welke gegevens zet je op welke kaart?",
+          q: "Een bakkerij volgt vier dingen, elk op een eigen regelkaart: een grafiek die laat zien wanneer een proces verandert. Wat zet je op welke kaart?",
           kind: "match",
           pairs: [
-            ["X-bar/R-kaart", "Gemiddelden en ranges van steekproeven"],
-            ["I-MR-kaart", "Elke meting en het verschil met de vorige"],
-            ["p-kaart", "Het percentage fout per steekproef"],
-            ["c-kaart", "Het aantal fouten per eenheid van vaste grootte"],
+            ["X-bar/R-kaart", "Elk uur de lengte van vier baguettes op rij"],
+            ["I-MR-kaart", "Elke ochtend één keer de temperatuur van het deeg"],
+            ["p-kaart", "Elke dag het deel van de taarten dat is afgekeurd"],
+            ["c-kaart", "Per bakplaat, steeds even groot, hoeveel plekken zijn aangebrand"],
           ],
-          why: "De gegevens bepalen de kaart. Kun je meten, dan kies je X-bar/R bij groepjes delen en I-MR bij één meting per keer. Kun je alleen goed of fout zeggen, dan volg je het percentage. Tel je krassen of vlekken, dan volg je het aantal per stuk.",
+          why: "Lengte en temperatuur meet je. Vier baguettes op rij zijn een steekproef: X-bar/R. Eén meting per dag hoort op een I-MR-kaart. Taarten en plekken tel je. Een taart is goed of fout, dus daar volg je het percentage. Op één plaat kunnen veel plekken zitten, dus daar volg je het aantal.",
         },
       ],
       situation: {
@@ -2509,7 +2509,7 @@ export default {
           title: "Pre-control",
           model: { id: 'eng.quality.spcpractice.precontrol', after: 0 },
           teach: [
-            "Pre-control is een eenvoudig alternatief: groen is de middelste helft van de tolerantie, geel de buitenste kwarten, rood buiten spec. Twee keer geel op rij, of één keer rood: stoppen en bijstellen. Het werd in 1954 bedacht bij adviesbureau Rath & Strong en later gepromoot door Dorian Shainin.\n\nCritici, onder anderen Ledolter en Swersey (1997), vinden het vooral bruikbaar bij heel capabele processen; bij een matige Cpk leidt het tot bijsturen op ruis.",
+            "Pre-control is een eenvoudig alternatief: groen is de middelste helft van de tolerantie, geel de buitenste kwarten, rood buiten spec. Twee keer geel op rij, of één keer rood: stoppen. Twee keer geel aan dezelfde kant: bijstellen. Aan elke kant één: te veel spreiding, en dan helpt bijstellen niet. Bedacht bij adviesbureau Rath & Strong (1954), later gepromoot door Dorian Shainin.\n\nCritici, onder anderen Ledolter en Swersey (1997), vinden het vooral bruikbaar bij heel capabele processen; bij een matige Cpk leidt het tot bijsturen op ruis.",
           ],
           why: [
             "Pre-control kijkt alleen naar de plek in de tolerantie, niet naar de spreiding van het proces. Dat werkt als het proces ruim binnen de tolerantie blijft; bij een krap proces reageert het op ruis en stuurt het onnodig bij.",
@@ -3491,12 +3491,12 @@ export default {
           q: "In een fabriek wordt een gat te groot geboord. De operator meet elk gat direct na het boren. Daarna volgt nog een eindcontrole met een steekproef. Toch vindt pas de klant de fout. Welke plek is het weglekpunt?",
           hint: "Er zijn twee vragen: waar ontstond de fout, en waarom kwam hij toch bij de klant? Het weglekpunt hoort bij een van die twee.",
           options: [
-            "Het boren zelf, want daar ging het gat fout",
-            "De meting na het boren, die de fout als eerste had moeten vinden",
-            "De eindcontrole, de laatste kans voordat de fout de deur uitging",
-            "De controle bij de klant, waar de fout aan het licht kwam",
+            "De boormachine, die het gat te groot maakte",
+            "De meting door de operator, direct na het boren",
+            "De eindcontrole, die een steekproef neemt",
+            "De controle bij de klant, die de fout ontdekte",
           ],
-          answer: "De meting na het boren, die de fout als eerste had moeten vinden",
+          answer: "De meting door de operator, direct na het boren",
           why: "De fout ontstond bij het boren, maar het weglekpunt is de eerste controle die hem had moeten vinden en hem doorliet. Dat is de meting direct na het boren. De eindcontrole miste hem ook, maar neemt maar een steekproef. Een goede 8D verbetert beide: waar de fout ontstond en waar hij wegglipte.",
         },
         {
