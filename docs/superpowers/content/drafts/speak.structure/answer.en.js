@@ -324,7 +324,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your nephew tells his dad: “I want to stay at the party until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?',
+          q: 'Your nephew tells his dad: “I want to stay at the party until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence completes his story?',
           hint: 'His dad is about to say something. What should he hear last?',
           options: [
             '“And around eleven it’s just starting to be fun there.”',

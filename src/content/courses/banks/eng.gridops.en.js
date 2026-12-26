@@ -9,7 +9,7 @@ export default {
       level: 1,
       source: { lesson: 'eng.gridops.request', quote: 'Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street' },
       q: 'A baker wants more ovens. His connection will go from 3 × 63 to 3 × 100 amps. Up to and including 3 × 80 amps a customer counts as small. Which rules for building the connection apply to him?',
-      options: ['Those for small customers, because he stays a small business', 'Those for large customers, because his connection becomes large', 'Those for small customers, because he is still small now', 'Those for large customers, because ovens use a lot of power'],
+      options: ['Those for small customers, because his business is going to stay small', 'Those for large customers, because his connection becomes large', 'Those for small customers, because he is still small now', 'Those for large customers, because ovens use a lot of power'],
       answer: 'Those for large customers, because his connection becomes large',
       why: 'It is about the size of the new connection, not the size of the business or what is there now. He gets a quotation within ten working days, just like a small customer. For building it, large connections have time limits of their own, and the grid must still have room.',
     },

@@ -1745,7 +1745,7 @@ export default {
    "said": "What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”",
    "recall": [
     {
-     "q": "At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. He should hear something that is really about him. What do you say?",
+     "q": "At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. The fitter should hear something that really fits him. What do you say?",
      "lintOk": "absolute: spoken praise, the exaggeration is what people say at drinks",
      "hint": "Who has something to tell here?",
      "options": [

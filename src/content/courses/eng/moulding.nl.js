@@ -3431,8 +3431,8 @@ export default {
       recall: [
         {
           q: 'Persen staan twee dagen per week stil, want er zijn te weinig orders. Een projectleider wil matrijzen sneller wisselen. Als besparing telt hij de vrije uren maal het tarief van de machine. Wat vind je daarvan?',
-          options: ['Te laag: een vrij uur is de verkoopprijs van de producten waard', 'Goed: een pers kost geld per uur, dus vrije uren zijn geld', 'Te mooi: vrije uren leveren geld op als er werk voor is', 'Zinloos: snel wisselen helpt niet als er tijd over is'],
-          answer: 'Te mooi: vrije uren leveren geld op als er werk voor is',
+          options: ['Te laag: een vrij uur is de verkoopprijs van de producten waard', 'Goed: een pers kost geld per uur, dus vrije uren zijn geld', 'Te mooi: vrije uren leveren pas geld op als er werk is', 'Zinloos: snel wisselen helpt niet als er tijd over is'],
+          answer: 'Te mooi: vrije uren leveren pas geld op als er werk is',
           why: 'Een vrij uur betaalt zich terug als je er producten in maakt die je verkoopt, of als het overwerk vervangt. Een lege pers verdient niets. Sneller wisselen kan nog wel helpen, want kleinere series worden dan betaalbaar.',
         },
         {

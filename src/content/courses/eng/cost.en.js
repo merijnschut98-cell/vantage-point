@@ -1036,7 +1036,7 @@ export default {
           why: "The rent stays the same, but each unit now pays a bigger share of it. So you get there sooner. What is left per unit is the contribution margin, and the number at which you break even is the break-even volume.",
         },
         {
-          q: "One machine holds back the whole plant and is full. Customers want more of A and B than it can make. A earns a lot but takes long; B earns less and is quick. How do you choose between them?",
+          q: "One machine holds back the whole plant and is full. Customers want more of A and B than it can make. A earns a lot but takes long; B earns less and is quick. What do you compare?",
           options: [
             "What is left per unit after the costs per unit",
             "What is left per minute on that machine",
