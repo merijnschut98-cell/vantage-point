@@ -313,7 +313,7 @@ export default {
       text: "“A small change can break something else. Then our ___ no longer proves anything.”",
       accept: ["test"],
       choices: ["test", "training", "schedule", "quote"],
-      why: "The system was approved with the old setting. If you change that, you do not know whether the rest still works, and there is no time to test everything again. The schedule and the training stay usable. That is why you freeze the settings in the last weeks before the start. This is called a freeze.",
+      why: "The system was approved with the old setting. If you change that, you do not know whether the rest still works, and so close to the start there is little time to test again. The schedule and the training stay usable. That is why you freeze the settings in the last weeks before the start. This is called a freeze.",
     },
     {
       id: "b29",
@@ -423,8 +423,8 @@ export default {
       source: { lesson: "pm.itproject.roles", quote: "Track training readiness: the share of users per role who have been trained and can log in with their own account." },
       kind: "mc",
       q: "In two weeks a new system starts. Noor was trained as a planner, and that went well. Next week she becomes a team leader. What do you do?",
-      options: ["Nothing, because it is the same system and she can log in", "Train her as a team leader and have that access tested", "Let her remain a planner until the start", "Let her watch somebody else on the first day"],
-      answer: "Train her as a team leader and have that access tested",
+      options: ["Nothing, because it is the same system and she can log in", "Train her as a team leader and test her new account", "Let her remain a planner until the start", "Let her watch somebody else on the first day"],
+      answer: "Train her as a team leader and test her new account",
       why: "A team leader sees other screens and may do other things than a planner. Noor would get stuck on the first day. So look per job who is ready, not per person. Watching somebody else helps a little, but then her shift has no team leader that day who knows the system.",
     },
     {

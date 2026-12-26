@@ -9,9 +9,9 @@ export default {
       source: { lesson: "pm.portfolio.programme", quote: "Schrap in gedachten één project. Blijft het doel overeind, dan hoort het er niet in." },
       kind: "all",
       q: "Een ziekenhuis wil dat patiënten niet meer 6 maar 3 weken op een eerste afspraak wachten. Er liggen vijf projecten klaar. Welke horen bij dit doel, omdat ze de wachttijd echt korter maken? Kies alle juiste antwoorden.",
-      options: ["Vrije plekken in de agenda direct laten zien", "Afgezegde plekken dezelfde dag weer vullen", "De rekening na een afspraak sneller versturen", "Ook ’s avonds afspraken aanbieden", "Patiënten na een operatie eerder naar huis laten gaan"],
-      answers: ["Vrije plekken in de agenda direct laten zien", "Afgezegde plekken dezelfde dag weer vullen", "Ook ’s avonds afspraken aanbieden"],
-      why: "Drie projecten maken plek voor extra eerste afspraken. Eerder naar huis na een operatie maakt ook plek, maar dat zijn bedden en geen afspraken. Projecten die samen één doel halen heten een programma. De andere twee kunnen nuttig zijn, maar die beoordeel je apart.",
+      options: ["Patiënten direct de vrije plekken in de agenda laten zien", "Afgezegde plekken dezelfde dag weer vullen", "De rekening na een afspraak sneller versturen", "Ook ’s avonds afspraken aanbieden", "Patiënten na een operatie eerder naar huis laten gaan"],
+      answers: ["Patiënten direct de vrije plekken in de agenda laten zien", "Afgezegde plekken dezelfde dag weer vullen", "Ook ’s avonds afspraken aanbieden"],
+      why: "Drie projecten zorgen voor extra eerste afspraken of vullen lege plekken. Eerder naar huis na een operatie maakt ook plek, maar dat zijn bedden en geen afspraken. Projecten die samen één doel halen heten een programma. De andere twee kunnen nuttig zijn, maar die beoordeel je apart.",
     },
     {
       id: "b2",

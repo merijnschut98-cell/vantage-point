@@ -364,11 +364,11 @@ export default {
       level: 2,
       source: { lesson: "pm.lead.stages", quote: "Storming: smoor het niet; haal de onenigheid het overleg in en houd het bij het werk." },
       kind: "best",
-      q: "Twee teamleden botsen voor het eerst in het overleg. De een telt korte stops mee als stilstand, de ander niet. Jij leidt het project. Wat is de beste reactie?",
+      q: "Twee teamleden botsen voor het eerst in het overleg. De een telt korte stops mee als stilstand, de ander niet. Verder komt dit team vlot tot besluiten. Jij leidt het project. Wat is de beste reactie?",
       options: ["Het onderwerp volgende week bespreken, als het rustiger is", "Beide manieren opschrijven en ze een dag naast elkaar proberen", "Zelf een manier kiezen, zodat het team door kan", "Eerst samen afspreken hoe jullie voortaan besluiten nemen"],
       answer: "Beide manieren opschrijven en ze een dag naast elkaar proberen",
       close: "Eerst samen afspreken hoe jullie voortaan besluiten nemen",
-      why: "Ze zijn het oneens over de inhoud, en een proef laat zien wat het verschil uitmaakt. Afspreken hoe je besluit is het beste als het team keer op keer vastloopt, en dit is de eerste keer. Kies je zelf, dan blijft de ander tegen. Uitstellen lijkt rustig, maar dan gaat de discussie verder bij de koffie.",
+      why: "Ze zijn het oneens over de inhoud, en een proef laat zien wat het verschil uitmaakt. Afspreken hoe je besluit is het beste als een team keer op keer vastloopt, maar dit team besluit meestal vlot. Kies je zelf, dan blijft de ander tegen. Uitstellen lijkt rustig, maar dan gaat de discussie verder bij de koffie.",
     },
     {
       id: "b35",

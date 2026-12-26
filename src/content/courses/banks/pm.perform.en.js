@@ -386,7 +386,7 @@ export default {
       level: 2,
       source: { lesson: "pm.perform.rhythm", quote: "a problem a team can’t solve goes up one level, with a date by which a decision comes back down" },
       kind: "mc",
-      q: "A supplier keeps coming late, and that makes your line stop. You cannot solve that yourself, so you tell your manager. He says: “Good that you say so, we will look into it.” What do you ask?",
+      q: "A supplier keeps coming late, and that makes your line stop. You cannot solve that yourself, so you tell your manager. He says: “Good that you told me, we will look into it.” What do you ask?",
       options: ["“Shall I make a graph of how often the line stops?”", "“Who takes this on, and when do I hear back?”", "“May I look for another supplier myself?”", "“Can we discuss this in the meeting with team leaders?”"],
       answer: "“Who takes this on, and when do I hear back?”",
       why: "“We will look into it” sounds good, but it belongs to nobody and has no date. A month from now the line still stops. A graph can help later, but does not make anybody do something. If you pass a problem on to a higher level, agree when the decision comes back.",

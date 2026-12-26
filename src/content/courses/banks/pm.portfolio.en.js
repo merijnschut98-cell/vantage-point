@@ -9,9 +9,9 @@ export default {
       source: { lesson: "pm.portfolio.programme", quote: "Drop one project in your mind. If the goal still stands, it does not belong." },
       kind: "all",
       q: "A hospital wants patients to wait 3 weeks for a first appointment instead of 6. Five projects are ready. Which belong to this goal, because they really shorten the waiting time? Select all that apply.",
-      options: ["Show free places in the diary straight away", "Fill cancelled places again on the same day", "Send the bill after an appointment faster", "Offer appointments in the evening too", "Let patients go home earlier after an operation"],
-      answers: ["Show free places in the diary straight away", "Fill cancelled places again on the same day", "Offer appointments in the evening too"],
-      why: "Three projects make room for extra first appointments. Going home earlier after an operation makes room too, but that is beds and not appointments. Projects that reach one goal together are called a programme. The other two can be useful, but you judge those separately.",
+      options: ["Show patients the free places in the diary straight away", "Fill cancelled places again on the same day", "Send the bill after an appointment faster", "Offer appointments in the evening too", "Let patients go home earlier after an operation"],
+      answers: ["Show patients the free places in the diary straight away", "Fill cancelled places again on the same day", "Offer appointments in the evening too"],
+      why: "Three projects bring extra first appointments or fill empty places. Going home earlier after an operation makes room too, but that is beds and not appointments. Projects that reach one goal together are called a programme. The other two can be useful, but you judge those separately.",
     },
     {
       id: "b2",

@@ -364,11 +364,11 @@ export default {
       level: 2,
       source: { lesson: "pm.lead.stages", quote: "Storming: don’t smother it; bring the disagreement into the meeting and keep it about the work." },
       kind: "best",
-      q: "Two team members clash in the meeting for the first time. One counts short stops as downtime, the other does not. You lead the project. What is the best response?",
+      q: "Two team members clash in the meeting for the first time. One counts short stops as downtime, the other does not. Otherwise this team reaches decisions quickly. You lead the project. What is the best response?",
       options: ["Discuss the subject next week, when it is calmer", "Write down both ways and try them side by side for a day", "Choose a way yourself, so that the team can go on", "First agree together how you will take decisions from now on"],
       answer: "Write down both ways and try them side by side for a day",
       close: "First agree together how you will take decisions from now on",
-      why: "They disagree about the content, and a trial shows what the difference amounts to. Agreeing how to decide is best when the team gets stuck time after time, and this is the first time. If you choose yourself, the other one stays against it. Putting it off seems calm, but then the discussion goes on at the coffee machine.",
+      why: "They disagree about the content, and a trial shows what the difference amounts to. Agreeing how to decide is best when a team gets stuck time after time, but this team usually decides quickly. If you choose yourself, the other one stays against it. Putting it off seems calm, but then the discussion goes on at the coffee machine.",
     },
     {
       id: "b35",

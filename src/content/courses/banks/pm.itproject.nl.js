@@ -313,7 +313,7 @@ export default {
       text: "“Een kleine wijziging kan iets anders stukmaken. Dan bewijst onze ___ niets meer.”",
       accept: ["test"],
       choices: ["test", "training", "planning", "offerte"],
-      why: "Het systeem is goedgekeurd met de oude instelling. Verander je die, dan weet je niet of de rest nog werkt, en alles opnieuw testen lukt niet meer. De planning en de training blijven gewoon bruikbaar. Daarom bevries je de instellingen in de laatste weken voor de start. Dat heet een freeze.",
+      why: "Het systeem is goedgekeurd met de oude instelling. Verander je die, dan weet je niet of de rest nog werkt, en voor opnieuw testen is zo kort voor de start weinig tijd. De planning en de training blijven gewoon bruikbaar. Daarom bevries je de instellingen in de laatste weken voor de start. Dat heet een freeze.",
     },
     {
       id: "b29",
@@ -423,8 +423,8 @@ export default {
       source: { lesson: "pm.itproject.roles", quote: "Houd de trainingsgereedheid bij: het deel van de gebruikers per rol dat getraind is en met een eigen account kan inloggen." },
       kind: "mc",
       q: "Over twee weken start een nieuw systeem. Noor kreeg training als planner, en dat ging goed. Volgende week wordt ze teamleider. Wat doe je?",
-      options: ["Niets, want het is hetzelfde systeem en ze kan inloggen", "Haar trainen als teamleider en die toegang laten testen", "Haar tot de start planner laten blijven", "Haar op de eerste dag laten meekijken met een ander"],
-      answer: "Haar trainen als teamleider en die toegang laten testen",
+      options: ["Niets, want het is hetzelfde systeem en ze kan inloggen", "Haar trainen als teamleider en haar nieuwe account testen", "Haar tot de start planner laten blijven", "Haar op de eerste dag laten meekijken met een ander"],
+      answer: "Haar trainen als teamleider en haar nieuwe account testen",
       why: "Een teamleider ziet andere schermen en mag andere dingen dan een planner. Noor zou op de eerste dag vastlopen. Kijk dus per functie wie klaar is, niet per persoon. Meekijken met een ander helpt een beetje, maar dan heeft haar ploeg die dag geen teamleider die het systeem kent.",
     },
     {
