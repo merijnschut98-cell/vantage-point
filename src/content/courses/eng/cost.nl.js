@@ -1375,15 +1375,15 @@ export default {
       title: "Van kostprijs naar offerte: ondergrens en target costing",
       pre: [
         {
-          q: "Een klant zou veel meer voor een onderdeel betalen dan het jou kost, omdat het de lijn van de klant veel geld bespaart. Welk vertrekpunt voor een prijs is dat?",
+          q: "Een onderdeel kost je €40 om te maken. Voor iets dat erop lijkt, vragen anderen €60. Bij deze klant voorkomt jouw onderdeel een stilstand van €5.000 per jaar. Je vraagt €150. Van welk vertrekpunt ga je uit?",
           options: [
-            "Kostprijs-plus: de kostprijs met een opslag erbovenop",
-            "Markt: wat klanten voor vergelijkbare onderdelen betalen",
-            "Waarde: wat het onderdeel de klant waard is",
+            "Kostprijs-plus: de kosten met een ruime opslag",
+            "Markt: de prijs die anderen vragen, plus iets extra",
+            "Waarde: wat het onderdeel de klant oplevert",
             "Ondergrens: de laagste prijs die nog zin heeft",
           ],
-          answer: "Waarde: wat het onderdeel de klant waard is",
-          why: "Waarde is het vertrekpunt dat kijkt naar wat het onderdeel voor de klant doet, niet naar wat het kost of wat anderen vragen.",
+          answer: "Waarde: wat het onderdeel de klant oplevert",
+          why: "Waarde kijkt naar wat het onderdeel voor de klant doet. €150 is veel meer dan jouw kosten of de prijs van anderen, maar voor deze klant is het weinig tegenover €5.000 stilstand. Bij kostprijs-plus zou je vanaf €40 rekenen, en dan kom je niet aan zo’n bedrag.",
         },
       ],
       parts: [
@@ -3325,15 +3325,15 @@ export default {
           why: "Er zit 4.000 keer € 30, dus € 120.000 huur, in de voorraad in plaats van in de kosten van dit jaar. De winst ziet er beter uit, terwijl er geen euro extra binnenkwam. Zo rekenen heet integrale kostprijsberekening.",
         },
         {
-          q: "Een waardestroom is de reeks stappen voor een productfamilie. Die verzendt per week meer stuks met dezelfde kosten. Wat gebeurt er met de gemiddelde kosten per stuk?",
+          q: "De stappen voor een productfamilie, samen een waardestroom, kosten €180.000 per week. Er gaan 4.500 stuks de deur uit, dus €40 per stuk. Nu kunnen dezelfde mensen er 5.000 maken, maar klanten bestellen er nog steeds 4.500. Wat gebeurt er met de gemiddelde kosten per stuk?",
           options: [
-            "Ze blijven gelijk, omdat de kosten van de stroom niet veranderden",
-            "Ze stijgen, omdat meer verzenden meer mensen vraagt",
-            "Ze zijn niet te weten zonder een standaardkostprijs",
-            "Ze dalen, omdat dezelfde kosten over meer eenheden worden verdeeld",
+            "Ze dalen naar €36, want de lijn kan nu meer maken",
+            "Ze stijgen, want de extra capaciteit kost ook geld",
+            "Ze dalen, zolang de extra stuks op voorraad gaan",
+            "Ze blijven €40, want er wordt niet meer verzonden",
           ],
-          answer: "Ze dalen, omdat dezelfde kosten over meer eenheden worden verdeeld",
-          why: "Gemiddelde kosten per eenheid = kosten van de waardestroom gedeeld door verzonden eenheden. Bij dezelfde kosten betekent meer verzonden eenheden een lager gemiddelde, bijvoorbeeld €40 dat naar €36 daalt als 4.500 naar 5.000 eenheden per week gaat bij €180.000.",
+          answer: "Ze blijven €40, want er wordt niet meer verzonden",
+          why: "Gemiddelde kosten per stuk zijn de kosten van de waardestroom gedeeld door de verzonden stuks. Beide blijven gelijk, dus het blijft €40. Pas als er 5.000 worden verzonden, daalt het naar €36. Maken voor de voorraad helpt niet: die stuks zijn niet verzonden.",
         },
         {
           q: "In veel fabrieken telt een deel van de huur mee in de waarde van de voorraad. Die huur drukt de winst pas als de stuks worden verkocht. Waarom heeft een Lean-accountant daar kritiek op?",
@@ -3527,15 +3527,15 @@ export default {
       said: "Wat engineers zeggen: “Uitvalpercentage maal werkelijk volume maal de prijs van nu. Inkoop houdt de aluminiumprijs, verkoop houdt het volume, wij houden het percentage.”",
       recall: [
         {
-          q: "Het energieverbruik zakte van 0,80 naar 0,65 kWh per stuk. Het werkelijke volume is dit jaar 400.000 stuks en de contractprijs is €0,20 per kWh. Hoe waardeer je de jaarlijkse energiebesparing?",
+          q: "Het energieverbruik zakte van 0,80 naar 0,65 kWh per stuk. Vorig jaar maakte de fabriek 500.000 stuks en betaalde ze €0,25 per kWh. Dit jaar zijn het 400.000 stuks en €0,20. Hoe reken je de jaarlijkse besparing uit?",
           options: [
-            "De bespaarde kWh per stuk, maal het volume van vorig jaar, maal de oude prijs",
-            "De totale energierekening van vorig jaar min die van dit jaar",
-            "De bespaarde kWh per stuk, maal het begrote volume, maal de goedkoopste prijs",
-            "De bespaarde kWh per stuk, maal het werkelijke volume, maal de prijs van nu",
+            "0,15 kWh, maal het aantal en de stroomprijs van vorig jaar",
+            "De energierekening van vorig jaar min die van dit jaar",
+            "0,15 kWh, maal het gemiddelde aantal van de twee jaren",
+            "0,15 kWh, maal de stuks en de prijs van dit jaar",
           ],
-          answer: "De bespaarde kWh per stuk, maal het werkelijke volume, maal de prijs van nu",
-          why: "De tariefverandering, 0,15 kWh per stuk, maal werkelijk volume en de prijs van nu geeft zo’n €12.000 per jaar. De rekening van vorig jaar bevat ook volume- en prijseffecten.",
+          answer: "0,15 kWh, maal de stuks en de prijs van dit jaar",
+          why: "0,15 kWh per stuk, maal 400.000 stuks en €0,20, geeft zo’n €12.000 per jaar. Het verschil tussen de twee rekeningen is veel groter, maar dat komt ook doordat er minder is gemaakt en de stroom goedkoper werd.",
         },
         {
           q: "Project A claimt €40.000 per jaar, inclusief €15.000 aan zaterdags overwerk dat stopte. Project B claimt €25.000, inclusief diezelfde €15.000. Hoe ga je met de claims om als je ze optelt?",

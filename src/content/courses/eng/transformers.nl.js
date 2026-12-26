@@ -1287,11 +1287,11 @@ export default {
           why: 'Klopt de ranglijst zonder leeftijd nog met de echte storingen, dan zeggen de andere gegevens ook iets. Zakt hij in elkaar, dan heeft je collega gelijk en kun je net zo goed op leeftijd sorteren.',
         },
         {
-          q: 'Twee transformatoren zijn even slecht en gaan even waarschijnlijk binnenkort stuk. De ene geeft stroom aan een ziekenhuis, de andere aan een paar garages. Je kunt er nu één vervangen. Waar kijk je naar?',
-          options: ['Nergens naar: ze zijn even slecht, dus de volgorde maakt niet uit', 'Welke van de twee het oudst is, want die gaat voor', 'Welk type en welk merk de twee transformatoren zijn', 'Wie er zonder stroom komt als hij uitvalt, en wat dat kost'],
-          answer: 'Wie er zonder stroom komt als hij uitvalt, en wat dat kost',
+          q: 'Twee transformatoren zijn even slecht en gaan even waarschijnlijk binnenkort stuk. De oudste geeft stroom aan een paar garages, de andere, tien jaar jonger, aan een ziekenhuis. Je kunt er nu één vervangen. Welke?',
+          options: ['Dat maakt niet uit, want ze zijn even slecht', 'De oudste, want die geeft het het eerst op', 'De oudste, want die is al langer afgeschreven', 'De jongste, want daar is uitval het ergst'],
+          answer: 'De jongste, want daar is uitval het ergst',
           hint: 'De scores zijn gelijk. Kijk naar wat er verschilt tussen de twee plekken.',
-          why: 'De kans is gelijk, dus daar hoef je niet op te kiezen. Het gevolg is niet gelijk: een ziekenhuis zonder stroom is veel erger dan een garage. Risico is kans maal gevolg. Dezelfde slechte transformator kan dus op de ene plek haast hebben en op de andere niet.',
+          why: 'De kans is gelijk, dus de leeftijd geeft hier niet de doorslag. Het gevolg is niet gelijk: een ziekenhuis zonder stroom is veel erger dan een garage. Risico is kans maal gevolg. Dezelfde slechte transformator kan dus op de ene plek haast hebben en op de andere niet.',
         },
         {
           q: 'Een netbeheerder geeft elke transformator een score van 0 tot 100 voor zijn conditie. Hoe vaak een transformator met score 80 echt kapotgaat, weet nog niemand. Hoe maak je van de score een kans?',
@@ -1325,10 +1325,10 @@ export default {
           why: 'Ruilen en opknappen geven een transformator extra jaren. Vervangen waar de straat toch open moet, scheelt een keer graven. Bestellen op een cijfer dat niemand heeft getoetst, is gokken. En drukte weglaten maakt het cijfer slechter, want juist daarvan wordt hij heet.',
         },
         {
-          q: 'Een netbeheerder geeft elke transformator een cijfer voor zijn conditie: de health index. Het cijfer heeft twee decimalen, maar veel gegevens eronder ontbreken of kloppen niet. Wat is het gevaar?',
-          options: ['Schijnprecisie: het cijfer lijkt nauwkeuriger dan de gegevens zijn', 'De ranglijst zet de jongste transformatoren vooraan', 'De index kan niet tegen storingen gekalibreerd worden', 'De index wordt afgekeurd door de Nederlandse norm voor assetmanagement'],
-          answer: 'Schijnprecisie: het cijfer lijkt nauwkeuriger dan de gegevens zijn',
-          why: 'Twee decimalen wekken vertrouwen, maar bij veel transformatoren ontbreken oude belastingdata en zijn storingsoorzaken wisselend genoteerd. Dan kies je tussen 7,31 en 7,28 op basis van ruis. Grove klassen zijn hier eerlijker.',
+          q: 'Twee transformatoren krijgen een cijfer voor hun conditie, de health index; hoger is slechter. A krijgt 7,31 en B 7,28. Bij allebei ontbreken oude belastinggegevens. Er is geld om er één te vervangen. Wat zeg je?',
+          options: ['Dit verschil zegt niets: het cijfer is preciezer dan de gegevens', 'A gaat voor: het verschil is klein, maar A is slechter', 'A gaat voor, als het cijfer op drie decimalen ook hoger is', 'Geen van beide vervangen tot de gegevens compleet zijn'],
+          answer: 'Dit verschil zegt niets: het cijfer is preciezer dan de gegevens',
+          why: 'Twee decimalen wekken vertrouwen, maar met ontbrekende gegevens is 0,03 verschil ruis. Dat heet schijnprecisie. Beide vallen in dezelfde grove klasse, dus kies op iets anders, zoals wie er zonder stroom komt. Wachten op volledige gegevens kan jaren duren.',
         },
       ],
       practice: [

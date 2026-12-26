@@ -602,7 +602,7 @@ export default {
           why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht. Kunststof om een metalen pen is omspuiten, en glasvezel zit al in de korrel.',
         },
         {
-          q: 'Een fabriek spuit medische producten in een schone ruimte. Olielekkage mag daar niet, en elk product moet gelijk zijn. Waarom past een volelektrische pers daar beter dan een hydraulische?',
+          q: 'Een fabriek spuit medische producten in een schone ruimte. Ze kiest daar een volelektrische pers en geen hydraulische. Wat is daarvoor de beste reden?',
           options: ['De pers is goedkoper om te kopen en te plaatsen', 'De motoren werken zonder olie en bewegen steeds gelijk', 'De pers houdt de matrijs met meer kracht dicht', 'De matrijs heeft op zo’n pers geen koelwater nodig'],
           answer: 'De motoren werken zonder olie en bewegen steeds gelijk',
           why: 'Een hydraulische pers beweegt met olie onder druk, en die kan lekken. Een elektrische pers heeft per beweging een motor die elke keer op dezelfde plek stopt. In aanschaf is hij juist duurder, en koelwater blijft nodig.',
@@ -3937,8 +3937,8 @@ export default {
         {
           q: 'Een klant wil een nieuw kunststof product laten spuiten. Voordat er staal voor de matrijs wordt gekocht, bekijkt de spuitgieter samen met de klant de tekening van het product. Wat willen ze daarmee bereiken?',
           hint: 'Lees de letters: design for manufacturing. Waarom doe je dat vóór het staal en niet erna?',
-          options: ['Dat de juiste pers voor de klant wordt vrijgehouden', 'Dat de vorm zo wordt dat hij goed te spuiten is', 'Dat de pers voor de eerste proef al is ingesteld', 'Dat de klant de eerste producten al goedkeurt'],
-          answer: 'Dat de vorm zo wordt dat hij goed te spuiten is',
+          options: ['Dat de klant tekent en later niets meer wijzigt', 'Dat ze nu al zien wat lastig te maken is', 'Dat de prijs per product meteen vaststaat', 'Dat de matrijs op de grootste pers past'],
+          answer: 'Dat ze nu al zien wat lastig te maken is',
           why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. Dit gesprek heet een DFM-review: design for manufacturing, ontwerpen om goed te kunnen maken.',
         },
         {

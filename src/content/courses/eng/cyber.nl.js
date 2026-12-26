@@ -796,13 +796,13 @@ export default {
           hint: 'Stel bij elk account twee vragen: wie heeft het nodig, en zie je achteraf wie het gebruikt heeft?',
           "q": "Een fabriek vindt 40 beheerdersaccounts, terwijl maar 6 mensen echt beheerwerk doen. Wat is de nette oplossing?",
           "options": [
-            "Elk van de zes één apart beheerdersaccount geven voor beheerwerk, en alle andere beheerrechten weghalen",
-            "De zes samen één gedeeld beheerdersaccount laten gebruiken, dan is er maar één account te beheren en te volgen",
-            "De beheerdersaccounts een andere naam geven, zodat aanvallers ze niet herkennen",
-            "De 40 beheerdersaccounts een langer wachtwoord geven en laten staan"
+            "Elk van de zes een apart account voor beheerwerk geven, en de rest weghalen",
+            "De zes samen één beheerdersaccount laten delen, en de rest weghalen",
+            "De zes beheerrechten geven op hun gewone account, en de rest weghalen",
+            "De 40 accounts laten staan, met een langer wachtwoord en een andere naam"
           ],
-          "answer": "Elk van de zes één apart beheerdersaccount geven voor beheerwerk, en alle andere beheerrechten weghalen",
-          "why": "Beheerrechten horen op een paar aparte accounts die alleen voor beheerwerk worden gebruikt. Langere wachtwoorden of een andere naam laten dezelfde 40 deuren open."
+          "answer": "Elk van de zes een apart account voor beheerwerk geven, en de rest weghalen",
+          "why": "Zo gebruikt iemand zijn beheerrechten alleen voor beheerwerk, en zie je achteraf wie wat deed. Bij een gedeeld account zie je dat niet. En met beheerrechten op het gewone account geeft één klik op een foute mail een aanvaller meteen alles."
         },
         {
           "q": "Een operator gaat na twintig jaar met pensioen. Wanneer sluit je het account af en wie zorgt daarvoor?",

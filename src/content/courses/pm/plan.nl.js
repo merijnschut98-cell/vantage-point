@@ -906,14 +906,14 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wil nu al weten wat er in maand acht gebeurt. Tot op de week.”',
       recall: [
         {
-          q: 'Met de stuurgroep is afgesproken dat de einddatum hooguit een week mag schuiven. Je ziet nu aankomen dat hij door een late leverancier drie weken opschuift. Je reserve in de planning is op. Wat doe je eerst?',
+          q: 'Met de stuurgroep is afgesproken dat de einddatum hooguit een week mag schuiven. Een leverancier is laat, en jij verwacht nu drie weken uitloop. Je reserve in de planning is op. Wat doe je eerst?',
           options: [
-            'Je meldt het pas als de week voorbij is, zodat je geen vals alarm geeft',
-            'Je meldt nu al aan de stuurgroep dat de afgesproken marge niet gaat lukken',
-            'Je past de planning aan en laat de sponsor het achteraf weten',
-            'Je vraagt het team de drie weken in te halen met overwerk',
+            'Een week afwachten of de leverancier het nog inhaalt, en het dan melden',
+            'Nu aan de stuurgroep melden dat je buiten de afspraak uitkomt',
+            'Zelf een nieuwe planning maken en die aan het team uitdelen',
+            'Het team vragen de drie weken met overwerk in te halen',
           ],
-          answer: 'Je meldt nu al aan de stuurgroep dat de afgesproken marge niet gaat lukken',
+          answer: 'Nu aan de stuurgroep melden dat je buiten de afspraak uitkomt',
           why: 'Zie je aankomen dat je buiten de afgesproken marge komt, dan meld je dat meteen, zodat de stuurgroep nog kan kiezen. Zelf de planning aanpassen mag niet. Overwerk is een optie om voor te leggen, geen vervanging van de melding.',
         },
         {
@@ -1961,15 +1961,15 @@ export default {
           why: 'De ervaren mensen moeten de nieuwe inwerken en komen zelf minder aan het werk toe. En met meer mensen is er meer af te stemmen. Dat heet de wet van Brooks: mensen toevoegen aan een laat softwareproject maakt het later.',
         },
         {
-          q: 'Bij elke rapportage noteer je wanneer de pilot naar verwachting start. Die datum is nu vier keer achter elkaar een week opgeschoven. Toch meldt het team elke keer “groen”. Wat betekent dat?',
+          q: 'Bij elke rapportage noteer je wanneer de pilot naar verwachting start. Die datum is nu vier keer achter elkaar een week opgeschoven. Het team meldt “groen”, want de einddatum van het project is nog haalbaar. Wat vind jij?',
           hint: 'Vraag je af wat vier rapporten op rij zeggen dat één rapport niet kan.',
           options: [
-            'Normaal: de datum beweegt mee met kleine afwijkingen die bij het werk horen',
-            'Een rustig beeld: de planning past zich aan, dus de pilot ligt nog op schema',
-            'Geen probleem zolang de einddatum van de basisplanning haalbaar blijft',
-            'Een vroeg alarm: de pilot schuift steeds verder, ook al meldt niemand rood',
+            'Terecht groen: de einddatum telt, en die verandert niet',
+            'Terecht groen: een week schuiven hoort bij dit soort werk',
+            'Niet groen: het team moet de oude startdatum weer invoeren',
+            'Niet groen: vier keer schuiven heeft een oorzaak die er nog is',
           ],
-          answer: 'Een vroeg alarm: de pilot schuift steeds verder, ook al meldt niemand rood',
+          answer: 'Niet groen: vier keer schuiven heeft een oorzaak die er nog is',
           why: 'Eén keer een week later kan toeval zijn. Vier keer op rij heeft een oorzaak, en die is nog niet weg. Bespreek die nu, want straks is de vertraging te groot om nog in te halen. Zo’n lijst van verwachte datums heet een mijlpaaltrendanalyse.',
         },
         {
@@ -2821,15 +2821,15 @@ export default {
           why: 'Bij losse taken valt de ene tegen en de andere mee, en dat scheelt. Hier heeft één late leverancier gevolgen voor alle drie. De tegenvallers komen dus samen. Een simulatie die dat niet weet, maakt dezelfde fout.',
         },
         {
-          q: 'Een collega zegt over een verbeterproject van vier maanden: “Klaar op 1 juli.” Hoe zeker dat is, zegt hij niet. Wat doe je het best?',
+          q: 'Een collega zegt over een verbeterproject van vier maanden: “Klaar op 1 juli.” Jij maakt de planning voor de stuurgroep. Wat doe je het best?',
           options: [
-            'Vragen hoe zeker hij is en een datum vragen die 80% kans heeft',
-            'Eisen dat er eerst een volledige simulatie komt',
-            'De datum accepteren, want een kans is bij kleine projecten overbodig',
-            'De datum met twee weken verlengen zonder toelichting',
+            'Hem vragen welke datum hij met 80% zekerheid haalt',
+            'Hem eerst een volledige simulatie van het project laten maken',
+            'De datum overnemen, want hij kent het werk het best',
+            'Er zelf twee weken bij optellen, want projecten lopen uit',
           ],
-          answer: 'Vragen hoe zeker hij is en een datum vragen die 80% kans heeft',
-          why: 'Bij 1 juli denkt de een “zeker” en de ander “als alles meezit”. Vraag je naar het beste, het gewone en het slechtste geval, dan hoor je dat verschil. Voor vier maanden werk is een simulatie te veel moeite.',
+          answer: 'Hem vragen welke datum hij met 80% zekerheid haalt',
+          why: 'Bij 1 juli denkt de een “zeker” en de ander “als alles meezit”. Vraag je naar de datum met 80% zekerheid, dan weet de stuurgroep wat hij belooft. Zelf weken optellen is gokken, en voor vier maanden werk is een simulatie te veel moeite.',
         },
       ],
       situation: {
@@ -3785,14 +3785,14 @@ export default {
           hint: 'Bereken eerst wat er echt overblijft voor het project.',
         },
         {
-          q: 'Volgens je planning heeft de engineer in week 4 twaalf uur meer werk dan tijd. De einddatum mag niet schuiven. De taak die te veel is, kan twee weken later zonder gevolgen. Wat doe je?',
+          q: 'Volgens je planning heeft de engineer in week 4 twaalf uur meer werk dan tijd. De einddatum mag niet schuiven. Eén van de taken in die week hoeft pas eind week 6 klaar te zijn. Wat doe je?',
           options: [
-            'Taken verschuiven tot niemand te veel heeft, ook als het eind later komt',
-            'Een tweede engineer toevoegen en de taak samen laten verdelen',
-            'De taak binnen die twee weken naar week 5 en 6 schuiven',
-            'Met de engineer zelf afspreken dat hij in week 4 overwerkt',
+            'De taken van de engineer een week opschuiven, met het eind mee',
+            'Een tweede engineer erbij halen en de taken verdelen',
+            'Die ene taak later inplannen, in week 5 en 6',
+            'Met de engineer afspreken dat hij overwerkt',
           ],
-          answer: 'De taak binnen die twee weken naar week 5 en 6 schuiven',
+          answer: 'Die ene taak later inplannen, in week 5 en 6',
           why: 'De taak heeft ruimte, dus schuiven haalt de piek weg zonder dat de einddatum verandert. Verschuiven tot het eind later komt mag hier niet, een extra engineer kost geld en inwerktijd, en overwerk afspreken gaat langs zijn manager heen.',
         },
         {

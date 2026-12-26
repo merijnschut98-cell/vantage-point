@@ -3557,16 +3557,16 @@ export default {
           "why": "Betaalde Extended Security Updates lopen tot oktober 2028 en dekken de pc dus tot de machine weggaat. Afschermen beperkt de schade als er toch iets binnenkomt. Een upgrade die de machinesoftware niet ondersteunt, kan de lijn stilleggen."
         },
         {
-          "q": "Een MES-update begint op zaterdag, de lijnen starten maandag om 06:00. Terugzetten en controleren van de oude versie kost uren. Hoe bepaal je het laatste moment om tot een rollback te besluiten?",
+          "q": "Een MES-update begint op zaterdag. Maandag om 06:00 moeten de lijnen weer draaien. De oude versie terugzetten kost 4 uur, haar daarna controleren 2 uur. Tot wanneer kun je nog besluiten om terug te gaan (rollback)?",
           "options": [
-            "Terugrekenen vanaf maandag 06:00, min de tijd voor terugzetten en controleren",
-            "Rekenen vanaf het begin van de update en na de helft van de tijd beslissen",
-            "Besluiten zodra de eerste klacht van een operator binnenkomt",
-            "Wachten tot maandag 06:00 en dan pas kijken of de lijnen kunnen starten"
+            "Tot maandag 00:00",
+            "Tot maandag 02:00",
+            "Tot maandag 04:00",
+            "Tot maandag 06:00"
           ],
-          "answer": "Terugrekenen vanaf maandag 06:00, min de tijd voor terugzetten en controleren",
+          "answer": "Tot maandag 00:00",
           "hint": "Welk werk komt er nog nadat je besluit terug te gaan, en wanneer moeten de lijnen draaien?",
-          "why": "Een rollback moet klaar zijn voordat de lijnen starten. Je rekent dus terug vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten."
+          "why": "Reken terug vanaf maandag 06:00: 2 uur controleren en 4 uur terugzetten, samen 6 uur, dus middernacht. Wie tot 02:00 wacht, vergeet het controleren en start met een versie waarvan niemand weet of ze werkt."
         },
         {
           "q": "Software staat vaak in vier aparte omgevingen: ontwikkeling, test, acceptatie en productie (samen OTAP). Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.",

@@ -583,10 +583,10 @@ export default {
           why: 'In Flixborough (1974) such a temporary pipe gave way, and 28 people died. “It is just for a while” feels small, so the check gets skipped. So agree a review, an end date and an owner beforehand.',
         },
         {
-          q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence. Now comes the pre-startup review. What does it involve?',
+          q: 'A line has been rebuilt and starts running again tomorrow. For safety, a few points were agreed beforehand, such as a new fence. Now comes the pre-startup review. What do you do?',
           hint: 'Look at the name: just before start-up. What can you still see for yourself then, at the spot?',
-          options: ['You check whether the budget for the rebuild was approved', 'You bring the team together to start the project', 'You let the line run for a day without anyone near it', 'You walk the line and see whether those points are done'],
-          answer: 'You walk the line and see whether those points are done',
+          options: ['You ask the project team whether the points are ticked off', 'You ask the supplier for a statement that the line is safe', 'You run the line for an hour and see if anything goes wrong', 'You walk the line and look for yourself whether it is there'],
+          answer: 'You walk the line and look for yourself whether it is there',
           why: 'On paper a point is quickly ticked off. Just before start-up you can see for yourself whether the fence is really there. If something is missing, nobody has been in danger yet. A trial day comes after that.',
         },
         {

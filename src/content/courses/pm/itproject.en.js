@@ -1820,13 +1820,13 @@ export default {
         {
           q: 'A company rents software and wants to leave after two years. The supplier returns the data only after months, in a form nobody can read. Which agreement was missing from the contract?',
           options: [
-            'How often the software may fail (SLA)',
-            'What may be done with personal data (processing agreement)',
-            'What happens to your data if you stop (exit clause)',
-            'When you pay part of the price (milestone payment)',
+            'An SLA: how fast the supplier must solve a problem',
+            'A processing agreement: what they may do with your data',
+            'An exit clause: what you take with you at the end',
+            'A milestone payment: when you pay which part',
           ],
-          answer: 'What happens to your data if you stop (exit clause)',
-          why: 'Without that agreement you are stuck, even when the contract has ended. So arrange beforehand in which form you get the data, how fast and for how much money. At the moment you want to leave, you have little left to negotiate with.',
+          answer: 'An exit clause: what you take with you at the end',
+          why: 'Without that agreement you are stuck, even when the contract has ended. So arrange beforehand in which form you get the data, how fast and for how much money. A processing agreement is about protecting personal data, not about a usable copy for you.',
         },
         {
           q: 'A company rents three packages over the internet. In which case does the privacy law (GDPR) require an extra contract with the supplier, a data processing agreement?',
@@ -2769,14 +2769,14 @@ export default {
           why: 'This shows that the work runs, even at the hardest moment of the month. A date in the plan was chosen when nobody knew yet how it would go. A lower number of reports is a good sign, but does not yet say whether the accounts are right.',
         },
         {
-          q: 'A factory has just started with a new system. The scanner cannot read a number, so the planners retype it time after time. The work simply goes on. Why must they still report this?',
+          q: 'A factory has just started with a new system. The scanner cannot read a number, so the planners retype it. The work simply goes on. Does this belong on the list of problems?',
           options: [
-            'Because the consultancy is paid per report by the planners',
-            'Because nobody fixes the scanner if nobody knows',
-            'Because the law says that you must record such detours',
-            'Because many reports about a new system look good',
+            'No, because the planners have already solved it themselves',
+            'Yes, because retyping sooner or later gets a number wrong',
+            'No, because the list is for problems that stop the work',
+            'Yes, because a long list gets the consultancy back to work',
           ],
-          answer: 'Because nobody fixes the scanner if nobody knows',
+          answer: 'Yes, because retyping sooner or later gets a number wrong',
           why: 'Anyone who retypes a number daily makes a typing mistake sooner or later, and then the wrong batch is at a customer’s. But the work runs, so nobody complains. Once it is on the list, someone will fix the scanner.',
         },
         {
@@ -3445,14 +3445,14 @@ export default {
       said: 'What you hear from an HR manager: “Just give everyone the full training. Then they can stand in for each other.”',
       recall: [
         {
-          q: 'A factory has just started with a new system. Experienced colleagues who know it well help at the line in the first weeks. They all work days, but the lines also run at night. What do you arrange?',
+          q: 'A factory runs day and night and has just started with a new system. Eight experienced colleagues who know it well help at the line in the first weeks. How do you deploy them?',
           options: [
-            'Some of those colleagues work nights in the first weeks',
-            'The night shift gets the helpdesk’s number and a card',
-            'Those colleagues go through the night’s problems in the morning',
-            'An adviser gives the night shift another training in week four',
+            'A few at night, even though that leaves fewer by day',
+            'By day, with a phone number for the night shift',
+            'By day, and in the morning they go through the night',
+            'By day, because then there are the most people to help',
           ],
-          answer: 'Some of those colleagues work nights in the first weeks',
+          answer: 'A few at night, even though that leaves fewer by day',
           why: 'At three in the morning you need someone next to you, not a phone number. The night also has fewer people to fall back on. Going through the problems in the morning helps too, but by then the shift has struggled for a night.',
         },
         {

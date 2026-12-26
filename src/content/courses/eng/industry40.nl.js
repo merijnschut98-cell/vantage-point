@@ -3719,14 +3719,14 @@ export default {
           "why": "Door de storingen op willekeurige momenten geeft elke keer een ander aantal, ook als je een hele week nabootst. Pas na veel keren (replicaties) zie je hoe ver die uiteenlopen, en dat bereik meld je. Een directie die één getal hoort, ziet het als een belofte."
         },
         {
-          "q": "Een klant wil een 3D-model van zijn fabriek dat live meebeweegt. Je vraagt wat hij ermee gaat beslissen. Dat weet niemand. Wat raad je aan?",
+          "q": "Een klant wil een 3D-model van zijn fabriek dat live meebeweegt. Het geld is er en de sensoren hangen er al. Wat vraag je hem het eerst?",
           "options": [
-            "Meteen bouwen, want een live model verdient zich terug",
-            "Eerst bepalen welke keuze ermee beter wordt",
-            "Eerst het 3D-beeld maken en dan verder kijken",
-            "Wachten tot er in de fabriek genoeg sensoren hangen"
+            "Welk deel van de fabriek hij het eerst in beeld wil",
+            "Welke keuze hij er beter mee gaat maken",
+            "Of de sensoren vaak genoeg een meting sturen",
+            "Wie het model na de bouw gaat bijhouden"
           ],
-          "answer": "Eerst bepalen welke keuze ermee beter wordt",
+          "answer": "Welke keuze hij er beter mee gaat maken",
           "why": "Zo’n model kost maanden werk en daarna onderhoud. Weet je dat het bijvoorbeeld moet helpen kiezen waar een extra machine komt, dan bouw je alleen dat stuk, en vaak is iets eenvoudigers genoeg. Zonder beslissing kijkt iedereen er één keer naar en dan niet meer."
         }
       ],

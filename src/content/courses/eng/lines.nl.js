@@ -1223,8 +1223,8 @@ export default {
         {
           hint: 'Stel dat de cobot toch tegen iemand aan komt. Wat bepaalt dan of die persoon zich bezeert?',
           q: 'Een cobot werkt zonder hek naast mensen. Wat begrenst meestal zijn snelheid?',
-          options: ['De kracht en druk die een cobot bij een botsing mag uitoefenen', 'De lengte van de kabel tussen de robot en de besturingskast van de cel', 'De snelheid van de band die de onderdelen aanvoert', 'De grootte van de lens van de camera die boven de band hangt'],
-          answer: 'De kracht en druk die een cobot bij een botsing mag uitoefenen',
+          options: ['Hoe hard hij iemand bij een botsing mag raken', 'Hoe snel zijn camera een mens naast hem herkent', 'Hoe zwaar het product in zijn grijper mag zijn', 'Hoe snel de mensen naast hem kunnen werken'],
+          answer: 'Hoe hard hij iemand bij een botsing mag raken',
           why: 'Contact mag alleen onder grenzen per lichaamsdeel blijven, en dat betekent meestal langzaam bewegen.',
         },
       ],
@@ -1312,10 +1312,10 @@ export default {
       said: 'Wat engineers zeggen: “Een cobot is een robot met een snelheidsbegrenzer. Heb je de takt nodig, scan de zone of zet er een hek om.”',
       recall: [
         {
-          q: 'Een cobot werkt naast mensen en mag daarom alleen langzaam bewegen. De lijn vraagt elke 30 seconden een product. Met welke tijd controleer je of de cobot dat haalt?',
-          options: ['De tijd die de arm op volle snelheid nodig heeft volgens de datasheet', 'De tijd voor één heel product op de lage snelheid, met grijpen en wachten', 'De tijd die een operator nodig heeft om naar de cobot toe te lopen', 'De tijd die de langzaamste andere machine in de lijn nodig heeft'],
-          answer: 'De tijd voor één heel product op de lage snelheid, met grijpen en wachten',
-          why: 'De datasheet noemt een snelheid die hier niet mag. En bewegen is maar een deel: ook grijpen, neerzetten en wachten vullen de 30 seconden. Wie dat vergeet, koopt een cobot die de lijn ophoudt.',
+          q: 'Een cobot gaat naast mensen werken. De lijn vraagt elke 30 seconden een product. De verkoper zegt: “Volgens de datasheet maakt de arm die beweging in 12 seconden, dus ruim op tijd.” Wat vraag je hem?',
+          options: ['Of die 12 seconden na een jaar gebruik nog kloppen', 'Hoe lang één heel product duurt op de snelheid naast mensen', 'Of de arm op drukke dagen nog iets sneller kan bewegen', 'Hoe lang de langzaamste andere machine in de lijn nodig heeft'],
+          answer: 'Hoe lang één heel product duurt op de snelheid naast mensen',
+          why: 'De datasheet noemt de volle snelheid, en die mag naast mensen niet. En bewegen is maar een deel: ook grijpen, neerzetten en wachten vullen de 30 seconden. Wie dat vergeet, koopt een cobot die de lijn ophoudt.',
         },
         {
           q: 'Een cobot kan op verschillende manieren veilig naast mensen werken. Bij welke manier remt hij af als iemand dichterbij komt?',
@@ -2778,15 +2778,15 @@ export default {
       said: 'Wat planners zeggen: “We bevriezen de volgorde vier uur vooruit; daarna komt niemand er meer aan.” Bevriezen betekent: de volgorde verandert niet meer, zodat leveranciers erin kunnen leveren.',
       recall: [
         {
-          q: 'Een lijn moet per dag 200 van A, 100 van B en 100 van C maken, in een kort patroon dat zich herhaalt. Wat moet dat patroon vasthouden?',
-          options: ['De productie van A in de ochtend', 'De takt van het station afzonderlijk, per variant bekeken in de dag', 'De verhouding van de mix, in een patroon zoals A B A C', 'Evenveel van A, B en C'],
-          answer: 'De verhouding van de mix, in een patroon zoals A B A C',
-          why: 'De verhouding is 2 : 1 : 1, dus een kort patroon zoals A B A C houdt de mix vast en wordt de hele dag herhaald.',
+          q: 'Een lijn moet per dag 200 stuks van A, 100 van B en 100 van C maken. Ze bouwt de hele dag in een kort patroon dat zich herhaalt. Welk patroon past daarbij?',
+          options: ['A A A B C, en dan opnieuw', 'A B C, en dan opnieuw', 'A B A C, en dan opnieuw', 'A A B B C C, en dan opnieuw'],
+          answer: 'A B A C, en dan opnieuw',
+          why: 'De verhouding is 2 : 1 : 1. In A B A C zit A twee keer en B en C één keer, dus de mix klopt de hele dag. Met A B C maak je van alles evenveel, en dan kom je A tekort.',
         },
         {
-          q: 'Een lijn legt de bouwvolgorde een tijd van tevoren vast (bevroren volgorde). Welk deel van het proces beschermt dat?',
-          options: ['De takt van de lijn in de volgorde van de stations en operators', 'De robotprogramma’s van de stations', 'De kwaliteitschecks bij de lijn', 'De aanvoer: leveranciers leveren in de bouwvolgorde'],
-          answer: 'De aanvoer: leveranciers leveren in de bouwvolgorde',
+          q: 'Een lijn legt de bouwvolgorde vijf dagen van tevoren vast (bevroren volgorde). Verkoop wil er morgen toch een spoedorder tussen schuiven. Waar gaat het dan het eerst mis?',
+          options: ['Bij de operators: die kennen de spoedorder nog niet', 'Bij de robots: hun programma ligt vijf dagen vast', 'Bij de kwaliteitschecks: die lopen de volgorde na', 'Bij de leveranciers: hun vrachtwagens zijn al geladen'],
+          answer: 'Bij de leveranciers: hun vrachtwagens zijn al geladen',
           why: 'Een leverancier laadt zijn vrachtwagen in de volgorde waarin de lijn bouwt. Verander je de volgorde als hij al onderweg is, dan ligt bij de lijn het verkeerde onderdeel bovenop en mis je het goede.',
         },
         {

@@ -1319,15 +1319,15 @@ export default {
       title: 'Minder spreiding, dichter bij de grens',
       pre: [
         {
-          q: 'Het product van een droger mag hooguit 4,0% vocht bevatten. Betere regeling halveert de spreiding van het vocht. Waar komt het geld vandaan?',
+          q: 'Poeder uit een droger mag hooguit 4,0% vocht bevatten. De fabriek mikt op 3,4% en blijft zo steeds onder die grens. Betere regeling halveert de spreiding van het vocht. Hoe verdient ze daaraan?',
           options: [
-            'Van het lagere energieverbruik van het nieuwe regelsysteem',
-            'Van minder operators die de droger in de gaten moeten houden',
-            'Van minder slijtage aan de droger, zijn ventilatoren en branders door de jaren',
-            'Van dichter bij 4,0% mikken, zodat meer water als product verkocht wordt',
+            'Er wordt minder poeder afgekeurd, want het is minder vaak te nat',
+            'Het poeder wordt droger, en droog poeder brengt meer op',
+            'De droger slijt minder, want hij hoeft minder te regelen',
+            'Ze kan dichter bij de grens mikken en verkoopt meer water mee',
           ],
-          answer: 'Van dichter bij 4,0% mikken, zodat meer water als product verkocht wordt',
-          why: 'Met minder spreiding kun je dichter bij de grens mikken zonder hem te overschrijden. Het extra vocht verkoop je tegen de prijs van poeder.',
+          answer: 'Ze kan dichter bij de grens mikken en verkoopt meer water mee',
+          why: 'Met minder spreiding kun je hoger mikken, bijvoorbeeld op 3,7%, zonder de grens te overschrijden. Het extra vocht verkoop je tegen de prijs van poeder. Minder afkeur levert hier niets op: het poeder was al niet te nat.',
         },
       ],
       parts: [
@@ -2949,15 +2949,15 @@ export default {
           why: 'Twee reactoren wisselen elkaar af. Duurt een batch 6 uur, dan komt er samen elke 3 uur een batch uit. Heeft de vuller 4 uur nodig, dan is de vuller de bottleneck, al lijkt één reactor trager.',
         },
         {
-          q: 'Een fabriek vergelijkt twee opties die voor een verschillend bedrag een verschillend aantal extra tonnen per jaar opleveren. Welk getal zet de twee als eerste naast elkaar?',
-          why: 'De ene optie kost meer maar levert ook meer op, dus de prijs alleen zegt niets. Deel je door de extra tonnen, dan zie je wat elke ton kost. Daarna kijk je nog of de klant die extra tonnen ook echt wil kopen.',
+          q: 'Een fabriek kan op twee manieren meer maken. Optie A kost €300.000 en geeft 1.000 ton extra per jaar. Optie B kost €500.000 en geeft 2.500 ton extra. Alles is te verkopen. Welke lijkt op het eerste gezicht de beste koop?',
+          why: 'Deel het bedrag door de extra tonnen: A kost €300 per ton, B €200. A lijkt goedkoop, maar je krijgt er ook veel minder voor. Daarna kijk je nog of de klant die extra tonnen echt wil kopen.',
           options: [
-            'De totale investering van de duurste van de twee opties',
-            'Het aantal operators dat een optie nodig heeft',
-            'De investering gedeeld door de extra tonnen per jaar',
-            'De afschrijvingsduur van de hele investering',
+            'A, want die investering is het kleinst',
+            'A, want die investering is het snelst terugverdiend',
+            'B, want een extra ton kost daar minder',
+            'B, want een duurdere investering gaat langer mee',
           ],
-          answer: 'De investering gedeeld door de extra tonnen per jaar',
+          answer: 'B, want een extra ton kost daar minder',
         },
         {
           q: 'Een manager wil een klant beloven hoeveel de fabriek per maand kan maken. Welk getal is daarvoor het veiligst?',

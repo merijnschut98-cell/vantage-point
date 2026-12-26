@@ -4004,10 +4004,10 @@ export default {
       title: 'Choosing a joining method: materials, corrosion, disassembly and cost',
       pre: [
         {
-          q: 'Two metals that touch in water work like a battery. The least noble metal then slowly dissolves. Aluminium is less noble than steel. What happens when they get wet together?',
+          q: 'Two metals that touch in water work like a battery. An aluminium plate is fixed with steel bolts and often gets wet. Aluminium is less noble than steel. What happens?',
           options: ['The steel is attacked faster', 'The aluminium is attacked faster', 'Both of them are attacked equally fast', 'They are attacked more slowly than apart'],
           answer: 'The aluminium is attacked faster',
-          why: 'The aluminium gives off particles and so protects the steel. This is called galvanic corrosion. Prevent it by keeping the metals apart with adhesive or a coating, or by keeping the joint dry.',
+          why: 'The least noble metal slowly dissolves. The aluminium gives off particles and so protects the steel. This is called galvanic corrosion. Prevent it by keeping the metals apart with adhesive or a coating, or by keeping the joint dry.',
         },
       ],
       parts: [

@@ -52,8 +52,10 @@ function edit(src, lessonId, q, swaps) {
   if (lesson < 0) throw new Error('lesson not found');
   const start = find(q.q, lesson);
   if (start < 0) throw new Error('question not found');
-  const texts = [q.why, q.answer, q.hint, q.close].filter((x) => typeof x === 'string');
-  const end = Math.max(...texts.map((t) => find(t, start) + t.length + 40));
+  const texts = [q.why, q.answer, q.hint, q.close, ...(q.options || [])].filter((x) => typeof x === 'string');
+  let end = Math.max(...texts.map((t) => find(t, start) + t.length + 40));
+  // The answer (or close) can stand once more right after the options, as the last text of the question.
+  for (const t of [q.answer, q.close]) if (typeof t === 'string') { const again = find(t, end - 60); if (again >= 0 && again < end + 40) end = Math.max(end, again + t.length + 2); }
   let piece = src.slice(start, end);
   for (const [old, now] of swaps) {
     const form = quoted(old).find((x) => piece.includes(x));

@@ -1147,7 +1147,7 @@ export default {
       recall: [
         {
           q: 'Een metalen behuizing heeft gaten aan alle kanten. Nu moet iemand hem vier keer anders vastzetten in de machine. Op een vijfassige machine hoeft dat maar één keer. Wat is de grootste winst?',
-          options: ['De frees kan met een hogere snijsnelheid werken', 'Minder tijd kwijt, en de gaten passen beter bij elkaar', 'Het vastzetten vraagt een goedkopere klem', 'De machine heeft genoeg aan een kleinere spil'],
+          options: ['De frees kan sneller snijden, want hij komt overal beter bij', 'Minder tijd kwijt, en de gaten passen beter bij elkaar', 'De frees slijt minder, want hij maakt één lange snede', 'De machine heeft genoeg aan een kleinere spil'],
           answer: 'Minder tijd kwijt, en de gaten passen beter bij elkaar',
           why: 'Elke keer omspannen kost tijd: losmaken, schoonmaken, vastzetten en uitlijnen. En het stuk ligt daarna nooit precies hetzelfde, dus gaten aan verschillende kanten verschuiven ten opzichte van elkaar. In één opspanning valt dat allebei weg.',
         },
@@ -1165,9 +1165,9 @@ export default {
           why: 'Gekromde vrije vormen vragen een frees die steeds van hoek verandert. Schuine gaten en een vlakke, schuine wand hebben elk één vaste hoek, dus die kunnen prima met 3+2.',
         },
         {
-          q: 'Een machine boort gaten aan twee kanten van een werkstuk. Als niemand het stuk tussendoor losmaakt, klopt de afstand tussen die kanten beter. Hoe komt dat?',
-          options: ['De machine snijdt dan sneller', 'Het gereedschap blijft dan langer scherp', 'De koeling bereikt beide kanten dan beter', 'Opnieuw vastzetten verschuift het stuk een beetje'],
-          answer: 'Opnieuw vastzetten verschuift het stuk een beetje',
+          q: 'Een werkstuk krijgt gaten aan twee kanten. Vandaag boort de machine de ene kant, morgen de andere, met hetzelfde programma. De afstand tussen de kanten klopt net niet. Wat is de waarschijnlijkste oorzaak?',
+          options: ['De machine boort de tweede kant met een botte boor', 'De koeling bereikt de tweede kant van het stuk slechter', 'Het programma is na een nacht iets verlopen', 'Het stuk ligt de tweede keer net anders vast'],
+          answer: 'Het stuk ligt de tweede keer net anders vast',
           why: 'Zet je een stuk opnieuw vast, dan ligt het nooit precies zoals daarvoor. De ene kant is dan net verschoven ten opzichte van de andere. Blijft het stuk zitten, dan meet de machine beide kanten vanaf hetzelfde punt.',
         },
         {
@@ -2270,10 +2270,10 @@ export default {
           why: 'Een frees die is geslepen, is iets dunner. De insteller typt dan de nieuwe straal in en de machine schuift de baan op. Zonder deze correctie moest iemand het hele programma opnieuw maken.',
         },
         {
-          q: 'Een machine moet weten hoe lang elk gereedschap is. Een apart apparaat meet die lengte en stuurt hem zelf door naar de machine. Waarom geeft dat minder botsingen?',
-          options: ['Het maakt de snijkant van het gereedschap scherper', 'Het laat de machine rustiger bewegen', 'Niemand kan zich nog vertypen bij de lengte', 'Het pakt het goede gereedschap uit het magazijn'],
-          answer: 'Niemand kan zich nog vertypen bij de lengte',
-          why: 'Typt iemand 80 in plaats van 180 mm, dan denkt de machine dat het gereedschap korter is dan het is. Ze gaat te diep en botst. Meet en verstuurt een apparaat de lengte, dan kan die fout niet ontstaan.',
+          q: 'Een machine botste. Een operator had de lengte van een gereedschap verkeerd ingetypt: 80 in plaats van 180 mm. Welke maatregel voorkomt dit het best?',
+          options: ['Een tweede operator de ingetypte lengte laten nalezen', 'De machine na een wissel eerst langzaam laten bewegen', 'Een apparaat de lengte laten meten en doorsturen', 'De operators opnieuw leren hoe ze een lengte intypen'],
+          answer: 'Een apparaat de lengte laten meten en doorsturen',
+          why: 'Met 80 mm denkt de machine dat het gereedschap korter is dan het is, dus ze gaat te diep. Meet en verstuurt een apparaat de lengte, dan typt niemand meer en kan die fout niet ontstaan. Een tweede paar ogen helpt, maar ziet ook weleens iets over het hoofd.',
         },
         {
           q: 'Midden in een serie komt er een nieuw gereedschap in de machine. Klopt de ingevoerde lengte niet, dan kan het te diep zakken. Welke stap vangt dat op voor de eerste snede?',
@@ -3047,10 +3047,10 @@ export default {
           why: 'Sneller snijden scheelt tijd op de machine. Maar de snijkant is dan eerder bot, dus je koopt er meer en staat vaker stil om te wisselen. Eerst wint de tijdwinst, later winnen die kosten. Ertussenin zit de goedkoopste snelheid.',
         },
         {
-          q: 'Sneller snijden scheelt machinetijd, maar dan moet je de snijkant vaker wisselen. Een werkplaats maakt het wisselen veel korter. Waarom kan ze nu ook sneller gaan snijden?',
-          options: ['Omdat de koeling beter werkt na een korte wissel', 'Omdat vaker wisselen nu veel minder tijd en geld kost', 'Omdat de spil meer vermogen krijgt na een wissel', 'Omdat de snijkant harder blijft na een korte wissel'],
-          answer: 'Omdat vaker wisselen nu veel minder tijd en geld kost',
-          why: 'Tijdens een wissel staat de dure machine stil. Duurt dat korter, dan is vaker wisselen minder erg en win je meer met sneller snijden. De goedkoopste snelheid, de economische snijsnelheid, ligt dan dus hoger.',
+          q: 'Een werkplaats snijdt op de goedkoopste snelheid. Dan wordt het wisselen van een versleten snijkant veel korter: 1 minuut in plaats van 5. Wat kan ze nu het best met de snijsnelheid doen?',
+          options: ['Gelijk houden, want de snijkant slijt nog even hard', 'Verhogen, want vaker wisselen kost nu veel minder', 'Verlagen, want dan hoeft de snijkant nog minder vaak gewisseld', 'Verhogen, want een nieuwe snijkant blijft nu langer scherp'],
+          answer: 'Verhogen, want vaker wisselen kost nu veel minder',
+          why: 'Sneller snijden scheelt machinetijd, maar de snijkant slijt sneller. Tijdens een wissel staat de dure machine stil. Duurt dat korter, dan is vaker wisselen minder erg en ligt de goedkoopste snelheid, de economische snijsnelheid, hoger. De slijtage zelf verandert niet.',
         },
         {
           q: 'Een dure hardmetalen frees vervangt een goedkope. De economische standtijd is hoe lang je een snijkant het beste kunt gebruiken voor de laagste kosten. Wat gebeurt daarmee?',
@@ -3574,9 +3574,9 @@ export default {
           why: 'Veel cijfers op het display zeggen niets over hoe goed je meet. Je drukt de ene keer harder dan de andere, of houdt hem net schuin. Met een gauge R&R, een test van het hele meetsysteem, zie je hoe groot die verschillen zijn.',
         },
         {
-          q: 'De maten van een onderdeel lopen uiteen, en een afdeling wil het proces verbeteren. Of het meten zelf betrouwbaar is, heeft al jaren niemand getest. Wat is de verstandigste eerste stap?',
-          options: ['Het proces meteen bijstellen op de gemeten afwijking', 'Een duurdere meetmachine kopen voor deze maat', 'Eerst testen hoe goed het meten zelf is', 'Andere operators het meetwerk laten doen'],
-          answer: 'Eerst testen hoe goed het meten zelf is',
+          q: 'De maten van een onderdeel lopen uiteen, en een afdeling wil het proces verbeteren. Ze meet al jaren met hetzelfde apparaat, en daar klaagde nooit iemand over. Wat is de verstandigste eerste stap?',
+          options: ['Het proces bijstellen op het gemiddelde van de metingen', 'Een duurdere meetmachine kopen voor deze maat', 'Nagaan hoeveel van het verschil uit het meten komt', 'Meer stukken per uur meten, zodat je sneller iets ziet'],
+          answer: 'Nagaan hoeveel van het verschil uit het meten komt',
           why: 'Misschien verschillen niet de stukken, maar de metingen. Dan stel je een goed proces bij en maak je het slechter. Laat een paar mensen dezelfde stukken een paar keer meten: dat is een gauge R&R, en die is snel gedaan.',
         },
         {

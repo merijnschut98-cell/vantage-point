@@ -2739,9 +2739,9 @@ export default {
           hint: 'Stel je het moment voor dat het misgaat: welke vragen wil je dan niet meer hoeven te bespreken?',
           options: [
             'Wie besluit om terug te gaan, wanneer, en hoelang dat duurt',
-            'Wat het nieuwe systeem gekost heeft en wie de rekening betaalt',
-            'Welke nieuwe functies erin zitten en wie die heeft getest',
-            'Welke mensen het systeem gebruiken en wat ze ermee mogen',
+            'Hoeveel het teruggaan kost en wie de rekening krijgt',
+            'Hoe het team de fouten in het nieuwe systeem oplost',
+            'Wie na afloop uitzoekt waarom het nieuwe systeem faalde',
           ],
           answer: 'Wie besluit om terug te gaan, wanneer, en hoelang dat duurt',
           why: 'Om drie uur ’s nachts wil niemand nog vergaderen over de vraag of het erg genoeg is. Staat vast wie beslist, bij welk teken en hoelang teruggaan duurt, dan weet je ook wanneer het uiterlijk moet. Oefen het plan een keer.',

@@ -2653,9 +2653,9 @@ export default {
           why: 'People who never hear anything back think reporting is pointless and do not do it next time. Then the problems the steering group could have solved are left too. So a no with a reason is better than silence.',
         },
         {
-          q: 'A grid operator has the boards of three workstreams spread over three rooms and escalations take weeks. Which space solves that best?',
-          options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group for each workstream, with a sponsor of its own', 'An obeya: one room where all the programme’s boards hang together'],
-          answer: 'An obeya: one room where all the programme’s boards hang together',
+          q: 'In a grid operator’s programme three workstreams know little about each other. A problem that affects all three takes weeks to reach the right person. What helps most?',
+          options: ['An extra stand-up of fifteen minutes within the workstreams', 'A digital archive that holds the programme’s decisions', 'A separate steering group and sponsor per workstream', 'An obeya, with the boards of the three side by side'],
+          answer: 'An obeya, with the boards of the three side by side',
           why: 'An obeya, “big room”, shows everything in one place, so problems surface quickly. Extra meetings or archives do not make problems visible.',
         },
       ],

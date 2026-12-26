@@ -2095,10 +2095,10 @@ export default {
       title: 'Tracking benefits across the portfolio',
       pre: [
         {
-          q: 'Three projects at one plant each claim the same €200k saving in overtime. What is the most likely problem?',
-          options: ['Double counting: the same saving is claimed more than once', 'The saving is too small to be worth tracking', 'The projects should have been merged into one project', 'Overtime cannot be measured reliably enough in a plant like this'],
-          answer: 'Double counting: the same saving is claimed more than once',
-          why: 'The overtime can only fall once. If three projects each say they did it, it looks like €600k, while €200k was saved. If the management counts on that higher amount, it runs short of money. So agree which project may count which part.',
+          q: 'Three projects at one plant each report a saving of €200k in overtime. Management counts on €600k. In the books, overtime is €200k lower than last year. What is the most likely?',
+          options: ['The three projects count the same overtime', 'The saving is there, but has not been booked yet', 'Two of the three projects have saved nothing', 'The overtime is measured too roughly in the books'],
+          answer: 'The three projects count the same overtime',
+          why: 'The overtime can only fall once. If three projects each say they did it, it looks like €600k, while €200k was saved. That is called double counting. So agree which project may count which part.',
         },
       ],
       parts: [
@@ -2313,10 +2313,10 @@ export default {
           why: 'He knows the real amount and still names a higher one. That is called strategic misrepresentation. With optimism someone still believes his own number. The difference matters: optimism improves with experience from other projects, but here someone has to ask for proof.',
         },
         {
-          q: 'You estimate how long a new project will take. People are often too optimistic about their own plan. What do you look at for a more honest estimate?',
-          options: ['At the plan of this project, worked out task by task', 'At the judgement of the engineer with the most experience', 'At how long similar projects have really taken', 'At projects of satisfied customers the supplier mentions'],
-          answer: 'At how long similar projects have really taken',
-          why: 'The setbacks are already in there, and you forget those in your own plan. This is called reference class forecasting. Researcher Daniel Kahneman and his team expected a draft textbook in 18 to 30 months. It took some 8 years, and similar teams had also needed 7 to 10 more years.',
+          q: 'You must estimate today how long a new project will take. You can look closely at one thing. What gives the most honest estimate?',
+          options: ['The plan of this project, worked out task by task', 'The judgement of the engineer with the most experience', 'The real duration of projects that resemble this one', 'The projects of customers that the supplier mentions'],
+          answer: 'The real duration of projects that resemble this one',
+          why: 'The setbacks are already in the real duration, and you forget those in your own plan, however precise. This is called reference class forecasting. Researcher Daniel Kahneman and his team expected a draft textbook in 18 to 30 months. It took some 8 years.',
         },
         {
           q: 'A case promises €640k a year from packing automation. Your last comparable projects promised €2.0M between them and delivered €1.5M. Which yearly benefit should the case use?',

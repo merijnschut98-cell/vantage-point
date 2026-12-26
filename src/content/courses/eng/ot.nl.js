@@ -1401,13 +1401,13 @@ export default {
         {
           "q": "Een waarde komt bij het MES aan met de kwaliteitsvlag “slecht”. Wat moet het MES doen?",
           "options": [
-            "Opslaan als slecht en buiten de berekeningen houden",
-            "Gebruiken, want de PLC heeft de waarde gestuurd",
-            "Corrigeren met het gemiddelde van de vorige waarden",
+            "Hem bewaren, maar niet meenemen in de berekeningen",
+            "Hem weggooien, zodat hij de cijfers niet vervuilt",
+            "Hem vervangen door het gemiddelde van de vorige waarden",
             "De lijn stilzetten tot iemand de sensor heeft gecontroleerd"
           ],
-          "answer": "Opslaan als slecht en buiten de berekeningen houden",
-          "why": "Een kwaliteitsvlag zegt of je een waarde kunt vertrouwen. Een slechte waarde blijft bewaard als feit over de sensor, maar mag niet in productie- of OEE-cijfers terechtkomen."
+          "answer": "Hem bewaren, maar niet meenemen in de berekeningen",
+          "why": "Een kwaliteitsvlag zegt of je een waarde kunt vertrouwen. Een slechte waarde mag niet in productie- of OEE-cijfers terechtkomen. Gooi je hem weg, dan zie je later niet meer dat er iets met de sensor was."
         }
       ],
       "practice": [

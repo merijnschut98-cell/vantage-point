@@ -2739,9 +2739,9 @@ export default {
           hint: 'Picture the moment it goes wrong: which questions do you not want to be discussing then?',
           options: [
             'Who decides to go back, when, and how long that takes',
-            'What the new system has cost and who pays the bill',
-            'Which new functions are in it and who tested them',
-            'Which people use the system and what they may do with it',
+            'What it costs to go back and who gets the bill',
+            'How the team solves the faults in the new system',
+            'Who finds out afterwards why the new system failed',
           ],
           answer: 'Who decides to go back, when, and how long that takes',
           why: 'At three in the morning nobody wants to hold a meeting about whether it is bad enough. If it is fixed who decides, at which sign and how long going back takes, you also know the latest moment for it. Practise the plan once.',

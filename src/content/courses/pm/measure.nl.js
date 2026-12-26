@@ -1327,10 +1327,10 @@ export default {
       said: 'Wat je hoort in projecten: “Het gemiddelde is negen dagen. Dat is binnen de belofte, dus wat is het probleem?”',
       recall: [
         {
-          q: 'Je kiest de hoofdmaat voor het offerteproject. De klanteis is “een offerte binnen 10 werkdagen”. Welke maat past het best?',
-          options: ['De gemiddelde doorlooptijd van de offertes', 'Het aantal offertes dat per week wordt verstuurd', 'De gemiddelde bewerkingstijd van de planners per offerte', 'Het aandeel offertes dat binnen 10 werkdagen is verstuurd'],
-          answer: 'Het aandeel offertes dat binnen 10 werkdagen is verstuurd',
-          why: 'De klant wil zijn offerte binnen 10 dagen, dus je telt hoe vaak dat lukt. Is het gemiddelde 9 dagen, dan kunnen er nog steeds klanten zijn die 20 dagen wachten. Aantallen en werktijd zeggen niets over dat wachten.',
+          q: 'Klanten willen hun offerte binnen 10 werkdagen. Gemiddeld duurt het er nu 9. Toch komen er klachten. Welke hoofdmaat kies je voor je project?',
+          options: ['De gemiddelde doorlooptijd, met 8 dagen als doel', 'Het aantal offertes dat per week wordt verstuurd', 'De tijd die planners per offerte echt aan het werk zijn', 'Het aandeel offertes dat op tijd wordt verstuurd'],
+          answer: 'Het aandeel offertes dat op tijd wordt verstuurd',
+          why: 'De klant wil zijn offerte binnen 10 dagen, dus je telt hoe vaak dat lukt. Een gemiddelde van 9 dagen, of van 8, kan nog steeds klanten verbergen die 20 dagen wachten. Aantallen en werktijd zeggen niets over dat wachten.',
         },
         {
           q: 'Je hebt van 120 offertes gemeten hoe lang ze duurden, en zet die tijden van kort naar lang op een rij. Je zoekt de tijd waarbinnen 85% klaar was. Op welke plaats in de rij staat die?',

@@ -1542,25 +1542,25 @@ export default {
       said: 'What you hear in a portfolio meeting: “It is called an epic now, but it is still our old project with a new label.”',
       recall: [
         {
-          q: 'You first test a new website on a small scale. Beforehand you wrote down: if at least 60% of customers are willing to follow their application online, we build on. It turns out to be 62%. What is the best advice to management?',
+          q: 'You first test a new website on a small scale. Beforehand you agreed: if at least 60% of customers want to follow their application online, we build on. It turns out to be 62%. The director finds that tight. What do you advise?',
           options: [
-            'Test once more on a small scale, because 62% is barely enough',
-            'Stop, because almost four in ten customers do not do it',
-            'Build on, because the agreed limit has been reached',
-            'Put the limit at 62%, so that the trial has just succeeded',
+            'Test once more on a small scale, because 62% may be chance',
+            'Stop, because almost four in ten customers do not want it',
+            'Build on, because beforehand we found 60% enough',
+            'Build on once 70% of the customers want it',
           ],
-          answer: 'Build on, because the agreed limit has been reached',
+          answer: 'Build on, because beforehand we found 60% enough',
           why: 'You agreed beforehand what was enough, and that has been reached. Another trial takes time and does not change the decision. Moving the limit afterwards makes it worthless: then you can always get a figure that suits you.',
         },
         {
-          q: 'A company is researching the costs and benefits of nine big plans at once. It can carry out just three a year. People complain that the research takes forever. Which measure helps best?',
+          q: 'A company is researching the costs and benefits of nine big plans. It can carry out three a year. People complain that the research takes forever. Which measure helps best?',
           options: [
             'Hire more people to research the nine plans faster',
             'Leave new plans until the yearly round about money',
             'Make a second board that holds the small plans',
-            'Research a few plans at most, and then start a new one',
+            'Take on three plans at most, and let the rest wait',
           ],
-          answer: 'Research a few plans at most, and then start a new one',
+          answer: 'Take on three plans at most, and let the rest wait',
           why: 'Six of the nine plans will be left lying anyway, and by then the figures are out of date. With fewer at once each plan is researched sooner and you waste less work. Putting more people on it just makes the pile of researched plans higher.',
         },
         {
@@ -1803,12 +1803,12 @@ export default {
           q: 'A director wants to spend all of this half year’s money on today’s product. New ideas come “if we have time left”. Which agreement about the money prevents that nothing new ever comes?',
           options: [
             'A fixed share of the money goes to ideas for later',
-            'A fixed share of the money goes to technical upkeep',
-            'Big plans go to management first for a decision',
-            'The business leaders join the planning days and demos',
+            'New ideas get the money that is left over at the end',
+            'New ideas get priority as soon as they are well worked out',
+            'Management looks at the new ideas at the end of the year',
           ],
           answer: 'A fixed share of the money goes to ideas for later',
-          why: 'There is hardly ever time left, so without a fixed share nothing new comes and someone else overtakes you. SAFe calls this investment horizons: money for what is new, what runs now and what stops. The other agreements say nothing about now or later.',
+          why: 'There is hardly ever money or time left, so without a fixed share nothing new comes and someone else overtakes you. SAFe calls this investment horizons: money for what is new, what runs now and what stops. Without money nobody works out an idea well either.',
         },
         {
           q: 'For half a year eight teams have spent 85% of their time on new functions and just 5% on the technical base underneath. Measurement data comes in wrong more and more often. Which change tackles the cause best?',
@@ -2674,14 +2674,14 @@ export default {
       title: 'Setting up and steering a hybrid approach',
       pre: [
         {
-          q: 'A grid operator decides today whether to order 200 new stations. Management goes through a list of 36 documents, and they are all there. Nobody asks about the trials of the last few months. What is most lacking in this decision?',
+          q: 'A grid operator decides today whether to order 200 new stations. Management goes through a list of 36 documents, and they are all there. “Then we can sign,” says the director. What do you ask first?',
           options: [
-            'A second decision, so that management can choose more often',
-            'More documents, so that management does not overlook anything',
-            'What the trials showed, and so what may still go wrong',
-            'A signature from the supplier underneath the design',
+            'Whether there are documents that are not on the list',
+            'Whether the right people have signed the documents',
+            'What went wrong when a station was tried out',
+            'Whether the supplier can deliver the 200 stations at once',
           ],
-          answer: 'What the trials showed, and so what may still go wrong',
+          answer: 'What went wrong when a station was tried out',
           why: 'All the papers can be right while the station failed in a trial. After the order such a fault has to be repaired two hundred times. That is why management must now hear what was tested. Another signature or more paper does not tell them that.',
         },
       ],
@@ -3388,12 +3388,12 @@ export default {
           q: 'Eight teams build one product together. One team makes all the links with other systems. Almost every customer wish has to go through it and waits there. What tackles the cause?',
           options: [
             'An extra weekly meeting between the teams and that one team',
-            'An extra supervisor for the team who tracks which wishes are waiting',
-            'Teach the teams to make the links they need themselves',
+            'Put more people in that one team, so it goes faster',
+            'Teach the other teams to make the links they need',
             'A bigger board on which the waiting wishes can be seen',
           ],
-          answer: 'Teach the teams to make the links they need themselves',
-          why: 'Teams wait because there is something they may not or cannot make themselves. If you take that away, there is nothing left to have meetings about. A board or extra meetings just manage the waiting better. It does take time: the teams have to learn it.',
+          answer: 'Teach the other teams to make the links they need',
+          why: 'Teams wait because there is something they may not or cannot make themselves. If you take that away, there is nothing left to wait for. A bigger team shortens the queue, but the queue stays. Learning does take time.',
         },
       ],
       parts: [
@@ -3724,14 +3724,14 @@ export default {
       said: 'What you hear from a senior developer: “We have SAFe, so we are agile. It says so in the annual report.”',
       recall: [
         {
-          q: 'A training firm sells courses in SAFe, an approach that has many teams plan together. The same firm advises a client on whether SAFe works well there. Which criticism fits best here?',
+          q: 'A client doubts whether SAFe, an approach that has many teams plan together, fits there. He asks the firm that would give his people the SAFe courses. It says: yes. What is the best objection to that advice?',
           options: [
             'SAFe is heavy, with many extra jobs above the teams',
-            'Those who sell SAFe also judge here whether SAFe works',
+            'The firm itself earns money from it by saying yes',
             'A plan for ten weeks soon becomes a fixed promise',
             'Management imposes SAFe, while teams should choose',
           ],
-          answer: 'Those who sell SAFe also judge here whether SAFe works',
+          answer: 'The firm itself earns money from it by saying yes',
           why: 'If the firm says “it does not work”, it sells no more courses. It may still be right, but have someone else look too. The other three are also well-known criticism of SAFe, but are not about who is judging.',
         },
         {

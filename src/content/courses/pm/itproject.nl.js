@@ -1823,13 +1823,13 @@ export default {
         {
           q: 'Een bedrijf huurt software en wil na twee jaar weg. De leverancier geeft de gegevens pas na maanden terug, in een vorm die niemand kan lezen. Welke afspraak ontbrak er in het contract?',
           options: [
-            'Hoe vaak de software mag uitvallen (SLA)',
-            'Wat er met persoonsgegevens mag gebeuren (verwerkersovereenkomst)',
-            'Wat er gebeurt met je gegevens als je stopt (exitclausule)',
-            'Wanneer je een deel van de prijs betaalt (mijlpaalbetaling)',
+            'Een SLA: hoe snel de leverancier iets moet oplossen',
+            'Een verwerkersovereenkomst: wat hij met je gegevens mag',
+            'Een exitclausule: wat je meekrijgt bij het einde',
+            'Een mijlpaalbetaling: wanneer je welk deel betaalt',
           ],
-          answer: 'Wat er gebeurt met je gegevens als je stopt (exitclausule)',
-          why: 'Zonder die afspraak zit je vast, ook als het contract is afgelopen. Regel dus vooraf in welke vorm je de gegevens krijgt, hoe snel en voor hoeveel geld. Op het moment dat je weg wilt, heb je weinig meer te onderhandelen.',
+          answer: 'Een exitclausule: wat je meekrijgt bij het einde',
+          why: 'Zonder die afspraak zit je vast, ook als het contract is afgelopen. Regel dus vooraf in welke vorm je de gegevens krijgt, hoe snel en voor hoeveel geld. Een verwerkersovereenkomst gaat over de bescherming van persoonsgegevens, niet over een bruikbare kopie voor jou.',
         },
         {
           q: 'Een bedrijf huurt drie pakketten via internet. In welk geval eist de privacywet (AVG) een extra contract met de leverancier, een verwerkersovereenkomst?',
@@ -2772,14 +2772,14 @@ export default {
           why: 'Dit laat zien dat het werk loopt, ook op het moeilijkste moment van de maand. Een datum in het plan is gekozen toen niemand nog wist hoe het zou gaan. Een lager aantal meldingen is een goed teken, maar zegt nog niet of de boekhouding klopt.',
         },
         {
-          q: 'Een fabriek werkt net met een nieuw systeem. De scanner kan een nummer niet lezen, dus de planners typen het iedere keer over. Het werk loopt gewoon door. Waarom moeten ze dit toch melden?',
+          q: 'Een fabriek werkt net met een nieuw systeem. De scanner kan een nummer niet lezen, dus de planners typen het over. Het werk loopt gewoon door. Hoort dit op de lijst met problemen?',
           options: [
-            'Omdat het adviesbureau per melding van de planners wordt betaald',
-            'Omdat niemand de scanner maakt als niemand weet dat het misgaat',
-            'Omdat de wet zegt dat je omwegen moet opschrijven',
-            'Omdat veel meldingen over een nieuw systeem goed staan',
+            'Nee, want de planners hebben het zelf al opgelost',
+            'Ja, want met overtypen gaat er vroeg of laat een nummer mis',
+            'Nee, want de lijst is voor problemen die het werk stilleggen',
+            'Ja, want met een lange lijst krijg je het adviesbureau weer aan het werk',
           ],
-          answer: 'Omdat niemand de scanner maakt als niemand weet dat het misgaat',
+          answer: 'Ja, want met overtypen gaat er vroeg of laat een nummer mis',
           why: 'Wie iedere dag een nummer overtikt, maakt vroeg of laat een tikfout, en dan ligt de verkeerde partij bij een klant. Maar het werk loopt, dus niemand klaagt. Pas als het op de lijst staat, gaat iemand de scanner maken.',
         },
         {
@@ -3448,14 +3448,14 @@ export default {
       said: 'Wat je hoort van een HR-manager: “Geef iedereen gewoon de volledige training. Dan kunnen ze elkaar vervangen.”',
       recall: [
         {
-          q: 'Een fabriek werkt net met een nieuw systeem. Ervaren collega’s die het goed kennen, helpen de eerste weken aan de lijn. Ze werken allemaal overdag, maar de lijnen draaien ook ’s nachts. Wat regel je?',
+          q: 'Een fabriek draait dag en nacht en werkt net met een nieuw systeem. Acht ervaren collega’s die het goed kennen, helpen de eerste weken aan de lijn. Hoe zet je ze in?',
           options: [
-            'Een deel van die collega’s werkt de eerste weken ’s nachts',
-            'De nachtploeg krijgt het nummer van de helpdesk en een kaartje',
-            'Die collega’s lopen ’s ochtends de problemen van de nacht na',
-            'Een adviseur geeft de nachtploeg in week vier nog een training',
+            'Een paar ’s nachts, ook al zijn er dan minder overdag',
+            'Overdag, met een telefoonnummer voor de nachtploeg',
+            'Overdag, en ’s ochtends lopen ze de nacht na',
+            'Overdag, want dan zijn er de meeste mensen te helpen',
           ],
-          answer: 'Een deel van die collega’s werkt de eerste weken ’s nachts',
+          answer: 'Een paar ’s nachts, ook al zijn er dan minder overdag',
           why: 'Om drie uur ’s nachts heb je iemand naast je nodig, geen telefoonnummer. De nacht heeft bovendien minder mensen om op terug te vallen. ’s Ochtends de problemen nalopen helpt ook, maar dan heeft de ploeg er al een nacht mee gezeten.',
         },
         {

@@ -1747,15 +1747,15 @@ export default {
           "why": "The money that is gone does not come back whatever you decide. Only what finishing still costs and still returns belongs in the choice; comparing with what the cell has already cost still counts the money already spent."
         },
         {
-          "q": "The client stops a project after four months that was agreed for nine. You have to draw up the final invoice. Which part of the contract says what the client now pays?",
+          "q": "The client stops a project after four months that was agreed for nine. You draw up the final invoice. Where do you look up what they have to pay now?",
           "options": [
-            "The project charter, because it holds the scope, roles and planning of the project",
-            "The business case, because it says what the project was allowed to cost and return",
-            "The early termination clause, which says what the client pays if it stops before the end",
-            "The agreements on the project archive, because they say how long the documents have to be kept"
+            "In the project charter, with the project planning",
+            "In the business case, with the costs of the project",
+            "In the contract, in the early termination clause",
+            "In the contract, with the price for nine months"
           ],
-          "answer": "The early termination clause, which says what the client pays if it stops before the end",
-          "why": "The early termination clause says what is invoiced after a premature stop, often the work done plus a notice period. Who decides to stop is the steering group’s business, not the contract’s."
+          "answer": "In the contract, in the early termination clause",
+          "why": "The early termination clause says what is invoiced after a premature stop, often the work done plus a notice period. The price for nine months no longer applies. Who decides to stop is the steering group’s business, not the contract’s."
         },
         {
           "q": "A project is putting three machines together in one work cell. Halfway through, the steering group decides to stop it. What do you do first?",
@@ -2838,15 +2838,15 @@ export default {
       "title": "Lessons that travel",
       "pre": [
         {
-          "q": "Your consultancy has a shared folder with 140 lessons from old projects. Nobody reads them. Where must a lesson end up to really be used?",
+          "q": "Your consultancy has a folder with 140 lessons from old projects. Nobody reads them. You have a new lesson: ask for access to the client’s systems before the start. Where do you put it?",
           "options": [
-            "In a second folder of lessons, better organised by subject and by client",
-            "In the firm’s monthly newsletter, so colleagues read it",
-            "In the template or checklist that the next project uses anyway",
-            "In the firm’s annual report, under last year’s results"
+            "In the folder, with a clear title and a search word",
+            "In the newsletter, so that colleagues read it this month",
+            "In the checklist that your projects begin with",
+            "In your final report, with this project’s recommendations"
           ],
-          "answer": "In the template or checklist that the next project uses anyway",
-          "why": "A lesson that sits in the work itself is applied without anyone having to look it up."
+          "answer": "In the checklist that your projects begin with",
+          "why": "A lesson that sits in the work itself is applied without anyone having to look it up. A newsletter may be read, but is forgotten when the next project starts in six months."
         }
       ],
       "parts": [
@@ -3925,13 +3925,13 @@ export default {
         {
           "q": "You advise a follow-on project that your firm would deliver. How do you handle the conflict of interest?",
           "options": [
-            "Don’t mention it, because the client knows you earn from it anyway",
-            "Let a colleague give the advice instead, so the client does not have to hear it from you directly",
-            "Mention it and also give the options that the client does it themselves or asks another firm",
-            "Give a discount on the follow-on project, so your interest and the client’s are in balance"
+            "Mention it, and explain why your firm is the best choice",
+            "Have a colleague give the advice, so it does not come from you",
+            "Mention it, and also show the choices without your firm",
+            "Give a discount, so that you earn less from it"
           ],
-          "answer": "Mention it and also give the options that the client does it themselves or asks another firm",
-          "why": "Openness and real alternatives make your advice credible, even if it means more work for you."
+          "answer": "Mention it, and also show the choices without your firm",
+          "why": "Openness and real alternatives make your advice credible: the client can also do it themselves or ask another firm. If you mention your interest and then promote your own firm, they still have nothing to choose from."
         },
         {
           "q": "Your assignment is finished. The client asks whether you will stay, but neither of you knows yet whether there is still work for you. Which choice do you put to them?",

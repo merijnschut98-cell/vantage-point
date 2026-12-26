@@ -1399,13 +1399,13 @@ export default {
         {
           "q": "A value arrives at the MES with the quality flag “bad”. What should the MES do?",
           "options": [
-            "Store it as bad and keep it out of calculations",
-            "Use it as normal, because the PLC sent it to the MES",
-            "Correct it with the average of the last values",
+            "Keep it, but leave it out of the calculations",
+            "Throw it away, so it does not spoil the figures",
+            "Replace it with the average of the last values",
             "Stop the line until someone checks the sensor"
           ],
-          "answer": "Store it as bad and keep it out of calculations",
-          "why": "A quality flag tells you whether to trust a value. A bad value is kept as a fact about the sensor, but it must not feed output or OEE figures."
+          "answer": "Keep it, but leave it out of the calculations",
+          "why": "A quality flag tells you whether to trust a value. A bad value must not feed output or OEE figures. If you throw it away, you can no longer see later that something was wrong with the sensor."
         }
       ],
       "practice": [

@@ -5,7 +5,7 @@
 // Two signs, on questions with one right option (mc, best), in the modules that are open:
 //   word    a content word of at least 5 letters stands in the question and in the right option, and in no wrong one
 //   length  the right option is clearly (15 percent) the longest
-// About one in five of them really gives itself away (26 December), so read the list without the reasons first.
+// About three in ten of them really give themselves away (read cold, 26 December), so read the list without the reasons first.
 // How to repair: docs/superpowers/content/briefs/clear-questions.md and short-banks.md ("Something to think about").
 import { pathToFileURL } from 'node:url';
 import { MODULES, loadModule, isComing } from '../src/content/courses/index.js';

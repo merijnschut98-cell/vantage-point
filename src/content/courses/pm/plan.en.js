@@ -906,14 +906,14 @@ export default {
       said: 'What you hear in projects: “I want to know now what happens in month eight. Down to the week.”',
       recall: [
         {
-          q: 'The steering group agreed that the end date may slip by one week at most. You now see that a late supplier will move it by three weeks. The reserve in your schedule is used up. What do you do first?',
+          q: 'The steering group agreed that the end date may slip by one week at most. A supplier is late, and you now expect a delay of three weeks. The reserve in your schedule is used up. What do you do first?',
           options: [
-            'You report it once the week has passed, so that you raise no false alarm',
-            'You report now to the steering group that the agreed margin will not hold',
-            'You adjust the schedule and let the sponsor know afterwards',
-            'You ask the team to catch up the three weeks with overtime',
+            'Wait a week to see if the supplier catches up, and then report it',
+            'Report now to the steering group that you will miss the margin',
+            'Make a new schedule yourself and hand it out to the team',
+            'Ask the team to catch up the three weeks with overtime',
           ],
-          answer: 'You report now to the steering group that the agreed margin will not hold',
+          answer: 'Report now to the steering group that you will miss the margin',
           why: 'When you see that you will go outside the agreed margin, you report it at once, so the steering group can still choose. You may not adjust the schedule yourself. Overtime is an option to put to them, not a replacement for the report.',
         },
         {
@@ -1961,15 +1961,15 @@ export default {
           why: 'The experienced people have to train the new ones and get less work done themselves. And with more people there is more to coordinate. That is called Brooks’s law: adding people to a late software project makes it later.',
         },
         {
-          q: 'At each report you note when the pilot is expected to start. That date has now moved by a week four times in a row. Yet the team reports “green” every time. What does that mean?',
+          q: 'At each report you note when the pilot is expected to start. That date has now moved by a week four times in a row. The team reports “green”, because the end date of the project is still achievable. What do you think?',
           hint: 'Ask what four reports in a row say that one report cannot.',
           options: [
-            'Normal: the date moves along with small deviations that belong to the work',
-            'A calm picture: the schedule adjusts itself, so the pilot is still on track',
-            'No problem as long as the baseline end date stays achievable',
-            'An early alarm: the pilot keeps slipping further, even with nobody reporting red',
+            'Rightly green: the end date counts, and that has not changed',
+            'Rightly green: moving by a week is part of this kind of work',
+            'Not green: the team must put the old start date back in',
+            'Not green: moving four times has a cause that is still there',
           ],
-          answer: 'An early alarm: the pilot keeps slipping further, even with nobody reporting red',
+          answer: 'Not green: moving four times has a cause that is still there',
           why: 'A week later once can be chance. Four times in a row has a cause, and it has not gone away. Discuss it now, because later the delay is too big to make up. Such a list of expected dates is called a milestone trend analysis.',
         },
         {
@@ -2821,15 +2821,15 @@ export default {
           why: 'With unrelated tasks one turns out worse and another better, and that helps. Here one late supplier affects all three. So the setbacks come together. A simulation that does not know that makes the same mistake.',
         },
         {
-          q: 'A colleague says about a four-month improvement project: “Done on 1 July.” How sure that is, they do not say. What do you do best?',
+          q: 'A colleague says about a four-month improvement project: “Done on 1 July.” You are making the schedule for the steering group. What do you do best?',
           options: [
-            'Ask how sure they are and ask for a date with an 80% chance',
-            'Demand that a full simulation comes first',
-            'Accept the date, because a probability is superfluous on small projects',
-            'Extend the date by two weeks without explanation',
+            'Ask them which date they will make with 80% certainty',
+            'Have them make a full simulation of the project first',
+            'Take over the date, because they know the work best',
+            'Add two weeks to it yourself, because projects overrun',
           ],
-          answer: 'Ask how sure they are and ask for a date with an 80% chance',
-          why: 'With 1 July one person thinks “certain” and another “if everything goes well”. If you ask for the best, the normal and the worst case, you hear that difference. For four months of work a simulation is too much trouble.',
+          answer: 'Ask them which date they will make with 80% certainty',
+          why: 'With 1 July one person thinks “certain” and another “if everything goes well”. If you ask for the date with 80% certainty, the steering group knows what is being promised. Adding weeks yourself is guessing, and for four months of work a simulation is too much trouble.',
         },
       ],
       situation: {
@@ -3785,14 +3785,14 @@ export default {
           hint: 'First work out what is really left for the project.',
         },
         {
-          q: 'According to your schedule the engineer has twelve hours more work than time in week 4. The end date may not move. The task causing it can be two weeks later without consequences. What do you do?',
+          q: 'According to your schedule the engineer has twelve hours more work than time in week 4. The end date may not move. One of the tasks in that week need not be done until the end of week 6. What do you do?',
           options: [
-            'Move tasks until nobody has too much, even if the end moves later',
-            'Add a second engineer and have them split the task between them',
-            'Move the task within that room, so it lands in weeks 5 and 6',
-            'Agree directly with the engineer that they work overtime in week 4',
+            'Move the engineer’s tasks by a week, and the end with them',
+            'Bring in a second engineer and split the tasks',
+            'Plan that one task later, in weeks 5 and 6',
+            'Agree with the engineer that they work overtime',
           ],
-          answer: 'Move the task within that room, so it lands in weeks 5 and 6',
+          answer: 'Plan that one task later, in weeks 5 and 6',
           why: 'The task has room, so moving it removes the peak without changing the end date. Moving until the end slips is not allowed here, a second engineer costs money and learning time, and agreeing overtime bypasses their manager.',
         },
         {

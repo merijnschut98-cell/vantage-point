@@ -583,10 +583,10 @@ export default {
           why: 'In Flixborough (1974) bezweek zo’n tijdelijke leiding, en kwamen 28 mensen om. “Het is maar voor even” voelt klein, dus de controle schiet erbij in. Spreek daarom vooraf een toets, een einddatum en een eigenaar af.',
         },
         {
-          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek. Nu volgt de opstartcontrole. Wat houdt die in?',
+          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek. Nu volgt de opstartcontrole. Wat doe je daarbij?',
           hint: 'Kijk naar de naam: vlak voor de start. Wat kun je juist dan nog zelf zien, op de plek?',
-          options: ['Je gaat na of het budget voor de verbouwing is goedgekeurd', 'Je brengt het team bij elkaar om het project te starten', 'Je laat de lijn een dag draaien zonder mensen erbij', 'Je loopt langs de lijn en ziet na of die punten klaar zijn'],
-          answer: 'Je loopt langs de lijn en ziet na of die punten klaar zijn',
+          options: ['Je vraagt het projectteam of de punten zijn afgevinkt', 'Je vraagt de leverancier om een verklaring dat de lijn veilig is', 'Je laat de lijn een uur proefdraaien en kijkt of het misgaat', 'Je loopt langs de lijn en bekijkt zelf of het er staat'],
+          answer: 'Je loopt langs de lijn en bekijkt zelf of het er staat',
           why: 'Op papier is een punt snel afgevinkt. Vlak voor de start kun je zelf zien of het hek er echt staat. Ontbreekt er iets, dan is er nog niemand in gevaar geweest. Een proefdag komt pas daarna.',
         },
         {

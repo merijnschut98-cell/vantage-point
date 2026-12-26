@@ -602,7 +602,7 @@ export default {
           why: '2K moulds two plastics into one part in one press, here hard and soft. Plastic around a metal pin is overmoulding, and glass fibre is already in the granule.',
         },
         {
-          q: 'A factory moulds medical parts in a clean room. Oil leaks are not allowed there, and the parts must all be alike. Why does an all-electric press fit better there than a hydraulic one?',
+          q: 'A factory moulds medical parts in a clean room. It chooses an all-electric press there and not a hydraulic one. What is the best reason for that?',
           options: ['The press is cheaper to buy and to install', 'The motors use no oil and repeat each movement', 'The press holds the mould shut with more force', 'The mould needs no cooling water on such a press'],
           answer: 'The motors use no oil and repeat each movement',
           why: 'A hydraulic press moves with oil under pressure, and that can leak. An electric press has a motor for each movement that stops in the same place every time. It is more expensive to buy, and cooling water is still needed.',
@@ -3936,8 +3936,8 @@ export default {
         {
           q: 'A customer wants a new plastic product moulded. Before any steel is bought for the mould, the moulder and the customer look at the drawing of the product together. What do they want to achieve?',
           hint: 'Read the letters: design for manufacturing. Why do it before the steel and not after?',
-          options: ['That the right press is kept free for the customer', 'That the shape becomes one that moulds well', 'That the press has been set for the first trial', 'That the customer approves the first parts already'],
-          answer: 'That the shape becomes one that moulds well',
+          options: ['That the customer signs and changes nothing later', 'That they see now what is difficult to make', 'That the price per product is fixed at once', 'That the mould fits on the largest press'],
+          answer: 'That they see now what is difficult to make',
           why: 'A wall that is too thick or an edge without a taper takes minutes to change on the drawing. If the mistake is in the steel, it costs weeks. This talk is called a DFM review: design for manufacturing.',
         },
         {

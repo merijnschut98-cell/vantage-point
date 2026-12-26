@@ -1285,11 +1285,11 @@ export default {
           why: 'If the ranking without age still matches the real failures, the other data say something too. If it falls apart, your colleague is right and you might as well sort by age.',
         },
         {
-          q: 'Two transformers are in equally poor condition and equally likely to fail soon. One supplies a hospital, the other a few garages. You can replace one now. What do you look at?',
-          options: ['Nothing: they are equally poor, so the order does not matter', 'Which of the two is older, because that one goes first', 'Which type and which make the two transformers are', 'Who loses power when it fails, and what that costs'],
-          answer: 'Who loses power when it fails, and what that costs',
+          q: 'Two transformers are in equally poor condition and equally likely to fail soon. The older one supplies a few garages, the other, ten years younger, a hospital. You can replace one now. Which one?',
+          options: ['It does not matter, because they are equally poor', 'The older one, because it will give up first', 'The older one, because it was written off long ago', 'The younger one, because failure is worst there'],
+          answer: 'The younger one, because failure is worst there',
           hint: 'Both scores are equal. Look at what differs between the two places.',
-          why: 'The chance is equal, so you need not choose on that. The consequence is not: a hospital without power is much worse than a garage. Risk is chance times consequence. So the same poor transformer can be urgent in one place and not in another.',
+          why: 'The chance is equal, so age does not decide here. The consequence is not equal: a hospital without power is much worse than a garage. Risk is chance times consequence. So the same poor transformer can be urgent in one place and not in another.',
         },
         {
           q: 'A grid operator gives each transformer a score from 0 to 100 for its condition. Nobody knows yet how often a transformer with score 80 really fails. How do you turn the score into a probability?',
@@ -1323,10 +1323,10 @@ export default {
           why: 'Swapping and refurbishing give a transformer extra years. Replacing where the street has to be opened anyway saves digging once. Ordering on a score that nobody has tested is gambling. And leaving out how busy it is makes the score worse, because that is what makes it hot.',
         },
         {
-          q: 'A grid operator gives each transformer a score for its condition: the health index. The score has two decimals, but much of the data behind it is missing or wrong. What is the danger?',
-          options: ['False precision: the score looks more exact than the data are', 'The ranking puts the youngest transformers first', 'The index cannot be calibrated against real failures', 'The index is rejected by the Dutch asset management standard'],
-          answer: 'False precision: the score looks more exact than the data are',
-          why: 'Two decimals inspire trust, but for many transformers old load data are missing and failure causes were recorded inconsistently. Then you choose between 7.31 and 7.28 on noise. Rough classes are more honest here.',
+          q: 'Two transformers get a score for their condition, the health index; higher is worse. A gets 7.31 and B 7.28. For both, old load data are missing. There is money to replace one. What do you say?',
+          options: ['This difference says nothing: the score is finer than the data', 'A goes first: the difference is small, but A is worse', 'A goes first, if its score is also higher at three decimals', 'Replace neither of them until the data are complete'],
+          answer: 'This difference says nothing: the score is finer than the data',
+          why: 'Two decimals inspire trust, but with missing data a difference of 0.03 is noise. That is called false precision. Both fall in the same rough class, so choose on something else, such as who loses power. Waiting for complete data can take years.',
         },
       ],
       practice: [

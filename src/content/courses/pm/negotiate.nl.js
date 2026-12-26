@@ -1485,15 +1485,15 @@ export default {
       "said": "Wat je hoort in projecten: “Hier zijn twee manieren waarop we het kunnen doen. Welke past jullie beter?”",
       "recall": [
         {
-          "q": "Voor jou telt een snelle start zwaar, voor de klant het tarief. Hoe ruil je uit in plaats van alleen toe te geven?",
+          "q": "Jij wilt vooral snel beginnen, de klant wil vooral een lager tarief. Hij vraagt om 5% korting. Wat zeg je?",
           "options": [
-            "Je geeft iets op het tarief en vraagt in ruil een snellere start",
-            "Je geeft eerst op beide punten toe en vraagt daarna wat je ervoor terugkrijgt",
-            "Je maakt je volgende toegeving kleiner dan de vorige, zodat het einde in zicht komt",
-            "Je spreekt het tarief nu af en laat de startdatum open voor later"
+            "“Dat kan, als we dan op 1 maart beginnen.”",
+            "“Goed, 5% eraf. Kunnen we snel starten?”",
+            "“3% korting kan, en dat is mijn laatste bod.”",
+            "“Het tarief staat vast, over de start valt te praten.”"
           ],
-          "answer": "Je geeft iets op het tarief en vraagt in ruil een snellere start",
-          "why": "Jij krijgt de snelle start en hij het lagere tarief: ieder wint op het punt dat het zwaarst telt. Geef je eerst alles toe en vraag je daarna pas iets, dan hoeft hij niets meer te doen."
+          "answer": "“Dat kan, als we dan op 1 maart beginnen.”",
+          "why": "Jij krijgt de snelle start en hij het lagere tarief: ieder wint op het punt dat het zwaarst telt. Geef je de korting eerst weg en vraag je daarna pas iets, dan hoeft hij niets meer te doen."
         },
         {
           "q": "Je wilt weten wat de klant het belangrijkst vindt, zonder het hem rechtstreeks te vragen. Wat kun je dan het best doen?",

@@ -1824,10 +1824,10 @@ export default {
       title: 'Beveiliging in een net vol zonneparken',
       pre: [
         {
-          q: 'Een stroomkabel loopt van het onderstation naar een dorp. De beveiliging gaat ervan uit dat stroom één kant op loopt: naar het dorp. Nu komt er bij het dorp een groot zonnepark. Wat kan er misgaan?',
-          options: ['Niets: het park is een klant en gebruikt gewoon stroom', 'De stroom wordt groter, dus de beveiliging schakelt sneller uit', 'Er loopt ook stroom terug, en daar is de beveiliging niet op gebouwd', 'De spanning wordt lager, dus de beveiliging valt uit'],
-          answer: 'Er loopt ook stroom terug, en daar is de beveiliging niet op gebouwd',
-          why: 'Op een zonnige dag levert het park meer dan het dorp gebruikt. De stroom loopt dan naar het onderstation. De beveiliging kan een kortsluiting dan missen, of de kabel uitzetten terwijl er niets mis is.',
+          q: 'Een stroomkabel loopt van het onderstation naar een dorp en is al jaren beveiligd tegen kortsluiting. Nu komt er bij het dorp een groot zonnepark. Waarom moet iemand die beveiliging opnieuw bekijken?',
+          options: ['Het park is een grote klant, dus de kabel raakt te vol', 'Het park maakt de stroom groter, dus de beveiliging is te traag', 'De stroom kan nu ook van het dorp naar het onderstation lopen', 'De spanning wordt lager, dus de beveiliging valt uit'],
+          answer: 'De stroom kan nu ook van het dorp naar het onderstation lopen',
+          why: 'Op een zonnige dag levert het park meer dan het dorp gebruikt. De stroom loopt dan terug, en daar is de beveiliging niet op gebouwd. Ze kan een kortsluiting dan missen, of de kabel uitzetten terwijl er niets mis is.',
         },
       ],
       parts: [
@@ -2467,7 +2467,7 @@ export default {
       pre: [
         {
           lintOk: 'De leverancier is de partij die een klant kent van de rekening; de verantwoordelijkheid ligt bij de eigenaar.',
-          q: 'Een fabriek krijgt stroom van 10.000 volt. Achter de aansluiting staat een eigen ruimte met schakelinstallaties (schakelkasten) en een transformator, die de fabriek heeft gekocht. Wie moet zorgen dat die ruimte veilig is?',
+          q: 'Een fabriek krijgt stroom van 10.000 volt. Achter de aansluiting is een ruimte met schakelinstallaties (schakelkasten) en een transformator. Wie moet zorgen dat die ruimte veilig is?',
           options: ['De fabriek zelf: die wijst een verantwoordelijke aan', 'De netbeheerder, want de ruimte zit vast aan zijn net', 'De installateur die de ruimte ooit heeft gebouwd', 'Het energiebedrijf dat de stroom levert'],
           answer: 'De fabriek zelf: die wijst een verantwoordelijke aan',
           why: 'Wat achter de aansluiting staat, is van de fabriek, net als de meterkast bij jou thuis. Heeft de fabriek zelf geen kennis van zulke spanning, dan huurt ze iemand in. Verantwoordelijk blijft ze zelf. Die persoon heet de installatieverantwoordelijke (IV).',
@@ -2592,9 +2592,9 @@ export default {
           why: 'De grens bepaalt wie iets moet repareren. De snelle hoofdbeveiliging zorgt dat een fout in de fabriek binnen de fabriek blijft. De laatste is de maatlat bij een keuring.',
         },
         {
-          q: 'Een fabriek heeft al twintig jaar dezelfde eigen beveiliging. Intussen is het stroomnet eromheen veranderd, en de instellingen kloppen niet meer. De netbeheerder heeft dat gemeld. Wie moet de instellingen aanpassen?',
-          options: ['De netbeheerder, want hij heeft het net veranderd', 'De fabriek, want de beveiliging is van haar', 'De installateur, want hij heeft hem ingesteld', 'De toezichthouder, want die controleert de instellingen'],
-          answer: 'De fabriek, want de beveiliging is van haar',
+          q: 'In de hoogspanningsruimte van een fabriek zit al twintig jaar dezelfde beveiliging. Het stroomnet eromheen is veranderd, en de instellingen kloppen niet meer. De netbeheerder heeft dat gemeld. Wie moet ze laten aanpassen?',
+          options: ['De netbeheerder, want hij heeft het net veranderd', 'De fabriek, want de ruimte achter de aansluiting is van haar', 'De installateur, want hij heeft de beveiliging ingesteld', 'De toezichthouder, want die controleert de instellingen'],
+          answer: 'De fabriek, want de ruimte achter de aansluiting is van haar',
           why: 'De netbeheerder moet het laten weten, maar mag niet zomaar aan andermans installatie komen. Doet de fabriek niets, dan kan een fout in de fabriek ook de buren zonder stroom zetten.',
         },
       ],

@@ -2507,15 +2507,15 @@ export default {
       title: 'Fasering en wijzigingen',
       pre: [
         {
-          q: 'De sponsor wil in één keer een contract voor diagnose, pilot en uitrol. Jij stelt drie losse fasen voor, met na elke fase een “go” of een “no-go”. Wat is daarvan het voordeel?',
+          q: 'De sponsor wil in één keer een contract voor diagnose, pilot en uitrol. Jij stelt drie losse fasen voor. “Dat is drie keer papierwerk”, zegt hij. Wat wint hij ermee?',
           options: [
-            'Het bureau kan per fase factureren en heeft minder risico',
-            'Het is bij PRINCE2 verplicht, ook bij kleine verbeterprojecten',
-            'Er is minder overleg nodig omdat fasen zelfstandig lopen',
-            'De sponsor kiest na elke fase opnieuw of doorgaan het waard is',
+            'Hij is per fase minder tijd kwijt aan overleg',
+            'Hij is samen goedkoper uit, want hij betaalt per fase',
+            'Hij krijgt de pilot sneller, want die staat dan los',
+            'Hij kan stoppen als de diagnose tegenvalt',
           ],
-          answer: 'De sponsor kiest na elke fase opnieuw of doorgaan het waard is',
-          why: 'Na de diagnose weet je veel meer dan bij de start. De sponsor kan dan kiezen of de volgende fase het geld waard is, en stoppen als het tegenvalt. Per fase factureren kan ook, maar dat is niet waar de sponsor iets aan heeft.',
+          answer: 'Hij kan stoppen als de diagnose tegenvalt',
+          why: 'Na de diagnose weet je veel meer dan bij de start. De sponsor kan dan kiezen of de volgende fase het geld waard is. Goedkoper of sneller wordt het er niet vanzelf van, en het extra papierwerk is echt: dat is de prijs van die keuze.',
         },
       ],
       parts: [

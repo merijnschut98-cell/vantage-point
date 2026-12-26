@@ -3719,14 +3719,14 @@ export default {
           "why": "With breakdowns at random moments, every run gives another number, also when you imitate a whole week. After many runs (replications) you see how far they lie apart, and that range is what you report. A management team that hears one number sees it as a promise."
         },
         {
-          "q": "A client wants a 3D model of his plant that moves along live. You ask what he will decide with it. Nobody knows. What do you advise?",
+          "q": "A client wants a 3D model of his plant that moves along live. The money is there and the sensors are already in place. What do you ask him first?",
           "options": [
-            "Build it at once, because a live model pays back",
-            "First settle which choice it will improve",
-            "First make the 3D picture and then see",
-            "Wait until there are enough sensors in the plant"
+            "Which part of the plant he wants to see first",
+            "Which choice it will help him make better",
+            "Whether the sensors send a reading often enough",
+            "Who will keep the model up to date after the build"
           ],
-          "answer": "First settle which choice it will improve",
+          "answer": "Which choice it will help him make better",
           "why": "Such a model takes months of work and then upkeep. If you know it must help choose where an extra machine goes, for example, you build just that part, and often something simpler is enough. Without a decision everyone looks at it once and then no more."
         }
       ],

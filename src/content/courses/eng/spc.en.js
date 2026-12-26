@@ -2591,12 +2591,12 @@ export default {
           "why": "In 30 parts the tool hardly wears, so they are very alike and the figure looks good. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
         },
         {
-          "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably the process fits within the requirements, and comes from measuring a number of parts. What else must it state?",
+          "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably the process fits within the requirements. The supplier may prove it himself. What else must certainly be in there?",
           "options": [
-            "Which software has to work out the figure for the process",
-            "The price per part at which the process may meet the requirements",
+            "That the figure must rise from year to year",
+            "What percentage of bad parts belongs to a Cpk of 1.33",
             "How many parts, over what period, and what if it is missed",
-            "Whether the readings are kept on paper or in software"
+            "That the supplier’s director signs the report"
           ],
           "answer": "How many parts, over what period, and what if it is missed",
           "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33. So record how many parts he measures, over what period, and what happens if he misses it. Otherwise you get a fine figure that says nothing about your deliveries."
@@ -3486,12 +3486,12 @@ export default {
         {
           "q": "Software can watch control charts and sound an alarm by eight different rules. A plant switches on all the rules, for every dimension of every part. What is the biggest risk?",
           "options": [
-            "So many alarms that people stop reacting",
+            "After a while people stop reacting to the software",
             "The rules widen the limits so far that shifts stay unseen",
-            "Operators measure parts less accurately",
-            "The data cannot be shown to the customer"
+            "The rules contradict one another, so no alarm sounds",
+            "Operators adjust the machine before a rule reacts"
           ],
-          "answer": "So many alarms that people stop reacting",
+          "answer": "After a while people stop reacting to the software",
           "why": "Every rule gives a false alarm now and then. With eight rules on hundreds of dimensions, something comes in all day where nothing is wrong. After a week nobody looks any more, not even when something really is wrong. The limits themselves do not change."
         },
         {

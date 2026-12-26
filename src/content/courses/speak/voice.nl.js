@@ -346,10 +346,10 @@ export default {
       title: 'Tempo afwisselen',
       pre: [
         {
-          q: 'In je update zit context, een besluit dat je nodig hebt en een vraag aan het team. Zonder dat besluit ligt het werk morgen stil. Welk deel zeg je het langzaamst?',
-          options: ['Overal in hetzelfde rustige tempo', 'De context van wat er gebeurd is', 'De vraag die je aan het team stelt', 'Het besluit dat je nodig hebt'],
-          answer: 'Het besluit dat je nodig hebt',
-          why: 'Dat besluit heb je vandaag van ze nodig, dus dat moet iedereen goed horen. Zeg je het trager dan de rest, dan valt het op. De context mag vlotter, want die helpt alleen om het besluit te begrijpen.',
+          q: 'In je update zit wat er gebeurd is, een besluit dat de groep vandaag moet nemen en een vraag over de planning van volgende week. Wat zeg je het langzaamst?',
+          options: ['Niets: overal hetzelfde rustige tempo', 'Wat er gebeurd is, want dat is nieuw voor ze', 'De vraag, want daar moeten ze over nadenken', 'Het besluit, want dat mag niemand missen'],
+          answer: 'Het besluit, want dat mag niemand missen',
+          why: 'Dat besluit heb je vandaag van ze nodig, dus dat moet iedereen goed horen. Zeg je het trager dan de rest, dan valt het op. Wat er gebeurd is mag vlotter, want dat helpt alleen om het besluit te begrijpen.',
         },
       ],
       parts: [

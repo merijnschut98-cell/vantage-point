@@ -1747,15 +1747,15 @@ export default {
           "why": "Het geld dat al op is, komt hoe dan ook niet terug. Alleen wat afmaken nog kost en nog oplevert hoort in de keuze; vergelijken met wat de cel al heeft gekost rekent het uitgegeven geld nog steeds mee."
         },
         {
-          "q": "De klant stopt na vier maanden een project dat voor negen maanden was afgesproken. Jij moet de eindfactuur opstellen. Welk deel van het contract zegt wat de klant nu betaalt?",
+          "q": "De klant stopt na vier maanden een project dat voor negen maanden was afgesproken. Jij maakt de eindfactuur. Waar zoek je op wat hij nu moet betalen?",
           "options": [
-            "De projectopdracht, want daarin staan scope, rollen en planning van het project",
-            "De businesscase, want daarin staat wat het project mocht kosten en opleveren",
-            "De beëindigingsclausule, die zegt wat de klant betaalt als het voor het einde stopt",
-            "De afspraken over het archief, want daarin staat hoe lang de projectstukken moeten blijven bestaan"
+            "In de projectopdracht, bij de planning van het project",
+            "In de businesscase, bij de kosten van het project",
+            "In het contract, bij de beëindigingsclausule",
+            "In het contract, bij de prijs voor negen maanden"
           ],
-          "answer": "De beëindigingsclausule, die zegt wat de klant betaalt als het voor het einde stopt",
-          "why": "De beëindigingsclausule zegt wat er na een voortijdige stop gefactureerd wordt, vaak het gedane werk plus een opzegtermijn. Wie besluit te stoppen, regelt de stuurgroep, niet het contract."
+          "answer": "In het contract, bij de beëindigingsclausule",
+          "why": "De beëindigingsclausule zegt wat er na een voortijdige stop gefactureerd wordt, vaak het gedane werk plus een opzegtermijn. De prijs voor negen maanden geldt niet meer. Wie besluit te stoppen, regelt de stuurgroep, niet het contract."
         },
         {
           "q": "Een project zet drie machines bij elkaar in één werkcel. Halverwege besluit de stuurgroep ermee te stoppen. Wat doe je als eerste?",
@@ -2838,15 +2838,15 @@ export default {
       "title": "Lessen die reizen",
       "pre": [
         {
-          "q": "Je adviesbureau heeft een gedeelde map met 140 lessen uit oude projecten. Niemand leest ze. Waar moet een les terechtkomen om echt gebruikt te worden?",
+          "q": "Je adviesbureau heeft een map met 140 lessen uit oude projecten. Niemand leest ze. Jij hebt een nieuwe les: vraag de toegang tot de systemen van de klant al vóór de start aan. Waar zet je hem neer?",
           "options": [
-            "In een tweede map met lessen, beter geordend op onderwerp en op klant",
-            "In de maandelijkse nieuwsbrief van het bureau, zodat de collega’s hem lezen",
-            "In het sjabloon of de checklist die het volgende project toch al gebruikt",
-            "In het jaarverslag van het bureau, onder de resultaten van het afgelopen jaar"
+            "In de map, met een duidelijke titel en een zoekwoord",
+            "In de nieuwsbrief, zodat de collega’s hem deze maand lezen",
+            "In de checklist waarmee een project bij jullie begint",
+            "In je eindrapport, bij de aanbevelingen van dit project"
           ],
-          "answer": "In het sjabloon of de checklist die het volgende project toch al gebruikt",
-          "why": "Een les die in het werk zelf zit, wordt toegepast zonder dat iemand hem hoeft op te zoeken."
+          "answer": "In de checklist waarmee een project bij jullie begint",
+          "why": "Een les die in het werk zelf zit, wordt toegepast zonder dat iemand hem hoeft op te zoeken. Een nieuwsbrief wordt misschien gelezen, maar is vergeten als over een halfjaar het volgende project start."
         }
       ],
       "parts": [
@@ -3925,13 +3925,13 @@ export default {
         {
           "q": "Je adviseert een vervolgproject dat jouw bureau zou uitvoeren. Hoe ga je om met het belangenconflict?",
           "options": [
-            "Het niet noemen, want de klant weet toch wel dat je eraan verdient",
-            "Het advies door een collega laten geven, zodat de klant het niet rechtstreeks van jou hoeft te horen",
-            "Het noemen en ook de opties geven dat de klant het zelf doet of een ander bureau vraagt",
-            "Een korting geven op het vervolgproject, zodat het belang in evenwicht is"
+            "Het noemen, en uitleggen waarom jouw bureau de beste keus is",
+            "Een collega het advies laten geven, zodat het niet van jou komt",
+            "Het noemen, en ook de keuzes zonder jouw bureau laten zien",
+            "Een korting geven, zodat jij er minder aan verdient"
           ],
-          "answer": "Het noemen en ook de opties geven dat de klant het zelf doet of een ander bureau vraagt",
-          "why": "Openheid en echte alternatieven maken je advies geloofwaardig, ook als het meer werk voor jou betekent."
+          "answer": "Het noemen, en ook de keuzes zonder jouw bureau laten zien",
+          "why": "Openheid en echte alternatieven maken je advies geloofwaardig: de klant kan het ook zelf doen of een ander bureau vragen. Noem je je belang en prijs je daarna je eigen bureau aan, dan heeft hij nog steeds niets te kiezen."
         },
         {
           "q": "Je opdracht is klaar. De klant vraagt of je blijft, maar jullie weten allebei nog niet of er voor jou nog werk is. Welke keuze leg je hem voor?",

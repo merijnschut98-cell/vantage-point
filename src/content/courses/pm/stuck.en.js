@@ -3650,15 +3650,15 @@ export default {
           "why": "This way you do not have to have a difficult conversation, and that is why it happens often. But meanwhile the time and money run out. If you say it now, the sponsor can still choose between making it smaller, giving help or stopping."
         },
         {
-          "q": "Your project’s status report has been green for weeks, but the goal keeps slipping away. What is this?",
+          "q": "Your project’s status report has been green for weeks. Meanwhile the delivery date has moved three times. What do you do?",
           "options": [
-            "A sign that the project is on course",
-            "A watermelon: green outside, red inside",
-            "A delay in the status reporting of the project",
-            "A temporary dip that will recover by itself"
+            "Take the new date as the plan, so that green is right again",
+            "Find out what green is hiding, and report that honestly",
+            "Set the colour to amber and go on reporting in the same way",
+            "Nothing, because green says the team has it under control"
           ],
-          "answer": "A watermelon: green outside, red inside",
-          "why": "The colour does not measure what is really happening. If it stays green while the goal slips away, it hides the problem."
+          "answer": "Find out what green is hiding, and report that honestly",
+          "why": "The colour does not measure what is really happening. If it stays green while the goal slips away, you have a watermelon: green outside, red inside. A new date or another colour changes the report, not the problem."
         },
         {
           "q": "Your project will no longer reach its goal. You have to tell the sponsor that things must change, but you are ashamed and put off the talk. What is the strongest argument to have it now?",

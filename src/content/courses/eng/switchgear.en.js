@@ -1819,10 +1819,10 @@ export default {
       title: 'Protection in a grid full of solar parks',
       pre: [
         {
-          q: 'A power cable runs from the substation to a village. The protection assumes that current flows one way: to the village. Now a large solar farm arrives near the village. What can go wrong?',
-          options: ['Nothing: the farm is a customer and simply uses power', 'The current gets larger, so the protection switches off faster', 'Current also flows back, and the protection is not built for that', 'The voltage gets lower, so the protection fails'],
-          answer: 'Current also flows back, and the protection is not built for that',
-          why: 'On a sunny day the farm supplies more than the village uses. The current then flows to the substation. The protection can then miss a short circuit, or switch off the cable while nothing is wrong.',
+          q: 'A power cable runs from the substation to a village and has been protected against short circuits for years. Now a large solar farm arrives near the village. Why must someone look at that protection again?',
+          options: ['The farm is a large customer, so the cable gets too full', 'The farm makes the current larger, so the protection is too slow', 'Current can now also flow from the village to the substation', 'The voltage gets lower, so the protection fails'],
+          answer: 'Current can now also flow from the village to the substation',
+          why: 'On a sunny day the farm supplies more than the village uses. The current then flows back, and the protection was not built for that. It can miss a short circuit, or switch off the cable while nothing is wrong.',
         },
       ],
       parts: [
@@ -2461,7 +2461,7 @@ export default {
       pre: [
         {
           lintOk: 'The supplier is the party a customer knows from the bill; the responsibility lies with the owner.',
-          q: 'A factory gets power at 10,000 volts. Behind the connection is a room of its own with switchgear panels and a transformer, which the factory bought. Who has to make sure that room is safe?',
+          q: 'A factory gets power at 10,000 volts. Behind the connection is a room with switchgear panels and a transformer. Who has to make sure that room is safe?',
           options: ['The factory itself, which appoints someone responsible', 'The grid operator, because the room is attached to its grid', 'The installer who once built the room', 'The energy company that supplies the power'],
           answer: 'The factory itself, which appoints someone responsible',
           why: 'What stands behind the connection belongs to the factory, just like the fuse box at your home. If the factory has no knowledge of such voltage, it hires someone. It remains responsible itself. That person is called the IV in Dutch.',
@@ -2584,9 +2584,9 @@ export default {
           why: 'The boundary decides who has to repair something. The fast main protection keeps a fault in the factory inside the factory. The last one is the yardstick in an inspection.',
         },
         {
-          q: 'A factory has had the same protection of its own for twenty years. Meanwhile the grid around it has changed, and the settings are no longer right. The grid operator has reported that. Who has to adjust the settings?',
-          options: ['The grid operator, because it changed the grid', 'The factory, because the protection is its own', 'The installer, because he set it', 'The regulator, because it checks the settings'],
-          answer: 'The factory, because the protection is its own',
+          q: 'The high-voltage room of a factory has had the same protection for twenty years. The grid around it has changed, and the settings are no longer right. The grid operator has reported that. Who has to have them adjusted?',
+          options: ['The grid operator, because it changed the grid', 'The factory, because that room belongs to it', 'The installer, because he set the protection', 'The regulator, because it checks the settings'],
+          answer: 'The factory, because that room belongs to it',
           why: 'The grid operator must let them know, but may not simply touch someone else’s installation. If the factory does nothing, a fault in the factory can leave the neighbours without power too.',
         },
       ],

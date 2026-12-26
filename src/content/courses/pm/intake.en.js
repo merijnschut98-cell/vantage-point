@@ -2510,15 +2510,15 @@ export default {
       title: 'Phasing and change control',
       pre: [
         {
-          q: 'The sponsor wants one contract for diagnosis, pilot and roll-out in one go. You propose three separate phases, with a “go” or “no-go” after each phase. What is the advantage of that?',
+          q: 'The sponsor wants one contract for diagnosis, pilot and roll-out in one go. You propose three separate phases. “That is three times the paperwork,” he says. What does he gain from it?',
           options: [
-            'The firm can invoice per phase and carries less risk',
-            'It is mandatory under PRINCE2, even for small improvement projects',
-            'Less consultation is needed because phases run independently',
-            'After each phase the sponsor chooses again on facts whether to continue',
+            'He spends less time per phase on consultation',
+            'He pays less in total, because he pays per phase',
+            'He gets the pilot sooner, because it stands apart',
+            'He can stop if the diagnosis disappoints',
           ],
-          answer: 'After each phase the sponsor chooses again on facts whether to continue',
-          why: 'After the diagnosis you know much more than at the start. The sponsor can then choose whether the next phase is worth the money, and stop if it disappoints. You can invoice per phase too, but that does not help the sponsor.',
+          answer: 'He can stop if the diagnosis disappoints',
+          why: 'After the diagnosis you know much more than at the start. The sponsor can then choose whether the next phase is worth the money. It does not become cheaper or faster by itself, and the extra paperwork is real: that is the price of that choice.',
         },
       ],
       parts: [

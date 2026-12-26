@@ -885,9 +885,9 @@ export default {
           why: 'Hij zoekt uit hoe het werk loopt, en niemand heeft er last van als het cijfer slecht is. Dan blijven mensen eerlijk. Hangt er een bonus, een ranglijst of een gesprek aan, dan gaan ze het cijfer mooier maken. Austin noemt het eerste informatief meten.',
         },
         {
-          q: 'Een bedrijf geeft teams een bonus op hun cijfers. Bij welk cijfer doe je dat beter niet, omdat mensen dan minder gaan melden?',
-          options: ['Gemaakte stuks per dienst door het team', 'Bijna-ongevallen gemeld door de teams', 'Energiekosten per ton product van het team', 'Orderregels op tijd verzonden door het team'],
-          answer: 'Bijna-ongevallen gemeld door de teams',
+          q: 'Een bedrijf geeft teams een bonus op hun cijfers. Bij welk cijfer is dat het gevaarlijkst?',
+          options: ['Het aantal stuks dat een team per dienst maakt', 'Het aantal bijna-ongevallen in een team', 'De energiekosten van een team per ton product', 'Het deel van de orders dat een team op tijd verzendt'],
+          answer: 'Het aantal bijna-ongevallen in een team',
           why: 'Een bijna-ongeval zie je alleen als iemand het vertelt. Kost dat het team een bonus, dan zwijgt iedereen, en hoor je er pas van als er echt iemand gewond raakt. De andere drie cijfers komen uit metingen en niet uit wat iemand meldt.',
         },
       ],

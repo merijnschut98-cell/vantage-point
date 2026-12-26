@@ -1327,10 +1327,10 @@ export default {
       said: 'What you hear on projects: “The average is nine days. That is within the promise, so what is the problem?”',
       recall: [
         {
-          q: 'You choose the primary metric for the quote project. The customer requirement is “a quote within 10 working days”. Which metric fits best?',
-          options: ['The average lead time of the quotes', 'The number of quotes sent per week', 'The planners’ average process time per quote', 'The share of quotes sent within 10 working days'],
-          answer: 'The share of quotes sent within 10 working days',
-          why: 'The client wants the quote within 10 days, so you count how often that works. If the average is 9 days, there can still be clients who wait 20 days. Numbers and working time say nothing about that waiting.',
+          q: 'Clients want their quote within 10 working days. On average it now takes 9. Still there are complaints. Which primary metric do you choose for your project?',
+          options: ['The average lead time, with 8 days as the target', 'The number of quotes that is sent per week', 'The time planners really work on a quote', 'The share of quotes that is sent on time'],
+          answer: 'The share of quotes that is sent on time',
+          why: 'The client wants the quote within 10 days, so you count how often that works. An average of 9 days, or of 8, can still hide clients who wait 20 days. Numbers and working time say nothing about that waiting.',
         },
         {
           q: 'You measured how long 120 quotes took, and put those times in a row from short to long. You are looking for the time within which 85% was finished. At which place in the row is it?',

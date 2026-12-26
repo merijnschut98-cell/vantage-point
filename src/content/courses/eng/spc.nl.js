@@ -2591,12 +2591,12 @@ export default {
           "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze sterk op elkaar en komt er een mooi cijfer uit. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
         },
         {
-          "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim het proces binnen de eisen past, en komt uit een meting van een aantal stuks. Wat moet er nog bij staan?",
+          "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim het proces binnen de eisen past. De leverancier mag het zelf aantonen. Wat moet er zeker nog bij staan?",
           "options": [
-            "Welke software het cijfer voor het proces moet uitrekenen",
-            "De prijs per stuk waarbij het proces aan de eisen mag voldoen",
+            "Dat het cijfer van jaar tot jaar moet stijgen",
+            "Hoeveel procent foute stuks er bij een Cpk van 1,33 hoort",
             "Hoeveel stuks, over welke periode, en wat als het niet lukt",
-            "Of de metingen op papier of in software worden bijgehouden"
+            "Dat de directeur van de leverancier het rapport tekent"
           ],
           "answer": "Hoeveel stuks, over welke periode, en wat als het niet lukt",
           "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker. Leg dus vast hoeveel stuks hij meet, over welke periode, en wat er gebeurt als hij het niet haalt. Anders krijg je een mooi cijfer dat niets zegt over je leveringen."
@@ -3486,12 +3486,12 @@ export default {
         {
           "q": "Software kan regelkaarten bewaken en alarm slaan volgens acht verschillende regels. Een fabriek zet alle regels aan, voor elke maat van elk onderdeel. Wat is het grootste risico?",
           "options": [
-            "Zoveel alarm dat mensen niet meer reageren",
+            "Mensen reageren na een tijd niet meer op de software",
             "De regels maken de grenzen te breed om een verschuiving te zien",
-            "Operators meten de onderdelen minder nauwkeurig",
-            "De data kan niet aan de klant worden getoond"
+            "De regels spreken elkaar tegen, zodat het alarm uitblijft",
+            "Operators stellen de machine bij voordat de regel iets ziet"
           ],
-          "answer": "Zoveel alarm dat mensen niet meer reageren",
+          "answer": "Mensen reageren na een tijd niet meer op de software",
           "why": "Elke regel slaat af en toe loos alarm. Met acht regels op honderden maten komt er de hele dag iets binnen waar niets aan de hand is. Na een week kijkt niemand meer, ook niet als er echt iets mis is. De grenzen zelf veranderen niet."
         },
         {

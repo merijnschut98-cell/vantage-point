@@ -1176,10 +1176,10 @@ export default {
       title: 'Wat een uur op de bottleneck waard is',
       pre: [
         {
-          q: 'De langzaamste machine van een fabriek zit helemaal vol. Product A levert €50 per stuk op en vraagt daar 5 minuten. Product B levert €30 op en vraagt 2 minuten. Welk product verdient het meest per minuut op die machine?',
-          options: ['A, want €50 is meer dan €30', 'Ze verdienen per minuut evenveel', 'B, want dat levert per minuut meer op', 'Dat hangt af van de kostprijs'],
-          answer: 'B, want dat levert per minuut meer op',
-          why: 'A: €50 / 5 = €10 per minuut. B: €30 / 2 = €15 per minuut. De minuten op deze machine, de bottleneck, zijn op. Je wilt dus zoveel mogelijk geld per minuut, niet per stuk.',
+          q: 'De langzaamste machine van een fabriek zit helemaal vol. Product A levert €50 per stuk op en vraagt daar 5 minuten. Product B levert €30 op en vraagt 2 minuten. Van allebei kun je meer verkopen dan je maakt. Welk product geef je voorrang?',
+          options: ['A, want met een stuk A verdien je €20 meer', 'A, want de machine hoeft er minder stuks van te maken', 'B, want in een uur verdien je er meer mee', 'Dat weet je pas met de kostprijs per stuk erbij'],
+          answer: 'B, want in een uur verdien je er meer mee',
+          why: 'A: €50 / 5 = €10 per minuut. B: €30 / 2 = €15 per minuut. De minuten op deze machine, de bottleneck, zijn op. Een stuk A brengt meer op, maar in dezelfde tijd had je er meer dan twee van B gemaakt.',
         },
       ],
       parts: [
@@ -1762,9 +1762,9 @@ export default {
           why: 'Foute stuks, snelheid en ombouwen zitten al in de gewone score. De tweede telt ook de 100 of meer uren per week waarin niemand werkt. Handig voordat je een nieuwe machine koopt: misschien is een extra ploeg genoeg.',
         },
         {
-          q: 'Een machine krijgt een score voor hoeveel goeds ze maakt in de geplande tijd: de OEE. Een fabriek telt het ombouwen voortaan niet meer als geplande tijd. Aan het werk zelf verandert niets. Wat is het gevolg?',
-          options: ['De machine maakt meer goede stuks per week', 'Niets: ombouwen is geen verlies voor de machine', 'De score stijgt, maar ombouwverlies zie je niet meer', 'De machine wordt minder vaak omgebouwd'],
-          answer: 'De score stijgt, maar ombouwverlies zie je niet meer',
+          q: 'De OEE zegt hoeveel goeds een machine maakt in de geplande tijd. Een fabriek telt het ombouwen voortaan niet meer als geplande tijd. De OEE springt van 62 naar 74 procent. Wat zeg je tegen de trotse manager?',
+          options: ['“Mooi. Meet nog een maand door, dan weet je of het blijft.”', '“Terecht: tijdens het ombouwen kan de machine niets maken.”', '“Er komt geen stuk meer uit, en ombouwverlies zie je niet meer.”', '“Dat kan niet: de OEE hoort hierdoor juist te zakken.”'],
+          answer: '“Er komt geen stuk meer uit, en ombouwverlies zie je niet meer.”',
           why: 'Er komt geen stuk meer uit. Je deelt door minder tijd, dus het cijfer wordt hoger. Bouwt iemand de machine sneller om, dan zie je dat ook niet meer terug. Een mooi cijfer verbergt zo juist waar winst zit.',
         },
         {

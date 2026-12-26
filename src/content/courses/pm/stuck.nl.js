@@ -3656,15 +3656,15 @@ export default {
           "why": "Zo hoef je geen moeilijk gesprek te voeren, en daarom gebeurt het vaak. Maar ondertussen gaan de tijd en het geld op. Zeg je het nu, dan kan de sponsor nog kiezen tussen kleiner maken, hulp geven of stoppen."
         },
         {
-          "q": "Het statusrapport van je project staat al weken op groen, maar het doel schuift steeds verder weg. Wat is dit?",
+          "q": "Het statusrapport van je project staat al weken op groen. Intussen is de opleverdatum drie keer opgeschoven. Wat doe je?",
           "options": [
-            "Een teken dat het project goed op koers ligt",
-            "Een watermeloen: groen van buiten, rood van binnen",
-            "Een vertraging in de statusrapportage van het project",
-            "Een tijdelijke dip in het project die vanzelf herstelt"
+            "De nieuwe datum als plan nemen, dan klopt groen weer",
+            "Nagaan wat groen verbergt, en dat eerlijk melden",
+            "De kleur op oranje zetten en verder zo blijven rapporteren",
+            "Niets, want groen zegt dat het team het onder controle heeft"
           ],
-          "answer": "Een watermeloen: groen van buiten, rood van binnen",
-          "why": "De kleur meet niet wat er werkelijk gebeurt. Blijft hij groen terwijl het doel wegglijdt, dan verbergt hij het probleem."
+          "answer": "Nagaan wat groen verbergt, en dat eerlijk melden",
+          "why": "De kleur meet niet wat er werkelijk gebeurt. Blijft hij groen terwijl het doel wegglijdt, dan heb je een watermeloen: groen van buiten, rood van binnen. Een nieuwe datum of een andere kleur verandert het rapport, niet het probleem."
         },
         {
           "q": "Je project haalt zijn doel niet meer. Je moet de sponsor vertellen dat het anders moet, maar je schaamt je en stelt het gesprek uit. Wat is het sterkste argument om het nu te voeren?",

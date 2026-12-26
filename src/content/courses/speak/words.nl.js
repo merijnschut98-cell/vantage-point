@@ -2616,13 +2616,13 @@ export default {
           q: 'Je moet teamleider Ilse vertellen dat haar nieuwe heftafel zes weken later komt. Zij moet er haar planning op aanpassen. Waarmee begin je?',
           hint: 'Na welke zin weet ze wat er voor haar verandert?',
           options: [
-            '“We zijn hier de afgelopen weken heel druk mee geweest.”',
+            '“Ik heb minder goed nieuws over je heftafel. Heb je even tijd?”',
             '“Hoe kijk je op dit moment zelf tegen de planning aan?”',
-            '“Er zijn rond je heftafel wat uitdagingen die ik wil doornemen.”',
+            '“Bij de leverancier van je heftafel loopt het op dit moment niet zo.”',
             '“Je heftafel komt later: niet op 1 maart, maar op 12 april.”',
           ],
           answer: '“Je heftafel komt later: niet op 1 maart, maar op 12 april.”',
-          why: 'Ze weet meteen wat er verandert. Na elke andere opening moet ze nog raden of het meevalt of tegenvalt.',
+          why: 'Ze weet meteen wat er verandert. Na elke andere opening moet ze nog raden wat het voor haar planning betekent.',
         },
       ],
       parts: [

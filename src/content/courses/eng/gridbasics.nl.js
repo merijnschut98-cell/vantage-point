@@ -711,12 +711,12 @@ export default {
         {
           q: 'Een onderstation heeft een piek van 32 MW en een grens van 30 MW. Wat wil je eerst weten voordat je zegt dat het vol zit?',
           options: [
-            'Hoeveel MWh het station in een jaar transporteert',
-            'Hoe oud de transformatoren in het station zijn',
-            'Hoeveel uur en hoeveel MW het boven de grens zit',
-            'Hoeveel klanten er op het station zijn aangesloten',
+            'Hoeveel klanten er bij komen',
+            'Of de piek in de zomer viel',
+            'Hoe vaak en hoe ver het erboven kwam',
+            'Hoeveel MWh het per jaar doorgeeft',
           ],
-          answer: 'Hoeveel uur en hoeveel MW het boven de grens zit',
+          answer: 'Hoe vaak en hoe ver het erboven kwam',
           why: 'Een piek alleen zegt weinig: twintig uur een beetje erboven is iets heel anders dan elke winteravond ver erboven.',
         },
       ],
@@ -816,15 +816,15 @@ export default {
       said: 'Wat engineers zeggen: “Haal die storingsweek eruit, dan zit hij nog zeventig uur boven de grens.”',
       recall: [
         {
-          q: 'Een planner noemt alleen de piek van een station. Jij vraagt ook hoeveel kwartieren het boven zijn grens zat. Wat voegt dat getal toe?',
+          q: 'Twee stations hebben allebei een grens van 30 MW. Station A piekte dit jaar op 35 MW en zat 8 kwartieren boven de grens. Station B piekte op 32 MW en zat er 900 kwartieren boven. Welk station heeft het grootste probleem?',
           options: [
-            'Het zegt hoe oud de transformatoren van het station zijn',
-            'Het zegt hoe lang het station per jaar boven de grens zit',
-            'Het zegt welke klanten de piek van het station veroorzaken',
-            'Het zegt wat het station gekost heeft om te bouwen',
+            'A, want daar kwam de piek het verst boven de grens',
+            'B, want daar is het veel langer te druk',
+            'Even groot, want allebei gingen ze over de grens',
+            'Dat zie je pas als je het aantal klanten weet',
           ],
-          answer: 'Het zegt hoe lang het station per jaar boven de grens zit',
-          why: 'De piek zegt hoe hoog; het aantal kwartieren zegt hoe lang. Samen zie je of het station een paar uur vol zit of elke winteravond.',
+          answer: 'B, want daar is het veel langer te druk',
+          why: 'De piek zegt hoe hoog; het aantal kwartieren zegt hoe lang. A zat twee uur te vol, en dat vang je misschien op met wat schuiven. B zit ruim tweehonderd uur te vol, zoals bij drukke winteravonden, en daar is veel meer voor nodig.',
         },
         {
           q: 'Een station zit 100 uur per jaar boven zijn grens, gemiddeld 2 MW erboven. Je wilt klanten vragen in die uren minder te gebruiken. Hoeveel energie is dat, vergeleken met wat het station in een jaar doorgeeft?',
@@ -2174,14 +2174,14 @@ export default {
       said: 'Wat engineers zeggen: “Ze hebben twaalfhonderd kilowatt gecontracteerd en halen nooit meer dan zeshonderd. Dat vermogen kan iemand op de wachtrij helpen.”',
       recall: [
         {
-          q: 'De kabel naar een fabriek kan 1.500 kW aan. Volgens het contract met de netbeheerder mag ze 900 kW gebruiken. Met een nieuwe productielijn wordt dat samen 1.200 kW. Wat moet de fabriek regelen?',
+          q: 'De kabel naar een fabriek kan 1.500 kW aan. Met de netbeheerder is 900 kW afgesproken. Een nieuwe lijn brengt het gebruik op 1.200 kW. De directeur zegt: “Dat past, dus we kunnen bestellen.” Wat zeg je?',
           options: [
-            'Een hoger vermogen in het contract met de netbeheerder',
-            'Een dikkere kabel van de straat naar de fabriek',
-            'Een extra contract met haar energieleverancier voor die 300 kW',
-            'Een lagere stroomprijs, zodat 1.200 kW betaalbaar blijft',
+            '“Nog niet: eerst moet de netbeheerder 1.200 kW toezeggen.”',
+            '“Nog niet: eerst moet er een dikkere kabel komen.”',
+            '“Dat kan, zodra de energieleverancier 300 kW meer levert.”',
+            '“Dat kan, want we blijven 300 kW onder de grens.”',
           ],
-          answer: 'Een hoger vermogen in het contract met de netbeheerder',
+          answer: '“Nog niet: eerst moet de netbeheerder 1.200 kW toezeggen.”',
           why: 'De kabel is dik genoeg, maar het recht om 1.200 kW te gebruiken ontbreekt. Dat recht heet het gecontracteerd transportvermogen (GTV) en regel je met de netbeheerder. Doe dat vóór je de lijn koopt: is het net vol, dan kom je op een wachtlijst. De leverancier verkoopt stroom, maar gaat niet over de ruimte op de kabel.',
         },
         {
@@ -2225,17 +2225,17 @@ export default {
           why: 'Het gesprek gaat over het profiel: de piek plus de nieuwe lijn komt op ongeveer 630 kW, dus een kleine stap omhoog is genoeg. 1.100 kW aanvragen voor de zekerheid maakt de wachtrij langer, en wachten of niets aanvragen kost alleen tijd.',
         },
         {
-          q: 'Een fabriek betaalt de netbeheerder voor haar drukste kwartier van de maand. Vorige maand was dat veel hoger dan normaal: op één ochtend gingen alle machines tegelijk aan. Wat is de beste stap?',
+          q: 'Een fabriek betaalt de netbeheerder voor haar drukste kwartier van de maand. Dat kwartier was vorige maand veel hoger dan normaal: de ploeg startte de fabriek op na een vrij weekend. Wat is de beste stap?',
           kind: 'best',
           options: [
-            'De machines voortaan na elkaar aanzetten, met tussenpozen',
-            'In het contract meer vermogen vragen, zodat zo’n ochtend past',
+            'Afspreken in welke volgorde de machines aangaan',
+            'Meer vermogen in het contract vragen, zodat het past',
             'De netbeheerder vragen dat ene kwartier te schrappen',
             'Een leverancier zoeken die minder voor pieken rekent',
           ],
-          answer: 'De machines voortaan na elkaar aanzetten, met tussenpozen',
-          close: 'In het contract meer vermogen vragen, zodat zo’n ochtend past',
-          why: 'De piek kwam doordat alles tegelijk aanging. Na elkaar aanzetten kost niets en voorkomt dat het weer gebeurt. Meer vermogen in het contract kost elk jaar geld; dat past alleen als zulke pieken bij het gewone werk horen. De piek betaal je aan de netbeheerder, dus een andere leverancier helpt niet.',
+          answer: 'Afspreken in welke volgorde de machines aangaan',
+          close: 'Meer vermogen in het contract vragen, zodat het past',
+          why: 'De piek kwam doordat de machines tegelijk aangingen. Na elkaar aanzetten kost niets en voorkomt dat het weer gebeurt. Meer vermogen in het contract kost elk jaar geld; dat past alleen als zulke pieken bij het gewone werk horen. De piek betaal je aan de netbeheerder, dus een andere leverancier helpt niet.',
         },
       ],
       practice: [
@@ -2403,13 +2403,13 @@ export default {
         {
           q: 'Een huishouden vraagt waarom zijn nettarief stijgt terwijl het niet meer stroom gebruikt. Wat is de belangrijkste reden?',
           options: [
-            'Netbeheerders investeren veel meer, en klanten betalen dat over tientallen jaren via de tarieven terug',
-            'De ACM verhoogde het rendement om efficiënt werken te belonen',
-            'Netbeheerders kopen meer energie in bij leveranciers en rekenen die prijs door',
-            'Aandeelhouders vroegen om een hoger dividend',
+            'Er komen veel kabels en stations bij, en klanten betalen die mee',
+            'Er vallen klanten weg, en de rest betaalt samen hun deel',
+            'Stroom is duurder geworden, en de netbeheerder rekent dat door',
+            'Er wordt meer stroom verspild, en klanten betalen dat verlies',
           ],
-          answer: 'Netbeheerders investeren veel meer, en klanten betalen dat over tientallen jaren via de tarieven terug',
-          why: 'Netbeheerders investeren meer dan ooit voor de energietransitie, en dat geld wordt over tientallen jaren via de nettarieven terugbetaald. Het gaat niet om de energieprijs van de leverancier of om dividend.',
+          answer: 'Er komen veel kabels en stations bij, en klanten betalen die mee',
+          why: 'Netbeheerders investeren meer dan ooit voor de energietransitie, en dat geld komt over tientallen jaren via de nettarieven terug. De prijs van de stroom zelf betaal je aan je leverancier: dat is een ander deel van je kosten.',
         },
         {
           q: 'Eén netbeheerder werkt veel duurder dan de andere. Vanaf 2027 krijgt een netbeheerder zijn echte kosten vergoed, als die verstandig zijn. Wat kan de toezichthouder, de ACM, met deze dure netbeheerder doen?',
@@ -3015,14 +3015,14 @@ export default {
       said: 'Wat engineers zeggen: “Samen vragen ze 3 MW en er is 2 MW. Als hub passen ze er toch alle drie op.”',
       recall: [
         {
-          q: 'Een voedingsbedrijf wacht op de wachtrij voor een zwaardere aansluiting. Zijn piek van 1.000 kW ontstaat op een paar ochtenden waarop alle machines tegelijk aangaan. Welke maatregel past het best bij die piek?',
+          q: 'Een voedingsbedrijf staat op de wachtlijst voor een zwaardere aansluiting. Zijn hoogste piek, 1.000 kW, valt op maandagochtend, als de fabriek opstart. De rest van de week blijft hij onder 700 kW. Wat kan het bedrijf nu het best doen?',
           options: [
-            'Een grotere aansluiting vragen bij de netbeheerder en op de wachtrij blijven staan',
-            'Een regeling in het eigen pand die het opstarten van de machines spreidt',
-            'De hoofdzekering van de aansluiting vervangen door een hogere',
-            'Overstappen naar een leverancier met een goedkoper tarief voor piekuren',
+            'Wachten, want zonder zwaardere aansluiting blijft die piek',
+            'De machines op maandag één voor één laten starten',
+            'De hoofdzekering door een zwaardere laten vervangen',
+            'Een leverancier zoeken met een lager tarief op maandag',
           ],
-          answer: 'Een regeling in het eigen pand die het opstarten van de machines spreidt',
+          answer: 'De machines op maandag één voor één laten starten',
           why: 'Een piek door gelijktijdig opstarten verlaag je met sturing achter de meter, zonder iets aan het net te veranderen. Een grotere aansluiting betekent wachten, een zekering is geen netcapaciteit, en het tarief van een leverancier verandert de belasting van het net niet.',
         },
         {
@@ -3223,15 +3223,15 @@ export default {
           why: 'Op zonnige middagen kan de opwek het gebruik overtreffen, stroomt het verkeerd om, omhoog naar het hoogspanningsnet, en lopen zonneparken in dunne landelijke netten tegen de grens aan. Het jaarverbruik is sinds 2015 gelijk gebleven, en warmtepompen pieken op koude avonden, niet op zonnige middagen.',
         },
         {
-          q: 'Een wijk stapt over op warmtepompen, en de netbeheerder hoopt de piek te beheersen door belasting een paar uur te schuiven. Waarom is dat op een koude winteravond minder vaak genoeg?',
+          q: 'Een wijk stapt over op warmtepompen. De netbeheerder wil de piek verlagen door ze een paar uur later te laten draaien. Waarom helpt dat op een koude winteravond minder dan hij hoopt?',
           options: [
-            'Warmtepompen draaien vooral op zonnige middagen, als het net al rustig is',
-            'Warmtepompen voeden ’s avonds stroom terug op het net, wat de piek vergroot',
-            'Een lange koude avond geeft een piek van vele uren, waaruit belasting niet zomaar kan verdwijnen',
-            'Een warmtepomp vraagt maar een paar minuten per dag stroom, dus er is weinig te schuiven',
+            'Warmtepompen draaien vooral overdag',
+            'Warmtepompen leveren ’s avonds stroom terug',
+            'Een paar uur later is het nog net zo druk',
+            'Een warmtepomp kan niet later aangaan',
           ],
-          answer: 'Een lange koude avond geeft een piek van vele uren, waaruit belasting niet zomaar kan verdwijnen',
-          why: 'Een piek van twee uur kun je met wat schuiven opvangen; een piek die de hele koude avond duurt laat weinig tijd om belasting naartoe te schuiven.',
+          answer: 'Een paar uur later is het nog net zo druk',
+          why: 'Een piek van twee uur kun je met schuiven opvangen. Maar op een koude avond hebben de huizen urenlang warmte nodig, dus de piek duurt de hele avond. Dan is er geen rustig uur om het verbruik naartoe te schuiven.',
         },
         {
           q: 'Een ontwikkelaar plant 800 woningen maar heeft niet gezegd wanneer de bouw start. Wat is het grootste risico als de netbeheerder het net daar nu al verzwaart?',

@@ -796,13 +796,13 @@ export default {
           hint: 'Ask two things of every account: who needs it, and can you see afterwards who used it?',
           "q": "A plant finds 40 admin accounts, while only 6 people really do admin work. What is the cleanest fix?",
           "options": [
-            "Give each of the six one admin account for admin work only, and remove admin rights from all others",
-            "Let the six share one admin account, so there is only one account left to manage and to keep track of",
-            "Rename the admin accounts, so attackers cannot tell which ones they are",
-            "Give the 40 admin accounts a longer password and leave them in place"
+            "Give each of the six a separate account for admin work, remove the rest",
+            "Let the six share one admin account together, and remove the rest",
+            "Give the six admin rights on their normal account, and remove the rest",
+            "Leave the 40 accounts, with a longer password and another name"
           ],
-          "answer": "Give each of the six one admin account for admin work only, and remove admin rights from all others",
-          "why": "Admin rights belong on a few separate accounts used only for admin work. Longer passwords or renaming leave the same 40 doors open."
+          "answer": "Give each of the six a separate account for admin work, remove the rest",
+          "why": "That way someone uses admin rights only for admin work, and you can see afterwards who did what. With a shared account you cannot. And with admin rights on the normal account, one click on a bad email gives an attacker everything at once."
         },
         {
           "q": "An operator retires after twenty years. When do you close the account and who makes sure it happens?",

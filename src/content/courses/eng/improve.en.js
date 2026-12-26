@@ -710,13 +710,13 @@ export default {
           q: "On machine 4 the cause of a defect has been removed and proven. Machines 5 and 6 are of the same type. What do you do there?",
           hint: 'Machines 5 and 6 resemble machine 4 but are not the same one. What do you not know yet about those two?',
           options: [
-            "Read the machine 4 8D report aloud at the board to the operators",
-            "Check the customer’s complaint data for machines 5 and 6",
-            "See if the same cause is there and apply the fix there too",
-            "Compare the results of the operators on the three machines",
+            "Apply the fix there straight away, because the type is the same",
+            "Wait and see if the defect turns up there, and then step in",
+            "First see if the cause is there too, and then apply the fix",
+            "Warn the operators that they must watch for this defect",
           ],
-          answer: "See if the same cause is there and apply the fix there too",
-          why: "Machines of the same type often have the same weak spot, so the defect can arise there too. But look first: they may be set up differently or make something else. That way you do not solve the same problem twice more later on.",
+          answer: "First see if the cause is there too, and then apply the fix",
+          why: "Machines of the same type often have the same weak spot, so the defect can arise there too. But look first: they may be set up differently or make something else, and then the fix does not fit. That way you do not solve the same problem twice more later on.",
         },
         {
           q: "A part was made wrong at welding. Three checks followed, but it still reached the customer. Which check do you improve, so that a next defect does not get as far?",
@@ -3104,13 +3104,13 @@ export default {
         {
           q: "An operator sees something going wrong and pulls a cord to ask for help. The line makes one part a minute. How soon should the team leader be there?",
           options: [
-            "At the end of the shift, after the round along the line",
-            "At the next weekly meeting of the team",
+            "As soon as his round along the line is done",
+            "As soon as the operator cannot solve it alone",
             "Within a minute or two of the pull",
-            "Within half an hour of the pull",
+            "Within a quarter of an hour of the pull",
           ],
           answer: "Within a minute or two of the pull",
-          why: "With each minute there may be another bad part. And anyone who waits long for help will not pull next time. So a rule of thumb is a minute or two. After half an hour you often can no longer see what caused it. Such a cord is called an andon.",
+          why: "With each minute there may be another bad part, so fifteen after a quarter of an hour. And anyone who waits long for help will not pull next time. So a rule of thumb is a minute or two. Such a cord is called an andon.",
         },
         {
           q: "On a line the same task keeps running over time. You want to tackle it the way Toyota would. Who gets to work on it, and how?",

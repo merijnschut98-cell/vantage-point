@@ -885,9 +885,9 @@ export default {
           why: 'He finds out how the work runs, and nobody suffers when the number is bad. Then people stay honest. If a bonus, a ranking or a talk depends on it, they start making the number look better. Austin calls the first informational measurement.',
         },
         {
-          q: 'A company gives teams a bonus on their numbers. With which number is it better not to do that, because people would then report less?',
-          options: ['Parts produced per shift by the team', 'Near misses reported by the teams', 'Energy cost per tonne of product for the team', 'Order lines shipped on time'],
-          answer: 'Near misses reported by the teams',
+          q: 'A company gives teams a bonus on their numbers. With which number is that the most dangerous?',
+          options: ['The number of parts a team makes per shift', 'The number of near misses in a team', 'The energy cost of a team per tonne of product', 'The share of orders a team ships on time'],
+          answer: 'The number of near misses in a team',
           why: 'You only see a near miss if someone tells you. If that costs the team a bonus, everyone keeps quiet, and you only hear of it when someone really gets hurt. The other three numbers come from measurements, not from what someone reports.',
         },
       ],

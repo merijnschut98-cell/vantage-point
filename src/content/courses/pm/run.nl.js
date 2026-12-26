@@ -2653,9 +2653,9 @@ export default {
           why: 'Wie nooit iets terughoort, denkt dat melden geen zin heeft en doet het de volgende keer niet meer. Dan blijven ook de problemen liggen die de stuurgroep wel had kunnen oplossen. Een nee met een reden is dus beter dan stilte.',
         },
         {
-          q: 'Een netbeheerder heeft de borden van drie werkstromen verspreid over drie kamers en escalaties duren weken. Welke ruimte lost dat het best op?',
-          options: ['Een extra stand-up van vijftien minuten voor de werkstromen', 'Een gezamenlijk archief waarin de besluiten van het hele programma staan', 'Een tweede stuurgroep per werkstroom, met een eigen sponsor', 'Een obeya: één ruimte waar alle borden van het programma samen hangen'],
-          answer: 'Een obeya: één ruimte waar alle borden van het programma samen hangen',
+          q: 'Bij een programma van een netbeheerder weten drie werkstromen weinig van elkaar. Een probleem dat ze alle drie raakt, ligt pas na weken bij de juiste persoon. Wat helpt het meest?',
+          options: ['Een extra stand-up van een kwartier binnen de werkstromen', 'Een digitaal archief met de besluiten van het programma', 'Een aparte stuurgroep en sponsor per werkstroom', 'Een obeya, met de borden van de drie bij elkaar'],
+          answer: 'Een obeya, met de borden van de drie bij elkaar',
           why: 'Een obeya, “grote kamer”, laat alles op één plek zien, zodat problemen snel boven komen. Extra overleggen of archieven maken problemen niet zichtbaar.',
         },
       ],
