@@ -285,10 +285,10 @@ export default {
       topic: "planning",
       level: 3,
       source: { lesson: "eng.maintenance.stores", quote: "Dit alles vraagt voorraadnauwkeurigheid (inventory accuracy): het deel van de locaties waar de telling in het schap klopt met het systeem." },
-      q: "Volgens het systeem zijn de pakkingen op, dus de planner heeft er net 40 besteld. Dan vindt een monteur een volle doos met 20 stuks in het magazijn. Hoe komt dat waarschijnlijk?",
-      options: ["Het systeem bestelt te vroeg bij, uit voorzichtigheid","Het magazijn wordt te vaak geteld, wat fouten geeft","Iemand heeft pakkingen teruggelegd zonder dat te boeken","De leverancier heeft meer geleverd dan er besteld was"],
+      q: "Volgens het systeem zijn de pakkingen op. Toch staat er een volle doos met 20 in het magazijn. De laatste levering is bij binnenkomst goed geteld. Daarna waren er twee reparaties. Hoe komt dit waarschijnlijk?",
+      options: ["Iemand heeft pakkingen gepakt zonder dat te boeken","Het magazijn wordt te vaak geteld, wat fouten geeft","Iemand heeft pakkingen teruggelegd zonder dat te boeken","De laatste levering was groter dan besteld"],
       answer: "Iemand heeft pakkingen teruggelegd zonder dat te boeken",
-      why: "Het systeem weet alleen wat iemand boekt. Legt iemand een doos terug zonder boeking, dan blijft de teller op nul staan. Te vroeg bijbestellen verklaart niet waarom de teller nul is. Een te grote levering zou bij het ontvangen geteld zijn. En vaker tellen vindt zulke verschillen juist.",
+      why: "Het systeem weet alleen wat iemand boekt. Een monteur haalt een doos, heeft hem niet nodig en legt hem terug zonder boeking: de teller blijft op nul. Pakken zonder boeken geeft het omgekeerde: dan ligt er te weinig. De levering was geteld, dus die klopt. Vaker tellen vindt zulke verschillen juist.",
     },
     {
       id: "b28",
