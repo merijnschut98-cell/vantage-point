@@ -1498,7 +1498,7 @@ export default {
             "Een leverancier mag zijn eigen product niet beoordelen",
             "Eén onderdeel zegt nog niets over het hele deel",
             "De norm geldt voor netwerken en niet voor apparaten",
-            "Het niveau telt pas als het hele netwerk is getest"
+            "De besturing moet bij jullie nog eens getest worden"
           ],
           "answer": "Eén onderdeel zegt nog niets over het hele deel",
           "why": "De besturing (PLC) is één apparaat, en haar certificaat kan gewoon kloppen. Of het hele deel van het netwerk, een zone, niveau 2 haalt, hangt ook af van de andere apparaten, de doorgangen en de instellingen. Een gecertificeerde PLC waarop het standaardwachtwoord nog staat, houdt een aanvaller nauwelijks tegen."
