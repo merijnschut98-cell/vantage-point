@@ -62,7 +62,7 @@ export default {
       source: { lesson: "pm.intake.firsttalk", quote: "Ga weg met vijf dingen: het probleem in hun woorden, drie namen van mensen om te spreken" },
       kind: "all",
       q: "Je eerste gesprek met een nieuwe klant loopt af. Waardoor zijn orders te laat zijn, weet je nog niet. Wat wil je weten of hebben voordat je weggaat? Kies alle juiste antwoorden.",
-      options: ["Hoe hij zelf het probleem noemt", "Namen van mensen die je mag spreken", "Welke gegevens je mag inzien", "Een getekend voorstel met een startdatum", "Zijn akkoord op een budget voor het project", "Een datum voor de volgende stap"],
+      options: ["Hoe hij zelf het probleem noemt", "Namen van mensen die je mag spreken", "Welke gegevens je mag inzien", "Een getekend voorstel met de datum van de start", "Zijn akkoord op een budget voor het project", "Een datum voor de volgende stap"],
       answers: ["Hoe hij zelf het probleem noemt", "Namen van mensen die je mag spreken", "Welke gegevens je mag inzien", "Een datum voor de volgende stap"],
       why: "Met zijn woorden, een paar namen, toegang tot gegevens en een datum kun je morgen verder. Vraag ook wat voor hem succes is. Een voorstel of budget komt later: je weet nog niet waar het misgaat, dus ook niet wat je aanbiedt.",
     },
